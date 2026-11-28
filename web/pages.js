@@ -2303,10 +2303,14 @@ function historicalCapacityComparison(source,entries,signal,epoch,p,restore){
             if(unavailablePeriod)choices.unshift(["","Choose a verified period"]);
             const control=choices.length>1?options("Shared fiscal period","historical_period",choices,chosen):null;
             const output=el("div");
+            const comparisonFor=key=>route("compare",{records:p.records,history_source:source.key,history_period:key});
+            const rememberPeriod=key=>{
+                if(epoch===sequence&&!signal.aborted&&panel.isConnected)history.replaceState(history.state,"",comparisonFor(key));
+            };
             function show(key){
                 if(!common.includes(key))return;
                 const grid=el("dl",undefined,"detail-grid");
-                const back=route("compare",{records:p.records,history_source:source.key,history_period:key});
+                const back=comparisonFor(key);
                 const rows=[["facility_name","ccn","state","cms_form","period_begin","period_end","cms_report_id",
                     "available_beds_at_period_end","availability_status","report_url"]];
                 const formNumber=pin.form==="hospital"?"CMS-2552-10":"CMS-2540-10";
@@ -2322,8 +2326,7 @@ function historicalCapacityComparison(source,entries,signal,epoch,p,restore){
                     rows.push([record.name,report.ccn,report.state,formNumber,report.period_begin,report.period_end,report.report_key,count,availability,publicReport]);
                     link.setAttribute("aria-label","Open exact CMS report "+report.report_key+" for "+record.name+" · "+record.state);
                     link.addEventListener("click",event=>{
-                        if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey
-                            &&epoch===sequence&&!signal.aborted)history.replaceState(history.state,"",back);
+                        if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)rememberPeriod(key);
                     });
                     const line=add(el("div"),add(el("dt"),link),
                         add(el("dd"),el("span",count===null?"Available beds not reported":N.format(count)+" available beds"),el("br"),el("small","CMS report "+report.report_key)));
@@ -2347,6 +2350,7 @@ function historicalCapacityComparison(source,entries,signal,epoch,p,restore){
                     select.querySelector('option[value=""]')?.remove();
                     panel.dataset.evidence="qualified";
                     show(select.value);
+                    rememberPeriod(select.value);
                 });
             }
             status.replaceWith(...(control?[control,output]:[output]));
