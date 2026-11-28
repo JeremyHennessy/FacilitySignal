@@ -905,6 +905,34 @@ const historicalCapacityPins=Object.freeze({"hospital":{"form":"hospital","paylo
 function historicalCapacityLink(s,r,p){
     return anchor("Historical FY2024 cost-report capacity",route("detail",{source:s.key,id:r.ccn,state:r.state,return:localResearchReturn(p?.return),section:"services"}))
 }
+function historicalFiscalDate(v){
+    if(typeof v!=="string"||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v))return false;
+    const date=new Date(v+"T00:00:00Z");
+    return Number.isFinite(date.valueOf())&&date.toISOString().slice(0,10)===v;
+}
+async function historicalCapacityEvidence(s,signal){
+    const pin=historicalCapacityPins[s.key];
+    if(s.release!==pin.release)throw Error("Provider source release changed; requalification required");
+    const [pack,directory]=await Promise.all([exactJson("web/hcris-capacity/"+pin.form+".json?v="+pin.payload.slice(0,16),pin.payload,signal),exactJson("web/public-directory/"+s.key+".json",pin.directory,signal)]);
+    if(!dialysisKeys(pack,["version","scope","form","records"])||pack.version!==1||pack.scope!=="FY2024 selected CMS PUF historical report capacity; exact matched candidate cohort, not current certified capacity"||pack.form!==pin.form||!Array.isArray(pack.records)||pack.records.length!==pin.rows)throw Error("Historical capacity envelope mismatch");
+    if(directory.source!==s.key||directory.release!==pin.release||!Array.isArray(directory.records)||directory.records.length!==pin.directoryRows)throw Error("Directory envelope mismatch");
+    const byId=new Map(directory.records.map(r=>[r.ccn,r]));
+    if(byId.size!==pin.directoryRows)throw Error("Historical directory identifier collision");
+    const seen=new Set(),byProvider=new Map();
+    for(const x of pack.records){
+        if(!dialysisKeys(x,["report_key","ccn","state","period_begin","period_end","measures"])||typeof x.report_key!=="string"||!/^[0-9]{1,20}$/.test(x.report_key)||seen.has(x.report_key)||typeof x.ccn!=="string"||!/^[A-Z0-9]{6}$/.test(x.ccn)||!states.includes(x.state)||byId.get(x.ccn)?.state!==x.state||!historicalFiscalDate(x.period_begin)||!historicalFiscalDate(x.period_end)||x.period_begin<"2023-10-01"||x.period_begin>"2024-09-30"||x.period_end<x.period_begin||!dialysisKeys(x.measures,pin.fields)||Object.values(x.measures).some(v=>v!==null&&(!Number.isSafeInteger(v)||v<0)))throw Error("Historical report schema mismatch");
+        seen.add(x.report_key);const records=byProvider.get(x.ccn)||[];records.push(x);byProvider.set(x.ccn,records)
+    }
+    if(byProvider.size!==pin.providers)throw Error("Historical provider count mismatch");
+    return {byId,byProvider};
+}
+function historicalCapacityForRecord(evidence,r){
+    const match=evidence.byId.get(r.ccn);
+    if(!match||["state","name","address","city","zip","capacity"].some(k=>match[k]!==r[k]))throw Error("Unique exact directory record not corroborated");
+    const records=(evidence.byProvider.get(r.ccn)||[]).slice().sort((a,b)=>b.period_begin.localeCompare(a.period_begin)||b.period_end.localeCompare(a.period_end)||a.report_key.localeCompare(b.report_key));
+    if(records.some((x,i)=>i>0&&records[i-1].period_begin<=x.period_end))throw Error("Conflicting reporting periods");
+    return records;
+}
 async function historicalCapacityProfile(r,s,signal,epoch){
     const pin=historicalCapacityPins[s.key],section=el("section",undefined,"historical-capacity-profile");
     section.dataset.evidence="loading";section.dataset.form=pin.form;
@@ -912,21 +940,9 @@ async function historicalCapacityProfile(r,s,signal,epoch){
     const evidence=el("div",undefined,"links");
     evidence.append(anchor("Official CMS cost-report data",pin.official,true),anchor("Source qualification run "+pin.run,"https://github.com/JeremyHennessy/FacilitySignal/actions/runs/"+pin.run,true),anchor("Financial report research",route("financial-research")));
     try{
-        if(s.release!==pin.release)throw Error("Provider source release changed; requalification required");
-        const [pack,directory]=await Promise.all([exactJson("web/hcris-capacity/"+pin.form+".json?v="+pin.payload.slice(0,16),pin.payload,signal),exactJson("web/public-directory/"+s.key+".json",pin.directory,signal)]);
+        const capacity=await historicalCapacityEvidence(s,signal);
         if(epoch!==sequence||signal.aborted)return null;
-        if(!dialysisKeys(pack,["version","scope","form","records"])||pack.version!==1||pack.scope!=="FY2024 selected CMS PUF historical report capacity; exact matched candidate cohort, not current certified capacity"||pack.form!==pin.form||!Array.isArray(pack.records)||pack.records.length!==pin.rows)throw Error("Historical capacity envelope mismatch");
-        if(directory.source!==s.key||directory.release!==pin.release||!Array.isArray(directory.records)||directory.records.length!==pin.directoryRows)throw Error("Directory envelope mismatch");
-        const matches=directory.records.filter(x=>x.ccn===r.ccn);
-        if(matches.length!==1||matches[0].state!==r.state||["name","address","city","zip","capacity"].some(k=>matches[0][k]!==r[k]))throw Error("Unique exact directory record not corroborated");
-        const seen=new Set(),providers=new Set();
-        for(const x of pack.records){
-            if(!dialysisKeys(x,["report_key","ccn","state","period_begin","period_end","measures"])||typeof x.report_key!=="string"||!/^[0-9]{1,20}$/.test(x.report_key)||seen.has(x.report_key)||typeof x.ccn!=="string"||!/^[A-Z0-9]{6}$/.test(x.ccn)||!states.includes(x.state)||!/^\d{4}-\d{2}-\d{2}$/.test(x.period_begin)||!/^\d{4}-\d{2}-\d{2}$/.test(x.period_end)||x.period_begin<"2023-10-01"||x.period_begin>"2024-09-30"||x.period_end<x.period_begin||!dialysisKeys(x.measures,pin.fields)||Object.values(x.measures).some(v=>v!==null&&(!Number.isSafeInteger(v)||v<0)))throw Error("Historical report schema mismatch");
-            seen.add(x.report_key);providers.add(x.state+":"+x.ccn)
-        }
-        if(providers.size!==pin.providers)throw Error("Historical provider count mismatch");
-        const records=pack.records.filter(x=>x.ccn===r.ccn&&x.state===r.state).sort((a,b)=>b.period_begin.localeCompare(a.period_begin)||b.period_end.localeCompare(a.period_end)||a.report_key.localeCompare(b.report_key));
-        if(records.some((x,i)=>records.slice(0,i).some(y=>x.period_begin<=y.period_end&&y.period_begin<=x.period_end)))throw Error("Conflicting reporting periods");
+        const records=historicalCapacityForRecord(capacity,r);
         section.dataset.evidence=records.length?"qualified":"unlinked";
         section.dataset.reports=String(records.length);
         if(!records.length)section.append(el("div","No qualified FY2024 report matches this exact provider record. This does not establish zero historical capacity or absence of a cost report.","notice"));
@@ -1748,6 +1764,65 @@ function savedPortfolio(p){
     app.append(grid,el("p","Scroll the saved records table horizontally to view source dates and actions.","portfolio-scroll-hint intro"),results,el("p","Source names and dates are saved snapshots. Open profiles to re-check current published source records; no identity merge or update is inferred.","intro"));
 }
 
+function historicalCapacityComparison(source,entries,signal,epoch){
+    const pin=historicalCapacityPins[source.key],panel=el("details",undefined,"dossier-coverage historical-capacity-comparison");
+    panel.dataset.form=pin.form;
+    panel.append(el("summary",source.key==="hospital"?"Hospital available beds in the same fiscal period":"Nursing facility available beds in the same fiscal period"));
+    const body=el("div");
+    panel.append(body);
+    panel.addEventListener("toggle",async ()=>{
+        if(!panel.open||panel.dataset.evidence||signal.aborted||epoch!==sequence)return;
+        panel.dataset.evidence="loading";
+        const label=el("p","FY2024 selected CMS cost reports. Compare historical available beds at period end only when every selected record in this group shares the exact fiscal dates. Not current capacity, occupancy, or evidence of a physical site.","intro");
+        const status=el("p","Loading matched historical reports…","notice");
+        const trace=add(el("p",undefined,"links"),anchor("Official CMS cost-report data",pin.official,true),anchor("Source qualification run "+pin.run,"https://github.com/JeremyHennessy/FacilitySignal/actions/runs/"+pin.run,true));
+        body.append(label,status,trace);
+        try{
+            if(entries.some(x=>!x.record))throw Error("Exact selected provider not resolved");
+            const evidence=await historicalCapacityEvidence(source,signal);
+            if(epoch!==sequence||signal.aborted)return;
+            const periods=entries.map(({record})=>new Map(historicalCapacityForRecord(evidence,record)
+                .map(r=>[r.period_begin+" / "+r.period_end,r])));
+            if(periods.some(p=>!p.size)){
+                panel.dataset.evidence="unlinked";
+                status.textContent="No qualified FY2024 report matched at least one selected provider. Missing evidence is not zero beds.";
+                return;
+            }
+            const common=[...periods[0].keys()].filter(key=>periods.every(p=>p.has(key))).sort().reverse();
+            if(!common.length){
+                panel.dataset.evidence="no-common-period";
+                status.textContent="The selected providers have no exact fiscal period in common. Different reporting periods are not compared.";
+                return;
+            }
+            panel.dataset.evidence="qualified";
+            const labelFor=key=>key.replace(" / "," to ");
+            const control=common.length>1?options("Shared fiscal period","historical_period",common.map(key=>[key,labelFor(key)]),common[0]):null;
+            const output=el("div");
+            function show(key){
+                if(!common.includes(key))return;
+                const grid=el("dl",undefined,"detail-grid");
+                periods.forEach((periodsForProvider,index)=>{
+                    const report=periodsForProvider.get(key),count=report.measures.available_beds_at_period_end;
+                    const {record}=entries[index];
+                    const line=add(el("div"),add(el("dt"),anchor(record.name+" · "+record.state,route("detail",{source:source.key,id:record.ccn,state:record.state,section:"services"}))),
+                        add(el("dd"),el("span",count===null?"Available beds not reported":N.format(count)+" available beds"),el("br"),el("small","CMS report "+report.report_key)));
+                    line.dataset.state=count===null?"not-reported":count===0?"reported-zero":"reported-positive";
+                    grid.append(line);
+                });
+                output.replaceChildren(el("p","Exact fiscal period: "+labelFor(key),"intro"),grid);
+            }
+            if(control)control.querySelector("select").addEventListener("change",event=>show(event.target.value));
+            status.replaceWith(...(control?[control,output]:[output]));
+            show(common[0]);
+        }catch(e){
+            if(epoch!==sequence||signal.aborted||e.name==="AbortError")return;
+            panel.dataset.evidence="unavailable";
+            status.textContent="Historical cost-report comparison unavailable. No historical values inferred.";
+        }
+    });
+    return panel;
+}
+
 async function compareFacilities(p,signal,epoch){
     title("Compare saved facilities","Compare 2–4 exact public provider source records. Different capacity units are not combined; national coverage is not attributed to individual facilities.");
     app.append(add(el("div",undefined,"links"),anchor("Back to saved portfolio",route("saved-portfolio"))));
@@ -1821,7 +1896,12 @@ async function compareFacilities(p,signal,epoch){
         ["Facility evidence profile",...selected.map(r=>new URL(route("detail",{source:r.source,id:r.ccn,state:r.state}),location.href).href)],
         ["Evidence limitations",...selected.map(()=>"Institutional characteristics are publisher-reported historical flags, not current service availability, equipment installation or verified legal ownership. Historical nursing citation rows are not current findings or counts of inspections. Missing or unresolved evidence does not establish compliance. No portfolio ownership or shared property is inferred.")]
     ]));
-    app.append(add(el("div",undefined,"links"),exportComparison),el("p","On narrow screens, scroll the table horizontally to see all selected facilities. Evidence field labels stay visible.","comparison-scroll-hint intro"),wrapper,el("div","Institutional characteristics are publisher-reported historical flags, not current service availability, equipment installation or verified legal ownership. Historical nursing citation rows are not current findings or counts of inspections. Missing or unresolved evidence does not establish compliance. No portfolio ownership or shared property is inferred.","notice"))
+    app.append(add(el("div",undefined,"links"),exportComparison),el("p","On narrow screens, scroll the table horizontally to see all selected facilities. Evidence field labels stay visible.","comparison-scroll-hint intro"),wrapper,el("div","Institutional characteristics are publisher-reported historical flags, not current service availability, equipment installation or verified legal ownership. Historical nursing citation rows are not current findings or counts of inspections. Missing or unresolved evidence does not establish compliance. No portfolio ownership or shared property is inferred.","notice"));
+    for(const key of Object.keys(historicalCapacityPins)){
+        const entries=obs.filter((_,i)=>selected[i].source===key);
+        const source=data.get(key)?.source;
+        if(source&&entries.length>=2)app.append(historicalCapacityComparison(source,entries,signal,epoch));
+    }
 }
 
 async function procurementResearch(signal,epoch){
