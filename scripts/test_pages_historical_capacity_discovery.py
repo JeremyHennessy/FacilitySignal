@@ -123,18 +123,17 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
                 first_link=first.get_by_role("link")
                 params=parse_qs(first_link.get_attribute("href").split("?",1)[1])
                 assert params["return"]==["#"+second]
-                assert params.get("report")==([report] if current=="hospital" else None)
+                assert params["report"]==[report] and params["source"]==[current]
                 first_link.click()
                 expect(page.locator(".historical-capacity-profile")).to_have_attribute("data-evidence","qualified")
-                if current=="hospital":
-                    expect(page.locator(".historical-capacity-report")).to_have_count(1)
-                    expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key",report)
-                    expect(page.locator(".historical-capacity-report h3")).to_be_focused()
-                    page.go_back()
-                    expect(page.get_by_text("Page 2 of",exact=False)).to_be_visible()
-                    assert urlsplit(page.url).fragment==second
-                    page.go_forward()
-                    expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key",report)
+                expect(page.locator(".historical-capacity-report")).to_have_count(1)
+                expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key",report)
+                expect(page.locator(".historical-capacity-report h3")).to_be_focused()
+                page.go_back()
+                expect(page.get_by_text("Page 2 of",exact=False)).to_be_visible()
+                assert urlsplit(page.url).fragment==second
+                page.go_forward()
+                expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key",report)
                 page.get_by_role("link",name="Summary",exact=True).click()
                 page.get_by_role("button",name="Save to research portfolio").click()
                 expect(page.get_by_role("button",name="Saved to research portfolio")).to_be_disabled()
