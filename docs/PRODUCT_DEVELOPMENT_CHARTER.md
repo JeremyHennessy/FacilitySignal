@@ -54,3 +54,9 @@ This slice implements the November 26 national application guide's integrated do
 - Storage: browser-local metadata references only. No patient data, values, addresses, account sync, private data access, Azure changes, or new raw release. Existing facility portfolio and comparisons remain separate.
 - Release gate: verify ordinary mobile, tablet and desktop views, warm reload, exact report paths, independent existing portfolio behavior, unavailable and invalid states, and inspect the actual live screenshots before calling it released.
 - Next: use the same guide to consolidate repeated research journeys only after verifying actual use. Consider additional bookmarkable evidence types only when their exact report identity and reuse scope are qualified.
+
+### Exact skilled nursing report handoff — 2026-11-28 UTC
+
+Continue the guide’s integrated dossiers, discovery navigation and historical intelligence priorities (2, 3 and 8). The historical available-beds results already show report numbers. Selecting a skilled nursing result now opens exactly that source report and fiscal period, just as hospital results do. The qualified national pack already has 13,408 reports across 12,894 provider records; this is not a new source or a claim of current capacity. Keep available beds at period end separate from total available bed-days and preserve unreported values.
+
+Validate the exact form, provider CCN, state, and report number; no substitute report if validation fails. A report link still permits browsing all qualified periods, and Back restores the exact filters and page. Existing hospital bookmarks and saved facilities remain separate; this slice does not add nursing bookmarks, ingestion, or private storage. Require verified four-width candidate and ordinary live search-to-report checks before claiming release.

@@ -918,7 +918,7 @@ function historicalCapacityLink(s,r,p,report=null){
     const label=report?"Open exact report for "+report.period_begin+" to "+report.period_end:"Historical FY2024 cost-report capacity";
     return anchor(label,route("detail",{source:s.key,id:r.ccn,state:r.state,return:localResearchReturn(p?.return),section:"services",report:report?.report_key}))
 }
-function unavailableHospitalReport(){
+function unavailableHistoricalReport(){
     return el("div","Requested historical report unavailable. No substitute report or values shown.","notice");
 }
 function historicalFiscalDate(v){
@@ -1020,7 +1020,7 @@ async function historicalCapacityDiscovery(p,signal,epoch){
         status.textContent=N.format(filtered.length)+" matching reports of "+N.format(records.length)+" in the published subset for "+period.replace("/"," to ")+" and the selected jurisdiction.";
         if(filtered.length){
             const rows=filtered.slice((current-1)*limit,current*limit).map(({provider,row,n})=>[
-                add(el("div"),anchor(provider.name,route("detail",{source:source.key,id:provider.ccn,state:provider.state,section:"services",report:source.key==="hospital"?row.report_key:null,return:localResearchReturn(location.hash)})),el("small",provider.ccn+" · "+provider.state)),
+                add(el("div"),anchor(provider.name,route("detail",{source:source.key,id:provider.ccn,state:provider.state,section:"services",report:row.report_key,return:localResearchReturn(location.hash)})),el("small",provider.ccn+" · "+provider.state)),
                 n===null?"Not reported":N.format(n),row.report_key
             ]);
             const results=profileEvidenceTable(["Provider / CCN / state","Historical available beds","CMS report number"],rows);
@@ -1032,7 +1032,7 @@ async function historicalCapacityDiscovery(p,signal,epoch){
             if(current<pages)pager.append(anchor("Next",route("historical-capacity",{...params,page:current+1})));
             app.append(el("p","Results are alphabetical. Unusually large cost-report values can appear; check the referenced CMS report before using them for decisions.","intro"),results,pager);
         }else app.append(el("p","No matching reports for these filters. Unmatched providers and unreported values do not imply zero beds.","notice"));
-        const saveNote=source.key==="hospital"?"Open a hospital result to bookmark the exact report. To save the facility instead, use Summary → Save to research portfolio.":"To save a result, open its profile and use Summary → Save to research portfolio.";
+        const saveNote=source.key==="hospital"?"Open a hospital result to bookmark the exact report. To save the facility instead, use Summary → Save to research portfolio.":"Open a result to view the exact skilled nursing report. To save the facility, use Summary → Save to research portfolio.";
         app.append(el("p","Only matched historical reports are searched. Not reported is separate from a reported zero. "+saveNote,"intro"),traces);
     }catch(e){
         if(epoch!==sequence||signal.aborted)return;
@@ -1053,7 +1053,7 @@ async function historicalCapacityProfile(r,s,signal,epoch,p,requestedReport=null
         const records=requestedReport===null?matches:matches.filter(x=>x.report_key===requestedReport);
         section.dataset.evidence=records.length?"qualified":"unlinked";
         section.dataset.reports=String(records.length);
-        if(!records.length)section.append(requestedReport!==null?unavailableHospitalReport():el("div","No qualified FY2024 report matches this exact provider record. This does not establish zero historical capacity or absence of a cost report.","notice"));
+        if(!records.length)section.append(requestedReport!==null?unavailableHistoricalReport():el("div","No qualified FY2024 report matches this exact provider record. This does not establish zero historical capacity or absence of a cost report.","notice"));
         else{
             section.append(el("p",requestedReport!==null?"Exact CMS report record · historical fiscal period only":N.format(records.length)+" qualified historical report(s) · exact CCN and state · separate fiscal periods","intro"));
             for(const x of records){
@@ -1067,21 +1067,19 @@ async function historicalCapacityProfile(r,s,signal,epoch,p,requestedReport=null
                 }
                 grid.append(add(el("div"),el("dt","CMS report record number"),el("dd",x.report_key)));
                 item.append(grid);
-                if(s.key==="hospital"){
-                    if(requestedReport===null)item.append(add(el("p"),historicalCapacityLink(s,r,p,x)));
-                    else item.append(historicalReportBookmarkControls({source:s.key,ccn:x.ccn,state:x.state,report_key:x.report_key,pack:pin.payload}));
-                }
+                if(requestedReport===null)item.append(add(el("p"),historicalCapacityLink(s,r,p,x)));
+                else if(s.key==="hospital")item.append(historicalReportBookmarkControls({source:s.key,ccn:x.ccn,state:x.state,report_key:x.report_key,pack:pin.payload}));
                 section.append(item)
             }
         }
         section.append(el("p","Matched report subset only. Monetary values, asset purchases and current certified beds are not inferred from these reports.","intro"),evidence);
     }catch(e){
         if(epoch!==sequence||signal.aborted||e.name==="AbortError")return null;
-        section.dataset.evidence="unavailable";section.append(requestedReport!==null?unavailableHospitalReport():el("div","Qualified historical capacity evidence unavailable. No values inferred; source version or validation may require requalification.","error"),evidence);
+        section.dataset.evidence="unavailable";section.append(requestedReport!==null?unavailableHistoricalReport():el("div","Qualified historical capacity evidence unavailable. No values inferred; source version or validation may require requalification.","error"),evidence);
     }
     if(requestedReport!==null){
         const all=historicalCapacityLink(s,r,p);
-        all.textContent="View all qualified reports for this hospital";
+        all.textContent="View all qualified reports for this "+(s.key==="hospital"?"hospital":"skilled nursing facility");
         section.append(add(el("p"),all));
     }
     return section
@@ -1979,11 +1977,12 @@ async function detail(p,signal,epoch){
     const isReportLink=Object.hasOwn(p,"report")||pinnedReport;
     if(isReportLink){
         const args=new URLSearchParams(location.hash.slice(1).split("?",2)[1]);
-        if(s?.key!=="hospital"||p.section!=="services"||!/^[0-9A-Z]{6}$/.test(p.id||"")||!states.includes(p.state)
+        if(!s||!Object.hasOwn(historicalCapacityPins,s.key)||p.section!=="services"||!/^[0-9A-Z]{6}$/.test(p.id||"")||!states.includes(p.state)
             ||!/^[0-9]{1,20}$/.test(p.report)||["source","id","state","section","report"].some(k=>args.getAll(k).length!==1)
+            ||((fromReportPortfolio||pinnedReport)&&s.key!=="hospital")
             ||(fromReportPortfolio&&!pinnedReport)
             ||(pinnedReport&&(args.getAll("report_pack").length!==1||p.report_pack!==historicalCapacityPins.hospital.payload))){
-            app.append(unavailableHospitalReport());return
+            app.append(unavailableHistoricalReport());return
         }
     }
     if(!s||!p.id){app.append(el("div","Source and identifier are required.","empty"));return}
@@ -1995,7 +1994,7 @@ async function detail(p,signal,epoch){
         const result=await query(s,{field:"id",q:p.id,state:p.state||""},signal);
         if(epoch!==sequence)return;
         if(isReportLink&&(result.total!==1||result.rows[0]?.ccn!==p.id||result.rows[0]?.state!==p.state)){
-            status.replaceWith(unavailableHospitalReport());return
+            status.replaceWith(unavailableHistoricalReport());return
         }
         if(!result.total){status.replaceWith(el("div","No matching source record returned.","empty"));return}
         const first=result.rows[0],f=result.f;
@@ -2086,7 +2085,7 @@ async function detail(p,signal,epoch){
                 app.append(sources)
             }
         }
-    }catch(e){if(epoch!==sequence||e.name==="AbortError")return;title("Source record","Provider evidence unavailable.");app.append(isReportLink?unavailableHospitalReport():errorBox(s,e))}
+    }catch(e){if(epoch!==sequence||e.name==="AbortError")return;title("Source record","Provider evidence unavailable.");app.append(isReportLink?unavailableHistoricalReport():errorBox(s,e))}
 }
 
 // Session-independent browser bookmarks are separate from saved facilities and contain identifiers only.
