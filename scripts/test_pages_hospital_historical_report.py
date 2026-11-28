@@ -167,7 +167,8 @@ def run(base, out, local):
                 snf = blob("web/hcris-capacity/snf.json")["records"][0]
                 page.goto(base + profile({"source": "nursing", "id": snf["ccn"], "state": snf["state"], "section": "services"}))
                 expect(page.locator(ARTICLE).first).to_be_visible()
-                expect(page.get_by_role("link", name="Open exact report", exact=False)).to_have_count(0)
+                expect(page.get_by_role("link", name="Open exact report", exact=False).first).to_be_visible()
+                expect(page.get_by_role("button", name="Bookmark this report", exact=True)).to_have_count(0)
             assert not errors and not blocked, (width, errors, blocked)
             page.close()
         browser.close()
