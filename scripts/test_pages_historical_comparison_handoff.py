@@ -1,5 +1,6 @@
-"""Verify report links from the two qualified, same-form historical comparisons."""
+"""Verify report handoffs and period-specific CSVs from both historical comparisons."""
 import argparse
+import csv
 import json
 import os
 from functools import partial
@@ -14,6 +15,10 @@ from playwright.sync_api import expect, sync_playwright
 from test_pages_hospital_historical_report import ASSETS, ARTICLE, ROOT, WIDTHS, Quiet, assert_response
 
 PORTFOLIO = "facilitysignal.public.portfolio.v1"
+PUBLIC = "https://jeremyhennessy.github.io/FacilitySignal/"
+EXPORT = "Export this fiscal period (CSV)"
+CSV_HEADER = ["facility_name", "ccn", "state", "cms_form", "period_begin", "period_end", "cms_report_id",
+              "available_beds_at_period_end", "availability_status", "report_url"]
 OUT = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "historical-comparison-handoff"
 PINS = {
     "hospital": ("hospital", "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
@@ -53,6 +58,38 @@ def exact(page, report):
         expect(item.locator(f'[data-field="{field}"] dd')).to_have_text("Not reported" if value is None else f"{value:,}")
 
 
+def download_rows(page, button, filename):
+    with page.expect_download() as downloaded:
+        button.click()
+    item = downloaded.value
+    assert item.suggested_filename == filename
+    with item.path().open(encoding="utf-8", newline="") as f:
+        return list(csv.reader(f))
+
+
+def assert_export(page, panel, source, pin, rows, period):
+    form = PINS[source][0]
+    start, end = period.split(" / ")
+    exported = download_rows(page, panel.get_by_role("button", name=EXPORT, exact=True),
+                             f"facilitysignal-historical-{form}-{start}_{end}.csv")
+    assert exported[0] == CSV_HEADER and len(exported) == len(rows) + 1
+    form_code = "CMS-2552-10" if source == "hospital" else "CMS-2540-10"
+    for cells, (provider, report) in zip(exported[1:], rows, strict=True):
+        n = report["measures"]["available_beds_at_period_end"]
+        value = str(n) if n is not None else ""
+        status = "not_reported" if n is None else "reported_zero" if n == 0 else "reported_positive"
+        assert cells[:-1] == [provider["name"], report["ccn"], report["state"], form_code,
+                              start, end, report["report_key"], value, status]
+        url = urlsplit(cells[-1])
+        assert (url.scheme, url.netloc, url.path, url.query) == ("https", "jeremyhennessy.github.io", "/FacilitySignal/", "")
+        target, query = url.fragment.split("?", 1)
+        assert target == "detail"
+        assert parse_qs(query) == {k: [v] for k,v in {
+            "source": source, "id": report["ccn"], "state": report["state"], "section": "services",
+            "report": report["report_key"], "report_pack": pin}.items()}
+    return exported[1][CSV_HEADER.index("report_url")]
+
+
 def run(base, local):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
@@ -85,11 +122,27 @@ def run(base, local):
                 assert_response(responses, base + pack + "?v=" + pin[:16], pin)
                 control = panel.get_by_role("combobox", name="Shared fiscal period")
                 expect(control).to_have_value(periods[-1])
+                assert_export(page, panel, source, pin, [(r, by_period[i][periods[-1]]) for i,r in enumerate(stored)], periods[-1])
                 control.select_option(periods[0])
                 period = periods[0]
                 params = {"records": tokens, "history_source": source, "history_period": period}
                 back = route("compare", params)
                 panel.screenshot(path=str(OUT / f"{width}-{form}-selected.png"))
+                url = assert_export(page, panel, source, pin, [(r, by_period[i][period]) for i,r in enumerate(stored)], period)
+                with browser.new_context(viewport={"width":width,"height":900},service_workers="block") as clean:
+                    fresh = clean.new_page()
+                    # By default evaluate the exact exported public hash on the candidate's loopback origin.
+                    fresh.goto(url if base == PUBLIC else base + "#" + urlsplit(url).fragment)
+                    exact(fresh, by_period[0][period])
+                    assert fresh.evaluate("(k)=>localStorage.getItem(k)", PORTFOLIO) is None
+                    expect(fresh.get_by_role("link", name="Back to comparison", exact=True)).to_have_count(0)
+                    fresh.screenshot(path=str(OUT / f"{width}-{form}-csv-destination.png"), full_page=True)
+                if width == 390:
+                    standard = download_rows(page, page.get_by_role("button", name="Export comparison CSV", exact=True),
+                                             "facilitysignal-facility-comparison.csv")
+                    assert standard[0] == ["Evidence field"] + [f'{r["name"]} · {r["ccn"]}' for r in stored]
+                    assert "Reported capacity" in {row[0] for row in standard}
+                    assert "available_beds_at_period_end" not in standard[0]
                 links = panel.locator(".detail-grid dt a")
                 expect(links).to_have_count(2)
                 for index, link in enumerate(links.all()):
@@ -123,10 +176,28 @@ def run(base, local):
                     expect(panel).to_have_attribute("data-evidence", "period-unavailable")
                     expect(panel.get_by_text("No substitute period shown.", exact=False)).to_be_visible()
                     expect(panel.locator(".detail-grid dt a")).to_have_count(0)
+                    expect(panel.get_by_role("button", name=EXPORT, exact=True)).to_have_count(0)
                     control.select_option(period)
                     expect(panel).to_have_attribute("data-evidence", "qualified")
                     expect(panel.locator(".detail-grid dt a")).to_have_count(2)
                     if local:
+                        # Exercise explicit zero versus unreported without altering any repository data.
+                        for index,value in enumerate((None,0)):
+                            by_period[index][period]["measures"]["available_beds_at_period_end"] = value
+                        state_raw = json.dumps(data).encode()
+                        state_pin = sha256(state_raw).hexdigest()
+                        state_js = (ROOT / "web/pages.js").read_text().replace(pin,state_pin,1)
+                        js_pattern, pack_pattern = "**/web/pages.js?*", "**/" + pack + "?*"
+                        page.route(js_pattern, lambda r: r.fulfill(content_type="text/javascript", body=state_js))
+                        page.route(pack_pattern, lambda r: r.fulfill(content_type="application/json", body=state_raw))
+                        page.goto(entry + "#overview")
+                        page.reload()
+                        page.goto(entry + back)
+                        expect(panel).to_have_attribute("data-evidence", "qualified")
+                        assert_export(page, panel, source, state_pin, [(r, by_period[i][period]) for i,r in enumerate(stored)], period)
+                        page.unroute(js_pattern)
+                        page.unroute(pack_pattern)
+
                         # A byte-qualified synthetic pack has two different keys for one identical fiscal period.
                         a, b = (by_period[0][k] for k in periods[:2])
                         b["period_begin"], b["period_end"] = a["period_begin"], a["period_end"]
@@ -141,6 +212,7 @@ def run(base, local):
                         expect(panel).to_have_attribute("data-evidence", "ambiguous-period")
                         expect(panel.get_by_text("No report or values selected.", exact=False)).to_be_visible()
                         expect(panel.locator(".detail-grid dt a")).to_have_count(0)
+                        expect(panel.get_by_role("button", name=EXPORT, exact=True)).to_have_count(0)
                 assert not errors, (width, source, errors)
                 page.close()
         browser.close()
