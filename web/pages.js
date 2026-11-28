@@ -1052,9 +1052,12 @@ function dialysisFilterForm(p){
     const ev=options("Evidence filter","evidence",[["corroborated","Any corroborated record"],["all","All provider records"],["reported_yes","Reported yes"],["reported_no","Reported no"],["reported_count","Numeric count reported"],["not_available","Reported not available"],["unlinked","No corroborated evidence"]],p.evidence||"corroborated");
     const q=input("Provider name contains","q",p.q),min=input("Minimum approved stations","min",p.min),max=input("Maximum approved stations","max",p.max);
     for(const w of [min,max]){const n=w.querySelector("input");n.type="number";n.min="0";n.max="1000000";n.step="1"}
+    const additional=options("Also require in-center peritoneal dialysis","require_peritoneal",
+        [["","No additional requirement"],["yes","Reported yes"]],p.requirePeritoneal?"yes":"");
+    const extra=add(el("div",undefined,"dialysis-required-pd"),additional),pd=additional.querySelector("select");
     const hint=el("p",undefined,"dialysis-filter-hint");
     const submit=el("button","Apply service filters");submit.type="submit";
-    f.append(jurisdiction,field,ev,q,min,max,hint,submit,anchor("Reset",route("dialysis-services")));
+    f.append(jurisdiction,field,ev,q,min,max,extra,hint,submit,anchor("Reset",route("dialysis-services")));
     const fld=field.querySelector("select"),sel=ev.querySelector("select"),lo=min.querySelector("input"),hi=max.querySelector("input");
     function sync(){
         const numeric=fld.value==="dlys_stn_cnt";
@@ -1062,9 +1065,12 @@ function dialysisFilterForm(p){
         if(sel.selectedOptions[0]?.disabled)sel.value="corroborated";
         const enabled=numeric&&["corroborated","all","reported_count"].includes(sel.value);
         lo.disabled=hi.disabled=!enabled;if(!enabled)lo.value=hi.value="";
-        hint.textContent=numeric?"Station bounds apply only to the iQIES approved in-center station field, not the separate Care Compare station count.":"Yes/no are historical source-reported indicators; unavailable and unlinked evidence are not reported no."
+        extra.hidden=pd.disabled=!enabled;
+        if(!enabled)pd.value="";
+        hint.textContent=numeric?"Station bounds apply only to the iQIES approved in-center station field, not the separate Care Compare station count.":"Yes/no are historical source-reported indicators; unavailable and unlinked evidence are not reported no.";
+        if(enabled&&pd.value==="yes")hint.textContent+=" Both the numeric station count and peritoneal dialysis reported yes must come from the same historical iQIES release.";
     }
-    fld.addEventListener("change",sync);sel.addEventListener("change",sync);sync();
+    fld.addEventListener("change",sync);sel.addEventListener("change",sync);pd.addEventListener("change",sync);sync();
     f.addEventListener("submit",e=>{e.preventDefault();location.hash=route("dialysis-services",Object.fromEntries(new FormData(f)))});
     return f
 }
@@ -1075,10 +1081,14 @@ function dialysisParams(p){
     if(numeric&&["reported_yes","reported_no"].includes(evidence)||!numeric&&evidence==="reported_count")throw Error("Filter does not apply to the selected source field");
     const bounds={};
     for(const key of ["min","max"]){const v=p[key]??"";if(v===""){bounds[key]=null;continue}if(!/^\d{1,7}$/.test(v)||Number(v)>1000000)throw Error("Invalid station bound");bounds[key]=Number(v)}
-    if((bounds.min!==null||bounds.max!==null)&&(!numeric||!["corroborated","all","reported_count"].includes(evidence)))throw Error("Station bounds require numeric station evidence");
+    const numericEvidence=numeric&&["corroborated","all","reported_count"].includes(evidence);
+    if((bounds.min!==null||bounds.max!==null)&&!numericEvidence)throw Error("Station bounds require numeric station evidence");
     if(bounds.min!==null&&bounds.max!==null&&bounds.min>bounds.max)throw Error("Minimum cannot exceed maximum");
+    const requirePeritoneal=p.require_peritoneal==="yes";
+    if(p.require_peritoneal&&(!requirePeritoneal||!numericEvidence))
+        throw Error("The combined peritoneal dialysis filter requires numeric iQIES station evidence and reported yes");
     if(p.page&&!/^\d{1,6}$/.test(p.page))throw Error("Invalid page");
-    return {field,evidence,state,q,min:p.min||"",max:p.max||"",bounds,page:Math.max(1,Math.min(100000,Number(p.page)||1))}
+    return {field,evidence,state,q,min:p.min||"",max:p.max||"",bounds,requirePeritoneal,page:Math.max(1,Math.min(100000,Number(p.page)||1))}
 }
 async function dialysisServices(p,signal,epoch){
     title("Dialysis service research","Explore corroborated Q3 2026 iQIES observations on existing public Care Compare dialysis records. Registry evidence is not proof of current operation, equipment installation or purchase intent.");
@@ -1090,7 +1100,8 @@ async function dialysisServices(p,signal,epoch){
         const regional=data.directory.records.filter(r=>!v.state||r.state===v.state),linked=regional.filter(r=>Object.hasOwn(data.records,r.ccn)).length;
         const matched=regional.filter(r=>{
             if(v.q&&!r.name.toLowerCase().includes(v.q.toLowerCase()))return false;
-            const obs=data.records[r.ccn]?.[v.field];
+            const record=data.records[r.ccn],obs=record?.[v.field];
+            if(v.requirePeritoneal&&(obs?.state!=="reported_count"||record.prtnl_dlys_srvc_sw.state!=="reported_yes"))return false;
             if(v.evidence==="corroborated"&&!obs||v.evidence==="unlinked"&&obs)return false;
             if(!["all","corroborated","unlinked"].includes(v.evidence)&&obs?.state!==v.evidence)return false;
             if(v.bounds.min!==null&&(obs?.state!=="reported_count"||obs.count<v.bounds.min)||v.bounds.max!==null&&(obs?.state!=="reported_count"||obs.count>v.bounds.max))return false;
@@ -1101,6 +1112,7 @@ async function dialysisServices(p,signal,epoch){
         const metrics=el("div",undefined,"metrics");
         metrics.append(capacityMetric("Provider records in geography",regional.length,"Care Compare source records"),capacityMetric("Corroborated registry evidence",linked,"Exact single ESRD identifier and address text"),capacityMetric("No corroborated evidence",regional.length-linked,"Not reported no or zero"),capacityMetric("Matching records",matched.length,"Current search filters"));
         app.append(metrics,el("h2","Matching dialysis records"));
+        if(v.requirePeritoneal)app.append(el("p","Combined filter: numeric approved station count and in-center peritoneal dialysis reported yes. Both are Q3 2026 iQIES observations; no current availability is inferred.","dialysis-pd-scope intro"));
         const slice=matched.slice((v.page-1)*pageSize,v.page*pageSize);
         if(slice.length){
             const s=providerSources().find(x=>x.key==="dialysis");
@@ -1112,7 +1124,7 @@ async function dialysisServices(p,signal,epoch){
             const wrap=table(["Provider / CCN","Reported city / state","Approved stations (iQIES)","Hemodialysis","Peritoneal dialysis","Home training"],rows);
             wrap.classList.add("dialysis-results");wrap.setAttribute("aria-label","Dialysis service observations; scroll horizontally if needed");app.append(wrap)
         }else app.append(el("div",matched.length?"Page outside matching results. Return to the first page.":"No provider records match the filters.","empty"));
-        const pager=el("div",undefined,"pager"),safe={field:v.field,evidence:v.evidence,state:v.state,q:v.q,min:v.min,max:v.max};
+        const pager=el("div",undefined,"pager"),safe={field:v.field,evidence:v.evidence,state:v.state,q:v.q,min:v.min,max:v.max,require_peritoneal:v.requirePeritoneal?"yes":""};
         pager.append(el("span","Page "+v.page+" · "+N.format(matched.length)+" matches"));
         if(v.page>1)pager.append(anchor("First page",route("dialysis-services",{...safe,page:1})),anchor("Previous",route("dialysis-services",{...safe,page:v.page-1})));
         if(v.page*pageSize<matched.length)pager.append(anchor("Next",route("dialysis-services",{...safe,page:v.page+1})));
