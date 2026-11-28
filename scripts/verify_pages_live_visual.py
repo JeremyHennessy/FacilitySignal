@@ -73,6 +73,7 @@ ROUTES=[
     ("dialysis-services","dialysis-services?field=hmdlys_srvc_sw&evidence=reported_yes",lambda page:page.locator(".dialysis-status[data-ready=true]")),
     ("hha-services","hha-services?field=Nursing+Care&evidence=yes",lambda page:page.locator(".hha-status[data-ready=true]")),
     ("hha-profile","detail?"+urlencode({"source":"home-health","id":HHA_PROFILE["ccn"],"state":HHA_PROFILE["state"],"section":"services"}),lambda page:page.locator(".hha-profile[data-evidence=qualified]")),
+    ("hha-medicare-handoff","detail?source=home-health&id=017143&state=AL&section=sources",lambda page:page.locator(".hha-care-compare[data-evidence='source-link']")),
     ("dialysis-linked","detail?"+urlencode({"source":"dialysis","id":DIALYSIS_LINKED["ccn"],"state":DIALYSIS_LINKED["state"],"section":"services"}),lambda page:page.locator(".dialysis-profile[data-evidence=corroborated]")),
     ("dialysis-unlinked","detail?"+urlencode({"source":"dialysis","id":DIALYSIS_UNLINKED["ccn"],"state":DIALYSIS_UNLINKED["state"],"section":"services"}),lambda page:page.locator(".dialysis-profile[data-evidence=unlinked]")),
     ("financial-research","financial-research",lambda page:page.get_by_role("heading",name="Home health FY2024 cost-report structure")),
@@ -512,6 +513,20 @@ def run(base,local):
                 if name=="hha-profile":
                     assert page.locator('.hha-profile [data-field="Nursing Care"] dd').inner_text()=="Unknown (source dash)"
                     page.locator(".hha-profile").screenshot(path=str(OUT/f"{width}-hha-profile-evidence.png"))
+                if name=="hha-medicare-handoff":
+                    card=page.locator(".hha-care-compare[data-evidence='source-link']")
+                    link=card.get_by_role("link",name="Medicare.gov quality details",exact=True)
+                    href="https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"
+                    assert link.get_attribute("href")==href and link.get_attribute("referrerpolicy")=="no-referrer"
+                    assert "does not verify current services, compliance, service area, or individual care locations." in card.inner_text()
+                    projection="web/public-directory/home-health.json"
+                    seen=[r for r in responses if r.url==base+projection]
+                    assert seen and sha(seen[-1].body())==HASHES[projection],"Browser loaded wrong HHA projection"
+                    page.reload(wait_until="load",timeout=30000)
+                    card.wait_for(timeout=30000)
+                    assert link.get_attribute("href")==href
+                    card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
+                    page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
                 if name=="dialysis-services":
                     assert page.locator(".dialysis-status").get_attribute("data-total")=="2043"
                     received=[r for r in responses if r.url==base+"web/dialysis-service-evidence.json?v="+HASHES["web/dialysis-service-evidence.json"][:16]]

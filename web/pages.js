@@ -1914,6 +1914,34 @@ async function irfCareCompareHandoff(s,r,p,signal,epoch){
     }
     return section
 }
+// This Medicare destination was checked against the rendered provider identity; do not generalize to other CCNs.
+const hhaQualityLink=Object.freeze({
+    ccn:"017143",state:"AL",name:"D W MCMILLAN HOME HEALTH",address:"114 W JACKSON STREET",city:"BREWTON",zip:"36426",
+    href:"https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"
+});
+async function hhaCareCompareHandoff(s,r,p,signal,epoch){
+    const pin=hhaRelease,verified=hhaQualityLink,identity=["ccn","state","name","address","city","zip"];
+    if(s.key!=="home-health"||s.release!==pin.release||s.catalog_id!=="6jpm-sxkc"||s.sha256!==pin.source
+        ||s.stored_rows!==pin.rows||publicManifest.sources[s.key]?.published_records!==pin.rows
+        ||p.id!==verified.ccn||p.state!==verified.state||identity.some(k=>r[k]!==verified[k]))return null;
+    try{
+        const directory=await exactJson("web/public-directory/home-health.json",pin.provider,signal);
+        if(epoch!==sequence||signal.aborted)return null;
+        if(directory.source!==s.key||directory.release!==pin.release||directory.row_count!==pin.rows
+            ||!Array.isArray(directory.records)||directory.records.length!==pin.rows)return null;
+        const matches=directory.records.filter(x=>x.ccn===verified.ccn);
+        if(matches.length!==1||identity.some(k=>matches[0][k]!==verified[k]))return null;
+        const section=el("section",undefined,"dossier-evidence hha-care-compare");
+        section.dataset.evidence="source-link";
+        const link=anchor("Medicare.gov quality details",verified.href,true);
+        link.referrerPolicy="no-referrer";
+        section.append(el("h2","Home health quality on Medicare.gov"),
+            el("p","View Medicare’s published home health quality measures and patient experience for this agency. Medicare may show a different release. This link does not verify current services, compliance, service area, or individual care locations.","intro"),
+            add(el("p"),link));
+        return section
+    }catch(e){return null}
+}
+
 // Two individually corroborated agency links, not a general VA/DoD identifier crosswalk.
 const federalHospitalAgencyLinks=Object.freeze({
     "10015F:FL":Object.freeze({
@@ -2084,6 +2112,10 @@ async function detail(p,signal,epoch){
                     const handoff=await irfCareCompareHandoff(s,r,p,signal,epoch);
                     if(!handoff||epoch!==sequence)return;
                     sources.prepend(handoff);
+                }else if(result.total===1&&s.key==="home-health"){
+                    const handoff=await hhaCareCompareHandoff(s,r,p,signal,epoch);
+                    if(epoch!==sequence||signal.aborted)return;
+                    if(handoff)sources.prepend(handoff);
                 }
                 app.append(sources)
             }
