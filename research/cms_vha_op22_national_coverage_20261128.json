@@ -1,0 +1,83 @@
+{
+  "date_windows": {
+    "2024-01-01 to 2024-12-31": 132
+  },
+  "footnote_24_not_available_score_rows": 1,
+  "footnote_24_numeric_score_rows": 3,
+  "footnote_24_rows_including_additional_codes": 4,
+  "join_scope": {
+    "VA_cohort_exact_state": 132,
+    "VA_cohort_state_mismatch": 0,
+    "directory_non_VA_cohort": 0,
+    "op22_ids_not_in_typed_va_cohort": 0,
+    "outside_directory": 0,
+    "typed_va_directory_ids": 132,
+    "typed_va_ids_not_in_op22": 0
+  },
+  "lexical_states_by_footnote": [
+    {
+      "footnote": "24",
+      "rows": 3,
+      "sample": "numeric",
+      "score": "numeric"
+    },
+    {
+      "footnote": "5",
+      "rows": 3,
+      "sample": "not_available",
+      "score": "not_available"
+    },
+    {
+      "footnote": "5_and_24",
+      "rows": 1,
+      "sample": "not_available",
+      "score": "not_available"
+    },
+    {
+      "footnote": "blank",
+      "rows": 125,
+      "sample": "numeric",
+      "score": "numeric"
+    }
+  ],
+  "limits": [
+    "Publisher Score and Sample states only; sample not qualified here as unique cases, compatible denominator or weighting input.",
+    "Footnote 24 is positive evidence of combined administrative-parent results; a blank footnote does not establish separate site-level results.",
+    "Footnote 5 is unavailable for this reporting period, not zero. Neither coverage nor absence proves current services or operation.",
+    "Measure counts show rows and literal identities; no rates, case counts, parent identities or facility rows released."
+  ],
+  "literal_footnotes": {
+    "24": 3,
+    "5": 3,
+    "5_and_24": 1,
+    "blank": 125
+  },
+  "publisher_reported_match_count": 132,
+  "returned_rows": 132,
+  "sample_lexical_states": {
+    "blank": 0,
+    "not_available": 4,
+    "numeric": 128
+  },
+  "score_lexical_states": {
+    "blank": 0,
+    "not_available": 4,
+    "numeric": 128
+  },
+  "source": {
+    "catalog": "https://data.cms.gov/provider-data/dataset/ptds-r8im",
+    "cms_federal_type_projection_sha256": "751025b70cf5ec89d0dca514a026851d9e21dee64b2e30947f2de4b05c033cb9",
+    "distribution": "bf60f64e-08b0-5e64-9f57-cc8121f698de",
+    "distribution_csv": "https://data.cms.gov/provider-data/sites/default/files/resources/de674281723b58da8dd14f8c1373e7f3_1793289944/VA_TE_2.csv",
+    "hospital_directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+    "metadata_sha256": "e96d1556e4abef504065d97229a0b0468ab33867f9817c3eb9778bdd2d4eff02",
+    "modified": "2026-10-29",
+    "query_limit": 300,
+    "query_offset": 0,
+    "query_response_bytes": 25197,
+    "query_response_sha256": "4570b9ba0755f5fa327b7099bd824395d73bff8675caf663be1eb073273150cf",
+    "release": "2026-11-12"
+  },
+  "unique_literal_facility_ids": 132,
+  "unit_percentage_rows": 132
+}
