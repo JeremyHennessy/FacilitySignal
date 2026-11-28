@@ -26,6 +26,11 @@ def expected_bands(rows,source):
 nursing=load("nursing")
 dialysis=load("dialysis")
 hospital=load("hospital")
+irf_fixtures={"673041":"TX","04T084":"AR"}
+irf_label="Open this rehabilitation provider on Medicare.gov"
+irf_pin="65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d"
+def irf_route(ccn,state="",section="sources"):
+    return "#detail?"+urlencode({"source":"rehabilitation","id":ccn,"state":state,"section":section})
 sources={"nursing":nursing["records"],"dialysis":dialysis["records"]}
 provider=nursing["records"][0]
 hospital_provider=next(r for r in hospital["records"] if r["ccn"]=="200021")
@@ -128,6 +133,31 @@ try:
             page.get_by_text("does not contain facility-linked inspection",exact=False).wait_for()
             assert page.locator(".hospital-care-compare").count()==0
             check()
+            # Switch from the real IRF facility directory into the profile and then Sources & coverage.
+            for ccn,state in irf_fixtures.items():
+                search_irf="#facilities?"+urlencode({"source":"rehabilitation","state":state,"field":"id","q":ccn})
+                page.goto(URL+search_irf)
+                page.locator("tbody tr a").first.click()
+                irf_nav=page.get_by_role("navigation",name="Facility evidence sections")
+                irf_nav.get_by_role("link",name="Sources & coverage",exact=True).click()
+                quality=page.locator('.irf-care-compare[data-evidence="source-link"]')
+                quality.wait_for()
+                irf_link=quality.get_by_role("link",name=irf_label,exact=True)
+                assert irf_link.get_attribute("href")==(
+                    f"https://www.medicare.gov/care-compare/details/inpatient-rehabilitation/{ccn}/view-all/?state={state}"
+                )
+                assert irf_link.get_attribute("target")=="_blank"
+                assert set(irf_link.get_attribute("rel").split())=={"noopener","noreferrer"}
+                assert irf_link.get_attribute("referrerpolicy")=="no-referrer"
+                assert "does not verify a parent hospital, a physical site, or current compliance" in quality.inner_text()
+                check()
+                quality.screenshot(path=str(OUT/f"{width}-irf-{ccn}-card.png"),animations="disabled")
+                page.screenshot(path=str(OUT/f"{width}-irf-{ccn}-full.png"),full_page=True,animations="disabled")
+                page.go_back()
+                expect_locator(irf_nav.get_by_role("link",name="Summary")).to_have_attribute("aria-current","page")
+                assert page.locator(".irf-care-compare").count()==0
+                page.go_forward()
+                quality.wait_for()
             for source,state in [("nursing",None),("dialysis","NY")]:
                 params={"source":source}
                 if state:params["state"]=state
@@ -193,7 +223,7 @@ try:
                 check()
                 page.screenshot(path=str(OUT/f"{width}-agency-{ccn}-full.png"),full_page=True)
                 card.screenshot(path=str(OUT/f"{width}-agency-{ccn}-card.png"))
-            checked.append({"width":width,"profile_sections":True,"return_state":True,"capacity_distribution":True,"nursing_care_compare":True,"hospital_care_compare":True,"federal_agency_links":True})
+            checked.append({"width":width,"profile_sections":True,"return_state":True,"capacity_distribution":True,"nursing_care_compare":True,"hospital_care_compare":True,"irf_care_compare":True,"federal_agency_links":True})
             page.close()
         page=b.new_page()
         # Do not assume that Medicare routes support the directory's alphanumeric identifiers.
@@ -266,6 +296,45 @@ try:
         page.goto(URL+provider_route("21007F","MD"))
         page.get_by_text("Multiple source records share the requested identifier",exact=False).wait_for()
         assert page.locator(".federal-hospital-agency").count()==0
+        page.close()
+        page=b.new_page()
+        irf_card=page.locator('.irf-care-compare[data-evidence="unavailable"]')
+        for ccn,state in (("04T084","TX"),("000000","AR"),("04T084/view-all","AR")):
+            page.goto(URL+irf_route(ccn,state))
+            page.get_by_text("No matching source record returned.",exact=True).wait_for()
+            assert page.locator(".irf-care-compare").count()==0
+        for ccn,state in (("04T084",""),("04t084","AR"),("04R334","AR"),("02TA01","AK")):
+            page.goto(URL+irf_route(ccn,state))
+            irf_card.wait_for()
+            assert page.get_by_role("link",name=irf_label,exact=True).count()==0
+        # Leave the public dossier readable when even a one-byte projection change invalidates the link.
+        raw=(ROOT/"web/public-directory/rehabilitation.json").read_bytes()
+        approved="**/web/public-directory/rehabilitation.json?v="+irf_pin[:16]
+        def changed_pin(route):route.fulfill(status=200,content_type="application/json",body=raw+b" ")
+        page.route(approved,changed_pin)
+        page.goto(URL+irf_route("04T084","AR"))
+        irf_card.wait_for()
+        page.get_by_role("heading",name="Evidence availability for this record").wait_for()
+        assert page.get_by_role("link",name=irf_label,exact=True).count()==0
+        page.unroute(approved,changed_pin)
+        # Even if the initial profile loads an altered row, the immutable directory must match its full identity.
+        duplicate=json.loads(raw)
+        cell=next(r for r in duplicate["records"] if r["ccn"]=="04T084")
+        altered=json.loads(raw)
+        next(r for r in altered["records"] if r["ccn"]=="04T084")["name"]="ALTERED SOURCE NAME"
+        lookup="**/web/public-directory/rehabilitation.json"
+        def tampered_row(route):route.fulfill(status=200,content_type="application/json",body=json.dumps(altered))
+        page.route(lookup,tampered_row)
+        page.reload()
+        page.get_by_role("heading",name="ALTERED SOURCE NAME",exact=True).wait_for()
+        irf_card.wait_for()
+        assert page.get_by_role("link",name=irf_label,exact=True).count()==0
+        page.unroute(lookup,tampered_row)
+        duplicate["records"][next(i for i,r in enumerate(duplicate["records"]) if r["ccn"]!="04T084")]=cell
+        page.route(lookup,lambda route:route.fulfill(status=200,content_type="application/json",body=json.dumps(duplicate)))
+        page.reload()
+        page.get_by_text("Multiple source records share the requested identifier",exact=False).wait_for()
+        assert page.locator(".irf-care-compare").count()==0
         page.close()
         b.close()
     (OUT/"report.json").write_text(json.dumps({"public_projection_only":True,"checks":checked},indent=2))

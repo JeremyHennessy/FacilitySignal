@@ -1360,6 +1360,41 @@ async function hospitalCareCompareHandoff(s,r,signal,epoch){
     }
     return section
 }
+// The September CMS quality/directory audit corroborates native ID + state, not URL availability.
+// Medicare details are corroborated for the numeric and literal T routes only; hold R and two-letter IDs.
+const irfQualityLinkPin=Object.freeze({
+    release:"2026-09-23",catalog:"7t8x-u3ir",rows:1222,
+    publisher:"18f89d14e22355b3ae2bcf02b2db93e7e54341f679ad380a2d741ce58002e214",
+    projection:"65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d"
+});
+async function irfCareCompareHandoff(s,r,p,signal,epoch){
+    const pin=irfQualityLinkPin,section=el("section",undefined,"dossier-evidence irf-care-compare");
+    section.append(el("h2","Inpatient rehabilitation quality on Medicare.gov"));
+    try{
+        if(s.key!=="rehabilitation"||s.release!==pin.release||s.catalog_id!==pin.catalog
+            ||s.sha256!==pin.publisher||s.stored_rows!==pin.rows
+            ||publicManifest.sources[s.key]?.published_records!==pin.rows
+            ||!/^[0-9]{2}[0-9T][0-9]{3}$/.test(r.ccn)||!states.includes(r.state)
+            ||p.id!==r.ccn||p.state!==r.state)throw Error("IRF navigation identity not verified");
+        const directory=await exactJson("web/public-directory/rehabilitation.json?v="+pin.projection.slice(0,16),pin.projection,signal);
+        if(epoch!==sequence||signal.aborted)return null;
+        if(directory.source!==s.key||directory.release!==pin.release||directory.row_count!==pin.rows
+            ||!Array.isArray(directory.records)||directory.records.length!==pin.rows)throw Error("IRF directory scope mismatch");
+        const matches=directory.records.filter(x=>x.ccn===r.ccn);
+        if(matches.length!==1||["state","name","address","city","zip"].some(field=>matches[0][field]!==r[field]))
+            throw Error("Unique IRF directory record not verified");
+        section.dataset.evidence="source-link";
+        section.append(el("p","Check Medicare for published inpatient rehabilitation quality measures for CCN "+r.ccn+". Medicare may show a newer release than this directory. This link does not verify a parent hospital, a physical site, or current compliance.","intro"));
+        const link=anchor("Open this rehabilitation provider on Medicare.gov","https://www.medicare.gov/care-compare/details/inpatient-rehabilitation/"+r.ccn+"/view-all/?state="+r.state,true);
+        link.referrerPolicy="no-referrer";
+        section.append(add(el("p"),link));
+    }catch(e){
+        if(epoch!==sequence||signal.aborted||e.name==="AbortError")return null;
+        section.dataset.evidence="unavailable";
+        section.append(el("p","No direct Medicare link was verified for this record. No quality or relationship finding inferred.","notice"));
+    }
+    return section
+}
 // Two individually corroborated agency links, not a general VA/DoD identifier crosswalk.
 const federalHospitalAgencyLinks=Object.freeze({
     "10015F:FL":Object.freeze({
@@ -1481,6 +1516,10 @@ async function detail(p,signal,epoch){
                     ]);
                     if(!handoff||epoch!==sequence)return;
                     sources.prepend(...(agency?[agency,handoff]:[handoff]));
+                }else if(result.total===1&&s.key==="rehabilitation"){
+                    const handoff=await irfCareCompareHandoff(s,r,p,signal,epoch);
+                    if(!handoff||epoch!==sequence)return;
+                    sources.prepend(handoff);
                 }
                 app.append(sources)
             }

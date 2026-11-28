@@ -17,6 +17,10 @@ OUT.mkdir(exist_ok=True)
 def sha(data):return hashlib.sha256(data).hexdigest()
 ASSETS=("web/pages.js","web/pages.css")
 HASHES={x:sha((ROOT/x).read_bytes()) for x in ("index.html",*ASSETS,"web/market-boundaries.json","web/market-summary.json","web/public-directory/manifest.json","web/public-directory/long-term-hospital.json","web/public-intelligence.json","web/dialysis-service-evidence.json","web/public-directory/dialysis.json","web/hha-service-evidence.json","web/public-directory/home-health.json","web/nursing-chain-evidence.json","web/public-directory/nursing.json","web/public-directory/hospital.json")}
+IRF_PROJECTION="web/public-directory/rehabilitation.json"
+IRF_PIN=sha((ROOT/IRF_PROJECTION).read_bytes())
+IRF_LABEL="Open this rehabilitation provider on Medicare.gov"
+IRF_FIXTURES={"irf-numeric":("673041","TX"),"irf-one-letter":("04T084","AR")}
 OP22_FILE="web/vha-op22-coverage.json"
 OP22_HASH=sha((ROOT/OP22_FILE).read_bytes()) if (ROOT/OP22_FILE).is_file() else None
 VERSIONS={x:x+"?v="+HASHES[x][:16] for x in ASSETS}
@@ -56,6 +60,8 @@ ROUTES=[
     ("ltch-profile","detail?"+urlencode({"source":"long-term-hospital","id":LTCH["ccn"],"state":LTCH["state"],"section":"services"}),lambda page:page.get_by_role("heading",name="Reported capacity and service evidence")),
     ("ltch-quality-publisher","detail?source=long-term-hospital&id=012006&state=AL&section=sources",lambda page:page.locator(".ltch-quality-source[data-evidence='source-link']")),
     ("hospital-care-compare","detail?source=hospital&id=200021&state=ME&section=sources",lambda page:page.locator(".hospital-care-compare[data-evidence='source-link']")),
+    *((name,f"detail?source=rehabilitation&id={ccn}&state={state}&section=sources",lambda page:page.locator(".irf-care-compare[data-evidence='source-link']"))
+      for name,(ccn,state) in IRF_FIXTURES.items()),
     *((name,f"detail?source=hospital&id={ccn}&state={state}&section=sources",lambda page:page.locator(".federal-hospital-agency[data-evidence='source-link']"))
       for name,(ccn,state,_,_) in FEDERAL_AGENCY_ROUTES.items()),
     ("services","services",lambda page:page.get_by_role("heading",name="ASC service provision arrangements")),
@@ -155,6 +161,53 @@ def minnesota_industry_entry(context,base,width,utm):
             "actual_loaded_assets":{asset:HASHES[asset] for asset in ("index.html",*ASSETS)}}
 
 
+def irf_source_card(page,base,responses,ccn,state):
+    card=page.locator(".irf-care-compare[data-evidence='source-link']")
+    card.wait_for()
+    link=card.get_by_role("link",name=IRF_LABEL,exact=True)
+    assert link.get_attribute("href")==(
+        f"https://www.medicare.gov/care-compare/details/inpatient-rehabilitation/{ccn}/view-all/?state={state}"
+    )
+    assert link.get_attribute("referrerpolicy")=="no-referrer"
+    assert "does not verify a parent hospital, a physical site, or current compliance" in card.inner_text()
+    actual={}
+    for address in (IRF_PROJECTION,IRF_PROJECTION+"?v="+IRF_PIN[:16]):
+        replies=[r for r in responses if r.url==base+address]
+        assert replies and sha(replies[-1].body())==IRF_PIN,(ccn,address,"Browser loaded wrong IRF bytes")
+        actual[address]=IRF_PIN
+    return card,actual
+
+def irf_ordinary_entry(context,base,width,utm):
+    """Use the actual profile deep link with ordinary/UTM navigation, then warm reload."""
+    page=context.new_page()
+    replies=[];errors=[]
+    page.on("response",lambda reply:replies.append(reply))
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    label="utm" if utm else "ordinary"
+    ccn,state=IRF_FIXTURES["irf-one-letter"]
+    url=base+utm+f"#detail?source=rehabilitation&id={ccn}&state={state}&section=sources"
+    for visit in ("fresh","warm"):
+        replies.clear()
+        res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
+        assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
+        card,actual=irf_source_card(page,base,replies,ccn,state)
+        for asset,version in VERSIONS.items():
+            seen=[resp for resp in replies if resp.url==base+version]
+            assert seen and sha(seen[-1].body())==HASHES[asset],(width,label,visit,asset)
+            actual[asset]=HASHES[asset]
+        assert not errors,errors
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        if visit=="warm":card.screenshot(path=str(OUT/f"{width}-irf-{label}-warm-card.png"),animations="disabled")
+    for ccn,state in (("04R334","AR"),("02TA01","AK")):
+        page.goto(base+utm+f"#detail?source=rehabilitation&id={ccn}&state={state}&section=sources")
+        page.locator(".profile-meta").get_by_text("CCN "+ccn,exact=True).wait_for()
+        page.locator(".irf-care-compare[data-evidence='unavailable']").wait_for()
+        assert page.get_by_role("link",name=IRF_LABEL,exact=True).count()==0
+    assert not errors,errors
+    return {"width":width,"route":"irf-"+label,"url":url,"fresh_and_warm":True,
+            "r_and_two_letter_hold":True,"actual_loaded_assets":{"index.html":HASHES["index.html"],**actual},
+            "screenshot":f"{width}-irf-{label}-warm-card.png"}
+
 def run(base,local):
     results=[]
     with sync_playwright() as p:
@@ -221,6 +274,11 @@ def run(base,local):
                     projection="web/public-directory/hospital.json"
                     seen=[r for r in responses if r.url==base+projection]
                     assert seen and sha(seen[-1].body())==HASHES[projection],"Browser loaded wrong hospital projection"
+                    card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
+                    page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
+                if name in IRF_FIXTURES:
+                    ccn,state=IRF_FIXTURES[name]
+                    card,_=irf_source_card(page,base,responses,ccn,state)
                     card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
                     page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
                 if name=="ltch-quality-publisher":
@@ -503,6 +561,9 @@ def run(base,local):
                 mctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(minnesota_industry_entry(mctx,base,width,query))
                 finally:mctx.close()
+                irf_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(irf_ordinary_entry(irf_ctx,base,width,query))
+                finally:irf_ctx.close()
         browser.close()
     report={"scope":"local candidate" if local else "ordinary public URL","revision":os.environ.get("GITHUB_SHA","local"),"entry_checks":entries,"screens":results,"visual_review_required":True}
     (OUT/"report.json").write_text(json.dumps(report,indent=2)+"\n")
