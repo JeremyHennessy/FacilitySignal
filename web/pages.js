@@ -496,6 +496,16 @@ function exportAdvancedPage(rows){
     const url=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8"})),a=el("a");
     a.href=url;a.download="facilitysignal-public-search-page.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
+function fireResearchProviderCell(s,r,includeHandoff){
+    const cell=recordCell(s,r,publicFields);
+    if(includeHandoff&&s.key==="nursing"&&s.release===nursingCycleFireSource.release&&nursingCycleFirePin){
+        const link=anchor("Open dated fire count",route("detail",{source:s.key,id:r.ccn,state:r.state,section:"compliance",
+            evidence:"cycle1-fire",return:localResearchReturn(location.hash)}));
+        link.setAttribute("aria-label","Open dated fire count for "+r.name);
+        cell.append(add(el("div",undefined,"advanced-dated-fire-link"),link));
+    }
+    return cell
+}
 async function advancedResearch(p,signal,epoch){
     title("Advanced facility search","Combine provider category, jurisdiction, text or identifier search, source-specific capacity and selected reported institutional characteristics. Results are program records, not unique buildings or confirmed service opportunities.");
     const sources=providerSources(),form=advancedForm(p,sources);
@@ -543,9 +553,10 @@ async function advancedResearch(p,signal,epoch){
     if(params.institutional)app.append(el("p",institutionalLabels[params.institutional.field]+" · "+institutionalValues[params.institutional.value]+" · CMS snapshot","intro"));
     if(filterFire)app.append(add(el("p",N.format(params.minimumFire)+" or more historical fire citation source rows · CMS release "+nursingFirePin.release+". Records with no matching citation group are excluded. Scroll the results table to see counts. ","advanced-fire-summary intro"),
         anchor("Official CMS fire safety citations",nursingFireSource,true)));
+    if(filterFire&&items.length)app.append(el("p","Open the dated fire count on an exact nursing profile to see the separate CMS Survey Summary figure for cycle 1. It is not the multi-cycle count used by these filters.","intro"));
     app.append(breakdown,el("h2","Matching source records"));
     if(items.length){
-        const wrapper=table(["Provider / CCN","Provider category","Reported address","Capacity evidence",...(params.institutional?["Institutional evidence"]:[]),...(filterFire?["Historical fire citation rows"]:[]),"Source release"],items.map(({s,r,institutional,fireRows})=>[recordCell(s,r,publicFields),names[s.key],shown([r.address,r.city,r.state,r.zip].filter(Boolean).join(", ")),advancedCapacityText(s,r),...(institutional?[institutionalValues[institutional.value]]:[]),...(filterFire?[N.format(fireRows)]:[]),add(el("div"),el("span",s.release),el("small",sourceLink(s,"Official source").textContent))]));
+        const wrapper=table(["Provider / CCN","Provider category","Reported address","Capacity evidence",...(params.institutional?["Institutional evidence"]:[]),...(filterFire?["Historical fire citation rows"]:[]),"Source release"],items.map(({s,r,institutional,fireRows})=>[fireResearchProviderCell(s,r,filterFire),names[s.key],shown([r.address,r.city,r.state,r.zip].filter(Boolean).join(", ")),advancedCapacityText(s,r),...(institutional?[institutionalValues[institutional.value]]:[]),...(filterFire?[N.format(fireRows)]:[]),add(el("div"),el("span",s.release),el("small",sourceLink(s,"Official source").textContent))]));
         // Keep actual source links, not plain text.
         for(let i=0;i<items.length;i++){const td=wrapper.querySelectorAll("tbody tr")[i].lastElementChild;td.replaceChildren(el("span",items[i].s.release),el("small"));td.lastChild.append(sourceLink(items[i].s))}
         wrapper.classList.add("advanced-results");wrapper.setAttribute("aria-label","Matching provider records; scroll horizontally if needed");
@@ -1942,7 +1953,20 @@ async function detail(p,signal,epoch){
                 ]);
                 if(!c||epoch!==sequence)return;
                 app.append(c);
-                if(result.total===1){const cycleFire=nursingCycleFireProfile(s,r,signal,epoch);if(cycleFire)app.append(cycleFire)}
+                if(result.total===1){
+                    const cycleFire=nursingCycleFireProfile(s,r,signal,epoch);
+                    if(cycleFire){
+                        app.append(cycleFire);
+                        if(p.evidence==="cycle1-fire"&&p.id===r.ccn&&p.state===r.state&&s.release===nursingCycleFireSource.release){
+                            cycleFire.open=true;
+                            requestAnimationFrame(()=>{
+                                if(epoch!==sequence||signal.aborted||!cycleFire.isConnected)return;
+                                cycleFire.querySelector("summary").focus({preventScroll:true});
+                                cycleFire.scrollIntoView({block:"start"});
+                            });
+                        }
+                    }
+                }
                 if(handoff)app.append(handoff);
             }
             else if(section==="location"){const waiting=el("div","Loading source-scoped location evidence…","notice");app.append(waiting);const c=await profileLocation(r,s,signal,epoch,p);if(!c||epoch!==sequence)return;waiting.replaceWith(c)}
