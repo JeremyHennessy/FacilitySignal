@@ -942,10 +942,12 @@ async function historicalCapacityEvidence(s,signal){
     if(byProvider.size!==pin.providers)throw Error("Historical provider count mismatch");
     return {byId,byProvider};
 }
+class AmbiguousHistoricalPeriod extends Error {}
 function historicalCapacityForRecord(evidence,r){
     const match=evidence.byId.get(r.ccn);
     if(!match||["state","name","address","city","zip","capacity"].some(k=>match[k]!==r[k]))throw Error("Unique exact directory record not corroborated");
     const records=(evidence.byProvider.get(r.ccn)||[]).slice().sort((a,b)=>b.period_begin.localeCompare(a.period_begin)||b.period_end.localeCompare(a.period_end)||a.report_key.localeCompare(b.report_key));
+    if(records.some((x,i)=>i>0&&records[i-1].period_begin===x.period_begin&&records[i-1].period_end===x.period_end))throw new AmbiguousHistoricalPeriod("Multiple reports for the same provider and fiscal dates");
     if(records.some((x,i)=>i>0&&records[i-1].period_begin<=x.period_end))throw Error("Conflicting reporting periods");
     return records;
 }
@@ -1973,13 +1975,14 @@ async function detail(p,signal,epoch){
     const s=providerSources().find(s=>s.key===p.source);
     title("Source record","Exact source identifier lookup. This is not a canonical property or controlling-ownership determination.");
     const fromReportPortfolio=p.return===historicalReportPortfolioRoute;
+    const comparisonReturn=historicalComparisonRoute(p.return,s?.key,p.id,p.state);
     const pinnedReport=Object.hasOwn(p,"report_pack");
     const isReportLink=Object.hasOwn(p,"report")||pinnedReport;
     if(isReportLink){
         const args=new URLSearchParams(location.hash.slice(1).split("?",2)[1]);
         if(!s||!Object.hasOwn(historicalCapacityPins,s.key)||p.section!=="services"||!/^[0-9A-Z]{6}$/.test(p.id||"")||!states.includes(p.state)
             ||!/^[0-9]{1,20}$/.test(p.report)||["source","id","state","section","report"].some(k=>args.getAll(k).length!==1)
-            ||(fromReportPortfolio&&!pinnedReport)
+            ||((fromReportPortfolio||comparisonReturn)&&!pinnedReport)
             ||(pinnedReport&&(args.getAll("report_pack").length!==1||p.report_pack!==historicalCapacityPins[s.key].payload))){
             app.append(unavailableHistoricalReport());return
         }
@@ -2001,8 +2004,9 @@ async function detail(p,signal,epoch){
         const meta=el("div",undefined,"profile-meta");
         meta.append(el("span",names[s.key]),el("span","CCN "+p.id),el("span","Source release "+s.release),el("span",N.format(result.total)+" matching source record(s)"));
         app.append(meta);
-        const back=isReportLink&&fromReportPortfolio?historicalReportPortfolioRoute:localResearchReturn(p.return),links=el("div",undefined,"links");
-        const backLabel=back===historicalReportPortfolioRoute?"Back to report bookmarks":back?"Back to results":"Back to directory";
+        const back=isReportLink?(fromReportPortfolio?historicalReportPortfolioRoute:comparisonReturn||localResearchReturn(p.return)):localResearchReturn(p.return);
+        const links=el("div",undefined,"links");
+        const backLabel=back===historicalReportPortfolioRoute?"Back to report bookmarks":back&&back===comparisonReturn?"Back to comparison":back?"Back to results":"Back to directory";
         links.append(anchor(backLabel,back||route("facilities",{source:s.key,state:p.state})),sourceLink(s));app.append(links,profileNav(p,section));
         if(isReportLink){
             const report=await historicalCapacityProfile(first,s,signal,epoch,p,p.report);
@@ -2247,7 +2251,21 @@ function savedPortfolio(p){
     app.append(grid,el("p","Scroll the saved records table horizontally to view source dates and actions.","portfolio-scroll-hint intro"),results,el("p","Source names and dates are saved snapshots. Open profiles to re-check current published source records; no identity merge or update is inferred.","intro"));
 }
 
-function historicalCapacityComparison(source,entries,signal,epoch){
+// A report can return only to an exact, same-form comparison of saved source records.
+function historicalComparisonRoute(hash,source,id,state){
+    if(!Object.hasOwn(historicalCapacityPins,source)||typeof hash!=="string"||!hash.startsWith("#compare?")||hash.length>500)return "";
+    const args=new URLSearchParams(hash.slice(9)),keys=["records","history_source","history_period"];
+    if(args.size!==keys.length||keys.some(k=>args.getAll(k).length!==1)||args.get("history_source")!==source)return "";
+    const records=args.get("records"),tokens=records.split("|"),period=args.get("history_period"),dates=period.split(" / ");
+    if(dates.length!==2||!dates.every(historicalFiscalDate)||dates[0]>dates[1]||tokens.length<2||tokens.length>4
+        ||new Set(tokens).size!==tokens.length||tokens.some(t=>{
+            const [family,jurisdiction,ccn,extra]=t.split(":");
+            return extra!==undefined||!providerSources().some(s=>s.key===family)||!states.includes(jurisdiction)||!/^[0-9A-Z]{6}$/.test(ccn||"");
+        })||tokens.filter(t=>t.startsWith(source+":")).length<2
+        ||(id!==undefined&&!tokens.includes([source,state,id].join(":"))))return "";
+    return route("compare",{records,history_source:source,history_period:period})
+}
+function historicalCapacityComparison(source,entries,signal,epoch,p,restore){
     const pin=historicalCapacityPins[source.key],panel=el("details",undefined,"dossier-coverage historical-capacity-comparison");
     panel.dataset.form=pin.form;
     panel.append(el("summary",source.key==="hospital"?"Hospital available beds in the same fiscal period":"Nursing facility available beds in the same fiscal period"));
@@ -2279,30 +2297,62 @@ function historicalCapacityComparison(source,entries,signal,epoch){
             }
             panel.dataset.evidence="qualified";
             const labelFor=key=>key.replace(" / "," to ");
-            const control=common.length>1?options("Shared fiscal period","historical_period",common.map(key=>[key,labelFor(key)]),common[0]):null;
+            const unavailablePeriod=restore&&!common.includes(restore);
+            const chosen=restore?(unavailablePeriod?"":restore):common[0];
+            const choices=common.map(key=>[key,labelFor(key)]);
+            if(unavailablePeriod)choices.unshift(["","Choose a verified period"]);
+            const control=choices.length>1?options("Shared fiscal period","historical_period",choices,chosen):null;
             const output=el("div");
             function show(key){
                 if(!common.includes(key))return;
                 const grid=el("dl",undefined,"detail-grid");
+                const back=route("compare",{records:p.records,history_source:source.key,history_period:key});
                 periods.forEach((periodsForProvider,index)=>{
                     const report=periodsForProvider.get(key),count=report.measures.available_beds_at_period_end;
                     const {record}=entries[index];
-                    const line=add(el("div"),add(el("dt"),anchor(record.name+" · "+record.state,route("detail",{source:source.key,id:record.ccn,state:record.state,section:"services"}))),
+                    const link=anchor(record.name+" · "+record.state,route("detail",{source:source.key,id:record.ccn,state:record.state,
+                        section:"services",report:report.report_key,report_pack:pin.payload,return:back}));
+                    link.setAttribute("aria-label","Open exact CMS report "+report.report_key+" for "+record.name+" · "+record.state);
+                    link.addEventListener("click",event=>{
+                        if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey
+                            &&epoch===sequence&&!signal.aborted)history.replaceState(history.state,"",back);
+                    });
+                    const line=add(el("div"),add(el("dt"),link),
                         add(el("dd"),el("span",count===null?"Available beds not reported":N.format(count)+" available beds"),el("br"),el("small","CMS report "+report.report_key)));
                     line.dataset.state=count===null?"not-reported":count===0?"reported-zero":"reported-positive";
                     grid.append(line);
                 });
-                output.replaceChildren(el("p","Exact fiscal period: "+labelFor(key),"intro"),grid);
+                output.replaceChildren(el("p","Exact fiscal period: "+labelFor(key),"intro"),
+                    el("p","Select a facility to open its exact CMS report for these dates.","intro"),grid);
             }
-            if(control)control.querySelector("select").addEventListener("change",event=>show(event.target.value));
+            if(control){
+                const select=control.querySelector("select");
+                select.addEventListener("change",()=>{
+                    if(!common.includes(select.value))return;
+                    select.querySelector('option[value=""]')?.remove();
+                    panel.dataset.evidence="qualified";
+                    show(select.value);
+                });
+            }
             status.replaceWith(...(control?[control,output]:[output]));
-            show(common[0]);
+            if(unavailablePeriod){
+                panel.dataset.evidence="period-unavailable";
+                output.append(el("p","The requested fiscal period is no longer available for these records. No substitute period shown.","notice"));
+            }else show(chosen);
         }catch(e){
             if(epoch!==sequence||signal.aborted||e.name==="AbortError")return;
-            panel.dataset.evidence="unavailable";
-            status.textContent="Historical cost-report comparison unavailable. No historical values inferred.";
+            const ambiguous=e instanceof AmbiguousHistoricalPeriod;
+            panel.dataset.evidence=ambiguous?"ambiguous-period":"unavailable";
+            status.textContent=ambiguous?"Multiple historical reports have the same fiscal dates for a selected provider. No report or values selected.":"Historical cost-report comparison unavailable. No historical values inferred.";
+        }finally{
+            if(restore)requestAnimationFrame(()=>{
+                if(epoch!==sequence||signal.aborted||!panel.isConnected||!panel.open)return;
+                panel.querySelector("summary").focus({preventScroll:true});
+                panel.scrollIntoView({block:"start"});
+            });
         }
     });
+    if(restore)panel.open=true;
     return panel;
 }
 
@@ -2380,10 +2430,11 @@ async function compareFacilities(p,signal,epoch){
         ["Evidence limitations",...selected.map(()=>"Institutional characteristics are publisher-reported historical flags, not current service availability, equipment installation or verified legal ownership. Historical nursing citation rows are not current findings or counts of inspections. Missing or unresolved evidence does not establish compliance. No portfolio ownership or shared property is inferred.")]
     ]));
     app.append(add(el("div",undefined,"links"),exportComparison),el("p","On narrow screens, scroll the table horizontally to see all selected facilities. Evidence field labels stay visible.","comparison-scroll-hint intro"),wrapper,el("div","Institutional characteristics are publisher-reported historical flags, not current service availability, equipment installation or verified legal ownership. Historical nursing citation rows are not current findings or counts of inspections. Missing or unresolved evidence does not establish compliance. No portfolio ownership or shared property is inferred.","notice"));
+    const restored=historicalComparisonRoute(location.hash,p.history_source)?p.history_period:null;
     for(const key of Object.keys(historicalCapacityPins)){
         const entries=obs.filter((_,i)=>selected[i].source===key);
         const source=data.get(key)?.source;
-        if(source&&entries.length>=2)app.append(historicalCapacityComparison(source,entries,signal,epoch));
+        if(source&&entries.length>=2)app.append(historicalCapacityComparison(source,entries,signal,epoch,p,p.history_source===key?restored:null));
     }
 }
 

@@ -7,6 +7,7 @@ on:
       - index.html
       - scripts/test_pages_advanced.py
       - scripts/test_pages_historical_capacity_discovery.py
+      - scripts/test_pages_historical_comparison_handoff.py
       - scripts/test_pages_nursing_historical_report.py
       - scripts/test_pages_hospital_report_bookmarks.py
       - scripts/test_pages_nursing_report_bookmarks.py
@@ -30,6 +31,7 @@ jobs:
       - run: python scripts/test_pages_market.py
       - run: python scripts/test_pages_advanced.py
       - run: python scripts/test_pages_historical_capacity_discovery.py
+      - run: python scripts/test_pages_historical_comparison_handoff.py
       - run: python scripts/test_pages_nursing_historical_report.py
       - run: python scripts/test_pages_hospital_report_bookmarks.py
       - run: python scripts/test_pages_nursing_report_bookmarks.py
@@ -42,6 +44,7 @@ jobs:
             ${{ runner.temp }}/market-map-evidence/
             ${{ runner.temp }}/advanced-research-evidence/
             ${{ runner.temp }}/historical-capacity-discovery/
+            ${{ runner.temp }}/historical-comparison-handoff/
             ${{ runner.temp }}/nursing-exact-historical-report/
             ${{ runner.temp }}/hospital-report-bookmarks/
             ${{ runner.temp }}/nursing-report-bookmarks/
