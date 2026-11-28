@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "scope": "historical CMS VHA OP-22 aggregate coverage",
+  "receipt_sha256": "d4243a3cc7ee8259d44d446bf70f1a2a569f0fd9b98eb72ac0109462d4d558d6",
+  "group": {
+    "id": "vha-op22-coverage",
+    "title": "VA emergency department reporting coverage (OP-22)",
+    "note": "Jan. 1 to Dec. 31, 2024, in the Nov. 12, 2026 CMS release. OP-22 measures the share of emergency department patients who left before being seen. This table counts records, not patients or rates. Footnote 24 means CMS combined results with a VHA administrative parent. A missing footnote 24 does not establish a standalone site result. Not available is not zero. No current service or performance comparison is implied.",
+    "run": 46165210618,
+    "source": "https://data.cms.gov/provider-data/dataset/ptds-r8im?conditions%5B0%5D%5Bproperty%5D=measure_id&conditions%5B0%5D%5Bvalue%5D=OP-22&conditions%5B0%5D%5Boperator%5D=%3D",
+    "columns": [
+      "Coverage in the reviewed release",
+      "Records"
+    ],
+    "rows": [
+      [
+        "CMS OP-22 records",
+        132
+      ],
+      [
+        "Exact VA directory ID and state matches",
+        132
+      ],
+      [
+        "Numeric result reported",
+        128
+      ],
+      [
+        "Result not available for the period",
+        4
+      ],
+      [
+        "Combined with a VHA administrative parent (footnote 24)",
+        4
+      ],
+      [
+        "Of those combined records, result not available",
+        1
+      ]
+    ]
+  }
+}

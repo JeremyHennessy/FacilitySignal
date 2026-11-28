@@ -93,6 +93,20 @@ function nationalServiceTopics(groups,requested){
     app.append(panel);
     return visible;
 }
+// Additive Pages evidence: an older sealed public pack may omit this sidecar entirely.
+const vhaOp22CoveragePin="1ace13558581d05d0d1c027727529098963b036d80348e75e981c19810977185";
+async function vhaOp22Coverage(signal){
+    const request=new AbortController(),abort=()=>request.abort(),timer=setTimeout(abort,1800);
+    if(signal.aborted)abort();
+    else signal.addEventListener("abort",abort,{once:true});
+    try{
+        const evidence=await exactJson("web/vha-op22-coverage.json?v="+vhaOp22CoveragePin.slice(0,16),vhaOp22CoveragePin,request.signal);
+        if(request.signal.aborted||evidence.version!==1||evidence.scope!=="historical CMS VHA OP-22 aggregate coverage"||
+            evidence.group?.id!=="vha-op22-coverage")return null;
+        return evidence.group;
+    }catch(e){return null}
+    finally{clearTimeout(timer);signal.removeEventListener("abort",abort)}
+}
 async function intelligence(view,signal,epoch){
     const labels={"financial-research":"Financial report research","hospital-infrastructure":"Hospital infrastructure research","nursing-portfolios":"Nursing portfolio research",services:"Service intelligence","compliance-research":"Compliance research","equipment-environment":"Equipment & environmental research","data-evidence":"Data intelligence"};
     title(labels[view],"Historical national aggregate qualification. Public research only; not a live national database.");
@@ -109,7 +123,12 @@ async function intelligence(view,signal,epoch){
         const section=ids.length?{title:labels[view],intro:nursingPortfolio?"Research CMS-reported nursing-home groups, their member records and reported capacity by geography. Publisher-defined affiliations are not legal ownership or physical property portfolios.":"Research historical national service-provision and infrastructure evidence. QIES historical code labels are provisional; these aggregates are not installed equipment inventories, current operations, staffing totals or facility-level relationships.",groups:ids.map(id=>allGroups.find(g=>g.id===id))}:data.sections.find(x=>x.id===view);
         if(!section||!Array.isArray(section.groups))throw Error("Missing evidence section");
         title(section.title,section.intro);
-        const groups=view==="services"?nationalServiceTopics(section.groups,read().p.topic||""):section.groups;
+        let groups=view==="services"?nationalServiceTopics(section.groups,read().p.topic||""):section.groups;
+        if(view==="data-evidence"){
+            const op22=await vhaOp22Coverage(signal);
+            if(epoch!==sequence||signal.aborted)return;
+            if(op22)groups=[op22,...groups];
+        }
         const nav=el("div",undefined,"links");
         if(view==="services")nav.append(anchor("Search reported public capacity",route("capacity")),anchor("Browse facility directory",route("facilities")),dialysisResearchLink(),hhaResearchLink(),anchor("Hospital infrastructure research",route("hospital-infrastructure")));
         if(view==="compliance-research")nav.append(anchor("Search public nursing citation aggregates",route("citations")),anchor("Hospital survey coverage",route("hospital-surveys")),anchor("Nursing portfolio research",route("nursing-portfolios")));

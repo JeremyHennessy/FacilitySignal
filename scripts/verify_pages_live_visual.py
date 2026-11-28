@@ -17,6 +17,8 @@ OUT.mkdir(exist_ok=True)
 def sha(data):return hashlib.sha256(data).hexdigest()
 ASSETS=("web/pages.js","web/pages.css")
 HASHES={x:sha((ROOT/x).read_bytes()) for x in ("index.html",*ASSETS,"web/market-boundaries.json","web/market-summary.json","web/public-directory/manifest.json","web/public-directory/long-term-hospital.json","web/public-intelligence.json","web/dialysis-service-evidence.json","web/public-directory/dialysis.json","web/hha-service-evidence.json","web/public-directory/home-health.json","web/nursing-chain-evidence.json","web/public-directory/nursing.json","web/public-directory/hospital.json")}
+OP22_FILE="web/vha-op22-coverage.json"
+OP22_HASH=sha((ROOT/OP22_FILE).read_bytes()) if (ROOT/OP22_FILE).is_file() else None
 VERSIONS={x:x+"?v="+HASHES[x][:16] for x in ASSETS}
 MANIFEST=json.loads((ROOT/"web/public-directory/manifest.json").read_text())
 TOTAL=MANIFEST["provider_rows"]
@@ -345,6 +347,29 @@ def run(base,local):
                     assert seen and sha(seen[-1].body())==HASHES["web/public-intelligence.json"],"Browser loaded wrong aggregate evidence"
                     groups=("ASC service provision arrangements","Home health reported services","Hospital enrollment subgroup classifications","Hospital service provision — matched research subset","Hospital infrastructure and affiliation count coverage") if name=="services" else ("Nursing inspection and dispute flags",) if name=="compliance" else ("CLIA certificate code distribution","Hospital-to-laboratory reference evidence","National field audit coverage","Reported nursing-home chain membership","Nursing cross-source group corroboration","Reported PECOS organizational relationship classes","Organization classification agreement and conflicts","Reported ownership-change types","Hospital registry and directory comparison","CLIA historical termination-code scopes","CLIA certificates by reported status scope","CLIA reported facility-type classifications","CLIA accreditation declarations and confirmations","CLIA certificate date diagnostics","CLIA identifier and affiliation-reference diagnostics")
                     for n,g in enumerate(groups):page.locator(f'[aria-label^="{g}"]').screenshot(path=str(OUT/f"{width}-{name}-group-{n}.png"))
+                    if name=="data" and OP22_HASH is None:
+                        assert local and not (ROOT/".git").exists(),"Only a sealed historical bundle may omit the OP-22 sidecar"
+                        assert page.get_by_role("heading",name="VA emergency department reporting coverage (OP-22)",exact=True).count()==0
+                    if name=="data" and OP22_HASH is not None:
+                        source_url=base+OP22_FILE+"?v="+OP22_HASH[:16]
+                        seen_op22=[r for r in responses if r.url==source_url]
+                        assert seen_op22 and sha(seen_op22[-1].body())==OP22_HASH,"Browser loaded wrong VHA OP-22 sidecar"
+                        label="VA emergency department reporting coverage (OP-22)"
+                        heading=page.get_by_role("heading",name=label,exact=True)
+                        note=heading.locator("xpath=following-sibling::p[1]").inner_text()
+                        assert "Jan. 1 to Dec. 31, 2024" in note and "administrative parent" in note
+                        assert "counts records, not patients or rates" in note and "Not available is not zero" in note
+                        group=page.get_by_role("region",name=label+"; scroll horizontally if needed")
+                        assert group.locator("tbody tr td:last-child").all_inner_texts()==["132","132","128","4","4","1"]
+                        assert group.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+                        links=group.locator("xpath=following-sibling::div[1]")
+                        assert links.get_by_role("link",name="Official documentation / evidence").get_attribute("href")==(
+                            "https://data.cms.gov/provider-data/dataset/ptds-r8im?"
+                            "conditions%5B0%5D%5Bproperty%5D=measure_id&conditions%5B0%5D%5Bvalue%5D=OP-22&conditions%5B0%5D%5Boperator%5D=%3D"
+                        )
+                        group.screenshot(path=str(OUT/f"{width}-vha-op22-table.png"),animations="disabled")
+                        page.evaluate("window.scrollTo(0,0)")
+                        page.screenshot(path=str(OUT/f"{width}-vha-op22-workspace.png"),animations="disabled")
                     if name=="services":
                         for key,label,rows in (("asc","ASC surgical specialty evidence",8),("dialysis","Dialysis commencement and continuation evidence",3)):
                             t=page.get_by_role("region",name=label+"; scroll horizontally if needed")
@@ -469,7 +494,10 @@ def run(base,local):
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                     page.screenshot(path=str(OUT/f"{width}-market-advanced-handoff.png"),animations="disabled")
                     page.go_back();page.locator(".market-region[data-state=NY][aria-current=true]").wait_for()
-                results.append({"width":width,"route":name,"screenshot":f"{width}-{name}.png"})
+                result={"width":width,"route":name,"screenshot":f"{width}-{name}.png"}
+                if name=="data":
+                    result["vha_op22_browser_payload_sha256"]=OP22_HASH
+                results.append(result)
             ctx.close()
             for query in ("","?utm_source=chatgpt.com"):
                 mctx=browser.new_context(viewport={"width":width,"height":900})
