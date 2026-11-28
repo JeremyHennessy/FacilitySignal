@@ -194,6 +194,20 @@ def run(base,local):
                     projection="web/public-directory/hospital.json"
                     seen=[r for r in responses if r.url==base+projection]
                     assert seen and sha(seen[-1].body())==HASHES[projection],"Browser loaded wrong hospital projection"
+                    evidence=card.locator(".vha-op22-source")
+                    if name=="federal-lake-city":
+                        assert "not a standalone Lake City rate" in evidence.inner_text()
+                        assert "footnote 24" in evidence.inner_text()
+                        assert "1%" not in evidence.inner_text() and "14,125" not in evidence.inner_text()
+                        assert evidence.get_by_role("link").get_attribute("href")==(
+                            "https://data.cms.gov/provider-data/dataset/ptds-r8im?"
+                            "conditions%5B0%5D%5Bproperty%5D=facility_id&conditions%5B0%5D%5Bvalue%5D=10015F"
+                            "&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=measure_id"
+                            "&conditions%5B1%5D%5Bvalue%5D=OP-22&conditions%5B1%5D%5Boperator%5D=%3D"
+                        )
+                        evidence.screenshot(path=str(OUT/f"{width}-lake-city-op22.png"),animations="disabled")
+                    else:
+                        assert evidence.count()==0
                     card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
                     page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
                 if name=="hospital-care-compare":
