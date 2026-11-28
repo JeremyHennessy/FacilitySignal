@@ -33,6 +33,10 @@ INSTITUTIONAL_LABELS={"emergency_services":"Emergency services","chain_owned_or_
 HHA_OBS=json.loads((ROOT/"web/hha-service-evidence.json").read_text())["records"]
 HHA_ROWS=json.loads((ROOT/"web/public-directory/home-health.json").read_text())["records"]
 HHA_PROFILE=next(r for r in HHA_ROWS if HHA_OBS[r["state"]+":"+r["ccn"]]["Nursing Care"]=="dash_marker")
+FEDERAL_AGENCY_ROUTES={
+    "federal-lake-city":("10015F","FL","VA facility and services","https://www.va.gov/north-florida-health-care/locations/lake-city-va-medical-center/"),
+    "federal-walter-reed":("21007F","MD","Military Health System quality measures","https://health.mil/Military-Health-Topics/Access-Cost-Quality-and-Safety/Patient-Portal-for-MHS-Quality-Patient-Safety-and-Access-Information/See-How-Were-Doing/MTF-Comparer?DmisIds=0067"),
+}
 ROUTES=[
     ("overview","overview",lambda page:page.get_by_text(f"{TOTAL:,}",exact=True)),
     ("search","search",lambda page:page.get_by_role("heading",name="Unified search",exact=True)),
@@ -50,6 +54,8 @@ ROUTES=[
     ("ltch-profile","detail?"+urlencode({"source":"long-term-hospital","id":LTCH["ccn"],"state":LTCH["state"],"section":"services"}),lambda page:page.get_by_role("heading",name="Reported capacity and service evidence")),
     ("ltch-quality-publisher","detail?source=long-term-hospital&id=012006&state=AL&section=sources",lambda page:page.locator(".ltch-quality-source[data-evidence='source-link']")),
     ("hospital-care-compare","detail?source=hospital&id=200021&state=ME&section=sources",lambda page:page.locator(".hospital-care-compare[data-evidence='source-link']")),
+    *((name,f"detail?source=hospital&id={ccn}&state={state}&section=sources",lambda page:page.locator(".federal-hospital-agency[data-evidence='source-link']"))
+      for name,(ccn,state,_,_) in FEDERAL_AGENCY_ROUTES.items()),
     ("services","services",lambda page:page.get_by_role("heading",name="ASC service provision arrangements")),
     ("service-topic-asc","services?topic=asc",lambda page:page.get_by_role("heading",name="ASC surgical specialty evidence",exact=True)),
     ("service-topic-dialysis","services?topic=dialysis",lambda page:page.get_by_role("heading",name="Dialysis commencement and continuation evidence",exact=True)),
@@ -175,6 +181,19 @@ def run(base,local):
                     projection="web/public-directory/nursing.json"
                     seen=[r for r in responses if r.url==base+projection]
                     assert seen and sha(seen[-1].body())==HASHES[projection],"Browser loaded wrong nursing projection"
+                    card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
+                    page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
+                if name in FEDERAL_AGENCY_ROUTES:
+                    _,_,label,href=FEDERAL_AGENCY_ROUTES[name]
+                    card=page.locator(".federal-hospital-agency")
+                    link=card.get_by_role("link",name=label,exact=True)
+                    assert link.get_attribute("href")==href
+                    assert link.get_attribute("referrerpolicy")=="no-referrer"
+                    assert page.locator(".hospital-care-compare[data-evidence='unavailable']").count()==1
+                    assert page.get_by_role("link",name="Open this hospital on Medicare.gov").count()==0
+                    projection="web/public-directory/hospital.json"
+                    seen=[r for r in responses if r.url==base+projection]
+                    assert seen and sha(seen[-1].body())==HASHES[projection],"Browser loaded wrong hospital projection"
                     card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
                     page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
                 if name=="hospital-care-compare":
