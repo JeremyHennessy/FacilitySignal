@@ -110,7 +110,11 @@ try:
                 table.focus()
                 expect(table).to_be_focused()
                 table.press("ArrowRight")
-                page.wait_for_function("(t)=>t.scrollLeft>0",arg=table.element_handle())
+                # Poll the observed keyboard scroll without page.wait_for_function's CSP-restricted eval.
+                deadline=time.monotonic()+3
+                while not table.evaluate("(t)=>t.scrollLeft>0"):
+                    assert time.monotonic()<deadline,"ArrowRight did not scroll the focused results table"
+                    time.sleep(0.03)
                 assert table.evaluate("(t)=>{t.scrollLeft=t.scrollWidth;return t.scrollLeft>0}")
             table.screenshot(path=str(OUT/f"{width}-nursing-fire-results.png"),animations="disabled")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
