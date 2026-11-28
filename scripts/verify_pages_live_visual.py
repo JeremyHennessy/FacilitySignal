@@ -16,7 +16,7 @@ OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"pages-live-visual-evidence"
 OUT.mkdir(exist_ok=True)
 def sha(data):return hashlib.sha256(data).hexdigest()
 ASSETS=("web/pages.js","web/pages.css")
-HASHES={x:sha((ROOT/x).read_bytes()) for x in ("index.html",*ASSETS,"web/market-boundaries.json","web/market-summary.json","web/public-directory/manifest.json","web/public-directory/long-term-hospital.json","web/public-intelligence.json","web/dialysis-service-evidence.json","web/public-directory/dialysis.json","web/hha-service-evidence.json","web/public-directory/home-health.json","web/nursing-chain-evidence.json","web/public-directory/nursing.json")}
+HASHES={x:sha((ROOT/x).read_bytes()) for x in ("index.html",*ASSETS,"web/market-boundaries.json","web/market-summary.json","web/public-directory/manifest.json","web/public-directory/long-term-hospital.json","web/public-intelligence.json","web/dialysis-service-evidence.json","web/public-directory/dialysis.json","web/hha-service-evidence.json","web/public-directory/home-health.json","web/nursing-chain-evidence.json","web/public-directory/nursing.json","web/public-directory/hospital.json")}
 VERSIONS={x:x+"?v="+HASHES[x][:16] for x in ASSETS}
 MANIFEST=json.loads((ROOT/"web/public-directory/manifest.json").read_text())
 TOTAL=MANIFEST["provider_rows"]
@@ -49,6 +49,7 @@ ROUTES=[
     ("ltch-capacity","capacity?source=long-term-hospital",lambda page:page.locator(".ltch-capacity-table")),
     ("ltch-profile","detail?"+urlencode({"source":"long-term-hospital","id":LTCH["ccn"],"state":LTCH["state"],"section":"services"}),lambda page:page.get_by_role("heading",name="Reported capacity and service evidence")),
     ("ltch-quality-publisher","detail?source=long-term-hospital&id=012006&state=AL&section=sources",lambda page:page.locator(".ltch-quality-source[data-evidence='source-link']")),
+    ("hospital-care-compare","detail?source=hospital&id=200021&state=ME&section=sources",lambda page:page.locator(".hospital-care-compare[data-evidence='source-link']")),
     ("services","services",lambda page:page.get_by_role("heading",name="ASC service provision arrangements")),
     ("service-topic-asc","services?topic=asc",lambda page:page.get_by_role("heading",name="ASC surgical specialty evidence",exact=True)),
     ("service-topic-dialysis","services?topic=dialysis",lambda page:page.get_by_role("heading",name="Dialysis commencement and continuation evidence",exact=True)),
@@ -174,6 +175,17 @@ def run(base,local):
                     projection="web/public-directory/nursing.json"
                     seen=[r for r in responses if r.url==base+projection]
                     assert seen and sha(seen[-1].body())==HASHES[projection],"Browser loaded wrong nursing projection"
+                    card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
+                    page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
+                if name=="hospital-care-compare":
+                    card=page.locator(".hospital-care-compare")
+                    link=card.get_by_role("link",name="Open this hospital on Medicare.gov")
+                    assert link.get_attribute("href")=="https://www.medicare.gov/care-compare/details/hospital/200021/view-all/"
+                    assert link.get_attribute("referrerpolicy")=="no-referrer"
+                    assert "not a campus inspection, current compliance finding, or physical-site verification" in card.inner_text()
+                    projection="web/public-directory/hospital.json"
+                    seen=[r for r in responses if r.url==base+projection]
+                    assert seen and sha(seen[-1].body())==HASHES[projection],"Browser loaded wrong hospital projection"
                     card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
                     page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
                 if name=="ltch-quality-publisher":
