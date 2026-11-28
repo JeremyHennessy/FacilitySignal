@@ -1040,6 +1040,45 @@ async function dialysisEvidence(signal){
     }
     return {directory,byId,records:payload.records}
 }
+// Intentionally disabled until an independently reviewed display payload is pinned.
+const dialysisHomePdPin="b6fc6afc26efd139e8b4948913130ca161c20f42d5aaa20db8b9f2bc13f5f8b6";
+const dialysisHomePdField="sp_home_trng_sprt_pd_sw";
+const dialysisHomePdApiVersion="8b2c0a70-7e47-4b0f-a592-e51eb315cead";
+const dialysisHomePdStates=Object.freeze({reported_yes:981,reported_no:1197,not_available:16});
+async function appendDialysisHomePd(section,grid,id,approved,signal,epoch){
+    if(!dialysisHomePdPin||signal.aborted)return;
+    const d=dialysisRelease,request=new AbortController(),abort=()=>request.abort(),timer=setTimeout(abort,1800);
+    section.dataset.homePd="loading";
+    signal.addEventListener("abort",abort,{once:true});
+    try{
+        const x=await exactJson("web/dialysis-home-pd-evidence.json?v="+dialysisHomePdPin.slice(0,16),dialysisHomePdPin,request.signal);
+        if(epoch!==sequence||request.signal.aborted||
+            !dialysisKeys(x,["format_version","api_version","registry","period","field","source_sha256","dictionary_sha256","public_dialysis_sha256","approved_evidence_sha256","records"])||
+            x.format_version!==1||x.api_version!==dialysisHomePdApiVersion||x.registry!=="iqies"||x.period!==d.period||x.field!==dialysisHomePdField||
+            x.source_sha256!==d.source||x.dictionary_sha256!==d.dictionary||x.public_dialysis_sha256!==d.provider||x.approved_evidence_sha256!==d.payload||
+            !x.records||typeof x.records!=="object"||Array.isArray(x.records)||Object.keys(x.records).length!==d.qualified)return;
+        const counts={reported_yes:0,reported_no:0,not_available:0};
+        for(const [ccn,token] of Object.entries(x.records)){
+            if(!Object.hasOwn(approved,ccn)||typeof token!=="string"||!Object.hasOwn(counts,token))return;
+            counts[token]++;
+        }
+        if(Object.keys(counts).some(k=>counts[k]!==dialysisHomePdStates[k])||!Object.hasOwn(x.records,id))return;
+        const cell=add(el("div"),el("dt","Continued home peritoneal dialysis"),el("dd",dialysisStateLabels[x.records[id]]));
+        cell.dataset.field=dialysisHomePdField;
+        grid.append(cell);
+        section.dataset.homePd="ready";
+        const note=el("p","A Q3 2026 source report about continuing home peritoneal dialysis, separate from in-center peritoneal dialysis and onsite home training. It does not confirm current availability. ","intro dialysis-home-pd-scope");
+        note.append(anchor("CMS iQIES source and release information","https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-internet-quality-improvement-and-evaluation-system",true));
+        section.append(note);
+    }catch(e){/* Optional evidence stays absent on a failed or stale read. */}
+    finally{
+        clearTimeout(timer);signal.removeEventListener("abort",abort);
+        if(epoch===sequence&&!signal.aborted&&section.dataset.homePd==="loading"){
+            section.dataset.homePd="unavailable";
+            section.append(el("p","Home peritoneal dialysis evidence could not be loaded; no service status inferred.","intro dialysis-home-pd-error"));
+        }
+    }
+}
 function dialysisObservation(value){
     if(!value)return "No corroborated evidence";
     return value.state==="reported_count"?N.format(value.count):dialysisStateLabels[value.state]
@@ -1145,7 +1184,8 @@ async function dialysisProfile(r,signal,epoch){
             const grid=el("dl",undefined,"detail-grid dialysis-profile-grid");
             for(const [key,label] of Object.entries(dialysisFields)){const cell=add(el("div"),el("dt",label),el("dd",dialysisObservation(obs[key])));cell.dataset.field=key;grid.append(cell)}
             section.append(el("p","Historical registry period "+dialysisRelease.period+". One ESRD source candidate with exact CCN, reported state and normalized literal address, city and ZIP5 agreement. Not a confirmed physical-site match or current clinical service availability.","intro"),grid);
-            section.dataset.evidence="corroborated"
+            section.dataset.evidence="corroborated";
+            void appendDialysisHomePd(section,grid,r.ccn,data.records,signal,epoch)
         }
     }catch(e){if(epoch!==sequence||e.name==="AbortError")return null;section.dataset.evidence="unavailable";section.append(el("div","Registry evidence unavailable: "+e.message+". No values inferred.","error"))}
     section.append(add(el("div",undefined,"links"),dialysisResearchLink(r.state),anchor("Qualification evidence","https://github.com/JeremyHennessy/FacilitySignal/actions/runs/"+dialysisRelease.run,true)),el("p","Approved in-center stations from iQIES are a separate source measure from the Care Compare station count shown above.","intro"));
