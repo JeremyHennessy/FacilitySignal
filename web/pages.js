@@ -320,6 +320,49 @@ async function institutionalProfile(r,s,signal,epoch){
     return section
 }
 
+// Already released source-row totals, not unique events, outstanding citations or an inspection history.
+const nursingFirePin=Object.freeze({
+    release:"2026-10-28",catalog:"ifjz-ge4w",source:"54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+    payload:"60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",rows:200387,groups:13909
+});
+const nursingFirePath="web/public-directory/nursing-fire.json";
+const nursingFireSource="https://data.cms.gov/provider-data/dataset/"+nursingFirePin.catalog;
+async function nursingFireEvidence(s,signal){
+    const pin=nursingFirePin,nursing=institutionalPin.sources.nursing,fire=citationSources().filter(x=>x.key==="nursing-fire");
+    if(s.key!=="nursing"||s.release!==pin.release||s.catalog_id!=="4pq5-n9py"
+        ||s.sha256!==nursing.source_sha256||s.stored_rows!==nursing.rows
+        ||fire.length!==1||fire[0].release!==pin.release||fire[0].catalog_id!==pin.catalog
+        ||fire[0].sha256!==pin.source||fire[0].stored_rows!==pin.rows
+        ||publicManifest.sources.nursing?.published_records!==nursing.rows
+        ||publicManifest.sources.nursing?.source_rows!==nursing.rows
+        ||publicManifest.sources["nursing-fire"]?.published_records!==pin.groups
+        ||publicManifest.sources["nursing-fire"]?.source_rows!==pin.rows)throw Error("CMS fire citation release requires requalification");
+    const [directory,citations]=await Promise.all([
+        exactJson("web/public-directory/nursing.json",nursing.directory_sha256,signal),
+        exactJson(nursingFirePath+"?v="+pin.payload.slice(0,16),pin.payload,signal)
+    ]);
+    if(directory.source!=="nursing"||directory.release!==pin.release||directory.row_count!==nursing.rows
+        ||!Array.isArray(directory.records)||directory.records.length!==nursing.rows
+        ||citations.source!=="nursing-fire"||citations.release!==pin.release||citations.row_count!==pin.rows
+        ||!Array.isArray(citations.records)||citations.records.length!==pin.groups)throw Error("CMS fire citation projection scope mismatch");
+    const valid=r=>typeof r.ccn==="string"&&/^[A-Z0-9]{6}$/.test(r.ccn)&&states.includes(r.state);
+    const directoryKeys=new Set(),byKey=new Map();
+    for(const r of directory.records){
+        const id=institutionalKey(r);
+        if(!valid(r)||directoryKeys.has(id))throw Error("Duplicate or invalid nursing identity");
+        directoryKeys.add(id);
+    }
+    let total=0;
+    for(const r of citations.records){
+        const id=institutionalKey(r);
+        if(!valid(r)||!directoryKeys.has(id)||byKey.has(id)||!Number.isSafeInteger(r.citation_rows)
+            ||r.citation_rows<1||r.citation_rows>pin.rows)throw Error("Unmatched, invalid or duplicate fire citation group");
+        byKey.set(id,r.citation_rows);
+        total+=r.citation_rows;
+    }
+    if(total!==pin.rows)throw Error("Fire citation source rows do not reconcile");
+    return {directory,byKey}
+}
 function advancedParameters(p,sources){
     const source=p.source||"all",field=p.field||"name",reported=p.reported||"all";
     if(source!=="all"&&!sources.some(s=>s.key===source))throw Error("Invalid provider category");
@@ -339,7 +382,14 @@ function advancedParameters(p,sources){
     if(reported==="unknown"&&(bounds.min!==null||bounds.max!==null))throw Error("Capacity bounds cannot be combined with missing capacity");
     if(p.page&&!/^\d{1,6}$/.test(p.page))throw Error("Invalid page");
     const page=Math.max(1,Math.min(100000,Number(p.page)||1));
-    return {...p,source,field,reported,q:(p.q||"").trim(),state:p.state||"",page,bounds,filteredCapacity,institutional:institutionalFilter(p,source)}
+    let minimumFire=null;
+    if(p.min_fire_rows){
+        if(source!=="nursing")throw Error("Historical fire citation filtering requires Nursing homes");
+        if(!/^[1-9][0-9]{0,5}$/.test(p.min_fire_rows)||Number(p.min_fire_rows)>nursingFirePin.rows)
+            throw Error("Minimum historical fire citation rows must be a whole number from 1 to "+N.format(nursingFirePin.rows));
+        minimumFire=Number(p.min_fire_rows);
+    }
+    return {...p,source,field,reported,q:(p.q||"").trim(),state:p.state||"",page,bounds,filteredCapacity,minimumFire,institutional:institutionalFilter(p,source)}
 }
 function advancedForm(p,sources){
     const f=el("form",undefined,"toolbar advanced-form");
@@ -356,7 +406,13 @@ function advancedForm(p,sources){
     const reset=anchor("Reset filters",route("advanced"));reset.className="advanced-reset";
     const institutionalField=options("Institutional characteristic","institutional_field",[["","Any characteristic"]],"");
     const institutionalValue=options("Reported value","institutional_value",Object.entries(institutionalValues),p.institutional_value);
-    f.append(category,state,field,q,evidence,min,max,hint,institutionalField,institutionalValue,apply,reset);
+    const fire=input("Minimum historical fire citation rows","min_fire_rows",p.min_fire_rows),fireInput=fire.querySelector("input");
+    const fireHint=el("p","CMS source rows from the October 28, 2026 release, not unique incidents, open violations, or findings of current compliance. No matching group means unknown, not zero.","intro");
+    fireHint.id="advanced-fire-hint";
+    fireInput.type="number";fireInput.min="1";fireInput.max=String(nursingFirePin.rows);fireInput.step="1";fireInput.placeholder="Any";
+    fireInput.setAttribute("aria-describedby",fireHint.id);
+    const fireControl=add(el("div",undefined,"advanced-fire-filter"),fire,fireHint);
+    f.append(category,state,field,q,evidence,min,max,hint,institutionalField,institutionalValue,fireControl,apply,reset);
     const selector=category.querySelector("select"),ev=evidence.querySelector("select"),lo=min.querySelector("input"),hi=max.querySelector("input");
     const ifield=institutionalField.querySelector("select"),ivalue=institutionalValue.querySelector("select");
     function syncInstitutional(selected){
@@ -378,8 +434,12 @@ function advancedForm(p,sources){
             if(missing){lo.value="";hi.value=""}
         }
     }
-    selector.addEventListener("change",()=>{ev.value="all";lo.value="";hi.value="";sync();syncInstitutional("")});
-    ev.addEventListener("change",sync);sync();
+    function syncFire(){
+        fireControl.hidden=fireInput.disabled=selector.value!=="nursing";
+        if(fireInput.disabled)fireInput.value="";
+    }
+    selector.addEventListener("change",()=>{ev.value="all";lo.value="";hi.value="";sync();syncInstitutional("");syncFire()});
+    ev.addEventListener("change",sync);sync();syncFire();
     f.addEventListener("submit",e=>{e.preventDefault();const params=Object.fromEntries(new FormData(f));params.run="1";location.hash=route("advanced",params)});
     return f
 }
@@ -415,21 +475,37 @@ async function advancedResearch(p,signal,epoch){
     if(p.from==="market"||p.from==="quick-search"){window.scrollTo(0,0);requestAnimationFrame(()=>{if(epoch===sequence&&!signal.aborted)window.scrollTo(0,0)})}
     let params;
     try{params=advancedParameters(p,sources)}catch(e){app.append(el("div",e.message,"error"));return}
-    if(!p.run&&!p.q&&!p.state&&!p.source&&!p.reported&&!p.min&&!p.max&&!p.institutional_field){app.append(el("div","Select filters and apply the search. Searching all categories without text is allowed; results are paginated.","empty"));return}
+    if(!p.run&&!p.q&&!p.state&&!p.source&&!p.reported&&!p.min&&!p.max&&!p.institutional_field&&!p.min_fire_rows){app.append(el("div","Select filters and apply the search. Searching all categories without text is allowed; results are paginated.","empty"));return}
     const chosen=sources.filter(s=>params.source==="all"||params.source===s.key);
     const status=el("div","Searching qualified public provider projections…","notice");status.classList.add("advanced-status");app.append(status);
+    const filterFire=params.minimumFire!==null;
+    if(filterFire)status.setAttribute("role","status");
     const page= params.page,offset=(page-1)*pageSize,items=[],counts=[];
     let total=0,completed=0,failed=0;
     const cmp=(a,b)=>String(a.name||"").localeCompare(String(b.name||""),"en",{sensitivity:"base"})||String(a.state).localeCompare(String(b.state))||String(a.ccn).localeCompare(String(b.ccn));
     for(const s of chosen){
         try{
-            const inst=params.institutional?await institutionalEvidence(s,signal):null;
-            const data=inst?inst.directory:await loadShard(s,signal);if(epoch!==sequence)return;
-            const matches=data.records.filter(row=>matchesPublic(row,params)&&advancedCapacityMatch(row,params)&&(!params.institutional||inst.records.get(institutionalKey(row))?.[params.institutional.field]===params.institutional.value)).sort(cmp);
+            const [inst,fire]=await Promise.all([
+                params.institutional?institutionalEvidence(s,signal):null,
+                filterFire?nursingFireEvidence(s,signal):null
+            ]);
+            const data=fire?.directory||inst?.directory||await loadShard(s,signal);if(epoch!==sequence)return;
+            const matches=data.records.filter(row=>matchesPublic(row,params)&&advancedCapacityMatch(row,params)
+                &&(!params.institutional||inst.records.get(institutionalKey(row))?.[params.institutional.field]===params.institutional.value)
+                &&(!fire||fire.byKey.has(institutionalKey(row))&&fire.byKey.get(institutionalKey(row))>=params.minimumFire)).sort(cmp);
             const start=Math.max(0,offset-total),end=Math.min(matches.length,offset+pageSize-total);
-            if(end>start)for(const row of matches.slice(start,end))items.push({s,r:row,institutional:params.institutional});
+            if(end>start)for(const row of matches.slice(start,end))items.push({s,r:row,institutional:params.institutional,fireRows:fire?.byKey.get(institutionalKey(row))});
             total+=matches.length;completed++;counts.push([s.key,matches.length,s.release]);
-        }catch(e){if(epoch!==sequence||e.name==="AbortError")return;failed++;counts.push([s.key,null,s.release]);app.append(errorBox(s,e))}
+        }catch(e){
+            if(epoch!==sequence||e.name==="AbortError")return;
+            if(filterFire){
+                status.textContent="Search evidence unavailable. Nursing records were not evaluated. This is not a zero-result or compliance finding.";
+                status.dataset.complete="false";
+                app.append(add(el("p"),anchor("Official CMS fire safety citations",nursingFireSource,true)));
+                return
+            }
+            failed++;counts.push([s.key,null,s.release]);app.append(errorBox(s,e))
+        }
     }
     if(epoch!==sequence)return;
     status.textContent=N.format(total)+" matching provider source records across "+completed+" of "+chosen.length+" selected sources."+(failed?" Partial results: one or more sources unavailable; totals and pagination are incomplete.":" Sorted by provider category, then name.");
@@ -437,18 +513,20 @@ async function advancedResearch(p,signal,epoch){
     const breakdown=el("div",undefined,"advanced-breakdown");
     for(const [key,n,release] of counts){const card=el("div",undefined,"advanced-source-count");card.append(el("strong",n===null?"Unavailable":N.format(n)),el("span",names[key]),el("small","Release "+release));breakdown.append(card)}
     if(params.institutional)app.append(el("p",institutionalLabels[params.institutional.field]+" · "+institutionalValues[params.institutional.value]+" · CMS snapshot","intro"));
+    if(filterFire)app.append(add(el("p",N.format(params.minimumFire)+" or more historical fire citation source rows · CMS release "+nursingFirePin.release+". Records with no matching citation group are excluded. Scroll the results table to see counts. ","advanced-fire-summary intro"),
+        anchor("Official CMS fire safety citations",nursingFireSource,true)));
     app.append(breakdown,el("h2","Matching source records"));
     if(items.length){
-        const wrapper=table(["Provider / CCN","Provider category","Reported address","Capacity evidence",...(params.institutional?["Institutional evidence"]:[]),"Source release"],items.map(({s,r,institutional})=>[recordCell(s,r,publicFields),names[s.key],shown([r.address,r.city,r.state,r.zip].filter(Boolean).join(", ")),advancedCapacityText(s,r),...(institutional?[institutionalValues[institutional.value]]:[]),add(el("div"),el("span",s.release),el("small",sourceLink(s,"Official source").textContent))]));
+        const wrapper=table(["Provider / CCN","Provider category","Reported address","Capacity evidence",...(params.institutional?["Institutional evidence"]:[]),...(filterFire?["Historical fire citation rows"]:[]),"Source release"],items.map(({s,r,institutional,fireRows})=>[recordCell(s,r,publicFields),names[s.key],shown([r.address,r.city,r.state,r.zip].filter(Boolean).join(", ")),advancedCapacityText(s,r),...(institutional?[institutionalValues[institutional.value]]:[]),...(filterFire?[N.format(fireRows)]:[]),add(el("div"),el("span",s.release),el("small",sourceLink(s,"Official source").textContent))]));
         // Keep actual source links, not plain text.
         for(let i=0;i<items.length;i++){const td=wrapper.querySelectorAll("tbody tr")[i].lastElementChild;td.replaceChildren(el("span",items[i].s.release),el("small"));td.lastChild.append(sourceLink(items[i].s))}
         wrapper.classList.add("advanced-results");wrapper.setAttribute("aria-label","Matching provider records; scroll horizontally if needed");
         app.append(wrapper);
         if(!failed){const exportButton=el("button","Export current page (CSV)");exportButton.type="button";exportButton.addEventListener("click",()=>exportAdvancedPage(items));app.append(add(el("div",undefined,"links"),exportButton))}
-    }else app.append(el("div",total?"This page is outside the available matches. Return to the first page.":failed?"No matches were returned from available sources; unavailable sources were not searched.":"No published source records match these filters.","empty"));
+    }else app.append(el("div",total?"This page is outside the available matches. Return to the first page.":failed?"No matches were returned from available sources; unavailable sources were not searched.":filterFire?"No verified citation groups satisfy these filters. This does not mean a provider had zero citations.":"No published source records match these filters.","empty"));
     const pager=el("div",undefined,"pager");
     pager.append(el("span","Page "+page+" · "+N.format(total)+" matches"+(failed?" (partial)":"")));
-    const safe={source:params.source,state:params.state,field:params.field,q:params.q,reported:params.reported,min:p.min,max:p.max,institutional_field:params.institutional?.field,institutional_value:params.institutional?.value,run:1};
+    const safe={source:params.source,state:params.state,field:params.field,q:params.q,reported:params.reported,min:p.min,max:p.max,min_fire_rows:params.minimumFire,institutional_field:params.institutional?.field,institutional_value:params.institutional?.value,run:1};
     if(page>1)pager.append(anchor("First page",route("advanced",{...safe,page:1})),anchor("Previous",route("advanced",{...safe,page:page-1})));
     if(page*pageSize<total&&!failed)pager.append(anchor("Next",route("advanced",{...safe,page:page+1})));
     app.append(pager,el("p","Institutional filters apply only to the selected provider category and exact pinned CMS snapshot. Reported yes/no does not establish current service availability, installed equipment, legal title or procurement intent. Other iQIES and home health service evidence remains in its separate research workspaces.","intro"))
