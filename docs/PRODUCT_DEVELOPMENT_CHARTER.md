@@ -82,3 +82,7 @@ Keep reported zero distinct from unreported, and omit the export on unavailable 
 ### Keep the selected comparison period on reload — 2026-11-28 UTC
 
 For the guide's dated portfolio evidence workflow (priorities 7, 8 and 10), preserve an explicitly selected common fiscal period immediately, without creating another browser history entry. Reload must restore the same comparison and CSV selection even when no individual CMS report has been opened. A default view remains lazy and does not silently save a selection. Comparisons still require the browser-local saved portfolio; individual public report links remain portable. No change to data, storage, access, or export contents.
+
+### Home health quality source pilot — 2026-11-28 UTC
+
+Follow the guide's integrated dossiers and clear evidence provenance (priorities 2 and 10). For the one verified agency (D W McMillan Home Health, CCN 017143, AL), link from Sources & coverage to the exact published Medicare.gov home health quality page. The FacilitySignal directory entry and rendered publisher identity agree on provider, city, state and postal code. Keep this external source separate from the dated CMS service ZIP count already in the app. Do not copy quality or patient-experience values, infer current service availability, or generalize the handoff to other agencies without verification. No data acquisition, private storage or Azure change.
