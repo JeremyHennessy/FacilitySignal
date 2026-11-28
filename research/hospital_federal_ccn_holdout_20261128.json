@@ -1,0 +1,54 @@
+{
+  "as_of_utc_date": "2026-11-28",
+  "main_observed": "cf3c7fe0cb11d2df4e2d789b5e655d64f3512941",
+  "released_projection": {
+    "path": "web/public-directory/hospital.json",
+    "release": "2026-11-12",
+    "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+    "records": 5435,
+    "distinct_literal_ccns": 5435,
+    "eligible_six_ascii_digits": 5271,
+    "held_five_ascii_digits_followed_by_uppercase_f": 164,
+    "other_identifier_shapes": 0
+  },
+  "publisher_subtype_cross_check": {
+    "catalog": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+    "api": "https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0",
+    "projection": [
+      "facility_id",
+      "hospital_type"
+    ],
+    "filter": {
+      "property": "facility_id",
+      "contains": "F"
+    },
+    "server_limit": 165,
+    "publisher_reported_match_count": 164,
+    "returned_rows": 164,
+    "unique_ids": 164,
+    "exact_unmodified_id_set_matches_held_projection": true,
+    "acute_care_veterans_administration": 132,
+    "acute_care_department_of_defense": 32,
+    "other_missing_or_unresolved_subtype": 0,
+    "version_boundary": "Subtype corroboration is from the current query endpoint, which can change; it exactly matched the held identifier cohort of this released projection, not a whole historical CSV hash verification."
+  },
+  "publisher_navigation": {
+    "official_route_runtime": "https://www.medicare.gov/care-compare/en/main.70920d3db233e5e2.js",
+    "official_route_runtime_sha256": "40b1c62858c7af0b28eb1f307d55e18ff5dbbd3c20d0570b200df9ad714eb514",
+    "official_detail_chunk": "https://www.medicare.gov/care-compare/en/620.10e62458c6c1e356.js",
+    "official_detail_chunk_sha256": "3b590460e30f121fcc4ac7775ffd4c2f097d21b8fcbb7d574d0fe6e3ee946da6",
+    "route_behavior": "Publisher constructs hospital detail and view-all paths from literal providerId; resolving one held ID was not verified.",
+    "direct_publisher_detail_api_representative_attempts": 1,
+    "direct_publisher_detail_api_http_status": 401,
+    "verified_held_representative_destination_count": 0,
+    "interpretation": "An authentication response or shell-only render is not evidence of absent data or a failed identifier; keep held. No credential use, normalization, branch changes or link expansion.",
+    "ordinary_detail_browser_representative_attempts": 1,
+    "ordinary_detail_browser_http_status": 200,
+    "ordinary_detail_browser_result": "SPA shell only; no visible body text or heading by bounded readiness check."
+  },
+  "limitations": [
+    "The observed common suffix is a cohort description, not a formal universal federal encoding rule.",
+    "Publisher type and provider ID are not evidence of a separate campus/property, current compliance, or nationwide federal facility completeness.",
+    "No provider identifiers, names, addresses, quality values, or response rows retained in this artifact."
+  ]
+}
