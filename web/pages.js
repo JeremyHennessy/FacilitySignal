@@ -796,7 +796,7 @@ async function capacityExplorer(p,signal,epoch){
     p={...p,source:s.key,reported:p.reported||"all",sort:p.sort||"capacity_desc"};
     const unit=capacityUnits[s.key];
     title("Capacity explorer","Research source-reported nursing-home certified beds, dialysis stations and long-term care hospital total beds. These measures are kept separate and are never added together. This is a public market-size indicator, not proof of current operating capacity, installed equipment, service demand or a procurement opportunity.");
-    app.append(capacityForm(p,sources));
+    app.append(capacityForm(p,sources),add(el("div",undefined,"links"),anchor("Find providers by historical available beds",route("historical-capacity"))));
     const status=el("div","Loading qualified public capacity fields…","notice");app.append(status);
     try{
         if(p.state&&!states.includes(p.state))throw Error("Invalid jurisdiction");
@@ -880,7 +880,7 @@ function certificationCoverage(){title("Certifications & laboratories","Qualifie
 
 const profileSections=[["summary","Summary"],["services","Services & capacity"],["compliance","Compliance evidence"],["location","Location & peers"],["sources","Sources & coverage"]];
 function localResearchReturn(hash){
-    if(typeof hash!=="string"||hash.length>1600||!/^#(?:facilities|citations|capacity|search|advanced|dialysis-services|hha-services|nursing-portfolios)(?:\?|$)/.test(hash))return "";
+    if(typeof hash!=="string"||hash.length>1600||!/^#(?:facilities|citations|capacity|historical-capacity|search|advanced|dialysis-services|hha-services|nursing-portfolios)(?:\?|$)/.test(hash))return "";
     return hash
 }
 function profileHref(s,r,f){
@@ -932,6 +932,96 @@ function historicalCapacityForRecord(evidence,r){
     const records=(evidence.byProvider.get(r.ccn)||[]).slice().sort((a,b)=>b.period_begin.localeCompare(a.period_begin)||b.period_end.localeCompare(a.period_end)||a.report_key.localeCompare(b.report_key));
     if(records.some((x,i)=>i>0&&records[i-1].period_begin<=x.period_end))throw Error("Conflicting reporting periods");
     return records;
+}
+async function historicalCapacityDiscovery(p,signal,epoch){
+    title("Historical available beds","Find providers in the published FY2024 CMS cost-report subset by one report form and one exact fiscal period reported by at least two matched providers nationwide. Period-end available beds are not current capacity, occupancy or evidence about a physical site.");
+    app.append(add(el("div",undefined,"links"),anchor("Capacity explorer (directory measures)",route("capacity")),anchor("Open saved portfolio",route("saved-portfolio"))));
+    const sources=providerSources().filter(s=>Object.hasOwn(historicalCapacityPins,s.key));
+    const category=el("form",undefined,"toolbar historical-capacity-source");
+    category.append(options("Cost-report form","source",[["","Choose one form"],...sources.map(s=>[s.key,s.key==="hospital"?"Hospital":"Skilled nursing"])],p.source||""),
+        el("button","Load fiscal periods"));
+    category.addEventListener("submit",event=>{
+        event.preventDefault();
+        location.hash=route("historical-capacity",Object.fromEntries(new FormData(category)));
+    });
+    app.append(category);
+    if(!p.source){app.append(el("p","Choose one report form to load its historical fiscal periods.","notice"));return}
+    const source=sources.find(s=>s.key===p.source);
+    const status=el("p","Loading exact historical report and directory evidence…","notice historical-capacity-discovery-status");
+    status.setAttribute("role","status");
+    app.append(status);
+    if(!source){status.textContent="Unsupported cost-report form. No results shown.";return}
+    const period=p.period||"",state=p.state||"",reported=p.reported||"all",min=p.min??"",page=p.page||"1",limit=25;
+    const dates=period.split("/");
+    if((period&&(dates.length!==2||!dates.every(historicalFiscalDate)||dates[1]<dates[0]))
+        ||(state&&!states.includes(state))||!["all","numeric","missing"].includes(reported)
+        ||(min!==""&&(!/^[0-9]{1,7}$/.test(min)||Number(min)>1000000||reported==="missing"))
+        ||!/^[1-9][0-9]{0,4}$/.test(page)){
+        status.textContent="Invalid fiscal period, jurisdiction, evidence, minimum or page. A minimum cannot be used with not-reported values.";
+        return;
+    }
+    try{
+        const pin=historicalCapacityPins[source.key],evidence=await historicalCapacityEvidence(source,signal);
+        if(epoch!==sequence||signal.aborted)return;
+        const periodCounts=new Map(),records=[];
+        for(const id of evidence.byProvider.keys()){
+            const provider=evidence.byId.get(id);
+            for(const row of historicalCapacityForRecord(evidence,provider)){
+                const key=row.period_begin+"/"+row.period_end;
+                periodCounts.set(key,(periodCounts.get(key)||0)+1);
+                if(key===period&&(!state||row.state===state))records.push({provider,row,n:row.measures.available_beds_at_period_end});
+            }
+        }
+        const periods=new Set([...periodCounts].filter(([,count])=>count>=2).map(([key])=>key));
+        const form=el("form",undefined,"toolbar historical-capacity-filters");
+        const periodsControl=options("Exact fiscal period","period",[["","Choose exact dates"],...[...periods].sort().reverse().map(key=>[key,key.replace("/"," to ")])],period);
+        periodsControl.classList.add("historical-capacity-period");
+        periodsControl.querySelector("select").required=true;
+        const filter=options("Historical bed evidence","reported",[["all","Any report"],["numeric","Numeric value"],["missing","Not reported"]],reported);
+        const bound=input("Minimum reported available beds","min",min);
+        const number=bound.querySelector("input");number.type="number";number.min="0";number.max="1000000";number.step="1";
+        const sync=()=>{number.disabled=filter.querySelector("select").value==="missing";if(number.disabled)number.value=""};
+        filter.addEventListener("change",sync);sync();
+        form.append(periodsControl,options("State / territory","state",[["","All jurisdictions"],...states.map(s=>[s,s])],state),
+            filter,bound,el("button","Find matching reports"),anchor("Clear filters",route("historical-capacity",{source:source.key})));
+        form.addEventListener("submit",event=>{
+            event.preventDefault();
+            location.hash=route("historical-capacity",{source:source.key,...Object.fromEntries(new FormData(form))});
+        });
+        status.before(form);
+        const traces=add(el("div",undefined,"links"),anchor("Official CMS cost-report data",pin.official,true),anchor("Source qualification run "+pin.run,"https://github.com/JeremyHennessy/FacilitySignal/actions/runs/"+pin.run,true));
+        if(!period||!periods.has(period)){
+            status.textContent=period?"That exact fiscal period is not shared by at least two providers in this published report subset.":"Choose exact fiscal dates to see matching reports.";
+            status.dataset.evidence=period?"no-period":"choose-period";
+            app.append(traces);
+            return;
+        }
+        const filtered=records.filter(({n})=>(reported==="all"||reported==="numeric"&&n!==null||reported==="missing"&&n===null)
+            &&(min===""||n!==null&&n>=Number(min))).sort((a,b)=>a.provider.name.localeCompare(b.provider.name,"en")||a.row.ccn.localeCompare(b.row.ccn));
+        const pages=Math.max(1,Math.ceil(filtered.length/limit)),current=Number(page);
+        if(current>pages){status.textContent="That results page is unavailable. Apply the filters again to start on page 1.";app.append(traces);return}
+        status.dataset.evidence="ready";status.dataset.total=String(filtered.length);
+        status.textContent=N.format(filtered.length)+" matching reports of "+N.format(records.length)+" in the published subset for "+period.replace("/"," to ")+" and the selected jurisdiction.";
+        if(filtered.length){
+            const rows=filtered.slice((current-1)*limit,current*limit).map(({provider,row,n})=>[
+                add(el("div"),anchor(provider.name,route("detail",{source:source.key,id:provider.ccn,state:provider.state,section:"services",return:localResearchReturn(location.hash)})),el("small",provider.ccn+" · "+provider.state)),
+                n===null?"Not reported":N.format(n),row.report_key
+            ]);
+            const results=profileEvidenceTable(["Provider / CCN / state","Historical available beds","CMS report number"],rows);
+            results.classList.add("historical-capacity-results");
+            results.setAttribute("aria-label","Matching historical available-bed reports");
+            const pager=el("div",undefined,"pager"),params={source:source.key,period,state,reported,min};
+            pager.append(el("span","Page "+current+" of "+N.format(pages)));
+            if(current>1)pager.append(anchor("Previous",route("historical-capacity",{...params,page:current-1})));
+            if(current<pages)pager.append(anchor("Next",route("historical-capacity",{...params,page:current+1})));
+            app.append(el("p","Results are alphabetical. Unusually large cost-report values can appear; check the referenced CMS report before using them for decisions.","intro"),results,pager);
+        }else app.append(el("p","No matching reports for these filters. Unmatched providers and unreported values do not imply zero beds.","notice"));
+        app.append(el("p","Only matched historical reports are searched. Not reported is separate from a reported zero. To save a result, open its profile and use Summary → Save to research portfolio.","intro"),traces);
+    }catch(e){
+        if(epoch!==sequence||signal.aborted)return;
+        status.dataset.evidence="unavailable";
+        status.textContent="Qualified historical report evidence unavailable. No results or values inferred.";
+    }
 }
 async function historicalCapacityProfile(r,s,signal,epoch){
     const pin=historicalCapacityPins[s.key],section=el("section",undefined,"historical-capacity-profile");
@@ -2010,7 +2100,7 @@ async function procurementResearch(signal,epoch){
 
 function coverageView(view){const own=view==="ownership",items=byFamily(own?"pecos":"qcor");title(own?"Ownership evidence coverage":"Hospital survey coverage",own?"Aggregate PECOS qualification only. Individual ownership records and organizational projections are not published on this public site.":"QCOR survey rows include tags, memos, repeated projections and historical evidence. Correction status is unknown; narrative and row-level workbook data are not published here.");app.append(historicalNote());if(own){app.append(add(el("div",undefined,"links"),anchor("Nursing portfolio research",route("nursing-portfolios"))));const group=el("div",undefined,"metrics");for(const [label,prefix] of [["Hospital enrollment evidence","hospital"],["Skilled nursing enrollment evidence","snf"]]){const family=items.filter(s=>s.key.startsWith(prefix+"-"));const enroll=family.filter(s=>s.key.endsWith("-enrollment")),roles=family.filter(s=>s.key.endsWith("-owner")),changes=family.filter(s=>s.key.endsWith("-chow"));group.append(capacityMetric(label,aggregate(enroll),"Historical source enrollment rows"),capacityMetric(prefix==="hospital"?"Hospital organizational roles":"SNF organizational roles",aggregate(roles),"Organization role source rows; not unique owners"),capacityMetric(prefix==="hospital"?"Hospital ownership changes":"SNF ownership changes",aggregate(changes),"Historical CHOW source rows"))}app.append(group,el("p","Organization research requires a source-family enrollment ID and provider PAC ID relationship, with separate CCN/state corroboration. Individual source relationships remain local-only; no public portfolio can be inferred from these aggregate counts.","intro"))}app.append(table(["Source","Release period","Historical retained rows","Evidence"],sourceRows(items)),el("div",own?"Exact CCN and state candidates do not establish controlling ownership, physical property title, complete portfolios or current operational responsibility.":"Use the official QCOR report for source research. This site does not publish or infer active hospital violations.","notice"))}
 function sourceRegister(p){title("Source register","Discovered sources, historical qualification, and reuse review are separate. A listed source is not necessarily loaded or publicly searchable.");const f=el("form",undefined,"toolbar");f.append(input("Filter source names, publishers or jurisdiction","q",p.q),el("button","Filter"));f.addEventListener("submit",e=>{e.preventDefault();location.hash=route("sources",Object.fromEntries(new FormData(f)))});app.append(f);let overlay=new Map(coverage.sources.map(s=>[s.id,s]));let q=(p.q||"").toLowerCase();let rows=register.sources.filter(s=>!q||[s.id,s.source,s.publisher,s.jurisdiction,s.category].some(x=>String(x).toLowerCase().includes(q)));let page=Math.max(1,Math.min(Math.ceil(rows.length/pageSize)||1,Number(p.page)||1));app.append(el("p",N.format(rows.length)+" source entries · original register preserved"));app.append(table(["Source","Jurisdiction","Qualification","Reuse review","Evidence"],rows.slice((page-1)*pageSize,page*pageSize).map(s=>[s.id+" · "+s.source,s.jurisdiction,overlay.get(s.id)?.private_archive_evidence?.display_status||overlay.get(s.id)?.status||"Discovered / not tested",overlay.get(s.id)?.reuse_review||s.reuse_review,safeExternal(s.source_url)?anchor("Publisher source",safeExternal(s.source_url),true):"See register"])));const pager=el("div",undefined,"pager");if(page>1)pager.append(anchor("Previous",route("sources",{...p,page:page-1})));if(page*pageSize<rows.length)pager.append(anchor("Next",route("sources",{...p,page:page+1})));app.append(pager)}
-async function render(){if(!lock)return;if(active)active.abort();active=new AbortController();const {view,p}=read(),epoch=++sequence;for(const a of document.querySelectorAll("nav[aria-label='Primary navigation'] a")){if(a.getAttribute("href")==="#"+(view==="compare"?"saved-portfolio":view==="detail"?"facilities":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}if(view==="overview")overview();else if(view==="search")await unifiedSearch(p,active.signal,epoch);else if(view==="advanced")await advancedResearch(p,active.signal,epoch);else if(view==="industry")industryResearch(p);else if(view==="procurement")await procurementResearch(active.signal,epoch);else if(view==="saved-portfolio")savedPortfolio(p);else if(view==="compare")await compareFacilities(p,active.signal,epoch);else if(view==="geography")await geography(p,active.signal,epoch);else if(view==="capacity")await capacityExplorer(p,active.signal,epoch);else if(view==="dialysis-services")await dialysisServices(p,active.signal,epoch);else if(view==="hha-services")await hhaServices(p,active.signal,epoch);else if(["services","compliance-research","equipment-environment","data-evidence","nursing-portfolios","hospital-infrastructure","financial-research"].includes(view))await intelligence(view,active.signal,epoch);else if(["facilities","citations"].includes(view))await directory(view,p,active.signal,epoch);else if(view==="certifications")certificationCoverage();else if(view==="detail")await detail(p,active.signal,epoch);else if(["ownership","hospital-surveys"].includes(view))coverageView(view);else if(view==="sources")sourceRegister(p);else title("Page not found","Choose an available workspace from navigation.");}
+async function render(){if(!lock)return;if(active)active.abort();active=new AbortController();const {view,p}=read(),epoch=++sequence;for(const a of document.querySelectorAll("nav[aria-label='Primary navigation'] a")){if(a.getAttribute("href")==="#"+(view==="compare"?"saved-portfolio":view==="detail"?"facilities":view==="historical-capacity"?"capacity":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}if(view==="overview")overview();else if(view==="search")await unifiedSearch(p,active.signal,epoch);else if(view==="advanced")await advancedResearch(p,active.signal,epoch);else if(view==="industry")industryResearch(p);else if(view==="procurement")await procurementResearch(active.signal,epoch);else if(view==="saved-portfolio")savedPortfolio(p);else if(view==="compare")await compareFacilities(p,active.signal,epoch);else if(view==="geography")await geography(p,active.signal,epoch);else if(view==="capacity")await capacityExplorer(p,active.signal,epoch);else if(view==="historical-capacity")await historicalCapacityDiscovery(p,active.signal,epoch);else if(view==="dialysis-services")await dialysisServices(p,active.signal,epoch);else if(view==="hha-services")await hhaServices(p,active.signal,epoch);else if(["services","compliance-research","equipment-environment","data-evidence","nursing-portfolios","hospital-infrastructure","financial-research"].includes(view))await intelligence(view,active.signal,epoch);else if(["facilities","citations"].includes(view))await directory(view,p,active.signal,epoch);else if(view==="certifications")certificationCoverage();else if(view==="detail")await detail(p,active.signal,epoch);else if(["ownership","hospital-surveys"].includes(view))coverageView(view);else if(view==="sources")sourceRegister(p);else title("Page not found","Choose an available workspace from navigation.");}
 $("global-search").addEventListener("submit",e=>{e.preventDefault();let q=$("global-q").value.trim();location.hash=route("search",{field:/^\d{5}$/.test(q)?"zip":/^(?=.*[0-9])[A-Za-z0-9]{6}$/.test(q)?"id":"name",q})});
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("workspace").focus()});
 const mobileSelect=$("mobile-route"),primaryNav=document.querySelector("nav[aria-label='Primary navigation']");
@@ -2018,7 +2108,7 @@ for(const item of primaryNav.children){
     if(item.matches("a")){const o=el("option",item.textContent);o.value=item.getAttribute("href");mobileSelect.append(o)}
     else if(item.matches("details")){const group=el("optgroup");group.label=item.querySelector("summary").textContent;for(const a of item.querySelectorAll("a")){const o=el("option",a.textContent);o.value=a.getAttribute("href");group.append(o)}mobileSelect.append(group)}
 }
-function syncMobileRoute(){const {view}=read();const target=view==="detail"?"#facilities":view==="compare"?"#saved-portfolio":"#"+view;
+function syncMobileRoute(){const {view}=read();const target=view==="detail"?"#facilities":view==="compare"?"#saved-portfolio":view==="historical-capacity"?"#capacity":"#"+view;
     const activeLink=[...primaryNav.querySelectorAll("a")].find(a=>a.getAttribute("href")===target);
     for(const group of primaryNav.querySelectorAll("details"))group.open=!!activeLink&&group.contains(activeLink);
     if([...mobileSelect.options].some(o=>o.value===target))mobileSelect.value=target;
