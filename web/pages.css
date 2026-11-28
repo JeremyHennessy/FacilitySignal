@@ -205,3 +205,12 @@ aside nav>.nav-group{border-top:1px solid #345064;margin-top:3px;padding-top:3px
 .advanced-fire-filter:not([hidden]){display:grid;grid-template-columns:minmax(14rem,22rem) minmax(0,1fr);gap:8px 16px;align-items:end}
 .advanced-fire-filter .intro{font-size:12px;margin:0}
 @media(max-width:950px){.advanced-fire-filter:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+
+
+/* Keep the exact dates and comparison values visible in historical bed discovery. */
+.historical-capacity-results table{table-layout:fixed;min-width:0}
+.historical-capacity-results :is(th,td):nth-child(n){min-width:0;overflow-wrap:anywhere}
+.historical-capacity-results th:first-child{width:48%}
+.historical-capacity-results th:nth-child(2){width:28%}
+.historical-capacity-filters .historical-capacity-period{flex-basis:230px}
+@media(max-width:900px){.historical-capacity-filters .historical-capacity-period{flex:1 0 100%}}
