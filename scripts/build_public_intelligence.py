@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from urllib.parse import urlencode
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(path):
@@ -148,6 +149,49 @@ def iqies_service_groups(evidence, source_pin):
         or sum(totals.values())!=receipt["observations"]):
         raise ValueError("iQIES service totals do not reconcile")
     return groups
+
+VHA_OP22_RECEIPT = ROOT/"research/cms_vha_op22_national_coverage_20261128.json"
+VHA_OP22_RECEIPT_SHA256 = "d4243a3cc7ee8259d44d446bf70f1a2a569f0fd9b98eb72ac0109462d4d558d6"
+VHA_OP22_RUN = 46165210618
+
+
+def vha_op22_group(receipt_bytes):
+    """Expose only reviewed aggregate counts, preserving the scope of footnote 24."""
+    if hashlib.sha256(receipt_bytes).hexdigest()!=VHA_OP22_RECEIPT_SHA256:
+        raise ValueError("CMS VHA OP-22 aggregate receipt changed")
+    r=json.loads(receipt_bytes)
+    n=r["returned_rows"]
+    full=r["score_lexical_states"]
+    parent=r["footnote_24_rows_including_additional_codes"]
+    parent_unavailable=r["footnote_24_not_available_score_rows"]
+    matched=r["join_scope"]["VA_cohort_exact_state"]
+    if (r["source"]["release"]!="2026-11-12" or r["date_windows"]!={"2024-01-01 to 2024-12-31":n}
+        or n!=r["publisher_reported_match_count"] or n!=r["unique_literal_facility_ids"]
+        or n!=matched or sum(full.values())!=n or full["blank"]!=0
+        or parent!=parent_unavailable+r["footnote_24_numeric_score_rows"] or parent_unavailable>full["not_available"]):
+        raise ValueError("CMS VHA OP-22 coverage does not reconcile")
+    filter_query=urlencode({
+        "conditions[0][property]":"measure_id","conditions[0][value]":"OP-22","conditions[0][operator]":"="
+    })
+    return {
+        "id":"vha-op22-coverage","title":"VA emergency department reporting coverage (OP-22)",
+        "note":("Jan. 1 to Dec. 31, 2024, in the Nov. 12, 2026 CMS release. OP-22 measures the share of emergency "
+                "department patients who left before being seen. This table counts records, not patients or rates. "
+                "Footnote 24 means CMS combined results with a VHA administrative parent. A missing footnote 24 does not "
+                "establish a standalone site result. Not available is not zero. No current service or performance comparison is implied."),
+        "run":VHA_OP22_RUN,
+        "source":r["source"]["catalog"]+"?"+filter_query,
+        "columns":["Coverage in the reviewed release","Records"],
+        "rows":[
+            ["CMS OP-22 records",n],
+            ["Exact VA directory ID and state matches",matched],
+            ["Numeric result reported",full["numeric"]],
+            ["Result not available for the period",full["not_available"]],
+            ["Combined with a VHA administrative parent (footnote 24)",parent],
+            ["Of those combined records, result not available",parent_unavailable],
+        ]
+    }
+
 
 def build(ledger,cap,spec,data_use=None):
     epa=next(x for x in ledger["sources"] if x["id"]=="FS-157")
@@ -298,7 +342,16 @@ def main():
     a=p.parse_args()
     obj=build(read(ROOT/"research/coverage_status.json"),read(ROOT/"research/public_capability_audit_20261126.json"),read(ROOT/"scripts/public_intelligence_spec.json"))
     out=ROOT/"web/public-intelligence.json"
+    sidecar=ROOT/"web/vha-op22-coverage.json"
+    aggregate={"version":1,"scope":"historical CMS VHA OP-22 aggregate coverage","receipt_sha256":VHA_OP22_RECEIPT_SHA256,
+               "group":vha_op22_group(VHA_OP22_RECEIPT.read_bytes())}
+    payload=(json.dumps(aggregate,indent=2,ensure_ascii=False)+"\n").encode("utf-8")
     if a.check:
         if read(out)!=obj:raise SystemExit("Public intelligence projection differs from selected qualification evidence")
-    else:out.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+        if sidecar.read_bytes()!=payload:raise SystemExit("VHA OP-22 aggregate projection differs from qualified evidence")
+        if 'const vhaOp22CoveragePin="'+hashlib.sha256(payload).hexdigest()+'";' not in (ROOT/"web/pages.js").read_text():
+            raise SystemExit("Renderer does not pin the exact VHA OP-22 aggregate")
+    else:
+        out.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+        sidecar.write_bytes(payload)
 if __name__=="__main__":main()

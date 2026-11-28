@@ -2,7 +2,7 @@
 import json,os,subprocess,time
 from pathlib import Path
 from urllib.request import urlopen
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 from pages_navigation import open_workspace
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -10,6 +10,9 @@ URL="http://127.0.0.1:8095/"
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"intelligence-evidence"
 OUT.mkdir(exist_ok=True)
 evidence=json.loads((ROOT/"web/public-intelligence.json").read_text())
+op22=json.loads((ROOT/"web/vha-op22-coverage.json").read_text())["group"]
+op22_title=op22["title"]
+archived_group_count=next(len(s["groups"]) for s in evidence["sections"] if s["id"]=="data-evidence")
 server=subprocess.Popen(["python","-m","http.server","8095","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
     for _ in range(100):
@@ -32,8 +35,9 @@ try:
                 page.get_by_role("heading",name=section["title"],exact=True).wait_for()
                 page.locator("tbody tr").first.wait_for()
                 tables=page.locator("#app .table-wrap")
-                assert tables.count()==len(section["groups"])
-                for i,g in enumerate(section["groups"]):
+                groups=[op22,*section["groups"]] if section["id"]=="data-evidence" else section["groups"]
+                assert tables.count()==len(groups)
+                for i,g in enumerate(groups):
                     actual=[r.locator("th,td").all_inner_texts() for r in tables.nth(i).locator("tbody tr").all()]
                     expected=[["—" if v is None else f"{v:,}" if type(v) is int else v for v in row] for row in g["rows"]]
                     assert actual==expected,(section["id"],i,actual,expected)
@@ -62,7 +66,30 @@ try:
             page.get_by_role("link",name="Search reported public capacity").click()
             page.get_by_role("columnheader",name="Certified beds",exact=True).wait_for()
             page.close()
-        (OUT/"report.json").write_text(json.dumps({"aggregate_only":True,"checks":checked},indent=2))
+        page=b.new_page()
+        for status,body in ((404,b""),(200,(ROOT/"web/vha-op22-coverage.json").read_bytes()+b" ")):
+            pattern="**/web/vha-op22-coverage.json*"
+            page.route(pattern,lambda route:route.fulfill(status=status,content_type="application/json",body=body))
+            page.goto(URL+"#data-evidence")
+            page.reload()
+            page.get_by_role("heading",name="National integration and identity evidence",exact=True).wait_for()
+            assert page.get_by_role("heading",name=op22_title,exact=True).count()==0
+            assert page.locator("#app .table-wrap").count()==archived_group_count
+            page.unroute(pattern)
+        page.close()
+        # Hold the optional request open; the core workspace must still appear promptly.
+        page=b.new_page()
+        stalled=[]
+        page.route("**/web/vha-op22-coverage.json*",lambda route:stalled.append(route))
+        page.goto(URL+"#data-evidence")
+        page.get_by_role("heading",name="National integration and identity evidence",exact=True).wait_for(timeout=4000)
+        assert stalled and page.get_by_role("heading",name=op22_title,exact=True).count()==0
+        assert page.locator("#app .table-wrap").count()==archived_group_count
+        for pending in stalled:
+            try:pending.abort()
+            except PlaywrightError:pass  # The browser may already have canceled the timed-out request.
+        page.close()
+        (OUT/"report.json").write_text(json.dumps({"aggregate_only":True,"checks":checked,"vha_op22_fallbacks":["absent","checksum mismatch","stalled request"]},indent=2))
         print("PUBLIC_INTELLIGENCE_BROWSER_PASS",json.dumps(checked),flush=True)
         b.close()
 finally:

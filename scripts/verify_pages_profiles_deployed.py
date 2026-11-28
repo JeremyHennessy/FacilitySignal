@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 URL="https://jeremyhennessy.github.io/FacilitySignal/"
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"deployed-profile-evidence"
 OUT.mkdir(exist_ok=True)
-assets=["index.html","web/pages.js","web/pages.css","web/public-intelligence.json"]
+assets=["index.html","web/pages.js","web/pages.css","web/public-intelligence.json","web/vha-op22-coverage.json"]
 def digest(v):return hashlib.sha256(v).hexdigest()
 expected={name:digest((ROOT/name).read_bytes()) for name in assets}
 revision=os.environ.get("GITHUB_SHA","local")
@@ -32,7 +32,10 @@ with sync_playwright() as p:
             page.goto(URL+"?rev="+revision+"#"+section["id"])
             page.get_by_role("heading",name=section["title"],exact=True).wait_for()
             page.locator("tbody tr").first.wait_for()
-            assert page.locator("#app .table-wrap").count()==len(section["groups"])
+            extra_groups=1 if section["id"]=="data-evidence" else 0
+            if extra_groups:
+                page.get_by_role("heading",name="VA emergency department reporting coverage (OP-22)",exact=True).wait_for()
+            assert page.locator("#app .table-wrap").count()==len(section["groups"])+extra_groups
         page.goto(URL+"?rev="+revision+"#detail?"+urlencode({"source":"nursing","id":provider["ccn"],"state":provider["state"],"section":"sources"}))
         page.get_by_role("heading",name="Evidence availability for this record").wait_for()
         assert page.get_by_role("navigation",name="Facility evidence sections").count()==1
