@@ -913,6 +913,7 @@ function profileGrid(r,s,f){
     return grid
 }
 const historicalCapacityPins=Object.freeze({"hospital":{"form":"hospital","payload":"48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5","rows":3561,"providers":3508,"directory":"222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a","release":"2026-11-12","directoryRows":5435,"fields":["available_beds_at_period_end"],"source":"bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782","run":45872218782,"official":"https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report"},"nursing":{"form":"snf","payload":"fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f","rows":13408,"providers":12894,"directory":"36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce","release":"2026-10-28","directoryRows":14686,"fields":["available_beds_at_period_end","available_bed_days"],"source":"adcef64de8d15b772aa37ca03bba162e78f781d22198b8fbb478810685e6c05c","run":45872218782,"official":"https://data.cms.gov/provider-compliance/cost-reports/skilled-nursing-facility-cost-report"}});
+const historicalReportPortfolioRoute=route("saved-portfolio",{reports:1});
 function historicalCapacityLink(s,r,p,report=null){
     const label=report?"Open exact report for "+report.period_begin+" to "+report.period_end:"Historical FY2024 cost-report capacity";
     return anchor(label,route("detail",{source:s.key,id:r.ccn,state:r.state,return:localResearchReturn(p?.return),section:"services",report:report?.report_key}))
@@ -1031,7 +1032,7 @@ async function historicalCapacityDiscovery(p,signal,epoch){
             if(current<pages)pager.append(anchor("Next",route("historical-capacity",{...params,page:current+1})));
             app.append(el("p","Results are alphabetical. Unusually large cost-report values can appear; check the referenced CMS report before using them for decisions.","intro"),results,pager);
         }else app.append(el("p","No matching reports for these filters. Unmatched providers and unreported values do not imply zero beds.","notice"));
-        const saveNote=source.key==="hospital"?"Provider links open the exact hospital report. To save the facility, use Summary → Save to research portfolio.":"To save a result, open its profile and use Summary → Save to research portfolio.";
+        const saveNote=source.key==="hospital"?"Open a hospital result to bookmark the exact report. To save the facility instead, use Summary → Save to research portfolio.":"To save a result, open its profile and use Summary → Save to research portfolio.";
         app.append(el("p","Only matched historical reports are searched. Not reported is separate from a reported zero. "+saveNote,"intro"),traces);
     }catch(e){
         if(epoch!==sequence||signal.aborted)return;
@@ -1066,7 +1067,10 @@ async function historicalCapacityProfile(r,s,signal,epoch,p,requestedReport=null
                 }
                 grid.append(add(el("div"),el("dt","CMS report record number"),el("dd",x.report_key)));
                 item.append(grid);
-                if(s.key==="hospital"&&requestedReport===null)item.append(add(el("p"),historicalCapacityLink(s,r,p,x)));
+                if(s.key==="hospital"){
+                    if(requestedReport===null)item.append(add(el("p"),historicalCapacityLink(s,r,p,x)));
+                    else item.append(historicalReportBookmarkControls({source:s.key,ccn:x.ccn,state:x.state,report_key:x.report_key,pack:pin.payload}));
+                }
                 section.append(item)
             }
         }
@@ -1970,11 +1974,15 @@ function profileSources(s,r,f){
 async function detail(p,signal,epoch){
     const s=providerSources().find(s=>s.key===p.source);
     title("Source record","Exact source identifier lookup. This is not a canonical property or controlling-ownership determination.");
-    const isReportLink=Object.hasOwn(p,"report");
+    const fromReportPortfolio=p.return===historicalReportPortfolioRoute;
+    const pinnedReport=Object.hasOwn(p,"report_pack");
+    const isReportLink=Object.hasOwn(p,"report")||pinnedReport;
     if(isReportLink){
         const args=new URLSearchParams(location.hash.slice(1).split("?",2)[1]);
         if(s?.key!=="hospital"||p.section!=="services"||!/^[0-9A-Z]{6}$/.test(p.id||"")||!states.includes(p.state)
-            ||!/^[0-9]{1,20}$/.test(p.report)||["source","id","state","section","report"].some(k=>args.getAll(k).length!==1)){
+            ||!/^[0-9]{1,20}$/.test(p.report)||["source","id","state","section","report"].some(k=>args.getAll(k).length!==1)
+            ||(fromReportPortfolio&&!pinnedReport)
+            ||(pinnedReport&&(args.getAll("report_pack").length!==1||p.report_pack!==historicalCapacityPins.hospital.payload))){
             app.append(unavailableHospitalReport());return
         }
     }
@@ -1995,8 +2003,9 @@ async function detail(p,signal,epoch){
         const meta=el("div",undefined,"profile-meta");
         meta.append(el("span",names[s.key]),el("span","CCN "+p.id),el("span","Source release "+s.release),el("span",N.format(result.total)+" matching source record(s)"));
         app.append(meta);
-        const back=localResearchReturn(p.return),links=el("div",undefined,"links");
-        links.append(anchor(back?"Back to results":"Back to directory",back||route("facilities",{source:s.key,state:p.state})),sourceLink(s));app.append(links,profileNav(p,section));
+        const back=isReportLink&&fromReportPortfolio?historicalReportPortfolioRoute:localResearchReturn(p.return),links=el("div",undefined,"links");
+        const backLabel=back===historicalReportPortfolioRoute?"Back to report bookmarks":back?"Back to results":"Back to directory";
+        links.append(anchor(backLabel,back||route("facilities",{source:s.key,state:p.state})),sourceLink(s));app.append(links,profileNav(p,section));
         if(isReportLink){
             const report=await historicalCapacityProfile(first,s,signal,epoch,p,p.report);
             if(!report||epoch!==sequence||signal.aborted)return;
@@ -2080,6 +2089,88 @@ async function detail(p,signal,epoch){
     }catch(e){if(epoch!==sequence||e.name==="AbortError")return;title("Source record","Provider evidence unavailable.");app.append(isReportLink?unavailableHospitalReport():errorBox(s,e))}
 }
 
+// Session-independent browser bookmarks are separate from saved facilities and contain identifiers only.
+const reportBookmarkKey="facilitysignal.public.hospital-report-bookmarks.v1",reportBookmarkLimit=50,reportBookmarkMaxChars=10000;
+const reportBookmarkId=r=>[r.pack,r.source,r.state,r.ccn,r.report_key].join(":");
+function validateHistoricalReportBookmarks(rows){
+    if(!Array.isArray(rows)||rows.length>reportBookmarkLimit||rows.some(r=>
+        !dialysisKeys(r,["source","ccn","state","report_key","pack"])||r.source!=="hospital"
+        ||typeof r.ccn!=="string"||!/^[0-9A-Z]{6}$/.test(r.ccn)||!states.includes(r.state)
+        ||typeof r.report_key!=="string"||!/^[0-9]{1,20}$/.test(r.report_key)
+        ||typeof r.pack!=="string"||!/^[0-9a-f]{64}$/.test(r.pack))
+        ||new Set(rows.map(reportBookmarkId)).size!==rows.length)throw Error("Invalid historical report bookmarks");
+    return rows
+}
+function readHistoricalReportBookmarks(){
+    const raw=localStorage.getItem(reportBookmarkKey);
+    if(raw===null)return [];
+    if(raw.length>reportBookmarkMaxChars)throw Error("Historical report bookmark storage exceeds limit");
+    return validateHistoricalReportBookmarks(JSON.parse(raw))
+}
+function writeHistoricalReportBookmarks(rows){
+    localStorage.setItem(reportBookmarkKey,JSON.stringify(validateHistoricalReportBookmarks(rows)))
+}
+function historicalReportBookmarkControls(record){
+    const controls=el("div",undefined,"historical-report-bookmark-controls");
+    const button=el("button","Bookmark this report"),status=el("p","","intro");button.type="button";status.setAttribute("role","status");
+    controls.append(add(el("div",undefined,"links"),button,anchor("Open report bookmarks",historicalReportPortfolioRoute)),status);
+    const refresh=()=>{
+        try{
+            const rows=readHistoricalReportBookmarks(),saved=rows.some(r=>reportBookmarkId(r)===reportBookmarkId(record));
+            button.disabled=saved||rows.length>=reportBookmarkLimit;
+            button.textContent=saved?"Report bookmarked":"Bookmark this report";
+            status.textContent=saved?"Saved in this browser only.":rows.length>=reportBookmarkLimit?"Bookmark limit reached (50 reports).":"";
+        }catch(e){
+            button.disabled=true;status.textContent="Report bookmarks unavailable. Existing browser storage was not changed.";
+        }
+    };
+    button.addEventListener("click",()=>{
+        try{
+            const rows=readHistoricalReportBookmarks();
+            if(!rows.some(r=>reportBookmarkId(r)===reportBookmarkId(record)))writeHistoricalReportBookmarks([...rows,record]);
+            refresh();
+        }catch(e){status.textContent="Unable to bookmark this report. Existing browser storage was not changed."}
+    });
+    refresh();
+    return controls
+}
+function savedHistoricalReportBookmarks(open){
+    const panel=el("details",undefined,"dossier-coverage saved-historical-report-bookmarks"),summary=el("summary");
+    panel.open=open;
+    const body=el("div");
+    panel.append(summary,body);
+    const draw=()=>{
+        summary.textContent="Hospital report bookmarks";
+        body.replaceChildren(el("p","Saved in this browser only, separate from the facility list below. Bookmarks store report identifiers, not addresses or bed counts. Open a bookmark to recheck the published evidence.","intro"));
+        try{
+            const rows=readHistoricalReportBookmarks();
+            summary.textContent+=" ("+N.format(rows.length)+")";
+            if(!rows.length){
+                body.append(el("p","No reports bookmarked.", "notice"),anchor("Find historical hospital reports",route("historical-capacity",{source:"hospital"})));return
+            }
+            const list=el("ul");
+            for(const r of rows){
+                const label="CMS report "+r.report_key+" · CCN "+r.ccn+" · "+r.state;
+                const item=el("li"),actions=el("div",undefined,"links");
+                if(r.pack===historicalCapacityPins.hospital.payload)
+                    actions.append(anchor(label,route("detail",{source:r.source,id:r.ccn,state:r.state,section:"services",report:r.report_key,report_pack:r.pack,return:historicalReportPortfolioRoute})));
+                else actions.append(el("span",label+" · Saved edition no longer available"));
+                const remove=el("button","Remove bookmark");remove.type="button";remove.setAttribute("aria-label","Remove bookmark for "+label);
+                remove.addEventListener("click",()=>{
+                    try{
+                        writeHistoricalReportBookmarks(readHistoricalReportBookmarks().filter(x=>reportBookmarkId(x)!==reportBookmarkId(r)));
+                        draw();summary.focus();
+                    }catch(e){body.append(el("p","Unable to remove bookmark. Existing browser storage was not changed.","error"))}
+                });
+                list.append(add(item,add(actions,remove)));
+            }
+            body.append(list);
+        }catch(e){body.append(el("p","Report bookmarks unavailable. Existing browser storage was not changed.","error"))}
+    };
+    draw();
+    return panel
+}
+
 // A user-curated list of public source records, not an inferred ownership portfolio.
 // Only a bounded, validated set of source keys and public labels is stored in this browser.
 const portfolioStorageKey="facilitysignal.public.portfolio.v1",portfolioLimit=100;
@@ -2113,6 +2204,7 @@ function downloadResearchCsv(filename,rows){
 function savedPortfolio(p){
     title("Saved facility portfolio","A personal research list of exact public provider source records, not an inferred company or property portfolio. Stored only in this browser; other applications on the same origin may access browser storage. Do not store confidential information here.");
     app.append(add(el("div",undefined,"links"),anchor("Find facilities",route("advanced")),anchor("Nursing chain evidence",route("nursing-portfolios")),anchor("Hospital infrastructure",route("hospital-infrastructure")),anchor("Financial report research",route("financial-research")),anchor("Procurement research",route("procurement"))));
+    app.append(savedHistoricalReportBookmarks(p.reports==="1"));
     let rows;try{rows=readPortfolio()}catch(e){app.append(el("div","Saved portfolio unavailable: browser storage is blocked or invalid. Existing storage was not changed.","error"));return}
     const count=el("p",N.format(rows.length)+" saved source records · maximum "+portfolioLimit,"intro portfolio-count");app.append(count);
     const form=el("form",undefined,"toolbar"),source=options("Saved provider category","source",[["","All categories"],...providerSources().map(s=>[s.key,names[s.key]])],p.source||""),state=options("Saved jurisdiction","state",[["","All jurisdictions"],...states.slice().sort().map(s=>[s,s])],p.state||"");
