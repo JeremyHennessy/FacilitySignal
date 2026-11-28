@@ -4537,5 +4537,76 @@
     "monetary_scale_qualified": false,
     "facility_financial_attribution": false,
     "public_promotion": false
+  },
+  "public_service_zip_coverage_20261128": {
+    "as_of": "2026-11-28",
+    "evidence_commit": "39fa55d429c104f68c0825dc45a08422370abc49",
+    "scope": "Historical source-scoped service ZIP count derivatives only; not current availability, patients, territories served, physical locations, or canonical organizations. Public count projections are separate from private archive and national source-record totals. Raw ZIP lists not retained. No additional commercial reuse clearance asserted.",
+    "bins": [
+      "1",
+      "2-10",
+      "11-50",
+      "51-100",
+      "101+"
+    ],
+    "datasets": [
+      {
+        "adapter": "home-health",
+        "dataset": "m5eg-upu5",
+        "catalog": "https://data.cms.gov/provider-data/dataset/m5eg-upu5",
+        "release": "2026-10-21",
+        "modified": "2026-09-21",
+        "source_rows": 581387,
+        "matched_distinct_provider_zip_rows": 581387,
+        "unmatched_source_rows": 0,
+        "directory_records": 12409,
+        "matched_directory_records": 12409,
+        "unmatched_directory_records": 0,
+        "count_distribution": [
+          1243,
+          1297,
+          5778,
+          2788,
+          1303
+        ],
+        "pack": "web/home-health-service-zip-counts.json",
+        "pack_sha256": "e69a8ed6b73825728a958a2d877f670aca62b4495faf0922d79649fa0bdf47db",
+        "evidence_doc": "docs/home-health-national-service-zip-counts-20261128.md",
+        "candidate": "39cfcf89914e2de125a04b9a4f722ba6f7682e44",
+        "pr": 160,
+        "verification_run": 46179864242,
+        "browser_candidate_run": 46179864297
+      },
+      {
+        "adapter": "hospice",
+        "dataset": "95rg-2usp",
+        "catalog": "https://data.cms.gov/provider-data/dataset/95rg-2usp",
+        "release": "2026-11-20",
+        "modified": "2026-11-05",
+        "source_rows": 278274,
+        "matched_distinct_provider_zip_rows": 258138,
+        "unmatched_source_rows": 20136,
+        "directory_records": 6470,
+        "matched_directory_records": 5790,
+        "unmatched_directory_records": 680,
+        "count_distribution": [
+          94,
+          783,
+          3167,
+          1233,
+          513
+        ],
+        "pack": "web/hospice-service-zip-counts.json",
+        "pack_sha256": "f3edf9398732d0a1b983fe51663c13a50f7e0d3e31b2ab491d63e6b747531e1d",
+        "evidence_doc": "docs/hospice-national-zip-counts-20261128.md",
+        "candidate": "2ab1ac439fc6744ce000e6798931ebbcbc56bdf5",
+        "pr": 157,
+        "verification_run": 46177315407,
+        "browser_candidate_run": 46177315530
+      }
+    ],
+    "cross_category_literal_ccn_overlap": 0,
+    "overlap_limit": "No literal intersection in these two count packs is not proof of distinct physical sites, owners or organizations.",
+    "deployment_status": "Merged candidate browser checks passed; latest ordinary-live visual inspection not established by this audit."
   }
 }
