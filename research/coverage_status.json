@@ -153,7 +153,32 @@
     },
     {
       "id": "FS-012",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "publisher_documentation_review": {
+        "reviewed_on": "2026-11-28",
+        "catalog": "https://catalog.data.gov/dataset/va-facilities-api",
+        "api_documentation": "https://developer.va.gov/explore/facilities/docs/facilities",
+        "catalog_access": "public",
+        "catalog_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "production_access": "API key and production approval required; no authorized key established in this pass",
+        "native_identifier": "vha_<stationNumber>",
+        "identifier_policy": "https://department.va.gov/financial-policy-documents/financial-document/chapter-08-vas-accounting-classification-structure/",
+        "limit": "Native station and substation identifiers are not CMS IDs, campus IDs or parcel IDs. Multiple stations can share a location; suffixes may represent separate components or reporting arrangements. No key request, API acquisition or commercial reuse approval."
+      },
+      "related_source_evidence": {
+        "dataset": "VA Community Care Comparison (VAC3), FY2026 Q1",
+        "status": "aggregate_title_coverage_qualified",
+        "evidence_path": "research/vac3_fy2026q1_title_coverage.json",
+        "evidence_commit": "ec1864d1c4b4d78f7d021622a08c3df5c16d2e26",
+        "evidence_blob": "f2073ee65d825b39ac97c48009b8f13f876112e9",
+        "qualification_run": 46158949574,
+        "archive_sha256": "5652b770c67e66bae74975b77a3fb4657b667a0b4dff33cefd1cf36a1e9f29c5",
+        "workbooks_screened": 132,
+        "exact_cms_va_title_intersection": 132,
+        "provider_identity_joins": 0,
+        "published_metrics": 0,
+        "limit": "Separate publisher archive; not acquisition of FS-012 Facilities API. Title equivalence is not station, property or current relationship verification."
+      }
     },
     {
       "id": "FS-013",
