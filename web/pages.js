@@ -1189,6 +1189,59 @@ async function appendHospiceNationalZipCount(parent,s,r,signal,epoch){
         }
     }
 }
+const hhaNationalZip=Object.freeze({
+    catalog:"m5eg-upu5", modified:"2026-09-21", rows:581387,
+    source:"2cffedfa197d19df8f01c66fba5dcd3bd602d1fdd3ba1b5410a3e4c0dd5acf6f",
+    payload:"e69a8ed6b73825728a958a2d877f670aca62b4495faf0922d79649fa0bdf47db"
+});
+async function appendHhaNationalZipCount(section,s,r,signal,epoch){
+    const d=hhaRelease,n=hhaNationalZip;
+    if(s.key!=="home-health"||s.release!==d.release||!states.includes(r.state)||!/^[0-9A-Z]{6}$/.test(r.ccn)||signal.aborted)return;
+    section.dataset.hhaNationalZip="verifying";
+    const request=new AbortController(),abort=()=>request.abort(),timer=setTimeout(abort,2200);
+    signal.addEventListener("abort",abort,{once:true});
+    try{
+        const [directory,pack]=await Promise.all([
+            exactJson("web/public-directory/home-health.json",d.provider,request.signal),
+            exactJson("web/home-health-service-zip-counts.json?v="+n.payload.slice(0,16),n.payload,request.signal)
+        ]);
+        if(request.signal.aborted||epoch!==sequence)return;
+        if(directory.source!=="home-health"||directory.release!==d.release||directory.row_count!==d.rows
+            ||!Array.isArray(directory.records)||directory.records.length!==d.rows)throw Error("Directory lineage");
+        const byId=new Map(directory.records.map(row=>[row.ccn,row])),ref=byId.get(r.ccn);
+        if(byId.size!==d.rows||!ref||["state","name","address","city","zip"].some(k=>ref[k]!==r[k]))throw Error("Exact identity");
+        if(!dialysisKeys(pack,["format_version","dataset","publisher_release","publisher_modified","source_sha256","public_home_health_directory_sha256","source_rows","qualified_provider_count","qualified_distinct_provider_zip_rows","unmatched_directory_count","records"])
+            ||pack.format_version!==1||pack.dataset!==n.catalog||pack.publisher_release!==d.release
+            ||pack.publisher_modified!==n.modified||pack.source_sha256!==n.source||pack.public_home_health_directory_sha256!==d.provider
+            ||pack.source_rows!==n.rows||pack.qualified_provider_count!==d.rows||pack.qualified_distinct_provider_zip_rows!==n.rows
+            ||pack.unmatched_directory_count!==0||!pack.records||typeof pack.records!=="object"||Array.isArray(pack.records))throw Error("Count release lineage");
+        const entries=Object.entries(pack.records);
+        if(entries.length!==d.rows||!Object.hasOwn(pack.records,r.ccn)||pack.records["027002"]!==1)throw Error("Count cohort mismatch");
+        let sum=0;
+        for(const [ccn,count] of entries){
+            if(!byId.has(ccn)||!Number.isSafeInteger(count)||count<1||count>n.rows)throw Error("Count outside release scope");
+            sum+=count;
+        }
+        if(sum!==n.rows)throw Error("Count total mismatch");
+        const panel=el("section",undefined,"dossier-evidence hha-national-zip");
+        panel.dataset.evidence="reported";
+        panel.append(el("h2","Historical home health service ZIPs"),
+            el("p","CMS release October 21, 2026","intro"),
+            add(el("dl",undefined,"detail-grid"),add(el("div"),el("dt","Distinct ZIPs in CMS service records"),el("dd",N.format(pack.records[r.ccn])))),
+            el("p","CMS lists a ZIP when an agency reported serving at least one patient there in its assessment data for the collection period. The agency state is not the service ZIP location. This count does not show the number of patients, current availability, or a service boundary.","intro"));
+        const link=anchor("CMS Home Health Care ZIP Codes","https://data.cms.gov/provider-data/dataset/m5eg-upu5",true);
+        link.referrerPolicy="no-referrer";
+        panel.append(add(el("p"),link));section.append(panel);
+        section.dataset.hhaNationalZip="qualified";
+    }catch(e){/* Never present a lost, unverified, or unmatched release as zero. */}
+    finally{
+        clearTimeout(timer);signal.removeEventListener("abort",abort);
+        if(epoch===sequence&&!signal.aborted&&section.dataset.hhaNationalZip==="verifying"){
+            section.dataset.hhaNationalZip="unavailable";
+            section.append(el("p","Historical home health service ZIP evidence unavailable. No count inferred.","notice"));
+        }
+    }
+}
 async function profileService(r,s,f,signal,epoch,p){
     const unit=capacityUnits[s.key];
     const section=el("section");
@@ -1202,7 +1255,7 @@ async function profileService(r,s,f,signal,epoch,p){
     }else section.append(el("div","No qualified, comparable numeric capacity unit is published for this provider category. Any original reported capacity text in Summary is not interpreted as a standardized measurement.","notice"));
     if(historicalCapacityPins[s.key]){const historical=await historicalCapacityProfile(r,s,signal,epoch,p);if(!historical||epoch!==sequence)return null;section.append(historical)}
     if(s.key==="dialysis"){const evidence=await dialysisProfile(r,signal,epoch);if(!evidence||epoch!==sequence)return null;section.append(evidence)}
-    else if(s.key==="home-health"){const evidence=await hhaProfile(r,signal,epoch);if(!evidence||epoch!==sequence)return null;section.append(evidence)}
+    else if(s.key==="home-health"){const evidence=await hhaProfile(r,signal,epoch);if(!evidence||epoch!==sequence)return null;section.append(evidence);void appendHhaNationalZipCount(section,s,r,signal,epoch)}
     else section.append(el("h2","Other service capabilities"),el("div","Individual QIES and iQIES service observations are not published for this source record. National aggregate evidence is available separately; it is not evidence of a particular service at this facility.","notice"),add(el("p"),anchor("National service evidence",route("services"))));
     if(["hospital","dialysis"].includes(s.key)){const inst=await institutionalProfile(r,s,signal,epoch);if(!inst||epoch!==sequence)return null;section.append(inst)}
     if(s.key==="hospice"){
