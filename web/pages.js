@@ -1032,7 +1032,7 @@ async function historicalCapacityDiscovery(p,signal,epoch){
             if(current<pages)pager.append(anchor("Next",route("historical-capacity",{...params,page:current+1})));
             app.append(el("p","Results are alphabetical. Unusually large cost-report values can appear; check the referenced CMS report before using them for decisions.","intro"),results,pager);
         }else app.append(el("p","No matching reports for these filters. Unmatched providers and unreported values do not imply zero beds.","notice"));
-        const saveNote=source.key==="hospital"?"Open a hospital result to bookmark the exact report. To save the facility instead, use Summary → Save to research portfolio.":"Open a result to view the exact skilled nursing report. To save the facility, use Summary → Save to research portfolio.";
+        const saveNote="Open a result to bookmark the exact report. To save the facility instead, use Summary → Save to research portfolio.";
         app.append(el("p","Only matched historical reports are searched. Not reported is separate from a reported zero. "+saveNote,"intro"),traces);
     }catch(e){
         if(epoch!==sequence||signal.aborted)return;
@@ -1068,7 +1068,7 @@ async function historicalCapacityProfile(r,s,signal,epoch,p,requestedReport=null
                 grid.append(add(el("div"),el("dt","CMS report record number"),el("dd",x.report_key)));
                 item.append(grid);
                 if(requestedReport===null)item.append(add(el("p"),historicalCapacityLink(s,r,p,x)));
-                else if(s.key==="hospital")item.append(historicalReportBookmarkControls({source:s.key,ccn:x.ccn,state:x.state,report_key:x.report_key,pack:pin.payload}));
+                else item.append(historicalReportBookmarkControls({source:s.key,ccn:x.ccn,state:x.state,report_key:x.report_key,pack:pin.payload}));
                 section.append(item)
             }
         }
@@ -1979,9 +1979,8 @@ async function detail(p,signal,epoch){
         const args=new URLSearchParams(location.hash.slice(1).split("?",2)[1]);
         if(!s||!Object.hasOwn(historicalCapacityPins,s.key)||p.section!=="services"||!/^[0-9A-Z]{6}$/.test(p.id||"")||!states.includes(p.state)
             ||!/^[0-9]{1,20}$/.test(p.report)||["source","id","state","section","report"].some(k=>args.getAll(k).length!==1)
-            ||((fromReportPortfolio||pinnedReport)&&s.key!=="hospital")
             ||(fromReportPortfolio&&!pinnedReport)
-            ||(pinnedReport&&(args.getAll("report_pack").length!==1||p.report_pack!==historicalCapacityPins.hospital.payload))){
+            ||(pinnedReport&&(args.getAll("report_pack").length!==1||p.report_pack!==historicalCapacityPins[s.key].payload))){
             app.append(unavailableHistoricalReport());return
         }
     }
@@ -2089,25 +2088,27 @@ async function detail(p,signal,epoch){
 }
 
 // Session-independent browser bookmarks are separate from saved facilities and contain identifiers only.
-const reportBookmarkKey="facilitysignal.public.hospital-report-bookmarks.v1",reportBookmarkLimit=50,reportBookmarkMaxChars=10000;
+// Keep the original hospital v1 key and records byte-compatible. Each form has an independent store.
+const reportBookmarkKeys=Object.freeze({hospital:"facilitysignal.public.hospital-report-bookmarks.v1",nursing:"facilitysignal.public.nursing-report-bookmarks.v1"});
+const reportBookmarkLimit=50,reportBookmarkMaxChars=10000;
 const reportBookmarkId=r=>[r.pack,r.source,r.state,r.ccn,r.report_key].join(":");
-function validateHistoricalReportBookmarks(rows){
+function validateHistoricalReportBookmarks(source,rows){
     if(!Array.isArray(rows)||rows.length>reportBookmarkLimit||rows.some(r=>
-        !dialysisKeys(r,["source","ccn","state","report_key","pack"])||r.source!=="hospital"
+        !dialysisKeys(r,["source","ccn","state","report_key","pack"])||r.source!==source
         ||typeof r.ccn!=="string"||!/^[0-9A-Z]{6}$/.test(r.ccn)||!states.includes(r.state)
         ||typeof r.report_key!=="string"||!/^[0-9]{1,20}$/.test(r.report_key)
         ||typeof r.pack!=="string"||!/^[0-9a-f]{64}$/.test(r.pack))
         ||new Set(rows.map(reportBookmarkId)).size!==rows.length)throw Error("Invalid historical report bookmarks");
     return rows
 }
-function readHistoricalReportBookmarks(){
-    const raw=localStorage.getItem(reportBookmarkKey);
+function readHistoricalReportBookmarks(source){
+    const raw=localStorage.getItem(reportBookmarkKeys[source]);
     if(raw===null)return [];
     if(raw.length>reportBookmarkMaxChars)throw Error("Historical report bookmark storage exceeds limit");
-    return validateHistoricalReportBookmarks(JSON.parse(raw))
+    return validateHistoricalReportBookmarks(source,JSON.parse(raw))
 }
-function writeHistoricalReportBookmarks(rows){
-    localStorage.setItem(reportBookmarkKey,JSON.stringify(validateHistoricalReportBookmarks(rows)))
+function writeHistoricalReportBookmarks(source,rows){
+    localStorage.setItem(reportBookmarkKeys[source],JSON.stringify(validateHistoricalReportBookmarks(source,rows)))
 }
 function historicalReportBookmarkControls(record){
     const controls=el("div",undefined,"historical-report-bookmark-controls");
@@ -2115,7 +2116,7 @@ function historicalReportBookmarkControls(record){
     controls.append(add(el("div",undefined,"links"),button,anchor("Open report bookmarks",historicalReportPortfolioRoute)),status);
     const refresh=()=>{
         try{
-            const rows=readHistoricalReportBookmarks(),saved=rows.some(r=>reportBookmarkId(r)===reportBookmarkId(record));
+            const rows=readHistoricalReportBookmarks(record.source),saved=rows.some(r=>reportBookmarkId(r)===reportBookmarkId(record));
             button.disabled=saved||rows.length>=reportBookmarkLimit;
             button.textContent=saved?"Report bookmarked":"Bookmark this report";
             status.textContent=saved?"Saved in this browser only.":rows.length>=reportBookmarkLimit?"Bookmark limit reached (50 reports).":"";
@@ -2125,8 +2126,8 @@ function historicalReportBookmarkControls(record){
     };
     button.addEventListener("click",()=>{
         try{
-            const rows=readHistoricalReportBookmarks();
-            if(!rows.some(r=>reportBookmarkId(r)===reportBookmarkId(record)))writeHistoricalReportBookmarks([...rows,record]);
+            const rows=readHistoricalReportBookmarks(record.source);
+            if(!rows.some(r=>reportBookmarkId(r)===reportBookmarkId(record)))writeHistoricalReportBookmarks(record.source,[...rows,record]);
             refresh();
         }catch(e){status.textContent="Unable to bookmark this report. Existing browser storage was not changed."}
     });
@@ -2139,32 +2140,44 @@ function savedHistoricalReportBookmarks(open){
     const body=el("div");
     panel.append(summary,body);
     const draw=()=>{
-        summary.textContent="Hospital report bookmarks";
+        summary.textContent="Historical report bookmarks";
         body.replaceChildren(el("p","Saved in this browser only, separate from the facility list below. Bookmarks store report identifiers, not addresses or bed counts. Open a bookmark to recheck the published evidence.","intro"));
-        try{
-            const rows=readHistoricalReportBookmarks();
-            summary.textContent+=" ("+N.format(rows.length)+")";
-            if(!rows.length){
-                body.append(el("p","No reports bookmarked.", "notice"),anchor("Find historical hospital reports",route("historical-capacity",{source:"hospital"})));return
+        let total=0,unavailable=false;
+        for(const [source,title] of [["hospital","Hospital reports"],["nursing","Skilled nursing reports"]]){
+            const group=el("section",undefined,"historical-report-bookmark-group");
+            group.dataset.source=source;
+            group.append(el("h2",title));body.append(group);
+            try{
+                const rows=readHistoricalReportBookmarks(source);
+                total+=rows.length;
+                if(!rows.length){
+                    const empty=source==="hospital"?"No reports bookmarked.":"No skilled nursing reports bookmarked.";
+                    group.append(el("p",empty,"notice"),anchor("Find historical "+(source==="hospital"?"hospital":"skilled nursing")+" reports",route("historical-capacity",{source})));
+                    continue
+                }
+                const list=el("ul");
+                for(const r of rows){
+                    const label="CMS report "+r.report_key+" · CCN "+r.ccn+" · "+r.state;
+                    const item=el("li"),actions=el("div",undefined,"links");
+                    if(r.pack===historicalCapacityPins[source].payload)
+                        actions.append(anchor(label,route("detail",{source:r.source,id:r.ccn,state:r.state,section:"services",report:r.report_key,report_pack:r.pack,return:historicalReportPortfolioRoute})));
+                    else actions.append(el("span",label+" · Saved edition no longer available"));
+                    const remove=el("button","Remove bookmark");remove.type="button";remove.setAttribute("aria-label","Remove bookmark for "+label);
+                    remove.addEventListener("click",()=>{
+                        try{
+                            writeHistoricalReportBookmarks(source,readHistoricalReportBookmarks(source).filter(x=>reportBookmarkId(x)!==reportBookmarkId(r)));
+                            draw();summary.focus();
+                        }catch(e){group.append(el("p","Unable to remove bookmark. Existing browser storage was not changed.","error"))}
+                    });
+                    list.append(add(item,add(actions,remove)));
+                }
+                group.append(list);
+            }catch(e){
+                unavailable=true;
+                group.append(el("p","Report bookmarks unavailable. Existing browser storage was not changed.","error"))
             }
-            const list=el("ul");
-            for(const r of rows){
-                const label="CMS report "+r.report_key+" · CCN "+r.ccn+" · "+r.state;
-                const item=el("li"),actions=el("div",undefined,"links");
-                if(r.pack===historicalCapacityPins.hospital.payload)
-                    actions.append(anchor(label,route("detail",{source:r.source,id:r.ccn,state:r.state,section:"services",report:r.report_key,report_pack:r.pack,return:historicalReportPortfolioRoute})));
-                else actions.append(el("span",label+" · Saved edition no longer available"));
-                const remove=el("button","Remove bookmark");remove.type="button";remove.setAttribute("aria-label","Remove bookmark for "+label);
-                remove.addEventListener("click",()=>{
-                    try{
-                        writeHistoricalReportBookmarks(readHistoricalReportBookmarks().filter(x=>reportBookmarkId(x)!==reportBookmarkId(r)));
-                        draw();summary.focus();
-                    }catch(e){body.append(el("p","Unable to remove bookmark. Existing browser storage was not changed.","error"))}
-                });
-                list.append(add(item,add(actions,remove)));
-            }
-            body.append(list);
-        }catch(e){body.append(el("p","Report bookmarks unavailable. Existing browser storage was not changed.","error"))}
+        }
+        if(!unavailable)summary.textContent+=" ("+N.format(total)+")";
     };
     draw();
     return panel

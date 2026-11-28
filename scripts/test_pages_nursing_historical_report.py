@@ -69,7 +69,7 @@ def run(base, local):
         expect(panel.get_by_role("link", name="Official CMS cost-report data", exact=True)).to_have_attribute(
             "href", "https://data.cms.gov/provider-compliance/cost-reports/skilled-nursing-facility-cost-report")
         expect(panel.get_by_text("current certified beds are not inferred from these reports", exact=False)).to_be_visible()
-        expect(page.locator(".historical-report-bookmark-controls")).to_have_count(0)
+        expect(panel.get_by_role("button", name="Bookmark this report", exact=True)).to_be_visible()
         expect(page.get_by_text("Reported capacity and service evidence", exact=True)).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         return panel
@@ -140,7 +140,7 @@ def run(base, local):
                 for override in (
                     {"report": foreign["report_key"]}, {"report": "0"}, {"state": "NY"}, {"state": ""},
                     {"source": "hospital"}, {"source": "dialysis"}, {"section": "compliance"},
-                    {"report": "1e5"}, {"report": ""}, {"report_pack": HOSPITAL_PIN}, {"report_pack": PINS[PACK]},
+                    {"report": "1e5"}, {"report": ""}, {"report_pack": HOSPITAL_PIN}, {"report_pack": "0" * 64},
                     {"return": "#saved-portfolio?reports=1"},
                 ):
                     page.goto(base + profile({**route, **override}))

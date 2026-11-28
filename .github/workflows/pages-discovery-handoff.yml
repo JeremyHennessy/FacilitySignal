@@ -8,6 +8,8 @@ on:
       - scripts/test_pages_advanced.py
       - scripts/test_pages_historical_capacity_discovery.py
       - scripts/test_pages_nursing_historical_report.py
+      - scripts/test_pages_hospital_report_bookmarks.py
+      - scripts/test_pages_nursing_report_bookmarks.py
       - .github/workflows/pages-discovery-handoff.yml
   workflow_dispatch:
 permissions:
@@ -29,6 +31,8 @@ jobs:
       - run: python scripts/test_pages_advanced.py
       - run: python scripts/test_pages_historical_capacity_discovery.py
       - run: python scripts/test_pages_nursing_historical_report.py
+      - run: python scripts/test_pages_hospital_report_bookmarks.py
+      - run: python scripts/test_pages_nursing_report_bookmarks.py
       - run: python scripts/verify_pages_live_visual.py --local
       - uses: actions/upload-artifact@v4
         if: always()
@@ -39,5 +43,7 @@ jobs:
             ${{ runner.temp }}/advanced-research-evidence/
             ${{ runner.temp }}/historical-capacity-discovery/
             ${{ runner.temp }}/nursing-exact-historical-report/
+            ${{ runner.temp }}/hospital-report-bookmarks/
+            ${{ runner.temp }}/nursing-report-bookmarks/
             ${{ runner.temp }}/pages-live-visual-evidence/
           retention-days: 7
