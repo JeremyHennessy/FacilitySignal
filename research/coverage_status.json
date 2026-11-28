@@ -513,7 +513,47 @@
     },
     {
       "id": "FS-040",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "related_source_attempts": [
+        {
+          "dataset_id": "yd3s-jyhd",
+          "grain": "national_reference",
+          "release": "2026-11-12",
+          "commit": "c25e21dc7f45c4c971f573b69fcfa1bb19fcf39b",
+          "run": 46131236300,
+          "job": 140936612618,
+          "fixture_tests_passed": 5,
+          "status": "blocked_publisher_access",
+          "failed_stage": "initial_metadata",
+          "http_status": 403,
+          "retrieved_rows": 0,
+          "retained_database_rows": 0,
+          "source_sha256": null,
+          "public_promotion": false,
+          "retry_policy": "No repeat acquisition or alternate access without publisher-documented authorization."
+        },
+        {
+          "dataset_id": "77hc-ibv8",
+          "grain": "provider",
+          "release": "2026-11-12",
+          "status": "not_run_prerequisite_blocked",
+          "run": 46131236300,
+          "retrieved_rows": 0,
+          "retained_database_rows": 0,
+          "source_sha256": null,
+          "public_promotion": false
+        },
+        {
+          "dataset_id": "k2ze-bqvw",
+          "grain": "state",
+          "release": "2026-11-12",
+          "status": "discovered_not_tested",
+          "retrieved_rows": 0,
+          "retained_database_rows": 0,
+          "source_sha256": null,
+          "public_promotion": false
+        }
+      ]
     },
     {
       "id": "FS-041",
@@ -567,7 +607,26 @@
       "linkage_evidence": "research/fs043_irf_provider_linkage_20261128.json",
       "retained_database_rows": 0,
       "reuse_review": "pending",
-      "note": "IRF provider quality observations only; 1,222 source-native CCNs match the already qualified same-release IRF directory with exact state/name/address/city/ZIP corroboration. 412 numeric range, 766 single-marker unit tokens and 44 extended-marker candidates. No parent or property linkage, clinical interpretation, durable row retention or public clearance. Other FS-043 quality families remain separate."
+      "note": "IRF provider quality observations only; 1,222 source-native CCNs match the already qualified same-release IRF directory with exact state/name/address/city/ZIP corroboration. 412 numeric range, 766 single-marker unit tokens and 44 extended-marker candidates. No parent or property linkage, clinical interpretation, durable row retention or public clearance. Other FS-043 quality families remain separate.",
+      "related_source_attempts": [
+        {
+          "dataset_id": "nasn-k89k",
+          "grain": "national_benchmark",
+          "release": "2026-09-23",
+          "commit": "79fca8226036445d305f3026343e8042fa73ae75",
+          "run": 46125953372,
+          "job": 140920481548,
+          "fixture_tests_passed": 4,
+          "status": "blocked_publisher_access",
+          "failed_stage": "initial_metadata",
+          "http_status": 403,
+          "retrieved_rows": 0,
+          "retained_database_rows": 0,
+          "source_sha256": null,
+          "public_promotion": false,
+          "retry_policy": "No repeat acquisition or alternate access without publisher-documented authorization."
+        }
+      ]
     },
     {
       "id": "FS-044",
