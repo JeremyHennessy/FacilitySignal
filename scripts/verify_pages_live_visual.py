@@ -42,6 +42,11 @@ INSTITUTIONAL_LABELS={"emergency_services":"Emergency services","chain_owned_or_
 HHA_OBS=json.loads((ROOT/"web/hha-service-evidence.json").read_text())["records"]
 HHA_ROWS=json.loads((ROOT/"web/public-directory/home-health.json").read_text())["records"]
 HHA_PROFILE=next(r for r in HHA_ROWS if HHA_OBS[r["state"]+":"+r["ccn"]]["Nursing Care"]=="dash_marker")
+HHA_MEDICARE_FIXTURES={
+    "hha-medicare-handoff":("017143","AL","https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"),
+    "hha-medicare-abilene":("457383","TX","https://www.medicare.gov/care-compare/details/home-health/457383/view-all?state=TX"),
+    "hha-medicare-lubbock":("457548","TX","https://www.medicare.gov/care-compare/details/home-health/457548/view-all"),
+}
 FEDERAL_AGENCY_ROUTES={
     "federal-lake-city":("10015F","FL","VA facility and services","https://www.va.gov/north-florida-health-care/locations/lake-city-va-medical-center/"),
     "federal-walter-reed":("21007F","MD","Military Health System quality measures","https://health.mil/Military-Health-Topics/Access-Cost-Quality-and-Safety/Patient-Portal-for-MHS-Quality-Patient-Safety-and-Access-Information/See-How-Were-Doing/MTF-Comparer?DmisIds=0067"),
@@ -73,7 +78,8 @@ ROUTES=[
     ("dialysis-services","dialysis-services?field=hmdlys_srvc_sw&evidence=reported_yes",lambda page:page.locator(".dialysis-status[data-ready=true]")),
     ("hha-services","hha-services?field=Nursing+Care&evidence=yes",lambda page:page.locator(".hha-status[data-ready=true]")),
     ("hha-profile","detail?"+urlencode({"source":"home-health","id":HHA_PROFILE["ccn"],"state":HHA_PROFILE["state"],"section":"services"}),lambda page:page.locator(".hha-profile[data-evidence=qualified]")),
-    ("hha-medicare-handoff","detail?source=home-health&id=017143&state=AL&section=sources",lambda page:page.locator(".hha-care-compare[data-evidence='source-link']")),
+    *((name,f"detail?source=home-health&id={ccn}&state={state}&section=sources",lambda page:page.locator(".hha-care-compare[data-evidence='source-link']"))
+      for name,(ccn,state,_) in HHA_MEDICARE_FIXTURES.items()),
     ("dialysis-linked","detail?"+urlencode({"source":"dialysis","id":DIALYSIS_LINKED["ccn"],"state":DIALYSIS_LINKED["state"],"section":"services"}),lambda page:page.locator(".dialysis-profile[data-evidence=corroborated]")),
     ("dialysis-unlinked","detail?"+urlencode({"source":"dialysis","id":DIALYSIS_UNLINKED["ccn"],"state":DIALYSIS_UNLINKED["state"],"section":"services"}),lambda page:page.locator(".dialysis-profile[data-evidence=unlinked]")),
     ("financial-research","financial-research",lambda page:page.get_by_role("heading",name="Home health FY2024 cost-report structure")),
@@ -513,10 +519,10 @@ def run(base,local):
                 if name=="hha-profile":
                     assert page.locator('.hha-profile [data-field="Nursing Care"] dd').inner_text()=="Unknown (source dash)"
                     page.locator(".hha-profile").screenshot(path=str(OUT/f"{width}-hha-profile-evidence.png"))
-                if name=="hha-medicare-handoff":
+                if name in HHA_MEDICARE_FIXTURES:
                     card=page.locator(".hha-care-compare[data-evidence='source-link']")
                     link=card.get_by_role("link",name="Medicare.gov quality details",exact=True)
-                    href="https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"
+                    _,_,href=HHA_MEDICARE_FIXTURES[name]
                     assert link.get_attribute("href")==href and link.get_attribute("referrerpolicy")=="no-referrer"
                     assert "does not verify current services, compliance, service area, or individual care locations." in card.inner_text()
                     projection="web/public-directory/home-health.json"

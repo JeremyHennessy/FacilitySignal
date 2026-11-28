@@ -1914,16 +1914,26 @@ async function irfCareCompareHandoff(s,r,p,signal,epoch){
     }
     return section
 }
-// This Medicare destination was checked against the rendered provider identity; do not generalize to other CCNs.
-const hhaQualityLink=Object.freeze({
-    ccn:"017143",state:"AL",name:"D W MCMILLAN HOME HEALTH",address:"114 W JACKSON STREET",city:"BREWTON",zip:"36426",
-    href:"https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"
+// Individually observed Medicare identities only. Shared agency names do not establish a match.
+const hhaQualityLinks=Object.freeze({
+    "AL:017143":Object.freeze({
+        ccn:"017143",state:"AL",name:"D W MCMILLAN HOME HEALTH",address:"114 W JACKSON STREET",city:"BREWTON",zip:"36426",
+        href:"https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"
+    }),
+    "TX:457383":Object.freeze({
+        ccn:"457383",state:"TX",name:"CAPROCK HOME HEALTH SERVICES INC",address:"749 GATEWAY STREET SUITE 101",city:"ABILENE",zip:"79602",
+        href:"https://www.medicare.gov/care-compare/details/home-health/457383/view-all?state=TX"
+    }),
+    "TX:457548":Object.freeze({
+        ccn:"457548",state:"TX",name:"CAPROCK HOME HEALTH SERVICES INC",address:"8806 UNIVERSITY AVENUE",city:"LUBBOCK",zip:"79423",
+        href:"https://www.medicare.gov/care-compare/details/home-health/457548/view-all"
+    })
 });
 async function hhaCareCompareHandoff(s,r,p,signal,epoch){
-    const pin=hhaRelease,verified=hhaQualityLink,identity=["ccn","state","name","address","city","zip"];
-    if(s.key!=="home-health"||s.release!==pin.release||s.catalog_id!=="6jpm-sxkc"||s.sha256!==pin.source
+    const pin=hhaRelease,verified=hhaQualityLinks[p.state+":"+p.id],identity=["ccn","state","name","address","city","zip"];
+    if(!verified||s.key!=="home-health"||s.release!==pin.release||s.catalog_id!=="6jpm-sxkc"||s.sha256!==pin.source
         ||s.stored_rows!==pin.rows||publicManifest.sources[s.key]?.published_records!==pin.rows
-        ||p.id!==verified.ccn||p.state!==verified.state||identity.some(k=>r[k]!==verified[k]))return null;
+        ||identity.some(k=>r[k]!==verified[k]))return null;
     try{
         const directory=await exactJson("web/public-directory/home-health.json",pin.provider,signal);
         if(epoch!==sequence||signal.aborted)return null;
