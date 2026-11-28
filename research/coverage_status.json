@@ -157,7 +157,7 @@
       "publisher_documentation_review": {
         "reviewed_on": "2026-11-28",
         "catalog": "https://catalog.data.gov/dataset/va-facilities-api",
-        "api_documentation": "https://developer.va.gov/explore/facilities/docs/facilities",
+        "api_documentation": "https://developer.va.gov/explore/api/va-facilities/docs",
         "catalog_access": "public",
         "catalog_license": "https://creativecommons.org/publicdomain/zero/1.0/",
         "production_access": "API key and production approval required; no authorized key established in this pass",
