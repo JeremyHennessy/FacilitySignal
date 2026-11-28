@@ -165,7 +165,24 @@ try:
                 card=page.locator('.federal-hospital-agency[data-evidence="source-link"]')
                 card.wait_for()
                 link=card.get_by_role("link",name=label,exact=True)
-                assert card.get_by_role("link").count()==1
+                assert card.get_by_role("link").count()==(2 if ccn=="10015F" else 1)
+                evidence=card.locator(".vha-op22-source")
+                if ccn=="10015F":
+                    assert evidence.get_by_role("heading",name="Historical CMS emergency department measure",exact=True).count()==1
+                    copy=evidence.inner_text()
+                    assert "Jan. 1 to Dec. 31, 2024" in copy and "footnote 24" in copy
+                    assert "administrative parent" in copy and "not a standalone Lake City rate" in copy
+                    assert "1%" not in copy and "14125" not in copy and "14,125" not in copy
+                    cms=evidence.get_by_role("link",name="Open the filtered CMS OP-22 table",exact=True)
+                    target=urlsplit(cms.get_attribute("href"))
+                    assert target.scheme=="https" and target.netloc=="data.cms.gov" and target.path=="/provider-data/dataset/ptds-r8im"
+                    assert parse_qs(target.query)=={
+                        "conditions[0][property]":["facility_id"],"conditions[0][value]":["10015F"],"conditions[0][operator]":["="],
+                        "conditions[1][property]":["measure_id"],"conditions[1][value]":["OP-22"],"conditions[1][operator]":["="]
+                    }
+                    assert cms.get_attribute("referrerpolicy")=="no-referrer"
+                else:
+                    assert evidence.count()==0
                 assert link.get_attribute("href")==href
                 assert link.get_attribute("target")=="_blank"
                 assert set(link.get_attribute("rel").split())=={"noopener","noreferrer"}

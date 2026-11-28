@@ -1366,6 +1366,18 @@ async function federalHospitalAgencyHandoff(s,r,p,signal,epoch){
     const link=anchor(agency.label,agency.href,true);
     link.referrerPolicy="no-referrer";
     section.append(add(el("p"),link));
+    if(key==="10015F:FL"){
+        const evidence=el("div",undefined,"vha-op22-source");
+        evidence.append(el("h3","Historical CMS emergency department measure"),
+            el("p","OP-22 measures the share of emergency department patients who left before being seen. In the reviewed Nov. 12, 2026 CMS release for Jan. 1 to Dec. 31, 2024, footnote 24 says this combines results from the VHA hospital and its administrative parent. It is not a standalone Lake City rate.","intro"));
+        const filter=new URLSearchParams({
+            "conditions[0][property]":"facility_id","conditions[0][value]":"10015F","conditions[0][operator]":"=",
+            "conditions[1][property]":"measure_id","conditions[1][value]":"OP-22","conditions[1][operator]":"="
+        });
+        const cms=anchor("Open the filtered CMS OP-22 table","https://data.cms.gov/provider-data/dataset/ptds-r8im?"+filter,true);
+        cms.referrerPolicy="no-referrer";
+        evidence.append(add(el("p"),cms));section.append(evidence);
+    }
     return section
 }
 function profileSources(s,r,f){
