@@ -28,6 +28,8 @@ dialysis=load("dialysis")
 hospital=load("hospital")
 sources={"nursing":nursing["records"],"dialysis":dialysis["records"]}
 provider=nursing["records"][0]
+hospital_provider=next(r for r in hospital["records"] if r["ccn"]=="200021")
+hospital_route={"source":"hospital","id":hospital_provider["ccn"],"state":hospital_provider["state"]}
 server=subprocess.Popen(["python","-m","http.server","8096","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
     for _ in range(100):
@@ -95,6 +97,28 @@ try:
             page.get_by_text("does not contain facility-linked inspection",exact=False).wait_for()
             assert page.locator(".nursing-care-compare").count()==0
             assert page.get_by_role("link",name="Back to directory").get_attribute("href").startswith("#facilities?")
+            assert page.locator(".hospital-care-compare").count()==0
+            page.goto(URL+"#detail?"+urlencode({**hospital_route,"section":"sources"}))
+            page.get_by_role("heading",name=hospital_provider["name"],exact=True).wait_for()
+            card=page.locator(".hospital-care-compare[data-evidence=source-link]")
+            card.wait_for()
+            hospital_link=card.get_by_role("link",name="Open this hospital on Medicare.gov")
+            assert hospital_link.get_attribute("href")=="https://www.medicare.gov/care-compare/details/hospital/200021/view-all/"
+            assert hospital_link.get_attribute("target")=="_blank"
+            assert set(hospital_link.get_attribute("rel").split())=={"noopener","noreferrer"}
+            assert hospital_link.get_attribute("referrerpolicy")=="no-referrer"
+            assert "not a campus inspection, current compliance finding, or physical-site verification" in card.inner_text()
+            check()
+            page.screenshot(path=str(OUT/f"{width}-hospital-sources.png"),full_page=True)
+            card.screenshot(path=str(OUT/f"{width}-hospital-care-compare.png"))
+            page.get_by_role("navigation",name="Facility evidence sections").get_by_role("link",name="Compliance evidence",exact=True).click()
+            page.get_by_text("does not contain facility-linked inspection",exact=False).wait_for()
+            assert page.locator(".hospital-care-compare").count()==0
+            page.go_back()
+            card.wait_for()
+            page.go_forward()
+            page.get_by_text("does not contain facility-linked inspection",exact=False).wait_for()
+            assert page.locator(".hospital-care-compare").count()==0
             check()
             for source,state in [("nursing",None),("dialysis","NY")]:
                 params={"source":source}
@@ -128,7 +152,7 @@ try:
                 assert evidence_table.evaluate("(e)=>{e.scrollLeft=100;const moved=e.scrollLeft>0;e.scrollLeft=0;return moved}")
             # Public provider projection only, no new restricted data.
             page.screenshot(path=str(OUT/f"{width}-profile-sources.png"),full_page=True)
-            checked.append({"width":width,"profile_sections":True,"return_state":True,"capacity_distribution":True,"nursing_care_compare":True})
+            checked.append({"width":width,"profile_sections":True,"return_state":True,"capacity_distribution":True,"nursing_care_compare":True,"hospital_care_compare":True})
             page.close()
         page=b.new_page()
         # Do not assume that Medicare routes support the directory's alphanumeric identifiers.
@@ -152,6 +176,29 @@ try:
             page.goto(URL+"#detail?"+urlencode({**params,**bad}))
             page.get_by_text("No matching source record returned.",exact=True).wait_for()
             assert page.locator(".nursing-care-compare").count()==0
+        page.close()
+        page=b.new_page()
+        params={**hospital_route,"section":"sources"}
+        page.goto(URL+"#detail?"+urlencode({**params,"id":"010001","state":"AL"}))
+        page.locator(".hospital-care-compare[data-evidence=source-link]").wait_for()
+        assert page.get_by_role("link",name="Open this hospital on Medicare.gov").get_attribute("href")==(
+            "https://www.medicare.gov/care-compare/details/hospital/010001/view-all/"
+        )
+        page.goto(URL+"#detail?"+urlencode({**params,"state":"FL"}))
+        page.get_by_text("No matching source record returned.",exact=True).wait_for()
+        assert page.locator(".hospital-care-compare").count()==0
+        alpha=next(r for r in hospital["records"] if not re.fullmatch(r"[0-9]{6}",r["ccn"]))
+        page.goto(URL+"#detail?"+urlencode({**params,"id":alpha["ccn"],"state":alpha["state"]}))
+        page.locator('.hospital-care-compare[data-evidence="unavailable"]').wait_for()
+        assert page.get_by_role("link",name="Open this hospital on Medicare.gov").count()==0
+        body=(ROOT/"web/public-directory/hospital.json").read_bytes()
+        page.route("**/web/public-directory/hospital.json",lambda route:route.fulfill(
+            status=200,content_type="application/json",body=body+b" "
+        ))
+        page.goto(URL+"#detail?"+urlencode(params))
+        page.get_by_role("heading",name=hospital_provider["name"],exact=True).wait_for()
+        page.locator('.hospital-care-compare[data-evidence="unavailable"]').wait_for()
+        assert page.get_by_role("link",name="Open this hospital on Medicare.gov").count()==0
         page.close()
         b.close()
     (OUT/"report.json").write_text(json.dumps({"public_projection_only":True,"checks":checked},indent=2))

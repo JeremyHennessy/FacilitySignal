@@ -1310,6 +1310,32 @@ async function nursingCareCompareHandoff(s,r,signal,epoch){
     }
     return section
 }
+// CMS Care Compare uses the literal providerId, not the reported address, in hospital detail routes.
+async function hospitalCareCompareHandoff(s,r,signal,epoch){
+    const pin=institutionalPin.sources.hospital,section=el("section",undefined,"dossier-evidence hospital-care-compare");
+    section.append(el("h2","Hospital quality records on Medicare.gov"));
+    try{
+        if(s.key!=="hospital"||s.release!==pin.release||s.catalog_id!=="xubh-q36u"||s.sha256!==pin.source_sha256
+            ||s.stored_rows!==pin.rows||!/^[0-9]{6}$/.test(r.ccn)||!states.includes(r.state))throw Error("Hospital source lineage mismatch");
+        const directory=await exactJson("web/public-directory/hospital.json",pin.directory_sha256,signal);
+        if(epoch!==sequence||signal.aborted)return null;
+        if(directory.source!==s.key||directory.release!==pin.release||directory.row_count!==pin.rows
+            ||!Array.isArray(directory.records)||directory.records.length!==pin.rows)throw Error("Hospital directory scope mismatch");
+        const matches=directory.records.filter(x=>x.ccn===r.ccn);
+        if(matches.length!==1||["state","name","address","city","zip"].some(field=>matches[0][field]!==r[field]))
+            throw Error("Unique hospital source record not verified");
+        section.dataset.evidence="source-link";
+        section.append(el("p","Check Medicare for published hospital quality measures and patient experience for CCN "+r.ccn+". Medicare may show a newer release. This is a provider-level link, not a campus inspection, current compliance finding, or physical-site verification.","intro"));
+        const link=anchor("Open this hospital on Medicare.gov","https://www.medicare.gov/care-compare/details/hospital/"+r.ccn+"/view-all/",true);
+        link.referrerPolicy="no-referrer";
+        section.append(add(el("p"),link));
+    }catch(e){
+        if(epoch!==sequence||signal.aborted||e.name==="AbortError")return null;
+        section.dataset.evidence="unavailable";
+        section.append(el("p","No Medicare link matched this source record. No hospital or campus finding inferred.","notice"));
+    }
+    return section
+}
 function profileSources(s,r,f){
     const section=el("section");
     section.append(el("h2","Source and release"),table(["Evidence","Value"],[["Provider source",names[s.key]],["Source identifier (CCN)",shown(value(r,f,"id"))],["Reported state",shown(value(r,f,"state"))],["Published release",s.release],["Public projection",sourceLink(s,"Official source")]]),
@@ -1385,8 +1411,9 @@ async function detail(p,signal,epoch){
             else if(section==="location"){const waiting=el("div","Loading source-scoped location evidence…","notice");app.append(waiting);const c=await profileLocation(r,s,signal,epoch,p);if(!c||epoch!==sequence)return;waiting.replaceWith(c)}
             else{
                 const sources=profileSources(s,r,f);
-                if(s.key==="long-term-hospital"&&result.total===1){
-                    const handoff=await ltchQualitySourceHandoff(s,r,signal,epoch);if(!handoff||epoch!==sequence)return;
+                if(result.total===1&&["long-term-hospital","hospital"].includes(s.key)){
+                    const handoff=await (s.key==="hospital"?hospitalCareCompareHandoff:ltchQualitySourceHandoff)(s,r,signal,epoch);
+                    if(!handoff||epoch!==sequence)return;
                     sources.prepend(handoff);
                 }
                 app.append(sources)
