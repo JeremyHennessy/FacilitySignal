@@ -1,4 +1,4 @@
-"""Verify the single independently observed Medicare home health destination."""
+"""Verify the individually observed Medicare home health destinations."""
 import argparse
 import json
 import os
@@ -19,6 +19,12 @@ DIRECTORY = "web/public-directory/home-health.json"
 PROJECTION = "3b244338ff11e39258aa0620a4b3a6f1813c6b8569f0290380f06493e0344d3d"
 PANEL = ".hha-care-compare"
 TARGET = {"source": "home-health", "id": "017143", "state": "AL"}
+TEXAS = {
+    "457383": ("ABILENE", "79602", "749 GATEWAY STREET SUITE 101",
+               "https://www.medicare.gov/care-compare/details/home-health/457383/view-all?state=TX"),
+    "457548": ("LUBBOCK", "79423", "8806 UNIVERSITY AVENUE",
+               "https://www.medicare.gov/care-compare/details/home-health/457548/view-all"),
+}
 OUT = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "hha-medicare-handoff"
 
 
@@ -31,6 +37,12 @@ def run(base, local):
         "name": "D W MCMILLAN HOME HEALTH", "state": "AL", "city": "BREWTON", "address": "114 W JACKSON STREET", "zip": "36426",
     }
     peer = next(r for r in directory["records"] if r["state"] == "AL" and r["ccn"] != TARGET["id"])
+    brand = "CAPROCK HOME HEALTH SERVICES INC"
+    for ccn, (city, zipcode, address, _) in TEXAS.items():
+        row, = (r for r in directory["records"] if r["ccn"] == ccn)
+        assert (row["state"], row["name"], row["city"], row["zip"], row["address"]) == ("TX", brand, city, zipcode, address)
+    same_name = next(r for r in directory["records"] if r["ccn"] == "458001")
+    assert same_name["name"] == brand and (same_name["state"], same_name["city"]) == ("TX", "SAN ANTONIO")
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
         for width in WIDTHS:
@@ -69,6 +81,25 @@ def run(base, local):
             page.go_forward()
             expect(link).to_have_attribute("href", MEDICARE)
 
+            for ccn, (city, _, _, href) in TEXAS.items():
+                page.goto(entry + profile({"source":"home-health","id":ccn,"state":"TX","section":"sources"}))
+                expect(page.get_by_role("heading",name=brand,exact=True)).to_be_visible()
+                expect(panel).to_have_count(1)
+                expect(panel).to_have_attribute("data-evidence","source-link")
+                expect(link).to_have_attribute("href",href)
+                expect(link).to_have_attribute("referrerpolicy","no-referrer")
+                expect(page.get_by_role("cell",name=ccn,exact=True)).to_be_visible()
+                assert not any(c.isdigit() for c in panel.inner_text())
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                page.reload()
+                expect(link).to_have_attribute("href",href)
+                panel.screenshot(path=str(OUT / f"{width}-{city.lower()}-hha-medicare-panel.png"))
+                page.screenshot(path=str(OUT / f"{width}-{city.lower()}-hha-medicare-full.png"),full_page=True)
+            page.goto(entry + profile({"source":"home-health","id":same_name["ccn"],"state":"TX","section":"sources"}))
+            expect(page.get_by_role("heading",name=brand,exact=True)).to_be_visible()
+            expect(page.get_by_role("heading",name="Source and release",exact=True)).to_be_visible()
+            expect(panel).to_have_count(0)
+
             page.goto(entry + profile({**TARGET, "state":"NY", "section":"sources"}))
             expect(page.get_by_text("No matching source record returned.",exact=True)).to_be_visible()
             expect(panel).to_have_count(0)
@@ -76,9 +107,10 @@ def run(base, local):
             expect(page.get_by_role("heading", name="Source and release", exact=True)).to_be_visible()
             expect(panel).to_have_count(0)
             if width == 390:
-                page.goto(entry + profile({"source":"home-health","id":"017143","section":"sources"}))
-                expect(page.get_by_role("heading",name="Source and release",exact=True)).to_be_visible()
-                expect(panel).to_have_count(0)
+                for ccn in ("017143",*TEXAS):
+                    page.goto(entry + profile({"source":"home-health","id":ccn,"section":"sources"}))
+                    expect(page.get_by_role("heading",name="Source and release",exact=True)).to_be_visible()
+                    expect(panel).to_have_count(0)
                 if local:
                     pattern = "**/" + DIRECTORY
                     # Keep the target record and directory envelope intact. A different row changes the pack digest.

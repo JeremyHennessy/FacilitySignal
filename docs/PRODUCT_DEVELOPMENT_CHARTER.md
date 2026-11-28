@@ -86,3 +86,7 @@ For the guide's dated portfolio evidence workflow (priorities 7, 8 and 10), pres
 ### Home health quality source pilot — 2026-11-28 UTC
 
 Follow the guide's integrated dossiers and clear evidence provenance (priorities 2 and 10). For the one verified agency (D W McMillan Home Health, CCN 017143, AL), link from Sources & coverage to the exact published Medicare.gov home health quality page. The FacilitySignal directory entry and rendered publisher identity agree on provider, city, state and postal code. Keep this external source separate from the dated CMS service ZIP count already in the app. Do not copy quality or patient-experience values, infer current service availability, or generalize the handoff to other agencies without verification. No data acquisition, private storage or Azure change.
+
+### Home health source pilot: matching named offices by identity — 2026-11-28 UTC
+
+Extend the guide's integrated dossier and provenance workflow (priorities 2 and 10) to three independently verified home health records. The added Abilene and Lubbock offices share the same displayed agency name, but match different CCNs, states and postal addresses in exact rendered Medicare.gov pages. Keep their links distinct, validate the pinned directory rows, and leave another same-name office unlinked. No copied quality scores, new dataset, or inferred current care coverage. No change to Azure, existing source data or private storage.
