@@ -1058,6 +1058,51 @@ async function historicalCapacityProfile(r,s,signal,epoch){
     }
     return section
 }
+// This narrowly reviewed aggregate contains no individual service ZIP values.
+const hospiceZipPilot=Object.freeze({
+    ccn:"001500",state:"AZ",release:"2026-11-20",catalog:"yc9t-dgbk",rows:6470,
+    publisher:"9ff0f8e60a0864f51faf9d5668b1a5b7a644f15eefc1fecd66a771783722700f",
+    directory:"3e1cf8b371d40e78ad387a76da5487115c455279087b7672a21bfdc3847b1bb4",receipt:"150a3d75c0b8947490b6a337451c7d012eb19336b7bdb8ac6162dbcecae19923",uniqueServiceZips:96
+});
+async function appendHospiceZipPilot(parent,s,r,signal,epoch){
+    const p=hospiceZipPilot;
+    if(s.key!=="hospice"||s.release!==p.release||s.catalog_id!==p.catalog||s.sha256!==p.publisher||s.stored_rows!==p.rows
+        ||r.ccn!==p.ccn||r.state!==p.state||signal.aborted)return;
+    parent.dataset.hospiceZipPilot="verifying";
+    const request=new AbortController(),abort=()=>request.abort(),timer=setTimeout(abort,1800);
+    signal.addEventListener("abort",abort,{once:true});
+    try{
+        const [directory,receipt]=await Promise.all([
+            exactJson("web/public-directory/hospice.json",p.directory,request.signal),
+            exactJson("web/hospice-service-zip-pilot-receipt.json?v="+p.receipt.slice(0,16),p.receipt,request.signal)
+        ]);
+        if(request.signal.aborted||epoch!==sequence)return;
+        if(directory.source!=="hospice"||directory.release!==p.release||directory.row_count!==p.rows
+            ||!Array.isArray(directory.records)||directory.records.length!==p.rows)throw Error("Hospice directory lineage mismatch");
+        if(!dialysisKeys(receipt,["format_version","dataset","publisher_release","publisher_modified","public_hospice_directory_sha256","public_provider_ccn","main_office_state","publisher_filtered_rows","distinct_observed_service_zip5_count","source_response_sha256","source_response_bytes","raw_zip_values_retained","coverage_scope"])||
+            receipt.format_version!==1||receipt.dataset!=="95rg-2usp"||receipt.publisher_release!==p.release||
+            receipt.public_hospice_directory_sha256!==p.directory||receipt.public_provider_ccn!==p.ccn||receipt.main_office_state!==p.state||
+            receipt.publisher_filtered_rows!==p.uniqueServiceZips||receipt.distinct_observed_service_zip5_count!==p.uniqueServiceZips||
+            receipt.raw_zip_values_retained!==0)throw Error("Hospice ZIP receipt mismatch");
+        const matches=directory.records.filter(row=>row.ccn===p.ccn);
+        if(matches.length!==1||["state","name","address","city","zip"].some(field=>matches[0][field]!==r[field]))throw Error("Exact hospice directory profile not corroborated");
+        const section=el("section",undefined,"dossier-evidence hospice-zip-pilot");
+        section.append(el("h2","Historical hospice service ZIPs"),
+            el("p","One-provider evidence pilot · CMS release November 20, 2026","intro"),
+            add(el("dl",undefined,"detail-grid"),add(el("div"),el("dt","Distinct ZIPs in CMS service records"),el("dd",N.format(p.uniqueServiceZips)))),
+            el("p","This count comes from historical CMS service records. The agency’s main-office state does not tell you where each service ZIP is located. The count does not establish current availability, office locations, or how many patients received care.","intro"));
+        const link=anchor("CMS Hospice ZIP Data", "https://data.cms.gov/provider-data/dataset/95rg-2usp", true);
+        link.referrerPolicy="no-referrer";
+        section.append(add(el("div",undefined,"links"),link,
+            anchor("Dated qualification receipt", "web/hospice-service-zip-pilot-receipt.json?v="+p.receipt.slice(0,16), true)));
+        parent.append(section);
+        parent.dataset.hospiceZipPilot="qualified";
+    }catch(e){/* Optional exact-scope evidence remains absent when verification fails. */}
+    finally{
+        clearTimeout(timer);signal.removeEventListener("abort",abort);
+        if(epoch===sequence&&!signal.aborted&&parent.dataset.hospiceZipPilot==="verifying")parent.dataset.hospiceZipPilot="unavailable";
+    }
+}
 async function profileService(r,s,f,signal,epoch){
     const unit=capacityUnits[s.key];
     const section=el("section");
@@ -1074,6 +1119,7 @@ async function profileService(r,s,f,signal,epoch){
     else if(s.key==="home-health"){const evidence=await hhaProfile(r,signal,epoch);if(!evidence||epoch!==sequence)return null;section.append(evidence)}
     else section.append(el("h2","Other service capabilities"),el("div","Individual QIES and iQIES service observations are not published for this source record. National aggregate evidence is available separately; it is not evidence of a particular service at this facility.","notice"),add(el("p"),anchor("National service evidence",route("services"))));
     if(["hospital","dialysis"].includes(s.key)){const inst=await institutionalProfile(r,s,signal,epoch);if(!inst||epoch!==sequence)return null;section.append(inst)}
+    if(s.key==="hospice")void appendHospiceZipPilot(section,s,r,signal,epoch);
     return section
 }
 const nursingCycleFirePin="7013f208cc98eee164bb67e52b53289012a8a9b004407fda88c5ced255dca5d8";
