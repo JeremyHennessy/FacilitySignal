@@ -986,6 +986,69 @@ async function profileService(r,s,f,signal,epoch){
     if(["hospital","dialysis"].includes(s.key)){const inst=await institutionalProfile(r,s,signal,epoch);if(!inst||epoch!==sequence)return null;section.append(inst)}
     return section
 }
+const nursingCycleFirePin="7013f208cc98eee164bb67e52b53289012a8a9b004407fda88c5ced255dca5d8";
+const nursingCycleFireSource=Object.freeze({
+    dataset:"tbry-pc2d",release:"2026-10-28",processing:"2026-10-01",cycle:1,
+    field:"Total Number of Fire Safety Deficiencies",source:"2aefb25a631161fc060af82bd3fa10923356e08b93d8521f4061051e8271f687",
+    directory:"36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+    rows:14686,absent:3,zero:2506,positive:12177
+});
+function nursingCycleFireProfile(s,r,signal,epoch){
+    if(!nursingCycleFirePin||s.key!=="nursing")return null;
+    const d=nursingCycleFireSource, panel=el("details",undefined,"dossier-coverage nursing-cycle-fire");
+    panel.append(el("summary","Fire safety deficiencies · most recent cycle in the October 2026 release"));
+    const body=el("section");panel.append(body);
+    panel.addEventListener("toggle",async ()=>{
+        if(!panel.open||panel.dataset.evidence||epoch!==sequence||signal.aborted)return;
+        panel.dataset.evidence="loading";
+        const status=el("p","Loading the dated CMS Survey Summary…","notice");
+        body.append(status);
+        const req=new AbortController(),abort=()=>req.abort(), timer=setTimeout(abort,2500);
+        signal.addEventListener("abort",abort,{once:true});
+        try{
+            if(s.release!==d.release)throw Error("Unmatched release");
+            const [data,directory]=await Promise.all([
+                exactJson("web/nursing-cycle1-fire-summary.json?v="+nursingCycleFirePin.slice(0,16),nursingCycleFirePin,req.signal),
+                exactJson("web/public-directory/nursing.json",d.directory,req.signal)
+            ]);
+            if(epoch!==sequence||signal.aborted)return;
+            if(req.signal.aborted||!dialysisKeys(data,["format_version","dataset","release","processing_date","cycle","field","source_sha256","public_nursing_sha256","records"])||
+               data.format_version!==1||data.dataset!==d.dataset||data.release!==d.release||data.processing_date!==d.processing||
+               data.cycle!==d.cycle||data.field!==d.field||data.source_sha256!==d.source||data.public_nursing_sha256!==d.directory||
+               !data.records||Array.isArray(data.records)||typeof data.records!=="object"||Object.keys(data.records).length!==d.rows||
+               directory.source!=="nursing"||directory.release!==d.release||directory.row_count!==d.rows||
+               !Array.isArray(directory.records)||directory.records.length!==d.rows)throw Error("Invalid matched survey release");
+            const byId=new Map(directory.records.map(x=>[x.ccn,x]));
+            if(byId.size!==d.rows||byId.get(r.ccn)?.state!==r.state||!Object.hasOwn(data.records,r.ccn))throw Error("No exact same-state provider");
+            let absent=0,zero=0,positive=0;
+            for(const [key,value] of Object.entries(data.records)){
+                if(!byId.has(key)||value!==null&&(!Number.isSafeInteger(value)||value<0))throw Error("Invalid cycle token");
+                if(value===null)absent++;else if(value===0)zero++;else positive++;
+            }
+            if(absent!==d.absent||zero!==d.zero||positive!==d.positive)throw Error("Cycle count-state totals drifted");
+            const v=data.records[r.ccn],valueState=v===null?"not-reported":v===0?"reported-zero":"reported-positive";
+            const grid=el("dl",undefined,"detail-grid");
+            const countCell=add(el("div"),el("dt","CMS total fire safety deficiencies · cycle 1"),
+                el("dd",v===null?"Count not reported":v===0?"0 (reported zero)":N.format(v)));
+            countCell.dataset.countState=valueState;
+            grid.append(countCell,add(el("div"),el("dt","Publisher release / processing date"),el("dd","October 28, 2026 / October 1, 2026")));
+            status.replaceWith(grid);
+            panel.dataset.evidence="qualified";
+            body.append(el("p","Cycle 1 is the newest cycle in this retained edition, not a single standard survey date. This count is separate from the multi-cycle citation rows above. It is not a current compliance finding, an open violation, a count of incidents, or a physical-site determination.","intro"),
+                add(el("div",undefined,"links"),
+                    anchor("CMS Survey Summary and release information","https://data.cms.gov/provider-data/dataset/tbry-pc2d",true),
+                    anchor("CMS nursing-home data dictionary","https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",true)));
+        }catch(e){
+            if(epoch!==sequence||signal.aborted)return;
+            panel.dataset.evidence="unavailable";
+            status.textContent="This dated Survey Summary count could not be verified. No count or compliance status inferred.";
+        }finally{
+            clearTimeout(timer);
+            signal.removeEventListener("abort",abort);
+        }
+    });
+    return panel
+}
 async function profileCompliance(r,s,f,signal,epoch){
     const section=el("section"),v=k=>value(r,f,k);
     if(s.key!=="nursing"){
@@ -1678,6 +1741,7 @@ async function detail(p,signal,epoch){
                 ]);
                 if(!c||epoch!==sequence)return;
                 app.append(c);
+                if(result.total===1){const cycleFire=nursingCycleFireProfile(s,r,signal,epoch);if(cycleFire)app.append(cycleFire)}
                 if(handoff)app.append(handoff);
             }
             else if(section==="location"){const waiting=el("div","Loading source-scoped location evidence…","notice");app.append(waiting);const c=await profileLocation(r,s,signal,epoch,p);if(!c||epoch!==sequence)return;waiting.replaceWith(c)}
