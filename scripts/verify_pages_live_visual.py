@@ -17,6 +17,9 @@ OUT.mkdir(exist_ok=True)
 def sha(data):return hashlib.sha256(data).hexdigest()
 ASSETS=("web/pages.js","web/pages.css")
 HASHES={x:sha((ROOT/x).read_bytes()) for x in ("index.html",*ASSETS,"web/market-boundaries.json","web/market-summary.json","web/public-directory/manifest.json","web/public-directory/long-term-hospital.json","web/public-intelligence.json","web/dialysis-service-evidence.json","web/public-directory/dialysis.json","web/hha-service-evidence.json","web/public-directory/home-health.json","web/nursing-chain-evidence.json","web/public-directory/nursing.json","web/public-directory/hospital.json")}
+FIRE_PROJECTION="web/public-directory/nursing-fire.json"
+FIRE_PIN=sha((ROOT/FIRE_PROJECTION).read_bytes())
+FIRE_URL="advanced?source=nursing&state=NY&min=100&max=199&min_fire_rows=10&run=1"
 IRF_PROJECTION="web/public-directory/rehabilitation.json"
 IRF_PIN=sha((ROOT/IRF_PROJECTION).read_bytes())
 IRF_LABEL="Open this rehabilitation provider on Medicare.gov"
@@ -207,6 +210,52 @@ def irf_ordinary_entry(context,base,width,utm):
     return {"width":width,"route":"irf-"+label,"url":url,"fresh_and_warm":True,
             "r_and_two_letter_hold":True,"actual_loaded_assets":{"index.html":HASHES["index.html"],**actual},
             "screenshot":f"{width}-irf-{label}-warm-card.png"}
+
+def fire_ordinary_entry(context,base,width,utm):
+    """Verify the combined published-data filter at the normal entry point and a warm reload."""
+    page=context.new_page()
+    replies=[];errors=[]
+    page.on("response",lambda reply:replies.append(reply))
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    label="utm" if utm else "ordinary"
+    url=base+utm+"#"+FIRE_URL
+    control=page.locator(".advanced-fire-filter")
+    table=page.locator(".advanced-results")
+    for visit in ("fresh","warm"):
+        replies.clear()
+        res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
+        assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
+        status=page.locator(".advanced-status[data-complete='true']")
+        status.wait_for()
+        assert status.get_attribute("data-total")=="175",(width,label,visit,status.inner_text())
+        assert control.get_by_role("spinbutton",name="Minimum historical fire citation rows").input_value()=="10"
+        assert "No matching group means unknown, not zero." in control.inner_text()
+        summary=page.locator(".advanced-fire-summary")
+        assert summary.get_by_role("link").get_attribute("href")=="https://data.cms.gov/provider-data/dataset/ifjz-ge4w"
+        assert "Records with no matching citation group are excluded" in summary.inner_text()
+        assert table.get_by_role("columnheader",name="Historical fire citation rows",exact=True).count()==1
+        counts=[int(x) for x in table.locator("tbody tr td:nth-child(5)").all_inner_texts()]
+        assert len(counts)==25 and min(counts)>=10
+        assert not errors,errors
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,label,visit)
+        addresses={version:HASHES[x] for x,version in VERSIONS.items()}
+        for x in ("web/public-directory/nursing.json","web/public-directory/manifest.json"):
+            addresses[x]=HASHES[x]
+        addresses[FIRE_PROJECTION+"?v="+FIRE_PIN[:16]]=FIRE_PIN
+        for address,expected in addresses.items():
+            seen=[r for r in replies if r.url==base+address]
+            assert seen and sha(seen[-1].body())==expected,(width,label,visit,address)
+        if visit=="warm":
+            page.screenshot(path=str(OUT/f"{width}-fire-{label}-warm-full.png"),full_page=True,animations="disabled")
+            control.screenshot(path=str(OUT/f"{width}-fire-{label}-warm-control.png"),animations="disabled")
+            assert table.get_attribute("role")=="region" and "scroll horizontally" in table.get_attribute("aria-label")
+            if table.evaluate("(t)=>t.scrollWidth>t.clientWidth+1"):
+                assert table.evaluate("(t)=>getComputedStyle(t).overflowX==='auto'&&t.tabIndex===0")
+                assert table.evaluate("(t)=>{t.scrollLeft=t.scrollWidth;return t.scrollLeft>0}")
+            table.screenshot(path=str(OUT/f"{width}-fire-{label}-warm-results.png"),animations="disabled")
+    return {"width":width,"route":"nursing-fire-"+label,"url":url,"fresh_and_warm":True,"matched_groups":175,
+            "actual_loaded_assets":{"index.html":HASHES["index.html"],**addresses},
+            "screenshot":f"{width}-fire-{label}-warm-full.png"}
 
 def run(base,local):
     results=[]
@@ -564,6 +613,9 @@ def run(base,local):
                 irf_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(irf_ordinary_entry(irf_ctx,base,width,query))
                 finally:irf_ctx.close()
+                fire_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(fire_ordinary_entry(fire_ctx,base,width,query))
+                finally:fire_ctx.close()
         browser.close()
     report={"scope":"local candidate" if local else "ordinary public URL","revision":os.environ.get("GITHUB_SHA","local"),"entry_checks":entries,"screens":results,"visual_review_required":True}
     (OUT/"report.json").write_text(json.dumps(report,indent=2)+"\n")

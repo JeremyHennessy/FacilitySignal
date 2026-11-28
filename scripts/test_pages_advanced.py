@@ -3,7 +3,7 @@ import csv,io,json,os,re,subprocess,time
 from pathlib import Path
 from urllib.parse import urlencode,urlsplit
 from urllib.request import urlopen
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect,sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 URL="http://127.0.0.1:8099/"
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"advanced-research-evidence"
@@ -15,6 +15,18 @@ def cap(r):
     return int(v) if re.fullmatch(r"\d+",v) and int(v)<=9007199254740991 else None
 expected=[r for r in sources["nursing"]["records"] if r["state"]=="NY" and cap(r) is not None and 100<=cap(r)<=199]
 expected_all=sum(sum(r["state"]=="VT" for r in d["records"]) for d in sources.values())
+fire_file="web/public-directory/nursing-fire.json"
+fire_payload=(ROOT/fire_file).read_bytes()
+fire_projection=json.loads(fire_payload)
+fire_by_key={(r["ccn"],r["state"]):r["citation_rows"] for r in fire_projection["records"]}
+assert len(fire_by_key)==13909 and sum(fire_by_key.values())==200387
+nursing_keys={(r["ccn"],r["state"]) for r in sources["nursing"]["records"]}
+assert len(nursing_keys)==14686 and len(nursing_keys-fire_by_key.keys())==777 and fire_by_key.keys()<=nursing_keys
+fire_expected={r["ccn"]:ct for r in expected if (ct:=fire_by_key.get((r["ccn"],r["state"]))) is not None and ct>=10}
+assert len(fire_expected)==175
+fire_query="#advanced?source=nursing&state=NY&min=100&max=199&min_fire_rows=10&run=1"
+fire_label="Minimum historical fire citation rows"
+
 server=subprocess.Popen(["python","-m","http.server","8099","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
     for _ in range(100):
@@ -66,6 +78,65 @@ try:
             page.get_by_role("link",name="Back to results").click()
             page.locator('.advanced-status[data-complete="true"]').wait_for()
             assert urlsplit(page.url).fragment==origin
+            # Compose historical exact counts with the existing state/certified bed filters via keyboard.
+            fire=page.get_by_role("spinbutton",name=fire_label,exact=True)
+            fire.focus()
+            expect(fire).to_be_focused()
+            assert "No matching group means unknown, not zero." in page.locator("#advanced-fire-hint").inner_text()
+            fire.fill("10")
+            fire.press("Enter")
+            summary=page.locator(".advanced-fire-summary")
+            summary.wait_for()
+            assert "CMS release 2026-10-28" in summary.inner_text()
+            assert "Records with no matching citation group are excluded" in summary.inner_text()
+            assert summary.get_by_role("link",name="Official CMS fire safety citations").get_attribute("href")=="https://data.cms.gov/provider-data/dataset/ifjz-ge4w"
+            status=page.locator('.advanced-status[data-complete="true"]')
+            assert status.get_attribute("data-total")==str(len(fire_expected))
+            table=page.locator(".advanced-results")
+            assert table.get_by_role("columnheader",name="Historical fire citation rows",exact=True).count()==1
+            assert table.locator("tbody tr").count()==25
+            for row in table.locator("tbody tr").all():
+                ccn=row.locator("td:first-child small").inner_text()
+                count=row.locator("td:nth-child(5)").inner_text()
+                assert int(count)==fire_expected[ccn]
+            assert all(100<=int(x.split()[0])<=199 for x in table.locator("td:nth-child(4)").all_inner_texts())
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            page.screenshot(path=str(OUT/f"{width}-nursing-fire-full.png"),full_page=True,animations="disabled")
+            page.locator(".advanced-fire-filter").screenshot(path=str(OUT/f"{width}-nursing-fire-control.png"),animations="disabled")
+            assert table.get_attribute("role")=="region"
+            assert "scroll horizontally" in table.get_attribute("aria-label")
+            if table.evaluate("(t)=>t.scrollWidth>t.clientWidth+1"):
+                assert table.evaluate("(t)=>getComputedStyle(t).overflowX==='auto'&&t.tabIndex===0")
+                table.focus()
+                expect(table).to_be_focused()
+                table.press("ArrowRight")
+                # Poll the observed keyboard scroll without page.wait_for_function's CSP-restricted eval.
+                deadline=time.monotonic()+3
+                while not table.evaluate("(t)=>t.scrollLeft>0"):
+                    assert time.monotonic()<deadline,"ArrowRight did not scroll the focused results table"
+                    time.sleep(0.03)
+                assert table.evaluate("(t)=>{t.scrollLeft=t.scrollWidth;return t.scrollLeft>0}")
+            table.screenshot(path=str(OUT/f"{width}-nursing-fire-results.png"),animations="disabled")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            origin_fire=urlsplit(page.url).fragment
+            table.locator("tbody tr a").first.click()
+            page.get_by_role("link",name="Back to results").wait_for()
+            page.go_back()
+            summary.wait_for()
+            assert urlsplit(page.url).fragment==origin_fire and fire.input_value()=="10"
+            page.go_forward()
+            page.get_by_role("link",name="Back to results").click()
+            summary.wait_for()
+            assert urlsplit(page.url).fragment==origin_fire
+            page.get_by_role("link",name="Next",exact=True).click()
+            page.get_by_text("Page 2 ·",exact=False).wait_for()
+            assert fire.input_value()=="10" and "min_fire_rows=10" in page.url and status.get_attribute("data-total")==str(len(fire_expected))
+            page.get_by_role("link",name="Previous",exact=True).click()
+            page.get_by_text("Page 1 ·",exact=False).wait_for()
+            page.locator("select[name=source]").select_option("hospital")
+            assert fire.is_hidden() and page.locator("input[name=min_fire_rows]").is_disabled()
+            page.locator("select[name=source]").select_option("nursing")
+            assert fire.is_visible() and fire.input_value()==""
             page.goto(URL+"#advanced?source=all&state=VT&run=1")
             page.locator('.advanced-status[data-complete="true"]').wait_for()
             assert int(page.locator(".advanced-status").get_attribute("data-total"))==expected_all
@@ -176,8 +247,54 @@ try:
             assert page.locator('[data-aggregation="source-shard-fallback"]').count()==1
             assert any(re.search(r"/public-directory/(?!manifest)[a-z-]+\.json",u) for u in requests)
             assert not errors,errors
-            checks.append({"width":width,"map_render_ms":map_ms,"nursing_matches":len(expected),"vermont_matches":expected_all,"export_and_return_state":True,"industry_links":True,"minnesota_boiler_referral":mn_counts,"aggregate_fallback":True})
+            checks.append({"width":width,"map_render_ms":map_ms,"nursing_matches":len(expected),"vermont_matches":expected_all,"export_and_return_state":True,"industry_links":True,"minnesota_boiler_referral":mn_counts,"aggregate_fallback":True,"fire_rows_gte_10_matches":len(fire_expected)})
             ctx.close()
+        page=b.new_page()
+        for query in ("source=all&min_fire_rows=10","source=hospital&min_fire_rows=10"):
+            page.goto(URL+"#advanced?"+query+"&run=1")
+            page.get_by_text("Historical fire citation filtering requires Nursing homes",exact=True).wait_for()
+        for invalid in ("0","-1","1.5","01","200388","2e5"):
+            page.goto(URL+"#advanced?source=nursing&min_fire_rows="+invalid+"&run=1")
+            page.get_by_text("Minimum historical fire citation rows must be a whole number",exact=False).wait_for()
+            assert page.locator(".advanced-results").count()==0
+        unknown=next(r for r in sources["nursing"]["records"] if (r["ccn"],r["state"]) not in fire_by_key)
+        page.goto(URL+"#advanced?"+urlencode({"source":"nursing","state":unknown["state"],"field":"id","q":unknown["ccn"],"min_fire_rows":1,"run":1}))
+        page.get_by_text("No verified citation groups satisfy these filters. This does not mean a provider had zero citations.",exact=True).wait_for()
+        assert page.locator('.advanced-status[data-complete="true"]').get_attribute("data-total")=="0"
+        assert page.locator(".advanced-results").count()==0
+        page.goto(URL+fire_query)
+        page.locator(".advanced-fire-summary").wait_for()
+        fire_url="**/"+fire_file+"?v=60365b05b5241c28"
+        duplicate=json.loads(fire_payload)
+        duplicate["records"][0]=duplicate["records"][1]
+        state_conflict=json.loads(fire_payload)
+        state_conflict["records"][0]["state"]="ZZ"
+        for body,code in ((b"unavailable",503),(fire_payload+b" ",200),(json.dumps(duplicate),200),(json.dumps(state_conflict),200)):
+            def changed(route):
+                route.fulfill(status=code,content_type="application/json",body=body)
+            page.route(fire_url,changed)
+            page.reload()
+            page.get_by_text("Search evidence unavailable. Nursing records were not evaluated.",exact=False).wait_for()
+            assert page.locator('.advanced-status[data-complete="false"]').get_attribute("data-total") is None
+            assert page.locator(".advanced-results").count()==0
+            assert page.get_by_role("button",name="Export current page (CSV)").count()==0
+            page.unroute(fire_url,changed)
+        # Directory bytes and declared citation release are separate pins from the fire payload.
+        stale_snapshot=json.loads((ROOT/"research/snapshot_release_20261125.json").read_text())
+        next(x for x in stale_snapshot["sources"] if x["key"]=="nursing-fire")["release"]="2026-09-30"
+        for changed_path,changed_bytes in [
+            ("**/web/public-directory/nursing.json",(ROOT/"web/public-directory/nursing.json").read_bytes()+b" "),
+            ("**/research/snapshot_release_20261125.json",json.dumps(stale_snapshot))
+        ]:
+            def altered(route):
+                route.fulfill(status=200,content_type="application/json",body=changed_bytes)
+            page.route(changed_path,altered)
+            page.reload()
+            page.get_by_text("Search evidence unavailable. Nursing records were not evaluated.",exact=False).wait_for()
+            assert page.locator('.advanced-status[data-complete="false"]').get_attribute("data-total") is None
+            assert page.locator(".advanced-results").count()==0
+            page.unroute(changed_path,altered)
+        page.close()
         b.close()
     (OUT/"report.json").write_text(json.dumps({"checks":checks},indent=2))
     print("ADVANCED_RESEARCH_BROWSER_PASS",json.dumps(checks),flush=True)

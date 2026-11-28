@@ -199,3 +199,9 @@ aside nav>.nav-group{border-top:1px solid #345064;margin-top:3px;padding-top:3px
 .service-topic-nav a{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;color:var(--link);border:1px solid var(--border);font-weight:650}
 .service-topic-nav a:hover{background:#edf3f6;color:var(--text)}
 .service-topic-nav a[aria-current]{background:#d9eef1;color:#133b4c;border-color:#638d97}
+
+/* Scoped, optional nursing citation filter in the existing Advanced search form. */
+.advanced-fire-filter{grid-column:1/-1;padding-block:6px 9px;border-top:1px solid var(--border)}
+.advanced-fire-filter:not([hidden]){display:grid;grid-template-columns:minmax(14rem,22rem) minmax(0,1fr);gap:8px 16px;align-items:end}
+.advanced-fire-filter .intro{font-size:12px;margin:0}
+@media(max-width:950px){.advanced-fire-filter:not([hidden]){grid-template-columns:minmax(0,1fr)}}
