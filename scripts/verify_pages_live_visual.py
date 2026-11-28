@@ -296,6 +296,46 @@ def sprinkler_policy_entry(context,base,width,utm):
     return {"width":width,"route":"sprinkler-policy-"+label,"url":url,"fresh_and_warm":True,
             "actual_loaded_assets":assets,"screenshot":f"{width}-sprinkler-{label}-warm-card.png"}
 
+DIALYSIS_COMBINED_ROUTE="dialysis-services?state=NY&field=dlys_stn_cnt&evidence=reported_count&min=20&require_peritoneal=yes"
+def dialysis_combined_entry(context,base,width,utm):
+    """Same-release approved stations AND affirmative in-center PD, not current services."""
+    page=context.new_page()
+    replies=[];errors=[]
+    page.on("response",lambda reply:replies.append(reply))
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    label="utm" if utm else "ordinary"
+    url=base+utm+"#"+DIALYSIS_COMBINED_ROUTE
+    scope=page.locator(".dialysis-pd-scope")
+    table=page.locator(".dialysis-results")
+    for visit in ("fresh","warm"):
+        replies.clear()
+        res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
+        assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
+        scope.wait_for()
+        assert page.locator(".dialysis-status[data-ready=true]").get_attribute("data-total")=="2"
+        pd=page.get_by_role("combobox",name="Also require in-center peritoneal dialysis")
+        assert pd.is_visible() and pd.input_value()=="yes"
+        assert "Both are Q3 2026 iQIES observations; no current availability is inferred." in scope.inner_text()
+        assert table.locator("tbody tr td:nth-child(5)").all_inner_texts()==["Reported yes","Reported yes"]
+        assert all(int(x.replace(",",""))>=20 for x in table.locator("tbody tr td:nth-child(3)").all_inner_texts())
+        source="web/dialysis-service-evidence.json"
+        directory="web/public-directory/dialysis.json"
+        addresses={**VERSIONS,source:source+"?v="+HASHES[source][:16],directory:directory}
+        assets={"index.html":HASHES["index.html"]}
+        for asset,address in addresses.items():
+            seen=[r for r in replies if r.url==base+address]
+            assert seen and sha(seen[-1].body())==HASHES[asset],(width,label,visit,asset)
+            assets[asset]=HASHES[asset]
+        assert not errors,errors
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        if visit=="warm":
+            page.screenshot(path=str(OUT/f"{width}-dialysis-combined-{label}-warm-full.png"),full_page=True,animations="disabled")
+            page.locator(".dialysis-service-form").screenshot(path=str(OUT/f"{width}-dialysis-combined-{label}-warm-controls.png"),animations="disabled")
+            table.evaluate("(t)=>{t.scrollLeft=t.scrollWidth}")
+            table.screenshot(path=str(OUT/f"{width}-dialysis-combined-{label}-warm-results.png"),animations="disabled")
+    return {"width":width,"route":"dialysis-combined-"+label,"url":url,"fresh_and_warm":True,
+            "matched_records":2,"actual_loaded_assets":assets,"screenshot":f"{width}-dialysis-combined-{label}-warm-full.png"}
+
 def run(base,local):
     results=[]
     with sync_playwright() as p:
@@ -660,6 +700,9 @@ def run(base,local):
                 sprinkler_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(sprinkler_policy_entry(sprinkler_ctx,base,width,query))
                 finally:sprinkler_ctx.close()
+                dialysis_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(dialysis_combined_entry(dialysis_ctx,base,width,query))
+                finally:dialysis_ctx.close()
         browser.close()
     report={"scope":"local candidate" if local else "ordinary public URL","revision":os.environ.get("GITHUB_SHA","local"),"entry_checks":entries,"screens":results,"visual_review_required":True}
     (OUT/"report.json").write_text(json.dumps(report,indent=2)+"\n")
