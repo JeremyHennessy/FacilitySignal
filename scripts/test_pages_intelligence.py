@@ -37,6 +37,26 @@ try:
                 tables=page.locator("#app .table-wrap")
                 groups=[op22,*section["groups"]] if section["id"]=="data-evidence" else section["groups"]
                 assert tables.count()==len(groups)
+                policy=page.locator(".sprinkler-policy-reference")
+                if section["id"]=="equipment-environment":
+                    assert policy.get_by_role("heading",name="CMS high-rise sprinkler requirements",exact=True).count()==1
+                    assert "July 5, 2028" in policy.inner_text() and "August 13, 2013" in policy.inner_text()
+                    assert "§ 19.4.2.1" in policy.inner_text() and "§§ 18.4.2 and 11.8" in policy.inner_text()
+                    assert "does not create a new requirement" in policy.inner_text()
+                    assert "cannot establish a building’s occupancy class, high-rise status, sprinkler coverage or compliance" in policy.inner_text()
+                    assert policy.get_by_role("heading",name="Survey tags on CMS Form 2786R").count()==1
+                    assert policy.locator(".sprinkler-survey-tags li").all_inner_texts()==[
+                        "K421: High-rise requirements, with distinct existing and new occupancy paths",
+                        "K351: Sprinkler installation",
+                        "K353: Sprinkler and standpipe inspection, testing and maintenance",
+                        "K354: Actions when the sprinkler system is impaired or out of service",
+                    ]
+                    assert policy.get_by_role("link").count()==3
+                    assert all(x.get_attribute("target")=="_blank" and set(x.get_attribute("rel").split())=={"noopener","noreferrer"}
+                               for x in policy.get_by_role("link").all())
+                    policy.screenshot(path=str(OUT/f"{width}-cms-sprinkler-policy.png"),animations="disabled")
+                else:
+                    assert policy.count()==0
                 for i,g in enumerate(groups):
                     actual=[r.locator("th,td").all_inner_texts() for r in tables.nth(i).locator("tbody tr").all()]
                     expected=[["—" if v is None else f"{v:,}" if type(v) is int else v for v in row] for row in g["rows"]]
@@ -61,6 +81,13 @@ try:
                 checked.append({"width":width,"section":section["id"],"render_ms":round((time.perf_counter()-start)*1000,1)})
             page.go_back()
             page.get_by_role("heading",name="Equipment & environmental research",exact=True).wait_for()
+            page.get_by_role("heading",name="CMS high-rise sprinkler requirements",exact=True).wait_for()
+            page.goto(URL+"#detail?source=hospital&id=200021&state=ME&section=sources")
+            page.locator(".hospital-care-compare[data-evidence='source-link']").wait_for()
+            assert page.locator(".sprinkler-policy-reference").count()==0
+            assert page.get_by_text("July 5, 2028",exact=False).count()==0
+            page.go_back()
+            page.get_by_role("heading",name="CMS high-rise sprinkler requirements",exact=True).wait_for()
             page.goto(URL+"#services")
             page.get_by_role("heading",name="Surgical and dialysis capability evidence").wait_for()
             page.get_by_role("link",name="Search reported public capacity").click()

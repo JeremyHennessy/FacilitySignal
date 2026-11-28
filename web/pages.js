@@ -107,6 +107,33 @@ async function vhaOp22Coverage(signal){
     }catch(e){return null}
     finally{clearTimeout(timer);signal.removeEventListener("abort",abort)}
 }
+function cmsSprinklerPolicyReference(){
+    const section=el("section",undefined,"industry-panel sprinkler-policy-reference");
+    section.setAttribute("aria-labelledby","cms-sprinkler-policy-title");
+    const heading=el("h2","CMS high-rise sprinkler requirements");
+    heading.id="cms-sprinkler-policy-title";
+    section.append(heading,
+        el("p","Policy reference for U.S. health care occupancies. CMS’s March 9, 2026 reminder does not create a new requirement.","intro"),
+        add(el("p"),el("strong","Existing high-rise occupancies: July 5, 2028. "),
+            document.createTextNode("Under § 19.4.2.1 of the 2012 Life Safety Code, this is the transition deadline for an approved, supervised automatic sprinkler system throughout a high-rise building containing an existing CMS-certified health care occupancy.")),
+        add(el("p"),el("strong","New high-rise occupancies follow a separate path. "),
+            document.createTextNode("The code already requires sprinkler protection for new high-rise health care occupancies. The survey form points to §§ 18.4.2 and 11.8 for new occupancies, not the existing-occupancy transition.")),
+        add(el("p"),el("strong","Separate nursing-facility rule: August 13, 2013. "),
+            document.createTextNode("The long-term care installation requirement in 42 CFR 483.90(a)(6), including nursing facilities and skilled nursing facilities, predates the 2028 transition. The later date does not replace it.")));
+    const tags=el("ul",undefined,"sprinkler-survey-tags");
+    for(const [tag,meaning] of [
+        ["K421","High-rise requirements, with distinct existing and new occupancy paths"],
+        ["K351","Sprinkler installation"],
+        ["K353","Sprinkler and standpipe inspection, testing and maintenance"],
+        ["K354","Actions when the sprinkler system is impaired or out of service"]
+    ])tags.append(add(el("li"),el("strong",tag+": "),document.createTextNode(meaning)));
+    section.append(el("h3","Survey tags on CMS Form 2786R"),tags,el("p","A provider record or survey tag alone cannot establish a building’s occupancy class, high-rise status, sprinkler coverage or compliance.","notice"),
+        add(el("div",undefined,"links"),
+            anchor("CMS March 2026 policy reminder","https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/quality-safety-special-alerts/reminder-upcoming-deadline-sprinkler-system-requirement-existing-health-care-occupancies-high-rise",true),
+            anchor("CMS Fire Safety Survey Report (2786R PDF)","https://www.cms.gov/Medicare/CMS-Forms/CMS-Forms/Downloads/CMS2786R.pdf",true),
+            anchor("Long-term care rule (42 CFR 483.90)","https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.90",true)));
+    return section
+}
 async function intelligence(view,signal,epoch){
     const labels={"financial-research":"Financial report research","hospital-infrastructure":"Hospital infrastructure research","nursing-portfolios":"Nursing portfolio research",services:"Service intelligence","compliance-research":"Compliance research","equipment-environment":"Equipment & environmental research","data-evidence":"Data intelligence"};
     title(labels[view],"Historical national aggregate qualification. Public research only; not a live national database.");
@@ -161,6 +188,7 @@ async function intelligence(view,signal,epoch){
         if(view==="equipment-environment")nav.append(anchor("Review source register",route("sources")),anchor("Hospital infrastructure research",route("hospital-infrastructure")),anchor("Nursing fire citations",route("citations",{source:"nursing-fire"})),anchor("Dialysis service research",route("dialysis-services")));
         if(view==="data-evidence")nav.append(anchor("Source inventory",route("sources")),anchor("Certification registry coverage",route("certifications")));
         app.append(nav);
+        if(view==="equipment-environment")app.append(cmsSprinklerPolicyReference());
         for(const g of groups){
             if(!Number.isSafeInteger(g.run)||g.run<=0||!Array.isArray(g.columns)||!Array.isArray(g.rows)||g.rows.some(r=>!Array.isArray(r)||r.length!==g.columns.length||r.some(x=>x!==null&&typeof x!=="string"&&!(Number.isSafeInteger(x)&&x>=0))))throw Error("Invalid evidence group");
             const src=safeExternal(g.source);

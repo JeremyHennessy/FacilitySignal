@@ -257,6 +257,45 @@ def fire_ordinary_entry(context,base,width,utm):
             "actual_loaded_assets":{"index.html":HASHES["index.html"],**addresses},
             "screenshot":f"{width}-fire-{label}-warm-full.png"}
 
+SPRINKLER_SOURCES={
+    "CMS March 2026 policy reminder":"https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/quality-safety-special-alerts/reminder-upcoming-deadline-sprinkler-system-requirement-existing-health-care-occupancies-high-rise",
+    "CMS Fire Safety Survey Report (2786R PDF)":"https://www.cms.gov/Medicare/CMS-Forms/CMS-Forms/Downloads/CMS2786R.pdf",
+    "Long-term care rule (42 CFR 483.90)":"https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.90",
+}
+def sprinkler_policy_entry(context,base,width,utm):
+    """Entry and warm verification of law-reference content, not a provider determination."""
+    page=context.new_page()
+    replies=[];errors=[];requests=[]
+    page.on("response",lambda reply:replies.append(reply))
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    page.on("request",lambda req:requests.append(req.url))
+    label="utm" if utm else "ordinary"
+    url=base+utm+"#equipment-environment"
+    policy=page.get_by_role("region",name="CMS high-rise sprinkler requirements")
+    for visit in ("fresh","warm"):
+        replies.clear();requests.clear()
+        res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
+        assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
+        policy.wait_for()
+        assert page.locator(".intelligence-table").count()==6
+        for word in ("July 5, 2028","August 13, 2013","§ 19.4.2.1","§§ 18.4.2 and 11.8","cannot establish a building’s occupancy class"):
+            assert word in policy.inner_text(),(width,label,word)
+        assert [v.strip() for v in policy.locator(".sprinkler-survey-tags strong").all_inner_texts()]==["K421:","K351:","K353:","K354:"]
+        assert {x.inner_text():x.get_attribute("href") for x in policy.get_by_role("link").all()}==SPRINKLER_SOURCES
+        assert all(r.startswith(base) for r in requests),requests
+        assets={"index.html":HASHES["index.html"]}
+        for asset,address in {**VERSIONS,"web/public-intelligence.json":"web/public-intelligence.json"}.items():
+            seen=[r for r in replies if r.url==base+address]
+            assert seen and sha(seen[-1].body())==HASHES[asset],(width,label,visit,asset)
+            assets[asset]=HASHES[asset]
+        assert not errors,errors
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        if visit=="warm":
+            page.screenshot(path=str(OUT/f"{width}-sprinkler-{label}-warm-full.png"),full_page=True,animations="disabled")
+            policy.screenshot(path=str(OUT/f"{width}-sprinkler-{label}-warm-card.png"),animations="disabled")
+    return {"width":width,"route":"sprinkler-policy-"+label,"url":url,"fresh_and_warm":True,
+            "actual_loaded_assets":assets,"screenshot":f"{width}-sprinkler-{label}-warm-card.png"}
+
 def run(base,local):
     results=[]
     with sync_playwright() as p:
@@ -384,6 +423,8 @@ def run(base,local):
                 if name=="equipment":
                     page.get_by_role("heading",name="Hospital laboratory reference corroboration").wait_for()
                     assert page.locator("#app .intelligence-table").count()==6
+                    page.get_by_role("region",name="CMS high-rise sprinkler requirements").screenshot(
+                        path=str(OUT/f"{width}-sprinkler-policy-card.png"),animations="disabled")
                     page.locator("#app").screenshot(path=str(OUT/f"{width}-environment-full.png"))
                 if name=="saved-portfolio":
                     assert "0 saved source records" in page.locator(".portfolio-count").inner_text()
@@ -616,6 +657,9 @@ def run(base,local):
                 fire_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(fire_ordinary_entry(fire_ctx,base,width,query))
                 finally:fire_ctx.close()
+                sprinkler_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(sprinkler_policy_entry(sprinkler_ctx,base,width,query))
+                finally:sprinkler_ctx.close()
         browser.close()
     report={"scope":"local candidate" if local else "ordinary public URL","revision":os.environ.get("GITHUB_SHA","local"),"entry_checks":entries,"screens":results,"visual_review_required":True}
     (OUT/"report.json").write_text(json.dumps(report,indent=2)+"\n")
