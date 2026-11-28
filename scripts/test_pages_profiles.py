@@ -30,6 +30,14 @@ sources={"nursing":nursing["records"],"dialysis":dialysis["records"]}
 provider=nursing["records"][0]
 hospital_provider=next(r for r in hospital["records"] if r["ccn"]=="200021")
 hospital_route={"source":"hospital","id":hospital_provider["ccn"],"state":hospital_provider["state"]}
+federal_fixtures=(
+    ("10015F","FL","VA facility and services","https://www.va.gov/north-florida-health-care/locations/lake-city-va-medical-center/"),
+    ("21007F","MD","Military Health System quality measures","https://health.mil/Military-Health-Topics/Access-Cost-Quality-and-Safety/Patient-Portal-for-MHS-Quality-Patient-Safety-and-Access-Information/See-How-Were-Doing/MTF-Comparer?DmisIds=0067"),
+)
+def provider_route(ccn,state=None,section="sources"):
+    return "#detail?"+urlencode({k:v for k,v in {
+        "source":"hospital","id":ccn,"state":state,"section":section
+    }.items() if v is not None})
 server=subprocess.Popen(["python","-m","http.server","8096","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
     for _ in range(100):
@@ -152,7 +160,23 @@ try:
                 assert evidence_table.evaluate("(e)=>{e.scrollLeft=100;const moved=e.scrollLeft>0;e.scrollLeft=0;return moved}")
             # Public provider projection only, no new restricted data.
             page.screenshot(path=str(OUT/f"{width}-profile-sources.png"),full_page=True)
-            checked.append({"width":width,"profile_sections":True,"return_state":True,"capacity_distribution":True,"nursing_care_compare":True,"hospital_care_compare":True})
+            for ccn,state,label,href in federal_fixtures:
+                page.goto(URL+provider_route(ccn,state))
+                card=page.locator('.federal-hospital-agency[data-evidence="source-link"]')
+                card.wait_for()
+                link=card.get_by_role("link",name=label,exact=True)
+                assert card.get_by_role("link").count()==1
+                assert link.get_attribute("href")==href
+                assert link.get_attribute("target")=="_blank"
+                assert set(link.get_attribute("rel").split())=={"noopener","noreferrer"}
+                assert link.get_attribute("referrerpolicy")=="no-referrer"
+                assert "separately from Medicare" in card.inner_text()
+                page.locator('.hospital-care-compare[data-evidence="unavailable"]').wait_for()
+                assert page.get_by_role("link",name="Open this hospital on Medicare.gov").count()==0
+                check()
+                page.screenshot(path=str(OUT/f"{width}-agency-{ccn}-full.png"),full_page=True)
+                card.screenshot(path=str(OUT/f"{width}-agency-{ccn}-card.png"))
+            checked.append({"width":width,"profile_sections":True,"return_state":True,"capacity_distribution":True,"nursing_care_compare":True,"hospital_care_compare":True,"federal_agency_links":True})
             page.close()
         page=b.new_page()
         # Do not assume that Medicare routes support the directory's alphanumeric identifiers.
@@ -199,6 +223,32 @@ try:
         page.get_by_role("heading",name=hospital_provider["name"],exact=True).wait_for()
         page.locator('.hospital-care-compare[data-evidence="unavailable"]').wait_for()
         assert page.get_by_role("link",name="Open this hospital on Medicare.gov").count()==0
+        page.close()
+        page=b.new_page()
+        page.goto(URL+provider_route("10015F","TX"))
+        page.get_by_text("No matching source record returned.",exact=True).wait_for()
+        assert page.locator(".federal-hospital-agency").count()==0
+        for ccn,state in (("10015F",None),("10015f","FL"),("02013F","AK"),("490130","VA")):
+            page.goto(URL+provider_route(ccn,state))
+            page.locator(".profile-meta").get_by_text("CCN "+ccn,exact=True).wait_for()
+            page.get_by_role("heading",name="Evidence availability for this record").wait_for()
+            assert page.locator(".federal-hospital-agency").count()==0
+        source=(ROOT/"web/public-directory/hospital.json").read_bytes()
+        def broken(route):route.fulfill(status=200,content_type="application/json",body=source+b" ")
+        page.route("**/web/public-directory/hospital.json",broken)
+        page.goto(URL+provider_route("10015F","FL"))
+        page.locator(".profile-meta").get_by_text("CCN 10015F",exact=True).wait_for()
+        page.get_by_role("heading",name="Evidence availability for this record").wait_for()
+        assert page.locator(".federal-hospital-agency").count()==0
+        page.unroute("**/web/public-directory/hospital.json",broken)
+        dup=json.loads(source)
+        dup["records"][0]=next(x for x in dup["records"] if x["ccn"]=="21007F")
+        page.route("**/web/public-directory/hospital.json",lambda route:route.fulfill(
+            status=200,content_type="application/json",body=json.dumps(dup)
+        ))
+        page.goto(URL+provider_route("21007F","MD"))
+        page.get_by_text("Multiple source records share the requested identifier",exact=False).wait_for()
+        assert page.locator(".federal-hospital-agency").count()==0
         page.close()
         b.close()
     (OUT/"report.json").write_text(json.dumps({"public_projection_only":True,"checks":checked},indent=2))

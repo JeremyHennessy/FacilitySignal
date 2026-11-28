@@ -1310,20 +1310,25 @@ async function nursingCareCompareHandoff(s,r,signal,epoch){
     }
     return section
 }
+async function verifiedHospitalDirectoryRecord(s,r,signal){
+    const pin=institutionalPin.sources.hospital;
+    if(s.key!=="hospital"||s.release!==pin.release||s.catalog_id!=="xubh-q36u"||s.sha256!==pin.source_sha256
+        ||s.stored_rows!==pin.rows||!/^[A-Z0-9]{6}$/.test(r.ccn)||!states.includes(r.state))throw Error("Hospital source lineage mismatch");
+    const directory=await exactJson("web/public-directory/hospital.json",pin.directory_sha256,signal);
+    if(directory.source!==s.key||directory.release!==pin.release||directory.row_count!==pin.rows
+        ||!Array.isArray(directory.records)||directory.records.length!==pin.rows)throw Error("Hospital directory scope mismatch");
+    const matches=directory.records.filter(x=>x.ccn===r.ccn);
+    if(matches.length!==1||["state","name","address","city","zip"].some(field=>matches[0][field]!==r[field]))
+        throw Error("Unique hospital source record not verified");
+}
 // CMS Care Compare uses the literal providerId, not the reported address, in hospital detail routes.
 async function hospitalCareCompareHandoff(s,r,signal,epoch){
-    const pin=institutionalPin.sources.hospital,section=el("section",undefined,"dossier-evidence hospital-care-compare");
+    const section=el("section",undefined,"dossier-evidence hospital-care-compare");
     section.append(el("h2","Hospital quality records on Medicare.gov"));
     try{
-        if(s.key!=="hospital"||s.release!==pin.release||s.catalog_id!=="xubh-q36u"||s.sha256!==pin.source_sha256
-            ||s.stored_rows!==pin.rows||!/^[0-9]{6}$/.test(r.ccn)||!states.includes(r.state))throw Error("Hospital source lineage mismatch");
-        const directory=await exactJson("web/public-directory/hospital.json",pin.directory_sha256,signal);
+        if(!/^[0-9]{6}$/.test(r.ccn))throw Error("Medicare navigation not verified for this identifier");
+        await verifiedHospitalDirectoryRecord(s,r,signal);
         if(epoch!==sequence||signal.aborted)return null;
-        if(directory.source!==s.key||directory.release!==pin.release||directory.row_count!==pin.rows
-            ||!Array.isArray(directory.records)||directory.records.length!==pin.rows)throw Error("Hospital directory scope mismatch");
-        const matches=directory.records.filter(x=>x.ccn===r.ccn);
-        if(matches.length!==1||["state","name","address","city","zip"].some(field=>matches[0][field]!==r[field]))
-            throw Error("Unique hospital source record not verified");
         section.dataset.evidence="source-link";
         section.append(el("p","Check Medicare for published hospital quality measures and patient experience for CCN "+r.ccn+". Medicare may show a newer release. This is a provider-level link, not a campus inspection, current compliance finding, or physical-site verification.","intro"));
         const link=anchor("Open this hospital on Medicare.gov","https://www.medicare.gov/care-compare/details/hospital/"+r.ccn+"/view-all/",true);
@@ -1334,6 +1339,33 @@ async function hospitalCareCompareHandoff(s,r,signal,epoch){
         section.dataset.evidence="unavailable";
         section.append(el("p","No Medicare link matched this source record. No hospital or campus finding inferred.","notice"));
     }
+    return section
+}
+// Two individually corroborated agency links, not a general VA/DoD identifier crosswalk.
+const federalHospitalAgencyLinks=Object.freeze({
+    "10015F:FL":Object.freeze({
+        label:"VA facility and services",agency:"VA station 573A4",
+        href:"https://www.va.gov/north-florida-health-care/locations/lake-city-va-medical-center/"
+    }),
+    "21007F:MD":Object.freeze({
+        label:"Military Health System quality measures",agency:"DoD facility ID 0067",
+        href:"https://health.mil/Military-Health-Topics/Access-Cost-Quality-and-Safety/Patient-Portal-for-MHS-Quality-Patient-Safety-and-Access-Information/See-How-Were-Doing/MTF-Comparer?DmisIds=0067"
+    })
+});
+async function federalHospitalAgencyHandoff(s,r,p,signal,epoch){
+    const key=r.ccn+":"+r.state;
+    if(p.id!==r.ccn||p.state!==r.state||!Object.hasOwn(federalHospitalAgencyLinks,key))return null;
+    const agency=federalHospitalAgencyLinks[key];
+    try{await verifiedHospitalDirectoryRecord(s,r,signal)}
+    catch(e){return null}
+    if(epoch!==sequence||signal.aborted)return null;
+    const section=el("section",undefined,"dossier-evidence federal-hospital-agency");
+    section.dataset.evidence="source-link";
+    section.append(el("h2","Federal agency source"),
+        el("p",agency.agency+". The agency publishes this information separately from Medicare. The link does not verify a campus or current compliance.","intro"));
+    const link=anchor(agency.label,agency.href,true);
+    link.referrerPolicy="no-referrer";
+    section.append(add(el("p"),link));
     return section
 }
 function profileSources(s,r,f){
@@ -1412,9 +1444,12 @@ async function detail(p,signal,epoch){
             else{
                 const sources=profileSources(s,r,f);
                 if(result.total===1&&["long-term-hospital","hospital"].includes(s.key)){
-                    const handoff=await (s.key==="hospital"?hospitalCareCompareHandoff:ltchQualitySourceHandoff)(s,r,signal,epoch);
+                    const [handoff,agency]=await Promise.all([
+                        (s.key==="hospital"?hospitalCareCompareHandoff:ltchQualitySourceHandoff)(s,r,signal,epoch),
+                        s.key==="hospital"?federalHospitalAgencyHandoff(s,r,p,signal,epoch):null
+                    ]);
                     if(!handoff||epoch!==sequence)return;
-                    sources.prepend(handoff);
+                    sources.prepend(...(agency?[agency,handoff]:[handoff]));
                 }
                 app.append(sources)
             }
