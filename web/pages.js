@@ -2307,11 +2307,19 @@ function historicalCapacityComparison(source,entries,signal,epoch,p,restore){
                 if(!common.includes(key))return;
                 const grid=el("dl",undefined,"detail-grid");
                 const back=route("compare",{records:p.records,history_source:source.key,history_period:key});
+                const rows=[["facility_name","ccn","state","cms_form","period_begin","period_end","cms_report_id",
+                    "available_beds_at_period_end","availability_status","report_url"]];
+                const formNumber=pin.form==="hospital"?"CMS-2552-10":"CMS-2540-10";
                 periods.forEach((periodsForProvider,index)=>{
                     const report=periodsForProvider.get(key),count=report.measures.available_beds_at_period_end;
                     const {record}=entries[index];
-                    const link=anchor(record.name+" · "+record.state,route("detail",{source:source.key,id:record.ccn,state:record.state,
-                        section:"services",report:report.report_key,report_pack:pin.payload,return:back}));
+                    const reportTarget={source:source.key,id:report.ccn,state:report.state,
+                        section:"services",report:report.report_key,report_pack:pin.payload};
+                    const link=anchor(record.name+" · "+record.state,route("detail",{...reportTarget,return:back}));
+                    const availability=count===null?"not_reported":count===0?"reported_zero":"reported_positive";
+                    // A portable source receipt, not a browser-local portfolio or comparison link.
+                    const publicReport=new URL(route("detail",reportTarget),"https://jeremyhennessy.github.io/FacilitySignal/").href;
+                    rows.push([record.name,report.ccn,report.state,formNumber,report.period_begin,report.period_end,report.report_key,count,availability,publicReport]);
                     link.setAttribute("aria-label","Open exact CMS report "+report.report_key+" for "+record.name+" · "+record.state);
                     link.addEventListener("click",event=>{
                         if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey
@@ -2319,11 +2327,18 @@ function historicalCapacityComparison(source,entries,signal,epoch,p,restore){
                     });
                     const line=add(el("div"),add(el("dt"),link),
                         add(el("dd"),el("span",count===null?"Available beds not reported":N.format(count)+" available beds"),el("br"),el("small","CMS report "+report.report_key)));
-                    line.dataset.state=count===null?"not-reported":count===0?"reported-zero":"reported-positive";
+                    line.dataset.state=availability.replaceAll("_","-");
                     grid.append(line);
                 });
+                const exportPeriod=el("button","Export this fiscal period (CSV)");exportPeriod.type="button";
+                exportPeriod.addEventListener("click",()=>{
+                    if(epoch!==sequence||signal.aborted||!exportPeriod.isConnected)return;
+                    downloadResearchCsv("facilitysignal-historical-"+pin.form+"-"+key.replace(" / ","_")+".csv",rows);
+                });
                 output.replaceChildren(el("p","Exact fiscal period: "+labelFor(key),"intro"),
-                    el("p","Select a facility to open its exact CMS report for these dates.","intro"),grid);
+                    el("p","Select a facility to open its exact CMS report for these dates.","intro"),grid,
+                    add(el("div",undefined,"links"),exportPeriod),
+                    el("p","This export contains only this form and period. Import CCNs as text to retain leading zeros.","intro"));
             }
             if(control){
                 const select=control.querySelector("select");
