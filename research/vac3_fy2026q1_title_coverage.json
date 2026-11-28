@@ -1,0 +1,23 @@
+{
+  "accepted_provider_identity_joins": 0,
+  "archive_bytes": 3791089,
+  "archive_sha256": "5652b770c67e66bae74975b77a3fb4657b667a0b4dff33cefd1cf36a1e9f29c5",
+  "cms_federal_partition_response_sha256": "751025b70cf5ec89d0dca514a026851d9e21dee64b2e30947f2de4b05c033cb9",
+  "cms_va_subtype_titles": 132,
+  "directory_release": "2026-11-12",
+  "directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+  "edition": "FY2026 Q1",
+  "exact_title_intersection": 132,
+  "exact_title_sets_equal": true,
+  "limits": [
+    "Exact publisher titles are corroboration, not certified identifiers or physical sites.",
+    "Label search is limited to explicit CCN, provider number, station ID/number and address/postal labels.",
+    "Edition labels are not individual measure periods; reporting windows are supplied separately.",
+    "Some VAC3 measures are sourced from CMS; equality is not independent performance validation."
+  ],
+  "published_metrics": 0,
+  "source": "https://catalog.data.gov/dataset/va-community-care-comparison-vac3-fy2026-all-facilities",
+  "workbook_titles_or_paths_with_big_spring_cue": 0,
+  "workbooks_with_screened_key_label": 0,
+  "worksheets_title_screened": 132
+}
