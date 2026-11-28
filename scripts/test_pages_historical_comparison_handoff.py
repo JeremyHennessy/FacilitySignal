@@ -123,10 +123,19 @@ def run(base, local):
                 control = panel.get_by_role("combobox", name="Shared fiscal period")
                 expect(control).to_have_value(periods[-1])
                 assert_export(page, panel, source, pin, [(r, by_period[i][periods[-1]]) for i,r in enumerate(stored)], periods[-1])
+                history_length = page.evaluate("history.length")
+                assert "history_period" not in urlsplit(page.url).fragment  # opening a panel does not persist a default
                 control.select_option(periods[0])
                 period = periods[0]
                 params = {"records": tokens, "history_source": source, "history_period": period}
                 back = route("compare", params)
+                # No report link has been opened; reload must retain the explicit selection anyway.
+                assert parse_qs(urlsplit(page.url).fragment.split("?", 1)[1]) == {k: [v] for k,v in params.items()}
+                assert page.evaluate("history.length") == history_length
+                page.reload()
+                expect(control).to_have_value(period)
+                expect(panel.locator("summary")).to_be_focused()
+                assert urlsplit(page.url).query == urlsplit(entry).query
                 panel.screenshot(path=str(OUT / f"{width}-{form}-selected.png"))
                 url = assert_export(page, panel, source, pin, [(r, by_period[i][period]) for i,r in enumerate(stored)], period)
                 with browser.new_context(viewport={"width":width,"height":900},service_workers="block") as clean:
@@ -137,6 +146,10 @@ def run(base, local):
                     assert fresh.evaluate("(k)=>localStorage.getItem(k)", PORTFOLIO) is None
                     expect(fresh.get_by_role("link", name="Back to comparison", exact=True)).to_have_count(0)
                     fresh.screenshot(path=str(OUT / f"{width}-{form}-csv-destination.png"), full_page=True)
+                    if width == 390:
+                        fresh.goto(entry + back)
+                        expect(fresh.get_by_text("Select 2–4 distinct records from your saved portfolio.", exact=True)).to_be_visible()
+                        expect(fresh.locator(".historical-capacity-comparison")).to_have_count(0)
                 if width == 390:
                     standard = download_rows(page, page.get_by_role("button", name="Export comparison CSV", exact=True),
                                              "facilitysignal-facility-comparison.csv")
