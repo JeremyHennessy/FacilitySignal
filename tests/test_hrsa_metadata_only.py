@@ -60,3 +60,17 @@ class MetadataOnlyTests(unittest.TestCase):
         result = inspect_metadata(raw, contract)
         self.assertEqual(result["unique_label_fields"], 1)
         self.assertEqual(result["unique_definition_candidates"], 0)
+
+    def test_unpaired_candidate_retains_both_hashes_without_qualification(self):
+        raw, contract = self.sample()
+        contract["pinned_dictionary_sha256"] = "0" * 64
+        result = inspect_metadata(raw, contract, unpaired_candidate=True)
+        self.assertFalse(result["pin_matched"])
+        self.assertEqual(result["release_pairing"], "unpaired_candidate_only")
+        self.assertEqual(result["expected_dictionary_sha256"], "0" * 64)
+        self.assertEqual(result["dictionary_sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(contract["pinned_dictionary_sha256"], "0" * 64)
+        for key in ("dictionary_definition_verified_fields", "observed_domain_qualified_fields", "source_records_retrieved", "retained_institutional_rows"):
+            self.assertEqual(result[key], 0)
+        self.assertFalse(result["public_app_promotion"])
+        self.assertNotIn("Example definition", str(result))

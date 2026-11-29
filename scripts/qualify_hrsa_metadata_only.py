@@ -19,10 +19,11 @@ ROLE_NAMES = {
 }
 
 
-def inspect_metadata(raw, contract):
+def inspect_metadata(raw, contract, *, unpaired_candidate=False):
     expected = contract["pinned_dictionary_sha256"]
     digest = hashlib.sha256(raw).hexdigest()
-    require(digest == expected, "dictionary differs from pinned release")
+    pin_matched = digest == expected
+    require(pin_matched or unpaired_candidate, "dictionary differs from pinned release")
     fields = contract["fields"]
     require(len(fields) == 55 and len({norm(f["header"]) for f in fields}) == 55, "contract drift")
     labels = {norm(f["header"]): f["ordinal"] for f in fields}
@@ -65,28 +66,34 @@ def inspect_metadata(raw, contract):
         book.close()
     entries = [{"ordinal": k, "matches": v} for k, v in sorted(hits.items())]
     return {"source_id": "FS-009", "dictionary_sha256": digest,
-            "pin_matched": True, "recognized_schema_headers": schemas, "fields": entries,
+            "expected_dictionary_sha256": expected, "pin_matched": pin_matched,
+            "release_pairing": "historical_pin" if pin_matched else "unpaired_candidate_only",
+            "recognized_schema_headers": schemas, "fields": entries,
             "label_matched_fields": sum(bool(x["matches"]) for x in entries),
             "unique_label_fields": sum(len(x["matches"]) == 1 for x in entries),
             "unique_definition_candidates": sum(len(x["matches"]) == 1 and x["matches"][0]["definition_cell_present"] for x in entries),
             "dictionary_definition_verified_fields": 0, "observed_domain_qualified_fields": 0,
             "source_records_retrieved": 0, "retained_institutional_rows": 0,
             "public_app_promotion": False,
-            "scope": "Pinned metadata positions and candidate definition hashes only; semantic review remains pending."}
+            "scope": ("Pinned metadata positions and candidate definition hashes only; semantic review remains pending." if pin_matched else
+                      "Unpaired metadata candidate positions and hashes only; no compatibility with historical site CSV established.")}
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--audit", type=Path, required=True)
+    p.add_argument("--record-unpaired-candidate", action="store_true")
     a = p.parse_args()
     contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
     raw, receipt = retrieve(META, 1_000_000)
-    report = inspect_metadata(raw, contract)
+    report = inspect_metadata(raw, contract, unpaired_candidate=a.record_unpaired_candidate)
+    require(receipt["sha256"] == report["dictionary_sha256"], "retrieval receipt mismatch")
     report["retrieval"] = receipt
     with a.audit.open("x", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
         f.write("\n")
     print("HRSA_METADATA_AUDIT", json.dumps(report), flush=True)
+    require(report["pin_matched"], "unpaired metadata candidate recorded; historical pin unchanged")
 
 
 if __name__ == "__main__":
