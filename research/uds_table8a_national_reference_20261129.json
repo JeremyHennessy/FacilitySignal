@@ -1,0 +1,185 @@
+{
+  "source_id": "FS-010",
+  "publisher": "HRSA",
+  "retrieved_on": "2026-11-29",
+  "reporting_year": 2024,
+  "grain": "national cohort-year-Table 8A line",
+  "currency": "USD",
+  "columns": [
+    "accrued_cost_a",
+    "allocated_overhead_b",
+    "total_after_allocation_c"
+  ],
+  "null_meaning": "blank in publisher table; never coerce to zero",
+  "line_labels": {
+    "2": "Medical laboratory and radiology",
+    "4": "Medical services subtotal",
+    "5": "Dental services",
+    "10": "Other clinical services subtotal",
+    "13": "Enabling and other services subtotal",
+    "14": "Facility costs",
+    "15": "Nonclinical support costs",
+    "16": "Facility and nonclinical support subtotal",
+    "17": "Total accrued costs",
+    "18": "Noncash donations",
+    "19": "Total including donations",
+    "8a": "Pharmacy excluding drug costs"
+  },
+  "cohorts": {
+    "awardee": {
+      "reporters": 1359,
+      "url": "https://data.hrsa.gov/topics/healthcenters/uds/overview/national/table?tableName=8A&year=2024",
+      "lines": {
+        "2": [
+          626657687,
+          349923518,
+          976581205
+        ],
+        "4": [
+          16171502247,
+          9055966003,
+          25227468250
+        ],
+        "5": [
+          3177706972,
+          1730729344,
+          4908436316
+        ],
+        "10": [
+          14572487992,
+          4590151431,
+          19162639423
+        ],
+        "13": [
+          4345986443,
+          1942101427,
+          6288087870
+        ],
+        "14": [
+          3440512611,
+          null,
+          null
+        ],
+        "15": [
+          12147706250,
+          null,
+          null
+        ],
+        "16": [
+          15588218861,
+          null,
+          null
+        ],
+        "17": [
+          50678195543,
+          null,
+          50678195543
+        ],
+        "18": [
+          null,
+          null,
+          977238531
+        ],
+        "19": [
+          null,
+          null,
+          51655434074
+        ],
+        "8a": [
+          2105243876,
+          1059124293,
+          3164368169
+        ]
+      }
+    },
+    "look_alike": {
+      "reporters": 153,
+      "url": "https://data.hrsa.gov/topics/healthcenters/uds/overview/national-lookalikes/table?tableName=8A&year=2024",
+      "lines": {
+        "2": [
+          13826356,
+          9529831,
+          23356187
+        ],
+        "4": [
+          713043236,
+          383745611,
+          1096788847
+        ],
+        "5": [
+          64507223,
+          35624918,
+          100132141
+        ],
+        "10": [
+          1012716999,
+          160503184,
+          1173220183
+        ],
+        "13": [
+          155284585,
+          78811067,
+          234095652
+        ],
+        "14": [
+          136023938,
+          null,
+          null
+        ],
+        "15": [
+          487035924,
+          null,
+          null
+        ],
+        "16": [
+          623059862,
+          null,
+          null
+        ],
+        "17": [
+          2504104682,
+          null,
+          2504104682
+        ],
+        "18": [
+          null,
+          null,
+          84639320
+        ],
+        "19": [
+          null,
+          null,
+          2588744002
+        ],
+        "8a": [
+          164829521,
+          37431908,
+          202261429
+        ]
+      }
+    }
+  },
+  "reference_2025_semantics": {
+    "url": "https://bphc.hrsa.gov/sites/default/files/bphc/data-reporting/table-8a-fact-sheet-2025.pdf",
+    "pages": [
+      1,
+      2
+    ],
+    "notes": [
+      "No major Table 8A changes stated for 2025.",
+      "Column A contains direct accrued costs and depreciation, not cash outlays.",
+      "Column B redistributes lines 14 and 15; never add it again to national totals.",
+      "Line 14 may be allocated by floor area or an auditor-approved alternative; not a building-level expense.",
+      "Line 2 excludes dental laboratory and radiology costs.",
+      "Line 8a excludes drugs; inseparable contract costs may be reported on 8b.",
+      "Line 18 is noncash donations, not procurement."
+    ],
+    "workbook_column_mapping": "unverified"
+  },
+  "scope": "Selected public aggregate historical benchmark only; not the 2025 workbook, individual facilities, contracts, spending forecasts, or rights clearance.",
+  "full_source_qualified": false,
+  "retained_institutional_rows": 0,
+  "public_app_promotion": false,
+  "reuse_review": "pending",
+  "arithmetic_checks": 24
+}
