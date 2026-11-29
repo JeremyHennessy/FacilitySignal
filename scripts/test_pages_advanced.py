@@ -26,6 +26,15 @@ fire_expected={r["ccn"]:ct for r in expected if (ct:=fire_by_key.get((r["ccn"],r
 assert len(fire_expected)==175
 fire_query="#advanced?source=nursing&state=NY&min=100&max=199&min_fire_rows=10&run=1"
 fire_label="Minimum historical fire citation rows"
+hospice_zip_path="web/hospice-service-zip-counts.json"
+hospice_zip_payload=(ROOT/hospice_zip_path).read_bytes()
+hospice_zip=json.loads(hospice_zip_payload)["records"]
+hospice_dir=sources["hospice"]["records"]
+hospice_expected={r["ccn"]:hospice_zip[r["ccn"]] for r in hospice_dir if r["state"]=="AZ" and hospice_zip.get(r["ccn"],0)>=96}
+hospice_query="#advanced?source=hospice&state=AZ&min_hospice_zip_count=96&run=1"
+hospice_label="Minimum distinct ZIPs in historical CMS hospice service records"
+assert len(hospice_zip)==5790 and len(hospice_dir)==6470 and len(hospice_expected)==16 and hospice_expected["001500"]==96
+
 
 server=subprocess.Popen(["python","-m","http.server","8099","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
@@ -137,6 +146,48 @@ try:
             assert fire.is_hidden() and page.locator("input[name=min_fire_rows]").is_disabled()
             page.locator("select[name=source]").select_option("nursing")
             assert fire.is_visible() and fire.input_value()==""
+            # Match exact public CMS hospice counts, not inferred geography or current availability.
+            page.goto(URL+"#advanced")
+            start=len(requests)
+            zip_input=page.get_by_label(hospice_label)
+            expect(zip_input).to_be_hidden()
+            page.locator("select[name=source]").select_option("hospice")
+            page.locator("select[name=state]").select_option("AZ")
+            expect(zip_input).to_be_visible()
+            zip_input.fill("96")
+            assert not any(hospice_zip_path in u for u in requests[start:])
+            page.get_by_role("button",name="Apply search filters").click()
+            hospice_status=page.locator('.advanced-status[data-complete="true"]')
+            expect(hospice_status).to_have_attribute("data-total","16")
+            hospice_wrap=page.locator(".advanced-results")
+            expect(hospice_wrap.get_by_role("columnheader",name="Distinct ZIPs in historical CMS hospice service records")).to_be_attached()
+            rows=hospice_wrap.locator("tbody tr")
+            assert {r.locator("td").nth(0).locator("small").inner_text():int(r.locator("td").nth(4).inner_text().replace(",","")) for r in rows.all()}==hospice_expected
+            assert page.get_by_text("Unmatched agencies are excluded as unknown, not zero.",exact=False).is_visible()
+            assert page.get_by_text("The state filter is the agency’s main-office state",exact=False).is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            assert all(urlsplit(u).netloc==urlsplit(URL).netloc for u in requests[start:]),requests[start:]
+            page.locator(".advanced-hospice-zip-filter").screenshot(path=str(OUT/f"{width}-hospice-zip-filter.png"))
+            page.screenshot(path=str(OUT/f"{width}-hospice-zip-results.png"),full_page=True)
+            with page.expect_download() as info:page.get_by_role("button",name="Export current page (CSV)").click()
+            exported=list(csv.DictReader(io.StringIO(info.value.path().read_text(encoding="utf-8"))))
+            assert {r["ccn"]:int(r["distinct_zip_count_in_historical_cms_hospice_service_records"]) for r in exported}==hospice_expected
+            assert {r["cms_hospice_zip_release"] for r in exported}=={"2026-11-20"}
+            assert {r["cms_hospice_zip_source"] for r in exported}=={"https://data.cms.gov/provider-data/dataset/95rg-2usp"}
+            before=urlsplit(page.url).fragment
+            rows.filter(has_text="001500").get_by_role("link",name="Open historical hospice service evidence",exact=False).click()
+            expect(page.locator(".hospice-national-zip[data-evidence='reported'] dd")).to_have_text("96")
+            page.get_by_role("link",name="Back to results").click()
+            expect(hospice_status).to_have_attribute("data-total","16")
+            assert urlsplit(page.url).fragment==before and zip_input.input_value()=="96"
+            page.go_back()
+            expect(page.locator(".hospice-national-zip[data-evidence='reported'] dd")).to_have_text("96")
+            page.go_back()
+            expect(hospice_status).to_have_attribute("data-total","16")
+            page.locator("select[name=source]").select_option("nursing")
+            expect(zip_input).to_be_hidden()
+            page.locator("select[name=source]").select_option("hospice")
+            assert zip_input.input_value()==""
             page.goto(URL+"#advanced?source=all&state=VT&run=1")
             page.locator('.advanced-status[data-complete="true"]').wait_for()
             assert int(page.locator(".advanced-status").get_attribute("data-total"))==expected_all
@@ -250,6 +301,49 @@ try:
             checks.append({"width":width,"map_render_ms":map_ms,"nursing_matches":len(expected),"vermont_matches":expected_all,"export_and_return_state":True,"industry_links":True,"minnesota_boiler_referral":mn_counts,"aggregate_fallback":True,"fire_rows_gte_10_matches":len(fire_expected)})
             ctx.close()
         page=b.new_page()
+        for path,needle in [
+            ("source=hospital&min_hospice_zip_count=1","Historical hospice ZIP count filtering requires Hospices"),
+            ("source=hospice&min_hospice_zip_count=0","Minimum historical hospice ZIP count must be a whole number"),
+            ("source=hospice&min_hospice_zip_count=1.5","Minimum historical hospice ZIP count must be a whole number"),
+        ]:
+            page.goto(URL+"#advanced?"+path+"&run=1")
+            expect(page.get_by_text(needle,exact=False)).to_be_visible()
+            expect(page.locator(".advanced-results")).to_have_count(0)
+        unknown_hospice=next(r for r in hospice_dir if r["state"]=="AZ" and r["ccn"] not in hospice_zip)
+        page.goto(URL+"#advanced?"+urlencode({"source":"hospice","state":"AZ","field":"id","q":unknown_hospice["ccn"],"min_hospice_zip_count":1,"run":1}))
+        expect(page.locator('.advanced-status[data-complete="true"]')).to_have_attribute("data-total","0")
+        expect(page.get_by_text("An unmatched record is unknown, not zero.",exact=False)).to_be_visible()
+        page.goto(URL+"#advanced?source=hospice&state=TX&field=id&q=001500&min_hospice_zip_count=96&run=1")
+        expect(page.locator('.advanced-status[data-complete="true"]')).to_have_attribute("data-total","0")
+        page.goto(URL+"#advanced?source=hospice&state=CA&min_hospice_zip_count=96&run=1")
+        expect(page.locator('.advanced-status[data-complete="true"]')).to_have_attribute("data-total","57")
+        page.get_by_role("link",name="Next",exact=True).click()
+        expect(page.get_by_text("Page 2 ·",exact=False)).to_be_visible()
+        assert "min_hospice_zip_count=96" in page.url
+        assert page.get_by_label(hospice_label).input_value()=="96"
+        hospice_zip_url=URL+hospice_zip_path+"?v=f3edf9398732d0a1"
+        directory_path="web/public-directory/hospice.json"
+        for path,body,code in (
+            (hospice_zip_url,b"unavailable",503),
+            (hospice_zip_url,hospice_zip_payload+b" ",200),
+            (URL+directory_path,(ROOT/directory_path).read_bytes()+b" ",200),
+        ):
+            def corrupt(route):
+                route.fulfill(status=code,content_type="application/json",body=body)
+            intercepted=[]
+            def observe_and_corrupt(route):
+                intercepted.append(route.request.url)
+                corrupt(route)
+            page.route(path,observe_and_corrupt)
+            page.goto(URL+hospice_query)
+            page.reload()
+            expect(page.get_by_text("Historical hospice ZIP counts could not be verified.",exact=False)).to_be_visible()
+            assert page.locator('.advanced-status[data-complete="false"]').get_attribute("data-total") is None
+            expect(page.locator(".advanced-results")).to_have_count(0)
+            expect(page.get_by_role("button",name="Export current page (CSV)")).to_have_count(0)
+            assert intercepted, path
+            page.unroute(path,observe_and_corrupt)
+
         for query in ("source=all&min_fire_rows=10","source=hospital&min_fire_rows=10"):
             page.goto(URL+"#advanced?"+query+"&run=1")
             page.get_by_text("Historical fire citation filtering requires Nursing homes",exact=True).wait_for()
