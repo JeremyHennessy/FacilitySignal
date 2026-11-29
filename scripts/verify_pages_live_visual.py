@@ -43,6 +43,7 @@ HHA_OBS=json.loads((ROOT/"web/hha-service-evidence.json").read_text())["records"
 HHA_ROWS=json.loads((ROOT/"web/public-directory/home-health.json").read_text())["records"]
 HHA_PROFILE=next(r for r in HHA_ROWS if HHA_OBS[r["state"]+":"+r["ccn"]]["Nursing Care"]=="dash_marker")
 HHA_MEDICARE_FIXTURES={
+    "hha-medicare-montgomery":("017000","AL","https://www.medicare.gov/care-compare/details/home-health/017000/view-all"),
     "hha-medicare-handoff":("017143","AL","https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"),
     "hha-medicare-abilene":("457383","TX","https://www.medicare.gov/care-compare/details/home-health/457383/view-all?state=TX"),
     "hha-medicare-lubbock":("457548","TX","https://www.medicare.gov/care-compare/details/home-health/457548/view-all"),

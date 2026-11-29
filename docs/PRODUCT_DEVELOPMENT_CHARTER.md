@@ -89,4 +89,9 @@ Follow the guide's integrated dossiers and clear evidence provenance (priorities
 
 ### Home health source pilot: matching named offices by identity — 2026-11-28 UTC
 
-Extend the guide's integrated dossier and provenance workflow (priorities 2 and 10) to three independently verified home health records. The added Abilene and Lubbock offices share the same displayed agency name, but match different CCNs, states and postal addresses in exact rendered Medicare.gov pages. Keep their links distinct, validate the pinned directory rows, and leave another same-name office unlinked. No copied quality scores, new dataset, or inferred current care coverage. No change to Azure, existing source data or private storage.
+Extend the guide's integrated dossier and provenance workflow (priorities 2 and 10) to three independently verified home health records. The added Abilene and Lubbock offices share the same displayed agency name, but match different CCNs and postal addresses in the same state in exact rendered Medicare.gov pages. Keep their links distinct, validate the pinned directory rows, and leave another same-name office unlinked. No copied quality scores, new dataset, or inferred current care coverage. No change to Azure, existing source data or private storage.
+
+
+### Public-agency home health quality source — 2026-11-29 UTC
+
+Extend the exact agency handoff to Alabama Department of Public Health Home Care (CCN 017000, Montgomery, AL), whose rendered Medicare identity and office corroborate the unchanged pinned October 21 CMS directory. Link only that exact provider and its quality page. The page does not identify county branches, individual care locations, or statewide service reach on behalf of FacilitySignal. No quality values, new data, or storage changes. Test the existing allowlist, a wrong-state route, and four-width cold/warm views before release.
