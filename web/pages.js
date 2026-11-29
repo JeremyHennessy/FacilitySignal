@@ -417,7 +417,14 @@ function advancedParameters(p,sources){
             throw Error("Minimum historical fire citation rows must be a whole number from 1 to "+N.format(nursingFirePin.rows));
         minimumFire=Number(p.min_fire_rows);
     }
-    return {...p,source,field,reported,q:(p.q||"").trim(),state:p.state||"",page,bounds,filteredCapacity,minimumFire,institutional:institutionalFilter(p,source)}
+    let minimumHospiceZip=null;
+    if(p.min_hospice_zip_count){
+        if(source!=="hospice")throw Error("Historical hospice ZIP count filtering requires Hospices");
+        if(!/^[1-9][0-9]{0,5}$/.test(p.min_hospice_zip_count)||Number(p.min_hospice_zip_count)>hospiceNationalZipSource.observations)
+            throw Error("Minimum historical hospice ZIP count must be a whole number from 1 to "+N.format(hospiceNationalZipSource.observations));
+        minimumHospiceZip=Number(p.min_hospice_zip_count);
+    }
+    return {...p,source,field,reported,q:(p.q||"").trim(),state:p.state||"",page,bounds,filteredCapacity,minimumFire,minimumHospiceZip,institutional:institutionalFilter(p,source)}
 }
 function advancedForm(p,sources){
     const f=el("form",undefined,"toolbar advanced-form");
@@ -440,7 +447,14 @@ function advancedForm(p,sources){
     fireInput.type="number";fireInput.min="1";fireInput.max=String(nursingFirePin.rows);fireInput.step="1";fireInput.placeholder="Any";
     fireInput.setAttribute("aria-describedby",fireHint.id);
     const fireControl=add(el("div",undefined,"advanced-fire-filter"),fire,fireHint);
-    f.append(category,state,field,q,evidence,min,max,hint,institutionalField,institutionalValue,fireControl,apply,reset);
+    const zipFilter=input("Minimum distinct ZIPs in historical CMS hospice service records","min_hospice_zip_count",p.min_hospice_zip_count);
+    const zipInput=zipFilter.querySelector("input");
+    zipInput.type="number";zipInput.min="1";zipInput.max=String(hospiceNationalZipSource.observations);zipInput.step="1";zipInput.placeholder="Any";
+    const zipHint=el("p","Counts in the November 20, 2026 CMS release. The state filter is the agency’s main-office state, not the service ZIP location. No matched records means unknown, not zero. These counts do not establish a service area or current availability.","intro");
+    zipHint.id="advanced-hospice-zip-hint";
+    zipInput.setAttribute("aria-describedby",zipHint.id);
+    const zipControl=add(el("div",undefined,"advanced-hospice-zip-filter"),zipFilter,zipHint);
+    f.append(category,state,field,q,evidence,min,max,hint,institutionalField,institutionalValue,fireControl,zipControl,apply,reset);
     const selector=category.querySelector("select"),ev=evidence.querySelector("select"),lo=min.querySelector("input"),hi=max.querySelector("input");
     const ifield=institutionalField.querySelector("select"),ivalue=institutionalValue.querySelector("select");
     function syncInstitutional(selected){
@@ -466,8 +480,12 @@ function advancedForm(p,sources){
         fireControl.hidden=fireInput.disabled=selector.value!=="nursing";
         if(fireInput.disabled)fireInput.value="";
     }
-    selector.addEventListener("change",()=>{ev.value="all";lo.value="";hi.value="";sync();syncInstitutional("");syncFire()});
-    ev.addEventListener("change",sync);sync();syncFire();
+    function syncHospiceZip(){
+        zipControl.hidden=zipInput.disabled=selector.value!=="hospice"||!hospiceNationalZipPin;
+        if(zipInput.disabled)zipInput.value="";
+    }
+    selector.addEventListener("change",()=>{ev.value="all";lo.value="";hi.value="";sync();syncInstitutional("");syncFire();syncHospiceZip()});
+    ev.addEventListener("change",sync);sync();syncFire();syncHospiceZip();
     f.addEventListener("submit",e=>{e.preventDefault();const params=Object.fromEntries(new FormData(f));params.run="1";location.hash=route("advanced",params)});
     return f
 }
@@ -491,18 +509,25 @@ function exportAdvancedPage(rows){
     const header=["source","release","ccn","reported_name","reported_address","city","state","zip","reported_numeric_capacity","capacity_unit","capacity_evidence"];
     const include=rows.some(x=>x.institutional);
     if(include)header.push("institutional_field","institutional_value","institutional_release");
-    const records=rows.map(({s,r,institutional})=>{const unit=capacityUnits[s.key],n=unit?publicCapacity(r):null;return [s.key,s.release,r.ccn,r.name,r.address,r.city,r.state,r.zip,n,unit?unit.label:"",unit?(n===null?"missing_or_nonnumeric":"numeric_reported"):"no_qualified_public_unit",...(include?[institutional?.field||"",institutional?.value||"",institutional?s.release:""]:[])]});
+    const includeHospiceZip=rows.some(x=>x.hospiceZipCount!==undefined);
+    if(includeHospiceZip)header.push("distinct_zip_count_in_historical_cms_hospice_service_records","cms_hospice_zip_release","cms_hospice_zip_source");
+    const records=rows.map(({s,r,institutional,hospiceZipCount})=>{const unit=capacityUnits[s.key],n=unit?publicCapacity(r):null;return [s.key,s.release,r.ccn,r.name,r.address,r.city,r.state,r.zip,n,unit?unit.label:"",unit?(n===null?"missing_or_nonnumeric":"numeric_reported"):"no_qualified_public_unit",...(include?[institutional?.field||"",institutional?.value||"",institutional?s.release:""]:[]),...(includeHospiceZip?[hospiceZipCount,hospiceZipPilot.release,hospiceZipOfficial]:[])]});
     const content=[header,...records].map(row=>row.map(safeCsvCell).join(",")).join("\r\n")+"\r\n";
     const url=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8"})),a=el("a");
     a.href=url;a.download="facilitysignal-public-search-page.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
-function fireResearchProviderCell(s,r,includeHandoff){
+function advancedProviderCell(s,r,includeHandoff,includeHospiceHandoff){
     const cell=recordCell(s,r,publicFields);
     if(includeHandoff&&s.key==="nursing"&&s.release===nursingCycleFireSource.release&&nursingCycleFirePin){
         const link=anchor("Open dated fire count",route("detail",{source:s.key,id:r.ccn,state:r.state,section:"compliance",
             evidence:"cycle1-fire",return:localResearchReturn(location.hash)}));
         link.setAttribute("aria-label","Open dated fire count for "+r.name);
         cell.append(add(el("div",undefined,"advanced-dated-fire-link"),link));
+    }
+    if(includeHospiceHandoff&&s.key==="hospice"){
+        const link=anchor("Open historical hospice service evidence",route("detail",{source:s.key,id:r.ccn,state:r.state,section:"services",return:localResearchReturn(location.hash)}));
+        link.setAttribute("aria-label","Open historical hospice service evidence for "+r.name);
+        cell.append(add(el("div"),link));
     }
     return cell
 }
@@ -513,26 +538,29 @@ async function advancedResearch(p,signal,epoch){
     if(p.from==="market"||p.from==="quick-search"){window.scrollTo(0,0);requestAnimationFrame(()=>{if(epoch===sequence&&!signal.aborted)window.scrollTo(0,0)})}
     let params;
     try{params=advancedParameters(p,sources)}catch(e){app.append(el("div",e.message,"error"));return}
-    if(!p.run&&!p.q&&!p.state&&!p.source&&!p.reported&&!p.min&&!p.max&&!p.institutional_field&&!p.min_fire_rows){app.append(el("div","Select filters and apply the search. Searching all categories without text is allowed; results are paginated.","empty"));return}
+    if(!p.run&&!p.q&&!p.state&&!p.source&&!p.reported&&!p.min&&!p.max&&!p.institutional_field&&!p.min_fire_rows&&!p.min_hospice_zip_count){app.append(el("div","Select filters and apply the search. Searching all categories without text is allowed; results are paginated.","empty"));return}
     const chosen=sources.filter(s=>params.source==="all"||params.source===s.key);
     const status=el("div","Searching qualified public provider projections…","notice");status.classList.add("advanced-status");app.append(status);
     const filterFire=params.minimumFire!==null;
-    if(filterFire)status.setAttribute("role","status");
+    const filterHospiceZip=params.minimumHospiceZip!==null;
+    if(filterFire||filterHospiceZip)status.setAttribute("role","status");
     const page= params.page,offset=(page-1)*pageSize,items=[],counts=[];
     let total=0,completed=0,failed=0;
     const cmp=(a,b)=>String(a.name||"").localeCompare(String(b.name||""),"en",{sensitivity:"base"})||String(a.state).localeCompare(String(b.state))||String(a.ccn).localeCompare(String(b.ccn));
     for(const s of chosen){
         try{
-            const [inst,fire]=await Promise.all([
+            const [inst,fire,hospiceZip]=await Promise.all([
                 params.institutional?institutionalEvidence(s,signal):null,
-                filterFire?nursingFireEvidence(s,signal):null
+                filterFire?nursingFireEvidence(s,signal):null,
+                filterHospiceZip?hospiceNationalZipEvidence(s,signal):null
             ]);
-            const data=fire?.directory||inst?.directory||await loadShard(s,signal);if(epoch!==sequence)return;
+            const data=fire?.directory||inst?.directory||hospiceZip?.directory||await loadShard(s,signal);if(epoch!==sequence)return;
             const matches=data.records.filter(row=>matchesPublic(row,params)&&advancedCapacityMatch(row,params)
                 &&(!params.institutional||inst.records.get(institutionalKey(row))?.[params.institutional.field]===params.institutional.value)
-                &&(!fire||fire.byKey.has(institutionalKey(row))&&fire.byKey.get(institutionalKey(row))>=params.minimumFire)).sort(cmp);
+                &&(!fire||fire.byKey.has(institutionalKey(row))&&fire.byKey.get(institutionalKey(row))>=params.minimumFire)
+                &&(!hospiceZip||Object.hasOwn(hospiceZip.pack.records,row.ccn)&&hospiceZip.pack.records[row.ccn]>=params.minimumHospiceZip)).sort(cmp);
             const start=Math.max(0,offset-total),end=Math.min(matches.length,offset+pageSize-total);
-            if(end>start)for(const row of matches.slice(start,end))items.push({s,r:row,institutional:params.institutional,fireRows:fire?.byKey.get(institutionalKey(row))});
+            if(end>start)for(const row of matches.slice(start,end))items.push({s,r:row,institutional:params.institutional,fireRows:fire?.byKey.get(institutionalKey(row)),hospiceZipCount:hospiceZip?.pack.records[row.ccn]});
             total+=matches.length;completed++;counts.push([s.key,matches.length,s.release]);
         }catch(e){
             if(epoch!==sequence||e.name==="AbortError")return;
@@ -540,6 +568,12 @@ async function advancedResearch(p,signal,epoch){
                 status.textContent="Search evidence unavailable. Nursing records were not evaluated. This is not a zero-result or compliance finding.";
                 status.dataset.complete="false";
                 app.append(add(el("p"),anchor("Official CMS fire safety citations",nursingFireSource,true)));
+                return
+            }
+            if(filterHospiceZip){
+                status.textContent="Historical hospice ZIP counts could not be verified. No hospice records were evaluated; this is not a zero-result finding.";
+                status.dataset.complete="false";
+                app.append(add(el("p"),anchor("Official CMS Hospice ZIP Data",hospiceZipOfficial,true)));
                 return
             }
             failed++;counts.push([s.key,null,s.release]);app.append(errorBox(s,e))
@@ -553,19 +587,21 @@ async function advancedResearch(p,signal,epoch){
     if(params.institutional)app.append(el("p",institutionalLabels[params.institutional.field]+" · "+institutionalValues[params.institutional.value]+" · CMS snapshot","intro"));
     if(filterFire)app.append(add(el("p",N.format(params.minimumFire)+" or more historical fire citation source rows · CMS release "+nursingFirePin.release+". Records with no matching citation group are excluded. Scroll the results table to see counts. ","advanced-fire-summary intro"),
         anchor("Official CMS fire safety citations",nursingFireSource,true)));
+    if(filterHospiceZip)app.append(add(el("p",N.format(params.minimumHospiceZip)+" or more distinct ZIPs in historical CMS hospice service records · release "+hospiceZipPilot.release+". Unmatched agencies are excluded as unknown, not zero. State refers to the agency’s main office. Scroll the table to see counts. ","intro"),
+        anchor("Official CMS Hospice ZIP Data",hospiceZipOfficial,true)));
     if(filterFire&&items.length)app.append(el("p","Open the dated fire count on an exact nursing profile to see the separate CMS Survey Summary figure for cycle 1. It is not the multi-cycle count used by these filters.","intro"));
     app.append(breakdown,el("h2","Matching source records"));
     if(items.length){
-        const wrapper=table(["Provider / CCN","Provider category","Reported address","Capacity evidence",...(params.institutional?["Institutional evidence"]:[]),...(filterFire?["Historical fire citation rows"]:[]),"Source release"],items.map(({s,r,institutional,fireRows})=>[fireResearchProviderCell(s,r,filterFire),names[s.key],shown([r.address,r.city,r.state,r.zip].filter(Boolean).join(", ")),advancedCapacityText(s,r),...(institutional?[institutionalValues[institutional.value]]:[]),...(filterFire?[N.format(fireRows)]:[]),add(el("div"),el("span",s.release),el("small",sourceLink(s,"Official source").textContent))]));
+        const wrapper=table(["Provider / CCN","Provider category","Reported address","Capacity evidence",...(params.institutional?["Institutional evidence"]:[]),...(filterFire?["Historical fire citation rows"]:[]),...(filterHospiceZip?["Distinct ZIPs in historical CMS hospice service records"]:[]),"Source release"],items.map(({s,r,institutional,fireRows,hospiceZipCount})=>[advancedProviderCell(s,r,filterFire,filterHospiceZip),names[s.key],shown([r.address,r.city,r.state,r.zip].filter(Boolean).join(", ")),advancedCapacityText(s,r),...(institutional?[institutionalValues[institutional.value]]:[]),...(filterFire?[N.format(fireRows)]:[]),...(filterHospiceZip?[N.format(hospiceZipCount)]:[]),add(el("div"),el("span",s.release),el("small",sourceLink(s,"Official source").textContent))]));
         // Keep actual source links, not plain text.
         for(let i=0;i<items.length;i++){const td=wrapper.querySelectorAll("tbody tr")[i].lastElementChild;td.replaceChildren(el("span",items[i].s.release),el("small"));td.lastChild.append(sourceLink(items[i].s))}
         wrapper.classList.add("advanced-results");wrapper.setAttribute("aria-label","Matching provider records; scroll horizontally if needed");
         app.append(wrapper);
         if(!failed){const exportButton=el("button","Export current page (CSV)");exportButton.type="button";exportButton.addEventListener("click",()=>exportAdvancedPage(items));app.append(add(el("div",undefined,"links"),exportButton))}
-    }else app.append(el("div",total?"This page is outside the available matches. Return to the first page.":failed?"No matches were returned from available sources; unavailable sources were not searched.":filterFire?"No verified citation groups satisfy these filters. This does not mean a provider had zero citations.":"No published source records match these filters.","empty"));
+    }else app.append(el("div",total?"This page is outside the available matches. Return to the first page.":failed?"No matches were returned from available sources; unavailable sources were not searched.":filterFire?"No verified citation groups satisfy these filters. This does not mean a provider had zero citations.":filterHospiceZip?"No verified historical hospice ZIP counts satisfy these filters. An unmatched record is unknown, not zero.":"No published source records match these filters.","empty"));
     const pager=el("div",undefined,"pager");
     pager.append(el("span","Page "+page+" · "+N.format(total)+" matches"+(failed?" (partial)":"")));
-    const safe={source:params.source,state:params.state,field:params.field,q:params.q,reported:params.reported,min:p.min,max:p.max,min_fire_rows:params.minimumFire,institutional_field:params.institutional?.field,institutional_value:params.institutional?.value,run:1};
+    const safe={source:params.source,state:params.state,field:params.field,q:params.q,reported:params.reported,min:p.min,max:p.max,min_fire_rows:params.minimumFire,min_hospice_zip_count:params.minimumHospiceZip,institutional_field:params.institutional?.field,institutional_value:params.institutional?.value,run:1};
     if(page>1)pager.append(anchor("First page",route("advanced",{...safe,page:1})),anchor("Previous",route("advanced",{...safe,page:page-1})));
     if(page*pageSize<total&&!failed)pager.append(anchor("Next",route("advanced",{...safe,page:page+1})));
     app.append(pager,el("p","Institutional filters apply only to the selected provider category and exact pinned CMS snapshot. Reported yes/no does not establish current service availability, installed equipment, legal title or procurement intent. Other iQIES and home health service evidence remains in its separate research workspaces.","intro"))
@@ -1137,40 +1173,52 @@ const hospiceNationalZipSource=Object.freeze({
     sha256:"0e53dd46581968b23d11bd2e2a04ea8a62c33d5cd4396b0424ddc3aff0c54598",
     modified:"2026-11-05",sourceRows:278274,matched:5790,observations:258138,unmatched:680
 });
-async function appendHospiceNationalZipCount(parent,s,r,signal,epoch){
+const hospiceZipOfficial="https://data.cms.gov/provider-data/dataset/95rg-2usp";
+function hospiceNationalZipApplies(s){
+    const p=hospiceZipPilot;
+    return !!hospiceNationalZipPin&&s.key==="hospice"&&s.release===p.release&&s.catalog_id===p.catalog&&s.sha256===p.publisher&&s.stored_rows===p.rows
+}
+async function hospiceNationalZipEvidence(s,signal){
+    if(!hospiceNationalZipApplies(s))throw Error("Historical hospice ZIP release is not qualified for this directory");
     const p=hospiceZipPilot,n=hospiceNationalZipSource;
-    if(!hospiceNationalZipPin||s.key!=="hospice"||s.release!==p.release||s.catalog_id!==p.catalog||s.sha256!==p.publisher||s.stored_rows!==p.rows
-        ||!/^[0-9A-Z]{6}$/.test(r.ccn)||!states.includes(r.state)||signal.aborted)return;
+    const [directory,pack]=await Promise.all([
+        exactJson("web/public-directory/hospice.json",p.directory,signal),
+        exactJson("web/hospice-service-zip-counts.json?v="+hospiceNationalZipPin.slice(0,16),hospiceNationalZipPin,signal)
+    ]);
+    if(directory.source!=="hospice"||directory.release!==p.release||directory.row_count!==p.rows
+        ||!Array.isArray(directory.records)||directory.records.length!==p.rows)throw Error("Hospice directory lineage mismatch");
+    const directoryById=new Map(directory.records.map(row=>[row.ccn,row]));
+    if(directoryById.size!==p.rows||directory.records.some(row=>!/^[0-9A-Z]{6}$/.test(row.ccn)||!states.includes(row.state)))
+        throw Error("Hospice directory identifiers are not unique or qualified");
+    if(!dialysisKeys(pack,["format_version","dataset","publisher_release","publisher_modified","source_sha256","public_hospice_directory_sha256","source_rows","qualified_provider_count","qualified_distinct_provider_zip_rows","unmatched_directory_count","records"])||
+        pack.format_version!==1||pack.dataset!=="95rg-2usp"||pack.publisher_release!==p.release||pack.publisher_modified!==n.modified||
+        pack.source_sha256!==n.sha256||pack.public_hospice_directory_sha256!==p.directory||pack.source_rows!==n.sourceRows||
+        pack.qualified_provider_count!==n.matched||pack.qualified_distinct_provider_zip_rows!==n.observations||
+        pack.unmatched_directory_count!==n.unmatched||n.matched+n.unmatched!==p.rows||
+        !pack.records||typeof pack.records!=="object"||Array.isArray(pack.records))throw Error("Historical ZIP-count release metadata mismatch");
+    const entries=Object.entries(pack.records);
+    if(entries.length!==n.matched||!Object.hasOwn(pack.records,p.ccn)||pack.records[p.ccn]!==p.uniqueServiceZips)
+        throw Error("Historical ZIP-count cohort mismatch");
+    let sum=0;
+    for(const [ccn,count] of entries){
+        if(!directoryById.has(ccn)||!Number.isSafeInteger(count)||count<1||count>n.observations)
+            throw Error("Historical ZIP count outside approved scope");
+        sum+=count;
+    }
+    if(sum!==n.observations)throw Error("Historical ZIP-count total mismatch");
+    return {directory,directoryById,pack}
+}
+async function appendHospiceNationalZipCount(parent,s,r,signal,epoch){
+    if(!hospiceNationalZipApplies(s)||!/^[0-9A-Z]{6}$/.test(r.ccn)||!states.includes(r.state)||signal.aborted)return;
     parent.dataset.hospiceNationalZip="verifying";
     const request=new AbortController(),abort=()=>request.abort(),timer=setTimeout(abort,1800);
     signal.addEventListener("abort",abort,{once:true});
     try{
-        const [directory,pack]=await Promise.all([
-            exactJson("web/public-directory/hospice.json",p.directory,request.signal),
-            exactJson("web/hospice-service-zip-counts.json?v="+hospiceNationalZipPin.slice(0,16),hospiceNationalZipPin,request.signal)
-        ]);
+        const {directoryById,pack}=await hospiceNationalZipEvidence(s,request.signal);
         if(request.signal.aborted||epoch!==sequence)return;
-        if(directory.source!=="hospice"||directory.release!==p.release||directory.row_count!==p.rows
-            ||!Array.isArray(directory.records)||directory.records.length!==p.rows)throw Error("Hospice directory lineage mismatch");
-        const directoryById=new Map(directory.records.map(row=>[row.ccn,row])),match=directoryById.get(r.ccn);
-        if(directoryById.size!==p.rows||!match||["state","name","address","city","zip"].some(field=>match[field]!==r[field]))
+        const match=directoryById.get(r.ccn);
+        if(!match||["state","name","address","city","zip"].some(field=>match[field]!==r[field]))
             throw Error("Exact hospice directory profile not corroborated");
-        if(!dialysisKeys(pack,["format_version","dataset","publisher_release","publisher_modified","source_sha256","public_hospice_directory_sha256","source_rows","qualified_provider_count","qualified_distinct_provider_zip_rows","unmatched_directory_count","records"])||
-            pack.format_version!==1||pack.dataset!=="95rg-2usp"||pack.publisher_release!==p.release||pack.publisher_modified!==n.modified||
-            pack.source_sha256!==n.sha256||pack.public_hospice_directory_sha256!==p.directory||pack.source_rows!==n.sourceRows||
-            pack.qualified_provider_count!==n.matched||pack.qualified_distinct_provider_zip_rows!==n.observations||
-            pack.unmatched_directory_count!==n.unmatched||n.matched+n.unmatched!==p.rows||
-            !pack.records||typeof pack.records!=="object"||Array.isArray(pack.records))throw Error("Historical ZIP-count release metadata mismatch");
-        const entries=Object.entries(pack.records);
-        if(entries.length!==n.matched||!Object.hasOwn(pack.records,p.ccn)||pack.records[p.ccn]!==p.uniqueServiceZips)
-            throw Error("Historical ZIP-count cohort mismatch");
-        let sum=0;
-        for(const [ccn,count] of entries){
-            if(!directoryById.has(ccn)||!Number.isSafeInteger(count)||count<1||count>n.observations)
-                throw Error("Historical ZIP count outside approved scope");
-            sum+=count;
-        }
-        if(sum!==n.observations)throw Error("Historical ZIP-count total mismatch");
         const known=Object.hasOwn(pack.records,r.ccn),panel=el("section",undefined,"dossier-evidence hospice-national-zip");
         panel.dataset.evidence=known?"reported":"unknown";
         panel.append(el("h2","Historical hospice service ZIPs"),
@@ -1179,7 +1227,7 @@ async function appendHospiceNationalZipCount(parent,s,r,signal,epoch){
             panel.append(add(el("dl",undefined,"detail-grid"),add(el("div"),el("dt","Distinct ZIPs in CMS service records"),el("dd",N.format(pack.records[r.ccn])))));
         }else panel.append(el("p","Unknown: no matched service ZIP records in this CMS release. This does not mean zero ZIPs served.","notice"));
         panel.append(el("p","The agency’s main-office state identifies its source record. It does not tell you where the service ZIPs are located. This historical evidence does not establish current availability, service boundaries, office locations, or patient counts.","intro"));
-        const link=anchor("CMS Hospice ZIP Data", "https://data.cms.gov/provider-data/dataset/95rg-2usp", true);
+        const link=anchor("CMS Hospice ZIP Data", hospiceZipOfficial, true);
         link.referrerPolicy="no-referrer";
         panel.append(add(el("p"),link));
         parent.append(panel);

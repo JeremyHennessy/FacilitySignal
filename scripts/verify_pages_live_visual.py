@@ -20,6 +20,11 @@ HASHES={x:sha((ROOT/x).read_bytes()) for x in ("index.html",*ASSETS,"web/market-
 FIRE_PROJECTION="web/public-directory/nursing-fire.json"
 FIRE_PIN=sha((ROOT/FIRE_PROJECTION).read_bytes())
 FIRE_URL="advanced?source=nursing&state=NY&min=100&max=199&min_fire_rows=10&run=1"
+HOSPICE_ZIP_ROUTE="advanced?source=hospice&state=AZ&min_hospice_zip_count=96&run=1"
+HOSPICE_ZIP_PACK="web/hospice-service-zip-counts.json"
+HOSPICE_ZIP_DIR="web/public-directory/hospice.json"
+HOSPICE_ZIP_HASH=sha((ROOT/HOSPICE_ZIP_PACK).read_bytes())
+HOSPICE_ZIP_DIR_HASH=sha((ROOT/HOSPICE_ZIP_DIR).read_bytes())
 IRF_PROJECTION="web/public-directory/rehabilitation.json"
 IRF_PIN=sha((ROOT/IRF_PROJECTION).read_bytes())
 IRF_LABEL="Open this rehabilitation provider on Medicare.gov"
@@ -56,6 +61,7 @@ ROUTES=[
     ("overview","overview",lambda page:page.get_by_text(f"{TOTAL:,}",exact=True)),
     ("search","search",lambda page:page.get_by_role("heading",name="Unified search",exact=True)),
     ("advanced","advanced?source=nursing&state=NY&min=100&max=199&run=1",lambda page:page.locator('.advanced-status[data-complete="true"]')),
+    ("hospice-zip-search",HOSPICE_ZIP_ROUTE,lambda page:page.locator('.advanced-status[data-total="16"][data-complete="true"]')),
     ("industry","industry?state=NY",lambda page:page.get_by_role("heading",name="Water treatment & dialysis")),
     ("procurement","procurement",lambda page:page.locator('.procurement-pilot[data-qualified="true"]')),
     ("market","geography?source=hospital&state=NY",lambda page:page.locator(".market-region[data-state=NY][aria-current=true]")),
@@ -303,6 +309,39 @@ def sprinkler_policy_entry(context,base,width,utm):
             policy.screenshot(path=str(OUT/f"{width}-sprinkler-{label}-warm-card.png"),animations="disabled")
     return {"width":width,"route":"sprinkler-policy-"+label,"url":url,"fresh_and_warm":True,
             "actual_loaded_assets":assets,"screenshot":f"{width}-sprinkler-{label}-warm-card.png"}
+
+def hospice_zip_entry(context,base,width,utm):
+    page=context.new_page()
+    replies=[];errors=[]
+    page.on("response",lambda reply:replies.append(reply))
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    label="utm" if utm else "ordinary"
+    url=base+utm+"#"+HOSPICE_ZIP_ROUTE
+    table=page.locator(".advanced-results")
+    addresses={base+address:HASHES[asset] for asset,address in VERSIONS.items()}
+    addresses[base+HOSPICE_ZIP_DIR]=HOSPICE_ZIP_DIR_HASH
+    addresses[base+HOSPICE_ZIP_PACK+"?v="+HOSPICE_ZIP_HASH[:16]]=HOSPICE_ZIP_HASH
+    for visit in ("fresh","warm"):
+        replies.clear()
+        res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
+        assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
+        page.locator('.advanced-status[data-total="16"][data-complete="true"]').wait_for()
+        row=table.locator("tbody tr").filter(has_text="001500")
+        assert row.count()==1 and row.locator("td").nth(4).inner_text()=="96"
+        assert row.get_by_role("link",name="Open historical hospice service evidence",exact=False).get_attribute("href").startswith("#detail?source=hospice&id=001500&state=AZ&section=services&return=")
+        assert page.get_by_text("Unmatched agencies are excluded as unknown, not zero.",exact=False).is_visible()
+        assert page.locator("input[name=min_hospice_zip_count]").input_value()=="96"
+        for address,digest in addresses.items():
+            seen=[r for r in replies if r.url==address]
+            assert seen and sha(seen[-1].body())==digest,(width,label,visit,address)
+        assert not errors,errors
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        if visit=="warm":
+            page.locator(".advanced-hospice-zip-filter").screenshot(path=str(OUT/f"{width}-hospice-zip-{label}-warm-control.png"),animations="disabled")
+            table.evaluate("(t)=>{const count=t.querySelector('tbody tr td:nth-child(5)');t.scrollLeft=count.offsetLeft}")
+            table.screenshot(path=str(OUT/f"{width}-hospice-zip-{label}-warm-results.png"),animations="disabled")
+    return {"width":width,"route":"hospice-zip-"+label,"url":url,"fresh_and_warm":True,"matches":16,
+            "actual_loaded_assets":{"index.html":HASHES["index.html"],**addresses},"screenshot":f"{width}-hospice-zip-{label}-warm-control.png"}
 
 DIALYSIS_COMBINED_ROUTE="dialysis-services?state=NY&field=dlys_stn_cnt&evidence=reported_count&min=20&require_peritoneal=yes"
 def dialysis_combined_entry(context,base,width,utm):
@@ -686,6 +725,13 @@ def run(base,local):
                 if name=="procurement":
                     assert page.locator(".procurement-pilot .metric strong").all_inner_texts()==["100","100"]
                     page.locator(".procurement-pilot").screenshot(path=str(OUT/f"{width}-procurement-pilot.png"))
+                if name=="hospice-zip-search":
+                    assert page.locator("input[name=min_hospice_zip_count]").input_value()=="96"
+                    assert page.get_by_text("Unmatched agencies are excluded as unknown, not zero.",exact=False).is_visible()
+                    assert page.get_by_role("link",name="Open historical hospice service evidence",exact=False).count()==16
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    page.locator(".advanced-hospice-zip-filter").screenshot(path=str(OUT/f"{width}-hospice-zip-filter.png"))
+                    page.locator(".advanced-results").screenshot(path=str(OUT/f"{width}-hospice-zip-results.png"))
                 if name=="advanced":
                     page.locator(".advanced-form").screenshot(path=str(OUT/f"{width}-advanced-filters.png"))
                     page.locator(".advanced-results").screenshot(path=str(OUT/f"{width}-advanced-results.png"))
@@ -719,6 +765,9 @@ def run(base,local):
                 fire_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(fire_ordinary_entry(fire_ctx,base,width,query))
                 finally:fire_ctx.close()
+                hospice_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(hospice_zip_entry(hospice_ctx,base,width,query))
+                finally:hospice_ctx.close()
                 sprinkler_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(sprinkler_policy_entry(sprinkler_ctx,base,width,query))
                 finally:sprinkler_ctx.close()
