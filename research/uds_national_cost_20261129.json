@@ -1,0 +1,116 @@
+{
+  "source_id": "FS-010",
+  "scope": "National annual program cohort summary only; not the awardee-level XLSX release",
+  "observed_on": "2026-11-29",
+  "reporting_periods": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "publisher": "HRSA BPHC",
+  "acquisition": "Manual transcription of publisher national five-year summary HTML as rendered by search retrieval; cached page, not a live workbook download. Exact publisher source bytes and release hash unavailable.",
+  "sources": {
+    "awardee": "https://data.hrsa.gov/topics/healthcenters/uds/overview/national",
+    "look_alike": "https://data.hrsa.gov/topics/healthcenters/uds/overview/national-lookalikes/"
+  },
+  "publisher_labels": {
+    "reported_patients": "Total Patients",
+    "total_cost_usd": "Total Cost",
+    "accrued_cost_per_patient_usd": "Total Accrued Cost per Patient"
+  },
+  "reporting_organizations_2025": {
+    "awardee": 1356,
+    "look_alike": 170
+  },
+  "records": [
+    {
+      "cohort": "awardee",
+      "year": 2021,
+      "reported_patients": 30193278,
+      "total_cost_usd": 36793239742,
+      "accrued_cost_per_patient_usd": "1218.59"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2022,
+      "reported_patients": 30517276,
+      "total_cost_usd": 40863346675,
+      "accrued_cost_per_patient_usd": "1339.02"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2023,
+      "reported_patients": 31277341,
+      "total_cost_usd": 46011772825,
+      "accrued_cost_per_patient_usd": "1471.09"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2024,
+      "reported_patients": 32387774,
+      "total_cost_usd": 50678195543,
+      "accrued_cost_per_patient_usd": "1564.73"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2025,
+      "reported_patients": 32746392,
+      "total_cost_usd": 54747047587,
+      "accrued_cost_per_patient_usd": "1671.85"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2021,
+      "reported_patients": 955065,
+      "total_cost_usd": 1155901732,
+      "accrued_cost_per_patient_usd": "1210.29"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2022,
+      "reported_patients": 1039048,
+      "total_cost_usd": 1402681015,
+      "accrued_cost_per_patient_usd": "1349.97"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2023,
+      "reported_patients": 1221896,
+      "total_cost_usd": 1797069117,
+      "accrued_cost_per_patient_usd": "1470.72"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2024,
+      "reported_patients": 1496464,
+      "total_cost_usd": 2504104682,
+      "accrued_cost_per_patient_usd": "1673.35"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2025,
+      "reported_patients": 1650551,
+      "total_cost_usd": 2894933072,
+      "accrued_cost_per_patient_usd": "1753.92"
+    }
+  ],
+  "checks": {
+    "expected_cohort_year_records": 10,
+    "arithmetic_reconciled": 10,
+    "duplicate_cohort_years": 0,
+    "missing_selected_values": 0
+  },
+  "limits": [
+    "Program cohort totals, not unique physical sites or facility-level expenses.",
+    "Do not add the cohorts as a unique national patient count; overlap is unknown.",
+    "Costs are historical nominal USD, not procurement, revenue, capital spending or a current supplier opportunity.",
+    "No patient-level data, clinical categories or individual organization values acquired.",
+    "Publisher summary facts only; full workbook acquisition, release matching, commercial reuse review, and application integration remain pending.",
+    "Expanded Table 8A access failed in this environment; no claim of detailed financial line-item coverage."
+  ],
+  "public_app_promotion": false,
+  "full_source_qualified": false,
+  "retained_institutional_rows": 0
+}
