@@ -1,0 +1,28 @@
+name: HRSA pinned metadata only qualification
+on:
+  push:
+    branches: [diagnostics/hrsa-metadata-only-20261129]
+    paths:
+      - '.github/workflows/hrsa-metadata-only.yml'
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-hrsa-metadata-only
+  cancel-in-progress: false
+jobs:
+  dictionary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_hrsa_metadata_only.py -v
+      - run: python scripts/qualify_hrsa_metadata_only.py --audit "$RUNNER_TEMP/hrsa-metadata-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hrsa-metadata-positions-only
+          path: ${{ runner.temp }}/hrsa-metadata-audit.json
+          retention-days: 7
