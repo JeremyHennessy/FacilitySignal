@@ -1941,6 +1941,18 @@ function nursingWaterCitationSource(){
     const w=nursingWaterReport,cs=lock.sources.filter(x=>x.key==="nursing-health");
     return cs.length===1&&cs[0].catalog_id==="r5ix-sfxw"&&cs[0].release===w.directoryRelease&&cs[0].sha256===w.citationSourceSha?cs[0]:null
 }
+const dsImplantsTraysIfu="https://www.dentsplysirona.com/content/dam/master/product-procedure-brand-categories/implant-dentistry/product-categories/kits-and-trays/ifu/7206/IMP-US-IFU-DS-Implants-Trays-EN-US-7206-2024-02.pdf";
+function waterManufacturerExample(){
+    const panel=el("details",undefined,"location-coverage water-manufacturer-example");
+    const overlay=anchor("Washtray Overlay instruction (PDF, page 3)",dsImplantsTraysIfu+"#page=3",true);
+    const mechanical=anchor("Mechanical final-rinse recommendation (PDF, page 2)",dsImplantsTraysIfu+"#page=2",true);
+    overlay.referrerPolicy=mechanical.referrerPolicy="no-referrer";
+    return add(panel,el("summary","Manufacturer example: ST108 in a device document"),
+        el("p","Dentsply Sirona DS Implants – Trays, U.S. Instructions for Use 7206-en_US Rev. 003 C (February 2024).","intro"),
+        add(el("ul"),add(el("li"),el("strong","Overlay instruction. "),el("span","Page 3, step 3 of Washtray Overlay cleaning, specifies Critical Water per ANSI/AAMI ST108. "),overlay),
+            add(el("li"),el("strong","Separate mechanical recommendation. "),el("span","Page 2 recommends the same water quality for the mechanical final rinse. That mechanical section excludes the overlay. "),mechanical)),
+        el("p","This is a dated, product-specific source example. It is not a current instructions check, a facility-wide requirement, evidence of installed equipment, or CMS adoption of ST108.","intro"));
+}
 function waterResearchPathway(){
     const panel=el("section",undefined,"dossier-evidence water-research-pathway");
     panel.append(el("h2","Building water and medical-device processing"),
@@ -1957,6 +1969,7 @@ function waterResearchPathway(){
         const link=anchor(label,href,true);link.referrerPolicy="no-referrer";
         panel.append(add(el("section"),el("h3",heading),el("p",summary,"intro"),add(el("p"),link)));
     }
+    panel.append(waterManufacturerExample());
     const w=nursingWaterReport, pin=nursingChainPin;
     const nursing=providerSources().filter(s=>s.key==="nursing");
     if(nursing.length===1&&nursing[0].release===w.directoryRelease&&nursing[0].catalog_id==="4pq5-n9py"

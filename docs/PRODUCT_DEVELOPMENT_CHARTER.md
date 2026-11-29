@@ -119,3 +119,7 @@ Reuse the independently pinned CMS October 28 nursing directory and chain member
 ### Official performance publication handoff in nursing chains — 2026-11-29 UTC
 
 Give users of the existing nursing chain directory a clearly separate link to the audited CMS performance edition. Show the national directory and named-chain totals as different reference counts, and compare each exact selected group on a national basis even when its member results are filtered by state. Reuse the verified membership checksum and the #193 aggregate reconciliation; do not bundle performance rows, copy ratings or attach aggregate results to a facility. Equal counts cannot verify the same membership, and neither edition establishes legal ownership. Keep existing profiles, membership CSVs, and Azure untouched.
+
+### Dated manufacturer processing-water example — 2026-11-29 UTC
+
+On Equipment & environmental research, link the February 2024 U.S. Dentsply Sirona DS Implants – Trays IFU 7206-en_US Rev. 003 C as a documentary example alongside FDA recognition. Separate the page 3 Washtray Overlay step 3 instruction from the page 2 mechanical final-rinse recommendation, which does not apply to the overlay. Keep the example collapsed and voluntary; do not copy processing parameters or infer current instructions, facility practice, installed equipment, or CMS adoption. No application data, external auto-fetch, or storage changes.
