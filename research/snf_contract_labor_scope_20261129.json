@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "as_of": "2026-11-29",
+  "form": "CMS-2540-10",
+  "field": "Contract Labor",
+  "coordinate": [
+    "S300002",
+    "01400",
+    "00300"
+  ],
+  "source_review": {
+    "publisher": "CMS",
+    "manual_url": "https://www.cms.gov/files/document/r11p241i.pdf",
+    "transmittal": 11,
+    "transmittal_date": "2025-04-28",
+    "scope_end_exclusive": "2025-09-30",
+    "section": "4105.1",
+    "printed_pages": [
+      "41-25",
+      "41-26",
+      "41-27"
+    ],
+    "line": 14,
+    "column": 3,
+    "unit": "USD",
+    "rounding": "Line 14 input amounts to nearest dollar; column 3 reflects salary reclassification adjustment to column 1. This supports source definition, not observed storage scale.",
+    "definition": "Historical adjusted contract personnel expense for specified direct-care services and narrowly defined executive/nursing management roles; not aggregate supplier or outsourced facility operating spend.",
+    "included": [
+      "contracted_direct_care_personnel",
+      "specified_contract_management_personnel"
+    ],
+    "excluded": [
+      "housekeeping",
+      "security",
+      "consulting",
+      "planning",
+      "legal_accounting",
+      "billing",
+      "supplies",
+      "unrelated_facility_services"
+    ],
+    "zero_caution": "Line 14 instructions permit a zero in column 1 if no qualifying contracted labor or if hours cannot be accurately determined. A zero is not conclusive absence of contracts."
+  },
+  "prior_evidence": {
+    "path": "research/hcris_direct_measure_crosswalk_20261126.json",
+    "git_blob": "7dba1fe969c1e0b7d9e82345175dd8e65c4bc3a7",
+    "source_sha256": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+    "report_intersection": 13772,
+    "equal_decimal": 10115,
+    "missing_both": 3657,
+    "archive_coordinate_rows": 10700,
+    "archive_only_with_coordinate": 585
+  },
+  "gates": {
+    "documented_scope": true,
+    "observed_storage_scale_qualified": false,
+    "report_period_rechecked": false,
+    "facility_financial_attribution": false,
+    "property_service_opportunity": false,
+    "procurement_intent": false,
+    "public_promotion": false
+  },
+  "limits": [
+    "No new report-level source read, date check, dollar amount, private storage transfer or reuse clearance. FY2024 cohort label alone does not prove report-specific dates.",
+    "The 585 is a derived count: all archive coordinate keys minus the matched coordinate keys, not individual identified records.",
+    "Do not infer positive spending from an equal-decimal match or zero from an absent coordinate."
+  ]
+}
