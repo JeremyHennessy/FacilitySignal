@@ -1916,6 +1916,11 @@ async function irfCareCompareHandoff(s,r,p,signal,epoch){
 }
 // Individually observed Medicare identities only. Shared agency names do not establish a match.
 const hhaQualityLinks=Object.freeze({
+    "AL:017000":Object.freeze({
+        ccn:"017000",state:"AL",name:"ALABAMA DEPARTMENT OF PUBLIC HEALTH HOME CARE",
+        address:"201 MONROE STREET, THE RSA TOWER, SUITE 1180",city:"MONTGOMERY",zip:"36104",
+        href:"https://www.medicare.gov/care-compare/details/home-health/017000/view-all"
+    }),
     "AL:017143":Object.freeze({
         ccn:"017143",state:"AL",name:"D W MCMILLAN HOME HEALTH",address:"114 W JACKSON STREET",city:"BREWTON",zip:"36426",
         href:"https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"

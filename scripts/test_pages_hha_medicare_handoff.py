@@ -19,6 +19,8 @@ DIRECTORY = "web/public-directory/home-health.json"
 PROJECTION = "3b244338ff11e39258aa0620a4b3a6f1813c6b8569f0290380f06493e0344d3d"
 PANEL = ".hha-care-compare"
 TARGET = {"source": "home-health", "id": "017143", "state": "AL"}
+MONTGOMERY = {"source": "home-health", "id": "017000", "state": "AL"}
+MONTGOMERY_URL = "https://www.medicare.gov/care-compare/details/home-health/017000/view-all"
 TEXAS = {
     "457383": ("ABILENE", "79602", "749 GATEWAY STREET SUITE 101",
                "https://www.medicare.gov/care-compare/details/home-health/457383/view-all?state=TX"),
@@ -36,7 +38,11 @@ def run(base, local):
     assert {k: agency[k] for k in ("name", "state", "city", "address", "zip")} == {
         "name": "D W MCMILLAN HOME HEALTH", "state": "AL", "city": "BREWTON", "address": "114 W JACKSON STREET", "zip": "36426",
     }
-    peer = next(r for r in directory["records"] if r["state"] == "AL" and r["ccn"] != TARGET["id"])
+    montgomery, = (r for r in directory["records"] if r["ccn"] == MONTGOMERY["id"])
+    authority = "ALABAMA DEPARTMENT OF PUBLIC HEALTH HOME CARE"
+    assert tuple(montgomery[k] for k in ("state", "name", "city", "zip", "address")) == (
+        "AL", authority, "MONTGOMERY", "36104", "201 MONROE STREET, THE RSA TOWER, SUITE 1180")
+    peer = next(r for r in directory["records"] if r["state"] == "AL" and r["ccn"] not in (TARGET["id"],MONTGOMERY["id"]))
     brand = "CAPROCK HOME HEALTH SERVICES INC"
     for ccn, (city, zipcode, address, _) in TEXAS.items():
         row, = (r for r in directory["records"] if r["ccn"] == ccn)
@@ -81,6 +87,30 @@ def run(base, local):
             page.go_forward()
             expect(link).to_have_attribute("href", MEDICARE)
 
+            page.goto(entry + profile(MONTGOMERY))
+            expect(page.get_by_role("heading",name=authority,exact=True)).to_be_visible()
+            expect(panel).to_have_count(0)
+            page.get_by_role("link",name="Sources & coverage",exact=True).click()
+            expect(panel).to_have_count(1)
+            expect(panel).to_have_attribute("data-evidence","source-link")
+            expect(link).to_have_attribute("href",MONTGOMERY_URL)
+            expect(link).to_have_attribute("referrerpolicy","no-referrer")
+            expect(page.get_by_role("cell",name="017000",exact=True)).to_be_visible()
+            assert "individual care locations" in panel.inner_text() and not any(c.isdigit() for c in panel.inner_text())
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            page.reload()
+            expect(link).to_have_attribute("href",MONTGOMERY_URL)
+            panel.screenshot(path=str(OUT / f"{width}-montgomery-hha-medicare-panel.png"))
+            page.screenshot(path=str(OUT / f"{width}-montgomery-hha-medicare-full.png"),full_page=True)
+            page.go_back()
+            expect(page.get_by_role("heading",name="Provider identity",exact=True)).to_be_visible()
+            expect(panel).to_have_count(0)
+            page.go_forward()
+            expect(link).to_have_attribute("href",MONTGOMERY_URL)
+            page.goto(entry + profile({**MONTGOMERY,"state":"TX","section":"sources"}))
+            expect(page.get_by_text("No matching source record returned.",exact=True)).to_be_visible()
+            expect(panel).to_have_count(0)
+
             for ccn, (city, _, _, href) in TEXAS.items():
                 page.goto(entry + profile({"source":"home-health","id":ccn,"state":"TX","section":"sources"}))
                 expect(page.get_by_role("heading",name=brand,exact=True)).to_be_visible()
@@ -107,7 +137,7 @@ def run(base, local):
             expect(page.get_by_role("heading", name="Source and release", exact=True)).to_be_visible()
             expect(panel).to_have_count(0)
             if width == 390:
-                for ccn in ("017143",*TEXAS):
+                for ccn in ("017143","017000",*TEXAS):
                     page.goto(entry + profile({"source":"home-health","id":ccn,"section":"sources"}))
                     expect(page.get_by_role("heading",name="Source and release",exact=True)).to_be_visible()
                     expect(panel).to_have_count(0)
