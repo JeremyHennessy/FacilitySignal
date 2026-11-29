@@ -322,9 +322,13 @@ WATER_GUIDANCE={
     "FDA-recognized device-processing standard":"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/detail.cfm?standard__identification_no=44775",
 }
 DS_IMPLANTS_IFU="https://www.dentsplysirona.com/content/dam/master/product-procedure-brand-categories/implant-dentistry/product-categories/kits-and-trays/ifu/7206/IMP-US-IFU-DS-Implants-Trays-EN-US-7206-2024-02.pdf"
+AESCULAP_IFU="https://aesculapusaifus.com/wp-content/uploads/2023/08/SOP-AIC-5001592-Aesculap-SterilContainer-System.pdf"
 WATER_IFU_LINKS={
     "Washtray Overlay instruction (PDF, page 3)":DS_IMPLANTS_IFU+"#page=3",
     "Mechanical final-rinse recommendation (PDF, page 2)":DS_IMPLANTS_IFU+"#page=2",
+    "Aesculap water quality (PDF, pages 10–11)":AESCULAP_IFU+"#page=10",
+    "Aesculap mechanical context (PDF, page 12)":AESCULAP_IFU+"#page=12",
+    "Aesculap manual context (PDF, page 14)":AESCULAP_IFU+"#page=14",
 }
 def water_pathway_entry(context,base,width,utm):
     """Official references and one exact dated example; never broad coverage."""
@@ -365,12 +369,12 @@ def water_pathway_entry(context,base,width,utm):
             assets[asset]=HASHES[asset]
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
     example=policy.locator(".water-manufacturer-example")
-    summary=example.get_by_text("Manufacturer example: ST108 in a device document",exact=True)
+    summary=example.get_by_text("Manufacturer examples: ST108 in device documents",exact=True)
     assert not example.get_by_role("link").first.is_visible()
     summary.focus()
     summary.press("Enter")
     expect(example.get_by_role("link").first).to_be_visible()
-    for text in ("7206-en_US Rev. 003 C (February 2024)","step 3","specifies Critical Water","excludes the overlay","not a current instructions check","or CMS adoption of ST108"):
+    for text in ("7206-en_US Rev. 003 C (February 2024)","step 3","specifies Critical Water","excludes the overlay","SOP-AIC-5001592 Rev. 9.0 (March 2025)","AAMI ST108:2023","general final-rinse and steam-generation recommendation","only final-rinse option for PrimeLine and PrimeLine Pro","do not verify current instructions","or CMS adoption of ST108"):
         assert text in example.inner_text(),text
     assert all(a.get_attribute("referrerpolicy")=="no-referrer" for a in example.get_by_role("link").all())
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
