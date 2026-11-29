@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "as_of": "2026-11-29",
+  "publisher_url": "https://data.cms.gov/provider-data/topics/hospitals/overall-hospital-quality-star-rating",
+  "acquisition": "Indexed publisher page text observed on 2026-11-29; direct HTML view returned JavaScript shell. No original distribution or browser verification.",
+  "calculation_edition": "2026-04",
+  "declared_total": 4609,
+  "rows": [
+    {
+      "stars": 1,
+      "count": 204,
+      "pct": "6.4"
+    },
+    {
+      "stars": 2,
+      "count": 670,
+      "pct": "20.9"
+    },
+    {
+      "stars": 3,
+      "count": 991,
+      "pct": "30.9"
+    },
+    {
+      "stars": 4,
+      "count": 953,
+      "pct": "29.8"
+    },
+    {
+      "stars": 5,
+      "count": 385,
+      "pct": "12.0"
+    }
+  ],
+  "directory": {
+    "profile_path": "research/care_compare_directory_raw_field_profiles_20261126.json",
+    "profile_git_blob": "fffcab3246603538d4a3ff5be13e571aa868e744",
+    "source_sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+    "release": "2026-11-12",
+    "source_rows": 5435,
+    "nonblank_integer_shape": 3166,
+    "not_available": 2269
+  },
+  "limits": [
+    "Publisher table header and displayed category counts disagree; do not infer which is correct.",
+    "April calculation and November directory release have not been shown to contain the same providers or rating edition.",
+    "No derived ranking, property risk, provider linkage or market-size inference.",
+    "No original CSV acquisition, institutional rows, Azure access, or UI promotion."
+  ],
+  "status": "publisher_denominator_conflict",
+  "application_clearance": false
+}
