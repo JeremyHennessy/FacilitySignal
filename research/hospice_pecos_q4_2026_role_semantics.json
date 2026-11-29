@@ -1,0 +1,112 @@
+{
+  "source_id": "FS-050",
+  "status": "aggregate_role_semantics_only",
+  "publisher_guidance": {
+    "url": "https://data.cms.gov/sites/default/files/2026-07/Hospice_Data_Guidance_0.pdf",
+    "version": "1.4",
+    "date": "2026-07",
+    "printed_pages": [
+      7,
+      21
+    ],
+    "basis": "Section 3.4 and Appendix G; role definitions paraphrased. Reporting grain is enrollment/organization/role, not physical property."
+  },
+  "input": {
+    "path": "research/hospice_pecos_q4_2026_bridge_aggregate.json",
+    "git_blob_sha": "5612e7b3b9bbe22d11697823be48a9950055351d",
+    "commit": "f52a6b3eced02190a82ccb6b40ec8be93fbd6d15",
+    "publisher_period": "2026-10-01/2026-12-31"
+  },
+  "role_dictionary": {
+    "25": {
+      "category": "employment_management",
+      "meaning": "Management under contract",
+      "eligible_role_rows": 0
+    },
+    "34": {
+      "category": "direct_equity",
+      "meaning": "Direct ownership stake of at least five percent",
+      "eligible_role_rows": 3031
+    },
+    "35": {
+      "category": "indirect_equity",
+      "meaning": "Indirect ownership stake of at least five percent",
+      "eligible_role_rows": 13590
+    },
+    "36": {
+      "category": "mortgage_interest",
+      "meaning": "Mortgage interest of at least five percent",
+      "eligible_role_rows": 217
+    },
+    "37": {
+      "category": "security_interest",
+      "meaning": "Security interest of at least five percent",
+      "eligible_role_rows": 137
+    },
+    "38": {
+      "category": "partnership",
+      "meaning": "General partner interest",
+      "eligible_role_rows": 138
+    },
+    "39": {
+      "category": "partnership",
+      "meaning": "Limited partner interest",
+      "eligible_role_rows": 183
+    },
+    "40": {
+      "category": "governance",
+      "meaning": "Officer role",
+      "eligible_role_rows": 0
+    },
+    "41": {
+      "category": "governance",
+      "meaning": "Director role",
+      "eligible_role_rows": 0
+    },
+    "42": {
+      "category": "employment_management",
+      "meaning": "Management as W-2 employee",
+      "eligible_role_rows": 0
+    },
+    "43": {
+      "category": "operational_control",
+      "meaning": "Control of operations or management",
+      "eligible_role_rows": 980
+    },
+    "44": {
+      "category": "other",
+      "meaning": "Other reported role",
+      "eligible_role_rows": 135
+    },
+    "01": {
+      "category": "ownership_unspecified",
+      "meaning": "Ownership stake of at least five percent",
+      "eligible_role_rows": 0
+    },
+    "03": {
+      "category": "partnership",
+      "meaning": "Partner, subtype unspecified",
+      "eligible_role_rows": 0
+    }
+  },
+  "category_counts": {
+    "employment_management": 0,
+    "direct_equity": 3031,
+    "indirect_equity": 13590,
+    "mortgage_interest": 217,
+    "security_interest": 137,
+    "partnership": 321,
+    "governance": 0,
+    "operational_control": 980,
+    "other": 135,
+    "ownership_unspecified": 0
+  },
+  "eligible_role_rows": 18411,
+  "limits": [
+    "Zero means absent among eligible role rows in the pinned aggregate, not absent from PECOS nationally.",
+    "No equity percentage, unique organization count, ultimate parent, building ownership, active control, or procurement inference.",
+    "Mortgage and security interests are separate from equity; management and governance are separate from ownership.",
+    "No new publisher retrieval or row-level output. Commercial reuse review remains pending."
+  ],
+  "public_promotion": false
+}
