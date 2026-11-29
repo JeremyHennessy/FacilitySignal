@@ -188,7 +188,7 @@ async function intelligence(view,signal,epoch){
         if(view==="equipment-environment")nav.append(anchor("Review source register",route("sources")),anchor("Hospital infrastructure research",route("hospital-infrastructure")),anchor("Nursing fire citations",route("citations",{source:"nursing-fire"})),anchor("Dialysis service research",route("dialysis-services")));
         if(view==="data-evidence")nav.append(anchor("Source inventory",route("sources")),anchor("Certification registry coverage",route("certifications")));
         app.append(nav);
-        if(view==="equipment-environment")app.append(cmsSprinklerPolicyReference());
+        if(view==="equipment-environment")app.append(waterResearchPathway(),cmsSprinklerPolicyReference());
         for(const g of groups){
             if(!Number.isSafeInteger(g.run)||g.run<=0||!Array.isArray(g.columns)||!Array.isArray(g.rows)||g.rows.some(r=>!Array.isArray(r)||r.length!==g.columns.length||r.some(x=>x!==null&&typeof x!=="string"&&!(Number.isSafeInteger(x)&&x>=0))))throw Error("Invalid evidence group");
             const src=safeExternal(g.source);
@@ -927,7 +927,7 @@ function certificationCoverage(){title("Certifications & laboratories","Qualifie
 
 const profileSections=[["summary","Summary"],["services","Services & capacity"],["compliance","Compliance evidence"],["location","Location & peers"],["sources","Sources & coverage"]];
 function localResearchReturn(hash){
-    if(typeof hash!=="string"||hash.length>1600||!/^#(?:facilities|citations|capacity|historical-capacity|search|advanced|dialysis-services|hha-services|nursing-portfolios)(?:\?|$)/.test(hash))return "";
+    if(typeof hash!=="string"||hash.length>1600||!/^#(?:facilities|citations|capacity|historical-capacity|search|advanced|dialysis-services|hha-services|nursing-portfolios|equipment-environment)(?:\?|$)/.test(hash))return "";
     return hash
 }
 function profileHref(s,r,f){
@@ -1907,10 +1907,40 @@ const nursingWaterReport=Object.freeze({
     citationSourceSha:"15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
     report:"https://www.medicare.gov/care-compare/inspections/pdf/nursing-home/395719/health/health-inspection/?date=2025-01-13"
 });
-function nursingHistoricalWaterEvidence(s,r,p){
+function nursingWaterCitationSource(){
     const w=nursingWaterReport,cs=lock.sources.filter(x=>x.key==="nursing-health");
-    if(s.release!==w.directoryRelease||r.ccn!==w.ccn||r.state!==w.state||p.id!==w.ccn||p.state!==w.state||
-        cs.length!==1||cs[0].catalog_id!=="r5ix-sfxw"||cs[0].release!==w.directoryRelease||cs[0].sha256!==w.citationSourceSha)return null;
+    return cs.length===1&&cs[0].catalog_id==="r5ix-sfxw"&&cs[0].release===w.directoryRelease&&cs[0].sha256===w.citationSourceSha?cs[0]:null
+}
+function waterResearchPathway(){
+    const panel=el("section",undefined,"dossier-evidence water-research-pathway");
+    panel.append(el("h2","Building water and medical-device processing"),
+        el("p","Research building-water programs and device-processing water separately. The guidance is not evidence of installed equipment or current compliance at any facility.","intro"));
+    const topics=[
+        ["Hospital building water", "CMS addresses building-water management in its hospital survey guidance, A-0750 (§482.42(a)(3)).",
+            "CMS hospital survey guidance (PDF)", "https://www.cms.gov/files/document/qso-25-24-hospitals-original-release-date-2025-09-05.pdf#page=85"],
+        ["Nursing-home building water", "CMS discusses building-water assessments, controls and monitoring within F880. The general tag alone does not establish a water finding.",
+            "CMS nursing-home survey guidance (PDF)", "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/som107ap_pp_guidelines_ltcf.pdf"],
+        ["Medical-device processing water", "FDA recognition 14-597 covers ANSI/AAMI ST108:2023 for water used to process medical devices; it does not establish a blanket CMS requirement.",
+            "FDA-recognized device-processing standard", "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/detail.cfm?standard__identification_no=44775"]
+    ];
+    for(const [heading,summary,label,href] of topics){
+        const link=anchor(label,href,true);link.referrerPolicy="no-referrer";
+        panel.append(add(el("section"),el("h3",heading),el("p",summary,"intro"),add(el("p"),link)));
+    }
+    const w=nursingWaterReport, pin=nursingChainPin;
+    const nursing=providerSources().filter(s=>s.key==="nursing");
+    if(nursing.length===1&&nursing[0].release===w.directoryRelease&&nursing[0].catalog_id==="4pq5-n9py"
+        &&nursing[0].sha256===pin.source&&nursing[0].stored_rows===pin.rows&&nursingWaterCitationSource()){
+        panel.append(add(el("section"),el("h3","One verified historical example"),
+            el("p","Riverside Health & Rehab Center, Pennsylvania · January 13, 2025. One reviewed nursing-home survey, not national water-finding coverage.","intro"),
+            add(el("p"),anchor("Open the Riverside building-water finding",route("detail",{source:"nursing",id:w.ccn,state:w.state,
+                section:"compliance",evidence:"building-water",return:route("equipment-environment")})))));
+    }
+    return panel
+}
+function nursingHistoricalWaterEvidence(s,r,p){
+    const w=nursingWaterReport,cs=nursingWaterCitationSource();
+    if(s.release!==w.directoryRelease||r.ccn!==w.ccn||r.state!==w.state||p.id!==w.ccn||p.state!==w.state||!cs)return null;
     const panel=el("section",undefined,"nursing-water-report");
     panel.dataset.evidence="historical-survey";
     const report=anchor("Read the dated Medicare survey report",w.report,true);
@@ -1919,7 +1949,7 @@ function nursingHistoricalWaterEvidence(s,r,p){
         el("p","Survey "+w.date+" · CMS-2567 · F880 · page "+w.page,"intro"),
         el("p","Surveyors documented gaps in the facility’s water-management testing procedures and point-of-use monitoring records. This finding concerns building water, not medical-device processing water.","intro"),
         el("p","This dated finding does not establish current compliance, operation, or installed equipment.","intro"),
-        add(el("div",undefined,"links"),report,sourceLink(cs[0],"CMS Health Deficiencies data")));
+        add(el("div",undefined,"links"),report,sourceLink(cs,"CMS Health Deficiencies data")));
     return panel
 }
 // The link uses only the CCN from the approved CMS nursing directory, not its citation projections.
@@ -2212,7 +2242,18 @@ async function detail(p,signal,epoch){
                         }
                     }
                 }
-                if(handoff)app.append(handoff);
+                if(handoff){
+                    app.append(handoff);
+                    const water=handoff.querySelector(".nursing-water-report h3");
+                    if(water&&p.evidence==="building-water"){
+                        water.tabIndex=-1;
+                        requestAnimationFrame(()=>{
+                            if(epoch!==sequence||signal.aborted||!water.isConnected)return;
+                            water.focus({preventScroll:true});
+                            water.scrollIntoView({block:"start"});
+                        });
+                    }
+                }
             }
             else if(section==="location"){const waiting=el("div","Loading source-scoped location evidence…","notice");app.append(waiting);const c=await profileLocation(r,s,signal,epoch,p);if(!c||epoch!==sequence)return;waiting.replaceWith(c)}
             else{

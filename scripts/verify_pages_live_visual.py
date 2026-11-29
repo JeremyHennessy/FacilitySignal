@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlencode,urlsplit
 from urllib.request import urlopen
 from collections import Counter
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect,sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC_URL="https://jeremyhennessy.github.io/FacilitySignal/"
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"pages-live-visual-evidence"
@@ -315,6 +315,61 @@ def sprinkler_policy_entry(context,base,width,utm):
             policy.screenshot(path=str(OUT/f"{width}-sprinkler-{label}-warm-card.png"),animations="disabled")
     return {"width":width,"route":"sprinkler-policy-"+label,"url":url,"fresh_and_warm":True,
             "actual_loaded_assets":assets,"screenshot":f"{width}-sprinkler-{label}-warm-card.png"}
+
+WATER_GUIDANCE={
+    "CMS hospital survey guidance (PDF)":"https://www.cms.gov/files/document/qso-25-24-hospitals-original-release-date-2025-09-05.pdf#page=85",
+    "CMS nursing-home survey guidance (PDF)":"https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/som107ap_pp_guidelines_ltcf.pdf",
+    "FDA-recognized device-processing standard":"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/detail.cfm?standard__identification_no=44775",
+}
+def water_pathway_entry(context,base,width,utm):
+    """Official references and one exact dated example; never broad coverage."""
+    page=context.new_page()
+    replies=[];errors=[];requests=[]
+    page.on("response",lambda reply:replies.append(reply))
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    page.on("request",lambda req:requests.append(req.url))
+    label="utm" if utm else "ordinary"
+    url=base+utm+"#equipment-environment"
+    policy=page.locator(".water-research-pathway")
+    validators={}
+    for visit in ("fresh","warm"):
+        replies.clear()
+        res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
+        assert res and res.status==200 and sha(res.body())==HASHES["index.html"]
+        policy.wait_for()
+        assert page.locator(".intelligence-table").count()==6
+        assert {x.inner_text():x.get_attribute("href") for x in policy.locator('a[target="_blank"]').all()}==WATER_GUIDANCE
+        for text in ("A-0750 (§482.42(a)(3))","general tag alone does not establish a water finding","does not establish a blanket CMS requirement","not national water-finding coverage"):
+            assert text in policy.inner_text(),text
+        assets={"index.html":HASHES["index.html"]}
+        for asset,address in {**VERSIONS,"web/public-intelligence.json":"web/public-intelligence.json"}.items():
+            seen=[r for r in replies if r.url==base+address]
+            assert seen,(width,label,visit,asset)
+            response=seen[-1]
+            if response.status==304:
+                # A 304 has no body. Require the same context to revalidate the
+                # exact 200 response verified during this route's cold visit.
+                request_headers=response.request.all_headers()
+                assert visit=="warm" and any(value and request_headers.get(key)==value for key,value in validators.get(asset,())),(width,label,visit,asset)
+            else:
+                assert response.status==200 and sha(response.body())==HASHES[asset],(width,label,visit,asset)
+                if visit=="fresh":
+                    headers=response.all_headers()
+                    validators[asset]=(("if-none-match",headers.get("etag")),("if-modified-since",headers.get("last-modified")))
+            assets[asset]=HASHES[asset]
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    policy.screenshot(path=str(OUT/f"{width}-water-pathway-{label}.png"),animations="disabled")
+    policy.get_by_role("link",name="Open the Riverside building-water finding",exact=True).click()
+    evidence=page.locator(".nursing-water-report")
+    expect(evidence.get_by_role("heading")).to_be_focused()
+    assert "Survey 2025-01-13 · CMS-2567 · F880 · page 25" in evidence.inner_text()
+    assert "source=nursing&id=395719&state=PA&section=compliance&evidence=building-water" in page.url
+    evidence.screenshot(path=str(OUT/f"{width}-water-pathway-{label}-case.png"),animations="disabled")
+    page.get_by_role("link",name="Back to results",exact=True).click()
+    policy.wait_for()
+    assert page.url==url and not errors and all(r.startswith(base) for r in requests)
+    return {"width":width,"route":"water-pathway-"+label,"url":url,"fresh_and_warm":True,
+            "actual_loaded_assets":assets,"screenshot":f"{width}-water-pathway-{label}.png"}
 
 def hospice_zip_entry(context,base,width,utm):
     page=context.new_page()
@@ -826,6 +881,9 @@ def run(base,local):
                 hha_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(hha_zip_service_entry(hha_ctx,base,width,query))
                 finally:hha_ctx.close()
+                water_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(water_pathway_entry(water_ctx,base,width,query))
+                finally:water_ctx.close()
                 sprinkler_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(sprinkler_policy_entry(sprinkler_ctx,base,width,query))
                 finally:sprinkler_ctx.close()
