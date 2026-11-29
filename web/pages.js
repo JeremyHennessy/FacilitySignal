@@ -1246,42 +1246,47 @@ const hhaNationalZip=Object.freeze({
     source:"2cffedfa197d19df8f01c66fba5dcd3bd602d1fdd3ba1b5410a3e4c0dd5acf6f",
     payload:"e69a8ed6b73825728a958a2d877f670aca62b4495faf0922d79649fa0bdf47db"
 });
-async function appendHhaNationalZipCount(section,s,r,signal,epoch){
+const hhaNationalZipOfficial="https://data.cms.gov/provider-data/dataset/m5eg-upu5";
+async function hhaNationalZipEvidence(directoryRequest,signal){
     const d=hhaRelease,n=hhaNationalZip;
+    const [directory,pack]=await Promise.all([directoryRequest,exactJson("web/home-health-service-zip-counts.json?v="+n.payload.slice(0,16),n.payload,signal)]);
+    if(directory.source!=="home-health"||directory.release!==d.release||directory.row_count!==d.rows
+        ||!Array.isArray(directory.records)||directory.records.length!==d.rows)throw Error("Directory lineage");
+    const byId=new Map(directory.records.map(row=>[row.ccn,row]));
+    if(byId.size!==d.rows||directory.records.some(row=>!/^[0-9A-Z]{6}$/.test(row.ccn)||!states.includes(row.state)))throw Error("Exact identity");
+    if(!dialysisKeys(pack,["format_version","dataset","publisher_release","publisher_modified","source_sha256","public_home_health_directory_sha256","source_rows","qualified_provider_count","qualified_distinct_provider_zip_rows","unmatched_directory_count","records"])
+        ||pack.format_version!==1||pack.dataset!==n.catalog||pack.publisher_release!==d.release
+        ||pack.publisher_modified!==n.modified||pack.source_sha256!==n.source||pack.public_home_health_directory_sha256!==d.provider
+        ||pack.source_rows!==n.rows||pack.qualified_provider_count!==d.rows||pack.qualified_distinct_provider_zip_rows!==n.rows
+        ||pack.unmatched_directory_count!==0||!pack.records||typeof pack.records!=="object"||Array.isArray(pack.records))throw Error("Count release lineage");
+    const entries=Object.entries(pack.records);
+    if(entries.length!==d.rows||pack.records["027002"]!==1)throw Error("Count cohort mismatch");
+    let sum=0;
+    for(const [ccn,count] of entries){
+        if(!byId.has(ccn)||!Number.isSafeInteger(count)||count<1||count>n.rows)throw Error("Count outside release scope");
+        sum+=count;
+    }
+    if(sum!==n.rows)throw Error("Count total mismatch");
+    return {byId,records:pack.records}
+}
+async function appendHhaNationalZipCount(section,s,r,signal,epoch){
+    const d=hhaRelease;
     if(s.key!=="home-health"||s.release!==d.release||!states.includes(r.state)||!/^[0-9A-Z]{6}$/.test(r.ccn)||signal.aborted)return;
     section.dataset.hhaNationalZip="verifying";
     const request=new AbortController(),abort=()=>request.abort(),timer=setTimeout(abort,2200);
     signal.addEventListener("abort",abort,{once:true});
     try{
-        const [directory,pack]=await Promise.all([
-            exactJson("web/public-directory/home-health.json",d.provider,request.signal),
-            exactJson("web/home-health-service-zip-counts.json?v="+n.payload.slice(0,16),n.payload,request.signal)
-        ]);
+        const {byId,records}=await hhaNationalZipEvidence(exactJson("web/public-directory/home-health.json",d.provider,request.signal),request.signal);
         if(request.signal.aborted||epoch!==sequence)return;
-        if(directory.source!=="home-health"||directory.release!==d.release||directory.row_count!==d.rows
-            ||!Array.isArray(directory.records)||directory.records.length!==d.rows)throw Error("Directory lineage");
-        const byId=new Map(directory.records.map(row=>[row.ccn,row])),ref=byId.get(r.ccn);
-        if(byId.size!==d.rows||!ref||["state","name","address","city","zip"].some(k=>ref[k]!==r[k]))throw Error("Exact identity");
-        if(!dialysisKeys(pack,["format_version","dataset","publisher_release","publisher_modified","source_sha256","public_home_health_directory_sha256","source_rows","qualified_provider_count","qualified_distinct_provider_zip_rows","unmatched_directory_count","records"])
-            ||pack.format_version!==1||pack.dataset!==n.catalog||pack.publisher_release!==d.release
-            ||pack.publisher_modified!==n.modified||pack.source_sha256!==n.source||pack.public_home_health_directory_sha256!==d.provider
-            ||pack.source_rows!==n.rows||pack.qualified_provider_count!==d.rows||pack.qualified_distinct_provider_zip_rows!==n.rows
-            ||pack.unmatched_directory_count!==0||!pack.records||typeof pack.records!=="object"||Array.isArray(pack.records))throw Error("Count release lineage");
-        const entries=Object.entries(pack.records);
-        if(entries.length!==d.rows||!Object.hasOwn(pack.records,r.ccn)||pack.records["027002"]!==1)throw Error("Count cohort mismatch");
-        let sum=0;
-        for(const [ccn,count] of entries){
-            if(!byId.has(ccn)||!Number.isSafeInteger(count)||count<1||count>n.rows)throw Error("Count outside release scope");
-            sum+=count;
-        }
-        if(sum!==n.rows)throw Error("Count total mismatch");
+        const ref=byId.get(r.ccn);
+        if(!ref||["state","name","address","city","zip"].some(k=>ref[k]!==r[k]))throw Error("Exact identity");
         const panel=el("section",undefined,"dossier-evidence hha-national-zip");
         panel.dataset.evidence="reported";
         panel.append(el("h2","Historical home health service ZIPs"),
             el("p","CMS release October 21, 2026","intro"),
-            add(el("dl",undefined,"detail-grid"),add(el("div"),el("dt","Distinct ZIPs in CMS service records"),el("dd",N.format(pack.records[r.ccn])))),
+            add(el("dl",undefined,"detail-grid"),add(el("div"),el("dt","Distinct ZIPs in CMS service records"),el("dd",N.format(records[r.ccn])))),
             el("p","CMS lists a ZIP when an agency reported serving at least one patient there in its assessment data for the collection period. The agency state is not the service ZIP location. This count does not show the number of patients, current availability, or a service boundary.","intro"));
-        const link=anchor("CMS Home Health Care ZIP Codes","https://data.cms.gov/provider-data/dataset/m5eg-upu5",true);
+        const link=anchor("CMS Home Health Care ZIP Codes",hhaNationalZipOfficial,true);
         link.referrerPolicy="no-referrer";
         panel.append(add(el("p"),link));section.append(panel);
         section.dataset.hhaNationalZip="qualified";
@@ -1620,7 +1625,13 @@ function hhaParams(p){
     const field=p.field||"Nursing Care",evidence=p.evidence||"all",state=p.state||"",q=(p.q||"").trim(),required=p.required?p.required.split("|"):[];
     if(!hhaFields.includes(field)||!["all",...Object.keys(hhaStates)].includes(evidence)||state&&!states.includes(state)||q.length>100||required.length>hhaFields.length||new Set(required).size!==required.length||required.some(v=>!hhaFields.includes(v)))throw Error("Invalid home health service filter");
     if(p.page&&!/^\d{1,6}$/.test(p.page))throw Error("Invalid page");
-    return {field,evidence,state,q,required,page:Math.max(1,Math.min(100000,Number(p.page)||1))}
+    let minZipCount=null;
+    if(p.min_zip_count){
+        if(!/^[1-9][0-9]{0,5}$/.test(p.min_zip_count)||Number(p.min_zip_count)>hhaNationalZip.rows)
+            throw Error("Minimum historical home health ZIP count must be a whole number from 1 to "+N.format(hhaNationalZip.rows));
+        minZipCount=Number(p.min_zip_count);
+    }
+    return {field,evidence,state,q,required,minZipCount,page:Math.max(1,Math.min(100000,Number(p.page)||1))}
 }
 function hhaForm(v){
     const f=el("form",undefined,"toolbar hha-service-form");
@@ -1631,13 +1642,18 @@ function hhaForm(v){
     for(const service of hhaFields){const l=el("label"),c=el("input");c.type="checkbox";c.name="required";c.value=service;c.checked=v.required.includes(service);l.append(c,document.createTextNode(service));checks.append(l)}
     const hint=el("p","Multiple required services use AND logic; unknown and reported no never satisfy a required-yes filter.","hha-filter-hint");
     const button=el("button","Apply service filters");button.type="submit";
-    f.append(state,field,ev,q,checks,hint,button,anchor("Reset",route("hha-services")));
+    const zip=input("Minimum historical service ZIP count","min_zip_count",v.minZipCount);
+    const zipInput=zip.querySelector("input");zipInput.type="number";zipInput.min="1";zipInput.max=String(hhaNationalZip.rows);zipInput.step="1";zipInput.placeholder="Any";
+    const zipHint=el("p","Optional · October 21, 2026 CMS assessment records. Agency state is reported office state, not the location of its service ZIPs. Counts do not show current availability, patient volume or service boundaries.","hha-filter-hint");
+    zipHint.id="hha-zip-hint";zipInput.setAttribute("aria-describedby",zipHint.id);
+    f.append(state,field,ev,q,checks,hint,add(el("div",undefined,"hha-zip-filter"),zip,zipHint),button,anchor("Reset",route("hha-services")));
     f.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(f),params=Object.fromEntries(fd);params.required=fd.getAll("required").join("|");location.hash=route("hha-services",params)});
     return f
 }
-function hhaExport(rows,records){
+function hhaExport(rows,records,zipCounts){
     const header=["source","release","ccn","reported_name","reported_address","city","state","zip",...hhaFields.map(f=>"Offers "+f+" Services")];
-    const values=rows.map(r=>["CMS Care Compare home-health",hhaRelease.release,r.ccn,r.name,r.address,r.city,r.state,r.zip,...hhaFields.map(f=>records[hhaKey(r)][f])]);
+    if(zipCounts)header.push("distinct_zip_count_in_historical_cms_home_health_service_records","cms_home_health_zip_release","cms_home_health_zip_source");
+    const values=rows.map(r=>["CMS Care Compare home-health",hhaRelease.release,r.ccn,r.name,r.address,r.city,r.state,r.zip,...hhaFields.map(f=>records[hhaKey(r)][f]),...(zipCounts?[zipCounts[r.ccn],hhaRelease.release,hhaNationalZipOfficial]:[])]);
     const text=[header,...values].map(row=>row.map(safeCsvCell).join(",")).join("\r\n")+"\r\n";
     const url=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=url;a.download="facilitysignal-home-health-search-page.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
@@ -1648,24 +1664,38 @@ async function hhaServices(p,signal,epoch){
     const status=el("div","Verifying exact source checksums…","notice");app.append(status);
     try{
         const d=await hhaEvidence(signal);if(epoch!==sequence)return;
+        let zipCounts=null;
+        if(v.minZipCount!==null){
+            try{zipCounts=(await hhaNationalZipEvidence(d.directory,signal)).records}
+            catch(e){
+                if(epoch!==sequence||signal.aborted)return;
+                status.replaceWith(el("div","Historical home health ZIP counts could not be verified. No provider records were evaluated; this is not a zero-result finding.","error"));
+                return
+            }
+        }
+        if(epoch!==sequence)return;
         const regional=d.directory.records.filter(r=>!v.state||r.state===v.state),tally={yes:0,no:0,dash_marker:0};
         for(const r of regional)tally[d.records[hhaKey(r)][v.field]]++;
         const matched=regional.filter(r=>{
             const obs=d.records[hhaKey(r)];
-            return (!v.q||r.name.toLowerCase().includes(v.q.toLowerCase()))&&(v.evidence==="all"||obs[v.field]===v.evidence)&&v.required.every(f=>obs[f]==="yes")
+            return (!v.q||r.name.toLowerCase().includes(v.q.toLowerCase()))&&(v.evidence==="all"||obs[v.field]===v.evidence)&&v.required.every(f=>obs[f]==="yes")&&(!zipCounts||zipCounts[r.ccn]>=v.minZipCount)
         }).sort((a,b)=>a.name.localeCompare(b.name,"en",{sensitivity:"base"})||a.state.localeCompare(b.state)||a.ccn.localeCompare(b.ccn));
         status.textContent=N.format(matched.length)+" matching provider source records · CMS release "+hhaRelease.release+".";
         status.classList.add("hha-status");status.dataset.ready="true";status.dataset.total=String(matched.length);
         const metrics=el("div",undefined,"metrics hha-metrics");
         metrics.append(capacityMetric("Provider records in geography",regional.length,"All source records before other filters"),capacityMetric(v.field+" · yes",tally.yes,"Reported yes before other filters"),capacityMetric(v.field+" · no",tally.no,"Reported no before other filters"),capacityMetric(v.field+" · unknown",tally.dash_marker,"Source dash, not reported no"));
-        app.append(metrics,el("h2","Matching home health records"));
+        app.append(metrics);
+        if(zipCounts)app.append(add(el("p",N.format(v.minZipCount)+" or more distinct ZIPs in historical CMS assessment records · release "+hhaRelease.release+". State refers to the agency’s reported office. ","intro"),anchor("CMS Home Health Care ZIP Codes",hhaNationalZipOfficial,true)));
+        app.append(el("h2","Matching home health records"));
         const slice=matched.slice((v.page-1)*pageSize,v.page*pageSize);
         if(slice.length){
-            const rows=slice.map(r=>{const cell=el("div");cell.append(anchor(r.name,route("detail",{source:"home-health",id:r.ccn,state:r.state,section:"services",return:localResearchReturn(location.hash)})),el("small",r.ccn));return [cell,[r.city,r.state].filter(Boolean).join(", "),...hhaFields.map(f=>hhaStates[d.records[hhaKey(r)][f]])]});
-            const wrap=table(["Provider / CCN","Reported city / state",...hhaFields],rows);wrap.classList.add("hha-results");wrap.setAttribute("aria-label","Home health service observations; scroll horizontally if needed");app.append(el("p","Scroll horizontally to see all six service columns if needed.","hha-table-hint"),wrap);
-            const exp=el("button","Export current page (CSV)");exp.type="button";exp.addEventListener("click",()=>hhaExport(slice,d.records));app.append(add(el("div",undefined,"links"),exp))
+            const rows=slice.map(r=>{const cell=el("div");cell.append(anchor(r.name,route("detail",{source:"home-health",id:r.ccn,state:r.state,section:"services",return:localResearchReturn(location.hash)})),el("small",r.ccn));return [cell,[r.city,r.state].filter(Boolean).join(", "),...hhaFields.map(f=>hhaStates[d.records[hhaKey(r)][f]]),...(zipCounts?[N.format(zipCounts[r.ccn])]:[])]});
+            const wrap=table(["Provider / CCN","Reported city / state",...hhaFields,...(zipCounts?["Historical service ZIP count"]:[])],rows);
+            wrap.classList.add("hha-results");if(zipCounts)wrap.classList.add("hha-zip-results");wrap.setAttribute("aria-label","Home health service observations; scroll horizontally if needed");
+            app.append(el("p",zipCounts?"Scroll horizontally to see the historical ZIP count and all six service columns if needed.":"Scroll horizontally to see all six service columns if needed.","hha-table-hint"),wrap);
+            const exp=el("button","Export current page (CSV)");exp.type="button";exp.addEventListener("click",()=>hhaExport(slice,d.records,zipCounts));app.append(add(el("div",undefined,"links"),exp))
         }else app.append(el("div",matched.length?"Page outside matching results. Return to the first page.":"No provider records match these filters.","empty"));
-        const pager=el("div",undefined,"pager"),safe={state:v.state,field:v.field,evidence:v.evidence,q:v.q,required:v.required.join("|")};
+        const pager=el("div",undefined,"pager"),safe={state:v.state,field:v.field,evidence:v.evidence,q:v.q,required:v.required.join("|"),min_zip_count:v.minZipCount};
         pager.append(el("span","Page "+v.page+" · "+N.format(matched.length)+" matches"));
         if(v.page>1)pager.append(anchor("First page",route("hha-services",{...safe,page:1})),anchor("Previous",route("hha-services",{...safe,page:v.page-1})));
         if(v.page*pageSize<matched.length)pager.append(anchor("Next",route("hha-services",{...safe,page:v.page+1})));
