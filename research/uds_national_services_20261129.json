@@ -1,0 +1,512 @@
+{
+  "source_id": "FS-010",
+  "publisher": "HRSA BPHC",
+  "observed_on": "2026-11-29",
+  "scope": "National cohort-year-service aggregate only",
+  "acquisition": "Manual transcription of national publisher HTML rendered by search retrieval (cached); not a workbook download; exact source bytes, release hash and live freshness unavailable.",
+  "sources": {
+    "awardee": "https://data.hrsa.gov/topics/healthcenters/uds/overview/national",
+    "look_alike": "https://data.hrsa.gov/topics/healthcenters/uds/overview/national-lookalikes/"
+  },
+  "denominator_evidence": "research/uds_national_cost_20261129.json",
+  "denominator_blob_at_review": "8472e1f3749eb3b7272a65349683ea8af388f2ff",
+  "denominators": [
+    {
+      "cohort": "awardee",
+      "year": 2021,
+      "reported_patients": 30193278
+    },
+    {
+      "cohort": "awardee",
+      "year": 2022,
+      "reported_patients": 30517276
+    },
+    {
+      "cohort": "awardee",
+      "year": 2023,
+      "reported_patients": 31277341
+    },
+    {
+      "cohort": "awardee",
+      "year": 2024,
+      "reported_patients": 32387774
+    },
+    {
+      "cohort": "awardee",
+      "year": 2025,
+      "reported_patients": 32746392
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2021,
+      "reported_patients": 955065
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2022,
+      "reported_patients": 1039048
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2023,
+      "reported_patients": 1221896
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2024,
+      "reported_patients": 1496464
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2025,
+      "reported_patients": 1650551
+    }
+  ],
+  "service_labels": {
+    "medical": "Medical Patients",
+    "dental": "Dental Patients",
+    "mental_health": "Mental Health Patients",
+    "substance_use_disorder": "Substance Use Disorder Patients",
+    "vision": "Vision Patients",
+    "patient_support": "Patient Support Services"
+  },
+  "definition_note": "Publisher overview maps Patient Support Services to Enabling Services in the 2025 UDS manual: https://data.hrsa.gov/topics/healthcenters/uds/overview",
+  "records": [
+    {
+      "cohort": "awardee",
+      "year": 2021,
+      "service": "medical",
+      "reported_service_patients": 25759024,
+      "reported_percent": "85.31"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2021,
+      "service": "dental",
+      "reported_service_patients": 5701053,
+      "reported_percent": "18.88"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2021,
+      "service": "mental_health",
+      "reported_service_patients": 2659308,
+      "reported_percent": "8.81"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2021,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 285666,
+      "reported_percent": "0.95"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2021,
+      "service": "vision",
+      "reported_service_patients": 769234,
+      "reported_percent": "2.55"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2021,
+      "service": "patient_support",
+      "reported_service_patients": 2241480,
+      "reported_percent": "7.42"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2022,
+      "service": "medical",
+      "reported_service_patients": 25915807,
+      "reported_percent": "84.92"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2022,
+      "service": "dental",
+      "reported_service_patients": 6019824,
+      "reported_percent": "19.73"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2022,
+      "service": "mental_health",
+      "reported_service_patients": 2729598,
+      "reported_percent": "8.94"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2022,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 298661,
+      "reported_percent": "0.98"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2022,
+      "service": "vision",
+      "reported_service_patients": 828014,
+      "reported_percent": "2.71"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2022,
+      "service": "patient_support",
+      "reported_service_patients": 2377210,
+      "reported_percent": "7.79"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2023,
+      "service": "medical",
+      "reported_service_patients": 26581300,
+      "reported_percent": "84.99"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2023,
+      "service": "dental",
+      "reported_service_patients": 6382939,
+      "reported_percent": "20.41"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2023,
+      "service": "mental_health",
+      "reported_service_patients": 2790257,
+      "reported_percent": "8.92"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2023,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 294241,
+      "reported_percent": "0.94"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2023,
+      "service": "vision",
+      "reported_service_patients": 920558,
+      "reported_percent": "2.94"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2023,
+      "service": "patient_support",
+      "reported_service_patients": 2555236,
+      "reported_percent": "8.17"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2024,
+      "service": "medical",
+      "reported_service_patients": 27486613,
+      "reported_percent": "84.87"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2024,
+      "service": "dental",
+      "reported_service_patients": 6754251,
+      "reported_percent": "20.85"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2024,
+      "service": "mental_health",
+      "reported_service_patients": 2950777,
+      "reported_percent": "9.11"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2024,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 313450,
+      "reported_percent": "0.97"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2024,
+      "service": "vision",
+      "reported_service_patients": 1036472,
+      "reported_percent": "3.20"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2024,
+      "service": "patient_support",
+      "reported_service_patients": 2569147,
+      "reported_percent": "7.93"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2025,
+      "service": "medical",
+      "reported_service_patients": 27595320,
+      "reported_percent": "84.27"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2025,
+      "service": "dental",
+      "reported_service_patients": 6965690,
+      "reported_percent": "21.27"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2025,
+      "service": "mental_health",
+      "reported_service_patients": 3079683,
+      "reported_percent": "9.40"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2025,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 332058,
+      "reported_percent": "1.01"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2025,
+      "service": "vision",
+      "reported_service_patients": 1107728,
+      "reported_percent": "3.38"
+    },
+    {
+      "cohort": "awardee",
+      "year": 2025,
+      "service": "patient_support",
+      "reported_service_patients": 2621702,
+      "reported_percent": "8.01"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2021,
+      "service": "medical",
+      "reported_service_patients": 865207,
+      "reported_percent": "90.59"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2021,
+      "service": "dental",
+      "reported_service_patients": 81925,
+      "reported_percent": "8.58"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2021,
+      "service": "mental_health",
+      "reported_service_patients": 81414,
+      "reported_percent": "8.52"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2021,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 9039,
+      "reported_percent": "0.95"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2021,
+      "service": "vision",
+      "reported_service_patients": 11101,
+      "reported_percent": "1.16"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2021,
+      "service": "patient_support",
+      "reported_service_patients": 57739,
+      "reported_percent": "6.05"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2022,
+      "service": "medical",
+      "reported_service_patients": 923491,
+      "reported_percent": "88.88"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2022,
+      "service": "dental",
+      "reported_service_patients": 98926,
+      "reported_percent": "9.52"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2022,
+      "service": "mental_health",
+      "reported_service_patients": 93945,
+      "reported_percent": "9.04"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2022,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 6934,
+      "reported_percent": "0.67"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2022,
+      "service": "vision",
+      "reported_service_patients": 12626,
+      "reported_percent": "1.22"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2022,
+      "service": "patient_support",
+      "reported_service_patients": 72813,
+      "reported_percent": "7.01"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2023,
+      "service": "medical",
+      "reported_service_patients": 1061013,
+      "reported_percent": "86.83"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2023,
+      "service": "dental",
+      "reported_service_patients": 128018,
+      "reported_percent": "10.48"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2023,
+      "service": "mental_health",
+      "reported_service_patients": 136169,
+      "reported_percent": "11.14"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2023,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 12126,
+      "reported_percent": "0.99"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2023,
+      "service": "vision",
+      "reported_service_patients": 18626,
+      "reported_percent": "1.52"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2023,
+      "service": "patient_support",
+      "reported_service_patients": 74028,
+      "reported_percent": "6.06"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2024,
+      "service": "medical",
+      "reported_service_patients": 1307472,
+      "reported_percent": "87.37"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2024,
+      "service": "dental",
+      "reported_service_patients": 171576,
+      "reported_percent": "11.47"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2024,
+      "service": "mental_health",
+      "reported_service_patients": 154729,
+      "reported_percent": "10.34"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2024,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 13003,
+      "reported_percent": "0.87"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2024,
+      "service": "vision",
+      "reported_service_patients": 27651,
+      "reported_percent": "1.85"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2024,
+      "service": "patient_support",
+      "reported_service_patients": 77243,
+      "reported_percent": "5.16"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2025,
+      "service": "medical",
+      "reported_service_patients": 1420292,
+      "reported_percent": "86.05"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2025,
+      "service": "dental",
+      "reported_service_patients": 200590,
+      "reported_percent": "12.15"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2025,
+      "service": "mental_health",
+      "reported_service_patients": 196457,
+      "reported_percent": "11.90"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2025,
+      "service": "substance_use_disorder",
+      "reported_service_patients": 14318,
+      "reported_percent": "0.87"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2025,
+      "service": "vision",
+      "reported_service_patients": 28407,
+      "reported_percent": "1.72"
+    },
+    {
+      "cohort": "look_alike",
+      "year": 2025,
+      "service": "patient_support",
+      "reported_service_patients": 88139,
+      "reported_percent": "5.34"
+    }
+  ],
+  "checks": {
+    "records": 60,
+    "distinct_keys": 60,
+    "percentage_reconciled": 60,
+    "missing_selected_values": 0
+  },
+  "limits": [
+    "Service categories overlap; do not sum them as unique people.",
+    "Cohorts may overlap; do not combine as a unique national patient count.",
+    "Historical counts of patients receiving services, not visits, installed equipment, facility capacity, staffing or current availability.",
+    "No person-level or institution-level data acquired; no commercial row-level clearance asserted.",
+    "Full workbook acquisition and application integration pending."
+  ],
+  "public_app_promotion": false,
+  "full_source_qualified": false,
+  "retained_institutional_rows": 0
+}
