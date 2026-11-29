@@ -1,0 +1,167 @@
+{
+  "format_version": 1,
+  "as_of": "2026-11-29",
+  "form": "CMS-2552-10",
+  "manual": {
+    "url": "https://www.cms.gov/files/document/r23p240i.pdf",
+    "transmittal": 23,
+    "date": "2024-12-20",
+    "scope": "Historical instruction snapshot; report-specific applicability and subsequent revisions not established."
+  },
+  "prior_evidence": {
+    "path": "research/hcris_direct_measure_crosswalk_20261126.json",
+    "git_blob": "7dba1fe969c1e0b7d9e82345175dd8e65c4bc3a7",
+    "form_key": "hospital",
+    "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+    "report_intersection": 4339
+  },
+  "matched_measures": [
+    {
+      "field": "Overhead Non-Salary Costs",
+      "coordinate": [
+        "A000000",
+        "20000",
+        "00200"
+      ],
+      "equal_decimal": 4260,
+      "missing_both": 79,
+      "archive_keys": 6034,
+      "archive_only_coordinate_keys": 1774,
+      "scope": "Worksheet A total pre-adjustment non-salary costs across reported cost centers, including contracted labor and other expenses. Not a property-only or outsourced-spend measure.",
+      "reference": "§4013 pp.40-82–83"
+    },
+    {
+      "field": "Depreciation Cost",
+      "coordinate": [
+        "A700003",
+        "00300",
+        "00900"
+      ],
+      "equal_decimal": 4205,
+      "missing_both": 134,
+      "archive_keys": 5963,
+      "archive_only_coordinate_keys": 1758,
+      "scope": "Adjusted capital-related depreciation, combining building/fixture and movable-equipment categories. Not capital purchases, cash expenditure, market value or installed equipment count.",
+      "reference": "§4015.2–4015.3 pp.40-102–103"
+    }
+  ],
+  "additional_coordinate_candidates": [
+    {
+      "worksheet": "A",
+      "line": 6,
+      "category": "maintenance_repairs",
+      "columns": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "scope": "Separate salaries, other costs, pre-adjustment total and adjusted cost; never sum columns or infer contracted expenditure from column 2.",
+      "reference": "§4013 pp.40-82–83,40-87"
+    },
+    {
+      "worksheet": "A",
+      "line": 7,
+      "category": "plant_operation",
+      "columns": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "scope": "Separate salaries, other costs, pre-adjustment total and adjusted cost; never sum columns or infer contracted expenditure from column 2.",
+      "reference": "§4013 pp.40-82–83,40-87"
+    },
+    {
+      "worksheet": "A",
+      "line": 8,
+      "category": "laundry_linen",
+      "columns": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "scope": "Separate salaries, other costs, pre-adjustment total and adjusted cost; never sum columns or infer contracted expenditure from column 2.",
+      "reference": "§4013 pp.40-82–83,40-87"
+    },
+    {
+      "worksheet": "A",
+      "line": 9,
+      "category": "housekeeping",
+      "columns": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "scope": "Separate salaries, other costs, pre-adjustment total and adjusted cost; never sum columns or infer contracted expenditure from column 2.",
+      "reference": "§4013 pp.40-82–83,40-87"
+    },
+    {
+      "worksheet": "A",
+      "line": 10,
+      "category": "dietary",
+      "columns": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "scope": "Separate salaries, other costs, pre-adjustment total and adjusted cost; never sum columns or infer contracted expenditure from column 2.",
+      "reference": "§4013 pp.40-82–83,40-87"
+    },
+    {
+      "worksheet": "S-3 II",
+      "line": 28,
+      "category": "administrative_general",
+      "columns": [
+        2,
+        4,
+        5
+      ],
+      "scope": "Wage-index qualifying contract labor amounts, adjusted amounts, and paid hours respectively; not whole contract values. Hours may be estimated; absence is not proof of no outsourcing.",
+      "reference": "§4005.2 pp.40-63–64"
+    },
+    {
+      "worksheet": "S-3 II",
+      "line": 33,
+      "category": "housekeeping",
+      "columns": [
+        2,
+        4,
+        5
+      ],
+      "scope": "Wage-index qualifying contract labor amounts, adjusted amounts, and paid hours respectively; not whole contract values. Hours may be estimated; absence is not proof of no outsourcing.",
+      "reference": "§4005.2 pp.40-63–64"
+    },
+    {
+      "worksheet": "S-3 II",
+      "line": 35,
+      "category": "dietary",
+      "columns": [
+        2,
+        4,
+        5
+      ],
+      "scope": "Wage-index qualifying contract labor amounts, adjusted amounts, and paid hours respectively; not whole contract values. Hours may be estimated; absence is not proof of no outsourcing.",
+      "reference": "§4005.2 pp.40-63–64"
+    }
+  ],
+  "gates": {
+    "prior_aggregate_reconciled": true,
+    "historical_manual_reviewed": true,
+    "additional_coordinates_profiled": false,
+    "storage_scale_qualified": false,
+    "report_period_rechecked": false,
+    "facility_financial_attribution": false,
+    "commercial_reuse_cleared": false,
+    "procurement_intent": false,
+    "public_row_promotion": false
+  },
+  "limits": [
+    "No new source rows read or retained; counts are derived from pinned aggregate parity evidence.",
+    "Matched measure counts overlap across the same report keys; not unique facilities.",
+    "Additional worksheet candidates are semantic definitions only. Electronic worksheet IDs, subscripts and actual value profiles must be checked before extraction; no zero imputation. Do not add capital and operating categories without checking accounting overlap."
+  ]
+}
