@@ -6,7 +6,7 @@ Input must already be in the approved private workspace.
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
-from decimal import Decimal
+from decimal import Decimal, localcontext
 import hashlib
 import json
 from pathlib import Path
@@ -57,6 +57,24 @@ def value_state(raw):
     v = Decimal(raw)
     return "zero" if v == 0 else "positive" if v > 0 else "negative"
 
+def accounting_disposition(values):
+    """Only compare one explicit numeric observation in each of A columns 1-3.
+
+    CMS 2552-10 section 4013 p.40-82 specifies col 3 = col 1 + col 2.
+    Section 4095 p.40-726 describes omitted zeros in the original ECR,
+    not an authorization to impute them in this HCRIS archive projection.
+    """
+    if any(len(v) > 1 for v in values):
+        return "ambiguous_multiple_cells"
+    if any(len(v) == 0 for v in values):
+        return "incomplete_absent"
+    if any(v[0] == "" for v in values):
+        return "incomplete_blank"
+    with localcontext() as ctx:
+        ctx.prec = 80
+        a, b, total = (Decimal(v[0]) for v in values)
+        return "equal" if a + b == total else "different"
+
 def profile(root, parent, shards, *, expected_rows, expected_reports):
     require(parent["key"] == PARENT and parent["kind"] == "publisher" and parent["source_sha256"] == SOURCE, "parent scope")
     parent_path = verified_db(root, parent)
@@ -69,6 +87,7 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
     require(all(type(v) is int and v >= 0 for v in parents.values()) and sum(parents.values()) == expected_rows, "parent numeric total")
     actual = Counter()
     found = {name: defaultdict(Counter) for name in COORDS.values()}
+    accounting = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     clauses = " OR ".join("(worksheet=? AND line=? AND col=?)" for _ in COORDS)
     args = [v for c in COORDS for v in c]
     next_ordinal = 1
@@ -88,6 +107,10 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
             for key,w,l,c,raw,state in db.execute("SELECT report_key,worksheet,line,col,value_text,value_state FROM numeric_cells WHERE " + clauses, args):
                 require(value_state(raw) == state, "candidate numeric state drift")
                 found[COORDS[(w,l,c)]][key][state] += 1
+                if w == "A000000" and c in ("00100","00200","00300"):
+                    bucket = accounting[l][key][c]
+                    if len(bucket) < 2:
+                        bucket.append(raw)  # cap at two; duplicates stay ambiguous
         next_ordinal = hi+1
     require(next_ordinal == expected_rows+1 and all(actual[k] == n for k,n in parents.items()), "whole member parent reconciliation")
     measures = {}
@@ -100,9 +123,19 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
         require(sum(counts.values()) == len(parents), "measure accounting")
         measures[name] = {"coordinate": list(coord), "report_dispositions": dict(sorted(counts.items())),
                           "observations": sum(sum(v.values()) for v in keys.values())}
+    equations = {}
+    for line in range(6,11):
+        rows = accounting[f"{line:03}00"]
+        dispositions = Counter(accounting_disposition(
+            [rows.get(key, {}).get(c, []) for c in ("00100","00200","00300")])
+            for key in parents)
+        require(sum(dispositions.values()) == len(parents), "accounting disposition reconciliation")
+        equations[f"A:{line}:1+2=3"] = dict(sorted(dispositions.items()))
     return {"status":"LOCAL_CANDIDATE_PROFILE_COMPLETE", "source_sha256":SOURCE, "year":"2024",
             "report_keys":len(parents), "numeric_rows":expected_rows, "shards":len(shards),
-            "measures":measures, "azure_calls":0, "publisher_downloads":0,
+            "measures":measures, "worksheet_a_accounting":equations,
+            "accounting_absence_policy":"explicit_single_numeric_cells_only; original ECR zero omission does not establish archive applicability",
+            "azure_calls":0, "publisher_downloads":0,
             "row_values_exported":False, "monetary_scale_qualified":False,
             "report_period_rechecked":False, "facility_financial_attribution":False,
             "commercial_reuse_cleared":False, "public_promotion":False}
