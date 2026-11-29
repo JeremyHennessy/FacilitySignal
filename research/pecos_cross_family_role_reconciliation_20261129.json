@@ -1,0 +1,104 @@
+{
+  "as_of": "2026-11-29",
+  "status": "retained_aggregate_cross_family_reconciliation",
+  "input_blobs": {
+    "pecos_role_semantic_audit_20261126.json": "4dd4b6fd1e2c17232f9119a1da51f9645da6f344",
+    "hospice_pecos_q4_2026_role_semantics.json": "8b4d770b21054dc60800b718b4fb2956ae54f14c",
+    "hospice_pecos_q4_2026_bridge_aggregate.json": "5612e7b3b9bbe22d11697823be48a9950055351d"
+  },
+  "role_code_crosswalk": {
+    "25": "contracted_management",
+    "34": "direct_equity_threshold",
+    "35": "indirect_equity_threshold",
+    "36": "mortgage_threshold",
+    "37": "security_threshold",
+    "38": "partnership",
+    "39": "partnership",
+    "40": "governance",
+    "41": "governance",
+    "42": "employee_management",
+    "43": "operational_control",
+    "44": "other",
+    "63": "governing_body_control",
+    "71": "trustee",
+    "72": "additional_disclosable_party",
+    "85": "direct_equity_no_threshold_in_label",
+    "86": "indirect_equity_no_threshold_in_label",
+    "01": "equity_unspecified_threshold",
+    "03": "partnership"
+  },
+  "families": {
+    "hospital": {
+      "release": "2026-11-01/2026-11-30",
+      "scope": "same-family exact enrollment/PAC candidate; no directory intersection required",
+      "role_rows": 22735,
+      "allowed_code_count": 14,
+      "observed_code_count": 8,
+      "counts_by_category": {
+        "contracted_management": 0,
+        "direct_equity_threshold": 6305,
+        "indirect_equity_threshold": 10500,
+        "mortgage_threshold": 78,
+        "security_threshold": 307,
+        "partnership": 516,
+        "governance": 0,
+        "employee_management": 0,
+        "operational_control": 4342,
+        "other": 687,
+        "equity_unspecified_threshold": 0
+      }
+    },
+    "snf": {
+      "release": "2026-11-01/2026-11-30",
+      "scope": "same-family exact enrollment/PAC candidate; no directory intersection required",
+      "role_rows": 100231,
+      "allowed_code_count": 19,
+      "observed_code_count": 12,
+      "counts_by_category": {
+        "contracted_management": 0,
+        "direct_equity_threshold": 11781,
+        "indirect_equity_threshold": 18550,
+        "mortgage_threshold": 1584,
+        "security_threshold": 1640,
+        "partnership": 753,
+        "governance": 0,
+        "employee_management": 0,
+        "operational_control": 12696,
+        "other": 401,
+        "governing_body_control": 0,
+        "trustee": 515,
+        "additional_disclosable_party": 43100,
+        "direct_equity_no_threshold_in_label": 2443,
+        "indirect_equity_no_threshold_in_label": 6768,
+        "equity_unspecified_threshold": 0
+      }
+    },
+    "hospice": {
+      "release": "2026-10-01/2026-12-31",
+      "scope": "exact enrollment/PAC and unique literal directory CCN/practice state candidate",
+      "role_rows": 18411,
+      "allowed_code_count": 14,
+      "observed_code_count": 8,
+      "counts_by_category": {
+        "contracted_management": 0,
+        "direct_equity_threshold": 3031,
+        "indirect_equity_threshold": 13590,
+        "mortgage_threshold": 217,
+        "security_threshold": 137,
+        "partnership": 321,
+        "governance": 0,
+        "employee_management": 0,
+        "operational_control": 980,
+        "other": 135,
+        "equity_unspecified_threshold": 0
+      }
+    }
+  },
+  "total_source_role_observations": 141377,
+  "limitations": [
+    "Different source editions and eligibility predicates; no comparable ownership prevalence denominator.",
+    "Threshold labels are not proof of actual share or legal compliance. Codes 85/86 preserve distinct SNF-specific roles.",
+    "No cross-family canonical merge, parent assignment, current control, property title or vendor relationship inferred.",
+    "No new source acquisition, raw record publication, Azure access or public app promotion."
+  ]
+}
