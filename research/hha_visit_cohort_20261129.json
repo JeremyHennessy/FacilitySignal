@@ -1,0 +1,163 @@
+{
+  "source_id": "FS-055",
+  "scope": "Historical selected HHA FY2024 report projection; aggregate receipt and publisher dictionary review, not new data or row-level parity",
+  "source_run": 45851139665,
+  "source_job": 140017590258,
+  "source_sha256": "3e864b52252b587aae6509449c657321c155b47eafd063016ea3ca458de77a74",
+  "files": [
+    {
+      "bytes": 4988928,
+      "path": "projection.sqlite3",
+      "sha256": "80bda4eda79b24199e34b4befc886f67f889793875dff0dbbef29d4bd847197a"
+    },
+    {
+      "bytes": 2993,
+      "path": "audit.json",
+      "sha256": "5360486d57514e4016323d960587986d64860f3e51c66cb4373f09c054a9830b"
+    }
+  ],
+  "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+  "hcris_projection_sha256": "8315c2f2b443abe2a20e57424fe8aab57b68079a3c504748edcef3a08c7327f7",
+  "publisher_modified": "2026-09-30",
+  "publisher_period": "2024-01-01/2024-12-31",
+  "receipt_summary": {
+    "ccns_with_multiple_reports": 174,
+    "columns": 201,
+    "distinct_ccns": 10794,
+    "exact_duplicate_rows": 0,
+    "fiscal_date_shape_counts": {
+      "begin_ambiguous": 1315,
+      "begin_both_same": 9275,
+      "begin_mdy_only": 380,
+      "end_ambiguous": 61,
+      "end_both_same": 11,
+      "end_mdy_only": 10898
+    },
+    "hcris_exact_report_key_candidates": {
+      "exact_report_key": 10964,
+      "unmatched_report_key": 6
+    },
+    "hcris_projection_sha256": "8315c2f2b443abe2a20e57424fe8aab57b68079a3c504748edcef3a08c7327f7",
+    "input_rows": 10970,
+    "limits": "Historical visit observations by report. Exact report-key and CCN/state matches are evidence candidates only; no inference of current demand or unique sites.",
+    "link_counts": {
+      "same_state": 10489,
+      "unmatched_ccn": 481
+    },
+    "measure_value_states": {
+      "Physical Therapy, Medicare Title XVIII Visits": {
+        "blank": 3566,
+        "positive": 7404
+      },
+      "Skilled Nursing Care-LPN, Medicare Title XVIII Visits": {
+        "blank": 5310,
+        "positive": 5660
+      },
+      "Skilled Nursing Care-RN, Medicare Title XVIII Visits": {
+        "blank": 3510,
+        "positive": 7460
+      },
+      "Total, Medicare Title XVIII Visits": {
+        "blank": 3497,
+        "positive": 7473
+      }
+    },
+    "projected_measure_count": 4,
+    "projected_measure_names": [
+      "Skilled Nursing Care-RN, Medicare Title XVIII Visits",
+      "Total, Medicare Title XVIII Visits",
+      "Skilled Nursing Care-LPN, Medicare Title XVIII Visits",
+      "Physical Therapy, Medicare Title XVIII Visits"
+    ],
+    "public_promotion": false,
+    "reject_reasons": {},
+    "rejected_rows": 0,
+    "retained_row_level_records": 0,
+    "scope": "Selected HHA FY2024 report projection; separate HCRIS subrelease",
+    "source_id": "FS-055",
+    "stored_rows": 10970,
+    "unambiguous_period_order_anomalies": 0
+  },
+  "report_with_both_candidate_links_bounds": [
+    10483,
+    10489
+  ],
+  "dictionary": "https://data.cms.gov/sites/default/files/2024-10/2e4e2df9-9842-4eab-88fd-a1c0343a7f6d/HHA%20Data_Dictionary_PDF_2024.pdf",
+  "methodology": "https://data.cms.gov/resources/home-health-agency-cost-report-methodology",
+  "dictionary_scope": "Publisher's October 2024 dictionary inspected pages 1 and 2; corroborates four labels and worksheet coordinates, not a checksum-pinned dictionary accompanying September 2026 release.",
+  "measures": [
+    {
+      "name": "Skilled Nursing Care-RN, Medicare Title XVIII Visits",
+      "worksheet": "S3-Part1",
+      "line": 1,
+      "column": 1,
+      "dictionary_page": 1,
+      "unit": "Medicare Title XVIII visits per reported fiscal period",
+      "value_states": {
+        "blank": 3510,
+        "positive": 7460
+      },
+      "positive_with_both_candidate_links_bounds": [
+        6973,
+        7460
+      ]
+    },
+    {
+      "name": "Total, Medicare Title XVIII Visits",
+      "worksheet": "S3-Part1",
+      "line": 11,
+      "column": 1,
+      "dictionary_page": 1,
+      "unit": "Medicare Title XVIII visits per reported fiscal period",
+      "value_states": {
+        "blank": 3497,
+        "positive": 7473
+      },
+      "positive_with_both_candidate_links_bounds": [
+        6986,
+        7473
+      ]
+    },
+    {
+      "name": "Skilled Nursing Care-LPN, Medicare Title XVIII Visits",
+      "worksheet": "S3-Part1",
+      "line": 2,
+      "column": 1,
+      "dictionary_page": 1,
+      "unit": "Medicare Title XVIII visits per reported fiscal period",
+      "value_states": {
+        "blank": 5310,
+        "positive": 5660
+      },
+      "positive_with_both_candidate_links_bounds": [
+        5173,
+        5660
+      ]
+    },
+    {
+      "name": "Physical Therapy, Medicare Title XVIII Visits",
+      "worksheet": "S3-Part1",
+      "line": 3,
+      "column": 1,
+      "dictionary_page": 2,
+      "unit": "Medicare Title XVIII visits per reported fiscal period",
+      "value_states": {
+        "blank": 3566,
+        "positive": 7404
+      },
+      "positive_with_both_candidate_links_bounds": [
+        6917,
+        7404
+      ]
+    }
+  ],
+  "limitations": [
+    "Positive means source-reported positive historical visits, not unique patients, current demand, staffing, service locations or properties.",
+    "Blank is not zero; no individual measure values reproduced.",
+    "Bounds computed from marginal counts over same selected-report universe, not observed joint membership.",
+    "Exact report key and same-state CCN evidence are candidates only; revision/period/value parity and physical site identity are not established.",
+    "No Azure transfer, new data acquisition, row-level publication or commercial reuse approval."
+  ],
+  "public_promotion": false,
+  "row_level_value_parity": false
+}
