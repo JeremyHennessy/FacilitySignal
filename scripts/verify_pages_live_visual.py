@@ -806,6 +806,17 @@ def run(base,local):
                     assert report["Source identifier"]==page.locator(".comparison-table tbody tr").filter(has_text="Source identifier").locator("td").all_inner_texts()[1:]
                     assert all("does not establish compliance" in v for v in report["Evidence limitations"])
                     compare_rows={cells[0]:cells[1:] for cells in [tr.locator("td").all_inner_texts() for tr in page.locator(".comparison-table tbody tr").all()]}
+                    assert report["Source identifier"][0]==PROVIDER["ccn"]
+                    chain=json.loads((ROOT/"web/nursing-chain-evidence.json").read_text())
+                    member=next(m for m in chain["members"] if m[:2]==[PROVIDER["ccn"],PROVIDER["state"]])
+                    group=next(g for g in chain["groups"] if g[0]==member[2]) if member[2] is not None else None
+                    affiliation=(group[1]+" · CMS chain ID "+group[0]) if group else "No CMS group ID reported"
+                    chain_row="CMS reported nursing chain affiliation"
+                    chain_release="Nursing chain evidence release"
+                    assert compare_rows[chain_row]==report[chain_row]==[affiliation,"Not applicable to this source"]
+                    assert compare_rows[chain_release]==report[chain_release]==[chain["release"],"Not applicable to this source"]
+                    assert all("not legal ownership" in v and "does not establish independence" in v for v in report["Evidence limitations"])
+                    assert page.get_by_role("link",name="Research CMS nursing chain groups").get_attribute("href")=="#nursing-portfolios"
                     chosen_sources=["nursing","dialysis"]
                     for field,label in INSTITUTIONAL_LABELS.items():
                         applicable=[field in INSTITUTIONAL_PACK[s]["fields"] for s in chosen_sources]
@@ -823,6 +834,8 @@ def run(base,local):
                     wrap=page.locator(".comparison-table")
                     wrap.locator("tbody tr").filter(has_text="Institutional evidence release").scroll_into_view_if_needed()
                     page.screenshot(path=str(OUT/f"{width}-comparison-institutional-rows.png"),animations="disabled")
+                    wrap.locator("tbody tr").filter(has_text=chain_row).scroll_into_view_if_needed()
+                    page.screenshot(path=str(OUT/f"{width}-comparison-chain-rows.png"),animations="disabled")
                     if wrap.evaluate("(e)=>e.scrollWidth>e.clientWidth+1"):
                         assert page.locator(".comparison-scroll-hint").is_visible()
                         assert wrap.evaluate("(e)=>{e.scrollLeft=e.scrollWidth;const frame=e.getBoundingClientRect();return e.scrollLeft>0&&Array.from(e.querySelectorAll(\"tr\")).every(tr=>{const cells=tr.cells,first=cells[0].getBoundingClientRect(),last=cells[cells.length-1].getBoundingClientRect();return last.left>=first.right-2&&last.right<=frame.right+2&&last.width>=100})}"),"Final provider column is obscured by sticky evidence labels"
