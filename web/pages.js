@@ -1942,16 +1942,23 @@ function nursingWaterCitationSource(){
     return cs.length===1&&cs[0].catalog_id==="r5ix-sfxw"&&cs[0].release===w.directoryRelease&&cs[0].sha256===w.citationSourceSha?cs[0]:null
 }
 const dsImplantsTraysIfu="https://www.dentsplysirona.com/content/dam/master/product-procedure-brand-categories/implant-dentistry/product-categories/kits-and-trays/ifu/7206/IMP-US-IFU-DS-Implants-Trays-EN-US-7206-2024-02.pdf";
+const aesculapSterilContainerIfu="https://aesculapusaifus.com/wp-content/uploads/2023/08/SOP-AIC-5001592-Aesculap-SterilContainer-System.pdf";
 function waterManufacturerExample(){
     const panel=el("details",undefined,"location-coverage water-manufacturer-example");
     const overlay=anchor("Washtray Overlay instruction (PDF, page 3)",dsImplantsTraysIfu+"#page=3",true);
     const mechanical=anchor("Mechanical final-rinse recommendation (PDF, page 2)",dsImplantsTraysIfu+"#page=2",true);
-    overlay.referrerPolicy=mechanical.referrerPolicy="no-referrer";
-    return add(panel,el("summary","Manufacturer example: ST108 in a device document"),
+    const waterDefinition=anchor("Aesculap water quality (PDF, pages 10–11)",aesculapSterilContainerIfu+"#page=10",true);
+    const aesculapMechanical=anchor("Aesculap mechanical context (PDF, page 12)",aesculapSterilContainerIfu+"#page=12",true);
+    const aesculapManual=anchor("Aesculap manual context (PDF, page 14)",aesculapSterilContainerIfu+"#page=14",true);
+    for(const link of [overlay,mechanical,waterDefinition,aesculapMechanical,aesculapManual])link.referrerPolicy="no-referrer";
+    return add(panel,el("summary","Manufacturer examples: ST108 in device documents"),
         el("p","Dentsply Sirona DS Implants – Trays, U.S. Instructions for Use 7206-en_US Rev. 003 C (February 2024).","intro"),
         add(el("ul"),add(el("li"),el("strong","Overlay instruction. "),el("span","Page 3, step 3 of Washtray Overlay cleaning, specifies Critical Water per ANSI/AAMI ST108. "),overlay),
             add(el("li"),el("strong","Separate mechanical recommendation. "),el("span","Page 2 recommends the same water quality for the mechanical final rinse. That mechanical section excludes the overlay. "),mechanical)),
-        el("p","This is a dated, product-specific source example. It is not a current instructions check, a facility-wide requirement, evidence of installed equipment, or CMS adoption of ST108.","intro"));
+        el("p","Aesculap SterilContainer System, U.S. Instructions for Use SOP-AIC-5001592 Rev. 9.0 (March 2025).","intro"),
+        add(el("ul"),add(el("li"),el("span","Section 4.1 defines Critical Water by reference to AAMI ST108:2023 and gives a general final-rinse and steam-generation recommendation. "),waterDefinition),
+            add(el("li"),el("span","Sections 4.3 and 4.4 specify Critical Water as the only final-rinse option for PrimeLine and PrimeLine Pro in the mechanical and manual contexts, respectively. "),aesculapMechanical,document.createTextNode(" · "),aesculapManual)),
+        el("p","These are dated, product-specific source examples. They do not verify current instructions, facility-wide requirements, installed equipment, or CMS adoption of ST108.","intro"));
 }
 function waterResearchPathway(){
     const panel=el("section",undefined,"dossier-evidence water-research-pathway");
