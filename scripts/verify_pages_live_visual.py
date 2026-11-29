@@ -321,6 +321,11 @@ WATER_GUIDANCE={
     "CMS nursing-home survey guidance (PDF)":"https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/som107ap_pp_guidelines_ltcf.pdf",
     "FDA-recognized device-processing standard":"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/detail.cfm?standard__identification_no=44775",
 }
+DS_IMPLANTS_IFU="https://www.dentsplysirona.com/content/dam/master/product-procedure-brand-categories/implant-dentistry/product-categories/kits-and-trays/ifu/7206/IMP-US-IFU-DS-Implants-Trays-EN-US-7206-2024-02.pdf"
+WATER_IFU_LINKS={
+    "Washtray Overlay instruction (PDF, page 3)":DS_IMPLANTS_IFU+"#page=3",
+    "Mechanical final-rinse recommendation (PDF, page 2)":DS_IMPLANTS_IFU+"#page=2",
+}
 def water_pathway_entry(context,base,width,utm):
     """Official references and one exact dated example; never broad coverage."""
     page=context.new_page()
@@ -338,7 +343,8 @@ def water_pathway_entry(context,base,width,utm):
         assert res and res.status==200 and sha(res.body())==HASHES["index.html"]
         policy.wait_for()
         assert page.locator(".intelligence-table").count()==6
-        assert {x.inner_text():x.get_attribute("href") for x in policy.locator('a[target="_blank"]').all()}==WATER_GUIDANCE
+        links={x.text_content():x.get_attribute("href") for x in policy.locator('a[target="_blank"]').all()}
+        assert links=={**WATER_GUIDANCE,**WATER_IFU_LINKS},links
         for text in ("A-0750 (§482.42(a)(3))","general tag alone does not establish a water finding","does not establish a blanket CMS requirement","not national water-finding coverage"):
             assert text in policy.inner_text(),text
         assets={"index.html":HASHES["index.html"]}
@@ -358,6 +364,19 @@ def water_pathway_entry(context,base,width,utm):
                     validators[asset]=(("if-none-match",headers.get("etag")),("if-modified-since",headers.get("last-modified")))
             assets[asset]=HASHES[asset]
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    example=policy.locator(".water-manufacturer-example")
+    summary=example.get_by_text("Manufacturer example: ST108 in a device document",exact=True)
+    assert not example.get_by_role("link").first.is_visible()
+    summary.focus()
+    summary.press("Enter")
+    expect(example.get_by_role("link").first).to_be_visible()
+    for text in ("7206-en_US Rev. 003 C (February 2024)","step 3","specifies Critical Water","excludes the overlay","not a current instructions check","or CMS adoption of ST108"):
+        assert text in example.inner_text(),text
+    assert all(a.get_attribute("referrerpolicy")=="no-referrer" for a in example.get_by_role("link").all())
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    example.screenshot(path=str(OUT/f"{width}-water-ifu-{label}.png"),animations="disabled")
+    summary.press("Enter")
+    expect(example.get_by_role("link").first).not_to_be_visible()
     policy.screenshot(path=str(OUT/f"{width}-water-pathway-{label}.png"),animations="disabled")
     policy.get_by_role("link",name="Open the Riverside building-water finding",exact=True).click()
     evidence=page.locator(".nursing-water-report")
