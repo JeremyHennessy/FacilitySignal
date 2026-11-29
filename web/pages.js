@@ -1856,15 +1856,19 @@ async function nursingChainExplorer(params,signal,epoch){
     }catch(e){if(epoch!==sequence||signal.aborted||e.name==="AbortError")return null;section.append(el("div","CMS chain evidence unavailable: "+e.message+". No membership inferred.","error"));section.dataset.ready="false"}
     return section
 }
+function nursingChainGroup(evidence,r){
+    const key=institutionalKey(r),reference=evidence.directoryByKey.get(key);
+    if(!reference||["ccn","name","state","address","city","zip"].some(k=>reference[k]!==r[k])||!evidence.membership.has(key))throw Error("Profile record differs from qualified directory");
+    const id=evidence.membership.get(key);
+    return id===null?null:evidence.groups.get(id)
+}
 async function nursingChainProfile(r,signal,epoch){
     const section=el("section",undefined,"nursing-chain-profile");section.append(el("h2","CMS reported chain affiliation"));
     try{
         const d=await nursingChainEvidence(signal);if(epoch!==sequence||signal.aborted)return null;
-        const key=institutionalKey(r),reference=d.directoryByKey.get(key);
-        if(!reference||["ccn","name","state","address","city","zip"].some(k=>reference[k]!==r[k])||!d.membership.has(key))throw Error("Profile record differs from qualified directory");
-        const id=d.membership.get(key);
-        if(id===null){section.append(el("p","No group ID reported in this CMS release. This does not establish that the facility is independent.","notice"));section.dataset.evidence="unassigned"}
-        else{const g=d.groups.get(id);section.append(add(el("p"),anchor(g.name,route("nursing-portfolios",{chain:id}))),el("p",N.format(g.size)+" reported member records · CMS group ID "+id+" · release "+nursingChainPin.release,"intro"));section.dataset.evidence="assigned"}
+        const g=nursingChainGroup(d,r);
+        if(g===null){section.append(el("p","No group ID reported in this CMS release. This does not establish that the facility is independent.","notice"));section.dataset.evidence="unassigned"}
+        else{section.append(add(el("p"),anchor(g.name,route("nursing-portfolios",{chain:g.id}))),el("p",N.format(g.size)+" reported member records · CMS chain ID "+g.id+" · release "+nursingChainPin.release,"intro"));section.dataset.evidence="assigned"}
         section.append(el("p","Publisher-defined group membership is not proof of controlling or property ownership.","intro"));
     }catch(e){if(epoch!==sequence||signal.aborted||e.name==="AbortError")return null;section.dataset.evidence="unavailable";section.append(el("div","Chain affiliation evidence unavailable; no membership inferred.","error"))}
     section.append(chainSourceLinks());return section
@@ -2573,18 +2577,19 @@ async function compareFacilities(p,signal,epoch){
         if(tokens.length<2||tokens.length>4||new Set(tokens).size!==tokens.length||tokens.some(k=>!map.has(k)))throw Error("Select 2–4 distinct records from your saved portfolio.");
         selected=tokens.map(k=>map.get(k));
     }catch(e){app.append(el("div",e.message,"error"));return}
-    const status=el("div","Loading exact source records, qualified institutional characteristics and historical nursing citation aggregates…","notice");app.append(status);
-    const wanted=new Set(selected.map(r=>r.source));
-    if(wanted.has("nursing")){wanted.add("nursing-health");wanted.add("nursing-fire")}
+    const status=el("div","Loading exact source records and qualified comparison evidence…","notice");app.append(status);
+    const wanted=new Set(selected.map(r=>r.source)),hasNursing=wanted.has("nursing");
+    const chainRequest=hasNursing?nursingChainEvidence(signal).catch(()=>null):null;
+    if(hasNursing){wanted.add("nursing-health");wanted.add("nursing-fire")}
     const data=new Map();
-    await Promise.all([...wanted].map(async key=>{
+    const [chainEvidence]=await Promise.all([chainRequest,Promise.all([...wanted].map(async key=>{
         const source=lock.sources.find(s=>s.key===key&&s.family==="care-compare");
         try{
             if(!source)throw Error("Source missing");
             const institutional=Object.hasOwn(institutionalPin.sources,key)?await institutionalEvidence(source,signal).catch(()=>null):null;
             data.set(key,{source,rows:institutional?institutional.directory.records:(await loadShard(source,signal)).records,institutional})
         }catch(e){data.set(key,{source,error:true})}
-    }));
+    }))]);
     if(epoch!==sequence||signal.aborted)return;
     function observation(key,r){
         const d=data.get(key);
@@ -2610,6 +2615,17 @@ async function compareFacilities(p,signal,epoch){
         if(!obs)return "Qualified institutional evidence unavailable";
         return field?institutionalValues[obs[field]]:evidence.release
     };
+    const chainCell=(r,o,release=false)=>{
+        if(r.source!=="nursing")return "Not applicable to this source";
+        if(!o.record)return "Provider record unresolved";
+        if(!chainEvidence)return "Affiliation evidence unavailable";
+        try{
+            const group=nursingChainGroup(chainEvidence,o.record);
+            return release?nursingChainPin.release:group?group.name+" · CMS chain ID "+group.id:"No CMS group ID reported";
+        }catch{return "Affiliation evidence unavailable"}
+    };
+    const comparisonLimitations="Institutional characteristics are publisher-reported historical flags, not current service availability, equipment installation or verified legal ownership. Historical nursing citation rows are not current findings or counts of inspections. Missing or unresolved evidence does not establish compliance. No portfolio ownership or shared property is inferred."
+        +(hasNursing?" CMS nursing chain affiliation is a reported historical grouping, not legal ownership. No group ID reported does not establish independence.":"");
     const rows=[
         cellsFor("Provider category",r=>names[r.source]),
         cellsFor("Source identifier",r=>r.ccn),
@@ -2624,6 +2640,10 @@ async function compareFacilities(p,signal,epoch){
             cellsFor("Institutional evidence release",(r,o)=>institutionalCell(r,o)),
             ...applicableFields.map(f=>cellsFor(institutionalLabels[f]+" (reported)",(r,o)=>institutionalCell(r,o,f)))
         ]:[]),
+        ...(hasNursing?[
+            cellsFor("CMS reported nursing chain affiliation",(r,o)=>chainCell(r,o)),
+            cellsFor("Nursing chain evidence release",(r,o)=>chainCell(r,o,true))
+        ]:[]),
         cellsFor("Nursing health citation evidence",(r,o)=>citation("nursing-health",r,o)),
         cellsFor("Nursing fire citation evidence",(r,o)=>citation("nursing-fire",r,o)),
         cellsFor("Facility evidence profile",r=>anchor("Open source record",route("detail",{source:r.source,id:r.ccn,state:r.state})))
@@ -2635,9 +2655,10 @@ async function compareFacilities(p,signal,epoch){
         ["Evidence field",...selected.map(r=>r.name+" · "+r.ccn)],
         ...rows.slice(0,-1),
         ["Facility evidence profile",...selected.map(r=>new URL(route("detail",{source:r.source,id:r.ccn,state:r.state}),location.href).href)],
-        ["Evidence limitations",...selected.map(()=>"Institutional characteristics are publisher-reported historical flags, not current service availability, equipment installation or verified legal ownership. Historical nursing citation rows are not current findings or counts of inspections. Missing or unresolved evidence does not establish compliance. No portfolio ownership or shared property is inferred.")]
+        ["Evidence limitations",...selected.map(()=>comparisonLimitations)]
     ]));
-    app.append(add(el("div",undefined,"links"),exportComparison),el("p","On narrow screens, scroll the table horizontally to see all selected facilities. Evidence field labels stay visible.","comparison-scroll-hint intro"),wrapper,el("div","Institutional characteristics are publisher-reported historical flags, not current service availability, equipment installation or verified legal ownership. Historical nursing citation rows are not current findings or counts of inspections. Missing or unresolved evidence does not establish compliance. No portfolio ownership or shared property is inferred.","notice"));
+    app.append(add(el("div",undefined,"links"),exportComparison),el("p","On narrow screens, scroll the table horizontally to see all selected facilities. Evidence field labels stay visible.","comparison-scroll-hint intro"),wrapper,el("div",comparisonLimitations,"notice"));
+    if(hasNursing)app.append(add(el("p"),anchor("Research CMS nursing chain groups",route("nursing-portfolios"))));
     const restored=historicalComparisonRoute(location.hash,p.history_source)?p.history_period:null;
     for(const key of Object.keys(historicalCapacityPins)){
         const entries=obs.filter((_,i)=>selected[i].source===key);
