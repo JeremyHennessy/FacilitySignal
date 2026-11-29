@@ -47,6 +47,10 @@ INSTITUTIONAL_LABELS={"emergency_services":"Emergency services","chain_owned_or_
 HHA_OBS=json.loads((ROOT/"web/hha-service-evidence.json").read_text())["records"]
 HHA_ROWS=json.loads((ROOT/"web/public-directory/home-health.json").read_text())["records"]
 HHA_PROFILE=next(r for r in HHA_ROWS if HHA_OBS[r["state"]+":"+r["ccn"]]["Nursing Care"]=="dash_marker")
+NURSING_WATER_REPORTS={
+    "nursing-water-pa":("395719","PA","https://www.medicare.gov/care-compare/inspections/pdf/nursing-home/395719/health/health-inspection/?date=2025-01-13"),
+    "nursing-water-held":("525466","WI",None),
+}
 HHA_MEDICARE_FIXTURES={
     "hha-medicare-montgomery":("017000","AL","https://www.medicare.gov/care-compare/details/home-health/017000/view-all"),
     "hha-medicare-handoff":("017143","AL","https://www.medicare.gov/care-compare/details/home-health/017143/view-all?state=AL"),
@@ -69,6 +73,8 @@ ROUTES=[
     ("profile","detail?"+urlencode({"source":"nursing","id":PROVIDER["ccn"],"state":PROVIDER["state"],"section":"sources"}),lambda page:page.get_by_role("heading",name="Evidence availability for this record")),
     ("profile-summary","detail?"+urlencode({"source":"nursing","id":PROVIDER["ccn"],"state":PROVIDER["state"]}),lambda page:page.get_by_role("heading",name="Continue this research")),
     ("nursing-care-compare","detail?"+urlencode({"source":"nursing","id":PROVIDER["ccn"],"state":PROVIDER["state"],"section":"compliance"}),lambda page:page.locator(".nursing-care-compare[data-evidence='source-link']")),
+    *((name,"detail?"+urlencode({"source":"nursing","id":ccn,"state":state,"section":"compliance"}),lambda page:page.locator(".nursing-care-compare[data-evidence='source-link']"))
+      for name,(ccn,state,_) in NURSING_WATER_REPORTS.items()),
     ("certifications","certifications",lambda page:page.get_by_role("heading",name="Certifications & laboratories",exact=True)),
     ("capacity","capacity?source=dialysis&state=NY",lambda page:page.locator(".capacity-band").first),
     ("ltch-capacity","capacity?source=long-term-hospital",lambda page:page.locator(".ltch-capacity-table")),
@@ -439,6 +445,18 @@ def run(base,local):
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,name)
                 page.evaluate("window.scrollTo(0,0)")
                 page.screenshot(path=str(OUT/f"{width}-{name}.png"),animations="disabled")
+                if name in NURSING_WATER_REPORTS:
+                    _,_,href=NURSING_WATER_REPORTS[name]
+                    card=page.locator(".nursing-water-report")
+                    if href:
+                        assert card.count()==1 and "Survey 2025-01-13 · CMS-2567 · F880 · page 25" in card.inner_text()
+                        assert "does not establish current compliance, operation, or installed equipment." in card.inner_text()
+                        report=card.get_by_role("link",name="Read the dated Medicare survey report",exact=True)
+                        assert report.get_attribute("href")==href and report.get_attribute("referrerpolicy")=="no-referrer"
+                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                        card.screenshot(path=str(OUT/f"{width}-nursing-water-pa-card.png"),animations="disabled")
+                    else:
+                        assert card.count()==0,"A generic F880 tag cannot establish building-water evidence"
                 if name=="nursing-care-compare":
                     card=page.locator(".nursing-care-compare")
                     link=card.get_by_role("link",name="Open this provider on Medicare.gov",exact=True)

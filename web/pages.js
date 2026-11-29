@@ -1900,8 +1900,30 @@ async function ltchQualitySourceHandoff(s,r,signal,epoch){
     }
     return section
 }
+// Single reviewed intersection. A generic F880 citation is never topic evidence.
+const nursingWaterReport=Object.freeze({
+    ccn:"395719",state:"PA",date:"2025-01-13",page:25,
+    directoryRelease:"2026-10-28",
+    citationSourceSha:"15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+    report:"https://www.medicare.gov/care-compare/inspections/pdf/nursing-home/395719/health/health-inspection/?date=2025-01-13"
+});
+function nursingHistoricalWaterEvidence(s,r,p){
+    const w=nursingWaterReport,cs=lock.sources.filter(x=>x.key==="nursing-health");
+    if(s.release!==w.directoryRelease||r.ccn!==w.ccn||r.state!==w.state||p.id!==w.ccn||p.state!==w.state||
+        cs.length!==1||cs[0].catalog_id!=="r5ix-sfxw"||cs[0].release!==w.directoryRelease||cs[0].sha256!==w.citationSourceSha)return null;
+    const panel=el("section",undefined,"nursing-water-report");
+    panel.dataset.evidence="historical-survey";
+    const report=anchor("Read the dated Medicare survey report",w.report,true);
+    report.referrerPolicy="no-referrer";
+    panel.append(el("h3","Historical building-water survey evidence"),
+        el("p","Survey "+w.date+" · CMS-2567 · F880 · page "+w.page,"intro"),
+        el("p","Surveyors documented gaps in the facility’s water-management testing procedures and point-of-use monitoring records. This finding concerns building water, not medical-device processing water.","intro"),
+        el("p","This dated finding does not establish current compliance, operation, or installed equipment.","intro"),
+        add(el("div",undefined,"links"),report,sourceLink(cs[0],"CMS Health Deficiencies data")));
+    return panel
+}
 // The link uses only the CCN from the approved CMS nursing directory, not its citation projections.
-async function nursingCareCompareHandoff(s,r,signal,epoch){
+async function nursingCareCompareHandoff(s,r,p,signal,epoch){
     const pin=nursingChainPin,section=el("section",undefined,"dossier-evidence nursing-care-compare");
     section.append(el("h2","Inspection and quality records on Medicare.gov"));
     try{
@@ -1919,6 +1941,7 @@ async function nursingCareCompareHandoff(s,r,signal,epoch){
         const link=anchor("Open this provider on Medicare.gov","https://www.medicare.gov/care-compare/details/nursing-home/"+r.ccn+"/view-all/",true);
         link.referrerPolicy="no-referrer";
         section.append(add(el("p"),link));
+        const water=nursingHistoricalWaterEvidence(s,r,p);if(water)section.append(water);
     }catch(e){
         if(epoch!==sequence||signal.aborted||e.name==="AbortError")return null;
         section.dataset.evidence="unavailable";
@@ -2171,7 +2194,7 @@ async function detail(p,signal,epoch){
             else if(section==="compliance"){
                 const [c,handoff]=await Promise.all([
                     profileCompliance(r,s,f,signal,epoch),
-                    s.key==="nursing"&&result.total===1?nursingCareCompareHandoff(s,r,signal,epoch):null
+                    s.key==="nursing"&&result.total===1?nursingCareCompareHandoff(s,r,p,signal,epoch):null
                 ]);
                 if(!c||epoch!==sequence)return;
                 app.append(c);
