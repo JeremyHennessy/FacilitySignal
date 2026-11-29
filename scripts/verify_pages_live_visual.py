@@ -639,6 +639,8 @@ def run(base,local):
                     assert page.locator("#app .intelligence-table").count()==5
                     seen=[r for r in responses if r.url==base+"web/public-intelligence.json"]
                     assert seen and sha(seen[-1].body())==HASHES["web/public-intelligence.json"]
+                    ordinary_scope=page.locator(".hospital-property-cost-scope")
+                    assert not ordinary_scope.get_by_role("link").first.is_visible()
                     page.locator("#app").screenshot(path=str(OUT/f"{width}-finance-full.png"))
                 if name=="equipment":
                     page.get_by_role("heading",name="Hospital laboratory reference corroboration").wait_for()
@@ -653,6 +655,24 @@ def run(base,local):
                     seen=[r for r in responses if r.url==base+"web/public-intelligence.json"]
                     assert seen and sha(seen[-1].body())==HASHES["web/public-intelligence.json"],"Stale hospital aggregate evidence"
                     page.locator("#app").screenshot(path=str(OUT/f"{width}-hospital-infrastructure-full.png"))
+                    handoff=page.get_by_role("link",name="Historical hospital property-cost scope")
+                    assert handoff.get_attribute("href")=="#financial-research?topic=hospital-property"
+                    handoff.click()
+                    property_scope=page.locator(".hospital-property-cost-scope[open]")
+                    expect(property_scope.locator("summary")).to_be_focused()
+                    for text in ("columns 1–3","Column 7","only on sample test data","not treated as zero","No archived amounts are shown"):
+                        assert text in property_scope.inner_text(),text
+                    assert [a.get_attribute("href") for a in property_scope.get_by_role("link").all()]==[
+                        "https://www.cms.gov/files/document/r23p240i.pdf#page=141",
+                        "https://www.cms.gov/files/document/r23p240i.pdf#page=146",
+                        "https://www.cms.gov/files/document/r23p240i.pdf#page=493",
+                        "https://github.com/JeremyHennessy/FacilitySignal/pull/202",
+                    ]
+                    assert page.locator("#app .intelligence-table").count()==5
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    property_scope.screenshot(path=str(OUT/f"{width}-hospital-property-cost-scope.png"),animations="disabled")
+                    page.go_back()
+                    expect(page.get_by_role("heading",name="Hospital infrastructure research",exact=True)).to_be_visible()
                 if name=="nursing-portfolios":
                     assert page.locator("#app .intelligence-table").count()==3
                     assert "Publisher-defined affiliations are not legal ownership" in page.locator("#app").inner_text()
