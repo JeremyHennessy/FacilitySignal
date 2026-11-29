@@ -134,6 +134,21 @@ function cmsSprinklerPolicyReference(){
             anchor("Long-term care rule (42 CFR 483.90)","https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.90",true)));
     return section
 }
+const hospitalPropertyCostRoute=route("financial-research",{topic:"hospital-property"});
+function hospitalPropertyCostScope(expanded){
+    const manual="https://www.cms.gov/files/document/r23p240i.pdf";
+    const panel=el("details",undefined,"location-coverage hospital-property-cost-scope");
+    panel.open=expanded;
+    return add(panel,el("summary","What historical hospital property costs can show"),
+        el("p","In the December 2024 CMS-2552-10 instructions (Transmittal 23), Worksheet A lines 6–10 cover maintenance and repairs, plant operation, laundry and linen, housekeeping, and dietary. These are cost centers, not equipment lists or individual buildings.","intro"),
+        el("p","On each line, salaries plus other costs gives the pre-adjustment total (columns 1–3). Other costs can include contracted labor but are not a vendor-spending measure. Column 7 is the separate adjusted amount; do not add it to the earlier total.","intro"),
+        el("p","FacilitySignal has tested its accounting checks only on sample test data, not the archived reports. Missing archived values are not treated as zero here. No archived amounts are shown; the worksheet alone does not identify vendors, contracts, or purchases.","intro"),
+        add(el("div",undefined,"links"),
+            anchor("CMS Worksheet A columns (PDF)",manual+"#page=141",true),
+            anchor("CMS cost-center lines 6–10 (PDF)",manual+"#page=146",true),
+            anchor("CMS original electronic-file rules (PDF)",manual+"#page=493",true),
+            anchor("FacilitySignal qualification status","https://github.com/JeremyHennessy/FacilitySignal/pull/202",true)));
+}
 async function intelligence(view,signal,epoch){
     const labels={"financial-research":"Financial report research","hospital-infrastructure":"Hospital infrastructure research","nursing-portfolios":"Nursing portfolio research",services:"Service intelligence","compliance-research":"Compliance research","equipment-environment":"Equipment & environmental research","data-evidence":"Data intelligence"};
     title(labels[view],"Historical national aggregate qualification. Public research only; not a live national database.");
@@ -182,12 +197,21 @@ async function intelligence(view,signal,epoch){
             const go=el("button","Browse hospital records");go.type="submit";f.append(state,go);
             f.addEventListener("submit",e=>{e.preventDefault();const st=new FormData(f).get("state");if(st&&!states.includes(st))return;location.hash=route("facilities",{source:"hospital",state:st})});
             app.append(el("h2","Research individual hospitals"),el("p","The jurisdiction selector opens the provider directory only; national infrastructure aggregates below cannot be filtered by jurisdiction or attributed to individual hospitals.","intro"),f);
-            nav.append(anchor("Hospital market explorer",route("geography",{source:"hospital"})),anchor("Hospital survey coverage",route("hospital-surveys")),anchor("Ownership evidence coverage",route("ownership")));
+            nav.append(anchor("Hospital market explorer",route("geography",{source:"hospital"})),anchor("Hospital survey coverage",route("hospital-surveys")),anchor("Ownership evidence coverage",route("ownership")),anchor("Historical hospital property-cost scope",hospitalPropertyCostRoute));
         }
         if(view==="financial-research")nav.append(anchor("Hospital directory",route("facilities",{source:"hospital"})),anchor("Nursing directory",route("facilities",{source:"nursing"})),anchor("Home health directory",route("facilities",{source:"home-health"})),anchor("Hospital infrastructure research",route("hospital-infrastructure")));
         if(view==="equipment-environment")nav.append(anchor("Review source register",route("sources")),anchor("Hospital infrastructure research",route("hospital-infrastructure")),anchor("Nursing fire citations",route("citations",{source:"nursing-fire"})),anchor("Dialysis service research",route("dialysis-services")));
         if(view==="data-evidence")nav.append(anchor("Source inventory",route("sources")),anchor("Certification registry coverage",route("certifications")));
         app.append(nav);
+        if(view==="financial-research"){
+            const expanded=read().p.topic==="hospital-property",panel=hospitalPropertyCostScope(expanded);
+            app.append(panel);
+            if(expanded)requestAnimationFrame(()=>{
+                if(epoch!==sequence||signal.aborted||!panel.isConnected)return;
+                panel.querySelector("summary").focus({preventScroll:true});
+                panel.scrollIntoView({block:"start"});
+            });
+        }
         if(view==="equipment-environment")app.append(waterResearchPathway(),cmsSprinklerPolicyReference());
         for(const g of groups){
             if(!Number.isSafeInteger(g.run)||g.run<=0||!Array.isArray(g.columns)||!Array.isArray(g.rows)||g.rows.some(r=>!Array.isArray(r)||r.length!==g.columns.length||r.some(x=>x!==null&&typeof x!=="string"&&!(Number.isSafeInteger(x)&&x>=0))))throw Error("Invalid evidence group");

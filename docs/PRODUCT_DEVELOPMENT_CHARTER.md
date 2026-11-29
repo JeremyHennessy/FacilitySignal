@@ -127,3 +127,7 @@ On Equipment & environmental research, link the February 2024 U.S. Dentsply Siro
 ### Aesculap dated processing-water source example — 2026-11-29 UTC
 
 Use the existing collapsed ST108 examples, not a new equipment workflow. The migrated Aesculap U.S. IFU listing (SterilContainer System category, item 322) supplied the public manufacturer PDF SOP-AIC-5001592 Rev. 9.0, March 2025 (110 pages; SHA-256 `c6674904d7fea944312157fdd6d46a3dd5d9fdeb7b2324721179e3c47bcb3720`). Do not link the retired legacy URLs or substitute the December 2023 Rev. 8.0. Separate the general definition and recommendation (§4.1, pages 10–11) from the narrower PrimeLine/PrimeLine Pro direction (mechanical §4.3, page 12; manual §4.4, page 14). No procedure parameters, current instructions, installed equipment, facility-wide interpretation, CMS adoption, automatic external fetch, or storage changes.
+
+### Historical hospital property-cost scope — 2026-11-29 UTC
+
+Add a handoff from Hospital infrastructure to a collapsed documentary explanation in Financial report research. CMS-2552-10 historical instructions distinguish Worksheet A lines 6–10 and the three accounting columns tested by the #202 profiler; column 7 is a different adjusted measure. The test verifies logic on synthetic fixtures, not report-specific applicability or any actual archived totals. Do not impute zero from missing archive data, publish money, identify purchases, market-value estimates, or infer vendors/contracts or installed equipment. No new data ingestion, storage or application workflow.
