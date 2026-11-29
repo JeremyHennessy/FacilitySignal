@@ -1,0 +1,124 @@
+{
+  "azure_reads_or_writes": 0,
+  "catalog_modified": "2026-10-19",
+  "catalog_title_date": "2026-10-01",
+  "guidance": "https://data.cms.gov/sites/default/files/2026-07/Hospice_Data_Guidance_0.pdf",
+  "inputs": {
+    "all_owners": {
+      "bytes": 13412078,
+      "columns": 38,
+      "csv": "https://data.cms.gov/sites/default/files/2026-10/6dd81674-c8fa-4314-9023-eb24163e9353/Hospice_All_Owners_2026.09.29.csv",
+      "rows": 70717,
+      "sha256": "23de741ded45d49bb889fb2df3d8330d0884bf241c876d42cd47d93cf1ba208f"
+    },
+    "enrollments": {
+      "bytes": 1116482,
+      "columns": 20,
+      "csv": "https://data.cms.gov/sites/default/files/2026-10/e9ba26c4-dca7-4c06-8ab8-06521b46bd4f/Hospice_Enrollments_2026.09.29.csv",
+      "rows": 5690,
+      "sha256": "cedea131bb00cc14ccc77440176574796bce5222817a301fe1c7cc00d121850b"
+    },
+    "public_directory": {
+      "bytes": 992670,
+      "catalog": "yc9t-dgbk",
+      "edition": "2026-11-20",
+      "rows": 6470,
+      "sha256": "3e1cf8b371d40e78ad387a76da5487115c455279087b7672a21bfdc3847b1bb4"
+    }
+  },
+  "limits": [
+    "Exact, one-to-one literal CCN and provider practice-state intersection only. No CCN normalization or imputation; enrollment state is a separate comparison.",
+    "Owner eligibility is type O with exact enrollment ID and corroborating provider PAC ID; organizational roles are not equity-only. No individual relationships or owner identities retained.",
+    "A source observation is not verified operation, physical site, current control, legal title, ultimate parent, or absence of owners. Source self-report, differing vintages, multiple NPIs and incomplete coverage apply."
+  ],
+  "paired_csv_filename_date": "2026-09-29",
+  "public_promotion": false,
+  "published_provider_or_role_rows": 0,
+  "publisher_period": "2026-10-01/2026-12-31",
+  "raw_inputs_retained_by_tool": false,
+  "result": {
+    "directory": {
+      "exact_candidates": 5561,
+      "no_exact_candidate": 909,
+      "rows": 6470,
+      "unique_literal_ccn_state_pairs": 6470,
+      "with_eligible_org_role": 3019
+    },
+    "enrollments": {
+      "bridge_disposition": {
+        "ambiguous_directory_pair": 0,
+        "ambiguous_enrollment_pair": 0,
+        "blank_ccn": 1,
+        "blank_practice_state": 1,
+        "exact_candidate": 5561,
+        "invalid_ccn": 0,
+        "invalid_practice_state": 0,
+        "no_literal_directory_ccn": 127,
+        "same_ccn_other_state": 0
+      },
+      "ccn_shape": {
+        "blank": 1,
+        "lettered6": 954,
+        "lettered_suffix7": 30,
+        "numeric6": 4705
+      },
+      "counts": {
+        "blank_ccn": 1,
+        "blank_practice_state": 2,
+        "conflicting_duplicate_eid_groups": 0,
+        "duplicate_eid_groups": 0,
+        "duplicate_eid_rows": 0,
+        "invalid_unambiguous_enrollment_pac": 0,
+        "multiple_npi_flag_y": 64,
+        "rows": 5690
+      },
+      "enrollment_vs_practice_state": {
+        "different": 23,
+        "same": 5665,
+        "unavailable": 2
+      },
+      "exact_candidate_ccn_shape": {
+        "lettered6": 919,
+        "numeric6": 4642
+      },
+      "exact_candidate_enrollment_vs_practice_state": {
+        "enrollment_state_agrees": 5538,
+        "enrollment_state_disagrees": 23
+      }
+    },
+    "owner_rows": {
+      "exact_candidate_org_role_codes": {
+        "34": 3031,
+        "35": 13590,
+        "36": 217,
+        "37": 137,
+        "38": 138,
+        "39": 183,
+        "43": 980,
+        "44": 135
+      },
+      "exact_candidates_without_eligible_org_role": 2542,
+      "exact_role_enrollment_vs_practice_state": {
+        "agree": 18274,
+        "not_agree": 137
+      },
+      "organization_disposition": {
+        "ambiguous_enrollment_id": 0,
+        "conflicting_provider_pac": 0,
+        "duplicate_role_key": 0,
+        "exact_candidate": 18411,
+        "invalid_role_or_identifier": 0,
+        "no_enrollment_id": 0,
+        "no_exact_directory_candidate": 352
+      },
+      "types": {
+        "individual_excluded": 51954,
+        "organization": 18763,
+        "other_type_excluded": 0
+      }
+    }
+  },
+  "reuse_review": "pending",
+  "source_id": "FS-050",
+  "status": "QUALIFIED_AGGREGATE_ONLY"
+}
