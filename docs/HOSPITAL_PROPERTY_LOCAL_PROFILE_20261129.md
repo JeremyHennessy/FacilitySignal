@@ -1,0 +1,7 @@
+# Hospital property cost local qualification
+
+This offline profiler advances the prior hospital-property semantic candidates without requesting Blob reads or publisher downloads. It profiles 29 exact candidate electronic coordinates across the 7 previously archived FY2024 hospital numeric shards and matching report index. Input must already exist inside an authorized private workspace as `<root>/<receipt-key>/projection.sqlite3` and `audit.json`. Run `python -m scripts.profile_hospital_property_cells --verified-local-root <approved-root>`. Do not copy private data to an unauthorized workspace to satisfy the command.
+
+The expected ledger scope is 6,113 report keys and 19,440,697 numeric observations. Each payload is checked against its immutable byte and SHA-256 pin; all ordinals and parent child counts reconcile. Duplicate coordinate observations remain ambiguous across shards; blank, absent, zero and signed values are distinct. Only aggregate report dispositions and observation counts are emitted. No amounts or report identifiers are exported. The electronic coordinates are candidates derived from the historical form instructions, not yet validated report-specific semantics. No monetary scale, report-period, commercial rights, canonical attribution, or public release is established by this tool. Real execution requires all eight local payload pairs; fixture tests are not archive qualification.
+
+No workflow or deployment configuration changes.
