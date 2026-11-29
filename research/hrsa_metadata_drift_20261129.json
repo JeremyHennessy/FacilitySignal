@@ -1,0 +1,796 @@
+{
+  "source_id": "FS-009",
+  "dictionary_sha256": "edc1a28010056feb3ff1ac3304898676cc9e928eb56e0119ea7b93b690a7afad",
+  "expected_dictionary_sha256": "e2e20a25f861147d34a62b636c65b5475264fd0ee6a3f0af18ffe19810d184df",
+  "pin_matched": false,
+  "release_pairing": "unpaired_candidate_only",
+  "recognized_schema_headers": [
+    {
+      "sheet": 1,
+      "row": 1,
+      "roles": {
+        "label": 1,
+        "definition": 4,
+        "type": 8,
+        "domain": 11
+      }
+    },
+    {
+      "sheet": 2,
+      "row": 1,
+      "roles": {
+        "label": 1,
+        "definition": 2
+      }
+    }
+  ],
+  "fields": [
+    {
+      "ordinal": 1,
+      "matches": []
+    },
+    {
+      "ordinal": 2,
+      "matches": []
+    },
+    {
+      "ordinal": 3,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 190,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "e83ec287ac252169e56b95ceb8448120214018b30b01b5db75d974a1a0fb370c",
+          "domain_sha256": "51c096e7d4459ea68fe0f1192fa521e8bb97f2326fb2d712e21f188fc360240f"
+        }
+      ]
+    },
+    {
+      "ordinal": 4,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 114,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "0159aeb1f428b60614d3266e8e3d8a4a4197a7432c7433a582c6a46534c49245",
+          "domain_sha256": "ec25e16df93aa8ca1bf6710c99e59096788c2d35285437ee72032b341cd6ba28"
+        },
+        {
+          "sheet": 1,
+          "row": 222,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "0159aeb1f428b60614d3266e8e3d8a4a4197a7432c7433a582c6a46534c49245",
+          "domain_sha256": "65ef44c6230976b80302cebbf608a9a711b738f60254ff5d691a58f8f6a3c779"
+        }
+      ]
+    },
+    {
+      "ordinal": 5,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 85,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "efa1eb8cd556c4df43fd9774d99d274c41355d3f50d713c5aa4680c62a9f43a9",
+          "domain_sha256": "3c5dc9f0220346febf06dfaa28d8d6eae2ca4ad15258d789eb6141a370831e74"
+        }
+      ]
+    },
+    {
+      "ordinal": 6,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 87,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "bf5594d775cd5c66753de86a19824cd05604002d855916ef97c65afe4617845f",
+          "domain_sha256": "1be17c748b739020eae707a38b2e4238c2fb6dc6a26246774a41360f23d1aac8"
+        },
+        {
+          "sheet": 1,
+          "row": 87,
+          "column": 2,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        }
+      ]
+    },
+    {
+      "ordinal": 7,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 88,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "4bf63c8ad113ae4ecd89832e750b76094d7279c71bea979b0e9f4fb0c2e768df",
+          "domain_sha256": "f4c8f9a29eb0b04c617f1e676cbbeba9ece6790aef28758bd0030e3d41b33666"
+        },
+        {
+          "sheet": 1,
+          "row": 88,
+          "column": 2,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        }
+      ]
+    },
+    {
+      "ordinal": 8,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 89,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "356b76a782290ece3e5851c7f5ceb1ad3075166d6a91405a9e0a88174ffbaa9e",
+          "domain_sha256": "65d6b758c715a4f8a3cde4f92511136914962537579ca721162dd1019c8531f3"
+        }
+      ]
+    },
+    {
+      "ordinal": 9,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 90,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "c801d20612770f254254e626f46754cd36d66f4546856947be15e8ed0e6af580",
+          "domain_sha256": "f2b04002ecd6ddf315727ab966e809577418d62fabd870bf29f1859da96da109"
+        }
+      ]
+    },
+    {
+      "ordinal": 10,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 33,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "44bcabe6acde7f20761570f3798b3e9dbd19532df3e6ae63f9414b09fc0db807",
+          "domain_sha256": "e87e9eb8d9c5682e425cb55b2788d480a9e471dfb0ceab37e3a4189102d18f28"
+        }
+      ]
+    },
+    {
+      "ordinal": 11,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 45,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "39a7541991455472c15c23418517d19633fe75e0c745ae6ca94fda266837b464",
+          "domain_sha256": "434334328c7f5556f4063896124d650d19ec4ab18a037df108da85edb5491a07"
+        }
+      ]
+    },
+    {
+      "ordinal": 12,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 134,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "fb4ed11708c2f7959bfc66e551e3dc5dcc46991622df1d435a6caabff91084d5",
+          "domain_sha256": "ac6ac69b8e0067ee1247f509337688812b2ce33a5d1cc6b018b2631f5696563b"
+        }
+      ]
+    },
+    {
+      "ordinal": 13,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 140,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "151a57af36e507150cc05630285b7a8a021482a1bef2dc232b58348fb417baf8",
+          "domain_sha256": "0c0214bd6c7cea2a2db48037d7e079977c84a63069cee58610f401c2153cde2e"
+        },
+        {
+          "sheet": 1,
+          "row": 140,
+          "column": 3,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        }
+      ]
+    },
+    {
+      "ordinal": 14,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 58,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "db91cfeb213a371fe831c91cc1e57883f710f2c4a2e2d210b7bc0b6aede8fdfb",
+          "domain_sha256": "be7e950e9d93b690b180383d694d4c757085203d509bdec81d402bfd2ab04efb"
+        }
+      ]
+    },
+    {
+      "ordinal": 15,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 143,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "ef1d30c4061e05544f1da56c4eaaed91ae4370fc0eeaee58eae3cfc1de5e7387",
+          "domain_sha256": "0c0214bd6c7cea2a2db48037d7e079977c84a63069cee58610f401c2153cde2e"
+        },
+        {
+          "sheet": 1,
+          "row": 143,
+          "column": 3,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        }
+      ]
+    },
+    {
+      "ordinal": 16,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 61,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "79afe29774b3f424c4d756540811f3dc29b9e8c92c407ac4f60faed2d511cab2",
+          "domain_sha256": "81e068efe96211646e1eb818efb1e18e0f07f39417f25ef3ee5ae37dccbf0e80"
+        },
+        {
+          "sheet": 1,
+          "row": 61,
+          "column": 3,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        },
+        {
+          "sheet": 1,
+          "row": 86,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "c798089a26fafb630c9332e7d18d2e2dcefe724a9a0bdbd204261f84ddd03977",
+          "domain_sha256": "58fd3c65af0fd8e154f0067331b0b77eea445fa2ac9b116e1bfa5d42d89adeb3"
+        }
+      ]
+    },
+    {
+      "ordinal": 17,
+      "matches": []
+    },
+    {
+      "ordinal": 18,
+      "matches": []
+    },
+    {
+      "ordinal": 19,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 139,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "bbea0ae6bb8a84777fe43fa9738b358f4a3701bf4d186424414c5406bb9da34d",
+          "domain_sha256": "0c0214bd6c7cea2a2db48037d7e079977c84a63069cee58610f401c2153cde2e"
+        },
+        {
+          "sheet": 1,
+          "row": 139,
+          "column": 3,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        }
+      ]
+    },
+    {
+      "ordinal": 20,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 57,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "96c02a00093ac3c6fa260e9ab91c78a033676411ba1ec9a5f7b98c6a7a00bc22",
+          "domain_sha256": "dc5dd701b5c441d0c633af81e538caf4591317b86e9e631eb8e7ce8da8f09a33"
+        }
+      ]
+    },
+    {
+      "ordinal": 21,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 144,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "9fda217223655845aef74da893ab117cfd1f25192e26bed295d4f9a758df4586",
+          "domain_sha256": "0c0214bd6c7cea2a2db48037d7e079977c84a63069cee58610f401c2153cde2e"
+        },
+        {
+          "sheet": 1,
+          "row": 144,
+          "column": 3,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        }
+      ]
+    },
+    {
+      "ordinal": 22,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 126,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "69ab3a228b5e7ba6dd881c7771efb90c464972e8d83dab1b7e13ed730b8f6533",
+          "domain_sha256": "a753dedbb3c607a6db2e7ea62980d705aeaa89981c679060bfa65766ab7aea40"
+        }
+      ]
+    },
+    {
+      "ordinal": 23,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 141,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "8de7b6ec5055c145e9c9c85166baaa22d61e25c577c450120b979eda9d67e1e9",
+          "domain_sha256": "0c0214bd6c7cea2a2db48037d7e079977c84a63069cee58610f401c2153cde2e"
+        },
+        {
+          "sheet": 1,
+          "row": 141,
+          "column": 3,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        }
+      ]
+    },
+    {
+      "ordinal": 24,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 59,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "1121e8ee27b5e137a206c325c66738f4e47a3d0160a887c75448bbf6c9ba7951",
+          "domain_sha256": "0fb76c01547ef63eea1f70d9d67f1f64bdf2dc8f824ab6bb318483c0968551ee"
+        }
+      ]
+    },
+    {
+      "ordinal": 25,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 142,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "e8a1b5bec37762a1cc03adb85f82486cb40cdffa79e6cd6423bcb1e1d96b6afa",
+          "domain_sha256": "0c0214bd6c7cea2a2db48037d7e079977c84a63069cee58610f401c2153cde2e"
+        }
+      ]
+    },
+    {
+      "ordinal": 26,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 60,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "be6887fe37f3f32a051442f4609cfdd7cdc90082e8ed7c8dcdc9f5757ba83550",
+          "domain_sha256": "ac2132300bf0920fd99df25721830695b2fb39c9cdb53c1b8977122b01784cb1"
+        }
+      ]
+    },
+    {
+      "ordinal": 27,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 137,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "116985209183fae2c3204398cd7a0859b45dba91107b85b40842cbc70eb9216d",
+          "domain_sha256": "0c0214bd6c7cea2a2db48037d7e079977c84a63069cee58610f401c2153cde2e"
+        }
+      ]
+    },
+    {
+      "ordinal": 28,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 55,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "1f671d3dde0cd812c4c8bc5560c110eb7b72d2669f21d00c02614430ef8f9862",
+          "domain_sha256": "ebdf08bbabcb1c0d1ee5435a2e215042f330245989fe6b0d82bd428763e5ecb3"
+        }
+      ]
+    },
+    {
+      "ordinal": 29,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 152,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "5d7d8331d94d0a61ba1d56c5ecd818808a2c5b9f4122c5e72a66679e707772ae",
+          "domain_sha256": "00e2d583fa23a28fa43c723c87ea753cf15e6a4957e279a69b50a00cac831392"
+        }
+      ]
+    },
+    {
+      "ordinal": 30,
+      "matches": []
+    },
+    {
+      "ordinal": 31,
+      "matches": []
+    },
+    {
+      "ordinal": 32,
+      "matches": []
+    },
+    {
+      "ordinal": 33,
+      "matches": []
+    },
+    {
+      "ordinal": 34,
+      "matches": []
+    },
+    {
+      "ordinal": 35,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 135,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "b47741077cdff22799526f8f87bbc6eb53a36fdd5f4fd334fd9ba3cff1899adf",
+          "domain_sha256": "462243f73ee19e1c4c7c8ffdade006b8bdbbd2a836894fbbed4af2f9de8f3d2d"
+        }
+      ]
+    },
+    {
+      "ordinal": 36,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 35,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "b63225531693f8e1d673d58bcf7c7b9c5c6d01058f609e93b48f4ff4d996f815",
+          "domain_sha256": "f01edd69bcb3e1aa761c1db200f9005f8fbd06886d583a9db3c6b7235f05cae4"
+        }
+      ]
+    },
+    {
+      "ordinal": 37,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 36,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "5a7d9255de74d20d580e691536e52a65e9086616b39435c0bead25db05f06051",
+          "domain_sha256": "77aa665f14a1dc4bbb5cb601abcc964d5b5ed82e807a16a9951a9c9dff7a7ab8"
+        }
+      ]
+    },
+    {
+      "ordinal": 38,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 101,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "34d0325e9f803eacc062574f144a1650544603d25eff02059f689b019f5d4d89",
+          "domain_sha256": "2dac48cb6f616ffac9bcc000e567bb7fa04c93e60aaaa8fcee89c492336eb6d6"
+        }
+      ]
+    },
+    {
+      "ordinal": 39,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 122,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "fafcba5b24cdaa720066186a8e34667a99b0bf66a83914db9468a27499851df6",
+          "domain_sha256": "2dac48cb6f616ffac9bcc000e567bb7fa04c93e60aaaa8fcee89c492336eb6d6"
+        }
+      ]
+    },
+    {
+      "ordinal": 40,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 105,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "64a77ef263909be701b5a5a2d21c98a89c7df15df51468cc4c4acfc9e49ce93d",
+          "domain_sha256": "69afaf76bfa9245d5e375264c8ca25b486d9bab6fc40b06d6aaf6e8f7656a6bb"
+        }
+      ]
+    },
+    {
+      "ordinal": 41,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 17,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "50989e52ba505b3a732eaf4cbb80d27e7d1b72d5f4db0df2a42ffb3d31e9cda9",
+          "domain_sha256": "0b71ce7af7ddf57deb982d908f873c157b8c4734fb1e1a6bb46e241d9f1ad17e"
+        }
+      ]
+    },
+    {
+      "ordinal": 42,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 83,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "eaa86751d904c2d10b1d706fc6bf098df611696ba44ebf7f4386f2c5b8493b1e",
+          "domain_sha256": "f784b71743604fc2747d7e3c5d2d36c0ba4ad009fd5fc7be1602d427992cdf8e"
+        }
+      ]
+    },
+    {
+      "ordinal": 43,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 106,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "d5dd8612f200955810983396f13ad8547f2350a7991cd89e39cf35e8febed40b",
+          "domain_sha256": "62465d305c4f9f4de7cab364b7e8c5065b57f6457a818fd500d4c8181fb58fbe"
+        },
+        {
+          "sheet": 1,
+          "row": 106,
+          "column": 3,
+          "definition_cell_present": false,
+          "domain_cell_present": false
+        }
+      ]
+    },
+    {
+      "ordinal": 44,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 116,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "1ea58063e900d2a1c26ea1df2725ff3f524ee10ea234146db6030fdec9361f84",
+          "domain_sha256": "0bee51715d712ca9bccad2eb14b11339169b1cbf5a00900fabd05e8626f0b025"
+        }
+      ]
+    },
+    {
+      "ordinal": 45,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 104,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "7bed5edd28a24f6701da7a8ca4715a15610660b015e0d1bc9e4fe0743d816386",
+          "domain_sha256": "ac7a6fd255147bcfdaa806cd63d487d887ddfa6251a4f4058f84480cd3238c85"
+        }
+      ]
+    },
+    {
+      "ordinal": 46,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 67,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "47014270c8597f1f81439a63a6835d3c3fb8dccf0ce37659d8767777751d67b1",
+          "domain_sha256": "02a2e4b9b7d41bd7b2baeee6c995948bb5c436378134ac5c2a96d40a8870c835"
+        }
+      ]
+    },
+    {
+      "ordinal": 47,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 72,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "28489517124a2d9e214e9a124f1370feb18018875933686b07c9b6eabbf14a7d",
+          "domain_sha256": "930da86f3ad185ad6a4ce17847969a8552ccc2328f3ebbbe21511c77e9c61afc"
+        }
+      ]
+    },
+    {
+      "ordinal": 48,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 84,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "710248b605fa9e49dde88f3cf979ba52942715b851c497f0f1b3e84cb52a3fce",
+          "domain_sha256": "a2a57312db154f617793542d8b3f2687d1e5ac3c937b87beb66eec8d4369e4f2"
+        }
+      ]
+    },
+    {
+      "ordinal": 49,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 119,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "4e2688e6fe4e1b289dde5e4b2ddaef02d8a27d62bb6c1fcc468a50f1534f0f3c",
+          "domain_sha256": "a19b0e5e22eb9ea1a03755c29a385e64df409933c562775acb023a8edff4e026"
+        }
+      ]
+    },
+    {
+      "ordinal": 50,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 63,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "37376d6e2b8216cfbf2f85e3519a2e69409271f79a2c3e684b2a4cd5eb7790b6",
+          "domain_sha256": "53555b022f7a247a0819c0f8212a30578383e1967fef1fd0dc3f9d6fa2958bc8"
+        }
+      ]
+    },
+    {
+      "ordinal": 51,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 228,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "a589b6a9a47b821b5019cf61f0695b05b47676d9ed75fc940be3448fa0a40fa1",
+          "domain_sha256": "7d33758354bbf095d969f13a3a1d593008ac6d39898e709ca025ab63acb4524f"
+        }
+      ]
+    },
+    {
+      "ordinal": 52,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 74,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "7f4fdc7b8d6edfa41e3d89ec4fe195a09fc904ae6513afefd992c621921df6df",
+          "domain_sha256": "52c086a02f915c06e039e3df8b338c6c9d1d97d381bf724e94dc1792c4eb8105"
+        }
+      ]
+    },
+    {
+      "ordinal": 53,
+      "matches": []
+    },
+    {
+      "ordinal": 54,
+      "matches": []
+    },
+    {
+      "ordinal": 55,
+      "matches": [
+        {
+          "sheet": 1,
+          "row": 76,
+          "column": 1,
+          "definition_cell_present": true,
+          "domain_cell_present": true,
+          "definition_sha256": "c19688af131b2dfbd8fb50853dd077196308b1e83a771fa498fd0c40aff201ca",
+          "domain_sha256": "93ddcc02fa244ace40f0bf3524919e760917118ca6bc25e88d565f434023049b"
+        }
+      ]
+    }
+  ],
+  "label_matched_fields": 44,
+  "unique_label_fields": 34,
+  "unique_definition_candidates": 34,
+  "dictionary_definition_verified_fields": 0,
+  "observed_domain_qualified_fields": 0,
+  "source_records_retrieved": 0,
+  "retained_institutional_rows": 0,
+  "public_app_promotion": false,
+  "scope": "Unpaired metadata candidate positions and hashes only; no compatibility with historical site CSV established.",
+  "retrieval": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/EHB_SITE_DATAMART_METADATA.XLSX",
+    "bytes": 61810,
+    "sha256": "edc1a28010056feb3ff1ac3304898676cc9e928eb56e0119ea7b93b690a7afad",
+    "last_modified": "Sat, 28 Nov 2026 12:11:45 GMT",
+    "etag": "\"53f5ca3317fdd1:0\"",
+    "retrieved_at": "2026-11-29T09:36:16.311566+00:00"
+  },
+  "qualification_run": 46248219139,
+  "qualification_commit": "43bb575fe237cc88b16a000ebdd2004cc62959a0",
+  "run_conclusion": "failure_expected_historical_pin_mismatch",
+  "aggregate_artifact": {
+    "id": 15304797050,
+    "sha256": "cd60689267f8a44fb5b3cd02094320ddc6cf0efb10e853124ec08c21ee994e60"
+  },
+  "baseline_site_csv_sha256": "c8b5fa167aa9ec040ac97f0ce0ba4a6d1fe8201032e90d40bc2423c0feba4348",
+  "next_gate": "Recover exact historical dictionary from an authorized retained copy or establish a new paired release under separate authorization; no substitution of unpaired dictionary."
+}
