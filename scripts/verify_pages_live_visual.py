@@ -343,6 +343,43 @@ def hospice_zip_entry(context,base,width,utm):
     return {"width":width,"route":"hospice-zip-"+label,"url":url,"fresh_and_warm":True,"matches":16,
             "actual_loaded_assets":{"index.html":HASHES["index.html"],**addresses},"screenshot":f"{width}-hospice-zip-{label}-warm-control.png"}
 
+HHA_ZIP_ROUTE="hha-services?"+urlencode({"state":"AL","field":"Nursing Care","evidence":"yes","required":"Physical Therapy|Occupational Therapy","min_zip_count":200})
+HHA_ZIP_PATH="web/home-health-service-zip-counts.json"
+HHA_ZIP_HASH=sha((ROOT/HHA_ZIP_PATH).read_bytes())
+def hha_zip_service_entry(context,base,width,utm):
+    page=context.new_page()
+    replies=[];errors=[]
+    page.on("response",lambda reply:replies.append(reply))
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    label="utm" if utm else "ordinary"
+    url=base+utm+"#"+HHA_ZIP_ROUTE
+    table=page.locator(".hha-zip-results")
+    addresses={base+address:HASHES[asset] for asset,address in VERSIONS.items()}
+    for asset in ("web/public-directory/home-health.json","web/hha-service-evidence.json",HHA_ZIP_PATH):
+        digest=HHA_ZIP_HASH if asset==HHA_ZIP_PATH else HASHES[asset]
+        addresses[base+asset+("" if "public-directory" in asset else "?v="+digest[:16])]=digest
+    for visit in ("fresh","warm"):
+        replies.clear()
+        res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
+        assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
+        page.locator('.hha-status[data-total="2"][data-ready="true"]').wait_for()
+        row=table.locator("tbody tr").filter(has_text="017000")
+        assert row.count()==1 and row.locator("td").last.inner_text()=="453"
+        assert row.get_by_role("link",name="ALABAMA DEPARTMENT OF PUBLIC HEALTH HOME CARE",exact=True).get_attribute("href").startswith("#detail?source=home-health&id=017000&state=AL&section=services&return=")
+        assert page.get_by_text("Agency state is reported office state",exact=False).is_visible()
+        assert page.locator("input[name=min_zip_count]").input_value()=="200"
+        for address,digest in addresses.items():
+            seen=[r for r in replies if r.url==address]
+            assert seen and sha(seen[-1].body())==digest,(width,label,visit,address)
+        assert not errors,errors
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        if visit=="warm":
+            page.locator(".hha-zip-filter").screenshot(path=str(OUT/f"{width}-hha-zip-{label}-warm-control.png"),animations="disabled")
+            table.evaluate("(t)=>{t.scrollLeft=t.scrollWidth}")
+            table.screenshot(path=str(OUT/f"{width}-hha-zip-{label}-warm-results.png"),animations="disabled")
+    return {"width":width,"route":"hha-zip-"+label,"url":url,"fresh_and_warm":True,"matches":2,
+            "actual_loaded_assets":{"index.html":HASHES["index.html"],**addresses},"screenshot":f"{width}-hha-zip-{label}-warm-control.png"}
+
 DIALYSIS_COMBINED_ROUTE="dialysis-services?state=NY&field=dlys_stn_cnt&evidence=reported_count&min=20&require_peritoneal=yes"
 def dialysis_combined_entry(context,base,width,utm):
     """Same-release approved stations AND affirmative in-center PD, not current services."""
@@ -768,6 +805,9 @@ def run(base,local):
                 hospice_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(hospice_zip_entry(hospice_ctx,base,width,query))
                 finally:hospice_ctx.close()
+                hha_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(hha_zip_service_entry(hha_ctx,base,width,query))
+                finally:hha_ctx.close()
                 sprinkler_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(sprinkler_policy_entry(sprinkler_ctx,base,width,query))
                 finally:sprinkler_ctx.close()

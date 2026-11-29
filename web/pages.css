@@ -214,3 +214,5 @@ aside nav>.nav-group{border-top:1px solid #345064;margin-top:3px;padding-top:3px
 .historical-capacity-results th:nth-child(2){width:28%}
 .historical-capacity-filters .historical-capacity-period{flex-basis:230px}
 @media(max-width:900px){.historical-capacity-filters .historical-capacity-period{flex:1 0 100%}}
+
+.hha-zip-filter{grid-column:1/-1;display:grid;grid-template-columns:minmax(14rem,22rem) minmax(0,1fr);gap:8px 16px;align-items:end;border-top:1px solid var(--border);padding-block:8px}.hha-zip-filter input{width:100%}.hha-zip-filter .hha-filter-hint{grid-column:auto}.hha-zip-results th:last-child{min-width:135px}@media(max-width:950px){.hha-zip-filter{grid-template-columns:minmax(0,1fr)}}
