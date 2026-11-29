@@ -1,0 +1,362 @@
+{
+  "source_id": "FS-010",
+  "publisher": "HRSA BPHC",
+  "reporting_year": 2024,
+  "observed_on": "2026-11-29",
+  "grain": "national cohort-year Table 5 line",
+  "acquisition": "Selected numeric cells transcribed from cached publisher HTML; no original workbook or source-byte hash; live freshness not established.",
+  "columns": [
+    "annualized_fte_a_decimal",
+    "clinic_visits_b",
+    "virtual_visits_b2",
+    "service_patients_c"
+  ],
+  "null_meaning": "Publisher blank; not a zero or proof of service absence.",
+  "cohorts": {
+    "awardee": {
+      "reporters": 1359,
+      "url": "https://data.hrsa.gov/topics/healthcenters/uds/overview/national/table?tableName=5&year=2024",
+      "lines": {
+        "13": [
+          "3002.97",
+          null,
+          null,
+          null
+        ],
+        "14": [
+          "1385.10",
+          null,
+          null,
+          null
+        ],
+        "15": [
+          "103270.51",
+          82890869,
+          8107253,
+          27486613
+        ],
+        "19": [
+          "21874.80",
+          16403559,
+          45627,
+          6754251
+        ],
+        "20": [
+          "18904.79",
+          10928519,
+          6484562,
+          2950777
+        ],
+        "21": [
+          "2759.30",
+          1492761,
+          326522,
+          313450
+        ],
+        "22": [
+          "2611.94",
+          3531912,
+          320581,
+          1094475
+        ],
+        "23": [
+          "10000.82",
+          null,
+          null,
+          null
+        ],
+        "29": [
+          "30002.67",
+          5234542,
+          2361010,
+          2569147
+        ],
+        "31": [
+          "7672.56",
+          null,
+          null,
+          null
+        ],
+        "32": [
+          "48554.25",
+          null,
+          null,
+          null
+        ],
+        "33": [
+          "109455.83",
+          null,
+          null,
+          null
+        ],
+        "34": [
+          "313089.24",
+          121794322,
+          17651986,
+          null
+        ],
+        "22d": [
+          "1370.36",
+          1312160,
+          6431,
+          1036472
+        ],
+        "29a": [
+          "8345.80",
+          null,
+          null,
+          null
+        ],
+        "29b": [
+          "4492.42",
+          null,
+          null,
+          null
+        ],
+        "30a": [
+          "31344.50",
+          null,
+          null,
+          null
+        ],
+        "30b": [
+          "16045.34",
+          null,
+          null,
+          null
+        ],
+        "30c": [
+          "5839.18",
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "look_alike": {
+      "reporters": 153,
+      "url": "https://data.hrsa.gov/topics/healthcenters/uds/overview/national-lookalikes/table?tableName=5&year=2024",
+      "lines": {
+        "13": [
+          "82.00",
+          null,
+          null,
+          null
+        ],
+        "14": [
+          "33.98",
+          null,
+          null,
+          null
+        ],
+        "15": [
+          "4958.30",
+          3741967,
+          434418,
+          1307472
+        ],
+        "19": [
+          "458.61",
+          408415,
+          33,
+          171576
+        ],
+        "20": [
+          "1044.91",
+          694221,
+          256299,
+          154729
+        ],
+        "21": [
+          "78.31",
+          58444,
+          19126,
+          13003
+        ],
+        "22": [
+          "64.65",
+          93024,
+          5262,
+          27596
+        ],
+        "23": [
+          "296.96",
+          null,
+          null,
+          null
+        ],
+        "29": [
+          "1440.33",
+          243468,
+          64965,
+          77243
+        ],
+        "31": [
+          "207.06",
+          null,
+          null,
+          null
+        ],
+        "32": [
+          "1807.69",
+          null,
+          null,
+          null
+        ],
+        "33": [
+          "4286.47",
+          null,
+          null,
+          null
+        ],
+        "34": [
+          "12918.96",
+          5274923,
+          780106,
+          null
+        ],
+        "22d": [
+          "38.04",
+          35384,
+          3,
+          27651
+        ],
+        "29a": [
+          "64.71",
+          null,
+          null,
+          null
+        ],
+        "29b": [
+          "187.67",
+          null,
+          null,
+          null
+        ],
+        "30a": [
+          "1454.64",
+          null,
+          null,
+          null
+        ],
+        "30b": [
+          "647.08",
+          null,
+          null,
+          null
+        ],
+        "30c": [
+          "170.00",
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "line_labels": {
+    "13": "Medical lab staff",
+    "14": "Radiography staff",
+    "15": "Medical services",
+    "19": "Dental services",
+    "20": "Mental health services",
+    "21": "Substance use disorder services",
+    "22": "Other professional services",
+    "23": "Pharmacy staff",
+    "29": "Enabling services",
+    "31": "Facility staff",
+    "32": "Patient support staff",
+    "33": "Facility and nonclinical support subtotal",
+    "34": "Grand total",
+    "22d": "Vision services",
+    "29a": "Other programs",
+    "29b": "Quality improvement",
+    "30a": "Management/support",
+    "30b": "Fiscal/billing",
+    "30c": "IT"
+  },
+  "service_line_map": {
+    "15": "medical",
+    "19": "dental",
+    "20": "mental_health",
+    "21": "substance_use_disorder",
+    "29": "patient_support",
+    "22d": "vision"
+  },
+  "cross_table": {
+    "source": "https://bphc.hrsa.gov/sites/default/files/bphc/data-reporting/table-5-fact-sheet-2024.pdf",
+    "printed_page": 6,
+    "financial_evidence": "research/uds_table8a_national_reference_20261129.json",
+    "financial_blob_at_review": "8361993cdf484cef315005f3d9aa3b7751a27465",
+    "mappings": [
+      {
+        "staff_lines": [
+          "13",
+          "14"
+        ],
+        "cost_line": "2"
+      },
+      {
+        "staff_lines": [
+          "19"
+        ],
+        "cost_line": "5"
+      },
+      {
+        "staff_lines": [
+          "23"
+        ],
+        "cost_line": "8a"
+      },
+      {
+        "staff_lines": [
+          "31"
+        ],
+        "cost_line": "14"
+      },
+      {
+        "staff_lines": [
+          "30a",
+          "30b",
+          "30c",
+          "32"
+        ],
+        "cost_line": "15"
+      }
+    ],
+    "limitation": "Official cost-center mapping, not payroll reconciliation: accrued cost includes nonlabor costs and can include depreciation. No inference about staffing headcount, individual buildings, equipment, contractor or procurement."
+  },
+  "service_evidence": "research/uds_national_services_20261129.json",
+  "service_blob_at_review": "28010b78917f11e5517cbaba8590f8c02d314f4f",
+  "full_source_qualified": false,
+  "retained_institutional_rows": 0,
+  "public_app_promotion": false,
+  "reuse_review": "pending",
+  "reconciliation": {
+    "checks": 22,
+    "results": {
+      "awardee": {
+        "fte_rounding_delta_hundredths": [
+          0,
+          0
+        ],
+        "visit_deltas": [
+          0,
+          0
+        ],
+        "nonnull": 42
+      },
+      "look_alike": {
+        "fte_rounding_delta_hundredths": [
+          0,
+          0
+        ],
+        "visit_deltas": [
+          0,
+          0
+        ],
+        "nonnull": 42
+      }
+    }
+  }
+}
