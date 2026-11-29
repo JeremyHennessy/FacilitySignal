@@ -1,0 +1,573 @@
+{
+  "source_id": "FS-009",
+  "status": "header_disposition_and_policy_review_only",
+  "review_date": "2026-11-28",
+  "pinned_source_sha256": "c8b5fa167aa9ec040ac97f0ce0ba4a6d1fe8201032e90d40bc2423c0feba4348",
+  "pinned_dictionary_sha256": "e2e20a25f861147d34a62b636c65b5475264fd0ee6a3f0af18ffe19810d184df",
+  "source_run": 45825457025,
+  "receipt_artifact": 15119897042,
+  "policy_references": {
+    "form_5b": "https://bphc.hrsa.gov/compliance/scope-project/instructions-form-5b-service-sites",
+    "historical_form_5b": "https://bphc.hrsa.gov/es/node/648",
+    "publisher_terms": "https://data.hrsa.gov/data/download?titleFilter=Health+Center"
+  },
+  "limitations": [
+    "Policy definitions are not a substitute for the exact pinned workbook field definitions or observed domains.",
+    "Historical receipt reports 44 label matches only, not 44 verified definitions.",
+    "No site counts by subtype established; no raw rows retained or acquired; no commercial publication clearance.",
+    "Do not infer site type from setting, current operations from reported status, property ownership from operator or provider identity from name/address.",
+    "Never reconstruct suppressed records, including from organization addresses, coordinates or crosswalks."
+  ],
+  "fields": [
+    {
+      "ordinal": 1,
+      "header": "Health Center Type",
+      "category": "organization_identity",
+      "disposition": "candidate",
+      "limits": "Center or organization context, not site ownership. Code meanings and key uniqueness pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 2,
+      "header": "Health Center Number",
+      "category": "organization_identity",
+      "disposition": "candidate",
+      "limits": "Center or organization context, not site ownership. Code meanings and key uniqueness pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 3,
+      "header": "BHCMIS Organization Identification Number",
+      "category": "organization_identity",
+      "disposition": "candidate",
+      "limits": "Center or organization context, not site ownership. Code meanings and key uniqueness pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 4,
+      "header": "BPHC Assigned Number",
+      "category": "site_identity",
+      "disposition": "candidate",
+      "limits": "Source-local site identity/name; no canonical property or organization merge.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 5,
+      "header": "Site Name",
+      "category": "site_identity",
+      "disposition": "candidate",
+      "limits": "Source-local site identity/name; no canonical property or organization merge.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 6,
+      "header": "Site Address",
+      "category": "site_address",
+      "disposition": "candidate",
+      "limits": "Reported site address, only for privacy-screened records. Never reconstruct suppressed address; no property match without corroboration.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 7,
+      "header": "Site City",
+      "category": "site_address",
+      "disposition": "candidate",
+      "limits": "Reported site address, only for privacy-screened records. Never reconstruct suppressed address; no property match without corroboration.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 8,
+      "header": "Site State Abbreviation",
+      "category": "site_address",
+      "disposition": "candidate",
+      "limits": "Reported site address, only for privacy-screened records. Never reconstruct suppressed address; no property match without corroboration.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 9,
+      "header": "Site Postal Code",
+      "category": "site_address",
+      "disposition": "candidate",
+      "limits": "Reported site address, only for privacy-screened records. Never reconstruct suppressed address; no property match without corroboration.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 10,
+      "header": "Site Telephone Number",
+      "category": "contact",
+      "disposition": "exclude",
+      "limits": "Contact and URL validation and relevance not established.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 11,
+      "header": "Site Web Address",
+      "category": "contact",
+      "disposition": "exclude",
+      "limits": "Contact and URL validation and relevance not established.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 12,
+      "header": "Operating Hours per Week",
+      "category": "service_schedule",
+      "disposition": "candidate",
+      "limits": "Reported schedule/calendar, not present-day availability. Hours and code domains need pinned dictionary.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 13,
+      "header": "Health Center Location Setting Identification Number",
+      "category": "location_classification",
+      "disposition": "candidate",
+      "limits": "Keep setting distinct from location type; mobile address is parking base, not a care delivery property. Administrative sites need distinct treatment. Exact numeric code semantics pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 14,
+      "header": "Health Center Service Delivery Site Location Setting Description",
+      "category": "location_classification",
+      "disposition": "candidate",
+      "limits": "Keep setting distinct from location type; mobile address is parking base, not a care delivery property. Administrative sites need distinct treatment. Exact numeric code semantics pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 15,
+      "header": "Health Center Status Identification Number",
+      "category": "source_status",
+      "disposition": "candidate",
+      "limits": "Publisher-reported status only, not current operational confirmation.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 16,
+      "header": "Site Status Description",
+      "category": "source_status",
+      "disposition": "candidate",
+      "limits": "Publisher-reported status only, not current operational confirmation.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 17,
+      "header": "FQHC Site Medicare Billing Number",
+      "category": "crosswalk",
+      "disposition": "candidate",
+      "limits": "Reported FQHC Medicare billing identifier and NPI; independent CMS/NPPES confirmation required; not proof of common property.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 18,
+      "header": "FQHC Site NPI Number",
+      "category": "crosswalk",
+      "disposition": "candidate",
+      "limits": "Reported FQHC Medicare billing identifier and NPI; independent CMS/NPPES confirmation required; not proof of common property.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 19,
+      "header": "Health Center Location Identification Number",
+      "category": "location_classification",
+      "disposition": "candidate",
+      "limits": "Keep setting distinct from location type; mobile address is parking base, not a care delivery property. Administrative sites need distinct treatment. Exact numeric code semantics pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 20,
+      "header": "Health Center Location Type Description",
+      "category": "location_classification",
+      "disposition": "candidate",
+      "limits": "Keep setting distinct from location type; mobile address is parking base, not a care delivery property. Administrative sites need distinct treatment. Exact numeric code semantics pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 21,
+      "header": "Health Center Type Identification Number",
+      "category": "organization_identity",
+      "disposition": "candidate",
+      "limits": "Center or organization context, not site ownership. Code meanings and key uniqueness pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 22,
+      "header": "Health Center Type Description",
+      "category": "organization_identity",
+      "disposition": "candidate",
+      "limits": "Center or organization context, not site ownership. Code meanings and key uniqueness pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 23,
+      "header": "Health Center Operator Identification Number",
+      "category": "operator",
+      "disposition": "candidate",
+      "limits": "Reported operator context, not property owner or specific contractor identity.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 24,
+      "header": "Health Center Operator Description",
+      "category": "operator",
+      "disposition": "candidate",
+      "limits": "Reported operator context, not property owner or specific contractor identity.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 25,
+      "header": "Health Center Operating Schedule Identification Number",
+      "category": "service_schedule",
+      "disposition": "candidate",
+      "limits": "Reported schedule/calendar, not present-day availability. Hours and code domains need pinned dictionary.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 26,
+      "header": "Health Center Operational Schedule Description",
+      "category": "service_schedule",
+      "disposition": "candidate",
+      "limits": "Reported schedule/calendar, not present-day availability. Hours and code domains need pinned dictionary.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 27,
+      "header": "Health Center Operating Calendar Surrogate Key",
+      "category": "service_schedule",
+      "disposition": "candidate",
+      "limits": "Reported schedule/calendar, not present-day availability. Hours and code domains need pinned dictionary.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 28,
+      "header": "Health Center Operating Calendar",
+      "category": "service_schedule",
+      "disposition": "candidate",
+      "limits": "Reported schedule/calendar, not present-day availability. Hours and code domains need pinned dictionary.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 29,
+      "header": "Site Added to Scope this Date",
+      "category": "scope_date",
+      "disposition": "candidate",
+      "limits": "Reported scope inclusion date, not building opening or active certification date.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 30,
+      "header": "Health Center Name",
+      "category": "organization_identity",
+      "disposition": "candidate",
+      "limits": "Center or organization context, not site ownership. Code meanings and key uniqueness pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 31,
+      "header": "Health Center Organization Street Address",
+      "category": "organization_address",
+      "disposition": "exclude",
+      "limits": "Organization address separate from service address; never fill suppressed site data. Excluded from initial projection.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 32,
+      "header": "Health Center Organization City",
+      "category": "organization_address",
+      "disposition": "exclude",
+      "limits": "Organization address separate from service address; never fill suppressed site data. Excluded from initial projection.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 33,
+      "header": "Health Center Organization State",
+      "category": "organization_address",
+      "disposition": "exclude",
+      "limits": "Organization address separate from service address; never fill suppressed site data. Excluded from initial projection.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 34,
+      "header": "Health Center Organization ZIP Code",
+      "category": "organization_address",
+      "disposition": "exclude",
+      "limits": "Organization address separate from service address; never fill suppressed site data. Excluded from initial projection.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 35,
+      "header": "Grantee Organization Type Description",
+      "category": "organization_identity",
+      "disposition": "candidate",
+      "limits": "Center or organization context, not site ownership. Code meanings and key uniqueness pending.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 36,
+      "header": "Geocoding Artifact Address Primary X Coordinate",
+      "category": "coordinates",
+      "disposition": "exclude",
+      "limits": "No backfill or inference for suppressed locations.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 37,
+      "header": "Geocoding Artifact Address Primary Y Coordinate",
+      "category": "coordinates",
+      "disposition": "exclude",
+      "limits": "No backfill or inference for suppressed locations.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 38,
+      "header": "U.S. - Mexico Border 100 Kilometer Indicator",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 39,
+      "header": "U.S. - Mexico Border County Indicator",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 40,
+      "header": "State and County Federal Information Processing Standard Code",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 41,
+      "header": "Complete County Name",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 42,
+      "header": "County Equivalent Name",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 43,
+      "header": "County Description",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 44,
+      "header": "HHS Region Code",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 45,
+      "header": "HHS Region Name",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 46,
+      "header": "State FIPS Code",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 47,
+      "header": "State Name",
+      "category": "geography_context",
+      "disposition": "defer",
+      "limits": "Geographic context only; code vintage and geocoding accuracy pending; no inference of service catchment.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 48,
+      "header": "State FIPS and Congressional District Number Code",
+      "category": "political_context",
+      "disposition": "exclude",
+      "limits": "Outside initial commercial use; publisher catalog notes 118th district geography.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 49,
+      "header": "Congressional District Number",
+      "category": "political_context",
+      "disposition": "exclude",
+      "limits": "Outside initial commercial use; publisher catalog notes 118th district geography.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 50,
+      "header": "Congressional District Name",
+      "category": "political_context",
+      "disposition": "exclude",
+      "limits": "Outside initial commercial use; publisher catalog notes 118th district geography.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 51,
+      "header": "Congressional District Code",
+      "category": "political_context",
+      "disposition": "exclude",
+      "limits": "Outside initial commercial use; publisher catalog notes 118th district geography.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 52,
+      "header": "U.S. Congressional Representative Name",
+      "category": "political_context",
+      "disposition": "exclude",
+      "limits": "Outside initial commercial use; publisher catalog notes 118th district geography.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 53,
+      "header": "Name of U.S. Senator Number One",
+      "category": "political_context",
+      "disposition": "exclude",
+      "limits": "Outside initial commercial use; publisher catalog notes 118th district geography.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 54,
+      "header": "Name of U.S. Senator Number Two",
+      "category": "political_context",
+      "disposition": "exclude",
+      "limits": "Outside initial commercial use; publisher catalog notes 118th district geography.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    },
+    {
+      "ordinal": 55,
+      "header": "Data Warehouse Record Create Date",
+      "category": "warehouse_timestamp",
+      "disposition": "candidate",
+      "limits": "Warehouse record creation metadata, not service date, publication date or freshness proof.",
+      "dictionary_definition_verified": false,
+      "observed_domain_qualified": false,
+      "row_level_publication": false
+    }
+  ]
+}
