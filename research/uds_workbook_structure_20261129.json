@@ -1,0 +1,416 @@
+{
+  "qualification_run": 46234309867,
+  "qualification_job": 141256820488,
+  "qualification_head": "4f1870608c3067da8bea91e40fbced2b311c3c33",
+  "aggregate_artifact": 15299302556,
+  "artifact_digest": "sha256:17f5f607bc4a250b06ab3ac1bdc5a5202cfe918da1c2b44d491f231660e34fc1",
+  "retrieved_on": "2026-11-29",
+  "publisher": "HRSA BPHC",
+  "source_id": "FS-010",
+  "reporting_year": 2025,
+  "cohorts": {
+    "awardee": {
+      "url": "https://data.hrsa.gov/DataDownload/StaticDocuments/H80-2025.xlsx",
+      "status": "structural_screen_pass",
+      "bytes": 29059572,
+      "sha256": "1f8a7503f54892163a32083ec46c59f4695c9ad6c0e37a9c458fc88f7111fbfb",
+      "worksheets": [
+        {
+          "worksheet_ordinal": 1,
+          "iterated_rows": 6,
+          "nonempty_rows_including_headers": 6,
+          "maximum_iterated_width": 4
+        },
+        {
+          "worksheet_ordinal": 2,
+          "iterated_rows": 32539,
+          "nonempty_rows_including_headers": 32539,
+          "maximum_iterated_width": 9
+        },
+        {
+          "worksheet_ordinal": 3,
+          "iterated_rows": 1357,
+          "nonempty_rows_including_headers": 1357,
+          "maximum_iterated_width": 19
+        },
+        {
+          "worksheet_ordinal": 4,
+          "iterated_rows": 16676,
+          "nonempty_rows_including_headers": 16676,
+          "maximum_iterated_width": 24
+        },
+        {
+          "worksheet_ordinal": 5,
+          "iterated_rows": 2035,
+          "nonempty_rows_including_headers": 2035,
+          "maximum_iterated_width": 6
+        },
+        {
+          "worksheet_ordinal": 6,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 80
+        },
+        {
+          "worksheet_ordinal": 7,
+          "iterated_rows": 253,
+          "nonempty_rows_including_headers": 253,
+          "maximum_iterated_width": 80
+        },
+        {
+          "worksheet_ordinal": 8,
+          "iterated_rows": 106,
+          "nonempty_rows_including_headers": 106,
+          "maximum_iterated_width": 80
+        },
+        {
+          "worksheet_ordinal": 9,
+          "iterated_rows": 167,
+          "nonempty_rows_including_headers": 167,
+          "maximum_iterated_width": 80
+        },
+        {
+          "worksheet_ordinal": 10,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 157
+        },
+        {
+          "worksheet_ordinal": 11,
+          "iterated_rows": 253,
+          "nonempty_rows_including_headers": 253,
+          "maximum_iterated_width": 157
+        },
+        {
+          "worksheet_ordinal": 12,
+          "iterated_rows": 106,
+          "nonempty_rows_including_headers": 106,
+          "maximum_iterated_width": 157
+        },
+        {
+          "worksheet_ordinal": 13,
+          "iterated_rows": 167,
+          "nonempty_rows_including_headers": 167,
+          "maximum_iterated_width": 157
+        },
+        {
+          "worksheet_ordinal": 14,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 60
+        },
+        {
+          "worksheet_ordinal": 15,
+          "iterated_rows": 253,
+          "nonempty_rows_including_headers": 253,
+          "maximum_iterated_width": 60
+        },
+        {
+          "worksheet_ordinal": 16,
+          "iterated_rows": 106,
+          "nonempty_rows_including_headers": 106,
+          "maximum_iterated_width": 60
+        },
+        {
+          "worksheet_ordinal": 17,
+          "iterated_rows": 167,
+          "nonempty_rows_including_headers": 167,
+          "maximum_iterated_width": 60
+        },
+        {
+          "worksheet_ordinal": 18,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 182
+        },
+        {
+          "worksheet_ordinal": 19,
+          "iterated_rows": 253,
+          "nonempty_rows_including_headers": 253,
+          "maximum_iterated_width": 182
+        },
+        {
+          "worksheet_ordinal": 20,
+          "iterated_rows": 253,
+          "nonempty_rows_including_headers": 106,
+          "maximum_iterated_width": 182
+        },
+        {
+          "worksheet_ordinal": 21,
+          "iterated_rows": 253,
+          "nonempty_rows_including_headers": 167,
+          "maximum_iterated_width": 182
+        },
+        {
+          "worksheet_ordinal": 22,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 122
+        },
+        {
+          "worksheet_ordinal": 23,
+          "iterated_rows": 253,
+          "nonempty_rows_including_headers": 253,
+          "maximum_iterated_width": 122
+        },
+        {
+          "worksheet_ordinal": 24,
+          "iterated_rows": 106,
+          "nonempty_rows_including_headers": 106,
+          "maximum_iterated_width": 122
+        },
+        {
+          "worksheet_ordinal": 25,
+          "iterated_rows": 167,
+          "nonempty_rows_including_headers": 167,
+          "maximum_iterated_width": 122
+        },
+        {
+          "worksheet_ordinal": 26,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 63
+        },
+        {
+          "worksheet_ordinal": 27,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 50
+        },
+        {
+          "worksheet_ordinal": 28,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 739
+        },
+        {
+          "worksheet_ordinal": 29,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 317
+        },
+        {
+          "worksheet_ordinal": 30,
+          "iterated_rows": 36613,
+          "nonempty_rows_including_headers": 36613,
+          "maximum_iterated_width": 13
+        },
+        {
+          "worksheet_ordinal": 31,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 76
+        },
+        {
+          "worksheet_ordinal": 32,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 120
+        },
+        {
+          "worksheet_ordinal": 33,
+          "iterated_rows": 1359,
+          "nonempty_rows_including_headers": 1359,
+          "maximum_iterated_width": 30
+        },
+        {
+          "worksheet_ordinal": 34,
+          "iterated_rows": 1359,
+          "nonempty_rows_including_headers": 1359,
+          "maximum_iterated_width": 30
+        },
+        {
+          "worksheet_ordinal": 35,
+          "iterated_rows": 1358,
+          "nonempty_rows_including_headers": 1358,
+          "maximum_iterated_width": 17
+        },
+        {
+          "worksheet_ordinal": 36,
+          "iterated_rows": 1359,
+          "nonempty_rows_including_headers": 1359,
+          "maximum_iterated_width": 69
+        },
+        {
+          "worksheet_ordinal": 37,
+          "iterated_rows": 99300,
+          "nonempty_rows_including_headers": 99300,
+          "maximum_iterated_width": 10
+        },
+        {
+          "worksheet_ordinal": 38,
+          "iterated_rows": 81,
+          "nonempty_rows_including_headers": 81,
+          "maximum_iterated_width": 2
+        }
+      ]
+    },
+    "look_alike": {
+      "url": "https://data.hrsa.gov/DataDownload/StaticDocuments/LAL-2025.xlsx",
+      "status": "structural_screen_pass",
+      "bytes": 3056182,
+      "sha256": "eb1e3f81c554453afc8a1f18e2981205c80ba6b15078424817f6bc1d74934103",
+      "worksheets": [
+        {
+          "worksheet_ordinal": 1,
+          "iterated_rows": 6,
+          "nonempty_rows_including_headers": 6,
+          "maximum_iterated_width": 4
+        },
+        {
+          "worksheet_ordinal": 2,
+          "iterated_rows": 4261,
+          "nonempty_rows_including_headers": 4261,
+          "maximum_iterated_width": 9
+        },
+        {
+          "worksheet_ordinal": 3,
+          "iterated_rows": 171,
+          "nonempty_rows_including_headers": 171,
+          "maximum_iterated_width": 19
+        },
+        {
+          "worksheet_ordinal": 4,
+          "iterated_rows": 795,
+          "nonempty_rows_including_headers": 795,
+          "maximum_iterated_width": 24
+        },
+        {
+          "worksheet_ordinal": 5,
+          "iterated_rows": 2035,
+          "nonempty_rows_including_headers": 2035,
+          "maximum_iterated_width": 6
+        },
+        {
+          "worksheet_ordinal": 6,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 80
+        },
+        {
+          "worksheet_ordinal": 7,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 157
+        },
+        {
+          "worksheet_ordinal": 8,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 60
+        },
+        {
+          "worksheet_ordinal": 9,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 182
+        },
+        {
+          "worksheet_ordinal": 10,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 122
+        },
+        {
+          "worksheet_ordinal": 11,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 63
+        },
+        {
+          "worksheet_ordinal": 12,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 50
+        },
+        {
+          "worksheet_ordinal": 13,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 739
+        },
+        {
+          "worksheet_ordinal": 14,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 317
+        },
+        {
+          "worksheet_ordinal": 15,
+          "iterated_rows": 4592,
+          "nonempty_rows_including_headers": 4592,
+          "maximum_iterated_width": 13
+        },
+        {
+          "worksheet_ordinal": 16,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 76
+        },
+        {
+          "worksheet_ordinal": 17,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 120
+        },
+        {
+          "worksheet_ordinal": 18,
+          "iterated_rows": 173,
+          "nonempty_rows_including_headers": 173,
+          "maximum_iterated_width": 30
+        },
+        {
+          "worksheet_ordinal": 19,
+          "iterated_rows": 173,
+          "nonempty_rows_including_headers": 173,
+          "maximum_iterated_width": 30
+        },
+        {
+          "worksheet_ordinal": 20,
+          "iterated_rows": 172,
+          "nonempty_rows_including_headers": 172,
+          "maximum_iterated_width": 17
+        },
+        {
+          "worksheet_ordinal": 21,
+          "iterated_rows": 173,
+          "nonempty_rows_including_headers": 173,
+          "maximum_iterated_width": 69
+        },
+        {
+          "worksheet_ordinal": 22,
+          "iterated_rows": 9904,
+          "nonempty_rows_including_headers": 9904,
+          "maximum_iterated_width": 10
+        },
+        {
+          "worksheet_ordinal": 23,
+          "iterated_rows": 75,
+          "nonempty_rows_including_headers": 75,
+          "maximum_iterated_width": 2
+        }
+      ]
+    }
+  },
+  "full_source_qualified": false,
+  "retained_institutional_rows": 0,
+  "public_app_promotion": false,
+  "reuse_review": "pending",
+  "scope": "Workbook integrity and structure only; worksheet counts include headers; no clinical or institutional values retained.",
+  "totals": {
+    "awardee": {
+      "worksheets": 38,
+      "iterated_rows": 211843,
+      "nonempty_rows_including_headers": 211610,
+      "maximum_iterated_width": 739
+    },
+    "look_alike": {
+      "worksheets": 23,
+      "iterated_rows": 24422,
+      "nonempty_rows_including_headers": 24422,
+      "maximum_iterated_width": 739
+    }
+  },
+  "original_bytes_retained": false,
+  "normalized": false
+}

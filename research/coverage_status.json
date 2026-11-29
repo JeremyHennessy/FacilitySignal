@@ -131,7 +131,29 @@
     },
     {
       "id": "FS-010",
-      "status": "discovered_not_tested"
+      "status": "partial_structural_qualification",
+      "evidence": "46234309867",
+      "reporting_year": 2025,
+      "structural_audit": "research/uds_workbook_structure_20261129.json",
+      "retrieved_workbooks": 2,
+      "worksheet_count": 61,
+      "iterated_worksheet_rows_including_headers_and_blank_rows": 236265,
+      "nonempty_worksheet_rows_including_headers": 236032,
+      "retained_database_rows": 0,
+      "reuse_review": "pending",
+      "note": "Both official 2025 UDS workbooks were actually retrieved, checksum-pinned, CRC checked and scanned on isolated CI. Worksheet rows include headers, overlapping grains and blank rows; not institutions, patients, or normalized records. No original workbook retained, no row-level publication, no identity qualification. Cached cohort-level cost/service summaries remain separate evidence.",
+      "national_summary_evidence": [
+        {
+          "path": "research/uds_national_cost_20261129.json",
+          "records": 10,
+          "grain": "cohort-year"
+        },
+        {
+          "path": "research/uds_national_services_20261129.json",
+          "records": 60,
+          "grain": "cohort-year-service"
+        }
+      ]
     },
     {
       "id": "FS-011",
