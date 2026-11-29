@@ -1,0 +1,194 @@
+{
+  "as_of": "2026-11-29",
+  "scope": "Historical aggregate receipts, not new archive reads or current provider status. Source-native distinct enrollment identifiers, not sites or companies.",
+  "enrollment_run": 45854293234,
+  "enrollment_job": 140028610102,
+  "owner_jobs": {
+    "hha": 140015646754,
+    "hospice": 140017590334
+  },
+  "corroboration_run": 45886200864,
+  "families": {
+    "hha": {
+      "enrollment": {
+        "key": "hha-enrollment-organizations",
+        "source_sha256": "d76ecbb2b50a7047cf913ba819cd9187bc344aaa357ee2c3ea584e663303cbb4",
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "files": [
+          {
+            "bytes": 1982464,
+            "path": "projection.sqlite3",
+            "sha256": "1035977f806a114e37ad0384fb2a822b4e475ab71ca741888160b77eae7f091a"
+          },
+          {
+            "bytes": 2176,
+            "path": "audit.json",
+            "sha256": "fca3d017bf1c80a05a65b7b50ad20191bc5bb234503b2693e3d202906a152c16"
+          }
+        ],
+        "sha256_readback": true,
+        "status": "COMPLETE",
+        "public_promotion": false,
+        "publisher_period": "2026-10-01/2026-12-31",
+        "summary": {
+          "care_compare_missing_or_invalid_ccn": 93,
+          "care_compare_no_ccn_candidate": 201,
+          "care_compare_same_practice_state_ccn": 11211,
+          "individual_or_unmatched_identifiers_retained": 0,
+          "input_rows": 11522,
+          "names_addresses_contacts_retained": 0,
+          "not_in_type2_reference": 17,
+          "nppes_region_different": 19,
+          "nppes_region_same": 11485,
+          "nppes_region_unavailable": 1,
+          "owner_exact_enrollment_pac": 4575,
+          "owner_no_exact_owner_candidate": 6930,
+          "public_promotion": false,
+          "reference_db_sha256": {
+            "care_compare_pack": "3b244338ff11e39258aa0620a4b3a6f1813c6b8569f0290380f06493e0344d3d",
+            "nppes": "5a96956900039839bcf31017cf54d4f4e4f4388128281e6c98ba0d7e072d7bf7",
+            "owner": "c24ef49cb070c8e4adce595d68aecee02d060c97e9348fd969c0bac8ba230681"
+          },
+          "scope": "CMS enrollment observations whose NPI has exact Type 2 membership in the pinned November NPPES release. Role and CCN/state matches are candidates, not a current site or ownership merge.",
+          "source_columns": 22,
+          "stored_rows": 11505
+        }
+      },
+      "owner": {
+        "key": "hha-organizational-ownership",
+        "source_sha256": "75f6de0bde699b85de15f8b206b3c287afc05388400b78e7ee42284f15ebbf02",
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "files": [
+          {
+            "bytes": 19591168,
+            "path": "projection.sqlite3",
+            "sha256": "c24ef49cb070c8e4adce595d68aecee02d060c97e9348fd969c0bac8ba230681"
+          },
+          {
+            "bytes": 1821,
+            "path": "audit.json",
+            "sha256": "7f02f27205620e63215fba77220c586ffa45ad08a55cbf9d9629e96026c71493"
+          }
+        ],
+        "sha256_readback": true,
+        "status": "COMPLETE",
+        "public_promotion": false,
+        "publisher_period": "2026-10-01/2026-12-31",
+        "summary": {
+          "distinct_enrollment_ids": 4580,
+          "distinct_owner_pac_ids": 4276,
+          "excluded_individual_rows": 81208,
+          "individual_rows_retained": 0,
+          "input_rows": 102942,
+          "linkage": "Enrollment and PAC keys retained; no HHA enrollment crosswalk or physical ownership inference.",
+          "organization_role_rows": 21734,
+          "public_promotion": false,
+          "rejected_rows": 0,
+          "role_code_counts": {
+            "34": 4487,
+            "35": 15172,
+            "36": 110,
+            "37": 264,
+            "38": 65,
+            "39": 84,
+            "43": 1405,
+            "44": 147
+          },
+          "source_columns": 38,
+          "source_id": "FS-049"
+        }
+      }
+    },
+    "hospice": {
+      "enrollment": {
+        "key": "hospice-enrollment-organizations",
+        "source_sha256": "cedea131bb00cc14ccc77440176574796bce5222817a301fe1c7cc00d121850b",
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "files": [
+          {
+            "bytes": 987136,
+            "path": "projection.sqlite3",
+            "sha256": "7f7c371753c058c8793aaf1ae548758ea1de960cc103a08369015befd71ab0fa"
+          },
+          {
+            "bytes": 2215,
+            "path": "audit.json",
+            "sha256": "fa7d40c97cb9a94ca35983e05189ebaf031827ee6e95dbd10289e87b1fbe5791"
+          }
+        ],
+        "sha256_readback": true,
+        "status": "COMPLETE",
+        "public_promotion": false,
+        "publisher_period": "2026-10-01/2026-12-31",
+        "summary": {
+          "care_compare_ccn_without_practice_state_agreement": 1,
+          "care_compare_missing_or_invalid_ccn": 31,
+          "care_compare_no_ccn_candidate": 97,
+          "care_compare_same_practice_state_ccn": 5555,
+          "individual_or_unmatched_identifiers_retained": 0,
+          "input_rows": 5690,
+          "names_addresses_contacts_retained": 0,
+          "not_in_type2_reference": 6,
+          "nppes_region_different": 11,
+          "nppes_region_same": 5669,
+          "nppes_region_unavailable": 4,
+          "owner_exact_enrollment_pac": 3081,
+          "owner_no_exact_owner_candidate": 2603,
+          "public_promotion": false,
+          "reference_db_sha256": {
+            "care_compare_pack": "3e1cf8b371d40e78ad387a76da5487115c455279087b7672a21bfdc3847b1bb4",
+            "nppes": "5a96956900039839bcf31017cf54d4f4e4f4388128281e6c98ba0d7e072d7bf7",
+            "owner": "440fb9e042220f35712c0386a0302cb049dc2eb19e725539e4d024b73d7c8e1f"
+          },
+          "scope": "CMS enrollment observations whose NPI has exact Type 2 membership in the pinned November NPPES release. Role and CCN/state matches are candidates, not a current site or ownership merge.",
+          "source_columns": 20,
+          "stored_rows": 5684
+        }
+      },
+      "owner": {
+        "key": "hospice-organizational-ownership",
+        "source_sha256": "23de741ded45d49bb889fb2df3d8330d0884bf241c876d42cd47d93cf1ba208f",
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "files": [
+          {
+            "bytes": 17256448,
+            "path": "projection.sqlite3",
+            "sha256": "440fb9e042220f35712c0386a0302cb049dc2eb19e725539e4d024b73d7c8e1f"
+          },
+          {
+            "bytes": 1706,
+            "path": "audit.json",
+            "sha256": "e6aa7df3eb00285102d1936c704b0f3c590f30ec5900690f5e1a409e715bb255"
+          }
+        ],
+        "sha256_readback": true,
+        "status": "COMPLETE",
+        "public_promotion": false,
+        "publisher_period": "2026-10-01/2026-12-31",
+        "summary": {
+          "distinct_enrollment_ids": 3083,
+          "distinct_owner_pac_ids": 3236,
+          "excluded_individual_rows": 51954,
+          "individual_rows_retained": 0,
+          "input_rows": 70717,
+          "limits": "Self-reported organizational roles only; no physical property ownership or enrollment linkage inference.",
+          "organization_role_rows": 18763,
+          "public_promotion": false,
+          "rejected_rows": 0,
+          "role_code_counts": {
+            "34": 3094,
+            "35": 13849,
+            "36": 217,
+            "37": 140,
+            "38": 140,
+            "39": 185,
+            "43": 998,
+            "44": 140
+          },
+          "source_columns": 38,
+          "source_id": "FS-050"
+        }
+      }
+    }
+  }
+}
