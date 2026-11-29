@@ -47,6 +47,9 @@ class HospitalPropertyLocalProfileTests(unittest.TestCase):
         self.assertEqual(len(out["measures"]),29)
         self.assertEqual(out["measures"]["A:6:1"]["report_dispositions"],{"absent":1,"multiple_cells":1,"negative":1})
         self.assertEqual(out["measures"]["S3II:33:4"]["report_dispositions"],{"absent":2,"blank":1})
+        self.assertEqual(out["worksheet_a_accounting"]["A:6:1+2=3"],
+            {"ambiguous_multiple_cells":1,"incomplete_absent":2})
+        self.assertEqual(len(out["worksheet_a_accounting"]),5)
         self.assertNotIn("fixture-",json.dumps(out))
         self.assertFalse(out["public_promotion"])
 
@@ -65,3 +68,16 @@ class HospitalPropertyLocalProfileTests(unittest.TestCase):
         self.assertEqual(p.value_state(".12"),"positive")
         with self.assertRaisesRegex(ValueError,"syntax"):
             p.value_state("1e3")
+
+    def test_accounting_gate(self):
+        for inputs, expected in [
+            ([["1.20"],["-0.2"],["1"]],"equal"),
+            ([["0"],["2"],["3"]],"different"),
+            ([["0"],[],["0"]],"incomplete_absent"),
+            ([["0"],[""],["0"]],"incomplete_blank"),
+            ([["1","1"],["2"],["3"]],"ambiguous_multiple_cells"),
+            ([["999999999999999999999999999999.000000000001"],["0.000000000001"],
+              ["999999999999999999999999999999.000000000002"]],"equal"),
+        ]:
+            with self.subTest(expected=expected):
+                self.assertEqual(p.accounting_disposition(inputs),expected)
