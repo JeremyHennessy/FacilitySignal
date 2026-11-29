@@ -1802,6 +1802,30 @@ async function nursingChainEvidence(signal){
     return {groups,membership,directoryByKey}
 }
 function chainSourceLinks(){return add(el("div",undefined,"links"),anchor("CMS Provider Information","https://data.cms.gov/provider-data/dataset/4pq5-n9py",true),anchor("CMS chain methodology","https://data.cms.gov/sites/default/files/2025-06/97e4c3cd-4104-408e-8bef-24dfab14bf07/UPDATE_Methodology_Nursing_Home_Chain_Performance.pdf",true),anchor("Qualification evidence","https://github.com/JeremyHennessy/FacilitySignal/actions/runs/45886406286",true))}
+// Publication-count reconciliation only; the performance CSV is never fetched by the app.
+const chainPerformanceAudit=Object.freeze({
+    membershipPack:"93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+    national:14697, assigned:10231,
+    revisedCounts:Object.freeze({"279":23,"512":3,"525":19,"531":25}),
+    publisher:"https://data.cms.gov/quality-of-care/nursing-home-chain-performance-measures",
+    edition:"https://data.cms.gov/sites/default/files/2026-10/e5f64b7f-5d6e-4aac-83b4-1f810602bd97/Chain_Performance_20261111.csv",
+    audit:"https://github.com/JeremyHennessy/FacilitySignal/blob/fdf82198fa0ae57427ad2707790a8bb109b42ffe/research/2026-11-29-cms-nursing-chain-performance-reconciliation.md"
+});
+function chainPerformanceHandoff(group=null){
+    const a=chainPerformanceAudit,p=nursingChainPin;
+    if(a.membershipPack!==p.payload)return null;
+    const panel=el("details",undefined,"location-coverage chain-performance-handoff");
+    panel.append(el("summary","Compare CMS publication counts"));
+    if(group){
+        const performance=Object.hasOwn(a.revisedCounts,group.id)?a.revisedCounts[group.id]:group.size;
+        panel.append(el("p","CMS chain ID "+group.id+": "+N.format(group.size)+" national member records in FacilitySignal; "+N.format(performance)+" facilities reported in the separate CMS performance file. These counts do not change when you filter member records by jurisdiction.","intro"));
+    }else{
+        panel.append(el("p","FacilitySignal's October 28, 2026 directory has "+N.format(p.rows)+" nursing provider records; the separate CMS performance file reports "+N.format(a.national)+" facilities in its National reference. Across the "+N.format(p.groups)+" named chains, the two files report "+N.format(p.assigned)+" member records and "+N.format(a.assigned)+" facilities, respectively. Four chain counts differ by one.","intro"));
+    }
+    panel.append(el("p","Separate CMS editions: the membership release is October 28, 2026; the audited performance file is labeled November 11, 2026. These are publication labels, not measurement dates. Equal counts do not prove the same facilities. No performance ratings or legal ownership are inferred for individual facilities.","intro"),
+        add(el("div",undefined,"links"),anchor("Official CMS chain performance",a.publisher,true),anchor("Audited CMS performance file (CSV)",a.edition,true),anchor("Publication-count audit",a.audit,true)));
+    return panel
+}
 async function nursingChainExplorer(params,signal,epoch){
     const section=el("section",undefined,"chain-explorer");
     section.append(el("h2","CMS reported chain directory"),el("p","October 28, 2026 source release. Group names are CMS-published labels, not verified parent corporations. Missing group assignment is not proof of independence.","intro"));
@@ -1822,6 +1846,7 @@ async function nursingChainExplorer(params,signal,epoch){
             if(pager.childNodes.length)section.append(pager)
         };
         if(!id){
+            const handoff=chainPerformanceHandoff();if(handoff)section.insertBefore(handoff,form);
             const all=[...d.groups.values()].filter(g=>!q||g.name.toLowerCase().includes(q.toLowerCase())||g.id===q);
             const hits=all.map(g=>({g,n:state?g.members.filter(r=>r.state===state).length:g.size})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||a.g.name.localeCompare(b.g.name)||a.g.id.localeCompare(b.g.id));
             status.textContent=N.format(hits.length)+" matching CMS groups · "+N.format(hits.reduce((n,x)=>n+x.n,0))+" assigned provider records"+(state?" in "+state:"")+".";
@@ -1835,6 +1860,7 @@ async function nursingChainExplorer(params,signal,epoch){
             if(!g){status.textContent="CMS group ID not present in this pinned release.";status.dataset.total="0";section.append(anchor("Back to group directory",route("nursing-portfolios")));section.dataset.ready="true";return section}
             section.insertBefore(el("h3",g.name,"chain-group-title"),form);
             section.insertBefore(add(el("div",undefined,"links"),anchor("Back to group directory",route("nursing-portfolios",{chain_q:q,chain_state:state}))),form);
+            const handoff=chainPerformanceHandoff(g);if(handoff)section.insertBefore(handoff,form);
             const members=g.members.filter(r=>!state||r.state===state).sort((a,b)=>a.state.localeCompare(b.state)||a.name.localeCompare(b.name)||a.ccn.localeCompare(b.ccn));
             const known=members.map(publicCapacity).filter(x=>x!==null);
             status.textContent=N.format(members.length)+" matching member records · CMS chain ID "+id+" · "+nursingChainPin.release+".";

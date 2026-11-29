@@ -641,6 +641,18 @@ def run(base,local):
                         assert loc.locator(".chain-scroll-hint").is_visible()
                         assert loc.locator(".chain-groups").evaluate("(e)=>{const frame=e.getBoundingClientRect(),row=e.querySelector(\"tbody tr\"),a=row.cells[0].getBoundingClientRect(),b=row.cells[1].getBoundingClientRect();return a.left>=frame.left-2&&b.right<=frame.right+2&&b.width>=95}")
                     loc.screenshot(path=str(OUT/f"{width}-chain-directory.png"))
+                    scope=loc.locator(".chain-performance-handoff")
+                    summary=scope.get_by_text("Compare CMS publication counts",exact=True)
+                    assert not scope.get_by_role("link",name="Official CMS chain performance").is_visible()
+                    summary.click()
+                    for evidence in ("14,686","14,697","612 named chains","10,227","10,231","Four chain counts differ by one"):
+                        assert evidence in scope.inner_text()
+                    assert "Equal counts do not prove the same facilities" in scope.inner_text()
+                    assert scope.get_by_role("link",name="Official CMS chain performance").get_attribute("href")=="https://data.cms.gov/quality-of-care/nursing-home-chain-performance-measures"
+                    assert scope.get_by_role("link",name="Audited CMS performance file (CSV)").get_attribute("href")=="https://data.cms.gov/sites/default/files/2026-10/e5f64b7f-5d6e-4aac-83b4-1f810602bd97/Chain_Performance_20261111.csv"
+                    assert "/blob/fdf82198fa0ae57427ad2707790a8bb109b42ffe/" in scope.get_by_role("link",name="Publication-count audit").get_attribute("href")
+                    scope.screenshot(path=str(OUT/f"{width}-chain-performance-national.png"))
+                    summary.click()
                     loc.locator(".chain-groups tbody tr a").first.click()
                     detail=page.locator(".chain-explorer[data-ready=true]");detail.locator(".chain-members").wait_for()
                     assert int(detail.locator(".chain-status").get_attribute("data-total"))>0
@@ -660,6 +672,14 @@ def run(base,local):
                     seen=[r for r in responses if r.url==base+"web/public-intelligence.json"]
                     assert seen and sha(seen[-1].body())==HASHES["web/public-intelligence.json"],"Stale nursing aggregate evidence"
                     page.locator("#app").screenshot(path=str(OUT/f"{width}-nursing-portfolio-full.png"))
+                    page.goto(base+"#nursing-portfolios?chain=279&chain_state=TX")
+                    assert page.locator(".chain-explorer[data-ready=true] .chain-status").get_attribute("data-total")=="7"
+                    scope=page.locator(".chain-explorer[data-ready=true] .chain-performance-handoff")
+                    scope.get_by_text("Compare CMS publication counts",exact=True).click()
+                    assert "CMS chain ID 279: 22 national member records in FacilitySignal; 23 facilities reported" in scope.inner_text()
+                    assert "do not change when you filter" in scope.inner_text()
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    scope.screenshot(path=str(OUT/f"{width}-chain-performance-filtered.png"))
                 if name=="hha-services":
                     assert page.locator(".hha-status").get_attribute("data-total")=="10208"
                     received=[r for r in responses if r.url==base+"web/hha-service-evidence.json?v="+HASHES["web/hha-service-evidence.json"][:16]]
