@@ -803,17 +803,18 @@
         "receipt_keys": [
           "irs-990-healthcare-filing-index"
         ],
-        "release_observations": 12953,
+        "release_observations": 32416,
         "aggregate_source_rows_screened": 0,
-        "publisher_release_count": 1,
+        "publisher_release_count": 2,
         "supplemental_numeric_archive_count": 0,
         "aggregate_release_count": 0,
         "qualification_run_ids": [
-          46431567681
+          46431567681,
+          46438152301
         ],
-        "archive_readback_run": 46431567681,
-        "limit": "2026 annual filing-index observations only, with exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established. 2025 index failed source-stability qualification; 11,015 additional cohort rows had unrecognized filing locators and were excluded. Public/commercial reuse pending.",
-        "scope": "Independent private filing-index projection; 2026 only. No public promotion.",
+        "archive_readback_run": 46438152301,
+        "limit": "2025 and 2026 annual filing-index observations, exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. 32,416 retained filing observations across two index editions; cross-year distinct organizations not calculated. Excluded 16,506 (2025) and 11,015 (2026) cohort observations with unrecognized filing locators. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established; public/commercial reuse pending.",
+        "scope": "Two independently recovered private annual filing-index projections; 2025 transport-metadata failure corrected in run 46438152301. No public promotion.",
         "public_promotion": false,
         "status": "private_archive_partial",
         "display_status": "Private archive (partial)"
@@ -829,7 +830,19 @@
         "run": 46431567681,
         "independent_restore": "PASS",
         "public_promotion": false,
-        "year_2025_status": "FAILED_SOURCE_STABILITY"
+        "year_2025_status": "PASS_INDEPENDENT_RESTORE"
+      },
+      "filing_index_2025_projection": {
+        "evidence": "research/irs_990_index_2025_archive_20261130.json",
+        "index_year": 2025,
+        "input_rows": 748906,
+        "stored_rows": 19463,
+        "distinct_matched_bmf_eins": 17552,
+        "source_sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55",
+        "raw_index_sha256": "e54ba6938d98b1746f2fd464a0f77e520efd956dc3da737d73843dc0013c6770",
+        "run": 46438152301,
+        "independent_restore": "PASS",
+        "public_promotion": false
       }
     },
     {
@@ -4832,15 +4845,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 61,
-      "source_observations": 118030853,
+      "publisher_releases": 62,
+      "source_observations": 118050316,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 23520,
       "aggregate_evidence_releases": 8,
       "aggregate_source_rows_screened": 40787611,
-      "payload_files": 224,
-      "payload_bytes": 10951131422,
+      "payload_files": 226,
+      "payload_bytes": 10954223709,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -4852,7 +4865,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 224,
+    "checksum_verified_payloads_across_evidence": 226,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -4874,7 +4887,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2026 IRS filing-index projections (eight files). Counts are source observations, not distinct facilities or organizations; no public row promotion.",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion.",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -4921,8 +4934,29 @@
       },
       "payload_sha256_recomputed": false
     },
-    "latest_irs_990_index_run": 46431567681,
-    "latest_irs_990_index_job": 141892671339,
-    "consolidated_metadata_audit_for_224": "pending"
+    "latest_irs_990_index_run": 46438152301,
+    "latest_irs_990_index_job": 141915848320,
+    "consolidated_metadata_audit_for_224": {
+      "status": "PASS",
+      "run": 46432688503,
+      "job": 141896551111,
+      "totals": {
+        "publisher_releases": 61,
+        "source_observations": 118030853,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587,
+        "derived_candidate_observations": 23520,
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "payload_files": 224,
+        "payload_bytes": 10951131422,
+        "derived_institutional_observations": 101534,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "derived_enrollment_corroboration_rows": 40709
+      },
+      "payload_sha256_recomputed": false
+    },
+    "consolidated_metadata_audit_for_226": "pending"
   }
 }

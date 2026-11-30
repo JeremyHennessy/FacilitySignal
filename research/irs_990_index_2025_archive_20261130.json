@@ -1,0 +1,173 @@
+{
+  "as_of": "2026-11-30",
+  "workflow_run": 46438152301,
+  "workflow_job": 141915848320,
+  "workflow_commit": "cf82a737ab3cac4609d0998cdef7e5d8ffbf39e3",
+  "workflow_conclusion": "success",
+  "diagnostic_run": 46437774376,
+  "prior_failed_batch": 46431567681,
+  "independent_restore": {
+    "checksum_files": 2,
+    "exact_bmf_membership": true,
+    "public_promotion": false,
+    "restored_rows": 19463,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 3088384,
+        "path": "projection.sqlite3",
+        "sha256": "1636dc1fc6859e90e7568577775cdc4cab99397e3e4d062be724989976552302"
+      },
+      {
+        "bytes": 3903,
+        "path": "audit.json",
+        "sha256": "ffc8a6c525f14df06ffea3a0b16576981d399251844f90968b6399a32afd5f93"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "irs-990-healthcare-filing-index",
+    "payload_prefix": "CMS Facility Demo/source-releases/irs-990-healthcare-filing-index/v1/4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "catalog": "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
+      "identity": {
+        "bmf_database_sha256": "4586816ebb8a99082765a4b0cbd6d4af56e17f421b2288168a5f6fd2ba2389b3",
+        "bmf_source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+        "index_year": 2025,
+        "projector_version": 1,
+        "raw_index_sha256": "e54ba6938d98b1746f2fd464a0f77e520efd956dc3da737d73843dc0013c6770"
+      },
+      "index": {
+        "bytes": 93053080,
+        "content_length": null,
+        "etag": "\"58be098-648e67f5988a0\"",
+        "head_content_length": 93053080,
+        "index_year": 2025,
+        "last_modified": "Wed, 21 Jan 2026 14:11:16 GMT",
+        "retrieved_at": "2026-11-30T14:22:38.156483+00:00",
+        "sha256": "e54ba6938d98b1746f2fd464a0f77e520efd956dc3da737d73843dc0013c6770",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/index_2025.csv"
+      },
+      "kind": "irs_990_annual_index_cohort",
+      "parent": {
+        "database_sha256": "4586816ebb8a99082765a4b0cbd6d4af56e17f421b2288168a5f6fd2ba2389b3",
+        "key": "irs-eo-bmf-healthcare-organizations",
+        "organization_observations": 65588,
+        "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf"
+      },
+      "sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55",
+    "status": "COMPLETE",
+    "summary": {
+      "batch_counts": {
+        "2025_TEOS_XML_01A": 651,
+        "2025_TEOS_XML_02A": 1676,
+        "2025_TEOS_XML_03A": 1514,
+        "2025_TEOS_XML_04A": 2151,
+        "2025_TEOS_XML_05A": 8289,
+        "2025_TEOS_XML_06A": 1798,
+        "2025_TEOS_XML_07A": 1078,
+        "2025_TEOS_XML_08A": 1459,
+        "2025_TEOS_XML_09A": 151,
+        "2025_TEOS_XML_10A": 39,
+        "2025_TEOS_XML_11A": 150,
+        "2025_TEOS_XML_11B": 232,
+        "2025_TEOS_XML_11C": 121,
+        "2025_TEOS_XML_11D": 150,
+        "2025_TEOS_XML_12A": 4
+      },
+      "canonical_property_links": 0,
+      "distinct_matched_bmf_eins": 17552,
+      "distinct_retained_object_ids": 19463,
+      "dln_retained": 0,
+      "index_year": 2025,
+      "input_rows": 748906,
+      "public_promotion": false,
+      "repeated_object_observations": 0,
+      "retained_columns": [
+        "source_ordinal",
+        "EIN",
+        "RETURN_ID",
+        "FILING_TYPE",
+        "TAX_PERIOD",
+        "SUB_DATE",
+        "RETURN_TYPE",
+        "OBJECT_ID",
+        "XML_BATCH_ID"
+      ],
+      "return_type_counts": {
+        "990": 11548,
+        "990EZ": 4110,
+        "990PF": 1247,
+        "990T": 2558
+      },
+      "row_dispositions": {
+        "outside_pinned_bmf_cohort": 712937,
+        "retained": 19463,
+        "unrecognized_filing_locator": 16506
+      },
+      "schedule_h_confirmed": 0,
+      "scope": "Exact source-native EIN match to the independently restored 2026 BMF healthcare-related cohort. Index-year observations, not distinct organizations or tax-year counts. No return financial values or Schedule H presence inferred.",
+      "stored_rows": 19463,
+      "tax_period_counts": {
+        "202206": 2,
+        "202209": 1,
+        "202212": 124,
+        "202301": 1,
+        "202302": 1,
+        "202303": 7,
+        "202304": 3,
+        "202305": 10,
+        "202306": 84,
+        "202307": 6,
+        "202308": 8,
+        "202309": 51,
+        "202310": 3,
+        "202311": 9,
+        "202312": 879,
+        "202401": 12,
+        "202402": 57,
+        "202403": 287,
+        "202404": 104,
+        "202405": 180,
+        "202406": 6534,
+        "202407": 117,
+        "202408": 403,
+        "202409": 1460,
+        "202410": 70,
+        "202411": 47,
+        "202412": 8699,
+        "202501": 63,
+        "202502": 35,
+        "202503": 54,
+        "202504": 32,
+        "202505": 23,
+        "202506": 95,
+        "202507": 1,
+        "202508": 1
+      },
+      "taxpayer_names_retained": 0,
+      "xml_returns_acquired": 0
+    },
+    "total_bytes": 3092287
+  }
+}
