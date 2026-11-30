@@ -28,7 +28,8 @@ METADATA = "https://www.arcgis.com/sharing/rest/content/items/39485e8035d446a5bf
 HAZARDS = "AVLN CFLD CWAV DRGT ERQK HAIL HWAV HRCN ISTM LNDS LTNG IFLD SWND TRND TSUN VLCN WFIR WNTW".split()
 TEXT = ["NRI_ID","STATE","STATEABBRV","STATEFIPS","COUNTY","COUNTYTYPE","COUNTYFIPS","STCOFIPS","NRI_VER",
         "RISK_RATNG","EAL_RATNG"] + [f"{h}_RISKR" for h in HAZARDS]
-NUM = ["RISK_SCORE","EAL_SCORE","EAL_VALB"] + [f"{h}_{s}" for h in HAZARDS for s in ("RISKS","EALB")]
+# The publisher drought category has agriculture EAL, not building EAL.
+NUM = ["RISK_SCORE","EAL_SCORE","EAL_VALB"] + [f"{h}_RISKS" for h in HAZARDS] + [f"{h}_EALB" for h in HAZARDS if h!="DRGT"]
 FIELDS = ["OBJECTID", *TEXT, *NUM]
 MAX_ROWS = 5000
 MAX_BYTES = 5_000_000
@@ -59,14 +60,23 @@ def get(params=None):
     require(isinstance(result,dict) and "error" not in result,"NRI API error")
     return result, hashlib.sha256(raw).hexdigest()
 
+def schema_differences(data):
+    fields={x["name"]:x for x in data["fields"]}
+    out=[]
+    for name in FIELDS:
+        expected="esriFieldTypeOID" if name=="OBJECTID" else "esriFieldTypeString" if name in TEXT else "esriFieldTypeDouble"
+        actual=fields.get(name,{}).get("type")
+        if actual!=expected:
+            out.append({"field":name,"expected":expected,
+                        "actual":actual if isinstance(actual,str) and re.fullmatch(r"esriFieldType[A-Za-z0-9]+",actual) else "missing_or_unrecognized"})
+    return out
+
 def metadata_contract(data):
     require(data.get("name")=="NRI_Counties_Prod" and data.get("objectIdField")=="OBJECTID" and
             data.get("geometryType")=="esriGeometryPolygon" and data.get("maxRecordCount",0)>=CHUNK,
             "NRI layer identity")
     fields={x["name"]:x for x in data["fields"]}
-    for name in FIELDS:
-        expected="esriFieldTypeOID" if name=="OBJECTID" else "esriFieldTypeString" if name in TEXT else "esriFieldTypeDouble"
-        require(name in fields and fields[name]["type"]==expected,"NRI schema drift")
+    require(not schema_differences(data),"NRI schema drift")
     editing=data.get("editingInfo",{})
     require(type(editing.get("lastEditDate")) is int and editing["lastEditDate"]>0,"NRI version metadata")
     return {"name":data["name"],"object_id":data["objectIdField"],"editing_info":editing,
@@ -145,10 +155,11 @@ def summarize(rows):
         return "missing" if v is None else "nonnegative" if v>=0 else "negative_literal_review"
     summaries={}
     for h,score,rating,loss in [("composite","RISK_SCORE","RISK_RATNG","EAL_VALB")]+[
-            (h,h+"_RISKS",h+"_RISKR",h+"_EALB") for h in HAZARDS]:
+            (h,h+"_RISKS",h+"_RISKR",None if h=="DRGT" else h+"_EALB") for h in HAZARDS]:
         summaries[h]={"score_states":dict(Counter(score_state(r[score]) for r in rows)),
                       "rating_states":dict(Counter(rating_state(r[rating]) for r in rows)),
-                      "building_loss_states":dict(Counter(loss_state(r[loss]) for r in rows))}
+                      "building_loss_field_present":loss is not None,
+                      "building_loss_states":dict(Counter(loss_state(r[loss]) for r in rows)) if loss is not None else {"not_provided_by_source":len(rows)}}
     return {"stored_rows":len(rows),"input_rows":len(rows),"county_fips_count":len(rows),
             "reported_state_counts":dict(Counter(r["STATEABBRV"] for r in rows)),
             "reported_version_literals":versions,"hazards":len(HAZARDS),"selected_field_count":len(FIELDS),
@@ -204,8 +215,16 @@ def run(store,national,root):
              "checksum_files":2,"sqlite_integrity":"passed","public_promotion":False}}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--receipt",type=Path,required=True);a=p.parse_args()
-    require(not a.receipt.exists(),"NRI receipt exists")
+    p=argparse.ArgumentParser();p.add_argument("--receipt",type=Path);p.add_argument("--schema-only",action="store_true");a=p.parse_args()
+    if a.schema_only:
+        meta,raw_sha=get()
+        diffs=schema_differences(meta)
+        # Only preapproved field names and constrained type tokens are emitted.
+        print("NRI_SCHEMA_DIAGNOSTIC",json.dumps({"metadata_response_sha256":raw_sha,"differences":diffs},sort_keys=True),flush=True)
+        require(not diffs,"NRI schema drift")
+        metadata_contract(meta)
+        return
+    require(a.receipt is not None and not a.receipt.exists(),"NRI receipt exists")
     archive.run_key(os.environ);store=storage.SourceAzure(os.environ)
     try:
         national=ext.national_manifest(store)

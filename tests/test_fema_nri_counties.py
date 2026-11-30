@@ -20,6 +20,9 @@ class FEMACountyTests(unittest.TestCase):
             self.assertEqual(summary["field_domain_screen"]["composite"]["score_states"],{"bounded_0_100":1,"missing":1})
             self.assertEqual(summary["field_domain_screen"]["AVLN"]["score_states"],{"out_of_range_literal":2})
             self.assertEqual(summary["facility_links"],0)
+            self.assertNotIn("DRGT_EALB",x.FIELDS)
+            self.assertFalse(summary["field_domain_screen"]["DRGT"]["building_loss_field_present"])
+            self.assertEqual(summary["field_domain_screen"]["DRGT"]["building_loss_states"],{"not_provided_by_source":2})
     def test_bad_fips_duplicate_and_extra(self):
         with self.assertRaisesRegex(ValueError,"FIPS"):x.validate_row(row(STCOFIPS="1001"))
         with self.assertRaisesRegex(ValueError,"unique"):x.summarize([row(),row(OBJECTID=2)])
@@ -39,5 +42,6 @@ class FEMACountyTests(unittest.TestCase):
            {"name":n,"type":"esriFieldTypeOID" if n=="OBJECTID" else "esriFieldTypeString" if n in x.TEXT else "esriFieldTypeDouble"}
            for n in x.FIELDS]}
         self.assertEqual(len(x.metadata_contract(d)["fields"]),len(x.FIELDS))
-        d["fields"].pop()
+        removed=d["fields"].pop()
+        self.assertEqual(x.schema_differences(d),[{"field":removed["name"],"expected":removed["type"],"actual":"missing_or_unrecognized"}])
         with self.assertRaisesRegex(ValueError,"schema"):x.metadata_contract(d)
