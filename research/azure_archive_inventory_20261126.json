@@ -1890,18 +1890,60 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "census-hospital-range-geography-candidates",
+      "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+      "kind": "derived",
+      "observations": 5202,
+      "run": 46442998008,
+      "job": 141932891306,
+      "files": [
+        {
+          "bytes": 434176,
+          "path": "projection.sqlite3",
+          "sha256": "7149b6fd5731405ba3e36e945c3ebb556e6faf79e432af946a4f421665f40342"
+        },
+        {
+          "bytes": 13457,
+          "path": "audit.json",
+          "sha256": "aa78b05ce039e6e7f9367a279f1c9e73d8147e30fb03c7da55e148c5afab8a86"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "fema-nri-county-context",
+      "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+      "kind": "publisher",
+      "observations": 3232,
+      "run": 46443435926,
+      "job": 141934429775,
+      "files": [
+        {
+          "bytes": 6733824,
+          "path": "projection.sqlite3",
+          "sha256": "c8256e1dd75d4434adb26d3f1315edb55a6c07fcef4f8fc5f86d534302e86632"
+        },
+        {
+          "bytes": 25541,
+          "path": "audit.json",
+          "sha256": "772e6e1e54ced723e02be9fb210b05462cfc4767fe441da4bb2e1bd9aeab18be"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 62,
-    "source_observations": 118050316,
+    "publisher_releases": 63,
+    "source_observations": 118053548,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
-    "derived_candidate_observations": 23520,
+    "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 226,
-    "payload_bytes": 10954223709,
+    "payload_files": 230,
+    "payload_bytes": 10961430707,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

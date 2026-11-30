@@ -1,0 +1,893 @@
+{
+  "as_of": "2026-11-30",
+  "workflow_run": 46443435926,
+  "workflow_job": 141934429775,
+  "workflow_commit": "ff1be7c14fefbc94bd966a8e8e49e96e0e09418b",
+  "workflow_conclusion": "success",
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_counties": 3232,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 6733824,
+        "path": "projection.sqlite3",
+        "sha256": "c8256e1dd75d4434adb26d3f1315edb55a6c07fcef4f8fc5f86d534302e86632"
+      },
+      {
+        "bytes": 25541,
+        "path": "audit.json",
+        "sha256": "772e6e1e54ced723e02be9fb210b05462cfc4767fe441da4bb2e1bd9aeab18be"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "fema-nri-county-context",
+    "payload_prefix": "CMS Facility Demo/source-releases/fema-nri-county-context/v1/ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "catalog": "https://catalog.data.gov/dataset/national-risk-index-nri-data",
+      "edition_editing_info": {
+        "dataLastEditDate": 1765870621340,
+        "lastEditDate": 1793632075488,
+        "schemaLastEditDate": 1793632075488
+      },
+      "identity": {
+        "attributes_sha256": "3410c2974a744faf88f3efffd5e707ab00617ad5834b44e929860a6a8cf7baea",
+        "layer": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Counties/FeatureServer/0",
+        "object_membership_sha256": "7e29a925742fb5e339e1f26641e68f165a4c686ba1142897ac35b4d592f88275",
+        "projector_version": 1,
+        "schema_sha256": "8d095c6c858268810aa1e69dd4f2724f0b785ce3acd9f84f4e4ac6b9ce36dc08"
+      },
+      "independent_count": 3232,
+      "kind": "fema_nri_county_selected_attributes",
+      "publisher_metadata": "https://www.arcgis.com/sharing/rest/content/items/39485e8035d446a5bff03259508ae355/info/metadata/metadata.xml?format=default&output=html",
+      "response_sha256s": {
+        "membership_after": [
+          "a9b826714b32acac412ffccb06267cc3f81c003fcef4027847c5c6c16d9df9de",
+          "6397db612f0f8ca489870e197828dcd72be4988f4f05a6a32d4047adecd0ffe6"
+        ],
+        "membership_before": [
+          "a9b826714b32acac412ffccb06267cc3f81c003fcef4027847c5c6c16d9df9de",
+          "6397db612f0f8ca489870e197828dcd72be4988f4f05a6a32d4047adecd0ffe6"
+        ],
+        "metadata_after": "4d6ea91a7ff463bf201d8baf4cc23f0389d49dfd469a5a05998ead186aaf51bb",
+        "metadata_before": "4d6ea91a7ff463bf201d8baf4cc23f0389d49dfd469a5a05998ead186aaf51bb",
+        "pages": [
+          "7fea7bf24785b1fd69e36a515b93bcb60c3a06778963491cbd199ffca8a9d796",
+          "d5f2f19b3c75de3d1aecb05b6343ec701eec60430f8ad59af3e4ce979fdcf9db",
+          "f9124768f7765cd6c3051af50dc016e7fc2ca7ae3b0a244ed7260440072966d0",
+          "fccab2ee428827019838202f7324b82b303cadbf8842d05770bf91a24cffe5d2",
+          "d8eef026e78d32b21c9da348bd4e71627e4ad9e402557bba0c745b723615bcc8",
+          "b333f22de15ba35309798eb0e8ddd3c6b7b9ac10dde8cccea56c5365fc3fba41",
+          "e40805a5e7bdf007c55ab52ecead8215d166201f12ce96b955565db362a02607",
+          "ee9037fea3e848c7b05143caf9baf806fdc63f968acbab527ebc1be6b3f5acb0",
+          "0389d57c0618b02d05ab402775ac8c1aac025129e8e6e038b955a8a8eef715fa",
+          "d6dfab5ab7142a5cca9647117d141dd4fd6881ccf10eda42329b2c82d8bb1e42",
+          "6c5bd4344bdee37307c1828615a6170997d5cca23551f7f72b81ace27217b4a5",
+          "5dbabeb5b1291dbd8fe32eac9f7f39cc8365e85155dbc2b89c636ebe388fcf3d",
+          "1401409ebf24e0707c3588ba54309bd61460d648e966783fb7c381ef1559bee2",
+          "7b0caec6cb5be6e9328ff3063e8bcf2c674a13b43997603269b8bdc523b6a385",
+          "8b29a3537bc3ee70c8b1aa142610114c7e9676ca4496e1151e4c3e200dfb346d",
+          "7596c1b578bcba50c141588dafde87338a5b640de62a37cce1eac77bcdcc7fa5",
+          "6e1fd24e9296fc224575df63e825598cc538cae529936ed8c279a66a6ea700fa",
+          "05459bf5663792c3f731a092b91993e03060964d804d1001cbb0f8d4c8df73c7",
+          "155202daec1bbccb1bf992555a96f0813787ecb78ea7d13c1205ba9fe94a09f4",
+          "4c3c66cd16d913f85abd174833b8aeb2ed744a49531ea7b18a00daeab06e2dbf",
+          "09d1fe6f318a108c40b08504b37caa2ec27880bed8a38f033fc5bce6182284f1",
+          "3c8e405f7319e3e2a9bf8adb09f3089c899fa2efa6eb783175f96e521bcf4378",
+          "f2277a4969f50b1a5c799add73e5abb75efce0bd742b7d5ed103bc6bb27a6dc2",
+          "de38a6b3e9e0a65b63991562f34638d4580a25c79efde5eb7e516077215206a4",
+          "0a2deb3e36f5ce9cdc2afa1047da2ad220db6151973e04681e34835837412a26",
+          "11e3ca6b9a203d9e6520ce8ff6553e284ccc9864152d1fe1937359dc46fe44b3",
+          "ce9dc84d1f463b8f1ef390e1b11d0a9d9f5efc0dbd89976353038054a381b4c4",
+          "c2d30ee13f1260a1dacea717d9e927e0361f8e8234a320179450ab5b7310a286",
+          "7ecaff9b8e1d9a5c3b4c5f07d39dffb6a737205e5a5ecb4f02dfa157615d15b9",
+          "e8848a85b60aac622b355dfd9e6301caf0f535fa0f665fce14c1566fa24e6fc9",
+          "78d96b0302b8226d12ccb595db85a665361a94dfa358ed54cade059480438271",
+          "58737eb9f3f4a561ab7997efda7369ec5f6c40bf3ae98129ce02214219eb5af0",
+          "99af1798babc55da6495681566b1256d5cdb0ec266eb9e4d1338e84b7747cc8a",
+          "9d5338318732b912edb279086dec0b6c529beabbc4883ab652ccb497ce3e24e8",
+          "8c09581fb768d6e63ac50baae556348c98411b5a522bb76ce88b2f7999f87c11",
+          "a6333c8205ac464e589fdbae8a95f99a47e41c2ce2bac9c008a266b2597d8273",
+          "a6314dd71ca4cb624aa55863bd9995dacc891c541b61fb15435f35a7a3503fdd",
+          "d04235d4f82614ea3c6eb8317b6b3f5ede859897e42d0dde2601dedbdcb0e5b2",
+          "bfef02241d64dbebb57f4c6973d09ed3ba6ac251cee7949eeb3112fd05b59356",
+          "a96ddb0a73660021489894d99ecb2ee2d52eb08a6ad2e6795f25e24c8e9d4666",
+          "ea36284aa76e95b0ca2a05a0f7c62bce3e6f509a73d41b5c8ad78a3872ba273a",
+          "0ed612ab86abac4331abbd440865204f711190c3e01c339beeb64e7fdcfd74ef",
+          "38a99c0507cf0765f216712c1e49d1582c289d640a2c881ead40e4600e53e252",
+          "b5ceeca3ea9b34aee786d6594b0a3cc47808bbb09cfefaaea27390c4e2e37816"
+        ]
+      },
+      "retrieved_at": "2026-11-30T14:51:06.704321+00:00",
+      "selected_fields": [
+        {
+          "alias": "OBJECTID",
+          "name": "OBJECTID",
+          "nullable": false,
+          "type": "esriFieldTypeOID"
+        },
+        {
+          "alias": "National Risk Index ID",
+          "name": "NRI_ID",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "State Name",
+          "name": "STATE",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "State Name Abbreviation",
+          "name": "STATEABBRV",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "State FIPS Code",
+          "name": "STATEFIPS",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "County Name",
+          "name": "COUNTY",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "County Type",
+          "name": "COUNTYTYPE",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "County FIPS Code",
+          "name": "COUNTYFIPS",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "State-County FIPS Code",
+          "name": "STCOFIPS",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "National Risk Index Version",
+          "name": "NRI_VER",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "National Risk Index - Rating - Composite",
+          "name": "RISK_RATNG",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Expected Annual Loss - Rating - Composite",
+          "name": "EAL_RATNG",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Avalanche - Hazard Type Risk Index Rating",
+          "name": "AVLN_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Coastal Flooding - Hazard Type Risk Index Rating",
+          "name": "CFLD_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Cold Wave - Hazard Type Risk Index Rating",
+          "name": "CWAV_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Drought - Hazard Type Risk Index Rating",
+          "name": "DRGT_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Earthquake - Hazard Type Risk Index Rating",
+          "name": "ERQK_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Hail - Hazard Type Risk Index Rating",
+          "name": "HAIL_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Heat Wave - Hazard Type Risk Index Rating",
+          "name": "HWAV_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Hurricane - Hazard Type Risk Index Rating",
+          "name": "HRCN_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Ice Storm - Hazard Type Risk Index Rating",
+          "name": "ISTM_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Landslide - Hazard Type Risk Index Rating",
+          "name": "LNDS_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Lightning - Hazard Type Risk Index Rating",
+          "name": "LTNG_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Inland Flooding - Hazard Type Risk Index Rating",
+          "name": "IFLD_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Strong Wind - Hazard Type Risk Index Rating",
+          "name": "SWND_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Tornado - Hazard Type Risk Index Rating",
+          "name": "TRND_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Tsunami - Hazard Type Risk Index Rating",
+          "name": "TSUN_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Volcanic Activity - Hazard Type Risk Index Rating",
+          "name": "VLCN_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Wildfire - Hazard Type Risk Index Rating",
+          "name": "WFIR_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Winter Weather - Hazard Type Risk Index Rating",
+          "name": "WNTW_RISKR",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "National Risk Index - Score - Composite",
+          "name": "RISK_SCORE",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Expected Annual Loss - Score - Composite",
+          "name": "EAL_SCORE",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Expected Annual Loss - Building Value - Composite",
+          "name": "EAL_VALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Avalanche - Hazard Type Risk Index Score",
+          "name": "AVLN_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Coastal Flooding - Hazard Type Risk Index Score",
+          "name": "CFLD_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Cold Wave - Hazard Type Risk Index Score",
+          "name": "CWAV_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Drought - Hazard Type Risk Index Score",
+          "name": "DRGT_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Earthquake - Hazard Type Risk Index Score",
+          "name": "ERQK_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Hail - Hazard Type Risk Index Score",
+          "name": "HAIL_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Heat Wave - Hazard Type Risk Index Score",
+          "name": "HWAV_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Hurricane - Hazard Type Risk Index Score",
+          "name": "HRCN_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Ice Storm - Hazard Type Risk Index Score",
+          "name": "ISTM_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Landslide - Hazard Type Risk Index Score",
+          "name": "LNDS_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Lightning - Hazard Type Risk Index Score",
+          "name": "LTNG_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Inland Flooding - Hazard Type Risk Index Score",
+          "name": "IFLD_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Strong Wind - Hazard Type Risk Index Score",
+          "name": "SWND_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Tornado - Hazard Type Risk Index Score",
+          "name": "TRND_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Tsunami - Hazard Type Risk Index Score",
+          "name": "TSUN_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Volcanic Activity - Hazard Type Risk Index Score",
+          "name": "VLCN_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Wildfire - Hazard Type Risk Index Score",
+          "name": "WFIR_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Winter Weather - Hazard Type Risk Index Score",
+          "name": "WNTW_RISKS",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Avalanche - Expected Annual Loss - Building Value",
+          "name": "AVLN_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Coastal Flooding - Expected Annual Loss - Building Value",
+          "name": "CFLD_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Cold Wave - Expected Annual Loss - Building Value",
+          "name": "CWAV_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Earthquake - Expected Annual Loss - Building Value",
+          "name": "ERQK_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Hail - Expected Annual Loss - Building Value",
+          "name": "HAIL_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Heat Wave - Expected Annual Loss - Building Value",
+          "name": "HWAV_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Hurricane - Expected Annual Loss - Building Value",
+          "name": "HRCN_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Ice Storm - Expected Annual Loss - Building Value",
+          "name": "ISTM_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Landslide - Expected Annual Loss - Building Value",
+          "name": "LNDS_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Lightning - Expected Annual Loss - Building Value",
+          "name": "LTNG_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Inland Flooding - Expected Annual Loss - Building Value",
+          "name": "IFLD_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Strong Wind - Expected Annual Loss - Building Value",
+          "name": "SWND_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Tornado - Expected Annual Loss - Building Value",
+          "name": "TRND_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Tsunami - Expected Annual Loss - Building Value",
+          "name": "TSUN_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Volcanic Activity - Expected Annual Loss - Building Value",
+          "name": "VLCN_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Wildfire - Expected Annual Loss - Building Value",
+          "name": "WFIR_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Winter Weather - Expected Annual Loss - Building Value",
+          "name": "WNTW_EALB",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        }
+      ],
+      "sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+    "status": "COMPLETE",
+    "summary": {
+      "attributes_sha256": "3410c2974a744faf88f3efffd5e707ab00617ad5834b44e929860a6a8cf7baea",
+      "county_fips_count": 3232,
+      "facility_links": 0,
+      "field_domain_screen": {
+        "AVLN": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 2548,
+            "nonnegative": 684
+          },
+          "rating_states": {
+            "other_literal_review": 2548,
+            "standard_rating": 684
+          },
+          "score_states": {
+            "bounded_0_100": 684,
+            "missing": 2548
+          }
+        },
+        "CFLD": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 2644,
+            "nonnegative": 588
+          },
+          "rating_states": {
+            "other_literal_review": 2796,
+            "standard_rating": 436
+          },
+          "score_states": {
+            "bounded_0_100": 500,
+            "missing": 2732
+          }
+        },
+        "CWAV": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "nonnegative": 3232
+          },
+          "rating_states": {
+            "other_literal_review": 155,
+            "standard_rating": 3077
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "DRGT": {
+          "building_loss_field_present": false,
+          "building_loss_states": {
+            "not_provided_by_source": 3232
+          },
+          "rating_states": {
+            "other_literal_review": 472,
+            "standard_rating": 2760
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "ERQK": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "nonnegative": 3232
+          },
+          "rating_states": {
+            "other_literal_review": 95,
+            "standard_rating": 3137
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "HAIL": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 7,
+            "nonnegative": 3225
+          },
+          "rating_states": {
+            "other_literal_review": 106,
+            "standard_rating": 3126
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "HRCN": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 747,
+            "nonnegative": 2485
+          },
+          "rating_states": {
+            "other_literal_review": 1002,
+            "standard_rating": 2230
+          },
+          "score_states": {
+            "bounded_0_100": 2397,
+            "missing": 835
+          }
+        },
+        "HWAV": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 30,
+            "nonnegative": 3202
+          },
+          "rating_states": {
+            "other_literal_review": 170,
+            "standard_rating": 3062
+          },
+          "score_states": {
+            "bounded_0_100": 3114,
+            "missing": 118
+          }
+        },
+        "IFLD": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "nonnegative": 3232
+          },
+          "rating_states": {
+            "other_literal_review": 92,
+            "standard_rating": 3140
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "ISTM": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 231,
+            "nonnegative": 3001
+          },
+          "rating_states": {
+            "other_literal_review": 231,
+            "standard_rating": 3001
+          },
+          "score_states": {
+            "bounded_0_100": 3001,
+            "missing": 231
+          }
+        },
+        "LNDS": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 10,
+            "nonnegative": 3222
+          },
+          "rating_states": {
+            "other_literal_review": 88,
+            "standard_rating": 3144
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "LTNG": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 10,
+            "nonnegative": 3222
+          },
+          "rating_states": {
+            "other_literal_review": 88,
+            "standard_rating": 3144
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "SWND": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 7,
+            "nonnegative": 3225
+          },
+          "rating_states": {
+            "other_literal_review": 111,
+            "standard_rating": 3121
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "TRND": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 7,
+            "nonnegative": 3225
+          },
+          "rating_states": {
+            "other_literal_review": 88,
+            "standard_rating": 3144
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "TSUN": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 3113,
+            "nonnegative": 119
+          },
+          "rating_states": {
+            "other_literal_review": 3167,
+            "standard_rating": 65
+          },
+          "score_states": {
+            "bounded_0_100": 65,
+            "missing": 3167
+          }
+        },
+        "VLCN": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 2872,
+            "nonnegative": 360
+          },
+          "rating_states": {
+            "other_literal_review": 2949,
+            "standard_rating": 283
+          },
+          "score_states": {
+            "bounded_0_100": 307,
+            "missing": 2925
+          }
+        },
+        "WFIR": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 88,
+            "nonnegative": 3144
+          },
+          "rating_states": {
+            "other_literal_review": 89,
+            "standard_rating": 3143
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        },
+        "WNTW": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "missing": 2,
+            "nonnegative": 3230
+          },
+          "rating_states": {
+            "other_literal_review": 124,
+            "standard_rating": 3108
+          },
+          "score_states": {
+            "bounded_0_100": 3142,
+            "missing": 90
+          }
+        },
+        "composite": {
+          "building_loss_field_present": true,
+          "building_loss_states": {
+            "nonnegative": 3232
+          },
+          "rating_states": {
+            "other_literal_review": 88,
+            "standard_rating": 3144
+          },
+          "score_states": {
+            "bounded_0_100": 3144,
+            "missing": 88
+          }
+        }
+      },
+      "geometry_retained": false,
+      "hazards": 18,
+      "input_rows": 3232,
+      "public_promotion": false,
+      "reported_state_counts": {
+        "AK": 30,
+        "AL": 67,
+        "AR": 75,
+        "AS": 3,
+        "AZ": 15,
+        "CA": 58,
+        "CO": 64,
+        "CT": 9,
+        "DC": 1,
+        "DE": 3,
+        "FL": 67,
+        "GA": 159,
+        "GU": 1,
+        "HI": 5,
+        "IA": 99,
+        "ID": 44,
+        "IL": 102,
+        "IN": 92,
+        "KS": 105,
+        "KY": 120,
+        "LA": 64,
+        "MA": 14,
+        "MD": 24,
+        "ME": 16,
+        "MI": 83,
+        "MN": 87,
+        "MO": 115,
+        "MP": 3,
+        "MS": 82,
+        "MT": 56,
+        "NC": 100,
+        "ND": 53,
+        "NE": 93,
+        "NH": 10,
+        "NJ": 21,
+        "NM": 33,
+        "NV": 17,
+        "NY": 62,
+        "OH": 88,
+        "OK": 77,
+        "OR": 36,
+        "PA": 67,
+        "PR": 78,
+        "RI": 5,
+        "SC": 46,
+        "SD": 66,
+        "TN": 95,
+        "TX": 254,
+        "UT": 29,
+        "VA": 133,
+        "VI": 3,
+        "VT": 14,
+        "WA": 39,
+        "WI": 72,
+        "WV": 55,
+        "WY": 23
+      },
+      "reported_version_literals": [
+        "December 2025"
+      ],
+      "scope": "County-level publisher-selected attributes, not facilities, parcel-level flood zones, actual losses, underwriting decisions or individualized property risk. Nulls and nonstandard literals preserved, not converted to zero.",
+      "selected_field_count": 68,
+      "stored_rows": 3232
+    },
+    "total_bytes": 6759365
+  }
+}

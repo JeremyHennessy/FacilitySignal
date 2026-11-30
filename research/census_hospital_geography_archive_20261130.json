@@ -1,0 +1,361 @@
+{
+  "as_of": "2026-11-30",
+  "workflow_run": 46442998008,
+  "workflow_job": 141932891306,
+  "workflow_commit": "3acecf29a5f8e963e70fab258c30672b51355e3d",
+  "workflow_conclusion": "success",
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_candidate_rows": 5202,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 434176,
+        "path": "projection.sqlite3",
+        "sha256": "7149b6fd5731405ba3e36e945c3ebb556e6faf79e432af946a4f421665f40342"
+      },
+      {
+        "bytes": 13457,
+        "path": "audit.json",
+        "sha256": "aa78b05ce039e6e7f9367a279f1c9e73d8147e30fb03c7da55e148c5afab8a86"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "census-hospital-range-geography-candidates",
+    "payload_prefix": "CMS Facility Demo/source-releases/census-hospital-range-geography-candidates/v1/33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "batch_receipts": [
+        {
+          "ordinal_end": 600,
+          "ordinal_start": 1,
+          "request_csv_sha256": "ac67088d63f3993f86d981325eeabf1c924592a9dfd3b80305027c7349fab022",
+          "response_bytes": 102413,
+          "response_sha256": "bbf19b5c4c8f392d3a26e0ff8a5e641a5c5b2483de9fc2fe969feec4cdb7b8a7",
+          "summary": {
+            "exact_range_candidates": 437,
+            "jurisdictions_with_exact_range_candidate": 5,
+            "match_states": {
+              "No_Match": 75,
+              "Tie": 3,
+              "exact_range_state_zip_corroborated": 437,
+              "nonexact_not_qualified": 85
+            },
+            "match_types": {
+              "Exact": 437,
+              "Non_Exact": 85
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 5,
+            "retained_provider_level_results": 0,
+            "returned_rows": 600,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 600
+          }
+        },
+        {
+          "ordinal_end": 1200,
+          "ordinal_start": 601,
+          "request_csv_sha256": "a9cf7ab580047bf8404a6dc83520c1203a09f84b342dc2392607724864c9a21f",
+          "response_bytes": 99117,
+          "response_sha256": "f9e6006dfd0c95c75aa3e84ba763bc2db578256f80ffdf09b5d49b5295f2986a",
+          "summary": {
+            "exact_range_candidates": 419,
+            "jurisdictions_with_exact_range_candidate": 7,
+            "match_states": {
+              "No_Match": 90,
+              "Tie": 7,
+              "exact_range_state_zip_corroborated": 419,
+              "nonexact_not_qualified": 84
+            },
+            "match_types": {
+              "Exact": 419,
+              "Non_Exact": 84
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 7,
+            "retained_provider_level_results": 0,
+            "returned_rows": 600,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 600
+          }
+        },
+        {
+          "ordinal_end": 1800,
+          "ordinal_start": 1201,
+          "request_csv_sha256": "aef172bbfcad2dfdc354032a3a09b871b1d9142e4236177e4543a378f3e3bc21",
+          "response_bytes": 103952,
+          "response_sha256": "5a6bd910c90f654637952292375f60780dff56ab6f137c6a69419fc7fcc5a87f",
+          "summary": {
+            "exact_range_candidates": 456,
+            "jurisdictions_with_exact_range_candidate": 7,
+            "match_states": {
+              "No_Match": 49,
+              "Tie": 4,
+              "exact_range_state_zip_corroborated": 456,
+              "nonexact_not_qualified": 91
+            },
+            "match_types": {
+              "Exact": 456,
+              "Non_Exact": 91
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 7,
+            "retained_provider_level_results": 0,
+            "returned_rows": 600,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 600
+          }
+        },
+        {
+          "ordinal_end": 2400,
+          "ordinal_start": 1801,
+          "request_csv_sha256": "304293637aecfee8eae33ccb8aa621229a7dd2edc8c42094a5d8f5eafc34bdb6",
+          "response_bytes": 104628,
+          "response_sha256": "7d9333e0846228fcd417ef936c5d4f71d3ec67f28c06a13aa9af1894a8be94d6",
+          "summary": {
+            "exact_range_candidates": 452,
+            "jurisdictions_with_exact_range_candidate": 7,
+            "match_states": {
+              "No_Match": 48,
+              "Tie": 4,
+              "exact_range_state_zip_corroborated": 452,
+              "nonexact_not_qualified": 96
+            },
+            "match_types": {
+              "Exact": 452,
+              "Non_Exact": 96
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 7,
+            "retained_provider_level_results": 0,
+            "returned_rows": 600,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 600
+          }
+        },
+        {
+          "ordinal_end": 3000,
+          "ordinal_start": 2401,
+          "request_csv_sha256": "472217b1ead74129f88c0ee872a12b2ca091dc59f6ea8f746eff062b105c17f3",
+          "response_bytes": 100908,
+          "response_sha256": "21c4a6d8aca6ed6dc406f157037212c2d56f4a3672abad090a68066f19a70342",
+          "summary": {
+            "exact_range_candidates": 392,
+            "jurisdictions_with_exact_range_candidate": 7,
+            "match_states": {
+              "No_Match": 77,
+              "Tie": 5,
+              "exact_range_state_zip_corroborated": 392,
+              "nonexact_not_qualified": 126
+            },
+            "match_types": {
+              "Exact": 392,
+              "Non_Exact": 126
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 7,
+            "retained_provider_level_results": 0,
+            "returned_rows": 600,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 600
+          }
+        },
+        {
+          "ordinal_end": 3600,
+          "ordinal_start": 3001,
+          "request_csv_sha256": "c82357794f0acca37bf0104823ba9bf17507956da170f2d52e76ea220e72ec58",
+          "response_bytes": 102522,
+          "response_sha256": "84d657b6e3166d446fe52dcee0cf83d25d29d4f7a5644f9dd72904810039d029",
+          "summary": {
+            "exact_range_candidates": 453,
+            "jurisdictions_with_exact_range_candidate": 8,
+            "match_states": {
+              "No_Match": 60,
+              "Tie": 5,
+              "exact_range_state_zip_corroborated": 453,
+              "nonexact_not_qualified": 82
+            },
+            "match_types": {
+              "Exact": 453,
+              "Non_Exact": 82
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 8,
+            "retained_provider_level_results": 0,
+            "returned_rows": 600,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 600
+          }
+        },
+        {
+          "ordinal_end": 4200,
+          "ordinal_start": 3601,
+          "request_csv_sha256": "f352d6008d81e5ad8f06d120cff44b44b658da228bd40e1b16a936d364451af3",
+          "response_bytes": 103069,
+          "response_sha256": "0c06cfbeaff7d14c21dc984ef64e87a967f9711b03b0cfcbdfaef0749674682c",
+          "summary": {
+            "exact_range_candidates": 404,
+            "jurisdictions_with_exact_range_candidate": 8,
+            "match_states": {
+              "No_Match": 68,
+              "Tie": 6,
+              "exact_range_state_zip_corroborated": 404,
+              "nonexact_not_qualified": 122
+            },
+            "match_types": {
+              "Exact": 404,
+              "Non_Exact": 122
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 8,
+            "retained_provider_level_results": 0,
+            "returned_rows": 600,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 600
+          }
+        },
+        {
+          "ordinal_end": 4800,
+          "ordinal_start": 4201,
+          "request_csv_sha256": "0899dd1f1eeccc91fa430cdfdc1347f1f887acdbca34611aa484c3b158e3d115",
+          "response_bytes": 99061,
+          "response_sha256": "0d80840db85c691a3b3fd3ebbf11aeb6d06af461b53acfecd10593cc06c4d409",
+          "summary": {
+            "exact_range_candidates": 355,
+            "jurisdictions_with_exact_range_candidate": 4,
+            "match_states": {
+              "No_Match": 100,
+              "Tie": 2,
+              "exact_range_state_zip_corroborated": 355,
+              "nonexact_not_qualified": 143
+            },
+            "match_types": {
+              "Exact": 355,
+              "Non_Exact": 143
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 4,
+            "retained_provider_level_results": 0,
+            "returned_rows": 600,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 600
+          }
+        },
+        {
+          "ordinal_end": 5202,
+          "ordinal_start": 4801,
+          "request_csv_sha256": "b948a8313b1f229112cb59077fba68b6df6a710a5116856cd39af5736e93c1d6",
+          "response_bytes": 68236,
+          "response_sha256": "b5bea80c7cb14c93258bf1635fae396232d6e1b3d2267bbb05e47813bd2caeff",
+          "summary": {
+            "exact_range_candidates": 291,
+            "jurisdictions_with_exact_range_candidate": 6,
+            "match_states": {
+              "No_Match": 48,
+              "Tie": 2,
+              "exact_range_state_zip_corroborated": 291,
+              "nonexact_not_qualified": 61
+            },
+            "match_types": {
+              "Exact": 291,
+              "Non_Exact": 61
+            },
+            "public_promotion": false,
+            "qualified_building_links": 0,
+            "represented_jurisdictions": 6,
+            "retained_provider_level_results": 0,
+            "returned_rows": 402,
+            "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+            "submitted_rows": 402
+          }
+        }
+      ],
+      "directory_git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+      "documentation": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+      "identity": {
+        "attributes_sha256": "21616bffbfc93ededeebd75141e167d53c9f94e37c2501cad8d53e520d0e8081",
+        "benchmark_vintage": {
+          "benchmark": "Public_AR_Current",
+          "benchmark_contract_sha256": "54b857de3cbb411750400b6da4546bcf7cdd32a678830433ee5df2a8f8f09b69",
+          "benchmark_id": "4",
+          "vintage": "Current_Current",
+          "vintage_contract_sha256": "126f54d8dd52d15d943a5bea134a288a69b0ef30d988d78c7ee516922629fce2",
+          "vintage_id": "4"
+        },
+        "directory_release": "2026-11-12",
+        "directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+        "projector_version": 1,
+        "selection": "complete_eligible_50_states_dc"
+      },
+      "kind": "derived_census_hospital_range_geography",
+      "retrieved_at": "2026-11-30T14:49:36.942577+00:00",
+      "selection_dispositions": {
+        "eligible": 5202,
+        "incomplete_or_nonstreet": 161,
+        "outside_50_states_dc": 65,
+        "protected_or_restricted_category": 7
+      },
+      "sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+    "status": "COMPLETE",
+    "summary": {
+      "attempted_provider_rows": 5202,
+      "attributes_sha256": "21616bffbfc93ededeebd75141e167d53c9f94e37c2501cad8d53e520d0e8081",
+      "candidate_counties": 1867,
+      "canonical_property_links": 0,
+      "outcomes": {
+        "exact_range_candidate": 3659,
+        "unresolved_Match_Non_Exact": 890,
+        "unresolved_No_Match": 615,
+        "unresolved_Tie": 38
+      },
+      "precise_coordinates_retained": false,
+      "public_promotion": false,
+      "qualified_building_links": 0,
+      "range_geography_candidates": 3659,
+      "retained_columns": [
+        "source_ordinal",
+        "provider_state",
+        "provider_ccn",
+        "match_indicator",
+        "match_type",
+        "candidate_county_fips",
+        "candidate_tract_geoid"
+      ],
+      "scope": "Derived county/tract candidates from exact Census TIGER address-range matches, source state and ZIP corroborated. All eligible attempted source records retained including unresolved outcomes, not distinct buildings. No property exposure, county of actual facility operation, parcel or building identity verified.",
+      "stored_candidate_rows": 5202,
+      "street_addresses_retained": false,
+      "unresolved_provider_rows": 1543
+    },
+    "total_bytes": 447633
+  }
+}

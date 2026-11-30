@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 62,
-    "source_observations": 118050316,
+    "publisher_releases": 63,
+    "source_observations": 118053548,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
-    "derived_candidate_observations": 23520,
+    "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 226,
-    "payload_bytes": 10954223709,
+    "payload_files": 230,
+    "payload_bytes": 10961430707,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -21,15 +21,15 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 9,
-    "no_pinned_source_projection": 127,
+    "private_archive_partial": 11,
+    "no_pinned_source_projection": 125,
     "extension_private_projection": 16,
     "private_aggregate_archived": 6,
     "private_aggregate_partial": 3,
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
-  "discovery_only_entries": 118,
+  "discovery_only_entries": 115,
   "sources": [
     {
       "id": "FS-001",
@@ -323,12 +323,12 @@
       "id": "FS-015",
       "source": "National Directory of Mental Health Treatment Facilities",
       "priority": "P1",
-      "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
+      "historical_status": "blocked_publisher_access",
+      "qualification": "blocked_publisher_access",
       "storage": "no_pinned_source_projection",
       "evidence": [],
       "limit": null,
-      "blocked": false,
+      "blocked": true,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
     },
@@ -1845,10 +1845,18 @@
       "source": "Census Geocoding Services",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_geography_candidates_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "census-hospital-range-geography-candidates",
+          "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+          "kind": "derived",
+          "observations": 5202,
+          "receipt_run": 46442998008
+        }
+      ],
+      "limit": "5,202 attempted eligible hospital source records; 3,659 corroborated exact Census address-range county/tract candidates across 1,867 counties, 1,543 unresolved. Source release 2026-11-12. Not verified buildings, parcels, operation or property exposure. No precise coordinates or street addresses retained; public/commercial reuse pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1897,10 +1905,18 @@
       "source": "National Risk Index",
       "priority": "P2",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_county_context_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "fema-nri-county-context",
+          "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+          "kind": "publisher",
+          "observations": 3232,
+          "receipt_run": 46443435926
+        }
+      ],
+      "limit": "December 2025 National Risk Index county context: 3,232 records, 68 selected fields across 18 hazards; drought building-loss field not provided by publisher. No facility link, property-level exposure, actual loss, underwriting or public/commercial reuse clearance.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3342,12 +3358,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "cf82a737ab3cac4609d0998cdef7e5d8ffbf39e3",
+  "baseline_commit": "ff1be7c14fefbc94bd966a8e8e49e96e0e09418b",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "efa6e5afc582be6c1c09e029a8f90486678bbbc1",
-    "research/azure_archive_inventory_20261126.json": "b19f2da1d7c5096f84cec853c6a4a63ff1872ca9",
-    "research/private_source_register_receipt_map_20261126.json": "31682d5d63c32e0aeb753075c34a98d7da755c5b",
+    "research/coverage_status.json": "d30ba318e41dcee963d120fbe3cc17a5020f1ec7",
+    "research/azure_archive_inventory_20261126.json": "403218cf136764b80dce06910cb9f058e185f155",
+    "research/private_source_register_receipt_map_20261126.json": "605823b37d80d316ada8efcf5b381d3e63e6b3bf",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
@@ -3375,7 +3391,8 @@
     "Append one independently restored IRS publisher receipt; retain all 176 original IDs and 76 earlier receipts; recompute exact archive totals.",
     "2026-11-30 FS-009: independently restored 16646 fixed-site source observations across 13 literal fields; historical screening still separate. Append one new source pin, no historic receipt changes; 222 payloads; new consolidated metadata check pending.",
     "2026-11-30 FS-052: 2026 annual index projection independently restored, 12,953 filing observations, 11,704 distinct exact BMF EIN matches. 2025 failed source-stability gate; no 2025 pin. 222-file metadata audit passed; 224-file metadata audit pending.",
-    "2026-11-30 FS-052: targeted 2025 transport metadata mismatch corrected without weakening byte or version validation; run 46438152301 independently recovered 19,463 filing observations, 17,552 distinct cohort EINs for this index only. No repeat 2026 acquisition. Prior 224-file audit passed, 226-file audit pending. Both annual indexes remain partial Form 990/Schedule H source coverage."
+    "2026-11-30 FS-052: targeted 2025 transport metadata mismatch corrected without weakening byte or version validation; run 46438152301 independently recovered 19,463 filing observations, 17,552 distinct cohort EINs for this index only. No repeat 2026 acquisition. Prior 224-file audit passed, 226-file audit pending. Both annual indexes remain partial Form 990/Schedule H source coverage.",
+    "FS-080 and FS-084: actual independent recovery PASS for 5,202 derived attempts and 3,232 county source observations. Preserve 226 prior payloads, 176 original register identities, and distinct publisher/derived grains. FS-015 HTTP 403 recorded; no retained source rows. 226-file audit passed; 230-file audit pending."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [

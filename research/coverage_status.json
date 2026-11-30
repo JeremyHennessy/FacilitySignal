@@ -263,7 +263,11 @@
     },
     {
       "id": "FS-015",
-      "status": "discovered_not_tested"
+      "status": "blocked_publisher_access",
+      "evidence": "46440501115",
+      "http_status": 403,
+      "retained_database_rows": 0,
+      "note": "Official 2025 mental-health directory request returned HTTP 403; four parser tests passed; substance-use request deferred after same-host denial. No source rows or Azure archive. Draft PR #231 retains adapter; lawful alternative access needed."
     },
     {
       "id": "FS-016",
@@ -1249,7 +1253,63 @@
     },
     {
       "id": "FS-080",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "census-hospital-range-geography-candidates"
+        ],
+        "release_observations": 0,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 0,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "derived_candidate_observations": 5202,
+        "qualification_run_ids": [
+          46442998008
+        ],
+        "archive_readback_run": 46442998008,
+        "limit": "5,202 attempted eligible hospital source records; 3,659 corroborated exact Census address-range county/tract candidates across 1,867 counties, 1,543 unresolved. Source release 2026-11-12. Not verified buildings, parcels, operation or property exposure. No precise coordinates or street addresses retained; public/commercial reuse pending.",
+        "scope": "Independently recovered private projection; no public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private geography candidates"
+      },
+      "latest_private_projection": {
+        "evidence": "research/census_hospital_geography_archive_20261130.json",
+        "run": 46442998008,
+        "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+        "independent_restore": "PASS",
+        "attempted_provider_rows": 5202,
+        "attributes_sha256": "21616bffbfc93ededeebd75141e167d53c9f94e37c2501cad8d53e520d0e8081",
+        "candidate_counties": 1867,
+        "canonical_property_links": 0,
+        "outcomes": {
+          "exact_range_candidate": 3659,
+          "unresolved_Match_Non_Exact": 890,
+          "unresolved_No_Match": 615,
+          "unresolved_Tie": 38
+        },
+        "precise_coordinates_retained": false,
+        "public_promotion": false,
+        "qualified_building_links": 0,
+        "range_geography_candidates": 3659,
+        "retained_columns": [
+          "source_ordinal",
+          "provider_state",
+          "provider_ccn",
+          "match_indicator",
+          "match_type",
+          "candidate_county_fips",
+          "candidate_tract_geoid"
+        ],
+        "scope": "Derived county/tract candidates from exact Census TIGER address-range matches, source state and ZIP corroborated. All eligible attempted source records retained including unresolved outcomes, not distinct buildings. No property exposure, county of actual facility operation, parcel or building identity verified.",
+        "stored_candidate_rows": 5202,
+        "street_addresses_retained": false,
+        "unresolved_provider_rows": 1543
+      }
     },
     {
       "id": "FS-081",
@@ -1273,7 +1333,388 @@
     },
     {
       "id": "FS-084",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "fema-nri-county-context"
+        ],
+        "release_observations": 3232,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46443435926
+        ],
+        "archive_readback_run": 46443435926,
+        "limit": "December 2025 National Risk Index county context: 3,232 records, 68 selected fields across 18 hazards; drought building-loss field not provided by publisher. No facility link, property-level exposure, actual loss, underwriting or public/commercial reuse clearance.",
+        "scope": "Independently recovered private projection; no public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private county context"
+      },
+      "latest_private_projection": {
+        "evidence": "research/fema_nri_county_archive_20261130.json",
+        "run": 46443435926,
+        "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+        "independent_restore": "PASS",
+        "attributes_sha256": "3410c2974a744faf88f3efffd5e707ab00617ad5834b44e929860a6a8cf7baea",
+        "county_fips_count": 3232,
+        "facility_links": 0,
+        "field_domain_screen": {
+          "AVLN": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 2548,
+              "nonnegative": 684
+            },
+            "rating_states": {
+              "other_literal_review": 2548,
+              "standard_rating": 684
+            },
+            "score_states": {
+              "bounded_0_100": 684,
+              "missing": 2548
+            }
+          },
+          "CFLD": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 2644,
+              "nonnegative": 588
+            },
+            "rating_states": {
+              "other_literal_review": 2796,
+              "standard_rating": 436
+            },
+            "score_states": {
+              "bounded_0_100": 500,
+              "missing": 2732
+            }
+          },
+          "CWAV": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "nonnegative": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 155,
+              "standard_rating": 3077
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "DRGT": {
+            "building_loss_field_present": false,
+            "building_loss_states": {
+              "not_provided_by_source": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 472,
+              "standard_rating": 2760
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "ERQK": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "nonnegative": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 95,
+              "standard_rating": 3137
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "HAIL": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 7,
+              "nonnegative": 3225
+            },
+            "rating_states": {
+              "other_literal_review": 106,
+              "standard_rating": 3126
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "HRCN": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 747,
+              "nonnegative": 2485
+            },
+            "rating_states": {
+              "other_literal_review": 1002,
+              "standard_rating": 2230
+            },
+            "score_states": {
+              "bounded_0_100": 2397,
+              "missing": 835
+            }
+          },
+          "HWAV": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 30,
+              "nonnegative": 3202
+            },
+            "rating_states": {
+              "other_literal_review": 170,
+              "standard_rating": 3062
+            },
+            "score_states": {
+              "bounded_0_100": 3114,
+              "missing": 118
+            }
+          },
+          "IFLD": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "nonnegative": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 92,
+              "standard_rating": 3140
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "ISTM": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 231,
+              "nonnegative": 3001
+            },
+            "rating_states": {
+              "other_literal_review": 231,
+              "standard_rating": 3001
+            },
+            "score_states": {
+              "bounded_0_100": 3001,
+              "missing": 231
+            }
+          },
+          "LNDS": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 10,
+              "nonnegative": 3222
+            },
+            "rating_states": {
+              "other_literal_review": 88,
+              "standard_rating": 3144
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "LTNG": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 10,
+              "nonnegative": 3222
+            },
+            "rating_states": {
+              "other_literal_review": 88,
+              "standard_rating": 3144
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "SWND": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 7,
+              "nonnegative": 3225
+            },
+            "rating_states": {
+              "other_literal_review": 111,
+              "standard_rating": 3121
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "TRND": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 7,
+              "nonnegative": 3225
+            },
+            "rating_states": {
+              "other_literal_review": 88,
+              "standard_rating": 3144
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "TSUN": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 3113,
+              "nonnegative": 119
+            },
+            "rating_states": {
+              "other_literal_review": 3167,
+              "standard_rating": 65
+            },
+            "score_states": {
+              "bounded_0_100": 65,
+              "missing": 3167
+            }
+          },
+          "VLCN": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 2872,
+              "nonnegative": 360
+            },
+            "rating_states": {
+              "other_literal_review": 2949,
+              "standard_rating": 283
+            },
+            "score_states": {
+              "bounded_0_100": 307,
+              "missing": 2925
+            }
+          },
+          "WFIR": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 88,
+              "nonnegative": 3144
+            },
+            "rating_states": {
+              "other_literal_review": 89,
+              "standard_rating": 3143
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "WNTW": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 2,
+              "nonnegative": 3230
+            },
+            "rating_states": {
+              "other_literal_review": 124,
+              "standard_rating": 3108
+            },
+            "score_states": {
+              "bounded_0_100": 3142,
+              "missing": 90
+            }
+          },
+          "composite": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "nonnegative": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 88,
+              "standard_rating": 3144
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          }
+        },
+        "geometry_retained": false,
+        "hazards": 18,
+        "input_rows": 3232,
+        "public_promotion": false,
+        "reported_state_counts": {
+          "AK": 30,
+          "AL": 67,
+          "AR": 75,
+          "AS": 3,
+          "AZ": 15,
+          "CA": 58,
+          "CO": 64,
+          "CT": 9,
+          "DC": 1,
+          "DE": 3,
+          "FL": 67,
+          "GA": 159,
+          "GU": 1,
+          "HI": 5,
+          "IA": 99,
+          "ID": 44,
+          "IL": 102,
+          "IN": 92,
+          "KS": 105,
+          "KY": 120,
+          "LA": 64,
+          "MA": 14,
+          "MD": 24,
+          "ME": 16,
+          "MI": 83,
+          "MN": 87,
+          "MO": 115,
+          "MP": 3,
+          "MS": 82,
+          "MT": 56,
+          "NC": 100,
+          "ND": 53,
+          "NE": 93,
+          "NH": 10,
+          "NJ": 21,
+          "NM": 33,
+          "NV": 17,
+          "NY": 62,
+          "OH": 88,
+          "OK": 77,
+          "OR": 36,
+          "PA": 67,
+          "PR": 78,
+          "RI": 5,
+          "SC": 46,
+          "SD": 66,
+          "TN": 95,
+          "TX": 254,
+          "UT": 29,
+          "VA": 133,
+          "VI": 3,
+          "VT": 14,
+          "WA": 39,
+          "WI": 72,
+          "WV": 55,
+          "WY": 23
+        },
+        "reported_version_literals": [
+          "December 2025"
+        ],
+        "scope": "County-level publisher-selected attributes, not facilities, parcel-level flood zones, actual losses, underwriting decisions or individualized property risk. Nulls and nonstandard literals preserved, not converted to zero.",
+        "selected_field_count": 68,
+        "stored_rows": 3232
+      }
     },
     {
       "id": "FS-085",
@@ -4845,15 +5286,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 62,
-      "source_observations": 118050316,
+      "publisher_releases": 63,
+      "source_observations": 118053548,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
-      "derived_candidate_observations": 23520,
+      "derived_candidate_observations": 28722,
       "aggregate_evidence_releases": 8,
       "aggregate_source_rows_screened": 40787611,
-      "payload_files": 226,
-      "payload_bytes": 10954223709,
+      "payload_files": 230,
+      "payload_bytes": 10961430707,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -4865,7 +5306,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 226,
+    "checksum_verified_payloads_across_evidence": 230,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -4887,7 +5328,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion.",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted.",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -4957,6 +5398,29 @@
       },
       "payload_sha256_recomputed": false
     },
-    "consolidated_metadata_audit_for_226": "pending"
+    "consolidated_metadata_audit_for_226": {
+      "status": "PASS",
+      "run": 46438700071,
+      "job": 141917808965,
+      "totals": {
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "derived_candidate_observations": 23520,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10954223709,
+        "payload_files": 226,
+        "publisher_releases": 62,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118050316,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
+    "latest_census_geography_acquisition_run": 46442998008,
+    "latest_fema_county_acquisition_run": 46443435926,
+    "consolidated_metadata_audit_for_230": "pending"
   }
 }
