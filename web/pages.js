@@ -1087,7 +1087,8 @@ async function historicalCapacityDiscovery(p,signal,epoch){
         status.dataset.evidence="ready";status.dataset.total=String(filtered.length);
         status.textContent=N.format(filtered.length)+" matching reports of "+N.format(records.length)+" in the published subset for "+period.replace("/"," to ")+" and the selected jurisdiction.";
         if(filtered.length){
-            const rows=filtered.slice((current-1)*limit,current*limit).map(({provider,row,n})=>[
+            const visible=filtered.slice((current-1)*limit,current*limit);
+            const rows=visible.map(({provider,row,n})=>[
                 add(el("div"),anchor(provider.name,route("detail",{source:source.key,id:provider.ccn,state:provider.state,section:"services",report:row.report_key,return:localResearchReturn(location.hash)})),el("small",provider.ccn+" · "+provider.state)),
                 n===null?"Not reported":N.format(n),row.report_key
             ]);
@@ -1098,7 +1099,21 @@ async function historicalCapacityDiscovery(p,signal,epoch){
             pager.append(el("span","Page "+current+" of "+N.format(pages)));
             if(current>1)pager.append(anchor("Previous",route("historical-capacity",{...params,page:current-1})));
             if(current<pages)pager.append(anchor("Next",route("historical-capacity",{...params,page:current+1})));
-            app.append(el("p","Results are alphabetical. Unusually large cost-report values can appear; check the referenced CMS report before using them for decisions.","intro"),results,pager);
+            const exportPage=el("button","Export this results page (CSV)");exportPage.type="button";
+            exportPage.addEventListener("click",()=>{
+                if(epoch!==sequence||signal.aborted||!exportPage.isConnected)return;
+                const formNumber=pin.form==="hospital"?"CMS-2552-10":"CMS-2540-10";
+                const headers=["facility_name","ccn","state","cms_form","period_begin","period_end","cms_report_id",
+                    "available_beds_at_period_end","availability_status","report_url"];
+                const csv=visible.map(({provider,row,n})=>{
+                    const target=route("detail",{source:source.key,id:row.ccn,state:row.state,section:"services",report:row.report_key,report_pack:pin.payload});
+                    return [provider.name,row.ccn,row.state,formNumber,row.period_begin,row.period_end,row.report_key,n,
+                        n===null?"not_reported":n===0?"reported_zero":"reported_positive",new URL(target,"https://jeremyhennessy.github.io/FacilitySignal/").href];
+                });
+                downloadResearchCsv("facilitysignal-historical-beds-"+pin.form+"-"+dates.join("_")+"-page-"+current+".csv",[headers,...csv]);
+            });
+            app.append(el("p","Results are alphabetical. Unusually large cost-report values can appear; check the referenced CMS report before using them for decisions.","intro"),results,pager,
+                add(el("div",undefined,"links"),exportPage),el("p","Exports only these "+N.format(visible.length)+" historical report rows. Import CCNs as text to retain leading zeros.","intro"));
         }else app.append(el("p","No matching reports for these filters. Unmatched providers and unreported values do not imply zero beds.","notice"));
         const saveNote="Open a result to bookmark the exact report. To save the facility instead, use Summary → Save to research portfolio.";
         app.append(el("p","Only matched historical reports are searched. Not reported is separate from a reported zero. "+saveNote,"intro"),traces);

@@ -135,3 +135,7 @@ Add a handoff from Hospital infrastructure to a collapsed documentary explanatio
 ### Provider directory to historical bed search — 2026-11-30 UTC
 
 From the public hospital or nursing-home directory, open the existing qualified historical cost-report search with only the matching form and jurisdiction carried over. Fiscal dates and any historical measure threshold remain explicit choices; directory text searches and current reported capacity are not historical filters. The history view links back to the matching public directory. Other families and malformed scopes get no shortcut. No new source data, money, storage, or capacity attribution.
+
+### Bounded historical bed search exports — 2026-11-30 UTC
+
+Export only the currently visible page (at most 25 exact qualified CMS report rows) after an explicit form, period and query. Include the existing site's exact report identity, fiscal dates, available-bed value, reported/not-reported status, and edition-pinned public dossier link. A blank value does not mean zero. Do not include monetary costs, hidden report rows, separate source archives, or imply current occupancy. No new data, requests, storage, or changed historical qualification.
