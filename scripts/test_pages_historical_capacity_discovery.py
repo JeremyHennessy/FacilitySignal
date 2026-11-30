@@ -160,6 +160,36 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
             assert not errors
             page.get_by_role("link",name="Open saved portfolio").click()
             expect(page.locator(".portfolio-count")).to_contain_text("2 saved source records")
+            for family in ("hospital","nursing"):
+                original=entry+"#facilities?"+urlencode({"source":family,"state":"NY","field":"name","q":"medical"})
+                page.goto(original)
+                bridge=page.get_by_role("link",name="Search historical available beds")
+                assert bridge.get_attribute("href")=="#historical-capacity?source="+family+"&state=NY"
+                page.screenshot(path=str(OUT/f"{width}-{family}-directory-start.png"),animations="disabled")
+                with page.expect_response(lambda r:r.url==base+PACKS[family]+"?v="+PINS[family][:16]) as projected:
+                    bridge.click()
+                assert sha256(projected.value.body()).hexdigest()==PINS[family]
+                expect(page.locator(STATUS)).to_have_attribute("data-evidence","choose-period")
+                expect(page.locator(".historical-capacity-source select")).to_have_value(family)
+                expect(page.locator(".historical-capacity-filters select[name=state]")).to_have_value("NY")
+                expect(page.locator(".historical-capacity-filters select[name=period]")).to_have_value("")
+                back=page.get_by_role("link",name="Open "+("hospital" if family=="hospital" else "nursing-home")+" provider directory")
+                assert back.get_attribute("href")=="#facilities?source="+family+"&state=NY"
+                page.locator(".historical-capacity-filters select[name=period]").select_option(PERIOD)
+                page.get_by_role("button",name="Find matching reports").click()
+                expect(page.locator(STATUS)).to_have_attribute("data-total",str(len(query_rows(family,state="NY"))))
+                expect(page.locator(RESULTS)).to_be_visible()
+                page.screenshot(path=str(OUT/f"{width}-{family}-directory-handoff.png"),animations="disabled")
+                back.click()
+                expect(page.get_by_role("heading",name="Facilities",exact=True)).to_be_visible()
+                assert parse_qs(urlsplit(page.url).fragment.split("?",1)[1])=={"source":[family],"state":["NY"]}
+                page.go_back()
+                expect(page.locator(RESULTS)).to_be_visible()
+            for bad in ("#facilities?source=rehabilitation&state=NY","#facilities?source=nursing&state=NYC","#facilities?source=unknown&state=NY","#citations?source=nursing-health&state=NY"):
+                page.goto(entry+bad)
+                expect(page.get_by_role("heading",name="Nursing home citations" if "citations" in bad else "Facilities",exact=True)).to_be_visible()
+                expect(page.get_by_role("link",name="Search historical available beds")).to_have_count(0)
+            assert not errors
             ctx.close()
 
         page=browser.new_page(viewport={"width":390,"height":900})
