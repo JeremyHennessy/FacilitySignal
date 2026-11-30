@@ -33,7 +33,7 @@ NUM = ["RISK_SCORE","EAL_SCORE","EAL_VALB"] + [f"{h}_RISKS" for h in HAZARDS] + 
 FIELDS = ["OBJECTID", *TEXT, *NUM]
 MAX_ROWS = 5000
 MAX_BYTES = 5_000_000
-CHUNK = 350
+CHUNK = 75
 RATINGS = {"Very High","Relatively High","Relatively Moderate","Relatively Low","Very Low"}
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
