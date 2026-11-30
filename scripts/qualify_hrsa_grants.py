@@ -24,9 +24,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
+class QualificationError(ValueError):
+    pass
+
 def require(ok, reason):
     if not ok:
-        raise ValueError(reason)
+        raise QualificationError(reason)
 
 def acquire(url, path):
     require(url in LIMITS, "url")
@@ -109,13 +112,20 @@ def main():
     try:
         with tempfile.TemporaryDirectory(prefix="fs-hrsa-grants-") as tmp:
             d, c = Path(tmp)/"metadata.xlsx", Path(tmp)/"active.csv"
+            result["stage"] = "dictionary_download"
             result["dictionary_receipt"] = acquire(DICT, d)
+            result["stage"] = "csv_download"
             result["csv_receipt"] = acquire(CSV, c)
+            result["stage"] = "csv_structure"
             result["profile"] = inspect_csv(c)
+            result["stage"] = "dictionary_structure"
             result["dictionary"] = inspect_dictionary(d, [x["header"] for x in result["profile"]["fields"]])
+            result["stage"] = "complete"
             result["status"] = "structural_screen_pass"
     except Exception as exc:
         result["error_class"] = type(exc).__name__
+        if isinstance(exc, QualificationError):
+            result["qualification_reason"] = str(exc)
         if isinstance(exc, urllib.error.HTTPError):
             result["http_status"] = exc.code
     args.audit.write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")

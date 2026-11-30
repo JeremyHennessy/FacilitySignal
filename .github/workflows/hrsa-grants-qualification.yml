@@ -4,6 +4,7 @@ on:
     branches: [diagnostics/hrsa-grants-fs061-20261130]
     paths:
       - '.github/workflows/hrsa-grants-qualification.yml'
+      - 'scripts/qualify_hrsa_grants.py'
 permissions:
   contents: read
 concurrency:
