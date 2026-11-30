@@ -189,9 +189,11 @@ def water_benchmark_entry(context,base,width,utm):
     page.get_by_role("heading",name="Minnesota boiler registration research").wait_for()
     assert [c.locator("dd").all_inner_texts() for c in panel.locator(".water-benchmark-type").all()]==expected
     page.go_back()
-    page.wait_for_url("**#industry?state=NY")
+    # Use the actual fragment, not a glob match for the literal query delimiter.
+    assert urlsplit(page.url).fragment=="industry?state=NY",page.url
+    expect(page.locator('select[name="state"]')).to_have_value("NY")
     panel.wait_for()
-    assert panel.locator(".water-benchmark-type").count()==3
+    assert [c.locator("dd").all_inner_texts() for c in panel.locator(".water-benchmark-type").all()]==expected
     page.close()
     return {"width":width,"route":"industry?state=NY","entry":label,"fresh_and_warm":True,"facts":3,"screenshots":2}
 
