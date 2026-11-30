@@ -1,0 +1,81 @@
+{
+  "source_id": "FS-044",
+  "reporting_year": 2024,
+  "publication_date": "2026-07-15",
+  "rights": "Public Domain (each CDC Stacks catalog)",
+  "grain": "national/state aggregate technical tables, not provider-level",
+  "files": [
+    {
+      "id": 258488,
+      "metric": "SIR",
+      "setting": "acute_care",
+      "sha512": "3d560cee0527072dddc9e39d238c2bacf1d69d5dc0436fd0f68242db6a9280ccbf1eae382e61588371a89cd63fb1a184044a271d96c1134b78ee962ce2516b54",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258488",
+      "url": "https://stacks.cdc.gov/view/cdc/258488/cdc_258488_DS1.xlsx"
+    },
+    {
+      "id": 258489,
+      "metric": "SIR",
+      "setting": "critical_access",
+      "sha512": "571ef2e07253d5bb3a384b956cbd1f40c7879db8430effcbccf51eb040cfd46c7010e9cade49d2de904620510102d81024c3b6ad33fbfdc10e7a50a8348b901c",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258489",
+      "url": "https://stacks.cdc.gov/view/cdc/258489/cdc_258489_DS1.xlsx"
+    },
+    {
+      "id": 258490,
+      "metric": "SIR",
+      "setting": "inpatient_rehabilitation",
+      "sha512": "33dd515d8016c003ead51171213afbf5435410cfa629172d441e6374dd8036a0130f359983990885b251a22dde7fd19ced695676edc7d33099ec0faabeec7c7b",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258490",
+      "url": "https://stacks.cdc.gov/view/cdc/258490/cdc_258490_DS1.xlsx"
+    },
+    {
+      "id": 258491,
+      "metric": "SIR",
+      "setting": "long_term_acute",
+      "sha512": "27bff892ceba2924e9d9f10fd2558c5f6b9eabfdfeeaf9e7d166e38cd7a30c73fb0027cdde16904f2f721fb4670077ee1409d0fbfd954749d3793d21a65b7568",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258491",
+      "url": "https://stacks.cdc.gov/view/cdc/258491/cdc_258491_DS1.xlsx"
+    },
+    {
+      "id": 258492,
+      "metric": "SIR",
+      "setting": "pediatric_oncology",
+      "sha512": "b12ea6588742b7ce6c575ffa5782397c3fdc1b96dfeb5491bbbf33d4a28f2d1556b493ff466de22802f577ccc93cf6daad8815e1455b0e74dadbb1a43618fbb6",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258492",
+      "url": "https://stacks.cdc.gov/view/cdc/258492/cdc_258492_DS1.xlsx"
+    },
+    {
+      "id": 258493,
+      "metric": "SUR",
+      "setting": "acute_care",
+      "sha512": "8f60c9aa3b0c2191b68168b9ed6c3332c27376db6e2901276e44e43c0e909ebc33050eb935f65fb2a7986e1e86f046832895a9fb26130adf572de2ea8dcf6d51",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258493",
+      "url": "https://stacks.cdc.gov/view/cdc/258493/cdc_258493_DS1.xlsx"
+    },
+    {
+      "id": 258494,
+      "metric": "SUR",
+      "setting": "critical_access",
+      "sha512": "209328786221eea7b004b83f7bfb84870c20ffb703729fde1c37a84a0193c21e698f23e750e7fb43d7634f039e1ee5cdbcf999107f8b64d7c7827c62b1871185",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258494",
+      "url": "https://stacks.cdc.gov/view/cdc/258494/cdc_258494_DS1.xlsx"
+    },
+    {
+      "id": 258495,
+      "metric": "SUR",
+      "setting": "inpatient_rehabilitation",
+      "sha512": "5fc8e462919ace80cb3477dfbdfb6cfeacce3dddb8d03eaef96687ab68ac365e2a1b26af7ef547d09cd680e1189da6a9759dc5b3c2f8ffd75764c37ceea469d6",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258495",
+      "url": "https://stacks.cdc.gov/view/cdc/258495/cdc_258495_DS1.xlsx"
+    },
+    {
+      "id": 258496,
+      "metric": "SUR",
+      "setting": "long_term_acute",
+      "sha512": "301d26b1166cdb0e2d161c2c0d3d360ceada00fbe205196efb787a2dde7f5223e407c38b98d8b18dddb36e03893e735607649cd6a31521c79055554187a6ab0c",
+      "catalog": "https://stacks.cdc.gov/view/cdc/258496",
+      "url": "https://stacks.cdc.gov/view/cdc/258496/cdc_258496_DS1.xlsx"
+    }
+  ]
+}
