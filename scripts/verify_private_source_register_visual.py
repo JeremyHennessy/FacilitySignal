@@ -20,7 +20,10 @@ def run(base):
             page.get_by_role("heading",name="Source register",exact=True).wait_for()
             data=page.evaluate("async()=>Array.from(new Uint8Array(await (await fetch('research/coverage_status.json')).arrayBuffer()))")
             assert hashlib.sha256(bytes(data)).hexdigest()==hashlib.sha256(raw).hexdigest(),"loaded coverage SHA mismatch"
-            for ident,rule in plan["sources"].items():
+            checks=dict(plan["sources"])
+            if overlay.get("FS-044",{}).get("status")=="partial_structural_qualification":
+                checks["FS-044"]={"display_status":"partial_structural_qualification"}
+            for ident,rule in checks.items():
                 page.goto(base+"#sources?"+urlencode({"q":ident}))
                 row=page.locator("tbody tr").filter(has_text=ident);row.wait_for()
                 assert row.count()==1
@@ -39,7 +42,7 @@ def run(base):
                     wrap.evaluate("e=>e.scrollLeft=0")
                 else:
                     assert not hint.is_visible(),ident
-                if ident in ("FS-004","FS-009","FS-019","FS-049","FS-050","FS-052","FS-053","FS-055","FS-060","FS-062","FS-067","FS-070","FS-080","FS-084","FS-105","FS-150","FS-157"):
+                if ident in ("FS-004","FS-009","FS-019","FS-044","FS-049","FS-050","FS-052","FS-053","FS-055","FS-060","FS-062","FS-067","FS-070","FS-080","FS-084","FS-105","FS-150","FS-157"):
                     page.screenshot(path=str(OUT/f"{width}-{ident}.png"),full_page=True)
                 seen.append({"width":width,"source":ident,"status":rule["display_status"]})
             ctx.close()
