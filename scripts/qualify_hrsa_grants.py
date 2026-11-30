@@ -57,20 +57,28 @@ def inspect_csv(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.reader(f, strict=True)
         header = next(reader)
-        require(0 < len(header) <= 250 and all(x.strip() and len(x) <= 150 for x in header), "header")
-        require(len({x.strip().casefold() for x in header}) == len(header), "duplicate header")
-        require(all("\n" not in x and "\r" not in x for x in header), "header newline")
-        nonblank = [0] * len(header)
+        # 2026-11-30 bounded publisher diagnostic found exactly one unnamed
+        # trailing column (ordinal 30). Accept it only if every record proves
+        # that it is empty; do not fabricate a field name or accept inner blanks.
+        trailing_empty = len(header) == 30 and header[-1] == ""
+        named = header[:-1] if trailing_empty else header
+        require(0 < len(named) <= 250 and all(x.strip() and len(x) <= 150 for x in named), "header")
+        require(len({x.strip().casefold() for x in named}) == len(named), "duplicate header")
+        require(all("\n" not in x and "\r" not in x for x in named), "header newline")
+        nonblank = [0] * len(named)
         rows = 0
         for row in reader:
             rows += 1
             require(rows <= MAX_ROWS and len(row) == len(header), "row width or bound")
-            for i, value in enumerate(row):
+            if trailing_empty:
+                require(row[-1] == "", "unnamed trailing column contains data")
+            for i, value in enumerate(row[:len(named)]):
                 nonblank[i] += bool(value.strip())
         require(rows > 0, "empty CSV")
-        return {"rows": rows, "columns": len(header), "fields": [
+        return {"rows": rows, "columns": len(header), "named_columns": len(named),
+            "excluded_empty_trailing_ordinal": 30 if trailing_empty else None, "fields": [
             {"ordinal": i+1, "header": x, "nonblank": n, "blank": rows-n}
-            for i, (x, n) in enumerate(zip(header, nonblank))]}
+            for i, (x, n) in enumerate(zip(named, nonblank))]}
 
 def inspect_dictionary(path, headers):
     with zipfile.ZipFile(path) as z:

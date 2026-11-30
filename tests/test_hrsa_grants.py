@@ -21,6 +21,24 @@ class GrantStructuralTests(unittest.TestCase):
                 p.write_text(data, encoding="utf-8")
                 with self.assertRaises(ValueError):
                     inspect_csv(p)
+    def test_exact_trailing_empty_column_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/"test.csv"
+            header = ",".join("Field"+str(i) for i in range(29))
+            row = ",".join("x" for _ in range(29))
+            p.write_text(header+",\n"+row+",\n", encoding="utf-8")
+            r = inspect_csv(p)
+            self.assertEqual(r["columns"], 30)
+            self.assertEqual(r["named_columns"], 29)
+            self.assertEqual(r["excluded_empty_trailing_ordinal"], 30)
+            self.assertEqual(len(r["fields"]), 29)
+            for bad in (header+",\n"+row+",PRIVATE\n",
+                        header+",\n"+row+"\n",
+                        "A,,B\nx,,y\n", "A,B,\nx,y,\n"):
+                p.write_text(bad, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    inspect_csv(p)
+
     def test_dictionary_locations_not_values(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)/"test.xlsx"
