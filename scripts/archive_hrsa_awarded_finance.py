@@ -27,7 +27,7 @@ STATES=("missing_ccn","invalid_ccn","missing_or_unrecognized_state",
         "ambiguous_corroboration","unique_corroborated_candidate")
 # Keep this source-specific and deliberately narrower than the program-only cohort.
 # Exclude individuals, sole proprietorships, ambiguous Other and partnerships.
-INSTITUTIONS=prior.ORGANIZATIONAL_CLASSES-{"Partnership"}
+INSTITUTIONS=prior.ORGANIZATIONAL_CLASSES-{"Partnership","For Profit: General","For Profit: Small Business"}
 MAX_CENTS=10**17
 
 def money(value):
@@ -162,33 +162,40 @@ def run(store,national,root):
     proof=json.loads((prior.REPO/"research"/prior.EDITION_PINS["awarded"]).read_text())
     require(proof["status"]=="structural_screen_pass","HRSA finance source qualification")
     url,meta_url,limit=prior.SOURCES["awarded"]
-    # A new projection is necessary: the program-only archive intentionally
-    # omitted both amounts and CCN. Retrieve exactly the prior qualified edition.
-    d=root/"metadata.xlsx"; c=root/"source.csv"
-    metadata=prior.acquire(meta_url,2_000_000,d,proof["dictionary_receipt"])
-    meanings=review(d,proof)
-    require(meanings["status"]=="dictionary_definition_extraction_pass"
-            and meanings["fields"]["Financial Assistance"]["metadata"]["Data Type"]=="money"
-            and meanings["fields"]["CCN"]["metadata"]["Physical Column Name"]=="GRANTEE_CMS_CERT_NUM",
-            "HRSA finance dictionary contract")
-    raw=prior.acquire(url,limit,c,proof["csv_receipt"])
+    # Check immutable projection identity before any source download.
     index,pins,coverage=frs.load_directory()
-    rows,pairs,profile=scan(c,[x["header"] for x in proof["profile"]["fields"]],index,proof["profile"]["rows"])
-    require(sha(c)==raw["sha256"] and sha(d)==metadata["sha256"],"HRSA finance source digest drift")
-    c.unlink();d.unlink()
-    identity={"cohort":"awarded","csv_sha256":raw["sha256"],"dictionary_sha256":metadata["sha256"],
+    identity={"cohort":"awarded","csv_sha256":proof["csv_receipt"]["sha256"],
+              "dictionary_sha256":proof["dictionary_receipt"]["sha256"],
               "directory_pins":pins,"projector_version":1,"scope":"institutional financial extension"}
     digest=hashlib.sha256(json.dumps(identity,sort_keys=True,separators=(",",":")).encode()).hexdigest()
-    source={"kind":"hrsa_awarded_financial_derived_extension","sha256":digest,
-            "identity":identity,"csv":raw,"metadata":metadata,
-            "catalog":"https://catalog.data.gov/dataset/grants","retrieved_at":datetime.now(timezone.utc).isoformat()}
-    out=root/"projection.sqlite3"
-    summary={**project(rows,pairs,out),**profile,"directory_dispositions":coverage}
     rec=storage.existing(store,KEY,digest)
     if rec:
-        require(rec["summary"]==summary and rec["publisher"]["identity"]==identity,
+        summary=rec["summary"]
+        require(rec["publisher"]["identity"]==identity
+                and summary["input_rows"]==proof["profile"]["rows"]
+                and summary["additional_unique_publisher_observations"]==0,
                 "HRSA finance prior receipt drift")
     else:
+        # The program-only archive omitted both amounts and CCN. This is a new
+        # projection from exactly the prior qualified edition, not another
+        # program-cohort transfer.
+        d=root/"metadata.xlsx"; c=root/"source.csv"
+        metadata=prior.acquire(meta_url,2_000_000,d,proof["dictionary_receipt"])
+        meanings=review(d,proof)
+        require(meanings["status"]=="dictionary_definition_extraction_pass"
+                and meanings["fields"]["Financial Assistance"]["metadata"]["Data Type"]=="money"
+                and meanings["fields"]["CCN"]["metadata"]["Physical Column Name"]=="GRANTEE_CMS_CERT_NUM",
+                "HRSA finance dictionary contract")
+        raw=prior.acquire(url,limit,c,proof["csv_receipt"])
+        rows,pairs,profile=scan(c,[x["header"] for x in proof["profile"]["fields"]],index,proof["profile"]["rows"])
+        require(sha(c)==raw["sha256"]==identity["csv_sha256"] and
+                sha(d)==metadata["sha256"]==identity["dictionary_sha256"],"HRSA finance source digest drift")
+        c.unlink();d.unlink()
+        source={"kind":"hrsa_awarded_financial_derived_extension","sha256":digest,
+                "identity":identity,"csv":raw,"metadata":metadata,
+                "catalog":"https://catalog.data.gov/dataset/grants","retrieved_at":datetime.now(timezone.utc).isoformat()}
+        out=root/"projection.sqlite3"
+        summary={**project(rows,pairs,out),**profile,"directory_dispositions":coverage}
         audit={"publisher":source,"summary":summary,"projection_sha256":sha(out),
                "projection_bytes":out.stat().st_size,"reuse_review":"pending","public_promotion":False}
         rec=storage.publish(store,KEY,source,out,audit,root,national)
