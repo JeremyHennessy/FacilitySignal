@@ -1,10 +1,5 @@
 name: FacilitySignal Census hospital address-range pilot
 on:
-  pull_request:
-    paths:
-      - scripts/qualify_census_hospital_geography.py
-      - tests/test_census_hospital_geography.py
-      - .github/workflows/qualify-census-hospital-geography.yml
   workflow_dispatch:
 permissions:
   contents: read
