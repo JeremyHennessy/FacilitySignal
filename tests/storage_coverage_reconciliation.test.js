@@ -12,7 +12,7 @@ for(const [name,mutate] of [['duplicate receipt',d=>d.inventory.receipts.push(d.
 
 test('FS-039 private scope and persisted reconciliation match',()=>{const row=output.sources.find(x=>x.id==='FS-039');assert.equal(row.qualification,'private_organizational_projection_qualified');assert.equal(row.storage,'private_archive_partial');assert.equal(row.evidence[0].observations,71270);assert.equal(output.register_storage_counts.no_pinned_source_projection,121);const {baseline_commit,input_git_blob_shas,offline_validation_checks,...saved}=require('../docs/storage_coverage_reconciliation_20261126.json');assert.deepEqual(output,saved);});
 
-test('FS-041 structural screening does not imply private archive retention',()=>{const row=output.sources.find(x=>x.id==='FS-041');assert.equal(row.historical_status,'aggregate_screening_qualified');assert.equal(row.qualification,'aggregate_screening_qualified');assert.equal(row.storage,'no_pinned_source_projection');assert.deepEqual(row.evidence,[]);assert.equal(output.discovery_only_entries,111);});
+test('FS-041 structural screening does not imply private archive retention',()=>{const row=output.sources.find(x=>x.id==='FS-041');assert.equal(row.historical_status,'aggregate_screening_qualified');assert.equal(row.qualification,'aggregate_screening_qualified');assert.equal(row.storage,'no_pinned_source_projection');assert.deepEqual(row.evidence,[]);assert.equal(output.discovery_only_entries,110);});
 
 test('FS-042 separate quality grains are not a private archive',()=>{const row=output.sources.find(x=>x.id==='FS-042');assert.equal(row.qualification,'aggregate_screening_qualified');assert.equal(row.storage,'no_pinned_source_projection');assert.deepEqual(row.evidence,[]);});
 
@@ -42,3 +42,5 @@ test('EPA WUI reference stays separate from facility observations',()=>{const ro
 test('USGS source structure candidates and denied OSHA access remain distinct',()=>{const u=output.sources.find(x=>x.id==='FS-019'),o=output.sources.find(x=>x.id==='FS-071');assert.equal(u.evidence[0].observations,974);assert.equal(u.qualification,'private_structure_candidate_projection_qualified');assert.equal(o.blocked,true);assert.equal(o.evidence.length,0);});
 
 test('ICIS-Air historical program scope remains private',()=>{const row=output.sources.find(x=>x.id==='FS-067');assert.equal(row.storage,'private_archive_partial');assert.equal(row.evidence[0].observations,93);assert.equal(row.evidence[0].receipt_run,46504422092);assert.match(row.limit,/No confirmed site/);});
+
+test('FS-044 publisher workbooks are structural only',()=>{const row=output.sources.find(x=>x.id==='FS-044');assert.equal(row.qualification,'partial_structural_qualification');assert.equal(row.storage,'no_pinned_source_projection');assert.deepEqual(row.evidence,[]);});

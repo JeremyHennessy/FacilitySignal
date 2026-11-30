@@ -1,0 +1,2362 @@
+{
+  "candidate_commit": "607b573bdad807c27c0f6524b4291c1179a4e966",
+  "merged_commit": "af5494c761df5b93aaaf4b477ef767fea3c0876a",
+  "run": 46527712750,
+  "job": 142233092845,
+  "regression_run": 46527712772,
+  "source_scope": "public-domain aggregate structural evidence only",
+  "passed": 9,
+  "publication_date": "2026-07-15",
+  "reporting_year": 2024,
+  "results": [
+    {
+      "bytes": 679123,
+      "id": 258488,
+      "metric": "SIR",
+      "retained_source_rows": 0,
+      "setting": "acute_care",
+      "sha256": "4671ad45060bc4744832c52fbcec224e79682c5b3fb9cbc5f9773a11741e81e2",
+      "sha512": "3d560cee0527072dddc9e39d238c2bacf1d69d5dc0436fd0f68242db6a9280ccbf1eae382e61588371a89cd63fb1a184044a271d96c1134b78ee962ce2516b54",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 30
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 36,
+          "nonempty_rows": 14,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 82
+          },
+          "dimension_columns": 22,
+          "dimension_rows": 94,
+          "nonempty_rows": 67,
+          "sheet": "Table of Contents",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 268,
+            "s": 182
+          },
+          "dimension_columns": 15,
+          "dimension_rows": 63,
+          "nonempty_rows": 60,
+          "sheet": "Table 1a-CLABSI",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 215,
+            "s": 179
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 61,
+          "nonempty_rows": 60,
+          "sheet": "Table 1b-CAUTI",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 206,
+            "s": 188
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 69,
+          "nonempty_rows": 60,
+          "sheet": "Table 1c-VAE ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 109,
+            "s": 172
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 59,
+          "nonempty_rows": 59,
+          "sheet": "Table 1d-COLO",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 109,
+            "s": 172
+          },
+          "dimension_columns": 9,
+          "dimension_rows": 59,
+          "nonempty_rows": 59,
+          "sheet": "Table 1d-HYST",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 56,
+            "s": 169
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 60,
+          "nonempty_rows": 59,
+          "sheet": "Table 1e-MRSA",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 56,
+            "s": 169
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 60,
+          "nonempty_rows": 59,
+          "sheet": "Table 1f-CDI",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 23
+          },
+          "dimension_columns": 20,
+          "dimension_rows": 35,
+          "nonempty_rows": 23,
+          "sheet": "Table 1g Footnotes",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 339,
+            "s": 47
+          },
+          "dimension_columns": 39,
+          "dimension_rows": 50,
+          "nonempty_rows": 26,
+          "sheet": "Table 2a-NAT'L DA Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 1050,
+            "s": 668
+          },
+          "dimension_columns": 26,
+          "dimension_rows": 98,
+          "nonempty_rows": 95,
+          "sheet": "Table 2a-i-NAT'L DA Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 947,
+            "s": 719
+          },
+          "dimension_columns": 26,
+          "dimension_rows": 113,
+          "nonempty_rows": 94,
+          "sheet": "Table 2a-ii-NAT'L DA Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 396,
+            "s": 401
+          },
+          "dimension_columns": 27,
+          "dimension_rows": 68,
+          "nonempty_rows": 49,
+          "sheet": "Table 2a-iii-NAT'L DA Data  ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 85,
+            "s": 34
+          },
+          "dimension_columns": 40,
+          "dimension_rows": 50,
+          "nonempty_rows": 15,
+          "sheet": "Table 2b-NAT'L LABID Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 937,
+            "s": 363
+          },
+          "dimension_columns": 34,
+          "dimension_rows": 56,
+          "nonempty_rows": 52,
+          "sheet": "Table 2c-NAT'L SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 323,
+            "s": 979
+          },
+          "dimension_columns": 32,
+          "dimension_rows": 60,
+          "nonempty_rows": 53,
+          "sheet": "Table 2d-NAT'L SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 650,
+            "s": 320
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 77,
+          "nonempty_rows": 73,
+          "sheet": "Table 3a-State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 581,
+            "s": 331
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 80,
+          "nonempty_rows": 70,
+          "sheet": "Table 3b-State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 610,
+            "s": 301
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 79,
+          "nonempty_rows": 69,
+          "sheet": "Table 3c-State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 372,
+            "s": 540
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 73,
+          "nonempty_rows": 70,
+          "sheet": "Table 3d-State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 652,
+            "s": 318
+          },
+          "dimension_columns": 19,
+          "dimension_rows": 75,
+          "nonempty_rows": 73,
+          "sheet": "Table 4a-State CAUTI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 610,
+            "s": 301
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 73,
+          "nonempty_rows": 69,
+          "sheet": "Table 4b-State CAUTI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 638,
+            "s": 273
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 196,
+          "nonempty_rows": 69,
+          "sheet": "Table 4c-State CAUTI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 536,
+            "s": 435
+          },
+          "dimension_columns": 27,
+          "dimension_rows": 79,
+          "nonempty_rows": 74,
+          "sheet": "Table 5a-State VAE Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 534,
+            "s": 377
+          },
+          "dimension_columns": 21,
+          "dimension_rows": 73,
+          "nonempty_rows": 69,
+          "sheet": "Table 5b-State VAE Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 232,
+            "s": 679
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 74,
+          "nonempty_rows": 69,
+          "sheet": "Table 5c-State VAE Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 652,
+            "s": 377
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 79,
+          "nonempty_rows": 76,
+          "sheet": "Table 6a-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 494,
+            "s": 535
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 78,
+          "nonempty_rows": 76,
+          "sheet": "Table 6b-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 546,
+            "s": 422
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6c-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 478,
+            "s": 491
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 72,
+          "nonempty_rows": 71,
+          "sheet": "Table 6d-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 142,
+            "s": 826
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6e-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 120,
+            "s": 848
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6f-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 316,
+            "s": 652
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6g-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 212,
+            "s": 756
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6h-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 152,
+            "s": 816
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6i-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 98,
+            "s": 870
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6j-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 278,
+            "s": 690
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6k-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 368,
+            "s": 600
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6l-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 272,
+            "s": 696
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6m-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 159,
+            "s": 809
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 72,
+          "nonempty_rows": 70,
+          "sheet": "Table 6n-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 156,
+            "s": 755
+          },
+          "dimension_columns": 16,
+          "dimension_rows": 70,
+          "nonempty_rows": 68,
+          "sheet": "Table 6o-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 605,
+            "s": 367
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 78,
+          "nonempty_rows": 75,
+          "sheet": "Table 7-State MRSA Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 666,
+            "s": 307
+          },
+          "dimension_columns": 23,
+          "dimension_rows": 78,
+          "nonempty_rows": 75,
+          "sheet": "Table 8-State CDI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 232,
+            "s": 69
+          },
+          "dimension_columns": 19,
+          "dimension_rows": 48,
+          "nonempty_rows": 37,
+          "sheet": "Table 9-NAT'L SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 212,
+            "s": 133
+          },
+          "dimension_columns": 12,
+          "dimension_rows": 67,
+          "nonempty_rows": 65,
+          "sheet": "Table 10a-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 212,
+            "s": 133
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 68,
+          "nonempty_rows": 65,
+          "sheet": "Table 10b-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 193,
+            "s": 152
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 67,
+          "nonempty_rows": 65,
+          "sheet": "Table 10c-State SIR Comparison ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 208,
+            "s": 137
+          },
+          "dimension_columns": 12,
+          "dimension_rows": 67,
+          "nonempty_rows": 65,
+          "sheet": "Table 10d-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 207,
+            "s": 138
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 67,
+          "nonempty_rows": 65,
+          "sheet": "Table 10e-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 212,
+            "s": 132
+          },
+          "dimension_columns": 12,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 10f-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 212,
+            "s": 132
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 10g-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 173
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 94,
+          "nonempty_rows": 89,
+          "sheet": "Appendix A",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 13
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 13,
+          "nonempty_rows": 10,
+          "sheet": "Appendix B",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 126
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 49,
+          "nonempty_rows": 46,
+          "sheet": "Appendix C",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 131
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 52,
+          "nonempty_rows": 49,
+          "sheet": "Appendix D",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 37
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 20,
+          "nonempty_rows": 17,
+          "sheet": "Appendix E",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 6
+          },
+          "dimension_columns": 12,
+          "dimension_rows": 10,
+          "nonempty_rows": 6,
+          "sheet": "Additional Resources",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258488/cdc_258488_DS1.xlsx"
+    },
+    {
+      "bytes": 333500,
+      "id": 258489,
+      "metric": "SIR",
+      "retained_source_rows": 0,
+      "setting": "critical_access",
+      "sha256": "7a5e84a4d822e5a065c427de579b98f883e1d4e9b99c011d48a54b9dc1dd198d",
+      "sha512": "571ef2e07253d5bb3a384b956cbd1f40c7879db8430effcbccf51eb040cfd46c7010e9cade49d2de904620510102d81024c3b6ad33fbfdc10e7a50a8348b901c",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 30
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 36,
+          "nonempty_rows": 14,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 66
+          },
+          "dimension_columns": 22,
+          "dimension_rows": 76,
+          "nonempty_rows": 50,
+          "sheet": "Table of Contents",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 188,
+            "s": 207
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 63,
+          "nonempty_rows": 60,
+          "sheet": "Table 1a-CLABSI",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 179,
+            "s": 215
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 62,
+          "nonempty_rows": 60,
+          "sheet": "Table 1b-CAUTI",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 116,
+            "s": 278
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 60,
+          "nonempty_rows": 60,
+          "sheet": "Table 1c-VAE ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 80,
+            "s": 201
+          },
+          "dimension_columns": 9,
+          "dimension_rows": 59,
+          "nonempty_rows": 59,
+          "sheet": "Table 1d-COLO",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 77,
+            "s": 204
+          },
+          "dimension_columns": 9,
+          "dimension_rows": 59,
+          "nonempty_rows": 59,
+          "sheet": "Table 1d-HYST",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 56,
+            "s": 169
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 60,
+          "nonempty_rows": 59,
+          "sheet": "Table 1e-MRSA",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 56,
+            "s": 169
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 60,
+          "nonempty_rows": 59,
+          "sheet": "Table 1f-CDI",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 19
+          },
+          "dimension_columns": 20,
+          "dimension_rows": 30,
+          "nonempty_rows": 19,
+          "sheet": "Table 1g Footnotes",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 143,
+            "s": 209
+          },
+          "dimension_columns": 39,
+          "dimension_rows": 33,
+          "nonempty_rows": 25,
+          "sheet": "Table 2a-NAT'L DA Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 62,
+            "s": 54
+          },
+          "dimension_columns": 40,
+          "dimension_rows": 31,
+          "nonempty_rows": 12,
+          "sheet": "Table 2b-NAT'L LABID Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 215,
+            "s": 1085
+          },
+          "dimension_columns": 32,
+          "dimension_rows": 56,
+          "nonempty_rows": 52,
+          "sheet": "Table 2c-NAT'L SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 85,
+            "s": 1217
+          },
+          "dimension_columns": 32,
+          "dimension_rows": 60,
+          "nonempty_rows": 53,
+          "sheet": "Table 2d-NAT'L SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 260,
+            "s": 710
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 77,
+          "nonempty_rows": 73,
+          "sheet": "Table 3a-State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 107,
+            "s": 806
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 81,
+          "nonempty_rows": 71,
+          "sheet": "Table 3b-State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 260,
+            "s": 653
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 81,
+          "nonempty_rows": 71,
+          "sheet": "Table 3c-State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 305,
+            "s": 665
+          },
+          "dimension_columns": 19,
+          "dimension_rows": 75,
+          "nonempty_rows": 73,
+          "sheet": "Table 4a-State CAUTI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 139,
+            "s": 774
+          },
+          "dimension_columns": 16,
+          "dimension_rows": 75,
+          "nonempty_rows": 71,
+          "sheet": "Table 4b-State CAUTI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 305,
+            "s": 608
+          },
+          "dimension_columns": 16,
+          "dimension_rows": 198,
+          "nonempty_rows": 71,
+          "sheet": "Table 4c-State CAUTI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 89,
+            "s": 882
+          },
+          "dimension_columns": 19,
+          "dimension_rows": 79,
+          "nonempty_rows": 74,
+          "sheet": "Table 5a-State VAE Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 80,
+            "s": 830
+          },
+          "dimension_columns": 16,
+          "dimension_rows": 72,
+          "nonempty_rows": 68,
+          "sheet": "Table 5b-State VAE Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 62,
+            "s": 849
+          },
+          "dimension_columns": 16,
+          "dimension_rows": 74,
+          "nonempty_rows": 69,
+          "sheet": "Table 5c-State VAE Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 202,
+            "s": 827
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 79,
+          "nonempty_rows": 76,
+          "sheet": "Table 6a-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 134,
+            "s": 896
+          },
+          "dimension_columns": 21,
+          "dimension_rows": 78,
+          "nonempty_rows": 76,
+          "sheet": "Table 6b-State SSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 255,
+            "s": 717
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 78,
+          "nonempty_rows": 75,
+          "sheet": "Table 7-State MRSA Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 347,
+            "s": 625
+          },
+          "dimension_columns": 23,
+          "dimension_rows": 78,
+          "nonempty_rows": 75,
+          "sheet": "Table 8-State CDI Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 178,
+            "s": 108
+          },
+          "dimension_columns": 20,
+          "dimension_rows": 45,
+          "nonempty_rows": 33,
+          "sheet": "Table 9-NAT'L SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 89,
+            "s": 255
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 10a-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 152,
+            "s": 192
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 10b-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 4,
+            "s": 340
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 10c-State SIR Comparison ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 67,
+            "s": 278
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 67,
+          "nonempty_rows": 65,
+          "sheet": "Table 10d-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 4,
+            "s": 341
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 67,
+          "nonempty_rows": 65,
+          "sheet": "Table 10e-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 85,
+            "s": 259
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 10f-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 158,
+            "s": 186
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 10g-State SIR Comparison ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 13
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 13,
+          "nonempty_rows": 8,
+          "sheet": "Appendix A",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 13
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 13,
+          "nonempty_rows": 10,
+          "sheet": "Appendix B",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 123
+          },
+          "dimension_columns": 3,
+          "dimension_rows": 48,
+          "nonempty_rows": 45,
+          "sheet": "Appendix C",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 131
+          },
+          "dimension_columns": 4,
+          "dimension_rows": 52,
+          "nonempty_rows": 49,
+          "sheet": "Appendix D",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 37
+          },
+          "dimension_columns": 3,
+          "dimension_rows": 20,
+          "nonempty_rows": 17,
+          "sheet": "Appendix E",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 6
+          },
+          "dimension_columns": 12,
+          "dimension_rows": 11,
+          "nonempty_rows": 6,
+          "sheet": "Additional Resources",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258489/cdc_258489_DS1.xlsx"
+    },
+    {
+      "bytes": 136918,
+      "id": 258490,
+      "metric": "SIR",
+      "retained_source_rows": 0,
+      "setting": "inpatient_rehabilitation",
+      "sha256": "0fdb7be74f21a0d590c7cad2574bc0b000484e31945b81269dbdc27f400a63e6",
+      "sha512": "33dd515d8016c003ead51171213afbf5435410cfa629172d441e6374dd8036a0130f359983990885b251a22dde7fd19ced695676edc7d33099ec0faabeec7c7b",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 23
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 38,
+          "nonempty_rows": 10,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 34
+          },
+          "dimension_columns": 21,
+          "dimension_rows": 40,
+          "nonempty_rows": 23,
+          "sheet": "Tables of Contents and Notes",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 82,
+            "s": 31
+          },
+          "dimension_columns": 39,
+          "dimension_rows": 23,
+          "nonempty_rows": 12,
+          "sheet": "Table 1a-NAT'L DA Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 60,
+            "s": 53
+          },
+          "dimension_columns": 39,
+          "dimension_rows": 24,
+          "nonempty_rows": 12,
+          "sheet": "Table 1b-NAT'L LABID Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 273,
+            "s": 698
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 76,
+          "nonempty_rows": 74,
+          "sheet": "Table 2 - State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 391,
+            "s": 580
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 76,
+          "nonempty_rows": 74,
+          "sheet": "Table 3 - State CAUTI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 260,
+            "s": 713
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 78,
+          "nonempty_rows": 76,
+          "sheet": "Table 4 - State MRSA Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 482,
+            "s": 491
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 78,
+          "nonempty_rows": 76,
+          "sheet": "Table 5 - State CDIFF Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "f": 7,
+            "n": 42,
+            "s": 26
+          },
+          "dimension_columns": 20,
+          "dimension_rows": 26,
+          "nonempty_rows": 15,
+          "sheet": "Table 6-NAT'L SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 118,
+            "s": 226
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 7a-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 173,
+            "s": 169
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 7b-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 116,
+            "s": 228
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 7c-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 175,
+            "s": 169
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 7d-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 14
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 15,
+          "nonempty_rows": 11,
+          "sheet": "Appendix A",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 11
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 12,
+          "nonempty_rows": 8,
+          "sheet": "Appendix B",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 6
+          },
+          "dimension_columns": 3,
+          "dimension_rows": 9,
+          "nonempty_rows": 6,
+          "sheet": "Additional Resources",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258490/cdc_258490_DS1.xlsx"
+    },
+    {
+      "bytes": 143091,
+      "id": 258491,
+      "metric": "SIR",
+      "retained_source_rows": 0,
+      "setting": "long_term_acute",
+      "sha256": "4f788090f94ad3b1ff5de0ab7a68bf2f658edb26a635e93dda510f1b273af097",
+      "sha512": "27bff892ceba2924e9d9f10fd2558c5f6b9eabfdfeeaf9e7d166e38cd7a30c73fb0027cdde16904f2f721fb4670077ee1409d0fbfd954749d3793d21a65b7568",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 26
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 24,
+          "nonempty_rows": 12,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 38
+          },
+          "dimension_columns": 21,
+          "dimension_rows": 44,
+          "nonempty_rows": 26,
+          "sheet": "Tables of Contents and Notes",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 307,
+            "s": 53
+          },
+          "dimension_columns": 39,
+          "dimension_rows": 32,
+          "nonempty_rows": 25,
+          "sheet": "Table 1a-NAT'L DA Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 85,
+            "s": 33
+          },
+          "dimension_columns": 41,
+          "dimension_rows": 18,
+          "nonempty_rows": 14,
+          "sheet": "Table 1b-NAT'L LABID Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 277,
+            "s": 694
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 76,
+          "nonempty_rows": 74,
+          "sheet": "Table 2 - State CLABSI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 272,
+            "s": 699
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 76,
+          "nonempty_rows": 74,
+          "sheet": "Table 3 - State CAUTI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 156,
+            "s": 816
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 77,
+          "nonempty_rows": 75,
+          "sheet": "Table 4 - State VAE Data ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 164,
+            "s": 807
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 76,
+          "nonempty_rows": 74,
+          "sheet": "Table 5 - MRSA Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 279,
+            "s": 693
+          },
+          "dimension_columns": 18,
+          "dimension_rows": 79,
+          "nonempty_rows": 75,
+          "sheet": "Table 6 - State CDI Data",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 52,
+            "s": 28
+          },
+          "dimension_columns": 19,
+          "dimension_rows": 31,
+          "nonempty_rows": 13,
+          "sheet": "Table 7-NAT'L SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 108,
+            "s": 236
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 8a-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 108,
+            "s": 236
+          },
+          "dimension_columns": 9,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 8b-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 53,
+            "s": 291
+          },
+          "dimension_columns": 10,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 8c-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 59,
+            "s": 285
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 8d-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 108,
+            "s": 236
+          },
+          "dimension_columns": 8,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 8e-State SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 15
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 14,
+          "nonempty_rows": 11,
+          "sheet": "Appendix A",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 15
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 15,
+          "nonempty_rows": 12,
+          "sheet": "Appendix B",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 6
+          },
+          "dimension_columns": 3,
+          "dimension_rows": 9,
+          "nonempty_rows": 6,
+          "sheet": "Additional Resources",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258491/cdc_258491_DS1.xlsx"
+    },
+    {
+      "bytes": 78682,
+      "id": 258492,
+      "metric": "SIR",
+      "retained_source_rows": 0,
+      "setting": "pediatric_oncology",
+      "sha256": "ee3d6bee36129191933876b2eecdc1ca1f7491211c18f20f7f1c2e0eaa750b1f",
+      "sha512": "b12ea6588742b7ce6c575ffa5782397c3fdc1b96dfeb5491bbbf33d4a28f2d1556b493ff466de22802f577ccc93cf6daad8815e1455b0e74dadbb1a43618fbb6",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 34
+          },
+          "dimension_columns": 27,
+          "dimension_rows": 40,
+          "nonempty_rows": 18,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 82,
+            "s": 193
+          },
+          "dimension_columns": 38,
+          "dimension_rows": 54,
+          "nonempty_rows": 23,
+          "sheet": "Table 1a-NAT'L OncologyHosps",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 185,
+            "s": 132
+          },
+          "dimension_columns": 36,
+          "dimension_rows": 48,
+          "nonempty_rows": 21,
+          "sheet": "Table 1b-NAT'L OncologyLoc ",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 165,
+            "s": 78
+          },
+          "dimension_columns": 38,
+          "dimension_rows": 52,
+          "nonempty_rows": 21,
+          "sheet": "Table 1c-NAT'L PediatricHosps",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 187,
+            "s": 31
+          },
+          "dimension_columns": 35,
+          "dimension_rows": 41,
+          "nonempty_rows": 17,
+          "sheet": "Table 1d-NAT'L PediatricLoc",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 72,
+            "s": 34
+          },
+          "dimension_columns": 14,
+          "dimension_rows": 30,
+          "nonempty_rows": 18,
+          "sheet": "Table 2a-NAT'L SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 89,
+            "s": 42
+          },
+          "dimension_columns": 39,
+          "dimension_rows": 31,
+          "nonempty_rows": 20,
+          "sheet": "Table 2b-NAT'L SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 58,
+            "s": 34
+          },
+          "dimension_columns": 14,
+          "dimension_rows": 27,
+          "nonempty_rows": 15,
+          "sheet": "Table 2c-NAT'L SIR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 62,
+            "s": 30
+          },
+          "dimension_columns": 39,
+          "dimension_rows": 23,
+          "nonempty_rows": 14,
+          "sheet": "Table 2d-NAT'L SIR Comparison",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258492/cdc_258492_DS1.xlsx"
+    },
+    {
+      "bytes": 260296,
+      "id": 258493,
+      "metric": "SUR",
+      "retained_source_rows": 0,
+      "setting": "acute_care",
+      "sha256": "173715c187168afb726d6e1f2a040c247ce183e3cca38ad0b15e40196f95ccdc",
+      "sha512": "8f60c9aa3b0c2191b68168b9ed6c3332c27376db6e2901276e44e43c0e909ebc33050eb935f65fb2a7986e1e86f046832895a9fb26130adf572de2ea8dcf6d51",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 18
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 31,
+          "nonempty_rows": 8,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 26
+          },
+          "dimension_columns": 5,
+          "dimension_rows": 37,
+          "nonempty_rows": 25,
+          "sheet": "SUR Methods",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 39
+          },
+          "dimension_columns": 16384,
+          "dimension_rows": 42,
+          "nonempty_rows": 31,
+          "sheet": "Table of Contents and Notes",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 318,
+            "s": 45
+          },
+          "dimension_columns": 37,
+          "dimension_rows": 32,
+          "nonempty_rows": 25,
+          "sheet": "Table 1",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 792,
+            "s": 177
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 123,
+          "nonempty_rows": 65,
+          "sheet": "Table 2a-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 765,
+            "s": 204
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 124,
+          "nonempty_rows": 65,
+          "sheet": "Table 2b-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 792,
+            "s": 177
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 124,
+          "nonempty_rows": 65,
+          "sheet": "Table 2c-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 550,
+            "s": 419
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 126,
+          "nonempty_rows": 65,
+          "sheet": "Table 2d-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 792,
+            "s": 177
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 125,
+          "nonempty_rows": 65,
+          "sheet": "Table 3a-UCDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 765,
+            "s": 204
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 124,
+          "nonempty_rows": 65,
+          "sheet": "Table 3b-UCDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 792,
+            "s": 177
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 124,
+          "nonempty_rows": 65,
+          "sheet": "Table 3c-UCDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 674,
+            "s": 295
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 125,
+          "nonempty_rows": 65,
+          "sheet": "Table 4a-VDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 674,
+            "s": 295
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 124,
+          "nonempty_rows": 65,
+          "sheet": "Table 4b-VDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 362,
+            "s": 607
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 124,
+          "nonempty_rows": 65,
+          "sheet": "Table 4c-VDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 40,
+            "s": 33
+          },
+          "dimension_columns": 14,
+          "dimension_rows": 27,
+          "nonempty_rows": 19,
+          "sheet": "Table 5-NAT'L SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 212,
+            "s": 132
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 65,
+          "nonempty_rows": 64,
+          "sheet": "Table 6a-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 212,
+            "s": 132
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 65,
+          "nonempty_rows": 64,
+          "sheet": "Table 6b-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 197,
+            "s": 147
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 65,
+          "nonempty_rows": 64,
+          "sheet": "Table 6c-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 12
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 12,
+          "nonempty_rows": 7,
+          "sheet": "Appendix A",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 6
+          },
+          "dimension_columns": 12,
+          "dimension_rows": 10,
+          "nonempty_rows": 6,
+          "sheet": "Additional Resources",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258493/cdc_258493_DS1.xlsx"
+    },
+    {
+      "bytes": 154414,
+      "id": 258494,
+      "metric": "SUR",
+      "retained_source_rows": 0,
+      "setting": "critical_access",
+      "sha256": "ae954b2e1be26729ae3a93360bf90ed23959efc019ada233485505b29424c3cb",
+      "sha512": "209328786221eea7b004b83f7bfb84870c20ffb703729fde1c37a84a0193c21e698f23e750e7fb43d7634f039e1ee5cdbcf999107f8b64d7c7827c62b1871185",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 18
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 30,
+          "nonempty_rows": 8,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 26
+          },
+          "dimension_columns": 5,
+          "dimension_rows": 41,
+          "nonempty_rows": 25,
+          "sheet": "SUR Methods",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 38
+          },
+          "dimension_columns": 22,
+          "dimension_rows": 44,
+          "nonempty_rows": 30,
+          "sheet": "Table of Contents and Notes",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 288,
+            "s": 41
+          },
+          "dimension_columns": 37,
+          "dimension_rows": 32,
+          "nonempty_rows": 21,
+          "sheet": "Table 1",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 567,
+            "s": 403
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 70,
+          "nonempty_rows": 65,
+          "sheet": "Table 2a-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 195,
+            "s": 774
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 125,
+          "nonempty_rows": 65,
+          "sheet": "Table 2b-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 591,
+            "s": 378
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 129,
+          "nonempty_rows": 65,
+          "sheet": "Table 2c-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 570,
+            "s": 399
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 132,
+          "nonempty_rows": 65,
+          "sheet": "Table 3a-UCDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 195,
+            "s": 774
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 109,
+          "nonempty_rows": 65,
+          "sheet": "Table 3b-UCDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 565,
+            "s": 404
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 128,
+          "nonempty_rows": 65,
+          "sheet": "Table 3c-UCDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 202,
+            "s": 767
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 127,
+          "nonempty_rows": 65,
+          "sheet": "Table 4a-VDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 131,
+            "s": 838
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 111,
+          "nonempty_rows": 65,
+          "sheet": "Table 4b-VDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 137,
+            "s": 832
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 123,
+          "nonempty_rows": 65,
+          "sheet": "Table 4c-VDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 36,
+            "s": 30
+          },
+          "dimension_columns": 14,
+          "dimension_rows": 24,
+          "nonempty_rows": 17,
+          "sheet": "Table 5-NAT'L SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 165,
+            "s": 179
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 65,
+          "nonempty_rows": 64,
+          "sheet": "Table 6a-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 164,
+            "s": 180
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 65,
+          "nonempty_rows": 64,
+          "sheet": "Table 6b-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 67,
+            "s": 276
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 65,
+          "nonempty_rows": 63,
+          "sheet": "Table 6c-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 9
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 12,
+          "nonempty_rows": 5,
+          "sheet": "Appendix A",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 6
+          },
+          "dimension_columns": 12,
+          "dimension_rows": 9,
+          "nonempty_rows": 6,
+          "sheet": "Additional Resources",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258494/cdc_258494_DS1.xlsx"
+    },
+    {
+      "bytes": 89900,
+      "id": 258495,
+      "metric": "SUR",
+      "retained_source_rows": 0,
+      "setting": "inpatient_rehabilitation",
+      "sha256": "50e89e5acacb37f5f0fcca0a1a78f60ad3d334aab6a84567e30e525580bfd5e8",
+      "sha512": "5fc8e462919ace80cb3477dfbdfb6cfeacce3dddb8d03eaef96687ab68ac365e2a1b26af7ef547d09cd680e1189da6a9759dc5b3c2f8ffd75764c37ceea469d6",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 18
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 30,
+          "nonempty_rows": 8,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 26
+          },
+          "dimension_columns": 5,
+          "dimension_rows": 37,
+          "nonempty_rows": 25,
+          "sheet": "SUR Methods",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 32
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 37,
+          "nonempty_rows": 24,
+          "sheet": "Table of Contents and Notes",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 108,
+            "s": 33
+          },
+          "dimension_columns": 37,
+          "dimension_rows": 26,
+          "nonempty_rows": 13,
+          "sheet": "Table 1",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 452,
+            "s": 517
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 126,
+          "nonempty_rows": 65,
+          "sheet": "Table 2-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 577,
+            "s": 392
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 69,
+          "nonempty_rows": 65,
+          "sheet": "Table 3-UCDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 97,
+            "s": 872
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 69,
+          "nonempty_rows": 65,
+          "sheet": "Table 4-VDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 12,
+            "s": 17
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 18,
+          "nonempty_rows": 10,
+          "sheet": "Table 5-NAT'L SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 148,
+            "s": 196
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 65,
+          "nonempty_rows": 64,
+          "sheet": "Table 6a-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 173,
+            "s": 170
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 65,
+          "nonempty_rows": 64,
+          "sheet": "Table 6b-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 16,
+            "s": 328
+          },
+          "dimension_columns": 7,
+          "dimension_rows": 65,
+          "nonempty_rows": 64,
+          "sheet": "Table 6c-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 10
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 12,
+          "nonempty_rows": 6,
+          "sheet": "Appendix A",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 6
+          },
+          "dimension_columns": 12,
+          "dimension_rows": 9,
+          "nonempty_rows": 6,
+          "sheet": "Additional Resources",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258495/cdc_258495_DS1.xlsx"
+    },
+    {
+      "bytes": 92342,
+      "id": 258496,
+      "metric": "SUR",
+      "retained_source_rows": 0,
+      "setting": "long_term_acute",
+      "sha256": "aead1d292f98bafd18bf4be6a4a4ad03505607fcb88f2036086522a15e9cd907",
+      "sha512": "301d26b1166cdb0e2d161c2c0d3d360ceada00fbe205196efb787a2dde7f5223e407c38b98d8b18dddb36e03893e735607649cd6a31521c79055554187a6ab0c",
+      "sheets": [
+        {
+          "cell_types": {
+            "s": 18
+          },
+          "dimension_columns": 11,
+          "dimension_rows": 30,
+          "nonempty_rows": 8,
+          "sheet": "READ ME",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 26
+          },
+          "dimension_columns": 5,
+          "dimension_rows": 37,
+          "nonempty_rows": 25,
+          "sheet": "SUR Methods",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 32
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 41,
+          "nonempty_rows": 24,
+          "sheet": "Table of Contents and Notes",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 288,
+            "s": 41
+          },
+          "dimension_columns": 37,
+          "dimension_rows": 32,
+          "nonempty_rows": 21,
+          "sheet": "Table 1",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 312,
+            "s": 657
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 124,
+          "nonempty_rows": 65,
+          "sheet": "Table 2-CLDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 312,
+            "s": 657
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 125,
+          "nonempty_rows": 65,
+          "sheet": "Table 3-UCDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 169,
+            "s": 800
+          },
+          "dimension_columns": 17,
+          "dimension_rows": 125,
+          "nonempty_rows": 65,
+          "sheet": "Table 4-VDs",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 36,
+            "s": 30
+          },
+          "dimension_columns": 14,
+          "dimension_rows": 24,
+          "nonempty_rows": 17,
+          "sheet": "Table 5-NAT'L SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 108,
+            "s": 236
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 6a-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 108,
+            "s": 180
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 67,
+          "nonempty_rows": 64,
+          "sheet": "Table 6b-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "n": 57,
+            "s": 287
+          },
+          "dimension_columns": 6,
+          "dimension_rows": 66,
+          "nonempty_rows": 64,
+          "sheet": "Table 6c-State SUR Comparison",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 11
+          },
+          "dimension_columns": 2,
+          "dimension_rows": 13,
+          "nonempty_rows": 7,
+          "sheet": "Appendix A",
+          "state": "visible"
+        },
+        {
+          "cell_types": {
+            "s": 6
+          },
+          "dimension_columns": 13,
+          "dimension_rows": 10,
+          "nonempty_rows": 6,
+          "sheet": "Additional Resources",
+          "state": "visible"
+        }
+      ],
+      "status": "PASS",
+      "url": "https://stacks.cdc.gov/view/cdc/258496/cdc_258496_DS1.xlsx"
+    }
+  ],
+  "retained_source_rows": 0,
+  "semantic_status": "pending_table_grain_and_suppression_review",
+  "source_id": "FS-044"
+}
