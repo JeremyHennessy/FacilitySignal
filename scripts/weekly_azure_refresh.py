@@ -216,10 +216,16 @@ def discover_registry(catalog,sources):
 
 def run(store,national,root):
     lock,ledger,pinned,extra=load_evidence()
-    results={};failures=[];cms_acquisitions=0;week_acquisitions=0
+    results={};failures=[];cms_acquisitions=0;week_acquisitions=0;cms_denial=None
     for key,old in sorted(pinned.items()):
+        if cms_denial:
+            results[key]={"state":"deferred_after_publisher_denial","denial_source":cms_denial}
+            continue
+        phase="metadata"
         try:
-            ident=fs.CATALOG[key][0];meta=cms.metadata(ident);n=cms.count(ident)
+            ident=fs.CATALOG[key][0];meta=cms.metadata(ident)
+            phase="count";n=cms.count(ident)
+            phase="release_qualification"
             state=release_state(meta,n,old)
             report={"publisher":meta,"api_count":n,"state":state,"published_baseline_release":old["release"]}
             if state=="new_release":
@@ -238,13 +244,26 @@ def run(store,national,root):
                     report.update(state="private_candidate_qualified",candidate=receipt["result"],candidate_identity=identity,archive_receipt=receipt)
             results[key]=report
         except Exception as e:
-            results[key]={"state":"failed","error_type":type(e).__name__};failures.append(key)
+            evidence=cms.failure_evidence(e)
+            results[key]={"state":"failed","phase":phase,**evidence};failures.append(key)
+            # Stop further same-host metadata requests following an explicit denial.
+            # A storage or local qualification failure must not trip this guard.
+            if phase in {"metadata","count"} and evidence.get("http_status") in {401,403,429}:cms_denial=key
     for key,old in extra.items():
+        if cms_denial:
+            results[key]={"state":"deferred_after_publisher_denial","denial_source":cms_denial}
+            continue
+        phase="metadata"
         try:
-            meta=cms.metadata(EXTRA_CMS[key]);n=cms.count(EXTRA_CMS[key])
+            meta=cms.metadata(EXTRA_CMS[key])
+            phase="count";n=cms.count(EXTRA_CMS[key])
+            phase="release_qualification"
             state=release_state(meta,n,{"release":old["publisher"]["released"],"download_url":old["publisher"]["url"],"input_rows":old["input_rows"]})
             results[key]={"publisher":meta,"api_count":n,"state":"new_release_review" if state=="new_release" else state}
-        except Exception as e:results[key]={"state":"failed","error_type":type(e).__name__};failures.append(key)
+        except Exception as e:
+            evidence=cms.failure_evidence(e)
+            results[key]={"state":"failed","phase":phase,**evidence};failures.append(key)
+            if phase in {"metadata","count"} and evidence.get("http_status") in {401,403,429}:cms_denial=key
     try:
         with nppes.response(nppes.PAGE) as res:
             page=res.read(5_000_001);require(0<len(page)<=5_000_000,"NPPES index bound")
@@ -273,7 +292,7 @@ def run(store,national,root):
     except Exception as e:results["registry_and_ownership"]={"state":"failed","error_type":type(e).__name__};failures.append("registry_and_ownership")
     try:
         from scripts.weekly_archive_monitor import monitor
-        extra_archive=monitor(store,national)
+        extra_archive=monitor(store,national,cms_denial=cms_denial)
         results["additional_private_archives"]=extra_archive
         failures.extend("archive:"+k for k,v in extra_archive.items() if v["state"]=="failed")
     except Exception as e:

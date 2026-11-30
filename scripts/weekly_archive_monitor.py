@@ -60,7 +60,7 @@ def nursing_ownership_metadata(rec):
             "publisher_modified":new.get("modified"),"retained_organization_rows":rec["summary"]["stored_organization_rows"],
             "scope":"Metadata and full source count only; no bytes, row retention, ownership inference or reuse approval."}
 
-def monitor(store,national):
+def monitor(store,national,*,cms_denial=None):
     ledger=json.loads(LEDGER.read_text());results={};catalog=None
     pins=[p for p in ledger["receipts"] if p["key"] not in {"nppes-monthly","nppes-weekly","pecos-nppes-identity-candidates"} and p["kind"]!="supplemental_numeric"]
     require(len(pins)<=100,"archive monitoring bound")
@@ -77,7 +77,16 @@ def monitor(store,national):
                 if expected is not None and expected!=n:outcome="new_version_review"
                 results[ident]={"state":outcome,"api_count":n,"publisher_period":new["period"]}
             elif key=="cms-nursing-ownership-organizations":
-                results[ident]=nursing_ownership_metadata(rec)
+                if cms_denial:
+                    results[ident]={"state":"deferred_after_publisher_denial","denial_source":cms_denial}
+                else:
+                    results[ident]=nursing_ownership_metadata(rec)
+            elif key=="irs-eo-bmf-healthcare-organizations":
+                from scripts.archive_irs_bmf import discover
+                new=discover()
+                results[ident]={"state":compare_metadata(old["release"],new,("posting_date","record_count","region_urls")),
+                                "publisher_posting_date":new["posting_date"],"publisher_record_count":new["record_count"],
+                                "scope":"Publisher posting metadata only; not a new acquisition or checksum comparison."}
             elif key=="ppef-type2-enrollment":
                 from scripts.archive_ppef_enrollment import discover
                 results[ident]={"state":compare_metadata(old,discover(),("catalog_version","modified","main_file","url","resource_name"))}
@@ -108,5 +117,5 @@ def monitor(store,national):
                 results[ident]={"state":compare_metadata(old,new,("etag","last_modified","bytes"))}
             else:
                 results[ident]={"state":"metadata_review","reason":"no_qualified_adapter_for_monitor"}
-        except Exception as e:results[ident]={"state":"failed","error_type":type(e).__name__}
+        except Exception as e:results[ident]={"state":"failed",**cms.failure_evidence(e)}
     return results
