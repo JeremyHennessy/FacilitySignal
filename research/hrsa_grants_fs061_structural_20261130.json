@@ -1,0 +1,453 @@
+{
+  "qualification_run": 46441602341,
+  "qualification_job": 141927829105,
+  "qualification_commit": "f8c3b4b381cee0b21e7c1f5532dc0eb2f6366a87",
+  "diagnostic_run": 46441493557,
+  "archive_status": "not_archived",
+  "semantic_status": "not_qualified",
+  "public_integration": "not_qualified",
+  "source_id": "FS-061",
+  "cohort": "active_grants",
+  "retrieved_at": "2026-11-30T14:40:39.661459+00:00",
+  "publisher_catalog": "https://catalog.data.gov/dataset/grants",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "status": "structural_screen_pass",
+  "institutional_rows_retained": 0,
+  "azure_bytes_written": 0,
+  "public_row_release": false,
+  "scope": "CSV structural screening and candidate dictionary label alignment only; no grant grain, recipient type, facility linkage or monetary semantics inferred.",
+  "stage": "complete",
+  "dictionary_receipt": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Active_Grants_Data_Download_Metadata.xlsx",
+    "bytes": 13514,
+    "sha256": "eb9cc416ba4df7db12c7ab36be721fb40d6820d671535f1d454adc8178f18836",
+    "last_modified": "Mon, 30 Nov 2026 12:01:32 GMT",
+    "etag": "\"d9a58f8ac280dd1:0\""
+  },
+  "csv_receipt": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/EHB_ACTIVE_GRANT_FA_AGR.csv",
+    "bytes": 10376489,
+    "sha256": "17f1804171180361af170d66c5af0237af2a0bae7e5d28dcfffb73e7e1308b9c",
+    "last_modified": "Mon, 30 Nov 2026 12:19:17 GMT",
+    "etag": "\"bfb3105c580dd1:0\""
+  },
+  "profile": {
+    "rows": 17854,
+    "columns": 30,
+    "named_columns": 29,
+    "row_width_counts": {
+      "29": 17854
+    },
+    "excluded_empty_trailing_ordinal": 30,
+    "fields": [
+      {
+        "ordinal": 1,
+        "header": "Award Year",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 2,
+        "header": "Grantee Name",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 3,
+        "header": "Grantee Address",
+        "nonblank": 17620,
+        "blank": 234
+      },
+      {
+        "ordinal": 4,
+        "header": "Grantee City",
+        "nonblank": 17620,
+        "blank": 234
+      },
+      {
+        "ordinal": 5,
+        "header": "Grantee State Abbreviation",
+        "nonblank": 17620,
+        "blank": 234
+      },
+      {
+        "ordinal": 6,
+        "header": "Grantee ZIP Code",
+        "nonblank": 17614,
+        "blank": 240
+      },
+      {
+        "ordinal": 7,
+        "header": "Grant Activity Code",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 8,
+        "header": "Grant Number",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 9,
+        "header": "Grant Serial Number",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 10,
+        "header": "Project Period Start Date",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 11,
+        "header": "Grant Project Period End Date",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 12,
+        "header": "HRSA Program Area Code",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 13,
+        "header": "HRSA Program Area Name",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 14,
+        "header": "Grant Program Name",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 15,
+        "header": "Uniform Data System Grant Program Description",
+        "nonblank": 4632,
+        "blank": 13222
+      },
+      {
+        "ordinal": 16,
+        "header": "U.S. Congressional Representative Name",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 17,
+        "header": "Complete County Name",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 18,
+        "header": "U.S. - Mexico Border 100 Kilometer Indicator",
+        "nonblank": 17620,
+        "blank": 234
+      },
+      {
+        "ordinal": 19,
+        "header": "U.S. - Mexico Border County Indicator",
+        "nonblank": 17596,
+        "blank": 258
+      },
+      {
+        "ordinal": 20,
+        "header": "Name of U.S. Senator Number One",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 21,
+        "header": "Name of U.S. Senator Number Two",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 22,
+        "header": "Data Warehouse Record Create Date",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 23,
+        "header": "Abstract",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 24,
+        "header": "Grant Program Description",
+        "nonblank": 0,
+        "blank": 17854
+      },
+      {
+        "ordinal": 25,
+        "header": "Grantee Type Description",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 26,
+        "header": "DUNS Number",
+        "nonblank": 16762,
+        "blank": 1092
+      },
+      {
+        "ordinal": 27,
+        "header": "Unique Entity Identifier",
+        "nonblank": 17854,
+        "blank": 0
+      },
+      {
+        "ordinal": 28,
+        "header": "Geocoding Artifact Address Primary X Coordinate",
+        "nonblank": 17619,
+        "blank": 235
+      },
+      {
+        "ordinal": 29,
+        "header": "Geocoding Artifact Address Primary Y Coordinate",
+        "nonblank": 17619,
+        "blank": 235
+      }
+    ]
+  },
+  "dictionary": {
+    "worksheets": [
+      {
+        "ordinal": 1,
+        "rows": 30
+      },
+      {
+        "ordinal": 2,
+        "rows": 14
+      }
+    ],
+    "exact_label_candidates": {
+      "Award Year": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "Grantee Name": [
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "Grantee Address": [
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "Grantee City": [
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "Grantee State Abbreviation": [
+        [
+          1,
+          6,
+          1
+        ]
+      ],
+      "Grantee ZIP Code": [
+        [
+          1,
+          7,
+          1
+        ]
+      ],
+      "Grant Activity Code": [
+        [
+          1,
+          8,
+          1
+        ]
+      ],
+      "Grant Number": [
+        [
+          1,
+          9,
+          1
+        ]
+      ],
+      "Grant Serial Number": [
+        [
+          1,
+          10,
+          1
+        ],
+        [
+          1,
+          10,
+          3
+        ]
+      ],
+      "Project Period Start Date": [
+        [
+          1,
+          11,
+          1
+        ],
+        [
+          1,
+          11,
+          3
+        ]
+      ],
+      "Grant Project Period End Date": [
+        [
+          1,
+          12,
+          1
+        ]
+      ],
+      "HRSA Program Area Code": [
+        [
+          1,
+          13,
+          1
+        ]
+      ],
+      "HRSA Program Area Name": [
+        [
+          1,
+          14,
+          1
+        ]
+      ],
+      "Grant Program Name": [
+        [
+          1,
+          15,
+          1
+        ]
+      ],
+      "Uniform Data System Grant Program Description": [
+        [
+          1,
+          16,
+          1
+        ]
+      ],
+      "U.S. Congressional Representative Name": [
+        [
+          1,
+          17,
+          1
+        ]
+      ],
+      "Complete County Name": [
+        [
+          1,
+          18,
+          1
+        ]
+      ],
+      "U.S. - Mexico Border 100 Kilometer Indicator": [
+        [
+          1,
+          19,
+          1
+        ]
+      ],
+      "U.S. - Mexico Border County Indicator": [
+        [
+          1,
+          20,
+          1
+        ]
+      ],
+      "Name of U.S. Senator Number One": [
+        [
+          1,
+          21,
+          1
+        ]
+      ],
+      "Name of U.S. Senator Number Two": [
+        [
+          1,
+          22,
+          1
+        ]
+      ],
+      "Data Warehouse Record Create Date": [
+        [
+          1,
+          23,
+          1
+        ]
+      ],
+      "Abstract": [
+        [
+          1,
+          24,
+          1
+        ]
+      ],
+      "Grant Program Description": [
+        [
+          1,
+          25,
+          1
+        ]
+      ],
+      "Grantee Type Description": [
+        [
+          1,
+          26,
+          1
+        ],
+        [
+          1,
+          26,
+          3
+        ]
+      ],
+      "DUNS Number": [
+        [
+          1,
+          27,
+          1
+        ]
+      ],
+      "Unique Entity Identifier": [
+        [
+          1,
+          28,
+          1
+        ]
+      ],
+      "Geocoding Artifact Address Primary X Coordinate": [
+        [
+          1,
+          29,
+          1
+        ]
+      ],
+      "Geocoding Artifact Address Primary Y Coordinate": [
+        [
+          1,
+          30,
+          1
+        ]
+      ]
+    },
+    "matched_labels": 29,
+    "ambiguous_labels": 3
+  }
+}
