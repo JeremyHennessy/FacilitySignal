@@ -198,7 +198,9 @@ try:
             page.get_by_text("Choose one capacity-qualified category",exact=False).wait_for()
             page.goto(URL+"#industry?state=NY")
             page.get_by_role("heading",name="Water treatment & dialysis").wait_for()
-            assert page.locator(".industry-panel").count()==6
+            assert page.locator(".industry-grid > .industry-panel h2").all_inner_texts()==["Water treatment & dialysis","Sterilization & infection prevention","Medical imaging & equipment","Fire protection & emergency preparedness","Laboratory & clinical services","Property management & infrastructure"]
+            assert page.locator(".water-use-benchmarks").count()==1
+            assert page.locator(".water-benchmark-type").count()==3
             page.screenshot(path=str(OUT/f"{width}-industry.png"),full_page=False)
             page.get_by_role("link",name="Dialysis providers",exact=True).click()
             page.locator('.advanced-status[data-complete="true"]').wait_for()
