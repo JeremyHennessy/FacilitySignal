@@ -40,3 +40,20 @@ class IRS990IndexTests(unittest.TestCase):
         base=s.prefix_for(x.KEY,"a"*64)
         self.assertEqual(s.safe(base+"/files/projection.sqlite3"),base+"/files/projection.sqlite3")
         with self.assertRaises(ValueError):s.safe(base+"/files/index.csv")
+
+    def test_stable_head_get_length_semantics(self):
+        head={"etag":'"abc"',"last_modified":"fixed","content_length":10}
+        get={**head,"content_length":None}
+        x.validate_download_headers(head,get,head,10)
+        x.validate_download_headers(head,head,head,10)
+        with self.assertRaisesRegex(ValueError,"changed"):
+            x.validate_download_headers(head,{**get,"etag":'"changed"'},head,10)
+        with self.assertRaisesRegex(ValueError,"changed"):
+            x.validate_download_headers(head,get,{**head,"content_length":11},10)
+        with self.assertRaisesRegex(ValueError,"length"):
+            x.validate_download_headers(head,get,head,9)
+        with self.assertRaisesRegex(ValueError,"length"):
+            x.validate_download_headers(head,{**get,"content_length":11},head,10)
+        unknown={**head,"content_length":None}
+        with self.assertRaisesRegex(ValueError,"length"):
+            x.validate_download_headers(unknown,unknown,unknown,10)

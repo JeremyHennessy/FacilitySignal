@@ -49,8 +49,32 @@ def headers(res):
     return {"etag":res.headers.get("ETag"),"last_modified":res.headers.get("Last-Modified"),
             "content_length":int(length) if length else None}
 
+def validate_download_headers(head_before,get_headers,head_after,received):
+    # A chunked GET may omit Content-Length even when HEAD provides it.
+    # Require stable HEAD metadata, exact version validators across methods,
+    # and every available length to equal the actual downloaded byte count.
+    require(head_before==head_after,"IRS index changed during acquisition")
+    require(bool(head_before["etag"] or head_before["last_modified"]),"IRS index version headers missing")
+    require(all(head_before[k]==get_headers[k] for k in ("etag","last_modified")),
+            "IRS index changed during acquisition")
+    lengths=[x["content_length"] for x in (head_before,get_headers,head_after)
+             if x["content_length"] is not None]
+    require(0<received<=MAX_BYTES and lengths and all(n==received for n in lengths),
+            "IRS index download length")
+
+def head_metadata(url):
+    with response(url,"HEAD") as r:
+        require(r.geturl()==url and r.headers.get("Content-Encoding","identity").lower()=="identity",
+                "IRS index response scope")
+        result=headers(r)
+        require(bool(result["etag"] or result["last_modified"]),"IRS index version headers missing")
+        if result["content_length"] is not None:
+            require(0<result["content_length"]<=MAX_BYTES,"IRS index byte cap")
+        return result
+
 def download(year,path):
     url=URLS[year];h=hashlib.sha256();n=0
+    head_before=head_metadata(url)
     with response(url) as r,path.open("xb") as out:
         require(r.geturl()==url and r.headers.get("Content-Encoding","identity").lower()=="identity","IRS index response scope")
         require(r.headers.get_content_type() in {"text/csv","application/csv","text/plain","application/octet-stream","application/vnd.ms-excel"},"IRS index media type")
@@ -60,9 +84,10 @@ def download(year,path):
         while chunk:=r.read(1024*1024):
             n+=len(chunk);require(n<=MAX_BYTES,"IRS index byte cap");h.update(chunk);out.write(chunk)
     require(n>0 and (before["content_length"] is None or before["content_length"]==n),"IRS index download length")
-    with response(url,"HEAD") as r:
-        require(r.geturl()==url and headers(r)==before,"IRS index changed during acquisition")
+    head_after=head_metadata(url)
+    validate_download_headers(head_before,before,head_after,n)
     return {"url":url,"index_year":year,"bytes":n,"sha256":h.hexdigest(),**before,
+            "head_content_length":head_before["content_length"],
             "retrieved_at":datetime.now(timezone.utc).isoformat()}
 
 def cohort(store,national,root):
@@ -161,25 +186,26 @@ def run_one(store,national,root,eins,parent,year):
     return {"receipt":rec,"independent_restore":restore(store,national,rec,root/"restore",eins)}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--receipt",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--receipt",type=Path,required=True);p.add_argument("--year",type=int,choices=YEARS);a=p.parse_args()
+    requested=(a.year,) if a.year is not None else YEARS
     require(not a.receipt.exists(),"receipt exists");archive.run_key(os.environ)
     store=storage.SourceAzure(os.environ);results={};failures={}
     try:
         national=ext.national_manifest(store)
         with tempfile.TemporaryDirectory(prefix="irs-990-index-") as d:
             root=Path(d);eins,parent=cohort(store,national,root/"bmf")
-            for year in YEARS:
+            for year in requested:
                 try:
                     result=run_one(store,national,root/str(year),eins,parent,year)
                     results[str(year)]=result
                     print("FACILITYSIGNAL_IRS_990_INDEX_VERIFIED",year,json.dumps(result,sort_keys=True),flush=True)
                 except Exception as e:
-                    safe={"IRS filing index exact header drift","IRS index changed during acquisition","IRS index version headers missing","IRS filing index row width or bound","conflicting retained IRS object identity","IRS filing reconciliation","IRS index media type"}
+                    safe={"IRS filing index exact header drift","IRS index changed during acquisition","IRS index version headers missing","IRS filing index row width or bound","conflicting retained IRS object identity","IRS filing reconciliation","IRS index media type","IRS index download length"}
                     failures[str(year)]={"type":type(e).__name__,"http_status":getattr(e,"code",None),"detail":str(e) if isinstance(e,ValueError) and str(e) in safe else None}
                     print("FACILITYSIGNAL_IRS_990_INDEX_FAILED",year,json.dumps(failures[str(year)]),flush=True)
                     if getattr(e,"code",None) in {401,403,429}:break
         with a.receipt.open("xb") as f:f.write(archive.encode({"results":results,"failed":failures,"public_promotion":False}))
-        require(not failures and len(results)==len(YEARS),"IRS index batch incomplete")
+        require(not failures and len(results)==len(requested),"IRS index batch incomplete")
     finally:store.close()
 
 if __name__=="__main__":main()
