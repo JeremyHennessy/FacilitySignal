@@ -42,6 +42,7 @@ KEYS.update({"epa-rcra-institutional-history","epa-npdes-institutional-history"}
 KEYS.update({"mn-boiler-institutional-candidates","mn-elevator-institutional-candidates"})
 KEYS.add("epa-portfolio-manager-wui-2019-aggregate")
 KEYS.add("usgs-hospital-structure-candidates")
+KEYS.add("osha-ita-2025-healthcare-aggregate")
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")

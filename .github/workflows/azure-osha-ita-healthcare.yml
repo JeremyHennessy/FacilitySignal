@@ -1,0 +1,61 @@
+name: FacilitySignal private OSHA ITA healthcare aggregate
+on:
+  pull_request:
+    paths:
+      - scripts/archive_osha_ita_healthcare.py
+      - tests/test_osha_ita_healthcare.py
+      - .github/workflows/azure-osha-ita-healthcare.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_osha_ita_healthcare.py
+      - tests/test_osha_ita_healthcare.py
+      - .github/workflows/azure-osha-ita-healthcare.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-osha-ita-2025
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_osha_ita_healthcare.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive paired healthcare submission aggregates and independently recover
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_osha_ita_healthcare --receipt "$RUNNER_TEMP/osha-ita-aggregate.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osha-ita-2025-aggregate-recovery
+          path: ${{ runner.temp }}/osha-ita-aggregate.json
+          retention-days: 30
+          if-no-files-found: error
