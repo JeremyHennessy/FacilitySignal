@@ -35,7 +35,7 @@
       "share_large_building_floorspace_pct_rounded": 11,
       "share_large_building_water_pct_rounded": 26,
       "annual_water_us_gallons_per_sqft_pre1960_rounded": 55,
-      "annual_water_us_gallons_per_sqft_1960_or_later_rounded": 45
+      "annual_water_us_gallons_per_sqft_2000_or_later_rounded": 45
     },
     "rse": null,
     "rse_status": "not acquired"

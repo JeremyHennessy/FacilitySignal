@@ -19,6 +19,9 @@ class EiaWaterReferenceTest(unittest.TestCase):
         self.assertEqual([h[k] for k in ("share_large_building_count_pct_rounded",
             "share_large_building_floorspace_pct_rounded", "share_large_building_water_pct_rounded")], [7, 11, 26])
         self.assertEqual(h["approximation_direction"], "publisher says almost 50")
+        self.assertEqual(h["annual_water_us_gallons_per_sqft_pre1960_rounded"], 55)
+        self.assertEqual(h["annual_water_us_gallons_per_sqft_2000_or_later_rounded"], 45)
+        self.assertNotIn("annual_water_us_gallons_per_sqft_1960_or_later_rounded", h)
         self.assertEqual(len(a) + sum(type(v) in (int, float) for v in h.values()), 10)
         self.assertIsNone(c["rse"])
         self.assertIsNone(d["acquisition"]["raw_sha256"])
