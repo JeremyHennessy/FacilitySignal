@@ -3320,10 +3320,10 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "955eb3f868e1a0576cb7bbb597640c07f3e9e778",
+  "baseline_commit": "27a0bdb697ec7d260eb34d69ced592b9661670c9",
   "input_git_blob_shas": {
-    "research/facilitysignal_source_register_v0.2.json": "8d3a5e9992cc4b9d819452cd4050dd19731e0d55",
-    "research/coverage_status.json": "17f4bb0bfb26393d4a5a8cd98b45dfa7a899473e",
+    "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
+    "research/coverage_status.json": "0090fcc2f21634b1c7443ba5f04c54a22576423d",
     "research/azure_archive_inventory_20261126.json": "ccf9273e24f3e1e7aec870b545eaa5d8783364fe",
     "research/private_source_register_receipt_map_20261126.json": "63953f58602c89895c2f28f78fc1091df0db25ed",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
@@ -3351,5 +3351,44 @@
     "FS-082 EIA aggregate screening: 2018 C12 evidence run 46375854305; source qualification changes only, no pinned source projection or private archive receipt. Discovery-only count decreases by one. Main visual workflow 46384070199 failed before browser launch on stale reconciliation; candidate gate required.",
     "2026-11-30 append-only NPPES pin: run 46422488336 completed new source archive SHA-256 readback and independent restoration, despite separate publisher failures. Historical 216-file checksum coverage verified by 46422809099 with no repeat of previous 212 payloads. Latest total 218 files; consolidated metadata check of expanded ledger pending.",
     "Append one independently restored IRS publisher receipt; retain all 176 original IDs and 76 earlier receipts; recompute exact archive totals."
+  ],
+  "supplemental_discovery_entries": 4,
+  "supplemental_discovery_sources": [
+    {
+      "id": "FS-177",
+      "source": "UST Finder v1.3 national tank, facility and release layers",
+      "priority": "P1",
+      "qualification": "not_tested",
+      "storage": "no_pinned_source_projection",
+      "classification": "NOT STARTED",
+      "source_url": "https://www.epa.gov/ust/ust-finder"
+    },
+    {
+      "id": "FS-178",
+      "source": "SEMS Superfund active and archived site inventory and National Priorities List",
+      "priority": "P1",
+      "qualification": "not_tested",
+      "storage": "no_pinned_source_projection",
+      "classification": "NOT STARTED",
+      "source_url": "https://www.epa.gov/superfund/superfund-data-and-reports"
+    },
+    {
+      "id": "FS-179",
+      "source": "Cleanups in My Community public Brownfields property data",
+      "priority": "P1",
+      "qualification": "not_tested",
+      "storage": "no_pinned_source_projection",
+      "classification": "NOT STARTED",
+      "source_url": "https://www.epa.gov/cleanups/cleanups-my-community"
+    },
+    {
+      "id": "FS-180",
+      "source": "2023 National Emissions Inventory facility point-source summaries",
+      "priority": "P1",
+      "qualification": "not_tested",
+      "storage": "no_pinned_source_projection",
+      "classification": "NOT STARTED",
+      "source_url": "https://www.epa.gov/air-emissions-inventories/get-air-emissions-data-0"
+    }
   ]
 }
