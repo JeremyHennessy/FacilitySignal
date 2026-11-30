@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "run": 46438700071,
+  "job": 141917808965,
+  "commit": "bac2d1ee1bff9f5c66293d70f7bdb6d05fe5f231",
+  "mode": "metadata_inventory",
+  "totals": {
+    "aggregate_evidence_releases": 8,
+    "aggregate_source_rows_screened": 40787611,
+    "derived_candidate_observations": 23520,
+    "derived_enrollment_corroboration_rows": 40709,
+    "derived_institutional_observations": 101534,
+    "payload_bytes": 10954223709,
+    "payload_files": 226,
+    "publisher_releases": 62,
+    "repository_data_evidence_files": 73,
+    "repository_supplemental_data_files": 13,
+    "source_observations": 118050316,
+    "supplemental_numeric_archives": 41,
+    "supplemental_numeric_observations": 107619587
+  },
+  "payload_sha256_recomputed": false,
+  "national_and_extension_pointers_unchanged": true,
+  "writes": 0,
+  "public_promotion": false
+}

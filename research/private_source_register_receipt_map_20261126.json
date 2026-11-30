@@ -175,6 +175,28 @@
       "qualification": "private_filing_index_projection_qualified",
       "archive_readback_run": 46438152301,
       "consolidated_audit_run": null
+    },
+    "FS-080": {
+      "status": "private_archive_partial",
+      "keys": [
+        "census-hospital-range-geography-candidates"
+      ],
+      "limit": "5,202 attempted eligible hospital source records; 3,659 corroborated exact Census address-range county/tract candidates across 1,867 counties, 1,543 unresolved. Source release 2026-11-12. Not verified buildings, parcels, operation or property exposure. No precise coordinates or street addresses retained; public/commercial reuse pending.",
+      "display_status": "Private geography candidates",
+      "qualification": "private_geography_candidates_qualified",
+      "archive_readback_run": 46442998008,
+      "consolidated_audit_run": null
+    },
+    "FS-084": {
+      "status": "private_archive_partial",
+      "keys": [
+        "fema-nri-county-context"
+      ],
+      "limit": "December 2025 National Risk Index county context: 3,232 records, 68 selected fields across 18 hazards; drought building-loss field not provided by publisher. No facility link, property-level exposure, actual loss, underwriting or public/commercial reuse clearance.",
+      "display_status": "Private county context",
+      "qualification": "private_county_context_projection_qualified",
+      "archive_readback_run": 46443435926,
+      "consolidated_audit_run": null
     }
   }
 }
