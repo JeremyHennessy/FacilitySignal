@@ -1,0 +1,60 @@
+name: FacilitySignal cross-source private candidate evidence
+on:
+  pull_request:
+    paths:
+      - scripts/cross_source_candidate_evidence.py
+      - tests/test_cross_source_candidate_evidence.py
+      - .github/workflows/azure-cross-source-candidate-evidence.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/cross_source_candidate_evidence.py
+      - tests/test_cross_source_candidate_evidence.py
+      - .github/workflows/azure-cross-source-candidate-evidence.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-cross-source-candidate-evidence
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_cross_source_candidate_evidence.py -v
+  readback:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Verify and reconcile seven existing archive editions
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.cross_source_candidate_evidence --receipt "$RUNNER_TEMP/cross-source-aggregate.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facilitysignal-cross-source-aggregate
+          path: ${{ runner.temp }}/cross-source-aggregate.json
+          retention-days: 7
+          if-no-files-found: error
