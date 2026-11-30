@@ -1035,12 +1035,15 @@ async function historicalCapacityDiscovery(p,signal,epoch){
     app.append(status);
     if(!source){status.textContent="Unsupported cost-report form. No results shown.";return}
     const period=p.period||"",state=p.state||"",reported=p.reported||"all",min=p.min??"",page=p.page||"1",limit=25;
-    const dates=period.split("/");
+    const dates=period.split("/"),query=(p.provider_name||"").trim(),ccnInputValue=(p.ccn||"").trim(),ccn=ccnInputValue.toUpperCase();
+    const args=new URLSearchParams(location.hash.split("?",2)[1]||"");
     if((period&&(dates.length!==2||!dates.every(historicalFiscalDate)||dates[1]<dates[0]))
         ||(state&&!states.includes(state))||!["all","numeric","missing"].includes(reported)
         ||(min!==""&&(!/^[0-9]{1,7}$/.test(min)||Number(min)>1000000||reported==="missing"))
-        ||!/^[1-9][0-9]{0,4}$/.test(page)){
-        status.textContent="Invalid fiscal period, jurisdiction, evidence, minimum or page. A minimum cannot be used with not-reported values.";
+        ||!/^[1-9][0-9]{0,4}$/.test(page)
+        ||(p.provider_name||"").length>100||/[\u0000-\u001f\u007f]/.test(p.provider_name||"")
+        ||(ccnInputValue&&!/^[0-9A-Za-z]{6}$/.test(ccnInputValue))||args.getAll("provider_name").length>1||args.getAll("ccn").length>1){
+        status.textContent="Invalid historical search filters. Use six letters or digits for an exact CMS CCN. A minimum cannot be used with not-reported values.";
         return;
     }
     nav.append(anchor("Open "+(source.key==="hospital"?"hospital":"nursing-home")+" provider directory",route("facilities",{source:source.key,state})));
@@ -1064,10 +1067,14 @@ async function historicalCapacityDiscovery(p,signal,epoch){
         const filter=options("Historical bed evidence","reported",[["all","Any report"],["numeric","Numeric value"],["missing","Not reported"]],reported);
         const bound=input("Minimum reported available beds","min",min);
         const number=bound.querySelector("input");number.type="number";number.min="0";number.max="1000000";number.step="1";
+        const ccnControl=input("Exact CMS CCN","ccn",ccn);
+        const ccnInput=ccnControl.querySelector("input");ccnInput.maxLength=6;ccnInput.pattern="[A-Za-z0-9]{6}";
+        ccnInput.title="Six letters or digits, including any leading zero";
+        const nameControl=input("Directory name contains","provider_name",query);
         const sync=()=>{number.disabled=filter.querySelector("select").value==="missing";if(number.disabled)number.value=""};
         filter.addEventListener("change",sync);sync();
         form.append(periodsControl,options("State / territory","state",[["","All jurisdictions"],...states.map(s=>[s,s])],state),
-            filter,bound,el("button","Find matching reports"),anchor("Clear filters",route("historical-capacity",{source:source.key})));
+            filter,bound,nameControl,ccnControl,el("button","Find matching reports"),anchor("Clear filters",route("historical-capacity",{source:source.key})));
         form.addEventListener("submit",event=>{
             event.preventDefault();
             location.hash=route("historical-capacity",{source:source.key,...Object.fromEntries(new FormData(form))});
@@ -1080,7 +1087,9 @@ async function historicalCapacityDiscovery(p,signal,epoch){
             app.append(traces);
             return;
         }
-        const filtered=records.filter(({n})=>(reported==="all"||reported==="numeric"&&n!==null||reported==="missing"&&n===null)
+        const nameQuery=query.toLocaleLowerCase("en");
+        const filtered=records.filter(({n,provider,row})=>(!nameQuery||provider.name.toLocaleLowerCase("en").includes(nameQuery))&&(!ccn||row.ccn===ccn)
+            &&(reported==="all"||reported==="numeric"&&n!==null||reported==="missing"&&n===null)
             &&(min===""||n!==null&&n>=Number(min))).sort((a,b)=>a.provider.name.localeCompare(b.provider.name,"en")||a.row.ccn.localeCompare(b.row.ccn));
         const pages=Math.max(1,Math.ceil(filtered.length/limit)),current=Number(page);
         if(current>pages){status.textContent="That results page is unavailable. Apply the filters again to start on page 1.";app.append(traces);return}
@@ -1095,7 +1104,7 @@ async function historicalCapacityDiscovery(p,signal,epoch){
             const results=profileEvidenceTable(["Provider / CCN / state","Historical available beds","CMS report number"],rows);
             results.classList.add("historical-capacity-results");
             results.setAttribute("aria-label","Matching historical available-bed reports");
-            const pager=el("div",undefined,"pager"),params={source:source.key,period,state,reported,min};
+            const pager=el("div",undefined,"pager"),params={source:source.key,period,state,reported,min,provider_name:query,ccn};
             pager.append(el("span","Page "+current+" of "+N.format(pages)));
             if(current>1)pager.append(anchor("Previous",route("historical-capacity",{...params,page:current-1})));
             if(current<pages)pager.append(anchor("Next",route("historical-capacity",{...params,page:current+1})));
@@ -1115,7 +1124,7 @@ async function historicalCapacityDiscovery(p,signal,epoch){
             app.append(el("p","Results are alphabetical. Unusually large cost-report values can appear; check the referenced CMS report before using them for decisions.","intro"),results,pager,
                 add(el("div",undefined,"links"),exportPage),el("p","Exports only these "+N.format(visible.length)+" historical report rows. Import CCNs as text to retain leading zeros.","intro"));
         }else app.append(el("p","No matching reports for these filters. Unmatched providers and unreported values do not imply zero beds.","notice"));
-        const saveNote="Open a result to bookmark the exact report. To save the facility instead, use Summary → Save to research portfolio.";
+        const saveNote="The name filter uses the matched directory name, not necessarily the name on the dated report. Open a result to bookmark the exact report. To save the facility instead, use Summary → Save to research portfolio.";
         app.append(el("p","Only matched historical reports are searched. Not reported is separate from a reported zero. "+saveNote,"intro"),traces);
     }catch(e){
         if(epoch!==sequence||signal.aborted)return;

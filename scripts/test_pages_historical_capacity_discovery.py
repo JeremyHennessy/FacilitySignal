@@ -183,6 +183,32 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
                 assert urlsplit(page.url).fragment==second
                 for f,attr in (("web/pages.js","src"),("web/pages.css","href")):
                     assert page.locator(f'[{attr}="{f}?v={ASSETS[f][:16]}"]').count()==1
+                # Combine name, exact CCN, historical minimum and jurisdiction; opening a report returns to those exact filters.
+                name,ccn,report=("Mount Sinai","100034","810733") if current=="hospital" else ("Bridgeview","105402","1423372")
+                form.get_by_label("State / territory").select_option("FL")
+                form.get_by_label("Directory name contains").fill(name.upper())
+                form.get_by_label("Exact CMS CCN").fill(ccn)
+                page.get_by_role("button",name="Find matching reports").click()
+                expect(page.locator(STATUS)).to_have_attribute("data-total","1")
+                expect(table.locator("tbody tr td:nth-child(3)")).to_have_text(report)
+                export_page(page,current,1)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                form.screenshot(path=str(OUT/f"{width}-{current}-provider-filters.png"))
+                page.screenshot(path=str(OUT/f"{width}-{current}-provider-match.png"),full_page=True)
+                provider_search=urlsplit(page.url).fragment
+                criteria=parse_qs(provider_search.split("?",1)[1])
+                assert criteria["ccn"]==[ccn] and criteria["provider_name"]==[name.upper()]
+                table.locator("tbody tr").first.get_by_role("link").click()
+                expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key",report)
+                page.get_by_role("link",name="Back to results",exact=True).click()
+                expect(page.locator(STATUS)).to_have_attribute("data-total","1")
+                assert urlsplit(page.url).fragment==provider_search
+                form.get_by_label("Directory name contains").fill("DO NOT MATCH FACILITY ABC987")
+                page.get_by_role("button",name="Find matching reports").click()
+                expect(page.locator(STATUS)).to_have_attribute("data-total","0")
+                expect(page.get_by_role("button",name=EXPORT)).to_have_count(0)
+                form.get_by_label("Directory name contains").fill("")
+                form.get_by_label("Exact CMS CCN").fill("")
                 form.get_by_label("State / territory").select_option("NY")
                 page.get_by_role("button",name="Find matching reports").click()
                 expect(page.locator(STATUS)).to_have_attribute("data-total",str(ny))
@@ -241,6 +267,25 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
             expect(page.locator(STATUS)).to_contain_text("Invalid" if invalid["source"]=="hospital" else "Unsupported")
             expect(page.locator(RESULTS)).to_have_count(0)
         assert not hits
+
+        # Literal leading zero survives lookup; a partial identifier is rejected without the historical pack.
+        for extra in ("&ccn=60071","&ccn=060071&ccn=060072","&ccn=AA%C3%9FAA","&provider_name=x%0Ay","&provider_name=x&provider_name=y"):
+            page.goto(path(base,source="hospital",period=PERIOD)+extra)
+            expect(page.locator(STATUS)).to_contain_text("Invalid historical search filters")
+            expect(page.locator(RESULTS)).to_have_count(0)
+        assert not hits
+        page.goto(path(base,source="hospital",period=PERIOD,ccn="060071",state="CO"))
+        expect(page.locator(STATUS)).to_have_attribute("data-total","1")
+        expect(page.locator(RESULTS+" tbody tr td:nth-child(3)")).to_have_text("799329")
+        page.goto(path(base,source="hospital",period=PERIOD,ccn="060071",state="TX"))
+        expect(page.locator(STATUS)).to_have_attribute("data-total","0")
+        expect(page.get_by_role("button",name=EXPORT)).to_have_count(0)
+        page.goto(path(base,source="hospital",period=PERIOD,state="NY",provider_name="hospital"))
+        expect(page.locator(STATUS)).to_have_attribute("data-evidence","ready")
+        page.get_by_role("link",name="Next",exact=True).click()
+        expect(page.get_by_text("Page 2 of",exact=False)).to_be_visible()
+        assert parse_qs(urlsplit(page.url).fragment.split("?",1)[1])["provider_name"]==["hospital"]
+        assert all("hospital" in n.lower() for n in page.locator(RESULTS+" tbody tr a").all_inner_texts())
 
         outlier=next(r for r in REPORTS["nursing"] if r["report_key"]=="1441208")
         assert period(outlier)==PERIOD and outlier["state"]=="IL" and outlier["measures"]["available_beds_at_period_end"]==29111
