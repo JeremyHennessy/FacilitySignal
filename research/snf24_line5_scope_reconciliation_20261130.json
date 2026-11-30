@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "source_id": "FS-055",
+  "form": "CMS-2540-24",
+  "fiscal_file_year": 2025,
+  "source_sha256": "d34ae917f2da83e25c668547589c6da0044fd5852eea8f6bb16567205371d253",
+  "source_bytes": 90890707,
+  "publisher_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/cost-reports-fiscal-year/snf-2024-fy-2025-data-files",
+  "evidence": {
+    "line5": {
+      "path": "research/snf24_worksheet_a_line5_replay_20261128.md",
+      "git_blob": "48b21d04b2146f17b43b35a5ad626285a2e94238"
+    },
+    "identity": {
+      "path": "research/snf_composite_address_coverage_fy2025_20261128.json",
+      "git_blob": "c8d288aa87c55362716b91f8ce3dd994cf85727e"
+    },
+    "archive_inventory": {
+      "path": "research/azure_archive_inventory_20261126.json",
+      "git_blob": "420b6591d6b75dc10f8c4f564f5143c346611e0b"
+    }
+  },
+  "cohort": {
+    "report_headers": 11802,
+    "identity_period_corroborated": 11684,
+    "identity_period_held": 118,
+    "subscript_held_within_corroborated": 14,
+    "eligible_base_line": 11670,
+    "total_held": 132,
+    "report_end_years": {
+      "2025": 11477,
+      "2026": 325
+    }
+  },
+  "screened": {
+    "alpha": 3581725,
+    "numeric": 12357505,
+    "worksheet_a": 1665731,
+    "line5_base": 50064,
+    "line5_subscript": 72
+  },
+  "worksheet": "A000000",
+  "line": "00500",
+  "observed_cells": {
+    "employee_wages": 11310,
+    "contract_labor": 4036,
+    "labor_subtotal": 11495,
+    "nonlabor": 11500,
+    "unadjusted_subtotal": 11666
+  },
+  "complete_exact_equations": {
+    "labor": 3851,
+    "subtotal": 11329,
+    "direct_reconstructed": 3687
+  },
+  "complete_unequal_equations": 0,
+  "status": {
+    "historical_aggregate_qualification": true,
+    "private_archive_receipt_matches": 0,
+    "private_archive_retention_verified": false,
+    "new_source_rows_ingested": 0,
+    "public_promotion": false,
+    "monetary_scale_qualified": false,
+    "facility_attribution": false,
+    "commercial_reuse_cleared": false
+  },
+  "limits": [
+    "Aggregate reconciliation of two pinned prior real-data studies, not fresh row-level replay.",
+    "Counts for measures and equations overlap across report keys; do not sum as unique facilities.",
+    "Absence of an explicit contract-labor cell is not absence of outsourcing.",
+    "No raw or row-level observations retained by this reconciliation; do not count this as a new publisher release in private storage."
+  ]
+}
