@@ -28,7 +28,8 @@ METADATA = "https://www.arcgis.com/sharing/rest/content/items/39485e8035d446a5bf
 HAZARDS = "AVLN CFLD CWAV DRGT ERQK HAIL HWAV HRCN ISTM LNDS LTNG IFLD SWND TRND TSUN VLCN WFIR WNTW".split()
 TEXT = ["NRI_ID","STATE","STATEABBRV","STATEFIPS","COUNTY","COUNTYTYPE","COUNTYFIPS","STCOFIPS","NRI_VER",
         "RISK_RATNG","EAL_RATNG"] + [f"{h}_RISKR" for h in HAZARDS]
-NUM = ["RISK_SCORE","EAL_SCORE","EAL_VALB"] + [f"{h}_{s}" for h in HAZARDS for s in ("RISKS","EALB")]
+# The publisher drought category has agriculture EAL, not building EAL.
+NUM = ["RISK_SCORE","EAL_SCORE","EAL_VALB"] + [f"{h}_RISKS" for h in HAZARDS] + [f"{h}_EALB" for h in HAZARDS if h!="DRGT"]
 FIELDS = ["OBJECTID", *TEXT, *NUM]
 MAX_ROWS = 5000
 MAX_BYTES = 5_000_000
@@ -154,10 +155,11 @@ def summarize(rows):
         return "missing" if v is None else "nonnegative" if v>=0 else "negative_literal_review"
     summaries={}
     for h,score,rating,loss in [("composite","RISK_SCORE","RISK_RATNG","EAL_VALB")]+[
-            (h,h+"_RISKS",h+"_RISKR",h+"_EALB") for h in HAZARDS]:
+            (h,h+"_RISKS",h+"_RISKR",None if h=="DRGT" else h+"_EALB") for h in HAZARDS]:
         summaries[h]={"score_states":dict(Counter(score_state(r[score]) for r in rows)),
                       "rating_states":dict(Counter(rating_state(r[rating]) for r in rows)),
-                      "building_loss_states":dict(Counter(loss_state(r[loss]) for r in rows))}
+                      "building_loss_field_present":loss is not None,
+                      "building_loss_states":dict(Counter(loss_state(r[loss]) for r in rows)) if loss is not None else {"not_provided_by_source":len(rows)}}
     return {"stored_rows":len(rows),"input_rows":len(rows),"county_fips_count":len(rows),
             "reported_state_counts":dict(Counter(r["STATEABBRV"] for r in rows)),
             "reported_version_literals":versions,"hazards":len(HAZARDS),"selected_field_count":len(FIELDS),
