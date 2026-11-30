@@ -24,7 +24,15 @@ def positional(data):
             if re.fullmatch(r"[A-Za-z]{2}",v):c["two_letters"]+=1
             if len(v)>100:c["long"]+=1
     if n!=EXPECTED_ROWS:raise ValueError("row count changed")
-    return {"edition_sha256":EXPECTED_SHA,"rows":n,"column_profiles":[{"ordinal":i+1,**dict(c)} for i,c in enumerate(counts)],"literal_values_retained":0,"field_mapping_proven":False}
+    # Emit only fully allowlisted schema-label tokens, never arbitrary record text.
+    first=next(csv.reader(io.StringIO(data.decode("ascii"),newline=""),strict=True))
+    vocabulary=set("tdlr id internal number no elbl elbi elblno elbino decal building bldg bld bldgname bldgname2 name line address addr street city state st zip zipcode postal county owner contact date last next certified certification inspection inspect insp test five 5 year yr equipment equip type machine drive floors floor installed installation site 1 2".split())
+    labels=[]
+    for i,v in enumerate(first,1):
+        words=re.findall(r"[a-z]+|[0-9]+",v.lower())
+        # A label must be entirely known field vocabulary; unknown values are withheld.
+        labels.append({"ordinal":i,"allowlisted_label_tokens":words if words and len(words)<=12 and all(w in vocabulary for w in words) else None})
+    return {"first_row_schema_label_profile":labels,"edition_sha256":EXPECTED_SHA,"rows":n,"column_profiles":[{"ordinal":i+1,**dict(c)} for i,c in enumerate(counts)],"literal_values_retained":0,"field_mapping_proven":False}
 
 from scripts.archive_tx_elevator_institutional import URL,NoRedirect,MAX_BYTES,MAX_ROWS
 def classify(data):
