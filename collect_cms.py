@@ -9,6 +9,7 @@ import shutil
 import sqlite3
 import tempfile
 import urllib.request
+from urllib.error import HTTPError
 from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -38,6 +39,21 @@ def get_json(url):
         return _get_json(url)
     except Exception as e:
         raise RuntimeError("JSON endpoint "+urlsplit(url).path+": "+str(e)) from e
+
+def failure_evidence(error):
+    """Report a bounded cause chain, without upstream error bodies, URLs or rows."""
+    result={"error_type":type(error).__name__}
+    current=error
+    seen=set()
+    for _ in range(8):
+        if current is None or id(current) in seen:break
+        seen.add(id(current))
+        result["root_error_type"]=type(current).__name__
+        if isinstance(current,HTTPError):
+            result["http_status"]=int(current.code)
+            break
+        current=current.__cause__
+    return result
 
 def _get_json(url):
     with response(url) as r:
