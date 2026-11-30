@@ -3,6 +3,7 @@ from collections import Counter
 from functools import partial
 from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import csv
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,9 @@ REPORTS={s:json.loads((ROOT/f).read_bytes())["records"] for s,f in PACKS.items()
 PERIOD="2024-01-01/2024-12-31"
 RESULTS=".historical-capacity-results"
 STATUS=".historical-capacity-discovery-status"
+EXPORT="Export this results page (CSV)"
+FIELDS=["facility_name","ccn","state","cms_form","period_begin","period_end","cms_report_id",
+        "available_beds_at_period_end","availability_status","report_url"]
 KNOWN={"hospital":(1392,562,23,7,32),"nursing":(9169,4892,419,3,125)}
 
 
@@ -43,6 +47,34 @@ def query_rows(source, state="", minimum=None, missing=False):
             continue
         results.append(r)
     return results
+
+
+def export_page(page,source,number,overrides=None):
+    table=page.locator(RESULTS)
+    ids=table.locator("tbody tr td:nth-child(3)").all_inner_texts()
+    with page.expect_download() as receipt:
+        page.get_by_role("button",name=EXPORT,exact=True).click()
+    d=receipt.value
+    assert d.suggested_filename==f"facilitysignal-historical-beds-{BY_FORM[source]}-2024-01-01_2024-12-31-page-{number}.csv"
+    with d.path().open(encoding="utf-8",newline="") as f:
+        reader=csv.DictReader(f)
+        assert reader.fieldnames==FIELDS
+        rows=list(reader)
+    assert [r["cms_report_id"] for r in rows]==ids and 0<len(rows)<=25
+    refs={r["report_key"]:r for r in REPORTS[source]}
+    for r in rows:
+        key=r["cms_report_id"];ref=refs[key]
+        n=(overrides or {}).get(key,ref["measures"]["available_beds_at_period_end"])
+        assert (r["ccn"],r["state"],r["period_begin"],r["period_end"])==(ref["ccn"],ref["state"],ref["period_begin"],ref["period_end"])
+        assert r["cms_form"]==("CMS-2552-10" if source=="hospital" else "CMS-2540-10")
+        assert r["available_beds_at_period_end"]==("" if n is None else str(n))
+        assert r["availability_status"]==("not_reported" if n is None else "reported_zero" if n==0 else "reported_positive")
+        parsed=urlsplit(r["report_url"])
+        assert (parsed.scheme,parsed.netloc,parsed.path,parsed.query)==("https","jeremyhennessy.github.io","/FacilitySignal/","")
+        assert parsed.fragment.startswith("detail?")
+        assert parse_qs(parsed.fragment.split("?",1)[1])=={"source":[source],"id":[r["ccn"]],"state":[r["state"]],
+            "section":["services"],"report":[key],"report_pack":[PINS[source] if not overrides else overrides["pin"]]}
+    return ids
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -79,6 +111,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
             assert sha256(exact.value.body()).hexdigest()==PINS["hospital"]
             assert not any("/hcris-capacity/snf.json" in x for x in hits)
             expect(page.locator(RESULTS)).to_have_count(0)
+            expect(page.get_by_role("button",name=EXPORT)).to_have_count(0)
             for current in ("hospital","nursing"):
                 total,threshold,ny,missing,common=KNOWN[current]
                 assert (len(query_rows(current)),len(query_rows(current,minimum=100)),
@@ -114,8 +147,13 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
                 expect(page.get_by_text("check the referenced CMS report before using them for decisions",exact=False)).to_be_visible()
                 page.screenshot(path=str(OUT/f"{width}-{current}-results-full.png"),full_page=True)
                 form.screenshot(path=str(OUT/f"{width}-{current}-controls.png"))
+                page1=export_page(page,current,1)
+                btn=page.get_by_role("button",name=EXPORT,exact=True)
+                btn.scroll_into_view_if_needed()
+                page.screenshot(path=str(OUT/f"{width}-{current}-page-export.png"),animations="disabled")
                 page.get_by_role("link",name="Next",exact=True).click()
                 expect(page.get_by_text("Page 2 of",exact=False)).to_be_visible()
+                assert not set(page1)&set(export_page(page,current,2))
                 second=urlsplit(page.url).fragment
                 assert parse_qs(second.split("?",1)[1])["min"]==["100"]
                 first=table.locator("tbody tr").first
@@ -155,6 +193,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
                 page.get_by_role("button",name="Find matching reports").click()
                 expect(page.locator(STATUS)).to_have_attribute("data-total",str(missing))
                 assert table.locator("tbody tr td:nth-child(2)").all_inner_texts()==["Not reported"]*missing
+                export_page(page,current,1)
                 if width==390:
                     page.screenshot(path=str(OUT/f"{width}-{current}-unreported.png"),full_page=True)
             assert not errors
@@ -217,16 +256,19 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
         page.goto(path(base,source="hospital",period=PERIOD,min="1000000"))
         expect(page.locator(STATUS)).to_have_attribute("data-total","0")
         expect(page.locator(RESULTS)).to_have_count(0)
+        expect(page.get_by_role("button",name=EXPORT)).to_have_count(0)
         page.route("**/web/hcris-capacity/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
         page.goto(path(base,source="hospital",period=PERIOD))
         expect(page.locator(STATUS)).to_have_attribute("data-evidence","unavailable")
         expect(page.locator(RESULTS)).to_have_count(0)
+        expect(page.get_by_role("button",name=EXPORT)).to_have_count(0)
         page.close()
 
         # Explicit synthetic zero is not equivalent to unreported. No synthetic data is saved.
         page=browser.new_page(viewport={"width":390,"height":900})
         new=json.loads((ROOT/PACKS["hospital"]).read_bytes())
-        row=next(r for r in new["records"] if period(r)==PERIOD and r["measures"]["available_beds_at_period_end"] is not None)
+        row=next(r for r in new["records"] if r["report_key"]=="812119")
+        assert period(row)==PERIOD and row["measures"]["available_beds_at_period_end"]>0
         row["measures"]["available_beds_at_period_end"]=0
         raw=json.dumps(new).encode()
         pin=sha256(raw).hexdigest()
@@ -235,6 +277,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
         page.route("**/web/hcris-capacity/hospital.json?*",lambda route:route.fulfill(content_type="application/json",body=raw))
         page.goto(path(base,source="hospital",period=PERIOD,reported="numeric",min="0"))
         expect(page.locator(STATUS)).to_have_attribute("data-total","1385")
+        assert "812119" in export_page(page,"hospital",1,{"812119":0,"pin":pin})
         page.goto(path(base,source="hospital",period=PERIOD,reported="numeric",min="1"))
         expect(page.locator(STATUS)).to_have_attribute("data-total","1384")
         page.goto(path(base,source="hospital",period=PERIOD,reported="missing"))
