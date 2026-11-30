@@ -146,6 +146,11 @@ def source_matches(rec,pin,national):
         proof=hits[0];restored=proof["independent_restore"]
         require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and restored["status"]=="PASS" and restored["checksum_files"]==2 and restored["sqlite_integrity"]=="passed" and restored["public_promotion"] is False,"new cohort exact recovery pin")
         require(rec["summary"]["stored_rows"]==pin["observations"] and rec["summary"]["candidate_pair_rows"]==restored["restored_candidate_pairs"] and rec["summary"]["public_promotion"] is False,"new cohort count and scope")
+    if pin["key"]=="epa-portfolio-manager-wui-2019-aggregate":
+        proof=json.loads((ROOT/"research/epa_wui_archive_20261130.json").read_text())
+        require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and proof["status"]=="PASS" and proof["checksum_files"]==2,"WUI exact recovered receipt")
+        s=rec["summary"];p=rec["publisher"]
+        require(pin["kind"]=="aggregate" and p["kind"]=="epa_portfolio_manager_2019_wui_reference_aggregate" and p["sha256"]==pin["source_sha256"] and p["reporting_year"]==2019 and s["source_rows_screened"]==len(s["reference_rows"])==3 and pin["observations"]==s["site_or_system_rows_retained"]==0 and s["public_promotion"] is False,"WUI aggregate scope")
     # Exact source-specific receipt pins preserve independently recovered evidence.
     exact={"census-hospital-range-geography-candidates":"census_hospital_geography_archive_20261130.json",
            "fema-nri-county-context":"fema_nri_county_archive_20261130.json"}
