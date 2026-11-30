@@ -99,6 +99,7 @@ def screen(raw,schema):
         n+=1
         require(n<=100000 and len(row)==len(header),"Iowa CSV row shape")
         for i,v in enumerate(row):counts[i]+=bool(v.strip())
+    print("FACILITYSIGNAL_IA_COUNT_CHECK "+json.dumps({"expected_catalog_rows":EXPECTED_ROWS,"observed_export_rows":n,"source_sha256":hashlib.sha256(raw).hexdigest()},sort_keys=True),flush=True)
     require(n==EXPECTED_ROWS,"Iowa catalog count differs")
     return {"rows":n,"header":header,"field_nonblank_counts":dict(zip(header,counts)),"source_sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"retained_source_rows":0}
 
