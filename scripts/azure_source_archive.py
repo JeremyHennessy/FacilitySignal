@@ -30,6 +30,7 @@ KEYS.update({"institutional-field-observations","repository-data-evidence","peco
 KEYS.add("cms-nursing-ownership-organizations")
 KEYS.add("irs-eo-bmf-healthcare-organizations")
 KEYS.add("hrsa-fixed-health-center-sites")
+KEYS.add("irs-990-healthcare-filing-index")
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
