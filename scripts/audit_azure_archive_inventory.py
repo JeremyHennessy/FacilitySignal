@@ -158,6 +158,20 @@ def source_matches(rec,pin,national):
             require(p["kind"]=="fema_nri_county_selected_attributes" and
                     s["stored_rows"]==p["independent_count"]==s["county_fips_count"]==pin["observations"] and
                     s["facility_links"]==0 and s["geometry_retained"] is False,"county context limits")
+    institutional_contracts={
+        "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e":"epa_frs_institutional_archive_20261130.json",
+        "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9":"usaspending_va_contract_archive_20261130.json",
+        "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5":"usaspending_hhs_contract_archive_20261130.json"}
+    if pin["key"] in ("epa-frs-institutional-corroboration","usaspending-federal-contract-awards"):
+        require(pin["source_sha256"] in institutional_contracts,"unqualified institutional/contract receipt")
+        proof=json.loads((ROOT/"research"/institutional_contracts[pin["source_sha256"]]).read_text())
+        require(rec==proof["receipt"] and proof["independent_restore"]["status"]=="PASS" and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"],"institutional/contract exact recovery pin")
+        p=rec["publisher"];s=rec["summary"];restored=proof["independent_restore"]
+        require(hashlib.sha256(json.dumps(p["identity"],sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()==pin["source_sha256"] and s["public_promotion"] is False and restored["public_promotion"] is False,"institutional/contract publisher identity")
+        if pin["key"]=="epa-frs-institutional-corroboration":
+            require(p["kind"]=="epa_frs_selected_registry_projection" and s["stored_rows"]==restored["restored_registry_rows"]==pin["observations"] and s["candidate_pair_rows"]==restored["restored_candidate_pairs"]==s["one_to_one_candidate_pairs"]+s["ambiguous_candidate_pairs"] and s["confirmed_current_compliance"]==s["confirmed_property_links"]==s["retained_names_addresses_contacts_coordinates"]==s["retained_program_identifiers"]==0,"FRS candidate scope")
+        else:
+            require(p["kind"]=="usaspending_new_contract_award_cohort" and s["stored_rows"]==p["independent_award_count"]==restored["restored_awards"]==pin["observations"] and sum(s["base_date_counts"].values())==s["stored_rows"] and s["confirmed_active_opportunities"]==s["confirmed_facility_relationships"]==s["recipient_identifiers_retained"]==0,"contract cohort scope")
     if pin["kind"]=="supplemental_numeric":
         s=rec["summary"];require(s["source_index_key"]==src.SUPPLEMENTAL_NUMERIC_PARENTS[pin["key"]] and s["source_index_publisher_sha256"]==pin["source_sha256"] and s["source_index_sha256"]==pin["parent_database_sha256"] and s["supplemental_numeric_rows"]==pin["observations"] and s["new_publisher_release"] is False and s["alpha_values_retained"]==0,"supplemental lineage")
         if pin["key"] in src.HISTORICAL_NUMERIC_YEARS:

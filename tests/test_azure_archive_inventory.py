@@ -5,10 +5,10 @@ class ArchiveInventoryTests(unittest.TestCase):
     def setUp(self): self.ledger=json.loads(audit.LEDGER.read_text())
     def test_counts_and_grain(self):
         t=audit.totals(self.ledger)
-        self.assertEqual(t["publisher_releases"],63)
-        self.assertEqual(t["source_observations"],118053548)
+        self.assertEqual(t["publisher_releases"],66)
+        self.assertEqual(t["source_observations"],118058454)
         self.assertEqual(t["derived_candidate_observations"],28722)
-        self.assertEqual(t["payload_files"],230)
+        self.assertEqual(t["payload_files"],236)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
@@ -86,3 +86,15 @@ class ArchiveInventoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
         altered=copy.deepcopy(self.ledger);next(x for x in altered["receipts"] if x["key"]=="census-hospital-range-geography-candidates")["kind"]="publisher"
         with self.assertRaises(ValueError):audit.totals(altered)
+
+    def test_frs_and_contract_exact_recovery(self):
+        for name,count in (("epa_frs_institutional_archive_20261130.json",420),("usaspending_va_contract_archive_20261130.json",4325),("usaspending_hhs_contract_archive_20261130.json",161)):
+            proof=json.loads((audit.ROOT/"research"/name).read_text())
+            rec=proof["receipt"]
+            pin=next(x for x in self.ledger["receipts"] if x["key"]==rec["key"] and x["source_sha256"]==rec["source_sha256"])
+            self.assertEqual(pin["observations"],count)
+            self.assertEqual(pin["kind"],"publisher")
+            national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+            audit.source_matches(rec,pin,national)
+            bad=copy.deepcopy(rec);bad["summary"]["stored_rows"]+=1
+            with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
