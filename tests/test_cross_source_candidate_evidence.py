@@ -52,6 +52,17 @@ class CrossSourceEvidenceTests(unittest.TestCase):
         self.assertEqual(len(rows),2)
         self.assertEqual(m.summarize(rows)["by_edition"]["epa-rcra"]["source_native_keys_with_candidates"],2)
 
+    def test_npdes_empty_activity_location_sentinel(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE provider_candidates(program_key TEXT, activity_location TEXT, dataset TEXT, provider_state TEXT, ccn TEXT)")
+        db.execute("INSERT INTO provider_candidates VALUES(?,?,?,?,?)",("MN1234567","",*self.a))
+        rows = m.read_pairs(db,"epa-npdes",self.eligible,1)
+        self.assertEqual(m.exact_profile(rows,self.a)[0]["source_native_key"],["MN1234567",""])
+        db.execute("UPDATE provider_candidates SET activity_location='unexpected'")
+        with self.assertRaises(ValueError):
+            m.read_pairs(db,"epa-npdes",self.eligible,1)
+
     def test_wrong_schema_rejected(self):
         with self.assertRaises(ValueError):
             m.read_pairs(self.db,"epa-rcra",self.eligible,3)
