@@ -1131,7 +1131,8 @@
       "retained_database_rows": 0,
       "reuse_review": "EIA own published numerical estimates redistributable with dated attribution; product release remains gated",
       "note": "Seven C12 category rows, 63 published estimates, 42 RSE values and 21 unavailable quartile RSEs; exact-head regression and local HTTP passed. Selected official PDF text and pages cross-checked; original file bytes and checksum unavailable. Historical national survey aggregates only; no facility observations, linkage, durable private source archive or app integration.",
-      "additional_candidate_evidence": "research/eia_cbecs_c3_e1_e2_2018_aggregate_20261130.json"
+      "additional_candidate_evidence": "research/eia_cbecs_c3_e1_e2_2018_aggregate_20261130.json",
+      "water_summary_candidate_evidence": "research/eia_cbecs_water_2012_aggregate_20261130.json"
     },
     {
       "id": "FS-083",
