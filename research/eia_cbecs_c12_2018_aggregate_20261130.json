@@ -1,0 +1,276 @@
+{
+  "source_id": "FS-082",
+  "source": "U.S. Energy Information Administration, 2018 CBECS, Table C12",
+  "release_date": "2022-12",
+  "catalog_release_date": "2022-12-21",
+  "survey_year": 2018,
+  "observed_on": "2026-11-30",
+  "source_url": "https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/c12.pdf",
+  "catalog_url": "https://www.eia.gov/consumption/commercial/data/2018/index.php?view=consumption",
+  "reuse_policy_url": "https://www.eia.gov/about/copyrights_reuse.php",
+  "reuse_scope": "Publisher permits use and redistribution of its own data with dated acknowledgment; this projection includes only EIA numerical estimates and RSEs, no third-party material. Commercial product release remains subject to project review.",
+  "status": "bounded_aggregate_projection_candidate",
+  "acquisition": "Official PDF text and all four rendered pages inspected; selected rows transcribed and cross-checked against both. Original bytes not retained or SHA-256 verified in this environment.",
+  "grain": "National survey year × principal building activity category; sample-weighted estimates, not identified facilities, administrative counts, state estimates or current properties.",
+  "limitations": [
+    "Categories overlap hierarchically. Never sum parent and child rows.",
+    "Nursing home or assisted living belongs to Lodging, and medical non-diagnostic belongs to Office in EIA taxonomy, not Health care.",
+    "Published counts and totals are rounded independently. Do not derive exact counts from them.",
+    "Gross intensity is ratio of aggregate energy to aggregate floorspace; building intensity quartiles are a different statistic.",
+    "RSE is a percentage, not a confidence interval. Null quartile RSE denotes unavailable, not zero.",
+    "No site-specific imputation, equipment inference, risk score, purchasing intent or CMS category equivalence.",
+    "No microdata or full table acquired; no canonical linkage or app integration."
+  ],
+  "rows": [
+    {
+      "id": "health_care",
+      "label": "Health care",
+      "parent": null,
+      "table_page": 1,
+      "rse_page": 3,
+      "estimates": {
+        "building_count_thousand": 137,
+        "floorspace_million_sqft": 4018,
+        "floorspace_per_building_thousand_sqft": 29.3,
+        "major_fuels_total_trillion_btu": 581,
+        "major_fuels_per_building_million_btu": 4237,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 144.5,
+        "building_intensity_p25_thousand_btu_sqft": 40.7,
+        "building_intensity_median_thousand_btu_sqft": 61.1,
+        "building_intensity_p75_thousand_btu_sqft": 98.8
+      },
+      "relative_standard_error_pct": {
+        "building_count_thousand": 9.8,
+        "floorspace_million_sqft": 5.5,
+        "floorspace_per_building_thousand_sqft": 8.5,
+        "major_fuels_total_trillion_btu": 5.9,
+        "major_fuels_per_building_million_btu": 10.1,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 3.1,
+        "building_intensity_p25_thousand_btu_sqft": null,
+        "building_intensity_median_thousand_btu_sqft": null,
+        "building_intensity_p75_thousand_btu_sqft": null
+      }
+    },
+    {
+      "id": "inpatient",
+      "label": "Inpatient",
+      "parent": "health_care",
+      "table_page": 1,
+      "rse_page": 3,
+      "estimates": {
+        "building_count_thousand": 9,
+        "floorspace_million_sqft": 2259,
+        "floorspace_per_building_thousand_sqft": 264.8,
+        "major_fuels_total_trillion_btu": 436,
+        "major_fuels_per_building_million_btu": 51180,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 193.3,
+        "building_intensity_p25_thousand_btu_sqft": 140.4,
+        "building_intensity_median_thousand_btu_sqft": 208.6,
+        "building_intensity_p75_thousand_btu_sqft": 252.9
+      },
+      "relative_standard_error_pct": {
+        "building_count_thousand": 19.4,
+        "floorspace_million_sqft": 7.2,
+        "floorspace_per_building_thousand_sqft": 18.5,
+        "major_fuels_total_trillion_btu": 7.3,
+        "major_fuels_per_building_million_btu": 18.5,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 2.7,
+        "building_intensity_p25_thousand_btu_sqft": null,
+        "building_intensity_median_thousand_btu_sqft": null,
+        "building_intensity_p75_thousand_btu_sqft": null
+      }
+    },
+    {
+      "id": "outpatient",
+      "label": "Outpatient",
+      "parent": "health_care",
+      "table_page": 1,
+      "rse_page": 3,
+      "estimates": {
+        "building_count_thousand": 129,
+        "floorspace_million_sqft": 1760,
+        "floorspace_per_building_thousand_sqft": 13.7,
+        "major_fuels_total_trillion_btu": 144,
+        "major_fuels_per_building_million_btu": 1123,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 82,
+        "building_intensity_p25_thousand_btu_sqft": 39.2,
+        "building_intensity_median_thousand_btu_sqft": 60.6,
+        "building_intensity_p75_thousand_btu_sqft": 89
+      },
+      "relative_standard_error_pct": {
+        "building_count_thousand": 10.3,
+        "floorspace_million_sqft": 8,
+        "floorspace_per_building_thousand_sqft": 8.4,
+        "major_fuels_total_trillion_btu": 8.2,
+        "major_fuels_per_building_million_btu": 9.2,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 3.8,
+        "building_intensity_p25_thousand_btu_sqft": null,
+        "building_intensity_median_thousand_btu_sqft": null,
+        "building_intensity_p75_thousand_btu_sqft": null
+      }
+    },
+    {
+      "id": "diagnostic_office",
+      "label": "Office (diagnostic)",
+      "parent": "outpatient",
+      "table_page": 1,
+      "rse_page": 3,
+      "estimates": {
+        "building_count_thousand": 64,
+        "floorspace_million_sqft": 638,
+        "floorspace_per_building_thousand_sqft": 9.9,
+        "major_fuels_total_trillion_btu": 40,
+        "major_fuels_per_building_million_btu": 625,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 63,
+        "building_intensity_p25_thousand_btu_sqft": 38.1,
+        "building_intensity_median_thousand_btu_sqft": 51.2,
+        "building_intensity_p75_thousand_btu_sqft": 67.6
+      },
+      "relative_standard_error_pct": {
+        "building_count_thousand": 14.5,
+        "floorspace_million_sqft": 14.5,
+        "floorspace_per_building_thousand_sqft": 13.1,
+        "major_fuels_total_trillion_btu": 15.6,
+        "major_fuels_per_building_million_btu": 15.9,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 6.3,
+        "building_intensity_p25_thousand_btu_sqft": null,
+        "building_intensity_median_thousand_btu_sqft": null,
+        "building_intensity_p75_thousand_btu_sqft": null
+      }
+    },
+    {
+      "id": "clinic_other_outpatient",
+      "label": "Clinic or other outpatient",
+      "parent": "outpatient",
+      "table_page": 1,
+      "rse_page": 3,
+      "estimates": {
+        "building_count_thousand": 64,
+        "floorspace_million_sqft": 1122,
+        "floorspace_per_building_thousand_sqft": 17.5,
+        "major_fuels_total_trillion_btu": 104,
+        "major_fuels_per_building_million_btu": 1621,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 92.8,
+        "building_intensity_p25_thousand_btu_sqft": 45.1,
+        "building_intensity_median_thousand_btu_sqft": 69.5,
+        "building_intensity_p75_thousand_btu_sqft": 102.8
+      },
+      "relative_standard_error_pct": {
+        "building_count_thousand": 12.8,
+        "floorspace_million_sqft": 10,
+        "floorspace_per_building_thousand_sqft": 11.3,
+        "major_fuels_total_trillion_btu": 10,
+        "major_fuels_per_building_million_btu": 11.6,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 4.9,
+        "building_intensity_p25_thousand_btu_sqft": null,
+        "building_intensity_median_thousand_btu_sqft": null,
+        "building_intensity_p75_thousand_btu_sqft": null
+      }
+    },
+    {
+      "id": "nursing_home_assisted_living",
+      "label": "Nursing home or assisted living",
+      "parent": "lodging",
+      "table_page": 1,
+      "rse_page": 3,
+      "estimates": {
+        "building_count_thousand": 38,
+        "floorspace_million_sqft": 1525,
+        "floorspace_per_building_thousand_sqft": 40.6,
+        "major_fuels_total_trillion_btu": 176,
+        "major_fuels_per_building_million_btu": 4696,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 115.6,
+        "building_intensity_p25_thousand_btu_sqft": 62.6,
+        "building_intensity_median_thousand_btu_sqft": 122.2,
+        "building_intensity_p75_thousand_btu_sqft": 185
+      },
+      "relative_standard_error_pct": {
+        "building_count_thousand": 17.6,
+        "floorspace_million_sqft": 14.3,
+        "floorspace_per_building_thousand_sqft": 9.4,
+        "major_fuels_total_trillion_btu": 16.5,
+        "major_fuels_per_building_million_btu": 10.8,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 6.1,
+        "building_intensity_p25_thousand_btu_sqft": null,
+        "building_intensity_median_thousand_btu_sqft": null,
+        "building_intensity_p75_thousand_btu_sqft": null
+      }
+    },
+    {
+      "id": "medical_non_diagnostic",
+      "label": "Medical (non-diagnostic)",
+      "parent": "office",
+      "table_page": 2,
+      "rse_page": 4,
+      "estimates": {
+        "building_count_thousand": 46,
+        "floorspace_million_sqft": 356,
+        "floorspace_per_building_thousand_sqft": 7.7,
+        "major_fuels_total_trillion_btu": 23,
+        "major_fuels_per_building_million_btu": 497,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 64.2,
+        "building_intensity_p25_thousand_btu_sqft": 34.1,
+        "building_intensity_median_thousand_btu_sqft": 54.5,
+        "building_intensity_p75_thousand_btu_sqft": 85.3
+      },
+      "relative_standard_error_pct": {
+        "building_count_thousand": 19.9,
+        "floorspace_million_sqft": 21.1,
+        "floorspace_per_building_thousand_sqft": 16.3,
+        "major_fuels_total_trillion_btu": 27.2,
+        "major_fuels_per_building_million_btu": 21.6,
+        "major_fuels_gross_intensity_thousand_btu_sqft": 12.7,
+        "building_intensity_p25_thousand_btu_sqft": null,
+        "building_intensity_median_thousand_btu_sqft": null,
+        "building_intensity_p75_thousand_btu_sqft": null
+      }
+    }
+  ],
+  "counts": {
+    "selected_categories": 7,
+    "published_numeric_estimates": 63,
+    "published_numeric_rses": 42,
+    "unavailable_quartile_rses": 21,
+    "facility_records": 0
+  },
+  "validation": {
+    "gross_intensity_rounded_interval_checks": [
+      {
+        "id": "health_care",
+        "rounding_compatible": true,
+        "quartiles_ordered": true
+      },
+      {
+        "id": "inpatient",
+        "rounding_compatible": true,
+        "quartiles_ordered": true
+      },
+      {
+        "id": "outpatient",
+        "rounding_compatible": true,
+        "quartiles_ordered": true
+      },
+      {
+        "id": "diagnostic_office",
+        "rounding_compatible": true,
+        "quartiles_ordered": true
+      },
+      {
+        "id": "clinic_other_outpatient",
+        "rounding_compatible": true,
+        "quartiles_ordered": true
+      },
+      {
+        "id": "nursing_home_assisted_living",
+        "rounding_compatible": true,
+        "quartiles_ordered": true
+      },
+      {
+        "id": "medical_non_diagnostic",
+        "rounding_compatible": true,
+        "quartiles_ordered": true
+      }
+    ],
+    "all_passed": true
+  }
+}
