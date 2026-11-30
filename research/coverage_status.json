@@ -5383,10 +5383,10 @@
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 28722,
-      "aggregate_evidence_releases": 8,
-      "aggregate_source_rows_screened": 40787611,
-      "payload_files": 248,
-      "payload_bytes": 10971634230,
+      "aggregate_evidence_releases": 9,
+      "aggregate_source_rows_screened": 40787614,
+      "payload_files": 250,
+      "payload_bytes": 10971645278,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -5398,7 +5398,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 248,
+    "checksum_verified_payloads_across_evidence": 250,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -5420,7 +5420,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads).",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads).",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -5557,6 +5557,29 @@
     },
     "latest_frs_institutional_run": 46447136897,
     "latest_federal_awards_run": 46447704369,
-    "consolidated_metadata_audit_for_248": "pending"
+    "consolidated_metadata_audit_for_248": {
+      "status": "PASS",
+      "run": 46485959110,
+      "job": 142085857996,
+      "totals": {
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10971634230,
+        "payload_files": 248,
+        "publisher_releases": 72,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118146467,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
+    "consolidated_metadata_audit_for_250": "pending",
+    "latest_epa_wui_archive_run": 46496459256,
+    "latest_epa_wui_archive_job": 142122674147
   }
 }

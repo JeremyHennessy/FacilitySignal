@@ -1,0 +1,44 @@
+{
+  "executed_commit": "67f9beabb13bbcfe9f67a1b661b7e8bc727292d0",
+  "workflow_run": 46497452934,
+  "workflow_job": 142126055579,
+  "artifact_id": 15414816805,
+  "artifact_digest": "sha256:ccd6a2f7608e3c5a7a5e0aa60534da570f46720281a5bd5ffd33473ea75deb04",
+  "result": {
+    "canonical_links": 0,
+    "count_response": {
+      "bytes": 14,
+      "sha256": "452e3586ca2ee423578342a7872c92103fb1d6dcb025494bb52600ef44cef94e"
+    },
+    "edition_label": "DEC_2024",
+    "geometry_requested": false,
+    "limits": [
+      "Count describes the publisher view, not unique/current facilities.",
+      "No row-level access, source workbook equivalence, property attribution, or reuse determination."
+    ],
+    "metadata_after": {
+      "bytes": 47065,
+      "sha256": "9e984c8046eb5dd7b9a091c95ccd65293263b1e92f895bc8567030eb57e86734"
+    },
+    "metadata_before": {
+      "bytes": 47065,
+      "sha256": "9e984c8046eb5dd7b9a091c95ccd65293263b1e92f895bc8567030eb57e86734"
+    },
+    "public_promotion": false,
+    "publisher_feature_count": 1107,
+    "retained_source_rows": 0,
+    "reuse_review": "pending",
+    "schema": {
+      "field_count": 52,
+      "schema_sha256": "56cd61da9c9686d58f394da9950bdf4b422c2b633a0f923492c22f6b929ab462",
+      "type_counts": {
+        "esriFieldTypeDouble": 3,
+        "esriFieldTypeOID": 1,
+        "esriFieldTypeString": 48
+      }
+    },
+    "source": "https://maps.ihs.gov/hostserver/rest/services/Hosted/IHS_Health_Facilities_DEC_2024_view/FeatureServer/70",
+    "source_candidate": "FS-014-related separate IHS map edition",
+    "status": "PASS"
+  }
+}

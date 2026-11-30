@@ -25,3 +25,21 @@ class IHSScreenTests(unittest.TestCase):
     def test_duplicate_fields(self):
         a=meta(); a["fields"].append(a["fields"][1])
         with self.assertRaises(ValueError): m.schema(a)
+
+    def test_pinned_actual_receipt(self):
+        import json
+        from pathlib import Path
+        p=Path(__file__).resolve().parents[1]/"research/ihs_public_layer_count_20261130.json"
+        if not p.exists():
+            self.skipTest("actual receipt not yet available")
+        r=json.loads(p.read_text())["result"]
+        self.assertEqual(r["status"],"PASS")
+        self.assertEqual(r["source"],m.SOURCE)
+        self.assertEqual(r["publisher_feature_count"],1107)
+        self.assertEqual(r["schema"]["field_count"],52)
+        self.assertEqual(sum(r["schema"]["type_counts"].values()),52)
+        self.assertEqual(r["metadata_before"],r["metadata_after"])
+        self.assertEqual(r["retained_source_rows"],0)
+        self.assertEqual(r["canonical_links"],0)
+        self.assertIs(r["geometry_requested"],False)
+        self.assertIs(r["public_promotion"],False)

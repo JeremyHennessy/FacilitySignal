@@ -2121,6 +2121,28 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "epa-portfolio-manager-wui-2019-aggregate",
+      "source_sha256": "c21c5114e2eb99ffef8153e38f5f1a9d6f9b1fe7f1b318be501a661834d5d8b6",
+      "kind": "aggregate",
+      "observations": 0,
+      "screened_observations": 3,
+      "run": 46496459256,
+      "job": 142122674147,
+      "files": [
+        {
+          "bytes": 8192,
+          "path": "projection.sqlite3",
+          "sha256": "1e92ba0ab1319692d99deefe37ea59c767881dfd0447197ec67ac8f0d23a1b64"
+        },
+        {
+          "bytes": 2856,
+          "path": "audit.json",
+          "sha256": "5a13df46ee22b16a093ba8b3a7c8d63db36883dadbbf107495a9d1fc05a010ad"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
@@ -2129,10 +2151,10 @@
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
-    "aggregate_evidence_releases": 8,
-    "aggregate_source_rows_screened": 40787611,
-    "payload_files": 248,
-    "payload_bytes": 10971634230,
+    "aggregate_evidence_releases": 9,
+    "aggregate_source_rows_screened": 40787614,
+    "payload_files": 250,
+    "payload_bytes": 10971645278,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
