@@ -1,0 +1,25 @@
+{
+  "dispositions": {
+    "candidate_county_absent_from_fema": 20,
+    "candidate_county_present_in_fema": 3639,
+    "unresolved_geography": 1543
+  },
+  "distinct_matched_counties": 1859,
+  "distinct_unmatched_candidate_counties": 8,
+  "fema_county_records": 3232,
+  "hospital_source_outcomes": 5202,
+  "input_pins": {
+    "census-hospital-range-geography-candidates": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+    "fema-nri-county-context": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524"
+  },
+  "property_risk_attributions": 0,
+  "public_promotion": false,
+  "qualified_building_links": 0,
+  "retained_provider_join_rows": 0,
+  "scope": "Exact membership of corroborated Census address-range county candidates in pinned FEMA county projection only. Not facility location, exposure, hazard score attribution, loss estimate or property identity.",
+  "sha256_recovered_payloads": 4,
+  "status": "PASS",
+  "writes": 0,
+  "workflow_run": 46446251036,
+  "workflow_job": 141944467470
+}

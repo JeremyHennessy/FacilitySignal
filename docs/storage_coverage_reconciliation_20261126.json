@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 63,
-    "source_observations": 118053548,
+    "publisher_releases": 66,
+    "source_observations": 118058454,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 230,
-    "payload_bytes": 10961430707,
+    "payload_files": 236,
+    "payload_bytes": 10962917220,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -21,11 +21,11 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 11,
-    "no_pinned_source_projection": 125,
+    "private_archive_partial": 13,
+    "no_pinned_source_projection": 124,
     "extension_private_projection": 16,
-    "private_aggregate_archived": 6,
     "private_aggregate_partial": 3,
+    "private_aggregate_archived": 5,
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
@@ -1507,10 +1507,25 @@
       "source": "USAspending awards and subawards",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "bounded_award_page_qualification",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": "100-row diagnostic page; no retained award rows, site linkage, or active opportunity. No source archive pin.",
+      "qualification": "private_contract_award_cohort_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "usaspending-federal-contract-awards",
+          "source_sha256": "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9",
+          "kind": "publisher",
+          "observations": 4325,
+          "receipt_run": 46447704369
+        },
+        {
+          "key": "usaspending-federal-contract-awards",
+          "source_sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5",
+          "kind": "publisher",
+          "observations": 161,
+          "receipt_run": 46447704369
+        }
+      ],
+      "limit": "4,325 VA and 161 HHS new prime-contract award observations for October 2026; each agency cohort reconciled to independent publisher count and recovered. Award-level values, not spending transactions, open bids, recipient identity, healthcare-site attribution or complete national procurement. Public/commercial reuse pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1533,8 +1548,8 @@
       "source": "Facility Registry Service",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "private_aggregate_archived",
+      "qualification": "private_institutional_registry_projection_qualified",
+      "storage": "private_archive_partial",
       "evidence": [
         {
           "key": "epa-frs-healthcare-aggregate",
@@ -1543,9 +1558,16 @@
           "observations": 0,
           "screened_observations": 10148395,
           "receipt_run": 45859977557
+        },
+        {
+          "key": "epa-frs-institutional-corroboration",
+          "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+          "kind": "publisher",
+          "observations": 420,
+          "receipt_run": 46447136897
         }
       ],
-      "limit": "Healthcare-sector aggregate evidence, not the complete FRS register or healthcare-site identity.",
+      "limit": "Prior healthcare-sector aggregate plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3358,12 +3380,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "ff1be7c14fefbc94bd966a8e8e49e96e0e09418b",
+  "baseline_commit": "9f1ef7b411c05f6e9d180475c0d927d1180ff4d4",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "d30ba318e41dcee963d120fbe3cc17a5020f1ec7",
-    "research/azure_archive_inventory_20261126.json": "403218cf136764b80dce06910cb9f058e185f155",
-    "research/private_source_register_receipt_map_20261126.json": "605823b37d80d316ada8efcf5b381d3e63e6b3bf",
+    "research/coverage_status.json": "95e48f98b6848f0699da927efbaa0fe04396728a",
+    "research/azure_archive_inventory_20261126.json": "f4a3b03e23a86cbfc10344a24734b3b9279b1907",
+    "research/private_source_register_receipt_map_20261126.json": "5bc3ee284fe2c961dbfc59057d42ea5745bfe02c",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",

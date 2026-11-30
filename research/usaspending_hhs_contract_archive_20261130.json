@@ -1,0 +1,159 @@
+{
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_awards": 161,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 65536,
+        "path": "projection.sqlite3",
+        "sha256": "3d3aab2fabfd60cbef4c39d26ac2195a467e63e200831edd07b619c65e51f919"
+      },
+      {
+        "bytes": 3712,
+        "path": "audit.json",
+        "sha256": "ea5f4bebb227d6e6db83a176653f510f2d850823b878382d5a70b392913f86b1"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "usaspending-federal-contract-awards",
+    "payload_prefix": "CMS Facility Demo/source-releases/usaspending-federal-contract-awards/v1/3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "count_response_sha256s": [
+        "bfbed95c96d2cc2a31cb9a4506847f4a0d44a8e30bfadcc7790dcde75ca37d22",
+        "bfbed95c96d2cc2a31cb9a4506847f4a0d44a8e30bfadcc7790dcde75ca37d22"
+      ],
+      "documentation": "https://api.usaspending.gov/docs/endpoints/",
+      "identity": {
+        "agency": "hhs",
+        "filter": {
+          "agencies": [
+            {
+              "name": "Department of Health and Human Services",
+              "tier": "toptier",
+              "type": "awarding"
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "time_period": [
+            {
+              "date_type": "new_awards_only",
+              "end_date": "2026-10-31",
+              "start_date": "2026-10-01"
+            }
+          ]
+        },
+        "last_updated": "11/30/2026",
+        "projection_sha256": "5dece928474aaffbea2ad5d3ba9b5e19641bf519d13f211cfbdf3d0a1e0c5628",
+        "projector_version": 1,
+        "selected_fields": [
+          "Award ID",
+          "generated_internal_id",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Base Obligation Date",
+          "Start Date",
+          "End Date",
+          "Award Amount",
+          "Contract Award Type",
+          "Place of Performance State Code",
+          "Place of Performance Country Code",
+          "NAICS",
+          "PSC"
+        ]
+      },
+      "independent_award_count": 161,
+      "kind": "usaspending_new_contract_award_cohort",
+      "partitions": [
+        {
+          "count": 161,
+          "end": "2026-10-31",
+          "page_sha256s": [
+            "b0a32898060002b82576a1636fcb84f6f98780ce8c87bb0bc7dc7003c8d7b2bb",
+            "8e2f97005837716df5487de60463b40f9ea334e39e8f7b46ee6c4bb963ea69a7"
+          ],
+          "rechecked_count_sha256": "bfbed95c96d2cc2a31cb9a4506847f4a0d44a8e30bfadcc7790dcde75ca37d22",
+          "start": "2026-10-01"
+        }
+      ],
+      "retrieved_at": "2026-11-30T15:14:18.801059+00:00",
+      "sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5",
+      "update_response_sha256s": [
+        "4421a74ac1a263bf64aeda09949956bc90c67035fd899622fb101c3756c0d1f6",
+        "4421a74ac1a263bf64aeda09949956bc90c67035fd899622fb101c3756c0d1f6"
+      ]
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5",
+    "status": "COMPLETE",
+    "summary": {
+      "agency": "Department of Health and Human Services",
+      "amount_states": {
+        "positive": 160,
+        "zero": 1
+      },
+      "base_date_counts": {
+        "2026-10-07": 3,
+        "2026-10-08": 1,
+        "2026-10-09": 4,
+        "2026-10-10": 1,
+        "2026-10-13": 4,
+        "2026-10-14": 6,
+        "2026-10-15": 10,
+        "2026-10-16": 5,
+        "2026-10-19": 13,
+        "2026-10-20": 6,
+        "2026-10-21": 5,
+        "2026-10-22": 13,
+        "2026-10-23": 21,
+        "2026-10-26": 7,
+        "2026-10-27": 12,
+        "2026-10-28": 16,
+        "2026-10-29": 14,
+        "2026-10-30": 20
+      },
+      "classification_code_presence": {
+        "naics_present": 161,
+        "psc_present": 161
+      },
+      "confirmed_active_opportunities": 0,
+      "confirmed_facility_relationships": 0,
+      "performance_state_presence": {
+        "missing": 1,
+        "reported": 160
+      },
+      "public_promotion": false,
+      "recipient_identifiers_retained": 0,
+      "scope": "Complete count-reconciled publisher new-prime-contract-award search for one awarding department and October 2026. Award amounts as reported at retrieval, not transaction totals, monthly spend, ceilings, purchasing intent or facility-level procurement.",
+      "selected_projection_sha256": "5dece928474aaffbea2ad5d3ba9b5e19641bf519d13f211cfbdf3d0a1e0c5628",
+      "stored_rows": 161
+    },
+    "total_bytes": 69248
+  },
+  "workflow_run": 46447704369,
+  "workflow_job": 141949545687
+}

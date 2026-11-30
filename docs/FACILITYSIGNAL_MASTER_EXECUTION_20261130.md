@@ -51,3 +51,13 @@ PRs #225–230: HRSA 16,646 qualified fixed-site observations and 2026/2025 IRS 
 - This ledger candidate includes 230 payloads, 63 publisher releases, 118,053,548 source observations and 28,722 separately counted derived candidates. Both new source-specific checksum recoveries PASS; new consolidated metadata audit and live source-register acceptance still pending. Prior 226-file audit is verified, not a new full checksum pass.
 
 Overall program remains PARTIAL. Next qualified work: privately reconcile candidate county FIPS against FEMA release membership without property-risk attribution; independently verify aggregate join/unresolved counts, preserve public reuse boundary. Continue unblocked national sources and lawful alternatives to denied CMS/SAMHSA routes. No new infrastructure or TowerSignal changes.
+
+
+### Verified acquisition and relationship continuation
+
+- PR #237 live release and 230-file consolidated metadata inventory passed (46444807072); prior exact readbacks remain separately evidenced.
+- PR #238 recovered both county projections, reconciled 5,202 hospital outcomes: 3,639 exact candidate county-code memberships present in FEMA, 20 absent and 1,543 unresolved; no property risk or facility location inference, no retained provider join rows (46446251036).
+- PR #239 recovered 420 selected FRS registry observations, 421 exact institutional text candidate pairs and 715 registry/program acronym pairs (46447136897). Candidate pairs are not confirmed property links.
+- PR #240 recovered complete October 2026 new-prime-contract agency cohorts: VA 4,325 and HHS 161 (46447704369). Award observations are not transactions, active opportunities or site attribution.
+- PR #241 Texas elevator actual archive stopped at unexpected response media type (46448560240); no qualified receipt or source count. Preserve failure and investigate official export response without relaxing validation indiscriminately.
+- This batch pins six new independently recovered payloads: 236 total, 66 publisher releases, 118,058,454 source observations, 28,722 separate derived candidates. New consolidated inventory and live source-register visual acceptance remain mandatory. No new public row promotion.
