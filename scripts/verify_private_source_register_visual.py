@@ -22,12 +22,14 @@ def run(base):
             assert hashlib.sha256(bytes(data)).hexdigest()==hashlib.sha256(raw).hexdigest(),"loaded coverage SHA mismatch"
             checks=dict(plan["sources"])
             if overlay.get("FS-044",{}).get("status")=="partial_structural_qualification":
-                checks["FS-044"]={"display_status":"partial_structural_qualification"}
+                checks["FS-044"]={"display_status":"Structural screening only"}
             for ident,rule in checks.items():
                 page.goto(base+"#sources?"+urlencode({"q":ident}))
                 row=page.locator("tbody tr").filter(has_text=ident);row.wait_for()
                 assert row.count()==1
                 assert row.locator("td").nth(2).inner_text()==rule["display_status"],ident
+                if ident=="FS-044":
+                    assert row.locator("td").nth(3).inner_text()=="Publisher public domain"
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),ident
                 wrap=page.locator(".source-register-table")
                 hint=page.locator(".source-register-scroll-hint")
