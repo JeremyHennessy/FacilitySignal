@@ -1,0 +1,34 @@
+name: FacilitySignal IHS codebook metadata qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_ihs_codebook_contract.py
+      - tests/test_ihs_codebook_contract.py
+      - .github/workflows/ihs-codebook-contract.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-ihs-codebook-contract
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_ihs_codebook_contract.py -v
+      - name: One bounded official publisher request
+        run: |
+          umask 077
+          python -m scripts.qualify_ihs_codebook_contract --receipt "$RUNNER_TEMP/ihs-codebook-contract.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ihs-codebook-aggregate-contract
+          path: ${{ runner.temp }}/ihs-codebook-contract.json
+          retention-days: 14
+          if-no-files-found: error
