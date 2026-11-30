@@ -123,7 +123,29 @@ def inspect_header_prefix():
         line = prefix.split(b"\n",1)[0].decode("utf-8-sig")
         require(len(line) < 65535, "header bound")
         header = next(csv.reader(io.StringIO(line), strict=True))
-        return {"http_status": response.status, "bytes_read": len(prefix),
+        # Inspect complete logical records only. The last physical record
+        # may be cut by the range boundary; ignore a final parser error.
+        widths = {}
+        empty_trailing_30 = 0
+        nonempty_trailing_30 = 0
+        complete = prefix[:prefix.rfind(b"\n")+1]
+        probe = csv.reader(io.StringIO(complete.decode("utf-8-sig")), strict=True)
+        next(probe)
+        try:
+            for row in probe:
+                width = len(row)
+                widths[str(width)] = widths.get(str(width), 0) + 1
+                if width == 30:
+                    if row[-1] == "":
+                        empty_trailing_30 += 1
+                    else:
+                        nonempty_trailing_30 += 1
+        except csv.Error:
+            pass
+        return {"complete_prefix_row_widths": widths,
+                "width_30_empty_tail": empty_trailing_30,
+                "width_30_nonempty_tail": nonempty_trailing_30,
+                "http_status": response.status, "bytes_read": len(prefix),
                 "prefix_sha256": hashlib.sha256(prefix).hexdigest(),
                 "header_columns": len(header),
                 "blank_ordinals": [i+1 for i,x in enumerate(header) if not x.strip()],
