@@ -200,6 +200,20 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
                 assert criteria["ccn"]==[ccn] and criteria["provider_name"]==[name.upper()]
                 table.locator("tbody tr").first.get_by_role("link").click()
                 expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key",report)
+                same_period=page.get_by_role("link",name="Explore the same fiscal period in FL")
+                expect(same_period).to_be_visible()
+                assert parse_qs(same_period.get_attribute("href").split("?",1)[1])=={
+                    "source":[current],"period":[PERIOD],"state":["FL"]}
+                page.locator(".historical-capacity-report").screenshot(path=str(OUT/f"{width}-{current}-same-period-handoff.png"),animations="disabled")
+                exact_report=urlsplit(page.url).fragment
+                same_period.click()
+                expect(page.locator(STATUS)).to_have_attribute("data-total",str(len(query_rows(current,state="FL"))))
+                expect(page.get_by_label("Exact CMS CCN")).to_have_value("")
+                expect(page.get_by_label("Minimum reported available beds")).to_have_value("")
+                assert {v.split(" · ")[-1] for v in table.locator("tbody tr td:first-child small").all_inner_texts()}=={"FL"}
+                page.go_back()
+                expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key",report)
+                assert urlsplit(page.url).fragment==exact_report
                 page.get_by_role("link",name="Back to results",exact=True).click()
                 expect(page.locator(STATUS)).to_have_attribute("data-total","1")
                 assert urlsplit(page.url).fragment==provider_search
@@ -294,6 +308,17 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
         expect(page.locator(RESULTS+" tbody tr td:nth-child(2)")).to_have_text("29,111")
         expect(page.locator(RESULTS+" tbody tr td:nth-child(3)")).to_have_text("1441208")
 
+        # Actual published report with no same-state different-provider peer for its literal period.
+        state_counts=Counter((r["state"],period(r)) for r in REPORTS["hospital"])
+        alone=next(r for r in REPORTS["hospital"] if state_counts[(r["state"],period(r))]==1)
+        direct={"source":"hospital","id":alone["ccn"],"state":alone["state"],"section":"services","report":alone["report_key"]}
+        page.goto(base+"#detail?"+urlencode(direct))
+        expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key",alone["report_key"])
+        expect(page.locator(".historical-period-context")).to_have_count(0)
+        page.goto(base+"#detail?"+urlencode({**direct,"report":"99999999999999999999"}))
+        expect(page.locator(".historical-capacity-profile")).to_have_attribute("data-evidence","unlinked")
+        expect(page.locator(".historical-period-context")).to_have_count(0)
+
         singleton=next(key for key,count in Counter(period(r) for r in REPORTS["hospital"]).items() if count==1)
         page.goto(path(base,source="hospital",period=singleton))
         expect(page.locator(STATUS)).to_have_attribute("data-evidence","no-period")
@@ -327,6 +352,22 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT))) as 
         expect(page.locator(STATUS)).to_have_attribute("data-total","1384")
         page.goto(path(base,source="hospital",period=PERIOD,reported="missing"))
         expect(page.locator(STATUS)).to_have_attribute("data-total","7")
+        page.close()
+
+        # A same-state peer's conflicting history with an otherwise valid pack envelope holds only the optional link.
+        page=browser.new_page(viewport={"width":390,"height":900})
+        new=json.loads((ROOT/PACKS["hospital"]).read_bytes())
+        peers=[r for r in new["records"] if r["ccn"]=="101314" and r["state"]=="FL"]
+        assert len(peers)==2
+        peers[1].update(period_begin=peers[0]["period_begin"],period_end=peers[0]["period_end"])
+        raw=json.dumps(new).encode()
+        pin=sha256(raw).hexdigest()
+        js=(ROOT/"web/pages.js").read_text().replace(PINS["hospital"],pin,1)
+        page.route("**/web/pages.js?*",lambda route:route.fulfill(content_type="text/javascript",body=js))
+        page.route("**/web/hcris-capacity/hospital.json?*",lambda route:route.fulfill(content_type="application/json",body=raw))
+        page.goto(base+"#detail?"+urlencode({"source":"hospital","id":"100034","state":"FL","section":"services","report":"810733"}))
+        expect(page.locator(".historical-capacity-report")).to_have_attribute("data-report-key","810733")
+        expect(page.locator(".historical-period-context")).to_have_count(0)
         page.close()
         browser.close()
     server.shutdown()

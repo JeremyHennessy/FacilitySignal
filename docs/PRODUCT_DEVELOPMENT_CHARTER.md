@@ -143,3 +143,7 @@ Export only the currently visible page (at most 25 exact qualified CMS report ro
 ### Find a provider within historical available-bed search — 2026-11-30 UTC
 
 Follow the guide’s evidence-first discovery and dossier priorities. Within the existing exact form and fiscal period, optionally combine matched CMS directory-name text or a literal six-character provider CCN with jurisdiction and historical bed evidence. Keep leading zeros, distinguish the directory name from the historical cost-report name, and retain the filters on paging, reload and return from an exact report. The page export remains limited to matched visible records. No new source, data, Azure or current-capacity inference.
+
+### Explore the same fiscal period from an exact report — 2026-11-30 UTC
+
+Continue the guide’s dossier, evidence-led discovery and historical capacity priorities. In a hospital or skilled-nursing historical cost-report dossier, link a verified report to historical bed search for the same exact fiscal dates, CMS form and publisher-reported state only when another exact matched provider in that state reported the period. The search does not carry the original facility’s name, CCN or bed threshold. Browser Back returns to the exact report. This is contextual report lookup, not geographic or ownership matching, current capacity, a ranking, or a new data release.

@@ -1143,6 +1143,19 @@ async function historicalCapacityProfile(r,s,signal,epoch,p,requestedReport=null
         if(epoch!==sequence||signal.aborted)return null;
         const matches=historicalCapacityForRecord(capacity,r);
         const records=requestedReport===null?matches:matches.filter(x=>x.report_key===requestedReport);
+        const ownPeriods=new Set(records.map(report=>report.period_begin+"/"+report.period_end));
+        const sameStatePeriods=new Set();
+        // A context link is optional: never suppress this exact report because of a peer conflict.
+        if(ownPeriods.size)try{
+            for(const ccn of capacity.byProvider.keys()){
+                const provider=capacity.byId.get(ccn);
+                if(ccn===r.ccn||provider?.state!==r.state)continue;
+                for(const peer of historicalCapacityForRecord(capacity,provider)){
+                    const period=peer.period_begin+"/"+peer.period_end;
+                    if(ownPeriods.has(period))sameStatePeriods.add(period);
+                }
+            }
+        }catch{sameStatePeriods.clear()}
         section.dataset.evidence=records.length?"qualified":"unlinked";
         section.dataset.reports=String(records.length);
         if(!records.length)section.append(requestedReport!==null?unavailableHistoricalReport():el("div","No qualified FY2024 report matches this exact provider record. This does not establish zero historical capacity or absence of a cost report.","notice"));
@@ -1161,6 +1174,12 @@ async function historicalCapacityProfile(r,s,signal,epoch,p,requestedReport=null
                 item.append(grid);
                 if(requestedReport===null)item.append(add(el("p"),historicalCapacityLink(s,r,p,x)));
                 else item.append(historicalReportBookmarkControls({source:s.key,ccn:x.ccn,state:x.state,report_key:x.report_key,pack:pin.payload}));
+                const period=x.period_begin+"/"+x.period_end;
+                if(sameStatePeriods.has(period)){
+                    const link=anchor("Explore the same fiscal period in "+x.state,route("historical-capacity",{source:s.key,period,state:x.state}));
+                    link.classList.add("historical-period-context");
+                    item.append(add(el("p"),link));
+                }
                 section.append(item)
             }
         }
