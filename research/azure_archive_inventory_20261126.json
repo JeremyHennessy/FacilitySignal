@@ -1827,18 +1827,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "hrsa-fixed-health-center-sites",
+      "source_sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+      "kind": "publisher",
+      "observations": 16646,
+      "run": 46430380119,
+      "job": 141888512024,
+      "files": [
+        {
+          "bytes": 3981312,
+          "path": "projection.sqlite3",
+          "sha256": "e757555aa1180feed8b3df2ab753263bab19fb84194c84cc6c13631463c9feb1"
+        },
+        {
+          "bytes": 9394,
+          "path": "audit.json",
+          "sha256": "ed2c51149e4150e649940b5fd5b0d6e1942cde5e253f9482a96c8e99e5a5b261"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 59,
-    "source_observations": 118001254,
+    "publisher_releases": 60,
+    "source_observations": 118017900,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 23520,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 220,
-    "payload_bytes": 10945060452,
+    "payload_files": 222,
+    "payload_bytes": 10949051158,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

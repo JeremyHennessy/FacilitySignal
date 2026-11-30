@@ -141,10 +141,44 @@
       "evidence": "45825457025",
       "retrieved_rows": 18367,
       "reuse_review": "pending",
-      "note": "Aggregate-only schema, privacy screening and distinct BPHC key qualification; no institutional rows, location linkage, or integrated database projection. Metadata semantic and suppression review remain pending.",
+      "note": "Aggregate-only schema, privacy screening and distinct BPHC key qualification; no institutional rows, location linkage, or integrated database projection. Metadata semantic and suppression review remain pending. Historical screening fields are preserved; the independently recovered November 30 fixed-site projection is tracked separately.",
       "privacy_screened_rows": 16657,
       "excluded_rows": 1710,
-      "retained_database_rows": 0
+      "retained_database_rows": 0,
+      "historical_qualification_status": "aggregate_screening_qualified",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "hrsa-fixed-health-center-sites"
+        ],
+        "release_observations": 16646,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46430380119
+        ],
+        "archive_readback_run": 46430380119,
+        "limit": "November 30 privacy-screened permanent/seasonal institutional site projection; excludes sensitive, suppressed, incomplete and nonfixed locations, contacts and coordinates. Source-local site/organization keys only; no inferred operating status, property ownership or canonical provider links. Commercial/public reuse and further semantic qualification pending.",
+        "scope": "New independent source-native private release; historical aggregate screening remains separate. No public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private archive (partial)"
+      },
+      "latest_fixed_site_projection": {
+        "evidence": "research/hrsa_fixed_site_archive_20261130.json",
+        "input_rows": 18370,
+        "stored_rows": 16646,
+        "source_sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+        "source_csv_sha256": "a27ba0fa68609f750b5745c673f2809cd7af17352802e6903fe32e5e778988c1",
+        "dictionary_sha256": "f2de6e47d304d5ebf9ba23e0d1f898802682564559d5bac051fb429553064680",
+        "retained_definition_fields": 13,
+        "run": 46430380119,
+        "independent_restore": "PASS",
+        "public_promotion": false
+      }
     },
     {
       "id": "FS-010",
@@ -4763,15 +4797,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 59,
-      "source_observations": 118001254,
+      "publisher_releases": 60,
+      "source_observations": 118017900,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 23520,
       "aggregate_evidence_releases": 8,
       "aggregate_source_rows_screened": 40787611,
-      "payload_files": 220,
-      "payload_bytes": 10945060452,
+      "payload_files": 222,
+      "payload_bytes": 10949051158,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -4783,7 +4817,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 220,
+    "checksum_verified_payloads_across_evidence": 222,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -4805,7 +4839,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES and IRS publisher projections (four files). Counts are source observations, not distinct facilities or organizations; no public row promotion.",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS and HRSA publisher projections (six files). Counts are source observations, not distinct facilities or organizations; no public row promotion.",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -4828,6 +4862,9 @@
         "supplemental_numeric_observations": 107619587
       },
       "payload_sha256_recomputed": false
-    }
+    },
+    "latest_hrsa_acquisition_run": 46430380119,
+    "latest_hrsa_acquisition_job": 141888512024,
+    "consolidated_metadata_audit_for_222": "pending"
   }
 }

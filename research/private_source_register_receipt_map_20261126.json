@@ -153,6 +153,17 @@
       "qualification": "private_organizational_projection_qualified",
       "archive_readback_run": 46424938369,
       "consolidated_audit_run": null
+    },
+    "FS-009": {
+      "status": "private_archive_partial",
+      "keys": [
+        "hrsa-fixed-health-center-sites"
+      ],
+      "limit": "November 30 privacy-screened permanent/seasonal institutional site projection; excludes sensitive, suppressed, incomplete and nonfixed locations, contacts and coordinates. Source-local site/organization keys only; no inferred operating status, property ownership or canonical provider links. Commercial/public reuse and further semantic qualification pending.",
+      "display_status": "Private archive (partial)",
+      "qualification": "private_fixed_site_projection_qualified",
+      "archive_readback_run": 46430380119,
+      "consolidated_audit_run": null
     }
   }
 }
