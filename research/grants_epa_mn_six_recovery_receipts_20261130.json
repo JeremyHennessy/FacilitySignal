@@ -1,0 +1,1338 @@
+{
+  "scope": "Six exact completed private receipts copied from aggregate-only public workflow evidence; no private rows or new transfer. Candidate links unconfirmed.",
+  "proofs": [
+    {
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 136,
+        "restored_rows": 70012,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 6782976,
+            "path": "projection.sqlite3",
+            "sha256": "dc0f661232cf2414e1f9ad691be9ea76a355b5b75a4e496ba0eb80e96cd13b6e"
+          },
+          {
+            "bytes": 6480,
+            "path": "audit.json",
+            "sha256": "7c662573877d8dac3aedc65689f3ddfbe555966a35c4272cf01853bbe5e29676"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "hrsa-grants-program-cohorts",
+        "payload_prefix": "CMS Facility Demo/source-releases/hrsa-grants-program-cohorts/v1/09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "catalog": "https://catalog.data.gov/dataset/grants",
+          "csv": {
+            "bytes": 82319167,
+            "etag": "\"ae896318c380dd1:0\"",
+            "independently_qualified_exact_bytes": true,
+            "last_modified": "Mon, 30 Nov 2026 12:05:30 GMT",
+            "sha256": "2664511eae1f322fb9177d7640650d758ff6f1b0660e082ba3cb32622679acf8",
+            "url": "https://data.hrsa.gov/DataDownload/DD_Files/FS_EHB_AWARD_GRANT_FA_AGR_MVX.csv"
+          },
+          "identity": {
+            "cohort": "awarded",
+            "csv_sha256": "2664511eae1f322fb9177d7640650d758ff6f1b0660e082ba3cb32622679acf8",
+            "dictionary_sha256": "e483c2e74f25888bd965d1fcfadc9464182c756f5ed8a13ccbfc390201e9ec72",
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "projector_version": 1
+          },
+          "kind": "hrsa_grant_program_source_rows",
+          "metadata": {
+            "bytes": 17020,
+            "etag": "\"e4aec193c280dd1:0\"",
+            "independently_qualified_exact_bytes": true,
+            "last_modified": "Mon, 30 Nov 2026 12:01:48 GMT",
+            "sha256": "e483c2e74f25888bd965d1fcfadc9464182c756f5ed8a13ccbfc390201e9ec72",
+            "url": "https://data.hrsa.gov/DataDownload/DD_Files/Awarded_Grants_Data_Download_Metadata.xlsx"
+          },
+          "retrieved_at": "2026-11-30T15:55:29.210361+00:00",
+          "sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c",
+        "status": "COMPLETE",
+        "summary": {
+          "ambiguous_source_rows": 0,
+          "by_award_year": {
+            "2017": 4829,
+            "2018": 5143,
+            "2019": 5257,
+            "2020": 10396,
+            "2021": 9262,
+            "2022": 8050,
+            "2023": 9376,
+            "2024": 6478,
+            "2025": 5573,
+            "2026": 5578,
+            "2027": 70
+          },
+          "by_reported_state": {
+            "AK": 816,
+            "AL": 1297,
+            "AR": 852,
+            "AS": 92,
+            "AZ": 1137,
+            "CA": 6850,
+            "CO": 1148,
+            "CT": 1010,
+            "DC": 839,
+            "DE": 285,
+            "FL": 2449,
+            "GA": 1974,
+            "GU": 109,
+            "HI": 750,
+            "IA": 788,
+            "ID": 616,
+            "IL": 2341,
+            "IN": 1228,
+            "KS": 878,
+            "KY": 1370,
+            "LA": 1588,
+            "MA": 2043,
+            "MD": 1056,
+            "ME": 913,
+            "MI": 1818,
+            "MN": 955,
+            "MO": 1593,
+            "MP": 104,
+            "MS": 1057,
+            "MT": 746,
+            "NC": 2146,
+            "ND": 345,
+            "NE": 602,
+            "NH": 605,
+            "NJ": 1222,
+            "NM": 871,
+            "NV": 560,
+            "NY": 3775,
+            "OH": 2131,
+            "OK": 1042,
+            "OR": 1159,
+            "PA": 2539,
+            "PR": 934,
+            "RI": 477,
+            "SC": 1180,
+            "SD": 417,
+            "TN": 1491,
+            "TX": 3226,
+            "UT": 697,
+            "VA": 1293,
+            "VI": 152,
+            "VT": 469,
+            "WA": 1447,
+            "WI": 890,
+            "WV": 1091,
+            "WY": 287,
+            "missing_or_unrecognized": 262
+          },
+          "candidate_class_dispositions": {
+            "excluded_or_unrecognized_class": 21746,
+            "publisher_organizational_class": 48266
+          },
+          "candidate_pair_rows": 136,
+          "cohort": "awarded",
+          "confirmed_facility_links": 0,
+          "directory_dispositions": {
+            "eligible": 28415,
+            "excluded_ineligible_identity": 710
+          },
+          "distinct_candidate_provider_keys": 50,
+          "excluded_empty_trailing_ordinal": 44,
+          "input_rows": 70012,
+          "metadata_label_positions": {
+            "Award Year": [
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "Grant Activity Code": [
+              [
+                1,
+                14,
+                1
+              ]
+            ],
+            "Grant Program Name": [
+              [
+                1,
+                24,
+                1
+              ]
+            ],
+            "Grantee Address": [
+              [
+                1,
+                4,
+                1
+              ]
+            ],
+            "Grantee City": [
+              [
+                1,
+                5,
+                1
+              ]
+            ],
+            "Grantee Name": [
+              [
+                1,
+                8,
+                1
+              ]
+            ],
+            "Grantee State Abbreviation": [
+              [
+                1,
+                11,
+                1
+              ]
+            ],
+            "Grantee Type Description": [
+              [
+                1,
+                37,
+                1
+              ]
+            ],
+            "Grantee ZIP Code": [
+              [
+                1,
+                13,
+                1
+              ]
+            ],
+            "HRSA Program Area Code": [
+              [
+                1,
+                21,
+                1
+              ]
+            ],
+            "HRSA Program Area Name": [
+              [
+                1,
+                22,
+                1
+              ]
+            ]
+          },
+          "named_columns": 43,
+          "nonblank_selected_fields": {
+            "activity_code": 70012,
+            "area_code": 70012,
+            "area_name": 70012,
+            "award_year": 70012,
+            "program_name": 70009,
+            "reported_state": 69750
+          },
+          "public_promotion": false,
+          "retained_grant_numbers_amounts_abstracts": 0,
+          "retained_raw_names_addresses_coordinates": 0,
+          "retained_recipient_identifiers": 0,
+          "row_width_counts": {
+            "43": 70012
+          },
+          "scope": "One row per source record, not unique grant or facility. Program/year/state literals only. Exact institutional text candidate pairs are unconfirmed; no funding, property, current award status or purchasing intent inferred. Active and awarded cohorts may overlap.",
+          "source_rows_with_candidates": 136,
+          "stored_rows": 70012
+        },
+        "total_bytes": 6789456
+      },
+      "workflow_run": 46455665592,
+      "workflow_job": 141977940721,
+      "source_id": "FS-061"
+    },
+    {
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 30,
+        "restored_rows": 17854,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 1699840,
+            "path": "projection.sqlite3",
+            "sha256": "c7d74e7b1cbde8d035ff3c0c6cb0fdeb8683a861389276595b5cb9bd4846ca7c"
+          },
+          {
+            "bytes": 6422,
+            "path": "audit.json",
+            "sha256": "fe6384cfd1072c1e567ae7b15646e4eeccc8b8cda60a8782d4adf0e60453c039"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "hrsa-grants-program-cohorts",
+        "payload_prefix": "CMS Facility Demo/source-releases/hrsa-grants-program-cohorts/v1/896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "catalog": "https://catalog.data.gov/dataset/grants",
+          "csv": {
+            "bytes": 10376489,
+            "etag": "\"2f94b4ffc280dd1:0\"",
+            "independently_qualified_exact_bytes": true,
+            "last_modified": "Mon, 30 Nov 2026 12:04:49 GMT",
+            "sha256": "17f1804171180361af170d66c5af0237af2a0bae7e5d28dcfffb73e7e1308b9c",
+            "url": "https://data.hrsa.gov/DataDownload/DD_Files/EHB_ACTIVE_GRANT_FA_AGR.csv"
+          },
+          "identity": {
+            "cohort": "active",
+            "csv_sha256": "17f1804171180361af170d66c5af0237af2a0bae7e5d28dcfffb73e7e1308b9c",
+            "dictionary_sha256": "eb9cc416ba4df7db12c7ab36be721fb40d6820d671535f1d454adc8178f18836",
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "projector_version": 1
+          },
+          "kind": "hrsa_grant_program_source_rows",
+          "metadata": {
+            "bytes": 13514,
+            "etag": "\"905ee597c480dd1:0\"",
+            "independently_qualified_exact_bytes": true,
+            "last_modified": "Mon, 30 Nov 2026 12:16:14 GMT",
+            "sha256": "eb9cc416ba4df7db12c7ab36be721fb40d6820d671535f1d454adc8178f18836",
+            "url": "https://data.hrsa.gov/DataDownload/DD_Files/Active_Grants_Data_Download_Metadata.xlsx"
+          },
+          "retrieved_at": "2026-11-30T15:54:52.879666+00:00",
+          "sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5",
+        "status": "COMPLETE",
+        "summary": {
+          "ambiguous_source_rows": 0,
+          "by_award_year": {
+            "2017": 112,
+            "2018": 98,
+            "2019": 71,
+            "2020": 116,
+            "2021": 434,
+            "2022": 880,
+            "2023": 2117,
+            "2024": 3498,
+            "2025": 4289,
+            "2026": 6169,
+            "2027": 70
+          },
+          "by_reported_state": {
+            "AK": 196,
+            "AL": 420,
+            "AR": 254,
+            "AS": 28,
+            "AZ": 324,
+            "CA": 1474,
+            "CO": 293,
+            "CT": 230,
+            "DC": 227,
+            "DE": 99,
+            "FL": 554,
+            "GA": 542,
+            "GU": 20,
+            "HI": 219,
+            "IA": 214,
+            "ID": 136,
+            "IL": 560,
+            "IN": 301,
+            "KS": 267,
+            "KY": 336,
+            "LA": 383,
+            "MA": 490,
+            "MD": 294,
+            "ME": 303,
+            "MI": 466,
+            "MN": 255,
+            "MO": 312,
+            "MP": 8,
+            "MS": 317,
+            "MT": 188,
+            "NC": 464,
+            "ND": 104,
+            "NE": 165,
+            "NH": 195,
+            "NJ": 333,
+            "NM": 205,
+            "NV": 175,
+            "NY": 916,
+            "OH": 476,
+            "OK": 260,
+            "OR": 262,
+            "PA": 676,
+            "PR": 195,
+            "RI": 133,
+            "SC": 305,
+            "SD": 150,
+            "TN": 393,
+            "TX": 676,
+            "UT": 182,
+            "VA": 337,
+            "VI": 42,
+            "VT": 144,
+            "WA": 404,
+            "WI": 257,
+            "WV": 294,
+            "WY": 84,
+            "missing_or_unrecognized": 317
+          },
+          "candidate_class_dispositions": {
+            "excluded_or_unrecognized_class": 7329,
+            "publisher_organizational_class": 10525
+          },
+          "candidate_pair_rows": 30,
+          "cohort": "active",
+          "confirmed_facility_links": 0,
+          "directory_dispositions": {
+            "eligible": 28415,
+            "excluded_ineligible_identity": 710
+          },
+          "distinct_candidate_provider_keys": 12,
+          "excluded_empty_trailing_ordinal": 30,
+          "input_rows": 17854,
+          "metadata_label_positions": {
+            "Award Year": [
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "Grant Activity Code": [
+              [
+                1,
+                8,
+                1
+              ]
+            ],
+            "Grant Program Name": [
+              [
+                1,
+                15,
+                1
+              ]
+            ],
+            "Grantee Address": [
+              [
+                1,
+                4,
+                1
+              ]
+            ],
+            "Grantee City": [
+              [
+                1,
+                5,
+                1
+              ]
+            ],
+            "Grantee Name": [
+              [
+                1,
+                3,
+                1
+              ]
+            ],
+            "Grantee State Abbreviation": [
+              [
+                1,
+                6,
+                1
+              ]
+            ],
+            "Grantee Type Description": [
+              [
+                1,
+                26,
+                1
+              ]
+            ],
+            "Grantee ZIP Code": [
+              [
+                1,
+                7,
+                1
+              ]
+            ],
+            "HRSA Program Area Code": [
+              [
+                1,
+                13,
+                1
+              ]
+            ],
+            "HRSA Program Area Name": [
+              [
+                1,
+                14,
+                1
+              ]
+            ]
+          },
+          "named_columns": 29,
+          "nonblank_selected_fields": {
+            "activity_code": 17854,
+            "area_code": 17854,
+            "area_name": 17854,
+            "award_year": 17854,
+            "program_name": 17854,
+            "reported_state": 17537
+          },
+          "public_promotion": false,
+          "retained_grant_numbers_amounts_abstracts": 0,
+          "retained_raw_names_addresses_coordinates": 0,
+          "retained_recipient_identifiers": 0,
+          "row_width_counts": {
+            "29": 17854
+          },
+          "scope": "One row per source record, not unique grant or facility. Program/year/state literals only. Exact institutional text candidate pairs are unconfirmed; no funding, property, current award status or purchasing intent inferred. Active and awarded cohorts may overlap.",
+          "source_rows_with_candidates": 30,
+          "stored_rows": 17854
+        },
+        "total_bytes": 1706262
+      },
+      "workflow_run": 46455665592,
+      "workflow_job": 141977940722,
+      "source_id": "FS-061"
+    },
+    {
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 120,
+        "restored_program_keys": 118,
+        "restored_table_year_counts": 705,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 131072,
+            "path": "projection.sqlite3",
+            "sha256": "0e41016d90a800235f40da9e6fda357727d729cdc810b17f35bf6cba230a8c3d"
+          },
+          {
+            "bytes": 5361,
+            "path": "audit.json",
+            "sha256": "54a8a1b995e76546427f4c5687b9c4e4851153296352991b8a94e649e62c82bf"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "epa-rcra-institutional-history",
+        "payload_prefix": "CMS Facility Demo/source-releases/epa-rcra-institutional-history/v1/437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "documentation": "https://echo.epa.gov/tools/data-downloads/rcrainfo-download-summary",
+          "identity": {
+            "date_fields": {
+              "RCRA_ENFORCEMENTS.csv": "ENFORCEMENT_ACTION_DATE",
+              "RCRA_EVALUATIONS.csv": "EVALUATION_START_DATE",
+              "RCRA_VIOLATIONS.csv": "DATE_VIOLATION_DETERMINED"
+            },
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "program": "rcra",
+            "projector_version": 1,
+            "raw_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705"
+          },
+          "kind": "epa_program_institutional_historical_projection",
+          "raw_source": {
+            "bytes": 118914107,
+            "documentation": "https://echo.epa.gov/tools/data-downloads/rcrainfo-download-summary",
+            "etag": "\"7167c3b-6616412f29c91\"",
+            "last_modified": "Sun, 29 Nov 2026 06:05:02 GMT",
+            "retrieved_at": "2026-11-30T15:55:12.070066+00:00",
+            "sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+            "url": "https://echo.epa.gov/files/echodownloads/rcra_downloads.zip"
+          },
+          "retrieved_at": "2026-11-30T15:55:45.627182+00:00",
+          "sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6",
+        "status": "COMPLETE",
+        "summary": {
+          "candidate_pair_rows": 120,
+          "child_source_rows_missing_or_unresolved_date": {},
+          "confirmed_current_compliance": 0,
+          "confirmed_property_links": 0,
+          "conflicting_program_keys_excluded": 0,
+          "directory_dispositions": {
+            "eligible": 28415,
+            "excluded_ineligible_identity": 710
+          },
+          "distinct_candidate_provider_keys": 120,
+          "distinct_exact_program_candidates": 589,
+          "event_identities_retained": 0,
+          "historical_table_year_count_rows": 705,
+          "members": {
+            "RCRA_ENFORCEMENTS.csv": {
+              "bytes": 31449321,
+              "crc32": "6b3a04b9"
+            },
+            "RCRA_EVALUATIONS.csv": {
+              "bytes": 105341641,
+              "crc32": "111168bd"
+            },
+            "RCRA_FACILITIES.csv": {
+              "bytes": 275709658,
+              "crc32": "d7caf711"
+            },
+            "RCRA_NAICS.csv": {
+              "bytes": 14177729,
+              "crc32": "5d78ef5f"
+            },
+            "RCRA_VIOLATIONS.csv": {
+              "bytes": 103240163,
+              "crc32": "53452e6f"
+            }
+          },
+          "no_qualifying_healthcare_code_keys": 471,
+          "one_to_one_candidate_pairs": 116,
+          "penalties_narratives_retained": 0,
+          "program": "rcra",
+          "public_promotion": false,
+          "raw_names_addresses_coordinates_retained": 0,
+          "reported_naics_associations": 134,
+          "scope": "Exact institutional text and reported NAICS 621-623. Source program keys with all facility occurrences in agreement; candidate links remain unconfirmed. Historical child table rows grouped by the named publisher date field, not deduplicated regulatory events or unresolved/current violations. NPDES Part 2 and effluent/DMR outside scope.",
+          "selected_child_source_rows": {
+            "RCRA_ENFORCEMENTS.csv": 195,
+            "RCRA_EVALUATIONS.csv": 717,
+            "RCRA_VIOLATIONS.csv": 530
+          },
+          "source_rows": {
+            "RCRA_ENFORCEMENTS.csv": {
+              "outside_selected_program_keys": 385786,
+              "screened": 385981,
+              "selected_program_source_rows": 195
+            },
+            "RCRA_EVALUATIONS.csv": {
+              "outside_selected_program_keys": 1172422,
+              "screened": 1173139,
+              "selected_program_source_rows": 717
+            },
+            "RCRA_FACILITIES.csv": {
+              "exact_candidate_rows": 589,
+              "no_eligible_exact_identity": 1638992,
+              "screened": 1639582,
+              "unrecognized_program_key": 1
+            },
+            "RCRA_NAICS.csv": {
+              "nonqualifying_healthcare_naics": 139,
+              "outside_unambiguous_program_candidates": 436001,
+              "reported_healthcare_naics_rows": 134,
+              "screened": 436274
+            },
+            "RCRA_VIOLATIONS.csv": {
+              "outside_selected_program_keys": 713773,
+              "screened": 714303,
+              "selected_program_source_rows": 530
+            }
+          },
+          "stored_rows": 118
+        },
+        "total_bytes": 136433
+      },
+      "workflow_run": 46455730259,
+      "workflow_job": 141978201309,
+      "source_id": "FS-065"
+    },
+    {
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 12,
+        "restored_program_keys": 12,
+        "restored_table_year_counts": 34,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 36864,
+            "path": "projection.sqlite3",
+            "sha256": "29796a9568763ace57d726158ade1004e2192fdae0cb56330efac90772868600"
+          },
+          {
+            "bytes": 6596,
+            "path": "audit.json",
+            "sha256": "0f5c4360f44a6dbdd929bdf06e6f61a101f99641e79828afd188161f0f35edd3"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "epa-npdes-institutional-history",
+        "payload_prefix": "CMS Facility Demo/source-releases/epa-npdes-institutional-history/v1/164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "documentation": "https://echo.epa.gov/tools/data-downloads/icis-npdes-download-summary",
+          "identity": {
+            "date_fields": {
+              "ICIS_PERMITS.csv": "ISSUE_DATE",
+              "NPDES_CS_VIOLATIONS.csv": "SCHEDULE_DATE",
+              "NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv": "SETTLEMENT_ENTERED_DATE",
+              "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": "ACHIEVED_DATE",
+              "NPDES_INSPECTIONS.csv": "ACTUAL_BEGIN_DATE",
+              "NPDES_PS_VIOLATIONS.csv": "SCHEDULE_DATE",
+              "NPDES_SE_VIOLATIONS.csv": "SINGLE_EVENT_VIOLATION_DATE"
+            },
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "program": "npdes",
+            "projector_version": 1,
+            "raw_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed"
+          },
+          "kind": "epa_program_institutional_historical_projection",
+          "raw_source": {
+            "bytes": 360517695,
+            "documentation": "https://echo.epa.gov/tools/data-downloads/icis-npdes-download-summary",
+            "etag": "\"157d103f-661671bb379a1\"",
+            "last_modified": "Sun, 29 Nov 2026 09:42:14 GMT",
+            "retrieved_at": "2026-11-30T15:56:01.024813+00:00",
+            "sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+            "url": "https://echo.epa.gov/files/echodownloads/npdes_downloads.zip"
+          },
+          "retrieved_at": "2026-11-30T15:57:17.401420+00:00",
+          "sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335",
+        "status": "COMPLETE",
+        "summary": {
+          "candidate_pair_rows": 12,
+          "child_source_rows_missing_or_unresolved_date": {
+            "missing": 2
+          },
+          "confirmed_current_compliance": 0,
+          "confirmed_property_links": 0,
+          "conflicting_program_keys_excluded": 0,
+          "directory_dispositions": {
+            "eligible": 28415,
+            "excluded_ineligible_identity": 710
+          },
+          "distinct_candidate_provider_keys": 12,
+          "distinct_exact_program_candidates": 105,
+          "event_identities_retained": 0,
+          "historical_table_year_count_rows": 34,
+          "members": {
+            "ICIS_FACILITIES.csv": {
+              "bytes": 198850702,
+              "crc32": "97e5bc60"
+            },
+            "ICIS_PERMITS.csv": {
+              "bytes": 391866883,
+              "crc32": "118a1057"
+            },
+            "NPDES_CS_VIOLATIONS.csv": {
+              "bytes": 19582890,
+              "crc32": "2a968e58"
+            },
+            "NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "bytes": 12620724,
+              "crc32": "52d639a2"
+            },
+            "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "bytes": 131245782,
+              "crc32": "3a077cf5"
+            },
+            "NPDES_INSPECTIONS.csv": {
+              "bytes": 188658737,
+              "crc32": "e45b582b"
+            },
+            "NPDES_NAICS.csv": {
+              "bytes": 27043763,
+              "crc32": "d47ea3ff"
+            },
+            "NPDES_PS_VIOLATIONS.csv": {
+              "bytes": 84820481,
+              "crc32": "3080d005"
+            },
+            "NPDES_SE_VIOLATIONS.csv": {
+              "bytes": 71036202,
+              "crc32": "b831bf33"
+            }
+          },
+          "no_qualifying_healthcare_code_keys": 93,
+          "one_to_one_candidate_pairs": 12,
+          "penalties_narratives_retained": 0,
+          "program": "npdes",
+          "public_promotion": false,
+          "raw_names_addresses_coordinates_retained": 0,
+          "reported_naics_associations": 14,
+          "scope": "Exact institutional text and reported NAICS 621-623. Source program keys with all facility occurrences in agreement; candidate links remain unconfirmed. Historical child table rows grouped by the named publisher date field, not deduplicated regulatory events or unresolved/current violations. NPDES Part 2 and effluent/DMR outside scope.",
+          "selected_child_source_rows": {
+            "ICIS_PERMITS.csv": 22,
+            "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": 4,
+            "NPDES_INSPECTIONS.csv": 10,
+            "NPDES_SE_VIOLATIONS.csv": 1
+          },
+          "source_rows": {
+            "ICIS_FACILITIES.csv": {
+              "exact_candidate_rows": 105,
+              "no_eligible_exact_identity": 1264279,
+              "screened": 1264384
+            },
+            "ICIS_PERMITS.csv": {
+              "outside_selected_program_keys": 1795563,
+              "screened": 1795585,
+              "selected_program_source_rows": 22
+            },
+            "NPDES_CS_VIOLATIONS.csv": {
+              "outside_selected_program_keys": 83997,
+              "screened": 83997
+            },
+            "NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "outside_selected_program_keys": 113716,
+              "screened": 113716
+            },
+            "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "outside_selected_program_keys": 858358,
+              "screened": 858362,
+              "selected_program_source_rows": 4
+            },
+            "NPDES_INSPECTIONS.csv": {
+              "outside_selected_program_keys": 1943171,
+              "screened": 1943181,
+              "selected_program_source_rows": 10
+            },
+            "NPDES_NAICS.csv": {
+              "nonqualifying_healthcare_naics": 10,
+              "outside_unambiguous_program_candidates": 342953,
+              "reported_healthcare_naics_rows": 14,
+              "screened": 342977
+            },
+            "NPDES_PS_VIOLATIONS.csv": {
+              "outside_selected_program_keys": 401600,
+              "screened": 401600
+            },
+            "NPDES_SE_VIOLATIONS.csv": {
+              "outside_selected_program_keys": 317478,
+              "screened": 317479,
+              "selected_program_source_rows": 1
+            }
+          },
+          "stored_rows": 12
+        },
+        "total_bytes": 43460
+      },
+      "workflow_run": 46455730259,
+      "workflow_job": 141978201468,
+      "source_id": "FS-066"
+    },
+    {
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 11,
+        "restored_rows": 11,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 16384,
+            "path": "projection.sqlite3",
+            "sha256": "6d9b781eaff7085c12c965e3efe0975c65a2be1907c7fbdc658285e3be035305"
+          },
+          {
+            "bytes": 4635,
+            "path": "audit.json",
+            "sha256": "ae9f064fb6a96983ea9193699e3feda2dda6da5faca10ed0b42563202b6eaa9d"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "mn-boiler-institutional-candidates",
+        "payload_prefix": "CMS Facility Demo/source-releases/mn-boiler-institutional-candidates/v1/09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "identity": {
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "projector_version": 1,
+            "raw_sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+            "source": "mn-boiler"
+          },
+          "kind": "minnesota_institutional_equipment_projection",
+          "retrieved_at": "2026-11-30T16:00:08.232505+00:00",
+          "sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+          "source": {
+            "bytes": 8059228,
+            "etag": "\"80a6766bb80dd1:0\"",
+            "final_url": "https://secure.doli.state.mn.us/ccld/data/bpvsnapshot_csv.zip",
+            "last_modified": "Mon, 30 Nov 2026 11:10:25 GMT",
+            "sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+            "url": "https://secure.doli.state.mn.us/ccld/data/bpvsnapshot_csv.zip"
+          }
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+        "status": "COMPLETE",
+        "summary": {
+          "ambiguous_source_rows": 0,
+          "candidate_pair_rows": 11,
+          "confirmed_current_compliance": 0,
+          "confirmed_physical_property_links": 0,
+          "distinct_asset_number_literals": 11,
+          "distinct_candidate_provider_keys": 1,
+          "input_rows": 171503,
+          "member": {
+            "bytes": 58397378,
+            "crc32": "524fb710",
+            "name": "BPV_SNAP_11_30_2026.csv"
+          },
+          "public_promotion": false,
+          "raw_names_addresses_owner_serial_specs_retained": 0,
+          "repeated_asset_number_rows": 0,
+          "retained_date_states": {
+            "reported_expiration_date": {
+              "valid_calendar_date": 11
+            },
+            "reported_inspection_date": {
+              "valid_calendar_date": 11
+            }
+          },
+          "scope": "Exact institutional text candidate associations, not confirmed property/equipment links. Each retained row is a publisher observation, not a unique operating asset. Reported type, use, dates, status and year are uninterpreted source literals; no overdue/compliance claims.",
+          "source_date_states": {
+            "Expiration_Date": {
+              "date_review": 8,
+              "valid_calendar_date": 171495
+            },
+            "Last_Inspection_Date": {
+              "date_review": 3,
+              "valid_calendar_date": 171500
+            }
+          },
+          "source_dispositions": {
+            "input_rows": 171503,
+            "no_eligible_exact_identity": 171492,
+            "retained": 11
+          },
+          "source_nonblank_field_counts": {
+            "Asset_Number": 171503,
+            "Asset_SubType": 171490,
+            "Asset_Type": 171503,
+            "Asset_Use": 171145,
+            "Business_Name": 171500,
+            "Expiration_Date": 171503,
+            "Fuel_Type": 43244,
+            "Heating_Surface": 171503,
+            "Inspection_Type": 162633,
+            "Last_Inspection_Date": 171503,
+            "Legacy_Site_No": 164878,
+            "Location_Address1": 171503,
+            "Location_Address2": 0,
+            "Location_City": 171491,
+            "Location_County": 171483,
+            "Location_Record_ID": 171503,
+            "Location_Zip": 171503,
+            "MAWP": 171503,
+            "MNB_Number": 46375,
+            "Manufacturer": 170495,
+            "Max_BTU_Input": 171503,
+            "Milestone": 171503,
+            "NB_Number": 140991,
+            "Owner_Address1": 171323,
+            "Owner_Address2": 24611,
+            "Owner_City": 171356,
+            "Owner_Name": 171387,
+            "Owner_State": 171339,
+            "Owner_Zip": 170785,
+            "Serial_Number": 58067,
+            "Year_Built": 170411
+          },
+          "stored_rows": 11
+        },
+        "total_bytes": 21019
+      },
+      "workflow_run": 46456660211,
+      "workflow_job": 141981535469,
+      "source_id": "FS-105"
+    },
+    {
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 6,
+        "restored_rows": 6,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 16384,
+            "path": "projection.sqlite3",
+            "sha256": "ca77f58c85c0b020bf830c31dd32313dcff4124adc7c92ebc73749c955dde735"
+          },
+          {
+            "bytes": 3996,
+            "path": "audit.json",
+            "sha256": "fdb8b0c3eb4935bde239b11e93cce48a18c7c4afb5c3abb11dbeac36b93b656b"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "mn-elevator-institutional-candidates",
+        "payload_prefix": "CMS Facility Demo/source-releases/mn-elevator-institutional-candidates/v1/a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "identity": {
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "projector_version": 1,
+            "raw_sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+            "source": "mn-elevator"
+          },
+          "kind": "minnesota_institutional_equipment_projection",
+          "retrieved_at": "2026-11-30T16:00:30.012659+00:00",
+          "sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+          "source": {
+            "bytes": 11324240,
+            "etag": "\"80b413cba80dd1:0\"",
+            "final_url": "https://secure.doli.state.mn.us/ccld/data/elvsnapshot.csv",
+            "last_modified": "Mon, 30 Nov 2026 11:02:05 GMT",
+            "sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+            "url": "https://secure.doli.state.mn.us/ccld/data/elvsnapshot.csv"
+          }
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+        "status": "COMPLETE",
+        "summary": {
+          "ambiguous_source_rows": 0,
+          "candidate_pair_rows": 6,
+          "confirmed_current_compliance": 0,
+          "confirmed_physical_property_links": 0,
+          "distinct_asset_number_literals": 6,
+          "distinct_candidate_provider_keys": 1,
+          "input_rows": 51950,
+          "public_promotion": false,
+          "raw_names_addresses_owner_serial_specs_retained": 0,
+          "repeated_asset_number_rows": 0,
+          "retained_date_states": {
+            "reported_expiration_date": {
+              "valid_calendar_date": 6
+            },
+            "reported_inspection_date": {
+              "blank": 6
+            }
+          },
+          "scope": "Exact institutional text candidate associations, not confirmed property/equipment links. Each retained row is a publisher observation, not a unique operating asset. Reported type, use, dates, status and year are uninterpreted source literals; no overdue/compliance claims.",
+          "source_date_states": {
+            "ExpirationDate": {
+              "blank": 24848,
+              "valid_calendar_date": 27102
+            }
+          },
+          "source_dispositions": {
+            "input_rows": 51950,
+            "no_eligible_exact_identity": 51944,
+            "retained": 6
+          },
+          "source_nonblank_field_counts": {
+            "Asset_Number": 51950,
+            "Building_Use": 33548,
+            "BusinessName": 51898,
+            "Capacity": 51050,
+            "Elevator_Use": 51744,
+            "ExpirationDate": 27102,
+            "Floors": 51151,
+            "Install_Year": 21081,
+            "Lift_Method": 44508,
+            "Location_City": 51751,
+            "Location_Zip": 51702,
+            "Manufacturer": 45852,
+            "Owner_Address": 38630,
+            "Owner_Cty": 38691,
+            "Owner_Name": 38796,
+            "Owner_State": 38795,
+            "Owner_Zip": 38536,
+            "SiteAddr": 51748,
+            "Speed": 50923,
+            "Status": 51950
+          },
+          "stored_rows": 6
+        },
+        "total_bytes": 20380
+      },
+      "workflow_run": 46456660211,
+      "workflow_job": 141981535406,
+      "source_id": "FS-116"
+    }
+  ]
+}
