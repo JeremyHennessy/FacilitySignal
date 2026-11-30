@@ -39,5 +39,6 @@ class FEMACountyTests(unittest.TestCase):
            {"name":n,"type":"esriFieldTypeOID" if n=="OBJECTID" else "esriFieldTypeString" if n in x.TEXT else "esriFieldTypeDouble"}
            for n in x.FIELDS]}
         self.assertEqual(len(x.metadata_contract(d)["fields"]),len(x.FIELDS))
-        d["fields"].pop()
+        removed=d["fields"].pop()
+        self.assertEqual(x.schema_differences(d),[{"field":removed["name"],"expected":removed["type"],"actual":"missing_or_unrecognized"}])
         with self.assertRaisesRegex(ValueError,"schema"):x.metadata_contract(d)
