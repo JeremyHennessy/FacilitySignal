@@ -1,0 +1,181 @@
+{
+  "source_id": "FS-082",
+  "survey_year": 2018,
+  "catalog_release_date": "2022-12-21",
+  "observed_on": "2026-11-30",
+  "status": "bounded_aggregate_projection_candidate",
+  "publisher": "U.S. Energy Information Administration",
+  "grain": "US national CBECS survey year × principal building activity; health care parent and its two subcategories, not unique facilities",
+  "sources": {
+    "C3": {
+      "url": "https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/c3.pdf",
+      "estimate_page": 1,
+      "rse_page": 13,
+      "revision": "December 2022"
+    },
+    "E1": {
+      "url": "https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/e1.pdf",
+      "estimate_page": 1,
+      "notes_page": 8,
+      "unit": "trillion Btu",
+      "rse_status": "not_acquired_separate_excel_tab"
+    },
+    "E2": {
+      "url": "https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/e2.pdf",
+      "estimate_page": 1,
+      "notes_page": 8,
+      "unit": "thousand Btu per square foot of buildings using major fuels for the given end use",
+      "rse_status": "not_acquired_separate_excel_tab"
+    }
+  },
+  "reuse_policy_url": "https://www.eia.gov/about/copyrights_reuse.php",
+  "acquisition": "Selected PDF page values inspected in publisher text and rendered pages. No original binary retained or checksummed. RSE values for E1/E2 not acquired, not zero. C3 RSE values are percentages.",
+  "limitations": [
+    "Historical nominal US dollar expenditures, not current cost, contractor revenue, budget, or purchasing intention.",
+    "Parent and child rows overlap; never aggregate parent plus children.",
+    "E1 end uses and totals are independently rounded; E2 intensities are conditional on end-use-specific floorspace and are not additive.",
+    "E2 total conditional intensity is not in general the same as gross intensity in C12, even where published rounded values agree.",
+    "No facility estimates, equipment installation inference, source linkage, private archive or application release."
+  ],
+  "rows": [
+    {
+      "id": "health_care",
+      "parent": null,
+      "c3_estimates": {
+        "building_count_thousand": 137,
+        "floorspace_million_sqft": 4018,
+        "floorspace_per_building_thousand_sqft": 29.3,
+        "major_fuels_total_trillion_btu": 581,
+        "major_fuels_expenditure_million_usd": 10852
+      },
+      "c3_rse_pct": {
+        "building_count_thousand": 9.8,
+        "floorspace_million_sqft": 5.5,
+        "floorspace_per_building_thousand_sqft": 8.5,
+        "major_fuels_total_trillion_btu": 5.9,
+        "major_fuels_expenditure_million_usd": 5.4
+      },
+      "e1_consumption_trillion_btu": {
+        "total": 581,
+        "space_heating": 178,
+        "cooling": 36,
+        "ventilation": 98,
+        "water_heating": 37,
+        "lighting": 49,
+        "cooking": 41,
+        "refrigeration": 12,
+        "office_equipment": 4,
+        "computing": 23,
+        "other": 102
+      },
+      "e2_conditional_intensity_thousand_btu_sqft": {
+        "total": 144.5,
+        "space_heating": 44.8,
+        "cooling": 9.8,
+        "ventilation": 24.4,
+        "water_heating": 9.2,
+        "lighting": 12.2,
+        "cooking": 17,
+        "refrigeration": 3.1,
+        "office_equipment": 1.1,
+        "computing": 5.8,
+        "other": 25.5
+      }
+    },
+    {
+      "id": "inpatient",
+      "parent": "health_care",
+      "c3_estimates": {
+        "building_count_thousand": 9,
+        "floorspace_million_sqft": 2259,
+        "floorspace_per_building_thousand_sqft": 264.8,
+        "major_fuels_total_trillion_btu": 436,
+        "major_fuels_expenditure_million_usd": 7182
+      },
+      "c3_rse_pct": {
+        "building_count_thousand": 19.4,
+        "floorspace_million_sqft": 7.2,
+        "floorspace_per_building_thousand_sqft": 18.5,
+        "major_fuels_total_trillion_btu": 7.3,
+        "major_fuels_expenditure_million_usd": 7.1
+      },
+      "e1_consumption_trillion_btu": {
+        "total": 436,
+        "space_heating": 140,
+        "cooling": 28,
+        "ventilation": 65,
+        "water_heating": 33,
+        "lighting": 27,
+        "cooking": 39,
+        "refrigeration": 9,
+        "office_equipment": 3,
+        "computing": 16,
+        "other": 77
+      },
+      "e2_conditional_intensity_thousand_btu_sqft": {
+        "total": 193.3,
+        "space_heating": 62.6,
+        "cooling": 13.8,
+        "ventilation": 28.6,
+        "water_heating": 14.6,
+        "lighting": 11.9,
+        "cooking": 18.8,
+        "refrigeration": 4,
+        "office_equipment": 1.2,
+        "computing": 7.2,
+        "other": 33.9
+      }
+    },
+    {
+      "id": "outpatient",
+      "parent": "health_care",
+      "c3_estimates": {
+        "building_count_thousand": 129,
+        "floorspace_million_sqft": 1760,
+        "floorspace_per_building_thousand_sqft": 13.7,
+        "major_fuels_total_trillion_btu": 144,
+        "major_fuels_expenditure_million_usd": 3670
+      },
+      "c3_rse_pct": {
+        "building_count_thousand": 10.3,
+        "floorspace_million_sqft": 8,
+        "floorspace_per_building_thousand_sqft": 8.4,
+        "major_fuels_total_trillion_btu": 8.2,
+        "major_fuels_expenditure_million_usd": 8.5
+      },
+      "e1_consumption_trillion_btu": {
+        "total": 144,
+        "space_heating": 38,
+        "cooling": 8,
+        "ventilation": 34,
+        "water_heating": 4,
+        "lighting": 22,
+        "cooking": 2,
+        "refrigeration": 3,
+        "office_equipment": 2,
+        "computing": 7,
+        "other": 26
+      },
+      "e2_conditional_intensity_thousand_btu_sqft": {
+        "total": 82,
+        "space_heating": 21.8,
+        "cooling": 4.9,
+        "ventilation": 19.1,
+        "water_heating": 2.2,
+        "lighting": 12.5,
+        "cooking": 5.4,
+        "refrigeration": 1.9,
+        "office_equipment": 1,
+        "computing": 3.9,
+        "other": 14.6
+      }
+    }
+  ],
+  "counts": {
+    "categories": 3,
+    "published_estimates": 81,
+    "published_rse_pct": 15,
+    "end_use_rse_not_acquired": 66,
+    "facility_records": 0
+  }
+}
