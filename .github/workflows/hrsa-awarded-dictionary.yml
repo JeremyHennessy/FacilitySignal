@@ -1,0 +1,32 @@
+name: FacilitySignal HRSA awarded grant dictionary qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_hrsa_awarded_dictionary.py
+      - tests/test_hrsa_awarded_dictionary.py
+      - .github/workflows/hrsa-awarded-dictionary.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-hrsa-awarded-dictionary
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_hrsa_awarded_dictionary.py -v
+      - run: python -m scripts.qualify_hrsa_awarded_dictionary --audit "$RUNNER_TEMP/hrsa-awarded-dictionary.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hrsa-awarded-dictionary-definitions
+          path: ${{ runner.temp }}/hrsa-awarded-dictionary.json
+          if-no-files-found: error
+          retention-days: 14
