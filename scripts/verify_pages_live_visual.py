@@ -32,6 +32,9 @@ IRF_FIXTURES={"irf-numeric":("673041","TX"),"irf-one-letter":("04T084","AR")}
 OP22_FILE="web/vha-op22-coverage.json"
 OP22_HASH=sha((ROOT/OP22_FILE).read_bytes()) if (ROOT/OP22_FILE).is_file() else None
 VERSIONS={x:x+"?v="+HASHES[x][:16] for x in ASSETS}
+COUNTY_FILE="web/fema-county-reference.json"
+COUNTY_HASH=sha((ROOT/COUNTY_FILE).read_bytes())
+COUNTY_PACK=json.loads((ROOT/COUNTY_FILE).read_text())
 MANIFEST=json.loads((ROOT/"web/public-directory/manifest.json").read_text())
 TOTAL=MANIFEST["provider_rows"]
 LTCH_META=MANIFEST["field_enrichments"]["long-term-hospital"]
@@ -504,6 +507,63 @@ def dialysis_combined_entry(context,base,width,utm):
     return {"width":width,"route":"dialysis-combined-"+label,"url":url,"fresh_and_warm":True,
             "matched_records":2,"actual_loaded_assets":assets,"screenshot":f"{width}-dialysis-combined-{label}-warm-full.png"}
 
+def county_reference_entry(ctx,base,width,query):
+    page=ctx.new_page()
+    responses=[];errors=[]
+    page.on("response",lambda r:responses.append(r))
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    entry=base+query+"#equipment-environment?topic=counties&state=NY&hazard=IFLD"
+    box=page.locator(".county-planning-reference[data-qualified=true]")
+    status=page.locator(".county-reference-status")
+    label="utm" if query else "ordinary"
+    for visit in ("cold","warm"):
+        responses.clear()
+        response=page.goto(entry,wait_until="load",timeout=30000) if visit=="cold" else page.reload(wait_until="load",timeout=30000)
+        assert response and response.status==200 and sha(response.body())==HASHES["index.html"]
+        box.wait_for(timeout=30000)
+        expect(status).to_have_attribute("data-total","62")
+        for asset,version in VERSIONS.items():
+            seen=[r for r in responses if r.url==base+version]
+            assert seen and sha(seen[-1].body())==HASHES[asset],asset
+        seen=[r for r in responses if r.url==base+COUNTY_FILE+"?v="+COUNTY_HASH[:16]]
+        assert seen and sha(seen[-1].body())==COUNTY_HASH
+        assert box.locator("select[name=hazard]").input_value()=="IFLD"
+        assert box.locator("select[name=state]").input_value()=="NY"
+        assert page.locator(".county-reference-results tbody tr").count()==25
+        assert page.get_by_text("not facility exposure",exact=False).is_visible()
+        assert "no county is assigned to a provider" in box.inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    box.locator("input[name=county_q]").fill("36061")
+    box.get_by_role("button",name="Apply county filters").click()
+    expect(status).to_have_attribute("data-total","1")
+    assert page.locator(".county-reference-results tbody tr").count()==1
+    assert "FIPS 36061" in page.locator(".county-reference-results tbody th[scope=row]").inner_text()
+    assert page.locator(".county-reference-results").evaluate("e=>e.scrollWidth<=e.clientWidth+1"), "county rating must not be clipped"
+    assert page.locator(".county-reference-results tbody td").last.evaluate("e=>e.getBoundingClientRect().right<=e.closest(\".county-reference-results\").getBoundingClientRect().right+1")
+    expected=next(r for r in COUNTY_PACK["counties"] if r[0]=="36061")
+    idx=next(i for i,h in enumerate(COUNTY_PACK["hazards"]) if h[0]=="IFLD")
+    rating_code=expected[4][idx]
+    rating=COUNTY_PACK["rating_literals"][COUNTY_PACK["rating_alphabet"].index(rating_code)]
+    assert page.locator(".county-reference-results tbody td").last.inner_text()==(rating if rating else "Not reported (null)" if rating is None else "Not reported (blank)")
+    assert box.get_by_role("link",name="FEMA publisher layer").get_attribute("href")==COUNTY_PACK["source"]["url"]
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    box.screenshot(path=str(OUT/f"{width}-county-reference-{label}-filtered.png"),animations="disabled")
+    page.go_back();expect(status).to_have_attribute("data-total","62")
+    box.get_by_role("link",name="Next",exact=True).click()
+    expect(status).to_contain_text("page 2")
+    box.locator("select[name=rating]").select_option(rating_code)
+    box.get_by_role("button",name="Apply county filters").click()
+    count=sum(r[1]=="NY" and r[4][idx]==rating_code for r in COUNTY_PACK["counties"])
+    expect(status).to_have_attribute("data-total",str(count))
+    box.locator("input[name=county_q]").fill("no-such-county")
+    box.get_by_role("button",name="Apply county filters").click()
+    expect(status).to_have_attribute("data-total","0")
+    assert page.get_by_text("No matching county records. Missing evidence is not low risk.").is_visible()
+    box.get_by_role("link",name="Reset county filters").click()
+    expect(status).to_have_attribute("data-total","3232")
+    assert not errors,errors
+    return {"width":width,"route":"county-reference","entry":label,"warm_reload":True,"payload_sha256":COUNTY_HASH,"screenshot":f"{width}-county-reference-{label}-filtered.png"}
+
 def run(base,local):
     results=[]
     with sync_playwright() as p:
@@ -942,6 +1002,9 @@ def run(base,local):
                 results.append(result)
             ctx.close()
             for query in ("","?utm_source=chatgpt.com"):
+                county_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(county_reference_entry(county_ctx,base,width,query))
+                finally:county_ctx.close()
                 mctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(minnesota_industry_entry(mctx,base,width,query))
                 finally:mctx.close()

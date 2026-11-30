@@ -229,3 +229,11 @@ aside nav>.nav-group{border-top:1px solid #345064;margin-top:3px;padding-top:3px
  #app .source-register-table th:nth-child(5),#app .source-register-table td:nth-child(5){min-width:115px}
 }
 @media(max-width:1000px){.source-register-scroll-hint{display:block}}
+
+/* County reference only: keep the publisher rating visible at every viewport. */
+#app .county-reference-results table{width:100%;min-width:0!important;table-layout:fixed}
+#app .county-reference-results th:first-child{width:58%;min-width:0!important}
+#app .county-reference-results th,#app .county-reference-results td{min-width:0;overflow-wrap:break-word;word-break:normal}
+#app .county-reference-results tbody th[scope="row"]{background:transparent;color:inherit;font:inherit;text-transform:none;letter-spacing:normal;font-weight:650}
+.county-reference-identity{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px;white-space:nowrap}
+@media(max-width:540px){.county-planning-reference .toolbar label{flex:1 1 100%}.county-planning-reference .toolbar button{width:100%}#app .county-reference-results th,#app .county-reference-results td{padding:8px}}
