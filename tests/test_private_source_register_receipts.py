@@ -27,7 +27,9 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         plan=read("private_source_register_receipt_map_20261126.json")
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
-        self.assertEqual(latest["totals"],ledger["totals"])
+        self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],218)
+        self.assertEqual(latest["totals"]["source_observations"],117921992)
         self.assertEqual(latest["prior_full_readback"]["payload_files"],212)
         self.assertEqual(latest["totals"]["payload_files"],216)
         self.assertEqual(plan["consolidated_audit_run"],latest["consolidated_audit_run"])

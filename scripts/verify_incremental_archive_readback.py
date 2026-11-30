@@ -20,6 +20,14 @@ from scripts.restore_pinned_archive_samples import restore_projection
 BASE_COMMIT = "233e02049163089537d0d1754a08053338a2173c"
 BASE_BLOB = "7cbf0401d50dbe9061ef7ab0a7fffad4bed78317"
 LEDGER_PATH = "research/azure_archive_inventory_20261126.json"
+TARGET_COMMIT = "05f83e4776a8ced24ab286346062fb2de2b26c05"
+TARGET_BLOB = "420b6591d6b75dc10f8c4f564f5143c346611e0b"
+
+def historical_target():
+    spec = TARGET_COMMIT + ":" + LEDGER_PATH
+    require(subprocess.check_output(["git", "rev-parse", spec], cwd=inv.ROOT, text=True).strip() == TARGET_BLOB,
+            "historical 216-file target ledger blob changed")
+    return json.loads(subprocess.check_output(["git", "show", spec], cwd=inv.ROOT))
 EXPECTED = {
     "pecos-ppef-enrollment-corroboration": {"enrollment_corroboration": 40709},
     "cms-nursing-ownership-organizations": {"organization_role": 71270, "source_field_literals": 71270},
@@ -94,7 +102,7 @@ def main():
     require(not args.receipt.exists(), "receipt exists")
     a.run_key(os.environ)
     prior, evidence = baseline()
-    current = json.loads(inv.LEDGER.read_text())
+    current = historical_target()
     store = inv.ReadOnlyAzure(os.environ)
     try:
         with tempfile.TemporaryDirectory(prefix="facilitysignal-incremental-restore-") as d:

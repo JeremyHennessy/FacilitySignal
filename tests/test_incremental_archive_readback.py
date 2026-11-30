@@ -7,6 +7,10 @@ from scripts import verify_incremental_archive_readback as inc
 class IncrementalArchiveReadbackTests(unittest.TestCase):
     def setUp(self):
         self.current = json.loads(inv.LEDGER.read_text())
+        # Historical four-file audit: preserve its exact 75-receipt prefix and totals.
+        historical = json.loads((inv.ROOT / "docs/azure_incremental_readback_receipt_20261130.json").read_text())
+        self.current["receipts"] = self.current["receipts"][:75]
+        self.current["totals"] = historical["result"]["current_inventory_totals"]
         self.evidence = json.loads((inv.ROOT / "docs/azure_full_readback_receipt_20261126.json").read_text())
         self.prior = copy.deepcopy(self.current)
         self.prior["receipts"] = [p for p in self.prior["receipts"] if p["key"] not in inc.EXPECTED]

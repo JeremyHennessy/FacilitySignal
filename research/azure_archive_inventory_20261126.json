@@ -1785,18 +1785,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "nppes-weekly",
+      "source_sha256": "7505d1bc29d416cac13e1515555a34e1e0236c14e03343810ad6caa63388acdb",
+      "kind": "publisher",
+      "observations": 13674,
+      "run": 46422488336,
+      "job": 141861116680,
+      "files": [
+        {
+          "bytes": 2801664,
+          "path": "projection.sqlite3",
+          "sha256": "65005279e14f8fbf46324b303e7031ce095525ae33cced60f761d429e4ff0285"
+        },
+        {
+          "bytes": 4320,
+          "path": "audit.json",
+          "sha256": "4c3baacac22bced60daea9602f2f7d47906bf344e0b52981f5cf9a11bb39ffeb"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 57,
-    "source_observations": 117921992,
+    "publisher_releases": 58,
+    "source_observations": 117935666,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 23520,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 216,
-    "payload_bytes": 10931163793,
+    "payload_files": 218,
+    "payload_bytes": 10933969777,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
