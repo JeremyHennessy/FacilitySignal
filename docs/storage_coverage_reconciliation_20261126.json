@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 57,
-    "source_observations": 117921992,
+    "publisher_releases": 58,
+    "source_observations": 117935666,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 23520,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 216,
-    "payload_bytes": 10931163793,
+    "payload_files": 218,
+    "payload_bytes": 10933969777,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -133,6 +133,13 @@
           "kind": "publisher",
           "observations": 6627,
           "receipt_run": 45850246524
+        },
+        {
+          "key": "nppes-weekly",
+          "source_sha256": "7505d1bc29d416cac13e1515555a34e1e0236c14e03343810ad6caa63388acdb",
+          "kind": "publisher",
+          "observations": 13674,
+          "receipt_run": 46422488336
         }
       ],
       "limit": "Type 2 organization observations only; monthly and weekly releases may overlap. Deactivation, taxonomy semantics and identity review pending.",
@@ -3305,11 +3312,11 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "6ff7e21827ccde4eab92cc4d5fd63a07b49e1aab",
+  "baseline_commit": "05f83e4776a8ced24ab286346062fb2de2b26c05",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8d3a5e9992cc4b9d819452cd4050dd19731e0d55",
-    "research/coverage_status.json": "fb1ecfbac0c866e78622d25cdb69240f35a85341",
-    "research/azure_archive_inventory_20261126.json": "420b6591d6b75dc10f8c4f564f5143c346611e0b",
+    "research/coverage_status.json": "fe91eee4e4dac59b2304e2cd81190b9915974972",
+    "research/azure_archive_inventory_20261126.json": "61c1fe34fa0194c20f8ade69967a5ed1e3b3827d",
     "research/private_source_register_receipt_map_20261126.json": "42e416efcb2973bbd219c12d444d747adf3a13ae",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
@@ -3333,6 +3340,7 @@
     "FS-042 aggregate screening 46070464820: 24,258 provider rows plus 27 national benchmark rows; 23 source-specific column positions; no retained rows, archive receipt or public reuse. Storage counts and other source rows unchanged.",
     "FS-043 pinned provider quality and same-release directory linkage 46103521521 / 46107662293: 79,430 observations and 1,222 exact source-native CCN/text context relationships. Partial source scope; no retained quality rows or archive receipt; other source rows and storage totals unchanged.",
     "FS-010 HRSA UDS workbook structure run 46234309867: 61 worksheets and 236,032 nonempty worksheet rows including headers, no retained institutional rows or private archive receipt. Existing storage counts unchanged; discovery-only count decreases by one. Prior visual workflow 46234552451 failed on stale reconciliation before browser launch; exact candidate tests required.",
-    "FS-082 EIA aggregate screening: 2018 C12 evidence run 46375854305; source qualification changes only, no pinned source projection or private archive receipt. Discovery-only count decreases by one. Main visual workflow 46384070199 failed before browser launch on stale reconciliation; candidate gate required."
+    "FS-082 EIA aggregate screening: 2018 C12 evidence run 46375854305; source qualification changes only, no pinned source projection or private archive receipt. Discovery-only count decreases by one. Main visual workflow 46384070199 failed before browser launch on stale reconciliation; candidate gate required.",
+    "2026-11-30 append-only NPPES pin: run 46422488336 completed new source archive SHA-256 readback and independent restoration, despite separate publisher failures. Historical 216-file checksum coverage verified by 46422809099 with no repeat of previous 212 payloads. Latest total 218 files; consolidated metadata check of expanded ledger pending."
   ]
 }

@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "executed_commit": "05f83e4776a8ced24ab286346062fb2de2b26c05",
+  "run_id": 46422809099,
+  "job_id": 141862244446,
+  "ledger_blob": "420b6591d6b75dc10f8c4f564f5143c346611e0b",
+  "result": {
+    "combined_historical_checksum_coverage": 216,
+    "current_inventory_totals": {
+      "aggregate_evidence_releases": 8,
+      "aggregate_source_rows_screened": 40787611,
+      "derived_candidate_observations": 23520,
+      "derived_enrollment_corroboration_rows": 40709,
+      "derived_institutional_observations": 101534,
+      "payload_bytes": 10931163793,
+      "payload_files": 216,
+      "publisher_releases": 57,
+      "repository_data_evidence_files": 73,
+      "repository_supplemental_data_files": 13,
+      "source_observations": 117921992,
+      "supplemental_numeric_archives": 41,
+      "supplemental_numeric_observations": 107619587
+    },
+    "national_and_extension_pointers_unchanged": true,
+    "new_payload_bytes": 22351259,
+    "new_payload_files": 4,
+    "prior_full_commit": "233e02049163089537d0d1754a08053338a2173c",
+    "prior_full_run": 45882881556,
+    "prior_payload_files": 212,
+    "prior_payloads_reread": 0,
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "restored": {
+      "cms-nursing-ownership-organizations": {
+        "database_bytes": 13340672,
+        "database_sha256": "ac05a28260d921ae71ec95c3ee754b6b851148653214fae439a3a6b537f55601",
+        "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+        "sqlite_integrity": "passed",
+        "table_counts": {
+          "organization_role": 71270,
+          "source_field_literals": 71270
+        }
+      },
+      "pecos-ppef-enrollment-corroboration": {
+        "database_bytes": 9003008,
+        "database_sha256": "e44a6f8c8e257077ba5ad14d8e7621904cda8fcfba1f3c77c713b2baddca54d4",
+        "source_sha256": "5918d959ffd0ccef77de6c4feacf34df4e7e1b814661c70f40991f3b5d19501d",
+        "sqlite_integrity": "passed",
+        "table_counts": {
+          "enrollment_corroboration": 40709
+        }
+      }
+    },
+    "scope": "incremental readback plus independent database restore",
+    "status": "PASS",
+    "writes": 0
+  }
+}
