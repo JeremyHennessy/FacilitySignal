@@ -1,0 +1,22 @@
+name: FacilitySignal VHA historical station hierarchy qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_vha_historical_hierarchy.py
+      - tests/test_vha_historical_hierarchy.py
+      - .github/workflows/qualify-vha-historical-hierarchy.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_vha_historical_hierarchy.py
+      - run: python -m scripts.qualify_vha_historical_hierarchy
