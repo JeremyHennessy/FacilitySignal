@@ -29,3 +29,12 @@ class GrantTests(unittest.TestCase):
     def test_no_unrecognized_state_code(self):
         row={k:"" for k in m.FIELDS};row["Award Year"]="abc";row["Grantee State Abbreviation"]="NA"
         self.assertEqual(m.classify(row),("","","","","",""))
+
+    def test_exact_edition_pins(self):
+        import hashlib,json
+        for cohort in m.SOURCES:
+            proof=json.loads((m.REPO/"research"/m.EDITION_PINS[cohort]).read_text())
+            self.assertEqual(proof["csv_receipt"]["url"],m.SOURCES[cohort][0])
+            self.assertEqual(proof["dictionary_receipt"]["url"],m.SOURCES[cohort][1])
+            self.assertGreater(proof["profile"]["rows"],0)
+            self.assertRegex(proof["csv_receipt"]["sha256"],r"^[0-9a-f]{64}$")

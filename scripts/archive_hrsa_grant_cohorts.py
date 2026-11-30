@@ -16,6 +16,8 @@ from scripts import archive_epa_frs_institutional as frs
 from scripts.qualify_hrsa_grants import NoRedirect,ROOT,inspect_dictionary
 
 KEY="hrsa-grants-program-cohorts"
+REPO=Path(__file__).resolve().parents[1]
+EDITION_PINS={"active":"hrsa_grants_fs061_structural_20261130.json","awarded":"hrsa_awarded_grants_fs061_structural_20261130.json"}
 SOURCES={
  "active":(ROOT+"EHB_ACTIVE_GRANT_FA_AGR.csv",ROOT+"Active_Grants_Data_Download_Metadata.xlsx",40000000),
  "awarded":(ROOT+"FS_EHB_AWARD_GRANT_FA_AGR_MVX.csv",ROOT+"Awarded_Grants_Data_Download_Metadata.xlsx",150000000),
@@ -35,21 +37,18 @@ def response_meta(r,url,limit):
     require(out["bytes"] is None or 0<out["bytes"]<=limit,"HRSA byte bound")
     return out
 
-def acquire(url,limit,path):
-    require(any(url in x[:2] for x in SOURCES.values()),"HRSA source URL")
-    opener=urllib.request.build_opener(NoRedirect())
-    def request(method):
-        return opener.open(urllib.request.Request(url,method=method,headers={"Accept-Encoding":"identity","User-Agent":"FacilitySignal institutional data research/1.0"}),timeout=120)
-    with request("HEAD") as r:before=response_meta(r,url,limit)
+def acquire(url,limit,path,pin):
+    require(any(url in x[:2] for x in SOURCES.values()) and pin["url"]==url,"HRSA source URL")
+    require(type(pin["bytes"]) is int and 0<pin["bytes"]<=limit and re.fullmatch(r"[0-9a-f]{64}",pin["sha256"]),"HRSA edition pin")
+    req=urllib.request.Request(url,headers={"Accept-Encoding":"identity","User-Agent":"FacilitySignal institutional data research/1.0"})
     digest=hashlib.sha256();size=0
-    with request("GET") as r,path.open("xb") as out:
+    with urllib.request.build_opener(NoRedirect()).open(req,timeout=120) as r,path.open("xb") as out:
         actual=response_meta(r,url,limit)
         while chunk:=r.read(1024*1024):
             size+=len(chunk);require(size<=limit,"HRSA download bound");digest.update(chunk);out.write(chunk)
-    with request("HEAD") as r:after=response_meta(r,url,limit)
-    require(before==after and all(actual[k]==before[k] for k in ("etag","last_modified")),"HRSA version changed")
-    require(size>0 and all(m["bytes"] in (None,size) for m in (before,actual,after)),"HRSA transfer size")
-    return {"url":url,"sha256":digest.hexdigest(),"bytes":size,"etag":actual["etag"],"last_modified":actual["last_modified"]}
+    require(size==pin["bytes"] and digest.hexdigest()==pin["sha256"] and actual["bytes"] in (None,size),"HRSA exact qualified edition mismatch")
+    return {"url":url,"sha256":digest.hexdigest(),"bytes":size,"etag":actual["etag"],"last_modified":actual["last_modified"],"independently_qualified_exact_bytes":True}
+
 
 def header_contract(header):
     trailing=bool(header and header[-1]=="")
@@ -135,9 +134,12 @@ def recover(path,s):
 
 def run(store,national,root,cohort):
     url,meta_url,limit=SOURCES[cohort]
-    d=root/"metadata.xlsx";c=root/"source.csv";m=acquire(meta_url,2000000,d);raw=acquire(url,limit,c)
+    proof=json.loads((REPO/"research"/EDITION_PINS[cohort]).read_text())
+    require(proof["status"]=="structural_screen_pass" and proof["institutional_rows_retained"]==0,"HRSA structural evidence scope")
+    d=root/"metadata.xlsx";c=root/"source.csv";m=acquire(meta_url,2000000,d,proof["dictionary_receipt"]);raw=acquire(url,limit,c,proof["csv_receipt"])
     index,pins,coverage=frs.load_directory()
     rows,pairs,profile=scan(c,d,index)
+    require(profile["input_rows"]==proof["profile"]["rows"] and profile["named_columns"]==proof["profile"]["named_columns"],"HRSA independently qualified count drift")
     require(sha(c)==raw["sha256"] and sha(d)==m["sha256"],"HRSA source bytes changed")
     c.unlink();d.unlink()
     identity={"cohort":cohort,"csv_sha256":raw["sha256"],"dictionary_sha256":m["sha256"],"directory_pins":pins,"projector_version":1}
