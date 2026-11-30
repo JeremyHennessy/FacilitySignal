@@ -9,6 +9,14 @@ on:
       - research/private_source_register_receipt_map_20261126.json
       - scripts/verify_private_source_register_visual.py
       - .github/workflows/verified-private-source-register-visual.yml
+  pull_request:
+    paths:
+      - docs/storage_coverage_reconciliation_20261126.json
+      - tests/storage_coverage_reconciliation.test.js
+      - research/coverage_status.json
+      - research/private_source_register_receipt_map_20261126.json
+      - scripts/verify_private_source_register_visual.py
+      - .github/workflows/verified-private-source-register-visual.yml
   workflow_dispatch:
 permissions:
   contents: read

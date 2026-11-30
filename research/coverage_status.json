@@ -41,7 +41,7 @@
       "weekly_organization_rows": 6627,
       "retained_database_rows": 0,
       "reuse_review": "pending",
-      "note": "Full November V2 primary file and all three posted weekly increments structurally qualified independently. Weekly observations may overlap; no ordered union or current national count. Monthly deactivation workbook downloaded but header qualification blocked; no deactivation rows processed or former identities linked. Taxonomy semantics, canonical site matching, persistent storage and reuse review pending.",
+      "note": "Full November V2 primary file and all three posted weekly increments structurally qualified independently. Weekly observations may overlap; no ordered union or current national count. Monthly deactivation workbook downloaded but header qualification blocked; no deactivation rows processed or former identities linked. Taxonomy semantics, canonical site matching, persistent storage and reuse review pending. Historical qualification fields above are preserved; the latest verified private weekly projection is recorded separately.",
       "monthly_release": "2026-11-09",
       "monthly_source_rows": 9891116,
       "monthly_organization_npis": 1990237,
@@ -60,19 +60,36 @@
           "nppes-monthly",
           "nppes-weekly"
         ],
-        "release_observations": 2009545,
+        "release_observations": 2023219,
         "aggregate_source_rows_screened": 0,
-        "publisher_release_count": 4,
+        "publisher_release_count": 5,
         "supplemental_numeric_archive_count": 0,
         "aggregate_release_count": 0,
         "qualification_run_ids": [
-          45850246524
+          45850246524,
+          46422488336
         ],
         "limit": "Type 2 organization observations only; monthly and weekly releases may overlap. Deactivation, taxonomy semantics and identity review pending.",
-        "scope": "Private archive evidence; observations may overlap across source releases and register entries. No new row-level public data or reuse approval.",
+        "scope": "Private archive evidence; observations may overlap across source releases and register entries. Consolidated metadata audit 45900897912 covered the earlier 216-file inventory; new weekly release independently written and restored in 46422488336. No row-level public data or reuse approval.",
         "public_promotion": false,
         "status": "private_archive_partial",
-        "display_status": "Private archive (partial)"
+        "display_status": "Private archive (partial)",
+        "latest_independent_archive_run": 46422488336
+      },
+      "latest_verified_weekly_projection": {
+        "release": {
+          "end": "2026-11-29",
+          "label": "NPPES Data Dissemination V.2 - Weekly Update - 112326_112926",
+          "start": "2026-11-23",
+          "url": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_112326_112926_Weekly_V2.zip"
+        },
+        "source_sha256": "7505d1bc29d416cac13e1515555a34e1e0236c14e03343810ad6caa63388acdb",
+        "input_rows": 56074,
+        "organization_observations": 13674,
+        "taxonomy_observations": 21380,
+        "run": 46422488336,
+        "independent_restore": "passed",
+        "weekly_applied_to_monthly": false
       }
     },
     {
@@ -124,10 +141,44 @@
       "evidence": "45825457025",
       "retrieved_rows": 18367,
       "reuse_review": "pending",
-      "note": "Aggregate-only schema, privacy screening and distinct BPHC key qualification; no institutional rows, location linkage, or integrated database projection. Metadata semantic and suppression review remain pending.",
+      "note": "Aggregate-only schema, privacy screening and distinct BPHC key qualification; no institutional rows, location linkage, or integrated database projection. Metadata semantic and suppression review remain pending. Historical screening fields are preserved; the independently recovered November 30 fixed-site projection is tracked separately.",
       "privacy_screened_rows": 16657,
       "excluded_rows": 1710,
-      "retained_database_rows": 0
+      "retained_database_rows": 0,
+      "historical_qualification_status": "aggregate_screening_qualified",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "hrsa-fixed-health-center-sites"
+        ],
+        "release_observations": 16646,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46430380119
+        ],
+        "archive_readback_run": 46430380119,
+        "limit": "November 30 privacy-screened permanent/seasonal institutional site projection; excludes sensitive, suppressed, incomplete and nonfixed locations, contacts and coordinates. Source-local site/organization keys only; no inferred operating status, property ownership or canonical provider links. Commercial/public reuse and further semantic qualification pending.",
+        "scope": "New independent source-native private release; historical aggregate screening remains separate. No public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private archive (partial)"
+      },
+      "latest_fixed_site_projection": {
+        "evidence": "research/hrsa_fixed_site_archive_20261130.json",
+        "input_rows": 18370,
+        "stored_rows": 16646,
+        "source_sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+        "source_csv_sha256": "a27ba0fa68609f750b5745c673f2809cd7af17352802e6903fe32e5e778988c1",
+        "dictionary_sha256": "f2de6e47d304d5ebf9ba23e0d1f898802682564559d5bac051fb429553064680",
+        "retained_definition_fields": 13,
+        "run": 46430380119,
+        "independent_restore": "PASS",
+        "public_promotion": false
+      }
     },
     {
       "id": "FS-010",
@@ -212,7 +263,11 @@
     },
     {
       "id": "FS-015",
-      "status": "discovered_not_tested"
+      "status": "blocked_publisher_access",
+      "evidence": "46440501115",
+      "http_status": 403,
+      "retained_database_rows": 0,
+      "note": "Official 2025 mental-health directory request returned HTTP 403; four parser tests passed; substance-use request deferred after same-host denial. No source rows or Azure archive. Draft PR #231 retains adapter; lawful alternative access needed."
     },
     {
       "id": "FS-016",
@@ -744,11 +799,93 @@
     },
     {
       "id": "FS-052",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "irs-990-healthcare-filing-index"
+        ],
+        "release_observations": 32416,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 2,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46431567681,
+          46438152301
+        ],
+        "archive_readback_run": 46438152301,
+        "limit": "2025 and 2026 annual filing-index observations, exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. 32,416 retained filing observations across two index editions; cross-year distinct organizations not calculated. Excluded 16,506 (2025) and 11,015 (2026) cohort observations with unrecognized filing locators. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established; public/commercial reuse pending.",
+        "scope": "Two independently recovered private annual filing-index projections; 2025 transport-metadata failure corrected in run 46438152301. No public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private archive (partial)"
+      },
+      "latest_filing_index_projection": {
+        "evidence": "research/irs_990_index_archives_20261130.json",
+        "index_year": 2026,
+        "input_rows": 516019,
+        "stored_rows": 12953,
+        "distinct_matched_bmf_eins": 11704,
+        "source_sha256": "4c641a304b2678478427663d68efafc62347a77209618a258b10099b7a550e7f",
+        "raw_index_sha256": "230455b11cd96958313f1c2dcf7d4389baef94f69365a7e637fe25d4d55f39d3",
+        "run": 46431567681,
+        "independent_restore": "PASS",
+        "public_promotion": false,
+        "year_2025_status": "PASS_INDEPENDENT_RESTORE"
+      },
+      "filing_index_2025_projection": {
+        "evidence": "research/irs_990_index_2025_archive_20261130.json",
+        "index_year": 2025,
+        "input_rows": 748906,
+        "stored_rows": 19463,
+        "distinct_matched_bmf_eins": 17552,
+        "source_sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55",
+        "raw_index_sha256": "e54ba6938d98b1746f2fd464a0f77e520efd956dc3da737d73843dc0013c6770",
+        "run": 46438152301,
+        "independent_restore": "PASS",
+        "public_promotion": false
+      }
     },
     {
       "id": "FS-053",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "archive_readback_run": 46424938369,
+        "receipt_keys": [
+          "irs-eo-bmf-healthcare-organizations"
+        ],
+        "release_observations": 65588,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46424938369
+        ],
+        "limit": "November 2026 IRS EO BMF healthcare-related organization selection; filing state and reported tax values only. Names, addresses and contacts excluded. No established physical-site links or legal property ownership; public reuse review pending.",
+        "scope": "Actual verified private publisher projection and independent restore; consolidated 220-file metadata audit not yet run. No new row-level public data or reuse approval.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private archive (partial)"
+      },
+      "private_qualification": {
+        "status": "private_organizational_projection_qualified",
+        "release": "2026-11-10",
+        "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+        "input_rows": 1984891,
+        "retained_rows": 65588,
+        "excluded_rows": 1919303,
+        "qualification_run": 46424938369,
+        "archive_readback_run": 46424938369,
+        "reuse_review": "pending",
+        "facility_links_established": 0
+      }
     },
     {
       "id": "FS-054",
@@ -900,11 +1037,55 @@
     },
     {
       "id": "FS-060",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "usaspending-federal-contract-awards"
+        ],
+        "release_observations": 4486,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 2,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46447704369
+        ],
+        "archive_readback_run": 46447704369,
+        "limit": "4,325 VA and 161 HHS new prime-contract award observations for October 2026; each agency cohort reconciled to independent publisher count and recovered. Award-level values, not spending transactions, open bids, recipient identity, healthcare-site attribution or complete national procurement. Public/commercial reuse pending.",
+        "scope": "Independently recovered private projection; no public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private contract awards"
+      }
     },
     {
       "id": "FS-061",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "hrsa-grants-program-cohorts"
+        ],
+        "release_observations": 87866,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 2,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46455665592
+        ],
+        "archive_readback_run": 46455665592,
+        "limit": "Active and awarded HRSA program/year/state source observations, potentially overlapping. 136 awarded and 30 active exact institutional text candidate pairs; not confirmed provider, property or grant identity. No recipient identifiers, amounts or grant numbers retained; no funding attribution or public row release.",
+        "scope": "Independently recovered private source projection; historical qualification and prior aggregate evidence preserved. No public promotion or confirmed entity links.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private grant cohorts"
+      }
     },
     {
       "id": "FS-062",
@@ -912,23 +1093,26 @@
       "historical_qualification_status": "discovered_not_tested",
       "private_archive_evidence": {
         "ledger": "research/azure_archive_inventory_20261126.json",
-        "consolidated_audit_run": 45900897912,
+        "consolidated_audit_run": null,
         "receipt_keys": [
-          "epa-frs-healthcare-aggregate"
+          "epa-frs-healthcare-aggregate",
+          "epa-frs-institutional-corroboration"
         ],
-        "release_observations": 0,
+        "release_observations": 420,
         "aggregate_source_rows_screened": 10148395,
-        "publisher_release_count": 0,
+        "publisher_release_count": 1,
         "supplemental_numeric_archive_count": 0,
         "aggregate_release_count": 1,
         "qualification_run_ids": [
-          45859977557
+          45859977557,
+          46447136897
         ],
-        "limit": "Healthcare-sector aggregate evidence, not the complete FRS register or healthcare-site identity.",
-        "scope": "Private archive evidence; observations may overlap across source releases and register entries. No new row-level public data or reuse approval.",
+        "archive_readback_run": 46447136897,
+        "limit": "Prior healthcare-sector aggregate plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending.",
+        "scope": "Independently recovered private projection; no public promotion.",
         "public_promotion": false,
-        "status": "private_aggregate_archived",
-        "display_status": "Private aggregate archived"
+        "status": "private_archive_partial",
+        "display_status": "Private FRS candidates"
       }
     },
     {
@@ -992,23 +1176,26 @@
       "historical_qualification_status": "discovered_not_tested",
       "private_archive_evidence": {
         "ledger": "research/azure_archive_inventory_20261126.json",
-        "consolidated_audit_run": 45900897912,
+        "consolidated_audit_run": null,
         "receipt_keys": [
-          "epa-rcra-healthcare-aggregate"
+          "epa-rcra-healthcare-aggregate",
+          "epa-rcra-institutional-history"
         ],
-        "release_observations": 0,
+        "release_observations": 118,
         "aggregate_source_rows_screened": 4347789,
-        "publisher_release_count": 0,
+        "publisher_release_count": 1,
         "supplemental_numeric_archive_count": 0,
         "aggregate_release_count": 1,
         "qualification_run_ids": [
-          45862337827
+          45862337827,
+          46455730259
         ],
-        "limit": "Healthcare-sector RCRA program aggregates; no facility-level violation or enforcement records retained.",
-        "scope": "Private archive evidence; observations may overlap across source releases and register entries. No new row-level public data or reuse approval.",
+        "archive_readback_run": 46455730259,
+        "limit": "Prior sector aggregate plus 118 selected source program keys, 120 exact institutional text candidate pairs and 705 historical table/year count rows. No confirmed property links, current compliance, event identities or penalties.",
+        "scope": "Independently recovered private source projection; historical qualification and prior aggregate evidence preserved. No public promotion or confirmed entity links.",
         "public_promotion": false,
-        "status": "private_aggregate_archived",
-        "display_status": "Private aggregate archived"
+        "status": "private_archive_partial",
+        "display_status": "Private RCRA candidates"
       }
     },
     {
@@ -1017,23 +1204,26 @@
       "historical_qualification_status": "discovered_not_tested",
       "private_archive_evidence": {
         "ledger": "research/azure_archive_inventory_20261126.json",
-        "consolidated_audit_run": 45900897912,
+        "consolidated_audit_run": null,
         "receipt_keys": [
+          "epa-npdes-institutional-history",
           "epa-npdes-part1-healthcare-aggregate"
         ],
-        "release_observations": 0,
+        "release_observations": 12,
         "aggregate_source_rows_screened": 7116755,
-        "publisher_release_count": 0,
+        "publisher_release_count": 1,
         "supplemental_numeric_archive_count": 0,
         "aggregate_release_count": 1,
         "qualification_run_ids": [
-          45862337827
+          45862337827,
+          46455730259
         ],
-        "limit": "NPDES Part 1 selected sector aggregates; other parts, monitoring and facility attribution pending.",
-        "scope": "Private archive evidence; observations may overlap across source releases and register entries. No new row-level public data or reuse approval.",
+        "archive_readback_run": 46455730259,
+        "limit": "Prior Part 1 sector aggregate plus 12 selected source program keys, 12 exact institutional text candidate pairs and 34 historical table/year count rows. No confirmed property links or current compliance; Part 2 and effluent/DMR outside scope.",
+        "scope": "Independently recovered private source projection; historical qualification and prior aggregate evidence preserved. No public promotion or confirmed entity links.",
         "public_promotion": false,
-        "status": "private_aggregate_partial",
-        "display_status": "Private aggregates (partial)"
+        "status": "private_archive_partial",
+        "display_status": "Private NPDES candidates"
       }
     },
     {
@@ -1116,7 +1306,88 @@
     },
     {
       "id": "FS-080",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "census-hospital-range-geography-candidates"
+        ],
+        "release_observations": 0,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 0,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "derived_candidate_observations": 5202,
+        "qualification_run_ids": [
+          46442998008
+        ],
+        "archive_readback_run": 46442998008,
+        "limit": "5,202 attempted eligible hospital source records; 3,659 corroborated exact Census address-range county/tract candidates across 1,867 counties, 1,543 unresolved. Source release 2026-11-12. Not verified buildings, parcels, operation or property exposure. No precise coordinates or street addresses retained; public/commercial reuse pending.",
+        "scope": "Independently recovered private projection; no public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private geography candidates"
+      },
+      "latest_private_projection": {
+        "evidence": "research/census_hospital_geography_archive_20261130.json",
+        "run": 46442998008,
+        "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+        "independent_restore": "PASS",
+        "attempted_provider_rows": 5202,
+        "attributes_sha256": "21616bffbfc93ededeebd75141e167d53c9f94e37c2501cad8d53e520d0e8081",
+        "candidate_counties": 1867,
+        "canonical_property_links": 0,
+        "outcomes": {
+          "exact_range_candidate": 3659,
+          "unresolved_Match_Non_Exact": 890,
+          "unresolved_No_Match": 615,
+          "unresolved_Tie": 38
+        },
+        "precise_coordinates_retained": false,
+        "public_promotion": false,
+        "qualified_building_links": 0,
+        "range_geography_candidates": 3659,
+        "retained_columns": [
+          "source_ordinal",
+          "provider_state",
+          "provider_ccn",
+          "match_indicator",
+          "match_type",
+          "candidate_county_fips",
+          "candidate_tract_geoid"
+        ],
+        "scope": "Derived county/tract candidates from exact Census TIGER address-range matches, source state and ZIP corroborated. All eligible attempted source records retained including unresolved outcomes, not distinct buildings. No property exposure, county of actual facility operation, parcel or building identity verified.",
+        "stored_candidate_rows": 5202,
+        "street_addresses_retained": false,
+        "unresolved_provider_rows": 1543
+      },
+      "county_membership_evidence": {
+        "evidence": "research/hospital_county_membership_20261130.json",
+        "run": 46446251036,
+        "dispositions": {
+          "candidate_county_absent_from_fema": 20,
+          "candidate_county_present_in_fema": 3639,
+          "unresolved_geography": 1543
+        },
+        "distinct_matched_counties": 1859,
+        "distinct_unmatched_candidate_counties": 8,
+        "fema_county_records": 3232,
+        "hospital_source_outcomes": 5202,
+        "input_pins": {
+          "census-hospital-range-geography-candidates": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+          "fema-nri-county-context": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524"
+        },
+        "property_risk_attributions": 0,
+        "public_promotion": false,
+        "qualified_building_links": 0,
+        "retained_provider_join_rows": 0,
+        "scope": "Exact membership of corroborated Census address-range county candidates in pinned FEMA county projection only. Not facility location, exposure, hazard score attribution, loss estimate or property identity.",
+        "sha256_recovered_payloads": 4,
+        "status": "PASS",
+        "writes": 0
+      }
     },
     {
       "id": "FS-081",
@@ -1131,7 +1402,8 @@
       "retained_database_rows": 0,
       "reuse_review": "EIA own published numerical estimates redistributable with dated attribution; product release remains gated",
       "note": "Seven C12 category rows, 63 published estimates, 42 RSE values and 21 unavailable quartile RSEs; exact-head regression and local HTTP passed. Selected official PDF text and pages cross-checked; original file bytes and checksum unavailable. Historical national survey aggregates only; no facility observations, linkage, durable private source archive or app integration.",
-      "additional_candidate_evidence": "research/eia_cbecs_c3_e1_e2_2018_aggregate_20261130.json"
+      "additional_candidate_evidence": "research/eia_cbecs_c3_e1_e2_2018_aggregate_20261130.json",
+      "water_summary_candidate_evidence": "research/eia_cbecs_water_2012_aggregate_20261130.json"
     },
     {
       "id": "FS-083",
@@ -1139,7 +1411,388 @@
     },
     {
       "id": "FS-084",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "fema-nri-county-context"
+        ],
+        "release_observations": 3232,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46443435926
+        ],
+        "archive_readback_run": 46443435926,
+        "limit": "December 2025 National Risk Index county context: 3,232 records, 68 selected fields across 18 hazards; drought building-loss field not provided by publisher. No facility link, property-level exposure, actual loss, underwriting or public/commercial reuse clearance.",
+        "scope": "Independently recovered private projection; no public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private county context"
+      },
+      "latest_private_projection": {
+        "evidence": "research/fema_nri_county_archive_20261130.json",
+        "run": 46443435926,
+        "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+        "independent_restore": "PASS",
+        "attributes_sha256": "3410c2974a744faf88f3efffd5e707ab00617ad5834b44e929860a6a8cf7baea",
+        "county_fips_count": 3232,
+        "facility_links": 0,
+        "field_domain_screen": {
+          "AVLN": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 2548,
+              "nonnegative": 684
+            },
+            "rating_states": {
+              "other_literal_review": 2548,
+              "standard_rating": 684
+            },
+            "score_states": {
+              "bounded_0_100": 684,
+              "missing": 2548
+            }
+          },
+          "CFLD": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 2644,
+              "nonnegative": 588
+            },
+            "rating_states": {
+              "other_literal_review": 2796,
+              "standard_rating": 436
+            },
+            "score_states": {
+              "bounded_0_100": 500,
+              "missing": 2732
+            }
+          },
+          "CWAV": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "nonnegative": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 155,
+              "standard_rating": 3077
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "DRGT": {
+            "building_loss_field_present": false,
+            "building_loss_states": {
+              "not_provided_by_source": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 472,
+              "standard_rating": 2760
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "ERQK": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "nonnegative": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 95,
+              "standard_rating": 3137
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "HAIL": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 7,
+              "nonnegative": 3225
+            },
+            "rating_states": {
+              "other_literal_review": 106,
+              "standard_rating": 3126
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "HRCN": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 747,
+              "nonnegative": 2485
+            },
+            "rating_states": {
+              "other_literal_review": 1002,
+              "standard_rating": 2230
+            },
+            "score_states": {
+              "bounded_0_100": 2397,
+              "missing": 835
+            }
+          },
+          "HWAV": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 30,
+              "nonnegative": 3202
+            },
+            "rating_states": {
+              "other_literal_review": 170,
+              "standard_rating": 3062
+            },
+            "score_states": {
+              "bounded_0_100": 3114,
+              "missing": 118
+            }
+          },
+          "IFLD": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "nonnegative": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 92,
+              "standard_rating": 3140
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "ISTM": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 231,
+              "nonnegative": 3001
+            },
+            "rating_states": {
+              "other_literal_review": 231,
+              "standard_rating": 3001
+            },
+            "score_states": {
+              "bounded_0_100": 3001,
+              "missing": 231
+            }
+          },
+          "LNDS": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 10,
+              "nonnegative": 3222
+            },
+            "rating_states": {
+              "other_literal_review": 88,
+              "standard_rating": 3144
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "LTNG": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 10,
+              "nonnegative": 3222
+            },
+            "rating_states": {
+              "other_literal_review": 88,
+              "standard_rating": 3144
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "SWND": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 7,
+              "nonnegative": 3225
+            },
+            "rating_states": {
+              "other_literal_review": 111,
+              "standard_rating": 3121
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "TRND": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 7,
+              "nonnegative": 3225
+            },
+            "rating_states": {
+              "other_literal_review": 88,
+              "standard_rating": 3144
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "TSUN": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 3113,
+              "nonnegative": 119
+            },
+            "rating_states": {
+              "other_literal_review": 3167,
+              "standard_rating": 65
+            },
+            "score_states": {
+              "bounded_0_100": 65,
+              "missing": 3167
+            }
+          },
+          "VLCN": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 2872,
+              "nonnegative": 360
+            },
+            "rating_states": {
+              "other_literal_review": 2949,
+              "standard_rating": 283
+            },
+            "score_states": {
+              "bounded_0_100": 307,
+              "missing": 2925
+            }
+          },
+          "WFIR": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 88,
+              "nonnegative": 3144
+            },
+            "rating_states": {
+              "other_literal_review": 89,
+              "standard_rating": 3143
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          },
+          "WNTW": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "missing": 2,
+              "nonnegative": 3230
+            },
+            "rating_states": {
+              "other_literal_review": 124,
+              "standard_rating": 3108
+            },
+            "score_states": {
+              "bounded_0_100": 3142,
+              "missing": 90
+            }
+          },
+          "composite": {
+            "building_loss_field_present": true,
+            "building_loss_states": {
+              "nonnegative": 3232
+            },
+            "rating_states": {
+              "other_literal_review": 88,
+              "standard_rating": 3144
+            },
+            "score_states": {
+              "bounded_0_100": 3144,
+              "missing": 88
+            }
+          }
+        },
+        "geometry_retained": false,
+        "hazards": 18,
+        "input_rows": 3232,
+        "public_promotion": false,
+        "reported_state_counts": {
+          "AK": 30,
+          "AL": 67,
+          "AR": 75,
+          "AS": 3,
+          "AZ": 15,
+          "CA": 58,
+          "CO": 64,
+          "CT": 9,
+          "DC": 1,
+          "DE": 3,
+          "FL": 67,
+          "GA": 159,
+          "GU": 1,
+          "HI": 5,
+          "IA": 99,
+          "ID": 44,
+          "IL": 102,
+          "IN": 92,
+          "KS": 105,
+          "KY": 120,
+          "LA": 64,
+          "MA": 14,
+          "MD": 24,
+          "ME": 16,
+          "MI": 83,
+          "MN": 87,
+          "MO": 115,
+          "MP": 3,
+          "MS": 82,
+          "MT": 56,
+          "NC": 100,
+          "ND": 53,
+          "NE": 93,
+          "NH": 10,
+          "NJ": 21,
+          "NM": 33,
+          "NV": 17,
+          "NY": 62,
+          "OH": 88,
+          "OK": 77,
+          "OR": 36,
+          "PA": 67,
+          "PR": 78,
+          "RI": 5,
+          "SC": 46,
+          "SD": 66,
+          "TN": 95,
+          "TX": 254,
+          "UT": 29,
+          "VA": 133,
+          "VI": 3,
+          "VT": 14,
+          "WA": 39,
+          "WI": 72,
+          "WV": 55,
+          "WY": 23
+        },
+        "reported_version_literals": [
+          "December 2025"
+        ],
+        "scope": "County-level publisher-selected attributes, not facilities, parcel-level flood zones, actual losses, underwriting decisions or individualized property risk. Nulls and nonstandard literals preserved, not converted to zero.",
+        "selected_field_count": 68,
+        "stored_rows": 3232
+      }
     },
     {
       "id": "FS-085",
@@ -1227,23 +1880,26 @@
       "historical_qualification_status": "discovered_not_tested",
       "private_archive_evidence": {
         "ledger": "research/azure_archive_inventory_20261126.json",
-        "consolidated_audit_run": 45900897912,
+        "consolidated_audit_run": null,
         "receipt_keys": [
-          "mn-boiler-aggregate"
+          "mn-boiler-aggregate",
+          "mn-boiler-institutional-candidates"
         ],
-        "release_observations": 0,
+        "release_observations": 11,
         "aggregate_source_rows_screened": 171503,
-        "publisher_release_count": 0,
+        "publisher_release_count": 1,
         "supplemental_numeric_archive_count": 0,
         "aggregate_release_count": 1,
         "qualification_run_ids": [
-          45866627645
+          45866627645,
+          46456660211
         ],
-        "limit": "Statewide equipment source aggregate, no healthcare links or individual asset identifiers retained.",
-        "scope": "Private archive evidence; observations may overlap across source releases and register entries. No new row-level public data or reuse approval.",
+        "archive_readback_run": 46456660211,
+        "limit": "Prior statewide aggregate plus 11 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
+        "scope": "Independently recovered private source projection; historical qualification and prior aggregate evidence preserved. No public promotion or confirmed entity links.",
         "public_promotion": false,
-        "status": "private_aggregate_archived",
-        "display_status": "Private aggregate archived"
+        "status": "private_archive_partial",
+        "display_status": "Private boiler candidates"
       }
     },
     {
@@ -1293,7 +1949,15 @@
     },
     {
       "id": "FS-112",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "acquisition_attempt": {
+        "run": 46448560240,
+        "job": 141952586894,
+        "status": "FAILED",
+        "detail": "Texas elevator media type",
+        "stored_rows": 0,
+        "public_promotion": false
+      }
     },
     {
       "id": "FS-113",
@@ -1313,23 +1977,26 @@
       "historical_qualification_status": "discovered_not_tested",
       "private_archive_evidence": {
         "ledger": "research/azure_archive_inventory_20261126.json",
-        "consolidated_audit_run": 45900897912,
+        "consolidated_audit_run": null,
         "receipt_keys": [
-          "mn-elevator-aggregate"
+          "mn-elevator-aggregate",
+          "mn-elevator-institutional-candidates"
         ],
-        "release_observations": 0,
+        "release_observations": 6,
         "aggregate_source_rows_screened": 51950,
-        "publisher_release_count": 0,
+        "publisher_release_count": 1,
         "supplemental_numeric_archive_count": 0,
         "aggregate_release_count": 1,
         "qualification_run_ids": [
-          45866627645
+          45866627645,
+          46456660211
         ],
-        "limit": "Statewide equipment source aggregate, no healthcare links or individual asset identifiers retained.",
-        "scope": "Private archive evidence; observations may overlap across source releases and register entries. No new row-level public data or reuse approval.",
+        "archive_readback_run": 46456660211,
+        "limit": "Prior statewide aggregate plus 6 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
+        "scope": "Independently recovered private source projection; historical qualification and prior aggregate evidence preserved. No public promotion or confirmed entity links.",
         "public_promotion": false,
-        "status": "private_aggregate_archived",
-        "display_status": "Private aggregate archived"
+        "status": "private_archive_partial",
+        "display_status": "Private elevator candidates"
       }
     },
     {
@@ -4707,5 +5374,189 @@
     "cross_category_literal_ccn_overlap": 0,
     "overlap_limit": "No literal intersection in these two count packs is not proof of distinct physical sites, owners or organizations.",
     "deployment_status": "Merged candidate browser checks passed; latest ordinary-live visual inspection not established by this audit."
+  },
+  "current_pinned_archive_inventory": {
+    "ledger": "research/azure_archive_inventory_20261126.json",
+    "totals": {
+      "publisher_releases": 72,
+      "source_observations": 118146467,
+      "supplemental_numeric_archives": 41,
+      "supplemental_numeric_observations": 107619587,
+      "derived_candidate_observations": 28722,
+      "aggregate_evidence_releases": 8,
+      "aggregate_source_rows_screened": 40787611,
+      "payload_files": 248,
+      "payload_bytes": 10971634230,
+      "derived_institutional_observations": 101534,
+      "repository_data_evidence_files": 73,
+      "repository_supplemental_data_files": 13,
+      "derived_enrollment_corroboration_rows": 40709
+    },
+    "historical_metadata_audit_run": 45900897912,
+    "historical_checksum_readback_run": 45882881556,
+    "incremental_readback_run": 46422809099,
+    "incremental_readback_job": 141862244446,
+    "latest_weekly_acquisition_run": 46422488336,
+    "latest_weekly_acquisition_job": 141861116680,
+    "checksum_verified_payloads_across_evidence": 248,
+    "consolidated_metadata_audit_for_218": {
+      "status": "PASS",
+      "run": 46423842532,
+      "job": 141866185358,
+      "totals": {
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "derived_candidate_observations": 23520,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10933969777,
+        "payload_files": 218,
+        "publisher_releases": 58,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 117935666,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads).",
+    "latest_irs_acquisition_run": 46424938369,
+    "latest_irs_acquisition_job": 141869606402,
+    "consolidated_metadata_audit_for_220": {
+      "status": "PASS",
+      "run": 46426046823,
+      "job": 141873336631,
+      "totals": {
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "derived_candidate_observations": 23520,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10945060452,
+        "payload_files": 220,
+        "publisher_releases": 59,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118001254,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
+    "latest_hrsa_acquisition_run": 46430380119,
+    "latest_hrsa_acquisition_job": 141888512024,
+    "consolidated_metadata_audit_for_222": {
+      "status": "PASS",
+      "run": 46430991397,
+      "job": 141890637399,
+      "totals": {
+        "publisher_releases": 60,
+        "source_observations": 118017900,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587,
+        "derived_candidate_observations": 23520,
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "payload_files": 222,
+        "payload_bytes": 10949051158,
+        "derived_institutional_observations": 101534,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "derived_enrollment_corroboration_rows": 40709
+      },
+      "payload_sha256_recomputed": false
+    },
+    "latest_irs_990_index_run": 46438152301,
+    "latest_irs_990_index_job": 141915848320,
+    "consolidated_metadata_audit_for_224": {
+      "status": "PASS",
+      "run": 46432688503,
+      "job": 141896551111,
+      "totals": {
+        "publisher_releases": 61,
+        "source_observations": 118030853,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587,
+        "derived_candidate_observations": 23520,
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "payload_files": 224,
+        "payload_bytes": 10951131422,
+        "derived_institutional_observations": 101534,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "derived_enrollment_corroboration_rows": 40709
+      },
+      "payload_sha256_recomputed": false
+    },
+    "consolidated_metadata_audit_for_226": {
+      "status": "PASS",
+      "run": 46438700071,
+      "job": 141917808965,
+      "totals": {
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "derived_candidate_observations": 23520,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10954223709,
+        "payload_files": 226,
+        "publisher_releases": 62,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118050316,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
+    "latest_census_geography_acquisition_run": 46442998008,
+    "latest_fema_county_acquisition_run": 46443435926,
+    "consolidated_metadata_audit_for_230": {
+      "status": "PASS",
+      "run": 46444807072,
+      "job": 141939484641,
+      "totals": {
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10961430707,
+        "payload_files": 230,
+        "publisher_releases": 63,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118053548,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
+    "consolidated_metadata_audit_for_236": {
+      "status": "PASS",
+      "run": 46450166500,
+      "job": 141958444942,
+      "totals": {
+        "publisher_releases": 66,
+        "source_observations": 118058454,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587,
+        "derived_candidate_observations": 28722,
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "payload_files": 236,
+        "payload_bytes": 10962917220,
+        "derived_institutional_observations": 101534,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "derived_enrollment_corroboration_rows": 40709
+      },
+      "payload_sha256_recomputed": false
+    },
+    "latest_frs_institutional_run": 46447136897,
+    "latest_federal_awards_run": 46447704369,
+    "consolidated_metadata_audit_for_248": "pending"
   }
 }

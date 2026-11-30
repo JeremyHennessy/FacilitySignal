@@ -149,7 +149,54 @@ function hospitalPropertyCostScope(expanded){
             anchor("CMS original electronic-file rules (PDF)",manual+"#page=493",true),
             anchor("FacilitySignal qualification status","https://github.com/JeremyHennessy/FacilitySignal/pull/202",true)));
 }
+// Public FEMA publisher-only planning reference. No facility-level hazard join.
+const countyReferencePin=Object.freeze({payload:"0b765490a5f106b66920c58a4de3a923441ff686f32b82c0ec097b31f06e117c",attributes:"3410c2974a744faf88f3efffd5e707ab00617ad5834b44e929860a6a8cf7baea",counties:3232,hazards:19,edition:"December 2025 (v1.20)"});
+async function countyPlanningReference(signal,epoch){
+    title("County natural hazard planning reference","Search FEMA community-level ratings. These are broad planning comparisons, not facility exposure, localized assessments, insurance eligibility, pricing or loss estimates.");
+    const section=el("section",undefined,"county-planning-reference home-workflow");
+    section.setAttribute("aria-label","FEMA county planning reference");
+    const loading=el("div","Loading verified public county ratings…","notice");section.append(loading);app.append(section);
+    try{
+        const pin=countyReferencePin,data=await exactJson("web/fema-county-reference.json?v="+pin.payload.slice(0,16),pin.payload,signal);
+        if(epoch!==sequence||signal.aborted)return;
+        if(data.version!==1||data.edition!==pin.edition||data.source.attributes_sha256!==pin.attributes||!Array.isArray(data.counties)||data.counties.length!==pin.counties||!Array.isArray(data.hazards)||data.hazards.length!==pin.hazards||!Array.isArray(data.rating_literals)||data.rating_alphabet.length!==data.rating_literals.length||new Set(data.rating_alphabet).size!==data.rating_alphabet.length||data.rating_literals[0]!==null)throw Error("County evidence scope mismatch");
+        const ids=new Set();
+        for(const row of data.counties){
+            if(!Array.isArray(row)||row.length!==5||!/^\d{5}$/.test(row[0])||ids.has(row[0])||!states.includes(row[1])||typeof row[2]!=="string"||row[2].length>100||!(row[3]===null||typeof row[3]==="string")||typeof row[4]!=="string"||row[4].length!==pin.hazards||[...row[4]].some(c=>!data.rating_alphabet.includes(c)))throw Error("County evidence row mismatch");
+            ids.add(row[0]);
+        }
+        const p=read().p,view="equipment-environment",hazards=data.hazards;
+        const state=p.state||"",hazard=p.hazard||"composite",query=(p.county_q||"").trim(),rating=p.rating||"all",idx=hazards.findIndex(x=>x[0]===hazard);
+        const valid=(!state||states.includes(state))&&idx>=0&&(rating==="all"||data.rating_alphabet.includes(rating)&&rating.length===1)&&query.length<=100&&(!p.county_page||/^\d{1,6}$/.test(p.county_page));
+        const literal=c=>{const v=data.rating_literals[data.rating_alphabet.indexOf(c)];return v===null?"Not reported (null)":v===""?"Not reported (blank)":v};
+        loading.remove();
+        section.append(el("h2","County rating search"),el("p",pin.edition+" · "+N.format(pin.counties)+" counties and equivalents · 18 natural hazards plus overall rating","intro"));
+        const f=el("form",undefined,"toolbar");
+        f.append(options("State / territory","state",[["","All jurisdictions"],...states.slice().sort().map(s=>[s,s])],state),options("Hazard","hazard",hazards,hazard),options("Publisher rating","rating",[["all","All rating literals"],...[...data.rating_alphabet].map(c=>[c,literal(c)])],rating),input("County name or FIPS","county_q",query),el("button","Apply county filters"));
+        f.addEventListener("submit",e=>{e.preventDefault();location.hash=route(view,{topic:"counties",...Object.fromEntries(new FormData(f))})});
+        section.append(f,add(el("div",undefined,"links"),anchor("Reset county filters",route(view,{topic:"counties"})),anchor("Back to equipment & environmental research",route(view)),anchor("Open jurisdiction market",route("geography",{state}))));
+        const status=el("p",undefined,"intro county-reference-status");
+        section.append(status);
+        if(!valid){status.textContent="Invalid county reference filters. Use the available controls or reset.";status.dataset.ready="true";status.dataset.total="0";section.append(el("div","No comparison is made from an invalid filter.","notice"));}
+        else{
+            const rows=data.counties.filter(r=>(!state||r[1]===state)&&(rating==="all"||r[4][idx]===rating)&&(!query||r[2].toLowerCase().includes(query.toLowerCase())||r[0]===query));
+            const page=Math.max(1,Number(p.county_page||1)),start=(page-1)*pageSize,visible=rows.slice(start,start+pageSize);
+            status.textContent=N.format(rows.length)+" matching county records · "+hazards[idx][1]+(rows.length?" · page "+page+" of "+Math.ceil(rows.length/pageSize):"");
+            status.dataset.total=String(rows.length);status.dataset.ready="true";
+            if(visible.length){const wrap=table(["County / equivalent","Publisher rating"],visible.map(r=>[add(el("div"),el("span",r[2]+(r[3]?" · "+r[3]:"")),el("small",r[1]+" · FIPS "+r[0],"county-reference-identity")),literal(r[4][idx])]),true);wrap.classList.add("county-reference-results");wrap.setAttribute("aria-label","County planning ratings");section.append(wrap)}
+            else section.append(el("div",rows.length?"Page outside matching records. Return to first page.":"No matching county records. Missing evidence is not low risk.","empty"));
+            if(rows.length>pageSize||page>1){const pager=el("div",undefined,"pager"),params={topic:"counties",state,hazard,rating,county_q:query};if(page>1)pager.append(anchor("First page",route(view,{...params,county_page:1})),anchor("Previous",route(view,{...params,county_page:page-1})));if(start+pageSize<rows.length)pager.append(anchor("Next",route(view,{...params,county_page:page+1})));section.append(pager)}
+        }
+        section.append(el("p","Publisher rating literals are displayed without converting missing or nonstandard values to low risk. Select a county independently; no county is assigned to a provider.","intro"));
+        section.append(add(el("div",undefined,"links"),anchor("FEMA publisher layer",data.source.url,true),anchor("Dataset catalog",data.source.catalog,true),anchor("Publisher terms",data.source.terms,true)),el("p","FEMA dataset retrieved "+data.source.retrieved_at+" · "+data.edition,"intro"),el("p",data.source.attribution,"intro"));
+        section.dataset.qualified="true";
+    }catch(e){
+        if(epoch!==sequence||signal.aborted)return;
+        loading.textContent="The qualified public county reference is unavailable. No hazard rating is inferred.";if(!loading.isConnected)section.append(loading);section.dataset.qualified="false";section.append(anchor("Back to equipment & environmental research",route("equipment-environment")));
+    }
+}
 async function intelligence(view,signal,epoch){
+    if(view==="equipment-environment"&&read().p.topic==="counties")return countyPlanningReference(signal,epoch);
     const labels={"financial-research":"Financial report research","hospital-infrastructure":"Hospital infrastructure research","nursing-portfolios":"Nursing portfolio research",services:"Service intelligence","compliance-research":"Compliance research","equipment-environment":"Equipment & environmental research","data-evidence":"Data intelligence"};
     title(labels[view],"Historical national aggregate qualification. Public research only; not a live national database.");
     const waiting=el("div","Loading qualified aggregate evidence…","notice");app.append(waiting);
@@ -200,7 +247,7 @@ async function intelligence(view,signal,epoch){
             nav.append(anchor("Hospital market explorer",route("geography",{source:"hospital"})),anchor("Hospital survey coverage",route("hospital-surveys")),anchor("Ownership evidence coverage",route("ownership")),anchor("Historical hospital property-cost scope",hospitalPropertyCostRoute));
         }
         if(view==="financial-research")nav.append(anchor("Hospital directory",route("facilities",{source:"hospital"})),anchor("Nursing directory",route("facilities",{source:"nursing"})),anchor("Home health directory",route("facilities",{source:"home-health"})),anchor("Hospital infrastructure research",route("hospital-infrastructure")));
-        if(view==="equipment-environment")nav.append(anchor("Review source register",route("sources")),anchor("Hospital infrastructure research",route("hospital-infrastructure")),anchor("Nursing fire citations",route("citations",{source:"nursing-fire"})),anchor("Dialysis service research",route("dialysis-services")));
+        if(view==="equipment-environment")nav.append(anchor("County natural hazard planning reference",route("equipment-environment",{topic:"counties"})),anchor("Review source register",route("sources")),anchor("Hospital infrastructure research",route("hospital-infrastructure")),anchor("Nursing fire citations",route("citations",{source:"nursing-fire"})),anchor("Dialysis service research",route("dialysis-services")));
         if(view==="data-evidence")nav.append(anchor("Source inventory",route("sources")),anchor("Certification registry coverage",route("certifications")));
         app.append(nav);
         if(view==="financial-research"){
@@ -797,7 +844,7 @@ async function geography(p,signal,epoch){
     const tableWrap=table(["Jurisdiction",...sources.map(s=>names[s.key]),"Total source records"],sums.map(({state,m,total})=>[anchor(state,route("geography",{source:p.source,state})),...sources.map(s=>m.has(s.key)&&m.get(s.key)>0?anchor(N.format(m.get(s.key)),route("facilities",{source:s.key,state})):loaded.has(s.key)?"0":"—"),N.format(total)]));
     tableWrap.classList.add("market-region-table");
     for(const row of tableWrap.querySelectorAll("tbody tr"))if(row.firstChild.textContent===p.state)row.classList.add("market-selected-row");
-    app.append(el("h2","All provider categories by jurisdiction"),el("p","Sorted by the selected map category. Select a numeric count to open the filtered facility directory. Scroll horizontally if needed.","intro"),tableWrap,el("p","Counts refer to source records, not unique physical facilities or complete regional regulatory coverage.","intro"));
+    app.append(add(el("div",undefined,"links"),anchor("Explore county natural hazard planning ratings",route("equipment-environment",{topic:"counties",state:p.state||""}))),el("h2","All provider categories by jurisdiction"),el("p","Sorted by the selected map category. Select a numeric count to open the filtered facility directory. Scroll horizontally if needed.","intro"),tableWrap,el("p","Counts refer to source records, not unique physical facilities or complete regional regulatory coverage.","intro"));
     if(failed)panel.append(el("div","The map is not displayed because one or more public provider sources are unavailable. The table shows only available records.","notice"));
     else await marketMap(panel,p,sums,sources,signal,epoch)
 }
@@ -1143,6 +1190,19 @@ async function historicalCapacityProfile(r,s,signal,epoch,p,requestedReport=null
         if(epoch!==sequence||signal.aborted)return null;
         const matches=historicalCapacityForRecord(capacity,r);
         const records=requestedReport===null?matches:matches.filter(x=>x.report_key===requestedReport);
+        const ownPeriods=new Set(records.map(report=>report.period_begin+"/"+report.period_end));
+        const sameStatePeriods=new Set();
+        // A context link is optional: never suppress this exact report because of a peer conflict.
+        if(ownPeriods.size)try{
+            for(const ccn of capacity.byProvider.keys()){
+                const provider=capacity.byId.get(ccn);
+                if(ccn===r.ccn||provider?.state!==r.state)continue;
+                for(const peer of historicalCapacityForRecord(capacity,provider)){
+                    const period=peer.period_begin+"/"+peer.period_end;
+                    if(ownPeriods.has(period))sameStatePeriods.add(period);
+                }
+            }
+        }catch{sameStatePeriods.clear()}
         section.dataset.evidence=records.length?"qualified":"unlinked";
         section.dataset.reports=String(records.length);
         if(!records.length)section.append(requestedReport!==null?unavailableHistoricalReport():el("div","No qualified FY2024 report matches this exact provider record. This does not establish zero historical capacity or absence of a cost report.","notice"));
@@ -1161,6 +1221,12 @@ async function historicalCapacityProfile(r,s,signal,epoch,p,requestedReport=null
                 item.append(grid);
                 if(requestedReport===null)item.append(add(el("p"),historicalCapacityLink(s,r,p,x)));
                 else item.append(historicalReportBookmarkControls({source:s.key,ccn:x.ccn,state:x.state,report_key:x.report_key,pack:pin.payload}));
+                const period=x.period_begin+"/"+x.period_end;
+                if(sameStatePeriods.has(period)){
+                    const link=anchor("Explore the same fiscal period in "+x.state,route("historical-capacity",{source:s.key,period,state:x.state}));
+                    link.classList.add("historical-period-context");
+                    item.append(add(el("p"),link));
+                }
                 section.append(item)
             }
         }
@@ -1804,7 +1870,7 @@ async function profileLocation(r,s,signal,epoch,p){
         }
         section.append(grid,el("p","This is historical source-record context, not a risk ranking or unique-site benchmark. Explicit zeros remain in the numeric distribution; unknown values are excluded from the median. No different units are combined.","intro"));
     }
-    section.append(add(el("div",undefined,"links"),anchor("Browse same category in "+state,route("advanced",{source:s.key,state,run:1})),anchor("Open jurisdiction map",route("geography",{source:s.key,state}))));
+    section.append(add(el("div",undefined,"links"),anchor("Browse same category in "+state,route("advanced",{source:s.key,state,run:1})),anchor("Open jurisdiction map",route("geography",{source:s.key,state})),anchor("County planning ratings in "+state,route("equipment-environment",{topic:"counties",state}))));
     section.append(el("h3","Other records with matching reported address text"));
     if(!tuple)section.append(el("div","Address comparison unavailable: one or more reported street, city, state or ZIP fields are missing. No relationship is inferred.","notice"));
     else{
@@ -2808,7 +2874,7 @@ async function procurementResearch(signal,epoch){
 }
 
 function coverageView(view){const own=view==="ownership",items=byFamily(own?"pecos":"qcor");title(own?"Ownership evidence coverage":"Hospital survey coverage",own?"Aggregate PECOS qualification only. Individual ownership records and organizational projections are not published on this public site.":"QCOR survey rows include tags, memos, repeated projections and historical evidence. Correction status is unknown; narrative and row-level workbook data are not published here.");app.append(historicalNote());if(own){app.append(add(el("div",undefined,"links"),anchor("Nursing portfolio research",route("nursing-portfolios"))));const group=el("div",undefined,"metrics");for(const [label,prefix] of [["Hospital enrollment evidence","hospital"],["Skilled nursing enrollment evidence","snf"]]){const family=items.filter(s=>s.key.startsWith(prefix+"-"));const enroll=family.filter(s=>s.key.endsWith("-enrollment")),roles=family.filter(s=>s.key.endsWith("-owner")),changes=family.filter(s=>s.key.endsWith("-chow"));group.append(capacityMetric(label,aggregate(enroll),"Historical source enrollment rows"),capacityMetric(prefix==="hospital"?"Hospital organizational roles":"SNF organizational roles",aggregate(roles),"Organization role source rows; not unique owners"),capacityMetric(prefix==="hospital"?"Hospital ownership changes":"SNF ownership changes",aggregate(changes),"Historical CHOW source rows"))}app.append(group,el("p","Organization research requires a source-family enrollment ID and provider PAC ID relationship, with separate CCN/state corroboration. Individual source relationships remain local-only; no public portfolio can be inferred from these aggregate counts.","intro"))}app.append(table(["Source","Release period","Historical retained rows","Evidence"],sourceRows(items)),el("div",own?"Exact CCN and state candidates do not establish controlling ownership, physical property title, complete portfolios or current operational responsibility.":"Use the official QCOR report for source research. This site does not publish or infer active hospital violations.","notice"))}
-function sourceRegister(p){title("Source register","Discovered sources, historical qualification, and reuse review are separate. A listed source is not necessarily loaded or publicly searchable.");const f=el("form",undefined,"toolbar");f.append(input("Filter source names, publishers or jurisdiction","q",p.q),el("button","Filter"));f.addEventListener("submit",e=>{e.preventDefault();location.hash=route("sources",Object.fromEntries(new FormData(f)))});app.append(f);let overlay=new Map(coverage.sources.map(s=>[s.id,s]));let q=(p.q||"").toLowerCase();let rows=register.sources.filter(s=>!q||[s.id,s.source,s.publisher,s.jurisdiction,s.category].some(x=>String(x).toLowerCase().includes(q)));let page=Math.max(1,Math.min(Math.ceil(rows.length/pageSize)||1,Number(p.page)||1));app.append(el("p",N.format(rows.length)+" source entries · original register preserved"));app.append(table(["Source","Jurisdiction","Qualification","Reuse review","Evidence"],rows.slice((page-1)*pageSize,page*pageSize).map(s=>[s.id+" · "+s.source,s.jurisdiction,overlay.get(s.id)?.private_archive_evidence?.display_status||overlay.get(s.id)?.status||"Discovered / not tested",overlay.get(s.id)?.reuse_review||s.reuse_review,safeExternal(s.source_url)?anchor("Publisher source",safeExternal(s.source_url),true):"See register"])));const pager=el("div",undefined,"pager");if(page>1)pager.append(anchor("Previous",route("sources",{...p,page:page-1})));if(page*pageSize<rows.length)pager.append(anchor("Next",route("sources",{...p,page:page+1})));app.append(pager)}
+function sourceRegister(p){title("Source register","Discovered sources, historical qualification, and reuse review are separate. A listed source is not necessarily loaded or publicly searchable.");const f=el("form",undefined,"toolbar");f.append(input("Filter source names, publishers or jurisdiction","q",p.q),el("button","Filter"));f.addEventListener("submit",e=>{e.preventDefault();location.hash=route("sources",Object.fromEntries(new FormData(f)))});app.append(f);let overlay=new Map(coverage.sources.map(s=>[s.id,s]));let q=(p.q||"").toLowerCase();let rows=register.sources.filter(s=>!q||[s.id,s.source,s.publisher,s.jurisdiction,s.category].some(x=>String(x).toLowerCase().includes(q)));let page=Math.max(1,Math.min(Math.ceil(rows.length/pageSize)||1,Number(p.page)||1));app.append(el("p",N.format(rows.length)+" source entries · original register preserved"));const results=table(["Source","Jurisdiction","Qualification","Reuse review","Evidence"],rows.slice((page-1)*pageSize,page*pageSize).map(s=>[s.id+" · "+s.source,s.jurisdiction,overlay.get(s.id)?.private_archive_evidence?.display_status||overlay.get(s.id)?.status||"Discovered / not tested",overlay.get(s.id)?.reuse_review||s.reuse_review,safeExternal(s.source_url)?anchor("Publisher source",safeExternal(s.source_url),true):"See register"]));results.classList.add("source-register-table");results.setAttribute("aria-label","Source register results, scroll horizontally for all columns");app.append(el("p","Scroll horizontally to see all source evidence columns.","source-register-scroll-hint"),results);const pager=el("div",undefined,"pager");if(page>1)pager.append(anchor("Previous",route("sources",{...p,page:page-1})));if(page*pageSize<rows.length)pager.append(anchor("Next",route("sources",{...p,page:page+1})));app.append(pager)}
 async function render(){if(!lock)return;if(active)active.abort();active=new AbortController();const {view,p}=read(),epoch=++sequence;for(const a of document.querySelectorAll("nav[aria-label='Primary navigation'] a")){if(a.getAttribute("href")==="#"+(view==="compare"?"saved-portfolio":view==="detail"?"facilities":view==="historical-capacity"?"capacity":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}if(view==="overview")overview();else if(view==="search")await unifiedSearch(p,active.signal,epoch);else if(view==="advanced")await advancedResearch(p,active.signal,epoch);else if(view==="industry")industryResearch(p);else if(view==="procurement")await procurementResearch(active.signal,epoch);else if(view==="saved-portfolio")savedPortfolio(p);else if(view==="compare")await compareFacilities(p,active.signal,epoch);else if(view==="geography")await geography(p,active.signal,epoch);else if(view==="capacity")await capacityExplorer(p,active.signal,epoch);else if(view==="historical-capacity")await historicalCapacityDiscovery(p,active.signal,epoch);else if(view==="dialysis-services")await dialysisServices(p,active.signal,epoch);else if(view==="hha-services")await hhaServices(p,active.signal,epoch);else if(["services","compliance-research","equipment-environment","data-evidence","nursing-portfolios","hospital-infrastructure","financial-research"].includes(view))await intelligence(view,active.signal,epoch);else if(["facilities","citations"].includes(view))await directory(view,p,active.signal,epoch);else if(view==="certifications")certificationCoverage();else if(view==="detail")await detail(p,active.signal,epoch);else if(["ownership","hospital-surveys"].includes(view))coverageView(view);else if(view==="sources")sourceRegister(p);else title("Page not found","Choose an available workspace from navigation.");}
 $("global-search").addEventListener("submit",e=>{e.preventDefault();let q=$("global-q").value.trim();location.hash=route("search",{field:/^\d{5}$/.test(q)?"zip":/^(?=.*[0-9])[A-Za-z0-9]{6}$/.test(q)?"id":"name",q})});
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("workspace").focus()});

@@ -1,0 +1,55 @@
+{
+  "run": 46441979364,
+  "job": 141929170021,
+  "commit": "97e07096e20c594036dca80dbd7969fdf7352a6a",
+  "receipt": {
+    "azure_writes": 0,
+    "benchmark_vintage": {
+      "benchmark": "Public_AR_Current",
+      "benchmark_contract_sha256": "54b857de3cbb411750400b6da4546bcf7cdd32a678830433ee5df2a8f8f09b69",
+      "benchmark_id": "4",
+      "vintage": "Current_Current",
+      "vintage_contract_sha256": "126f54d8dd52d15d943a5bea134a288a69b0ef30d988d78c7ee516922629fce2",
+      "vintage_id": "4"
+    },
+    "directory_git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+    "directory_input_count": 5435,
+    "directory_release": "2026-11-12",
+    "directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+    "documentation": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+    "public_promotion": false,
+    "request_csv_sha256": "c7f703031fa1ed5f433d04e9f0215f0431548aa59b3e68f22e3651e3502a3928",
+    "response_bytes": 26509,
+    "response_sha256": "32f6b7746e9217cb9b3f16b888bc25269c883f0ba36f734fbf873a03fb96cc2f",
+    "retrieved_at": "2026-11-30T14:42:46.468634+00:00",
+    "selection_dispositions": {
+      "eligible": 5202,
+      "incomplete_or_nonstreet": 161,
+      "outside_50_states_dc": 65,
+      "protected_or_restricted_category": 7
+    },
+    "source": "FS-080",
+    "status": "PASS",
+    "summary": {
+      "exact_range_candidates": 119,
+      "jurisdictions_with_exact_range_candidate": 51,
+      "match_states": {
+        "No_Match": 10,
+        "Tie": 2,
+        "exact_range_state_zip_corroborated": 119,
+        "nonexact_not_qualified": 22
+      },
+      "match_types": {
+        "Exact": 119,
+        "Non_Exact": 22
+      },
+      "public_promotion": false,
+      "qualified_building_links": 0,
+      "represented_jurisdictions": 51,
+      "retained_provider_level_results": 0,
+      "returned_rows": 153,
+      "scope": "Deterministic three eligible source records per state and DC, not representative or full national coverage. Exact means Census address-range match, not an actual physical building or parcel; no property or county link established.",
+      "submitted_rows": 153
+    }
+  }
+}

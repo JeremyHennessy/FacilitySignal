@@ -1,0 +1,35 @@
+name: FacilitySignal HRSA awarded grants structural qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_hrsa_awarded_grants.py
+      - tests/test_hrsa_awarded_grants.py
+      - .github/workflows/hrsa-awarded-grants.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-hrsa-awarded-grants
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_hrsa_awarded_grants.py -v
+      - run: |
+          umask 077
+          python -m scripts.qualify_hrsa_awarded_grants --audit "$RUNNER_TEMP/hrsa-awarded-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hrsa-awarded-aggregate-screen
+          path: ${{ runner.temp }}/hrsa-awarded-audit.json
+          if-no-files-found: error
+          retention-days: 14

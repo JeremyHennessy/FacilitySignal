@@ -1,0 +1,67 @@
+# Master corrective action — execution checkpoint, 2026-11-30
+
+**Overall program: PARTIAL.** This is a continuation checkpoint, not a completion declaration. Original 176 source identities remain intact. All archive counts are evidence observations, not unique facilities, organizations or public rows.
+
+## Verified work on main
+
+| PR / merged commit | Outcome and independent evidence |
+| --- | --- |
+| #217 / `4cd75602b5ff384d645d7f0ab6708d3cc96b2b84` | Routine private ingestion restored under existing authorized Azure environment; create-only, bounded, source-specific gates and unchanged public promotion boundary. [Run 46422488336](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46422488336): new NPPES weekly acquisition, 56,074 input rows, 13,674 organization observations, 21,380 taxonomy observations; archive SHA-256 and independent SQLite restore passed. 13 unrelated publisher checks failed; whole workflow not a pass. |
+| #218 / `05f83e4776a8ced24ab286346062fb2de2b26c05` | [Run 46422809099](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46422809099): historical four-file gap closed, 22,351,259 bytes, 71,270 nursing organization and 40,709 enrollment corroboration observations independently restored. Prior 212 payloads not redundantly transferred. |
+| #219 / `b2a8f61e013e31a86417ddc9f50453dddd1d0e52` | New NPPES receipt pinned; historical 216 plus two new files = 218. [Metadata inventory pass](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46423842532). |
+| #220 / `955eb3f868e1a0576cb7bbb597640c07f3e9e778` | [IRS acquisition and independent recovery](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46424938369): 1,984,891 input rows across four official regional files; 65,588 qualified organizational observations; 11,090,675 archived bytes; no individual names, contacts, full addresses or inferred facility ownership retained. |
+| #221 / `2c826732b6bf0e23371f2567333cdcccae165d42` | Pin IRS archive; [220-file consolidated metadata inventory PASS](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46426046823). The metadata audit itself did not recalculate payload digests; all 220 have checksum evidence across historical readback, incremental readback and new independent acquisition recovery. |
+| #222 / `27a0bdb697ec7d260eb34d69ced592b9661670c9` | [Actual weekly refresh](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46426392709): CMS dialysis metadata HTTP 403 at publisher; further same-host checks deferred, independent lanes continue, no repeat NPPES acquisition, IRS metadata unchanged. No new public row publication or pointer movement. Entire run appropriately failed due to access denial. |
+
+Current inventory: 59 publisher releases; 118,001,254 source observations; 220 payloads; 10,945,060,452 bytes. New observations 79,262; source release count +2. Original register: 47 private archive-backed entries, 128 without pinned projections, 1 aggregate-screening-only; 119 of the original entries are discovery-only. Four additional official EPA candidates in the supplemental discovery queue FS-177–180; no acquired rows or archive claims. Six already-qualified national additions remain separate.
+
+## Application and release acceptance
+
+Latest verified pre-responsive production revision `2c826732b6bf0e23371f2567333cdcccae165d42`: [Pages deployment](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46426044907), [source-register verification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46426047127), [live browser verification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46426046918). Automated 248 screenshots, ordinary/UTM and warm-cache checks, loaded asset hashes. Direct inspection of representative source-register screenshots at 390/768/1024/1440 identified narrow-column word fragmentation and absent mobile scroll guidance.
+
+PR #223 candidate `bec9ee4e4fd1595eb8e250e0f0aa61ce7cf90127`: targeted source register width and scroll hint, desktop layout unchanged. Initial asset-stamp failure corrected in this revision; all four candidate-width screenshots inspected from prior run 46426943347 artifact 15380963157 (same JS/CSS bytes as corrected candidate). General verification now passes, remaining candidate checks/deployment/live visual review must be checked against latest evidence. Do not report production acceptance until confirmed. No unrelated UI change.
+
+## Continuation and classifications
+
+| Phase | Status | Remaining |
+| --- | --- | --- |
+| A immediate corrective actions | PARTIAL | Azure routine acquisition/recovery and evidence reconciliation COMPLETE for tested sources. CMS tested runtime metadata access BLOCKED (HTTP 403); determine lawful publisher-supported alternatives. Actual scheduled, not push-triggered, weekly run still to verify. Resolve outstanding PRs. |
+| B national acquisition / qualification | PARTIAL | Continue acquiring independent official sources, especially HRSA, VA, FDA, EPA, SEC, procurement, property/infrastructure; review remaining 128 original entries without pinned projections. Source-specific privacy/reuse and semantic gates. FS-177–180 documented discovery only; acquisition NOT STARTED. |
+| C identity, linkage, field intelligence | PARTIAL | Build verified organization/site/campus/building/owner/operating relationships with non-inferred evidence. No new facility links established by IRS or weekly NPPES. Field utilization and provenance remain incomplete. |
+| D integrated application | PARTIAL | Complete usable dossier, service/market/environmental/compliance/procurement workflows only from qualified public data. Preserve approved layout and check actual live behavior before acceptance. |
+| E state/local expansion | PARTIAL | Complete jurisdiction/source discovery and reusable adapters, priority official licensing, equipment, inspection, building and property sources. Current queue does not establish full coverage. |
+| F final verification and operational completion | PARTIAL | No global completion until all defined program criteria independently verified. Weekly scheduler, source-specific refresh, publication/reuse boundaries and live visual acceptance remain open. |
+
+Outstanding older PRs: #215 EPA 2019 water-intensity aggregate candidate (publisher value comparison passed; exact source byte retention and commercial/public reuse review pending); #126 IRF and #127 HAI publisher metadata access HTTP 403 on 2026-11-28 (preserve source-specific code and evidence; no fabricated qualification); #1 old UI foundation draft (compare with production and resolve, do not blindly merge or close). The owner has not approved a new visual baseline. Avoid re-running completed bulk archive transfers or identical discovery. Check current main/PR/workflow evidence at each execution start. Use existing single hourly FacilitySignal custodian, not a new competing scheduler. Prioritize execution 60% acquisition/qualification, 25% semantic/linkage, 15% application.
+
+No private credentials or restricted row data published; no new storage infrastructure, deletion, overwrites, or TowerSignal changes. No claim of uninterrupted work between cycles.
+
+## PR #223 post-deployment acceptance (2026-11-30)
+
+Main `6478c933a5a68c087b73489204a2e601d12edafc`; [Pages deployment](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46428675525), [ordinary live visual workflow](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46428676820), [source-register checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46428677148), general, profile and historical-capacity workflows all passed. Downloaded actual live artifact 15384161112: 36/36 screenshot PNGs exactly byte-identical to candidate artifact 15384210156; directly inspected FS-004 screenshots at 390, 768, 1024 and 1440 px. Narrow tables retain scroll guidance and readable column headers, desktop retained. Mobile intentionally uses horizontal table scroll; this is not a claim of full application completion. Preserve PR223 assets. PR224 branch reconciled against current main and requalified as the exact combined candidate.
+
+
+## Subsequent actual acquisitions and recovery (November 30)
+
+PRs #225–230: HRSA 16,646 qualified fixed-site observations and 2026/2025 IRS filing-index projections (12,953 and 19,463), independently recovered; 226-file consolidated metadata audit 46438700071 PASS. Main bac2d1ee1bff9f5c66293d70f7bdb6d05fe5f231: general, Pages, broad live and source-register workflows passed; 44 source-register screenshots identical between candidate and live, inspected at all four widths.
+
+- #231 SAMHSA official directory attempt: four parser tests passed; publisher HTTP 403, no retained rows, second same-host request deferred. Draft preserved.
+- #235 Census pilot 46441979364 (153 attempted, 119 corroborated exact range candidates); full eligible cohort 46442998008 independently restored 5,202 derived outcomes: 3,659 corroborated county/tract candidates, 1,543 unresolved. No property identity or coordinates.
+- #232/#233/#236 FEMA: corrected absent drought building-loss field after live schema test; isolated 350-row query HTTP 404 (count/IDs/single row passed), qualified 75-row page. Actual archive 46443435926 independently restored all 3,232 county records, December 2025 edition, 68 selected fields and 18 hazards. No facility attribution.
+- This ledger candidate includes 230 payloads, 63 publisher releases, 118,053,548 source observations and 28,722 separately counted derived candidates. Both new source-specific checksum recoveries PASS; new consolidated metadata audit and live source-register acceptance still pending. Prior 226-file audit is verified, not a new full checksum pass.
+
+Overall program remains PARTIAL. Next qualified work: privately reconcile candidate county FIPS against FEMA release membership without property-risk attribution; independently verify aggregate join/unresolved counts, preserve public reuse boundary. Continue unblocked national sources and lawful alternatives to denied CMS/SAMHSA routes. No new infrastructure or TowerSignal changes.
+
+
+### Verified acquisition and relationship continuation
+
+- PR #237 live release and 230-file consolidated metadata inventory passed (46444807072); prior exact readbacks remain separately evidenced.
+- PR #238 recovered both county projections, reconciled 5,202 hospital outcomes: 3,639 exact candidate county-code memberships present in FEMA, 20 absent and 1,543 unresolved; no property risk or facility location inference, no retained provider join rows (46446251036).
+- PR #239 recovered 420 selected FRS registry observations, 421 exact institutional text candidate pairs and 715 registry/program acronym pairs (46447136897). Candidate pairs are not confirmed property links.
+- PR #240 recovered complete October 2026 new-prime-contract agency cohorts: VA 4,325 and HHS 161 (46447704369). Award observations are not transactions, active opportunities or site attribution.
+- PR #241 Texas elevator actual archive stopped at unexpected response media type (46448560240); no qualified receipt or source count. Preserve failure and investigate official export response without relaxing validation indiscriminately.
+- This batch pins six new independently recovered payloads: 236 total, 66 publisher releases, 118,058,454 source observations, 28,722 separate derived candidates. New consolidated inventory and live source-register visual acceptance remain mandatory. No new public row promotion.
+
+### Six independently recovered source projections — November 30
+
+236-file metadata audit 46450166500 PASS without payload digest recomputation. HRSA awarded/active program cohorts (70,012/17,854 source observations, 136/30 exact institutional text candidate pairs), EPA RCRA/NPDES program keys (118/12, 705/34 historical table-year count rows), Minnesota boiler/elevator registry candidates (11/6), independently recovered in 46455665592, 46455730259 and 46456660211. No confirmed provider/property links, financial attribution, or repeat transfer. Candidate pins 248 payloads, 72 publisher releases, 118146467 observations and 10971634230 bytes. Consolidated audit and live visual acceptance pending. Prior aggregate grains preserved; no public row promotion.

@@ -109,3 +109,17 @@ class MetadataChangeEvidenceTests(unittest.TestCase):
                     self.assertEqual(out["component_metadata_evidence"]["inspection"]["changed_fields"],["etag"])
                     self.assertEqual(out["component_metadata_evidence"]["violation"]["changed_fields"],[])
                 store.create.assert_not_called()
+
+    def test_irs_posting_monitor_and_cms_deferral(self):
+        import json
+        from unittest.mock import Mock,patch
+        from scripts import weekly_archive_monitor as monitor
+        from scripts import archive_irs_bmf as irs
+        release={"posting_date":"2026-11-10","record_count":1984891,"region_urls":list(irs.URLS)}
+        pins=[{"key":"irs-eo-bmf-healthcare-organizations","source_sha256":"a"*64,"kind":"publisher"},{"key":"cms-nursing-ownership-organizations","source_sha256":"b"*64,"kind":"publisher"}]
+        with patch.object(monitor,"LEDGER") as ledger, patch.object(monitor,"source_matches"), patch.object(monitor,"read_small",side_effect=[({"publisher":{"release":release}},None,None),({"publisher":{}},None,None)]), patch.object(irs,"discover",return_value=release) as discover,patch.object(monitor,"nursing_ownership_metadata") as cms:
+            ledger.read_text.return_value=json.dumps({"receipts":pins})
+            results=monitor.monitor(Mock(),{},cms_denial="hospital")
+            discover.assert_called_once();cms.assert_not_called()
+        self.assertEqual(results["irs-eo-bmf-healthcare-organizations:"+"a"*12]["state"],"metadata_unchanged")
+        self.assertEqual(results["cms-nursing-ownership-organizations:"+"b"*12]["state"],"deferred_after_publisher_denial")

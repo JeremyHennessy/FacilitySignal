@@ -26,12 +26,16 @@
       "display_status": "Private archive (partial)"
     },
     "FS-062": {
-      "status": "private_aggregate_archived",
+      "status": "private_archive_partial",
       "keys": [
-        "epa-frs-healthcare-aggregate"
+        "epa-frs-healthcare-aggregate",
+        "epa-frs-institutional-corroboration"
       ],
-      "limit": "Healthcare-sector aggregate evidence, not the complete FRS register or healthcare-site identity.",
-      "display_status": "Private aggregate archived"
+      "limit": "Prior healthcare-sector aggregate plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending.",
+      "display_status": "Private FRS candidates",
+      "qualification": "private_institutional_registry_projection_qualified",
+      "archive_readback_run": 46447136897,
+      "consolidated_audit_run": null
     },
     "FS-063": {
       "status": "private_aggregate_partial",
@@ -53,20 +57,28 @@
       "display_status": "Private aggregates (partial)"
     },
     "FS-065": {
-      "status": "private_aggregate_archived",
+      "status": "private_archive_partial",
       "keys": [
-        "epa-rcra-healthcare-aggregate"
+        "epa-rcra-healthcare-aggregate",
+        "epa-rcra-institutional-history"
       ],
-      "limit": "Healthcare-sector RCRA program aggregates; no facility-level violation or enforcement records retained.",
-      "display_status": "Private aggregate archived"
+      "limit": "Prior sector aggregate plus 118 selected source program keys, 120 exact institutional text candidate pairs and 705 historical table/year count rows. No confirmed property links, current compliance, event identities or penalties.",
+      "display_status": "Private RCRA candidates",
+      "qualification": "private_program_history_candidates_qualified",
+      "archive_readback_run": 46455730259,
+      "consolidated_audit_run": null
     },
     "FS-066": {
-      "status": "private_aggregate_partial",
+      "status": "private_archive_partial",
       "keys": [
-        "epa-npdes-part1-healthcare-aggregate"
+        "epa-npdes-part1-healthcare-aggregate",
+        "epa-npdes-institutional-history"
       ],
-      "limit": "NPDES Part 1 selected sector aggregates; other parts, monitoring and facility attribution pending.",
-      "display_status": "Private aggregates (partial)"
+      "limit": "Prior Part 1 sector aggregate plus 12 selected source program keys, 12 exact institutional text candidate pairs and 34 historical table/year count rows. No confirmed property links or current compliance; Part 2 and effluent/DMR outside scope.",
+      "display_status": "Private NPDES candidates",
+      "qualification": "private_program_history_candidates_qualified",
+      "archive_readback_run": 46455730259,
+      "consolidated_audit_run": null
     },
     "FS-070": {
       "status": "private_aggregate_archived",
@@ -77,12 +89,16 @@
       "display_status": "Private aggregate archived"
     },
     "FS-105": {
-      "status": "private_aggregate_archived",
+      "status": "private_archive_partial",
       "keys": [
-        "mn-boiler-aggregate"
+        "mn-boiler-aggregate",
+        "mn-boiler-institutional-candidates"
       ],
-      "limit": "Statewide equipment source aggregate, no healthcare links or individual asset identifiers retained.",
-      "display_status": "Private aggregate archived"
+      "limit": "Prior statewide aggregate plus 11 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
+      "display_status": "Private boiler candidates",
+      "qualification": "private_equipment_candidates_qualified",
+      "archive_readback_run": 46456660211,
+      "consolidated_audit_run": null
     },
     "FS-109": {
       "status": "private_aggregate_archived",
@@ -93,12 +109,16 @@
       "display_status": "Private aggregate archived"
     },
     "FS-116": {
-      "status": "private_aggregate_archived",
+      "status": "private_archive_partial",
       "keys": [
-        "mn-elevator-aggregate"
+        "mn-elevator-aggregate",
+        "mn-elevator-institutional-candidates"
       ],
-      "limit": "Statewide equipment source aggregate, no healthcare links or individual asset identifiers retained.",
-      "display_status": "Private aggregate archived"
+      "limit": "Prior statewide aggregate plus 6 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
+      "display_status": "Private elevator candidates",
+      "qualification": "private_equipment_candidates_qualified",
+      "archive_readback_run": 46456660211,
+      "consolidated_audit_run": null
     },
     "FS-150": {
       "status": "private_directory_archived",
@@ -142,6 +162,83 @@
       ],
       "limit": "Organizational role rows only; excludes individual owners; no legal title or current operational control.",
       "display_status": "Private archive (partial)"
+    },
+    "FS-053": {
+      "status": "private_archive_partial",
+      "keys": [
+        "irs-eo-bmf-healthcare-organizations"
+      ],
+      "limit": "November 2026 IRS EO BMF healthcare-related organization selection; filing state and reported tax values only. Names, addresses and contacts excluded. No established physical-site links or legal property ownership; public reuse review pending.",
+      "display_status": "Private archive (partial)",
+      "qualification": "private_organizational_projection_qualified",
+      "archive_readback_run": 46424938369,
+      "consolidated_audit_run": null
+    },
+    "FS-009": {
+      "status": "private_archive_partial",
+      "keys": [
+        "hrsa-fixed-health-center-sites"
+      ],
+      "limit": "November 30 privacy-screened permanent/seasonal institutional site projection; excludes sensitive, suppressed, incomplete and nonfixed locations, contacts and coordinates. Source-local site/organization keys only; no inferred operating status, property ownership or canonical provider links. Commercial/public reuse and further semantic qualification pending.",
+      "display_status": "Private archive (partial)",
+      "qualification": "private_fixed_site_projection_qualified",
+      "archive_readback_run": 46430380119,
+      "consolidated_audit_run": null
+    },
+    "FS-052": {
+      "status": "private_archive_partial",
+      "keys": [
+        "irs-990-healthcare-filing-index"
+      ],
+      "limit": "2025 and 2026 annual filing-index observations, exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. 32,416 retained filing observations across two index editions; cross-year distinct organizations not calculated. Excluded 16,506 (2025) and 11,015 (2026) cohort observations with unrecognized filing locators. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established; public/commercial reuse pending.",
+      "display_status": "Private archive (partial)",
+      "qualification": "private_filing_index_projection_qualified",
+      "archive_readback_run": 46438152301,
+      "consolidated_audit_run": null
+    },
+    "FS-080": {
+      "status": "private_archive_partial",
+      "keys": [
+        "census-hospital-range-geography-candidates"
+      ],
+      "limit": "5,202 attempted eligible hospital source records; 3,659 corroborated exact Census address-range county/tract candidates across 1,867 counties, 1,543 unresolved. Source release 2026-11-12. Not verified buildings, parcels, operation or property exposure. No precise coordinates or street addresses retained; public/commercial reuse pending.",
+      "display_status": "Private geography candidates",
+      "qualification": "private_geography_candidates_qualified",
+      "archive_readback_run": 46442998008,
+      "consolidated_audit_run": null
+    },
+    "FS-084": {
+      "status": "private_archive_partial",
+      "keys": [
+        "fema-nri-county-context"
+      ],
+      "limit": "December 2025 National Risk Index county context: 3,232 records, 68 selected fields across 18 hazards; drought building-loss field not provided by publisher. No facility link, property-level exposure, actual loss, underwriting or public/commercial reuse clearance.",
+      "display_status": "Private county context",
+      "qualification": "private_county_context_projection_qualified",
+      "archive_readback_run": 46443435926,
+      "consolidated_audit_run": null
+    },
+    "FS-060": {
+      "status": "private_archive_partial",
+      "keys": [
+        "usaspending-federal-contract-awards"
+      ],
+      "limit": "4,325 VA and 161 HHS new prime-contract award observations for October 2026; each agency cohort reconciled to independent publisher count and recovered. Award-level values, not spending transactions, open bids, recipient identity, healthcare-site attribution or complete national procurement. Public/commercial reuse pending.",
+      "display_status": "Private contract awards",
+      "qualification": "private_contract_award_cohort_qualified",
+      "archive_readback_run": 46447704369,
+      "consolidated_audit_run": null
+    },
+    "FS-061": {
+      "status": "private_archive_partial",
+      "keys": [
+        "hrsa-grants-program-cohorts"
+      ],
+      "limit": "Active and awarded HRSA program/year/state source observations, potentially overlapping. 136 awarded and 30 active exact institutional text candidate pairs; not confirmed provider, property or grant identity. No recipient identifiers, amounts or grant numbers retained; no funding attribution or public row release.",
+      "display_status": "Private grant cohorts",
+      "qualification": "private_grant_program_cohorts_qualified",
+      "archive_readback_run": 46455665592,
+      "consolidated_audit_run": null
     }
   }
 }

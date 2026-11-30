@@ -26,7 +26,20 @@ def run(base):
                 assert row.count()==1
                 assert row.locator("td").nth(2).inner_text()==rule["display_status"],ident
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),ident
-                if ident in ("FS-004","FS-049","FS-050","FS-055","FS-070","FS-105","FS-150","FS-157"):
+                wrap=page.locator(".source-register-table")
+                hint=page.locator(".source-register-scroll-hint")
+                geometry=wrap.evaluate("(e)=>({client:e.clientWidth,scroll:e.scrollWidth,headers:[...e.querySelectorAll('th')].map(t=>({width:t.getBoundingClientRect().width,wrap:getComputedStyle(t).overflowWrap}))})")
+                if width<=1100:
+                    assert all(t["wrap"]=="normal" for t in geometry["headers"]),ident
+                    assert all(t["width"]>=99 for t in geometry["headers"]),ident
+                if width<=1000:
+                    assert hint.is_visible() and geometry["scroll"]>geometry["client"],ident
+                    wrap.evaluate("e=>e.scrollLeft=e.scrollWidth")
+                    assert wrap.evaluate("e=>e.scrollLeft>0"),ident
+                    wrap.evaluate("e=>e.scrollLeft=0")
+                else:
+                    assert not hint.is_visible(),ident
+                if ident in ("FS-004","FS-009","FS-049","FS-050","FS-052","FS-053","FS-055","FS-060","FS-062","FS-070","FS-080","FS-084","FS-105","FS-150","FS-157"):
                     page.screenshot(path=str(OUT/f"{width}-{ident}.png"),full_page=True)
                 seen.append({"width":width,"source":ident,"status":rule["display_status"]})
             ctx.close()

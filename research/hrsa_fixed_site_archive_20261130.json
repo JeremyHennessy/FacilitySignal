@@ -1,0 +1,178 @@
+{
+  "run": 46430380119,
+  "job": 141888512024,
+  "commit": "946c6ae793b7ddc2a75b2c3d40c9904db58e773d",
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_site_observations": 16646,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "publisher_downloads": 2,
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 3981312,
+        "path": "projection.sqlite3",
+        "sha256": "e757555aa1180feed8b3df2ab753263bab19fb84194c84cc6c13631463c9feb1"
+      },
+      {
+        "bytes": 9394,
+        "path": "audit.json",
+        "sha256": "ed2c51149e4150e649940b5fd5b0d6e1942cde5e253f9482a96c8e99e5a5b261"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "hrsa-fixed-health-center-sites",
+    "payload_prefix": "CMS Facility Demo/source-releases/hrsa-fixed-health-center-sites/v1/3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "catalog": "https://catalog.data.gov/dataset/health-center-service-delivery-and-lookalike-sites",
+      "dictionary": {
+        "bytes": 61810,
+        "etag": "\"d840ca13c380dd1:0\"",
+        "last_modified": "Mon, 30 Nov 2026 12:05:22 GMT",
+        "retrieved_at": "2026-11-30T13:38:45.661585+00:00",
+        "sha256": "f2de6e47d304d5ebf9ba23e0d1f898802682564559d5bac051fb429553064680",
+        "url": "https://data.hrsa.gov/DataDownload/DD_Files/EHB_SITE_DATAMART_METADATA.XLSX"
+      },
+      "identity": {
+        "dictionary_sha256": "f2de6e47d304d5ebf9ba23e0d1f898802682564559d5bac051fb429553064680",
+        "projector_version": 1,
+        "source_sha256": "a27ba0fa68609f750b5745c673f2809cd7af17352802e6903fe32e5e778988c1"
+      },
+      "kind": "hrsa_site_csv_metadata_pair",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+      "source": {
+        "bytes": 13141000,
+        "etag": "\"5e25460c580dd1:0\"",
+        "last_modified": "Mon, 30 Nov 2026 12:21:50 GMT",
+        "retrieved_at": "2026-11-30T13:38:46.412951+00:00",
+        "sha256": "a27ba0fa68609f750b5745c673f2809cd7af17352802e6903fe32e5e778988c1",
+        "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv"
+      }
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+    "status": "COMPLETE",
+    "summary": {
+      "canonical_property_links": 0,
+      "contact_fields_retained": 0,
+      "coordinate_fields_retained": 0,
+      "dictionary_definition_fields": 13,
+      "domain_codes_interpreted": 0,
+      "fixed_location_types": {
+        "permanent": 14087,
+        "seasonal": 2559
+      },
+      "input_rows": 18370,
+      "nonfixed_addresses_retained": 0,
+      "protected_or_incomplete_rows_retained": 0,
+      "public_promotion": false,
+      "raw_source_retained": false,
+      "reported_state_counts": {
+        "AK": 209,
+        "AL": 193,
+        "AR": 267,
+        "AS": 8,
+        "AZ": 235,
+        "CA": 2546,
+        "CO": 254,
+        "CT": 428,
+        "DC": 68,
+        "DE": 11,
+        "FL": 640,
+        "FM": 8,
+        "GA": 406,
+        "GU": 3,
+        "HI": 101,
+        "IA": 112,
+        "ID": 226,
+        "IL": 490,
+        "IN": 478,
+        "KS": 164,
+        "KY": 605,
+        "LA": 512,
+        "MA": 243,
+        "MD": 150,
+        "ME": 173,
+        "MH": 4,
+        "MI": 432,
+        "MN": 90,
+        "MO": 416,
+        "MP": 3,
+        "MS": 305,
+        "MT": 121,
+        "NC": 766,
+        "ND": 29,
+        "NE": 83,
+        "NH": 67,
+        "NJ": 134,
+        "NM": 232,
+        "NV": 61,
+        "NY": 798,
+        "OH": 584,
+        "OK": 195,
+        "OR": 279,
+        "PA": 477,
+        "PR": 119,
+        "PW": 8,
+        "RI": 58,
+        "SC": 267,
+        "SD": 38,
+        "TN": 232,
+        "TX": 721,
+        "UT": 53,
+        "VA": 213,
+        "VI": 5,
+        "VT": 89,
+        "WA": 402,
+        "WI": 312,
+        "WV": 505,
+        "WY": 18
+      },
+      "retained_columns": [
+        "source_ordinal",
+        "site_id",
+        "reported_organization_id",
+        "site_name",
+        "site_address",
+        "site_city",
+        "site_state",
+        "site_postal",
+        "reported_location_type",
+        "reported_setting",
+        "reported_hours_text",
+        "reported_operator_text",
+        "reported_scope_date_text",
+        "reported_record_date_text"
+      ],
+      "row_dispositions": {
+        "excluded_incomplete_identity": 1,
+        "excluded_incomplete_or_suppressed": 1656,
+        "excluded_sensitive_setting": 67,
+        "retained": 16646
+      },
+      "scope": "Public source-native fixed-location site observations. Source and metadata captured together; no publisher assertion of a shared edition identifier. No inferred active operation, ownership, parcel, license or CCN linkage.",
+      "site_status_retained": false,
+      "stored_rows": 16646
+    },
+    "total_bytes": 3990706
+  }
+}

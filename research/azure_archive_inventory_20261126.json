@@ -1785,18 +1785,354 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "nppes-weekly",
+      "source_sha256": "7505d1bc29d416cac13e1515555a34e1e0236c14e03343810ad6caa63388acdb",
+      "kind": "publisher",
+      "observations": 13674,
+      "run": 46422488336,
+      "job": 141861116680,
+      "files": [
+        {
+          "bytes": 2801664,
+          "path": "projection.sqlite3",
+          "sha256": "65005279e14f8fbf46324b303e7031ce095525ae33cced60f761d429e4ff0285"
+        },
+        {
+          "bytes": 4320,
+          "path": "audit.json",
+          "sha256": "4c3baacac22bced60daea9602f2f7d47906bf344e0b52981f5cf9a11bb39ffeb"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "irs-eo-bmf-healthcare-organizations",
+      "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+      "kind": "publisher",
+      "observations": 65588,
+      "run": 46424938369,
+      "job": 141869606402,
+      "files": [
+        {
+          "bytes": 11079680,
+          "path": "projection.sqlite3",
+          "sha256": "4586816ebb8a99082765a4b0cbd6d4af56e17f421b2288168a5f6fd2ba2389b3"
+        },
+        {
+          "bytes": 10995,
+          "path": "audit.json",
+          "sha256": "2e858209742c027842115f09a5b4cd68e712885fae48f97d196ef056ae53476a"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "hrsa-fixed-health-center-sites",
+      "source_sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+      "kind": "publisher",
+      "observations": 16646,
+      "run": 46430380119,
+      "job": 141888512024,
+      "files": [
+        {
+          "bytes": 3981312,
+          "path": "projection.sqlite3",
+          "sha256": "e757555aa1180feed8b3df2ab753263bab19fb84194c84cc6c13631463c9feb1"
+        },
+        {
+          "bytes": 9394,
+          "path": "audit.json",
+          "sha256": "ed2c51149e4150e649940b5fd5b0d6e1942cde5e253f9482a96c8e99e5a5b261"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "irs-990-healthcare-filing-index",
+      "source_sha256": "4c641a304b2678478427663d68efafc62347a77209618a258b10099b7a550e7f",
+      "kind": "publisher",
+      "observations": 12953,
+      "run": 46431567681,
+      "job": 141892671339,
+      "files": [
+        {
+          "bytes": 2076672,
+          "path": "projection.sqlite3",
+          "sha256": "828c7d25b5e8ba0ac068f1a9c0be265a4ba22da3201fdb0bf9a58adc7e81075e"
+        },
+        {
+          "bytes": 3592,
+          "path": "audit.json",
+          "sha256": "aaf578f8dcfc44a735bdaf6dbc8b6a9a977de09160047e2a5f2b187448673761"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "irs-990-healthcare-filing-index",
+      "source_sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55",
+      "kind": "publisher",
+      "observations": 19463,
+      "run": 46438152301,
+      "job": 141915848320,
+      "files": [
+        {
+          "bytes": 3088384,
+          "path": "projection.sqlite3",
+          "sha256": "1636dc1fc6859e90e7568577775cdc4cab99397e3e4d062be724989976552302"
+        },
+        {
+          "bytes": 3903,
+          "path": "audit.json",
+          "sha256": "ffc8a6c525f14df06ffea3a0b16576981d399251844f90968b6399a32afd5f93"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "census-hospital-range-geography-candidates",
+      "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+      "kind": "derived",
+      "observations": 5202,
+      "run": 46442998008,
+      "job": 141932891306,
+      "files": [
+        {
+          "bytes": 434176,
+          "path": "projection.sqlite3",
+          "sha256": "7149b6fd5731405ba3e36e945c3ebb556e6faf79e432af946a4f421665f40342"
+        },
+        {
+          "bytes": 13457,
+          "path": "audit.json",
+          "sha256": "aa78b05ce039e6e7f9367a279f1c9e73d8147e30fb03c7da55e148c5afab8a86"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "fema-nri-county-context",
+      "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+      "kind": "publisher",
+      "observations": 3232,
+      "run": 46443435926,
+      "job": 141934429775,
+      "files": [
+        {
+          "bytes": 6733824,
+          "path": "projection.sqlite3",
+          "sha256": "c8256e1dd75d4434adb26d3f1315edb55a6c07fcef4f8fc5f86d534302e86632"
+        },
+        {
+          "bytes": 25541,
+          "path": "audit.json",
+          "sha256": "772e6e1e54ced723e02be9fb210b05462cfc4767fe441da4bb2e1bd9aeab18be"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "epa-frs-institutional-corroboration",
+      "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+      "kind": "publisher",
+      "observations": 420,
+      "run": 46447136897,
+      "job": 141947684108,
+      "files": [
+        {
+          "bytes": 172032,
+          "path": "projection.sqlite3",
+          "sha256": "485be028a5141676b2f73f5cfc7938067e4052b5df7aca06a6b8da3ecb50503c"
+        },
+        {
+          "bytes": 4482,
+          "path": "audit.json",
+          "sha256": "b72374d5b6e670908e37ddf0c7c2052c364e7783515d26540971f34dc00392bb"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "usaspending-federal-contract-awards",
+      "source_sha256": "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9",
+      "kind": "publisher",
+      "observations": 4325,
+      "run": 46447704369,
+      "job": 141949545618,
+      "files": [
+        {
+          "bytes": 1232896,
+          "path": "projection.sqlite3",
+          "sha256": "1984b0e712ce8d525b39e8938c58da32525f02283410ce74ae7956a2a452399d"
+        },
+        {
+          "bytes": 7855,
+          "path": "audit.json",
+          "sha256": "851081825c82e3655456630fc142e945c77f5ac8cd22660d2bad1e6ae53935d5"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "usaspending-federal-contract-awards",
+      "source_sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5",
+      "kind": "publisher",
+      "observations": 161,
+      "run": 46447704369,
+      "job": 141949545687,
+      "files": [
+        {
+          "bytes": 65536,
+          "path": "projection.sqlite3",
+          "sha256": "3d3aab2fabfd60cbef4c39d26ac2195a467e63e200831edd07b619c65e51f919"
+        },
+        {
+          "bytes": 3712,
+          "path": "audit.json",
+          "sha256": "ea5f4bebb227d6e6db83a176653f510f2d850823b878382d5a70b392913f86b1"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "hrsa-grants-program-cohorts",
+      "source_sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c",
+      "kind": "publisher",
+      "observations": 70012,
+      "run": 46455665592,
+      "job": 141977940721,
+      "files": [
+        {
+          "bytes": 6782976,
+          "path": "projection.sqlite3",
+          "sha256": "dc0f661232cf2414e1f9ad691be9ea76a355b5b75a4e496ba0eb80e96cd13b6e"
+        },
+        {
+          "bytes": 6480,
+          "path": "audit.json",
+          "sha256": "7c662573877d8dac3aedc65689f3ddfbe555966a35c4272cf01853bbe5e29676"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "hrsa-grants-program-cohorts",
+      "source_sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5",
+      "kind": "publisher",
+      "observations": 17854,
+      "run": 46455665592,
+      "job": 141977940722,
+      "files": [
+        {
+          "bytes": 1699840,
+          "path": "projection.sqlite3",
+          "sha256": "c7d74e7b1cbde8d035ff3c0c6cb0fdeb8683a861389276595b5cb9bd4846ca7c"
+        },
+        {
+          "bytes": 6422,
+          "path": "audit.json",
+          "sha256": "fe6384cfd1072c1e567ae7b15646e4eeccc8b8cda60a8782d4adf0e60453c039"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "epa-rcra-institutional-history",
+      "source_sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6",
+      "kind": "publisher",
+      "observations": 118,
+      "run": 46455730259,
+      "job": 141978201309,
+      "files": [
+        {
+          "bytes": 131072,
+          "path": "projection.sqlite3",
+          "sha256": "0e41016d90a800235f40da9e6fda357727d729cdc810b17f35bf6cba230a8c3d"
+        },
+        {
+          "bytes": 5361,
+          "path": "audit.json",
+          "sha256": "54a8a1b995e76546427f4c5687b9c4e4851153296352991b8a94e649e62c82bf"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "epa-npdes-institutional-history",
+      "source_sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335",
+      "kind": "publisher",
+      "observations": 12,
+      "run": 46455730259,
+      "job": 141978201468,
+      "files": [
+        {
+          "bytes": 36864,
+          "path": "projection.sqlite3",
+          "sha256": "29796a9568763ace57d726158ade1004e2192fdae0cb56330efac90772868600"
+        },
+        {
+          "bytes": 6596,
+          "path": "audit.json",
+          "sha256": "0f5c4360f44a6dbdd929bdf06e6f61a101f99641e79828afd188161f0f35edd3"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "mn-boiler-institutional-candidates",
+      "source_sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+      "kind": "publisher",
+      "observations": 11,
+      "run": 46456660211,
+      "job": 141981535469,
+      "files": [
+        {
+          "bytes": 16384,
+          "path": "projection.sqlite3",
+          "sha256": "6d9b781eaff7085c12c965e3efe0975c65a2be1907c7fbdc658285e3be035305"
+        },
+        {
+          "bytes": 4635,
+          "path": "audit.json",
+          "sha256": "ae9f064fb6a96983ea9193699e3feda2dda6da5faca10ed0b42563202b6eaa9d"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "mn-elevator-institutional-candidates",
+      "source_sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+      "kind": "publisher",
+      "observations": 6,
+      "run": 46456660211,
+      "job": 141981535406,
+      "files": [
+        {
+          "bytes": 16384,
+          "path": "projection.sqlite3",
+          "sha256": "ca77f58c85c0b020bf830c31dd32313dcff4124adc7c92ebc73749c955dde735"
+        },
+        {
+          "bytes": 3996,
+          "path": "audit.json",
+          "sha256": "fdb8b0c3eb4935bde239b11e93cce48a18c7c4afb5c3abb11dbeac36b93b656b"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 57,
-    "source_observations": 117921992,
+    "publisher_releases": 72,
+    "source_observations": 118146467,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
-    "derived_candidate_observations": 23520,
+    "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 216,
-    "payload_bytes": 10931163793,
+    "payload_files": 248,
+    "payload_bytes": 10971634230,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

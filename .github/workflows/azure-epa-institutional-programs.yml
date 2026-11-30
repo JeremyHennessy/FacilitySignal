@@ -1,0 +1,68 @@
+name: FacilitySignal private institutional EPA program history
+on:
+  pull_request:
+    paths:
+      - scripts/archive_epa_institutional_programs.py
+      - tests/test_epa_institutional_programs.py
+      - .github/workflows/azure-epa-institutional-programs.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_epa_institutional_programs.py
+      - tests/test_epa_institutional_programs.py
+      - .github/workflows/azure-epa-institutional-programs.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-epa-institutional-programs
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_epa_institutional_programs.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        source: [rcra, npdes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive institutional program observations and recover historical counts
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_epa_institutional_programs --source ${{ matrix.source }} --receipt "$RUNNER_TEMP/epa-program-history-receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: epa-program-history-${{ matrix.source }}-aggregate-receipt
+          path: ${{ runner.temp }}/epa-program-history-receipt.json
+          retention-days: 30
+          if-no-files-found: warn

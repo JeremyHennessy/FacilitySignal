@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 57,
-    "source_observations": 117921992,
+    "publisher_releases": 72,
+    "source_observations": 118146467,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
-    "derived_candidate_observations": 23520,
+    "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 216,
-    "payload_bytes": 10931163793,
+    "payload_files": 248,
+    "payload_bytes": 10971634230,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -21,16 +21,15 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 6,
-    "no_pinned_source_projection": 129,
-    "aggregate_qualification_only": 1,
+    "private_archive_partial": 18,
+    "no_pinned_source_projection": 123,
     "extension_private_projection": 16,
-    "private_aggregate_archived": 6,
-    "private_aggregate_partial": 3,
+    "private_aggregate_partial": 2,
+    "private_aggregate_archived": 2,
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
-  "discovery_only_entries": 121,
+  "discovery_only_entries": 114,
   "sources": [
     {
       "id": "FS-001",
@@ -133,6 +132,13 @@
           "kind": "publisher",
           "observations": 6627,
           "receipt_run": 45850246524
+        },
+        {
+          "key": "nppes-weekly",
+          "source_sha256": "7505d1bc29d416cac13e1515555a34e1e0236c14e03343810ad6caa63388acdb",
+          "kind": "publisher",
+          "observations": 13674,
+          "receipt_run": 46422488336
         }
       ],
       "limit": "Type 2 organization observations only; monthly and weekly releases may overlap. Deactivation, taxonomy semantics and identity review pending.",
@@ -223,10 +229,18 @@
       "source": "Health Center Service Delivery and Look-Alike Sites",
       "priority": "P0",
       "historical_status": "aggregate_screening_qualified",
-      "qualification": "aggregate_screening_qualified",
-      "storage": "aggregate_qualification_only",
-      "evidence": [],
-      "limit": "Aggregate screening evidence; no source-row archive. Protected locations excluded.",
+      "qualification": "private_fixed_site_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "hrsa-fixed-health-center-sites",
+          "source_sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+          "kind": "publisher",
+          "observations": 16646,
+          "receipt_run": 46430380119
+        }
+      ],
+      "limit": "November 30 privacy-screened permanent/seasonal institutional site projection; excludes sensitive, suppressed, incomplete and nonfixed locations, contacts and coordinates. Source-local site/organization keys only; no inferred operating status, property ownership or canonical provider links. Commercial/public reuse and further semantic qualification pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -309,12 +323,12 @@
       "id": "FS-015",
       "source": "National Directory of Mental Health Treatment Facilities",
       "priority": "P1",
-      "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
+      "historical_status": "blocked_publisher_access",
+      "qualification": "blocked_publisher_access",
       "storage": "no_pinned_source_projection",
       "evidence": [],
       "limit": null,
-      "blocked": false,
+      "blocked": true,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
     },
@@ -1004,10 +1018,25 @@
       "source": "Form 990 and Schedule H",
       "priority": "P1",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_filing_index_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "irs-990-healthcare-filing-index",
+          "source_sha256": "4c641a304b2678478427663d68efafc62347a77209618a258b10099b7a550e7f",
+          "kind": "publisher",
+          "observations": 12953,
+          "receipt_run": 46431567681
+        },
+        {
+          "key": "irs-990-healthcare-filing-index",
+          "source_sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55",
+          "kind": "publisher",
+          "observations": 19463,
+          "receipt_run": 46438152301
+        }
+      ],
+      "limit": "2025 and 2026 annual filing-index observations, exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. 32,416 retained filing observations across two index editions; cross-year distinct organizations not calculated. Excluded 16,506 (2025) and 11,015 (2026) cohort observations with unrecognized filing locators. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established; public/commercial reuse pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1017,10 +1046,18 @@
       "source": "Exempt Organization Business Master File",
       "priority": "P1",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_organizational_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "irs-eo-bmf-healthcare-organizations",
+          "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+          "kind": "publisher",
+          "observations": 65588,
+          "receipt_run": 46424938369
+        }
+      ],
+      "limit": "November 2026 IRS EO BMF healthcare-related organization selection; filing state and reported tax values only. Names, addresses and contacts excluded. No established physical-site links or legal property ownership; public reuse review pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1470,10 +1507,25 @@
       "source": "USAspending awards and subawards",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "bounded_award_page_qualification",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": "100-row diagnostic page; no retained award rows, site linkage, or active opportunity. No source archive pin.",
+      "qualification": "private_contract_award_cohort_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "usaspending-federal-contract-awards",
+          "source_sha256": "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9",
+          "kind": "publisher",
+          "observations": 4325,
+          "receipt_run": 46447704369
+        },
+        {
+          "key": "usaspending-federal-contract-awards",
+          "source_sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5",
+          "kind": "publisher",
+          "observations": 161,
+          "receipt_run": 46447704369
+        }
+      ],
+      "limit": "4,325 VA and 161 HHS new prime-contract award observations for October 2026; each agency cohort reconciled to independent publisher count and recovered. Award-level values, not spending transactions, open bids, recipient identity, healthcare-site attribution or complete national procurement. Public/commercial reuse pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1483,10 +1535,25 @@
       "source": "HRSA grant records",
       "priority": "P1",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_grant_program_cohorts_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "hrsa-grants-program-cohorts",
+          "source_sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c",
+          "kind": "publisher",
+          "observations": 70012,
+          "receipt_run": 46455665592
+        },
+        {
+          "key": "hrsa-grants-program-cohorts",
+          "source_sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5",
+          "kind": "publisher",
+          "observations": 17854,
+          "receipt_run": 46455665592
+        }
+      ],
+      "limit": "Active and awarded HRSA program/year/state source observations, potentially overlapping. 136 awarded and 30 active exact institutional text candidate pairs; not confirmed provider, property or grant identity. No recipient identifiers, amounts or grant numbers retained; no funding attribution or public row release.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1496,8 +1563,8 @@
       "source": "Facility Registry Service",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "private_aggregate_archived",
+      "qualification": "private_institutional_registry_projection_qualified",
+      "storage": "private_archive_partial",
       "evidence": [
         {
           "key": "epa-frs-healthcare-aggregate",
@@ -1506,9 +1573,16 @@
           "observations": 0,
           "screened_observations": 10148395,
           "receipt_run": 45859977557
+        },
+        {
+          "key": "epa-frs-institutional-corroboration",
+          "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+          "kind": "publisher",
+          "observations": 420,
+          "receipt_run": 46447136897
         }
       ],
-      "limit": "Healthcare-sector aggregate evidence, not the complete FRS register or healthcare-site identity.",
+      "limit": "Prior healthcare-sector aggregate plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1586,8 +1660,8 @@
       "source": "RCRA evaluations, violations and enforcement",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "private_aggregate_archived",
+      "qualification": "private_program_history_candidates_qualified",
+      "storage": "private_archive_partial",
       "evidence": [
         {
           "key": "epa-rcra-healthcare-aggregate",
@@ -1596,9 +1670,16 @@
           "observations": 0,
           "screened_observations": 4347789,
           "receipt_run": 45862337827
+        },
+        {
+          "key": "epa-rcra-institutional-history",
+          "source_sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6",
+          "kind": "publisher",
+          "observations": 118,
+          "receipt_run": 46455730259
         }
       ],
-      "limit": "Healthcare-sector RCRA program aggregates; no facility-level violation or enforcement records retained.",
+      "limit": "Prior sector aggregate plus 118 selected source program keys, 120 exact institutional text candidate pairs and 705 historical table/year count rows. No confirmed property links, current compliance, event identities or penalties.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1608,8 +1689,8 @@
       "source": "ICIS-NPDES wastewater",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "private_aggregate_partial",
+      "qualification": "private_program_history_candidates_qualified",
+      "storage": "private_archive_partial",
       "evidence": [
         {
           "key": "epa-npdes-part1-healthcare-aggregate",
@@ -1618,9 +1699,16 @@
           "observations": 0,
           "screened_observations": 7116755,
           "receipt_run": 45862337827
+        },
+        {
+          "key": "epa-npdes-institutional-history",
+          "source_sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335",
+          "kind": "publisher",
+          "observations": 12,
+          "receipt_run": 46455730259
         }
       ],
-      "limit": "NPDES Part 1 selected sector aggregates; other parts, monitoring and facility attribution pending.",
+      "limit": "Prior Part 1 sector aggregate plus 12 selected source program keys, 12 exact institutional text candidate pairs and 34 historical table/year count rows. No confirmed property links or current compliance; Part 2 and effluent/DMR outside scope.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1808,10 +1896,18 @@
       "source": "Census Geocoding Services",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_geography_candidates_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "census-hospital-range-geography-candidates",
+          "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+          "kind": "derived",
+          "observations": 5202,
+          "receipt_run": 46442998008
+        }
+      ],
+      "limit": "5,202 attempted eligible hospital source records; 3,659 corroborated exact Census address-range county/tract candidates across 1,867 counties, 1,543 unresolved. Source release 2026-11-12. Not verified buildings, parcels, operation or property exposure. No precise coordinates or street addresses retained; public/commercial reuse pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1833,8 +1929,8 @@
       "id": "FS-082",
       "source": "Commercial Buildings Energy Consumption Survey",
       "priority": "P2",
-      "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
+      "historical_status": "aggregate_screening_qualified",
+      "qualification": "aggregate_screening_qualified",
       "storage": "no_pinned_source_projection",
       "evidence": [],
       "limit": null,
@@ -1860,10 +1956,18 @@
       "source": "National Risk Index",
       "priority": "P2",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_county_context_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "fema-nri-county-context",
+          "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+          "kind": "publisher",
+          "observations": 3232,
+          "receipt_run": 46443435926
+        }
+      ],
+      "limit": "December 2025 National Risk Index county context: 3,232 records, 68 selected fields across 18 hazards; drought building-loss field not provided by publisher. No facility link, property-level exposure, actual loss, underwriting or public/commercial reuse clearance.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -2133,8 +2237,8 @@
       "source": "Boiler and pressure vessel register",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "private_aggregate_archived",
+      "qualification": "private_equipment_candidates_qualified",
+      "storage": "private_archive_partial",
       "evidence": [
         {
           "key": "mn-boiler-aggregate",
@@ -2143,9 +2247,16 @@
           "observations": 0,
           "screened_observations": 171503,
           "receipt_run": 45866627645
+        },
+        {
+          "key": "mn-boiler-institutional-candidates",
+          "source_sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+          "kind": "publisher",
+          "observations": 11,
+          "receipt_run": 46456660211
         }
       ],
-      "limit": "Statewide equipment source aggregate, no healthcare links or individual asset identifiers retained.",
+      "limit": "Prior statewide aggregate plus 11 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -2294,8 +2405,8 @@
       "source": "Elevator asset data",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "private_aggregate_archived",
+      "qualification": "private_equipment_candidates_qualified",
+      "storage": "private_archive_partial",
       "evidence": [
         {
           "key": "mn-elevator-aggregate",
@@ -2304,9 +2415,16 @@
           "observations": 0,
           "screened_observations": 51950,
           "receipt_run": 45866627645
+        },
+        {
+          "key": "mn-elevator-institutional-candidates",
+          "source_sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+          "kind": "publisher",
+          "observations": 6,
+          "receipt_run": 46456660211
         }
       ],
-      "limit": "Statewide equipment source aggregate, no healthcare links or individual asset identifiers retained.",
+      "limit": "Prior statewide aggregate plus 6 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3305,12 +3423,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "9e8b52ac66b39c19595a09842eb96d687269c37b",
+  "baseline_commit": "c93ee58ef4a40a2883fff861f033389f54d86dee",
   "input_git_blob_shas": {
-    "research/facilitysignal_source_register_v0.2.json": "8d3a5e9992cc4b9d819452cd4050dd19731e0d55",
-    "research/coverage_status.json": "7ff50f954424a38f7dba1b2c2fe923604638dba3",
-    "research/azure_archive_inventory_20261126.json": "420b6591d6b75dc10f8c4f564f5143c346611e0b",
-    "research/private_source_register_receipt_map_20261126.json": "42e416efcb2973bbd219c12d444d747adf3a13ae",
+    "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
+    "research/coverage_status.json": "82bc2ea04ea1770e812b23a89360c560a1c5ceb0",
+    "research/azure_archive_inventory_20261126.json": "0bf3b029eea91a635136c787f00a47db8ae80a7f",
+    "research/private_source_register_receipt_map_20261126.json": "6304a9db94daf6bbea3270ab177d931ea90fab95",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
@@ -3332,6 +3450,53 @@
     "FS-041 aggregate screening 46043049342: 5,786 source rows and 47 columns, no retained source rows or new archive receipt. Historical qualification updated; archive totals, storage scope and other source rows unchanged.",
     "FS-042 aggregate screening 46070464820: 24,258 provider rows plus 27 national benchmark rows; 23 source-specific column positions; no retained rows, archive receipt or public reuse. Storage counts and other source rows unchanged.",
     "FS-043 pinned provider quality and same-release directory linkage 46103521521 / 46107662293: 79,430 observations and 1,222 exact source-native CCN/text context relationships. Partial source scope; no retained quality rows or archive receipt; other source rows and storage totals unchanged.",
-    "FS-010 HRSA UDS workbook structure run 46234309867: 61 worksheets and 236,032 nonempty worksheet rows including headers, no retained institutional rows or private archive receipt. Existing storage counts unchanged; discovery-only count decreases by one. Prior visual workflow 46234552451 failed on stale reconciliation before browser launch; exact candidate tests required."
+    "FS-010 HRSA UDS workbook structure run 46234309867: 61 worksheets and 236,032 nonempty worksheet rows including headers, no retained institutional rows or private archive receipt. Existing storage counts unchanged; discovery-only count decreases by one. Prior visual workflow 46234552451 failed on stale reconciliation before browser launch; exact candidate tests required.",
+    "FS-082 EIA aggregate screening: 2018 C12 evidence run 46375854305; source qualification changes only, no pinned source projection or private archive receipt. Discovery-only count decreases by one. Main visual workflow 46384070199 failed before browser launch on stale reconciliation; candidate gate required.",
+    "2026-11-30 append-only NPPES pin: run 46422488336 completed new source archive SHA-256 readback and independent restoration, despite separate publisher failures. Historical 216-file checksum coverage verified by 46422809099 with no repeat of previous 212 payloads. Latest total 218 files; consolidated metadata check of expanded ledger pending.",
+    "Append one independently restored IRS publisher receipt; retain all 176 original IDs and 76 earlier receipts; recompute exact archive totals.",
+    "2026-11-30 FS-009: independently restored 16646 fixed-site source observations across 13 literal fields; historical screening still separate. Append one new source pin, no historic receipt changes; 222 payloads; new consolidated metadata check pending.",
+    "2026-11-30 FS-052: 2026 annual index projection independently restored, 12,953 filing observations, 11,704 distinct exact BMF EIN matches. 2025 failed source-stability gate; no 2025 pin. 222-file metadata audit passed; 224-file metadata audit pending.",
+    "2026-11-30 FS-052: targeted 2025 transport metadata mismatch corrected without weakening byte or version validation; run 46438152301 independently recovered 19,463 filing observations, 17,552 distinct cohort EINs for this index only. No repeat 2026 acquisition. Prior 224-file audit passed, 226-file audit pending. Both annual indexes remain partial Form 990/Schedule H source coverage.",
+    "FS-080 and FS-084: actual independent recovery PASS for 5,202 derived attempts and 3,232 county source observations. Preserve 226 prior payloads, 176 original register identities, and distinct publisher/derived grains. FS-015 HTTP 403 recorded; no retained source rows. 226-file audit passed; 230-file audit pending.",
+    "Six independently recovered source receipts appended; previous 236-file metadata inventory passed, 248-file audit pending. No public row release."
+  ],
+  "supplemental_discovery_entries": 4,
+  "supplemental_discovery_sources": [
+    {
+      "id": "FS-177",
+      "source": "UST Finder v1.3 national tank, facility and release layers",
+      "priority": "P1",
+      "qualification": "not_tested",
+      "storage": "no_pinned_source_projection",
+      "classification": "NOT STARTED",
+      "source_url": "https://www.epa.gov/ust/ust-finder"
+    },
+    {
+      "id": "FS-178",
+      "source": "SEMS Superfund active and archived site inventory and National Priorities List",
+      "priority": "P1",
+      "qualification": "not_tested",
+      "storage": "no_pinned_source_projection",
+      "classification": "NOT STARTED",
+      "source_url": "https://www.epa.gov/superfund/superfund-data-and-reports"
+    },
+    {
+      "id": "FS-179",
+      "source": "Cleanups in My Community public Brownfields property data",
+      "priority": "P1",
+      "qualification": "not_tested",
+      "storage": "no_pinned_source_projection",
+      "classification": "NOT STARTED",
+      "source_url": "https://www.epa.gov/cleanups/cleanups-my-community"
+    },
+    {
+      "id": "FS-180",
+      "source": "2023 National Emissions Inventory facility point-source summaries",
+      "priority": "P1",
+      "qualification": "not_tested",
+      "storage": "no_pinned_source_projection",
+      "classification": "NOT STARTED",
+      "source_url": "https://www.epa.gov/air-emissions-inventories/get-air-emissions-data-0"
+    }
   ]
 }

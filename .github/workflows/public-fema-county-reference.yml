@@ -1,0 +1,28 @@
+name: FacilitySignal public FEMA county reference qualification
+on:
+  pull_request:
+    paths:
+      - scripts/build_public_fema_county_reference.py
+      - .github/workflows/public-fema-county-reference.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publisher-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m scripts.build_public_fema_county_reference --output "$RUNNER_TEMP/fema-county-reference.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualified-public-fema-county-reference
+          path: ${{ runner.temp }}/fema-county-reference.json
+          if-no-files-found: error
+          retention-days: 14

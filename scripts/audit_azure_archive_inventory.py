@@ -50,7 +50,7 @@ def totals(ledger):
     require(len({(x["key"],x["source_sha256"]) for x in receipts})==len(receipts),"duplicate source version")
     for x in receipts:
         src.prefix_for(x["key"],x["source_sha256"])
-        require(x["kind"] in ("publisher","derived","aggregate","supplemental_numeric","institutional_fields","evidence_bundle","enrollment_corroboration") and (x["key"]=="pecos-nppes-identity-candidates")== (x["kind"]=="derived") and (x["key"] in src.SUPPLEMENTAL_NUMERIC_PARENTS)==(x["kind"]=="supplemental_numeric"),"source grain")
+        require(x["kind"] in ("publisher","derived","aggregate","supplemental_numeric","institutional_fields","evidence_bundle","enrollment_corroboration") and (x["key"] in ("pecos-nppes-identity-candidates","census-hospital-range-geography-candidates"))== (x["kind"]=="derived") and (x["key"] in src.SUPPLEMENTAL_NUMERIC_PARENTS)==(x["kind"]=="supplemental_numeric"),"source grain")
         require((x["key"]=="institutional-field-observations")== (x["kind"]=="institutional_fields") and (x["key"]=="repository-data-evidence")== (x["kind"]=="evidence_bundle"),"qualified supplement grain")
         require((x["key"]=="pecos-ppef-enrollment-corroboration")== (x["kind"]=="enrollment_corroboration"),"enrollment evidence grain")
         if x["kind"]=="enrollment_corroboration":
@@ -135,10 +135,50 @@ def source_matches(rec,pin,national):
         require(d=={k:sum(v.get(k,0) for v in families.values()) for k in states if sum(v.get(k,0) for v in families.values())} and sum(d.values())==pin["observations"] and 0<=s["distinct_ppef_ordinals_with_all_key_agreement"]<=d.get("exact_all_keys",0),"enrollment aggregate reconciliation")
     else:
         require(observation_count(rec)==pin["observations"] and "aggregate_rows" not in rec["summary"],"source observation drift")
-    require((rec["publisher"].get("kind")=="derived_identity_candidate_release")== (pin["kind"]=="derived"),"derived/publisher mismatch")
+    require((rec["publisher"].get("kind") in ("derived_identity_candidate_release","derived_census_hospital_range_geography"))== (pin["kind"]=="derived"),"derived/publisher mismatch")
     require((rec["publisher"].get("kind")=="supplemental_numeric_projection")== (pin["kind"]=="supplemental_numeric"),"supplemental source mismatch")
     require((rec["publisher"].get("kind")=="derived_institutional_field_projection")== (pin["kind"]=="institutional_fields") and (rec["publisher"].get("kind")=="repository_data_evidence_snapshot")== (pin["kind"]=="evidence_bundle"),"qualified supplement kind")
     require((rec["publisher"].get("kind")=="derived_enrollment_corroboration")== (pin["kind"]=="enrollment_corroboration"),"enrollment receipt kind")
+    if pin["key"] in ("hrsa-grants-program-cohorts","epa-rcra-institutional-history","epa-npdes-institutional-history","mn-boiler-institutional-candidates","mn-elevator-institutional-candidates"):
+        proofs=json.loads((ROOT/"research/grants_epa_mn_six_recovery_receipts_20261130.json").read_text())["proofs"]
+        hits=[p for p in proofs if p["receipt"]["source_sha256"]==pin["source_sha256"] and p["receipt"]["key"]==pin["key"]]
+        require(len(hits)==1,"new cohort exact version")
+        proof=hits[0];restored=proof["independent_restore"]
+        require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and restored["status"]=="PASS" and restored["checksum_files"]==2 and restored["sqlite_integrity"]=="passed" and restored["public_promotion"] is False,"new cohort exact recovery pin")
+        require(rec["summary"]["stored_rows"]==pin["observations"] and rec["summary"]["candidate_pair_rows"]==restored["restored_candidate_pairs"] and rec["summary"]["public_promotion"] is False,"new cohort count and scope")
+    # Exact source-specific receipt pins preserve independently recovered evidence.
+    exact={"census-hospital-range-geography-candidates":"census_hospital_geography_archive_20261130.json",
+           "fema-nri-county-context":"fema_nri_county_archive_20261130.json"}
+    if pin["key"] in exact:
+        proof=json.loads((ROOT/"research"/exact[pin["key"]]).read_text())
+        require(rec==proof["receipt"] and proof["independent_restore"]["status"]=="PASS" and
+                proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"],"new geographic archive exact recovery pin")
+        p=rec["publisher"];s=rec["summary"]
+        require(hashlib.sha256(json.dumps(p["identity"],sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()==pin["source_sha256"],"geographic publisher identity")
+        if pin["key"]=="census-hospital-range-geography-candidates":
+            require(p["kind"]=="derived_census_hospital_range_geography" and
+                    s["range_geography_candidates"]+s["unresolved_provider_rows"]==s["stored_candidate_rows"]==pin["observations"] and
+                    s["qualified_building_links"]==s["canonical_property_links"]==0 and
+                    s["precise_coordinates_retained"] is False and s["street_addresses_retained"] is False,
+                    "geographic candidate limits")
+        else:
+            require(p["kind"]=="fema_nri_county_selected_attributes" and
+                    s["stored_rows"]==p["independent_count"]==s["county_fips_count"]==pin["observations"] and
+                    s["facility_links"]==0 and s["geometry_retained"] is False,"county context limits")
+    institutional_contracts={
+        "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e":"epa_frs_institutional_archive_20261130.json",
+        "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9":"usaspending_va_contract_archive_20261130.json",
+        "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5":"usaspending_hhs_contract_archive_20261130.json"}
+    if pin["key"] in ("epa-frs-institutional-corroboration","usaspending-federal-contract-awards"):
+        require(pin["source_sha256"] in institutional_contracts,"unqualified institutional/contract receipt")
+        proof=json.loads((ROOT/"research"/institutional_contracts[pin["source_sha256"]]).read_text())
+        require(rec==proof["receipt"] and proof["independent_restore"]["status"]=="PASS" and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"],"institutional/contract exact recovery pin")
+        p=rec["publisher"];s=rec["summary"];restored=proof["independent_restore"]
+        require(hashlib.sha256(json.dumps(p["identity"],sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()==pin["source_sha256"] and s["public_promotion"] is False and restored["public_promotion"] is False,"institutional/contract publisher identity")
+        if pin["key"]=="epa-frs-institutional-corroboration":
+            require(p["kind"]=="epa_frs_selected_registry_projection" and s["stored_rows"]==restored["restored_registry_rows"]==pin["observations"] and s["candidate_pair_rows"]==restored["restored_candidate_pairs"]==s["one_to_one_candidate_pairs"]+s["ambiguous_candidate_pairs"] and s["confirmed_current_compliance"]==s["confirmed_property_links"]==s["retained_names_addresses_contacts_coordinates"]==s["retained_program_identifiers"]==0,"FRS candidate scope")
+        else:
+            require(p["kind"]=="usaspending_new_contract_award_cohort" and s["stored_rows"]==p["independent_award_count"]==restored["restored_awards"]==pin["observations"] and sum(s["base_date_counts"].values())==s["stored_rows"] and s["confirmed_active_opportunities"]==s["confirmed_facility_relationships"]==s["recipient_identifiers_retained"]==0,"contract cohort scope")
     if pin["kind"]=="supplemental_numeric":
         s=rec["summary"];require(s["source_index_key"]==src.SUPPLEMENTAL_NUMERIC_PARENTS[pin["key"]] and s["source_index_publisher_sha256"]==pin["source_sha256"] and s["source_index_sha256"]==pin["parent_database_sha256"] and s["supplemental_numeric_rows"]==pin["observations"] and s["new_publisher_release"] is False and s["alpha_values_retained"]==0,"supplemental lineage")
         if pin["key"] in src.HISTORICAL_NUMERIC_YEARS:

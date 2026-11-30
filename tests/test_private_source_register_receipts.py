@@ -8,7 +8,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         plan=read("private_source_register_receipt_map_20261126.json");ledger=read("azure_archive_inventory_20261126.json")
         cov=read("coverage_status.json");overlay={x["id"]:x for x in cov["sources"]}
         original={x["id"] for x in read("facilitysignal_source_register_v0.2.json")["sources"]}
-        self.assertEqual(len(plan["sources"]),17)
+        self.assertEqual(len(plan["sources"]),24)
         for ident,rule in plan["sources"].items():
             with self.subTest(ident=ident):
                 self.assertIn(ident,original);row=overlay[ident];self.assertEqual(row["status"],row["historical_qualification_status"])
@@ -27,7 +27,25 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         plan=read("private_source_register_receipt_map_20261126.json")
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
-        self.assertEqual(latest["totals"],ledger["totals"])
+        self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],248)
+        current=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_220"]
+        self.assertEqual(current["status"],"PASS")
+        self.assertEqual(current["run"],46426046823)
+        self.assertEqual(current["totals"]["payload_files"],220)
+        self.assertEqual(current["totals"]["source_observations"],118001254)
+        audit222=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_222"]
+        self.assertEqual(audit222["status"],"PASS");self.assertEqual(audit222["run"],46430991397);self.assertEqual(audit222["totals"]["payload_files"],222)
+        audit224=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_224"]
+        self.assertEqual(audit224["status"],"PASS");self.assertEqual(audit224["run"],46432688503);self.assertEqual(audit224["totals"]["payload_files"],224)
+        audit226=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_226"]
+        self.assertEqual(audit226["status"],"PASS");self.assertEqual(audit226["run"],46438700071);self.assertEqual(audit226["totals"]["payload_files"],226)
+        audit230=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_230"]
+        self.assertEqual(audit230["status"],"PASS");self.assertEqual(audit230["run"],46444807072);self.assertEqual(audit230["totals"]["payload_files"],230)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_236"]["run"],46450166500)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_248"],"pending")
+        self.assertFalse(current["payload_sha256_recomputed"])
+        self.assertEqual(latest["totals"]["source_observations"],117921992)
         self.assertEqual(latest["prior_full_readback"]["payload_files"],212)
         self.assertEqual(latest["totals"]["payload_files"],216)
         self.assertEqual(plan["consolidated_audit_run"],latest["consolidated_audit_run"])

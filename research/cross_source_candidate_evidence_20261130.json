@@ -1,0 +1,147 @@
+{
+  "executed_commit": "2f11dc1cb15a63b8b36ddd8eac257a9f14acd38a",
+  "workflow_run": 46495231030,
+  "workflow_job": 142118317160,
+  "artifact_id": 15414120804,
+  "result": {
+    "additional_publisher_observations": 0,
+    "azure_writes": 0,
+    "by_edition": {
+      "epa-frs": {
+        "ambiguous_source_native_keys": 1,
+        "candidate_pairs": 421,
+        "distinct_directory_provider_keys": 411,
+        "source_native_keys_with_candidates": 420
+      },
+      "epa-npdes": {
+        "ambiguous_source_native_keys": 0,
+        "candidate_pairs": 12,
+        "distinct_directory_provider_keys": 12,
+        "source_native_keys_with_candidates": 12
+      },
+      "epa-rcra": {
+        "ambiguous_source_native_keys": 2,
+        "candidate_pairs": 120,
+        "distinct_directory_provider_keys": 120,
+        "source_native_keys_with_candidates": 118
+      },
+      "hrsa-active": {
+        "ambiguous_source_native_keys": 0,
+        "candidate_pairs": 30,
+        "distinct_directory_provider_keys": 12,
+        "source_native_keys_with_candidates": 30
+      },
+      "hrsa-awarded": {
+        "ambiguous_source_native_keys": 0,
+        "candidate_pairs": 136,
+        "distinct_directory_provider_keys": 50,
+        "source_native_keys_with_candidates": 136
+      },
+      "mn-boiler": {
+        "ambiguous_source_native_keys": 0,
+        "candidate_pairs": 11,
+        "distinct_directory_provider_keys": 1,
+        "source_native_keys_with_candidates": 11
+      },
+      "mn-elevator": {
+        "ambiguous_source_native_keys": 0,
+        "candidate_pairs": 6,
+        "distinct_directory_provider_keys": 1,
+        "source_native_keys_with_candidates": 6
+      }
+    },
+    "candidate_pairs": 736,
+    "canonical_merges": 0,
+    "checksum_files": 14,
+    "confirmed_equipment_links": 0,
+    "confirmed_grant_recipients": 0,
+    "confirmed_property_links": 0,
+    "cross_edition_provider_keys": 82,
+    "distinct_directory_provider_keys": 522,
+    "pairwise_edition_overlap": {
+      "epa-frs|epa-npdes": 3,
+      "epa-frs|epa-rcra": 60,
+      "epa-frs|hrsa-active": 3,
+      "epa-frs|hrsa-awarded": 9,
+      "epa-frs|mn-boiler": 0,
+      "epa-frs|mn-elevator": 0,
+      "epa-npdes|hrsa-active": 0,
+      "epa-npdes|hrsa-awarded": 0,
+      "epa-npdes|mn-boiler": 0,
+      "epa-npdes|mn-elevator": 0,
+      "epa-rcra|epa-npdes": 1,
+      "epa-rcra|hrsa-active": 1,
+      "epa-rcra|hrsa-awarded": 3,
+      "epa-rcra|mn-boiler": 0,
+      "epa-rcra|mn-elevator": 0,
+      "hrsa-active|mn-boiler": 0,
+      "hrsa-active|mn-elevator": 0,
+      "hrsa-awarded|hrsa-active": 9,
+      "hrsa-awarded|mn-boiler": 0,
+      "hrsa-awarded|mn-elevator": 0,
+      "mn-boiler|mn-elevator": 0
+    },
+    "provider_key_edition_count_histogram": {
+      "1": 440,
+      "2": 80,
+      "3": 1,
+      "4": 1
+    },
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "scope": "Exact shared directory-record candidates only. Edition overlap is not independent corroboration, a unique facility count, current compliance, or ownership. HRSA cohorts may overlap.",
+    "source_editions": 7,
+    "source_receipts": {
+      "epa-frs": {
+        "archive_key": "epa-frs-institutional-corroboration",
+        "candidate_pairs": 421,
+        "checksum_files": 2,
+        "completion_receipt_sha256": "de1edb83bc04d24d2d6aa01600daa699dee27216b00b7713419784187d555cf5",
+        "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e"
+      },
+      "epa-npdes": {
+        "archive_key": "epa-npdes-institutional-history",
+        "candidate_pairs": 12,
+        "checksum_files": 2,
+        "completion_receipt_sha256": "9b3dbe30363914fe70837ec23bd28c1ccec7c11cfe69b0e1ed8643611a5c35fc",
+        "source_sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335"
+      },
+      "epa-rcra": {
+        "archive_key": "epa-rcra-institutional-history",
+        "candidate_pairs": 120,
+        "checksum_files": 2,
+        "completion_receipt_sha256": "dc2ddbfad18fc8ba16d99160ca6506263af095f7ffc5e765afd8c2dff5c6b006",
+        "source_sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6"
+      },
+      "hrsa-active": {
+        "archive_key": "hrsa-grants-program-cohorts",
+        "candidate_pairs": 30,
+        "checksum_files": 2,
+        "completion_receipt_sha256": "02017108250a6222b80813507b4384a5d56d2192b180769b14d55b424fed5568",
+        "source_sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5"
+      },
+      "hrsa-awarded": {
+        "archive_key": "hrsa-grants-program-cohorts",
+        "candidate_pairs": 136,
+        "checksum_files": 2,
+        "completion_receipt_sha256": "32d04d913464b15d2666e5cf4a81efe615af5689d7e14a0d586baaec541040f9",
+        "source_sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c"
+      },
+      "mn-boiler": {
+        "archive_key": "mn-boiler-institutional-candidates",
+        "candidate_pairs": 11,
+        "checksum_files": 2,
+        "completion_receipt_sha256": "7b5285006ec9f84ed799363ae6e8b536b9be2ee6cfeee56f656d4379e4fdd4aa",
+        "source_sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9"
+      },
+      "mn-elevator": {
+        "archive_key": "mn-elevator-institutional-candidates",
+        "candidate_pairs": 6,
+        "checksum_files": 2,
+        "completion_receipt_sha256": "1ac1727e0f55fb57e6c7a8e3734f95e85775c9a779a1c7cacb16d33d8e48ab4c",
+        "source_sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab"
+      }
+    },
+    "status": "PASS"
+  }
+}

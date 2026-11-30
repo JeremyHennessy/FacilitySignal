@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "workflow_run": 46450344247,
+  "workflow_job": 141958811382,
+  "qualification_commit": "3685214d774655f02a751ea2b9b242146153ea01",
+  "public_publisher_only": true,
+  "sha256": "0b765490a5f106b66920c58a4de3a923441ff686f32b82c0ec097b31f06e117c",
+  "bytes": 183246,
+  "counties": 3232,
+  "hazards": 19,
+  "edition": "December 2025 (v1.20)",
+  "source": {
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Counties/FeatureServer/0",
+    "catalog": "https://catalog.data.gov/dataset/national-risk-index-nri-data",
+    "terms": "https://www.arcgis.com/sharing/rest/content/items/39485e8035d446a5bff03259508ae355/info/metadata/metadata.xml?format=default&output=html",
+    "retrieved_at": "2026-11-30T15:26:46.819268+00:00",
+    "attributes_sha256": "3410c2974a744faf88f3efffd5e707ab00617ad5834b44e929860a6a8cf7baea",
+    "attribution": "This product uses the Federal Emergency Management Agency’s National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s)."
+  }
+}

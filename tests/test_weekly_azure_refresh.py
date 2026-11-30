@@ -53,15 +53,25 @@ class WeeklyRefreshTests(unittest.TestCase):
             with sqlite3.connect(db) as conn:self.assertNotIn("SECRET",str(list(conn.iterdump())))
 
 
-    def test_weekly_store_cannot_write_even_when_called_directly(self):
-        # No credential or network construction is needed to test the guard.
+    def test_weekly_store_limits_create_only_to_qualified_namespaces(self):
+        from unittest.mock import Mock,patch
         store=object.__new__(w.WeeklyAzure)
-        for name in (w.PREFIX+"/care-compare/hospital/"+"a"*64+"/candidate.sqlite3",
-                     w.source_archive.PREFIX+"/nppes-weekly/v1/"+"a"*64+"/files/projection.sqlite3"):
-            with self.assertRaisesRegex(ValueError,"Verified storage cost"):
-                store.create(name,None,1,"application/octet-stream")
+        store.private=Mock()
+        allowed=(w.PREFIX+"/care-compare/hospital/"+"a"*64+"/candidate.sqlite3",
+                 w.source_archive.PREFIX+"/nppes-weekly/v1/"+"a"*64+"/files/projection.sqlite3")
+        denied=(w.archive.POINTER,w.source_archive.PREFIX+"/nppes-monthly/v1/"+"a"*64+"/files/projection.sqlite3",
+                w.PREFIX+"/nppes-weekly/"+"a"*64+"/candidate.sqlite3","TowerSignal/x")
+        with patch.object(w.archive.Azure,"create",return_value="etag") as create:
+            for name in allowed:self.assertEqual(store.create(name,None,1,"application/octet-stream"),"etag")
+            self.assertEqual(create.call_count,2)
+            for name in denied:
+                with self.assertRaises(ValueError):store.create(name,None,1,"application/octet-stream")
+            with self.assertRaises(ValueError):store.create(allowed[0],None,w.archive.MAX_DB+1,"application/octet-stream")
+            self.assertEqual(create.call_count,2)
+        with self.assertRaises(ValueError):store.delete_probe(allowed[0],"etag")
 
-    def test_changed_sources_detected_without_download_or_write(self):
+    def test_changed_sources_enter_qualified_acquisition(self):
+        import tempfile
         from pathlib import Path
         from unittest.mock import Mock,patch
         from contextlib import ExitStack
@@ -72,7 +82,7 @@ class WeeklyRefreshTests(unittest.TestCase):
         ledger={"nppes_v2_qualified_baselines":{}}
         store=Mock()
         national={"pointer":{"release":"pinned"}}
-        with ExitStack() as ctx:
+        with tempfile.TemporaryDirectory() as d, ExitStack() as ctx:
             ctx.enter_context(patch.object(w,"load_evidence",return_value=({"sources":[]},ledger,{"hospital":old},{})))
             ctx.enter_context(patch.object(w.cms,"metadata",return_value=meta))
             ctx.enter_context(patch.object(w.cms,"count",return_value=110))
@@ -84,18 +94,18 @@ class WeeklyRefreshTests(unittest.TestCase):
             ctx.enter_context(patch.object(w,"discover_registry",return_value={}))
             ctx.enter_context(patch("scripts.weekly_archive_monitor.monitor",return_value={}))
             ctx.enter_context(patch.object(w,"unchanged"))
-            cms=ctx.enter_context(patch.object(w,"qualify_cms_candidate"))
-            nppes=ctx.enter_context(patch.object(w,"qualify_nppes_week"))
-            publish=ctx.enter_context(patch.object(w,"publish_candidate"))
-            result=w.run(store,national,Path("."))
-            cms.assert_not_called()
-            nppes.assert_not_called()
-            publish.assert_not_called()
-        store.create.assert_not_called()
+            cms=ctx.enter_context(patch.object(w,"qualify_cms_candidate",return_value=({"import":{"stored_rows":110}},Path(d)/"mock.sqlite3")))
+            nppes=ctx.enter_context(patch.object(w,"qualify_nppes_week",return_value={"organization_observations":7}))
+            publish=ctx.enter_context(patch.object(w,"publish_candidate",side_effect=lambda store,prefix,key,identity,files,result,national:{"result":result}))
+            result=w.run(store,national,Path(d))
+            cms.assert_called_once()
+            nppes.assert_called_once()
+            self.assertEqual(publish.call_count,2)
         self.assertEqual(result["failed_checks"],[])
-        self.assertFalse(result["new_candidate_writes_enabled"])
-        self.assertEqual(result["sources"]["hospital"]["state"],w.WRITE_BLOCK_STATE)
-        self.assertEqual(result["sources"]["nppes"]["weeks"][0]["state"],w.WRITE_BLOCK_STATE)
+        self.assertTrue(result["new_candidate_writes_enabled"])
+        self.assertEqual(result["acquisition_attempts"],{"care_compare":1,"nppes_weekly":1})
+        self.assertEqual(result["sources"]["hospital"]["state"],"private_candidate_qualified")
+        self.assertEqual(result["sources"]["nppes"]["weeks"][0]["state"],"private_candidate_qualified")
         self.assertEqual(result["sources"]["nppes"]["monthly"]["state"],"new_monthly_release_review")
 
     def test_preview_treats_storage_gate_as_review_not_unchanged(self):
@@ -106,3 +116,38 @@ class WeeklyRefreshTests(unittest.TestCase):
         selected,blocked=p.selection(report,pins)
         self.assertEqual(selected,{})
         self.assertEqual(blocked,{k:w.WRITE_BLOCK_STATE for k in pins})
+
+    def test_cms_publisher_denial_stops_same_host_only(self):
+        from unittest.mock import Mock,patch
+        from contextlib import ExitStack
+        from pathlib import Path
+        from urllib.error import HTTPError
+        import tempfile
+        def denied(_):
+            try:raise HTTPError("https://data.cms.gov/provider-data/private",403,"DO NOT EXPOSE",{},None)
+            except HTTPError as e:raise RuntimeError("sensitive upstream error") from e
+        old={"release":"2026-10-28","download_url":"https://data.cms.gov/provider-data/a.csv","input_rows":100}
+        monthly={"label":"unchanged","url":"https://download.cms.gov/nppes/m.zip"}
+        ledger={"nppes_v2_qualified_baselines":{}}
+        national={"pointer":{"release":"pinned"}}
+        with tempfile.TemporaryDirectory() as d, ExitStack() as ctx:
+            ctx.enter_context(patch.object(w,"load_evidence",return_value=({"sources":[]},ledger,{"hospital":old,"nursing":old},{"nursing-penalties":{}})))
+            metadata=ctx.enter_context(patch.object(w.cms,"metadata",side_effect=denied))
+            count=ctx.enter_context(patch.object(w.cms,"count"))
+            response=ctx.enter_context(patch.object(w.nppes,"response"))
+            response.return_value.__enter__.return_value.read.return_value=b"index"
+            ctx.enter_context(patch.object(w,"discover_nppes",return_value=([],monthly)))
+            ctx.enter_context(patch.object(w.registry,"get_json",return_value={}))
+            registry=ctx.enter_context(patch.object(w,"discover_registry",return_value={}))
+            monitor=ctx.enter_context(patch("scripts.weekly_archive_monitor.monitor",return_value={}))
+            ctx.enter_context(patch.object(w,"unchanged"))
+            store=Mock()
+            result=w.run(store,national,Path(d))
+        metadata.assert_called_once();count.assert_not_called();registry.assert_called_once()
+        monitor.assert_called_once_with(store,national,cms_denial="hospital")
+        self.assertEqual(result["failed_checks"],["hospital"])
+        self.assertEqual(result["sources"]["hospital"],{"state":"failed","phase":"metadata","error_type":"RuntimeError","root_error_type":"HTTPError","http_status":403})
+        for key in ("nursing","nursing-penalties"):
+            self.assertEqual(result["sources"][key],{"state":"deferred_after_publisher_denial","denial_source":"hospital"})
+        self.assertIn("monthly",result["sources"]["nppes"])
+        self.assertNotIn("sensitive",str(result))

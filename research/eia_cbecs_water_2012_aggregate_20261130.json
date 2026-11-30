@@ -1,0 +1,97 @@
+{
+  "source_id": "FS-082",
+  "publisher": "U.S. Energy Information Administration",
+  "survey_year": 2012,
+  "publication_date": "2017-02-09",
+  "observed_on": "2026-11-30",
+  "status": "bounded_publisher_summary_projection_candidate",
+  "geography": "50 US states and DC; no territories",
+  "sources": {
+    "summary": "https://www.eia.gov/consumption/commercial/reports/2012/water/index.php",
+    "methodology": "https://www.eia.gov/consumption/commercial/reports/2012/water/methodology.php",
+    "reuse": "https://www.eia.gov/about/copyrights_reuse.php",
+    "W1": "https://www.eia.gov/consumption/commercial/reports/2012/water/xls/water%20consumption_w1.xlsx",
+    "WD1": "https://www.eia.gov/consumption/commercial/reports/2012/water/xls/water%20consumption%20per%20day_wd1.xlsx"
+  },
+  "acquisition": {
+    "method": "Publisher HTML summary and methodology Table 1 inspected; structured numerical transcription",
+    "raw_sha256": null,
+    "workbooks": "not acquired: web reader unsupported XLSX; direct download unavailable in current environment",
+    "reuse": "EIA numerical estimates may be redistributed with publication-date attribution; app release separate"
+  },
+  "consumption_scope": {
+    "building_area_sqft_exclusive_lower_bound": 200000,
+    "grain": "national survey aggregate; large commercial buildings only",
+    "all_large_commercial": {
+      "building_count_estimate": 46000,
+      "water_using_building_count_estimate": 45000,
+      "annual_water_billion_us_gallons_approx": 359,
+      "annual_water_us_gallons_per_sqft_approx": 20
+    },
+    "inpatient_healthcare": {
+      "annual_water_us_gallons_per_sqft_approx": 50,
+      "approximation_direction": "publisher says almost 50",
+      "share_large_building_count_pct_rounded": 7,
+      "share_large_building_floorspace_pct_rounded": 11,
+      "share_large_building_water_pct_rounded": 26,
+      "annual_water_us_gallons_per_sqft_pre1960_rounded": 55,
+      "annual_water_us_gallons_per_sqft_2000_or_later_rounded": 45
+    },
+    "rse": null,
+    "rse_status": "not acquired"
+  },
+  "response_quality_scope": {
+    "grain": "methodology Table 1 reporting rates among responding water-using buildings, not population prevalence; activity rows not restricted to large buildings",
+    "unit": "percent",
+    "rows": [
+      {
+        "id": "all",
+        "before": 31,
+        "after": 26
+      },
+      {
+        "id": "large_over_200000_sqft",
+        "before": 48,
+        "after": 40
+      },
+      {
+        "id": "inpatient_healthcare",
+        "before": 51,
+        "after": 44
+      },
+      {
+        "id": "outpatient_healthcare",
+        "before": 26,
+        "after": 24
+      },
+      {
+        "id": "nursing",
+        "before": 18,
+        "after": 16
+      },
+      {
+        "id": "laboratory",
+        "before": 49,
+        "after": 46
+      }
+    ],
+    "cooling_tower_water_reporting_pct": 8,
+    "cooling_tower_estimates_status": "not published; insufficient reporting, not absence of cooling towers"
+  },
+  "counts": {
+    "published_consumption_summary_numeric_observations": 10,
+    "published_reporting_rate_observations": 13,
+    "facility_records": 0,
+    "canonical_matches": 0
+  },
+  "limitations": [
+    "Historical sample estimates including imputation, not current property consumption or measured facility values.",
+    "The 2012 water volume scope is distinct from the 2018 energy survey and does not apply to smaller buildings or territories.",
+    "No water expenditure collected in 2012; no current tariff, spending, procurement, equipment or service opportunity inference.",
+    "Do not extrapolate building shares to CCNs, campuses, property assets or provider counts.",
+    "No sampling RSE values acquired; the rounded and approximate figures must retain their precision qualifiers.",
+    "Response-quality statistics are not the same grain as the large-building consumption estimates.",
+    "Water source not identified; some minimal unmetered outdoor water may be included. No cooling tower volume estimates were published.",
+    "No original workbook or HTML bytes retained, no private archive, no application integration."
+  ]
+}

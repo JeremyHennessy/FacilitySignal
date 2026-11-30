@@ -1,8 +1,9 @@
 """Weekly source change detection and private candidate refresh.
 
 The stable national and extension pointers and Pages files are read-only.
-Existing private candidates may be reviewed. New Care Compare and NPPES
-candidate downloads and writes are blocked pending cost and retention approval.
+Existing qualified adapters may acquire immutable private candidates under the
+owner's 2026-11-30 routine storage authorization. Source-specific privacy,
+retention and structural gates remain in force.
 No automatic public promotion of inconsistent multi-source data packs.
 """
 import argparse,hashlib,io,json,os,re,sqlite3,tempfile
@@ -12,7 +13,7 @@ from datetime import date,datetime,timezone,timedelta
 from pathlib import Path
 from urllib.parse import urljoin
 import azure_national_archive as archive
-from scripts.azure_verified_extension import national_manifest,unchanged,read_small
+from scripts.azure_verified_extension import national_manifest,unchanged,read_small,fetch_verified
 from scripts.azure_inventory import verify_inventory
 from scripts import qualify_nppes_v2 as nppes,archive_hcris_nppes as institutional,azure_source_archive as source_archive
 import collect_cms as cms
@@ -23,11 +24,10 @@ from build_combined import require,sha,check_integrity
 ROOT=Path(__file__).resolve().parents[1]
 PREFIX=archive.PREFIX+"/refresh"
 POLICY_VERSION=1
-# No verified zero-incremental-cost capacity or release-specific retention
-# approval is recorded. A future reviewed change may lift this gate; an
-# environment variable or workflow dispatch must not bypass it.
+# Candidate identity stays version 1 so verified existing receipts remain reusable.
+# Legacy state is retained only for interpreting historical preview reports.
 WRITE_BLOCK_STATE="new_release_storage_and_reuse_review"
-WRITE_BLOCK_REASON="Verified storage cost and release-specific retention approval required."
+AUTHORIZATION_POLICY="owner-authorized-routine-private-acquisition-20261130"
 EXTRA_CMS={"nursing-penalties":"g6vv-u9sr","nursing-survey-dates":"svdt-c123","nursing-survey-summary":"tbry-pc2d"}
 MAX_NEW_WEEKS=4
 MAX_CHANGED_CMS=9
@@ -52,7 +52,18 @@ class WeeklyAzure(source_archive.SourceAzure):
         else:archive.allowed_name(name)
         return self.container.get_blob_client(name)
     def create(self,name,stream,size,kind):
-        raise ValueError(WRITE_BLOCK_REASON)
+        if name.startswith(PREFIX+"/"):
+            safe_name(name)
+            require(not ("/nppes-weekly/" in name and name.endswith("/candidate.sqlite3")),"weekly index is audit-only")
+        else:
+            require(name.startswith(source_archive.PREFIX+"/nppes-weekly/"),"outside authorized weekly write scope")
+            source_archive.safe(name)
+        require(type(size) is int and 0<size<=archive.MAX_DB,"weekly payload size bound")
+        require(kind in {"application/json","application/octet-stream"},"weekly content type")
+        self.private()
+        # Bypass SourceAzure.create only after the narrower weekly path checks.
+        # Azure.create uses overwrite=False and private/no-store cache settings.
+        return archive.Azure.create(self,name,stream,size,kind)
     def list(self,prefix):
         if prefix.startswith(source_archive.PREFIX+"/nppes-weekly/"):
             yield from source_archive.SourceAzure.list(self,prefix);return
@@ -113,10 +124,20 @@ def publish_candidate(store,prefix,key,identity,files,result,national):
                 store.create(name,f,r["bytes"],"application/json" if name.endswith(".json") else "application/octet-stream")
         etags[name]=archive.verify(store,name,r)
     verify_inventory(store,prefix,records,etags)
+    if key!="nppes-weekly":
+        db_pin=next(r for r in records if r["path"]=="candidate.sqlite3")
+        with tempfile.TemporaryDirectory(prefix="weekly-independent-restore-") as d:
+            restored=Path(d)/"candidate.sqlite3"
+            fetch_verified(store,prefix+"/candidate.sqlite3",db_pin,restored)
+            with closing(sqlite3.connect(restored.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+                check_integrity(db)
+                table="findings" if key in fs.FINDING_DATASETS else "facilities"
+                require(db.execute("SELECT count(*) FROM "+table+" WHERE dataset=?",(key,)).fetchone()[0]==result["import"]["stored_rows"],"restored candidate row reconciliation")
+                require(db.execute("SELECT count(*) FROM current_release").fetchone()[0]==1,"restored candidate release count")
     receipt={"format_version":1,"status":"COMPLETE","domain":"FACILITYSIGNAL_WEEKLY_CANDIDATE",
              "policy_version":POLICY_VERSION,"key":key,"identity":identity,
              "base_release":national["pointer"]["release"],"base_receipt_sha256":national["receipt_sha256"],
-             "files":records,"result":result,"public_promotion":False}
+             "files":records,"result":result,"independent_restore":"passed","public_promotion":False}
     unchanged(store,national)
     archive.put_bytes(store,prefix+"/complete.json",archive.encode(receipt))
     return receipt
@@ -166,7 +187,15 @@ def qualify_nppes_week(week,root,store,national):
         audit={"release":week,"publisher":meta,"summary":summary,"projection_sha256":sha(db),"projection_bytes":db.stat().st_size,"reuse_review":"pending","public_promotion":False}
         prior=source_archive.publish(store,"nppes-weekly",meta,db,audit,root,national)
     require(prior["summary"]["organization_observations"]>0 and prior["summary"]["individual_identifiers_retained"]==0,"institutional archive scope")
-    return {"release":week,"publisher":meta,"archive_release":prior["payload_prefix"],"archive_source_sha256":meta["sha256"],"organization_observations":prior["summary"]["organization_observations"],"taxonomy_observations":prior["summary"]["taxonomy_observations"],"scope":"Private organization-only weekly projection; not applied to monthly registry.","public_promotion":False}
+    pin=next(r for r in prior["files"] if r["path"]=="projection.sqlite3")
+    with tempfile.TemporaryDirectory(prefix="weekly-nppes-independent-restore-") as d:
+        restored=Path(d)/"projection.sqlite3"
+        fetch_verified(store,prior["payload_prefix"]+"/projection.sqlite3",pin,restored)
+        with closing(sqlite3.connect(restored.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+            check_integrity(db)
+            require(db.execute("SELECT count(*) FROM organizations").fetchone()[0]==prior["summary"]["organization_observations"],"restored organization count")
+            require(db.execute("SELECT count(*) FROM organization_taxonomy").fetchone()[0]==prior["summary"]["taxonomy_observations"],"restored taxonomy count")
+    return {"release":week,"publisher":meta,"independent_restore":"passed","archive_receipt":prior,"archive_release":prior["payload_prefix"],"archive_source_sha256":meta["sha256"],"organization_observations":prior["summary"]["organization_observations"],"taxonomy_observations":prior["summary"]["taxonomy_observations"],"scope":"Private organization-only weekly projection; not applied to monthly registry.","public_promotion":False}
 
 def discover_registry(catalog,sources):
     # Discover latest version metadata without fetching large registry or
@@ -187,10 +216,16 @@ def discover_registry(catalog,sources):
 
 def run(store,national,root):
     lock,ledger,pinned,extra=load_evidence()
-    results={};failures=[]
+    results={};failures=[];cms_acquisitions=0;week_acquisitions=0;cms_denial=None
     for key,old in sorted(pinned.items()):
+        if cms_denial:
+            results[key]={"state":"deferred_after_publisher_denial","denial_source":cms_denial}
+            continue
+        phase="metadata"
         try:
-            ident=fs.CATALOG[key][0];meta=cms.metadata(ident);n=cms.count(ident)
+            ident=fs.CATALOG[key][0];meta=cms.metadata(ident)
+            phase="count";n=cms.count(ident)
+            phase="release_qualification"
             state=release_state(meta,n,old)
             report={"publisher":meta,"api_count":n,"state":state,"published_baseline_release":old["release"]}
             if state=="new_release":
@@ -198,17 +233,37 @@ def run(store,national,root):
                 old_candidate=existing(store,prefix,key,identity)
                 if old_candidate:
                     report.update(state="candidate_already_qualified",candidate=old_candidate["result"])
+                elif cms_acquisitions>=MAX_CHANGED_CMS:
+                    report.update(state="bounded_batch_deferred",candidate_identity=identity)
                 else:
-                    report.update(state=WRITE_BLOCK_STATE,candidate_identity=identity,reason=WRITE_BLOCK_REASON)
+                    cms_acquisitions+=1
+                    with tempfile.TemporaryDirectory(prefix="weekly-cms-",dir=root) as d:
+                        stage=Path(d);audit,db=qualify_cms_candidate(key,meta,n,stage)
+                        audit_path=stage/"audit.json";audit_path.write_bytes(archive.encode(audit))
+                        receipt=publish_candidate(store,prefix,key,identity,{"audit.json":audit_path,"candidate.sqlite3":db},audit,national)
+                    report.update(state="private_candidate_qualified",candidate=receipt["result"],candidate_identity=identity,archive_receipt=receipt)
             results[key]=report
         except Exception as e:
-            results[key]={"state":"failed","error_type":type(e).__name__};failures.append(key)
+            evidence=cms.failure_evidence(e)
+            results[key]={"state":"failed","phase":phase,**evidence};failures.append(key)
+            # Stop further same-host metadata requests following an explicit denial.
+            # A storage or local qualification failure must not trip this guard.
+            if phase in {"metadata","count"} and evidence.get("http_status") in {401,403,429}:cms_denial=key
     for key,old in extra.items():
+        if cms_denial:
+            results[key]={"state":"deferred_after_publisher_denial","denial_source":cms_denial}
+            continue
+        phase="metadata"
         try:
-            meta=cms.metadata(EXTRA_CMS[key]);n=cms.count(EXTRA_CMS[key])
+            meta=cms.metadata(EXTRA_CMS[key])
+            phase="count";n=cms.count(EXTRA_CMS[key])
+            phase="release_qualification"
             state=release_state(meta,n,{"release":old["publisher"]["released"],"download_url":old["publisher"]["url"],"input_rows":old["input_rows"]})
             results[key]={"publisher":meta,"api_count":n,"state":"new_release_review" if state=="new_release" else state}
-        except Exception as e:results[key]={"state":"failed","error_type":type(e).__name__};failures.append(key)
+        except Exception as e:
+            evidence=cms.failure_evidence(e)
+            results[key]={"state":"failed","phase":phase,**evidence};failures.append(key)
+            if phase in {"metadata","count"} and evidence.get("http_status") in {401,403,429}:cms_denial=key
     try:
         with nppes.response(nppes.PAGE) as res:
             page=res.read(5_000_001);require(0<len(page)<=5_000_000,"NPPES index bound")
@@ -223,21 +278,28 @@ def run(store,national,root):
             identity=fingerprint({"policy":POLICY_VERSION,"release":week,"private_projection":1});prefix=PREFIX+"/nppes-weekly/"+identity
             prior=existing(store,prefix,"nppes-weekly",identity)
             if prior:report.append({**week,"state":"candidate_already_qualified","organization_observations":prior["result"]["organization_observations"]});continue
-            report.append({**week,"state":WRITE_BLOCK_STATE,"candidate_identity":identity,"reason":WRITE_BLOCK_REASON})
+            if week_acquisitions>=MAX_NEW_WEEKS:
+                report.append({**week,"state":"bounded_batch_deferred","candidate_identity":identity});continue
+            week_acquisitions+=1
+            with tempfile.TemporaryDirectory(prefix="weekly-nppes-",dir=root) as d:
+                stage=Path(d);result=qualify_nppes_week(week,stage,store,national)
+                audit_path=stage/"weekly-index.json";audit_path.write_bytes(archive.encode(result))
+                receipt=publish_candidate(store,prefix,"nppes-weekly",identity,{"audit.json":audit_path},result,national)
+            report.append({**week,"state":"private_candidate_qualified","candidate_identity":identity,"organization_observations":result["organization_observations"],"archive_receipt":receipt})
         results["nppes"]={"weeks":report,"monthly":{**monthly,"state":"unchanged" if known.get(monthly["label"])==monthly["url"] else "new_monthly_release_review"}}
     except Exception as e:results["nppes"]={"state":"failed","error_type":type(e).__name__};failures.append("nppes")
     try:results["registry_and_ownership"]=discover_registry(registry.get_json(registry.CATALOG),lock["sources"])
     except Exception as e:results["registry_and_ownership"]={"state":"failed","error_type":type(e).__name__};failures.append("registry_and_ownership")
     try:
         from scripts.weekly_archive_monitor import monitor
-        extra_archive=monitor(store,national)
+        extra_archive=monitor(store,national,cms_denial=cms_denial)
         results["additional_private_archives"]=extra_archive
         failures.extend("archive:"+k for k,v in extra_archive.items() if v["state"]=="failed")
     except Exception as e:
         results["additional_private_archives"]={"state":"failed","error_type":type(e).__name__}
         failures.append("additional_private_archives")
     unchanged(store,national)
-    return {"format_version":1,"checked_at":datetime.now(timezone.utc).isoformat(),"base_release":national["pointer"]["release"],"policy_version":POLICY_VERSION,"sources":results,"failed_checks":failures,"national_pointer_unchanged":True,"pages_packs_unchanged":True,"public_promotion":False,"new_candidate_writes_enabled":False,"write_block_reason":WRITE_BLOCK_REASON,"limits":"Discovery and read-only verification of existing Care Compare and NPPES weekly candidates. New candidate downloads and writes blocked pending verified storage cost and release-specific retention approval. Nursing supplementary, registry/ownership and monthly NPPES changes detected for separate qualification; not automatic public release. Source metadata equality does not prove unchanged bytes at mutable URLs."}
+    return {"format_version":1,"checked_at":datetime.now(timezone.utc).isoformat(),"base_release":national["pointer"]["release"],"policy_version":POLICY_VERSION,"sources":results,"failed_checks":failures,"national_pointer_unchanged":True,"pages_packs_unchanged":True,"public_promotion":False,"new_candidate_writes_enabled":True,"authorization_policy":AUTHORIZATION_POLICY,"acquisition_attempts":{"care_compare":cms_acquisitions,"nppes_weekly":week_acquisitions},"limits":"Bounded acquisition of qualified private Care Compare candidates and organization-only NPPES weekly projections. Nursing supplementary, registry/ownership and monthly NPPES changes detected for separate qualification; not automatic public release. Source metadata equality does not prove unchanged bytes at mutable URLs."}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--audit",type=Path,required=True);a=p.parse_args()

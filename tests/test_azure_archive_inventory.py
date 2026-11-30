@@ -5,10 +5,10 @@ class ArchiveInventoryTests(unittest.TestCase):
     def setUp(self): self.ledger=json.loads(audit.LEDGER.read_text())
     def test_counts_and_grain(self):
         t=audit.totals(self.ledger)
-        self.assertEqual(t["publisher_releases"],57)
-        self.assertEqual(t["source_observations"],117921992)
-        self.assertEqual(t["derived_candidate_observations"],23520)
-        self.assertEqual(t["payload_files"],216)
+        self.assertEqual(t["publisher_releases"],72)
+        self.assertEqual(t["source_observations"],118146467)
+        self.assertEqual(t["derived_candidate_observations"],28722)
+        self.assertEqual(t["payload_files"],248)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
@@ -74,3 +74,38 @@ class ArchiveInventoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):audit.totals(altered)
         altered=copy.deepcopy(self.ledger);next(x for x in altered["receipts"] if x["kind"]=="enrollment_corroboration")["inputs"]["archives"]["ppef-type2-enrollment"]["database_sha256"]="a"*64
         with self.assertRaises(ValueError):audit.totals(altered)
+
+    def test_geographic_receipt_grains_and_exact_recovery(self):
+        for key,name,kind in (("census-hospital-range-geography-candidates","census_hospital_geography_archive_20261130.json","derived"),("fema-nri-county-context","fema_nri_county_archive_20261130.json","publisher")):
+            pin=next(x for x in self.ledger["receipts"] if x["key"]==key)
+            self.assertEqual(pin["kind"],kind)
+            rec=json.loads((audit.ROOT/"research"/name).read_text())["receipt"]
+            national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+            audit.source_matches(rec,pin,national)
+            bad=copy.deepcopy(rec);bad["summary"]["public_promotion"]=True
+            with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
+        altered=copy.deepcopy(self.ledger);next(x for x in altered["receipts"] if x["key"]=="census-hospital-range-geography-candidates")["kind"]="publisher"
+        with self.assertRaises(ValueError):audit.totals(altered)
+
+    def test_frs_and_contract_exact_recovery(self):
+        for name,count in (("epa_frs_institutional_archive_20261130.json",420),("usaspending_va_contract_archive_20261130.json",4325),("usaspending_hhs_contract_archive_20261130.json",161)):
+            proof=json.loads((audit.ROOT/"research"/name).read_text())
+            rec=proof["receipt"]
+            pin=next(x for x in self.ledger["receipts"] if x["key"]==rec["key"] and x["source_sha256"]==rec["source_sha256"])
+            self.assertEqual(pin["observations"],count)
+            self.assertEqual(pin["kind"],"publisher")
+            national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+            audit.source_matches(rec,pin,national)
+            bad=copy.deepcopy(rec);bad["summary"]["stored_rows"]+=1
+            with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
+
+    def test_six_new_exact_recoveries(self):
+        proofs=json.loads((audit.ROOT/"research/grants_epa_mn_six_recovery_receipts_20261130.json").read_text())["proofs"]
+        self.assertEqual(len(proofs),6)
+        for proof in proofs:
+            rec=proof["receipt"]
+            pin=next(x for x in self.ledger["receipts"] if x["key"]==rec["key"] and x["source_sha256"]==rec["source_sha256"])
+            national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+            audit.source_matches(rec,pin,national)
+            bad=copy.deepcopy(rec);bad["summary"]["candidate_pair_rows"]+=1
+            with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
