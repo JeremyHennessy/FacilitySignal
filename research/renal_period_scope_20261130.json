@@ -1,0 +1,272 @@
+{
+  "format_version": 1,
+  "status": "aggregate_archive_scope_reconciled_not_period_qualified",
+  "evidence_commit": "bad0fbabfc39bad53d92f1fce91f86c33940430e",
+  "form": "CMS-265-11",
+  "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+  "parent_database_sha256": "a1fe1fddbb13fd2d14ae540a4a2b24c0450a9f39cae3e7bf3662a88f7a358c41",
+  "archive_inventory_blob": "420b6591d6b75dc10f8c4f564f5143c346611e0b",
+  "historical_numeric_plan_blob": "35e84f165315483d877f0f6afeb1247bd8a818b1",
+  "parent_receipt_run": 45856912767,
+  "parent_receipt_job": 140038079985,
+  "publisher_archive_bytes": 330845822,
+  "period_rule": {
+    "source": "https://resdac.org/articles/creation-fiscal-year-cost-report-files",
+    "source_version": "2016-12-09",
+    "renal_partition_basis": "report end date in calendar year",
+    "accounting_cutover": "2023-01-01",
+    "candidate_only": true,
+    "require_actual_report_begin_end_and_source_year_reconciliation": true,
+    "notes": "Partition assignment is documented in ResDAC guidance but has not been independently checked against exact archived report headers. 2023+ end-year partitions are a candidate scope, not a qualified cohort. Retain all prior archives; do not drop pre-2023 partitions until actual end-year parity established. 2026 observed in pinned receipt despite CMS overview ending FY2025; not a current or complete-year claim."
+  },
+  "annual": [
+    {
+      "year": "2011",
+      "reports": 5251,
+      "numeric": 2198638
+    },
+    {
+      "year": "2012",
+      "reports": 5529,
+      "numeric": 2327356
+    },
+    {
+      "year": "2013",
+      "reports": 5731,
+      "numeric": 2434205
+    },
+    {
+      "year": "2014",
+      "reports": 5980,
+      "numeric": 2568122
+    },
+    {
+      "year": "2015",
+      "reports": 6174,
+      "numeric": 2658729
+    },
+    {
+      "year": "2016",
+      "reports": 6501,
+      "numeric": 2818244
+    },
+    {
+      "year": "2017",
+      "reports": 6746,
+      "numeric": 2961082
+    },
+    {
+      "year": "2018",
+      "reports": 7099,
+      "numeric": 3087380
+    },
+    {
+      "year": "2019",
+      "reports": 7288,
+      "numeric": 3195180
+    },
+    {
+      "year": "2020",
+      "reports": 7427,
+      "numeric": 3260608
+    },
+    {
+      "year": "2021",
+      "reports": 7639,
+      "numeric": 3339812
+    },
+    {
+      "year": "2022",
+      "reports": 7540,
+      "numeric": 3322528
+    },
+    {
+      "year": "2023",
+      "reports": 7462,
+      "numeric": 3471017
+    },
+    {
+      "year": "2024",
+      "reports": 7305,
+      "numeric": 3400969
+    },
+    {
+      "year": "2025",
+      "reports": 7256,
+      "numeric": 3414837
+    },
+    {
+      "year": "2026",
+      "reports": 60,
+      "numeric": 26780
+    }
+  ],
+  "groups": [
+    {
+      "key": "hcris-renal-numeric-years-2011-2011",
+      "years": [
+        "2011"
+      ],
+      "rows": 2198638,
+      "bytes": 181139699,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2012-2012",
+      "years": [
+        "2012"
+      ],
+      "rows": 2327356,
+      "bytes": 191609075,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2013-2013",
+      "years": [
+        "2013"
+      ],
+      "rows": 2434205,
+      "bytes": 200444147,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2014-2014",
+      "years": [
+        "2014"
+      ],
+      "rows": 2568122,
+      "bytes": 211544307,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2015-2015",
+      "years": [
+        "2015"
+      ],
+      "rows": 2658729,
+      "bytes": 219027699,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2016-2016",
+      "years": [
+        "2016"
+      ],
+      "rows": 2818244,
+      "bytes": 232126707,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2017-2017",
+      "years": [
+        "2017"
+      ],
+      "rows": 2961082,
+      "bytes": 243935475,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2018-2018",
+      "years": [
+        "2018"
+      ],
+      "rows": 3087380,
+      "bytes": 254499059,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2019-2019",
+      "years": [
+        "2019"
+      ],
+      "rows": 3195180,
+      "bytes": 263493875,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2020-2020",
+      "years": [
+        "2020"
+      ],
+      "rows": 3260608,
+      "bytes": 268900595,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2021-2021",
+      "years": [
+        "2021"
+      ],
+      "rows": 3339812,
+      "bytes": 275359987,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2022-2022",
+      "years": [
+        "2022"
+      ],
+      "rows": 3322528,
+      "bytes": 273922291,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2023-2023",
+      "years": [
+        "2023"
+      ],
+      "rows": 3471017,
+      "bytes": 286152947,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-numeric-years-2025-2026",
+      "years": [
+        "2025",
+        "2026"
+      ],
+      "rows": 3441617,
+      "bytes": 283761469,
+      "files": 2
+    },
+    {
+      "key": "hcris-renal-2024-numeric",
+      "years": [
+        "2024"
+      ],
+      "rows": 3400969,
+      "bytes": 280455411,
+      "files": 2
+    }
+  ],
+  "parent_index": {
+    "key": "hcris-renal-2011-index",
+    "bytes": 5106019,
+    "files": 2
+  },
+  "full": {
+    "report_keys": 100988,
+    "numeric_observations": 44485487,
+    "payload_bytes_including_index_and_audits": 3671478762,
+    "payload_files": 32
+  },
+  "candidate": {
+    "report_keys": 22083,
+    "numeric_observations": 10313603,
+    "payload_bytes_including_index_and_audits": 855475846,
+    "payload_files": 8
+  },
+  "candidate_group_keys": [
+    "hcris-renal-numeric-years-2023-2023",
+    "hcris-renal-numeric-years-2025-2026",
+    "hcris-renal-2024-numeric"
+  ],
+  "potential_bytes_avoided": 2816002916,
+  "period_qualified_reports": 0,
+  "monetary_values_qualified": 0,
+  "azure_reads": 0,
+  "azure_writes": 0,
+  "new_downloads": 0,
+  "public_row_promotion": false,
+  "reuse_review": "pending"
+}
