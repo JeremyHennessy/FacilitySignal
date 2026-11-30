@@ -250,6 +250,17 @@
       "qualification": "private_structure_candidate_projection_qualified",
       "archive_readback_run": 46500772756,
       "consolidated_audit_run": null
+    },
+    "FS-067": {
+      "status": "private_archive_partial",
+      "keys": [
+        "epa-icis-air-institutional-history"
+      ],
+      "limit": "ICIS-Air historical institutional program projection: 93 source-native program keys and exact candidate pairs (90 distinct provider-directory keys), 487 table/year-or-state count rows. 2,827 selected historical child rows, including 959 date-review and 28 missing-date outcomes. No confirmed site, emissions, current violation/compliance, event identities, penalties, narratives or public row promotion.",
+      "display_status": "Private air candidates",
+      "qualification": "private_program_history_candidates_qualified",
+      "archive_readback_run": 46504422092,
+      "consolidated_audit_run": null
     }
   }
 }

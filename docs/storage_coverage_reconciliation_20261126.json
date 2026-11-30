@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 73,
-    "source_observations": 118147441,
+    "publisher_releases": 74,
+    "source_observations": 118147534,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 9,
     "aggregate_source_rows_screened": 40787614,
-    "payload_files": 252,
-    "payload_bytes": 10971745012,
+    "payload_files": 254,
+    "payload_bytes": 10971853547,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -21,15 +21,15 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 19,
-    "no_pinned_source_projection": 122,
+    "private_archive_partial": 20,
+    "no_pinned_source_projection": 121,
     "extension_private_projection": 16,
     "private_aggregate_partial": 2,
     "private_aggregate_archived": 2,
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
-  "discovery_only_entries": 112,
+  "discovery_only_entries": 111,
   "sources": [
     {
       "id": "FS-001",
@@ -1726,10 +1726,18 @@
       "source": "ICIS-Air",
       "priority": "P1",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_program_history_candidates_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "epa-icis-air-institutional-history",
+          "source_sha256": "ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f",
+          "kind": "publisher",
+          "observations": 93,
+          "receipt_run": 46504422092
+        }
+      ],
+      "limit": "ICIS-Air historical institutional program projection: 93 source-native program keys and exact candidate pairs (90 distinct provider-directory keys), 487 table/year-or-state count rows. 2,827 selected historical child rows, including 959 date-review and 28 missing-date outcomes. No confirmed site, emissions, current violation/compliance, event identities, penalties, narratives or public row promotion.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3442,12 +3450,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "e131ca3bffd6bf7ce8a58e1be86e3ab9e8156e51",
+  "baseline_commit": "0c249908c01c7775cfda88435f8433935a615d05",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "af16c5ac4000104dd280715f41dc740fb33a9af4",
-    "research/azure_archive_inventory_20261126.json": "aa17363ba36264b6a128b477d7475ed948493de3",
-    "research/private_source_register_receipt_map_20261126.json": "8c0d653703a7168380a9d98f1b70060c1d3fe278",
+    "research/coverage_status.json": "013dfc2a71af0d15238e5b6f0a8e622e820b302a",
+    "research/azure_archive_inventory_20261126.json": "1cc28e63877c2c7868b33df4d68670032381b880",
+    "research/private_source_register_receipt_map_20261126.json": "b228642cdc81ad7633a40f01e6fd066bd8e4fba4",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
@@ -3477,7 +3485,8 @@
     "2026-11-30 FS-052: 2026 annual index projection independently restored, 12,953 filing observations, 11,704 distinct exact BMF EIN matches. 2025 failed source-stability gate; no 2025 pin. 222-file metadata audit passed; 224-file metadata audit pending.",
     "2026-11-30 FS-052: targeted 2025 transport metadata mismatch corrected without weakening byte or version validation; run 46438152301 independently recovered 19,463 filing observations, 17,552 distinct cohort EINs for this index only. No repeat 2026 acquisition. Prior 224-file audit passed, 226-file audit pending. Both annual indexes remain partial Form 990/Schedule H source coverage.",
     "FS-080 and FS-084: actual independent recovery PASS for 5,202 derived attempts and 3,232 county source observations. Preserve 226 prior payloads, 176 original register identities, and distinct publisher/derived grains. FS-015 HTTP 403 recorded; no retained source rows. 226-file audit passed; 230-file audit pending.",
-    "Six independently recovered source receipts appended; previous 236-file metadata inventory passed, 248-file audit pending. No public row release."
+    "Six independently recovered source receipts appended; previous 236-file metadata inventory passed, 248-file audit pending. No public row release.",
+    "ICIS-Air exact source recovery receipt, publisher identity and selected historical count parity; prior 252-file metadata audit PASS; 254-file consolidated verification pending."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [

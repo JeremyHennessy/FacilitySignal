@@ -1,0 +1,124 @@
+{
+  "executed_commit": "73248b6054cc32f8d66785ff16b25f5eeeb7cd10",
+  "workflow_run": 46502498399,
+  "workflow_job": 142144059417,
+  "azure_writes": 0,
+  "candidate_observations": 1710,
+  "candidate_observations_by_edition": {
+    "epa-frs": 421,
+    "epa-npdes": 12,
+    "epa-rcra": 120,
+    "hrsa-active": 30,
+    "hrsa-awarded": 136,
+    "mn-boiler": 11,
+    "mn-elevator": 6,
+    "usgs-structures": 974
+  },
+  "candidate_receipts": {
+    "epa-frs": {
+      "archive_key": "epa-frs-institutional-corroboration",
+      "candidate_pairs": 421,
+      "checksum_files": 2,
+      "completion_receipt_sha256": "de1edb83bc04d24d2d6aa01600daa699dee27216b00b7713419784187d555cf5",
+      "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e"
+    },
+    "epa-npdes": {
+      "archive_key": "epa-npdes-institutional-history",
+      "candidate_pairs": 12,
+      "checksum_files": 2,
+      "completion_receipt_sha256": "9b3dbe30363914fe70837ec23bd28c1ccec7c11cfe69b0e1ed8643611a5c35fc",
+      "source_sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335"
+    },
+    "epa-rcra": {
+      "archive_key": "epa-rcra-institutional-history",
+      "candidate_pairs": 120,
+      "checksum_files": 2,
+      "completion_receipt_sha256": "dc2ddbfad18fc8ba16d99160ca6506263af095f7ffc5e765afd8c2dff5c6b006",
+      "source_sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6"
+    },
+    "hrsa-active": {
+      "archive_key": "hrsa-grants-program-cohorts",
+      "candidate_pairs": 30,
+      "checksum_files": 2,
+      "completion_receipt_sha256": "02017108250a6222b80813507b4384a5d56d2192b180769b14d55b424fed5568",
+      "source_sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5"
+    },
+    "hrsa-awarded": {
+      "archive_key": "hrsa-grants-program-cohorts",
+      "candidate_pairs": 136,
+      "checksum_files": 2,
+      "completion_receipt_sha256": "32d04d913464b15d2666e5cf4a81efe615af5689d7e14a0d586baaec541040f9",
+      "source_sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c"
+    },
+    "mn-boiler": {
+      "archive_key": "mn-boiler-institutional-candidates",
+      "candidate_pairs": 11,
+      "checksum_files": 2,
+      "completion_receipt_sha256": "7b5285006ec9f84ed799363ae6e8b536b9be2ee6cfeee56f656d4379e4fdd4aa",
+      "source_sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9"
+    },
+    "mn-elevator": {
+      "archive_key": "mn-elevator-institutional-candidates",
+      "candidate_pairs": 6,
+      "checksum_files": 2,
+      "completion_receipt_sha256": "1ac1727e0f55fb57e6c7a8e3734f95e85775c9a779a1c7cacb16d33d8e48ab4c",
+      "source_sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab"
+    },
+    "usgs-structures": {
+      "archive_key": "usgs-hospital-structure-candidates",
+      "candidate_pairs": 974,
+      "checksum_files": 2,
+      "completion_receipt_sha256": "6525c7577c4d4a578c698e8c0459595da5d7cb819e3cf07591a94cb33514ad18",
+      "source_sha256": "841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1"
+    }
+  },
+  "candidate_source_editions": 8,
+  "canonical_merges": 0,
+  "checksum_files": 22,
+  "confirmed_ownership": 0,
+  "confirmed_properties": 0,
+  "dossiers_checked": 48004,
+  "geography_membership": {
+    "candidate_county_absent_from_fema": 20,
+    "candidate_county_present_in_fema": 3639,
+    "unresolved_geography": 1543
+  },
+  "institutional_and_geography_receipts": [
+    {
+      "checksum_files": 2,
+      "completion_receipt_sha256": "eae70c435023921296eaee6eb5f298f9b82e010fcce43f1606450780d79d085c",
+      "key": "institutional-field-observations",
+      "source_sha256": "c19f08e7c24abf2469d161105f487cd36ef8fc9e2fa725ef64164e4e90e8736c"
+    },
+    {
+      "checksum_files": 2,
+      "completion_receipt_sha256": "747611930e78fabc6e51428d37a78ec63b4caeaf4790dc73ec4693c65b0360db",
+      "key": "census-hospital-range-geography-candidates",
+      "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337"
+    },
+    {
+      "checksum_files": 2,
+      "completion_receipt_sha256": "d6d876d07c6b7bd4dc645ad90fa7b443fe26fe16a4a0f702f26ee5f0cd671df3",
+      "key": "fema-nri-county-context",
+      "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524"
+    }
+  ],
+  "institutional_field_observations": 101534,
+  "property_risk_attributions": 0,
+  "provider_candidate_edition_count_histogram": {
+    "1": 1199,
+    "2": 162,
+    "3": 17,
+    "4": 1
+  },
+  "provider_dossiers_retained_in_ci": 0,
+  "public_promotion": false,
+  "publisher_downloads": 0,
+  "status": "PASS",
+  "with_all_three_evidence_families": 1227,
+  "with_any_selected_evidence": 27592,
+  "with_both_institutional_and_candidates": 1379,
+  "with_candidate_evidence": 1379,
+  "with_geography_outcome": 5202,
+  "with_institutional": 27592
+}
