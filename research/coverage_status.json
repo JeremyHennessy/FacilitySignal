@@ -757,6 +757,17 @@
     {
       "id": "FS-055",
       "status": "partial_structural_qualification",
+      "separate_historical_aggregate_evidence": {
+        "receipt": "research/snf24_line5_scope_reconciliation_20261130.json",
+        "form": "CMS-2540-24",
+        "fiscal_file_year": 2025,
+        "report_headers": 11802,
+        "eligible_base_line_reports": 11670,
+        "numeric_rows_screened": 12357505,
+        "private_retention_verified": false,
+        "public_promotion": false,
+        "note": "Previously qualified aggregate replay; not added to private archive or ingestion totals."
+      },
       "evidence": "45831729611",
       "qualified_form": "CMS-1728-20",
       "qualified_fiscal_year": 2024,
