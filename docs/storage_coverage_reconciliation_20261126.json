@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 60,
-    "source_observations": 118017900,
+    "publisher_releases": 61,
+    "source_observations": 118030853,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 23520,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 222,
-    "payload_bytes": 10949051158,
+    "payload_files": 224,
+    "payload_bytes": 10951131422,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -21,15 +21,15 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 8,
-    "no_pinned_source_projection": 128,
+    "private_archive_partial": 9,
+    "no_pinned_source_projection": 127,
     "extension_private_projection": 16,
     "private_aggregate_archived": 6,
     "private_aggregate_partial": 3,
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
-  "discovery_only_entries": 119,
+  "discovery_only_entries": 118,
   "sources": [
     {
       "id": "FS-001",
@@ -1018,10 +1018,18 @@
       "source": "Form 990 and Schedule H",
       "priority": "P1",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_filing_index_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "irs-990-healthcare-filing-index",
+          "source_sha256": "4c641a304b2678478427663d68efafc62347a77209618a258b10099b7a550e7f",
+          "kind": "publisher",
+          "observations": 12953,
+          "receipt_run": 46431567681
+        }
+      ],
+      "limit": "2026 annual filing-index observations only, with exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established. 2025 index failed source-stability qualification; 11,015 additional cohort rows had unrecognized filing locators and were excluded. Public/commercial reuse pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3327,12 +3335,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "946c6ae793b7ddc2a75b2c3d40c9904db58e773d",
+  "baseline_commit": "f0260a01194409192ffc268ce17903753bfa3592",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "97661fe57e3c0e0ff481e67ba97638b987d38000",
-    "research/azure_archive_inventory_20261126.json": "04e76385ee5410a9edef3a1c31bc221aedb341af",
-    "research/private_source_register_receipt_map_20261126.json": "76485dc66986b83deb2935cc826187669a9772f0",
+    "research/coverage_status.json": "d9b1b0cc3830784707dbc03cdba81becdc622c1c",
+    "research/azure_archive_inventory_20261126.json": "95af6de2d2f7a7e8cc0129a52306915bcc10bff6",
+    "research/private_source_register_receipt_map_20261126.json": "0c24cb7615cee1a1878c90278321969a719bdce6",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
@@ -3358,7 +3366,8 @@
     "FS-082 EIA aggregate screening: 2018 C12 evidence run 46375854305; source qualification changes only, no pinned source projection or private archive receipt. Discovery-only count decreases by one. Main visual workflow 46384070199 failed before browser launch on stale reconciliation; candidate gate required.",
     "2026-11-30 append-only NPPES pin: run 46422488336 completed new source archive SHA-256 readback and independent restoration, despite separate publisher failures. Historical 216-file checksum coverage verified by 46422809099 with no repeat of previous 212 payloads. Latest total 218 files; consolidated metadata check of expanded ledger pending.",
     "Append one independently restored IRS publisher receipt; retain all 176 original IDs and 76 earlier receipts; recompute exact archive totals.",
-    "2026-11-30 FS-009: independently restored 16646 fixed-site source observations across 13 literal fields; historical screening still separate. Append one new source pin, no historic receipt changes; 222 payloads; new consolidated metadata check pending."
+    "2026-11-30 FS-009: independently restored 16646 fixed-site source observations across 13 literal fields; historical screening still separate. Append one new source pin, no historic receipt changes; 222 payloads; new consolidated metadata check pending.",
+    "2026-11-30 FS-052: 2026 annual index projection independently restored, 12,953 filing observations, 11,704 distinct exact BMF EIN matches. 2025 failed source-stability gate; no 2025 pin. 222-file metadata audit passed; 224-file metadata audit pending."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
