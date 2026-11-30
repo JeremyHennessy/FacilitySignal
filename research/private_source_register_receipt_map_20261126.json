@@ -57,20 +57,28 @@
       "display_status": "Private aggregates (partial)"
     },
     "FS-065": {
-      "status": "private_aggregate_archived",
+      "status": "private_archive_partial",
       "keys": [
-        "epa-rcra-healthcare-aggregate"
+        "epa-rcra-healthcare-aggregate",
+        "epa-rcra-institutional-history"
       ],
-      "limit": "Healthcare-sector RCRA program aggregates; no facility-level violation or enforcement records retained.",
-      "display_status": "Private aggregate archived"
+      "limit": "Prior sector aggregate plus 118 selected source program keys, 120 exact institutional text candidate pairs and 705 historical table/year count rows. No confirmed property links, current compliance, event identities or penalties.",
+      "display_status": "Private RCRA candidates",
+      "qualification": "private_program_history_candidates_qualified",
+      "archive_readback_run": 46455730259,
+      "consolidated_audit_run": null
     },
     "FS-066": {
-      "status": "private_aggregate_partial",
+      "status": "private_archive_partial",
       "keys": [
-        "epa-npdes-part1-healthcare-aggregate"
+        "epa-npdes-part1-healthcare-aggregate",
+        "epa-npdes-institutional-history"
       ],
-      "limit": "NPDES Part 1 selected sector aggregates; other parts, monitoring and facility attribution pending.",
-      "display_status": "Private aggregates (partial)"
+      "limit": "Prior Part 1 sector aggregate plus 12 selected source program keys, 12 exact institutional text candidate pairs and 34 historical table/year count rows. No confirmed property links or current compliance; Part 2 and effluent/DMR outside scope.",
+      "display_status": "Private NPDES candidates",
+      "qualification": "private_program_history_candidates_qualified",
+      "archive_readback_run": 46455730259,
+      "consolidated_audit_run": null
     },
     "FS-070": {
       "status": "private_aggregate_archived",
@@ -81,12 +89,16 @@
       "display_status": "Private aggregate archived"
     },
     "FS-105": {
-      "status": "private_aggregate_archived",
+      "status": "private_archive_partial",
       "keys": [
-        "mn-boiler-aggregate"
+        "mn-boiler-aggregate",
+        "mn-boiler-institutional-candidates"
       ],
-      "limit": "Statewide equipment source aggregate, no healthcare links or individual asset identifiers retained.",
-      "display_status": "Private aggregate archived"
+      "limit": "Prior statewide aggregate plus 11 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
+      "display_status": "Private boiler candidates",
+      "qualification": "private_equipment_candidates_qualified",
+      "archive_readback_run": 46456660211,
+      "consolidated_audit_run": null
     },
     "FS-109": {
       "status": "private_aggregate_archived",
@@ -97,12 +109,16 @@
       "display_status": "Private aggregate archived"
     },
     "FS-116": {
-      "status": "private_aggregate_archived",
+      "status": "private_archive_partial",
       "keys": [
-        "mn-elevator-aggregate"
+        "mn-elevator-aggregate",
+        "mn-elevator-institutional-candidates"
       ],
-      "limit": "Statewide equipment source aggregate, no healthcare links or individual asset identifiers retained.",
-      "display_status": "Private aggregate archived"
+      "limit": "Prior statewide aggregate plus 6 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
+      "display_status": "Private elevator candidates",
+      "qualification": "private_equipment_candidates_qualified",
+      "archive_readback_run": 46456660211,
+      "consolidated_audit_run": null
     },
     "FS-150": {
       "status": "private_directory_archived",
@@ -211,6 +227,17 @@
       "display_status": "Private contract awards",
       "qualification": "private_contract_award_cohort_qualified",
       "archive_readback_run": 46447704369,
+      "consolidated_audit_run": null
+    },
+    "FS-061": {
+      "status": "private_archive_partial",
+      "keys": [
+        "hrsa-grants-program-cohorts"
+      ],
+      "limit": "Active and awarded HRSA program/year/state source observations, potentially overlapping. 136 awarded and 30 active exact institutional text candidate pairs; not confirmed provider, property or grant identity. No recipient identifiers, amounts or grant numbers retained; no funding attribution or public row release.",
+      "display_status": "Private grant cohorts",
+      "qualification": "private_grant_program_cohorts_qualified",
+      "archive_readback_run": 46455665592,
       "consolidated_audit_run": null
     }
   }

@@ -139,6 +139,13 @@ def source_matches(rec,pin,national):
     require((rec["publisher"].get("kind")=="supplemental_numeric_projection")== (pin["kind"]=="supplemental_numeric"),"supplemental source mismatch")
     require((rec["publisher"].get("kind")=="derived_institutional_field_projection")== (pin["kind"]=="institutional_fields") and (rec["publisher"].get("kind")=="repository_data_evidence_snapshot")== (pin["kind"]=="evidence_bundle"),"qualified supplement kind")
     require((rec["publisher"].get("kind")=="derived_enrollment_corroboration")== (pin["kind"]=="enrollment_corroboration"),"enrollment receipt kind")
+    if pin["key"] in ("hrsa-grants-program-cohorts","epa-rcra-institutional-history","epa-npdes-institutional-history","mn-boiler-institutional-candidates","mn-elevator-institutional-candidates"):
+        proofs=json.loads((ROOT/"research/grants_epa_mn_six_recovery_receipts_20261130.json").read_text())["proofs"]
+        hits=[p for p in proofs if p["receipt"]["source_sha256"]==pin["source_sha256"] and p["receipt"]["key"]==pin["key"]]
+        require(len(hits)==1,"new cohort exact version")
+        proof=hits[0];restored=proof["independent_restore"]
+        require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and restored["status"]=="PASS" and restored["checksum_files"]==2 and restored["sqlite_integrity"]=="passed" and restored["public_promotion"] is False,"new cohort exact recovery pin")
+        require(rec["summary"]["stored_rows"]==pin["observations"] and rec["summary"]["candidate_pair_rows"]==restored["restored_candidate_pairs"] and rec["summary"]["public_promotion"] is False,"new cohort count and scope")
     # Exact source-specific receipt pins preserve independently recovered evidence.
     exact={"census-hospital-range-geography-candidates":"census_hospital_geography_archive_20261130.json",
            "fema-nri-county-context":"fema_nri_county_archive_20261130.json"}
