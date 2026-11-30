@@ -37,6 +37,7 @@ KEYS.add("epa-frs-institutional-corroboration")
 KEYS.add("usaspending-federal-contract-awards")
 KEYS.add("tx-elevator-institutional-candidates")
 KEYS.add("hrsa-grants-program-cohorts")
+KEYS.update({"epa-rcra-institutional-history","epa-npdes-institutional-history"})
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
