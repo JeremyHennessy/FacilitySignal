@@ -216,3 +216,16 @@ aside nav>.nav-group{border-top:1px solid #345064;margin-top:3px;padding-top:3px
 @media(max-width:900px){.historical-capacity-filters .historical-capacity-period{flex:1 0 100%}}
 
 .hha-zip-filter{grid-column:1/-1;display:grid;grid-template-columns:minmax(14rem,22rem) minmax(0,1fr);gap:8px 16px;align-items:end;border-top:1px solid var(--border);padding-block:8px}.hha-zip-filter input{width:100%}.hha-zip-filter .hha-filter-hint{grid-column:auto}.hha-zip-results th:last-child{min-width:135px}@media(max-width:950px){.hha-zip-filter{grid-template-columns:minmax(0,1fr)}}
+
+/* Source register only: preserve the desktop table; keep narrow-screen words intact. */
+.source-register-scroll-hint{display:none;color:var(--muted);font-size:12px;margin:6px 0}
+@media(max-width:1100px){
+ #app .source-register-table table{min-width:710px!important}
+ #app .source-register-table th,#app .source-register-table td{overflow-wrap:normal;word-break:normal}
+ #app .source-register-table th:first-child,#app .source-register-table td:first-child{min-width:210px}
+ #app .source-register-table th:nth-child(2),#app .source-register-table td:nth-child(2){min-width:100px}
+ #app .source-register-table th:nth-child(3),#app .source-register-table td:nth-child(3){min-width:135px}
+ #app .source-register-table th:nth-child(4),#app .source-register-table td:nth-child(4){min-width:110px}
+ #app .source-register-table th:nth-child(5),#app .source-register-table td:nth-child(5){min-width:115px}
+}
+@media(max-width:1000px){.source-register-scroll-hint{display:block}}
