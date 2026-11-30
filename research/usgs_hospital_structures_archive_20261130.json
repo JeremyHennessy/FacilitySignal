@@ -1,0 +1,217 @@
+{
+  "executed_commit": "6cc36a4f1909223dffaa1a3535d9d132ab5d3175",
+  "workflow_run": 46500772756,
+  "workflow_job": 142137969535,
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_candidate_pairs": 974,
+    "restored_rows": 974,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 94208,
+        "path": "projection.sqlite3",
+        "sha256": "cdcacc248c37498ad14cf606575d24e9390a975f96bc39b9780460daa74ffc55"
+      },
+      {
+        "bytes": 5526,
+        "path": "audit.json",
+        "sha256": "c296b706ed015a52923d09ad6291930c2f58780af98a6e1baedfeb1c1ebe97a8"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "usgs-hospital-structure-candidates",
+    "payload_prefix": "CMS Facility Demo/source-releases/usgs-hospital-structure-candidates/v1/841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "identity": {
+        "directory_pins": {
+          "dialysis": {
+            "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+            "release": "2026-10-28",
+            "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+            "source_rows": 7471
+          },
+          "hospital": {
+            "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+            "release": "2026-11-12",
+            "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+            "source_rows": 5435
+          },
+          "long-term-hospital": {
+            "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+            "release": "2026-09-23",
+            "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+            "source_rows": 311
+          },
+          "nursing": {
+            "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+            "release": "2026-10-28",
+            "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+            "source_rows": 14686
+          },
+          "rehabilitation": {
+            "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+            "release": "2026-09-23",
+            "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+            "source_rows": 1222
+          }
+        },
+        "documentation": "https://www.usgs.gov/ngp-standards-and-specifications/cartographic-specifications-structures",
+        "projector_version": 1,
+        "source": {
+          "geometry_requested": false,
+          "object_id_membership_sha256": "02e03f6fc1198920bdf37cbcbeb221af03b3b04ee87683e82dd7c696985a9161",
+          "query": "fcode=80012",
+          "schema": {
+            "copyright": "USGS TNM – National Structures Dataset. Data Refreshed July, 2024.",
+            "geometry_type": "esriGeometryPoint",
+            "last_edit_date": null,
+            "layer": 0,
+            "name": "USGS TNM Structures",
+            "schema_sha256": "b11a7ab95a411fff1bfab803bccd647c0dc0267e1caa254ab7ba0c7bbe6cf7ee",
+            "selected_field_contract": {
+              "address": "esriFieldTypeString",
+              "addressbuildingname": "esriFieldTypeString",
+              "admintype": "esriFieldTypeInteger",
+              "city": "esriFieldTypeString",
+              "fcode": "esriFieldTypeInteger",
+              "name": "esriFieldTypeString",
+              "objectid": "esriFieldTypeOID",
+              "pointlocationtype": "esriFieldTypeInteger",
+              "state": "esriFieldTypeString",
+              "zipcode": "esriFieldTypeString"
+            }
+          },
+          "selected_attributes_sha256": "f05ebad28008db9390d3f22e466255633b5f70501ecd7a16330da0e8f87a9077",
+          "selected_fields": [
+            "objectid",
+            "fcode",
+            "name",
+            "address",
+            "addressbuildingname",
+            "city",
+            "state",
+            "zipcode",
+            "pointlocationtype",
+            "admintype"
+          ],
+          "source_feature_count": 6550,
+          "url": "https://cartowfs.nationalmap.gov/arcgis/rest/services/structures/FeatureServer/0"
+        }
+      },
+      "kind": "usgs_hospital_structure_candidate_projection",
+      "retrieved_at": "2026-11-30T19:58:47.953969+00:00",
+      "sha256": "841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1",
+    "status": "COMPLETE",
+    "summary": {
+      "ambiguous_source_features": 0,
+      "candidate_pair_rows": 974,
+      "confirmed_building_links": 0,
+      "confirmed_campus_links": 0,
+      "confirmed_property_links": 0,
+      "distinct_candidate_provider_keys": 971,
+      "point_location_code_counts": {
+        "1": 6550
+      },
+      "point_location_code_counts_retained": {
+        "1": 974
+      },
+      "public_promotion": false,
+      "raw_names_addresses_coordinates_retained": 0,
+      "scope": "USGS mapped inpatient building/complex feature observations, not a unique building count. ObjectID scoped to this response edition; exact institutional text matches are unconfirmed candidates. Codes are source literals, not current ownership or coordinate precision. No geometry requested.",
+      "source_dispositions": {
+        "candidate": 974,
+        "ineligible_or_incomplete_identity": 141,
+        "no_exact_institutional_candidate": 5350,
+        "separate_building_name_unresolved": 85
+      },
+      "source_feature_count": 6550,
+      "source_features_per_provider_histogram": {
+        "1": 968,
+        "2": 3
+      },
+      "state_counts": {
+        "AK": 30,
+        "AL": 123,
+        "AR": 97,
+        "AS": 1,
+        "AZ": 114,
+        "CA": 489,
+        "CO": 117,
+        "CT": 50,
+        "DC": 14,
+        "DE": 12,
+        "FL": 293,
+        "GA": 176,
+        "GU": 4,
+        "HI": 30,
+        "IA": 125,
+        "ID": 47,
+        "IL": 210,
+        "IN": 157,
+        "KS": 139,
+        "KY": 125,
+        "LA": 185,
+        "MA": 107,
+        "MD": 67,
+        "ME": 40,
+        "MI": 174,
+        "MN": 148,
+        "MO": 163,
+        "MP": 1,
+        "MS": 106,
+        "MT": 63,
+        "NC": 152,
+        "ND": 54,
+        "NE": 96,
+        "NH": 32,
+        "NJ": 99,
+        "NM": 61,
+        "NV": 54,
+        "NY": 238,
+        "OH": 244,
+        "OK": 139,
+        "OR": 65,
+        "PA": 354,
+        "PR": 80,
+        "RI": 20,
+        "SC": 104,
+        "SD": 59,
+        "TN": 134,
+        "TX": 602,
+        "UT": 68,
+        "VA": 120,
+        "VI": 3,
+        "VT": 18,
+        "WA": 112,
+        "WI": 141,
+        "WV": 65,
+        "WY": 29
+      },
+      "stored_rows": 974
+    },
+    "total_bytes": 99734
+  }
+}

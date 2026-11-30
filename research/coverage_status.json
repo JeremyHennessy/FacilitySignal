@@ -288,7 +288,120 @@
     },
     {
       "id": "FS-019",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "usgs-hospital-structure-candidates"
+        ],
+        "release_observations": 974,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46500772756
+        ],
+        "archive_readback_run": 46500772756,
+        "limit": "6,550 publisher FCode 80012 mapped hospital/medical-center features screened; 974 retained source-native observations and 974 exact institutional candidate pairs (971 distinct provider-directory keys). July 2024 publisher refresh label. No confirmed building, campus, property or operational identity, geometry requested, raw name/address retention or public row release.",
+        "scope": "Independently recovered private projection; no public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private structure candidates"
+      },
+      "latest_private_projection": {
+        "evidence": "research/usgs_hospital_structures_archive_20261130.json",
+        "run": 46500772756,
+        "source_sha256": "841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1",
+        "independent_restore": "PASS",
+        "ambiguous_source_features": 0,
+        "candidate_pair_rows": 974,
+        "confirmed_building_links": 0,
+        "confirmed_campus_links": 0,
+        "confirmed_property_links": 0,
+        "distinct_candidate_provider_keys": 971,
+        "point_location_code_counts": {
+          "1": 6550
+        },
+        "point_location_code_counts_retained": {
+          "1": 974
+        },
+        "public_promotion": false,
+        "raw_names_addresses_coordinates_retained": 0,
+        "scope": "USGS mapped inpatient building/complex feature observations, not a unique building count. ObjectID scoped to this response edition; exact institutional text matches are unconfirmed candidates. Codes are source literals, not current ownership or coordinate precision. No geometry requested.",
+        "source_dispositions": {
+          "candidate": 974,
+          "ineligible_or_incomplete_identity": 141,
+          "no_exact_institutional_candidate": 5350,
+          "separate_building_name_unresolved": 85
+        },
+        "source_feature_count": 6550,
+        "source_features_per_provider_histogram": {
+          "1": 968,
+          "2": 3
+        },
+        "state_counts": {
+          "AK": 30,
+          "AL": 123,
+          "AR": 97,
+          "AS": 1,
+          "AZ": 114,
+          "CA": 489,
+          "CO": 117,
+          "CT": 50,
+          "DC": 14,
+          "DE": 12,
+          "FL": 293,
+          "GA": 176,
+          "GU": 4,
+          "HI": 30,
+          "IA": 125,
+          "ID": 47,
+          "IL": 210,
+          "IN": 157,
+          "KS": 139,
+          "KY": 125,
+          "LA": 185,
+          "MA": 107,
+          "MD": 67,
+          "ME": 40,
+          "MI": 174,
+          "MN": 148,
+          "MO": 163,
+          "MP": 1,
+          "MS": 106,
+          "MT": 63,
+          "NC": 152,
+          "ND": 54,
+          "NE": 96,
+          "NH": 32,
+          "NJ": 99,
+          "NM": 61,
+          "NV": 54,
+          "NY": 238,
+          "OH": 244,
+          "OK": 139,
+          "OR": 65,
+          "PA": 354,
+          "PR": 80,
+          "RI": 20,
+          "SC": 104,
+          "SD": 59,
+          "TN": 134,
+          "TX": 602,
+          "UT": 68,
+          "VA": 120,
+          "VI": 3,
+          "VT": 18,
+          "WA": 112,
+          "WI": 141,
+          "WV": 65,
+          "WY": 29
+        },
+        "stored_rows": 974
+      }
     },
     {
       "id": "FS-020",
@@ -1265,7 +1378,18 @@
     },
     {
       "id": "FS-071",
-      "status": "discovered_not_tested"
+      "status": "blocked_publisher_access",
+      "evidence": "46501250091",
+      "note": "Official CY2025 Form 300A summary edition (submissions through 2026-08-31) returned HTTP 403 in actual trusted-main acquisition after candidate fixture verification passed. No source rows acquired or archive write; no bypass or retry without publisher-approved access.",
+      "latest_access_attempt": {
+        "workflow_run": 46501250091,
+        "workflow_job": 142139714409,
+        "commit": "e131ca3bffd6bf7ce8a58e1be86e3ab9e8156e51",
+        "http_status": 403,
+        "retained_source_rows": 0,
+        "azure_writes": 0,
+        "public_promotion": false
+      }
     },
     {
       "id": "FS-072",
@@ -5378,15 +5502,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 72,
-      "source_observations": 118146467,
+      "publisher_releases": 73,
+      "source_observations": 118147441,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 28722,
       "aggregate_evidence_releases": 9,
       "aggregate_source_rows_screened": 40787614,
-      "payload_files": 250,
-      "payload_bytes": 10971645278,
+      "payload_files": 252,
+      "payload_bytes": 10971745012,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -5398,7 +5522,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 250,
+    "checksum_verified_payloads_across_evidence": 252,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -5420,7 +5544,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads).",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads). Independently recovered 974 USGS mapped institutional structure candidate observations (two additional payloads).",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -5578,8 +5702,31 @@
       },
       "payload_sha256_recomputed": false
     },
-    "consolidated_metadata_audit_for_250": "pending",
+    "consolidated_metadata_audit_for_250": {
+      "status": "PASS",
+      "run": 46497301639,
+      "job": 142125729922,
+      "totals": {
+        "aggregate_evidence_releases": 9,
+        "aggregate_source_rows_screened": 40787614,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10971645278,
+        "payload_files": 250,
+        "publisher_releases": 72,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118146467,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
     "latest_epa_wui_archive_run": 46496459256,
-    "latest_epa_wui_archive_job": 142122674147
+    "latest_epa_wui_archive_job": 142122674147,
+    "consolidated_metadata_audit_for_252": "pending",
+    "latest_usgs_structure_acquisition_run": 46500772756,
+    "latest_usgs_structure_acquisition_job": 142137969535
   }
 }
