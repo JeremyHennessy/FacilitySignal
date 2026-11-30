@@ -1,0 +1,252 @@
+"""Authorized local-only unified facility dossier using existing verified archives.
+
+Directory identity is a source record, not a property. Source candidates and
+observations retain source granularity and edition. CI emits aggregate checks
+only; private profiles are written outside the repository, never served.
+"""
+import argparse
+import json
+import os
+import re
+import tempfile
+from collections import Counter,defaultdict
+from contextlib import closing
+from pathlib import Path
+
+import azure_national_archive as archive
+import institutional_observations as inst
+from build_combined import require,readonly,check_integrity,sha
+from scripts import cross_source_candidate_evidence as cross
+from scripts import audit_azure_archive_inventory as inv, azure_verified_extension as ext, azure_source_archive as storage
+from scripts import archive_usgs_hospital_structures as usgs
+from scripts import reconcile_hospital_county_membership as county
+from scripts.public_identity_candidate_audit import load as load_directories
+
+ROOT=Path(__file__).resolve().parents[1]
+USGS=usgs.KEY
+INSTITUTIONAL="institutional-field-observations"
+EXTRA={
+    USGS:"841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1",
+    INSTITUTIONAL:"c19f08e7c24abf2469d161105f487cd36ef8fc9e2fa725ef64164e4e90e8736c",
+    county.CENSUS:"33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+    county.FEMA:"ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+}
+LANES=tuple(cross.LANES)+("usgs-structures",)
+CONTRACT={
+    "epa-frs":("registry",("registry_id",),("reported_state",)),
+    "epa-rcra":("registry",("program_key","activity_location"),("reported_state",)),
+    "epa-npdes":("registry",("program_key","activity_location"),("reported_state",)),
+    "hrsa-awarded":("grant_program_rows",("source_ordinal",),("award_year","activity_code","area_code","area_name","program_name","reported_state")),
+    "hrsa-active":("grant_program_rows",("source_ordinal",),("award_year","activity_code","area_code","area_name","program_name","reported_state")),
+    "mn-boiler":("equipment",("source_ordinal",),("reported_type","reported_use","reported_inspection_date","reported_expiration_date","reported_status","reported_year")),
+    "mn-elevator":("equipment",("source_ordinal",),("reported_type","reported_use","reported_inspection_date","reported_expiration_date","reported_status","reported_year")),
+    "usgs-structures":("structures",("objectid",),("reported_state","point_location_type","admin_type")),
+}
+SECTIONS={
+    "epa-frs":"environmental_registry","epa-rcra":"hazardous_waste_history","epa-npdes":"wastewater_history",
+    "hrsa-awarded":"reported_grant_program","hrsa-active":"reported_grant_program",
+    "mn-boiler":"boiler_registration","mn-elevator":"elevator_registration","usgs-structures":"mapped_structure"
+}
+LIMITS={
+    "epa-frs":"Registry and program acronym counts, not confirmed site, active permits or compliance.",
+    "epa-rcra":"Historical source-table/year counts, not unique violations or present compliance.",
+    "epa-npdes":"Historical Part 1 source-table/year counts, not effluent or present compliance.",
+    "hrsa-awarded":"Reported award program attributes, not confirmed recipient, amount or purchasing intent; cohorts may overlap.",
+    "hrsa-active":"Reported active-cohort program attributes, not verified current award status or recipient; cohorts may overlap.",
+    "mn-boiler":"Source-reported registration type and dates, not confirmed property/equipment identity or current compliance.",
+    "mn-elevator":"Source-reported registration type and dates, not confirmed property/equipment identity or current compliance.",
+    "usgs-structures":"July 2024 refresh-label mapped inpatient building/complex feature, not confirmed building or campus."
+}
+
+def exact_rows(db,table,keys,native,fields):
+    # All SQL table/column identifiers come from fixed contracts, never user input.
+    where=" AND ".join(k+"=?" for k in keys)
+    return db.execute("SELECT "+",".join(fields)+" FROM "+table+" WHERE "+where+" ORDER BY "+",".join(fields),native).fetchall()
+
+def details(db,lane,native):
+    table,keys,fields=CONTRACT[lane]
+    require(len(keys)==len(native),"dossier native key grain")
+    rows=exact_rows(db,table,keys,native,fields)
+    require(len(rows)==1,"dossier candidate missing its native observation")
+    result=dict(zip(fields,rows[0]))
+    if lane.startswith("epa-"):
+        result["reported_naics_codes"]=[r[0] for r in exact_rows(db,"naics",keys,native,("reported_code",))]
+        if lane=="epa-frs":
+            result["reported_program_acronym_counts"]=[{"program_acronym":k,"reported_rows":n} for k,n in exact_rows(db,"program_counts",keys,native,("program_acronym","reported_rows"))]
+        else:
+            result["historical_source_table_counts"]=[{"source_table":t,"reported_year_or_state":y,"source_rows":n} for t,y,n in exact_rows(db,"historical_source_counts",keys,native,("source_table","date_year_or_state","source_rows"))]
+    return result
+
+def catalog(packs):
+    result={}
+    for dataset,pack in packs.items():
+        for row in pack["records"]:
+            key=(dataset,row["state"],row["ccn"])
+            require(key not in result and len(key)==3 and isinstance(key[2],str),"dossier directory key")
+            # Only already published directory label and city, not a new street/location projection.
+            result[key]={"dataset":dataset,"state":row["state"],"ccn":row["ccn"],
+                         "name":row["name"],"city":row["city"],"directory_release":pack["release"]}
+    return result
+
+def institutional(db,prior,packs,pins):
+    check_integrity(db)
+    releases={s:(rel,raw,d,n) for s,rel,raw,d,n in db.execute("SELECT source,release,source_sha256,directory_sha256,provider_count FROM candidate_release")}
+    require(set(releases)==set(prior["sources"])==set(inst.RULES),"dossier institutional source scope")
+    fields={}; values={}; counts=Counter()
+    for source,s in prior["sources"].items():
+        require(releases[source]==(s["release"],s["source_sha256"],s["public_sha256"],s["providers"])
+                and pins[source]["sha256"]==s["public_sha256"] and pins[source]["release"]==s["release"],
+                "dossier institutional parent release")
+        expected={(source,r["state"],r["ccn"]) for r in packs[source]["records"]}
+        actual={(source,st,c) for c,st in db.execute("SELECT ccn,state FROM candidate_provider WHERE source=?",(source,))}
+        require(actual==expected and len(actual)==s["providers"],"dossier institutional membership")
+        for k in expected:values[k]={}
+        for field,raw,meaning,domain in db.execute("SELECT field,raw_header,meaning,domain_json FROM candidate_field WHERE source=?",(source,)):
+            require(field in inst.RULES[source] and (raw,json.loads(domain),meaning)==inst.RULES[source][field],"dossier field contract")
+            fields[(source,field)]={"raw_header":raw,"meaning":meaning,"domain":json.loads(domain),"release":s["release"],"source_sha256":s["source_sha256"]}
+        require({k[1] for k in fields if k[0]==source}==set(inst.RULES[source]),"dossier field membership")
+    for source,ccn,st,field,value in db.execute("SELECT source,ccn,state,field,value_state FROM candidate_observation"):
+        key=(source,st,ccn);f=fields.get((source,field))
+        require(key in values and f is not None and value in f["domain"].values() and field not in values[key],"dossier observation domain")
+        values[key][field]=value;counts[(source,field,value)]+=1
+    for key,v in values.items():
+        require(set(v)==set(inst.RULES[key[0]]),"dossier incomplete institutional record")
+    for source,s in prior["sources"].items():
+        for field,expected in s["fields"].items():
+            require({v:n for (a,b,v),n in counts.items() if (a,b)==(source,field)}==expected,"dossier observation count parity")
+    require(len(values)==prior["source_records"] and sum(counts.values())==prior["observations"] and len(fields)==prior["field_rules"],"dossier institutional totals")
+    return values,fields
+
+def restore_extra(store,national,ledger,key,root):
+    matches=[p for p in ledger["receipts"] if p["key"]==key and p["source_sha256"]==EXTRA[key]]
+    require(len(matches)==1,"dossier missing exact archive")
+    pin=matches[0];name=storage.prefix_for(key,pin["source_sha256"])+"/complete.json"
+    rec,digest,head=ext.read_small(store,name);inv.source_matches(rec,pin,national)
+    root.mkdir(mode=0o700)
+    for f in rec["files"]:ext.fetch_verified(store,rec["payload_prefix"]+"/"+f["path"],f,root/f["path"])
+    require(ext.read_small(store,name,digest)[2]==head,"dossier source receipt changed")
+    return rec,root/"projection.sqlite3",{"key":key,"source_sha256":pin["source_sha256"],"completion_receipt_sha256":digest,"checksum_files":len(rec["files"])}
+
+def geography(census_db,fema_db,provider_keys,census_rec,fema_rec,directory_pins):
+    check_integrity(census_db);check_integrity(fema_db)
+    identity=census_rec["publisher"]["identity"]
+    require(identity["directory_sha256"]==directory_pins["hospital"]["sha256"] and identity["directory_release"]==directory_pins["hospital"]["release"],"dossier geography parent edition")
+    c=census_db.execute("SELECT source_ordinal,provider_state,provider_ccn,match_indicator,match_type,candidate_county_fips,candidate_tract_geoid FROM geography_candidates ORDER BY source_ordinal").fetchall()
+    f=[r[0] for r in fema_db.execute("SELECT fips FROM counties ORDER BY fips")]
+    check=county.reconcile(c,f)
+    cs=census_rec["summary"];fs=fema_rec["summary"];d=check["dispositions"]
+    require(len(c)==cs["stored_candidate_rows"] and len(f)==fs["county_fips_count"]
+            and d["unresolved_geography"]==cs["unresolved_provider_rows"]
+            and d["candidate_county_present_in_fema"]+d["candidate_county_absent_from_fema"]==cs["range_geography_candidates"],"dossier geography count parity")
+    result={};fips=set(f)
+    for _,st,ccn,indicator,kind,code,_ in c:
+        key=("hospital",st,ccn)
+        require(key in provider_keys and key not in result,"dossier geography provider membership")
+        result[key]={"reported_match_indicator":indicator,"reported_match_type":kind,"candidate_county_fips":code,
+                     "fema_county_reference_membership":"not_resolved" if code is None else "present" if code in fips else "absent",
+                     "scope":"Address-range county candidate only, not verified location or facility exposure. No FEMA score or property-risk attribution."}
+    return result,check
+
+def build_profile(key,providers,values,fields,observations,geo):
+    require(key in providers,"dossier unknown source-directory record")
+    vals=values.get(key)
+    institutional_fields=[] if vals is None else [
+        {"field":field,"value_state":value,**{k:v for k,v in fields[(key[0],field)].items() if k!="domain"}}
+        for field,value in sorted(vals.items())]
+    source_evidence=observations.get(key,[])
+    return {"provider_directory_record":providers[key],"identity_status":"source_record_not_canonical_property",
+            "institutional":{"status":"source_reported" if vals is not None else "not_observed_in_selected_archives",
+                             "fields":institutional_fields},
+            "candidate_evidence":{"status":"unconfirmed_candidates" if source_evidence else "not_observed_in_selected_archives",
+                                  "observations":source_evidence},
+            "geography":{"status":"range_candidate_outcome" if key in geo else "not_observed_in_selected_archives",
+                         "evidence":geo.get(key)},
+            "property_identity":"unresolved","legal_ownership":"not_established_by_this_dossier",
+            "current_compliance":"not_established_by_this_dossier","public_promotion":False}
+
+def qualify(store,root,ledger):
+    inv.totals(ledger)
+    packs,dir_pins=load_directories(ROOT);providers=catalog(packs)
+    old=root/"prior_candidates";old.mkdir(mode=0o700)
+    pairs,receipts,eligible=cross.restore(store,old,ledger)
+    national=ext.national_manifest(store)
+    extra={k:restore_extra(store,national,ledger,k,root/k) for k in EXTRA}
+    u,up,ur=extra[USGS];usgs.recover(up,u["summary"])
+    require(u["publisher"]["identity"]["directory_pins"]=={k:{"git_blob":v["git_blob"],"sha256":dir_pins[k]["sha256"],"release":dir_pins[k]["release"],"source_rows":dir_pins[k]["rows"]} for k,v in u["publisher"]["identity"]["directory_pins"].items()},"dossier USGS parent edition")
+    with closing(readonly(up)) as db:
+        for i,d,st,c in db.execute("SELECT objectid,dataset,provider_state,ccn FROM provider_candidates"):
+            require((d,st,c) in eligible,"dossier USGS candidate outside eligible directory")
+            item=("usgs-structures",json.dumps([i],separators=(",",":")),d,st,c)
+            require(item not in pairs,"dossier USGS duplicate pair")
+            pairs.add(item)
+    require(sum(p[0]=="usgs-structures" for p in pairs)==u["summary"]["candidate_pair_rows"],"dossier USGS pair parity")
+    receipts["usgs-structures"]={"archive_key":USGS,"source_sha256":EXTRA[USGS],"completion_receipt_sha256":ur["completion_receipt_sha256"],"candidate_pairs":u["summary"]["candidate_pair_rows"],"checksum_files":ur["checksum_files"]}
+    observations=defaultdict(list);lane_counts=Counter()
+    for lane in LANES:
+        path=up if lane=="usgs-structures" else old/lane/"projection.sqlite3"
+        current=[p for p in pairs if p[0]==lane]
+        with closing(readonly(path)) as db:
+            check_integrity(db);by_native={}
+            for _,native,*key in sorted(current):
+                key=tuple(key)
+                require(key in providers,"dossier candidate outside directory")
+                if native not in by_native:by_native[native]=details(db,lane,tuple(json.loads(native)))
+                observations[key].append({"edition":lane,"section":SECTIONS[lane],"source_native_key":json.loads(native),
+                                          "source_sha256":receipts[lane]["source_sha256"],"relationship":"unconfirmed_candidate",
+                                          "source_fields":by_native[native],"scope":LIMITS[lane]})
+                lane_counts[lane]+=1
+        require(lane_counts[lane]==receipts[lane]["candidate_pairs"],"dossier candidate row parity")
+    ic,ip,ir=extra[INSTITUTIONAL]
+    prior=json.loads((ROOT/"research/institutional_observations_qualification_20261126.json").read_text())
+    with closing(readonly(ip)) as db:values,fields=institutional(db,prior,packs,dir_pins)
+    c,cp,cr=extra[county.CENSUS];f,fp,fr=extra[county.FEMA]
+    with closing(readonly(cp)) as cdb,closing(readonly(fp)) as fdb:geo,geo_check=geography(cdb,fdb,providers,c,f,dir_pins)
+    counts=Counter();edition_overlap=Counter()
+    for key in providers:
+        dossier=build_profile(key,providers,values,fields,observations,geo)
+        n=len(dossier["candidate_evidence"]["observations"]);m=len(dossier["institutional"]["fields"])
+        counts["dossiers_checked"]+=1
+        counts["institutional_field_observations"]+=m
+        counts["candidate_observations"]+=n
+        counts["with_institutional"]+=bool(m)
+        counts["with_candidate_evidence"]+=bool(n)
+        counts["with_both_institutional_and_candidates"]+=bool(m and n)
+        counts["with_geography_outcome"]+=key in geo
+        counts["with_any_selected_evidence"]+=bool(m or n or key in geo)
+        counts["with_all_three_evidence_families"]+=bool(m and n and key in geo)
+        if n:edition_overlap[len({x["edition"] for x in dossier["candidate_evidence"]["observations"]})]+=1
+        require(dossier["public_promotion"] is False and dossier["property_identity"]=="unresolved","dossier claim boundary")
+    require(counts["candidate_observations"]==len(pairs)==sum(lane_counts.values())
+            and counts["institutional_field_observations"]==prior["observations"]
+            and counts["with_candidate_evidence"]==len(observations)
+            and counts["with_geography_outcome"]==len(geo),"dossier full reconciliation")
+    ext.unchanged(store,national)
+    result={"status":"PASS",**dict(counts),"candidate_source_editions":len(LANES),
+            "candidate_observations_by_edition":dict(lane_counts),"provider_candidate_edition_count_histogram":dict(edition_overlap),
+            "geography_membership":geo_check["dispositions"],"candidate_receipts":receipts,
+            "institutional_and_geography_receipts":[ir,cr,fr],
+            "checksum_files":sum(x["checksum_files"] for x in receipts.values())+sum(x["checksum_files"] for x in (ir,cr,fr)),
+            "confirmed_properties":0,"confirmed_ownership":0,"property_risk_attributions":0,"canonical_merges":0,
+            "publisher_downloads":0,"azure_writes":0,"provider_dossiers_retained_in_ci":0,"public_promotion":False}
+    return result,(providers,values,fields,observations,geo)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--receipt",type=Path,required=True)
+    p.add_argument("--provider",nargs=3,metavar=("DATASET","STATE","CCN"));args=p.parse_args()
+    require(not args.receipt.exists() and not args.receipt.is_symlink(),"dossier receipt exists")
+    if args.provider:
+        require(os.environ.get("GITHUB_ACTIONS")!="true" and not args.receipt.resolve().is_relative_to(ROOT),"private dossier output must be local and outside repository")
+        require(re.fullmatch(r"[A-Za-z0-9]{6}",args.provider[2]) is not None,"dossier provider identifier")
+    archive.run_key(os.environ);os.umask(0o077);store=inv.ReadOnlyAzure(os.environ)
+    try:
+        with tempfile.TemporaryDirectory(prefix="facilitysignal-private-dossier-") as d:
+            report,data=qualify(store,Path(d),json.loads(inv.LEDGER.read_text()))
+            output=build_profile(tuple(args.provider),*data) if args.provider else report
+            with args.receipt.open("xb") as f:f.write(archive.encode(output))
+        print("FACILITYSIGNAL_PRIVATE_DOSSIER_WRITTEN" if args.provider else "FACILITYSIGNAL_UNIFIED_DOSSIER_VERIFIED "+json.dumps(report,sort_keys=True),flush=True)
+    except Exception as exc:
+        print("FACILITYSIGNAL_UNIFIED_DOSSIER_FAILED",type(exc).__name__,str(exc) if type(exc) is ValueError and str(exc).startswith("dossier ") else "",flush=True)
+        raise SystemExit(1) from None
+    finally:store.close()
+
+if __name__=="__main__":main()
