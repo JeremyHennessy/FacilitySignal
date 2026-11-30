@@ -1,0 +1,67 @@
+name: FacilitySignal EPA water-use benchmark archive
+on:
+  pull_request:
+    paths:
+      - scripts/archive_epa_wui_reference.py
+      - tests/test_epa_wui_reference.py
+      - research/epa_portfolio_manager_wui_2019_cand_20261130.json
+      - .github/workflows/azure-epa-wui-reference.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_epa_wui_reference.py
+      - tests/test_epa_wui_reference.py
+      - research/epa_portfolio_manager_wui_2019_cand_20261130.json
+      - .github/workflows/azure-epa-wui-reference.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-epa-wui-reference
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_epa_wui_reference.py -v
+      - name: Exact publisher PDF qualification without storage credentials
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install pypdf==5.9.0
+          python -m scripts.archive_epa_wui_reference --qualify-only --receipt "$RUNNER_TEMP/wui-qualification.json"
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1 pypdf==5.9.0
+      - name: Create-only aggregate archive and independently recover
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_epa_wui_reference --receipt "$RUNNER_TEMP/wui-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facilitysignal-epa-wui-receipt
+          path: ${{ runner.temp }}/wui-receipt.json
+          retention-days: 7
+          if-no-files-found: error
