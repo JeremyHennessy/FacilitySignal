@@ -1,0 +1,1072 @@
+{
+  "qualification_run": 46452463612,
+  "qualification_job": 141966362740,
+  "qualification_commit": "7f4ce14a986d7fb6712350cac379e37223fd8b6a",
+  "source_id": "FS-061",
+  "cohort": "awarded_grants",
+  "retrieved_at": "2026-11-30T15:37:37.607833+00:00",
+  "catalog": "https://catalog.data.gov/dataset/grants",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "status": "structural_screen_pass",
+  "institutional_rows_retained": 0,
+  "azure_bytes_written": 0,
+  "public_row_release": false,
+  "financial_values_qualified": false,
+  "canonical_links": 0,
+  "stage": "complete",
+  "active_dictionary_receipt": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Active_Grants_Data_Download_Metadata.xlsx",
+    "bytes": 13514,
+    "sha256": "eb9cc416ba4df7db12c7ab36be721fb40d6820d671535f1d454adc8178f18836",
+    "last_modified": "Mon, 30 Nov 2026 12:01:32 GMT",
+    "etag": "\"d9a58f8ac280dd1:0\""
+  },
+  "active_dictionary_review": {
+    "header": [
+      "Attribute Name",
+      "Physical Column Name",
+      "User Friendly Names",
+      "Definition",
+      "Data Restriction",
+      "Organization",
+      "Update Frequency",
+      "Data Type",
+      "Business Rule / Format",
+      "HDW Transformation",
+      "Valid Values",
+      "Definition Update Date"
+    ],
+    "fields_reviewed": 10,
+    "domain_qualification": "literal publisher field roles; not observed record domains",
+    "literal_documentation": {
+      "Award Year": {
+        "worksheet": 1,
+        "row": 2,
+        "cells": [
+          {
+            "column": 1,
+            "text": "Award Year"
+          },
+          {
+            "column": 2,
+            "text": "AWARD_YR"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the government fiscal year within which the award issue date for a transaction occurred. The HRSA Data Warehouse (HDW) reports on all Electronic Handbook (EHB) transactions where the award issue date is no later than ten fiscal years from HDW processing date."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(4)"
+          },
+          {
+            "column": 9,
+            "text": "None."
+          },
+          {
+            "column": 12,
+            "text": "2019/09/13"
+          }
+        ]
+      },
+      "Grant Number": {
+        "worksheet": 1,
+        "row": 9,
+        "cells": [
+          {
+            "column": 1,
+            "text": "Grant Number"
+          },
+          {
+            "column": 2,
+            "text": "GRANT_NUM"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the 10 character concatenation of the activity code, organization code, and serial number that HRSA uses in the HRSA Electronic Handbooks (EHB) to identify grants."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(20)"
+          },
+          {
+            "column": 9,
+            "text": "The values for activity code, organization code, and serial number which are used to construct the grant number could change during the life cycle of the grant. Therefore, the grant number describes current state of the attributes activity code, organization code, and serial number for the grant associated with a the Grant GUID, the permanent grant identification key."
+          },
+          {
+            "column": 12,
+            "text": "2015/06/08"
+          }
+        ]
+      },
+      "Grant Serial Number": {
+        "worksheet": 1,
+        "row": 10,
+        "cells": [
+          {
+            "column": 1,
+            "text": "Grant Serial Number"
+          },
+          {
+            "column": 2,
+            "text": "GRANT_SERIAL_NUM"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the serial number associated with the grant at the time the transaction was awarded."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(50)"
+          },
+          {
+            "column": 9,
+            "text": "Serial numbers are five character numeric values used to help identify individual grants in a program in the HRSA Electronic Handbooks (EHB) (the HRSA source system for grants management). Although serial numbers are generally assigned sequentially, it is also permissible to \"reset\" the sequence by manually assigning a number other than the next sequential number as the basis for continuing the sequence. This may cause \"gaps\" in the sequence of assigned numbers; the gaps may or may not be filled in at a later date."
+          },
+          {
+            "column": 12,
+            "text": "2015/05/15"
+          }
+        ]
+      },
+      "Project Period Start Date": {
+        "worksheet": 1,
+        "row": 11,
+        "cells": [
+          {
+            "column": 1,
+            "text": "Project Period Start Date"
+          },
+          {
+            "column": 2,
+            "text": "GRANT_PROJ_PERIOD_START_DT"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the start date of the project period for the grant transaction identified in the HRSA Electronic Handbooks (EHB) (the HRSA source system for grants management) at the time of the most recent data refresh."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(30)"
+          },
+          {
+            "column": 9,
+            "text": "None."
+          },
+          {
+            "column": 12,
+            "text": "2014/07/12"
+          }
+        ]
+      },
+      "Grant Project Period End Date": {
+        "worksheet": 1,
+        "row": 12,
+        "cells": [
+          {
+            "column": 1,
+            "text": "Grant Project Period End Date"
+          },
+          {
+            "column": 2,
+            "text": "GRANT_PROJ_PERIOD_END_DT"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the end date of the project period for the grant identified in the HRSA Electronic Handbooks (EHB) (the HRSA source system for grants management) at the time of the most recent data refresh."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(30)"
+          },
+          {
+            "column": 9,
+            "text": "The project period end date can change over the life of the grant, so this element should not be confused with the Project Period End Date which represents the project period end date at the time of the transaction in EHB."
+          },
+          {
+            "column": 12,
+            "text": "2018/03/16"
+          }
+        ]
+      },
+      "HRSA Program Area Code": {
+        "worksheet": 1,
+        "row": 13,
+        "cells": [
+          {
+            "column": 1,
+            "text": "HRSA Program Area Code"
+          },
+          {
+            "column": 2,
+            "text": "HGDW_ORG_CD"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the HRSA Data Warehouse (HDW) Organization Code which is a two character HRSA Internal Organization Code as corrected by the HDW for those transactions where the HRSA Internal Organization Code was inconsistent with HDW reporting and data processing. This value is also referred to as the key program area."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(10)"
+          },
+          {
+            "column": 9,
+            "text": "The HDW Organization Code is a value that was provided to the HRSA Data Warehouse by HRSA system owners of the HRSA Electronic Handbooks (EHB) based on Program concurrence. The HDW Organization Code is an attribute of the grant so it can change during the life cycle of the grant. Unlike the other grant attributes the HDW Organization Code cannot be NULL since it is provided by HRSA staff directly to the HDW."
+          },
+          {
+            "column": 12,
+            "text": "2022/04/20"
+          }
+        ]
+      },
+      "Grant Program Name": {
+        "worksheet": 1,
+        "row": 15,
+        "cells": [
+          {
+            "column": 1,
+            "text": "Grant Program Name"
+          },
+          {
+            "column": 2,
+            "text": "PROG_NM"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the program name associated with a grant in the HRSA Electronic Handbooks (EHB) (the HRSA source system for grants management) at the time of the most recent data refresh."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "As Required"
+          },
+          {
+            "column": 8,
+            "text": "varchar(150)"
+          },
+          {
+            "column": 9,
+            "text": "The Program Name can be NULL or identify the HRSA name associated with a program. If an award is being made then the Program Name must be populated with a program name as identified by HRSA. It is not required that there are any awarded transactions which use the current Program Name for a grant. It is not required that there are any does records in the HRSA Electronic Handbooks (EHB) Awards table for a grant with the current Program Name. The Program Name is an attribute of the grant so the name can be NULL and can change during the life cycle of the program. The Program Name is an attribute of the EHB Programs table and is used to identify the name of a program with which a grant is currently associated. The EHB system owners, in conjunction with the HRSA Programs staff, has determined a unique set of grant programs so no grant program is associated with multiple HRSA internal organizations."
+          },
+          {
+            "column": 12,
+            "text": "2018/03/16"
+          }
+        ]
+      },
+      "Grantee Type Description": {
+        "worksheet": 1,
+        "row": 26,
+        "cells": [
+          {
+            "column": 1,
+            "text": "Grantee Type Description"
+          },
+          {
+            "column": 2,
+            "text": "GRANTEE_TYP_DESC"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the type of entity to which a HRSA grant has been awarded. Examples include, but are not limited to, states, municipal organizations, counties, corporate entities, school districts, universities, and non-profit organizations."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(100)"
+          },
+          {
+            "column": 9,
+            "text": "None."
+          },
+          {
+            "column": 12,
+            "text": "2018/03/16"
+          }
+        ]
+      },
+      "DUNS Number": {
+        "worksheet": 1,
+        "row": 27,
+        "cells": [
+          {
+            "column": 1,
+            "text": "DUNS Number"
+          },
+          {
+            "column": 2,
+            "text": "DUNS_NUM"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the Dun & Bradstreet (D&B)® Data Universal Numbering System (DUNS®) Number which is a unique nine-digit sequence recognized as the universal standard for identifying and keeping track of over 92 million businesses worldwide. A DUNS Number is unique for each physical location of a business or organization."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(9)"
+          },
+          {
+            "column": 9,
+            "text": "None."
+          },
+          {
+            "column": 12,
+            "text": "2018/03/16"
+          }
+        ]
+      },
+      "Unique Entity Identifier": {
+        "worksheet": 1,
+        "row": 28,
+        "cells": [
+          {
+            "column": 1,
+            "text": "Unique Entity Identifier"
+          },
+          {
+            "column": 2,
+            "text": "UEID_NUM"
+          },
+          {
+            "column": 4,
+            "text": "This attribute represents the Unique Entity Identifier (UEI) assigned to organizations by the System for Award Management (SAM.gov) to uniquely identify an organization registered and able to do business with the federal government."
+          },
+          {
+            "column": 5,
+            "text": "Public"
+          },
+          {
+            "column": 7,
+            "text": "Daily"
+          },
+          {
+            "column": 8,
+            "text": "varchar(20)"
+          },
+          {
+            "column": 12,
+            "text": "2021/07/09"
+          }
+        ]
+      }
+    }
+  },
+  "dictionary_receipt": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Awarded_Grants_Data_Download_Metadata.xlsx",
+    "bytes": 17020,
+    "sha256": "e483c2e74f25888bd965d1fcfadc9464182c756f5ed8a13ccbfc390201e9ec72",
+    "last_modified": "Mon, 30 Nov 2026 12:01:48 GMT",
+    "etag": "\"e4aec193c280dd1:0\""
+  },
+  "csv_receipt": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/FS_EHB_AWARD_GRANT_FA_AGR_MVX.csv",
+    "bytes": 82319167,
+    "sha256": "2664511eae1f322fb9177d7640650d758ff6f1b0660e082ba3cb32622679acf8",
+    "last_modified": "Mon, 30 Nov 2026 12:19:58 GMT",
+    "etag": "\"2fc4a71dc580dd1:0\""
+  },
+  "profile": {
+    "rows": 70012,
+    "header_positions": 44,
+    "named_columns": 43,
+    "excluded_empty_trailing_ordinal": 44,
+    "width_counts": {
+      "43": 70012
+    },
+    "fields": [
+      {
+        "header": "Award Year",
+        "ordinal": 1,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Financial Assistance",
+        "ordinal": 2,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grantee Address",
+        "ordinal": 3,
+        "nonblank": 70009,
+        "blank": 3
+      },
+      {
+        "header": "Grantee City",
+        "ordinal": 4,
+        "nonblank": 70009,
+        "blank": 3
+      },
+      {
+        "header": "Grantee County Description",
+        "ordinal": 5,
+        "nonblank": 69970,
+        "blank": 42
+      },
+      {
+        "header": "Grantee County Name",
+        "ordinal": 6,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grantee Name",
+        "ordinal": 7,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grantee Region Code",
+        "ordinal": 8,
+        "nonblank": 69976,
+        "blank": 36
+      },
+      {
+        "header": "HRSA Region",
+        "ordinal": 9,
+        "nonblank": 69976,
+        "blank": 36
+      },
+      {
+        "header": "Grantee State Abbreviation",
+        "ordinal": 10,
+        "nonblank": 70009,
+        "blank": 3
+      },
+      {
+        "header": "State Name",
+        "ordinal": 11,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grantee ZIP Code",
+        "ordinal": 12,
+        "nonblank": 69976,
+        "blank": 36
+      },
+      {
+        "header": "Grant Activity Code",
+        "ordinal": 13,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grant Number",
+        "ordinal": 14,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grant Serial Number",
+        "ordinal": 15,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Project Period Start Date",
+        "ordinal": 16,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Project Period Start Date Text String",
+        "ordinal": 17,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grant Project Period End Date",
+        "ordinal": 18,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grant Project Period End Date Text",
+        "ordinal": 19,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "HRSA Program Area Code",
+        "ordinal": 20,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "HRSA Program Area Name",
+        "ordinal": 21,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Complete County Name",
+        "ordinal": 22,
+        "nonblank": 69970,
+        "blank": 42
+      },
+      {
+        "header": "Grant Program Name",
+        "ordinal": 23,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Congressional District Name",
+        "ordinal": 24,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Congressional District Number",
+        "ordinal": 25,
+        "nonblank": 70008,
+        "blank": 4
+      },
+      {
+        "header": "HHS Region Number",
+        "ordinal": 26,
+        "nonblank": 69975,
+        "blank": 37
+      },
+      {
+        "header": "U.S. Congressional Representative Name",
+        "ordinal": 27,
+        "nonblank": 69941,
+        "blank": 71
+      },
+      {
+        "header": "State and County Federal Information Processing Standard Code",
+        "ordinal": 28,
+        "nonblank": 69979,
+        "blank": 33
+      },
+      {
+        "header": "State FIPS Code",
+        "ordinal": 29,
+        "nonblank": 69995,
+        "blank": 17
+      },
+      {
+        "header": "U.S. - Mexico Border 100 Kilometer Indicator",
+        "ordinal": 30,
+        "nonblank": 70007,
+        "blank": 5
+      },
+      {
+        "header": "U.S. - Mexico Border County Indicator",
+        "ordinal": 31,
+        "nonblank": 69972,
+        "blank": 40
+      },
+      {
+        "header": "Name of U.S. Senator Number One",
+        "ordinal": 32,
+        "nonblank": 68697,
+        "blank": 1315
+      },
+      {
+        "header": "Name of U.S. Senator Number Two",
+        "ordinal": 33,
+        "nonblank": 68697,
+        "blank": 1315
+      },
+      {
+        "header": "Uniform Data System Grant Program Description",
+        "ordinal": 34,
+        "nonblank": 45317,
+        "blank": 24695
+      },
+      {
+        "header": "Abstract",
+        "ordinal": 35,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Grantee Type Description",
+        "ordinal": 36,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "DUNS Number",
+        "ordinal": 37,
+        "nonblank": 69518,
+        "blank": 494
+      },
+      {
+        "header": "Unique Entity Identifier",
+        "ordinal": 38,
+        "nonblank": 69974,
+        "blank": 38
+      },
+      {
+        "header": "CCN",
+        "ordinal": 39,
+        "nonblank": 28598,
+        "blank": 41414
+      },
+      {
+        "header": "Geocoding Artifact Address Primary X Coordinate",
+        "ordinal": 40,
+        "nonblank": 69915,
+        "blank": 97
+      },
+      {
+        "header": "Geocoding Artifact Address Primary Y Coordinate",
+        "ordinal": 41,
+        "nonblank": 69915,
+        "blank": 97
+      },
+      {
+        "header": "Data Warehouse Record Create Date",
+        "ordinal": 42,
+        "nonblank": 70012,
+        "blank": 0
+      },
+      {
+        "header": "Data Warehouse Record Create Date Text",
+        "ordinal": 43,
+        "nonblank": 70012,
+        "blank": 0
+      }
+    ],
+    "amount_label_lexical_profiles": {}
+  },
+  "dictionary": {
+    "worksheets": [
+      {
+        "ordinal": 1,
+        "rows": 44
+      },
+      {
+        "ordinal": 2,
+        "rows": 14
+      }
+    ],
+    "exact_label_candidates": {
+      "Award Year": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "Financial Assistance": [
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "Grantee Address": [
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "Grantee City": [
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "Grantee County Description": [
+        [
+          1,
+          6,
+          1
+        ]
+      ],
+      "Grantee County Name": [
+        [
+          1,
+          7,
+          1
+        ]
+      ],
+      "Grantee Name": [
+        [
+          1,
+          8,
+          1
+        ]
+      ],
+      "Grantee Region Code": [
+        [
+          1,
+          9,
+          1
+        ]
+      ],
+      "HRSA Region": [
+        [
+          1,
+          10,
+          1
+        ]
+      ],
+      "Grantee State Abbreviation": [
+        [
+          1,
+          11,
+          1
+        ]
+      ],
+      "State Name": [
+        [
+          1,
+          12,
+          1
+        ]
+      ],
+      "Grantee ZIP Code": [
+        [
+          1,
+          13,
+          1
+        ]
+      ],
+      "Grant Activity Code": [
+        [
+          1,
+          14,
+          1
+        ]
+      ],
+      "Grant Number": [
+        [
+          1,
+          15,
+          1
+        ]
+      ],
+      "Grant Serial Number": [
+        [
+          1,
+          16,
+          1
+        ],
+        [
+          1,
+          16,
+          3
+        ]
+      ],
+      "Project Period Start Date": [
+        [
+          1,
+          17,
+          1
+        ],
+        [
+          1,
+          17,
+          3
+        ]
+      ],
+      "Project Period Start Date Text String": [
+        [
+          1,
+          18,
+          1
+        ]
+      ],
+      "Grant Project Period End Date": [
+        [
+          1,
+          19,
+          1
+        ]
+      ],
+      "Grant Project Period End Date Text": [
+        [
+          1,
+          20,
+          1
+        ]
+      ],
+      "HRSA Program Area Code": [
+        [
+          1,
+          21,
+          1
+        ]
+      ],
+      "HRSA Program Area Name": [
+        [
+          1,
+          22,
+          1
+        ]
+      ],
+      "Complete County Name": [
+        [
+          1,
+          23,
+          1
+        ]
+      ],
+      "Grant Program Name": [
+        [
+          1,
+          24,
+          1
+        ]
+      ],
+      "Congressional District Name": [
+        [
+          1,
+          25,
+          1
+        ]
+      ],
+      "Congressional District Number": [
+        [
+          1,
+          26,
+          1
+        ]
+      ],
+      "HHS Region Number": [
+        [
+          1,
+          27,
+          1
+        ]
+      ],
+      "U.S. Congressional Representative Name": [
+        [
+          1,
+          28,
+          1
+        ]
+      ],
+      "State and County Federal Information Processing Standard Code": [
+        [
+          1,
+          29,
+          1
+        ]
+      ],
+      "State FIPS Code": [
+        [
+          1,
+          30,
+          1
+        ]
+      ],
+      "U.S. - Mexico Border 100 Kilometer Indicator": [
+        [
+          1,
+          31,
+          1
+        ]
+      ],
+      "U.S. - Mexico Border County Indicator": [
+        [
+          1,
+          32,
+          1
+        ]
+      ],
+      "Name of U.S. Senator Number One": [
+        [
+          1,
+          33,
+          1
+        ]
+      ],
+      "Name of U.S. Senator Number Two": [
+        [
+          1,
+          34,
+          1
+        ]
+      ],
+      "Uniform Data System Grant Program Description": [
+        [
+          1,
+          35,
+          1
+        ]
+      ],
+      "Abstract": [
+        [
+          1,
+          36,
+          1
+        ]
+      ],
+      "Grantee Type Description": [
+        [
+          1,
+          37,
+          1
+        ],
+        [
+          1,
+          37,
+          3
+        ]
+      ],
+      "DUNS Number": [
+        [
+          1,
+          38,
+          1
+        ]
+      ],
+      "Unique Entity Identifier": [
+        [
+          1,
+          39,
+          1
+        ]
+      ],
+      "CCN": [
+        [
+          1,
+          40,
+          1
+        ]
+      ],
+      "Geocoding Artifact Address Primary X Coordinate": [
+        [
+          1,
+          41,
+          1
+        ]
+      ],
+      "Geocoding Artifact Address Primary Y Coordinate": [
+        [
+          1,
+          42,
+          1
+        ]
+      ],
+      "Data Warehouse Record Create Date": [
+        [
+          1,
+          43,
+          1
+        ]
+      ],
+      "Data Warehouse Record Create Date Text": [
+        [
+          1,
+          44,
+          1
+        ]
+      ]
+    },
+    "matched_labels": 43,
+    "ambiguous_labels": 3
+  },
+  "grantee_type_documented_values": [
+    "Corporate Entity, Federal Tax Exempt",
+    "Corporate Entity, Not Federal Tax Exempt",
+    "County",
+    "For Profit: General",
+    "For Profit: Small Business",
+    "Foreign Government",
+    "Independent School District",
+    "Indian Tribe",
+    "Individual",
+    "Intermunicipal",
+    "International Organization",
+    "Interstate",
+    "Municipal",
+    "Not for Profit Organization",
+    "Other",
+    "Other Not for Profit Organization [OBSOLETE]",
+    "Partnership",
+    "Private Non-Profit",
+    "Private Nonprofit",
+    "Private Profit Organization",
+    "Private University",
+    "Profit Organization",
+    "Public Federal",
+    "Public Local",
+    "Public State",
+    "Sole Proprietorship",
+    "Special District",
+    "State"
+  ],
+  "limitations": [
+    "Grantee class is publisher-reported; exclude individual, sole proprietorship and ambiguous classes before any identifier retention.",
+    "Grant number may change; permanent Grant GUID is not present in screened CSV.",
+    "UEI can identify individuals as well as organizations; syntax does not establish institutional identity.",
+    "Awarded CSV includes Financial Assistance and CCN; neither has yet been semantically qualified, nor has any sum or facility linkage been established."
+  ]
+}
