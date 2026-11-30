@@ -5,10 +5,10 @@ class ArchiveInventoryTests(unittest.TestCase):
     def setUp(self): self.ledger=json.loads(audit.LEDGER.read_text())
     def test_counts_and_grain(self):
         t=audit.totals(self.ledger)
-        self.assertEqual(t["publisher_releases"],73)
-        self.assertEqual(t["source_observations"],118147441)
+        self.assertEqual(t["publisher_releases"],74)
+        self.assertEqual(t["source_observations"],118147534)
         self.assertEqual(t["derived_candidate_observations"],28722)
-        self.assertEqual(t["payload_files"],252)
+        self.assertEqual(t["payload_files"],254)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
@@ -130,4 +130,14 @@ class ArchiveInventoryTests(unittest.TestCase):
         national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
         audit.source_matches(rec,pin,national)
         bad=copy.deepcopy(rec);bad["summary"]["confirmed_property_links"]=1
+        with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
+
+    def test_icis_air_exact_recovery_and_candidate_scope(self):
+        proof=json.loads((audit.ROOT/"research/epa_icis_air_archive_20261130.json").read_text())
+        rec=proof["receipt"]
+        pin=next(x for x in self.ledger["receipts"] if x["key"]==rec["key"])
+        self.assertEqual(pin["observations"],93)
+        national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+        audit.source_matches(rec,pin,national)
+        bad=copy.deepcopy(rec);bad["summary"]["confirmed_current_compliance"]=1
         with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)

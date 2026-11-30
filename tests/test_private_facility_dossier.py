@@ -42,3 +42,16 @@ class DossierTests(unittest.TestCase):
         db.execute("CREATE TABLE structures(objectid INTEGER,reported_state TEXT,point_location_type INTEGER,admin_type INTEGER)")
         db.execute("INSERT INTO structures VALUES(?,?,?,?)",(1,"NY",1,None))
         self.assertEqual(m.details(db,"usgs-structures",(1,)),{"reported_state":"NY","point_location_type":1,"admin_type":None})
+
+    def test_air_native_program_and_unresolved_date_grain(self):
+        db=sqlite3.connect(":memory:");self.addCleanup(db.close)
+        db.executescript("CREATE TABLE registry(program_key TEXT,reported_state TEXT);CREATE TABLE naics(program_key TEXT,reported_code TEXT);CREATE TABLE historical_source_counts(program_key TEXT,source_table TEXT,date_year_or_state TEXT,source_rows INTEGER);")
+        db.execute("INSERT INTO registry VALUES(?,?)",("A","NY"))
+        db.execute("INSERT INTO naics VALUES(?,?)",("A","622110"))
+        db.executemany("INSERT INTO historical_source_counts VALUES(?,?,?,?)",[("A","ICIS-AIR_VIOLATION_HISTORY.csv","2020",3),("A","ICIS-AIR_VIOLATION_HISTORY.csv","date_review",2)])
+        v=m.details(db,"epa-icis-air",("A",))
+        self.assertEqual(v["reported_state"],"NY")
+        self.assertEqual(len(v["historical_source_table_counts"]),2)
+        self.assertNotIn("current_compliance",v)
+        self.assertIn("not distinct incidents",m.LIMITS["epa-icis-air"])
+        with self.assertRaises(ValueError):m.details(db,"epa-icis-air",("A","X"))

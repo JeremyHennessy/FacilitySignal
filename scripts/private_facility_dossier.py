@@ -19,20 +19,24 @@ from build_combined import require,readonly,check_integrity,sha
 from scripts import cross_source_candidate_evidence as cross
 from scripts import audit_azure_archive_inventory as inv, azure_verified_extension as ext, azure_source_archive as storage
 from scripts import archive_usgs_hospital_structures as usgs
+from scripts import archive_epa_air_institutional as air
 from scripts import reconcile_hospital_county_membership as county
 from scripts.public_identity_candidate_audit import load as load_directories
 
 ROOT=Path(__file__).resolve().parents[1]
 USGS=usgs.KEY
+AIR=air.KEY
 INSTITUTIONAL="institutional-field-observations"
 EXTRA={
+    AIR:"ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f",
     USGS:"841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1",
     INSTITUTIONAL:"c19f08e7c24abf2469d161105f487cd36ef8fc9e2fa725ef64164e4e90e8736c",
     county.CENSUS:"33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
     county.FEMA:"ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
 }
-LANES=tuple(cross.LANES)+("usgs-structures",)
+LANES=tuple(cross.LANES)+("usgs-structures","epa-icis-air")
 CONTRACT={
+    "epa-icis-air":("registry",("program_key",),("reported_state",)),
     "epa-frs":("registry",("registry_id",),("reported_state",)),
     "epa-rcra":("registry",("program_key","activity_location"),("reported_state",)),
     "epa-npdes":("registry",("program_key","activity_location"),("reported_state",)),
@@ -43,11 +47,13 @@ CONTRACT={
     "usgs-structures":("structures",("objectid",),("reported_state","point_location_type","admin_type")),
 }
 SECTIONS={
+    "epa-icis-air":"air_regulatory_history",
     "epa-frs":"environmental_registry","epa-rcra":"hazardous_waste_history","epa-npdes":"wastewater_history",
     "hrsa-awarded":"reported_grant_program","hrsa-active":"reported_grant_program",
     "mn-boiler":"boiler_registration","mn-elevator":"elevator_registration","usgs-structures":"mapped_structure"
 }
 LIMITS={
+    "epa-icis-air":"Historical source-table/year or unresolved-date counts; not distinct incidents, current violations, emissions, permits, operating status or compliance.",
     "epa-frs":"Registry and program acronym counts, not confirmed site, active permits or compliance.",
     "epa-rcra":"Historical source-table/year counts, not unique violations or present compliance.",
     "epa-npdes":"Historical Part 1 source-table/year counts, not effluent or present compliance.",
@@ -181,9 +187,19 @@ def qualify(store,root,ledger):
             pairs.add(item)
     require(sum(p[0]=="usgs-structures" for p in pairs)==u["summary"]["candidate_pair_rows"],"dossier USGS pair parity")
     receipts["usgs-structures"]={"archive_key":USGS,"source_sha256":EXTRA[USGS],"completion_receipt_sha256":ur["completion_receipt_sha256"],"candidate_pairs":u["summary"]["candidate_pair_rows"],"checksum_files":ur["checksum_files"]}
+    ar,ap,ar_receipt=extra[AIR];air.recover(ap,ar["summary"])
+    require(ar["publisher"]["identity"]["directory_pins"]=={k:{"git_blob":v["git_blob"],"sha256":dir_pins[k]["sha256"],"release":dir_pins[k]["release"],"source_rows":dir_pins[k]["rows"]} for k,v in ar["publisher"]["identity"]["directory_pins"].items()},"dossier ICIS-Air parent edition")
+    with closing(readonly(ap)) as db:
+        for k,d,st,c in db.execute("SELECT program_key,dataset,provider_state,ccn FROM provider_candidates"):
+            require((d,st,c) in eligible,"dossier ICIS-Air candidate outside eligible directory")
+            item=("epa-icis-air",json.dumps([k],separators=(",",":")),d,st,c)
+            require(item not in pairs,"dossier ICIS-Air duplicate pair")
+            pairs.add(item)
+    require(sum(p[0]=="epa-icis-air" for p in pairs)==ar["summary"]["candidate_pair_rows"],"dossier ICIS-Air pair parity")
+    receipts["epa-icis-air"]={"archive_key":AIR,"source_sha256":EXTRA[AIR],"completion_receipt_sha256":ar_receipt["completion_receipt_sha256"],"candidate_pairs":ar["summary"]["candidate_pair_rows"],"checksum_files":ar_receipt["checksum_files"]}
     observations=defaultdict(list);lane_counts=Counter()
     for lane in LANES:
-        path=up if lane=="usgs-structures" else old/lane/"projection.sqlite3"
+        path=ap if lane=="epa-icis-air" else up if lane=="usgs-structures" else old/lane/"projection.sqlite3"
         current=[p for p in pairs if p[0]==lane]
         with closing(readonly(path)) as db:
             check_integrity(db);by_native={}

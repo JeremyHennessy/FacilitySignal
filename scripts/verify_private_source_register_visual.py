@@ -39,7 +39,7 @@ def run(base):
                     wrap.evaluate("e=>e.scrollLeft=0")
                 else:
                     assert not hint.is_visible(),ident
-                if ident in ("FS-004","FS-009","FS-019","FS-049","FS-050","FS-052","FS-053","FS-055","FS-060","FS-062","FS-070","FS-080","FS-084","FS-105","FS-150","FS-157"):
+                if ident in ("FS-004","FS-009","FS-019","FS-049","FS-050","FS-052","FS-053","FS-055","FS-060","FS-062","FS-067","FS-070","FS-080","FS-084","FS-105","FS-150","FS-157"):
                     page.screenshot(path=str(OUT/f"{width}-{ident}.png"),full_page=True)
                 seen.append({"width":width,"source":ident,"status":rule["display_status"]})
             ctx.close()
