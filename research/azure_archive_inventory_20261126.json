@@ -2143,18 +2143,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "usgs-hospital-structure-candidates",
+      "source_sha256": "841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1",
+      "kind": "publisher",
+      "observations": 974,
+      "run": 46500772756,
+      "job": 142137969535,
+      "files": [
+        {
+          "bytes": 94208,
+          "path": "projection.sqlite3",
+          "sha256": "cdcacc248c37498ad14cf606575d24e9390a975f96bc39b9780460daa74ffc55"
+        },
+        {
+          "bytes": 5526,
+          "path": "audit.json",
+          "sha256": "c296b706ed015a52923d09ad6291930c2f58780af98a6e1baedfeb1c1ebe97a8"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 72,
-    "source_observations": 118146467,
+    "publisher_releases": 73,
+    "source_observations": 118147441,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 9,
     "aggregate_source_rows_screened": 40787614,
-    "payload_files": 250,
-    "payload_bytes": 10971645278,
+    "payload_files": 252,
+    "payload_bytes": 10971745012,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

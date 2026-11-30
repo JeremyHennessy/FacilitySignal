@@ -151,6 +151,12 @@ def source_matches(rec,pin,national):
         require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and proof["status"]=="PASS" and proof["checksum_files"]==2,"WUI exact recovered receipt")
         s=rec["summary"];p=rec["publisher"]
         require(pin["kind"]=="aggregate" and p["kind"]=="epa_portfolio_manager_2019_wui_reference_aggregate" and p["sha256"]==pin["source_sha256"] and p["reporting_year"]==2019 and s["source_rows_screened"]==len(s["reference_rows"])==3 and pin["observations"]==s["site_or_system_rows_retained"]==0 and s["public_promotion"] is False,"WUI aggregate scope")
+    if pin["key"]=="usgs-hospital-structure-candidates":
+        proof=json.loads((ROOT/"research/usgs_hospital_structures_archive_20261130.json").read_text())
+        restored=proof["independent_restore"];s=rec["summary"];p=rec["publisher"]
+        require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and restored["status"]=="PASS" and restored["checksum_files"]==2 and restored["sqlite_integrity"]=="passed","USGS exact recovery pin")
+        require(p["kind"]=="usgs_hospital_structure_candidate_projection" and hashlib.sha256(json.dumps(p["identity"],sort_keys=True,separators=(",",":"),ensure_ascii=True,allow_nan=False).encode()).hexdigest()==pin["source_sha256"],"USGS source identity")
+        require(s["stored_rows"]==restored["restored_rows"]==pin["observations"] and s["candidate_pair_rows"]==restored["restored_candidate_pairs"] and s["source_feature_count"]==sum(s["source_dispositions"].values()) and s["confirmed_property_links"]==s["confirmed_building_links"]==s["confirmed_campus_links"]==s["raw_names_addresses_coordinates_retained"]==0 and p["identity"]["source"]["geometry_requested"] is False and s["public_promotion"] is False and restored["public_promotion"] is False,"USGS candidate scope")
     # Exact source-specific receipt pins preserve independently recovered evidence.
     exact={"census-hospital-range-geography-candidates":"census_hospital_geography_archive_20261130.json",
            "fema-nri-county-context":"fema_nri_county_archive_20261130.json"}

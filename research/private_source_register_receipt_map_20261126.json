@@ -239,6 +239,17 @@
       "qualification": "private_grant_program_cohorts_qualified",
       "archive_readback_run": 46455665592,
       "consolidated_audit_run": null
+    },
+    "FS-019": {
+      "status": "private_archive_partial",
+      "keys": [
+        "usgs-hospital-structure-candidates"
+      ],
+      "limit": "6,550 publisher FCode 80012 mapped hospital/medical-center features screened; 974 retained source-native observations and 974 exact institutional candidate pairs (971 distinct provider-directory keys). July 2024 publisher refresh label. No confirmed building, campus, property or operational identity, geometry requested, raw name/address retention or public row release.",
+      "display_status": "Private structure candidates",
+      "qualification": "private_structure_candidate_projection_qualified",
+      "archive_readback_run": 46500772756,
+      "consolidated_audit_run": null
     }
   }
 }
