@@ -64,17 +64,29 @@ def main():
     proof=json.loads((prior.REPO/"research"/prior.EDITION_PINS["awarded"]).read_text())
     pin=proof["csv_receipt"];url=prior.SOURCES["awarded"][0]
     require(pin["url"]==url,"HRSA diagnostic source")
-    req=urllib.request.Request(url,headers={"Accept-Encoding":"identity","User-Agent":"FacilitySignal institutional data research/1.0"})
+    headers={"Accept-Encoding":"identity","User-Agent":"FacilitySignal institutional data research/1.0"}
+    opener=urllib.request.build_opener(prior.NoRedirect())
+    def snapshot():
+        with opener.open(urllib.request.Request(url,headers=headers,method="HEAD"),timeout=60) as r:
+            return prior.response_meta(r,url,prior.SOURCES["awarded"][2])
     try:
-        with urllib.request.build_opener(prior.NoRedirect()).open(req,timeout=60) as r:
+        before=snapshot()
+        with opener.open(urllib.request.Request(url,headers=headers),timeout=60) as r:
             meta=prior.response_meta(r,url,prior.SOURCES["awarded"][2])
-            require(meta["etag"]==pin["etag"] and meta["last_modified"]==pin["last_modified"]
-                    and meta["bytes"] in (None,pin["bytes"]),"HRSA diagnostic edition validators changed")
+            stable=(meta["etag"]==before["etag"] and meta["last_modified"]==before["last_modified"]
+                    and meta["bytes"] in (None,before["bytes"]))
+            require(stable,"HRSA diagnostic HEAD/GET validators changed")
             data=r.read(LIMIT)
+        after=snapshot()
+        require(before==after,"HRSA diagnostic HEAD edition changed")
         require(len(data)==LIMIT,"HRSA diagnostic prefix length")
         result=profile(data,[f["header"] for f in proof["profile"]["fields"]])
+        pin_matches={"etag":before["etag"]==pin["etag"],
+                     "last_modified":before["last_modified"]==pin["last_modified"],
+                     "bytes":before["bytes"]==pin["bytes"]}
         print("HRSA_MONEY_PREFIX_DIAGNOSTIC",json.dumps({**result,"bytes_read":len(data),
-                 "exact_pinned_transport_validators":True,"source_sha256_pin":pin["sha256"]},sort_keys=True),flush=True)
+                 "current_head_get_head_stable":True,"prior_pin_validator_matches":pin_matches,
+                 "historical_edition_claim":False},sort_keys=True),flush=True)
     except Exception as e:
         print("HRSA_MONEY_PREFIX_FAILED",json.dumps({"type":type(e).__name__,"http_status":getattr(e,"code",None),
                  "detail":str(e) if isinstance(e,ValueError) and str(e).startswith("HRSA diagnostic ") else None}),flush=True)
