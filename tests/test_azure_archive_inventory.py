@@ -8,15 +8,15 @@ class ArchiveInventoryTests(unittest.TestCase):
         self.assertEqual(t["publisher_releases"],72)
         self.assertEqual(t["source_observations"],118146467)
         self.assertEqual(t["derived_candidate_observations"],28722)
-        self.assertEqual(t["payload_files"],248)
+        self.assertEqual(t["payload_files"],250)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
         self.assertEqual(t["repository_supplemental_data_files"],13)
         self.assertEqual(t["supplemental_numeric_archives"],41)
         self.assertEqual(t["supplemental_numeric_observations"],107619587)
-        self.assertEqual(t["aggregate_evidence_releases"],8)
-        self.assertEqual(t["aggregate_source_rows_screened"],40787611)
+        self.assertEqual(t["aggregate_evidence_releases"],9)
+        self.assertEqual(t["aggregate_source_rows_screened"],40787614)
     def test_reject_duplicate_release(self):
         self.ledger["receipts"].append(copy.deepcopy(self.ledger["receipts"][0]))
         with self.assertRaises(Exception): audit.totals(self.ledger)
@@ -109,3 +109,15 @@ class ArchiveInventoryTests(unittest.TestCase):
             audit.source_matches(rec,pin,national)
             bad=copy.deepcopy(rec);bad["summary"]["candidate_pair_rows"]+=1
             with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
+
+    def test_wui_exact_recovery_and_grain(self):
+        proof=json.loads((audit.ROOT/"research/epa_wui_archive_20261130.json").read_text())
+        rec=proof["receipt"]
+        pin=next(x for x in self.ledger["receipts"] if x["key"]==rec["key"])
+        self.assertEqual(pin["kind"],"aggregate")
+        self.assertEqual(pin["observations"],0)
+        self.assertEqual(pin["screened_observations"],3)
+        national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+        audit.source_matches(rec,pin,national)
+        bad=copy.deepcopy(rec);bad["summary"]["reference_rows"][0]["area_intensity"][2]=0
+        with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)

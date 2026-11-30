@@ -1,0 +1,124 @@
+{
+  "executed_commit": "691276ae4ff3688d7808c982b05ffc4d420724bd",
+  "workflow_run": 46496459256,
+  "workflow_job": 142122674147,
+  "archive_created": true,
+  "checksum_files": 2,
+  "public_promotion": false,
+  "publisher_downloads": 1,
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 8192,
+        "path": "projection.sqlite3",
+        "sha256": "1e92ba0ab1319692d99deefe37ea59c767881dfd0447197ec67ac8f0d23a1b64"
+      },
+      {
+        "bytes": 2856,
+        "path": "audit.json",
+        "sha256": "5a13df46ee22b16a093ba8b3a7c8d63db36883dadbbf107495a9d1fc05a010ad"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "epa-portfolio-manager-wui-2019-aggregate",
+    "payload_prefix": "CMS Facility Demo/source-releases/epa-portfolio-manager-wui-2019-aggregate/v1/c21c5114e2eb99ffef8153e38f5f1a9d6f9b1fe7f1b318be501a661834d5d8b6/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "bytes": 632734,
+      "kind": "epa_portfolio_manager_2019_wui_reference_aggregate",
+      "pages": 3,
+      "release_month": "2023-06",
+      "reporting_year": 2019,
+      "sha256": "c21c5114e2eb99ffef8153e38f5f1a9d6f9b1fe7f1b318be501a661834d5d8b6",
+      "url": "https://www.energystar.gov/sites/default/files/tools/National%20WUI%20Technical%20Reference%202023_0719b.pdf"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "c21c5114e2eb99ffef8153e38f5f1a9d6f9b1fe7f1b318be501a661834d5d8b6",
+    "status": "COMPLETE",
+    "summary": {
+      "aggregate_rows": 1,
+      "area_intensity_unit": "US gallons per square foot per year",
+      "grain": "EPA Portfolio Manager property-type aggregate for user-submitted calendar-2019 observations",
+      "limits": [
+        "EPA did not verify the submissions; the filtered cohort is not statistically representative.",
+        "The publisher's counts are observations, not a national inventory or verified current facility counts.",
+        "The area-normalized and operating-characteristic medians are separately published; do not use one to derive the other.",
+        "The hospital and senior-living denominators differ. Missing operating metric means not published, not zero.",
+        "EPA's categories and grain cannot be joined to CMS provider identifiers or treated as equivalent to EIA CBECS groups.",
+        "This is not a time series with the distinct 2012 CBECS large-building water cohort and does not fill missing 2018 CBECS water data.",
+        "No record-level usage, physical-site or equipment inference, clinical or risk claim, or app publication."
+      ],
+      "percentile_order": [
+        5,
+        25,
+        50,
+        75,
+        95
+      ],
+      "public_promotion": false,
+      "raw_pdf_retained": false,
+      "reference_rows": [
+        {
+          "area_intensity": [
+            14.3,
+            38.28,
+            55.71,
+            77.44,
+            151.18
+          ],
+          "observations": 347,
+          "operating_median": {
+            "unit": "US gallons per hospital bed per year",
+            "value": 107000
+          },
+          "type": "general_medical_surgical_hospital"
+        },
+        {
+          "area_intensity": [
+            5.73,
+            12.86,
+            23.4,
+            38.82,
+            84.71
+          ],
+          "observations": 1177,
+          "operating_median": null,
+          "type": "medical_office_including_urgent_care_clinic_and_other_outpatient"
+        },
+        {
+          "area_intensity": [
+            22.18,
+            39.8,
+            56.41,
+            77.69,
+            129.26
+          ],
+          "observations": 1232,
+          "operating_median": {
+            "unit": "US gallons per resident per year",
+            "value": 39800
+          },
+          "type": "senior_living_community"
+        }
+      ],
+      "site_or_system_rows_retained": 0,
+      "source_rows_screened": 3
+    },
+    "total_bytes": 11048
+  },
+  "status": "PASS"
+}
