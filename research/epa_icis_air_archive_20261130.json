@@ -1,0 +1,210 @@
+{
+  "executed_commit": "4e342cc305d9bf469e99924bae00b068b5d3e699",
+  "workflow_run": 46504422092,
+  "workflow_job": 142150851697,
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_candidate_pairs": 93,
+    "restored_program_keys": 93,
+    "restored_table_year_counts": 487,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 102400,
+        "path": "projection.sqlite3",
+        "sha256": "35d809acc73a71e0810d467494cfae92e950193612fe4720e7df63e4b7df32be"
+      },
+      {
+        "bytes": 6135,
+        "path": "audit.json",
+        "sha256": "c91a208aabcfba70b483ef25cd8fb377295fec5e6d498d1a09b3c2860ac907fb"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "epa-icis-air-institutional-history",
+    "payload_prefix": "CMS Facility Demo/source-releases/epa-icis-air-institutional-history/v1/ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "documentation": "https://echo.epa.gov/tools/data-downloads/icis-air-download-summary",
+      "identity": {
+        "date_fields": {
+          "ICIS-AIR_FCES_PCES.csv": "ACTUAL_END_DATE",
+          "ICIS-AIR_FORMAL_ACTIONS.csv": "SETTLEMENT_ENTERED_DATE",
+          "ICIS-AIR_INFORMAL_ACTIONS.csv": "ACHIEVED_DATE",
+          "ICIS-AIR_STACK_TESTS.csv": "ACTUAL_END_DATE",
+          "ICIS-AIR_TITLEV_CERTS.csv": "ACTUAL_END_DATE",
+          "ICIS-AIR_VIOLATION_HISTORY.csv": "EARLIEST_FRV_DETERM_DATE"
+        },
+        "directory_pins": {
+          "dialysis": {
+            "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+            "release": "2026-10-28",
+            "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+            "source_rows": 7471
+          },
+          "hospital": {
+            "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+            "release": "2026-11-12",
+            "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+            "source_rows": 5435
+          },
+          "long-term-hospital": {
+            "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+            "release": "2026-09-23",
+            "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+            "source_rows": 311
+          },
+          "nursing": {
+            "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+            "release": "2026-10-28",
+            "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+            "source_rows": 14686
+          },
+          "rehabilitation": {
+            "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+            "release": "2026-09-23",
+            "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+            "source_rows": 1222
+          }
+        },
+        "projector_version": 1,
+        "raw_sha256": "95f208bbaf10884c6b90257ed4182f4264834a581fb14f192703adb8c5e1fadc"
+      },
+      "kind": "epa_icis_air_institutional_historical_projection",
+      "raw_source": {
+        "bytes": 70079145,
+        "documentation": "https://echo.epa.gov/tools/data-downloads/icis-air-download-summary",
+        "etag": "\"42d52a9-6616418db13ac\"",
+        "last_modified": "Sun, 29 Nov 2026 06:06:41 GMT",
+        "retrieved_at": "2026-11-30T20:17:31.522614+00:00",
+        "sha256": "95f208bbaf10884c6b90257ed4182f4264834a581fb14f192703adb8c5e1fadc",
+        "url": "https://echo.epa.gov/files/echodownloads/ICIS-AIR_downloads.zip"
+      },
+      "sha256": "ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f",
+    "status": "COMPLETE",
+    "summary": {
+      "candidate_pair_rows": 93,
+      "child_source_rows_missing_or_unresolved_date": {
+        "date_review": 959,
+        "missing": 28
+      },
+      "confirmed_current_compliance": 0,
+      "confirmed_property_links": 0,
+      "conflicting_program_keys_excluded": 0,
+      "directory_dispositions": {
+        "eligible": 28415,
+        "excluded_ineligible_identity": 710
+      },
+      "distinct_candidate_provider_keys": 90,
+      "distinct_exact_program_candidates": 93,
+      "event_identities_retained": 0,
+      "historical_table_year_count_rows": 487,
+      "members": {
+        "ICIS-AIR_FACILITIES.csv": {
+          "bytes": 63372406,
+          "crc32": "1300e8cc"
+        },
+        "ICIS-AIR_FCES_PCES.csv": {
+          "bytes": 224562393,
+          "crc32": "1b6ad1f2"
+        },
+        "ICIS-AIR_FORMAL_ACTIONS.csv": {
+          "bytes": 15649483,
+          "crc32": "4fac1e6e"
+        },
+        "ICIS-AIR_INFORMAL_ACTIONS.csv": {
+          "bytes": 48546765,
+          "crc32": "ae8a840d"
+        },
+        "ICIS-AIR_STACK_TESTS.csv": {
+          "bytes": 64756373,
+          "crc32": "dbcb7c5b"
+        },
+        "ICIS-AIR_TITLEV_CERTS.csv": {
+          "bytes": 214017702,
+          "crc32": "da3a2d68"
+        },
+        "ICIS-AIR_VIOLATION_HISTORY.csv": {
+          "bytes": 23847859,
+          "crc32": "bfa11794"
+        }
+      },
+      "one_to_one_candidate_pairs": 87,
+      "penalties_narratives_retained": 0,
+      "public_promotion": false,
+      "raw_names_addresses_coordinates_retained": 0,
+      "reported_naics_associations": 93,
+      "scope": "ICIS-Air reported program keys with exact institutional source text and healthcare NAICS. Historical counts by documented date field, not distinct incidents or current violations, permits, equipment, operating status, emissions or compliance. All facility occurrences must agree.",
+      "selected_child_source_rows": {
+        "ICIS-AIR_FCES_PCES.csv": 916,
+        "ICIS-AIR_FORMAL_ACTIONS.csv": 43,
+        "ICIS-AIR_INFORMAL_ACTIONS.csv": 238,
+        "ICIS-AIR_STACK_TESTS.csv": 254,
+        "ICIS-AIR_TITLEV_CERTS.csv": 1310,
+        "ICIS-AIR_VIOLATION_HISTORY.csv": 66
+      },
+      "source_rows": {
+        "ICIS-AIR_FACILITIES.csv": {
+          "exact_healthcare_candidate_rows": 93,
+          "invalid_program_key": 16,
+          "missing_or_unclassified_industry": 5,
+          "outside_exact_healthcare_candidates": 280575,
+          "screened": 280689
+        },
+        "ICIS-AIR_FCES_PCES.csv": {
+          "outside_selected_program_keys": 1826949,
+          "screened": 1827865,
+          "selected_program_source_rows": 916
+        },
+        "ICIS-AIR_FORMAL_ACTIONS.csv": {
+          "outside_selected_program_keys": 107262,
+          "screened": 107305,
+          "selected_program_source_rows": 43
+        },
+        "ICIS-AIR_INFORMAL_ACTIONS.csv": {
+          "outside_selected_program_keys": 341736,
+          "screened": 341974,
+          "selected_program_source_rows": 238
+        },
+        "ICIS-AIR_STACK_TESTS.csv": {
+          "outside_selected_program_keys": 660990,
+          "screened": 661244,
+          "selected_program_source_rows": 254
+        },
+        "ICIS-AIR_TITLEV_CERTS.csv": {
+          "outside_selected_program_keys": 2586425,
+          "screened": 2587735,
+          "selected_program_source_rows": 1310
+        },
+        "ICIS-AIR_VIOLATION_HISTORY.csv": {
+          "outside_selected_program_keys": 103696,
+          "screened": 103762,
+          "selected_program_source_rows": 66
+        }
+      },
+      "stored_rows": 93
+    },
+    "total_bytes": 108535
+  }
+}

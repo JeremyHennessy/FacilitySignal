@@ -1341,7 +1341,135 @@
     },
     {
       "id": "FS-067",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "epa-icis-air-institutional-history"
+        ],
+        "release_observations": 93,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46504422092
+        ],
+        "archive_readback_run": 46504422092,
+        "limit": "ICIS-Air historical institutional program projection: 93 source-native program keys and exact candidate pairs (90 distinct provider-directory keys), 487 table/year-or-state count rows. 2,827 selected historical child rows, including 959 date-review and 28 missing-date outcomes. No confirmed site, emissions, current violation/compliance, event identities, penalties, narratives or public row promotion.",
+        "scope": "Independently recovered private projection; no public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private air candidates"
+      },
+      "latest_private_projection": {
+        "evidence": "research/epa_icis_air_archive_20261130.json",
+        "run": 46504422092,
+        "source_sha256": "ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f",
+        "independent_restore": "PASS",
+        "candidate_pair_rows": 93,
+        "child_source_rows_missing_or_unresolved_date": {
+          "date_review": 959,
+          "missing": 28
+        },
+        "confirmed_current_compliance": 0,
+        "confirmed_property_links": 0,
+        "conflicting_program_keys_excluded": 0,
+        "directory_dispositions": {
+          "eligible": 28415,
+          "excluded_ineligible_identity": 710
+        },
+        "distinct_candidate_provider_keys": 90,
+        "distinct_exact_program_candidates": 93,
+        "event_identities_retained": 0,
+        "historical_table_year_count_rows": 487,
+        "members": {
+          "ICIS-AIR_FACILITIES.csv": {
+            "bytes": 63372406,
+            "crc32": "1300e8cc"
+          },
+          "ICIS-AIR_FCES_PCES.csv": {
+            "bytes": 224562393,
+            "crc32": "1b6ad1f2"
+          },
+          "ICIS-AIR_FORMAL_ACTIONS.csv": {
+            "bytes": 15649483,
+            "crc32": "4fac1e6e"
+          },
+          "ICIS-AIR_INFORMAL_ACTIONS.csv": {
+            "bytes": 48546765,
+            "crc32": "ae8a840d"
+          },
+          "ICIS-AIR_STACK_TESTS.csv": {
+            "bytes": 64756373,
+            "crc32": "dbcb7c5b"
+          },
+          "ICIS-AIR_TITLEV_CERTS.csv": {
+            "bytes": 214017702,
+            "crc32": "da3a2d68"
+          },
+          "ICIS-AIR_VIOLATION_HISTORY.csv": {
+            "bytes": 23847859,
+            "crc32": "bfa11794"
+          }
+        },
+        "one_to_one_candidate_pairs": 87,
+        "penalties_narratives_retained": 0,
+        "public_promotion": false,
+        "raw_names_addresses_coordinates_retained": 0,
+        "reported_naics_associations": 93,
+        "scope": "ICIS-Air reported program keys with exact institutional source text and healthcare NAICS. Historical counts by documented date field, not distinct incidents or current violations, permits, equipment, operating status, emissions or compliance. All facility occurrences must agree.",
+        "selected_child_source_rows": {
+          "ICIS-AIR_FCES_PCES.csv": 916,
+          "ICIS-AIR_FORMAL_ACTIONS.csv": 43,
+          "ICIS-AIR_INFORMAL_ACTIONS.csv": 238,
+          "ICIS-AIR_STACK_TESTS.csv": 254,
+          "ICIS-AIR_TITLEV_CERTS.csv": 1310,
+          "ICIS-AIR_VIOLATION_HISTORY.csv": 66
+        },
+        "source_rows": {
+          "ICIS-AIR_FACILITIES.csv": {
+            "exact_healthcare_candidate_rows": 93,
+            "invalid_program_key": 16,
+            "missing_or_unclassified_industry": 5,
+            "outside_exact_healthcare_candidates": 280575,
+            "screened": 280689
+          },
+          "ICIS-AIR_FCES_PCES.csv": {
+            "outside_selected_program_keys": 1826949,
+            "screened": 1827865,
+            "selected_program_source_rows": 916
+          },
+          "ICIS-AIR_FORMAL_ACTIONS.csv": {
+            "outside_selected_program_keys": 107262,
+            "screened": 107305,
+            "selected_program_source_rows": 43
+          },
+          "ICIS-AIR_INFORMAL_ACTIONS.csv": {
+            "outside_selected_program_keys": 341736,
+            "screened": 341974,
+            "selected_program_source_rows": 238
+          },
+          "ICIS-AIR_STACK_TESTS.csv": {
+            "outside_selected_program_keys": 660990,
+            "screened": 661244,
+            "selected_program_source_rows": 254
+          },
+          "ICIS-AIR_TITLEV_CERTS.csv": {
+            "outside_selected_program_keys": 2586425,
+            "screened": 2587735,
+            "selected_program_source_rows": 1310
+          },
+          "ICIS-AIR_VIOLATION_HISTORY.csv": {
+            "outside_selected_program_keys": 103696,
+            "screened": 103762,
+            "selected_program_source_rows": 66
+          }
+        },
+        "stored_rows": 93
+      }
     },
     {
       "id": "FS-068",
@@ -5502,15 +5630,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 73,
-      "source_observations": 118147441,
+      "publisher_releases": 74,
+      "source_observations": 118147534,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 28722,
       "aggregate_evidence_releases": 9,
       "aggregate_source_rows_screened": 40787614,
-      "payload_files": 252,
-      "payload_bytes": 10971745012,
+      "payload_files": 254,
+      "payload_bytes": 10971853547,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -5522,7 +5650,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 252,
+    "checksum_verified_payloads_across_evidence": 254,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -5544,7 +5672,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads). Independently recovered 974 USGS mapped institutional structure candidate observations (two additional payloads).",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads). Independently recovered 974 USGS mapped institutional structure candidate observations (two additional payloads). Independently recovered 93 ICIS-Air historical institutional program records (two additional payloads).",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -5725,8 +5853,31 @@
     },
     "latest_epa_wui_archive_run": 46496459256,
     "latest_epa_wui_archive_job": 142122674147,
-    "consolidated_metadata_audit_for_252": "pending",
+    "consolidated_metadata_audit_for_252": {
+      "status": "PASS",
+      "run": 46501973047,
+      "job": 142142344932,
+      "totals": {
+        "aggregate_evidence_releases": 9,
+        "aggregate_source_rows_screened": 40787614,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10971745012,
+        "payload_files": 252,
+        "publisher_releases": 73,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118147441,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
     "latest_usgs_structure_acquisition_run": 46500772756,
-    "latest_usgs_structure_acquisition_job": 142137969535
+    "latest_usgs_structure_acquisition_job": 142137969535,
+    "consolidated_metadata_audit_for_254": "pending",
+    "latest_epa_icis_air_acquisition_run": 46504422092,
+    "latest_epa_icis_air_acquisition_job": 142150851697
   }
 }
