@@ -50,7 +50,7 @@ def totals(ledger):
     require(len({(x["key"],x["source_sha256"]) for x in receipts})==len(receipts),"duplicate source version")
     for x in receipts:
         src.prefix_for(x["key"],x["source_sha256"])
-        require(x["kind"] in ("publisher","derived","aggregate","supplemental_numeric","institutional_fields","evidence_bundle","enrollment_corroboration") and (x["key"]=="pecos-nppes-identity-candidates")== (x["kind"]=="derived") and (x["key"] in src.SUPPLEMENTAL_NUMERIC_PARENTS)==(x["kind"]=="supplemental_numeric"),"source grain")
+        require(x["kind"] in ("publisher","derived","aggregate","supplemental_numeric","institutional_fields","evidence_bundle","enrollment_corroboration") and (x["key"] in ("pecos-nppes-identity-candidates","census-hospital-range-geography-candidates"))== (x["kind"]=="derived") and (x["key"] in src.SUPPLEMENTAL_NUMERIC_PARENTS)==(x["kind"]=="supplemental_numeric"),"source grain")
         require((x["key"]=="institutional-field-observations")== (x["kind"]=="institutional_fields") and (x["key"]=="repository-data-evidence")== (x["kind"]=="evidence_bundle"),"qualified supplement grain")
         require((x["key"]=="pecos-ppef-enrollment-corroboration")== (x["kind"]=="enrollment_corroboration"),"enrollment evidence grain")
         if x["kind"]=="enrollment_corroboration":
@@ -135,10 +135,29 @@ def source_matches(rec,pin,national):
         require(d=={k:sum(v.get(k,0) for v in families.values()) for k in states if sum(v.get(k,0) for v in families.values())} and sum(d.values())==pin["observations"] and 0<=s["distinct_ppef_ordinals_with_all_key_agreement"]<=d.get("exact_all_keys",0),"enrollment aggregate reconciliation")
     else:
         require(observation_count(rec)==pin["observations"] and "aggregate_rows" not in rec["summary"],"source observation drift")
-    require((rec["publisher"].get("kind")=="derived_identity_candidate_release")== (pin["kind"]=="derived"),"derived/publisher mismatch")
+    require((rec["publisher"].get("kind") in ("derived_identity_candidate_release","derived_census_hospital_range_geography"))== (pin["kind"]=="derived"),"derived/publisher mismatch")
     require((rec["publisher"].get("kind")=="supplemental_numeric_projection")== (pin["kind"]=="supplemental_numeric"),"supplemental source mismatch")
     require((rec["publisher"].get("kind")=="derived_institutional_field_projection")== (pin["kind"]=="institutional_fields") and (rec["publisher"].get("kind")=="repository_data_evidence_snapshot")== (pin["kind"]=="evidence_bundle"),"qualified supplement kind")
     require((rec["publisher"].get("kind")=="derived_enrollment_corroboration")== (pin["kind"]=="enrollment_corroboration"),"enrollment receipt kind")
+    # Exact source-specific receipt pins preserve independently recovered evidence.
+    exact={"census-hospital-range-geography-candidates":"census_hospital_geography_archive_20261130.json",
+           "fema-nri-county-context":"fema_nri_county_archive_20261130.json"}
+    if pin["key"] in exact:
+        proof=json.loads((ROOT/"research"/exact[pin["key"]]).read_text())
+        require(rec==proof["receipt"] and proof["independent_restore"]["status"]=="PASS" and
+                proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"],"new geographic archive exact recovery pin")
+        p=rec["publisher"];s=rec["summary"]
+        require(hashlib.sha256(json.dumps(p["identity"],sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()==pin["source_sha256"],"geographic publisher identity")
+        if pin["key"]=="census-hospital-range-geography-candidates":
+            require(p["kind"]=="derived_census_hospital_range_geography" and
+                    s["range_geography_candidates"]+s["unresolved_provider_rows"]==s["stored_candidate_rows"]==pin["observations"] and
+                    s["qualified_building_links"]==s["canonical_property_links"]==0 and
+                    s["precise_coordinates_retained"] is False and s["street_addresses_retained"] is False,
+                    "geographic candidate limits")
+        else:
+            require(p["kind"]=="fema_nri_county_selected_attributes" and
+                    s["stored_rows"]==p["independent_count"]==s["county_fips_count"]==pin["observations"] and
+                    s["facility_links"]==0 and s["geometry_retained"] is False,"county context limits")
     if pin["kind"]=="supplemental_numeric":
         s=rec["summary"];require(s["source_index_key"]==src.SUPPLEMENTAL_NUMERIC_PARENTS[pin["key"]] and s["source_index_publisher_sha256"]==pin["source_sha256"] and s["source_index_sha256"]==pin["parent_database_sha256"] and s["supplemental_numeric_rows"]==pin["observations"] and s["new_publisher_release"] is False and s["alpha_values_retained"]==0,"supplemental lineage")
         if pin["key"] in src.HISTORICAL_NUMERIC_YEARS:

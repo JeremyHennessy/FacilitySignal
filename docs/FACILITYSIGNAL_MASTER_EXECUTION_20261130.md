@@ -39,3 +39,15 @@ No private credentials or restricted row data published; no new storage infrastr
 ## PR #223 post-deployment acceptance (2026-11-30)
 
 Main `6478c933a5a68c087b73489204a2e601d12edafc`; [Pages deployment](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46428675525), [ordinary live visual workflow](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46428676820), [source-register checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46428677148), general, profile and historical-capacity workflows all passed. Downloaded actual live artifact 15384161112: 36/36 screenshot PNGs exactly byte-identical to candidate artifact 15384210156; directly inspected FS-004 screenshots at 390, 768, 1024 and 1440 px. Narrow tables retain scroll guidance and readable column headers, desktop retained. Mobile intentionally uses horizontal table scroll; this is not a claim of full application completion. Preserve PR223 assets. PR224 branch reconciled against current main and requalified as the exact combined candidate.
+
+
+## Subsequent actual acquisitions and recovery (November 30)
+
+PRs #225–230: HRSA 16,646 qualified fixed-site observations and 2026/2025 IRS filing-index projections (12,953 and 19,463), independently recovered; 226-file consolidated metadata audit 46438700071 PASS. Main bac2d1ee1bff9f5c66293d70f7bdb6d05fe5f231: general, Pages, broad live and source-register workflows passed; 44 source-register screenshots identical between candidate and live, inspected at all four widths.
+
+- #231 SAMHSA official directory attempt: four parser tests passed; publisher HTTP 403, no retained rows, second same-host request deferred. Draft preserved.
+- #235 Census pilot 46441979364 (153 attempted, 119 corroborated exact range candidates); full eligible cohort 46442998008 independently restored 5,202 derived outcomes: 3,659 corroborated county/tract candidates, 1,543 unresolved. No property identity or coordinates.
+- #232/#233/#236 FEMA: corrected absent drought building-loss field after live schema test; isolated 350-row query HTTP 404 (count/IDs/single row passed), qualified 75-row page. Actual archive 46443435926 independently restored all 3,232 county records, December 2025 edition, 68 selected fields and 18 hazards. No facility attribution.
+- This ledger candidate includes 230 payloads, 63 publisher releases, 118,053,548 source observations and 28,722 separately counted derived candidates. Both new source-specific checksum recoveries PASS; new consolidated metadata audit and live source-register acceptance still pending. Prior 226-file audit is verified, not a new full checksum pass.
+
+Overall program remains PARTIAL. Next qualified work: privately reconcile candidate county FIPS against FEMA release membership without property-risk attribution; independently verify aggregate join/unresolved counts, preserve public reuse boundary. Continue unblocked national sources and lawful alternatives to denied CMS/SAMHSA routes. No new infrastructure or TowerSignal changes.

@@ -5,10 +5,10 @@ class ArchiveInventoryTests(unittest.TestCase):
     def setUp(self): self.ledger=json.loads(audit.LEDGER.read_text())
     def test_counts_and_grain(self):
         t=audit.totals(self.ledger)
-        self.assertEqual(t["publisher_releases"],62)
-        self.assertEqual(t["source_observations"],118050316)
-        self.assertEqual(t["derived_candidate_observations"],23520)
-        self.assertEqual(t["payload_files"],226)
+        self.assertEqual(t["publisher_releases"],63)
+        self.assertEqual(t["source_observations"],118053548)
+        self.assertEqual(t["derived_candidate_observations"],28722)
+        self.assertEqual(t["payload_files"],230)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
@@ -73,4 +73,16 @@ class ArchiveInventoryTests(unittest.TestCase):
         altered=copy.deepcopy(self.ledger);next(x for x in altered["receipts"] if x["kind"]=="enrollment_corroboration")["kind"]="publisher"
         with self.assertRaises(ValueError):audit.totals(altered)
         altered=copy.deepcopy(self.ledger);next(x for x in altered["receipts"] if x["kind"]=="enrollment_corroboration")["inputs"]["archives"]["ppef-type2-enrollment"]["database_sha256"]="a"*64
+        with self.assertRaises(ValueError):audit.totals(altered)
+
+    def test_geographic_receipt_grains_and_exact_recovery(self):
+        for key,name,kind in (("census-hospital-range-geography-candidates","census_hospital_geography_archive_20261130.json","derived"),("fema-nri-county-context","fema_nri_county_archive_20261130.json","publisher")):
+            pin=next(x for x in self.ledger["receipts"] if x["key"]==key)
+            self.assertEqual(pin["kind"],kind)
+            rec=json.loads((audit.ROOT/"research"/name).read_text())["receipt"]
+            national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+            audit.source_matches(rec,pin,national)
+            bad=copy.deepcopy(rec);bad["summary"]["public_promotion"]=True
+            with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
+        altered=copy.deepcopy(self.ledger);next(x for x in altered["receipts"] if x["key"]=="census-hospital-range-geography-candidates")["kind"]="publisher"
         with self.assertRaises(ValueError):audit.totals(altered)
