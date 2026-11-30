@@ -26,12 +26,16 @@
       "display_status": "Private archive (partial)"
     },
     "FS-062": {
-      "status": "private_aggregate_archived",
+      "status": "private_archive_partial",
       "keys": [
-        "epa-frs-healthcare-aggregate"
+        "epa-frs-healthcare-aggregate",
+        "epa-frs-institutional-corroboration"
       ],
-      "limit": "Healthcare-sector aggregate evidence, not the complete FRS register or healthcare-site identity.",
-      "display_status": "Private aggregate archived"
+      "limit": "Prior healthcare-sector aggregate plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending.",
+      "display_status": "Private FRS candidates",
+      "qualification": "private_institutional_registry_projection_qualified",
+      "archive_readback_run": 46447136897,
+      "consolidated_audit_run": null
     },
     "FS-063": {
       "status": "private_aggregate_partial",
@@ -196,6 +200,17 @@
       "display_status": "Private county context",
       "qualification": "private_county_context_projection_qualified",
       "archive_readback_run": 46443435926,
+      "consolidated_audit_run": null
+    },
+    "FS-060": {
+      "status": "private_archive_partial",
+      "keys": [
+        "usaspending-federal-contract-awards"
+      ],
+      "limit": "4,325 VA and 161 HHS new prime-contract award observations for October 2026; each agency cohort reconciled to independent publisher count and recovered. Award-level values, not spending transactions, open bids, recipient identity, healthcare-site attribution or complete national procurement. Public/commercial reuse pending.",
+      "display_status": "Private contract awards",
+      "qualification": "private_contract_award_cohort_qualified",
+      "archive_readback_run": 46447704369,
       "consolidated_audit_run": null
     }
   }

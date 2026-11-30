@@ -1,0 +1,231 @@
+{
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_awards": 4325,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 1232896,
+        "path": "projection.sqlite3",
+        "sha256": "1984b0e712ce8d525b39e8938c58da32525f02283410ce74ae7956a2a452399d"
+      },
+      {
+        "bytes": 7855,
+        "path": "audit.json",
+        "sha256": "851081825c82e3655456630fc142e945c77f5ac8cd22660d2bad1e6ae53935d5"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "usaspending-federal-contract-awards",
+    "payload_prefix": "CMS Facility Demo/source-releases/usaspending-federal-contract-awards/v1/1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "count_response_sha256s": [
+        "e376be7103731b64639fd01335aa21ec5e961a43985129962850c5b2347c78ea",
+        "e376be7103731b64639fd01335aa21ec5e961a43985129962850c5b2347c78ea"
+      ],
+      "documentation": "https://api.usaspending.gov/docs/endpoints/",
+      "identity": {
+        "agency": "va",
+        "filter": {
+          "agencies": [
+            {
+              "name": "Department of Veterans Affairs",
+              "tier": "toptier",
+              "type": "awarding"
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "time_period": [
+            {
+              "date_type": "new_awards_only",
+              "end_date": "2026-10-31",
+              "start_date": "2026-10-01"
+            }
+          ]
+        },
+        "last_updated": "11/30/2026",
+        "projection_sha256": "e04171130544c10d5fb21d088ebf7274bc6ef4b817300367aeed32af9187601d",
+        "projector_version": 1,
+        "selected_fields": [
+          "Award ID",
+          "generated_internal_id",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Base Obligation Date",
+          "Start Date",
+          "End Date",
+          "Award Amount",
+          "Contract Award Type",
+          "Place of Performance State Code",
+          "Place of Performance Country Code",
+          "NAICS",
+          "PSC"
+        ]
+      },
+      "independent_award_count": 4325,
+      "kind": "usaspending_new_contract_award_cohort",
+      "partitions": [
+        {
+          "count": 2718,
+          "end": "2026-10-08",
+          "page_sha256s": [
+            "937f9da9d8b13fa484465c190ddc564a26fe76821c6fe9b7d1896f0848e7fb88",
+            "6df7066833f9ea1fc2c794afe20e7b2519634ea146935053bdd3749ae2a30bbf",
+            "5f793e2f1608941acb088a9b20ae06821eaa39546f22f7a1cf4bd6856d0d05ce",
+            "63176500fa23f35c973d52ef6fdf3b78e7663fdd70dab6e9794f37ed0ac02f61",
+            "45497859322599c5048d4c63c14705bfefd3703dcdf043798625459299fd8be8",
+            "995a4c62436454b2317dbad4e94c182e998b3432aa1f44f8f4541e2d2a0bbd9b",
+            "931289ba76f48159cea1ce1a5be3f79b8dd13c211b57ef255ab4295c631ec552",
+            "b684b5c6eba5bfd9c532cac08d5e63064f292a3008285e7ab6bccbf4cf6b693c",
+            "f946fd2048355c61ca34ed82add1cd419143273a2a9361a498aff5bc58cf9899",
+            "cc32272c06145a7ec66099268850069a10a443077d157ead80d89d72349976cb",
+            "08172a4e3a5c6002ec452a592edfc029f6869679d6836b657c708097134c3137",
+            "0307363c8ec36b1b452c726f65239db75d89d0c9b3eadad409c6d00932f3b6a3",
+            "f680579daab3beb9180a828fd7e2978034d0df80a5f018adfe703164856fca94",
+            "d1fdd588243779f036517007b2538276c34175857aea464dad9bf07c3e19b662",
+            "e5c5d8a8253fba838fadbedf863a8ce3289eeb6193379df983e3bb078a2bc42b",
+            "f903d0a02fcb6d8326081768677514d2f0b32375401461f866a7a2a180172d90",
+            "cd95e6da057e8ce28ab01834e946077a6189910428bbbafd6a872d05fff14712",
+            "2afcc3c07f28f1e4a7bddc30a789fa2d5abceb3083e607bfacb4247ab94965cf",
+            "17dcf68397de75eba17036ccd4e8292f35a2b3072d172e5d76c1fb75f3ae2f98",
+            "769adb42c6d44d5a75fcbe22db9c4cc28ae8e111c4390d2b6a8552f319d14d93",
+            "a3975c086bfaea5e8126415555d2505a5a095f3479772556af53f92020f14fa4",
+            "6a5f15fd5dfe85ce6a91a35bf1a5897d92ca2cd5ae0ca2079330a00e740cb96c",
+            "934f67a48a6d28cb627dcdfe030435b8353fbbfd4a244a928b5772b5d36a0aa7",
+            "d5078a11fed4ff3b58a3b3cd76f574cfac7e9d82578f0e51deff33a0e4158383",
+            "485a259863a0e491c414ad54e8ecc64018725bc0618fd71aa476fc8dd9ed4fdc",
+            "538a2e5e15585bf80526fa3616d87fd7f20e3ee0fc20cf02ebcbf644d1f1587c",
+            "b6d6f15f60f0ce12caa9fefa082f1d70dd2fba0330b7a68555dcb841d30ef5a7",
+            "e735c2d02bfca2bab35ba5f983f6db9c2bad48891219c189aa7ffdc2b88c3a9b"
+          ],
+          "rechecked_count_sha256": "4b022ea485e8cfe7b3e7e362676ec37cf84a1180b38776852bb64abb9c897a06",
+          "start": "2026-10-01"
+        },
+        {
+          "count": 497,
+          "end": "2026-10-16",
+          "page_sha256s": [
+            "66e0dc4567dc26299b751c5bc073d401f93a50da9ee2417240cfbb0965322b67",
+            "a53cf5ef4e8b86c3c945bc759d76a64e160b5bfc82f93435c193e2fc355f38bf",
+            "042d69af3e7acabfffb2cc64e6452ba16fcc02d90862cdda9734adb19e9370e8",
+            "688125235468fd3af1be4d1347d9ac068ab3da4934565add3e76070397297c45",
+            "a0dd9b4bdf35e5aea5fc47603b8479f68ca0864e3b3e6acde6005fb941dba011"
+          ],
+          "rechecked_count_sha256": "4be15663cb5a4cbe7268b549218cb0a42306aa6c90057cd12ed50703ab747fd0",
+          "start": "2026-10-09"
+        },
+        {
+          "count": 1110,
+          "end": "2026-10-31",
+          "page_sha256s": [
+            "e5bab9bb0bf6c3fa57535b7f5dc57f47345bedcf9b15b1de0135d66ef417ffe9",
+            "3fa29d0def435b709f127d2b920726b4ce9c3a7d8c3011e63dbf8412a7c46daa",
+            "3b0a47b28ebf0f0685bc459c783777d770e11d5165e647be88b88cbd0ec9c4c3",
+            "4e609f638d7c2329f5c71f5645a4047dba6bc03141032bfc3c11a608b54546ef",
+            "0b25b6a9852c61d730832b5184f469cae39fa14e5a81f278aec7ab22a7020cc5",
+            "8febe0b92fe0f73fdad9b3a17b95445b2379b5b2cc01468cf56d56ad49d23b55",
+            "4277837b0bda2ee3b50c785eef19706e593e18c4fc388093b8102da07e25e52f",
+            "1a6d5adf44e2c372f8bebb86bfec866a0a55b88418fe1150611d85da05347e07",
+            "e88ae76676824cd858cdda97ba9018351d8a0e4c4fdca4262743d6b90e9b77aa",
+            "8144d8b7ff0e600aae95815a77c33a68dbb405aeb58744e41717fe13d93aa48e",
+            "6bb2ab47221d80ae3f145b0dc67cd1a33cda6cce61e576f6914a990183f8820c",
+            "6271d91324e333b42560fcf233bf3c7a52a2f9bda33ded9bf8dc2f8d586048cc"
+          ],
+          "rechecked_count_sha256": "50a0aa538ea93fa73dabce1607d6875c3c3ecde68bfe30b1a627094e3b4f8fa2",
+          "start": "2026-10-17"
+        }
+      ],
+      "retrieved_at": "2026-11-30T15:13:54.359261+00:00",
+      "sha256": "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9",
+      "update_response_sha256s": [
+        "4421a74ac1a263bf64aeda09949956bc90c67035fd899622fb101c3756c0d1f6",
+        "4421a74ac1a263bf64aeda09949956bc90c67035fd899622fb101c3756c0d1f6"
+      ]
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9",
+    "status": "COMPLETE",
+    "summary": {
+      "agency": "Department of Veterans Affairs",
+      "amount_states": {
+        "positive": 4289,
+        "zero": 36
+      },
+      "base_date_counts": {
+        "2026-10-01": 2240,
+        "2026-10-02": 120,
+        "2026-10-03": 3,
+        "2026-10-04": 3,
+        "2026-10-05": 77,
+        "2026-10-06": 91,
+        "2026-10-07": 89,
+        "2026-10-08": 95,
+        "2026-10-09": 56,
+        "2026-10-10": 1,
+        "2026-10-11": 2,
+        "2026-10-12": 2,
+        "2026-10-13": 115,
+        "2026-10-14": 141,
+        "2026-10-15": 99,
+        "2026-10-16": 81,
+        "2026-10-17": 2,
+        "2026-10-18": 4,
+        "2026-10-19": 91,
+        "2026-10-20": 120,
+        "2026-10-21": 125,
+        "2026-10-22": 117,
+        "2026-10-23": 66,
+        "2026-10-24": 3,
+        "2026-10-25": 6,
+        "2026-10-26": 74,
+        "2026-10-27": 110,
+        "2026-10-28": 138,
+        "2026-10-29": 125,
+        "2026-10-30": 116,
+        "2026-10-31": 13
+      },
+      "classification_code_presence": {
+        "naics_present": 4325,
+        "psc_present": 4325
+      },
+      "confirmed_active_opportunities": 0,
+      "confirmed_facility_relationships": 0,
+      "performance_state_presence": {
+        "missing": 1,
+        "reported": 4324
+      },
+      "public_promotion": false,
+      "recipient_identifiers_retained": 0,
+      "scope": "Complete count-reconciled publisher new-prime-contract-award search for one awarding department and October 2026. Award amounts as reported at retrieval, not transaction totals, monthly spend, ceilings, purchasing intent or facility-level procurement.",
+      "selected_projection_sha256": "e04171130544c10d5fb21d088ebf7274bc6ef4b817300367aeed32af9187601d",
+      "stored_rows": 4325
+    },
+    "total_bytes": 1240751
+  },
+  "workflow_run": 46447704369,
+  "workflow_job": 141949545618
+}

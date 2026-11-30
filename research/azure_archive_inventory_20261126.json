@@ -1932,18 +1932,81 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "epa-frs-institutional-corroboration",
+      "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+      "kind": "publisher",
+      "observations": 420,
+      "run": 46447136897,
+      "job": 141947684108,
+      "files": [
+        {
+          "bytes": 172032,
+          "path": "projection.sqlite3",
+          "sha256": "485be028a5141676b2f73f5cfc7938067e4052b5df7aca06a6b8da3ecb50503c"
+        },
+        {
+          "bytes": 4482,
+          "path": "audit.json",
+          "sha256": "b72374d5b6e670908e37ddf0c7c2052c364e7783515d26540971f34dc00392bb"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "usaspending-federal-contract-awards",
+      "source_sha256": "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9",
+      "kind": "publisher",
+      "observations": 4325,
+      "run": 46447704369,
+      "job": 141949545618,
+      "files": [
+        {
+          "bytes": 1232896,
+          "path": "projection.sqlite3",
+          "sha256": "1984b0e712ce8d525b39e8938c58da32525f02283410ce74ae7956a2a452399d"
+        },
+        {
+          "bytes": 7855,
+          "path": "audit.json",
+          "sha256": "851081825c82e3655456630fc142e945c77f5ac8cd22660d2bad1e6ae53935d5"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "usaspending-federal-contract-awards",
+      "source_sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5",
+      "kind": "publisher",
+      "observations": 161,
+      "run": 46447704369,
+      "job": 141949545687,
+      "files": [
+        {
+          "bytes": 65536,
+          "path": "projection.sqlite3",
+          "sha256": "3d3aab2fabfd60cbef4c39d26ac2195a467e63e200831edd07b619c65e51f919"
+        },
+        {
+          "bytes": 3712,
+          "path": "audit.json",
+          "sha256": "ea5f4bebb227d6e6db83a176653f510f2d850823b878382d5a70b392913f86b1"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 63,
-    "source_observations": 118053548,
+    "publisher_releases": 66,
+    "source_observations": 118058454,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 230,
-    "payload_bytes": 10961430707,
+    "payload_files": 236,
+    "payload_bytes": 10962917220,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

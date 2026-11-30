@@ -1,0 +1,160 @@
+{
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_candidate_pairs": 421,
+    "restored_registry_rows": 420,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 172032,
+        "path": "projection.sqlite3",
+        "sha256": "485be028a5141676b2f73f5cfc7938067e4052b5df7aca06a6b8da3ecb50503c"
+      },
+      {
+        "bytes": 4482,
+        "path": "audit.json",
+        "sha256": "b72374d5b6e670908e37ddf0c7c2052c364e7783515d26540971f34dc00392bb"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "epa-frs-institutional-corroboration",
+    "payload_prefix": "CMS Facility Demo/source-releases/epa-frs-institutional-corroboration/v1/4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "documentation": "https://echo.epa.gov/tools/data-downloads/frs-download-summary",
+      "identity": {
+        "directory_pins": {
+          "dialysis": {
+            "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+            "release": "2026-10-28",
+            "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+            "source_rows": 7471
+          },
+          "hospital": {
+            "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+            "release": "2026-11-12",
+            "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+            "source_rows": 5435
+          },
+          "long-term-hospital": {
+            "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+            "release": "2026-09-23",
+            "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+            "source_rows": 311
+          },
+          "nursing": {
+            "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+            "release": "2026-10-28",
+            "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+            "source_rows": 14686
+          },
+          "rehabilitation": {
+            "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+            "release": "2026-09-23",
+            "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+            "source_rows": 1222
+          }
+        },
+        "projector_version": 1,
+        "raw_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+        "scope": "source_native_registry_with_exact_institutional_candidates"
+      },
+      "kind": "epa_frs_selected_registry_projection",
+      "raw_source": {
+        "bytes": 375711220,
+        "documentation": "https://echo.epa.gov/tools/data-downloads/frs-download-summary",
+        "etag": "\"1664e5f4-6615d3fd3ef8b\"",
+        "last_modified": "Sat, 28 Nov 2026 21:56:30 GMT",
+        "retrieved_at": "2026-11-30T15:10:41.081349+00:00",
+        "sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+        "title": "ECHO FRS facilities and linkages subset",
+        "url": "https://echo.epa.gov/files/echodownloads/frs_downloads.zip"
+      },
+      "retrieved_at": "2026-11-30T15:12:15.475368+00:00",
+      "sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+    "status": "COMPLETE",
+    "summary": {
+      "ambiguous_candidate_pairs": 21,
+      "by_provider_family": {
+        "dialysis": 11,
+        "hospital": 271,
+        "nursing": 139
+      },
+      "candidate_pair_rows": 421,
+      "confirmed_current_compliance": 0,
+      "confirmed_property_links": 0,
+      "directory_dispositions": {
+        "eligible": 28415,
+        "excluded_ineligible_identity": 710
+      },
+      "distinct_provider_keys": 411,
+      "excluded_without_healthcare_code": 195,
+      "members": {
+        "FRS_FACILITIES.csv": {
+          "bytes": 402663085,
+          "crc32": "57c8043f"
+        },
+        "FRS_NAICS_CODES.csv": {
+          "bytes": 106250316,
+          "crc32": "75d6f344"
+        },
+        "FRS_PROGRAM_LINKS.csv": {
+          "bytes": 640601206,
+          "crc32": "6bf0fee8"
+        }
+      },
+      "name_address_candidates_before_healthcare_code": 615,
+      "one_to_one_candidate_pairs": 400,
+      "public_promotion": false,
+      "registry_program_acronym_pairs": 715,
+      "reported_naics_associations": 501,
+      "reported_program_link_source_rows": 784,
+      "retained_names_addresses_contacts_coordinates": 0,
+      "retained_program_identifiers": 0,
+      "scope": "Exact name, street, city, state and ZIP5 source-text corroboration; whitespace/case normalization only; healthcare NAICS 621-623. Registry rows are source-native records, pairs are candidates. No building, ownership, present compliance, equipment or active permit inferred.",
+      "source_rows": {
+        "FRS_FACILITIES.csv": {
+          "exact_identity_candidate": 615,
+          "input": 3385065,
+          "no_eligible_exact_identity": 3384450
+        },
+        "FRS_NAICS_CODES.csv": {
+          "input": 2225853,
+          "matched_healthcare_code": 584,
+          "no_qualifying_healthcare_code": 274,
+          "outside_matched_registry": 2224995
+        },
+        "FRS_PROGRAM_LINKS.csv": {
+          "input": 4539249,
+          "outside_eligible_registry": 4538465,
+          "reported_program_link_row": 784
+        }
+      },
+      "stored_rows": 420
+    },
+    "total_bytes": 176514
+  },
+  "workflow_run": 46447136897,
+  "workflow_job": 141947684108
+}

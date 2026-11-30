@@ -1037,7 +1037,29 @@
     },
     {
       "id": "FS-060",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "usaspending-federal-contract-awards"
+        ],
+        "release_observations": 4486,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 2,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46447704369
+        ],
+        "archive_readback_run": 46447704369,
+        "limit": "4,325 VA and 161 HHS new prime-contract award observations for October 2026; each agency cohort reconciled to independent publisher count and recovered. Award-level values, not spending transactions, open bids, recipient identity, healthcare-site attribution or complete national procurement. Public/commercial reuse pending.",
+        "scope": "Independently recovered private projection; no public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private contract awards"
+      }
     },
     {
       "id": "FS-061",
@@ -1049,23 +1071,26 @@
       "historical_qualification_status": "discovered_not_tested",
       "private_archive_evidence": {
         "ledger": "research/azure_archive_inventory_20261126.json",
-        "consolidated_audit_run": 45900897912,
+        "consolidated_audit_run": null,
         "receipt_keys": [
-          "epa-frs-healthcare-aggregate"
+          "epa-frs-healthcare-aggregate",
+          "epa-frs-institutional-corroboration"
         ],
-        "release_observations": 0,
+        "release_observations": 420,
         "aggregate_source_rows_screened": 10148395,
-        "publisher_release_count": 0,
+        "publisher_release_count": 1,
         "supplemental_numeric_archive_count": 0,
         "aggregate_release_count": 1,
         "qualification_run_ids": [
-          45859977557
+          45859977557,
+          46447136897
         ],
-        "limit": "Healthcare-sector aggregate evidence, not the complete FRS register or healthcare-site identity.",
-        "scope": "Private archive evidence; observations may overlap across source releases and register entries. No new row-level public data or reuse approval.",
+        "archive_readback_run": 46447136897,
+        "limit": "Prior healthcare-sector aggregate plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending.",
+        "scope": "Independently recovered private projection; no public promotion.",
         "public_promotion": false,
-        "status": "private_aggregate_archived",
-        "display_status": "Private aggregate archived"
+        "status": "private_archive_partial",
+        "display_status": "Private FRS candidates"
       }
     },
     {
@@ -1309,6 +1334,31 @@
         "stored_candidate_rows": 5202,
         "street_addresses_retained": false,
         "unresolved_provider_rows": 1543
+      },
+      "county_membership_evidence": {
+        "evidence": "research/hospital_county_membership_20261130.json",
+        "run": 46446251036,
+        "dispositions": {
+          "candidate_county_absent_from_fema": 20,
+          "candidate_county_present_in_fema": 3639,
+          "unresolved_geography": 1543
+        },
+        "distinct_matched_counties": 1859,
+        "distinct_unmatched_candidate_counties": 8,
+        "fema_county_records": 3232,
+        "hospital_source_outcomes": 5202,
+        "input_pins": {
+          "census-hospital-range-geography-candidates": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+          "fema-nri-county-context": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524"
+        },
+        "property_risk_attributions": 0,
+        "public_promotion": false,
+        "qualified_building_links": 0,
+        "retained_provider_join_rows": 0,
+        "scope": "Exact membership of corroborated Census address-range county candidates in pinned FEMA county projection only. Not facility location, exposure, hazard score attribution, loss estimate or property identity.",
+        "sha256_recovered_payloads": 4,
+        "status": "PASS",
+        "writes": 0
       }
     },
     {
@@ -1868,7 +1918,15 @@
     },
     {
       "id": "FS-112",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "acquisition_attempt": {
+        "run": 46448560240,
+        "job": 141952586894,
+        "status": "FAILED",
+        "detail": "Texas elevator media type",
+        "stored_rows": 0,
+        "public_promotion": false
+      }
     },
     {
       "id": "FS-113",
@@ -5286,15 +5344,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 63,
-      "source_observations": 118053548,
+      "publisher_releases": 66,
+      "source_observations": 118058454,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 28722,
       "aggregate_evidence_releases": 8,
       "aggregate_source_rows_screened": 40787611,
-      "payload_files": 230,
-      "payload_bytes": 10961430707,
+      "payload_files": 236,
+      "payload_bytes": 10962917220,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -5306,7 +5364,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 230,
+    "checksum_verified_payloads_across_evidence": 236,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -5328,7 +5386,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted.",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads).",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -5421,6 +5479,29 @@
     },
     "latest_census_geography_acquisition_run": 46442998008,
     "latest_fema_county_acquisition_run": 46443435926,
-    "consolidated_metadata_audit_for_230": "pending"
+    "consolidated_metadata_audit_for_230": {
+      "status": "PASS",
+      "run": 46444807072,
+      "job": 141939484641,
+      "totals": {
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10961430707,
+        "payload_files": 230,
+        "publisher_releases": 63,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118053548,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
+    "consolidated_metadata_audit_for_236": "pending",
+    "latest_frs_institutional_run": 46447136897,
+    "latest_federal_awards_run": 46447704369
   }
 }
