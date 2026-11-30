@@ -142,6 +142,17 @@
       ],
       "limit": "Organizational role rows only; excludes individual owners; no legal title or current operational control.",
       "display_status": "Private archive (partial)"
+    },
+    "FS-053": {
+      "status": "private_archive_partial",
+      "keys": [
+        "irs-eo-bmf-healthcare-organizations"
+      ],
+      "limit": "November 2026 IRS EO BMF healthcare-related organization selection; filing state and reported tax values only. Names, addresses and contacts excluded. No established physical-site links or legal property ownership; public reuse review pending.",
+      "display_status": "Private archive (partial)",
+      "qualification": "private_organizational_projection_qualified",
+      "archive_readback_run": 46424938369,
+      "consolidated_audit_run": null
     }
   }
 }
