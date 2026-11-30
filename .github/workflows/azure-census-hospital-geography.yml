@@ -1,0 +1,63 @@
+name: FacilitySignal private Census hospital geography candidates
+on:
+  pull_request:
+    paths:
+      - scripts/archive_census_hospital_geography.py
+      - tests/test_archive_census_hospital_geography.py
+      - .github/workflows/azure-census-hospital-geography.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_census_hospital_geography.py
+      - tests/test_archive_census_hospital_geography.py
+      - .github/workflows/azure-census-hospital-geography.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-census-hospital-geography-archive
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p '*census_hospital_geography.py' -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Acquire all eligible hospital address-range candidates and independently recover
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_census_hospital_geography --receipt "$RUNNER_TEMP/census-hospital-geography-receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: facilitysignal-census-hospital-geography-aggregate-receipt
+          path: ${{ runner.temp }}/census-hospital-geography-receipt.json
+          retention-days: 30
+          if-no-files-found: warn
