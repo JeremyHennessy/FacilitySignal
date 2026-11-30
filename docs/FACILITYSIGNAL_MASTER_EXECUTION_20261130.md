@@ -61,3 +61,7 @@ Overall program remains PARTIAL. Next qualified work: privately reconcile candid
 - PR #240 recovered complete October 2026 new-prime-contract agency cohorts: VA 4,325 and HHS 161 (46447704369). Award observations are not transactions, active opportunities or site attribution.
 - PR #241 Texas elevator actual archive stopped at unexpected response media type (46448560240); no qualified receipt or source count. Preserve failure and investigate official export response without relaxing validation indiscriminately.
 - This batch pins six new independently recovered payloads: 236 total, 66 publisher releases, 118,058,454 source observations, 28,722 separate derived candidates. New consolidated inventory and live source-register visual acceptance remain mandatory. No new public row promotion.
+
+### Six independently recovered source projections — November 30
+
+236-file metadata audit 46450166500 PASS without payload digest recomputation. HRSA awarded/active program cohorts (70,012/17,854 source observations, 136/30 exact institutional text candidate pairs), EPA RCRA/NPDES program keys (118/12, 705/34 historical table-year count rows), Minnesota boiler/elevator registry candidates (11/6), independently recovered in 46455665592, 46455730259 and 46456660211. No confirmed provider/property links, financial attribution, or repeat transfer. Candidate pins 248 payloads, 72 publisher releases, 118146467 observations and 10971634230 bytes. Consolidated audit and live visual acceptance pending. Prior aggregate grains preserved; no public row promotion.

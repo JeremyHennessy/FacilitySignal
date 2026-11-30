@@ -1995,18 +1995,144 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "hrsa-grants-program-cohorts",
+      "source_sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c",
+      "kind": "publisher",
+      "observations": 70012,
+      "run": 46455665592,
+      "job": 141977940721,
+      "files": [
+        {
+          "bytes": 6782976,
+          "path": "projection.sqlite3",
+          "sha256": "dc0f661232cf2414e1f9ad691be9ea76a355b5b75a4e496ba0eb80e96cd13b6e"
+        },
+        {
+          "bytes": 6480,
+          "path": "audit.json",
+          "sha256": "7c662573877d8dac3aedc65689f3ddfbe555966a35c4272cf01853bbe5e29676"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "hrsa-grants-program-cohorts",
+      "source_sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5",
+      "kind": "publisher",
+      "observations": 17854,
+      "run": 46455665592,
+      "job": 141977940722,
+      "files": [
+        {
+          "bytes": 1699840,
+          "path": "projection.sqlite3",
+          "sha256": "c7d74e7b1cbde8d035ff3c0c6cb0fdeb8683a861389276595b5cb9bd4846ca7c"
+        },
+        {
+          "bytes": 6422,
+          "path": "audit.json",
+          "sha256": "fe6384cfd1072c1e567ae7b15646e4eeccc8b8cda60a8782d4adf0e60453c039"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "epa-rcra-institutional-history",
+      "source_sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6",
+      "kind": "publisher",
+      "observations": 118,
+      "run": 46455730259,
+      "job": 141978201309,
+      "files": [
+        {
+          "bytes": 131072,
+          "path": "projection.sqlite3",
+          "sha256": "0e41016d90a800235f40da9e6fda357727d729cdc810b17f35bf6cba230a8c3d"
+        },
+        {
+          "bytes": 5361,
+          "path": "audit.json",
+          "sha256": "54a8a1b995e76546427f4c5687b9c4e4851153296352991b8a94e649e62c82bf"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "epa-npdes-institutional-history",
+      "source_sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335",
+      "kind": "publisher",
+      "observations": 12,
+      "run": 46455730259,
+      "job": 141978201468,
+      "files": [
+        {
+          "bytes": 36864,
+          "path": "projection.sqlite3",
+          "sha256": "29796a9568763ace57d726158ade1004e2192fdae0cb56330efac90772868600"
+        },
+        {
+          "bytes": 6596,
+          "path": "audit.json",
+          "sha256": "0f5c4360f44a6dbdd929bdf06e6f61a101f99641e79828afd188161f0f35edd3"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "mn-boiler-institutional-candidates",
+      "source_sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+      "kind": "publisher",
+      "observations": 11,
+      "run": 46456660211,
+      "job": 141981535469,
+      "files": [
+        {
+          "bytes": 16384,
+          "path": "projection.sqlite3",
+          "sha256": "6d9b781eaff7085c12c965e3efe0975c65a2be1907c7fbdc658285e3be035305"
+        },
+        {
+          "bytes": 4635,
+          "path": "audit.json",
+          "sha256": "ae9f064fb6a96983ea9193699e3feda2dda6da5faca10ed0b42563202b6eaa9d"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "mn-elevator-institutional-candidates",
+      "source_sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+      "kind": "publisher",
+      "observations": 6,
+      "run": 46456660211,
+      "job": 141981535406,
+      "files": [
+        {
+          "bytes": 16384,
+          "path": "projection.sqlite3",
+          "sha256": "ca77f58c85c0b020bf830c31dd32313dcff4124adc7c92ebc73749c955dde735"
+        },
+        {
+          "bytes": 3996,
+          "path": "audit.json",
+          "sha256": "fdb8b0c3eb4935bde239b11e93cce48a18c7c4afb5c3abb11dbeac36b93b656b"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 66,
-    "source_observations": 118058454,
+    "publisher_releases": 72,
+    "source_observations": 118146467,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 236,
-    "payload_bytes": 10962917220,
+    "payload_files": 248,
+    "payload_bytes": 10971634230,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

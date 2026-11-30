@@ -5,10 +5,10 @@ class ArchiveInventoryTests(unittest.TestCase):
     def setUp(self): self.ledger=json.loads(audit.LEDGER.read_text())
     def test_counts_and_grain(self):
         t=audit.totals(self.ledger)
-        self.assertEqual(t["publisher_releases"],66)
-        self.assertEqual(t["source_observations"],118058454)
+        self.assertEqual(t["publisher_releases"],72)
+        self.assertEqual(t["source_observations"],118146467)
         self.assertEqual(t["derived_candidate_observations"],28722)
-        self.assertEqual(t["payload_files"],236)
+        self.assertEqual(t["payload_files"],248)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
@@ -97,4 +97,15 @@ class ArchiveInventoryTests(unittest.TestCase):
             national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
             audit.source_matches(rec,pin,national)
             bad=copy.deepcopy(rec);bad["summary"]["stored_rows"]+=1
+            with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
+
+    def test_six_new_exact_recoveries(self):
+        proofs=json.loads((audit.ROOT/"research/grants_epa_mn_six_recovery_receipts_20261130.json").read_text())["proofs"]
+        self.assertEqual(len(proofs),6)
+        for proof in proofs:
+            rec=proof["receipt"]
+            pin=next(x for x in self.ledger["receipts"] if x["key"]==rec["key"] and x["source_sha256"]==rec["source_sha256"])
+            national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+            audit.source_matches(rec,pin,national)
+            bad=copy.deepcopy(rec);bad["summary"]["candidate_pair_rows"]+=1
             with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
