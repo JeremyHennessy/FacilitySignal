@@ -1,0 +1,61 @@
+name: FacilitySignal private USGS hospital structures
+on:
+  pull_request:
+    paths:
+      - scripts/archive_usgs_hospital_structures.py
+      - tests/test_usgs_hospital_structures.py
+      - .github/workflows/azure-usgs-hospital-structures.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_usgs_hospital_structures.py
+      - tests/test_usgs_hospital_structures.py
+      - .github/workflows/azure-usgs-hospital-structures.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-usgs-hospital-structures
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_usgs_hospital_structures.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Acquire exact hospital feature scope and independently restore
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_usgs_hospital_structures --receipt "$RUNNER_TEMP/usgs-structures.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usgs-structures-aggregate-recovery
+          path: ${{ runner.temp }}/usgs-structures.json
+          retention-days: 30
+          if-no-files-found: error
