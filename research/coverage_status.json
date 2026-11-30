@@ -795,7 +795,42 @@
     },
     {
       "id": "FS-052",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "receipt_keys": [
+          "irs-990-healthcare-filing-index"
+        ],
+        "release_observations": 12953,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46431567681
+        ],
+        "archive_readback_run": 46431567681,
+        "limit": "2026 annual filing-index observations only, with exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established. 2025 index failed source-stability qualification; 11,015 additional cohort rows had unrecognized filing locators and were excluded. Public/commercial reuse pending.",
+        "scope": "Independent private filing-index projection; 2026 only. No public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private archive (partial)"
+      },
+      "latest_filing_index_projection": {
+        "evidence": "research/irs_990_index_archives_20261130.json",
+        "index_year": 2026,
+        "input_rows": 516019,
+        "stored_rows": 12953,
+        "distinct_matched_bmf_eins": 11704,
+        "source_sha256": "4c641a304b2678478427663d68efafc62347a77209618a258b10099b7a550e7f",
+        "raw_index_sha256": "230455b11cd96958313f1c2dcf7d4389baef94f69365a7e637fe25d4d55f39d3",
+        "run": 46431567681,
+        "independent_restore": "PASS",
+        "public_promotion": false,
+        "year_2025_status": "FAILED_SOURCE_STABILITY"
+      }
     },
     {
       "id": "FS-053",
@@ -4797,15 +4832,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 60,
-      "source_observations": 118017900,
+      "publisher_releases": 61,
+      "source_observations": 118030853,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 23520,
       "aggregate_evidence_releases": 8,
       "aggregate_source_rows_screened": 40787611,
-      "payload_files": 222,
-      "payload_bytes": 10949051158,
+      "payload_files": 224,
+      "payload_bytes": 10951131422,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -4817,7 +4852,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 222,
+    "checksum_verified_payloads_across_evidence": 224,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -4839,7 +4874,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS and HRSA publisher projections (six files). Counts are source observations, not distinct facilities or organizations; no public row promotion.",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2026 IRS filing-index projections (eight files). Counts are source observations, not distinct facilities or organizations; no public row promotion.",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -4865,6 +4900,29 @@
     },
     "latest_hrsa_acquisition_run": 46430380119,
     "latest_hrsa_acquisition_job": 141888512024,
-    "consolidated_metadata_audit_for_222": "pending"
+    "consolidated_metadata_audit_for_222": {
+      "status": "PASS",
+      "run": 46430991397,
+      "job": 141890637399,
+      "totals": {
+        "publisher_releases": 60,
+        "source_observations": 118017900,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587,
+        "derived_candidate_observations": 23520,
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "payload_files": 222,
+        "payload_bytes": 10949051158,
+        "derived_institutional_observations": 101534,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "derived_enrollment_corroboration_rows": 40709
+      },
+      "payload_sha256_recomputed": false
+    },
+    "latest_irs_990_index_run": 46431567681,
+    "latest_irs_990_index_job": 141892671339,
+    "consolidated_metadata_audit_for_224": "pending"
   }
 }

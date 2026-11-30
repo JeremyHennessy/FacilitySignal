@@ -164,6 +164,17 @@
       "qualification": "private_fixed_site_projection_qualified",
       "archive_readback_run": 46430380119,
       "consolidated_audit_run": null
+    },
+    "FS-052": {
+      "status": "private_archive_partial",
+      "keys": [
+        "irs-990-healthcare-filing-index"
+      ],
+      "limit": "2026 annual filing-index observations only, with exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established. 2025 index failed source-stability qualification; 11,015 additional cohort rows had unrecognized filing locators and were excluded. Public/commercial reuse pending.",
+      "display_status": "Private archive (partial)",
+      "qualification": "private_filing_index_projection_qualified",
+      "archive_readback_run": 46431567681,
+      "consolidated_audit_run": null
     }
   }
 }

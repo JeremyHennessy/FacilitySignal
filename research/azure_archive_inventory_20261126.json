@@ -1848,18 +1848,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "irs-990-healthcare-filing-index",
+      "source_sha256": "4c641a304b2678478427663d68efafc62347a77209618a258b10099b7a550e7f",
+      "kind": "publisher",
+      "observations": 12953,
+      "run": 46431567681,
+      "job": 141892671339,
+      "files": [
+        {
+          "bytes": 2076672,
+          "path": "projection.sqlite3",
+          "sha256": "828c7d25b5e8ba0ac068f1a9c0be265a4ba22da3201fdb0bf9a58adc7e81075e"
+        },
+        {
+          "bytes": 3592,
+          "path": "audit.json",
+          "sha256": "aaf578f8dcfc44a735bdaf6dbc8b6a9a977de09160047e2a5f2b187448673761"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 60,
-    "source_observations": 118017900,
+    "publisher_releases": 61,
+    "source_observations": 118030853,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 23520,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 222,
-    "payload_bytes": 10949051158,
+    "payload_files": 224,
+    "payload_bytes": 10951131422,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
