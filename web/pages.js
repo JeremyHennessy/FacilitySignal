@@ -932,9 +932,13 @@ function cells(view,s,r,f){const v=k=>value(r,f,k);if(view==="citations")return 
 async function directory(view,p,signal,epoch){
     const sources=view==="facilities"?providerSources():citationSources();
     const s=sources.find(s=>s.key===p.source)||sources[0];
+    const validSource=!p.source||p.source===s.key;
     p={...p,source:s.key,field:p.field||(view==="citations"?"id":"name")};
     title(view==="facilities"?"Facilities":"Nursing home citations",view==="facilities"?"Browse qualified public Care Compare provider records. Source-scoped records are not resolved physical facilities.":"Historical health or fire citation source-row totals grouped by reported CCN and state. These are not open deficiencies or inspection event counts.");
     app.append(formFor(view,p,sources));
+    if(view==="facilities"&&validSource&&Object.hasOwn(historicalCapacityPins,s.key)&&(!p.state||states.includes(p.state))){
+        app.append(add(el("div",undefined,"links"),anchor("Search historical available beds",route("historical-capacity",{source:s.key,state:p.state}))));
+    }
     const status=el("div","Loading qualified public source projection…","notice");app.append(status);
     try{
         const {rows,f,page,total,release}=await query(s,p,signal);if(epoch!==sequence)return;
@@ -1013,7 +1017,8 @@ function historicalCapacityForRecord(evidence,r){
 }
 async function historicalCapacityDiscovery(p,signal,epoch){
     title("Historical available beds","Find providers in the published FY2024 CMS cost-report subset by one report form and one exact fiscal period reported by at least two matched providers nationwide. Period-end available beds are not current capacity, occupancy or evidence about a physical site.");
-    app.append(add(el("div",undefined,"links"),anchor("Capacity explorer (directory measures)",route("capacity")),anchor("Open saved portfolio",route("saved-portfolio"))));
+    const nav=add(el("div",undefined,"links"),anchor("Capacity explorer (directory measures)",route("capacity")),anchor("Open saved portfolio",route("saved-portfolio")));
+    app.append(nav);
     const sources=providerSources().filter(s=>Object.hasOwn(historicalCapacityPins,s.key));
     const category=el("form",undefined,"toolbar historical-capacity-source");
     category.append(options("Cost-report form","source",[["","Choose one form"],...sources.map(s=>[s.key,s.key==="hospital"?"Hospital":"Skilled nursing"])],p.source||""),
@@ -1038,6 +1043,7 @@ async function historicalCapacityDiscovery(p,signal,epoch){
         status.textContent="Invalid fiscal period, jurisdiction, evidence, minimum or page. A minimum cannot be used with not-reported values.";
         return;
     }
+    nav.append(anchor("Open "+(source.key==="hospital"?"hospital":"nursing-home")+" provider directory",route("facilities",{source:source.key,state})));
     try{
         const pin=historicalCapacityPins[source.key],evidence=await historicalCapacityEvidence(source,signal);
         if(epoch!==sequence||signal.aborted)return;

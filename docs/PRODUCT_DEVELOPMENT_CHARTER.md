@@ -131,3 +131,7 @@ Use the existing collapsed ST108 examples, not a new equipment workflow. The mig
 ### Historical hospital property-cost scope — 2026-11-29 UTC
 
 Add a handoff from Hospital infrastructure to a collapsed documentary explanation in Financial report research. CMS-2552-10 historical instructions distinguish Worksheet A lines 6–10 and the three accounting columns tested by the #202 profiler; column 7 is a different adjusted measure. The test verifies logic on synthetic fixtures, not report-specific applicability or any actual archived totals. Do not impute zero from missing archive data, publish money, identify purchases, market-value estimates, or infer vendors/contracts or installed equipment. No new data ingestion, storage or application workflow.
+
+### Provider directory to historical bed search — 2026-11-30 UTC
+
+From the public hospital or nursing-home directory, open the existing qualified historical cost-report search with only the matching form and jurisdiction carried over. Fiscal dates and any historical measure threshold remain explicit choices; directory text searches and current reported capacity are not historical filters. The history view links back to the matching public directory. Other families and malformed scopes get no shortcut. No new source data, money, storage, or capacity attribution.
