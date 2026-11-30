@@ -32,6 +32,8 @@ jobs:
       - run: python -m unittest discover -s tests -p test_fema_nri_counties.py -v
       - name: Verify live metadata contract without storage credentials
         run: python -m scripts.archive_fema_nri_counties --schema-only
+      - name: Diagnose bounded publisher query transport
+        run: python -m scripts.archive_fema_nri_counties --query-diagnostic
   archive:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'

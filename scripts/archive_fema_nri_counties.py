@@ -33,7 +33,7 @@ NUM = ["RISK_SCORE","EAL_SCORE","EAL_VALB"] + [f"{h}_RISKS" for h in HAZARDS] + 
 FIELDS = ["OBJECTID", *TEXT, *NUM]
 MAX_ROWS = 5000
 MAX_BYTES = 5_000_000
-CHUNK = 350
+CHUNK = 75
 RATINGS = {"Very High","Relatively High","Relatively Moderate","Relatively Low","Very Low"}
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -214,8 +214,36 @@ def run(store,national,root):
     return {"receipt":rec,"independent_restore":{"status":"PASS","restored_counties":n,
              "checksum_files":2,"sqlite_integrity":"passed","public_promotion":False}}
 
+def query_diagnostic():
+    """Bounded public request checks; never log returned county records."""
+    raw,_=get();metadata_contract(raw)
+    def attempt(stage, params):
+        try:
+            payload,h=get(params)
+            print("NRI_QUERY_DIAGNOSTIC",json.dumps({"stage":stage,"status":"PASS","sha256":h,
+                  "count":payload.get("count"),"ids":len(payload.get("objectIds",[])),
+                  "features":len(payload.get("features",[]))},sort_keys=True),flush=True)
+            return payload
+        except Exception as e:
+            print("NRI_QUERY_DIAGNOSTIC",json.dumps({"stage":stage,"status":"FAIL",
+                  "type":type(e).__name__,"http_status":getattr(e,"code",None)},sort_keys=True),flush=True)
+            raise
+    count=attempt("count",{"where":"1=1","returnCountOnly":"true"})
+    ids=attempt("ids",{"where":"1=1","returnIdsOnly":"true"})
+    values=sorted(ids["objectIds"])
+    require(len(values)==count["count"] and 0<len(values)<=MAX_ROWS,"NRI diagnostic membership")
+    for n in (1,CHUNK):
+        group=values[:n]
+        payload=attempt("page_"+str(n),{"objectIds":",".join(map(str,group)),
+                      "outFields":",".join(FIELDS),"returnGeometry":"false"})
+        require(len(payload["features"])==len(group),"NRI diagnostic page count")
+        for row in payload["features"]:
+            validate_row(row["attributes"])
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--receipt",type=Path);p.add_argument("--schema-only",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--receipt",type=Path);p.add_argument("--schema-only",action="store_true");p.add_argument("--query-diagnostic",action="store_true");a=p.parse_args()
+    if a.query_diagnostic:
+        query_diagnostic();return
     if a.schema_only:
         meta,raw_sha=get()
         diffs=schema_differences(meta)
