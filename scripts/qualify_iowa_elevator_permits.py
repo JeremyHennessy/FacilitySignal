@@ -5,6 +5,7 @@ import io
 import json
 import re
 import urllib.request
+from urllib.parse import urlsplit, parse_qs
 from collections import Counter
 
 COLUMNS="https://idh-be.iowa.gov/api/v1/datasets/630/columns.json"
@@ -18,14 +19,26 @@ def require(ok,message):
     if not ok:
         raise ValueError(message)
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self,*args,**kwargs):
-        raise ValueError("Iowa unexpected redirect")
+def export_location(original, location):
+    p=urlsplit(location)
+    leaf="columns.json" if original==COLUMNS else "rows.csv" if original==CSV else None
+    if not leaf or p.scheme!="https" or p.netloc!="storage.googleapis.com" or p.fragment or p.path!="/iowa-datahub-prod/iowa-datahub-exports/datasets/630/"+leaf:
+        return False
+    q=parse_qs(p.query)
+    return all(k in q for k in ("X-Goog-Algorithm","X-Goog-Credential","X-Goog-Date","X-Goog-Expires","X-Goog-SignedHeaders","X-Goog-Signature")) and q["X-Goog-Algorithm"]==["GOOG4-RSA-SHA256"]
+
+class PublisherRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        # The public publisher's documented export endpoint supplies a temporary
+        # signed GCS attachment. Only its exact Iowa dataset path may be followed.
+        # Never persist or log the signed query, nor follow additional redirects.
+        require(req.full_url in (COLUMNS,CSV) and export_location(req.full_url,newurl),"Iowa unexpected redirect")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 def get(url,allowed,limit):
     req=urllib.request.Request(url,headers={"User-Agent":"FacilitySignal public source qualification","Accept":", ".join(allowed),"Accept-Encoding":"identity"})
-    with urllib.request.build_opener(NoRedirect()).open(req,timeout=90) as res:
-        require(res.status==200 and res.geturl()==url and res.headers.get("Content-Encoding","identity").lower()=="identity","Iowa response identity")
+    with urllib.request.build_opener(PublisherRedirect()).open(req,timeout=90) as res:
+        require(res.status==200 and (res.geturl()==url or export_location(url,res.geturl())) and res.headers.get("Content-Encoding","identity").lower()=="identity","Iowa response identity")
         require(res.headers.get_content_type() in allowed,"Iowa unexpected media")
         raw=res.read(limit+1)
         require(0<len(raw)<=limit,"Iowa response size")
