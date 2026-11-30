@@ -5,6 +5,7 @@ Schema/aggregate qualification is not an institutional projection or archival re
 import argparse
 import csv
 import hashlib
+import io
 import json
 import tempfile
 import urllib.request
@@ -98,9 +99,36 @@ def inspect_dictionary(path, headers):
     finally:
         book.close()
 
+def inspect_header_prefix():
+    # Stop reading after the first bounded CSV record; never download the full
+    # publisher file again solely to diagnose a header assertion.
+    request = urllib.request.Request(CSV, headers={"Range": "bytes=0-65535",
+                                                     "Accept-Encoding": "identity"})
+    with urllib.request.build_opener(NoRedirect).open(request, timeout=45) as response:
+        require(response.status in (200, 206) and response.geturl() == CSV, "response")
+        if response.status == 206:
+            require(response.headers.get("Content-Range", "").startswith("bytes 0-"), "range")
+        require(response.headers.get("Content-Encoding", "identity").lower() == "identity", "encoding")
+        prefix = response.read(65536)
+        require(b"\n" in prefix, "prefix line")
+        # Only inspect first physical line. Report shape, not arbitrary cell values.
+        line = prefix.split(b"\n",1)[0].decode("utf-8-sig")
+        require(len(line) < 65535, "header bound")
+        header = next(csv.reader(io.StringIO(line), strict=True))
+        return {"http_status": response.status, "bytes_read": len(prefix),
+                "prefix_sha256": hashlib.sha256(prefix).hexdigest(),
+                "header_columns": len(header),
+                "blank_ordinals": [i+1 for i,x in enumerate(header) if not x.strip()],
+                "max_header_length": max(map(len,header), default=0),
+                "overlength_ordinals": [i+1 for i,x in enumerate(header) if len(x)>150],
+                "duplicate_normalized_count": len(header)-len({x.strip().casefold() for x in header}),
+                "line_delimiter_counts": {"commas":line.count(","),"tabs":line.count("\t"),"semicolons":line.count(";")},
+                "etag":response.headers.get("ETag"),"last_modified":response.headers.get("Last-Modified")}
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--audit", type=Path, required=True)
+    p.add_argument("--header-only", action="store_true")
     args = p.parse_args()
     result = {"source_id": "FS-061", "cohort": "active_grants",
               "retrieved_at": datetime.now(timezone.utc).isoformat(),
@@ -109,6 +137,17 @@ def main():
               "status": "not_qualified", "institutional_rows_retained": 0,
               "azure_bytes_written": 0, "public_row_release": False,
               "scope": "CSV structural screening and candidate dictionary label alignment only; no grant grain, recipient type, facility linkage or monetary semantics inferred."}
+    if args.header_only:
+        result["scope"] = "Bounded prefix diagnosis only; no source qualification"
+        try:
+            result["header_diagnostic"] = inspect_header_prefix()
+            result["status"] = "header_diagnostic_complete"
+        except Exception as exc:
+            result["error_class"] = type(exc).__name__
+            if isinstance(exc, urllib.error.HTTPError): result["http_status"] = exc.code
+        args.audit.write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
+        print(json.dumps(result))
+        return 0 if result["status"] == "header_diagnostic_complete" else 1
     try:
         with tempfile.TemporaryDirectory(prefix="fs-hrsa-grants-") as tmp:
             d, c = Path(tmp)/"metadata.xlsx", Path(tmp)/"active.csv"
