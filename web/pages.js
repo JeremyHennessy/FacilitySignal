@@ -183,7 +183,7 @@ async function countyPlanningReference(signal,epoch){
             const page=Math.max(1,Number(p.county_page||1)),start=(page-1)*pageSize,visible=rows.slice(start,start+pageSize);
             status.textContent=N.format(rows.length)+" matching county records · "+hazards[idx][1]+(rows.length?" · page "+page+" of "+Math.ceil(rows.length/pageSize):"");
             status.dataset.total=String(rows.length);status.dataset.ready="true";
-            if(visible.length){const wrap=table(["County / equivalent","State","FIPS","Publisher rating"],visible.map(r=>[r[2]+(r[3]?" · "+r[3]:""),r[1],r[0],literal(r[4][idx])]),true);wrap.classList.add("county-reference-results");wrap.setAttribute("aria-label","County planning ratings, scroll horizontally");section.append(wrap)}
+            if(visible.length){const wrap=table(["County / equivalent","Publisher rating"],visible.map(r=>[add(el("div"),el("span",r[2]+(r[3]?" · "+r[3]:"")),el("small",r[1]+" · FIPS "+r[0],"county-reference-identity")),literal(r[4][idx])]),true);wrap.classList.add("county-reference-results");wrap.setAttribute("aria-label","County planning ratings");section.append(wrap)}
             else section.append(el("div",rows.length?"Page outside matching records. Return to first page.":"No matching county records. Missing evidence is not low risk.","empty"));
             if(rows.length>pageSize||page>1){const pager=el("div",undefined,"pager"),params={topic:"counties",state,hazard,rating,county_q:query};if(page>1)pager.append(anchor("First page",route(view,{...params,county_page:1})),anchor("Previous",route(view,{...params,county_page:page-1})));if(start+pageSize<rows.length)pager.append(anchor("Next",route(view,{...params,county_page:page+1})));section.append(pager)}
         }

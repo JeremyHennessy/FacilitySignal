@@ -537,6 +537,9 @@ def county_reference_entry(ctx,base,width,query):
     box.get_by_role("button",name="Apply county filters").click()
     expect(status).to_have_attribute("data-total","1")
     assert page.locator(".county-reference-results tbody tr").count()==1
+    assert "FIPS 36061" in page.locator(".county-reference-results tbody th[scope=row]").inner_text()
+    assert page.locator(".county-reference-results").evaluate("e=>e.scrollWidth<=e.clientWidth+1"), "county rating must not be clipped"
+    assert page.locator(".county-reference-results tbody td").last.evaluate("e=>e.getBoundingClientRect().right<=e.closest(\".county-reference-results\").getBoundingClientRect().right+1")
     expected=next(r for r in COUNTY_PACK["counties"] if r[0]=="36061")
     idx=next(i for i,h in enumerate(COUNTY_PACK["hazards"]) if h[0]=="IFLD")
     rating_code=expected[4][idx]
