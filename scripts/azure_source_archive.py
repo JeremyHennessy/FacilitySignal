@@ -37,6 +37,7 @@ KEYS.add("epa-frs-institutional-corroboration")
 KEYS.add("usaspending-federal-contract-awards")
 KEYS.add("tx-elevator-institutional-candidates")
 KEYS.add("hrsa-grants-program-cohorts")
+KEYS.add("hrsa-awarded-financial-candidates")
 KEYS.update({"epa-rcra-institutional-history","epa-npdes-institutional-history"})
 KEYS.update({"mn-boiler-institutional-candidates","mn-elevator-institutional-candidates"})
 MAX_DB=1_500_000_000
