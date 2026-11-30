@@ -1,0 +1,7 @@
+# IHS official public map — bounded qualification candidate
+
+FS-014's original IHS workbook remains separate. The official map service lists a December 2024 public view, layer 70, at https://maps.ihs.gov/hostserver/rest/services/Hosted/IHS_Health_Facilities_DEC_2024_view/FeatureServer . The official federal catalog for the distinct IHS Facility Locator lists ODbL: https://catalog.data.gov/dataset/ihs-facility-locator . That catalog license is not automatically assigned to the map view; source-specific review is pending.
+
+The credential-free workflow requests metadata twice and one count-only response, with byte limits, no retries or redirects, strict schema identity, response hashes, and aggregate-only evidence. It does not query features, geometry, addresses, individual records or sensitive locations. No canonical links or commercial publication. Actual count and schema qualification pending execution; no new source observations or Azure writes claimed.
+
+VA's separate Facilities API requires an API key (https://developer.va.gov/explore/api/va-facilities/docs); VAC3 FY2026 Q1 title evidence already exists in research/vac3_fy2026q1_title_coverage.json and was not re-downloaded. The official FY2025 VAC3 edition is a separately licensed historical quality dataset, not a replacement for the facility locator: https://catalog.data.gov/dataset/va-community-care-comparison-vac3-fy2025-all-facilities .

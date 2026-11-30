@@ -1,0 +1,34 @@
+name: FacilitySignal IHS public map count qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_ihs_public_layer.py
+      - tests/test_ihs_public_layer.py
+      - .github/workflows/ihs-public-layer.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-ihs-public-layer-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_ihs_public_layer.py -v
+      - name: Official public count and schema only
+        run: |
+          umask 077
+          python -m scripts.qualify_ihs_public_layer > "$RUNNER_TEMP/ihs-count.json"
+          cat "$RUNNER_TEMP/ihs-count.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facilitysignal-ihs-count-evidence
+          path: ${{ runner.temp }}/ihs-count.json
+          retention-days: 30
