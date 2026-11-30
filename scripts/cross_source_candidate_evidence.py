@@ -33,10 +33,16 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def native_key(values):
+def native_key(lane, values):
+    # NPDES uses an explicit empty activity-location sentinel in its pinned schema.
+    if lane == "epa-npdes":
+        require(len(values) == 2 and values[1] == "", "NPDES activity-location sentinel drift")
+        checked = values[:1]
+    else:
+        checked = values
     require(all((type(x) is int and x > 0) or
                 (isinstance(x, str) and 0 < len(x) <= 300 and not any(ord(c) < 32 for c in x))
-                for x in values), "invalid source-native candidate key")
+                for x in checked), "invalid source-native candidate key")
     return json.dumps(values, ensure_ascii=True, separators=(",", ":"))
 
 
@@ -49,7 +55,7 @@ def read_pairs(db, lane, eligible, expected):
     for row in db.execute(query):
         key = tuple(row[-3:])
         require(key in eligible, "candidate outside exact pinned eligible directory")
-        item = (lane, native_key(row[:-3]), *key)
+        item = (lane, native_key(lane, row[:-3]), *key)
         require(item not in rows, "duplicate candidate pair")
         rows.add(item)
         require(len(rows) <= expected, "candidate count exceeds receipt")
@@ -175,6 +181,9 @@ def main():
     require(not args.receipt.exists() and not args.receipt.is_symlink(), "receipt exists")
     # No provider-specific artifact in CI; only an explicitly authorized local query.
     require(not args.provider or os.environ.get("GITHUB_ACTIONS") != "true", "CI provider query forbidden")
+    if args.provider:
+        repository = Path(__file__).resolve().parents[1]
+        require(not args.receipt.resolve().is_relative_to(repository), "private provider output must be outside repository")
     os.umask(0o077)
     archive.run_key(os.environ)
     store = inv.ReadOnlyAzure(os.environ)
