@@ -39,7 +39,10 @@ def get(url,allowed,limit):
     req=urllib.request.Request(url,headers={"User-Agent":"FacilitySignal public source qualification","Accept":", ".join(allowed),"Accept-Encoding":"identity"})
     with urllib.request.build_opener(PublisherRedirect()).open(req,timeout=90) as res:
         require(res.status==200 and (res.geturl()==url or export_location(url,res.geturl())) and res.headers.get("Content-Encoding","identity").lower()=="identity","Iowa response identity")
-        require(res.headers.get_content_type() in allowed,"Iowa unexpected media")
+        media=res.headers.get_content_type()
+        require(re.fullmatch(r"[a-z0-9.+-]+/[a-z0-9.+-]+",media) is not None,"Iowa media token")
+        print("FACILITYSIGNAL_IA_TRANSPORT "+json.dumps({"endpoint":"columns" if url==COLUMNS else "rows","media_type":media,"attachment":res.headers.get("Content-Disposition","").lower().startswith("attachment"),"official_export_redirect":res.geturl()!=url},sort_keys=True),flush=True)
+        require(media in allowed,"Iowa unexpected media")
         raw=res.read(limit+1)
         require(0<len(raw)<=limit,"Iowa response size")
         length=res.headers.get("Content-Length")
