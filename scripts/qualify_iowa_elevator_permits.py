@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import re
+import zipfile
 import urllib.request
 from urllib.parse import urlsplit, parse_qs
 from collections import Counter
@@ -70,6 +71,23 @@ def schema_contract(raw):
         names.append(entry)
     return {"metadata_keys":keys,"column_metadata":names,"column_count":len(doc)}
 
+def unwrap_export(raw):
+    # The official rows.csv endpoint serves an attachment with application/zip.
+    # Read one bounded CSV member in memory; never extract paths or retain raw rows.
+    if not raw.startswith(b"PK\x03\x04"):
+        return raw,False
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        members=z.infolist()
+        require(1<=len(members)<=3,"Iowa ZIP member count")
+        require(all(not m.is_dir() and "/" not in m.filename and "\\" not in m.filename and not (m.flag_bits&1) and m.file_size<=MAX_BYTES for m in members),"Iowa ZIP unsafe member")
+        csv_members=[m for m in members if re.fullmatch(r"[A-Za-z0-9 _.-]+\.csv",m.filename,re.I)]
+        require(len(csv_members)==1,"Iowa ZIP CSV member count")
+        require(all(m==csv_members[0] or re.fullmatch(r"[A-Za-z0-9 _.-]+\.(json|txt)",m.filename,re.I) for m in members),"Iowa ZIP unexpected member")
+        with z.open(csv_members[0]) as handle:
+            payload=handle.read(MAX_BYTES+1)
+        require(0<len(payload)<=MAX_BYTES and len(payload)==csv_members[0].file_size,"Iowa ZIP CSV size")
+        return payload,True
+
 def screen(raw,schema):
     reader=csv.reader(io.StringIO(raw.decode("utf-8-sig",errors="strict"),newline=""),strict=True)
     header=next(reader)
@@ -89,8 +107,9 @@ def main():
     schema=schema_contract(raw)
     # Publish schema metadata only before attempting full data transfer.
     print("FACILITYSIGNAL_IA_ELEVATOR_SCHEMA "+json.dumps(schema,sort_keys=True),flush=True)
-    data=get(CSV,["text/csv","application/csv","application/octet-stream","text/plain"],MAX_BYTES)
-    result=screen(data,schema)
+    export=get(CSV,["text/csv","application/csv","application/octet-stream","text/plain","application/zip"],MAX_BYTES)
+    data,wrapped=unwrap_export(export)
+    result={**screen(data,schema),"export_sha256":hashlib.sha256(export).hexdigest(),"export_bytes":len(export),"zip_wrapped":wrapped}
     require(get(COLUMNS,["application/json"],1_000_000)==raw,"Iowa column contract changed during read")
     print("FACILITYSIGNAL_IA_ELEVATOR_VERIFIED "+json.dumps({**result,"status":"PASS","metadata_sha256":hashlib.sha256(raw).hexdigest(),"publisher_url":LANDING,"license":LICENSE,"grain":"installation or alteration permit observations, not unique equipment or operating permit/inspection status","public_promotion":False},sort_keys=True),flush=True)
 
