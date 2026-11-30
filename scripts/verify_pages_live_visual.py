@@ -148,6 +148,55 @@ def ordinary_entry(browser,base,utm,attempts):
             if i+1==attempts:raise AssertionError("Normal user URL failed: "+last) from e
             time.sleep(5)
         finally:context.close()
+def water_benchmark_entry(context,base,width,utm):
+    """Official aggregate facts, exact assets, no private fetch, ordinary and warm."""
+    page=context.new_page()
+    replies=[];requests=[];errors=[]
+    page.on("response",lambda resp:replies.append(resp))
+    page.on("request",lambda req:requests.append(req.url))
+    page.on("pageerror",lambda err:errors.append(str(err)))
+    url=base+utm+"#industry?state=NY"
+    label="utm" if utm else "ordinary"
+    panel=page.locator(".water-use-benchmarks")
+    expected=[
+        ["55.71 median US gal/ft²/year","347 submitted observations","25th–75th percentile: 38.28–77.44","5th–95th percentile: 14.30–151.18","Separate operating-characteristic median: 107,000 US gal / hospital bed / year"],
+        ["23.40 median US gal/ft²/year","1,177 submitted observations","25th–75th percentile: 12.86–38.82","5th–95th percentile: 5.73–84.71","Separate operating-characteristic median: Not published"],
+        ["56.41 median US gal/ft²/year","1,232 submitted observations","25th–75th percentile: 39.80–77.69","5th–95th percentile: 22.18–129.26","Separate operating-characteristic median: 39,800 US gal / resident / year"],
+    ]
+    for visit in ("fresh","warm"):
+        replies.clear();requests.clear()
+        res=(page.goto(url,wait_until="load",timeout=30000) if visit=="fresh" else page.reload(wait_until="load",timeout=30000))
+        assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
+        panel.wait_for()
+        assert page.get_by_role("heading",name="Water treatment & dialysis",exact=True).is_visible()
+        cards=panel.locator(".water-benchmark-type")
+        assert cards.count()==3
+        assert cards.locator("dt").all_inner_texts()==["General medical & surgical hospital","Medical office","Senior living community"]
+        assert [c.locator("dd").all_inner_texts() for c in cards.all()]==expected
+        for phrase in ("2019 reporting year","not jurisdiction-filtered","not statistically representative","did not independently verify","not facility inventories","different denominators"):
+            assert phrase in panel.inner_text(),phrase
+        link=panel.get_by_role("link",name="EPA water-use intensity technical reference",exact=False)
+        assert link.get_attribute("href")=="https://www.energystar.gov/sites/default/files/tools/National%20WUI%20Technical%20Reference%202023_0719b.pdf" and link.get_attribute("target")=="_blank"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        assert not errors and all(u.startswith(base) for u in requests),(width,label,visit,errors,requests)
+        for asset,version in VERSIONS.items():
+            seen=[r for r in replies if r.url==base+version]
+            assert seen and sha(seen[-1].body())==HASHES[asset],(width,label,visit,asset)
+        panel.screenshot(path=str(OUT/f"{width}-water-benchmark-{label}-{visit}.png"),animations="disabled")
+    # Jurisdiction changes do not change the national aggregate reference.
+    page.locator('select[name="state"]').select_option("MN")
+    page.get_by_role("button",name="Apply jurisdiction").click()
+    page.get_by_role("heading",name="Minnesota boiler registration research").wait_for()
+    assert [c.locator("dd").all_inner_texts() for c in panel.locator(".water-benchmark-type").all()]==expected
+    page.go_back()
+    # Use the actual fragment, not a glob match for the literal query delimiter.
+    assert urlsplit(page.url).fragment=="industry?state=NY",page.url
+    expect(page.locator('select[name="state"]')).to_have_value("NY")
+    panel.wait_for()
+    assert [c.locator("dd").all_inner_texts() for c in panel.locator(".water-benchmark-type").all()]==expected
+    page.close()
+    return {"width":width,"route":"industry?state=NY","entry":label,"fresh_and_warm":True,"facts":3,"screenshots":2}
+
 def minnesota_industry_entry(context,base,width,utm):
     """Check the changed route at the actual normal entry point, including warm cache."""
     page=context.new_page()
@@ -1002,6 +1051,9 @@ def run(base,local):
                 results.append(result)
             ctx.close()
             for query in ("","?utm_source=chatgpt.com"):
+                benchmark_ctx=browser.new_context(viewport={"width":width,"height":900})
+                try:results.append(water_benchmark_entry(benchmark_ctx,base,width,query))
+                finally:benchmark_ctx.close()
                 county_ctx=browser.new_context(viewport={"width":width,"height":900})
                 try:results.append(county_reference_entry(county_ctx,base,width,query))
                 finally:county_ctx.close()

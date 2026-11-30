@@ -1,7 +1,7 @@
 name: FacilitySignal live visual release verification
 on:
   push:
-    branches: [main, fix/pages-release-visual-gate-20261126]
+    branches: [main, fix/pages-release-visual-gate-20261126, ui/public-epa-water-benchmark-20261130]
     paths:
       - index.html
       - 'web/**'
@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Reproduce candidate asset stamp
+        if: github.ref != 'refs/heads/main'
+        run: python scripts/stamp_pages_assets.py --write && git diff --exit-code -- index.html
       - run: python scripts/stamp_pages_assets.py --check
       - run: python scripts/build_market_boundaries.py --check
       - run: python scripts/build_market_summary.py --check

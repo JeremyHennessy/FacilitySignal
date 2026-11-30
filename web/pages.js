@@ -677,6 +677,32 @@ async function advancedResearch(p,signal,epoch){
     if(page*pageSize<total&&!failed)pager.append(anchor("Next",route("advanced",{...safe,page:page+1})));
     app.append(pager,el("p","Institutional filters apply only to the selected provider category and exact pinned CMS snapshot. Reported yes/no does not establish current service availability, installed equipment, legal title or procurement intent. Other iQIES and home health service evidence remains in its separate research workspaces.","intro"))
 }
+function waterUseBenchmarks(){
+    // Independently transcribed numerical facts from EPA's public June 2023 reference, p. 3.
+    // No private archive payload, provider linkage, water-consumption inference, or raw publisher document.
+    const rows=[
+        ["General medical & surgical hospital",347,["14.30","38.28","55.71","77.44","151.18"],"107,000 US gal / hospital bed / year"],
+        ["Medical office",1177,["5.73","12.86","23.40","38.82","84.71"],"Not published"],
+        ["Senior living community",1232,["22.18","39.80","56.41","77.69","129.26"],"39,800 US gal / resident / year"]
+    ];
+    const section=el("section",undefined,"industry-panel water-use-benchmarks");
+    section.setAttribute("aria-label","Historical water-use benchmarks");
+    section.append(el("h2","Historical water-use benchmarks"),
+        el("p","EPA ENERGY STAR Portfolio Manager · 2019 reporting year · June 2023 reference. National submitted observations, not jurisdiction-filtered. Area intensity is measured in US gallons per square foot per year.","intro"));
+    const grid=el("dl",undefined,"detail-grid");
+    for(const [type,count,p,operating] of rows){
+        const item=el("div",undefined,"water-benchmark-type");
+        item.append(el("dt",type),el("dd",p[2]+" median US gal/ft²/year","water-benchmark-median"),
+            el("dd",N.format(count)+" submitted observations","water-benchmark-count"),
+            el("dd","25th–75th percentile: "+p[1]+"–"+p[3]),
+            el("dd","5th–95th percentile: "+p[0]+"–"+p[4]),
+            el("dd","Separate operating-characteristic median: "+operating,"water-benchmark-operating"));
+        grid.append(item)
+    }
+    section.append(grid,el("p","The submitted cohort is not statistically representative and EPA did not independently verify the submissions. Observation counts are not facility inventories. Operating-characteristic medians are independently reported with different denominators; do not convert them into area intensity or estimate usage at any provider. Not a compliance finding, equipment inventory, or current demand forecast.","intro"),
+        add(el("p"),anchor("EPA water-use intensity technical reference (June 2023, page 3)","https://www.energystar.gov/sites/default/files/tools/National%20WUI%20Technical%20Reference%202023_0719b.pdf",true)));
+    return section
+}
 function industryResearch(p){
     title("Industry research","Start a documented healthcare-market research workflow. Each pathway links to available public provider or national aggregate evidence; these are not confirmed leads, equipment inventories or findings of noncompliance.");
     if(p.state&&!states.includes(p.state)){app.append(el("div","Invalid jurisdiction.","error"),anchor("Reset industry research",route("industry")));return}
@@ -707,7 +733,7 @@ function industryResearch(p){
                 anchor("Minnesota DLI certificate lookup instructions (opens in a new tab)","https://dli.mn.gov/workers/boiler-engineer/certificate-registration-boilers-and-pressure-vessels",true)));
         grid.append(item)
     }
-    app.append(grid,el("div","National aggregate pages are not jurisdiction-filtered unless explicitly stated. These research pathways do not establish current purchasing intent or confirmed opportunities.","notice"))
+    app.append(grid,el("div","National aggregate pages are not jurisdiction-filtered unless explicitly stated. These research pathways do not establish current purchasing intent or confirmed opportunities.","notice"),waterUseBenchmarks())
 }
 
 const marketGeometryUrl="web/market-boundaries.json";
