@@ -26,14 +26,15 @@ class GrantStructuralTests(unittest.TestCase):
             p = Path(tmp)/"test.csv"
             header = ",".join("Field"+str(i) for i in range(29))
             row = ",".join("x" for _ in range(29))
-            p.write_text(header+",\n"+row+",\n", encoding="utf-8")
+            p.write_text(header+",\n"+row+",\n"+row+"\n", encoding="utf-8")
             r = inspect_csv(p)
             self.assertEqual(r["columns"], 30)
             self.assertEqual(r["named_columns"], 29)
             self.assertEqual(r["excluded_empty_trailing_ordinal"], 30)
             self.assertEqual(len(r["fields"]), 29)
+            self.assertEqual(r["row_width_counts"], {"30": 1, "29": 1})
             for bad in (header+",\n"+row+",PRIVATE\n",
-                        header+",\n"+row+"\n",
+                        header+",\n"+",".join(row.split(",")[:-1])+"\n",
                         "A,,B\nx,,y\n", "A,B,\nx,y,\n"):
                 p.write_text(bad, encoding="utf-8")
                 with self.assertRaises(ValueError):

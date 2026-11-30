@@ -67,15 +67,19 @@ def inspect_csv(path):
         require(all("\n" not in x and "\r" not in x for x in named), "header newline")
         nonblank = [0] * len(named)
         rows = 0
+        widths = {}
         for row in reader:
             rows += 1
-            require(rows <= MAX_ROWS and len(row) == len(header), "row width or bound")
-            if trailing_empty:
+            require(rows <= MAX_ROWS, "row bound")
+            width = len(row)
+            require(width == len(header) or (trailing_empty and width == len(named)), "row width")
+            widths[str(width)] = widths.get(str(width), 0) + 1
+            if trailing_empty and width == len(header):
                 require(row[-1] == "", "unnamed trailing column contains data")
             for i, value in enumerate(row[:len(named)]):
                 nonblank[i] += bool(value.strip())
         require(rows > 0, "empty CSV")
-        return {"rows": rows, "columns": len(header), "named_columns": len(named),
+        return {"rows": rows, "columns": len(header), "named_columns": len(named), "row_width_counts": widths,
             "excluded_empty_trailing_ordinal": 30 if trailing_empty else None, "fields": [
             {"ordinal": i+1, "header": x, "nonblank": n, "blank": rows-n}
             for i, (x, n) in enumerate(zip(named, nonblank))]}
