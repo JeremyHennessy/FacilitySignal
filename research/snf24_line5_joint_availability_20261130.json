@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "source_id": "FS-055",
+  "source_sha256": "d34ae917f2da83e25c668547589c6da0044fd5852eea8f6bb16567205371d253",
+  "evidence": [
+    {
+      "path": "research/snf24_worksheet_a_line5_aggregate_20261128.json",
+      "git_blob": "c5cfe2da4308d65115f2896a2f7401cf436809bc"
+    },
+    {
+      "path": "research/snf24_line5_scope_reconciliation_20261130.json",
+      "git_blob": "c90fa90e004b35d5a77c509d2032aaa8f51d167f"
+    }
+  ],
+  "column_order": [
+    "employee_wages",
+    "contract_labor",
+    "labor_subtotal",
+    "nonlabor",
+    "unadjusted_subtotal"
+  ],
+  "method": "Unique nonnegative integer solution for the 14 subscript-held reports using before-hold joint presence counts and eligible column marginals; cross-check against all three complete equation counts. Aggregate inference, not observed report membership.",
+  "before_hold": {
+    "45": 173,
+    "235": 2,
+    "1235": 164,
+    "1345": 7465,
+    "2345": 184,
+    "12345": 3692,
+    "none": 4
+  },
+  "held": {
+    "45": 2,
+    "235": 0,
+    "1235": 0,
+    "1345": 6,
+    "2345": 1,
+    "12345": 5,
+    "none": 0
+  },
+  "eligible": {
+    "45": 171,
+    "235": 2,
+    "1235": 164,
+    "1345": 7459,
+    "2345": 183,
+    "12345": 3687,
+    "none": 4
+  },
+  "eligible_reports": 11670,
+  "held_reports": 14,
+  "held_cells": 57,
+  "eligible_observed_cells": 50007,
+  "interpretation": "7,459 eligible reports have explicit wages, labor subtotal, nonlabor and unadjusted total but no explicit contract-labor cell. Missing is not zero; historical report grain, not a property or vendor. 118 separate identity/period holds remain excluded. No financial values or report IDs reconstructed.",
+  "new_rows_ingested": 0,
+  "private_retention_verified": false,
+  "public_row_level_promotion": false
+}
