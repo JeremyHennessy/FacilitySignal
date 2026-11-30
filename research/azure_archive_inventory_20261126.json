@@ -1806,18 +1806,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "irs-eo-bmf-healthcare-organizations",
+      "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+      "kind": "publisher",
+      "observations": 65588,
+      "run": 46424938369,
+      "job": 141869606402,
+      "files": [
+        {
+          "bytes": 11079680,
+          "path": "projection.sqlite3",
+          "sha256": "4586816ebb8a99082765a4b0cbd6d4af56e17f421b2288168a5f6fd2ba2389b3"
+        },
+        {
+          "bytes": 10995,
+          "path": "audit.json",
+          "sha256": "2e858209742c027842115f09a5b4cd68e712885fae48f97d196ef056ae53476a"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 58,
-    "source_observations": 117935666,
+    "publisher_releases": 59,
+    "source_observations": 118001254,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 23520,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 218,
-    "payload_bytes": 10933969777,
+    "payload_files": 220,
+    "payload_bytes": 10945060452,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

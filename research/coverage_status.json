@@ -765,7 +765,41 @@
     },
     {
       "id": "FS-053",
-      "status": "discovered_not_tested"
+      "status": "discovered_not_tested",
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": null,
+        "archive_readback_run": 46424938369,
+        "receipt_keys": [
+          "irs-eo-bmf-healthcare-organizations"
+        ],
+        "release_observations": 65588,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46424938369
+        ],
+        "limit": "November 2026 IRS EO BMF healthcare-related organization selection; filing state and reported tax values only. Names, addresses and contacts excluded. No established physical-site links or legal property ownership; public reuse review pending.",
+        "scope": "Actual verified private publisher projection and independent restore; consolidated 220-file metadata audit not yet run. No new row-level public data or reuse approval.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private archive (partial)"
+      },
+      "private_qualification": {
+        "status": "private_organizational_projection_qualified",
+        "release": "2026-11-10",
+        "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+        "input_rows": 1984891,
+        "retained_rows": 65588,
+        "excluded_rows": 1919303,
+        "qualification_run": 46424938369,
+        "archive_readback_run": 46424938369,
+        "reuse_review": "pending",
+        "facility_links_established": 0
+      }
     },
     {
       "id": "FS-054",
@@ -4729,15 +4763,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 58,
-      "source_observations": 117935666,
+      "publisher_releases": 59,
+      "source_observations": 118001254,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 23520,
       "aggregate_evidence_releases": 8,
       "aggregate_source_rows_screened": 40787611,
-      "payload_files": 218,
-      "payload_bytes": 10933969777,
+      "payload_files": 220,
+      "payload_bytes": 10945060452,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -4749,8 +4783,31 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 218,
-    "consolidated_metadata_audit_for_218": "pending",
-    "scope": "Historical 216-file inventory plus independently verified NPPES publisher projection (two files). Not a distinct facility or unique organization count; weekly releases overlap. No public row promotion."
+    "checksum_verified_payloads_across_evidence": 220,
+    "consolidated_metadata_audit_for_218": {
+      "status": "PASS",
+      "run": 46423842532,
+      "job": 141866185358,
+      "totals": {
+        "aggregate_evidence_releases": 8,
+        "aggregate_source_rows_screened": 40787611,
+        "derived_candidate_observations": 23520,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10933969777,
+        "payload_files": 218,
+        "publisher_releases": 58,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 117935666,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false
+    },
+    "scope": "Historical 216-file inventory plus independently verified NPPES and IRS publisher projections (four files). Counts are source observations, not distinct facilities or organizations; no public row promotion.",
+    "latest_irs_acquisition_run": 46424938369,
+    "latest_irs_acquisition_job": 141869606402,
+    "consolidated_metadata_audit_for_220": "pending"
   }
 }

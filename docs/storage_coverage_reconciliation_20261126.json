@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 58,
-    "source_observations": 117935666,
+    "publisher_releases": 59,
+    "source_observations": 118001254,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 23520,
     "aggregate_evidence_releases": 8,
     "aggregate_source_rows_screened": 40787611,
-    "payload_files": 218,
-    "payload_bytes": 10933969777,
+    "payload_files": 220,
+    "payload_bytes": 10945060452,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -21,8 +21,8 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 6,
-    "no_pinned_source_projection": 129,
+    "private_archive_partial": 7,
+    "no_pinned_source_projection": 128,
     "aggregate_qualification_only": 1,
     "extension_private_projection": 16,
     "private_aggregate_archived": 6,
@@ -30,7 +30,7 @@
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
-  "discovery_only_entries": 120,
+  "discovery_only_entries": 119,
   "sources": [
     {
       "id": "FS-001",
@@ -1024,10 +1024,18 @@
       "source": "Exempt Organization Business Master File",
       "priority": "P1",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_organizational_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "irs-eo-bmf-healthcare-organizations",
+          "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+          "kind": "publisher",
+          "observations": 65588,
+          "receipt_run": 46424938369
+        }
+      ],
+      "limit": "November 2026 IRS EO BMF healthcare-related organization selection; filing state and reported tax values only. Names, addresses and contacts excluded. No established physical-site links or legal property ownership; public reuse review pending.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3312,12 +3320,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "05f83e4776a8ced24ab286346062fb2de2b26c05",
+  "baseline_commit": "955eb3f868e1a0576cb7bbb597640c07f3e9e778",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8d3a5e9992cc4b9d819452cd4050dd19731e0d55",
-    "research/coverage_status.json": "fe91eee4e4dac59b2304e2cd81190b9915974972",
-    "research/azure_archive_inventory_20261126.json": "61c1fe34fa0194c20f8ade69967a5ed1e3b3827d",
-    "research/private_source_register_receipt_map_20261126.json": "42e416efcb2973bbd219c12d444d747adf3a13ae",
+    "research/coverage_status.json": "17f4bb0bfb26393d4a5a8cd98b45dfa7a899473e",
+    "research/azure_archive_inventory_20261126.json": "ccf9273e24f3e1e7aec870b545eaa5d8783364fe",
+    "research/private_source_register_receipt_map_20261126.json": "63953f58602c89895c2f28f78fc1091df0db25ed",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
@@ -3341,6 +3349,7 @@
     "FS-043 pinned provider quality and same-release directory linkage 46103521521 / 46107662293: 79,430 observations and 1,222 exact source-native CCN/text context relationships. Partial source scope; no retained quality rows or archive receipt; other source rows and storage totals unchanged.",
     "FS-010 HRSA UDS workbook structure run 46234309867: 61 worksheets and 236,032 nonempty worksheet rows including headers, no retained institutional rows or private archive receipt. Existing storage counts unchanged; discovery-only count decreases by one. Prior visual workflow 46234552451 failed on stale reconciliation before browser launch; exact candidate tests required.",
     "FS-082 EIA aggregate screening: 2018 C12 evidence run 46375854305; source qualification changes only, no pinned source projection or private archive receipt. Discovery-only count decreases by one. Main visual workflow 46384070199 failed before browser launch on stale reconciliation; candidate gate required.",
-    "2026-11-30 append-only NPPES pin: run 46422488336 completed new source archive SHA-256 readback and independent restoration, despite separate publisher failures. Historical 216-file checksum coverage verified by 46422809099 with no repeat of previous 212 payloads. Latest total 218 files; consolidated metadata check of expanded ledger pending."
+    "2026-11-30 append-only NPPES pin: run 46422488336 completed new source archive SHA-256 readback and independent restoration, despite separate publisher failures. Historical 216-file checksum coverage verified by 46422809099 with no repeat of previous 212 payloads. Latest total 218 files; consolidated metadata check of expanded ledger pending.",
+    "Append one independently restored IRS publisher receipt; retain all 176 original IDs and 76 earlier receipts; recompute exact archive totals."
   ]
 }
