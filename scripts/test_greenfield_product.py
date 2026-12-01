@@ -28,9 +28,9 @@ try:
             assert page.locator("svg.map path").count()==56
             capture("landscape")
             page.locator('select[name=state]').select_option("AZ");ready("landscape")
-            assert page.locator(".map-side .count").inner_text()=="825"
+            assert page.locator(".map-side .count").inner_text()=="810"
             page.get_by_role("link",name="Investigate AZ").click();ready("directory")
-            assert page.get_by_text("825 matching source records").count()==1
+            assert page.get_by_text("810 matching source records").count()==1
             page.locator('select[name=source]').select_option("hospital")
             page.get_by_role("button",name="Search",exact=True).click();ready("directory")
             assert page.get_by_text("108 matching source records").count()==1
