@@ -4,7 +4,7 @@ import json
 import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 URL = "https://www.fda.gov/radiation-emitting-products/mammography-quality-standards-act-mqsa-and-mqsa-program/mqsa-reports-and-safety-notifications"
 LIMIT = 2_000_000
@@ -26,6 +26,8 @@ class Index(HTMLParser):
         self.external = 0
 
     def handle_starttag(self, tag, attrs):
+        if tag == "footer":
+            self.section = None
         if tag == "h2":
             self.heading = []
         if tag == "a" and self.section:
@@ -38,6 +40,8 @@ class Index(HTMLParser):
             self.anchor[1].append(data)
 
     def handle_endtag(self, tag):
+        if tag == "main":
+            self.section = None
         if tag == "h2" and self.heading is not None:
             label = " ".join("".join(self.heading).split())
             self.section = HEADINGS.get(label)
