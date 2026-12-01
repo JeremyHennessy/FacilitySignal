@@ -23,3 +23,12 @@ class TestPaDaac(unittest.TestCase):
         for bad in [html([row], HEADER[:-1]),html([row[:-1]]),html([(*row[:-1],"Unexpected")]),html([row]).replace(b"Oct 2026",b"Sep 2026"),html([row])+html([row])]:
             with self.subTest(bad=bad):
                 with self.assertRaises(ValueError): qualify(bad)
+
+    def test_closed_source_inside_unfinished_layout(self):
+        row = ("Hospital","TEST","YORK","M","Patient Care")
+        source = html([row])
+        result = qualify(b"<table><tr><td>"+source)
+        self.assertEqual(result["unclosed_non_source_tables"],1)
+        self.assertEqual(result["eligible_observations"],1)
+        with self.assertRaises(ValueError): qualify(source.removesuffix(b"</table>"))
+        with self.assertRaises(ValueError): qualify(source+source.removesuffix(b"</table>"))
