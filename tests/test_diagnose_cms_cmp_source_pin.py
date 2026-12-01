@@ -22,6 +22,12 @@ class PinDiagnosticTests(unittest.TestCase):
             self.assertEqual(result["reference_stop_reason"],expected)
             self.assertFalse(result["reference_contract_pass"])
             self.assertNotIn("secret fixture value",str(result))
+    def test_reference_shape_classes_do_not_emit_urls(self):
+        raw=b'<table><tr><th>Date Action Taken</th><th>Hospital Name</th><th>Effective Date</th></tr><tr><td><a href="/files/document/example.pdf?fixture=private">2025-01-02 (PDF)</a></td><td>Fixture Hospital</td><td>2024-01-01</td></tr></table>'
+        s=d.reference_shapes(raw)
+        self.assertEqual(s["failed_existing_guard"],1)
+        self.assertEqual(s["nonexclusive_failure_flags"],{"query_present":1})
+        self.assertNotIn("private",str(s))
     def test_invalid_reference_is_not_accepted(self):
         r=d.inspect(b"not a report")
         self.assertFalse(r["reference_contract_pass"])

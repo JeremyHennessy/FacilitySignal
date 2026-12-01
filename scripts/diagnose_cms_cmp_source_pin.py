@@ -2,6 +2,9 @@
 import argparse
 import hashlib
 import json
+import re
+from collections import Counter
+from urllib.parse import urlsplit, urljoin
 from urllib.error import HTTPError, URLError
 from scripts import archive_cms_cmp_notice_index as archive
 
@@ -16,6 +19,41 @@ REFERENCE_REASONS = {"nested notice anchor":"nested_anchor",
     "institutional index name":"institutional_name_domain",
     "one official document reference per action date":"reference_date_parity",
     "notice link scope":"reference_scope","document reference uniqueness":"reference_uniqueness"}
+
+def reference_shapes(raw):
+    """Aggregate reference-shape classes; never disclose hrefs or anchor values."""
+    parser=archive.NoticeTables()
+    parser.feed(raw.decode("utf-8",errors="strict"));parser.close()
+    matches=[t for t in parser.tables if t["rows"] and t["rows"][0]==archive.structural.HEADER]
+    if len(matches)!=1:return {"status":"TABLE_SCOPE_STOP"}
+    counts=Counter();flags=Counter();total=0;failed=0
+    for _,_,href,_ in parser.links[id(matches[0])]:
+        total+=1
+        try:
+            archive.valid_url(href)
+            counts["existing_guard_pass"]+=1
+            continue
+        except Exception:failed+=1
+        if not isinstance(href,str) or len(href)>512:
+            flags["href_missing_or_oversized"]+=1;continue
+        try:u=urlsplit(urljoin(archive.structural.URL,href))
+        except ValueError:
+            flags["invalid_url_syntax"]+=1;continue
+        if u.scheme!="https":flags["non_https"]+=1
+        if u.netloc!="www.cms.gov":
+            flags["bare_cms_host" if u.netloc=="cms.gov" else "other_origin"]+=1
+        if u.query:flags["query_present"]+=1
+        if u.fragment:flags["fragment_present"]+=1
+        if not u.path.startswith("/files/document/"):
+            flags["legacy_sites_default_files" if u.path.startswith("/sites/default/files/") else
+                  "legacy_medicare_path" if u.path.startswith("/medicare/") else "other_path_prefix"]+=1
+        if not u.path.lower().endswith(".pdf"):flags["non_pdf_suffix"]+=1
+        if any(part in u.path.lower() for part in ("%2f","%5c","%2e","..")):flags["traversal_or_encoded_separator"]+=1
+        if re.search(r"[^A-Za-z0-9./_%-]",u.path):
+            flags["literal_space" if " " in u.path else "other_path_character"]+=1
+        if re.search(r"(?i)%(?![0-9a-f]{2})",u.path):flags["malformed_percent_escape"]+=1
+    return {"status":"AGGREGATE_ONLY","references":total,"failed_existing_guard":failed,
+            "passed_existing_guard":counts["existing_guard_pass"],"nonexclusive_failure_flags":dict(sorted(flags.items()))}
 
 def inspect(raw):
     result = {"status":"PROBE_ONLY","source_sha256":hashlib.sha256(raw).hexdigest(),
@@ -34,6 +72,8 @@ def inspect(raw):
     except ValueError as e:
         result["reference_contract_pass"]=False
         result["reference_stop_reason"]=REFERENCE_REASONS.get(str(e),"structural_or_other_guard")
+        if result["reference_stop_reason"]=="reference_url_domain":
+            result["reference_shapes"]=reference_shapes(raw)
     except Exception:
         result["reference_contract_pass"]=False
         result["reference_stop_reason"]="unclassified"
