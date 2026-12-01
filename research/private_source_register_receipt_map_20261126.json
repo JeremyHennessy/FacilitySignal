@@ -253,12 +253,13 @@
     "FS-120": {
       "status": "private_archive_partial",
       "keys": [
-        "nc-con-2026-decisions"
+        "nc-con-2026-decisions",
+        "nc-con-2026-no-review-exemptions"
       ],
-      "limit": "January–October 2026 North Carolina CON decision table: 121 decision observations, including 83 conditional approvals and 38 denials; 142 explicit project-description topic mentions. State project and FID keys are not CMS identifiers. No confirmed site links, installation, current project status or purchasing intent; application logs, findings, appeals and issued certificates remain separate.",
+      "limit": "January–October 2026 North Carolina CON decision and no-review/exemption registers: 121 decisions and 246 response observations, separately retained. Exact state FID literal overlap: 12; no confirmed same project, property, current status, installed equipment or purchasing intent. State FID is not CMS CCN. Application logs, findings, appeals and issued certificates remain separate.",
       "display_status": "Private CON decisions",
       "qualification": "private_con_decision_projection_qualified",
-      "archive_readback_run": 46554166355,
+      "archive_readback_run": 46584475241,
       "consolidated_audit_run": null
     },
     "FS-150": {
