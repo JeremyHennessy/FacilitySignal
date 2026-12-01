@@ -52,11 +52,15 @@ jobs:
           AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
         run: |
-          RELEASE=$(python -c 'import json;print(json.load(open("research/regulatory_blob_delivery_receipt_20261201.json"))["release"])')
+          EDITION=initial
+          if test -e web/cms-qcor-emtala; then EDITION=emtala; fi
+          RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
       - name: Assemble exact runtime from restored regulatory bytes
         run: |
-          python -m scripts.build_regulatory_pages_bundle --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          EDITION=initial
+          if test -e web/cms-qcor-emtala; then EDITION=emtala; fi
+          python -m scripts.build_regulatory_pages_bundle --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Seven-width product and existing legacy local browser gates
         run: |
