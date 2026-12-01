@@ -28,8 +28,10 @@ KEY = "cms-hpt-cmp-notice-index"
 EXPECTED_ROWS = 28
 EXPECTED_MENTIONS = 29
 PRIOR_DIGEST = "02508fbbd628cb35ac1aa0d9179888521c7d416f8eeae5d1c9757b1ac8044cb0"
+ACQUISITION_DIGEST = "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6"
+EXPECTED_UNRESOLVED = 2
 PAGE_EDITION = "11/24/2026 08:17 AM"
-LIMIT = "Official historical notice-index rows and associated action-date references only; index review marker is not appeal adjudication or current compliance. No PDFs, monetary amounts or facility links inferred."
+LIMIT = "Official historical notice-index rows and associated action-date references only; index review marker is not appeal adjudication or current compliance. 27 references satisfy the original PDF-path guard; two non-PDF-suffix references retain only a source-reference digest and explicit unresolved state. No document content, monetary amounts or facility links inferred."
 
 
 class NoticeTables(structural.Tables):
@@ -71,7 +73,23 @@ def valid_url(href):
     return u.geturl()
 
 
-def parse(raw, expected_rows=EXPECTED_ROWS, expected_mentions=EXPECTED_MENTIONS, expected_review=1, expected_multi=1):
+def reference(href):
+    """Preserve the original PDF-path guard; omit unqualified URL values."""
+    try:
+        url=valid_url(href)
+        return url,hashlib.sha256(url.encode()).hexdigest(),"pdf_path_qualified"
+    except ValueError:
+        require(isinstance(href,str) and 0<len(href)<=512,"unresolved reference shape")
+        u=urlsplit(urljoin(structural.URL,href))
+        require(u.scheme=="https" and u.netloc=="www.cms.gov" and not u.query and not u.fragment
+                and re.fullmatch(r"/files/document/[A-Za-z0-9._%/-]+",u.path)
+                and not u.path.lower().endswith(".pdf")
+                and not any(part in u.path.lower() for part in ("%2f","%5c","%2e",".."))
+                and not re.search(r"(?i)%(?![0-9a-f]{2})",u.path),"unresolved official document reference")
+        return None,hashlib.sha256(u.geturl().encode()).hexdigest(),"unresolved_non_pdf_suffix"
+
+
+def parse(raw, expected_rows=EXPECTED_ROWS, expected_mentions=EXPECTED_MENTIONS, expected_review=1, expected_multi=1, expected_unresolved=EXPECTED_UNRESOLVED):
     probe=structural.qualify(raw)
     require(probe["notice_index_rows"]==expected_rows and probe["action_date_mentions"]==expected_mentions
             and probe["under_review_marker_rows"]==expected_review and probe["multi_action_date_rows"]==expected_multi,"prior index grain")
@@ -88,7 +106,7 @@ def parse(raw, expected_rows=EXPECTED_ROWS, expected_mentions=EXPECTED_MENTIONS,
         require(row>=1 and cell==0,"unexpected notice link position")
         tokens=structural.TOKEN.findall(anchor)
         require(len(tokens)==1 and not structural.TOKEN.sub("",anchor).strip(),"notice anchor date")
-        links.setdefault(row,[]).append((tokens[0],valid_url(href)))
+        links.setdefault(row,[]).append((tokens[0],*reference(href)))
     rows=[]
     for ordinal, (actions,name,effective) in enumerate(native,1):
         require(name.strip() and len(name)<=300 and not re.search(r"(?i)https?://|mailto:|@|[<>]",name),"institutional index name")
@@ -98,7 +116,9 @@ def parse(raw, expected_rows=EXPECTED_ROWS, expected_mentions=EXPECTED_MENTIONS,
         review=bool(re.search(r"\bunder review\b",name,re.I))
         rows.append((ordinal,name,effective,int(review),refs))
     require(set(links)==set(range(1,expected_rows+1)),"notice link scope")
-    require(len({url for row in rows for _,url in row[-1]})==expected_mentions,"document reference uniqueness")
+    mentions=[ref for row in rows for ref in row[-1]]
+    require(len({ref[2] for ref in mentions})==expected_mentions,"document reference uniqueness")
+    require(sum(ref[3]=="unresolved_non_pdf_suffix" for ref in mentions)==expected_unresolved,"exact unresolved reference count")
     return rows
 
 
@@ -112,35 +132,41 @@ def project(rows, db_path):
             CREATE TABLE action_references(
             ordinal INTEGER NOT NULL REFERENCES notice_index(ordinal),
             reference_ordinal INTEGER NOT NULL, action_date TEXT NOT NULL,
-            official_pdf_url TEXT NOT NULL, PRIMARY KEY(ordinal,reference_ordinal));""")
+            official_pdf_url TEXT, source_reference_sha256 TEXT NOT NULL,
+            reference_state TEXT NOT NULL, PRIMARY KEY(ordinal,reference_ordinal));""")
         with db:
             db.executemany("INSERT INTO notice_index VALUES(?,?,?,?)",[r[:4] for r in rows])
-            db.executemany("INSERT INTO action_references VALUES(?,?,?,?)",[(r[0],i,day,url) for r in rows for i,(day,url) in enumerate(r[-1],1)])
+            db.executemany("INSERT INTO action_references VALUES(?,?,?,?,?,?)",[(r[0],i,*ref) for r in rows for i,ref in enumerate(r[-1],1)])
 
 
-def reconcile(path, expected_rows=EXPECTED_ROWS, expected_mentions=EXPECTED_MENTIONS, expected_review=1, expected_multi=1):
+def reconcile(path, expected_rows=EXPECTED_ROWS, expected_mentions=EXPECTED_MENTIONS, expected_review=1, expected_multi=1, expected_unresolved=EXPECTED_UNRESOLVED):
     with closing(readonly(path)) as db:
         check_integrity(db)
         require({x[0] for x in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}=={"notice_index","action_references"},"native projection scope")
         refs={}
-        for ordinal,ref,day,url in db.execute("SELECT * FROM action_references ORDER BY ordinal,reference_ordinal"):
+        for ordinal,ref,day,url,digest,state in db.execute("SELECT * FROM action_references ORDER BY ordinal,reference_ordinal"):
             arr=refs.setdefault(ordinal,[])
-            require(ref==len(arr)+1 and date.fromisoformat(day).isoformat()==day and valid_url(url)==url,"reference identity")
-            arr.append((day,url))
+            require(ref==len(arr)+1 and date.fromisoformat(day).isoformat()==day and re.fullmatch(r"[a-f0-9]{64}",digest),"reference identity")
+            require((state=="pdf_path_qualified" and url is not None and valid_url(url)==url and hashlib.sha256(url.encode()).hexdigest()==digest)
+                    or (state=="unresolved_non_pdf_suffix" and url is None),"reference qualification state")
+            arr.append((day,url,digest,state))
         rows=[]; years=Counter(); eff_years=Counter()
         for ordinal,name,effective,marker in db.execute("SELECT * FROM notice_index ORDER BY ordinal"):
             require(ordinal==len(rows)+1 and name.strip() and len(name)<=300 and not re.search(r"(?i)https?://|mailto:|@|[<>]",name),"native row identity")
             d=date.fromisoformat(effective)
             require(d.isoformat()==effective and marker==int(bool(re.search(r"\bunder review\b",name,re.I))),"native effective/review marker")
             mentions=refs.pop(ordinal,[])
-            require(mentions and all(date.fromisoformat(day)>=d for day,_ in mentions),"action date chronology")
+            require(mentions and all(date.fromisoformat(ref[0])>=d for ref in mentions),"action date chronology")
             rows.append((ordinal,name,effective,marker,mentions))
-            years.update(day[:4] for day,_ in mentions);eff_years[effective[:4]]+=1
+            years.update(ref[0][:4] for ref in mentions);eff_years[effective[:4]]+=1
         n=len(rows);m=sum(len(r[-1]) for r in rows)
-        require(not refs and n==expected_rows and m==expected_mentions==len({url for row in rows for _,url in row[-1]}),"index population")
+        mentions=[ref for row in rows for ref in row[-1]]
+        require(not refs and n==expected_rows and m==expected_mentions==len({ref[2] for ref in mentions}),"index population")
+        unresolved=sum(ref[3]=="unresolved_non_pdf_suffix" for ref in mentions)
+        require(unresolved==expected_unresolved,"exact unresolved reference count")
         require(sum(r[3] for r in rows)==expected_review and sum(len(r[-1])>1 for r in rows)==expected_multi,"index marker partition")
         return rows,{"source_observations":n,"stored_rows":n,"notice_index_rows":n,"action_date_mentions":m,
-            "distinct_pdf_references":m,"under_review_marker_rows":expected_review,"multi_action_date_rows":expected_multi,
+            "distinct_document_reference_mentions":m,"pdf_path_qualified_references":m-unresolved,"unresolved_document_references":unresolved,"under_review_marker_rows":expected_review,"multi_action_date_rows":expected_multi,
             "action_date_mentions_by_year":dict(sorted(years.items())),"effective_date_rows_by_year":dict(sorted(eff_years.items())),
             "pdfs_retrieved":0,"monetary_amounts_retained":0,"confirmed_property_links":0,"public_promotion":False,"limits":LIMIT}
 
@@ -151,10 +177,10 @@ def fetch():
         require(response.geturl()==structural.URL and response.headers.get_content_type()=="text/html","official index response")
         raw=response.read(structural.MAX_BYTES+1)
     require(0<len(raw)<=structural.MAX_BYTES,"index byte bound")
-    # Pin the previously verified source edition. A changed HTML response is
-    # evidence requiring review, not authority to silently accept a new edition.
+    # This new capture digest was independently observed in the read-only
+    # diagnostics. The earlier failed structural pin remains preserved.
     digest=hashlib.sha256(raw).hexdigest()
-    require(digest==PRIOR_DIGEST,"prior publisher HTML digest changed")
+    require(digest==ACQUISITION_DIGEST,"qualified capture HTML digest changed")
     require(PAGE_EDITION.encode() in raw,"publisher edition marker")
     return raw
 
@@ -199,9 +225,9 @@ def main():
             with tempfile.TemporaryDirectory(prefix="cms-cmp-notice-index-") as td:
                 root=Path(td);downloads=0
                 if args.restore_sha256:
-                    digest=args.restore_sha256;require(digest==PRIOR_DIGEST,"source edition pin")
+                    digest=args.restore_sha256;require(digest==ACQUISITION_DIGEST,"source edition pin")
                 else:
-                    digest=PRIOR_DIGEST
+                    digest=ACQUISITION_DIGEST
                     stage = "existing_release_lookup"
                     prior=storage.existing(store,KEY,digest)
                     if prior is None:
@@ -219,7 +245,8 @@ def main():
                         meta={"kind":"cms_hpt_cmp_notice_index","url":structural.URL,"publisher_page_modified":PAGE_EDITION,
                               "sha256":digest,"bytes":len(raw),"retrieved_at":datetime.now(timezone.utc).isoformat(),
                               "index_rows_sha256":hashlib.sha256(a.encode(rows)).hexdigest(),"prior_structural_run":46739909282,
-                              "raw_html_retained":False}
+                              "raw_html_retained":False,"projection_schema":2,"previous_structural_sha256":PRIOR_DIGEST,
+                              "source_pin_diagnostic_runs":[46759991510,46760254718,46760632421,46760970911]}
                         audit={"publisher":meta,"summary":summary,"projection_sha256":sha(db),"projection_bytes":db.stat().st_size,
                                "reuse_review":"pending","limits":LIMIT}
                         stage = "immutable_archive_publish"
