@@ -2694,6 +2694,28 @@
         "independent_readback_job": 142971873720,
         "stored_action_observations": 13355,
         "public_promotion": false
+      },
+      "historical_qualification_status": "discovered_not_tested",
+      "private_archive_evidence": {
+        "ledger": "research/azure_archive_inventory_20261126.json",
+        "consolidated_audit_run": 46742903004,
+        "receipt_keys": [
+          "cms-hpt-enforcement-july-2026"
+        ],
+        "release_observations": 13355,
+        "aggregate_source_rows_screened": 0,
+        "publisher_release_count": 1,
+        "supplemental_numeric_archive_count": 0,
+        "aggregate_release_count": 0,
+        "qualification_run_ids": [
+          46739198035
+        ],
+        "archive_readback_run": 46739198035,
+        "limit": "July 2026 CMS hospital price-transparency action history: 13,355 historical action observations and 8,038 investigation case IDs; 29 CMP Notice rows, not unique penalties. 4,733 ambiguous action dates. Exact directory candidate associations only; no canonical property, current compliance or monetary amount. Private source archive verified; public projection has its own separate qualification, Blob and application gates.",
+        "scope": "Independently recovered private projection. Source observations are not distinct facilities. Private receipt does not establish public promotion.",
+        "public_promotion": false,
+        "status": "private_archive_partial",
+        "display_status": "Private enforcement history"
       }
     },
     {

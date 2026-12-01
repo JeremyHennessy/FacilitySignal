@@ -279,6 +279,17 @@
       ],
       "limit": "Medical-area aggregate archived; unresolved publisher identifier formats and facility relationships remain blocked.",
       "display_status": "Private aggregate; key review"
+    },
+    "FS-169": {
+      "status": "private_archive_partial",
+      "keys": [
+        "cms-hpt-enforcement-july-2026"
+      ],
+      "limit": "July 2026 CMS hospital price-transparency action history: 13,355 historical action observations and 8,038 investigation case IDs; 29 CMP Notice rows, not unique penalties. 4,733 ambiguous action dates. Exact directory candidate associations only; no canonical property, current compliance or monetary amount. Private source archive verified; public projection has its own separate qualification, Blob and application gates.",
+      "display_status": "Private enforcement history",
+      "qualification": "private_hpt_action_projection_qualified",
+      "archive_readback_run": 46739198035,
+      "consolidated_audit_run": 46742903004
     }
   }
 }

@@ -21,15 +21,15 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 22,
-    "no_pinned_source_projection": 120,
+    "private_archive_partial": 23,
+    "no_pinned_source_projection": 119,
     "extension_private_projection": 16,
     "private_aggregate_partial": 1,
     "private_aggregate_archived": 2,
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
-  "discovery_only_entries": 108,
+  "discovery_only_entries": 107,
   "sources": [
     {
       "id": "FS-001",
@@ -3237,10 +3237,18 @@
       "source": "Hospital price transparency civil monetary penalties",
       "priority": "P1",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_hpt_action_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "cms-hpt-enforcement-july-2026",
+          "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+          "kind": "publisher",
+          "observations": 13355,
+          "receipt_run": 46739198035
+        }
+      ],
+      "limit": "July 2026 CMS hospital price-transparency action history: 13,355 historical action observations and 8,038 investigation case IDs; 29 CMP Notice rows, not unique penalties. 4,733 ambiguous action dates. Exact directory candidate associations only; no canonical property, current compliance or monetary amount. Private source archive verified; public projection has its own separate qualification, Blob and application gates.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3550,16 +3558,6 @@
         "observations": 96,
         "receipt_run": 46638527928
       }
-    },
-    {
-      "storage": "additional_private_publisher_projection",
-      "evidence": {
-        "key": "cms-hpt-enforcement-july-2026",
-        "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
-        "kind": "publisher",
-        "observations": 13355,
-        "receipt_run": 46739198035
-      }
     }
   ],
   "public_and_research_evidence": {
@@ -3574,18 +3572,18 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "bda8ac00b2c0713ce41414c9d79df265351bef89",
+  "baseline_commit": "49b12533f68657b3ceb32b4615946bd61c7fe371",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "b35b3097af2622bf2251a782e13f8fa3d0fc34c5",
+    "research/coverage_status.json": "af96f77c8b65dd81efd98c2cde4b3c349692b0d3",
     "research/azure_archive_inventory_20261126.json": "9ce61476811c2fd36eb7c1fd02e93753bef316e2",
-    "research/private_source_register_receipt_map_20261126.json": "275009d9b8d2c35831e2a692dbb0fa429aafe24b",
+    "research/private_source_register_receipt_map_20261126.json": "21b1ab39c576abe92bcf3c914fccbe0b9125fa9d",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
     "research/procurement_awards_audit_20261126.json": "6542d9c74741b26d402c8f2bcfabdf609e290b4f"
   },
-  "offline_validation_checks": "Pending exact-head qualification of updated evidence (historical validation is preserved by Git history).",
+  "offline_validation_checks": "Exact source receipt mapping candidate; require JS reconciliation and browser gate. Historical audited inventory totals unchanged.",
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
     {
