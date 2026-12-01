@@ -1,0 +1,134 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-01",
+  "status": "PARTIAL",
+  "baseline_register": "research/product_capability_register_20261201.json",
+  "baseline_utilization": "research/product_data_utilization_20261201.json",
+  "qualification_scope": "Accepted bounded slices; no whole capability or full mandate completion inferred.",
+  "accepted_slices": [
+    {
+      "capability_ids": [
+        "A01",
+        "C01",
+        "F01"
+      ],
+      "slice": "Selected discovery results to portfolio, comparison and CSV",
+      "pr": 306,
+      "candidate_sha": "4e5b0056da361a915a3932adf67c13115c1fdd0e",
+      "deployed_sha": "11381a87af8d0085253c123a2712c37d74080ba1",
+      "candidate_runs": [
+        46643848645,
+        46643848514,
+        46643848590,
+        46643848461
+      ],
+      "candidate_visual_artifact": 15487290619,
+      "live_run": 46645104042,
+      "live_artifact": 15487512434,
+      "pages_run": 46645102340,
+      "postmerge_runs": [
+        46645104128,
+        46645103941,
+        46645104056
+      ],
+      "actual_browser_asset_sha256": {
+        "index.html": "59f11efcbbb7249091fbb127ac8cd4a70b7bb367d64f1c4972a0bc32db5d9b79",
+        "web/pages.js": "a8b815c345f74d67a21febcdd6b409ad5d9d7a74e076ceec5fb02248a6d1991c",
+        "web/pages.css": "793b74b8d3566072c21151847f65911a60380db3b39ab6badfd4e7a88ffe4fdc"
+      },
+      "ordinary_and_utm_warm": "PASS",
+      "actual_candidate_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "actual_live_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "candidate_correction": "Initial 390px selection controls consumed excessive vertical space. Corrected action area heights 264/209/168/135 px. Exact app files retained in main.",
+      "limitations": "Selected interactions and CSV tested on exact candidate; ordinary production visual review covered new selection controls and filtered results. Page-local selection and browser-local storage, not unique properties or confirmed ownership."
+    },
+    {
+      "capability_ids": [
+        "B02",
+        "E01",
+        "E02"
+      ],
+      "slice": "Private NC source-native FID dossier",
+      "pr": 309,
+      "candidate_sha": "24f57ba35d6dc747930c97952ba16e3d13f0ebe5",
+      "merged_sha": "caf985f0f6a764ec118500616515b81affcbaac9",
+      "candidate_runs": [
+        46646573471,
+        46646573121
+      ],
+      "trusted_main_run": 46646733960,
+      "aggregate_artifact": 15488121086,
+      "aggregate_artifact_sha256": "3f731cb908265b4ccfdbc9bfc28002c3a9a65db2bac18cc7bbb5df705886e549",
+      "aggregate_json_sha256": "726f8f573afe98ddbaa2e165c517c45ba57a7f49c31f1f3e08d36daf2ae3ebeb",
+      "result": {
+        "profiles_checked": 304,
+        "distinct_observed_fid_literals": 304,
+        "source_coverage_histogram": {
+          "1": 284,
+          "2": 20
+        },
+        "source_observations_by_archive": {
+          "nc-con-2026-decisions": 121,
+          "nc-con-2026-no-review-exemptions": 192,
+          "nc-smfp-2027-recommended-needs": 62
+        },
+        "excluded_area_recommendations": 34,
+        "excluded_unqualified_response_fids": {
+          "missing": 53,
+          "unresolved_fid_literal": 1
+        },
+        "planning_fid_partition": {
+          "decision_only": 8,
+          "response_only": 0,
+          "both_prior_registers": 0,
+          "neither_prior_register": 54
+        },
+        "checksum_files": 6,
+        "azure_writes": 0,
+        "publisher_downloads": 0,
+        "national_pointer_unchanged": true,
+        "confirmed_cms_provider_links": 0,
+        "confirmed_projects": 0,
+        "confirmed_properties": 0,
+        "private_profiles_retained_in_ci": 0,
+        "public_promotion": false
+      },
+      "limitations": "Local authorized output only. Same qualified state identifier literal across editions, not canonical facility, project or installed capacity."
+    }
+  ],
+  "candidates": [
+    {
+      "pr": 308,
+      "capability_ids": [
+        "F02"
+      ],
+      "candidate_sha": "1b8904c324835bbac428568f94185fbbba5c2edd",
+      "status": "CANDIDATE",
+      "candidate_visual_artifact": 15486683338,
+      "actual_candidate_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "correction": "Scoped report minimum table widths and intact word wrapping, with scrolled right-hand evidence; test-only live harness amendment retains candidate app bytes.",
+      "remaining": "Final complete candidate check set, exact-head promotion, actual ordinary live report gate and inspection."
+    }
+  ],
+  "remaining_limits": [
+    "120 of original 176 registered source entries did not have a pinned projection in the audited baseline. Do not represent remaining data as acquired.",
+    "CMS publisher HTTP 403 and other source rights/access/semantic limits are unresolved; do not bypass.",
+    "Provider, property, organization and project identity remain separate. No automatic public release from private archives.",
+    "The capability register remains PARTIAL; each accepted slice has narrower scope than its phase."
+  ]
+}
