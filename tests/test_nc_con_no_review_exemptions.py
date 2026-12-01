@@ -28,3 +28,15 @@ class TestExemptions(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/"projection.sqlite3"; summary=project(rows,topics,path)
             self.assertEqual(recover(path,summary),(10,30))
+
+    def test_known_edition_blank_span_and_extra_close(self):
+        html="</table>"+table().replace("<td></td><td>Fixture Name</td><td>001234</td>",'<td colspan="3">&nbsp;</td>')
+        with self.assertRaises(ValueError):parse(html,{1})
+        rows,topics=parse(html,{1},known_edition=True)
+        self.assertEqual(rows[0][3:6],(None,"missing","missing"))
+        with self.assertRaises(ValueError):parse(html.replace("&nbsp;","Unqualified"),{1},known_edition=True)
+        with self.assertRaises(ValueError):parse(html.replace('colspan="3"','colspan="2"'),{1},known_edition=True)
+    def test_source_date_order_anomaly_preserved(self):
+        rows,topics=parse(table(response="1/2/2026").replace("1/1/2026","1/3/2026"),{1})
+        self.assertEqual(rows[0][6:8],("2026-01-03","2026-01-02"))
+        self.assertEqual(summarize(rows,topics,{1})["received_after_response_rows"],1)
