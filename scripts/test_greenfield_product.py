@@ -113,6 +113,15 @@ try:
                 if any(c in row[3] for c in "\t\r\n"):hptfixtures.setdefault("whitespace",(st,row))
         assert hptcount==13355 and len(hptstates)==53 and set(hptfixtures)=={"single","multiple","none","date","whitespace"}
         hpt_checks=[]
+        cmp_checks=[]
+        cmp_root=ROOT/'web/cms-cmp-notice-index'
+        assert hashlib.sha256((cmp_root/'manifest.json').read_bytes()).hexdigest()=='a974759ad71c5e64ea3a448a63a6ea8eda6ad37b40d66acfcbb8e608704ca302'
+        cmp_raw=(cmp_root/'shards/notices.json').read_bytes()
+        assert hashlib.sha256(cmp_raw).hexdigest()=='0d156629d19eda52b62117a0a89cf813bb8e7dd976a4e2eaeb7387d9ef55fa4d'
+        cmp_rows=json.loads(cmp_raw)['rows']
+        cmp_refs=[(row,j+1,ref) for row in cmp_rows for j,ref in enumerate(row[4])]
+        assert len(cmp_rows)==28 and len(cmp_refs)==29 and sum(bool(x[2][2]) for x in cmp_refs)==17 and sum(x[2][3] is not None for x in cmp_refs)==1
+        cmp_candidate=next(x[2][3] for x in cmp_refs if x[2][3] is not None)
 
         extroot=ROOT/"web/cms-qcor-extension"
         extraw=(extroot/"manifest.json").read_bytes()
@@ -705,6 +714,41 @@ try:
             assert page.locator("#hpt-enforcement-results").count()==0
             page.unroute(pattern)
             hpt_checks.append({"width":width,"csv_parity":True,"single_candidate_dossier":True,"multi_excluded":True,"source_native_cases":True,"date_ambiguity":True,"raw_name_whitespace":True,"pagination":True,"corrupt_shard_rejected":True})
+            # Separate historical CMP index, exact source references and candidate-only dossier.
+            page.goto(BASE+"#cmp-notice");ready("cmp-notice")
+            cmp=page.locator("#cmp-notice-history[data-ready=true]")
+            cd=cmp.locator("#cmp-notice-results")
+            assert cd.locator("tbody tr").count()==29
+            assert cd.get_by_text("Document reference unresolved",exact=True).count()==2
+            assert cd.get_by_text("No exact action candidate",exact=True).count()==12
+            with page.expect_download() as dl:cd.get_by_role("button",name="Export matching notice references",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+            assert len(exported)==29
+            for row,(raw,j,ref) in zip(exported,cmp_refs):
+                assert row["source_id"]=="FS-169" and int(row["source_ordinal"])==raw[0] and int(row["reference_ordinal"])==j
+                assert row["reported_hospital_label"]==raw[1] and row["effective_date"]==raw[2] and int(row["under_review_marker"])==raw[3]
+                assert row["action_date"]==ref[0] and row["reference_state"]==ref[1] and json.loads(row["hpt_action_candidate_ordinals"])==ref[2] and json.loads(row["indirect_directory_candidate"])==ref[3]
+            cd.scroll_into_view_if_needed();capture("cmp-notice-lookup")
+            cmp.locator('select[name=cmp_link]').select_option("none")
+            cmp.get_by_role("button",name="Apply notice filters").click()
+            assert cd.locator("tbody tr").count()==12
+            cmp.locator('input[name=cmp_q]').fill("no-such-fixture-829")
+            cmp.get_by_role("button",name="Apply notice filters").click()
+            assert cd.locator("tbody tr").count()==0 and cd.get_by_role("button",name="Export matching notice references").is_disabled()
+            family,state,ccn=cmp_candidate
+            page.goto(BASE+"#facility?"+urlencode({"source":family,"state":state,"ccn":ccn,"return":"#cmp-notice"}));ready("facility")
+            cmp=page.locator("#cmp-notice-history[data-ready=true]")
+            assert cmp.locator("tbody tr").count()==1
+            cmp.scroll_into_view_if_needed();capture("cmp-notice-dossier")
+            assert cmp.get_by_role("link",name="Search all historical notice references",exact=True).count()==1
+            page.goto(BASE+"#cmp-notice");ready("cmp-notice")
+            pattern="**/web/cms-cmp-notice-index/shards/notices.json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("cmp-notice")
+            assert page.locator("#cmp-notice-history[data-ready=error]").count()==1
+            assert page.locator("#cmp-notice-results").count()==0
+            page.unroute(pattern)
+            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True})
             # Ten source-specific QCOR namespaces; no fabricated state or tag detail.
             for sid,(ecc,esh,erec) in extfixtures.items():
                 esrc=extmanifest["sources"][sid]
@@ -782,6 +826,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

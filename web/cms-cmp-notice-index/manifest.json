@@ -1,0 +1,76 @@
+{
+  "format_version": 1,
+  "scope": "Historical notice-index observations and document-reference mentions. Exact case/whitespace-normalized publisher label and unambiguous action date, CMP Notice category only, are corroboration candidates; not same-case or property identity, outstanding liability, current compliance, or appeal status. No PDF contents or monetary amounts. Under-review label remains literal; no removal of suffixes or name-only facility matching. Qualified factual notice-index projection; no public document URLs or bodies.",
+  "shards": {
+    "notices": {
+      "bytes": 6667,
+      "rows": 28,
+      "sha256": "0d156629d19eda52b62117a0a89cf813bb8e7dd976a4e2eaeb7387d9ef55fa4d"
+    }
+  },
+  "source": {
+    "fields": [
+      "source_ordinal",
+      "reported_hospital_label",
+      "effective_date",
+      "under_review_marker",
+      "action_references"
+    ],
+    "hpt_manifest_sha256": "75ca8a0f0a14998a4561424f10b9eb0c4cd24f2926bff39decf450ed9d545c2d",
+    "hpt_source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+    "native_qualification_run": 46768711793,
+    "publisher_page_modified": "11/24/2026 08:17 AM",
+    "reference_fields": [
+      "action_date",
+      "reference_state",
+      "hpt_action_candidate_ordinals",
+      "indirect_directory_candidate"
+    ],
+    "source_capture": "2026-12-01T22:39:11.944469+00:00",
+    "source_id": "FS-169",
+    "source_key": "cms-hpt-cmp-notice-index",
+    "source_sha256": "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6",
+    "source_url": "https://www.cms.gov/priorities/key-initiatives/hospital-price-transparency/enforcement-actions",
+    "source_use_scope": "Factual institutional labels, dates and source reference states only. No document content or URLs."
+  },
+  "summary": {
+    "action_date_mentions": 29,
+    "action_date_mentions_by_year": {
+      "2022": 2,
+      "2023": 12,
+      "2024": 3,
+      "2025": 10,
+      "2026": 2
+    },
+    "confirmed_property_links": 0,
+    "distinct_matched_hpt_action_ordinals": 17,
+    "effective_date_rows_by_year": {
+      "2021": 2,
+      "2022": 5,
+      "2023": 7,
+      "2024": 11,
+      "2025": 3
+    },
+    "exact_hpt_action_candidate_mentions": {
+      "multiple": 0,
+      "none": 12,
+      "single": 17
+    },
+    "exact_hpt_action_candidate_pairs": 17,
+    "indirect_directory_candidate_states": {
+      "no_unique_action": 12,
+      "single_action_no_unique_directory_candidate": 16,
+      "single_action_single_directory_candidate": 1
+    },
+    "monetary_amounts_retained": 0,
+    "multi_action_date_rows": 1,
+    "notice_index_rows": 28,
+    "pdfs_retrieved": 0,
+    "reference_states": {
+      "pdf_path_qualified": 27,
+      "unresolved_non_pdf_suffix": 2
+    },
+    "under_review_marker_rows": 1,
+    "unmatched_mentions_with_ambiguous_date_name_only": 7
+  }
+}
