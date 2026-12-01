@@ -4,9 +4,9 @@
   "scope": "Pinned public source-register metadata only; not live source access, row publication, or proof of complete data.",
   "provenance": {
     "register_blob": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "reconciliation_blob": "14a257b438cab34c056547c85626eafb0a3d9912",
+    "reconciliation_blob": "c4c74b515c649a5d870bba17b2c4bf7eee9a05a0",
     "hold_blob": "0d0f4394b934922db76705c5bb1f4b50a7d8c00f",
-    "baseline_commit": "b3844dda8aa7c27d2d1831105ac14d8a32123007"
+    "baseline_commit": "d58a2d5d190b4d9d742bd89cfbc7c21589187d84"
   },
   "counts": {
     "original": 176,
@@ -16,9 +16,9 @@
     "blocked_historical": 7
   },
   "archive_checkpoint": {
-    "publisher_releases": 81,
-    "observations": 118223858,
-    "payloads": 280,
+    "publisher_releases": 82,
+    "observations": 118223886,
+    "payloads": 282,
     "scope": "Pinned independently recovered evidence, overlapping source observations, not unique facilities; no full-container assertion."
   },
   "scheduled_access_hold": {
@@ -4003,10 +4003,18 @@
           "observations": 13355,
           "receipt_run": 46739198035,
           "screened_observations": null
+        },
+        {
+          "key": "cms-hpt-cmp-notice-index",
+          "source_sha256": "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6",
+          "kind": "publisher",
+          "observations": 28,
+          "receipt_run": 46761853097,
+          "screened_observations": null
         }
       ],
       "discovery_note": "Nonphysical compliance; some actions under review",
-      "current_evidence_limit": "July 2026 CMS hospital price-transparency action history: 13,355 historical action observations and 8,038 investigation case IDs; 29 CMP Notice rows, not unique penalties. 4,733 ambiguous action dates. Exact directory candidate associations only; no canonical property, current compliance or monetary amount. Private source archive verified; public projection has its own separate qualification, Blob and application gates."
+      "current_evidence_limit": "July 2026 CMS hospital price-transparency action history: 13,355 historical action observations and 8,038 investigation case IDs; 29 CMP Notice rows, not unique penalties. 4,733 ambiguous action dates. Exact directory candidate associations only; no canonical property, current compliance or monetary amount. Private source archive verified; public projection has its own separate qualification, Blob and application gates. Separate historical CMP notice index: 28 source observations and 29 action-date references (27 qualified PDF paths, two unresolved digest-only references); no PDF contents, amounts, current compliance, or property linkage. Index/action observations may overlap and are not distinct penalties."
     },
     {
       "id": "FS-170",

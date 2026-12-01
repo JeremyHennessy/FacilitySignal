@@ -3579,10 +3579,10 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "3aa7dc13a20d197ee2b46c84a4132917f52a90ca",
+  "baseline_commit": "d58a2d5d190b4d9d742bd89cfbc7c21589187d84",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "a33fec0bbc71c61a6ce2ed043fe40221dfe33fd2",
+    "research/coverage_status.json": "41eb2e4830a83970d0782c6371e9d70e9d4c7bb5",
     "research/azure_archive_inventory_20261126.json": "ce2217d9d6d3576cd7a569313b66ed7fe32c7c51",
     "research/private_source_register_receipt_map_20261126.json": "3bf2993ab70caa3bec1d7bb05c2b2a8c16ab9452",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
@@ -3590,7 +3590,7 @@
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
     "research/procurement_awards_audit_20261126.json": "6542d9c74741b26d402c8f2bcfabdf609e290b4f"
   },
-  "offline_validation_checks": "Exact prior 280-file audit and independently recovered CMP index receipt; require JS reconciliation and expanded 282-file metadata audit. No public row promotion.",
+  "offline_validation_checks": "Exact 282-file metadata audit and independently recovered CMP index receipt; no public CMP row promotion.",
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
     {
