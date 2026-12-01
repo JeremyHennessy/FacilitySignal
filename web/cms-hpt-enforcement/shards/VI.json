@@ -1,0 +1,55 @@
+{
+  "format_version": 1,
+  "rows": [
+    [
+      4815,
+      "7b178468a4a6200091e7ff85306c261b07c5db72276b24cdd19e729fd014fed5",
+      "2853",
+      "Schneider Regional Medical Center",
+      "9048 Sugar Estate",
+      "St Thomas",
+      "VI",
+      "CAP Request",
+      "10/31/2024",
+      "CAP Request",
+      "2024-10-31",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      4816,
+      "19b881a556794a1fd6bd2b6905d8191a198c0b174790a12c49934d14791cec9e",
+      "2853",
+      "Schneider Regional Medical Center",
+      "9048 Sugar Estate",
+      "St Thomas",
+      "VI",
+      "CAP Request",
+      "12/30/2024",
+      "CAP Request",
+      "2024-12-30",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      7675,
+      "2f447f328418eea0be519a4c9fcc56e2471e2ca25b591e5b1db9952a86792d0a",
+      "2853",
+      "Schneider Regional Medical Center",
+      "9048 Sugar Estate",
+      "St Thomas",
+      "VI",
+      "Closure Notice",
+      "2/28/2025",
+      "Closure Notice",
+      "2025-02-28",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ]
+  ],
+  "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+  "state": "VI"
+}
