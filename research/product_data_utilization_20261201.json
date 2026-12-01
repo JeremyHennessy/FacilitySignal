@@ -1,0 +1,1932 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-01",
+  "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+  "source_inventory": "research/azure_archive_inventory_20261126.json",
+  "existing_field_routing_ledger": "research/field_utilization_20261126.json",
+  "coverage_reconciliation": "docs/storage_coverage_reconciliation_20261126.json",
+  "policy": "Historical pinned evidence only. Stages are per family, not a grant for every field, source release or entity. All receipts are distinct grains; no sum to unique facilities. A bounded public sidecar does not expose archived raw observations.",
+  "stages": [
+    "discovered",
+    "collected_or_structural",
+    "private_archive",
+    "independent_recovery",
+    "semantic_understanding",
+    "entity_linkage",
+    "intended_use_qualified",
+    "publication_clearance",
+    "application_workflow",
+    "production_verification"
+  ],
+  "families": [
+    {
+      "id": "provider-directory",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "source_record_only",
+        "intended_use_qualified": "bounded",
+        "publication_clearance": "existing_public_projection",
+        "application_workflow": "evidenced",
+        "production_verification": "automated_pass_manual_review_not_current"
+      },
+      "scope": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count.",
+      "routes": [
+        "advanced",
+        "facilities",
+        "detail",
+        "geography",
+        "saved-portfolio",
+        "compare"
+      ]
+    },
+    {
+      "id": "cms-nursing-citations",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "exact_source_key_candidate",
+        "intended_use_qualified": "bounded",
+        "publication_clearance": "existing_public_aggregates",
+        "application_workflow": "evidenced",
+        "production_verification": "automated_pass_manual_review_not_current"
+      },
+      "scope": "Historical health and fire citation counts; no current compliance assertion. Existing exact-provider summaries and separately pinned cycle-one fire counts.",
+      "routes": [
+        "citations",
+        "detail",
+        "advanced",
+        "compare"
+      ]
+    },
+    {
+      "id": "institutional-field-observations",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "source_record_only",
+        "intended_use_qualified": "private_only",
+        "publication_clearance": "restricted_review",
+        "application_workflow": "private_dossier_and_selected_public_flags",
+        "production_verification": "partial"
+      },
+      "scope": "101,534 derived private observations; separate publication-qualified flag sidecars only. Do not equate institutional evidence with current services or installed assets.",
+      "routes": [
+        "detail",
+        "advanced",
+        "dialysis-services",
+        "hha-services",
+        "services"
+      ]
+    },
+    {
+      "id": "pecos-nppes-enrollment",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "candidate_only",
+        "intended_use_qualified": "private_only",
+        "publication_clearance": "aggregate_or_reference_only",
+        "application_workflow": "partial",
+        "production_verification": "partial"
+      },
+      "scope": "Roles, historical enrollment and candidate joins remain distinct; nursing CMS reported chain membership is a separate public projection.",
+      "routes": [
+        "ownership",
+        "nursing-portfolios",
+        "detail",
+        "compare"
+      ]
+    },
+    {
+      "id": "irs-organizations-and-filings",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "candidate_only",
+        "intended_use_qualified": "private_only",
+        "publication_clearance": "restricted_review",
+        "application_workflow": "reference_only",
+        "production_verification": "partial"
+      },
+      "scope": "Qualified organizational and filing-index projections; no legal title, individual taxpayer records or facility-level monetary attribution.",
+      "routes": [
+        "ownership",
+        "financial-research"
+      ]
+    },
+    {
+      "id": "hrsa-sites-and-awards",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "candidate_only",
+        "intended_use_qualified": "private_only",
+        "publication_clearance": "restricted_review",
+        "application_workflow": "reference_only",
+        "production_verification": "partial"
+      },
+      "scope": "Fixed-site and grant-cohort projections; no grant money domain qualification or inferred provider/property identity.",
+      "routes": [
+        "services",
+        "procurement"
+      ]
+    },
+    {
+      "id": "epa-programs-emissions",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "candidate_only",
+        "intended_use_qualified": "private_only",
+        "publication_clearance": "aggregate_or_reference_only",
+        "application_workflow": "private_dossier_and_references",
+        "production_verification": "partial"
+      },
+      "scope": "Native program registry/history, candidate associations and annual emissions observations. No current site risk, status, conversions or installed infrastructure inferred.",
+      "routes": [
+        "equipment-environment",
+        "detail"
+      ]
+    },
+    {
+      "id": "osha",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "not_evidenced",
+        "intended_use_qualified": "aggregate_only",
+        "publication_clearance": "aggregate_or_reference_only",
+        "application_workflow": "reference_only",
+        "production_verification": "partial"
+      },
+      "scope": "Historical aggregate screening with overlapping editions. Row-level current compliance and 300A ingestion not qualified.",
+      "routes": [
+        "equipment-environment",
+        "compliance-research"
+      ]
+    },
+    {
+      "id": "fema-county",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "county_only",
+        "intended_use_qualified": "bounded",
+        "publication_clearance": "existing_public_aggregate",
+        "application_workflow": "evidenced",
+        "production_verification": "automated_pass_manual_review_not_current"
+      },
+      "scope": "County reference, not individual risk assessment or verified property match.",
+      "routes": [
+        "equipment-environment",
+        "geography"
+      ]
+    },
+    {
+      "id": "census-usgs",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "candidate_only",
+        "intended_use_qualified": "private_only",
+        "publication_clearance": "restricted_review",
+        "application_workflow": "private_dossier_and_references",
+        "production_verification": "partial"
+      },
+      "scope": "Range-address and mapped structure candidates; no precise individual-site or ownership map.",
+      "routes": [
+        "detail",
+        "geography"
+      ]
+    },
+    {
+      "id": "state-license-equipment-planning",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "partial",
+        "private_archive": "partial",
+        "independent_recovery": "partial",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "candidate_only",
+        "intended_use_qualified": "private_only",
+        "publication_clearance": "restricted_review",
+        "application_workflow": "private_dossier_and_references",
+        "production_verification": "partial"
+      },
+      "scope": "Some IL/MN/NC source releases verified; 2027 draft planning, CON decisions, responses, license and capacity grains distinct. No property equivalence or purchasing need.",
+      "routes": [
+        "equipment-environment",
+        "hospital-infrastructure",
+        "industry"
+      ]
+    },
+    {
+      "id": "hcris-historical",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "source_record_only",
+        "intended_use_qualified": "bounded",
+        "publication_clearance": "existing_public_capacity_only",
+        "application_workflow": "evidenced",
+        "production_verification": "automated_pass_manual_review_not_current"
+      },
+      "scope": "Separate report form, fiscal period, key and measure; public hospital/SNF capacity only, not restricted numeric cells or money.",
+      "routes": [
+        "historical-capacity",
+        "detail",
+        "compare",
+        "financial-research"
+      ]
+    },
+    {
+      "id": "procurement-contracts",
+      "stages": {
+        "discovered": "evidenced",
+        "collected_or_structural": "evidenced",
+        "private_archive": "evidenced",
+        "independent_recovery": "evidenced",
+        "semantic_understanding": "bounded",
+        "entity_linkage": "candidate_only",
+        "intended_use_qualified": "private_only",
+        "publication_clearance": "aggregate_or_reference_only",
+        "application_workflow": "bounded",
+        "production_verification": "partial"
+      },
+      "scope": "Historical agency award projections and qualified aggregate pilot. No active opportunity, vendor attribution or expected purchase claim.",
+      "routes": [
+        "procurement",
+        "industry"
+      ]
+    }
+  ],
+  "archive_receipt_families": [
+    {
+      "key": "hcris-hha-2024",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "d3bf63b5d6293aa98f5a1cee096858c5d32d322f3cbe8471d9b6d410b37182d6",
+          "run": 45850246524,
+          "job": 140014524747,
+          "observations": 4791697,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hha-enrollment-organizations",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "d76ecbb2b50a7047cf913ba819cd9187bc344aaa357ee2c3ea584e663303cbb4",
+          "run": 45854293234,
+          "job": 140028610102,
+          "observations": 11505,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hha-organizational-ownership",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "75f6de0bde699b85de15f8b206b3c287afc05388400b78e7ee42284f15ebbf02",
+          "run": 45850540913,
+          "job": 140015646754,
+          "observations": 21734,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hha-selected-cost-2024",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "3e864b52252b587aae6509449c657321c155b47eafd063016ea3ca458de77a74",
+          "run": 45851139665,
+          "job": 140017590258,
+          "observations": 10970,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hospice-enrollment-organizations",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "cedea131bb00cc14ccc77440176574796bce5222817a301fe1c7cc00d121850b",
+          "run": 45854293234,
+          "job": 140028610102,
+          "observations": 5684,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hospice-organizational-ownership",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "23de741ded45d49bb889fb2df3d8330d0884bf241c876d42cd47d93cf1ba208f",
+          "run": 45851139665,
+          "job": 140017590334,
+          "observations": 18763,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "nppes-monthly",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "c5a34fba9b2e04bcb87358a1e3f9f4bbfc79b49b71fb37b71f9de43570c18713",
+          "run": 45850246524,
+          "job": 140014524795,
+          "observations": 1990237,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "nppes-weekly",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "080d7707861576c58d769796c5991904c7bd8a183c2cb7db76159c9a98ca1e5a",
+          "run": 45850246524,
+          "job": 140014524694,
+          "observations": 6417,
+          "screened_observations": null,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "cfdac80d3056c24428d8a96dc4b02c5a3cda336c44ea6016e416657cb2e35054",
+          "run": 45850246524,
+          "job": 140014524694,
+          "observations": 6264,
+          "screened_observations": null,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "d0e73f9d00ee816d1053d9c1005bd429183b13fce3ebf55bc2fde382274d2897",
+          "run": 45850246524,
+          "job": 140014524694,
+          "observations": 6627,
+          "screened_observations": null,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "7505d1bc29d416cac13e1515555a34e1e0236c14e03343810ad6caa63388acdb",
+          "run": 46422488336,
+          "job": 141861116680,
+          "observations": 13674,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "pecos-nppes-identity-candidates",
+      "kind": "derived",
+      "releases": [
+        {
+          "source_sha256": "faf0318d9f32b87c1b1801ed5b00a3f9c97d567881f9a710467b9719ec1e6141",
+          "run": 45851929487,
+          "job": 140020318991,
+          "observations": 23520,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-snf-2024-index",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+          "run": 45855006051,
+          "job": 140031069208,
+          "observations": 14622,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "il-reportcard-ascs",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "1f6545c8d698ac517aacc6354b2daef3855f763a1c9125c0c905686f0cab0d26",
+          "run": 45855530267,
+          "job": 140032909698,
+          "observations": 187,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "wa-xray-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "eec10fcf396ed921ba35b2b55b4f4766f77e32470ed466acb29c7d4ba447b0c7",
+          "run": 45855530267,
+          "job": 140032909798,
+          "observations": 0,
+          "screened_observations": 6661,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-sdwa-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "cad153417ac7f22726bd4b5ebe1cb4aca6088b45910a0b343324fc82cf78ce21",
+          "run": 45855530267,
+          "job": 140032909910,
+          "observations": 0,
+          "screened_observations": 434757,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-cmhc-2017-index",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "2b52cc74a765737afc779009b6ebf042befefdc24b49fd26db426edabc7f6dbd",
+          "run": 45856388462,
+          "job": 140035884645,
+          "observations": 716,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-fqhc-2014-index",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "92bb395dd7eb3e82859bb506d83e04d8e5510ae3e4cdaf40315bedafc3e07e4c",
+          "run": 45856388462,
+          "job": 140035884557,
+          "observations": 31727,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-rhc-2017-index",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "2a333c852896ea58118d409b7e2e556f0e87961f8c96e002d355445a266bc40d",
+          "run": 45856388462,
+          "job": 140035884691,
+          "observations": 11617,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "ppef-type2-enrollment",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "c80bda03a8328b838d001aa696d0a26d9113de305fad236fb9eaa182d756ee30",
+          "run": 45856388645,
+          "job": 140035904436,
+          "observations": 380892,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospital-2024-index",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+          "run": 45856388462,
+          "job": 140035884639,
+          "observations": 6113,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-2014-index",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45856388462,
+          "job": 140035884647,
+          "observations": 44027,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "il-reportcard-hospitals",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "522c8d54ad3890a1afdb9d7e10b58929ec91742a69d6a0fe4da0d59b382974f6",
+          "run": 45856912912,
+          "job": 140037717096,
+          "observations": 272,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-2011-index",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45856912767,
+          "job": 140038079985,
+          "observations": 100988,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-fqhc-2024-numeric",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "92bb395dd7eb3e82859bb506d83e04d8e5510ae3e4cdaf40315bedafc3e07e4c",
+          "run": 45859089095,
+          "job": 140045191988,
+          "observations": 778379,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-2024-numeric",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45859089095,
+          "job": 140045192050,
+          "observations": 2195406,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-2024-numeric",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45859089095,
+          "job": 140045192073,
+          "observations": 3400969,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-rhc-2017-numeric",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "2a333c852896ea58118d409b7e2e556f0e87961f8c96e002d355445a266bc40d",
+          "run": 45859089095,
+          "job": 140045192194,
+          "observations": 2606486,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-cmhc-2017-numeric",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "2b52cc74a765737afc779009b6ebf042befefdc24b49fd26db426edabc7f6dbd",
+          "run": 45859089095,
+          "job": 140045192204,
+          "observations": 52390,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-frs-healthcare-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "ba245b37de34bce4d6b2ca9a42e3342c928f330b436addd40d69436e43815f30",
+          "run": 45859977557,
+          "job": 140048236823,
+          "observations": 0,
+          "screened_observations": 10148395,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+          "run": 46554531727,
+          "job": 142326225001,
+          "observations": 0,
+          "screened_observations": 10150167,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-snf-2024-numeric-00000001-03000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+          "run": 45861770583,
+          "job": 140054511175,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-snf-2024-numeric-03000001-06000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+          "run": 45861770583,
+          "job": 140054511175,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-snf-2024-numeric-06000001-09000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+          "run": 45861770583,
+          "job": 140054511175,
+          "observations": 2999992,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-snf-2024-numeric-09000001-12000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+          "run": 45861770583,
+          "job": 140054511175,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-snf-2024-numeric-12000001-13769223",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+          "run": 45861770583,
+          "job": 140054511175,
+          "observations": 1769223,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-fqhc-numeric-years-2014-2019",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "92bb395dd7eb3e82859bb506d83e04d8e5510ae3e4cdaf40315bedafc3e07e4c",
+          "run": 45861965422,
+          "job": 140055169008,
+          "observations": 3217409,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-fqhc-numeric-years-2020-2026",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "92bb395dd7eb3e82859bb506d83e04d8e5510ae3e4cdaf40315bedafc3e07e4c",
+          "run": 45861965422,
+          "job": 140055169008,
+          "observations": 3431853,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-npdes-part1-healthcare-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "a1d9d9b9ba2a43c6bc61a0dfe1079b04e4a9a43919d5a539a4a53f9fcd35b03e",
+          "run": 45862337827,
+          "job": 140056485793,
+          "observations": 0,
+          "screened_observations": 7116755,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+          "run": 46554531727,
+          "job": 142326225001,
+          "observations": 0,
+          "screened_observations": 7121281,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-rcra-healthcare-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "faba1c79e5c21486adfd7f9e046c3891ec2b86070d27f5517e1f620b4d6cad59",
+          "run": 45862337827,
+          "job": 140056485794,
+          "observations": 0,
+          "screened_observations": 4347789,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+          "run": 46554531727,
+          "job": 142326225001,
+          "observations": 0,
+          "screened_observations": 4349279,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospital-2024-numeric-00000001-03000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+          "run": 45862301518,
+          "job": 140056581197,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospital-2024-numeric-03000001-06000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+          "run": 45862301518,
+          "job": 140056581197,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospital-2024-numeric-06000001-09000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+          "run": 45862301518,
+          "job": 140056581197,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospital-2024-numeric-09000001-12000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+          "run": 45862301518,
+          "job": 140056581197,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospital-2024-numeric-12000001-15000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+          "run": 45862301518,
+          "job": 140056581197,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospital-2024-numeric-15000001-18000000",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+          "run": 45862301518,
+          "job": 140056581197,
+          "observations": 3000000,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospital-2024-numeric-18000001-19440697",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+          "run": 45862301518,
+          "job": 140056581197,
+          "observations": 1440697,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-numeric-years-2015-2016",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45861965422,
+          "job": 140055169173,
+          "observations": 3005519,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-numeric-years-2017-2018",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45861965422,
+          "job": 140055169173,
+          "observations": 3227591,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-numeric-years-2019-2019",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45861965422,
+          "job": 140055169173,
+          "observations": 1745035,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-numeric-years-2020-2020",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45861965422,
+          "job": 140055169173,
+          "observations": 1801649,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-numeric-years-2021-2021",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45861965422,
+          "job": 140055169173,
+          "observations": 1882551,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-numeric-years-2022-2022",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45861965422,
+          "job": 140055169173,
+          "observations": 1952284,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-numeric-years-2023-2023",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45861965422,
+          "job": 140055169173,
+          "observations": 2091946,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-hospice-numeric-years-2025-2026",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+          "run": 45861965422,
+          "job": 140055169173,
+          "observations": 1935690,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2011-2011",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 2198638,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2012-2012",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 2327356,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2013-2013",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 2434205,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2014-2014",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 2568122,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2015-2015",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 2658729,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2016-2016",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 2818244,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2017-2017",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 2961082,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2018-2018",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 3087380,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2019-2019",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 3195180,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2020-2020",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 3260608,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2021-2021",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 3339812,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2022-2022",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 3322528,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2023-2023",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 3471017,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hcris-renal-numeric-years-2025-2026",
+      "kind": "supplemental_numeric",
+      "releases": [
+        {
+          "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+          "run": 45861965422,
+          "job": 140055169021,
+          "observations": 3441617,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hcris-historical",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "osha-enforcement-healthcare-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "8aff0f1394e6d67ed303b5571a75ef1d27374d592e1d22a96f11ab697ac1b8cb",
+          "run": 45864494699,
+          "job": 140063806371,
+          "observations": 0,
+          "screened_observations": 18509801,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "24437f80a29c4f4f5bd6c8660d7991557d440f07cb9fe1f9739d21abda972df3",
+          "run": 46556788418,
+          "job": 142333941301,
+          "observations": 0,
+          "screened_observations": 18513154,
+          "payload_files": 2
+        }
+      ],
+      "family": "osha",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "mn-boiler-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "a9b6054c1b19e65931135cb3a72a8c3e6829ba36e7cfa10a070040cb6e0b6b49",
+          "run": 45866627645,
+          "job": 140071162448,
+          "observations": 0,
+          "screened_observations": 171503,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+          "run": 46553858720,
+          "job": 142323921355,
+          "observations": 0,
+          "screened_observations": 171503,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "mn-elevator-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "81014bada07b0ebcf841b83a571d1cbdaf33d74beea859a748b9bd5b81b21aff",
+          "run": 45866627645,
+          "job": 140071162483,
+          "observations": 0,
+          "screened_observations": 51950,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+          "run": 46553858720,
+          "job": 142323921355,
+          "observations": 0,
+          "screened_observations": 51950,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "il-idph-hospital-directory",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "a4f5bc44dd64b998d0ec92eaff6408318d1b7635d00de12514e138b302123ee4",
+          "run": 45866627645,
+          "job": 140071162673,
+          "observations": 207,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "institutional-field-observations",
+      "kind": "institutional_fields",
+      "releases": [
+        {
+          "source_sha256": "c19f08e7c24abf2469d161105f487cd36ef8fc9e2fa725ef64164e4e90e8736c",
+          "run": 45880420262,
+          "job": 140118136941,
+          "observations": 101534,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "institutional-field-observations",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "repository-data-evidence",
+      "kind": "evidence_bundle",
+      "releases": [
+        {
+          "source_sha256": "d99a4a943482a3611048ac037e9181a83c9a4250640bf592e3e3877134522844",
+          "run": 45880420262,
+          "job": 140118137064,
+          "observations": 0,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "evidence_bundle_not_publisher",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "pecos-ppef-enrollment-corroboration",
+      "kind": "enrollment_corroboration",
+      "releases": [
+        {
+          "source_sha256": "5918d959ffd0ccef77de6c4feacf34df4e7e1b814661c70f40991f3b5d19501d",
+          "run": 45886200864,
+          "job": 140137482922,
+          "observations": 40709,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "cms-nursing-ownership-organizations",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+          "run": 45900550088,
+          "job": 140185065344,
+          "observations": 71270,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "pecos-nppes-enrollment",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "irs-eo-bmf-healthcare-organizations",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+          "run": 46424938369,
+          "job": 141869606402,
+          "observations": 65588,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "irs-organizations-and-filings",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hrsa-fixed-health-center-sites",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+          "run": 46430380119,
+          "job": 141888512024,
+          "observations": 16646,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hrsa-sites-and-awards",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "irs-990-healthcare-filing-index",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "4c641a304b2678478427663d68efafc62347a77209618a258b10099b7a550e7f",
+          "run": 46431567681,
+          "job": 141892671339,
+          "observations": 12953,
+          "screened_observations": null,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55",
+          "run": 46438152301,
+          "job": 141915848320,
+          "observations": 19463,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "irs-organizations-and-filings",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "census-hospital-range-geography-candidates",
+      "kind": "derived",
+      "releases": [
+        {
+          "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+          "run": 46442998008,
+          "job": 141932891306,
+          "observations": 5202,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "census-usgs",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "fema-nri-county-context",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+          "run": 46443435926,
+          "job": 141934429775,
+          "observations": 3232,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "fema-county",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-frs-institutional-corroboration",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+          "run": 46447136897,
+          "job": 141947684108,
+          "observations": 420,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "usaspending-federal-contract-awards",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9",
+          "run": 46447704369,
+          "job": 141949545618,
+          "observations": 4325,
+          "screened_observations": null,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5",
+          "run": 46447704369,
+          "job": 141949545687,
+          "observations": 161,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "procurement-contracts",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "hrsa-grants-program-cohorts",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c",
+          "run": 46455665592,
+          "job": 141977940721,
+          "observations": 70012,
+          "screened_observations": null,
+          "payload_files": 2
+        },
+        {
+          "source_sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5",
+          "run": 46455665592,
+          "job": 141977940722,
+          "observations": 17854,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "hrsa-sites-and-awards",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-rcra-institutional-history",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6",
+          "run": 46455730259,
+          "job": 141978201309,
+          "observations": 118,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-npdes-institutional-history",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335",
+          "run": 46455730259,
+          "job": 141978201468,
+          "observations": 12,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "mn-boiler-institutional-candidates",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+          "run": 46456660211,
+          "job": 141981535469,
+          "observations": 11,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "mn-elevator-institutional-candidates",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+          "run": 46456660211,
+          "job": 141981535406,
+          "observations": 6,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-portfolio-manager-wui-2019-aggregate",
+      "kind": "aggregate",
+      "releases": [
+        {
+          "source_sha256": "c21c5114e2eb99ffef8153e38f5f1a9d6f9b1fe7f1b318be501a661834d5d8b6",
+          "run": 46496459256,
+          "job": 142122674147,
+          "observations": 0,
+          "screened_observations": 3,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "usgs-hospital-structure-candidates",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1",
+          "run": 46500772756,
+          "job": 142137969535,
+          "observations": 974,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "census-usgs",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-icis-air-institutional-history",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f",
+          "run": 46504422092,
+          "job": 142150851697,
+          "observations": 93,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "nc-con-2026-decisions",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "7f7d5d38f49f253989425f71ba044cd59433d91a07c5c1ca95bb1d1662c15413",
+          "run": 46554166355,
+          "job": 142324969081,
+          "observations": 121,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "nc-con-2026-no-review-exemptions",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b",
+          "run": 46584475241,
+          "job": 142426959332,
+          "observations": 246,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "epa-echo-air-emissions-institutional-history",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae",
+          "run": 46600197105,
+          "job": 142479309670,
+          "observations": 14073,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "epa-programs-emissions",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "nc-dhsr-acute-licensure-institutional",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "77cdb699da90b135b0ceab5344c208d85bb8c608ff8097c4d377774c0783bacd",
+          "run": 46629349779,
+          "job": 142579596071,
+          "observations": 276,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "nc-smfp-2027-recommended-needs",
+      "kind": "publisher",
+      "releases": [
+        {
+          "source_sha256": "72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b",
+          "run": 46638527928,
+          "job": 142611390830,
+          "observations": 96,
+          "screened_observations": null,
+          "payload_files": 2
+        }
+      ],
+      "family": "state-license-equipment-planning",
+      "public_row_promotion_from_archive": false
+    }
+  ],
+  "base_layers": [
+    {
+      "key": "national",
+      "release": "bootstrap-45845760984-1",
+      "source_releases": 19,
+      "observations": 1904060,
+      "payload_bytes": 923646425,
+      "run": 45847538263,
+      "public_row_promotion_from_archive": false
+    },
+    {
+      "key": "extension",
+      "release": "extension-45847822268-1",
+      "source_releases": 16,
+      "observations": 865809,
+      "payload_bytes": 107804429,
+      "run": 45848914611,
+      "public_row_promotion_from_archive": false
+    }
+  ],
+  "field_inventory": {
+    "source_count": 19,
+    "columns": 1433,
+    "dispositions": {
+      "prior_mapping_retained": 248,
+      "restricted_review": 37,
+      "semantic_or_use_review_required": 617,
+      "targeted_diagnostic_evidence": 234,
+      "no_observed_values": 291,
+      "blocked_semantics": 6
+    },
+    "surfaces": {
+      "directory_identity": 45,
+      "geography": 91,
+      "restricted": 37,
+      "reported_services": 137,
+      "organization_context": 179,
+      "clinical_reporting_context": 254,
+      "program_and_release": 96,
+      "reported_capacity": 51,
+      "resident_census_context": 2,
+      "historical_regulatory_context": 87,
+      "unresolved": 69,
+      "building_infrastructure": 1,
+      "workforce_context": 85,
+      "no_observed_values": 291,
+      "laboratory_quantity_context": 8
+    }
+  }
+}
