@@ -4,7 +4,7 @@
   "scope": "Pinned public source-register metadata only; not live source access, row publication, or proof of complete data.",
   "provenance": {
     "register_blob": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "reconciliation_blob": "c4c74b515c649a5d870bba17b2c4bf7eee9a05a0",
+    "reconciliation_blob": "149f9b2b25a3459ca687505f5ab24af73f033777",
     "hold_blob": "0d0f4394b934922db76705c5bb1f4b50a7d8c00f",
     "baseline_commit": "d58a2d5d190b4d9d742bd89cfbc7c21589187d84"
   },
