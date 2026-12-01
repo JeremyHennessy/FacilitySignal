@@ -1,0 +1,1747 @@
+{
+  "format_version": 1,
+  "scope": "Exact independent recovery receipts: five new aggregate editions, five reused candidate editions, one NC CON source-native edition. No public row promotion.",
+  "proofs": [
+    {
+      "workflow_run": 46553858720,
+      "workflow_job": 142323921355,
+      "executed_commit": "66ebfff3e0c72b69012fa74511e19e01768b77be",
+      "archive_created": true,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 8192,
+            "path": "projection.sqlite3",
+            "sha256": "ed4f8f60c2a4f86d77115f57888fffc40b279f132412f69cd975bba78141195f"
+          },
+          {
+            "bytes": 2469,
+            "path": "audit.json",
+            "sha256": "24fc0cfa37c0884c67a2b0da105001c5f38dbe11bd39e8d59c022cae565b37b8"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "mn-boiler-aggregate",
+        "payload_prefix": "CMS Facility Demo/source-releases/mn-boiler-aggregate/v1/68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "bytes": 8059228,
+          "etag": "\"80a6766bb80dd1:0\"",
+          "final_url": "https://secure.doli.state.mn.us/ccld/data/bpvsnapshot_csv.zip",
+          "last_modified": "Mon, 30 Nov 2026 11:10:25 GMT",
+          "sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+          "url": "https://secure.doli.state.mn.us/ccld/data/bpvsnapshot_csv.zip"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+        "status": "COMPLETE",
+        "summary": {
+          "aggregate_rows": 1,
+          "asset_number_states": {
+            "distinct_asset_number": 171503
+          },
+          "columns": 31,
+          "date_value_states": {
+            "Expiration_Date": {
+              "date_review": 8,
+              "valid_calendar_date": 171495
+            },
+            "Last_Inspection_Date": {
+              "date_review": 3,
+              "valid_calendar_date": 171500
+            }
+          },
+          "encoding": "cp1252 (strict structural decoder; publisher encoding declaration not verified)",
+          "field_nonblank_counts": {
+            "Asset_Number": 171503,
+            "Asset_SubType": 171490,
+            "Asset_Type": 171503,
+            "Asset_Use": 171145,
+            "Business_Name": 171500,
+            "Expiration_Date": 171503,
+            "Fuel_Type": 43244,
+            "Heating_Surface": 171503,
+            "Inspection_Type": 162633,
+            "Last_Inspection_Date": 171503,
+            "Legacy_Site_No": 164878,
+            "Location_Address1": 171503,
+            "Location_Address2": 0,
+            "Location_City": 171491,
+            "Location_County": 171483,
+            "Location_Record_ID": 171503,
+            "Location_Zip": 171503,
+            "MAWP": 171503,
+            "MNB_Number": 46375,
+            "Manufacturer": 170495,
+            "Max_BTU_Input": 171503,
+            "Milestone": 171503,
+            "NB_Number": 140991,
+            "Owner_Address1": 171323,
+            "Owner_Address2": 24611,
+            "Owner_City": 171356,
+            "Owner_Name": 171387,
+            "Owner_State": 171339,
+            "Owner_Zip": 170785,
+            "Serial_Number": 58067,
+            "Year_Built": 170411
+          },
+          "member": {
+            "bytes": 58397378,
+            "crc32": "524fb710",
+            "name": "BPV_SNAP_11_30_2026.csv"
+          },
+          "public_promotion": false,
+          "scope": "State equipment source rows, not healthcare-specific matches, unique equipment census, current operating condition or inspection compliance. No owner, site, asset or equipment detail retained.",
+          "site_or_equipment_rows_retained": 0,
+          "source_identifiers_retained": 0,
+          "source_rows_screened": 171503
+        },
+        "total_bytes": 10661
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_aggregate_rows": 1,
+        "source_rows_screened": 171503,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46553858720,
+      "workflow_job": 142323921355,
+      "executed_commit": "66ebfff3e0c72b69012fa74511e19e01768b77be",
+      "archive_created": false,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 16384,
+            "path": "projection.sqlite3",
+            "sha256": "6d9b781eaff7085c12c965e3efe0975c65a2be1907c7fbdc658285e3be035305"
+          },
+          {
+            "bytes": 4635,
+            "path": "audit.json",
+            "sha256": "ae9f064fb6a96983ea9193699e3feda2dda6da5faca10ed0b42563202b6eaa9d"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "mn-boiler-institutional-candidates",
+        "payload_prefix": "CMS Facility Demo/source-releases/mn-boiler-institutional-candidates/v1/09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "identity": {
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "projector_version": 1,
+            "raw_sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+            "source": "mn-boiler"
+          },
+          "kind": "minnesota_institutional_equipment_projection",
+          "retrieved_at": "2026-11-30T16:00:08.232505+00:00",
+          "sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+          "source": {
+            "bytes": 8059228,
+            "etag": "\"80a6766bb80dd1:0\"",
+            "final_url": "https://secure.doli.state.mn.us/ccld/data/bpvsnapshot_csv.zip",
+            "last_modified": "Mon, 30 Nov 2026 11:10:25 GMT",
+            "sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+            "url": "https://secure.doli.state.mn.us/ccld/data/bpvsnapshot_csv.zip"
+          }
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+        "status": "COMPLETE",
+        "summary": {
+          "ambiguous_source_rows": 0,
+          "candidate_pair_rows": 11,
+          "confirmed_current_compliance": 0,
+          "confirmed_physical_property_links": 0,
+          "distinct_asset_number_literals": 11,
+          "distinct_candidate_provider_keys": 1,
+          "input_rows": 171503,
+          "member": {
+            "bytes": 58397378,
+            "crc32": "524fb710",
+            "name": "BPV_SNAP_11_30_2026.csv"
+          },
+          "public_promotion": false,
+          "raw_names_addresses_owner_serial_specs_retained": 0,
+          "repeated_asset_number_rows": 0,
+          "retained_date_states": {
+            "reported_expiration_date": {
+              "valid_calendar_date": 11
+            },
+            "reported_inspection_date": {
+              "valid_calendar_date": 11
+            }
+          },
+          "scope": "Exact institutional text candidate associations, not confirmed property/equipment links. Each retained row is a publisher observation, not a unique operating asset. Reported type, use, dates, status and year are uninterpreted source literals; no overdue/compliance claims.",
+          "source_date_states": {
+            "Expiration_Date": {
+              "date_review": 8,
+              "valid_calendar_date": 171495
+            },
+            "Last_Inspection_Date": {
+              "date_review": 3,
+              "valid_calendar_date": 171500
+            }
+          },
+          "source_dispositions": {
+            "input_rows": 171503,
+            "no_eligible_exact_identity": 171492,
+            "retained": 11
+          },
+          "source_nonblank_field_counts": {
+            "Asset_Number": 171503,
+            "Asset_SubType": 171490,
+            "Asset_Type": 171503,
+            "Asset_Use": 171145,
+            "Business_Name": 171500,
+            "Expiration_Date": 171503,
+            "Fuel_Type": 43244,
+            "Heating_Surface": 171503,
+            "Inspection_Type": 162633,
+            "Last_Inspection_Date": 171503,
+            "Legacy_Site_No": 164878,
+            "Location_Address1": 171503,
+            "Location_Address2": 0,
+            "Location_City": 171491,
+            "Location_County": 171483,
+            "Location_Record_ID": 171503,
+            "Location_Zip": 171503,
+            "MAWP": 171503,
+            "MNB_Number": 46375,
+            "Manufacturer": 170495,
+            "Max_BTU_Input": 171503,
+            "Milestone": 171503,
+            "NB_Number": 140991,
+            "Owner_Address1": 171323,
+            "Owner_Address2": 24611,
+            "Owner_City": 171356,
+            "Owner_Name": 171387,
+            "Owner_State": 171339,
+            "Owner_Zip": 170785,
+            "Serial_Number": 58067,
+            "Year_Built": 170411
+          },
+          "stored_rows": 11
+        },
+        "total_bytes": 21019
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 11,
+        "restored_rows": 11,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46553858720,
+      "workflow_job": 142323921355,
+      "executed_commit": "66ebfff3e0c72b69012fa74511e19e01768b77be",
+      "archive_created": true,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 8192,
+            "path": "projection.sqlite3",
+            "sha256": "bfe1e0d6fbb79d5dd92f4cd8c604255f4744def438b1909d3c8b58e80a114610"
+          },
+          {
+            "bytes": 1849,
+            "path": "audit.json",
+            "sha256": "1fce6e2d8dd3629313e897459fd86019080df4c62f4b10d070c3f0537de6982e"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "mn-elevator-aggregate",
+        "payload_prefix": "CMS Facility Demo/source-releases/mn-elevator-aggregate/v1/9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "bytes": 11324240,
+          "etag": "\"80b413cba80dd1:0\"",
+          "final_url": "https://secure.doli.state.mn.us/ccld/data/elvsnapshot.csv",
+          "last_modified": "Mon, 30 Nov 2026 11:02:05 GMT",
+          "sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+          "url": "https://secure.doli.state.mn.us/ccld/data/elvsnapshot.csv"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+        "status": "COMPLETE",
+        "summary": {
+          "aggregate_rows": 1,
+          "asset_number_states": {
+            "distinct_asset_number": 51950
+          },
+          "columns": 20,
+          "date_value_states": {
+            "ExpirationDate": {
+              "blank": 24848,
+              "valid_calendar_date": 27102
+            }
+          },
+          "encoding": "cp1252 (strict structural decoder; publisher encoding declaration not verified)",
+          "field_nonblank_counts": {
+            "Asset_Number": 51950,
+            "Building_Use": 33548,
+            "BusinessName": 51898,
+            "Capacity": 51050,
+            "Elevator_Use": 51744,
+            "ExpirationDate": 27102,
+            "Floors": 51151,
+            "Install_Year": 21081,
+            "Lift_Method": 44508,
+            "Location_City": 51751,
+            "Location_Zip": 51702,
+            "Manufacturer": 45852,
+            "Owner_Address": 38630,
+            "Owner_Cty": 38691,
+            "Owner_Name": 38796,
+            "Owner_State": 38795,
+            "Owner_Zip": 38536,
+            "SiteAddr": 51748,
+            "Speed": 50923,
+            "Status": 51950
+          },
+          "public_promotion": false,
+          "scope": "State equipment source rows, not healthcare-specific matches, unique equipment census, current operating condition or inspection compliance. No owner, site, asset or equipment detail retained.",
+          "site_or_equipment_rows_retained": 0,
+          "source_identifiers_retained": 0,
+          "source_rows_screened": 51950
+        },
+        "total_bytes": 10041
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_aggregate_rows": 1,
+        "source_rows_screened": 51950,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46553858720,
+      "workflow_job": 142323921355,
+      "executed_commit": "66ebfff3e0c72b69012fa74511e19e01768b77be",
+      "archive_created": false,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 16384,
+            "path": "projection.sqlite3",
+            "sha256": "ca77f58c85c0b020bf830c31dd32313dcff4124adc7c92ebc73749c955dde735"
+          },
+          {
+            "bytes": 3996,
+            "path": "audit.json",
+            "sha256": "fdb8b0c3eb4935bde239b11e93cce48a18c7c4afb5c3abb11dbeac36b93b656b"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "mn-elevator-institutional-candidates",
+        "payload_prefix": "CMS Facility Demo/source-releases/mn-elevator-institutional-candidates/v1/a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "identity": {
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "projector_version": 1,
+            "raw_sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+            "source": "mn-elevator"
+          },
+          "kind": "minnesota_institutional_equipment_projection",
+          "retrieved_at": "2026-11-30T16:00:30.012659+00:00",
+          "sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+          "source": {
+            "bytes": 11324240,
+            "etag": "\"80b413cba80dd1:0\"",
+            "final_url": "https://secure.doli.state.mn.us/ccld/data/elvsnapshot.csv",
+            "last_modified": "Mon, 30 Nov 2026 11:02:05 GMT",
+            "sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+            "url": "https://secure.doli.state.mn.us/ccld/data/elvsnapshot.csv"
+          }
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+        "status": "COMPLETE",
+        "summary": {
+          "ambiguous_source_rows": 0,
+          "candidate_pair_rows": 6,
+          "confirmed_current_compliance": 0,
+          "confirmed_physical_property_links": 0,
+          "distinct_asset_number_literals": 6,
+          "distinct_candidate_provider_keys": 1,
+          "input_rows": 51950,
+          "public_promotion": false,
+          "raw_names_addresses_owner_serial_specs_retained": 0,
+          "repeated_asset_number_rows": 0,
+          "retained_date_states": {
+            "reported_expiration_date": {
+              "valid_calendar_date": 6
+            },
+            "reported_inspection_date": {
+              "blank": 6
+            }
+          },
+          "scope": "Exact institutional text candidate associations, not confirmed property/equipment links. Each retained row is a publisher observation, not a unique operating asset. Reported type, use, dates, status and year are uninterpreted source literals; no overdue/compliance claims.",
+          "source_date_states": {
+            "ExpirationDate": {
+              "blank": 24848,
+              "valid_calendar_date": 27102
+            }
+          },
+          "source_dispositions": {
+            "input_rows": 51950,
+            "no_eligible_exact_identity": 51944,
+            "retained": 6
+          },
+          "source_nonblank_field_counts": {
+            "Asset_Number": 51950,
+            "Building_Use": 33548,
+            "BusinessName": 51898,
+            "Capacity": 51050,
+            "Elevator_Use": 51744,
+            "ExpirationDate": 27102,
+            "Floors": 51151,
+            "Install_Year": 21081,
+            "Lift_Method": 44508,
+            "Location_City": 51751,
+            "Location_Zip": 51702,
+            "Manufacturer": 45852,
+            "Owner_Address": 38630,
+            "Owner_Cty": 38691,
+            "Owner_Name": 38796,
+            "Owner_State": 38795,
+            "Owner_Zip": 38536,
+            "SiteAddr": 51748,
+            "Speed": 50923,
+            "Status": 51950
+          },
+          "stored_rows": 6
+        },
+        "total_bytes": 20380
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 6,
+        "restored_rows": 6,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46554531727,
+      "workflow_job": 142326225001,
+      "executed_commit": "f372b2b71e909d212335bdb2844fa98e63753ed3",
+      "archive_created": true,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 8192,
+            "path": "projection.sqlite3",
+            "sha256": "5340e9e83e5151ac45fb6c96b697ddba082289593245b7b335a52f1393605c6b"
+          },
+          {
+            "bytes": 3783,
+            "path": "audit.json",
+            "sha256": "e47ea550552177baf4c0e25bcd1546c73eda37d8e0154c9d73662bfa563bb7e9"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "epa-frs-healthcare-aggregate",
+        "payload_prefix": "CMS Facility Demo/source-releases/epa-frs-healthcare-aggregate/v1/8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "bytes": 375711220,
+          "documentation": "https://echo.epa.gov/tools/data-downloads/frs-download-summary",
+          "etag": "\"1664e5f4-6615d3fd3ef8b\"",
+          "last_modified": "Sat, 28 Nov 2026 21:56:30 GMT",
+          "retrieved_at": "2026-12-01T01:36:00.596005+00:00",
+          "sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+          "title": "ECHO FRS facilities and linkages subset",
+          "url": "https://echo.epa.gov/files/echodownloads/frs_downloads.zip"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+        "status": "COMPLETE",
+        "summary": {
+          "aggregate_rows": 1,
+          "distinct_health_sector_registry_program_pairs": 31101,
+          "distinct_sector62_registry_ids_in_naics": 25585,
+          "program_pairs_retained": 0,
+          "public_promotion": false,
+          "resolved_healthcare_621_623_registry_ids": 24898,
+          "resolved_registry_id_counts_by_sector": {
+            "ambulatory_healthcare_services": 16380,
+            "hospitals": 6349,
+            "nursing_and_residential_care": 2917,
+            "social_assistance": 701
+          },
+          "resolved_sector62_registry_ids": 25585,
+          "scope": "EPA ECHO FRS subset; exact reported NAICS subsector code association and registry ID join. Multi-sector/program counts overlap; historical classifications may persist. Not a healthcare-facility census, current permit, compliance or ownership determination.",
+          "sector62_registry_id_counts_by_program": {
+            "AIR": 3546,
+            "CAMDBS": 2,
+            "CEDRI": 254,
+            "E-GGRT": 43,
+            "EIS": 2610,
+            "ICIS": 588,
+            "NPDES": 1481,
+            "RCRAINFO": 22238,
+            "RMP": 7,
+            "SEMS": 75,
+            "SFDW": 171,
+            "TRIS": 68,
+            "TSCA": 18
+          },
+          "sector62_registry_id_counts_by_state": {
+            "AK": 25,
+            "AL": 81,
+            "AR": 129,
+            "AS": 1,
+            "AZ": 222,
+            "CA": 10466,
+            "CO": 647,
+            "CT": 121,
+            "DC": 103,
+            "DE": 34,
+            "FL": 1380,
+            "GA": 153,
+            "GU": 6,
+            "HI": 56,
+            "IA": 230,
+            "ID": 36,
+            "IL": 492,
+            "IN": 181,
+            "KS": 263,
+            "KY": 175,
+            "LA": 848,
+            "MA": 1027,
+            "MD": 423,
+            "ME": 132,
+            "MI": 960,
+            "MN": 714,
+            "MO": 366,
+            "MP": 1,
+            "MS": 64,
+            "MT": 18,
+            "NC": 270,
+            "ND": 38,
+            "NE": 144,
+            "NH": 220,
+            "NJ": 278,
+            "NM": 186,
+            "NN": 1,
+            "NV": 86,
+            "NY": 506,
+            "OH": 235,
+            "OK": 76,
+            "OR": 179,
+            "PA": 524,
+            "PR": 47,
+            "RI": 219,
+            "SC": 568,
+            "SD": 67,
+            "TN": 225,
+            "TX": 386,
+            "UT": 45,
+            "VA": 351,
+            "VI": 6,
+            "VT": 175,
+            "WA": 324,
+            "WI": 782,
+            "WV": 285,
+            "WY": 8
+          },
+          "selected_members": {
+            "FRS_FACILITIES.csv": {
+              "rows": {
+                "screened": 3385065,
+                "unique_registry_key": 3385065
+              },
+              "uncompressed_bytes": 402663085,
+              "zip_crc32": "57c8043f"
+            },
+            "FRS_NAICS_CODES.csv": {
+              "rows": {
+                "missing_or_unrecognized_code": 735845,
+                "other_industry_code": 1459479,
+                "screened": 2225853,
+                "sector_code_unresolved_registry": 316,
+                "sector_code_valid_registry": 30213
+              },
+              "uncompressed_bytes": 106250316,
+              "zip_crc32": "75d6f344"
+            },
+            "FRS_PROGRAM_LINKS.csv": {
+              "rows": {
+                "health_sector_program_observation": 34295,
+                "outside_resolved_health_sector": 4504954,
+                "screened": 4539249
+              },
+              "uncompressed_bytes": 640601206,
+              "zip_crc32": "6bf0fee8"
+            }
+          },
+          "site_or_system_rows_retained": 0,
+          "source_rows_screened": 10150167,
+          "unresolved_sector62_registry_ids": 0
+        },
+        "total_bytes": 11975
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_aggregate_rows": 1,
+        "source_rows_screened": 10150167,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46554531727,
+      "workflow_job": 142326225001,
+      "executed_commit": "f372b2b71e909d212335bdb2844fa98e63753ed3",
+      "archive_created": false,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 172032,
+            "path": "projection.sqlite3",
+            "sha256": "485be028a5141676b2f73f5cfc7938067e4052b5df7aca06a6b8da3ecb50503c"
+          },
+          {
+            "bytes": 4482,
+            "path": "audit.json",
+            "sha256": "b72374d5b6e670908e37ddf0c7c2052c364e7783515d26540971f34dc00392bb"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "epa-frs-institutional-corroboration",
+        "payload_prefix": "CMS Facility Demo/source-releases/epa-frs-institutional-corroboration/v1/4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "documentation": "https://echo.epa.gov/tools/data-downloads/frs-download-summary",
+          "identity": {
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "projector_version": 1,
+            "raw_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+            "scope": "source_native_registry_with_exact_institutional_candidates"
+          },
+          "kind": "epa_frs_selected_registry_projection",
+          "raw_source": {
+            "bytes": 375711220,
+            "documentation": "https://echo.epa.gov/tools/data-downloads/frs-download-summary",
+            "etag": "\"1664e5f4-6615d3fd3ef8b\"",
+            "last_modified": "Sat, 28 Nov 2026 21:56:30 GMT",
+            "retrieved_at": "2026-11-30T15:10:41.081349+00:00",
+            "sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+            "title": "ECHO FRS facilities and linkages subset",
+            "url": "https://echo.epa.gov/files/echodownloads/frs_downloads.zip"
+          },
+          "retrieved_at": "2026-11-30T15:12:15.475368+00:00",
+          "sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+        "status": "COMPLETE",
+        "summary": {
+          "ambiguous_candidate_pairs": 21,
+          "by_provider_family": {
+            "dialysis": 11,
+            "hospital": 271,
+            "nursing": 139
+          },
+          "candidate_pair_rows": 421,
+          "confirmed_current_compliance": 0,
+          "confirmed_property_links": 0,
+          "directory_dispositions": {
+            "eligible": 28415,
+            "excluded_ineligible_identity": 710
+          },
+          "distinct_provider_keys": 411,
+          "excluded_without_healthcare_code": 195,
+          "members": {
+            "FRS_FACILITIES.csv": {
+              "bytes": 402663085,
+              "crc32": "57c8043f"
+            },
+            "FRS_NAICS_CODES.csv": {
+              "bytes": 106250316,
+              "crc32": "75d6f344"
+            },
+            "FRS_PROGRAM_LINKS.csv": {
+              "bytes": 640601206,
+              "crc32": "6bf0fee8"
+            }
+          },
+          "name_address_candidates_before_healthcare_code": 615,
+          "one_to_one_candidate_pairs": 400,
+          "public_promotion": false,
+          "registry_program_acronym_pairs": 715,
+          "reported_naics_associations": 501,
+          "reported_program_link_source_rows": 784,
+          "retained_names_addresses_contacts_coordinates": 0,
+          "retained_program_identifiers": 0,
+          "scope": "Exact name, street, city, state and ZIP5 source-text corroboration; whitespace/case normalization only; healthcare NAICS 621-623. Registry rows are source-native records, pairs are candidates. No building, ownership, present compliance, equipment or active permit inferred.",
+          "source_rows": {
+            "FRS_FACILITIES.csv": {
+              "exact_identity_candidate": 615,
+              "input": 3385065,
+              "no_eligible_exact_identity": 3384450
+            },
+            "FRS_NAICS_CODES.csv": {
+              "input": 2225853,
+              "matched_healthcare_code": 584,
+              "no_qualifying_healthcare_code": 274,
+              "outside_matched_registry": 2224995
+            },
+            "FRS_PROGRAM_LINKS.csv": {
+              "input": 4539249,
+              "outside_eligible_registry": 4538465,
+              "reported_program_link_row": 784
+            }
+          },
+          "stored_rows": 420
+        },
+        "total_bytes": 176514
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 421,
+        "restored_rows": 420,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46554531727,
+      "workflow_job": 142326225001,
+      "executed_commit": "f372b2b71e909d212335bdb2844fa98e63753ed3",
+      "archive_created": true,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 8192,
+            "path": "projection.sqlite3",
+            "sha256": "3f18ae79b2a2419b1ce38499afcfa6c822bf661a47912353b0a6aa7ced8e9650"
+          },
+          {
+            "bytes": 2717,
+            "path": "audit.json",
+            "sha256": "8dc2cf8a409e8a0f710343dfba655685df7d27d479f89b853b82df88d82790b1"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "epa-rcra-healthcare-aggregate",
+        "payload_prefix": "CMS Facility Demo/source-releases/epa-rcra-healthcare-aggregate/v1/f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "bytes": 118914107,
+          "documentation": "https://echo.epa.gov/tools/data-downloads/rcrainfo-download-summary",
+          "etag": "\"7167c3b-6616412f29c91\"",
+          "last_modified": "Sun, 29 Nov 2026 06:05:02 GMT",
+          "retrieved_at": "2026-12-01T01:36:49.814261+00:00",
+          "sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+          "url": "https://echo.epa.gov/files/echodownloads/rcra_downloads.zip"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+        "status": "COMPLETE",
+        "summary": {
+          "aggregate_rows": 1,
+          "distinct_sector62_program_keys": 5034,
+          "event_rows_retained": 0,
+          "program": "rcra",
+          "public_promotion": false,
+          "resolved_healthcare_621_623_program_keys": 4987,
+          "resolved_sector62_program_keys": 5034,
+          "scope": "National aggregate structural coverage and exact reported industry/program key associations only. Counts represent source rows, not unique events, active compliance or unique physical facilities. RCRA history and NPDES Part 2 effluent/DMR are outside scope.",
+          "selected_members": {
+            "RCRA_ENFORCEMENTS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 382018,
+                "resolved_sector62_key_match": 3963,
+                "screened": 385981
+              },
+              "uncompressed_bytes": 31449321,
+              "zip_crc32": "6b3a04b9"
+            },
+            "RCRA_EVALUATIONS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 1163108,
+                "resolved_sector62_key_match": 10031,
+                "screened": 1173139
+              },
+              "uncompressed_bytes": 105341641,
+              "zip_crc32": "111168bd"
+            },
+            "RCRA_FACILITIES.csv": {
+              "rows": {
+                "outside_sector62_key_match": 1634547,
+                "screened": 1639582,
+                "sector62_key_match": 5034,
+                "unrecognized_or_missing_key": 1
+              },
+              "uncompressed_bytes": 275709658,
+              "zip_crc32": "d7caf711"
+            },
+            "RCRA_NAICS.csv": {
+              "rows": {
+                "outside_sector62": 217121,
+                "screened": 436274,
+                "sector62_valid_key": 5425,
+                "unrecognized_or_missing_naics": 213728
+              },
+              "uncompressed_bytes": 14177729,
+              "zip_crc32": "5d78ef5f"
+            },
+            "RCRA_VIOLATIONS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 704678,
+                "resolved_sector62_key_match": 9625,
+                "screened": 714303
+              },
+              "uncompressed_bytes": 103240163,
+              "zip_crc32": "53452e6f"
+            }
+          },
+          "site_or_system_rows_retained": 0,
+          "source_rows_screened": 4349279,
+          "unresolved_sector62_program_keys": 0
+        },
+        "total_bytes": 10909
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_aggregate_rows": 1,
+        "source_rows_screened": 4349279,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46554531727,
+      "workflow_job": 142326225001,
+      "executed_commit": "f372b2b71e909d212335bdb2844fa98e63753ed3",
+      "archive_created": false,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 131072,
+            "path": "projection.sqlite3",
+            "sha256": "0e41016d90a800235f40da9e6fda357727d729cdc810b17f35bf6cba230a8c3d"
+          },
+          {
+            "bytes": 5361,
+            "path": "audit.json",
+            "sha256": "54a8a1b995e76546427f4c5687b9c4e4851153296352991b8a94e649e62c82bf"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "epa-rcra-institutional-history",
+        "payload_prefix": "CMS Facility Demo/source-releases/epa-rcra-institutional-history/v1/437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "documentation": "https://echo.epa.gov/tools/data-downloads/rcrainfo-download-summary",
+          "identity": {
+            "date_fields": {
+              "RCRA_ENFORCEMENTS.csv": "ENFORCEMENT_ACTION_DATE",
+              "RCRA_EVALUATIONS.csv": "EVALUATION_START_DATE",
+              "RCRA_VIOLATIONS.csv": "DATE_VIOLATION_DETERMINED"
+            },
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "program": "rcra",
+            "projector_version": 1,
+            "raw_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705"
+          },
+          "kind": "epa_program_institutional_historical_projection",
+          "raw_source": {
+            "bytes": 118914107,
+            "documentation": "https://echo.epa.gov/tools/data-downloads/rcrainfo-download-summary",
+            "etag": "\"7167c3b-6616412f29c91\"",
+            "last_modified": "Sun, 29 Nov 2026 06:05:02 GMT",
+            "retrieved_at": "2026-11-30T15:55:12.070066+00:00",
+            "sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+            "url": "https://echo.epa.gov/files/echodownloads/rcra_downloads.zip"
+          },
+          "retrieved_at": "2026-11-30T15:55:45.627182+00:00",
+          "sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6",
+        "status": "COMPLETE",
+        "summary": {
+          "candidate_pair_rows": 120,
+          "child_source_rows_missing_or_unresolved_date": {},
+          "confirmed_current_compliance": 0,
+          "confirmed_property_links": 0,
+          "conflicting_program_keys_excluded": 0,
+          "directory_dispositions": {
+            "eligible": 28415,
+            "excluded_ineligible_identity": 710
+          },
+          "distinct_candidate_provider_keys": 120,
+          "distinct_exact_program_candidates": 589,
+          "event_identities_retained": 0,
+          "historical_table_year_count_rows": 705,
+          "members": {
+            "RCRA_ENFORCEMENTS.csv": {
+              "bytes": 31449321,
+              "crc32": "6b3a04b9"
+            },
+            "RCRA_EVALUATIONS.csv": {
+              "bytes": 105341641,
+              "crc32": "111168bd"
+            },
+            "RCRA_FACILITIES.csv": {
+              "bytes": 275709658,
+              "crc32": "d7caf711"
+            },
+            "RCRA_NAICS.csv": {
+              "bytes": 14177729,
+              "crc32": "5d78ef5f"
+            },
+            "RCRA_VIOLATIONS.csv": {
+              "bytes": 103240163,
+              "crc32": "53452e6f"
+            }
+          },
+          "no_qualifying_healthcare_code_keys": 471,
+          "one_to_one_candidate_pairs": 116,
+          "penalties_narratives_retained": 0,
+          "program": "rcra",
+          "public_promotion": false,
+          "raw_names_addresses_coordinates_retained": 0,
+          "reported_naics_associations": 134,
+          "scope": "Exact institutional text and reported NAICS 621-623. Source program keys with all facility occurrences in agreement; candidate links remain unconfirmed. Historical child table rows grouped by the named publisher date field, not deduplicated regulatory events or unresolved/current violations. NPDES Part 2 and effluent/DMR outside scope.",
+          "selected_child_source_rows": {
+            "RCRA_ENFORCEMENTS.csv": 195,
+            "RCRA_EVALUATIONS.csv": 717,
+            "RCRA_VIOLATIONS.csv": 530
+          },
+          "source_rows": {
+            "RCRA_ENFORCEMENTS.csv": {
+              "outside_selected_program_keys": 385786,
+              "screened": 385981,
+              "selected_program_source_rows": 195
+            },
+            "RCRA_EVALUATIONS.csv": {
+              "outside_selected_program_keys": 1172422,
+              "screened": 1173139,
+              "selected_program_source_rows": 717
+            },
+            "RCRA_FACILITIES.csv": {
+              "exact_candidate_rows": 589,
+              "no_eligible_exact_identity": 1638992,
+              "screened": 1639582,
+              "unrecognized_program_key": 1
+            },
+            "RCRA_NAICS.csv": {
+              "nonqualifying_healthcare_naics": 139,
+              "outside_unambiguous_program_candidates": 436001,
+              "reported_healthcare_naics_rows": 134,
+              "screened": 436274
+            },
+            "RCRA_VIOLATIONS.csv": {
+              "outside_selected_program_keys": 713773,
+              "screened": 714303,
+              "selected_program_source_rows": 530
+            }
+          },
+          "stored_rows": 118
+        },
+        "total_bytes": 136433
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 120,
+        "restored_rows": 118,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46554531727,
+      "workflow_job": 142326225001,
+      "executed_commit": "f372b2b71e909d212335bdb2844fa98e63753ed3",
+      "archive_created": true,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 8192,
+            "path": "projection.sqlite3",
+            "sha256": "b8c5f5eadac70c919285de680d4839889b5df80cecc778edc4f1137f69c7a302"
+          },
+          {
+            "bytes": 3722,
+            "path": "audit.json",
+            "sha256": "4ef3db7d8cfe7cff88c7457c26ac8a27b8ae7c8ad1abaee066b0a2a4021c7ea4"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "epa-npdes-part1-healthcare-aggregate",
+        "payload_prefix": "CMS Facility Demo/source-releases/epa-npdes-part1-healthcare-aggregate/v1/6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "bytes": 360517695,
+          "documentation": "https://echo.epa.gov/tools/data-downloads/icis-npdes-download-summary",
+          "etag": "\"157d103f-661671bb379a1\"",
+          "last_modified": "Sun, 29 Nov 2026 09:42:14 GMT",
+          "retrieved_at": "2026-12-01T01:37:11.825592+00:00",
+          "sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+          "url": "https://echo.epa.gov/files/echodownloads/npdes_downloads.zip"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+        "status": "COMPLETE",
+        "summary": {
+          "aggregate_rows": 1,
+          "distinct_sector62_program_keys": 706,
+          "event_rows_retained": 0,
+          "program": "npdes",
+          "public_promotion": false,
+          "resolved_healthcare_621_623_program_keys": 613,
+          "resolved_sector62_program_keys": 706,
+          "scope": "National aggregate structural coverage and exact reported industry/program key associations only. Counts represent source rows, not unique events, active compliance or unique physical facilities. RCRA history and NPDES Part 2 effluent/DMR are outside scope.",
+          "selected_members": {
+            "ICIS_FACILITIES.csv": {
+              "rows": {
+                "outside_sector62_key_match": 1263678,
+                "screened": 1264384,
+                "sector62_key_match": 706
+              },
+              "uncompressed_bytes": 198850702,
+              "zip_crc32": "97e5bc60"
+            },
+            "ICIS_PERMITS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 1794202,
+                "resolved_sector62_key_match": 1383,
+                "screened": 1795585
+              },
+              "uncompressed_bytes": 391866883,
+              "zip_crc32": "118a1057"
+            },
+            "NPDES_CS_VIOLATIONS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 83923,
+                "resolved_sector62_key_match": 74,
+                "screened": 83997
+              },
+              "uncompressed_bytes": 19582890,
+              "zip_crc32": "2a968e58"
+            },
+            "NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 113022,
+                "resolved_sector62_key_match": 694,
+                "screened": 113716
+              },
+              "uncompressed_bytes": 12620724,
+              "zip_crc32": "52d639a2"
+            },
+            "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 854706,
+                "resolved_sector62_key_match": 3656,
+                "screened": 858362
+              },
+              "uncompressed_bytes": 131245782,
+              "zip_crc32": "3a077cf5"
+            },
+            "NPDES_INSPECTIONS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 1939239,
+                "resolved_sector62_key_match": 3942,
+                "screened": 1943181
+              },
+              "uncompressed_bytes": 188658737,
+              "zip_crc32": "e45b582b"
+            },
+            "NPDES_NAICS.csv": {
+              "rows": {
+                "outside_sector62": 342137,
+                "screened": 342977,
+                "sector62_valid_key": 840
+              },
+              "uncompressed_bytes": 27043763,
+              "zip_crc32": "d47ea3ff"
+            },
+            "NPDES_PS_VIOLATIONS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 401228,
+                "resolved_sector62_key_match": 372,
+                "screened": 401600
+              },
+              "uncompressed_bytes": 84820481,
+              "zip_crc32": "3080d005"
+            },
+            "NPDES_SE_VIOLATIONS.csv": {
+              "rows": {
+                "outside_sector62_key_match": 316696,
+                "resolved_sector62_key_match": 783,
+                "screened": 317479
+              },
+              "uncompressed_bytes": 71036202,
+              "zip_crc32": "b831bf33"
+            }
+          },
+          "site_or_system_rows_retained": 0,
+          "source_rows_screened": 7121281,
+          "unresolved_sector62_program_keys": 0
+        },
+        "total_bytes": 11914
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_aggregate_rows": 1,
+        "source_rows_screened": 7121281,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46554531727,
+      "workflow_job": 142326225001,
+      "executed_commit": "f372b2b71e909d212335bdb2844fa98e63753ed3",
+      "archive_created": false,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 36864,
+            "path": "projection.sqlite3",
+            "sha256": "29796a9568763ace57d726158ade1004e2192fdae0cb56330efac90772868600"
+          },
+          {
+            "bytes": 6596,
+            "path": "audit.json",
+            "sha256": "0f5c4360f44a6dbdd929bdf06e6f61a101f99641e79828afd188161f0f35edd3"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "epa-npdes-institutional-history",
+        "payload_prefix": "CMS Facility Demo/source-releases/epa-npdes-institutional-history/v1/164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "documentation": "https://echo.epa.gov/tools/data-downloads/icis-npdes-download-summary",
+          "identity": {
+            "date_fields": {
+              "ICIS_PERMITS.csv": "ISSUE_DATE",
+              "NPDES_CS_VIOLATIONS.csv": "SCHEDULE_DATE",
+              "NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv": "SETTLEMENT_ENTERED_DATE",
+              "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": "ACHIEVED_DATE",
+              "NPDES_INSPECTIONS.csv": "ACTUAL_BEGIN_DATE",
+              "NPDES_PS_VIOLATIONS.csv": "SCHEDULE_DATE",
+              "NPDES_SE_VIOLATIONS.csv": "SINGLE_EVENT_VIOLATION_DATE"
+            },
+            "directory_pins": {
+              "dialysis": {
+                "git_blob": "27c5c03e90451e90b703e61beb9c316951a60c02",
+                "release": "2026-10-28",
+                "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a",
+                "source_rows": 7471
+              },
+              "hospital": {
+                "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+                "release": "2026-11-12",
+                "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+                "source_rows": 5435
+              },
+              "long-term-hospital": {
+                "git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+                "release": "2026-09-23",
+                "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9",
+                "source_rows": 311
+              },
+              "nursing": {
+                "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+                "release": "2026-10-28",
+                "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+                "source_rows": 14686
+              },
+              "rehabilitation": {
+                "git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+                "release": "2026-09-23",
+                "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d",
+                "source_rows": 1222
+              }
+            },
+            "program": "npdes",
+            "projector_version": 1,
+            "raw_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed"
+          },
+          "kind": "epa_program_institutional_historical_projection",
+          "raw_source": {
+            "bytes": 360517695,
+            "documentation": "https://echo.epa.gov/tools/data-downloads/icis-npdes-download-summary",
+            "etag": "\"157d103f-661671bb379a1\"",
+            "last_modified": "Sun, 29 Nov 2026 09:42:14 GMT",
+            "retrieved_at": "2026-11-30T15:56:01.024813+00:00",
+            "sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+            "url": "https://echo.epa.gov/files/echodownloads/npdes_downloads.zip"
+          },
+          "retrieved_at": "2026-11-30T15:57:17.401420+00:00",
+          "sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335",
+        "status": "COMPLETE",
+        "summary": {
+          "candidate_pair_rows": 12,
+          "child_source_rows_missing_or_unresolved_date": {
+            "missing": 2
+          },
+          "confirmed_current_compliance": 0,
+          "confirmed_property_links": 0,
+          "conflicting_program_keys_excluded": 0,
+          "directory_dispositions": {
+            "eligible": 28415,
+            "excluded_ineligible_identity": 710
+          },
+          "distinct_candidate_provider_keys": 12,
+          "distinct_exact_program_candidates": 105,
+          "event_identities_retained": 0,
+          "historical_table_year_count_rows": 34,
+          "members": {
+            "ICIS_FACILITIES.csv": {
+              "bytes": 198850702,
+              "crc32": "97e5bc60"
+            },
+            "ICIS_PERMITS.csv": {
+              "bytes": 391866883,
+              "crc32": "118a1057"
+            },
+            "NPDES_CS_VIOLATIONS.csv": {
+              "bytes": 19582890,
+              "crc32": "2a968e58"
+            },
+            "NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "bytes": 12620724,
+              "crc32": "52d639a2"
+            },
+            "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "bytes": 131245782,
+              "crc32": "3a077cf5"
+            },
+            "NPDES_INSPECTIONS.csv": {
+              "bytes": 188658737,
+              "crc32": "e45b582b"
+            },
+            "NPDES_NAICS.csv": {
+              "bytes": 27043763,
+              "crc32": "d47ea3ff"
+            },
+            "NPDES_PS_VIOLATIONS.csv": {
+              "bytes": 84820481,
+              "crc32": "3080d005"
+            },
+            "NPDES_SE_VIOLATIONS.csv": {
+              "bytes": 71036202,
+              "crc32": "b831bf33"
+            }
+          },
+          "no_qualifying_healthcare_code_keys": 93,
+          "one_to_one_candidate_pairs": 12,
+          "penalties_narratives_retained": 0,
+          "program": "npdes",
+          "public_promotion": false,
+          "raw_names_addresses_coordinates_retained": 0,
+          "reported_naics_associations": 14,
+          "scope": "Exact institutional text and reported NAICS 621-623. Source program keys with all facility occurrences in agreement; candidate links remain unconfirmed. Historical child table rows grouped by the named publisher date field, not deduplicated regulatory events or unresolved/current violations. NPDES Part 2 and effluent/DMR outside scope.",
+          "selected_child_source_rows": {
+            "ICIS_PERMITS.csv": 22,
+            "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": 4,
+            "NPDES_INSPECTIONS.csv": 10,
+            "NPDES_SE_VIOLATIONS.csv": 1
+          },
+          "source_rows": {
+            "ICIS_FACILITIES.csv": {
+              "exact_candidate_rows": 105,
+              "no_eligible_exact_identity": 1264279,
+              "screened": 1264384
+            },
+            "ICIS_PERMITS.csv": {
+              "outside_selected_program_keys": 1795563,
+              "screened": 1795585,
+              "selected_program_source_rows": 22
+            },
+            "NPDES_CS_VIOLATIONS.csv": {
+              "outside_selected_program_keys": 83997,
+              "screened": 83997
+            },
+            "NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "outside_selected_program_keys": 113716,
+              "screened": 113716
+            },
+            "NPDES_INFORMAL_ENFORCEMENT_ACTIONS.csv": {
+              "outside_selected_program_keys": 858358,
+              "screened": 858362,
+              "selected_program_source_rows": 4
+            },
+            "NPDES_INSPECTIONS.csv": {
+              "outside_selected_program_keys": 1943171,
+              "screened": 1943181,
+              "selected_program_source_rows": 10
+            },
+            "NPDES_NAICS.csv": {
+              "nonqualifying_healthcare_naics": 10,
+              "outside_unambiguous_program_candidates": 342953,
+              "reported_healthcare_naics_rows": 14,
+              "screened": 342977
+            },
+            "NPDES_PS_VIOLATIONS.csv": {
+              "outside_selected_program_keys": 401600,
+              "screened": 401600
+            },
+            "NPDES_SE_VIOLATIONS.csv": {
+              "outside_selected_program_keys": 317478,
+              "screened": 317479,
+              "selected_program_source_rows": 1
+            }
+          },
+          "stored_rows": 12
+        },
+        "total_bytes": 43460
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_candidate_pairs": 12,
+        "restored_rows": 12,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      },
+      "same_edition_projection_parity": true,
+      "raw_source_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+      "publisher_downloads": 1
+    },
+    {
+      "workflow_run": 46554166355,
+      "workflow_job": 142324969081,
+      "executed_commit": "0c8b94f3ba68502918f50e95b1f4ac6a19748ef1",
+      "archive_created": true,
+      "receipt": {
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "base_release": "bootstrap-45845760984-1",
+        "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+        "files": [
+          {
+            "bytes": 32768,
+            "path": "projection.sqlite3",
+            "sha256": "52a5a818909657a4e5f70a87b27a50cfeb2d3e5a232aae66b98baf3b2d608c32"
+          },
+          {
+            "bytes": 2708,
+            "path": "audit.json",
+            "sha256": "c26c967f4266cfdb77a5cee5b861a7025484a0bca2e56fd6e4700fc49ab06840"
+          }
+        ],
+        "format_version": 1,
+        "inventory": {
+          "files": 2,
+          "folder_markers": 0,
+          "list_head_etag_relations": {
+            "different": 0,
+            "exact": 0,
+            "quote_only": 2
+          }
+        },
+        "key": "nc-con-2026-decisions",
+        "payload_prefix": "CMS Facility Demo/source-releases/nc-con-2026-decisions/v1/7f7d5d38f49f253989425f71ba044cd59433d91a07c5c1ca95bb1d1662c15413/files",
+        "projector_version": 1,
+        "public_promotion": false,
+        "publisher": {
+          "bytes": 136276,
+          "decision_months": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "documentation": "https://info.ncdhhs.gov/dhsr/coneed/overview.html",
+          "encoding": "utf-8",
+          "kind": "nc_con_decisions_2026_jan_oct_projection",
+          "retrieved_at": "2026-12-01T01:33:00.986523+00:00",
+          "sha256": "7f7d5d38f49f253989425f71ba044cd59433d91a07c5c1ca95bb1d1662c15413",
+          "url": "https://info.ncdhhs.gov/dhsr/coneed/decisions/index.html"
+        },
+        "reuse_review": "pending",
+        "sha256_readback": true,
+        "source_sha256": "7f7d5d38f49f253989425f71ba044cd59433d91a07c5c1ca95bb1d1662c15413",
+        "status": "COMPLETE",
+        "summary": {
+          "confirmed_current_projects": 0,
+          "confirmed_facility_links": 0,
+          "confirmed_installed_units": 0,
+          "decision_rows_by_month": {
+            "2026-01": 23,
+            "2026-02": 10,
+            "2026-03": 13,
+            "2026-04": 7,
+            "2026-05": 1,
+            "2026-06": 8,
+            "2026-07": 27,
+            "2026-08": 6,
+            "2026-09": 25,
+            "2026-10": 1
+          },
+          "description_mention_counts": {
+            "bed_mention": 44,
+            "catheterization_mention": 4,
+            "construction_mention": 1,
+            "cost_overrun_mention": 7,
+            "ct_mention": 3,
+            "dialysis_station_mention": 18,
+            "emergency_department_mention": 12,
+            "linear_accelerator_mention": 4,
+            "mri_mention": 4,
+            "operating_room_mention": 7,
+            "pet_mention": 10,
+            "relocation_mention": 28
+          },
+          "description_mention_rows": 142,
+          "distinct_casefolded_project_ids": 121,
+          "distinct_single_fid_literals": 113,
+          "fid_value_states": {
+            "single_six_digit_fid": 121
+          },
+          "public_promotion": false,
+          "raw_facility_names_descriptions_contacts_addresses_retained": 0,
+          "repeated_project_id_rows": 0,
+          "reported_decisions": {
+            "Conditional Approval": 83,
+            "Denied": 38
+          },
+          "reported_facility_type_counts": {
+            "ACH": 3,
+            "ASC": 2,
+            "DXCTR": 7,
+            "Dialysis facility": 1,
+            "ESRD": 17,
+            "HOSPICE": 16,
+            "HOSPITAL": 63,
+            "LINAC": 3,
+            "MHH": 1,
+            "NH": 8
+          },
+          "scope": "NC 2026 January–October published CON decision table observations. Project IDs and state FID literals are separate source identifiers, not CMS CCNs. Topic flags are explicit description mentions, not quantities, approvals, installation, operational status or purchasing intent. No facility identity attribution, no findings PDFs acquired; application logs, appeals, issued certificates and later development are separate sources.",
+          "stored_rows": 121
+        },
+        "total_bytes": 35476
+      },
+      "independent_restore": {
+        "checksum_files": 2,
+        "public_promotion": false,
+        "restored_decision_rows": 121,
+        "restored_description_mentions": 142,
+        "sqlite_integrity": "passed",
+        "status": "PASS"
+      }
+    }
+  ]
+}
