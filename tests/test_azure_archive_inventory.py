@@ -5,10 +5,10 @@ class ArchiveInventoryTests(unittest.TestCase):
     def setUp(self): self.ledger=json.loads(audit.LEDGER.read_text())
     def test_counts_and_grain(self):
         t=audit.totals(self.ledger)
-        self.assertEqual(t["publisher_releases"],77)
-        self.assertEqual(t["source_observations"],118161974)
+        self.assertEqual(t["publisher_releases"],78)
+        self.assertEqual(t["source_observations"],118162250)
         self.assertEqual(t["derived_candidate_observations"],28722)
-        self.assertEqual(t["payload_files"],272)
+        self.assertEqual(t["payload_files"],274)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
@@ -42,6 +42,16 @@ class ArchiveInventoryTests(unittest.TestCase):
         national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
         audit.source_matches(rec,pin,national)
         bad=copy.deepcopy(rec);bad["summary"]["confirmed_property_links"]=1
+        with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
+
+    def test_nc_acute_licensure_exact_recovery(self):
+        proof=json.loads((audit.ROOT/"research/nc_dhsr_acute_licensure_archive_20261201.json").read_text())
+        rec=proof["receipt"];pin=next(x for x in self.ledger["receipts"] if x["key"]==rec["key"])
+        self.assertEqual(pin["observations"],276)
+        self.assertEqual(rec["summary"]["capacity_field_observations"],871)
+        national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+        audit.source_matches(rec,pin,national)
+        bad=copy.deepcopy(rec);bad["summary"]["provider_ccn_equivalence"]=True
         with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
 
     def test_reject_duplicate_release(self):
