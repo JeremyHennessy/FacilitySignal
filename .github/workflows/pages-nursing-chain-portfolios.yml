@@ -1,7 +1,15 @@
 name: FacilitySignal named nursing portfolio browser qualification
 on:
   push:
-    branches: [ui/nursing-chain-portfolios-20261126]
+    branches: [main, ui/nursing-chain-portfolios-20261126, ui/chain-portfolio-handoff-20261201]
+    paths:
+      - 'web/pages.js'
+      - 'web/pages.css'
+      - 'index.html'
+      - 'web/nursing-chain-evidence.json'
+      - 'web/public-directory/nursing.json'
+      - 'scripts/test_pages_nursing_chains.py'
+      - '.github/workflows/pages-nursing-chain-portfolios.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,3 +43,14 @@ jobs:
           name: chain-browser-evidence
           path: ${{ runner.temp }}/chain-browser-evidence/
           retention-days: 7
+
+      - name: Verify the exact ordinary production release and warm cache
+        if: github.ref == 'refs/heads/main'
+        run: python scripts/test_pages_nursing_chains.py --live
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref == 'refs/heads/main'
+        with:
+          name: chain-live-evidence
+          path: ${{ runner.temp }}/chain-live-evidence/
+          retention-days: 7
+          if-no-files-found: error
