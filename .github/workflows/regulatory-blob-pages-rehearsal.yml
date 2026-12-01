@@ -1,0 +1,86 @@
+name: FacilitySignal regulatory Blob Pages serving-path rehearsal
+on:
+  pull_request:
+    paths:
+      - scripts/build_regulatory_pages_bundle.py
+      - tests/test_regulatory_pages_bundle.py
+      - .github/workflows/regulatory-blob-pages-rehearsal.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_regulatory_pages_bundle.py
+      - tests/test_regulatory_pages_bundle.py
+      - .github/workflows/regulatory-blob-pages-rehearsal.yml
+      - research/regulatory_blob_delivery_receipt_20261201.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-regulatory-pages-rehearsal-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_regulatory_pages_bundle.py -v
+  rehearse:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1 playwright==1.51.0
+      - name: Read independently verified regulatory release from private Blob
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json;print(json.load(open("research/regulatory_blob_delivery_receipt_20261201.json"))["release"])')
+          python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
+      - name: Assemble exact runtime from restored regulatory bytes
+        run: |
+          python -m scripts.build_regulatory_pages_bundle --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+      - run: python -m playwright install --with-deps chromium
+      - name: Seven-width product and existing legacy local browser gates
+        run: |
+          mkdir "$RUNNER_TEMP/regulatory-pages/scripts" "$RUNNER_TEMP/regulatory-local" "$RUNNER_TEMP/regulatory-live"
+          cp scripts/test_greenfield_product.py scripts/verify_pages_live_visual.py "$RUNNER_TEMP/regulatory-pages/scripts/"
+          RUNNER_TEMP="$RUNNER_TEMP/regulatory-local" python "$RUNNER_TEMP/regulatory-pages/scripts/test_greenfield_product.py"
+          RUNNER_TEMP="$RUNNER_TEMP/regulatory-local" python "$RUNNER_TEMP/regulatory-pages/scripts/verify_pages_live_visual.py" --local
+      - name: Ordinary public mirror parity only; not Blob-derived deployment
+        run: |
+          RUNNER_TEMP="$RUNNER_TEMP/regulatory-live" python "$RUNNER_TEMP/regulatory-pages/scripts/test_greenfield_product.py" --live
+          RUNNER_TEMP="$RUNNER_TEMP/regulatory-live" python "$RUNNER_TEMP/regulatory-pages/scripts/verify_pages_live_visual.py"
+      - name: Final scoped runtime inventory and byte recheck
+        run: |
+          rm "$RUNNER_TEMP/regulatory-pages/scripts/test_greenfield_product.py" "$RUNNER_TEMP/regulatory-pages/scripts/verify_pages_live_visual.py"
+          rmdir "$RUNNER_TEMP/regulatory-pages/scripts"
+          python -m scripts.build_regulatory_pages_bundle --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json" --verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regulatory-blob-pages-rehearsal-evidence
+          path: |
+            ${{ runner.temp }}/regulatory-restore.json
+            ${{ runner.temp }}/regulatory-pages-manifest.json
+            ${{ runner.temp }}/regulatory-local/
+            ${{ runner.temp }}/regulatory-live/
+          retention-days: 14
+          if-no-files-found: warn

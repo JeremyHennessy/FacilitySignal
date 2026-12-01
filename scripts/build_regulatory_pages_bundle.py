@@ -1,0 +1,123 @@
+"""R01: build an explicit, browser-testable Pages candidate from the verified Blob release.
+
+The four regulatory roots come only from the restored Blob tree, never the checkout
+mirror. Compare every restored file with the approved mirror during migration.
+Other already-approved public dependencies remain unchanged. No deployment.
+"""
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+from build_combined import require, sha
+from scripts import regulatory_blob_delivery as blob
+from scripts.build_pages_bundle_from_blob import record, inventory
+
+ROOT = Path(__file__).resolve().parents[1]
+PIN = ROOT / "research/regulatory_blob_delivery_receipt_20261201.json"
+APP = {"index.html", "web/pages.js", "web/pages.css",
+       "product/index.html", "product/product.css", "product/product.js"}
+DATA = {"web/" + k + ".json" for k in (
+    "dialysis-home-pd-evidence", "dialysis-service-evidence", "fema-county-reference",
+    "hha-service-evidence", "home-health-service-zip-counts", "hospice-service-zip-counts",
+    "hospice-service-zip-pilot-receipt", "institutional-evidence", "institutional-evidence-manifest",
+    "market-boundaries", "market-summary", "nursing-chain-evidence", "nursing-cycle1-fire-summary",
+    "product-source-register-20261201", "public-intelligence", "vha-op22-coverage")}
+DATA |= {"web/public-directory/" + k + ".json" for k in (
+    "manifest", "dialysis", "home-health", "hospice", "hospital", "long-term-hospital",
+    "nursing-fire", "nursing-health", "nursing", "rehabilitation")}
+DATA |= {"web/hcris-capacity/hospital.json", "web/hcris-capacity/snf.json"}
+METADATA = {"research/snapshot_release_20261125.json", "research/facilitysignal_source_register_v0.2.json",
+            "research/coverage_status.json", "research/procurement_awards_audit_20261126.json"}
+STATIC = APP | DATA | METADATA
+
+
+def load(path):
+    require(path.is_file() and not path.is_symlink(), "regular evidence file")
+    return blob.decode(path.read_bytes())
+
+
+def restored_paths(restored, restore_receipt, pin_path=PIN):
+    pin, rec = load(pin_path), load(restore_receipt)
+    require(rec["status"] == "PASS" and rec["public_promotion"] is False, "restore receipt")
+    require(all(rec[k] == pin[k] for k in ("release", "receipt_sha256", "source_observations", "shards")), "verified release identity")
+    require(pin["independent_restore"]["status"] == "PASS" and all(pin["independent_restore"][k] == pin[k] for k in ("release", "receipt_sha256", "source_observations", "shards")), "independent release pin")
+    idx = restored / "regulatory-release-index.json"
+    require(idx.is_file() and not idx.is_symlink() and sha(idx) == pin["release"], "restored release index checksum")
+    index = load(idx)
+    blob.validate_index(index)
+    require(index["source_observations"] == pin["source_observations"] and index["shards"] == pin["shards"], "restored index totals")
+    paths = set()
+    for name in sorted(blob.PACKS):
+        prefix = "web/" + name
+        members = blob.members_on_disk(restored / prefix, name)
+        paths.update(prefix + "/" + k for k in members)
+    require(inventory(restored) == paths | {"regulatory-release-index.json"}, "restore file allowlist")
+    require(len(paths) == pin["shards"] + len(blob.PACKS), "regulatory file count")
+    return pin, paths
+
+
+def verify(bundle, manifest):
+    m = load(manifest)
+    require(m["status"] == "STAGED_BLOB_REGULATORY_CANDIDATE" and m["public_promotion"] is False, "bundle receipt")
+    records = m["files"]
+    names = {x["path"] for x in records}
+    require(len(records) == len(names) == m["runtime_files"] and inventory(bundle) == names, "bundle inventory")
+    require(sum(x["bytes"] for x in records) == m["runtime_bytes"], "bundle byte total")
+    for x in records:
+        require(set(x) == {"path", "bytes", "sha256", "origin"} and x["origin"] in ("verified-regulatory-blob", "approved-checkout"), "bundle file pin")
+        k = x["path"]
+        require(record(bundle / k, k) == {j: x[j] for j in ("path", "bytes", "sha256")}, "bundle file drift")
+    require(sum(x["origin"] == "verified-regulatory-blob" for x in records) == m["regulatory_files"], "Blob-origin count")
+    return m
+
+
+def build(restored, restore_receipt, out, manifest, root=ROOT, pin_path=PIN):
+    require(not out.exists() and not manifest.exists(), "new output required")
+    pin, reg = restored_paths(restored, restore_receipt, pin_path)
+    require(not reg & STATIC, "runtime scope overlap")
+    # During migration the checkout mirror is an independent expected-byte oracle.
+    # It never supplies the regulatory bytes to the new runtime bundle.
+    for k in sorted(reg):
+        require(record(restored / k, k) == record(root / k, k), "approved regulatory mirror differs")
+    out.mkdir(parents=True)
+    files = []
+    for k in sorted(STATIC | reg):
+        source = (restored if k in reg else root) / k
+        p = record(source, k)
+        target = out / k
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        require(record(target, k) == p, "runtime copy drift")
+        files.append({**p, "origin": "verified-regulatory-blob" if k in reg else "approved-checkout"})
+    result = {"format_version": 1, "status": "STAGED_BLOB_REGULATORY_CANDIDATE",
+              "release": pin["release"], "receipt_sha256": pin["receipt_sha256"],
+              "source_observations": pin["source_observations"], "regulatory_files": len(reg),
+              "runtime_files": len(files), "runtime_bytes": sum(x["bytes"] for x in files),
+              "files": files, "public_promotion": False, "azure_writes": 0}
+    with manifest.open("xb") as f:
+        f.write(blob.a.encode(result))
+    verify(out, manifest)
+    print("FACILITYSIGNAL_REGULATORY_PAGES_BUNDLE", json.dumps({k: v for k, v in result.items() if k != "files"}, sort_keys=True), flush=True)
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--manifest", type=Path, required=True)
+    p.add_argument("--restored", type=Path)
+    p.add_argument("--restore-receipt", type=Path)
+    p.add_argument("--verify", action="store_true")
+    args = p.parse_args()
+    if args.verify:
+        require(args.restored is None and args.restore_receipt is None, "verify only")
+        verify(args.out, args.manifest)
+        print("FACILITYSIGNAL_REGULATORY_PAGES_BUNDLE_RECHECK PASS")
+    else:
+        require(args.restored is not None and args.restore_receipt is not None, "Blob restore evidence required")
+        build(args.restored, args.restore_receipt, args.out, args.manifest)
+
+
+if __name__ == "__main__":
+    main()
