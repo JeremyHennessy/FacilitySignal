@@ -28,7 +28,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
         self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
-        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],276)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],278)
         current=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_220"]
         self.assertEqual(current["status"],"PASS")
         self.assertEqual(current["run"],46426046823)
@@ -88,8 +88,8 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         self.assertEqual(audit,proof["consolidated_metadata_audit"])
         self.assertEqual(audit["totals"]["payload_files"],272)
         self.assertEqual(audit["totals"]["source_observations"],118161974)
-        self.assertEqual(current["totals"]["payload_files"],276)
-        self.assertEqual(current["totals"]["source_observations"]-audit["totals"]["source_observations"],372)
+        self.assertEqual(current["consolidated_metadata_audit_for_276"]["totals"]["payload_files"],276)
+        self.assertEqual(current["consolidated_metadata_audit_for_276"]["totals"]["source_observations"]-audit["totals"]["source_observations"],372)
         self.assertEqual(audit["run"],46601519025)
         self.assertEqual(audit["status"],"PASS")
         self.assertEqual(audit["writes"],0)
@@ -124,7 +124,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         cov=read("coverage_status.json")
         a=proof["consolidated_metadata_audit"]["result"]
         self.assertEqual(a,cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_276"])
-        self.assertEqual(a["totals"],cov["current_pinned_archive_inventory"]["totals"])
+        self.assertEqual(a["totals"],cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_276"]["totals"])
         self.assertEqual((a["run"],a["job"],a["status"]),(46641357016,142621260894,"PASS"))
         self.assertFalse(a["payload_sha256_recomputed"]);self.assertTrue(a["national_and_extension_pointers_unchanged"]);self.assertEqual(a["writes"],0)
         p=proof["nc_planning_overlap"];r=p["result"]
@@ -143,3 +143,15 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         for key in ("retained_pair_rows","confirmed_same_projects","confirmed_facility_or_property_links","confirmed_installed_equipment","confirmed_procurement_intent","publisher_downloads","azure_writes"):
             self.assertEqual(r[key],0)
         self.assertFalse(r["public_promotion"]);self.assertTrue(r["national_pointer_unchanged"])
+
+    def test_nei_increment_preserves_completed_audit_scope(self):
+        current=read("coverage_status.json")["current_pinned_archive_inventory"]
+        proof=read("nei_native_healthcare_archive_20261201.json")
+        prior=current["consolidated_metadata_audit_for_276"]["totals"]
+        expected=dict(prior)
+        expected["payload_files"]+=len(proof["receipt"]["files"])
+        expected["payload_bytes"]+=proof["receipt"]["total_bytes"]
+        expected["publisher_releases"]+=1
+        expected["source_observations"]+=proof["independent_restore"]["restored_rows"]
+        self.assertEqual(current["totals"],expected)
+        self.assertFalse(proof["receipt"]["public_promotion"])

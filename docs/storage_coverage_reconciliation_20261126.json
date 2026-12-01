@@ -3567,7 +3567,7 @@
   "baseline_commit": "5eb8a364c0acfc40ac9f9eb20f97f40fc5ea05ae",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "9c30c8822fd3c550784ee8799566a9eae98db22d",
+    "research/coverage_status.json": "4ae85abfb0bb34313842e0824550d50de870af74",
     "research/azure_archive_inventory_20261126.json": "036ed4cb59da5728304d2d08f32ba9e5c63b2159",
     "research/private_source_register_receipt_map_20261126.json": "275009d9b8d2c35831e2a692dbb0fa429aafe24b",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
