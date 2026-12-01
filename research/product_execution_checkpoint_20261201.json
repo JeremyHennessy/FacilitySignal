@@ -310,6 +310,107 @@
       "all_page_scope": true,
       "candidate_correction": "Expanded test initially failed because the expected origin was captured before explicit page-one navigation; corrected test, no application byte change.",
       "limitations": "Browser-local exact source record list, 100 record maximum, no ownership assertion. No complete visual or information-architecture redesign."
+    },
+    {
+      "capability_ids": [
+        "B01",
+        "C01",
+        "C02",
+        "E01",
+        "E02",
+        "F01",
+        "F02",
+        "G04"
+      ],
+      "slice": "Native regulatory, county reference and commercial research in independent preview",
+      "pr": 325,
+      "candidate_sha": "dc97498050cffde7335ee132cd487bbd78d119b5",
+      "deployed_sha": "0e5e7e81ed047579108bc5e0be9a1b8ce48c6fee",
+      "candidate_runs": [
+        46683056904,
+        46683119064
+      ],
+      "candidate_visual_artifact": 15505901474,
+      "candidate_visual_artifact_sha256": "92a03a6f29d135829556fbe22b8b536e2442d50a91291d0ee9613986a0bef574",
+      "live_run": 46684663627,
+      "live_artifact": 15506142818,
+      "live_artifact_sha256": "fb7dd4be5a0cbae452310322a913d52cb2ad3d812fc3f2913e78913703728929",
+      "pages_run": 46684662998,
+      "postmerge_runs": [
+        46684664304
+      ],
+      "actual_browser_asset_sha256": {
+        "index.html": "8989c39b870caeac9d6048aa9986fec6710d0ee32b73cf3d2760fae11ec91048",
+        "product.css": "7bc21da460eb4b917aff8fb875f810f18b8a8c6ba7b402fd6248787847d3dd14",
+        "product.js": "ef7619ae96e1b403bc8b1b231121b9d8f610b1b1b0beea5db0ce18c85c049642"
+      },
+      "ordinary_and_utm_warm": "PASS",
+      "screen_checks": 378,
+      "screenshot_count": 126,
+      "candidate_live_identical_png_bytes": 118,
+      "actual_candidate_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "actual_live_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "live_visual_scope": "Reviewed actual live regulatory, county list/detail, commercial, historical dossier, portfolio evidence and comparison composites across all seven widths. All eight differing candidate/live PNGs also visually compared. No material visual regression identified. Narrow tables remain scrollable.",
+      "result": {
+        "nursing_cycle_one_records": 14686,
+        "reported_zero": 2506,
+        "reported_positive": 12177,
+        "missing": 3,
+        "fema_counties": 3232,
+        "fema_rating_dimensions": 19,
+        "commercial_research_contexts": 7
+      },
+      "limitations": "Independent /product/ preview only; root application unchanged. Existing published projections only, no new data acquisition or restricted publication. No current compliance, individual property risk, procurement rows or confirmed purchasing intent."
+    },
+    {
+      "capability_ids": [
+        "B02",
+        "E01",
+        "E02",
+        "G03"
+      ],
+      "slice": "Authorized local-only read-only private dossier workspace",
+      "pr": 326,
+      "candidate_sha": "f878a3c9ae87db13ac7a219bb1b330124c30264a",
+      "merged_sha": "6ef668b610219322ac7a5cbbb60a40bb13542a8e",
+      "candidate_runs": [
+        46684223868,
+        46684810039,
+        46684810826
+      ],
+      "trusted_main_run": 46686345934,
+      "aggregate_artifact": 15509850695,
+      "aggregate_artifact_sha256": "521d0c5db5c72cc137770c754a00c62285438b3809761a42c9a17bb0854acb2f",
+      "aggregate_json_sha256": "8275fad8a8f9b9967eed0bb71b4d6ccffb2b5a1c0b41d45db0d247c7c380d061",
+      "result": {
+        "actual_local_operator_session_verified": false,
+        "candidate_lanes_represented": 10,
+        "directory_categories": 7,
+        "directory_source_records": 48004,
+        "exact_scalar_cells_reconciled": 835,
+        "private_html_artifacts": 0,
+        "private_row_artifacts": 0,
+        "public_promotion": false,
+        "representative_dossiers_rendered_in_memory": 16,
+        "status": "PASS"
+      },
+      "limitations": "Trusted archive-backed in-memory rendering and synthetic loopback HTTP/security tests passed. Not a hosted authenticated multi-user portal. Owner's actual authorized local session remains unverified. No public data or permissions changes."
     }
   ],
   "candidates": [],
