@@ -155,3 +155,15 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         expected["source_observations"]+=proof["independent_restore"]["restored_rows"]
         self.assertEqual(current["totals"],expected)
         self.assertFalse(proof["receipt"]["public_promotion"])
+
+    def test_nei_278_consolidated_metadata_audit(self):
+        current=read("coverage_status.json")["current_pinned_archive_inventory"]
+        a=current["consolidated_metadata_audit_for_278"]
+        self.assertEqual((a["run"],a["job"],a["status"]),(46692125465,142802381920,"PASS"))
+        self.assertEqual(a["totals"],current["totals"])
+        self.assertEqual(a["totals"]["payload_files"],278)
+        self.assertEqual(a["mode"],"metadata_inventory")
+        self.assertFalse(a["payload_sha256_recomputed"])
+        self.assertFalse(a["public_promotion"])
+        self.assertTrue(a["national_and_extension_pointers_unchanged"])
+        self.assertEqual(a["writes"],0)
