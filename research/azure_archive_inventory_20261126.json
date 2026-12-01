@@ -2338,18 +2338,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "nc-con-2026-no-review-exemptions",
+      "source_sha256": "fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b",
+      "kind": "publisher",
+      "observations": 246,
+      "run": 46584475241,
+      "job": 142426959332,
+      "files": [
+        {
+          "bytes": 49152,
+          "path": "projection.sqlite3",
+          "sha256": "31eda2597b545afa5cbcf19a40217d846bdfe8a2de969c3353b73a258d85ed13"
+        },
+        {
+          "bytes": 2772,
+          "path": "audit.json",
+          "sha256": "da08534543982ecd886990b99a93655fe21540338e49f8282a69bb05c67a9d9a"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 75,
-    "source_observations": 118147655,
+    "publisher_releases": 76,
+    "source_observations": 118147901,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 268,
-    "payload_bytes": 10971989758,
+    "payload_files": 270,
+    "payload_bytes": 10972041682,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
