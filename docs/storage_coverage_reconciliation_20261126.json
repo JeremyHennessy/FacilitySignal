@@ -3544,10 +3544,10 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "daca5ed870a9814e9118599268d911efffbb093d",
+  "baseline_commit": "d6d8bd50a995b6f641a8a7336e4361b849ca290e",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "51ab4072388fb72a2e9d2aed5bb8abb73ab15689",
+    "research/coverage_status.json": "446faef965c08896b1f0ea31d56c2cf83b37cc38",
     "research/azure_archive_inventory_20261126.json": "2858fbad5976da3097cd685bbd611f427b8350b7",
     "research/private_source_register_receipt_map_20261126.json": "275009d9b8d2c35831e2a692dbb0fa429aafe24b",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
@@ -3586,7 +3586,8 @@
     "266-file consolidated metadata audit 46556015114 PASS, all 92 source-register screenshots byte-identical to inspected candidate and main candidate; general and broad live gates passed. Edition-aware monitor actual run 46556744436 verified five historical receipts separately; CMS denial retained without request. FS-114 live publisher 403 (46557070171), no archive receipt.",
     "DOL OSHA enforcement refresh 46556788418 / 142333941301 independently restored exact new aggregate receipt; 18,513,154 screened source rows; no retained event rows or identifiers; prior edition preserved. 268-file audit pending.",
     "268-file metadata audit 46558049439 / 142338173722 PASS; NC no-review/exemption 46584475241 / 142426959332 recovered 246 observations and two payloads. Cross-register FID overlap 46584893648 / 142428347659 PASS: 12 exact shared literals, no retained joins. 270-file audit pending.",
-    "270-file metadata audit 46592495246 / 142453705316 PASS; ECHO exact-edition 46600197105 / 142479309670 recovered 14,073 annual observations, 94 exact registry literals, 27 unqualified unit literals. 272-file audit pending. NC licensure workbook structural 46600669186 PASS; header identity unqualified, zero retained rows."
+    "270-file metadata audit 46592495246 / 142453705316 PASS; ECHO exact-edition 46600197105 / 142479309670 recovered 14,073 annual observations, 94 exact registry literals, 27 unqualified unit literals. 272-file audit pending. NC licensure workbook structural 46600669186 PASS; header identity unqualified, zero retained rows.",
+    "272-file actual consolidated metadata inventory 46601519025 / 142483841075 PASS; exact archived counts unchanged, no writes or full hash recomputation. ECHO native unit/grain review 46617155698 PASS: 27 E-GGRT MTCO2e spelling candidates and 560 projected multi-observation groups; no conversion or deduplication. NC actual row profile 46617424288 PASS: 119 hospital and 164 ASC license observations; site tuple mapping ambiguous, no archive. See research/echo_nc_native_semantic_evidence_20261201.json."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
