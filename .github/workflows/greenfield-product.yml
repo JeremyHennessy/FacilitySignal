@@ -4,6 +4,7 @@ on:
     paths:
       - 'web/cms-nursing-regulatory/**'
       - 'web/cms-qcor-hospital/**'
+      - 'web/cms-qcor-emtala/**'
       - 'web/cms-qcor-extension/**'
       - 'web/cms-certification/**'
       - 'scripts/test_greenfield_product.py'
@@ -14,6 +15,7 @@ on:
       - 'web/product-source-register-20261201.json'
       - 'web/cms-nursing-regulatory/**'
       - 'web/cms-qcor-hospital/**'
+      - 'web/cms-qcor-emtala/**'
       - 'web/cms-qcor-extension/**'
       - 'web/cms-certification/**'
       - 'scripts/test_greenfield_product.py'
@@ -39,6 +41,7 @@ jobs:
           python -m pip install openpyxl==3.1.5
           python -m scripts.build_cms_nursing_regulatory --verify-candidate web/cms-nursing-regulatory
           python -m scripts.build_cms_qcor_hospital_regulatory --verify-candidate web/cms-qcor-hospital
+          if test -d web/cms-qcor-emtala; then python -m scripts.build_cms_emtala_regulatory --verify web/cms-qcor-emtala; fi
           python -m scripts.build_cms_qcor_extension_regulatory --verify-candidate web/cms-qcor-extension
           python -m scripts.build_cms_certification_regulatory --verify-candidate web/cms-certification
       - run: python scripts/stamp_greenfield_assets.py
