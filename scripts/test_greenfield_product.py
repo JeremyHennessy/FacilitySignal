@@ -151,6 +151,34 @@ try:
             assert page.get_by_text(f"{len(expected):,} matching source records",exact=True).count()==1
             page.goto(BASE+"#directory?source=hospital&min=1");ready("error")
             assert page.get_by_text("Choose one capacity-qualified category",exact=False).count()==1
+            page.goto(BASE+"#directory?source=home-health&state=AK");ready("directory")
+            page.get_by_role("link",name="Research community services").click();ready("community-services")
+            page.goto(BASE+"#community-services?source=home-health&service=Nursing+Care&value=yes");ready("community-services")
+            assert page.get_by_role("heading",name="10,208 matching source records",exact=True).count()==1
+            page.goto(BASE+"#community-services?source=home-health&state=AK&service=Nursing+Care&value=yes");ready("community-services")
+            flags=json.loads((ROOT/"web/hha-service-evidence.json").read_text())["records"]
+            zip_counts=json.loads((ROOT/"web/home-health-service-zip-counts.json").read_text())["records"]
+            actual={k.split(":")[1] for k,v in flags.items() if k.startswith("AK:") and v["Nursing Care"]=="yes"}
+            assert page.get_by_role("heading",name=f"{len(actual):,} matching source records",exact=True).count()==1
+            with page.expect_download() as dl:page.get_by_role("button",name="Export matching evidence",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:exported=list(csv.DictReader(f))
+            assert {r["CCN"] for r in exported}==actual
+            assert all(r["Nursing Care"]=="Reported yes" and int(r["Matched historical ZIP count"])==zip_counts[r["CCN"]] for r in exported)
+            capture("community-services")
+            page.goto(BASE+"#facility?source=home-health&state=AK&ccn=027002");ready("facility")
+            sec=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical service ZIP coverage",exact=True))
+            assert sec.get_by_text("1",exact=True).count()==1
+            flags_panel=page.locator(".panel").filter(has=page.get_by_role("heading",name="Reported home health services",exact=True))
+            assert flags_panel.get_by_text("Reported yes",exact=True).count()==6
+            page.goto(BASE+"#community-services?source=hospice&zip=missing");ready("community-services")
+            assert page.get_by_role("heading",name="680 matching source records",exact=True).count()==1
+            page.goto(BASE+"#facility?source=hospice&state=AZ&ccn=001500");ready("facility")
+            sec=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical service ZIP coverage",exact=True))
+            assert sec.get_by_text("96",exact=True).count()==1
+            page.route("**/web/hospice-service-zip-counts.json?*",lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("facility")
+            assert page.get_by_text("Qualified coverage evidence unavailable; no ZIP count inferred.").count()==1
+            page.unroute("**/web/hospice-service-zip-counts.json?*")
             page.goto(BASE+"#evidence");ready("evidence");capture("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
