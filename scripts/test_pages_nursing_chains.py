@@ -1,12 +1,15 @@
 """Exercise exact CMS chain membership research on actual public records."""
-import csv,io,json,os,subprocess,time
+import argparse,csv,hashlib,io,json,os,subprocess,time
 from pathlib import Path
 from urllib.parse import urlencode,urlsplit
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-URL="http://127.0.0.1:8106/"
-OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"chain-browser-evidence";OUT.mkdir(exist_ok=True)
+parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
+URL="https://jeremyhennessy.github.io/FacilitySignal/" if args.live else "http://127.0.0.1:8106/"
+OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("chain-live-evidence" if args.live else "chain-browser-evidence");OUT.mkdir(exist_ok=True)
+ASSETS=("index.html","web/pages.js","web/pages.css","web/nursing-chain-evidence.json","web/public-directory/nursing.json")
+HASHES={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ASSETS}
 pack=json.loads((ROOT/"web/nursing-chain-evidence.json").read_text())
 directory=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
 by={(r["ccn"],r["state"]):r for r in directory}
@@ -14,7 +17,7 @@ groups={r[0]:(r[1],r[2]) for r in pack["groups"]}
 membership={(c,s):cid for c,s,cid in pack["members"]}
 group=max(groups,key=lambda cid:groups[cid][1])
 members=[by[k] for k,cid in membership.items() if cid==group]
-state=next(s for s in sorted({r["state"] for r in members}) if 0<sum(r["state"]==s for r in members)<=100)
+state=next(s for s in sorted({r["state"] for r in members}) if 25<sum(r["state"]==s for r in members)<=100)
 expected=[r for r in members if r["state"]==state]
 fixture=expected[0];unknown=next(by[k] for k,cid in membership.items() if cid is None)
 def profile(r):
@@ -24,15 +27,39 @@ def scope(page,n):
     assert loc.locator(".chain-status").get_attribute("data-total")==str(n)
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
     return loc
-server=subprocess.Popen(["python","-m","http.server","8106","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-try:
-    for _ in range(100):
+def entry(browser,query):
+    origin=URL+query+"#nursing-portfolios?"+urlencode({"chain":group,"chain_state":state})
+    for attempt in range(30 if args.live else 1):
+        ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
+        responses=[];page.on("response",lambda r:responses.append(r))
         try:
-            with urlopen(URL,timeout=2):break
-        except OSError:time.sleep(.1)
-    else:raise RuntimeError("HTTP unavailable")
+            for reload in (False,True):
+                responses.clear()
+                res=page.reload(wait_until="load") if reload else page.goto(origin,wait_until="load",timeout=30000)
+                assert res and res.status==200 and hashlib.sha256(res.body()).hexdigest()==HASHES["index.html"],"stale chain entry point"
+                loc=scope(page,len(expected));assert loc.locator(".chain-portfolio-handoff").count()==1
+                for path in ASSETS[1:]:
+                    version=URL+path+"?v="+HASHES[path][:16]
+                    seen=[r for r in responses if r.url==version]
+                    assert seen and hashlib.sha256(seen[-1].body()).hexdigest()==HASHES[path],"stale chain asset "+path
+            return {"url":URL+query,"warm_reload":True,"browser_asset_sha256":HASHES}
+        except Exception:
+            if not args.live or attempt==29:raise
+            time.sleep(5)
+        finally:ctx.close()
+
+server=None
+try:
+    if not args.live:
+        server=subprocess.Popen(["python","-m","http.server","8106","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        for _ in range(100):
+            try:
+                with urlopen(URL,timeout=2):break
+            except OSError:time.sleep(.1)
+        else:raise RuntimeError("HTTP unavailable")
     with sync_playwright() as p:
         b=p.chromium.launch(headless=True,args=["--no-sandbox"])
+        entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
         for width in (390,768,1024,1440):
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -49,9 +76,14 @@ try:
             loc.locator(".chain-groups").get_by_role("link",name=groups[group][0],exact=True).click()
             loc=scope(page,len(members))
             assert loc.locator(".chain-members tbody tr").count()==min(25,len(members))
+            assert len(members)>100
+            loc.get_by_role("button",name="Save matching members to portfolio").click()
+            assert "Portfolio limit reached" in loc.locator(".chain-portfolio-status").inner_text()
+            assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')") is None
             loc.locator("select[name=chain_state]").select_option(state)
             loc.get_by_role("button",name="Filter members").click()
             loc=scope(page,len(expected))
+            assert 25<len(expected)<=100 and loc.locator(".chain-members tbody tr").count()==25
             actual=loc.locator(".metrics .metric strong").all_inner_texts()
             known=[int(r["capacity"]) for r in expected if str(r["capacity"]).strip().isdigit()]
             assert actual==[f"{len(members):,}",f"{len(expected):,}",f"{sum(known):,}" if known else "—","1"],actual
@@ -91,6 +123,14 @@ try:
             assert "0 new records saved" in handoff.locator(".chain-portfolio-status").inner_text()
             assert page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)==saved
             handoff.screenshot(path=str(OUT/f"{width}-chain-portfolio-saved.png"))
+            loc.get_by_role("link",name="Next groups or members").click()
+            loc=scope(page,len(expected))
+            assert loc.locator(".chain-members tbody tr").count()==len(expected)-25
+            loc.get_by_role("button",name="Save matching members to portfolio").click()
+            assert "0 new records saved" in loc.locator(".chain-portfolio-status").inner_text()
+            assert page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)==saved
+            loc.get_by_role("link",name="First page").click()
+            loc=scope(page,len(expected));handoff=loc.locator(".chain-portfolio-handoff")
             handoff.get_by_role("link",name="Open saved portfolio").click()
             page.locator(".portfolio-results").wait_for()
             assert page.locator(".portfolio-results tbody tr").count()==len(expected)
@@ -119,6 +159,8 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    print("NURSING_CHAIN_BROWSER_PASS",flush=True)
+    report={"mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"viewport_widths":[390,768,1024,1440],"exact_fixture_records":len(expected),"all_page_scope":True,"duplicate_invalid_storage_limit_unavailable_pack_return":True}
+    (OUT/"report.json").write_text(json.dumps(report,indent=2))
+    print("NURSING_CHAIN_BROWSER_PASS",json.dumps(report,sort_keys=True),flush=True)
 finally:
-    server.terminate();server.wait(timeout=5)
+    if server:server.terminate();server.wait(timeout=5)
