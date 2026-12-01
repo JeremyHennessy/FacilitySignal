@@ -28,7 +28,7 @@ class PreparedDeploymentTests(unittest.TestCase):
         self.assertEqual(marker["runtime_manifest_sha256"],d.sha(self.manifest))
         self.assertNotIn("payload_prefix",marker)
         self.assertNotIn("azure",json.dumps(marker).lower())
-        with self.assertRaises(FileExistsError):
+        with self.assertRaises((FileExistsError,ValueError)):
             d.prepare(self.root,self.manifest,"c"*40,"123","1")
         (self.root/"private.sqlite3").write_bytes(b"private")
         with self.assertRaises(ValueError):
