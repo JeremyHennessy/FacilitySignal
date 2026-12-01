@@ -1,0 +1,52 @@
+name: FacilitySignal pinned FRS program coverage
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_pinned_frs_program_coverage.py
+      - .github/workflows/qualify-pinned-frs-program-coverage.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/qualify_pinned_frs_program_coverage.py
+      - .github/workflows/qualify-pinned-frs-program-coverage.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-pinned-frs-program-coverage
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest scripts.qualify_pinned_frs_program_coverage -v
+  private-readback:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Recover only exact existing institutional projection; emit aggregate counts
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.qualify_pinned_frs_program_coverage
