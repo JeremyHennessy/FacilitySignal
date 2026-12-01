@@ -20,6 +20,13 @@ class ResultContractTests(unittest.TestCase):
         self.assertEqual(m.table_shape_metadata(raw)["unclosed_table_depth"],1)
         self.assertNotIn("fixture-private",str(m.table_shape_metadata(raw)))
         with self.assertRaisesRegex(ValueError,"table structure bound"):m.result_contract(raw,"0"*64)
+    def test_closed_table_diagnostic_never_emits_unknown_values(self):
+        raw=b'<table><table><tr><td>State</td><td>Deficiency Count</td></tr><tr><td>fixture-private</td><td>17</td></tr></table>'
+        repaired=raw+b'</table>'
+        d=m.closed_table_header_diagnostic(raw,repaired)
+        self.assertEqual(d["complete_raw_tables_matched"],1)
+        self.assertEqual(d["raw_closed_tables"][0]["header_vocabulary"][0]["known_header_terms"],["state","deficiency count"])
+        self.assertNotIn("fixture-private",str(d));self.assertNotIn("'17'",str(d))
     def test_normalized_probe_requires_exact_complete_table_parity(self):
         inner=b'<table><tr><th>State</th><th>Deficiency Count</th></tr><tr><td>fixture-private</td><td>17</td></tr></table>'
         raw=b'<table><table>'+inner

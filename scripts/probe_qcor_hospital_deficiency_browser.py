@@ -134,8 +134,10 @@ def probe(control_diagnostic=False):
                             out["transport"]="publisher_browser_form"
                             out["official_same_origin"]=True
                             return out
-                        except ValueError:
-                            return {"status":"BROWSER_QUERY_STOP","stage":stage,"shape_stop_reason":"normalized_parity_or_shape_stop",
+                        except ValueError as exc:
+                            rejection={"normalized table structure":"normalized_table_structure","complete table cell parity":"complete_table_cell_parity","observed incomplete layout shape":"incomplete_layout_shape","result byte bound":"result_byte_bound"}.get(str(exc),"other_shape_guard")
+                            return {"status":"BROWSER_QUERY_STOP","stage":stage,"shape_stop_reason":rejection,
+                                    "closed_table_diagnostic":report.closed_table_header_diagnostic(raw_result,normalized),
                                     "table_shape_metadata":metadata,"query_submissions":len(posts),
                                     "retained_source_rows":0,"azure_writes":0,"public_promotion":False}
                     return {"status":"BROWSER_QUERY_STOP","stage":stage,"shape_stop_reason":reason,"table_shape_metadata":metadata,

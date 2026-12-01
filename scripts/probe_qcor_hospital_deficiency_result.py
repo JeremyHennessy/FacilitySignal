@@ -128,6 +128,39 @@ def table_shape_metadata(raw):
             "open_table_pending_cell_count":sum(x["cell"] is not None for x in parser.stack)}
 
 
+HEADER_VOCABULARY={"state","cms region","region","provider","provider name","hospital","hospital name","ccn",
+    "provider number","provider type","deficiency tag","tag","tag number","deficiency count","count",
+    "number of deficiencies","total deficiencies","uncorrected deficiencies","deficiencies","total",
+    "survey type","survey focus","description","tag description","regulation","fiscal year","calendar year","year",
+    "total providers","number of providers","number of surveys","surveys","level of deficiency",
+    "deficiency description","state name","total hospitals","hospital type","number of hospitals","region name"}
+
+def closed_table_header_diagnostic(raw,normalized):
+    """Only fixed-vocabulary header matches and structural counts, no report values."""
+    require(0<len(raw)<=MAX_RESULT and 0<len(normalized)<=MAX_RESULT,"result byte bound")
+    a=Tables();a.feed(raw.decode("utf-8",errors="strict"));a.close()
+    b=Tables();b.feed(normalized.decode("utf-8",errors="strict"));b.close()
+    require(len(a.tables)<=100 and len(b.tables)<=100,"diagnostic table bound")
+    def sig(t):return hashlib.sha256(json.dumps(t["rows"],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+    remaining=Counter(sig(t) for t in b.tables if t["rows"])
+    shapes=[]
+    for table in a.tables:
+        rows=table["rows"]
+        if not rows:continue
+        signature=sig(table);matched=remaining[signature]>0
+        if matched:remaining[signature]-=1
+        heads=[]
+        for i,row in enumerate(rows[:4],1):
+            labels=[v.casefold().strip(": ") for _,v in row]
+            found=[v for v in labels if v in HEADER_VOCABULARY]
+            heads.append({"row":i,"cells":len(row),"known_header_terms":found,"unknown_cells":len(row)-len(found)})
+        shapes.append({"rows":len(rows),"width_counts":dict(sorted(Counter(len(row) for row in rows).items())),
+                       "complete_table_parity":matched,"header_vocabulary":heads})
+    return {"status":"CLOSED_TABLE_DIAGNOSTIC_ONLY","raw_closed_tables":shapes,
+            "normalized_closed_tables":len(b.tables),"normalized_unclosed_depth":len(b.stack),
+            "complete_raw_tables_matched":sum(t["complete_table_parity"] for t in shapes),
+            "complete_raw_tables_unmatched":sum(not t["complete_table_parity"] for t in shapes)}
+
 def normalized_result_probe(raw,normalized,form_digest):
     """Only diagnose observed publisher markup repairs; never retain report rows."""
     require(0<len(raw)<=MAX_RESULT and 0<len(normalized)<=MAX_RESULT,"result byte bound")
