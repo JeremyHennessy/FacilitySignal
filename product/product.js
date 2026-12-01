@@ -478,6 +478,77 @@ async function appendVhaCoverage(signal,epoch){
  const sec=panel("VA emergency department reporting coverage (OP-22)",node("p","loading","Checking qualified aggregate coverage…"));app.append(sec);
  try{const d=await exact("vha-op22-coverage.json","1ace13558581d05d0d1c027727529098963b036d80348e75e981c19810977185",signal);if(epoch!==serial)return;need(d.version===1&&d.scope==="historical CMS VHA OP-22 aggregate coverage"&&d.receipt_sha256==="d4243a3cc7ee8259d44d446bf70f1a2a569f0fd9b98eb72ac0109462d4d558d6"&&d.group?.id==="vha-op22-coverage"&&d.group.rows.length===6&&d.group.rows[0][1]===132,"VA aggregate scope mismatch");sec.replaceChildren(node("h2",null,d.group.title),node("p","muted",d.group.note),table(d.group.columns,d.group.rows.map(r=>[r[0],n(r[1])])),node("small",null,"CMS OP-22 · historical aggregate coverage only."))}catch(e){if(epoch!==serial)return;sec.replaceChildren(node("h2",null,"VA emergency department reporting coverage (OP-22)"),node("p","notice","Qualified aggregate coverage unavailable."))}
 }
+
+/* Exact CMS nursing historical regulatory observations. Pinned public PDC fields only. */
+const nursingRegulatoryPin="509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948";
+const nursingRegulatorySources={"fire_citations":["ifjz-ge4w","54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7","exact_ccn_state",200387,["survey_date","survey_type","tag","category","tag_description","scope_severity","reported_correction_wording","correction_evidence","reported_correction_date","correction_date_evidence"]],"health_citations":["r5ix-sfxw","15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473","exact_ccn_state",418682,["survey_date","survey_type","tag","category","tag_description","scope_severity","reported_correction_wording","correction_evidence","reported_correction_date","correction_date_evidence"]],"penalties":["g6vv-u9sr","5b2be235e7cfbba04d3a6fb6441b2634aa43d309f4cb61cd247410211207cd01","exact_ccn_state",15007,["source_ordinal","penalty_date","penalty_type","fine_id","reported_fine_usd","reported_payment_denial_start","reported_denial_days","processing_date"]],"survey_dates":["svdt-c123","f4997d4adbbc155e3e6472a3d12fc1f278766f9f815c300d48f35ea35a813d20","ccn_only_directory_candidate",148956,["source_ordinal","survey_date","survey_type","cycle","processing_date"]],"survey_summary":["tbry-pc2d","2aefb25a631161fc060af82bd3fa10923356e08b93d8521f4061051e8271f687","prior_same_state_check_raw_state_not_retained",43931,["source_ordinal","cycle","health_survey_date","fire_survey_date","reported_health_count","reported_fire_count","processing_date"]]};
+const nursingRegulatoryOrder=["survey_dates","health_citations","fire_citations","survey_summary","penalties"];
+const nursingRegulatoryLabels={survey_dates:"Inspection dates",health_citations:"Health deficiencies",fire_citations:"Fire safety and emergency preparedness deficiencies",survey_summary:"Survey-cycle summaries",penalties:"Penalties and payment denials"};
+const nursingRegulatoryFields={source_ordinal:"Source row",survey_date:"Survey date",survey_type:"Survey type",tag:"Deficiency tag",category:"Category",tag_description:"Published tag description",scope_severity:"Scope / severity",reported_correction_wording:"Reported correction wording",correction_evidence:"Correction interpretation",reported_correction_date:"Reported correction date",correction_date_evidence:"Date evidence",cycle:"Survey cycle",processing_date:"CMS processing date",health_survey_date:"Health survey date",fire_survey_date:"Fire survey date",reported_health_count:"Health deficiencies",reported_fire_count:"Fire deficiencies",penalty_date:"Penalty date",penalty_type:"Penalty type",fine_id:"CMS fine ID",reported_fine_usd:"Reported fine (USD)",reported_payment_denial_start:"Payment denial start",reported_denial_days:"Denial days"};
+const nursingRegulatoryLinks={exact_ccn_state:"Exact source CCN and reported state",ccn_only_directory_candidate:"CCN-only directory association; the inspection-date source does not report state",prior_same_state_check_raw_state_not_retained:"Prior same-state association verified; original state not retained in the archive"};
+const nursingRegulatoryInterpretations={source_reports_date_of_correction:"Source reports a correction date; not independently verified",source_reports_plan:"Source reports a correction plan",source_reports_past_noncompliance:"Source reports past noncompliance",blank:"Blank source wording",unmapped:"Uninterpreted source wording",non_iso_uninterpreted:"Uninterpreted date",invalid_iso:"Invalid calendar date",after_release:"After source edition date",on_or_before_release:"On or before source edition"};
+function nursingRegulatoryBucket(ccn,state){return state+"-"+([...ccn].reduce((a,c)=>a+c.charCodeAt(0),0)%8)}
+async function loadNursingRegulatory(r,signal){
+ const basePath="cms-nursing-regulatory/",manifest=await exact(basePath+"manifest.json",nursingRegulatoryPin,signal);
+ need(manifest.format_version===1&&manifest.release==="2026-10-28"&&manifest.directory_sha256===sourcePins.nursing[3]&&manifest.provider_records===sourcePins.nursing[2]&&exactObjectKeys(manifest.sources,nursingRegulatoryOrder),"Nursing regulatory manifest identity mismatch");
+ for(const s of nursingRegulatoryOrder){
+  const [dataset,sha,linkage,total,fields]=nursingRegulatorySources[s],x=manifest.sources[s];
+  need(x.dataset===dataset&&x.source_sha256===sha&&x.linkage===linkage&&x.source_rows===total&&x.release===manifest.release&&JSON.stringify(x.fields)===JSON.stringify(fields),"Regulatory source edition mismatch")
+ }
+ const directoryRows=await directory("nursing",signal);
+ const bucket=nursingRegulatoryBucket(r.ccn,r.state),pin=manifest.shards[bucket];
+ need(pin&&Number.isSafeInteger(pin.bytes)&&pin.bytes>0&&pin.bytes<=16*1024*1024&&exactObjectKeys(pin.rows,nursingRegulatoryOrder),"Regulatory shard pin unavailable");
+ const expected=directoryRows.filter(x=>nursingRegulatoryBucket(x.ccn,x.state)===bucket).map(x=>x.ccn);
+ const pack=await exact(basePath+"shards/"+bucket+".json",pin.sha256,signal);
+ need(pack.format_version===1&&pack.release===manifest.release&&pack.bucket===bucket&&expected.length===pin.providers&&new Set(expected).size===expected.length&&exactObjectKeys(pack.records,expected),"Regulatory shard provider membership mismatch");
+ const sums=Object.fromEntries(nursingRegulatoryOrder.map(s=>[s,0]));
+ for(const value of Object.values(pack.records)){
+  need(exactObjectKeys(value,nursingRegulatoryOrder),"Regulatory row grain mismatch");
+  for(const s of nursingRegulatoryOrder){const rows=value[s];need(Array.isArray(rows)&&rows.every(row=>Array.isArray(row)&&row.length===nursingRegulatorySources[s][4].length&&row.every(v=>v===null||typeof v==="string"||Number.isSafeInteger(v))),"Regulatory row shape mismatch");sums[s]+=rows.length}
+ }
+ need(nursingRegulatoryOrder.every(s=>sums[s]===pin.rows[s]),"Regulatory shard totals mismatch");
+ need(Object.hasOwn(pack.records,r.ccn)&&directoryRows.some(x=>x.ccn===r.ccn&&x.state===r.state),"No exact nursing source record");
+ return {records:pack.records[r.ccn],manifest};
+}
+function regulatoryCell(fieldName,value){
+ if(value===null||value==="")return "Not reported";
+ if(fieldName==="reported_fine_usd")return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(value);
+ if(fieldName==="correction_evidence"||fieldName==="correction_date_evidence")return nursingRegulatoryInterpretations[value]||String(value);
+ return String(value)
+}
+async function appendNursingRegulatoryDossier(r,signal,epoch){
+ if(r.source!=="nursing")return;
+ const sec=panel("CMS inspections & regulatory history",node("p","loading","Checking the verified historical CMS records…"));sec.id="nursing-regulatory-history";app.append(sec);
+ try{
+  const {records,manifest}=await loadNursingRegulatory(r,signal);if(epoch!==serial)return;
+  const heading=node("h2",null,"CMS inspections & regulatory history");
+  const disclaimer=node("p","small","Historical CMS Provider Data Catalog, edition October 28, 2026. These are source observations, not distinct inspections or open violations. Reported corrections are not independently verified; fines are not outstanding balances. No current compliance conclusion or government endorsement.");
+  const scope=table(["Evidence type","Records in this edition","Association"],nursingRegulatoryOrder.map(s=>[nursingRegulatoryLabels[s],n(records[s].length),nursingRegulatoryLinks[nursingRegulatorySources[s][2]]]));
+  const choose=field("Regulatory record type","regulatory_source","survey_dates",nursingRegulatoryOrder.map(s=>[s,nursingRegulatoryLabels[s]]));
+  const search=field("Search selected regulatory records","regulatory_q","");
+  const form=add(node("form","filterbar"),choose,search,node("button",null,"Apply filters"));
+  const detail=node("div","panel");detail.id="nursing-regulatory-results";detail.setAttribute("aria-live","polite");
+  let currentSource="survey_dates",query="",page=1;
+  function renderDetail(){
+   const s=currentSource,fields=nursingRegulatorySources[s][4],raw=records[s],matched=raw.filter(row=>!query||row.some((value,i)=>value!==null&&[String(value),regulatoryCell(fields[i],value)].some(v=>v.toLocaleLowerCase("en-US").includes(query))));
+   const pages=Math.max(1,Math.ceil(matched.length/25));page=Math.min(Math.max(1,page),pages);
+   const rows=matched.slice((page-1)*25,page*25);
+   const csvRows=()=>csv("facilitysignal-"+r.ccn+"-"+s+".csv",[["source","dataset_id","release","directory_ccn","directory_state","association",...fields],...matched.map(row=>[s,nursingRegulatorySources[s][0],manifest.release,r.ccn,r.state,nursingRegulatorySources[s][2],...row])]);
+   const exportButton=button("Export matching regulatory records",csvRows,"secondary");exportButton.disabled=!matched.length;
+   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));
+   if(page>1)pager.append(button("Previous",()=>{page--;renderDetail()},"secondary"));
+   if(page<pages)pager.append(button("Next",()=>{page++;renderDetail()},"secondary"));
+   detail.replaceChildren(node("h3",null,nursingRegulatoryLabels[s]),node("p","small","CMS dataset "+nursingRegulatorySources[s][0]+" · "+manifest.release+" · "+nursingRegulatoryLinks[nursingRegulatorySources[s][2]]),
+    node("p","notice",n(matched.length)+" matching regulatory source records of "+n(raw.length)+" for this provider."),add(controls(),exportButton),
+    rows.length?table(fields.map(k=>nursingRegulatoryFields[k]||k),rows.map(row=>row.map((value,i)=>regulatoryCell(fields[i],value)))):node("p","notice",raw.length?"No records match the current filter.":"No matching source observations in this retained edition; this is not evidence of compliance."),pager);
+  }
+  form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);currentSource=v.get("regulatory_source");query=String(v.get("regulatory_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;renderDetail()});
+  choose.querySelector("select").addEventListener("change",()=>{currentSource=choose.querySelector("select").value;query="";search.querySelector("input").value="";page=1;renderDetail()});
+  sec.replaceChildren(heading,disclaimer,scope,form,detail,node("p","small","Tag descriptions are CMS generic descriptions, not individual inspection narratives. Some fields (including original citation version, certain complaint/dispute flags and summary category breakdowns) were not retained in this archive. Source row counts include repeated historical observations."));
+  renderDetail();sec.dataset.ready="true";
+ }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"CMS inspections & regulatory history"),node("p","notice","Verified individual regulatory records are unavailable. No missing values or compliance status inferred."));sec.dataset.ready="error"}
+}
+
 async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact source key");const rows=await directory(p.source,signal),r=rows.find(x=>x.ccn===p.ccn&&x.state===p.state);need(r,"Record not found in pinned source edition");if(epoch!==serial)return;const status=node("small",null,"Stored only in this browser."),save=button("Save to portfolio",()=>{try{status.textContent=saveRows([r])?"Record saved.":"Already saved."}catch(e){status.textContent=e.message}});const back=typeof p.return==="string"&&/^#(?:directory|organizations|portfolio|portfolio-evidence|community-services|dialysis-services|historical-reports|historical-report|compare|regulatory|commercial)(?:\?|$)/.test(p.return)&&p.return.length<1000?p.return:route("directory",{source:r.source,state:r.state});
  app.append(link("Back to research",back),add(node("section","dossier-header"),node("p","eyebrow",sourceLabel(r.source)+" / "+r.state+" / "+r.ccn),node("h1",null,r.name),node("p",null,[r.address,r.city,r.state,r.zip].filter(Boolean).join(", ")),add(controls(),save,link("Explore related providers",route("directory",{source:r.source,state:r.state}),"button"),status)));
  const grid=node("div","dossier-grid");app.append(grid);grid.append(panel("Source identity",facts([["CMS certification number",r.ccn],["Source category",sourceLabel(r.source)],["Reported location",r.state],["Source edition",r.release]])),panel("Infrastructure and capacity",facts([[sourcePins[r.source][5]||"Source-specific capacity",sourcePins[r.source][5]?cap(r):"Not applicable"]]),node("p","muted","Reported source capacity is not occupancy or verified installed equipment.")));
@@ -499,6 +570,7 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  await appendCommunityServiceEvidence(grid,r,signal,epoch);if(epoch!==serial)return;
  await appendDialysisEvidence(grid,r,signal,epoch);if(epoch!==serial)return;
  grid.append(panel("Evidence scope",node("p",null,"This is an exact published provider-source dossier. Unlinked archived evidence, current compliance and property identity are not represented as established facts."),provenance("CMS source catalog",official(r.source)),link("Explore qualified national evidence",route("evidence")),link("Research county ratings in this jurisdiction",route("counties",{state:r.state})),node("small",null,"County selection is independent; no county or hazard rating is assigned to this provider.")));
+ await appendNursingRegulatoryDossier(r,signal,epoch);
 }
 function portfolio(){app.append(pagehead("Portfolio / browser-local research","Your research universe","Save published source records from discovery and organization research. No private accounts, notes or server synchronization."));const rows=saved();const picked=new Set(),go=button("Compare selected",()=>set("compare",{records:Array.from(picked).join("|")}));go.disabled=true;const status=node("small",null,"Select 2–4 saved records to compare.");const data=rows.map(r=>{const check=node("input");check.type="checkbox";check.setAttribute("aria-label","Compare "+r.name);check.addEventListener("change",()=>{if(check.checked&&picked.size===4){check.checked=false;return}if(check.checked)picked.add(key(r));else picked.delete(key(r));go.disabled=picked.size<2;status.textContent=picked.size+" selected"});return [check,providerLink(r),r.state,r.release,button("Remove",()=>{try{localStorage.setItem(storeKey,JSON.stringify(saved().filter(x=>key(x)!==key(r))));render()}catch(e){status.textContent=e.message}},"secondary compact")]});
  app.append(panel(n(rows.length)+" saved records",add(controls(),go,status,link("Investigate portfolio evidence",route("portfolio-evidence"),"button secondary"),button("Export saved list",()=>csv("facilitysignal-saved-list.csv",[["source","state","ccn","reported_name","saved_release"],...rows.map(r=>[r.source,r.state,r.ccn,r.name,r.release])]),"secondary"),link("Discover facilities",route("directory"),"button secondary")),rows.length?table(["Select","Provider","Reported state","Saved edition","Action"],data):node("p","notice","No saved provider records. Start in Discover.")));

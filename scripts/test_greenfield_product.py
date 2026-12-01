@@ -42,12 +42,34 @@ try:
         entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
         widths=(390,768,1024,1440,1920,2560,3440)
         layout_checks=[]
+
+        # Pick a real provider with observations in all five grains and >25 health
+        # citations. Use staged file bytes, never the renderer's counts, as oracle.
+        regroot=ROOT/"web/cms-nursing-regulatory"
+        regraw=(regroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(regraw).hexdigest()=="509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948"
+        regmanifest=json.loads(regraw)
+        regdirectory={r["ccn"]:r["state"] for r in json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]}
+        regfixture=None
+        regsources=("survey_dates","health_citations","fire_citations","survey_summary","penalties")
+        for shard,pin in sorted(regmanifest["shards"].items(),key=lambda x:x[1]["bytes"]):
+            shardraw=(regroot/"shards"/(shard+".json")).read_bytes()
+            assert hashlib.sha256(shardraw).hexdigest()==pin["sha256"]
+            for ccn,obs in json.loads(shardraw)["records"].items():
+                if all(obs[s] for s in regsources) and len(obs["health_citations"])>25:
+                    regfixture=(ccn,regdirectory[ccn],shard,obs);break
+            if regfixture:break
+        assert regfixture is not None
+        regulatory_checks=[]
         for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
             def ready(view):
                 page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)
-                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                if not page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
+                    page.screenshot(path=str(OUT/f"{width}-{view}-overflow.png"),animations="disabled")
+                    geometry=page.evaluate("""() => ({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main, main *')].map(e=>({tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',x:e.getBoundingClientRect().left,w:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right,scroll:e.scrollWidth})).filter(e=>e.right>innerWidth+1&&e.w>0).slice(0,30)})""")
+                    raise AssertionError(f"Document overflow at {width} / {view}: {geometry}")
                 assert page.evaluate("""() => [...document.querySelectorAll("a[href]")].every(a=>new URL(a.href,location.href).origin===location.origin)"""),"External navigation link present in product"
                 geometry=page.evaluate("""() => {
                     const w=document.documentElement.clientWidth;
@@ -361,6 +383,71 @@ try:
             page.goto(BASE+"#historical-report?source=nursing&state="+report["state"]+"&ccn="+report["ccn"]+"&report=99999999999999999999");ready("error")
             assert page.get_by_text("Exact historical report not found",exact=False).count()==1
             page.goto(BASE+"#evidence");ready("evidence")
+
+            # Every displayed regulatory grain and complete CSV is reconciled
+            # against the exact admitted source pack, at all seven viewports.
+            regccn,regstate,regshard,regobs=regfixture
+            regurl=BASE+"#facility?source=nursing&state="+regstate+"&ccn="+regccn
+            page.goto(regurl);ready("facility")
+            regsec=page.locator("#nursing-regulatory-history[data-ready=true]")
+            regsec.wait_for(timeout=30000)
+            regdetail=regsec.locator("#nursing-regulatory-results")
+            assert regsec.locator(":scope > .table-scroll tbody tr").count()==5
+            for i,source in enumerate(regsources):
+                summary=regsec.locator(":scope > .table-scroll tbody tr").nth(i)
+                assert summary.locator("td").nth(1).inner_text()==f'{len(regobs[source]):,}'
+                assert regsec.get_by_role("heading",name="CMS inspections & regulatory history",exact=True).count()==1
+                regsec.locator('select[name=regulatory_source]').select_option(source)
+                expected=regobs[source]
+                assert regdetail.get_by_text(f"{len(expected):,} matching regulatory source records of {len(expected):,} for this provider.",exact=True).count()==1
+                assert regdetail.locator("tbody tr").count()==min(25,len(expected))
+                fieldnames=regmanifest["sources"][source]["fields"]
+                # Date/ordinal and tag or cycle rendered without loss.
+                assert regdetail.locator("tbody tr").first.locator("td").first.inner_text()==str(expected[0][0])
+                if source in ("health_citations","fire_citations"):
+                    assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==expected[0][2]
+                with page.expect_download() as dl:
+                    regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:
+                    exported=list(csv.DictReader(file))
+                assert len(exported)==len(expected)
+                import re
+                def csv_value(v):
+                    text="" if v is None else str(v)
+                    return "'"+text if re.match(r"^\s*[=+@-]",text) else text
+                for row,original in zip(exported,expected):
+                    assert row["directory_ccn"]==regccn and row["directory_state"]==regstate
+                    assert row["source"]==source and row["dataset_id"]==regmanifest["sources"][source]["dataset"]
+                    assert row["association"]==regmanifest["sources"][source]["linkage"]
+                    assert row["release"]=="2026-10-28"
+                    assert [row[k] for k in fieldnames]==[csv_value(v) for v in original]
+                regdetail.scroll_into_view_if_needed()
+                capture("cms-regulatory-"+source)
+                regulatory_checks.append({"width":width,"source":source,"rows":len(expected),"csv_parity":True})
+            regsec.locator('select[name=regulatory_source]').select_option("health_citations")
+            regdetail.get_by_role("button",name="Next",exact=True).click()
+            assert regdetail.locator("tbody tr").first.locator("td").first.inner_text()==regobs["health_citations"][25][0]
+            assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==regobs["health_citations"][25][2]
+            regdetail.get_by_role("button",name="Previous",exact=True).click()
+            assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==regobs["health_citations"][0][2]
+            regsec.locator('input[name=regulatory_q]').fill(regobs["health_citations"][0][0])
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            filtered=[row for row in regobs["health_citations"] if any(regobs["health_citations"][0][0] in str(v) for v in row if v is not None)]
+            assert regdetail.get_by_text(f"{len(filtered):,} matching regulatory source records of {len(regobs['health_citations']):,} for this provider.",exact=True).count()==1
+            regsec.locator('input[name=regulatory_q]').fill("no-match-verified-fixture-XYZ")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_text("No records match the current filter.",exact=True).count()==1
+            assert regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).is_disabled()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            # Corrupt only this provider shard; retain the existing dossier and
+            # display no invented regulatory data or compliance status.
+            regpattern="**/web/cms-nursing-regulatory/shards/"+regshard+".json?*"
+            page.route(regpattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("facility")
+            assert page.locator("#nursing-regulatory-history[data-ready=error]").get_by_text("Verified individual regulatory records are unavailable.",exact=False).count()==1
+            assert page.locator("#nursing-regulatory-history tbody tr").count()==0
+            page.unroute(regpattern)
+            page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
             page.goto(BASE+"#directory?source=hospital");ready("error")
@@ -368,6 +455,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
