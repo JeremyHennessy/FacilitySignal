@@ -1,0 +1,225 @@
+{
+  "format_version": 1,
+  "source_id": "FS-169",
+  "run": 46739198035,
+  "archive_job": 142971466672,
+  "independent_readback_job": 142971873720,
+  "archive_artifact": {
+    "id": 15535184688,
+    "sha256": "42ffc0798debb0687c504be233d6b640007ef0baa1996312e8884ff0717ba1f0"
+  },
+  "readback_artifact": {
+    "id": 15536534417,
+    "sha256": "cf062a037975639e8edd23dea653c360e2ecaa2b60574577c6db2ce630de5a55"
+  },
+  "archive": {
+    "independent_sqlite_reconciliation": true,
+    "public_promotion": false,
+    "publisher_downloads": 1,
+    "receipt": {
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+      "base_release": "bootstrap-45845760984-1",
+      "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+      "files": [
+        {
+          "bytes": 3190784,
+          "path": "projection.sqlite3",
+          "sha256": "0b32836a8a4ac28d28472edbadf2ab2e0ea6d5b89f01235087ef86b3899d70f9"
+        },
+        {
+          "bytes": 3236,
+          "path": "audit.json",
+          "sha256": "7418111cca3b7a42fced8d2c7d9b8215b657fae2b4151a71c7a12a0012c2768a"
+        }
+      ],
+      "format_version": 1,
+      "inventory": {
+        "files": 2,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 2
+        }
+      },
+      "key": "cms-hpt-enforcement-july-2026",
+      "payload_prefix": "CMS Facility Demo/source-releases/cms-hpt-enforcement-july-2026/v1/3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9/files",
+      "projector_version": 1,
+      "public_promotion": false,
+      "publisher": {
+        "api": "https://data.cms.gov/data-api/v1/dataset/1d33e294-6eed-48eb-a073-0c3e09847526/data",
+        "bytes": 1253955,
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-08/cbd7aba9-85fd-4d9c-9250-4135dbcf5ad8/Hospital%20Price%20Transparency%20Enforcement%20Activities%20and%20Outcomes.pdf",
+        "encoding": "cp1252",
+        "license": "https://www.usa.gov/government-works",
+        "modified": "2026-08-14",
+        "period": "2026-07-01/2026-07-31",
+        "retrieved_at": "2026-12-01T20:34:57.682013+00:00",
+        "sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+        "title": "Hospital Price Transparency Enforcement Activities and Outcomes",
+        "url": "https://data.cms.gov/sites/default/files/2026-08/4ebda06b-a455-4187-8fa1-78d491b5c833/Hospital_Price_Transparency_Enforcement_Activities_and_Outcomes_July_2026.csv",
+        "version": "1d33e294-6eed-48eb-a073-0c3e09847526",
+        "zipped": false
+      },
+      "reuse_review": "pending",
+      "sha256_readback": true,
+      "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+      "status": "COMPLETE",
+      "summary": {
+        "action_categories": {
+          "Administrative Closure": 84,
+          "CAP Request": 2107,
+          "CMP Notice": 29,
+          "Closure Notice": 3869,
+          "Met Requirements": 3620,
+          "Warning Notice": 3646
+        },
+        "action_date_states": {
+          "ambiguous": 4733,
+          "both_same": 425,
+          "mdy_only": 8197
+        },
+        "blank_fields": {},
+        "candidate_relationships": 2521,
+        "canonical_properties_confirmed": 0,
+        "directory_association_rows": {
+          "multiple_exact_candidates": 3,
+          "no_exact_candidate": 10837,
+          "single_exact_candidate": 2515
+        },
+        "directory_editions": {
+          "hospital": {
+            "records": 5435,
+            "release": "2026-11-12",
+            "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a"
+          },
+          "long-term-hospital": {
+            "records": 311,
+            "release": "2026-09-23",
+            "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9"
+          },
+          "rehabilitation": {
+            "records": 1222,
+            "release": "2026-09-23",
+            "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d"
+          }
+        },
+        "distinct_nonblank_case_ids": 8038,
+        "exact_duplicate_row_excess": 0,
+        "limits": "Source-specific historical enforcement action observations; Case_ID is a CMS investigation case, not a unique facility or deficiency. Exact name/address/city/state matches are directory candidates only. No current compliance, penalty balance, amount, ownership or physical-site conclusion. Private source projection; raw CSV not retained and public field promotion pending.",
+        "public_promotion": false,
+        "source_id": "FS-169",
+        "source_observations": 13355,
+        "stored_rows": 13355
+      },
+      "total_bytes": 3194020
+    },
+    "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+    "status": "PASS"
+  },
+  "independent_readback": {
+    "independent_sqlite_reconciliation": true,
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt": {
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+      "base_release": "bootstrap-45845760984-1",
+      "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+      "files": [
+        {
+          "bytes": 3190784,
+          "path": "projection.sqlite3",
+          "sha256": "0b32836a8a4ac28d28472edbadf2ab2e0ea6d5b89f01235087ef86b3899d70f9"
+        },
+        {
+          "bytes": 3236,
+          "path": "audit.json",
+          "sha256": "7418111cca3b7a42fced8d2c7d9b8215b657fae2b4151a71c7a12a0012c2768a"
+        }
+      ],
+      "format_version": 1,
+      "inventory": {
+        "files": 2,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 2
+        }
+      },
+      "key": "cms-hpt-enforcement-july-2026",
+      "payload_prefix": "CMS Facility Demo/source-releases/cms-hpt-enforcement-july-2026/v1/3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9/files",
+      "projector_version": 1,
+      "public_promotion": false,
+      "publisher": {
+        "api": "https://data.cms.gov/data-api/v1/dataset/1d33e294-6eed-48eb-a073-0c3e09847526/data",
+        "bytes": 1253955,
+        "dictionary": "https://data.cms.gov/sites/default/files/2024-08/cbd7aba9-85fd-4d9c-9250-4135dbcf5ad8/Hospital%20Price%20Transparency%20Enforcement%20Activities%20and%20Outcomes.pdf",
+        "encoding": "cp1252",
+        "license": "https://www.usa.gov/government-works",
+        "modified": "2026-08-14",
+        "period": "2026-07-01/2026-07-31",
+        "retrieved_at": "2026-12-01T20:34:57.682013+00:00",
+        "sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+        "title": "Hospital Price Transparency Enforcement Activities and Outcomes",
+        "url": "https://data.cms.gov/sites/default/files/2026-08/4ebda06b-a455-4187-8fa1-78d491b5c833/Hospital_Price_Transparency_Enforcement_Activities_and_Outcomes_July_2026.csv",
+        "version": "1d33e294-6eed-48eb-a073-0c3e09847526",
+        "zipped": false
+      },
+      "reuse_review": "pending",
+      "sha256_readback": true,
+      "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+      "status": "COMPLETE",
+      "summary": {
+        "action_categories": {
+          "Administrative Closure": 84,
+          "CAP Request": 2107,
+          "CMP Notice": 29,
+          "Closure Notice": 3869,
+          "Met Requirements": 3620,
+          "Warning Notice": 3646
+        },
+        "action_date_states": {
+          "ambiguous": 4733,
+          "both_same": 425,
+          "mdy_only": 8197
+        },
+        "blank_fields": {},
+        "candidate_relationships": 2521,
+        "canonical_properties_confirmed": 0,
+        "directory_association_rows": {
+          "multiple_exact_candidates": 3,
+          "no_exact_candidate": 10837,
+          "single_exact_candidate": 2515
+        },
+        "directory_editions": {
+          "hospital": {
+            "records": 5435,
+            "release": "2026-11-12",
+            "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a"
+          },
+          "long-term-hospital": {
+            "records": 311,
+            "release": "2026-09-23",
+            "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9"
+          },
+          "rehabilitation": {
+            "records": 1222,
+            "release": "2026-09-23",
+            "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d"
+          }
+        },
+        "distinct_nonblank_case_ids": 8038,
+        "exact_duplicate_row_excess": 0,
+        "limits": "Source-specific historical enforcement action observations; Case_ID is a CMS investigation case, not a unique facility or deficiency. Exact name/address/city/state matches are directory candidates only. No current compliance, penalty balance, amount, ownership or physical-site conclusion. Private source projection; raw CSV not retained and public field promotion pending.",
+        "public_promotion": false,
+        "source_id": "FS-169",
+        "source_observations": 13355,
+        "stored_rows": 13355
+      },
+      "total_bytes": 3194020
+    },
+    "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+    "status": "PASS"
+  }
+}
