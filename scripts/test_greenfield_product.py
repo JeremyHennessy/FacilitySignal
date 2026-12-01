@@ -79,6 +79,21 @@ try:
             if qcorfixture and unmatched_qcor and ambiguous_qcor:break
         assert qcorfixture and unmatched_qcor and ambiguous_qcor
         hospital_qcor_checks=[]
+        extroot=ROOT/"web/cms-qcor-extension"
+        extraw=(extroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(extraw).hexdigest()=="4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5"
+        extmanifest=json.loads(extraw);extfixtures={}
+        for sid,spec in extmanifest["sources"].items():
+            for shard,pin in sorted(extmanifest["shards"].items(),key=lambda x:x[1]["bytes"]):
+                if not shard.startswith(sid+"-"):continue
+                raw=(extroot/"shards"/(shard+".json")).read_bytes()
+                assert hashlib.sha256(raw).hexdigest()==pin["sha256"]
+                for cc,rec in json.loads(raw)["records"].items():
+                    if (not spec["directory_candidate_family"] or len(rec["directory_candidates"])==1) and rec["rows"]:
+                        extfixtures[sid]=(cc,shard,rec);break
+                if sid in extfixtures:break
+        assert len(extfixtures)==10
+        extension_qcor_checks=[]
         for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -508,6 +523,36 @@ try:
             assert page.locator("#hospital-qcor-history tbody tr").count()==0
             page.unroute(pattern)
             hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True})
+            # Ten source-specific QCOR namespaces; no fabricated state or tag detail.
+            for sid,(ecc,esh,erec) in extfixtures.items():
+                esrc=extmanifest["sources"][sid]
+                page.goto(BASE+"#additional-regulatory?"+urlencode({"sid":sid,"ccn":ecc}));ready("additional-regulatory")
+                esec=page.locator("#extension-qcor-history[data-ready=true]")
+                ed=esec.locator("#extension-qcor-results")
+                assert ed.locator("tbody tr").count()==min(25,len(erec["rows"]))
+                assert ed.locator("tbody tr").first.locator("td").first.inner_text()==str(erec["rows"][0][0])
+                with page.expect_download() as dl:ed.get_by_role("button",name="Export matching additional QCOR records").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+                assert len(exported)==len(erec["rows"])
+                for row,original in zip(exported,erec["rows"]):
+                    assert row["source_id"]==sid and row["source_ccn"]==ecc and row["source_state"]==""
+                    assert [row[k] for k in esrc["fields"]]==[csv_value(v) for v in original]
+                ed.scroll_into_view_if_needed();capture("extension-qcor-"+sid)
+                if erec["directory_candidates"]:
+                    family,st=erec["directory_candidates"][0]
+                    page.goto(BASE+"#facility?"+urlencode({"source":family,"state":st,"ccn":ecc}));ready("facility")
+                    esec=page.locator("#extension-qcor-history[data-ready=true]")
+                    assert esec.get_by_text("One same-family CCN-only candidate; original source state unavailable",exact=True).count()==1
+                    assert esec.locator("#extension-qcor-results tbody tr").count()==min(25,len(erec["rows"]))
+                extension_qcor_checks.append({"width":width,"source_id":sid,"rows":len(erec["rows"]),"csv_parity":True,"source_state_not_inferred":True})
+            ecc,esh,erec=extfixtures["FS-032"]
+            page.goto(BASE+"#additional-regulatory?"+urlencode({"sid":"FS-032","ccn":ecc}));ready("additional-regulatory")
+            pattern="**/web/cms-qcor-extension/shards/"+esh+".json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("additional-regulatory")
+            assert page.locator("#extension-qcor-history[data-ready=error]").count()==1
+            assert page.locator("#extension-qcor-history tbody tr").count()==0
+            page.unroute(pattern)
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -516,6 +561,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
