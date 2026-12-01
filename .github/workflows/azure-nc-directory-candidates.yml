@@ -1,0 +1,61 @@
+name: FacilitySignal NC directory candidate qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_nc_directory_candidates.py
+      - tests/test_nc_directory_candidates.py
+      - .github/workflows/azure-nc-directory-candidates.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/qualify_nc_directory_candidates.py
+      - tests/test_nc_directory_candidates.py
+      - .github/workflows/azure-nc-directory-candidates.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-nc-directory-candidates
+  cancel-in-progress: false
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - run: python -m unittest discover -s tests -p test_nc_directory_candidates.py -v
+  qualify:
+    needs: fixtures
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Read-only exact parent and aggregate candidate checks
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.qualify_nc_directory_candidates --receipt "$RUNNER_TEMP/nc-directory-candidates.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nc-directory-candidate-aggregate-only
+          path: ${{ runner.temp }}/nc-directory-candidates.json
+          retention-days: 7
+          if-no-files-found: error
