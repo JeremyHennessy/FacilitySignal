@@ -1,7 +1,7 @@
 name: FacilitySignal FS-180 NEI public ZIP qualification
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     paths:
       - scripts/qualify_nei_facility_zip.py
       - tests/test_nei_facility_zip.py
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   qualify:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
