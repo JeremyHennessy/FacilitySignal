@@ -1,0 +1,66 @@
+name: FacilitySignal NC acute institutional licensure private archive
+on:
+  pull_request:
+    paths:
+      - scripts/archive_nc_dhsr_acute_licensure.py
+      - tests/test_nc_dhsr_acute_licensure.py
+      - research/nc_licensure_field_domain_evidence_20261201.json
+      - .github/workflows/azure-nc-dhsr-acute-licensure.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_nc_dhsr_acute_licensure.py
+      - tests/test_nc_dhsr_acute_licensure.py
+      - research/nc_licensure_field_domain_evidence_20261201.json
+      - .github/workflows/azure-nc-dhsr-acute-licensure.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-nc-licensure-native-rows
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - run: python -m unittest discover -s tests -p test_nc_dhsr_acute_licensure.py -v
+      - name: Actual public source projection and local restore, no data artifact
+        if: github.event_name == 'pull_request'
+        run: python -m scripts.archive_nc_dhsr_acute_licensure --qualify
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Create-only private projection and independent recovery
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_nc_dhsr_acute_licensure --receipt "$RUNNER_TEMP/nc-acute-licensure-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nc-acute-licensure-aggregate-recovery-receipt
+          path: ${{ runner.temp }}/nc-acute-licensure-receipt.json
+          retention-days: 7
+          if-no-files-found: error

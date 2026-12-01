@@ -1,0 +1,146 @@
+{
+  "run": 46628537854,
+  "job": 142576612590,
+  "head": "af11f3b7196f260d2caf780b88a31252d9cebc4f",
+  "merged": "7e5f53f39c07b88740fcd135c3a672bc0c203e9d",
+  "result": {
+    "azure_writes": 0,
+    "private_inputs": 0,
+    "public_row_promotion": false,
+    "scope": "Exact-edition address pair, provider identifier and capacity header/domain diagnostic; not a property, equipment, capacity or CCN qualification.",
+    "sources": {
+      "ambulatory_surgical": {
+        "capacity_header_columns": [
+          {
+            "column": 22,
+            "native_domains": {
+              "positive_native_number": 89,
+              "zero_native_number": 75
+            },
+            "normalized_allowlisted_label": "endoscopy rooms"
+          }
+        ],
+        "capacity_unit_qualification": false,
+        "confirmed_property_links": 0,
+        "fid_equivalence": false,
+        "header_row": 4,
+        "provider_ccn_equivalence": false,
+        "provider_header_columns": [],
+        "record_rows": 164,
+        "retained_rows": 0,
+        "site_role_assignment": false,
+        "source_sha256": "f585bee409bb8e44a7b87ccff361599507d8b6627d0945fa003edd77cbde841b",
+        "street_header_columns": [
+          {
+            "column": 11,
+            "normalized_allowlisted_label": "site address",
+            "po_box_prefix_rows": 0
+          },
+          {
+            "column": 15,
+            "normalized_allowlisted_label": "facility address",
+            "po_box_prefix_rows": 10
+          }
+        ],
+        "street_native_pair_domains": {
+          "both_exact_equal": 69,
+          "both_text_different": 95
+        },
+        "unclassified_nonempty_headers": 17
+      },
+      "hospital": {
+        "capacity_header_columns": [
+          {
+            "column": 24,
+            "native_domains": {
+              "positive_native_number": 113,
+              "zero_native_number": 6
+            },
+            "normalized_allowlisted_label": "general beds"
+          },
+          {
+            "column": 38,
+            "native_domains": {
+              "positive_native_number": 16,
+              "zero_native_number": 103
+            },
+            "normalized_allowlisted_label": "open heart surgery rooms"
+          },
+          {
+            "column": 39,
+            "native_domains": {
+              "positive_native_number": 65,
+              "zero_native_number": 54
+            },
+            "normalized_allowlisted_label": "c section rooms"
+          },
+          {
+            "column": 41,
+            "native_domains": {
+              "positive_native_number": 19,
+              "zero_native_number": 100
+            },
+            "normalized_allowlisted_label": "ambulatory surgery rooms"
+          },
+          {
+            "column": 42,
+            "native_domains": {
+              "positive_native_number": 108,
+              "zero_native_number": 11
+            },
+            "normalized_allowlisted_label": "shared inpatient ambulatory surgery rooms"
+          },
+          {
+            "column": 43,
+            "native_domains": {
+              "positive_native_number": 92,
+              "zero_native_number": 27
+            },
+            "normalized_allowlisted_label": "endoscopy rooms"
+          }
+        ],
+        "capacity_unit_qualification": false,
+        "confirmed_property_links": 0,
+        "fid_equivalence": false,
+        "header_row": 3,
+        "provider_ccn_equivalence": false,
+        "provider_header_columns": [
+          {
+            "column": 22,
+            "distinct_six_digit_text_literals": 113,
+            "native_domains": {
+              "missing": 2,
+              "six_digit_text": 117
+            },
+            "normalized_allowlisted_label": "provider number"
+          }
+        ],
+        "record_rows": 119,
+        "retained_rows": 0,
+        "site_role_assignment": false,
+        "source_sha256": "10c1f948c60942ec74b0cd45c769e730ba2502104e8a86da96ec18786b281a00",
+        "street_header_columns": [
+          {
+            "column": 11,
+            "normalized_allowlisted_label": "site address",
+            "po_box_prefix_rows": 0
+          },
+          {
+            "column": 16,
+            "normalized_allowlisted_label": "facility address",
+            "po_box_prefix_rows": 44
+          }
+        ],
+        "street_native_pair_domains": {
+          "both_exact_equal": 55,
+          "both_text_different": 64
+        },
+        "unclassified_nonempty_headers": 30
+      }
+    },
+    "status": "FIELD_DOMAIN_PASS",
+    "successful_http_requests": 6,
+    "workbooks_acquired": 2
+  },
+  "scope": "Actual candidate publisher field-domain qualification. Two distinct publisher street labels, not equal semantics; no CCN, FID, installed capacity or property equivalence."
+}
