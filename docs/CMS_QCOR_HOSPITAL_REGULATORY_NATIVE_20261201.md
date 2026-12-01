@@ -1,0 +1,17 @@
+# CMS QCOR hospital regulatory detail — second priority lane (2026-12-01)
+
+This candidate advances the owner's December 1 mandate after nursing regulatory records. Use the verified national archive, not a repeat publisher download.
+
+## Exact historical source
+
+- CMS QCOR Hospital 2567 report and bulk workbook: https://qcor.cms.gov/Hospital_2567_Reports. Structured official output includes CCN, state, event ID, date, survey type, tag, tag description and tag type. The report's default survey filter is not a count of bulk workbook rows.
+- Locked workbook SHA-256 0827c681005f3fe61b5e46f6448c3128456b5a7b25b0318738ab764d418c4eec; retrieval 2026-11-25T19:05:37.859410+00:00, publisher release date unknown. 284,391 source rows; 206,771 nonmemo tag rows and 77,620 memo rows; 81,025 distinct CCN/event/date source groups; 6,952 distinct source CCNs. These exact counts come from the previously qualified source, not this candidate's as-yet-unexecuted readback.
+- Bounded source reuse review: CMS public Hospital 2567 report exposes the selected structured fields and provides a public bulk export; CMS's June 18 2025 release guidance (QSO-25-19-All) confirms Form 2567 public disclosure policy with exclusions for applicable accreditation findings. See https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/policy-memos/policy-memos-states-and-cms-locations/release-cms-2567-statement-deficiencies-and-plan-correction and https://data.cms.gov/about for public-government-work reuse and non-endorsement. Do not treat this as clearance for unpublished accreditation surveys, third-party content, or patient-level narratives. Only exact previously qualified official structured public fields are included. The source-specific semantic audit bounds generic tag-description vocabulary to 969 values and a maximum observed length of 60; no free-text narratives, provider names, addresses, personal identifiers or other raw archive fields. Preserve generic wording, memo classification and original row multiplicity. No enforcement or correction inference.
+
+## Identity and implementation
+
+Exact same CCN and reported state is a candidate relationship to separately pinned Hospital, IRF and LTCH directory categories. Do not choose among ambiguous categories or infer property identity. Retain unmatched source-native regulatory records separately rather than dropping them or pretending they belong to a current directory facility. No source-event deduplication across states/sources; preserve original source ordinals. Reconcile the prior exact CCN/event/date group count and all row-kind totals.
+
+Main-only read-only qualification restores the immutable national database, checks source release and current pointer, produces minimal field-allowlisted shard files, independently checks them, and stages an isolated candidate. No publisher requests, raw archive files, Azure mutation, or automatic Pages release. Actual archive output and directory association counts are required before UI integration.
+
+Next: connect this pack to hospital-type facility dossiers and a separate source-native regulatory lookup for unmatched providers. Then qualify the ten reduced QCOR extension report sources (628,073 observations) preserving missing source state/tag text. No unqualified provider-family or CCN equivalence. CMS EMTALA and certification/status sources remain separate workstreams.
