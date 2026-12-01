@@ -16,6 +16,7 @@ REPORT="https://qcor.cms.gov/reportEMTALA.jsp"
 SOURCE_SHA="a7ce02e260fb2b2bcbb5838bb3dff97b34674347e2f1c21840386a82e3cb212b"
 SOURCE_CAPTURE="2026-12-01T19:40:25.097541+00:00"
 EXPECTED_ROWS=11772
+EXPECTED_MISSING_SURVEY_TYPE=22  # Exact pinned-source diagnostic, run 46735367960.
 SHEET="EMTALA 2567s"
 HEADER=("CCN","Facility Name","Hospital Subtype","Street Address","City","State/Territory","ZIP","Survey Event ID","Survey Date","Survey Type","Deficiency Tag","Deficiency Description","Deficiency Tag Type",*("Statement of Deficiency Text (Part "+str(i)+")" for i in range(1,5)))
 FIELDS=["source_ordinal","survey_event_id","survey_date","survey_type","deficiency_tag","published_tag_description","tag_type","row_kind","reported_hospital_subtype"]
@@ -56,7 +57,7 @@ def project_row(ordinal,values,vocab,descriptions):
     desc=text_field(values[11],500)
     tagtype=text_field(values[12],100)
     subtype=text_field(values[2],100)
-    require(stype in vocab[3] and tag in vocab[4] and tagtype in vocab[6] and subtype in vocab[8],"unqualified structured source vocabulary")
+    require((stype == "" or stype in vocab[3]) and tag in vocab[4] and tagtype in vocab[6] and subtype in vocab[8],"unqualified structured source vocabulary")
     require(re.fullmatch(r"[A-Z0-9]{1,5}",tag) is not None,"deficiency tag domain")
     kind="memo" if tagtype.lower()=="memo" or re.fullmatch(r"[A-Z]0{4}",tag) else "tag"
     # Never publish an unreviewed description even if the publisher labels it as such.
@@ -66,13 +67,14 @@ def project_row(ordinal,values,vocab,descriptions):
 def summarize(rows,known):
     directory,vocab,descriptions,hevents,hfindings=known
     ords=set();events=set();keys=set();kinds=Counter();associations=Counter()
-    overlaps=Counter();suppressed=0
+    overlaps=Counter();suppressed=0;missing_survey_type=0
     for ccn,state,row,links in rows:
         require(hospital.key_ok(ccn,state) and type(row) is list and len(row)==9,"record shape")
         ordinal,event,day,stype,tag,desc,tagtype,kind,subtype=row
         require(type(ordinal) is int and 2<=ordinal<=EXPECTED_ROWS+1 and ordinal not in ords,"source ordinal")
         require(isinstance(event,str) and identifier(event)==event and isinstance(day,str) and survey_date(day)==day,"event date")
-        require(stype in vocab[3] and tag in vocab[4] and tagtype in vocab[6] and subtype in vocab[8] and (desc is None or (tag,desc,tagtype) in descriptions),"qualified public vocabulary")
+        require((stype == "" or stype in vocab[3]) and tag in vocab[4] and tagtype in vocab[6] and subtype in vocab[8] and (desc is None or (tag,desc,tagtype) in descriptions),"qualified public vocabulary")
+        missing_survey_type+=stype == ""
         require(kind==("memo" if tagtype.lower()=="memo" or re.fullmatch(r"[A-Z]0{4}",tag) else "tag"),"row kind")
         require(links==directory.get((ccn,state),[]),"directory candidate parity")
         ords.add(ordinal);keys.add((ccn,state));events.add((ccn,state,event,day));kinds[kind]+=1
@@ -81,7 +83,8 @@ def summarize(rows,known):
         overlaps["exact_hospital_structured_finding_key_rows" if (ccn,state,event,day,tag,tagtype,kind) in hfindings else "other_structured_finding_key_rows"]+=1
         suppressed+=desc is None
     require(ords==set(range(2,EXPECTED_ROWS+2)),"exact source row count and ordinals")
-    return {"source_rows":len(ords),"source_ccn_state_keys":len(keys),"source_event_keys":len(events),"row_kinds":dict(kinds),"directory_association_rows":dict(associations),"hospital_overlap_rows":dict(overlaps),"suppressed_unreviewed_description_rows":suppressed,"narrative_fields":0,"canonical_properties_confirmed":0}
+    require(missing_survey_type==EXPECTED_MISSING_SURVEY_TYPE,"exact missing survey type count")
+    return {"source_rows":len(ords),"source_ccn_state_keys":len(keys),"source_event_keys":len(events),"row_kinds":dict(kinds),"directory_association_rows":dict(associations),"hospital_overlap_rows":dict(overlaps),"suppressed_unreviewed_description_rows":suppressed,"missing_survey_type_rows":missing_survey_type,"narrative_fields":0,"canonical_properties_confirmed":0}
 
 def build(workbook,output):
     known=known_hospital()
@@ -153,7 +156,7 @@ def main():
             require(a.receipt is None,"verification no receipt")
             print("EMTALA_RECORD_RECHECK",encode(verify(a.verify)).decode(),flush=True)
     except ValueError as e:
-        reason=str(e);allowed={"publisher workbook digest changed","unqualified structured source vocabulary","exact source header","source worksheet","source provider key","exact source row count and ordinals","qualified public vocabulary","source row shape","source ordinal","event date","candidate reconciliation"}
+        reason=str(e);allowed={"publisher workbook digest changed","unqualified structured source vocabulary","exact source header","source worksheet","source provider key","exact source row count and ordinals","qualified public vocabulary","source row shape","source ordinal","event date","candidate reconciliation","exact missing survey type count"}
         p.exit(1,"EMTALA record qualification stopped: "+(reason if reason in allowed else "source contract")+". No source values emitted.\n")
     except Exception:
         p.exit(1,"EMTALA record qualification stopped; no source values emitted.\n")
