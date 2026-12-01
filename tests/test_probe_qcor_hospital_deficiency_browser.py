@@ -6,6 +6,14 @@ class BrowserContractTests(unittest.TestCase):
         self.assertEqual(m.choose_submit([" Reset ","Run Report"]),1)
         for labels in (["Reset"],["Run Report","Submit"],["Delete"]):
             with self.assertRaises(ValueError):m.choose_submit(labels)
+    def test_duplicate_run_report_only_when_equivalent(self):
+        control={"tag":"INPUT","type":"submit","name":"","disabled":False,"overrides":[],"handler":"return report();","same_form":True}
+        self.assertEqual(m.choose_equivalent_submit(["Run Report","Run Report"],[control,dict(control)]),0)
+        for changed in ({"handler":"other();"},{"disabled":True},{"overrides":["formaction"]},{"name":"other"},{"same_form":False}):
+            with self.assertRaises(ValueError):
+                m.choose_equivalent_submit(["Run Report","Run Report"],[control,{**control,**changed}])
+        with self.assertRaises(ValueError):
+            m.choose_equivalent_submit(["Run Report","Run Report"],[{**control,"handler":None}]*2)
     def test_control_diagnostic_label_boundary(self):
         self.assertEqual(m.safe_control_label("  Run   Report "), "Run Report")
         for label in ("https://example.test/secret","a"*61,"<script>","secret@example.test",""):

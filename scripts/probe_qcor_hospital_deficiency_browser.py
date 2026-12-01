@@ -19,6 +19,19 @@ def choose_submit(labels):
     require(len(matches)==1,"one recognized public report submit control")
     return matches[0]
 
+def choose_equivalent_submit(labels, controls):
+    # The official page has two visible Run Report controls. Admit a duplicate
+    # only when both are enabled unnamed inputs in the same form, no overrides,
+    # and the same nonempty inline handler. No unknown-control fallback.
+    if len(labels)==2 and all(" ".join(x.split()).casefold()=="run report" for x in labels):
+        require(len(controls)==2 and controls[0]==controls[1],"duplicate report controls differ")
+        control=controls[0]
+        require(control["tag"]=="INPUT" and control["type"]=="submit" and not control["name"]
+                and not control["disabled"] and not control["overrides"] and control["handler"]
+                and control["same_form"],"duplicate report control behavior")
+        return 0
+    return choose_submit(labels)
+
 def safe_control_label(label):
     value=" ".join(label.split())
     return value if re.fullmatch(r"[A-Za-z0-9 /&()_-]{1,60}",value) else None
@@ -80,7 +93,12 @@ def probe(control_diagnostic=False):
                         item["label"]=safe_control_label(label)
                     return {"status":"SUBMIT_CONTROL_DIAGNOSTIC","source_id":"FS-022","source_sha256":hashlib.sha256(raw).hexdigest(),
                             "controls":meta,"query_submissions":0,"retained_source_rows":0,"azure_writes":0,"public_promotion":False}
-                index=choose_submit(labels)
+                descriptors=submits.evaluate_all("""els => els.map(e => ({
+                    tag:e.tagName,type:e.type,name:e.name,disabled:e.disabled,
+                    overrides:['formaction','formmethod','formenctype','formtarget','formnovalidate'].filter(a=>e.hasAttribute(a)),
+                    handler:e.getAttribute('onclick'),same_form:e.form===els[0].form
+                }))""")
+                index=choose_equivalent_submit(labels,descriptors)
                 require(not posts,"unexpected prior submission")
                 stage="one_report_query"
                 with context.expect_event("response",predicate=lambda x:x.request.method=="POST" and allowed(x.url),timeout=45000) as result:
