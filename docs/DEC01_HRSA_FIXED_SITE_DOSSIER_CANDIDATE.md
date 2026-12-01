@@ -10,3 +10,7 @@ Pre-promotion review corrected the receipt scope: the ledger's base_receipt_sha2
 ## Trusted-main rejection and rollback (2026-12-01)
 
 PR #315 at `87d1d1a14bfa6b7df4226b3e1e0c6de0f41da20b` passed unit/general checks but failed trusted-main aggregate readback, run [46653544527](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46653544527), job 142663907953, with `FACILITYSIGNAL_UNIFIED_DOSSIER_FAILED KeyError`. Exact failing key is not disclosed by the safe logger. No evidence of accepted HRSA dossier integration. Restore both private dossier code and test blobs from `0dc73dc3b311c3b5c66c84925e2cdb3b5d505741`; retain this document as rejected-candidate history, not acceptance. No public UI or archive payload modification. Diagnose against exact source and directory schemas in isolation before retry.
+
+## Isolated requalification candidate
+
+Static inspection identified the rejected expression reading a nonexistent market-summary git_blob and requiring equality between the seven-category summary and the five-category FRS identity index. This is a concrete code defect consistent with the observed KeyError; the prior safe logger did not identify its exact key. Use exact Git blob pins from frs.PACKS and SHA-256/release/count pins from the market summary, with an explicit five-category boundary and exact eligible key set. Add a regression using the actual pinned public files. No change to matching rules, source acquisition, UI, or privacy restrictions. Unit and trusted-main readback are still required; not accepted until both pass.

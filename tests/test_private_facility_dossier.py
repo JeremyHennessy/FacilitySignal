@@ -73,3 +73,48 @@ class DossierTests(unittest.TestCase):
         self.assertEqual(m.annual_emission_section("R2",grouped,receipt)["observations"][0]["unit_state"],"unqualified")
         self.assertEqual(m.annual_emission_section("R3",grouped,receipt)["status"],"not_observed_in_selected_edition")
         with self.assertRaises(ValueError):m.annual_emission_index(db,{"R1"})
+
+
+    def test_fixed_site_native_candidates_preserve_ambiguity_and_exclusions(self):
+        db=sqlite3.connect(":memory:");self.addCleanup(db.close)
+        cols=("source_ordinal","site_id","site_name","site_address","site_city","site_state","site_postal",
+              "reported_location_type","reported_setting","reported_organization_id","reported_hours_text")
+        db.execute("CREATE TABLE sites("+",".join(c+(" INTEGER" if c=="source_ordinal" else " TEXT") for c in cols)+")")
+        rows=[(1,"H1","Example Clinic","10 Main St","Town","NY","01234","Permanent","Clinic","O1","40"),
+              (2,"H2","Other Clinic","20 Main St","Town","NY","01234","Seasonal","Clinic","O2",""),
+              (3,"H3","Third Clinic","PO Box 1","Town","NY","01234","Permanent","Clinic","O3","")]
+        db.executemany("INSERT INTO sites VALUES(?,?,?,?,?,?,?,?,?,?,?)",rows)
+        a=("hospital","NY","000001");b=("nursing","NY","000001")
+        ident=m.frs.identity(*rows[0][2:7])
+        matches,counts=m.fixed_site_candidates(db,{ident:[a,b]},{a,b},{"retained_columns":list(cols),"stored_rows":3})
+        self.assertEqual(counts["site_observations_checked"],3)
+        self.assertEqual(counts["matched_native_sites"],1)
+        self.assertEqual(counts["ambiguous_native_sites"],1)
+        self.assertEqual(counts["candidate_pairs"],2)
+        self.assertEqual(counts["no_exact_candidate"],1)
+        self.assertEqual(counts["ineligible_exact_text"],1)
+        self.assertEqual({k for _,_,k,_ in matches},{a,b})
+        self.assertEqual(matches[0][0:2],(1,"H1"))
+        self.assertEqual(matches[0][3]["reported_hours_text"],"40")
+        self.assertNotIn("site_address",matches[0][3])
+        self.assertNotIn("site_name",matches[0][3])
+        with self.assertRaises(ValueError):
+            m.fixed_site_candidates(db,{ident:[a,b]},{a},{"retained_columns":list(cols),"stored_rows":3})
+        db.execute("UPDATE sites SET reported_setting='Domestic violence shelter' WHERE source_ordinal=3")
+        with self.assertRaises(ValueError):
+            m.fixed_site_candidates(db,{ident:[a,b]},{a,b},{"retained_columns":list(cols),"stored_rows":3})
+
+    def test_fixed_site_actual_directory_contract(self):
+        # Actual pinned public files, not a fixture with invented git_blob fields.
+        _,dir_pins=m.load_directories(m.ROOT)
+        index,index_pins,_=m.frs.load_directory()
+        eligible={key for keys in index.values() for key in keys}
+        self.assertEqual(len(dir_pins),7)
+        self.assertEqual(len(index_pins),5)
+        self.assertNotIn("git_blob",dir_pins["hospital"])
+        m.verify_fixed_site_directory_scope(index,index_pins,dir_pins,eligible)
+        bad={**dir_pins,"hospital":{**dir_pins["hospital"],"sha256":"0"*64}}
+        with self.assertRaises(ValueError):
+            m.verify_fixed_site_directory_scope(index,index_pins,bad,eligible)
+        with self.assertRaises(ValueError):
+            m.verify_fixed_site_directory_scope(index,index_pins,dir_pins,eligible|{("home-health","NY","000001")})
