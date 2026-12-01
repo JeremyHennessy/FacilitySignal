@@ -5,10 +5,10 @@ class ArchiveInventoryTests(unittest.TestCase):
     def setUp(self): self.ledger=json.loads(audit.LEDGER.read_text())
     def test_counts_and_grain(self):
         t=audit.totals(self.ledger)
-        self.assertEqual(t["publisher_releases"],79)
-        self.assertEqual(t["source_observations"],118162346)
+        self.assertEqual(t["publisher_releases"],80)
+        self.assertEqual(t["source_observations"],118210503)
         self.assertEqual(t["derived_candidate_observations"],28722)
-        self.assertEqual(t["payload_files"],276)
+        self.assertEqual(t["payload_files"],278)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
@@ -61,6 +61,15 @@ class ArchiveInventoryTests(unittest.TestCase):
         national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
         audit.source_matches(rec,pin,national)
         bad=copy.deepcopy(rec);bad["summary"]["publication_state"]="approved"
+        with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
+
+    def test_nei_exact_recovered_native_observations(self):
+        proof=json.loads((audit.ROOT/"research/nei_native_healthcare_archive_20261201.json").read_text())
+        rec=proof["receipt"];pin=next(x for x in self.ledger["receipts"] if x["key"]==rec["key"])
+        self.assertEqual(pin["observations"],48157)
+        national={"receipt_sha256":pin["base_receipt_sha256"],"pointer":{"release":rec["base_release"]}}
+        audit.source_matches(rec,pin,national)
+        bad=copy.deepcopy(rec);bad["summary"]["confirmed_property_links"]=1
         with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
 
     def test_reject_duplicate_release(self):

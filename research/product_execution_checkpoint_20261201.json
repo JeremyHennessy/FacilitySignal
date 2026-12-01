@@ -411,6 +411,60 @@
         "status": "PASS"
       },
       "limitations": "Trusted archive-backed in-memory rendering and synthetic loopback HTTP/security tests passed. Not a hosted authenticated multi-user portal. Owner's actual authorized local session remains unverified. No public data or permissions changes."
+    },
+    {
+      "capability_ids": [
+        "G01",
+        "B01",
+        "F02",
+        "G04"
+      ],
+      "slice": "Native exact historical report dossiers and same-form fiscal-period comparisons",
+      "pr": 327,
+      "candidate_sha": "f66c308fe7ad823335ca4ecf846fb90e9ce90add",
+      "deployed_sha": "a7dc586310e2676fa1e77d06c74db2c254f4141e",
+      "candidate_runs": [
+        46688873156,
+        46688891411
+      ],
+      "candidate_visual_artifact": 15509593763,
+      "candidate_visual_artifact_sha256": "f9a1e6db36ee64ec621586b9c28f6f3bef4880d7a78d69421c581b9cb51cd575",
+      "live_run": 46689621002,
+      "live_artifact": 15510594824,
+      "live_artifact_sha256": "3b24a7e6dcd44a2856630c7ac93810c24631ccb5867c9624afe6916bdff66810",
+      "pages_run": 46689618398,
+      "postmerge_runs": [
+        46689621187
+      ],
+      "actual_browser_asset_sha256": {
+        "index.html": "6c022357c29a2bc623dc8495990e84992850dafe84172595c0864a917229f731",
+        "product.css": "7bc21da460eb4b917aff8fb875f810f18b8a8c6ba7b402fd6248787847d3dd14",
+        "product.js": "7338b2191772793c502bce73fc8c794bf10df93a3efafc81d40fec9eb56adf6d"
+      },
+      "ordinary_and_utm_warm": "PASS",
+      "screen_checks": 455,
+      "screenshot_count": 140,
+      "candidate_live_identical_png_bytes": 134,
+      "actual_candidate_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "actual_live_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "live_visual_scope": "Inspected actual exact-report and fiscal-period comparison screens at seven widths; all 14 new PNGs identical to candidate. Six unrelated PNGs differ by 13–30 pixels. Approved CSS unchanged.",
+      "limitations": "Selected published capacity measures only. Not current capacity, financial totals, verified physical properties or legacy cutover."
     }
   ],
   "candidates": [],
