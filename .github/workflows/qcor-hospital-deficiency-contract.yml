@@ -1,0 +1,22 @@
+name: CMS hospital deficiency count report contract
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_qcor_hospital_deficiency_contract.py
+      - tests/test_qualify_qcor_hospital_deficiency_contract.py
+      - .github/workflows/qcor-hospital-deficiency-contract.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_qualify_qcor_hospital_deficiency_contract.py -v
+      - run: python -m scripts.qualify_qcor_hospital_deficiency_contract --actual
