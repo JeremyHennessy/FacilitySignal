@@ -200,6 +200,58 @@
         "public_promotion": false
       },
       "limitations": "Exact native source observations and unconfirmed existing FRS relationships only. No property, exposure, legal ownership, equipment, risk or current compliance inference."
+    },
+    {
+      "capability_ids": [
+        "B02"
+      ],
+      "slice": "Private HRSA fixed-location site evidence through exact institutional text candidates",
+      "pr": 316,
+      "candidate_sha": "92ef08835770d1333c2167d24daeb7d2e5392ac0",
+      "merged_sha": "5d3a95e798d2d57a4d3baea9ff9c09b6ce39b1d9",
+      "candidate_runs": [
+        46654333978,
+        46654333733
+      ],
+      "trusted_main_run": 46654486132,
+      "postmerge_runs": [
+        46654486233,
+        46654482772
+      ],
+      "aggregate_artifact": 15491227842,
+      "aggregate_artifact_sha256": "e36fc11d3357648983e46213e54e2e842f35df90b5dd606ed8508135019cee39",
+      "result": {
+        "status": "PASS",
+        "dossiers_checked": 48004,
+        "institutional_field_observations": 101534,
+        "candidate_observations": 1807,
+        "candidate_source_editions": 10,
+        "with_candidate_evidence": 1411,
+        "checksum_files": 28,
+        "site_observations_checked": 16646,
+        "matched_native_sites": 4,
+        "candidate_pairs": 4,
+        "distinct_candidate_provider_keys": 4,
+        "ambiguous_native_sites": 0,
+        "no_exact_candidate": 16223,
+        "ineligible_exact_text": 419,
+        "confirmed_provider_links": 0,
+        "confirmed_properties": 0,
+        "azure_writes": 0,
+        "publisher_downloads": 0,
+        "canonical_merges": 0,
+        "public_promotion": false
+      },
+      "rejected_attempt": {
+        "pr": 315,
+        "merged_sha": "87d1d1a14bfa6b7df4226b3e1e0c6de0f41da20b",
+        "trusted_main_run": 46653544527,
+        "error": "KeyError",
+        "revert_sha": "f9a4101baec5ca8875d47b57e081bdca4aba2c76",
+        "revert_readback_run": 46654056324,
+        "correction": "Explicit five-category identity index; market summary SHA-256/release/count and independent FRS Git blob pin contracts. Regression uses actual pinned files."
+      },
+      "limitations": "Exact normalized text candidates to five eligible institutional directory categories only. No proven CCN/site/property/organization identity, current operation, raw private location disclosure or public release."
     }
   ],
   "candidates": [],
