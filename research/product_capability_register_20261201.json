@@ -1,0 +1,814 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-01",
+  "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+  "mandates": [
+    "2026-11-30 national data corrective action",
+    "2026-12-01 integrated commercial application development"
+  ],
+  "status": "PARTIAL",
+  "baseline": {
+    "provider_records": 48004,
+    "jurisdictions": 56,
+    "archive_audit_run": 46641357016,
+    "archive_totals": {
+      "aggregate_evidence_releases": 15,
+      "aggregate_source_rows_screened": 81144948,
+      "derived_candidate_observations": 28722,
+      "derived_enrollment_corroboration_rows": 40709,
+      "derived_institutional_observations": 101534,
+      "payload_bytes": 10973894330,
+      "payload_files": 276,
+      "publisher_releases": 79,
+      "repository_data_evidence_files": 73,
+      "repository_supplemental_data_files": 13,
+      "source_observations": 118162346,
+      "supplemental_numeric_archives": 41,
+      "supplemental_numeric_observations": 107619587
+    },
+    "source_register_entries": 176,
+    "original_sources_without_projection": 120,
+    "field_routing_counts": {
+      "prior_mapping_retained": 248,
+      "restricted_review": 37,
+      "semantic_or_use_review_required": 617,
+      "targeted_diagnostic_evidence": 234,
+      "no_observed_values": 291,
+      "blocked_semantics": 6
+    }
+  },
+  "release_limits": "Existing automated browser verification and successful Pages deployment do not establish actual screenshot inspection or full capability acceptance. No new public rights, paid infrastructure or TowerSignal changes.",
+  "capabilities": [
+    {
+      "id": "A01",
+      "phase": "A",
+      "objective": "Unified navigation and discovery entry",
+      "status": "PARTIAL",
+      "routes": [
+        "overview",
+        "advanced",
+        "search",
+        "facilities"
+      ],
+      "data_families": [
+        "provider-directory"
+      ],
+      "existing_implementation": "Existing workflow landing and legacy routes; consolidate repeated discovery interactions without breaking deep links.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "One coherent entry to search and profile research; original route compatibility and four-width inspection.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_workflow_architecture.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "One coherent entry to search and profile research; original route compatibility and four-width inspection."
+    },
+    {
+      "id": "B01",
+      "phase": "B",
+      "objective": "Facility evidence dossier across seven provider families",
+      "status": "PARTIAL",
+      "routes": [
+        "detail"
+      ],
+      "data_families": [
+        "provider-directory",
+        "cms-nursing-citations",
+        "institutional-field-observations",
+        "hcris-historical"
+      ],
+      "existing_implementation": "Existing summary, services, compliance, location/peers and provenance sections; missing relationship, equipment and cross-domain event integration.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        },
+        {
+          "family": "cms-nursing-citations",
+          "availability": "Historical health and fire citation counts; no current compliance assertion. Existing exact-provider summaries and separately pinned cycle-one fire counts."
+        },
+        {
+          "family": "institutional-field-observations",
+          "availability": "101,534 derived private observations; separate publication-qualified flag sidecars only. Do not equate institutional evidence with current services or installed assets."
+        },
+        {
+          "family": "hcris-historical",
+          "availability": "Separate report form, fiscal period, key and measure; public hospital/SNF capacity only, not restricted numeric cells or money."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Representative exact profiles across all seven families with qualified fields, missingness and source dates.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_integrated_dossiers.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Representative exact profiles across all seven families with qualified fields, missingness and source dates."
+    },
+    {
+      "id": "B02",
+      "phase": "B",
+      "objective": "Private facility dossier research",
+      "status": "PARTIAL",
+      "routes": [],
+      "data_families": [
+        "institutional-field-observations",
+        "epa-programs-emissions",
+        "hrsa-sites-and-awards",
+        "census-usgs",
+        "state-license-equipment-planning"
+      ],
+      "existing_implementation": "Local Azure research dossier; no hosted private account or public row release. Additional archive lanes not yet all integrated.",
+      "required_data": [
+        {
+          "family": "institutional-field-observations",
+          "availability": "101,534 derived private observations; separate publication-qualified flag sidecars only. Do not equate institutional evidence with current services or installed assets."
+        },
+        {
+          "family": "epa-programs-emissions",
+          "availability": "Native program registry/history, candidate associations and annual emissions observations. No current site risk, status, conversions or installed infrastructure inferred."
+        },
+        {
+          "family": "hrsa-sites-and-awards",
+          "availability": "Fixed-site and grant-cohort projections; no grant money domain qualification or inferred provider/property identity."
+        },
+        {
+          "family": "census-usgs",
+          "availability": "Range-address and mapped structure candidates; no precise individual-site or ownership map."
+        },
+        {
+          "family": "state-license-equipment-planning",
+          "availability": "Some IL/MN/NC source releases verified; 2027 draft planning, CON decisions, responses, license and capacity grains distinct. No property equivalence or purchasing need."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Independent authorized restoration, exact relationship semantics and coverage per supported family; no restricted disclosure.",
+      "test_coverage": {
+        "existing_test_path": "tests/test_private_facility_dossier.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Independent authorized restoration, exact relationship semantics and coverage per supported family; no restricted disclosure."
+    },
+    {
+      "id": "C01",
+      "phase": "C",
+      "objective": "Multi-criterion facility discovery and selected-scope research",
+      "status": "IN DEVELOPMENT",
+      "routes": [
+        "advanced",
+        "facilities",
+        "detail",
+        "saved-portfolio",
+        "compare"
+      ],
+      "data_families": [
+        "provider-directory",
+        "cms-nursing-citations",
+        "institutional-field-observations"
+      ],
+      "existing_implementation": "Existing filters and page exports; PR 306 adds direct selected portfolio save, comparison and selected export; candidate not deployed.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        },
+        {
+          "family": "cms-nursing-citations",
+          "availability": "Historical health and fire citation counts; no current compliance assertion. Existing exact-provider summaries and separately pinned cycle-one fire counts."
+        },
+        {
+          "family": "institutional-field-observations",
+          "availability": "101,534 derived private observations; separate publication-qualified flag sidecars only. Do not equate institutional evidence with current services or installed assets."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Exact counts, qualified filters, selected export, back/forward and four-width candidate/live screenshot review.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_advanced.py",
+        "candidate_pr": 306
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Exact counts, qualified filters, selected export, back/forward and four-width candidate/live screenshot review."
+    },
+    {
+      "id": "C02",
+      "phase": "C",
+      "objective": "Geographic discovery and market handoff",
+      "status": "PARTIAL",
+      "routes": [
+        "geography",
+        "advanced",
+        "detail"
+      ],
+      "data_families": [
+        "provider-directory",
+        "fema-county",
+        "census-usgs"
+      ],
+      "existing_implementation": "Regional aggregates and qualified market handoff; no confirmed site coordinates, synchronized selected-result geography or organization footprint.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        },
+        {
+          "family": "fema-county",
+          "availability": "County reference, not individual risk assessment or verified property match."
+        },
+        {
+          "family": "census-usgs",
+          "availability": "Range-address and mapped structure candidates; no precise individual-site or ownership map."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Source-qualified geography, accurate aggregation and filter preservation without false precision.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_market.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Source-qualified geography, accurate aggregation and filter preservation without false precision."
+    },
+    {
+      "id": "D01",
+      "phase": "D",
+      "objective": "Organization investigation",
+      "status": "PARTIAL",
+      "routes": [
+        "nursing-portfolios",
+        "ownership",
+        "detail",
+        "compare"
+      ],
+      "data_families": [
+        "pecos-nppes-enrollment",
+        "irs-organizations-and-filings"
+      ],
+      "existing_implementation": "Reported CMS nursing chain affiliations and private role evidence; no universal organization identities or ownership rollups.",
+      "required_data": [
+        {
+          "family": "pecos-nppes-enrollment",
+          "availability": "Roles, historical enrollment and candidate joins remain distinct; nursing CMS reported chain membership is a separate public projection."
+        },
+        {
+          "family": "irs-organizations-and-filings",
+          "availability": "Qualified organizational and filing-index projections; no legal title, individual taxpayer records or facility-level monetary attribution."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Separate operating, legal, management and membership relationships; exact source-specific identities and unresolved candidates.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_nursing_chains.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Separate operating, legal, management and membership relationships; exact source-specific identities and unresolved candidates."
+    },
+    {
+      "id": "E01",
+      "phase": "E",
+      "objective": "Historical regulatory and environmental investigation",
+      "status": "PARTIAL",
+      "routes": [
+        "citations",
+        "compliance-research",
+        "hospital-surveys",
+        "certifications",
+        "equipment-environment",
+        "detail"
+      ],
+      "data_families": [
+        "cms-nursing-citations",
+        "epa-programs-emissions",
+        "osha"
+      ],
+      "existing_implementation": "Historical nursing evidence, source handoffs and national references; no full cross-source event timeline or confirmed property-linked environmental observations.",
+      "required_data": [
+        {
+          "family": "cms-nursing-citations",
+          "availability": "Historical health and fire citation counts; no current compliance assertion. Existing exact-provider summaries and separately pinned cycle-one fire counts."
+        },
+        {
+          "family": "epa-programs-emissions",
+          "availability": "Native program registry/history, candidate associations and annual emissions observations. No current site risk, status, conversions or installed infrastructure inferred."
+        },
+        {
+          "family": "osha",
+          "availability": "Historical aggregate screening with overlapping editions. Row-level current compliance and 300A ingestion not qualified."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Source event and date semantics, entity relationship, authority, applicability, missingness; no historical-to-current inference.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_profiles.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Source event and date semantics, entity relationship, authority, applicability, missingness; no historical-to-current inference."
+    },
+    {
+      "id": "E02",
+      "phase": "E",
+      "objective": "Infrastructure and service evidence",
+      "status": "PARTIAL",
+      "routes": [
+        "services",
+        "dialysis-services",
+        "hha-services",
+        "hospital-infrastructure",
+        "equipment-environment",
+        "detail"
+      ],
+      "data_families": [
+        "institutional-field-observations",
+        "state-license-equipment-planning",
+        "epa-programs-emissions"
+      ],
+      "existing_implementation": "Qualified public service flags and documentary evidence, private state/equipment candidates; no site-confirmed equipment inventory.",
+      "required_data": [
+        {
+          "family": "institutional-field-observations",
+          "availability": "101,534 derived private observations; separate publication-qualified flag sidecars only. Do not equate institutional evidence with current services or installed assets."
+        },
+        {
+          "family": "state-license-equipment-planning",
+          "availability": "Some IL/MN/NC source releases verified; 2027 draft planning, CON decisions, responses, license and capacity grains distinct. No property equivalence or purchasing need."
+        },
+        {
+          "family": "epa-programs-emissions",
+          "availability": "Native program registry/history, candidate associations and annual emissions observations. No current site risk, status, conversions or installed infrastructure inferred."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Exact qualified infrastructure categories and dated source fields; proposals and confirmed registrations kept separate.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_institutional.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Exact qualified infrastructure categories and dated source fields; proposals and confirmed registrations kept separate."
+    },
+    {
+      "id": "F01",
+      "phase": "F",
+      "objective": "Industry and commercial market research",
+      "status": "PARTIAL",
+      "routes": [
+        "industry",
+        "advanced",
+        "procurement",
+        "geography",
+        "saved-portfolio"
+      ],
+      "data_families": [
+        "provider-directory",
+        "institutional-field-observations",
+        "procurement-contracts",
+        "state-license-equipment-planning"
+      ],
+      "existing_implementation": "Industry pathways and historical procurement research; selected discovery-to-portfolio candidate PR 306; no verified purchase intent or active bid feed.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        },
+        {
+          "family": "institutional-field-observations",
+          "availability": "101,534 derived private observations; separate publication-qualified flag sidecars only. Do not equate institutional evidence with current services or installed assets."
+        },
+        {
+          "family": "procurement-contracts",
+          "availability": "Historical agency award projections and qualified aggregate pilot. No active opportunity, vendor attribution or expected purchase claim."
+        },
+        {
+          "family": "state-license-equipment-planning",
+          "availability": "Some IL/MN/NC source releases verified; 2027 draft planning, CON decisions, responses, license and capacity grains distinct. No property equivalence or purchasing need."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Complete industry to filters, evidence, portfolio and scoped export workflow, with explained evidence coverage.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_commercial_portfolio.py",
+        "candidate_pr": 306
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Complete industry to filters, evidence, portfolio and scoped export workflow, with explained evidence coverage."
+    },
+    {
+      "id": "F02",
+      "phase": "F",
+      "objective": "Insurance and portfolio evidence workflow",
+      "status": "PARTIAL",
+      "routes": [
+        "saved-portfolio",
+        "compare",
+        "detail",
+        "geography"
+      ],
+      "data_families": [
+        "provider-directory",
+        "cms-nursing-citations",
+        "fema-county"
+      ],
+      "existing_implementation": "Local exact-record lists, comparisons and CSV; portfolio data coverage and professional reports incomplete. No arbitrary underwriting score or private account.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        },
+        {
+          "family": "cms-nursing-citations",
+          "availability": "Historical health and fire citation counts; no current compliance assertion. Existing exact-provider summaries and separately pinned cycle-one fire counts."
+        },
+        {
+          "family": "fema-county",
+          "availability": "County reference, not individual risk assessment or verified property match."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Exact selected-scope portfolio comparison, coverage/missingness report, responsive evidence export.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_workflow_architecture.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Exact selected-scope portfolio comparison, coverage/missingness report, responsive evidence export."
+    },
+    {
+      "id": "G01",
+      "phase": "G",
+      "objective": "Historical report investigation",
+      "status": "PARTIAL",
+      "routes": [
+        "historical-capacity",
+        "financial-research",
+        "detail",
+        "compare"
+      ],
+      "data_families": [
+        "hcris-historical"
+      ],
+      "existing_implementation": "Qualified historical bed and bed-day searches, bookmarks and comparisons; other measures restricted or unresolved.",
+      "required_data": [
+        {
+          "family": "hcris-historical",
+          "availability": "Separate report form, fiscal period, key and measure; public hospital/SNF capacity only, not restricted numeric cells or money."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Comparable same-form period and unit evidence; report identity, source and missing values preserved.",
+      "test_coverage": {
+        "existing_test_path": "scripts/test_pages_historical_capacity_discovery.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Comparable same-form period and unit evidence; report identity, source and missing values preserved."
+    },
+    {
+      "id": "G02",
+      "phase": "G",
+      "objective": "Source freshness and changes",
+      "status": "BLOCKED",
+      "routes": [
+        "sources",
+        "data-evidence"
+      ],
+      "data_families": [
+        "provider-directory",
+        "epa-programs-emissions",
+        "state-license-equipment-planning"
+      ],
+      "existing_implementation": "Actual scheduled run observed, publisher 403 for CMS; other lanes continue. No universal freshness or automatic public release.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        },
+        {
+          "family": "epa-programs-emissions",
+          "availability": "Native program registry/history, candidate associations and annual emissions observations. No current site risk, status, conversions or installed infrastructure inferred."
+        },
+        {
+          "family": "state-license-equipment-planning",
+          "availability": "Some IL/MN/NC source releases verified; 2027 draft planning, CON decisions, responses, license and capacity grains distinct. No property equivalence or purchasing need."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Qualified comparable editions, permitted refresh, dependency parity, full source and public publication gates.",
+      "test_coverage": {
+        "existing_test_path": "tests/test_weekly_azure_refresh.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "CMS publisher HTTP 403; retained denial; no repeated unauthorized acquisition."
+      ],
+      "acceptance": "Qualified comparable editions, permitted refresh, dependency parity, full source and public publication gates."
+    },
+    {
+      "id": "G03",
+      "phase": "G",
+      "objective": "Coverage, evidence and provenance",
+      "status": "PARTIAL",
+      "routes": [
+        "sources",
+        "data-evidence"
+      ],
+      "data_families": [
+        "provider-directory",
+        "cms-nursing-citations",
+        "institutional-field-observations",
+        "pecos-nppes-enrollment",
+        "irs-organizations-and-filings",
+        "hrsa-sites-and-awards",
+        "epa-programs-emissions",
+        "osha",
+        "fema-county",
+        "census-usgs",
+        "state-license-equipment-planning",
+        "hcris-historical",
+        "procurement-contracts"
+      ],
+      "existing_implementation": "176 original sources; 120 without pinned projections. Private archive receipt evidence differs from public workflow availability.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        },
+        {
+          "family": "cms-nursing-citations",
+          "availability": "Historical health and fire citation counts; no current compliance assertion. Existing exact-provider summaries and separately pinned cycle-one fire counts."
+        },
+        {
+          "family": "institutional-field-observations",
+          "availability": "101,534 derived private observations; separate publication-qualified flag sidecars only. Do not equate institutional evidence with current services or installed assets."
+        },
+        {
+          "family": "pecos-nppes-enrollment",
+          "availability": "Roles, historical enrollment and candidate joins remain distinct; nursing CMS reported chain membership is a separate public projection."
+        },
+        {
+          "family": "irs-organizations-and-filings",
+          "availability": "Qualified organizational and filing-index projections; no legal title, individual taxpayer records or facility-level monetary attribution."
+        },
+        {
+          "family": "hrsa-sites-and-awards",
+          "availability": "Fixed-site and grant-cohort projections; no grant money domain qualification or inferred provider/property identity."
+        },
+        {
+          "family": "epa-programs-emissions",
+          "availability": "Native program registry/history, candidate associations and annual emissions observations. No current site risk, status, conversions or installed infrastructure inferred."
+        },
+        {
+          "family": "osha",
+          "availability": "Historical aggregate screening with overlapping editions. Row-level current compliance and 300A ingestion not qualified."
+        },
+        {
+          "family": "fema-county",
+          "availability": "County reference, not individual risk assessment or verified property match."
+        },
+        {
+          "family": "census-usgs",
+          "availability": "Range-address and mapped structure candidates; no precise individual-site or ownership map."
+        },
+        {
+          "family": "state-license-equipment-planning",
+          "availability": "Some IL/MN/NC source releases verified; 2027 draft planning, CON decisions, responses, license and capacity grains distinct. No property equivalence or purchasing need."
+        },
+        {
+          "family": "hcris-historical",
+          "availability": "Separate report form, fiscal period, key and measure; public hospital/SNF capacity only, not restricted numeric cells or money."
+        },
+        {
+          "family": "procurement-contracts",
+          "availability": "Historical agency award projections and qualified aggregate pilot. No active opportunity, vendor attribution or expected purchase claim."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Source-specific coverage, freshness, restrictions and exact provenance accessible without inferring unqualified data.",
+      "test_coverage": {
+        "existing_test_path": "tests/test_private_source_register_receipts.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Source-specific coverage, freshness, restrictions and exact provenance accessible without inferring unqualified data."
+    },
+    {
+      "id": "G04",
+      "phase": "G",
+      "objective": "Release accessibility and visual acceptance",
+      "status": "PARTIAL",
+      "routes": [
+        "overview",
+        "advanced",
+        "detail",
+        "compare",
+        "geography"
+      ],
+      "data_families": [
+        "provider-directory"
+      ],
+      "existing_implementation": "Automated ordinary/UTM/warm-cache run 46642544298 passed; actual current visual inspection not performed in this session.",
+      "required_data": [
+        {
+          "family": "provider-directory",
+          "availability": "48,004 exact program records across seven public provider categories. Addresses are reported, not verified property locations; no unique facility count."
+        }
+      ],
+      "qualification_and_publication": "Retain source and edition pins, source-specific identity and permitted projection. No private row promotion from archive evidence.",
+      "remaining_functionality": "Responsive four-width candidate and ordinary live screenshots actually inspected, cache/asset and user workflow verification.",
+      "test_coverage": {
+        "existing_test_path": "scripts/verify_pages_live_visual.py",
+        "candidate_pr": null
+      },
+      "deployment": {
+        "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
+        "pages_run": 46642541016,
+        "scope": "existing baseline only",
+        "candidate_deployed": false
+      },
+      "live_visual": {
+        "automated_run": 46642544298,
+        "ordinary_utm_warm_cache": "PASS",
+        "manual_current_review": "NOT PERFORMED"
+      },
+      "outstanding_blockers": [
+        "Full capability acceptance not verified; source/identity/publication gaps remain."
+      ],
+      "acceptance": "Responsive four-width candidate and ordinary live screenshots actually inspected, cache/asset and user workflow verification."
+    }
+  ]
+}
