@@ -1,0 +1,346 @@
+"""R00: immutable, qualified regulatory delivery packs in existing private Azure Blob.
+
+No publisher access, pointer changes, private source publication, or UI changes.
+Only the exact previously qualified public projections are admitted.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+import azure_national_archive as a
+from build_combined import require, sha
+from scripts.azure_inventory import verify_inventory
+from scripts.azure_verified_extension import fetch_verified, read_small
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = a.PREFIX + "/delivery/regulatory/v1"
+DOMAIN = "FACILITYSIGNAL_REGULATORY_DELIVERY"
+# Explicit edition pins. Adding a new edition requires a new qualified adapter/pin.
+PACKS = {
+    "cms-nursing-regulatory": ("509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948", 826963, "build_cms_nursing_regulatory", "CMS_NURSING_REGULATORY_CANDIDATE_RECHECK", 415),
+    "cms-qcor-hospital": ("abf49ff108e06e7444fe8184d7137586866ee6e8f75e9a91a8f418a8cdfb149d", 284391, "build_cms_qcor_hospital_regulatory", "CMS_QCOR_HOSPITAL_CANDIDATE_RECHECK", 420),
+    "cms-qcor-extension": ("4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5", 628073, "build_cms_qcor_extension_regulatory", "CMS_QCOR_EXTENSION_CANDIDATE_RECHECK", 296),
+    "cms-certification": ("08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d", 799990, "build_cms_certification_regulatory", "CMS_CERTIFICATION_CANDIDATE_RECHECK", 222),
+}
+MAX_MANIFEST = 1024 * 1024
+MAX_SHARD = 64 * 1024 * 1024
+MAX_ARCHIVE = 512 * 1024 * 1024
+MAX_TOTAL = 1024 * 1024 * 1024
+HASH = r"[0-9a-f]{64}"
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def unique(pairs):
+    out = {}
+    for k, v in pairs:
+        require(k not in out, "duplicate JSON key")
+        out[k] = v
+    return out
+
+
+def decode(data):
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def safe_name(name, directory=False):
+    names = "|".join(re.escape(p + ".zip") for p in PACKS)
+    suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
+    require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
+    return name
+
+
+class RegulatoryAzure(a.Azure):
+    def blob(self, name):
+        return self.container.get_blob_client(safe_name(name))
+
+    def create(self, name, stream, size, kind):
+        safe_name(name)
+        return super().create(name, stream, size, kind)
+
+    def delete_probe(self, name, etag):
+        raise ValueError("regulatory delivery is create-only")
+
+    def list(self, prefix):
+        safe_name(prefix, directory=True)
+        for p in self.container.list_blobs(name_starts_with=prefix + "/", include=["metadata"]):
+            yield {"name": p.name, "bytes": p.size, "etag": str(p.etag),
+                   "folder": str((p.metadata or {}).get("hdi_isfolder", "")).lower() == "true"}
+
+
+def manifest_members(raw, name):
+    pin, _, _, _, count = PACKS[name]
+    require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
+    manifest = decode(raw)
+    shards = manifest["shards"]
+    require(type(shards) is dict and len(shards) == count, "shard inventory")
+    members = {"manifest.json": {"bytes": len(raw), "sha256": pin}}
+    for key, p in shards.items():
+        require(re.fullmatch(r"[A-Za-z0-9-]{1,40}", key) is not None, "unsafe shard key")
+        require(type(p["bytes"]) is int and 0 < p["bytes"] <= MAX_SHARD and re.fullmatch(HASH, p["sha256"]), "shard pin")
+        members["shards/" + key + ".json"] = {"bytes": p["bytes"], "sha256": p["sha256"]}
+    require(sum(p["bytes"] for p in members.values()) <= MAX_ARCHIVE, "pack size bound")
+    return members
+
+
+def members_on_disk(root, name):
+    mp, sd = root / "manifest.json", root / "shards"
+    require(root.is_dir() and not root.is_symlink() and {p.name for p in root.iterdir()} == {"manifest.json", "shards"}, "pack root")
+    require(mp.is_file() and not mp.is_symlink() and 0 < mp.stat().st_size <= MAX_MANIFEST and sd.is_dir() and not sd.is_symlink(), "pack paths")
+    members = manifest_members(mp.read_bytes(), name)
+    require({str(p.relative_to(root)) for p in sd.iterdir()} == set(members) - {"manifest.json"}, "pack membership")
+    for path, pin in members.items():
+        p = root / path
+        require(p.is_file() and not p.is_symlink() and p.stat().st_size == pin["bytes"] and sha(p) == pin["sha256"], "pack bytes")
+    return members
+
+
+def qualification(root, name):
+    pin, rows, module, label, count = PACKS[name]
+    members_on_disk(root, name)
+    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify-candidate", str(root)],
+                            cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
+    lines = [x[len(label)+1:] for x in result.stdout.splitlines() if x.startswith(label + " ")]
+    require(len(lines) == 1, "missing independent source qualification")
+    q = decode(lines[0])
+    require(q["status"] == "PASS" and q["manifest_sha256"] == pin and q["shards"] == count, "independent qualification pin")
+    if name == "cms-nursing-regulatory":
+        detail = {"provider_records": q["provider_records"], "source_rows": q["source_rows"]}
+        n = q["total_source_rows"]
+        require(sum(detail["source_rows"].values()) == n, "nursing summary reconciliation")
+    elif name == "cms-qcor-hospital":
+        detail = q["source_summary"]
+        n = detail["rows"]
+    elif name == "cms-qcor-extension":
+        detail = q["sources"]
+        n = q["source_rows"]
+        require(sum(v["rows"] for v in detail.values()) == n, "extension summary reconciliation")
+    elif name == "cms-certification":
+        detail = {k: q[k] for k in ("registry_counts", "directory_candidate_pairs", "iqies_termination_date_states", "suppressed_field_values")}
+        n = q["source_rows"]
+        require(sum(detail["registry_counts"].values()) == n, "registry summary reconciliation")
+    else:
+        raise ValueError("unqualified pack")
+    require(n == rows, "source population")
+    return {"manifest_sha256": pin, "source_observations": n, "shards": count, "summary": detail}
+
+
+def pack(root, name, output):
+    members = members_on_disk(root, name)
+    require(not output.exists(), "new archive required")
+    # Fixed member order, timestamps and permissions; exact compressed bytes are pinned.
+    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for path, pin in sorted(members.items()):
+            data = (root / path).read_bytes()
+            require(len(data) == pin["bytes"] and digest(data) == pin["sha256"], "pack changed")
+            info = zipfile.ZipInfo(path, (1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100600 << 16
+            z.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+    require(0 < output.stat().st_size <= MAX_ARCHIVE, "archive size bound")
+    return a.rec(output.name, output)
+
+
+def unpack(archive, name, output):
+    require(not output.exists() and 0 < archive.stat().st_size <= MAX_ARCHIVE, "restore path or size")
+    with zipfile.ZipFile(archive) as z:
+        entries = z.infolist()
+        names = [i.filename for i in entries]
+        require(len(names) == len(set(names)) == PACKS[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        mi = z.getinfo("manifest.json")
+        require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
+        members = manifest_members(z.read(mi), name)
+        require(set(names) == set(members), "archive member scope")
+        for i in entries:
+            require(not i.is_dir() and i.file_size == members[i.filename]["bytes"] and i.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED) and not (i.flag_bits & 1), "archive member metadata")
+        output.mkdir(mode=0o700)
+        (output / "shards").mkdir(mode=0o700)
+        for path, pin in sorted(members.items()):
+            data = z.read(path)
+            require(len(data) == pin["bytes"] and digest(data) == pin["sha256"], "archive member hash")
+            with (output / path).open("xb") as f:
+                f.write(data)
+    members_on_disk(output, name)
+
+
+def validate_index(index):
+    require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
+    require(set(index["packs"]) == set(PACKS), "release pack set")
+    for name, item in index["packs"].items():
+        pin, rows, _, _, count = PACKS[name]
+        require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")
+        q, f = item["qualification"], item["archive"]
+        require(q["manifest_sha256"] == pin and q["source_observations"] == rows and q["shards"] == count and type(q["summary"]) is dict, "qualification index pin")
+        require(set(f) == {"path", "bytes", "sha256"} and f["path"] == name + ".zip" and type(f["bytes"]) is int and 0 < f["bytes"] <= MAX_ARCHIVE and re.fullmatch(HASH, f["sha256"]), "archive file pin")
+    require(index["source_observations"] == sum(p[1] for p in PACKS.values()) and index["shards"] == sum(p[4] for p in PACKS.values()), "index totals")
+    require(sum(v["archive"]["bytes"] for v in index["packs"].values()) <= MAX_TOTAL, "release byte bound")
+
+
+def build(root, stage):
+    stage.mkdir(mode=0o700)
+    items = {}
+    for name in sorted(PACKS):
+        p = root / "web" / name
+        q = qualification(p, name)
+        f = pack(p, name, stage / (name + ".zip"))
+        items[name] = {"archive": f, "qualification": q}
+    index = {"format_version": 1, "domain": DOMAIN, "scope": "overlapping source observations; not unique inspections, facilities or current compliance",
+             "packs": items, "source_observations": sum(p[1] for p in PACKS.values()), "shards": sum(p[4] for p in PACKS.values())}
+    validate_index(index)
+    raw = a.encode(index)
+    require(len(raw) <= MAX_MANIFEST, "index size bound")
+    (stage / "index.json").write_bytes(raw)
+    return index, digest(raw)
+
+
+def records(index, index_pin):
+    return [index_pin] + [index["packs"][k]["archive"] for k in sorted(PACKS)]
+
+
+def restore_payloads(store, release, output):
+    require(re.fullmatch(HASH, release) is not None and not output.exists(), "restore release or path")
+    payload = PREFIX + "/" + release + "/files"
+    store.private()
+    index, checksum, head = read_small(store, payload + "/index.json", release)
+    validate_index(index)
+    index_pin = {"path": "index.json", "bytes": head["bytes"], "sha256": checksum}
+    files = records(index, index_pin)
+    etags = {payload + "/index.json": head["etag"]}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # Nothing becomes a serving tree until every pack has passed.
+    with tempfile.TemporaryDirectory(prefix="regulatory-restore-", dir=output.parent) as td:
+        temp = Path(td)
+        restored = temp / "release"
+        restored.mkdir()
+        (restored / "web").mkdir()
+        for name, item in sorted(index["packs"].items()):
+            pin = item["archive"]
+            remote = payload + "/" + pin["path"]
+            before = store.head(remote)
+            local = temp / pin["path"]
+            fetch_verified(store, remote, pin, local)
+            require(store.head(remote) == before, "restore ETag drift")
+            etags[remote] = before["etag"]
+            target = restored / "web" / name
+            unpack(local, name, target)
+            require(qualification(target, name) == item["qualification"], "restored summary reconciliation")
+        (restored / "regulatory-release-index.json").write_bytes(a.encode(index))
+        require(sha(restored / "regulatory-release-index.json") == release, "restored index bytes")
+        inv = verify_inventory(store, payload, files, etags)
+        store.private()
+        restored.rename(output)
+    return index, files, inv
+
+
+def validate_receipt(rec, release, files):
+    require(set(rec) == {"format_version", "domain", "status", "release", "payload_prefix", "files", "created_from", "inventory", "sha256_readback", "public_promotion"} and rec["format_version"] == 1 and rec["domain"] == DOMAIN and rec["status"] == "COMPLETE" and rec["release"] == release and rec["payload_prefix"] == PREFIX + "/" + release + "/files" and rec["files"] == files and rec["sha256_readback"] is True and rec["public_promotion"] is False, "release receipt contract")
+    require(set(rec["created_from"]) == {"run", "commit"} and re.fullmatch(r"bootstrap-[0-9]+-[0-9]+", rec["created_from"]["run"]) and re.fullmatch(r"[a-f0-9]{40}", rec["created_from"]["commit"]), "receipt lineage")
+    require(rec["inventory"]["files"] == len(files), "receipt inventory")
+
+
+def publish(store, stage, index, release, output, run, commit):
+    validate_index(index)
+    require(re.fullmatch(HASH, release) and sha(stage / "index.json") == release, "release identity")
+    prefix = PREFIX + "/" + release
+    payload = prefix + "/files"
+    files = records(index, a.rec("index.json", stage / "index.json"))
+    store.private()
+    completed = store.exists(prefix + "/complete.json")
+    if not completed:
+        for f in files:
+            p = stage / f["path"]
+            require(p.is_file() and not p.is_symlink() and p.stat().st_size == f["bytes"] and sha(p) == f["sha256"], "staged archive bytes")
+            name = payload + "/" + f["path"]
+            if not store.exists(name):
+                with p.open("rb") as stream:
+                    store.create(name, stream, f["bytes"], "application/json" if name.endswith(".json") else "application/zip")
+            # Existing partial-release bytes may only be adopted when exact.
+            a.verify(store, name, f)
+    else:
+        prior, _, _ = read_small(store, prefix + "/complete.json")
+        validate_receipt(prior, release, files)
+    restored, read_files, inv = restore_payloads(store, release, output)
+    require(restored == index and read_files == files, "independent restore differs from qualification")
+    if not completed:
+        rec = {"format_version": 1, "domain": DOMAIN, "status": "COMPLETE", "release": release, "payload_prefix": payload,
+               "files": files, "created_from": {"run": run, "commit": commit}, "inventory": inv, "sha256_readback": True, "public_promotion": False}
+        a.put_bytes(store, prefix + "/complete.json", a.encode(rec))
+    rec, receipt_sha, _ = read_small(store, prefix + "/complete.json")
+    validate_receipt(rec, release, files)
+    return {"status": "PASS", "release": release, "receipt_sha256": receipt_sha, "source_observations": index["source_observations"],
+            "shards": index["shards"], "payload_files": len(files), "payload_bytes": sum(x["bytes"] for x in files),
+            "replayed_existing_release": completed, "receipt": rec, "publisher_downloads": 0, "public_promotion": False}
+
+
+def restore(store, release, output):
+    require(re.fullmatch(HASH, release) is not None, "release identity")
+    name = PREFIX + "/" + release + "/complete.json"
+    rec, receipt_sha, before = read_small(store, name)
+    # Check receipt and index before fetching any archives.
+    idx, checksum, h = read_small(store, PREFIX + "/" + release + "/files/index.json", release)
+    validate_index(idx)
+    validate_receipt(rec, release, records(idx, {"path": "index.json", "bytes": h["bytes"], "sha256": checksum}))
+    index, files, inv = restore_payloads(store, release, output)
+    require(index == idx and store.head(name) == before, "release changed")
+    validate_receipt(rec, release, files)
+    return {"status": "PASS", "release": release, "receipt_sha256": receipt_sha,
+            "source_observations": index["source_observations"], "shards": index["shards"], "inventory": inv, "public_promotion": False}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("check-local", "publish", "restore"))
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--release")
+    args = parser.parse_args()
+    os.umask(0o077)
+    require(not args.output.exists() and not args.receipt.exists() and not args.output.resolve().is_relative_to(ROOT) and not args.receipt.resolve().is_relative_to(ROOT), "external fresh stage required")
+    try:
+        if args.mode == "check-local":
+            require(args.release is None, "no release argument")
+            with tempfile.TemporaryDirectory(prefix="regulatory-local-") as td:
+                temp = Path(td)
+                index, release = build(ROOT, temp / "stage")
+                args.output.mkdir()
+                (args.output / "web").mkdir()
+                for name, item in sorted(index["packs"].items()):
+                    p = args.output / "web" / name
+                    unpack(temp / "stage" / item["archive"]["path"], name, p)
+                    require(qualification(p, name) == item["qualification"], "local restored summary")
+                result = {"status": "PASS", "release": release, "source_observations": index["source_observations"], "shards": index["shards"], "public_promotion": False}
+        else:
+            run, commit = a.run_key(os.environ)
+            store = RegulatoryAzure(os.environ)
+            try:
+                if args.mode == "publish":
+                    require(args.release is None, "no release argument")
+                    with tempfile.TemporaryDirectory(prefix="regulatory-delivery-") as td:
+                        stage = Path(td) / "stage"
+                        index, release = build(ROOT, stage)
+                        result = publish(store, stage, index, release, args.output, run, commit)
+                else:
+                    require(args.release is not None, "release required")
+                    result = restore(store, args.release, args.output)
+            finally:
+                store.close()
+        with args.receipt.open("xb") as f:
+            f.write(a.encode(result))
+        print("FACILITYSIGNAL_REGULATORY_BLOB", json.dumps(result, sort_keys=True), flush=True)
+    except Exception:
+        # Never emit payload values, environment, SDK exception URLs or credentials.
+        parser.exit(1, "Regulatory Blob qualification stopped; no release acceptance. Inspect bounded fixture/step evidence.\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,101 @@
+name: FacilitySignal regulatory Blob delivery
+on:
+  pull_request:
+    paths:
+      - scripts/regulatory_blob_delivery.py
+      - tests/test_regulatory_blob_delivery.py
+      - .github/workflows/regulatory-blob-delivery.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/regulatory_blob_delivery.py
+      - tests/test_regulatory_blob_delivery.py
+      - .github/workflows/regulatory-blob-delivery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-regulatory-blob-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_regulatory_blob_delivery.py -v
+      - name: Real qualified pack roundtrip with no Azure credentials
+        run: python -m scripts.regulatory_blob_delivery check-local --output "$RUNNER_TEMP/regulatory-local" --receipt "$RUNNER_TEMP/regulatory-local-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regulatory-local-receipt
+          path: ${{ runner.temp }}/regulatory-local-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Create-only archive and independently restore exact qualified projections
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.regulatory_blob_delivery publish --output "$RUNNER_TEMP/regulatory-blob-restore" --receipt "$RUNNER_TEMP/regulatory-blob-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regulatory-blob-receipt
+          path: ${{ runner.temp }}/regulatory-blob-receipt.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: regulatory-blob-receipt
+          path: ${{ runner.temp }}/regulatory-pin
+      - name: Fresh runner read-only qualification of completed release
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;x=json.loads((Path(os.environ["RUNNER_TEMP"])/"regulatory-pin/regulatory-blob-receipt.json").read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-independent" --receipt "$RUNNER_TEMP/regulatory-independent-receipt.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"regulatory-pin/regulatory-blob-receipt.json").read_text());b=json.loads((p/"regulatory-independent-receipt.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards"));assert b["status"]=="PASS" and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regulatory-independent-receipt
+          path: ${{ runner.temp }}/regulatory-independent-receipt.json
+          if-no-files-found: error
+          retention-days: 30
