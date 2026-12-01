@@ -1,0 +1,112 @@
+{
+  "format_version": 1,
+  "scope": "Extended derived regulatory delivery release. EMTALA observations overlap existing hospital finding keys; do not add to unique inspections, findings or source acquisition totals. Not production publication.",
+  "prior_receipt": "research/regulatory_blob_delivery_receipt_20261201.json",
+  "source_commit": "27564b60a3fbc0d7c7b72607e75101f5acf62e30",
+  "release": "1bad2086f429ffe54a9699f6419f8836a77b932074afa5a8cce69787a66fc2c4",
+  "receipt_sha256": "ec75cd5451d09136d1e763d5f70dfff1acd700f4483ae0b6d9f5516144ab5135",
+  "receipt": {
+    "created_from": {
+      "commit": "27564b60a3fbc0d7c7b72607e75101f5acf62e30",
+      "run": "bootstrap-46738051053-1"
+    },
+    "domain": "FACILITYSIGNAL_REGULATORY_DELIVERY",
+    "files": [
+      {
+        "bytes": 8069,
+        "path": "index.json",
+        "sha256": "1bad2086f429ffe54a9699f6419f8836a77b932074afa5a8cce69787a66fc2c4"
+      },
+      {
+        "bytes": 12571106,
+        "path": "cms-certification.zip",
+        "sha256": "da4d10c0623e7f0d83f7376839a295ed9d3f0c6e055685c423a7cd0e3781d499"
+      },
+      {
+        "bytes": 17610587,
+        "path": "cms-nursing-regulatory.zip",
+        "sha256": "802a49ac49268bb39fcade8646fdba8702011d5d939dbeee5d39a72386da2270"
+      },
+      {
+        "bytes": 322509,
+        "path": "cms-qcor-emtala.zip",
+        "sha256": "f23de346c4e6f2bd7efe7c4c2aad1b260800556bed8bcf1eb6d37225f9efd886"
+      },
+      {
+        "bytes": 3492678,
+        "path": "cms-qcor-extension.zip",
+        "sha256": "a57ad932deed92c1621bd12dfee2c99ad9fccb04830be57eef80d082db01cac7"
+      },
+      {
+        "bytes": 3935615,
+        "path": "cms-qcor-hospital.zip",
+        "sha256": "b30a2c11db3a1f0fb636c93396f872e4299e5dab41d16c6e90aaf4992725ec34"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 6,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 6
+      }
+    },
+    "payload_prefix": "CMS Facility Demo/delivery/regulatory/v1/1bad2086f429ffe54a9699f6419f8836a77b932074afa5a8cce69787a66fc2c4/files",
+    "public_promotion": false,
+    "release": "1bad2086f429ffe54a9699f6419f8836a77b932074afa5a8cce69787a66fc2c4",
+    "sha256_readback": true,
+    "status": "COMPLETE"
+  },
+  "source_observations": 2551189,
+  "shards": 1743,
+  "payload_files": 6,
+  "payload_bytes": 37940564,
+  "workflow_run": 46738051053,
+  "archive_job": 142968199382,
+  "independent_restore_job": 142969600259,
+  "archive_artifact": {
+    "id": 15535904096,
+    "digest": "sha256:89a60f165e48b4c9597534eeff57b3638ffaafeb5477edfa2eace2227e5f0b84"
+  },
+  "independent_artifact": {
+    "id": 15537270989,
+    "digest": "sha256:b660c447d6c88710072709244f5489812ac254dccfe19c4a0b39b89ab9744e66"
+  },
+  "independent_restore": {
+    "inventory": {
+      "files": 6,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 6
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "ec75cd5451d09136d1e763d5f70dfff1acd700f4483ae0b6d9f5516144ab5135",
+    "release": "1bad2086f429ffe54a9699f6419f8836a77b932074afa5a8cce69787a66fc2c4",
+    "shards": 1743,
+    "source_observations": 2551189,
+    "status": "PASS"
+  },
+  "prior_release_restore": {
+    "inventory": {
+      "files": 5,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 5
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "581595627d4783055ef812f3a7cc6bd10d5e5613adf0b55586f234b51998a79d",
+    "release": "ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2",
+    "shards": 1353,
+    "source_observations": 2539417,
+    "status": "PASS"
+  },
+  "public_promotion": false
+}
