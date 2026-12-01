@@ -22,8 +22,9 @@ def directory(raw,start,total):
         require(0<nlen<=512 and pos+46+nlen+xlen+clen<=end and local<offset and compressed<=total,"NEI directory entry bounds")
         name=raw[pos+46:pos+46+nlen].decode("utf-8" if flags&2048 else "cp437")
         path=PurePosixPath(name)
-        require(not path.is_absolute() and ".." not in path.parts and "\\" not in name and path.suffix.lower()==".csv" and name.isprintable(),"NEI member name")
-        members.append({"member":name,"compressed_bytes":compressed,"declared_expanded_bytes":expanded,"crc32":format(crc,"08x"),"compression_method":method})
+        safe=not path.is_absolute() and ".." not in path.parts and "\\" not in name and name.isprintable()
+        # Diagnostic only: classify unexpected member types without extracting or approving them.
+        members.append({"member":name if safe else None,"safe_member_name":safe,"csv_member":safe and path.suffix.lower()==".csv","directory_entry":name.endswith("/"),"compressed_bytes":compressed,"declared_expanded_bytes":expanded,"crc32":format(crc,"08x"),"compression_method":method})
         pos+=46+nlen+xlen+clen
     require(pos==end and len({m["member"] for m in members})==num,"NEI central directory membership")
     return {"members":members,"declared_total_expanded_bytes":sum(m["declared_expanded_bytes"] for m in members),"suffix_bytes":len(raw),"compressed_archive_declared_bytes":total,"payloads_decompressed":0,"retained_rows":0,"azure_writes":0}
@@ -60,6 +61,14 @@ class Fixture(unittest.TestCase):
         result=directory(raw,0,len(raw))
         self.assertEqual(result["declared_total_expanded_bytes"],17)
         self.assertEqual(result["payloads_decompressed"],0)
+    def test_unexpected_member_is_classified_not_approved(self):
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,"w",zipfile.ZIP_DEFLATED) as z:
+            z.writestr("readme.txt","metadata only")
+        raw=b.getvalue()
+        member=directory(raw,0,len(raw))["members"][0]
+        self.assertFalse(member["csv_member"])
+        self.assertTrue(member["safe_member_name"])
     def test_reject_truncated(self):
         with self.assertRaises(ValueError): directory(b"PK",0,2)
 if __name__=="__main__":
