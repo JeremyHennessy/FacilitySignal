@@ -6,6 +6,7 @@ on:
       - 'web/cms-qcor-hospital/**'
       - 'web/cms-qcor-emtala/**'
       - 'web/cms-hpt-enforcement/**'
+      - 'web/cms-cmp-notice-index/**'
       - 'web/cms-qcor-extension/**'
       - 'web/cms-certification/**'
       - 'scripts/test_greenfield_product.py'
@@ -18,6 +19,7 @@ on:
       - 'web/cms-qcor-hospital/**'
       - 'web/cms-qcor-emtala/**'
       - 'web/cms-hpt-enforcement/**'
+      - 'web/cms-cmp-notice-index/**'
       - 'web/cms-qcor-extension/**'
       - 'web/cms-certification/**'
       - 'scripts/test_greenfield_product.py'
@@ -45,6 +47,7 @@ jobs:
           python -m scripts.build_cms_qcor_hospital_regulatory --verify-candidate web/cms-qcor-hospital
           if test -d web/cms-qcor-emtala; then python -m scripts.build_cms_emtala_regulatory --verify web/cms-qcor-emtala; fi
           if test -d web/cms-hpt-enforcement; then python -m scripts.qualify_cms_hpt_public_fields --verify web/cms-hpt-enforcement; fi
+          if test -d web/cms-cmp-notice-index; then python -m scripts.build_cms_cmp_notice_candidate --verify web/cms-cmp-notice-index; fi
           python -m scripts.build_cms_qcor_extension_regulatory --verify-candidate web/cms-qcor-extension
           python -m scripts.build_cms_certification_regulatory --verify-candidate web/cms-certification
       - run: python scripts/stamp_greenfield_assets.py
