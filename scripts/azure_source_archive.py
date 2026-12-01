@@ -50,6 +50,7 @@ KEYS.add("fl-elevator-licensure-candidates")
 KEYS.add("epa-acres-frs-registry-membership")
 KEYS.add("epa-echo-air-emissions-institutional-history")
 KEYS.add("nc-dhsr-acute-licensure-institutional")
+KEYS.add("nc-smfp-2027-recommended-needs")
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
