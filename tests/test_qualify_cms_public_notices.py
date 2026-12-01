@@ -19,6 +19,14 @@ class PublicNoticeTests(unittest.TestCase):
     def test_unknown_category_not_emitted(self):
         r=m.qualify(self.fixture().replace(b"Termination Notice",b"private fixture unexpected category"))
         self.assertEqual(r["unknown_action_rows"],1);self.assertNotIn("private fixture",str(r))
+    def test_date_diagnostic_preserves_uncertainty(self):
+        raw=self.fixture().replace(b"2025-01-02",b"01/02/2025")
+        self.assertEqual(m.date_diagnostic(raw)["date_shapes"],{"iso_day":2,"slash_date":1})
+        self.assertEqual(m.date_shape("2025-02-30"),"invalid_iso")
+        self.assertEqual(m.date_shape("2025-2-3"),"unpadded_iso")
+        self.assertEqual(m.date_shape(""),"missing")
+        self.assertEqual(m.date_shape("2025-01-01 10:00:00"),"iso_timestamp")
+        with self.assertRaises(ValueError):m.qualify(raw)
     def test_shape_diagnostic_does_not_emit_unknown_headers_or_values(self):
         raw=self.fixture().replace(b"Provider Name",b"Fixture Secret Header")
         shape=m.table_shape(raw)

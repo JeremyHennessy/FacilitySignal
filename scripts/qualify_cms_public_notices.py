@@ -77,6 +77,22 @@ def identifier_shape(v):
     if re.fullmatch(r"[A-Z0-9]{6}",v):return "alphanumeric_6"
     return "other"
 
+def date_shape(v):
+    if not v:return "missing"
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}",v):
+        try:return "iso_day" if date.fromisoformat(v).isoformat()==v else "invalid_iso"
+        except ValueError:return "invalid_iso"
+    if re.fullmatch(r"\d{4}-\d{1,2}-\d{1,2}",v):return "unpadded_iso"
+    if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}",v):return "slash_date"
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:T| )\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})?",v):return "iso_timestamp"
+    if len(re.findall(r"\d{4}-\d{2}-\d{2}",v))>1:return "multiple_iso_mentions"
+    return "other"
+
+def date_diagnostic(raw):
+    rows=native(raw)
+    return {"date_shapes":dict(sorted(Counter(date_shape(row[0]) for row in rows).items())),
+            "row_count":len(rows)}
+
 def qualify(raw):
     rows=native(raw);actions=Counter();types=Counter();states=Counter();shapes=Counter();years=Counter()
     pair_actions={};id_contexts={};unknown_actions=unknown_types=0;days=[];outside=0
@@ -116,6 +132,7 @@ def acquire():
         allowed={"byte_bound","native_table_contract","row_bound_or_width","institutional_field_bound","notice_date_contract","summary_reconciliation"}
         return {"status":"CONTRACT_STOP","reason":str(e) if str(e) in allowed else "unclassified_value_guard",
                 "bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"shape":table_shape(raw),
+                **({"notice_date_diagnostic":date_diagnostic(raw)} if str(e)=="notice_date_contract" or str(e) not in allowed else {}),
                 "retained_source_rows":0,"azure_writes":0,"public_promotion":False}
 
 if __name__=="__main__":
