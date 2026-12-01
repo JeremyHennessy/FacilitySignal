@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright
 from scripts import probe_qcor_hospital_deficiency_result as report
 from scripts.qualify_qcor_hospital_deficiency_contract import URL, require
 
@@ -22,6 +21,7 @@ def choose_submit(labels):
 def probe():
     stage="browser_setup"
     try:
+        from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
             try:
