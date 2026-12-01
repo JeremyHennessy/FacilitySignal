@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 78,
-    "source_observations": 118162250,
+    "publisher_releases": 79,
+    "source_observations": 118162346,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 274,
-    "payload_bytes": 10973858644,
+    "payload_files": 276,
+    "payload_bytes": 10973894330,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -3540,6 +3540,16 @@
         "observations": 276,
         "receipt_run": 46629349779
       }
+    },
+    {
+      "storage": "additional_private_publisher_projection",
+      "evidence": {
+        "key": "nc-smfp-2027-recommended-needs",
+        "source_sha256": "72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b",
+        "kind": "publisher",
+        "observations": 96,
+        "receipt_run": 46638527928
+      }
     }
   ],
   "public_and_research_evidence": {
@@ -3554,11 +3564,11 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "847b9f4de5ee697ff7fac9330f3bf4bd7fc59c59",
+  "baseline_commit": "a4186d20ec615e8e9e9b0397908752b868b4c2d6",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "d141a042c4a80daba095b0c3d05c44119e6d6fe9",
-    "research/azure_archive_inventory_20261126.json": "91612a2162b7dc1bd133d83c225d9c515f8ebd97",
+    "research/coverage_status.json": "9c30c8822fd3c550784ee8799566a9eae98db22d",
+    "research/azure_archive_inventory_20261126.json": "4614c7d775dbd69f2f890ffbc66210f5c75520cb",
     "research/private_source_register_receipt_map_20261126.json": "275009d9b8d2c35831e2a692dbb0fa429aafe24b",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
@@ -3599,7 +3609,8 @@
     "270-file metadata audit 46592495246 / 142453705316 PASS; ECHO exact-edition 46600197105 / 142479309670 recovered 14,073 annual observations, 94 exact registry literals, 27 unqualified unit literals. 272-file audit pending. NC licensure workbook structural 46600669186 PASS; header identity unqualified, zero retained rows.",
     "272-file actual consolidated metadata inventory 46601519025 / 142483841075 PASS; exact archived counts unchanged, no writes or full hash recomputation. ECHO native unit/grain review 46617155698 PASS: 27 E-GGRT MTCO2e spelling candidates and 560 projected multi-observation groups; no conversion or deduplication. NC actual row profile 46617424288 PASS: 119 hospital and 164 ASC license observations; site tuple mapping ambiguous, no archive. See research/echo_nc_native_semantic_evidence_20261201.json.",
     "NC acute institutional licensure exact recovered edition pair: 276 source observations, 871 separate capacity fields, two payloads 147534 bytes; original register unchanged; 274-file audit pending.",
-    "Actual consolidated 274-file metadata inventory 46636472794 / 142604373258 PASS; unchanged pointers, no writes or full payload hash recomputation. NC directory candidate 46636984651 / 142606099205 PASS; 100 candidate pairs, 42 literal/address agreement, 57 literal-only with different addresses; no confirmed site or provider equivalence."
+    "Actual consolidated 274-file metadata inventory 46636472794 / 142604373258 PASS; unchanged pointers, no writes or full payload hash recomputation. NC directory candidate 46636984651 / 142606099205 PASS; 100 candidate pairs, 42 literal/address agreement, 57 literal-only with different addresses; no confirmed site or provider equivalence.",
+    "NC draft 2027 recommended need edition 46638527928 / 142611390830 PASS: 96 independently restored observations, 35686 payload bytes, no raw/name/contact retention, no confirmed facility or property links or public promotion. 276-file consolidated metadata audit pending."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
