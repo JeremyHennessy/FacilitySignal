@@ -33,3 +33,13 @@ The new builder verifies the exact archived national and extension databases, fu
 4. Retained public inspection fields that are not yet represented: recover and validate after access becomes available. Distinguish blocked from absent.
 
 Release criterion: actual facility-linked records in the app (not counts or outbound links), checksums/coverage verified, correct historical semantics, live browser confirmation and preserved approved UI. Candidate code alone is not completion.
+
+
+## Actual release evidence — December 1, 2026
+
+- Archive readback and independent staging: run [46718158811](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46718158811), data candidate bb75c80c0d93909e15b262415d990a782ce76efb; manifest SHA-256 509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948. All 826,963 observations, 14,686 directory providers, 415 shards; zero publisher downloads and Azure writes.
+- PR #336 first browser run 46721645397 failed the mobile width gate; only the new regulatory results container was constrained using the existing panel class. Corrected head 38fc7886400fb971602f398f46a565e8b03cf558 passed 46722075257 and 46722075285. Candidate evidence ZIP 15527179581 checksum 92ef84cfb96519387fc72e19da59034646e1a25d7c79fdc1683545f4ec45c58a independently verified.
+- Merged fb6809d9b9ce1d63edd2f213f996b27a78c7b4b1. Pages run 46722975451, main verification 46722978520, legacy live visual 46722978552 and greenfield ordinary live run [46722978557](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46722978557) passed.
+- Live evidence ZIP 15528571680 independently downloaded and SHA-256 verified: 854e23a4ee746db2eaa2f81448108970206f9b929bbaeb8e3fa5b1fe6bfc820c. report.json mode ordinary_live, PASS; 546 layout checks and 35 source/viewport regulatory CSV parity checks. All seven widths (390, 768, 1024, 1440, 1920, 2560, 3440) passed. Ordinary URL and UTM URL both passed warm reload and exact assets. 31 of 35 regulatory screenshots were pixel-identical to the reviewed candidate; four differences were confined to small text rasterization regions, not geometry. Live mobile and desktop results visually reviewed.
+- Verified application asset hashes: HTML db238cb6d85bdd2f3a9e76f71818fa993cd4f18506a6108ea7f02de7969ebff3; CSS 7bc21da460eb4b917aff8fb875f810f18b8a8c6ba7b402fd6248787847d3dd14; JS 3e67f7521031ea5f5a7e4eb9b1ccfd5d7b7f67a974aee11e6e16496c59a603d4. Approved CSS unchanged. Existing root workspace not replaced.
+- Bounded nursing release complete. National regulatory mandate remains open: hospital and extension source-native views, remaining field recovery, registry associations, EMTALA and other source-specific qualification.
