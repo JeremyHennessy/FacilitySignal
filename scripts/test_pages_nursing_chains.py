@@ -131,6 +131,8 @@ try:
             assert page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)==saved
             loc.get_by_role("link",name="First page").click()
             loc=scope(page,len(expected));handoff=loc.locator(".chain-portfolio-handoff")
+            # The explicit First page link may encode chain_page=1; capture the actual origin.
+            origin=urlsplit(page.url).fragment
             handoff.get_by_role("link",name="Open saved portfolio").click()
             page.locator(".portfolio-results").wait_for()
             assert page.locator(".portfolio-results tbody tr").count()==len(expected)
