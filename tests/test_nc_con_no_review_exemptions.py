@@ -1,4 +1,4 @@
-import tempfile,unittest
+import importlib.util,tempfile,unittest
 from pathlib import Path
 from scripts.archive_nc_con_no_review_exemptions import HEADER,parse,summarize,project,recover
 def table(response="1/30/2026",fid="001234",request="Exemption",approved="Yes",record="5000"):
@@ -32,6 +32,11 @@ class TestExemptions(unittest.TestCase):
     def test_known_edition_blank_span_and_extra_close(self):
         html="</table>"+table().replace("<td></td><td>Fixture Name</td><td>001234</td>",'<td colspan="3">&nbsp;</td>')
         with self.assertRaises(ValueError):parse(html,{1})
+        # The dedicated NC workflow pins html5lib. Other source workflows
+        # intentionally omit it: verify fail-closed behavior in that environment.
+        if importlib.util.find_spec("html5lib") is None:
+            with self.assertRaises(ImportError):parse(html,{1},known_edition=True)
+            return
         rows,topics=parse(html,{1},known_edition=True)
         self.assertEqual(rows[0][3:6],(None,"missing","missing"))
         with self.assertRaises(ValueError):parse(html.replace("&nbsp;","Unqualified"),{1},known_edition=True)
