@@ -1,0 +1,67 @@
+{
+  "workflow_run": 46600669186,
+  "workflow_job": 142480793503,
+  "executed_commit": "8cd4eb9cf701128ef7b1849171295980384509e7",
+  "result": {
+    "scope": "Public workbook structural inspection only; header labels classified, no administrator/contact values or row records retained, no state FID, provider, physical site or project linkage asserted.",
+    "sources": {
+      "ambulatory_surgical": {
+        "azure_writes": 0,
+        "compressed_bytes": 42054,
+        "private_inputs": 0,
+        "public_promotion": false,
+        "retained_rows": 0,
+        "source_sha256": "f585bee409bb8e44a7b87ccff361599507d8b6627d0945fa003edd77cbde841b",
+        "url": "https://info.ncdhhs.gov/dhsr/data/Aslist.xlsx?ver=2.3",
+        "validators": {
+          "ETag": "\"8555ce15946cdd1:0\"",
+          "Last-Modified": "Wed, 04 Nov 2026 19:38:36 GMT"
+        },
+        "worksheets": [
+          {
+            "declared_columns": 22,
+            "declared_rows": 171,
+            "distinct_six_digit_text_literals": 0,
+            "explicit_fid_native_domains": {},
+            "formula_cells": 0,
+            "header_ambiguity": true,
+            "nonempty_rows": 167,
+            "nonempty_rows_after_first_header": 0,
+            "recognized_header_candidates": [],
+            "repeated_six_digit_text_literals": 0
+          }
+        ],
+        "zip_members": 13
+      },
+      "hospital": {
+        "azure_writes": 0,
+        "compressed_bytes": 43937,
+        "private_inputs": 0,
+        "public_promotion": false,
+        "retained_rows": 0,
+        "source_sha256": "10c1f948c60942ec74b0cd45c769e730ba2502104e8a86da96ec18786b281a00",
+        "url": "https://info.ncdhhs.gov/dhsr/data/hllist.xlsx?ver=2.7",
+        "validators": {
+          "ETag": "\"a4ce93e946cdd1:0\"",
+          "Last-Modified": "Wed, 04 Nov 2026 19:39:45 GMT"
+        },
+        "worksheets": [
+          {
+            "declared_columns": 43,
+            "declared_rows": 125,
+            "distinct_six_digit_text_literals": 0,
+            "explicit_fid_native_domains": {},
+            "formula_cells": 0,
+            "header_ambiguity": true,
+            "nonempty_rows": 122,
+            "nonempty_rows_after_first_header": 0,
+            "recognized_header_candidates": [],
+            "repeated_six_digit_text_literals": 0
+          }
+        ],
+        "zip_members": 13
+      }
+    },
+    "status": "STRUCTURAL_PASS"
+  }
+}

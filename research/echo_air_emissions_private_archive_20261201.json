@@ -1,0 +1,110 @@
+{
+  "workflow_run": 46600197105,
+  "workflow_job": 142479309670,
+  "executed_commit": "12ed00087d2187791ff795d838f29cb2cfa9aa90",
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_rows": 14073,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 1667072,
+        "path": "projection.sqlite3",
+        "sha256": "f69d48a67578df72c19011b42f441baa66b5d775d9d1bfb3e0c578fdcd0aa815"
+      },
+      {
+        "bytes": 2356,
+        "path": "audit.json",
+        "sha256": "451f77d9f47283ee1d0bb8f0f687c72983c8ef9f291a6a64fce420811585cb1e"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "epa-echo-air-emissions-institutional-history",
+    "payload_prefix": "CMS Facility Demo/source-releases/epa-echo-air-emissions-institutional-history/v1/c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "documentation": "https://echo.epa.gov/tools/data-downloads/air-emissions-download-summary",
+      "identity": {
+        "crc32": "996ce9e3",
+        "expanded_bytes": 1155473278,
+        "header_fields": [
+          "REPORTING_YEAR",
+          "REGISTRY_ID",
+          "PGM_SYS_ACRNM",
+          "PGM_SYS_ID",
+          "POLLUTANT_NAME",
+          "ANNUAL_EMISSION",
+          "UNIT_OF_MEASURE",
+          "NEI_TYPE",
+          "NEI_HAP_VOC_FLAG"
+        ],
+        "member": "POLL_RPT_COMBINED_EMISSIONS.csv",
+        "parent_receipt_sha256": "de1edb83bc04d24d2d6aa01600daa699dee27216b00b7713419784187d555cf5",
+        "parent_source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+        "projector_version": 1,
+        "source_archive_bytes": 196937624,
+        "source_archive_sha256": "324bd9b386dc716ce99fc63dd7fa1e1f2e619ffbf1f26317e9e95f98d2a5aed8",
+        "url": "https://echo.epa.gov/files/echodownloads/POLL_RPT_COMBINED_EMISSIONS.zip",
+        "validators": {
+          "ETag": "\"bbd0798-66163aa497585\"",
+          "Last-Modified": "Sun, 29 Nov 2026 05:35:46 GMT"
+        }
+      },
+      "kind": "epa_echo_air_emissions_institutional_history",
+      "sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae",
+    "status": "COMPLETE",
+    "summary": {
+      "confirmed_property_links": 0,
+      "confirmed_risk_or_exposure": 0,
+      "dispositions": {
+        "outside_pinned_registry": 12949314,
+        "retained": 14073
+      },
+      "distinct_matched_registry_keys": 94,
+      "numeric_states": {
+        "positive": 13898,
+        "zero": 175
+      },
+      "parent_registry_keys": 420,
+      "program_counts": {
+        "E-GGRT": 27,
+        "EIS": 14046
+      },
+      "public_promotion": false,
+      "scope": "Exact FRS ID candidate overlap; native annual facility-program-pollutant observations, no cross-program totals, no installed equipment or current compliance inference.",
+      "selected_stream_sha256": "5a7bf7b2896e77d8c5040b016a89f9f694abd3a4e5c2cc23a760581f1bfe45b4",
+      "source_rows_screened": 12963387,
+      "stored_rows": 14073,
+      "unit_states": {
+        "documented": 14046,
+        "unqualified": 27
+      },
+      "year_states": {
+        "qualified_calendar_year": 14073
+      }
+    },
+    "total_bytes": 1669428
+  },
+  "status": "PASS"
+}
