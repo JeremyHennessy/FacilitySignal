@@ -1,7 +1,7 @@
 name: FacilitySignal named nursing portfolio browser qualification
 on:
   push:
-    branches: [ui/nursing-chain-portfolios-20261126]
+    branches: [ui/nursing-chain-portfolios-20261126, ui/chain-portfolio-handoff-20261201]
   workflow_dispatch:
 permissions:
   contents: read

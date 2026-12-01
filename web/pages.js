@@ -2027,6 +2027,25 @@ function chainPerformanceHandoff(group=null){
         add(el("div",undefined,"links"),anchor("Official CMS chain performance",a.publisher,true),anchor("Audited CMS performance file (CSV)",a.edition,true),anchor("Publication-count audit",a.audit,true)));
     return panel
 }
+// Save only already-qualified exact CMS member records in the current filter scope.
+function chainPortfolioHandoff(members){
+    const panel=el("div",undefined,"chain-portfolio-handoff");
+    const save=el("button","Save matching members to portfolio");save.type="button";
+    const status=el("p","","intro chain-portfolio-status");status.setAttribute("role","status");
+    const records=members.map(r=>({source:"nursing",state:r.state,ccn:r.ccn,name:r.name,release:nursingChainPin.release}));
+    panel.append(el("p","Save all "+N.format(records.length)+" matching member records across pages. This is a browser-local research list, not a verified ownership portfolio. Maximum "+portfolioLimit+" saved records.","intro"),
+        add(el("div",undefined,"links"),save,anchor("Open saved portfolio",route("saved-portfolio",{return:localResearchReturn(location.hash)}))),status);
+    save.addEventListener("click",()=>{
+        try{
+            if(!records.length||records.some(r=>!validPortfolioRecord(r))||new Set(records.map(portfolioKey)).size!==records.length)throw Error("Invalid member scope");
+            const existing=readPortfolio(),keys=new Set(existing.map(portfolioKey)),additions=records.filter(r=>!keys.has(portfolioKey(r)));
+            if(existing.length+additions.length>portfolioLimit){status.textContent="Portfolio limit reached. No matching records were saved; narrow the jurisdiction filter or remove saved records first.";return}
+            if(additions.length)writePortfolio([...existing,...additions]);
+            status.textContent=N.format(additions.length)+" new records saved; "+N.format(records.length-additions.length)+" already in your portfolio.";
+        }catch(e){status.textContent="Unable to save matching members. Browser storage or member scope is invalid; existing records were not intentionally changed."}
+    });
+    return panel
+}
 async function nursingChainExplorer(params,signal,epoch){
     const section=el("section",undefined,"chain-explorer");
     section.append(el("h2","CMS reported chain directory"),el("p","October 28, 2026 source release. Group names are CMS-published labels, not verified parent corporations. Missing group assignment is not proof of independence.","intro"));
@@ -2075,7 +2094,7 @@ async function nursingChainExplorer(params,signal,epoch){
             if(rows.length){const t=table(["Member provider / CCN / location","Certified beds","Source release"],rows);t.classList.add("chain-members");section.append(el("p","Scroll the table for the source release.","chain-scroll-hint intro"),t)}
             else section.append(el("div",members.length?"Page outside matching members. Return to the first page.":"No members in the selected jurisdiction.","empty"));
             if(members.length){
-                const exp=el("button","Export matching members (CSV)");exp.type="button";exp.addEventListener("click",()=>downloadResearchCsv("facilitysignal-cms-chain-"+id+".csv",[["source","release","cms_chain_id","cms_group_label","ccn","provider_name","city","state","reported_certified_beds","capacity_evidence"],...members.map(r=>["CMS Care Compare nursing",nursingChainPin.release,id,g.name,r.ccn,r.name,r.city,r.state,publicCapacity(r),publicCapacity(r)===null?"not_reported":"reported_numeric"])]));section.append(add(el("div",undefined,"links"),exp))
+                const exp=el("button","Export matching members (CSV)");exp.type="button";exp.addEventListener("click",()=>downloadResearchCsv("facilitysignal-cms-chain-"+id+".csv",[["source","release","cms_chain_id","cms_group_label","ccn","provider_name","city","state","reported_certified_beds","capacity_evidence"],...members.map(r=>["CMS Care Compare nursing",nursingChainPin.release,id,g.name,r.ccn,r.name,r.city,r.state,publicCapacity(r),publicCapacity(r)===null?"not_reported":"reported_numeric"])]));section.append(add(el("div",undefined,"links"),exp),chainPortfolioHandoff(members))
             }
             pageLinks(members.length,{chain:id,chain_state:state,chain_q:q});
         }
@@ -2660,7 +2679,7 @@ function downloadResearchCsv(filename,rows){
 function savedPortfolio(p){
     title("Saved facility portfolio","A personal research list of exact public provider source records, not an inferred company or property portfolio. Stored only in this browser; other applications on the same origin may access browser storage. Do not store confidential information here.");
     app.append(add(el("div",undefined,"links"),anchor("Find facilities",route("advanced")),anchor("Nursing chain evidence",route("nursing-portfolios")),anchor("Hospital infrastructure",route("hospital-infrastructure")),anchor("Financial report research",route("financial-research")),anchor("Procurement research",route("procurement"))));
-    const previous=localResearchReturn(p.return);if(previous&&previous.startsWith("#advanced?"))app.append(add(el("div",undefined,"links"),anchor("Return to discovery results",previous)));
+    const previous=localResearchReturn(p.return);if(previous&&previous.startsWith("#advanced?"))app.append(add(el("div",undefined,"links"),anchor("Return to discovery results",previous)));else if(previous&&previous.startsWith("#nursing-portfolios?"))app.append(add(el("div",undefined,"links"),anchor("Return to CMS group research",previous)));
     app.append(savedHistoricalReportBookmarks(p.reports==="1"));
     let rows;try{rows=readPortfolio()}catch(e){app.append(el("div","Saved portfolio unavailable: browser storage is blocked or invalid. Existing storage was not changed.","error"));return}
     const count=el("p",N.format(rows.length)+" saved source records · maximum "+portfolioLimit,"intro portfolio-count");app.append(count);

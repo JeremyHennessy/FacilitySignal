@@ -14,7 +14,7 @@ groups={r[0]:(r[1],r[2]) for r in pack["groups"]}
 membership={(c,s):cid for c,s,cid in pack["members"]}
 group=max(groups,key=lambda cid:groups[cid][1])
 members=[by[k] for k,cid in membership.items() if cid==group]
-state=members[0]["state"]
+state=next(s for s in sorted({r["state"] for r in members}) if 0<sum(r["state"]==s for r in members)<=100)
 expected=[r for r in members if r["state"]==state]
 fixture=expected[0];unknown=next(by[k] for k,cid in membership.items() if cid is None)
 def profile(r):
@@ -64,6 +64,40 @@ try:
             assert {(r["ccn"],r["state"]) for r in records}=={(r["ccn"],r["state"]) for r in expected}
             assert all(r["cms_chain_id"]==group and r["release"]==pack["release"] for r in records)
             origin=urlsplit(page.url).fragment
+            handoff=loc.locator(".chain-portfolio-handoff")
+            key="facilitysignal.public.portfolio.v1"
+            assert handoff.is_visible()
+            handoff.screenshot(path=str(OUT/f"{width}-chain-portfolio-handoff.png"))
+            save=handoff.get_by_role("button",name="Save matching members to portfolio")
+            page.evaluate("(k)=>localStorage.setItem(k,'invalid JSON')",key)
+            save.click()
+            assert "Unable to save" in handoff.locator(".chain-portfolio-status").inner_text()
+            assert page.evaluate("(k)=>localStorage.getItem(k)",key)=="invalid JSON"
+            page.evaluate("(k)=>localStorage.removeItem(k)",key)
+            expected_keys={(r["ccn"],r["state"]) for r in expected}
+            filler=[{"source":"nursing","state":r["state"],"ccn":r["ccn"],"name":r["name"],"release":pack["release"]} for r in directory if (r["ccn"],r["state"]) not in expected_keys][:100]
+            assert len(filler)==100
+            page.evaluate("([k,rows])=>localStorage.setItem(k,JSON.stringify(rows))",[key,filler])
+            save.click()
+            assert "Portfolio limit reached" in handoff.locator(".chain-portfolio-status").inner_text()
+            assert page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)==filler
+            page.evaluate("(k)=>localStorage.removeItem(k)",key)
+            save.click()
+            assert f"{len(expected):,} new records saved" in handoff.locator(".chain-portfolio-status").inner_text()
+            saved=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)
+            assert len(saved)==len(expected) and {(r["ccn"],r["state"]) for r in saved}==expected_keys
+            assert all(r["source"]=="nursing" and r["release"]==pack["release"] for r in saved)
+            save.click()
+            assert "0 new records saved" in handoff.locator(".chain-portfolio-status").inner_text()
+            assert page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)==saved
+            handoff.screenshot(path=str(OUT/f"{width}-chain-portfolio-saved.png"))
+            handoff.get_by_role("link",name="Open saved portfolio").click()
+            page.locator(".portfolio-results").wait_for()
+            assert page.locator(".portfolio-results tbody tr").count()==len(expected)
+            link=page.get_by_role("link",name="Return to CMS group research")
+            assert link.get_attribute("href")=="#"+origin
+            link.click()
+            loc=scope(page,len(expected))
             loc.locator(".chain-members tbody tr a").first.click()
             prof=page.locator(".nursing-chain-profile[data-evidence=assigned]");prof.wait_for(timeout=30000)
             assert prof.get_by_role("link",name=groups[group][0],exact=True).count()==1
@@ -79,6 +113,7 @@ try:
             page.goto(URL+"#nursing-portfolios?chain="+group)
             page.locator(".chain-explorer[data-ready=false] .error").wait_for()
             assert page.locator(".chain-members").count()==0
+            assert page.locator(".chain-portfolio-handoff").count()==0
             page.goto(URL+profile(fixture))
             page.locator(".nursing-chain-profile[data-evidence=unavailable]").wait_for()
             assert not errors,errors
