@@ -19,6 +19,13 @@ class PublicNoticeTests(unittest.TestCase):
     def test_unknown_category_not_emitted(self):
         r=m.qualify(self.fixture().replace(b"Termination Notice",b"private fixture unexpected category"))
         self.assertEqual(r["unknown_action_rows"],1);self.assertNotIn("private fixture",str(r))
+    def test_shape_diagnostic_does_not_emit_unknown_headers_or_values(self):
+        raw=self.fixture().replace(b"Provider Name",b"Fixture Secret Header")
+        shape=m.table_shape(raw)
+        self.assertEqual(shape["candidate_table_count"],1)
+        self.assertIn("unrecognized",shape["candidate_tables"][0]["header_positions"])
+        self.assertNotIn("Fixture Secret Header",str(shape))
+        self.assertNotIn("Private Fixture Lab",str(shape))
     def test_fail_closed_bad_header_and_date(self):
         for raw in (self.fixture().replace(b"Provider CCN #",b"Other"),self.fixture().replace(b"2025-01-02",b"2025-02-30"),self.fixture()+self.fixture()):
             with self.assertRaises(ValueError):m.qualify(raw)

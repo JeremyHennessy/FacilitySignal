@@ -46,6 +46,20 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         return None
 
+def table_shape(raw):
+    """Classify schema drift without emitting source fields or row contents."""
+    p=Tables();p.feed(raw.decode("utf-8",errors="strict"));p.close()
+    candidates=[]
+    for table in p.tables:
+        if not table["rows"]:continue
+        header=table["rows"][0]
+        known=[v if v in HEADER else "unrecognized" for v in header]
+        if sum(v in HEADER for v in header)>=2:
+            candidates.append({"header_positions":known,"rows":len(table["rows"])-1,
+                               "bad":table["bad"],"row_widths":dict(sorted(Counter(len(r) for r in table["rows"][1:]).items()))})
+    return {"closed_table_count":len(p.tables),"open_table_count":len(p.stack),
+            "candidate_tables":candidates[:20],"candidate_table_count":len(candidates)}
+
 def native(raw):
     require(0<len(raw)<=MAX_BYTES,"byte_bound")
     parser=Tables();parser.feed(raw.decode("utf-8",errors="strict"));parser.close()
@@ -97,11 +111,18 @@ def acquire():
     with build_opener(NoRedirect()).open(req,timeout=45) as response:
         require(response.geturl()==URL and response.headers.get_content_type()=="text/html","official_response")
         raw=response.read(MAX_BYTES+1)
-    return qualify(raw)
+    try:return qualify(raw)
+    except ValueError as e:
+        allowed={"byte_bound","native_table_contract","row_bound_or_width","institutional_field_bound","notice_date_contract","summary_reconciliation"}
+        return {"status":"CONTRACT_STOP","reason":str(e) if str(e) in allowed else "unclassified_value_guard",
+                "bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"shape":table_shape(raw),
+                "retained_source_rows":0,"azure_writes":0,"public_promotion":False}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--actual",action="store_true",required=True);p.parse_args()
-    try:print("FACILITYSIGNAL_CMS_PUBLIC_NOTICES",json.dumps(acquire(),sort_keys=True),flush=True)
+    try:
+        result=acquire();print("FACILITYSIGNAL_CMS_PUBLIC_NOTICES",json.dumps(result,sort_keys=True),flush=True)
+        if result["status"]!="STRUCTURAL_PASS":raise SystemExit(1)
     except HTTPError as e:
         print("FACILITYSIGNAL_CMS_PUBLIC_NOTICES_HTTP_STOP",e.code,flush=True);raise SystemExit(1)
     except Exception:
