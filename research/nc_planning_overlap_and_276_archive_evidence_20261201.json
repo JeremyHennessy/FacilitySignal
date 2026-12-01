@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-01",
+  "scope": "Pinned aggregate-only trusted-main receipts; no publication approval or canonical property identity.",
+  "consolidated_metadata_audit": {
+    "executed_commit": "92fa9d3b2f37a03251ac336f456b6b94cd5ad52b",
+    "result": {
+      "run": 46641357016,
+      "job": 142621260894,
+      "mode": "metadata_inventory",
+      "national_and_extension_pointers_unchanged": true,
+      "payload_sha256_recomputed": false,
+      "public_promotion": false,
+      "scope": "pinned completed archive only",
+      "status": "PASS",
+      "totals": {
+        "aggregate_evidence_releases": 15,
+        "aggregate_source_rows_screened": 81144948,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10973894330,
+        "payload_files": 276,
+        "publisher_releases": 79,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118162346,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "writes": 0
+    }
+  },
+  "nc_planning_overlap": {
+    "executed_commit": "b6fd886df97fe171f7f6fc3fe5497f093a0ca821",
+    "run": 46641813805,
+    "job": 142622776053,
+    "result": {
+      "azure_writes": 0,
+      "checksum_files": 6,
+      "confirmed_facility_or_property_links": 0,
+      "confirmed_installed_equipment": 0,
+      "confirmed_procurement_intent": 0,
+      "confirmed_same_projects": 0,
+      "decision_distinct_qualified_fids": 113,
+      "decision_fid_states_unqualified": {},
+      "decision_observations_with_shared_fid": 8,
+      "decision_response_observations_for_three_register_fids": {
+        "decision": 0,
+        "response": 0
+      },
+      "decision_rows": 121,
+      "excluded_area_recommendations": 34,
+      "national_pointer_unchanged": true,
+      "parents": {
+        "nc-con-2026-decisions": {
+          "completion_receipt_sha256": "121d918543a6bfafb3263c611e3a30b74d68205a71063a62562f398292d7e49c",
+          "observations": 121,
+          "source_sha256": "7f7d5d38f49f253989425f71ba044cd59433d91a07c5c1ca95bb1d1662c15413"
+        },
+        "nc-con-2026-no-review-exemptions": {
+          "completion_receipt_sha256": "caf4d5435bbf9fb3815a9585557776471002282df61862ae2a53ac1938f87752",
+          "observations": 246,
+          "source_sha256": "fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b"
+        },
+        "nc-smfp-2027-recommended-needs": {
+          "completion_receipt_sha256": "d0bac0c598b4120389662c1a472aad6163be35a01afcc3fdc6fafeac412812b5",
+          "observations": 96,
+          "source_sha256": "72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b"
+        }
+      },
+      "planning_facility_rows": 62,
+      "planning_fid_partition": {
+        "both_prior_registers": 0,
+        "decision_only": 8,
+        "neither_prior_register": 54,
+        "response_only": 0
+      },
+      "public_promotion": false,
+      "publisher_downloads": 0,
+      "response_distinct_qualified_fids": 149,
+      "response_fid_states_unqualified": {
+        "missing": 53,
+        "unresolved_fid_literal": 1
+      },
+      "response_observations_with_shared_fid": 0,
+      "response_rows": 246,
+      "retained_pair_rows": 0,
+      "scope": "Exact six-digit state FID literals only; 2027 draft recommendations versus Jan-Oct 2026 decision and response observations. No project or physical-site equivalence. Station quantities remain planning recommendations, not prior activity or installed inventory. Area-grain planning rows excluded from joins.",
+      "status": "PASS",
+      "three_register_distinct_shared_fids": 0
+    }
+  }
+}
