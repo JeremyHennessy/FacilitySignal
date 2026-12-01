@@ -30,6 +30,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
       - run: python -m unittest discover -s tests -p test_acres_registry_membership.py -v
+      - name: Actual publisher sample, no private inputs or retained rows
+        if: github.event_name == 'pull_request'
+        run: python -c 'import json; from scripts.archive_acres_registry_membership import qualify_sample; print("FACILITYSIGNAL_ACRES_SAMPLE",json.dumps(qualify_sample(),sort_keys=True))'
   archive:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
