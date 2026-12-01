@@ -4,21 +4,21 @@
   "scope": "Pinned public source-register metadata only; not live source access, row publication, or proof of complete data.",
   "provenance": {
     "register_blob": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "reconciliation_blob": "cf3afd5af08ebb19c4a970553dfad57ca311b3a8",
+    "reconciliation_blob": "14a257b438cab34c056547c85626eafb0a3d9912",
     "hold_blob": "0d0f4394b934922db76705c5bb1f4b50a7d8c00f",
-    "baseline_commit": "56345ef2e6dd1127536c8d5b75d7375629a59b67"
+    "baseline_commit": "b3844dda8aa7c27d2d1831105ac14d8a32123007"
   },
   "counts": {
     "original": 176,
     "supplemental": 4,
-    "pinned_projection": 57,
-    "no_pinned_projection": 123,
+    "pinned_projection": 58,
+    "no_pinned_projection": 122,
     "blocked_historical": 7
   },
   "archive_checkpoint": {
-    "publisher_releases": 80,
-    "observations": 118210503,
-    "payloads": 278,
+    "publisher_releases": 81,
+    "observations": 118223858,
+    "payloads": 280,
     "scope": "Pinned independently recovered evidence, overlapping source observations, not unique facilities; no full-container assertion."
   },
   "scheduled_access_hold": {
@@ -3990,14 +3990,23 @@
       "category": "enforcement",
       "priority": "P1",
       "discovery": "portal",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
+      "qualification": "private_hpt_action_projection_qualified",
+      "storage": "private_archive_partial",
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "evidence": [],
+      "evidence": [
+        {
+          "key": "cms-hpt-enforcement-july-2026",
+          "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+          "kind": "publisher",
+          "observations": 13355,
+          "receipt_run": 46739198035,
+          "screened_observations": null
+        }
+      ],
       "discovery_note": "Nonphysical compliance; some actions under review",
-      "current_evidence_limit": ""
+      "current_evidence_limit": "July 2026 CMS hospital price-transparency action history: 13,355 historical action observations and 8,038 investigation case IDs; 29 CMP Notice rows, not unique penalties. 4,733 ambiguous action dates. Exact directory candidate associations only; no canonical property, current compliance or monetary amount. Private source archive verified; public projection has its own separate qualification, Blob and application gates."
     },
     {
       "id": "FS-170",
