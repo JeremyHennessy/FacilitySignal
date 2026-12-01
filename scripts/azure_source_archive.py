@@ -52,6 +52,7 @@ KEYS.add("epa-echo-air-emissions-institutional-history")
 KEYS.add("nc-dhsr-acute-licensure-institutional")
 KEYS.add("nc-smfp-2027-recommended-needs")
 KEYS.add("epa-nei-2023-native-healthcare")
+KEYS.add("cms-hpt-enforcement-july-2026")
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
