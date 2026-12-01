@@ -1,0 +1,158 @@
+{
+  "format_version": 1,
+  "scope": "Checkpoint evidence; preparation, candidate acceptance, actual deployment and production provenance are separate gates.",
+  "archive_inventory": {
+    "source_commit": "6f6f6e4f71e8e09cf930ac1669353a42adc20c6a",
+    "run": 46742903004,
+    "job": 142984861077,
+    "artifact": 15537229031,
+    "artifact_sha256": "69d948a0e81990f50bd8054a6cd54814db7d87044ff2ad0e9cb3a314ffb3bd8d",
+    "result": {
+      "mode": "metadata_inventory",
+      "national_and_extension_pointers_unchanged": true,
+      "payload_sha256_recomputed": false,
+      "public_promotion": false,
+      "scope": "pinned completed archive only",
+      "status": "PASS",
+      "totals": {
+        "aggregate_evidence_releases": 15,
+        "aggregate_source_rows_screened": 81144948,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10980888817,
+        "payload_files": 280,
+        "publisher_releases": 81,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118223858,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "writes": 0
+    }
+  },
+  "pages_prepared": {
+    "run": 46743640807,
+    "job": 142987479260,
+    "mode": "legacy",
+    "prepare_status": "PASS",
+    "deploy": "skipped",
+    "live_provenance": "not executed",
+    "artifact": 15540326863,
+    "artifact_sha256": "58b6bdf7cd63ade7af5b2d5ace12fa66c55b352fd47d35b8a039907aea24d8c7",
+    "download_sha256_verified": true,
+    "archive_file_count": 1396,
+    "symlinks_or_hardlinks": 0,
+    "marker_verified": true,
+    "private_database_or_archive_suffixes_observed": 0,
+    "marker": {
+      "format_version": 1,
+      "marker_sha256": "6601efc4994dd9685519a2adaab601a5a99ea3655260474563fe0f27afb8935c",
+      "receipt_sha256": "581595627d4783055ef812f3a7cc6bd10d5e5613adf0b55586f234b51998a79d",
+      "regulatory_files": 1357,
+      "release_sha256": "ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2",
+      "runtime_files_excluding_marker": 1395,
+      "runtime_manifest_sha256": "b4321c57102f9af4203d998cbc0ce211530e1f4a4d83a44c45027ca15be9834e",
+      "scope": "Verified public regulatory delivery bundle; source observations may overlap.",
+      "source_commit": "2b29a27ce1e89ae857daca5311f68f34b63633cd",
+      "source_observations": 2539417,
+      "workflow_attempt": "1",
+      "workflow_run": "46743640807"
+    }
+  },
+  "emtala_candidate": {
+    "pr": 357,
+    "candidate_commit": "31b9a32a66d653cf70a64d17e1b95c721d274672",
+    "merge_commit": "209921ddb1763bd83c22573bb4a7ee65644d6bf2",
+    "run": 46744369451,
+    "job": 142989851911,
+    "artifact": 15539754431,
+    "artifact_sha256": "41703f0d2d947863cdf7369c235e9d7b939d3e48e716006ab6a4cc288d453839",
+    "download_sha256_verified": true,
+    "screenshot_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "emtala_screens_inspected": 28,
+    "screens": [
+      "dossier",
+      "missing",
+      "ambiguous",
+      "unmatched"
+    ],
+    "candidate_status": "PASS",
+    "legacy_pages_deployment_run": 46746396747,
+    "legacy_pages_deployment_status": "success",
+    "live_visual_run": 46746400788,
+    "five_family_preparation_run": 46746400848,
+    "live_acceptance": "not yet established"
+  },
+  "hpt_field_gate": {
+    "run": 46745476749,
+    "job": 142994164397,
+    "result": {
+      "azure_writes": 0,
+      "public_app_deployed": false,
+      "publisher_downloads": 0,
+      "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+      "status": "BLOCKED_PUBLIC_FIELD_DOMAIN",
+      "summary": {
+        "action_categories": {
+          "Administrative Closure": 84,
+          "CAP Request": 2107,
+          "CMP Notice": 29,
+          "Closure Notice": 3869,
+          "Met Requirements": 3620,
+          "Warning Notice": 3646
+        },
+        "action_date_literal_shapes": {
+          "slash_numeric": 13355
+        },
+        "action_date_states": {
+          "ambiguous": 4733,
+          "both_same": 425,
+          "mdy_only": 8197
+        },
+        "blank_fields": {},
+        "candidate_relationships": 2521,
+        "canonical_properties_confirmed": 0,
+        "case_id_shapes": {
+          "digits": 13355
+        },
+        "case_ids_with_multiple_reported_location_tuples": 0,
+        "directory_association_rows": {
+          "multiple_exact_candidates": 3,
+          "no_exact_candidate": 10837,
+          "single_exact_candidate": 2515
+        },
+        "distinct_nonblank_case_ids": 8038,
+        "exact_duplicate_row_excess": 0,
+        "jurisdiction_groups": 53,
+        "maximum_field_lengths": {
+          "Action": 22,
+          "Case_ID": 4,
+          "City": 25,
+          "Date_of_Action": 10,
+          "Hosp_Address": 47,
+          "Hosp_Name": 86,
+          "State": 2
+        },
+        "public_field_domain_exceptions": {
+          "hospital_name": 3
+        },
+        "source_observations": 13355,
+        "stored_rows": 13355
+      }
+    },
+    "diagnostic_pr": 359,
+    "diagnostic_merge_commit": "9582586c17514a1af7f99e53ef1b2c16a3ed9a3e",
+    "diagnostic_main_run": 46746890984,
+    "public_promotion": false
+  }
+}
