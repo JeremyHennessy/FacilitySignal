@@ -128,6 +128,30 @@ def table_shape_metadata(raw):
             "open_table_pending_cell_count":sum(x["cell"] is not None for x in parser.stack)}
 
 
+def normalized_result_probe(raw,normalized,form_digest):
+    """Only diagnose observed publisher markup repairs; never retain report rows."""
+    require(0<len(raw)<=MAX_RESULT and 0<len(normalized)<=MAX_RESULT,"result byte bound")
+    original=Tables();original.feed(raw.decode("utf-8",errors="strict"));original.close()
+    require(0<len(original.tables)<=100 and len(original.stack)==2
+            and all(t["cell"] is None for t in original.stack),"observed incomplete layout shape")
+    repaired=Tables();repaired.feed(normalized.decode("utf-8",errors="strict"));repaired.close()
+    require(not repaired.stack and len(repaired.tables)<=100,"normalized table structure")
+    def signatures(tables):
+        return Counter(hashlib.sha256(json.dumps(t["rows"],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+                       for t in tables if t["rows"])
+    before,after=signatures(original.tables),signatures(repaired.tables)
+    require(not (before-after),"complete table cell parity")
+    result=result_contract(normalized,form_digest)
+    result["status"]="NORMALIZED_RESULT_SHAPE_PROBE"
+    result["original_response_sha256"]=hashlib.sha256(raw).hexdigest()
+    result["original_response_bytes"]=len(raw)
+    result["original_closed_table_count"]=len(original.tables)
+    result["original_unclosed_table_depth"]=len(original.stack)
+    result["complete_raw_table_parity"]=True
+    result["publisher_response_is_malformed"]=True
+    return result
+
+
 def result_contract(raw,form_digest):
     require(0<len(raw)<=MAX_RESULT,"result byte bound")
     parser=Tables();parser.feed(raw.decode("utf-8",errors="strict"));parser.close()

@@ -123,6 +123,21 @@ def probe(control_diagnostic=False):
                 except Exception as exc:
                     reason=shape_stop(exc)
                     metadata=report.table_shape_metadata(raw_result) if reason=="table_structure_bound" else None
+                    if (metadata and metadata["unclosed_table_depth"]==2
+                            and metadata["open_table_pending_cell_count"]==0):
+                        stage="normalized_result_diagnostic"
+                        # Browser HTML parser only, detached document; no script evaluation
+                        # or user-provided markup insertion into the live application.
+                        normalized=page.evaluate("(html) => new DOMParser().parseFromString(html, 'text/html').documentElement.outerHTML",raw_result.decode("utf-8",errors="strict")).encode()
+                        try:
+                            out=report.normalized_result_probe(raw_result,normalized,hashlib.sha256(raw).hexdigest())
+                            out["transport"]="publisher_browser_form"
+                            out["official_same_origin"]=True
+                            return out
+                        except ValueError:
+                            return {"status":"BROWSER_QUERY_STOP","stage":stage,"shape_stop_reason":"normalized_parity_or_shape_stop",
+                                    "table_shape_metadata":metadata,"query_submissions":len(posts),
+                                    "retained_source_rows":0,"azure_writes":0,"public_promotion":False}
                     return {"status":"BROWSER_QUERY_STOP","stage":stage,"shape_stop_reason":reason,"table_shape_metadata":metadata,
                             "response_bytes":len(raw_result),"response_sha256":hashlib.sha256(raw_result).hexdigest(),
                             "query_submissions":len(posts),"retained_source_rows":0,"azure_writes":0,"public_promotion":False}
@@ -138,4 +153,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);m=p.add_mutually_exclusive_group(required=True);m.add_argument("--actual",action="store_true");m.add_argument("--control-diagnostic",action="store_true");args=p.parse_args()
     result=probe(control_diagnostic=args.control_diagnostic)
     print("FACILITYSIGNAL_FS022_BROWSER_RESULT",json.dumps(result,sort_keys=True),flush=True)
-    if result["status"] not in {"RESULT_CONTRACT_PROBE","SUBMIT_CONTROL_DIAGNOSTIC"}:raise SystemExit(1)
+    if result["status"] not in {"RESULT_CONTRACT_PROBE","SUBMIT_CONTROL_DIAGNOSTIC","NORMALIZED_RESULT_SHAPE_PROBE"}:raise SystemExit(1)

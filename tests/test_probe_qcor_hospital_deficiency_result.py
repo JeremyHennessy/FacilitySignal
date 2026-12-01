@@ -20,6 +20,17 @@ class ResultContractTests(unittest.TestCase):
         self.assertEqual(m.table_shape_metadata(raw)["unclosed_table_depth"],1)
         self.assertNotIn("fixture-private",str(m.table_shape_metadata(raw)))
         with self.assertRaisesRegex(ValueError,"table structure bound"):m.result_contract(raw,"0"*64)
+    def test_normalized_probe_requires_exact_complete_table_parity(self):
+        inner=b'<table><tr><th>State</th><th>Deficiency Count</th></tr><tr><td>fixture-private</td><td>17</td></tr></table>'
+        raw=b'<table><table>'+inner
+        repaired=raw+b'</table></table>'
+        r=m.normalized_result_probe(raw,repaired,"0"*64)
+        self.assertTrue(r["complete_raw_table_parity"])
+        self.assertEqual(r["deficiency_header_candidates"],1)
+        self.assertEqual(r["retained_source_rows"],0)
+        self.assertNotIn("fixture-private",str(r))
+        with self.assertRaisesRegex(ValueError,"complete table cell parity"):
+            m.normalized_result_probe(raw,repaired.replace(b'17',b'18'),"0"*64)
     def test_report_metadata_contains_no_row_values(self):
         r=m.result_contract(b'<table><tr><th>State</th><th>Deficiency Count</th></tr><tr><td>fixture-state</td><td>17</td></tr></table>',"0"*64)
         self.assertEqual(r["deficiency_header_candidates"],1)
