@@ -1,0 +1,90 @@
+{
+  "format_version": 1,
+  "scope": "Supplemental derived regulatory delivery inventory. Overlapping public-source projections, not additional publisher observations or distinct inspections/facilities. Not a container-wide inventory or public deployment receipt.",
+  "archive_ledger": "research/azure_archive_inventory_20261126.json",
+  "source_commit": "ba49958456c79d1d7b817a574d4af7c4e869ef69",
+  "release": "ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2",
+  "receipt_sha256": "581595627d4783055ef812f3a7cc6bd10d5e5613adf0b55586f234b51998a79d",
+  "receipt": {
+    "created_from": {
+      "commit": "ba49958456c79d1d7b817a574d4af7c4e869ef69",
+      "run": "bootstrap-46734638148-1"
+    },
+    "domain": "FACILITYSIGNAL_REGULATORY_DELIVERY",
+    "files": [
+      {
+        "bytes": 6811,
+        "path": "index.json",
+        "sha256": "ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2"
+      },
+      {
+        "bytes": 12571106,
+        "path": "cms-certification.zip",
+        "sha256": "da4d10c0623e7f0d83f7376839a295ed9d3f0c6e055685c423a7cd0e3781d499"
+      },
+      {
+        "bytes": 17610587,
+        "path": "cms-nursing-regulatory.zip",
+        "sha256": "802a49ac49268bb39fcade8646fdba8702011d5d939dbeee5d39a72386da2270"
+      },
+      {
+        "bytes": 3492678,
+        "path": "cms-qcor-extension.zip",
+        "sha256": "a57ad932deed92c1621bd12dfee2c99ad9fccb04830be57eef80d082db01cac7"
+      },
+      {
+        "bytes": 3935615,
+        "path": "cms-qcor-hospital.zip",
+        "sha256": "b30a2c11db3a1f0fb636c93396f872e4299e5dab41d16c6e90aaf4992725ec34"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 5,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 5
+      }
+    },
+    "payload_prefix": "CMS Facility Demo/delivery/regulatory/v1/ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2/files",
+    "public_promotion": false,
+    "release": "ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2",
+    "sha256_readback": true,
+    "status": "COMPLETE"
+  },
+  "source_observations": 2539417,
+  "shards": 1353,
+  "payload_files": 5,
+  "payload_bytes": 37616797,
+  "workflow_run": 46734638148,
+  "archive_job": 142956336485,
+  "independent_restore_job": 142957339258,
+  "archive_artifact": {
+    "id": 15536185361,
+    "digest": "sha256:edc0a959c443cd5d0a9b1ab921b7ef3ccde80e1e5fd9988f803f2746bbab543c"
+  },
+  "independent_artifact": {
+    "id": 15536370285,
+    "digest": "sha256:dd842440a13f2ec620313b18d3f7eee6d55441afc141fd39808ca917666682c3"
+  },
+  "independent_restore": {
+    "inventory": {
+      "files": 5,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 5
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "581595627d4783055ef812f3a7cc6bd10d5e5613adf0b55586f234b51998a79d",
+    "release": "ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2",
+    "shards": 1353,
+    "source_observations": 2539417,
+    "status": "PASS"
+  },
+  "public_promotion": false
+}
