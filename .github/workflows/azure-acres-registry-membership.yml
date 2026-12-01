@@ -1,0 +1,65 @@
+name: FacilitySignal private ACRES registry membership
+on:
+  pull_request:
+    paths:
+      - scripts/archive_acres_registry_membership.py
+      - tests/test_acres_registry_membership.py
+      - .github/workflows/azure-acres-registry-membership.yml
+      - scripts/azure_source_archive.py
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_acres_registry_membership.py
+      - tests/test_acres_registry_membership.py
+      - .github/workflows/azure-acres-registry-membership.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-acres-private-membership
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - run: python -m unittest discover -s tests -p test_acres_registry_membership.py -v
+      - name: Actual publisher sample, no private inputs or retained rows
+        if: github.event_name == 'pull_request'
+        run: python -c 'import json; from scripts.archive_acres_registry_membership import qualify_sample; print("FACILITYSIGNAL_ACRES_SAMPLE",json.dumps(qualify_sample(),sort_keys=True))'
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Qualify public membership and recover exact private projection
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_acres_registry_membership --receipt "$RUNNER_TEMP/acres-membership-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acres-registry-membership-receipt
+          path: ${{ runner.temp }}/acres-membership-receipt.json
+          retention-days: 7
+          if-no-files-found: error
