@@ -1,0 +1,52 @@
+name: CMS EMTALA pinned vocabulary diagnostic
+on:
+  pull_request:
+    paths:
+      - scripts/diagnose_cms_emtala_vocabulary.py
+      - tests/test_diagnose_cms_emtala_vocabulary.py
+      - .github/workflows/cms-emtala-vocabulary-diagnostic.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/diagnose_cms_emtala_vocabulary.py
+      - tests/test_diagnose_cms_emtala_vocabulary.py
+      - .github/workflows/cms-emtala-vocabulary-diagnostic.yml
+permissions:
+  contents: read
+concurrency:
+  group: cms-emtala-vocabulary-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_diagnose_cms_emtala_vocabulary.py -v
+  diagnose:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: One bounded diagnostic of the exact failed workbook; aggregate only
+        run: python -m scripts.diagnose_cms_emtala_vocabulary --receipt "$RUNNER_TEMP/emtala-vocabulary-diagnostic.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emtala-vocabulary-diagnostic-receipt
+          path: ${{ runner.temp }}/emtala-vocabulary-diagnostic.json
+          retention-days: 14
+          if-no-files-found: error
