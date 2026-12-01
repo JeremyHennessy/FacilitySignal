@@ -244,6 +244,11 @@ def source_matches(rec,pin,national):
             require(p["kind"]=="epa_frs_selected_registry_projection" and s["stored_rows"]==restored["restored_registry_rows"]==pin["observations"] and s["candidate_pair_rows"]==restored["restored_candidate_pairs"]==s["one_to_one_candidate_pairs"]+s["ambiguous_candidate_pairs"] and s["confirmed_current_compliance"]==s["confirmed_property_links"]==s["retained_names_addresses_contacts_coordinates"]==s["retained_program_identifiers"]==0,"FRS candidate scope")
         else:
             require(p["kind"]=="usaspending_new_contract_award_cohort" and s["stored_rows"]==p["independent_award_count"]==restored["restored_awards"]==pin["observations"] and sum(s["base_date_counts"].values())==s["stored_rows"] and s["confirmed_active_opportunities"]==s["confirmed_facility_relationships"]==s["recipient_identifiers_retained"]==0,"contract cohort scope")
+    if pin["key"]=="cms-hpt-enforcement-july-2026":
+        proof=json.loads((ROOT/"research/cms_hpt_enforcement_receipt_20261201.json").read_text())
+        z=proof["independent_readback"];arch=proof["archive"];s=rec["summary"]
+        require(rec==arch["receipt"]==z["receipt"] and proof["run"]==pin["run"] and proof["archive_job"]==pin["job"] and z["status"]==arch["status"]=="PASS" and z["independent_sqlite_reconciliation"] is True and z["publisher_downloads"]==0 and arch["publisher_downloads"]==1,"HPT exact recovered receipt")
+        require(s["source_observations"]==s["stored_rows"]==pin["observations"]==sum(s["action_categories"].values())==sum(s["action_date_states"].values())==sum(s["directory_association_rows"].values()) and s["canonical_properties_confirmed"]==0 and s["public_promotion"] is False,"HPT source grain and candidate scope")
     if pin["kind"]=="supplemental_numeric":
         s=rec["summary"];require(s["source_index_key"]==src.SUPPLEMENTAL_NUMERIC_PARENTS[pin["key"]] and s["source_index_publisher_sha256"]==pin["source_sha256"] and s["source_index_sha256"]==pin["parent_database_sha256"] and s["supplemental_numeric_rows"]==pin["observations"] and s["new_publisher_release"] is False and s["alpha_values_retained"]==0,"supplemental lineage")
         if pin["key"] in src.HISTORICAL_NUMERIC_YEARS:
