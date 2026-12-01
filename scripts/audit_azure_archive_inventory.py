@@ -249,6 +249,11 @@ def source_matches(rec,pin,national):
         z=proof["independent_readback"];arch=proof["archive"];s=rec["summary"]
         require(rec==arch["receipt"]==z["receipt"] and proof["run"]==pin["run"] and proof["archive_job"]==pin["job"] and z["status"]==arch["status"]=="PASS" and z["independent_sqlite_reconciliation"] is True and z["publisher_downloads"]==0 and arch["publisher_downloads"]==1,"HPT exact recovered receipt")
         require(s["source_observations"]==s["stored_rows"]==pin["observations"]==sum(s["action_categories"].values())==sum(s["action_date_states"].values())==sum(s["directory_association_rows"].values()) and s["canonical_properties_confirmed"]==0 and s["public_promotion"] is False,"HPT source grain and candidate scope")
+    if pin["key"]=="cms-hpt-cmp-notice-index":
+        proof=json.loads((ROOT/"research/cms_hpt_cmp_notice_index_receipt_20261201.json").read_text())
+        z=proof["independent_readback"];arch=proof["archive"];s=rec["summary"]
+        require(rec==arch["receipt"]==z["receipt"] and proof["run"]==pin["run"] and proof["archive_job"]==pin["job"] and z["status"]==arch["status"]=="PASS" and z["independent_sqlite_reconciliation"] is True and z["publisher_downloads"]==0 and arch["publisher_downloads"]==1,"CMP exact recovered receipt")
+        require(s["source_observations"]==s["stored_rows"]==s["notice_index_rows"]==pin["observations"]==28 and s["action_date_mentions"]==29 and s["pdf_path_qualified_references"]==27 and s["unresolved_document_references"]==2 and s["pdfs_retrieved"]==s["monetary_amounts_retained"]==s["confirmed_property_links"]==0 and s["public_promotion"] is False,"CMP separate historical index grain")
     if pin["kind"]=="supplemental_numeric":
         s=rec["summary"];require(s["source_index_key"]==src.SUPPLEMENTAL_NUMERIC_PARENTS[pin["key"]] and s["source_index_publisher_sha256"]==pin["source_sha256"] and s["source_index_sha256"]==pin["parent_database_sha256"] and s["supplemental_numeric_rows"]==pin["observations"] and s["new_publisher_release"] is False and s["alpha_values_retained"]==0,"supplemental lineage")
         if pin["key"] in src.HISTORICAL_NUMERIC_YEARS:
