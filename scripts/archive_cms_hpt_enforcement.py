@@ -84,7 +84,7 @@ def directory_map(docs):
     out = defaultdict(set)
     for source, doc in docs.items():
         for row in doc["records"]:
-            key = exact_key(row["name"], row["address"] or "", row["city"], row["state"])
+            key = exact_key(row["name"] or "", row["address"] or "", row["city"] or "", row["state"] or "")
             if key is not None:
                 require(hospital.key_ok(row["ccn"], row["state"]), "directory identity")
                 out[key].add((source, row["state"], row["ccn"]))
