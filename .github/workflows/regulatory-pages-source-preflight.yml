@@ -1,0 +1,37 @@
+name: FacilitySignal Pages deployment source preflight
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/regulatory-pages-source-preflight.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: read
+jobs:
+  inspect:
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read Pages configuration without modifying it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{build_type,source,html_url,status}' > "$RUNNER_TEMP/pages-source.json"
+          cat "$RUNNER_TEMP/pages-source.json"
+          python - "$RUNNER_TEMP/pages-source.json" <<'PY'
+          import json, sys
+          x = json.load(open(sys.argv[1]))
+          if x.get("build_type") not in ("legacy", "workflow"):
+              raise SystemExit("Unknown Pages deployment source; no cutover authorized")
+          print("FACILITYSIGNAL_PAGES_SOURCE " + json.dumps(x, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facilitysignal-pages-source-preflight
+          path: ${{ runner.temp }}/pages-source.json
+          retention-days: 14
+          if-no-files-found: error
