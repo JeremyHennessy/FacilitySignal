@@ -1,13 +1,14 @@
 name: FacilitySignal ACRES bounded transport diagnostic
 on:
   pull_request:
+    types: [opened]
     paths:
       - scripts/diagnose_acres_registry_transport.py
       - .github/workflows/diagnose-acres-registry-transport.yml
 permissions:
   contents: read
 concurrency:
-  group: facilitysignal-acres-private-membership
+  group: facilitysignal-acres-bounded-diagnostic
   cancel-in-progress: false
 jobs:
   diagnose:
