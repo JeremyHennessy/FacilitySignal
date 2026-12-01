@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from urllib.parse import urlsplit
 from scripts import probe_qcor_hospital_deficiency_result as report
 from scripts.qualify_qcor_hospital_deficiency_contract import URL, require
@@ -18,7 +19,11 @@ def choose_submit(labels):
     require(len(matches)==1,"one recognized public report submit control")
     return matches[0]
 
-def probe():
+def safe_control_label(label):
+    value=" ".join(label.split())
+    return value if re.fullmatch(r"[A-Za-z0-9 /&()_-]{1,60}",value) else None
+
+def probe(control_diagnostic=False):
     stage="browser_setup"
     try:
         from playwright.sync_api import sync_playwright
@@ -63,6 +68,18 @@ def probe():
                 stage="report_submit_control"
                 submits=f.locator('input[type="submit"]:visible, button[type="submit"]:visible')
                 labels=submits.evaluate_all("(els) => els.map(e=>e.tagName==='INPUT'?e.value:e.textContent||'')")
+                if control_diagnostic:
+                    meta=submits.evaluate_all("""els => els.map(e => ({
+                        tag:e.tagName.toLowerCase(), type:e.type,
+                        named:!!e.name, disabled:e.disabled,
+                        form_overrides:['formaction','formmethod','formenctype','formtarget','formnovalidate'].filter(a=>e.hasAttribute(a)),
+                        inline_handler:e.hasAttribute('onclick')
+                    }))""")
+                    require(len(meta)==len(labels)<=12 and not posts,"bounded controls, no prior submit")
+                    for item,label in zip(meta,labels):
+                        item["label"]=safe_control_label(label)
+                    return {"status":"SUBMIT_CONTROL_DIAGNOSTIC","source_id":"FS-022","source_sha256":hashlib.sha256(raw).hexdigest(),
+                            "controls":meta,"query_submissions":0,"retained_source_rows":0,"azure_writes":0,"public_promotion":False}
                 index=choose_submit(labels)
                 require(not posts,"unexpected prior submission")
                 stage="one_report_query"
@@ -85,7 +102,7 @@ def probe():
         return {"status":"BROWSER_QUERY_STOP","stage":stage,"retained_source_rows":0,"azure_writes":0,"public_promotion":False}
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--actual",action="store_true",required=True);p.parse_args()
-    result=probe()
+    p=argparse.ArgumentParser(description=__doc__);m=p.add_mutually_exclusive_group(required=True);m.add_argument("--actual",action="store_true");m.add_argument("--control-diagnostic",action="store_true");args=p.parse_args()
+    result=probe(control_diagnostic=args.control_diagnostic)
     print("FACILITYSIGNAL_FS022_BROWSER_RESULT",json.dumps(result,sort_keys=True),flush=True)
-    if result["status"]!="RESULT_CONTRACT_PROBE":raise SystemExit(1)
+    if result["status"] not in {"RESULT_CONTRACT_PROBE","SUBMIT_CONTROL_DIAGNOSTIC"}:raise SystemExit(1)
