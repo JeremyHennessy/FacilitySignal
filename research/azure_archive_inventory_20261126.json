@@ -2380,18 +2380,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "nc-dhsr-acute-licensure-institutional",
+      "source_sha256": "77cdb699da90b135b0ceab5344c208d85bb8c608ff8097c4d377774c0783bacd",
+      "kind": "publisher",
+      "observations": 276,
+      "run": 46629349779,
+      "job": 142579596071,
+      "files": [
+        {
+          "bytes": 143360,
+          "path": "projection.sqlite3",
+          "sha256": "2f8d48502a30d796e4a267f009764fc5d16106ea82deaadb7f704fa1a4465604"
+        },
+        {
+          "bytes": 4174,
+          "path": "audit.json",
+          "sha256": "e29ffe6e68aeeba6cb0e741f042abb5653f5acbcd61f2ce4c906523dc50ace6b"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 77,
-    "source_observations": 118161974,
+    "publisher_releases": 78,
+    "source_observations": 118162250,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 272,
-    "payload_bytes": 10973711110,
+    "payload_files": 274,
+    "payload_bytes": 10973858644,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

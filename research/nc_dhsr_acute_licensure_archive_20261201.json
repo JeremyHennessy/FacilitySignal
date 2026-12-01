@@ -1,0 +1,162 @@
+{
+  "workflow_run": 46629349779,
+  "workflow_job": 142579596071,
+  "executed_commit": "31724d51b0cd346f7ec8b48c3c326bedaa94018c",
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_capacity_fields": 871,
+    "restored_observations": 276,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 143360,
+        "path": "projection.sqlite3",
+        "sha256": "2f8d48502a30d796e4a267f009764fc5d16106ea82deaadb7f704fa1a4465604"
+      },
+      {
+        "bytes": 4174,
+        "path": "audit.json",
+        "sha256": "e29ffe6e68aeeba6cb0e741f042abb5653f5acbcd61f2ce4c906523dc50ace6b"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "nc-dhsr-acute-licensure-institutional",
+    "payload_prefix": "CMS Facility Demo/source-releases/nc-dhsr-acute-licensure-institutional/v1/77cdb699da90b135b0ceab5344c208d85bb8c608ff8097c4d377774c0783bacd/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "catalog": "https://info.ncdhhs.gov/DHSR/ahc/listings.html",
+      "identity": {
+        "projector_version": 1,
+        "sources": [
+          {
+            "header_sha256": "909f4da68e8c32c603c63e6af900fa23d1a39198160b93f618e4b9a49904c86f",
+            "kind": "ambulatory_surgical",
+            "sha256": "f585bee409bb8e44a7b87ccff361599507d8b6627d0945fa003edd77cbde841b",
+            "url": "https://info.ncdhhs.gov/dhsr/data/Aslist.xlsx?ver=2.3"
+          },
+          {
+            "header_sha256": "25365843db39289ce8ae943254ea1bb1e77fa7b30588d4202d7834cca1acd3cc",
+            "kind": "hospital",
+            "sha256": "10c1f948c60942ec74b0cd45c769e730ba2502104e8a86da96ec18786b281a00",
+            "url": "https://info.ncdhhs.gov/dhsr/data/hllist.xlsx?ver=2.7"
+          }
+        ]
+      },
+      "kind": "nc_dhsr_acute_licensure_exact_edition_pair",
+      "publisher_use": "official institutional listing for spreadsheet/database use; private restricted projection only",
+      "retrieved_at": "2026-12-01T10:43:32.307386+00:00",
+      "reuse_review": "pending",
+      "sha256": "77cdb699da90b135b0ceab5344c208d85bb8c608ff8097c4d377774c0783bacd",
+      "sources": [
+        {
+          "bytes": 43937,
+          "kind": "hospital",
+          "sha256": "10c1f948c60942ec74b0cd45c769e730ba2502104e8a86da96ec18786b281a00",
+          "url": "https://info.ncdhhs.gov/dhsr/data/hllist.xlsx?ver=2.7",
+          "validators": {
+            "ETag": "\"a4ce93e946cdd1:0\"",
+            "Last-Modified": "Wed, 04 Nov 2026 19:39:45 GMT"
+          }
+        },
+        {
+          "bytes": 42054,
+          "kind": "ambulatory_surgical",
+          "sha256": "f585bee409bb8e44a7b87ccff361599507d8b6627d0945fa003edd77cbde841b",
+          "url": "https://info.ncdhhs.gov/dhsr/data/Aslist.xlsx?ver=2.3",
+          "validators": {
+            "ETag": "\"8555ce15946cdd1:0\"",
+            "Last-Modified": "Wed, 04 Nov 2026 19:38:36 GMT"
+          }
+        }
+      ]
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "77cdb699da90b135b0ceab5344c208d85bb8c608ff8097c4d377774c0783bacd",
+    "status": "COMPLETE",
+    "summary": {
+      "capacity_field_counts": {
+        "ambulatory_surgical:endoscopy rooms": 157,
+        "hospital:ambulatory surgery rooms": 119,
+        "hospital:c section rooms": 119,
+        "hospital:endoscopy rooms": 119,
+        "hospital:general beds": 119,
+        "hospital:open heart surgery rooms": 119,
+        "hospital:shared inpatient ambulatory surgery rooms": 119
+      },
+      "capacity_field_observations": 871,
+      "capacity_unit_qualification": false,
+      "confirmed_site_or_parcel_links": 0,
+      "contact_or_person_fields_retained": 0,
+      "distinct_six_digit_provider_literals": 113,
+      "facility_address_retained": false,
+      "facility_name_retained": false,
+      "fid_equivalence": false,
+      "provider_ccn_equivalence": false,
+      "provider_number_states": {
+        "missing": 2,
+        "not_in_source": 157,
+        "six_digit_source_literal": 117
+      },
+      "public_promotion": false,
+      "raw_source_retained": false,
+      "retained_capacity_columns": [
+        "source_kind",
+        "source_row",
+        "source_column",
+        "reported_label",
+        "native_number_text",
+        "native_type"
+      ],
+      "retained_observation_columns": [
+        "source_kind",
+        "source_row",
+        "license_literal",
+        "site_address_literal",
+        "site_city_literal",
+        "site_state_literal",
+        "site_postal_literal",
+        "provider_number_literal",
+        "provider_number_state"
+      ],
+      "scope": "Source-native institutional license and explicitly labelled site-address observations; distinct source row grain. Provider number remains source literal; capacity values are reported native fields without installation, operating status or unit equivalence claims. No canonical property or owner links.",
+      "site_label": "site address",
+      "source_record_rows": 283,
+      "source_row_dispositions": {
+        "ambulatory_surgical": {
+          "excluded_identity_shape": 7,
+          "retained": 157
+        },
+        "hospital": {
+          "retained": 119
+        }
+      },
+      "stored_rows": 276,
+      "stored_rows_by_source": {
+        "ambulatory_surgical": 157,
+        "hospital": 119
+      }
+    },
+    "total_bytes": 147534
+  },
+  "status": "PASS",
+  "existing_release_reused": false,
+  "publisher_workbooks_acquired": 2
+}

@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 77,
-    "source_observations": 118161974,
+    "publisher_releases": 78,
+    "source_observations": 118162250,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 272,
-    "payload_bytes": 10973711110,
+    "payload_files": 274,
+    "payload_bytes": 10973858644,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -3530,6 +3530,16 @@
         "screened_observations": 3,
         "receipt_run": 46496459256
       }
+    },
+    {
+      "storage": "additional_private_publisher_projection",
+      "evidence": {
+        "key": "nc-dhsr-acute-licensure-institutional",
+        "source_sha256": "77cdb699da90b135b0ceab5344c208d85bb8c608ff8097c4d377774c0783bacd",
+        "kind": "publisher",
+        "observations": 276,
+        "receipt_run": 46629349779
+      }
     }
   ],
   "public_and_research_evidence": {
@@ -3544,11 +3554,11 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "d6d8bd50a995b6f641a8a7336e4361b849ca290e",
+  "baseline_commit": "31724d51b0cd346f7ec8b48c3c326bedaa94018c",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "446faef965c08896b1f0ea31d56c2cf83b37cc38",
-    "research/azure_archive_inventory_20261126.json": "2858fbad5976da3097cd685bbd611f427b8350b7",
+    "research/coverage_status.json": "dbfc387118fbbcd46d1bd8b742df601b50a05dc9",
+    "research/azure_archive_inventory_20261126.json": "91612a2162b7dc1bd133d83c225d9c515f8ebd97",
     "research/private_source_register_receipt_map_20261126.json": "275009d9b8d2c35831e2a692dbb0fa429aafe24b",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
@@ -3587,7 +3597,8 @@
     "DOL OSHA enforcement refresh 46556788418 / 142333941301 independently restored exact new aggregate receipt; 18,513,154 screened source rows; no retained event rows or identifiers; prior edition preserved. 268-file audit pending.",
     "268-file metadata audit 46558049439 / 142338173722 PASS; NC no-review/exemption 46584475241 / 142426959332 recovered 246 observations and two payloads. Cross-register FID overlap 46584893648 / 142428347659 PASS: 12 exact shared literals, no retained joins. 270-file audit pending.",
     "270-file metadata audit 46592495246 / 142453705316 PASS; ECHO exact-edition 46600197105 / 142479309670 recovered 14,073 annual observations, 94 exact registry literals, 27 unqualified unit literals. 272-file audit pending. NC licensure workbook structural 46600669186 PASS; header identity unqualified, zero retained rows.",
-    "272-file actual consolidated metadata inventory 46601519025 / 142483841075 PASS; exact archived counts unchanged, no writes or full hash recomputation. ECHO native unit/grain review 46617155698 PASS: 27 E-GGRT MTCO2e spelling candidates and 560 projected multi-observation groups; no conversion or deduplication. NC actual row profile 46617424288 PASS: 119 hospital and 164 ASC license observations; site tuple mapping ambiguous, no archive. See research/echo_nc_native_semantic_evidence_20261201.json."
+    "272-file actual consolidated metadata inventory 46601519025 / 142483841075 PASS; exact archived counts unchanged, no writes or full hash recomputation. ECHO native unit/grain review 46617155698 PASS: 27 E-GGRT MTCO2e spelling candidates and 560 projected multi-observation groups; no conversion or deduplication. NC actual row profile 46617424288 PASS: 119 hospital and 164 ASC license observations; site tuple mapping ambiguous, no archive. See research/echo_nc_native_semantic_evidence_20261201.json.",
+    "NC acute institutional licensure exact recovered edition pair: 276 source observations, 871 separate capacity fields, two payloads 147534 bytes; original register unchanged; 274-file audit pending."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
