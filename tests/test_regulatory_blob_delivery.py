@@ -178,5 +178,64 @@ class RegulatoryBlobTests(unittest.TestCase):
             m.validate_index(idx)
 
 
+    def test_extended_edition_preserves_original_release_and_rejects_partial_scope(self):
+        extra = self.root / "emtala-candidate"
+        (extra / "shards").mkdir(parents=True)
+        raw = m.a.encode({"fixture": "emtala", "rows": [1, 2]})
+        (extra / "shards/AA-0.json").write_bytes(raw)
+        manifest = m.a.encode({"shards": {"AA-0": {"bytes": len(raw), "sha256": m.digest(raw)}}})
+        (extra / "manifest.json").write_bytes(manifest)
+        extra_spec = (m.digest(manifest), 2, "unused", "unused", 1)
+        old = self.publish("original")
+        def qualify(root, name):
+            m.members_on_disk(root, name)
+            return {"manifest_sha256": m.all_specs()[name][0], "source_observations": 2,
+                    "shards": 1, "summary": {"fixture_rows": 2}}
+        with patch.object(m, "EMTALA_SPEC", extra_spec), patch.object(m, "qualification", side_effect=qualify):
+            stage = self.root / "extended-stage"
+            idx, release = m.build(self.fixture, stage, extra)
+            self.assertNotEqual(release, self.release)
+            self.assertEqual(idx["source_observations"], 10)
+            self.assertEqual(idx["shards"], 5)
+            self.assertEqual(set(idx["packs"]), set(self.pins) | {m.EMTALA_NAME})
+            for k in self.pins:
+                self.assertEqual(idx["packs"][k], self.index["packs"][k])
+            extended = m.publish(self.store, stage, idx, release, self.root / "extended",
+                                 "bootstrap-124-1", "b" * 40)
+            self.assertEqual(extended["payload_files"], 6)
+            self.assertEqual(m.restore(self.store, release, self.root / "extended-read")["source_observations"], 10)
+            restored_old = m.restore(self.store, self.release, self.root / "old-read")
+            self.assertEqual(restored_old["receipt_sha256"], old["receipt_sha256"])
+            self.assertEqual(restored_old["source_observations"], 8)
+            invalid = json.loads(json.dumps(idx))
+            del invalid["packs"]["cms-certification"]
+            with self.assertRaises(ValueError):
+                m.validate_index(invalid)
+
+    def test_emtala_adapter_preserves_overlap_and_missingness(self):
+        q = {"status":"PASS","manifest_sha256":m.EMTALA_SPEC[0],"shards":390,
+             "source_rows":11772,"source_sha256":m.EMTALA_SOURCE,"source_event_keys":4822,
+             "source_ccn_state_keys":2665,"row_kinds":{"tag":11772},
+             "directory_association_rows":{"single":10880,"multiple":4,"none":888},
+             "hospital_overlap_rows":{"exact_hospital_event_key_rows":11772,"exact_hospital_structured_finding_key_rows":11772},
+             "missing_survey_type_rows":22,"suppressed_unreviewed_description_rows":0,
+             "narrative_fields":0,"canonical_properties_confirmed":0}
+        # Use the unmocked adapter while isolating only the subprocess/bytes boundary.
+        real = self.qual
+        real.stop()
+        try:
+            with patch.object(m, "members_on_disk"), patch.object(m.subprocess, "run") as proc:
+                proc.return_value.stdout = "EMTALA_RECORD_RECHECK " + json.dumps(q)
+                out = m.qualification(self.root, m.EMTALA_NAME)
+                self.assertEqual(out["summary"]["qualified_candidate_commit"], m.EMTALA_CANDIDATE)
+                self.assertEqual(out["summary"]["missing_survey_type_rows"],22)
+                self.assertIn("--verify",proc.call_args.args[0])
+                q["hospital_overlap_rows"]["exact_hospital_event_key_rows"] = 11771
+                proc.return_value.stdout = "EMTALA_RECORD_RECHECK " + json.dumps(q)
+                with self.assertRaises(ValueError):
+                    m.qualification(self.root,m.EMTALA_NAME)
+        finally:
+            real.start()
+
 if __name__ == "__main__":
     unittest.main()

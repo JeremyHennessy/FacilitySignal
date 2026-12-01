@@ -30,6 +30,16 @@ PACKS = {
     "cms-qcor-extension": ("4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5", 628073, "build_cms_qcor_extension_regulatory", "CMS_QCOR_EXTENSION_CANDIDATE_RECHECK", 296),
     "cms-certification": ("08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d", 799990, "build_cms_certification_regulatory", "CMS_CERTIFICATION_CANDIDATE_RECHECK", 222),
 }
+EMTALA_NAME = "cms-qcor-emtala"
+EMTALA_SPEC = ("3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713", 11772, "build_cms_emtala_regulatory", "EMTALA_RECORD_RECHECK", 390)
+EMTALA_CANDIDATE = "d5bbcf1311c5e1f4e569d8a75d88a144727e7213"
+EMTALA_SOURCE = "a7ce02e260fb2b2bcbb5838bb3dff97b34674347e2f1c21840386a82e3cb212b"
+
+
+def all_specs():
+    return {**PACKS, EMTALA_NAME: EMTALA_SPEC}
+
+
 MAX_MANIFEST = 1024 * 1024
 MAX_SHARD = 64 * 1024 * 1024
 MAX_ARCHIVE = 512 * 1024 * 1024
@@ -54,7 +64,7 @@ def decode(data):
 
 
 def safe_name(name, directory=False):
-    names = "|".join(re.escape(p + ".zip") for p in PACKS)
+    names = "|".join(re.escape(p + ".zip") for p in all_specs())
     suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
     require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
     return name
@@ -79,7 +89,7 @@ class RegulatoryAzure(a.Azure):
 
 
 def manifest_members(raw, name):
-    pin, _, _, _, count = PACKS[name]
+    pin, _, _, _, count = all_specs()[name]
     require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
     manifest = decode(raw)
     shards = manifest["shards"]
@@ -106,9 +116,9 @@ def members_on_disk(root, name):
 
 
 def qualification(root, name):
-    pin, rows, module, label, count = PACKS[name]
+    pin, rows, module, label, count = all_specs()[name]
     members_on_disk(root, name)
-    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify-candidate", str(root)],
+    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name == EMTALA_NAME else "--verify-candidate", str(root)],
                             cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
     lines = [x[len(label)+1:] for x in result.stdout.splitlines() if x.startswith(label + " ")]
     require(len(lines) == 1, "missing independent source qualification")
@@ -129,6 +139,13 @@ def qualification(root, name):
         detail = {k: q[k] for k in ("registry_counts", "directory_candidate_pairs", "iqies_termination_date_states", "suppressed_field_values")}
         n = q["source_rows"]
         require(sum(detail["registry_counts"].values()) == n, "registry summary reconciliation")
+    elif name == EMTALA_NAME:
+        n = q["source_rows"]
+        require(q["source_sha256"] == EMTALA_SOURCE and q["missing_survey_type_rows"] == 22 and q["narrative_fields"] == 0 and q["canonical_properties_confirmed"] == 0, "EMTALA source and missingness pin")
+        require(q["hospital_overlap_rows"] == {"exact_hospital_event_key_rows": n, "exact_hospital_structured_finding_key_rows": n}, "EMTALA overlap reconciliation")
+        require(q["directory_association_rows"] == {"single": 10880, "multiple": 4, "none": 888} and q["source_event_keys"] == 4822 and q["source_ccn_state_keys"] == 2665, "EMTALA association reconciliation")
+        detail = {k: q[k] for k in ("source_sha256", "source_rows", "source_event_keys", "source_ccn_state_keys", "row_kinds", "directory_association_rows", "hospital_overlap_rows", "missing_survey_type_rows", "suppressed_unreviewed_description_rows", "narrative_fields", "canonical_properties_confirmed")}
+        detail["qualified_candidate_commit"] = EMTALA_CANDIDATE
     else:
         raise ValueError("unqualified pack")
     require(n == rows, "source population")
@@ -156,7 +173,7 @@ def unpack(archive, name, output):
     with zipfile.ZipFile(archive) as z:
         entries = z.infolist()
         names = [i.filename for i in entries]
-        require(len(names) == len(set(names)) == PACKS[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        require(len(names) == len(set(names)) == all_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
         mi = z.getinfo("manifest.json")
         require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
         members = manifest_members(z.read(mi), name)
@@ -175,27 +192,30 @@ def unpack(archive, name, output):
 
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
-    require(set(index["packs"]) == set(PACKS), "release pack set")
+    names = set(index["packs"])
+    require(names in (set(PACKS), set(all_specs())), "release pack set")
+    specs = {k: all_specs()[k] for k in names}
     for name, item in index["packs"].items():
-        pin, rows, _, _, count = PACKS[name]
+        pin, rows, _, _, count = specs[name]
         require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")
         q, f = item["qualification"], item["archive"]
         require(q["manifest_sha256"] == pin and q["source_observations"] == rows and q["shards"] == count and type(q["summary"]) is dict, "qualification index pin")
         require(set(f) == {"path", "bytes", "sha256"} and f["path"] == name + ".zip" and type(f["bytes"]) is int and 0 < f["bytes"] <= MAX_ARCHIVE and re.fullmatch(HASH, f["sha256"]), "archive file pin")
-    require(index["source_observations"] == sum(p[1] for p in PACKS.values()) and index["shards"] == sum(p[4] for p in PACKS.values()), "index totals")
+    require(index["source_observations"] == sum(p[1] for p in specs.values()) and index["shards"] == sum(p[4] for p in specs.values()), "index totals")
     require(sum(v["archive"]["bytes"] for v in index["packs"].values()) <= MAX_TOTAL, "release byte bound")
 
 
-def build(root, stage):
+def build(root, stage, emtala_pack=None):
     stage.mkdir(mode=0o700)
+    specs = PACKS if emtala_pack is None else all_specs()
     items = {}
-    for name in sorted(PACKS):
-        p = root / "web" / name
+    for name in sorted(specs):
+        p = emtala_pack if name == EMTALA_NAME else root / "web" / name
         q = qualification(p, name)
         f = pack(p, name, stage / (name + ".zip"))
         items[name] = {"archive": f, "qualification": q}
     index = {"format_version": 1, "domain": DOMAIN, "scope": "overlapping source observations; not unique inspections, facilities or current compliance",
-             "packs": items, "source_observations": sum(p[1] for p in PACKS.values()), "shards": sum(p[4] for p in PACKS.values())}
+             "packs": items, "source_observations": sum(p[1] for p in specs.values()), "shards": sum(p[4] for p in specs.values())}
     validate_index(index)
     raw = a.encode(index)
     require(len(raw) <= MAX_MANIFEST, "index size bound")
@@ -204,7 +224,7 @@ def build(root, stage):
 
 
 def records(index, index_pin):
-    return [index_pin] + [index["packs"][k]["archive"] for k in sorted(PACKS)]
+    return [index_pin] + [index["packs"][k]["archive"] for k in sorted(index["packs"])]
 
 
 def restore_payloads(store, release, output):
@@ -303,7 +323,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--release")
+    parser.add_argument("--emtala-pack", type=Path, help="exact independently staged EMTALA candidate pack (new immutable edition)")
+    parser.add_argument("--expected-release", help="qualified same-run release pin for publication")
     args = parser.parse_args()
+    require(args.expected_release is None or (args.mode == "publish" and re.fullmatch(HASH, args.expected_release)), "expected release option")
+    require(args.mode != "publish" or args.emtala_pack is None or args.expected_release is not None, "extended edition requires prior candidate release pin")
     os.umask(0o077)
     require(not args.output.exists() and not args.receipt.exists() and not args.output.resolve().is_relative_to(ROOT) and not args.receipt.resolve().is_relative_to(ROOT), "external fresh stage required")
     try:
@@ -311,7 +335,7 @@ def main():
             require(args.release is None, "no release argument")
             with tempfile.TemporaryDirectory(prefix="regulatory-local-") as td:
                 temp = Path(td)
-                index, release = build(ROOT, temp / "stage")
+                index, release = build(ROOT, temp / "stage", args.emtala_pack)
                 args.output.mkdir()
                 (args.output / "web").mkdir()
                 for name, item in sorted(index["packs"].items()):
@@ -327,10 +351,11 @@ def main():
                     require(args.release is None, "no release argument")
                     with tempfile.TemporaryDirectory(prefix="regulatory-delivery-") as td:
                         stage = Path(td) / "stage"
-                        index, release = build(ROOT, stage)
+                        index, release = build(ROOT, stage, args.emtala_pack)
+                        require(args.expected_release is None or release == args.expected_release, "qualified release changed before publication")
                         result = publish(store, stage, index, release, args.output, run, commit)
                 else:
-                    require(args.release is not None, "release required")
+                    require(args.release is not None and args.emtala_pack is None, "restore release only")
                     result = restore(store, args.release, args.output)
             finally:
                 store.close()
