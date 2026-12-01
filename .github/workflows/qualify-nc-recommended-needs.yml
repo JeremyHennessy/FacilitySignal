@@ -1,0 +1,31 @@
+name: FacilitySignal NC recommended 2027 needs qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_nc_recommended_needs.py
+      - tests/test_nc_recommended_needs.py
+      - .github/workflows/qualify-nc-recommended-needs.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/qualify_nc_recommended_needs.py
+      - tests/test_nc_recommended_needs.py
+      - .github/workflows/qualify-nc-recommended-needs.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pdfplumber==0.11.8 openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_nc_recommended_needs.py -v
+      - name: Actual draft publisher PDF qualification only, no retained source artifact
+        if: github.event_name == 'pull_request'
+        run: python -m scripts.qualify_nc_recommended_needs
