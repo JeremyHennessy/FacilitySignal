@@ -1,0 +1,26 @@
+name: FacilitySignal FS-180 NEI public ZIP qualification
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - scripts/qualify_nei_facility_zip.py
+      - tests/test_nei_facility_zip.py
+      - .github/workflows/qualify-nei-facility-zip.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-nei-facility-zip
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_nei_facility_zip.py -v
+      - run: python -m scripts.qualify_nei_facility_zip
