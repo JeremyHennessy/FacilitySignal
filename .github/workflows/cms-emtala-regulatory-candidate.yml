@@ -1,0 +1,90 @@
+name: CMS EMTALA structured record candidate
+on:
+  pull_request:
+    paths:
+      - scripts/build_cms_emtala_regulatory.py
+      - tests/test_build_cms_emtala_regulatory.py
+      - .github/workflows/cms-emtala-regulatory-candidate.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_cms_emtala_regulatory.py
+      - tests/test_build_cms_emtala_regulatory.py
+      - .github/workflows/cms-emtala-regulatory-candidate.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p 'test_build_cms_emtala_regulatory.py' -v
+  project:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Single bounded official pinned workbook projection
+        run: python -m scripts.build_cms_emtala_regulatory --build "$RUNNER_TEMP/cms-qcor-emtala" --receipt "$RUNNER_TEMP/emtala-record-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emtala-record-receipt
+          path: ${{ runner.temp }}/emtala-record-receipt.json
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emtala-structured-public-candidate
+          path: ${{ runner.temp }}/cms-qcor-emtala
+          retention-days: 7
+          if-no-files-found: error
+  stage:
+    needs: project
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: emtala-structured-public-candidate
+          path: ${{ runner.temp }}/cms-qcor-emtala
+      - name: Independent recheck and isolated candidate stage; no deployment
+        run: |
+          set -euo pipefail
+          python -m scripts.build_cms_emtala_regulatory --verify "$RUNNER_TEMP/cms-qcor-emtala"
+          test ! -e web/cms-qcor-emtala
+          test -z "$(git status --porcelain)"
+          cp -R "$RUNNER_TEMP/cms-qcor-emtala" web/cms-qcor-emtala
+          git add -- web/cms-qcor-emtala
+          git diff --cached --quiet && exit 1
+          if git diff --cached --name-only | grep -Ev '^web/cms-qcor-emtala/(manifest\.json|shards/[A-Z]{2}-[0-7]\.json)$'; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage qualified public EMTALA structured regulatory candidate"
+          branch="regulatory/emtala-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Candidate branch: %s\nCandidate commit: %s\n' "$branch" "$(git rev-parse HEAD)"
