@@ -1,0 +1,23 @@
+name: CMS CMP read-only source pin diagnostic
+on:
+  pull_request:
+    paths:
+      - scripts/diagnose_cms_cmp_source_pin.py
+      - tests/test_diagnose_cms_cmp_source_pin.py
+      - .github/workflows/cms-cmp-source-pin-diagnostic.yml
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_diagnose_cms_cmp_source_pin.py -v
+      - run: python -m scripts.diagnose_cms_cmp_source_pin --actual
