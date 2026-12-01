@@ -8,7 +8,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         plan=read("private_source_register_receipt_map_20261126.json");ledger=read("azure_archive_inventory_20261126.json")
         cov=read("coverage_status.json");overlay={x["id"]:x for x in cov["sources"]}
         original={x["id"] for x in read("facilitysignal_source_register_v0.2.json")["sources"]}
-        self.assertEqual(len(plan["sources"]),27)
+        self.assertEqual(len(plan["sources"]),28)
         for ident,rule in plan["sources"].items():
             with self.subTest(ident=ident):
                 self.assertIn(ident,original);row=overlay[ident];self.assertEqual(row["status"],row["historical_qualification_status"])
