@@ -36,6 +36,26 @@ class HPTPublicFieldTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             with self.assertRaises(ValueError):m.write_pack(Path(td)/"candidate",{},groups,s)
 
+    def test_name_exception_classification_does_not_relax_gate(self):
+        fixtures = [
+            ("Hospital @ Campus", ["at_sign_spaced"]),
+            ("Hospital contact x@example.test", ["at_sign_other"]),
+            ("Hospital\nCampus", ["layout_control"]),
+            ("Hospital\u200bCampus", ["other_control"]),
+            ("Hospital <Campus>", ["angle_bracket"]),
+            ("Hospital fax: 555", ["contact_label"]),
+            ("Hospital https://example.test", ["url_or_mailto"]),
+        ]
+        for value, reasons in fixtures:
+            self.assertEqual(m.unsafe_text_reasons(value), reasons)
+            self.assertTrue(m.unsafe_text(value))
+        rows,d,states=self.fixture()
+        rows[0]=(1,"case-1","Hospital @ Campus","100 Main Street","Example","NY","Warning Notice","07/08/2026")
+        _,groups,s=m.project(rows,d,states,3)
+        self.assertEqual(s["public_field_domain_exceptions"],{"hospital_name":1})
+        self.assertEqual(s["hospital_name_exception_reasons"],{"at_sign_spaced":1})
+        self.assertNotIn("Hospital @ Campus",str(s))
+
     def test_independent_candidate_and_tamper(self):
         rows,d,states=self.fixture()
         _,groups,s=m.project(rows,d,states,3)

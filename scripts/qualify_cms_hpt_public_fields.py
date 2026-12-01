@@ -73,12 +73,26 @@ def public_directories(root=ROOT):
     return hpt.directory_map(docs), states
 
 
+def unsafe_text_reasons(value):
+    # Aggregate-only classification; no source values, row IDs, or inferred names.
+    reasons = []
+    if not value.strip(): reasons.append("blank")
+    if len(value) > 512: reasons.append("length")
+    controls = {ch for ch in value if unicodedata.category(ch).startswith("C")}
+    if controls & {"\t", "\r", "\n"}: reasons.append("layout_control")
+    if controls - {"\t", "\r", "\n"}: reasons.append("other_control")
+    if re.search(r"(?i)https?://|www\.|mailto:", value): reasons.append("url_or_mailto")
+    if "@" in value:
+        residual = re.sub(r"(?<=\s)@(?=\s)", "", value)
+        reasons.append("at_sign_other" if "@" in residual else "at_sign_spaced")
+    if re.search(r"[<>]", value): reasons.append("angle_bracket")
+    if re.search(r"(?i)\b(?:tel|phone|fax)\s*:", value): reasons.append("contact_label")
+    return reasons
+
+
 def unsafe_text(value):
-    # Source-dictionary institutional fields only. Explicit contact/markup or
-    # control anomalies require a separate review, never an invented replacement.
-    return (not value.strip() or len(value) > 512
-            or any(unicodedata.category(ch).startswith("C") for ch in value)
-            or re.search(r"(?i)https?://|www\.|mailto:|@|[<>]|\b(?:tel|phone|fax)\s*:", value) is not None)
+    # Same fail-closed policy as the original field gate.
+    return bool(unsafe_text_reasons(value))
 
 
 def case_shape(value):
@@ -98,6 +112,7 @@ def project(rows, directory, states, expected):
     cases = defaultdict(set)
     row_hashes = set()
     violations = Counter()
+    name_exception_reasons = Counter()
     case_shapes, date_shapes = Counter(), Counter()
     actions, date_states, associations, blank_fields = Counter(), Counter(), Counter(), Counter()
     lengths = {k: 0 for k in hpt.FIELDS}
@@ -116,8 +131,11 @@ def project(rows, directory, states, expected):
         if shape == "other" or len(case) > 80 or unsafe_text(case):
             violations["case_id"] += 1
         for label, value in (("hospital_name", name), ("hospital_address", address), ("city", city)):
-            if unsafe_text(value):
+            reasons = unsafe_text_reasons(value)
+            if reasons:
                 violations[label] += 1
+                if label == "hospital_name":
+                    name_exception_reasons.update(reasons)
         state = raw_state.strip().upper()
         if state not in states or unsafe_text(raw_state):
             violations["state"] += 1
@@ -145,6 +163,7 @@ def project(rows, directory, states, expected):
                "case_ids_with_multiple_reported_location_tuples": sum(len(v)>1 for v in cases.values()),
                "case_id_shapes": dict(case_shapes), "action_date_literal_shapes": dict(date_shapes),
                "maximum_field_lengths": lengths, "public_field_domain_exceptions": dict(violations),
+               "hospital_name_exception_reasons": dict(name_exception_reasons),
                "jurisdiction_groups": len(groups)}
     return records, groups, summary
 
