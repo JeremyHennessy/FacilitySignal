@@ -1,5 +1,12 @@
 # FacilitySignal release instructions
 
+## Required first read — owner master execution mandate (2026-12-01)
+
+Before responding to or acting on any FacilitySignal prompt, continuation, new session or scheduled custodian run, retrieve this file and [docs/MASTER_EXECUTION_MANDATE.md](docs/MASTER_EXECUTION_MANDATE.md) from the current main branch. Reconcile the rolling execution register with the actual repository, active work, storage receipts and live application; do not rely on stale chat context. Execute the first actionable unfinished regulatory priority, advance independent regulatory work when blocked, and update the dated evidence checkpoint and next action after meaningful work. The master mandate consolidates prior directions without removing their approved acceptance gates.
+
+**Regulatory and inspection data first.** All acquired and derived data, including detailed regulatory records, facility-level summaries, indices, manifests and application delivery packs, must use the same authorized private Azure Blob data flow (azure-production, existing CMS Facility Demo prefix). GitHub Pages remains the existing frontend, consuming verified qualified Blob-derived public delivery bundles; no public exposure of the private container, secrets or unqualified records. Preserve approved UI, source-specific semantics and the last-known-good release. Current immediate priority is the common regulatory Blob archival/readback and delivery pipeline, including backfill of existing qualified packs and EMTALA, before unrelated work. See the master register for the exact next action and evidence requirements.
+
+
 ## Mandatory live visual release gate (owner instruction, 2026-11-26)
 
 A successful deployment, HTTP status, candidate test, asset-hash check or DOM assertion is NOT a completed public release. Do not report an update as complete until the ordinary public GitHub Pages URL actually renders the intended change in a real browser and a responsible agent has inspected the live screenshots.
