@@ -30,7 +30,7 @@ FIELDS = ["source_ordinal", "source_row_sha256", "case_id", "reported_hospital_n
           "directory_candidates"]
 SCOPE = ("Historical hospital price transparency action observations, not unique penalties or current compliance. "
          "Case IDs are investigation identifiers; exact institutional directory candidates are not property matches. "
-         "Raw action dates are preserved; ambiguous calendar dates are not normalized. No penalty amounts inferred.")
+         "Raw action dates are preserved; ambiguous calendar dates are not normalized. Hospital-name layout whitespace is preserved in source strings and normalized only for display. No penalty amounts inferred.")
 DATE_STATES = {"ambiguous", "both_same", "mdy_only"}
 
 
@@ -113,6 +113,7 @@ def project(rows, directory, states, expected):
     row_hashes = set()
     violations = Counter()
     name_exception_reasons = Counter()
+    name_layout_control_rows = 0
     case_shapes, date_shapes = Counter(), Counter()
     actions, date_states, associations, blank_fields = Counter(), Counter(), Counter(), Counter()
     lengths = {k: 0 for k in hpt.FIELDS}
@@ -132,7 +133,15 @@ def project(rows, directory, states, expected):
             violations["case_id"] += 1
         for label, value in (("hospital_name", name), ("hospital_address", address), ("city", city)):
             reasons = unsafe_text_reasons(value)
-            if reasons:
+            # Trusted readback 46746890984: the three name-only exceptions
+            # were exclusively ASCII layout controls. Preserve raw strings
+            # for the source digest; normalize only when rendering a name.
+            name_layout_only = (label == "hospital_name"
+                                and reasons == ["layout_control"]
+                                and not unsafe_text(" ".join(value.split())))
+            if name_layout_only:
+                name_layout_control_rows += 1
+            elif reasons:
                 violations[label] += 1
                 if label == "hospital_name":
                     name_exception_reasons.update(reasons)
@@ -153,6 +162,8 @@ def project(rows, directory, states, expected):
         record = [ordinal, digest, *values, category, iso, date_state, match_state, [list(x) for x in candidates]]
         records.append(record)
         groups[state].append(record)
+    if expected == hpt.EXPECTED:
+        require(name_layout_control_rows == 3, "pinned name layout-control count")
     require(n == expected == sum(actions.values()) == sum(date_states.values()) == sum(associations.values()), "source population")
     summary = {"stored_rows": n, "source_observations": n,
                "distinct_nonblank_case_ids": sum(bool(k.strip()) for k in cases),
@@ -164,6 +175,7 @@ def project(rows, directory, states, expected):
                "case_id_shapes": dict(case_shapes), "action_date_literal_shapes": dict(date_shapes),
                "maximum_field_lengths": lengths, "public_field_domain_exceptions": dict(violations),
                "hospital_name_exception_reasons": dict(name_exception_reasons),
+               "hospital_name_layout_control_rows": name_layout_control_rows,
                "jurisdiction_groups": len(groups)}
     return records, groups, summary
 
