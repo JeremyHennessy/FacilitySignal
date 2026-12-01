@@ -215,7 +215,65 @@ try:
             assert exported[0]["Period begin"]==report["period_begin"] and exported[0]["Period end"]==report["period_end"]
             assert exported[0]["Available beds at period end"]==str(report["measures"]["available_beds_at_period_end"])
             capture("historical-reports")
+            cycle=json.loads((ROOT/"web/nursing-cycle1-fire-summary.json").read_text())["records"]
+            nursing_directory=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
+            page.goto(BASE+"#regulatory?cycle=zero");ready("regulatory")
+            assert page.get_by_role("heading",name="2,506 matching source records",exact=True).count()==1
+            page.goto(BASE+"#regulatory?cycle=missing");ready("regulatory")
+            assert page.get_by_role("heading",name="3 matching source records",exact=True).count()==1
+            page.goto(BASE+"#regulatory?cycle=positive&state=AZ");ready("regulatory")
+            actual={r["ccn"] for r in nursing_directory if r["state"]=="AZ" and cycle[r["ccn"]] is not None and cycle[r["ccn"]]>0}
+            assert page.get_by_role("heading",name=f"{len(actual):,} matching source records",exact=True).count()==1
+            with page.expect_download() as dl:page.get_by_role("button",name="Export matching evidence",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:reg=list(csv.DictReader(f))
+            assert {r["CCN"] for r in reg}==actual
+            assert all(int(r["Cycle 1 deficiencies"])==cycle[r["CCN"]] and r["Processing date"]=="2026-10-01" for r in reg)
+            capture("regulatory")
+            r=next(r for r in nursing_directory if cycle[r["ccn"]]==0)
+            page.goto(BASE+"#facility?source=nursing&state="+r["state"]+"&ccn="+r["ccn"]);ready("facility")
+            sec=page.locator(".panel").filter(has=page.get_by_role("heading",name="Fire safety survey summary — cycle 1",exact=True))
+            assert sec.get_by_text("0 (reported zero)",exact=True).count()==1
+            sec.scroll_into_view_if_needed();capture("survey-summary")
+            page.route("**/web/nursing-cycle1-fire-summary.json?*",lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("facility")
+            assert sec.get_by_text("Qualified survey summary unavailable; no count or compliance status inferred.",exact=True).count()==1
+            page.unroute("**/web/nursing-cycle1-fire-summary.json?*")
+            page.goto(BASE+"#regulatory?scope=portfolio");ready("regulatory")
+            assert page.get_by_role("heading",name="40 matching source records",exact=True).count()==1
+            county=json.loads((ROOT/"web/fema-county-reference.json").read_text())
+            page.goto(BASE+"#counties?state=AL&hazard=WFIR");ready("counties")
+            expected_counties=[r for r in county["counties"] if r[1]=="AL"]
+            assert page.get_by_role("heading",name=f"{len(expected_counties):,} matching county records",exact=True).count()==1
+            capture("county-reference")
+            page.goto(BASE+"#counties?state=AL&hazard=WFIR&fips=01001");ready("counties")
+            r=next(r for r in county["counties"] if r[0]=="01001")
+            assert page.locator("tbody tr").count()==19
+            expected=county["rating_literals"][county["rating_alphabet"].index(r[4][17])]
+            assert page.locator("tbody tr").filter(has=page.get_by_text("Wildfire",exact=True)).locator("td").nth(1).inner_text()==expected
+            with page.expect_download() as dl:page.get_by_role("button",name="Export county ratings",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:exported=list(csv.DictReader(f))
+            assert len(exported)==19 and all(x["FIPS"]=="01001" for x in exported)
+            capture("county-detail")
+            page.get_by_role("link",name="Back to county results",exact=True).click();ready("counties")
+            assert page.get_by_role("heading",name=f"{len(expected_counties):,} matching county records",exact=True).count()==1
+            page.goto(BASE+"#commercial?context=dialysis-water&state=AZ");ready("commercial")
+            data=json.loads((ROOT/"web/institutional-evidence.json").read_text())["sources"]["dialysis"]
+            i=data["fields"].index("in_center_hemodialysis")+2
+            actual={r[0] for r in data["records"] if r[1]=="AZ" and r[i]=="reported_yes"}
+            assert page.get_by_role("heading",name=f"{len(actual):,} matching source records",exact=True).count()==1
+            with page.expect_download() as dl:page.get_by_role("button",name="Export matching evidence",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:exported=list(csv.DictReader(f))
+            assert {r["CCN"] for r in exported}==actual
+            assert all(r["Source value"]=="Reported yes" and r["Source"]=="dialysis" for r in exported)
+            page.locator("tbody").last.scroll_into_view_if_needed();capture("commercial")
+            page.goto(BASE+"#commercial?context=fire-protection&state=AZ");ready("commercial")
+            expected={r["ccn"] for r in nursing_directory if r["state"]=="AZ" and cycle[r["ccn"]] is not None and cycle[r["ccn"]]>0}
+            assert page.get_by_role("heading",name=f"{len(expected):,} matching source records",exact=True).count()==1
+            page.goto(BASE+"#evidence?topic=compliance-research");ready("evidence")
+            assert page.get_by_role("heading",name="VA emergency department reporting coverage (OP-22)",exact=True).count()==1
             page.goto(BASE+"#evidence");ready("evidence")
+            assert page.get_by_role("link",name="Browse regulatory evidence",exact=True).count()==1
+            assert page.get_by_role("link",name="Browse county ratings",exact=True).count()==1
             assert page.get_by_role("link",name="Browse dialysis data",exact=True).count()==1
             assert page.get_by_role("link",name="Browse nursing reports",exact=True).count()==1
             capture("evidence")
