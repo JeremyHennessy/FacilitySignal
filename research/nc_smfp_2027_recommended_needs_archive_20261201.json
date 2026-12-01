@@ -1,0 +1,126 @@
+{
+  "workflow_run": 46638527928,
+  "workflow_job": 142611390830,
+  "executed_commit": "a4186d20ec615e8e9e9b0397908752b868b4c2d6",
+  "existing_release_reused": false,
+  "independent_restore": {
+    "area_rows": 34,
+    "checksum_files": 2,
+    "facility_rows": 62,
+    "public_promotion": false,
+    "restored_observations": 96,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "publisher_pdfs_acquired": 1,
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 32768,
+        "path": "projection.sqlite3",
+        "sha256": "1f2b28eab9cfbd69e486b2b65c6cf3fc37f386a1ac53cdebc243b1387b5aee73"
+      },
+      {
+        "bytes": 2918,
+        "path": "audit.json",
+        "sha256": "4e6dca59ea1dd3e4a4218253d2d998e3d272c9b892509f152d20fad4fee71514"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "nc-smfp-2027-recommended-needs",
+    "payload_prefix": "CMS Facility Demo/source-releases/nc-smfp-2027-recommended-needs/v1/72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "catalog": "https://info.ncdhhs.gov/dhsr/mfp/needdeterminations.html",
+      "identity": {
+        "projector_version": 1,
+        "source_bytes": 156390,
+        "source_sha256": "72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b",
+        "url": "https://info.ncdhhs.gov/dhsr/mfp/pdf/2027/01_RecommendedNeeds2027SMFP%20CON%20Schedule.pdf"
+      },
+      "kind": "nc_smfp_draft_recommended_needs_exact_edition",
+      "publisher_use": "official draft planning schedule; private restricted projection only",
+      "retrieved_at": "2026-12-01T11:39:46.529522+00:00",
+      "reuse_review": "pending",
+      "sha256": "72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b",
+      "source_bytes": 156390,
+      "url": "https://info.ncdhhs.gov/dhsr/mfp/pdf/2027/01_RecommendedNeeds2027SMFP%20CON%20Schedule.pdf",
+      "validators": {
+        "ETag": "\"92e383675e71dd1:0\"",
+        "Last-Modified": "Tue, 10 Nov 2026 21:56:56 GMT"
+      }
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b",
+    "status": "COMPLETE",
+    "summary": {
+      "application_due_month_counts": {
+        "10": 4,
+        "02": 7,
+        "04": 6,
+        "06": 7,
+        "07": 2,
+        "08": 4,
+        "09": 4
+      },
+      "area_recommendation_rows": 34,
+      "area_recommendations_by_type": {
+        "Acute Care Beds": 8,
+        "Adult Care Home Beds": 2,
+        "Fixed Cardiac Cath": 3,
+        "Fixed MRI Scanner": 5,
+        "Fixed PET Scanner": 4,
+        "Hospice Inpatient Beds": 3,
+        "Linear Accelerator": 5,
+        "Mobile PET Scanner": 1,
+        "Nursing Home Beds": 2,
+        "Shared Fixed Cardiac Cath": 1
+      },
+      "confirmed_facility_links": 0,
+      "confirmed_property_links": 0,
+      "distinct_county_literals": 35,
+      "distinct_fid_literals": 62,
+      "distinct_provider_literals": 62,
+      "facility_name_retained": false,
+      "facility_recommendation_rows": 62,
+      "individual_contact_fields_retained": 0,
+      "planning_year": 2027,
+      "projected_rows_sha256": "8b85a4919dd7c395d09028bd8dd2bcb6ee35bf046c5200bfa2b22e2c9c8fd019",
+      "public_promotion": false,
+      "publication_state": "draft_recommended_not_governor_approved",
+      "raw_pdf_retained": false,
+      "recommended_dialysis_stations": 433,
+      "recommended_units_by_type": {
+        "Acute Care Beds": 456,
+        "Adult Care Home Beds": 40,
+        "Fixed Cardiac Cath": 3,
+        "Fixed MRI Scanner": 5,
+        "Fixed PET Scanner": 5,
+        "Hospice Inpatient Beds": 11,
+        "Linear Accelerator": 5,
+        "Mobile PET Scanner": 1,
+        "Nursing Home Beds": 50,
+        "Shared Fixed Cardiac Cath": 1
+      },
+      "scope": "Draft planning recommendations only. Area/type and facility recommendation grains distinct. Native IDs are not linked or verified as equivalent. No approval, purchasing intent, installed equipment or operating capacity.",
+      "stored_rows": 96
+    },
+    "total_bytes": 35686
+  },
+  "status": "PASS",
+  "prior_publisher_qualification_run": 46637673955
+}

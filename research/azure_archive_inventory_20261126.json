@@ -2401,18 +2401,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "nc-smfp-2027-recommended-needs",
+      "source_sha256": "72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b",
+      "kind": "publisher",
+      "observations": 96,
+      "run": 46638527928,
+      "job": 142611390830,
+      "files": [
+        {
+          "bytes": 32768,
+          "path": "projection.sqlite3",
+          "sha256": "1f2b28eab9cfbd69e486b2b65c6cf3fc37f386a1ac53cdebc243b1387b5aee73"
+        },
+        {
+          "bytes": 2918,
+          "path": "audit.json",
+          "sha256": "4e6dca59ea1dd3e4a4218253d2d998e3d272c9b892509f152d20fad4fee71514"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 78,
-    "source_observations": 118162250,
+    "publisher_releases": 79,
+    "source_observations": 118162346,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 274,
-    "payload_bytes": 10973858644,
+    "payload_files": 276,
+    "payload_bytes": 10973894330,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
