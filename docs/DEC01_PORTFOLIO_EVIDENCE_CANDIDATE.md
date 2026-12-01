@@ -6,3 +6,5 @@ Report linked from the existing filtered portfolio: exact source/state/CCN looku
 
 
 Visual review of 15487051660 at all four widths identified excessive mid-width column compression. Candidate correction scopes minimum table widths and normal word wrapping to this report only; tests now check column dimensions and capture right-hand scroll evidence. No data or calculation change. Requalified on the accepted discovery predecessor 11381a87af8d0085253c123a2712c37d74080ba1.
+
+The corrected candidate screenshot artifact 15486683338 was actually inspected at 390/768/1024/1440px: previously compressed table cells now retain readable columns and bounded horizontal scroll. The live release harness additionally exercises the two-record report through actual saved profiles, CSV, warm reload and return, and captures the report and scrolled columns at every width. This test-only amendment does not change the accepted candidate UI bytes.

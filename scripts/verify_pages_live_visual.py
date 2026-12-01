@@ -964,6 +964,28 @@ def run(base,local):
                         page.screenshot(path=str(OUT/f"{width}-portfolio-export-scrolled.png"),full_page=True)
                         wrap.evaluate("(e)=>{e.scrollLeft=0}")
                     page.screenshot(path=str(OUT/f"{width}-portfolio-export.png"),full_page=True)
+                    page.get_by_role("link",name="Investigate portfolio evidence").click()
+                    expect(page.locator(".portfolio-evidence-status")).to_contain_text("2 of 2 exact published source records resolved")
+                    assert page.locator(".portfolio-evidence-records tbody tr").count()==2
+                    assert page.locator(".portfolio-evidence-summary tbody tr").count()==2
+                    assert page.locator(".portfolio-evidence-citations tbody tr").count()==2
+                    with page.expect_download() as report_download:
+                        page.get_by_role("button",name="Export portfolio evidence CSV").click()
+                    with report_download.value.path().open(encoding="utf-8",newline="") as f:
+                        portfolio_report=list(csv.DictReader(f))
+                    assert {(r["Source"],r["CCN"]) for r in portfolio_report}=={("nursing",PROVIDER["ccn"]),("dialysis",second["ccn"])}
+                    assert all(r["Provider lookup"]=="Exact match" for r in portfolio_report)
+                    assert all(r["Current source release"] for r in portfolio_report)
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    page.screenshot(path=str(OUT/f"{width}-portfolio-evidence-live.png"),full_page=True,animations="disabled")
+                    record_wrap=page.locator(".portfolio-evidence-records")
+                    record_wrap.evaluate("e=>{e.scrollLeft=e.scrollWidth}")
+                    record_wrap.screenshot(path=str(OUT/f"{width}-portfolio-evidence-live-right.png"))
+                    page.reload()
+                    expect(page.locator(".portfolio-evidence-status")).to_contain_text("2 of 2 exact published source records resolved")
+                    page.get_by_role("link",name="Back to saved portfolio").click()
+                    page.locator(".portfolio-count").wait_for()
+                    assert "2 saved source records" in page.locator(".portfolio-count").inner_text()
                     page.locator(".portfolio-provider-cell input").nth(0).check()
                     page.locator(".portfolio-provider-cell input").nth(1).check()
                     page.get_by_role("button",name="Compare selected (2 / 4)").click()
