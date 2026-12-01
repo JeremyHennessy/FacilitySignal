@@ -1,0 +1,749 @@
+{
+  "qualification_commit": "7276d293280277be9b1c7dc61d4c9ac64af7fd27",
+  "run": 46538292065,
+  "job": 142269964595,
+  "regression_run": 46538291998,
+  "actual_source_result": {
+    "layers": [
+      {
+        "count": 742844,
+        "hospital_name_pattern_count": 3163,
+        "layer": {
+          "editing_info": {
+            "dataLastEditDate": 1770995948970,
+            "lastEditDate": 1770995948970,
+            "schemaLastEditDate": 1770995948970
+          },
+          "fields": [
+            {
+              "alias": "OBJECTID",
+              "name": "OBJECTID",
+              "nullable": false,
+              "type": "esriFieldTypeOID"
+            },
+            {
+              "alias": "Facility ID",
+              "name": "Facility_ID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Name",
+              "name": "Name",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Address",
+              "name": "Address",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "City",
+              "name": "City",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "County",
+              "name": "County",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "State",
+              "name": "State",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Zip Code",
+              "name": "Zip_Code",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Latitude",
+              "name": "Latitude",
+              "nullable": true,
+              "type": "esriFieldTypeDouble"
+            },
+            {
+              "alias": "Longitude",
+              "name": "Longitude",
+              "nullable": true,
+              "type": "esriFieldTypeDouble"
+            },
+            {
+              "alias": "Coordinate Source",
+              "name": "Coordinate_Source",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Address Match Type",
+              "name": "Address_Match_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Open USTs",
+              "name": "Open_USTs",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Closed USTs",
+              "name": "Closed_USTs",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Temporarily Out of Service USTs",
+              "name": "TOS_USTs",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Estimated Population within 1500ft",
+              "name": "Population_1500ft",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Estimated Private Domestic Wells within 1500ft",
+              "name": "Private_Wells_1500ft",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Within 100-year Floodplain",
+              "name": "Within_100yr_Floodplain",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Land Use",
+              "name": "LandUse",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Within Source Water Protection Area (SPA)",
+              "name": "Within_SPA",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "SPA Public Water System and Facility ID",
+              "name": "SPA_PWS_FacilityID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "SPA Water Type",
+              "name": "SPA_Water_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "SPA Facility Type",
+              "name": "SPA_Facility_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "SPA HUC12",
+              "name": "SPA_HUC12",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Within Groundwater Wellhead Protection Area (WHPA)",
+              "name": "Within_WHPA",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "WHPA Public Water System and Facility ID",
+              "name": "WHPA_PWS_FacilityID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "WHPA Water Type",
+              "name": "WHPA_Water_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "WHPA Facility Type",
+              "name": "WHPA_Facility_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "WHPA HUC12",
+              "name": "WHPA_HUC12",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Facility Status",
+              "name": "Facility_Status",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Date_of_Last_Inspection",
+              "name": "Date_of_Last_Inspection",
+              "nullable": true,
+              "type": "esriFieldTypeDate"
+            },
+            {
+              "alias": "EPA Region",
+              "name": "EPA_Region",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Tribe",
+              "name": "Tribe",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "QA",
+              "name": "qa",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            }
+          ],
+          "geometry_type": "esriGeometryPoint",
+          "id": 0,
+          "name": "Facilities",
+          "object_id_field": "OBJECTID",
+          "relationships": [
+            {
+              "cardinality": "esriRelCardinalityOneToMany",
+              "id": 0,
+              "keyField": "Facility_ID",
+              "name": "USTs",
+              "relatedTableId": 4,
+              "role": "esriRelRoleOrigin"
+            }
+          ]
+        },
+        "schema_sha256": "b984e1be3019525ff4c18fc585630eb9b635115a635de94a4abbbd74205f2b9e"
+      },
+      {
+        "count": 530798,
+        "layer": {
+          "editing_info": {
+            "dataLastEditDate": 1770996125629,
+            "lastEditDate": 1770996125629,
+            "schemaLastEditDate": 1770996125629
+          },
+          "fields": [
+            {
+              "alias": "OBJECTID",
+              "name": "OBJECTID",
+              "nullable": false,
+              "type": "esriFieldTypeOID"
+            },
+            {
+              "alias": "Facility ID",
+              "name": "Facility_ID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "LUST_ID",
+              "name": "LUST_ID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Name",
+              "name": "Name",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Address",
+              "name": "Address",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "City",
+              "name": "City",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "County",
+              "name": "County",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Zip_Code",
+              "name": "Zip_Code",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "State",
+              "name": "State",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Latitude",
+              "name": "Latitude",
+              "nullable": true,
+              "type": "esriFieldTypeDouble"
+            },
+            {
+              "alias": "Longitude",
+              "name": "Longitude",
+              "nullable": true,
+              "type": "esriFieldTypeDouble"
+            },
+            {
+              "alias": "Coordinate Source",
+              "name": "Coordinate_Source",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Address Match Type",
+              "name": "Address_Match_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Reported_Date",
+              "name": "Reported_Date",
+              "nullable": true,
+              "type": "esriFieldTypeDate"
+            },
+            {
+              "alias": "Status",
+              "name": "Status",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Substance",
+              "name": "Substance",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Population_within_1500ft",
+              "name": "Population_within_1500ft",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "DomesticWells_within_1500ft",
+              "name": "DomesticWells_within_1500ft",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Land Use",
+              "name": "LandUse",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Within Source Water Protection Area (SPA)",
+              "name": "Within_SPA",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "SPA Public Water System and Facility ID",
+              "name": "SPA_PWS_FacilityID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "SPA Water Type",
+              "name": "SPA_Water_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "SPA Facility Type",
+              "name": "SPA_Facility_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "SPA HUC12",
+              "name": "SPA_HUC12",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Within Groundwater Wellhead Protection Area (WHPA)",
+              "name": "Within_WHPA",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "WHPA Public Water System and Facility ID",
+              "name": "WHPA_PWS_FacilityID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "WHPA Water Type",
+              "name": "WHPA_Water_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "WHPA Facility Type",
+              "name": "WHPA_Facility_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "WHPA HUC12",
+              "name": "WHPA_HUC12",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Within 100-year Floodplain",
+              "name": "Within_100yr_Floodplain",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Tribe",
+              "name": "Tribe",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "EPA Region",
+              "name": "EPA_Region",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "NFA_Letter_1",
+              "name": "NFA_Letter_1",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "NFA_Letter_2",
+              "name": "NFA_Letter_2",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "NFA_Letter_3",
+              "name": "NFA_Letter_3",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "NFA_Letter_4",
+              "name": "NFA_Letter_4",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Closed With Residual Contamination (Tribal Only)",
+              "name": "Closed_With_Residual_Contaminat",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "QA",
+              "name": "qa",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            }
+          ],
+          "geometry_type": "esriGeometryPoint",
+          "id": 1,
+          "name": "Releases",
+          "object_id_field": "OBJECTID",
+          "relationships": []
+        },
+        "schema_sha256": "da8d258a4a1ee06f3e38cc7256c1b5801b6e81eebab4c91e29e785e7d206c1cb"
+      },
+      {
+        "count": 3220,
+        "layer": {
+          "editing_info": {
+            "dataLastEditDate": 1770996141030,
+            "lastEditDate": 1770996141030,
+            "schemaLastEditDate": 1770996141030
+          },
+          "fields": [
+            {
+              "alias": "OBJECTID",
+              "name": "OBJECTID",
+              "nullable": false,
+              "type": "esriFieldTypeOID"
+            },
+            {
+              "alias": "Facility Count",
+              "name": "Facility_Count",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "County Name",
+              "name": "NAME",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "State",
+              "name": "State",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Population",
+              "name": "POPULATION",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Open USTs",
+              "name": "Open_USTs",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Closed USTs",
+              "name": "Closed_USTs",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Temporarily Out of Service USTs",
+              "name": "TOS_USTs",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Shape__Area",
+              "name": "Shape__Area",
+              "nullable": true,
+              "type": "esriFieldTypeDouble"
+            },
+            {
+              "alias": "Shape__Length",
+              "name": "Shape__Length",
+              "nullable": true,
+              "type": "esriFieldTypeDouble"
+            }
+          ],
+          "geometry_type": "esriGeometryPolygon",
+          "id": 2,
+          "name": "Facilities_by_County",
+          "object_id_field": "OBJECTID",
+          "relationships": []
+        },
+        "schema_sha256": "f6ee2ab807834ebb6142cd3aade33e31e2dc304c9bcc475659738abbb803e60c"
+      },
+      {
+        "count": 3220,
+        "layer": {
+          "editing_info": {
+            "dataLastEditDate": 1770996156042,
+            "lastEditDate": 1770996156042,
+            "schemaLastEditDate": 1770996156042
+          },
+          "fields": [
+            {
+              "alias": "OBJECTID",
+              "name": "OBJECTID",
+              "nullable": false,
+              "type": "esriFieldTypeOID"
+            },
+            {
+              "alias": "Release Count",
+              "name": "Release_Count",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "County",
+              "name": "County",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "State",
+              "name": "State",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Population",
+              "name": "POPULATION",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Open Count",
+              "name": "Open_Count",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "No Further Action Count",
+              "name": "No_Further_Action_Count",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Shape__Area",
+              "name": "Shape__Area",
+              "nullable": true,
+              "type": "esriFieldTypeDouble"
+            },
+            {
+              "alias": "Shape__Length",
+              "name": "Shape__Length",
+              "nullable": true,
+              "type": "esriFieldTypeDouble"
+            }
+          ],
+          "geometry_type": "esriGeometryPolygon",
+          "id": 3,
+          "name": "Releases_by_County",
+          "object_id_field": "OBJECTID",
+          "relationships": []
+        },
+        "schema_sha256": "e7c120b77ef29cff86fb20bcc65838ebb62071607ba85108cc0c458fe69e25ba"
+      },
+      {
+        "count": 2298870,
+        "layer": {
+          "editing_info": {
+            "dataLastEditDate": 1770996300531,
+            "lastEditDate": 1770996300531,
+            "schemaLastEditDate": 1770996300531
+          },
+          "fields": [
+            {
+              "alias": "OBJECTID",
+              "name": "OBJECTID",
+              "nullable": false,
+              "type": "esriFieldTypeOID"
+            },
+            {
+              "alias": "State",
+              "name": "State",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Facility_ID",
+              "name": "Facility_ID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Tank_ID",
+              "name": "Tank_ID",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Tank_Status",
+              "name": "Tank_Status",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Installation_Date",
+              "name": "Installation_Date",
+              "nullable": true,
+              "type": "esriFieldTypeDate"
+            },
+            {
+              "alias": "Removal_Date",
+              "name": "Removal_Date",
+              "nullable": true,
+              "type": "esriFieldTypeDate"
+            },
+            {
+              "alias": "Capacity",
+              "name": "Capacity",
+              "nullable": true,
+              "type": "esriFieldTypeInteger"
+            },
+            {
+              "alias": "Substances",
+              "name": "Substances",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "Tank_Wall_Type",
+              "name": "Tank_Wall_Type",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            },
+            {
+              "alias": "QA",
+              "name": "qa",
+              "nullable": true,
+              "type": "esriFieldTypeString"
+            }
+          ],
+          "geometry_type": null,
+          "id": 4,
+          "name": "USTs",
+          "object_id_field": "OBJECTID",
+          "relationships": [
+            {
+              "cardinality": "esriRelCardinalityOneToMany",
+              "id": 0,
+              "keyField": "Facility_ID",
+              "name": "Facilities",
+              "relatedTableId": 0,
+              "role": "esriRelRoleDestination"
+            }
+          ]
+        },
+        "schema_sha256": "36df6cb5f43df7a16bc2ae0db0f95ed2dc2f44c18d168f33178a1b91468149ed"
+      }
+    ],
+    "public_promotion": false,
+    "retained_feature_rows": 0,
+    "scope": "2018-2021 state/territory and October 2025 tribal composite; no current status or healthcare attribution; source-specific reuse review pending",
+    "service_item": "62eb19dca5134cf0acf78ee29a4173a9",
+    "service_url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/ArcGIS/rest/services/UST_Finder_Feature_Layer_2eb/FeatureServer",
+    "source_id": "FS-177",
+    "status": "PASS"
+  },
+  "publisher_docs": [
+    "https://www.epa.gov/ust/ust-finder",
+    "https://www.epa.gov/land-research/underground-storage-tank-ust-finder"
+  ],
+  "limitations": [
+    "Metadata and count-only requests; no actual feature values retained",
+    "Layer counts overlap and represent different grains; do not sum",
+    "Hospital name substring is not verified healthcare identity, installed equipment or present status",
+    "Explicit source Facility_ID one-to-many relationship requires jurisdiction-aware actual membership checks before linkage",
+    "Source-specific reuse review pending; no private archive or public data promotion"
+  ]
+}
