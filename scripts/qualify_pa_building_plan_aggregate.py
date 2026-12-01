@@ -67,6 +67,19 @@ def qualify(raw):
     require(footer is not None, "source footer not found")
     region = page[start:start + footer.start()]
     headers = list(HEADER.finditer(region))
+    if not 0 < len(headers) <= 3000:
+        # Shape-only diagnostic: no raw source text, native IDs, descriptions or names.
+        loose = list(re.finditer(r"FacID\s*:\s*[0-9]+(?:-[0-9]+)+\s*([|¦│/;,\-]?)\s*FacType\s*:", region, re.I))
+        print(json.dumps({"status": "HEADER_SHAPE_DIAGNOSTIC",
+                          "response_bytes": len(raw), "response_sha256": hashlib.sha256(raw).hexdigest(),
+                          "strict_headers": len(headers),
+                          "region_facid_labels": len(re.findall(r"FacID\s*:", region, re.I)),
+                          "page_facid_labels": len(re.findall(r"FacID\s*:", page, re.I)),
+                          "region_factype_labels": len(re.findall(r"FacType\s*:", region, re.I)),
+                          "loose_separator_counts": dict(Counter(m.group(1) or "none" for m in loose)),
+                          "region_numeric_id_shapes": len(re.findall(r"FacID\s*:\s*[0-9]+(?:-[0-9]+)+", region, re.I)),
+                          "region_date_markers": len(list(MARKER.finditer(region))),
+                          "region_characters": len(region)}, sort_keys=True))
     require(0 < len(headers) <= 3000, "header count outside bounds")
     require(len(re.findall(r"\bFacID\s*:", region, re.I)) == len(headers), "unparsed header marker")
     all_keys, counts, topics, dates = set(), Counter(), Counter(), []
