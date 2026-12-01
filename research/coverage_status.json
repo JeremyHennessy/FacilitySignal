@@ -820,7 +820,14 @@
     },
     {
       "id": "FS-044",
-      "status": "discovered_not_tested"
+      "status": "partial_structural_qualification",
+      "evidence": "46527712750",
+      "workbooks_qualified": 9,
+      "worksheet_count": 207,
+      "nonempty_worksheet_rows": 10185,
+      "retained_database_rows": 0,
+      "reuse_review": "publisher_public_domain",
+      "note": "2024 CDC NHSN SIR/SUR national/state workbooks, published 2026-07-15; all nine exact publisher SHA-512 values and ZIP CRCs verified. 10,185 nonempty worksheet rows include headings and notes, not normalized observations. No retained source values, private archive, provider/site attribution, state ranking, or public pack. Table-specific grain, suppression and formula qualification pending."
     },
     {
       "id": "FS-045",
@@ -5876,7 +5883,29 @@
     },
     "latest_usgs_structure_acquisition_run": 46500772756,
     "latest_usgs_structure_acquisition_job": 142137969535,
-    "consolidated_metadata_audit_for_254": "pending",
+    "consolidated_metadata_audit_for_254": {
+      "status": "PASS",
+      "run": 46506557351,
+      "job": 142158513130,
+      "totals": {
+        "aggregate_evidence_releases": 9,
+        "aggregate_source_rows_screened": 40787614,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10971853547,
+        "payload_files": 254,
+        "publisher_releases": 74,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118147534,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false,
+      "national_and_extension_pointers_unchanged": true,
+      "writes": 0
+    },
     "latest_epa_icis_air_acquisition_run": 46504422092,
     "latest_epa_icis_air_acquisition_job": 142150851697
   }

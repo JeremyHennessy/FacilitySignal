@@ -29,7 +29,7 @@
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
-  "discovery_only_entries": 111,
+  "discovery_only_entries": 110,
   "sources": [
     {
       "id": "FS-001",
@@ -869,8 +869,8 @@
       "id": "FS-044",
       "source": "NHSN national and state HAI progress reports",
       "priority": "P2",
-      "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
+      "historical_status": "partial_structural_qualification",
+      "qualification": "partial_structural_qualification",
       "storage": "no_pinned_source_projection",
       "evidence": [],
       "limit": null,
@@ -3450,10 +3450,10 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "0c249908c01c7775cfda88435f8433935a615d05",
+  "baseline_commit": "af5494c761df5b93aaaf4b477ef767fea3c0876a",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "013dfc2a71af0d15238e5b6f0a8e622e820b302a",
+    "research/coverage_status.json": "643bc63c2f7e55ac667db99b47aaaa1253f285cd",
     "research/azure_archive_inventory_20261126.json": "1cc28e63877c2c7868b33df4d68670032381b880",
     "research/private_source_register_receipt_map_20261126.json": "b228642cdc81ad7633a40f01e6fd066bd8e4fba4",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
@@ -3486,7 +3486,8 @@
     "2026-11-30 FS-052: targeted 2025 transport metadata mismatch corrected without weakening byte or version validation; run 46438152301 independently recovered 19,463 filing observations, 17,552 distinct cohort EINs for this index only. No repeat 2026 acquisition. Prior 224-file audit passed, 226-file audit pending. Both annual indexes remain partial Form 990/Schedule H source coverage.",
     "FS-080 and FS-084: actual independent recovery PASS for 5,202 derived attempts and 3,232 county source observations. Preserve 226 prior payloads, 176 original register identities, and distinct publisher/derived grains. FS-015 HTTP 403 recorded; no retained source rows. 226-file audit passed; 230-file audit pending.",
     "Six independently recovered source receipts appended; previous 236-file metadata inventory passed, 248-file audit pending. No public row release.",
-    "ICIS-Air exact source recovery receipt, publisher identity and selected historical count parity; prior 252-file metadata audit PASS; 254-file consolidated verification pending."
+    "ICIS-Air exact source recovery receipt, publisher identity and selected historical count parity; prior 252-file metadata audit PASS; 254-file consolidated verification pending.",
+    "FS-044 exact CDC NHSN workbook acquisition 46527712750: nine public-domain workbooks and 207 worksheets, 10,185 populated worksheet rows including headings and notes; no retained source rows or archive claim. 254-file consolidated metadata audit 46506557351 passed, no writes or fresh payload digest recomputation. Existing archive counts and storage classifications unchanged."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
