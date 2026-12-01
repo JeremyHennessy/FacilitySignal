@@ -29,10 +29,10 @@ LIMIT = ("CMS historical source observations at the pinned edition, not unique i
 SOURCES = {
     "health_citations": ("r5ix-sfxw", "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
         "exact_ccn_state", ("survey_date","survey_type","tag","category","tag_description","scope_severity",
-                            "correction_evidence","reported_correction_date","correction_date_evidence")),
+                            "reported_correction_wording","correction_evidence","reported_correction_date","correction_date_evidence")),
     "fire_citations": ("ifjz-ge4w", "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
         "exact_ccn_state", ("survey_date","survey_type","tag","category","tag_description","scope_severity",
-                            "correction_evidence","reported_correction_date","correction_date_evidence")),
+                            "reported_correction_wording","correction_evidence","reported_correction_date","correction_date_evidence")),
     "survey_dates": ("svdt-c123", "f4997d4adbbc155e3e6472a3d12fc1f278766f9f815c300d48f35ea35a813d20",
         "ccn_only_directory_candidate", ("source_ordinal","survey_date","survey_type","cycle","processing_date")),
     "survey_summary": ("tbry-pc2d", "2aefb25a631161fc060af82bd3fa10923356e08b93d8521f4061051e8271f687",
@@ -42,12 +42,12 @@ SOURCES = {
         "exact_ccn_state", ("source_ordinal","penalty_date","penalty_type","fine_id","reported_fine_usd",
         "reported_payment_denial_start","reported_denial_days","processing_date")),
 }
-CITATION_BOUNDS = {"health_citations": (1,10,239,11), "fire_citations": (1,9,143,11)}
+CITATION_BOUNDS = {"health_citations": (1,10,239,11,6), "fire_citations": (1,9,143,11,7)}
 CORRECTIONS = {"source_reports_date_of_correction","source_reports_plan",
                "source_reports_past_noncompliance","blank","unmapped"}
 DATE_STATES = {"blank","non_iso_uninterpreted","invalid_iso","after_release","on_or_before_release"}
 SHARD_MAX = 16 * 1024 * 1024
-TOTAL_MAX = 180 * 1024 * 1024
+TOTAL_MAX = 256 * 1024 * 1024
 
 def require(ok, message):
     if not ok:
@@ -88,21 +88,24 @@ def catalog_text(value, bound=1024):
 def citation_row(source, survey, survey_type, tag, category, description, severity, correction, corrected):
     dataset = history.CITATIONS[source]
     require(domain(dataset,tag)!="unmapped","tag namespace")
-    require(isinstance(severity,str) and re.fullmatch(r"[A-L]",severity) is not None,"severity code domain")
+    require(isinstance(severity,str) and re.fullmatch(r"[B-L]",severity) is not None,"severity code domain")
     correction_evidence = correction_state(correction)
     state = date_state(corrected,CUTOFF)
     correction_day = corrected.strip() if state in ("after_release","on_or_before_release") else None
     return [iso(survey),catalog_text(survey_type,64),tag,catalog_text(category,128),
-            catalog_text(description),severity,correction_evidence,correction_day,state]
+            catalog_text(description),severity,catalog_text(correction,160) if correction else None,
+            correction_evidence,correction_day,state]
 
 def validate_row(source,row):
     require(type(row) is list and len(row)==len(SOURCES[source][3]),"row width")
     if source in history.CITATIONS:
-        survey,kind,tag,category,description,severity,correction,corrected,state=row
+        survey,kind,tag,category,description,severity,wording,correction,corrected,state=row
         iso(survey);catalog_text(kind,64);catalog_text(category,128);catalog_text(description)
         require(isinstance(tag,str) and domain(history.CITATIONS[source],tag)!="unmapped","tag namespace")
-        require(isinstance(severity,str) and re.fullmatch(r"[A-L]",severity) is not None,"severity code domain")
-        require(correction in CORRECTIONS and state in DATE_STATES,"correction evidence domain")
+        require(isinstance(severity,str) and re.fullmatch(r"[B-L]",severity) is not None,"severity code domain")
+        if wording is not None:catalog_text(wording,160)
+        require(correction in CORRECTIONS and correction_state(wording or "")==correction and
+                state in DATE_STATES,"correction evidence domain")
         if state in ("after_release","on_or_before_release"):
             require(iso(corrected) and date_state(corrected,CUTOFF)==state,"correction day evidence")
         else:
@@ -154,14 +157,14 @@ def project(base,extension,providers,expected=EXPECTED,check_pins=True):
     for ccn,state in providers.items():
         packs[bucket(ccn,state)][ccn]=blank_sources()
     totals=Counter()
-    vocab={source:[set() for _ in range(4)] for source in history.CITATIONS}
+    vocab={source:[set() for _ in range(5)] for source in history.CITATIONS}
     def append(source,ccn,state,row):
         require(ccn in providers and providers[ccn]==state,"source membership differs")
         validate_row(source,row)
         packs[bucket(ccn,state)][ccn][source].append(row)
         totals[source]+=1
         if source in vocab:
-            for seen,value in zip(vocab[source],(row[1],row[3],row[4],row[5])):
+            for seen,value in zip(vocab[source],(row[1],row[3],row[4],row[5],row[6])):
                 seen.add(value)
     for source,dataset in history.CITATIONS.items():
         sql=("SELECT ccn,state,survey_date,survey_type,tag,category,description,severity,"
@@ -227,7 +230,7 @@ def verify_candidate(output,providers,expected=EXPECTED,directory_sha=directory_
             {x.name for x in shard_dir.iterdir()}=={n+".json" for n in names},"exact shard membership")
     totals=Counter();seen=set();size=0
     ordinals={s:set() for s in history.EXT_IDS}
-    vocab={s:[set() for _ in range(4)] for s in history.CITATIONS}
+    vocab={s:[set() for _ in range(5)] for s in history.CITATIONS}
     for name,pin in manifest["shards"].items():
         path=shard_dir/(name+".json")
         require(set(pin)=={"bytes","sha256","providers","rows"} and path.is_file() and not path.is_symlink() and
@@ -249,7 +252,7 @@ def verify_candidate(output,providers,expected=EXPECTED,directory_sha=directory_
                         require(row[0] not in ordinals[source],"duplicate source ordinal")
                         ordinals[source].add(row[0])
                     if source in vocab:
-                        for values,value in zip(vocab[source],(row[1],row[3],row[4],row[5])):values.add(value)
+                        for values,value in zip(vocab[source],(row[1],row[3],row[4],row[5],row[6])):values.add(value)
                     subtotals[source]+=1
         require({s:subtotals[s] for s in SOURCES}==pin["rows"],"shard row reconciliation")
         totals.update(subtotals)
