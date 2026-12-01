@@ -1,0 +1,92 @@
+name: CMS private historical CMP notice index archive
+on:
+  pull_request:
+    paths:
+      - scripts/archive_cms_cmp_notice_index.py
+      - tests/test_archive_cms_cmp_notice_index.py
+      - .github/workflows/cms-cmp-notice-archive.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_cms_cmp_notice_index.py
+      - tests/test_archive_cms_cmp_notice_index.py
+      - .github/workflows/cms-cmp-notice-archive.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-cms-cmp-notice-index
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_archive_cms_cmp_notice_index.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive the pinned native notice index; no PDFs requested
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.archive_cms_cmp_notice_index --receipt "$RUNNER_TEMP/cmp-index-archive.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cmp-index-archive-receipt
+          path: ${{ runner.temp }}/cmp-index-archive.json
+          retention-days: 30
+          if-no-files-found: error
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: cmp-index-archive-receipt
+          path: ${{ runner.temp }}/cmp-pin
+      - name: Independently restore and reconcile all notice rows and document references
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          DIGEST=$(python -c 'import json,os;from pathlib import Path;x=json.loads((Path(os.environ["RUNNER_TEMP"])/"cmp-pin/cmp-index-archive.json").read_text());assert x["status"]=="PASS";print(x["source_sha256"])')
+          python -m scripts.archive_cms_cmp_notice_index --restore-sha256 "$DIGEST" --receipt "$RUNNER_TEMP/cmp-index-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"cmp-pin/cmp-index-archive.json").read_text());b=json.loads((p/"cmp-index-readback.json").read_text());assert a["receipt"]==b["receipt"] and b["publisher_downloads"]==0 and b["independent_sqlite_reconciliation"] is True'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cmp-index-readback-receipt
+          path: ${{ runner.temp }}/cmp-index-readback.json
+          retention-days: 30
+          if-no-files-found: error
