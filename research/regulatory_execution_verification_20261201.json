@@ -153,6 +153,79 @@
     "diagnostic_pr": 359,
     "diagnostic_merge_commit": "9582586c17514a1af7f99e53ef1b2c16a3ed9a3e",
     "diagnostic_main_run": 46746890984,
-    "public_promotion": false
+    "public_promotion": false,
+    "diagnostic_result": {
+      "azure_writes": 0,
+      "public_app_deployed": false,
+      "publisher_downloads": 0,
+      "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+      "status": "BLOCKED_PUBLIC_FIELD_DOMAIN",
+      "summary": {
+        "action_categories": {
+          "Administrative Closure": 84,
+          "CAP Request": 2107,
+          "CMP Notice": 29,
+          "Closure Notice": 3869,
+          "Met Requirements": 3620,
+          "Warning Notice": 3646
+        },
+        "action_date_literal_shapes": {
+          "slash_numeric": 13355
+        },
+        "action_date_states": {
+          "ambiguous": 4733,
+          "both_same": 425,
+          "mdy_only": 8197
+        },
+        "blank_fields": {},
+        "candidate_relationships": 2521,
+        "canonical_properties_confirmed": 0,
+        "case_id_shapes": {
+          "digits": 13355
+        },
+        "case_ids_with_multiple_reported_location_tuples": 0,
+        "directory_association_rows": {
+          "multiple_exact_candidates": 3,
+          "no_exact_candidate": 10837,
+          "single_exact_candidate": 2515
+        },
+        "distinct_nonblank_case_ids": 8038,
+        "exact_duplicate_row_excess": 0,
+        "hospital_name_exception_reasons": {
+          "layout_control": 3
+        },
+        "jurisdiction_groups": 53,
+        "maximum_field_lengths": {
+          "Action": 22,
+          "Case_ID": 4,
+          "City": 25,
+          "Date_of_Action": 10,
+          "Hosp_Address": 47,
+          "Hosp_Name": 86,
+          "State": 2
+        },
+        "public_field_domain_exceptions": {
+          "hospital_name": 3
+        },
+        "source_observations": 13355,
+        "stored_rows": 13355
+      }
+    },
+    "diagnostic_job": 142999212072,
+    "diagnostic_artifact": {
+      "id": 15542165872,
+      "sha256": "f9e461b276d7a0a345d358b017b5ebf2fc6772b227058147ab52aa5f45d30e8a"
+    },
+    "correction": {
+      "pr": 360,
+      "candidate": "75412dd1c50fb932fdb300df7d16c9ab6f3878c5",
+      "merged": "3abeb38231a49e3c5bd532c3f4b1d0b254aa8031",
+      "pr_checks": [
+        46747297441,
+        46747297301
+      ],
+      "actual_run": 46747449499,
+      "actual_qualification": "not yet accepted"
+    }
   }
 }
