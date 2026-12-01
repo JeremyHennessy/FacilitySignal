@@ -1,0 +1,108 @@
+"""Bounded read-only qualification of the official CMS public legal notice table.
+
+Notice dates and reported identifiers are publisher observations, not effective
+terminations or current certification status. No names, row values or documents
+are retained. The page's stated rolling display policy is not assumed to be
+the observed row coverage.
+"""
+import argparse
+from collections import Counter
+from datetime import date
+import hashlib
+import json
+import re
+from urllib.error import HTTPError
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from scripts.qualify_cms_cmp_notice_index import Tables
+
+URL="https://www.cms.gov/medicare/health-safety-standards/certification-compliance/public-notices"
+HEADER=("Date of Notice","Provider Name","Action Type","Provider CCN #","Provider Type","State")
+MAX_BYTES=4*1024*1024
+MAX_ROWS=5000
+ACTIONS={
+    "Termination Notice","Rescission of Termination Notice",
+    "Limitation of CLIA cert","Limitation of CLIA cert Lifted",
+    "Revocation of CLIA cert","Suspension of CLIA cert",
+    "Rescission of Limitation of CLIA cert","Suspension of CLIA cert Lifted",
+    "Revocation of CLIA cert Lifted",
+}
+TYPES={
+    "Clinical Lab","Home Health Agency (HHA)","Skilled Nursing Facility (SNF)",
+    "Nursing Facility (NF)","Hospital","Ambulatory Surgical Center (ASC)",
+    "Hospice","Organ Procurement Organization (OPO)","Outpatient Physical Therapy (OPT)",
+    "End Stage Renal Disease Facility (ESRDs)",
+    "Intermediate Care Facility for Individuals with Intellectual Disabilities (ICF/IID)",
+    "Rural Health Clinic (RHC)","Critical Access Hospital (CAH)",
+    "Comprehensive Outpatient Rehabilitation Facility (CORF)","Portable X-Ray Supplier",
+    "Federally Qualified Health Center (FQHC)","Psychiatric Residential Treatment Facility (PRTF)",
+    "Rehabilitation Agency","End Stage Renal Disease Facility (ESRD)",
+}
+STATES=set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AS GU MP PR VI".split())
+
+def require(ok,reason):
+    if not ok:raise ValueError(reason)
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        return None
+
+def native(raw):
+    require(0<len(raw)<=MAX_BYTES,"byte_bound")
+    parser=Tables();parser.feed(raw.decode("utf-8",errors="strict"));parser.close()
+    matches=[t for t in parser.tables if t["rows"] and t["rows"][0]==HEADER]
+    require(len(matches)==1 and not matches[0]["bad"] and not parser.stack,"native_table_contract")
+    rows=matches[0]["rows"][1:]
+    require(0<len(rows)<=MAX_ROWS and all(len(r)==6 for r in rows),"row_bound_or_width")
+    return rows
+
+def identifier_shape(v):
+    if not v:return "missing"
+    if re.fullmatch(r"\d{2}D\d{7}",v):return "clia_10"
+    if re.fullmatch(r"\d{2}[A-Z]\d{7}",v):return "other_alphanumeric_10"
+    if re.fullmatch(r"\d{6}",v):return "numeric_6"
+    if re.fullmatch(r"[A-Z0-9]{6}",v):return "alphanumeric_6"
+    return "other"
+
+def qualify(raw):
+    rows=native(raw);actions=Counter();types=Counter();states=Counter();shapes=Counter();years=Counter()
+    pair_actions={};id_contexts={};unknown_actions=unknown_types=0;days=[];outside=0
+    for day,name,action,identifier,provider_type,state in rows:
+        require(bool(name) and len(name)<=300 and len(identifier)<=40,"institutional_field_bound")
+        require(len(day)==10 and date.fromisoformat(day).isoformat()==day,"notice_date_contract")
+        days.append(day);years[day[:4]]+=1
+        if action in ACTIONS:actions[action]+=1
+        else:unknown_actions+=1
+        if provider_type in TYPES:types[provider_type]+=1
+        else:unknown_types+=1
+        states[state if state in STATES else "unqualified"]+=1
+        shapes[identifier_shape(identifier)]+=1
+        if identifier:
+            id_contexts.setdefault(identifier,set()).add((provider_type,state))
+            pair_actions.setdefault((provider_type,state,identifier),set()).add(action)
+    require(sum(actions.values())+unknown_actions==len(rows) and sum(shapes.values())==len(rows),"summary_reconciliation")
+    return {"status":"STRUCTURAL_PASS","source":URL,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),
+            "notice_rows":len(rows),"notice_date_min":min(days),"notice_date_max":max(days),
+            "notice_year_counts":dict(sorted(years.items())),"known_action_counts":dict(sorted(actions.items())),
+            "unknown_action_rows":unknown_actions,"known_provider_type_counts":dict(sorted(types.items())),
+            "unknown_provider_type_rows":unknown_types,"jurisdiction_counts":dict(sorted(states.items())),
+            "identifier_shape_counts":dict(sorted(shapes.items())),"exact_normalized_duplicate_row_excess":len(rows)-len(set(rows)),
+            "distinct_nonblank_reported_identifiers":len(id_contexts),
+            "identifiers_with_multiple_provider_type_state_contexts":sum(len(v)>1 for v in id_contexts.values()),
+            "provider_type_state_identifier_keys_with_multiple_actions":sum(len(v)>1 for v in pair_actions.values()),
+            "retained_source_rows":0,"document_downloads":0,"azure_writes":0,"public_promotion":False,
+            "scope":"Publisher notice-index observations only. Notice date is not effective date. No inferred current participation, sanction, rescission outcome or property identity. Names and individual row values excluded from evidence."}
+
+def acquire():
+    req=Request(URL,headers={"Accept":"text/html","User-Agent":"FacilitySignal research qualification"})
+    with build_opener(NoRedirect()).open(req,timeout=45) as response:
+        require(response.geturl()==URL and response.headers.get_content_type()=="text/html","official_response")
+        raw=response.read(MAX_BYTES+1)
+    return qualify(raw)
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--actual",action="store_true",required=True);p.parse_args()
+    try:print("FACILITYSIGNAL_CMS_PUBLIC_NOTICES",json.dumps(acquire(),sort_keys=True),flush=True)
+    except HTTPError as e:
+        print("FACILITYSIGNAL_CMS_PUBLIC_NOTICES_HTTP_STOP",e.code,flush=True);raise SystemExit(1)
+    except Exception:
+        print("FACILITYSIGNAL_CMS_PUBLIC_NOTICES_CONTRACT_STOP; no row values emitted",flush=True);raise SystemExit(1)

@@ -1,0 +1,26 @@
+import unittest
+from scripts import qualify_cms_public_notices as m
+
+class PublicNoticeTests(unittest.TestCase):
+    def fixture(self):
+        header="".join("<th>"+x+"</th>" for x in m.HEADER)
+        rows=[("2025-01-02","Private Fixture Lab","Limitation of CLIA cert","01D1234567","Clinical Lab","AL"),
+              ("2025-02-02","Private Fixture Lab","Limitation of CLIA cert Lifted","01D1234567","Clinical Lab","AL"),
+              ("2025-02-03","Example Provider","Termination Notice","001234","Hospital","AL")]
+        return ("<table><tr>"+header+"</tr>"+"".join("<tr>"+"".join("<td>"+x+"</td>" for x in row)+"</tr>" for row in rows)+"</table>").encode()
+    def test_notice_grain_and_privacy(self):
+        r=m.qualify(self.fixture())
+        self.assertEqual(r["notice_rows"],3)
+        self.assertEqual(r["distinct_nonblank_reported_identifiers"],2)
+        self.assertEqual(r["provider_type_state_identifier_keys_with_multiple_actions"],1)
+        self.assertEqual(r["identifier_shape_counts"],{"clia_10":2,"numeric_6":1})
+        self.assertNotIn("Private Fixture Lab",str(r));self.assertNotIn("01D1234567",str(r))
+        self.assertEqual(r["retained_source_rows"],0);self.assertFalse(r["public_promotion"])
+    def test_unknown_category_not_emitted(self):
+        r=m.qualify(self.fixture().replace(b"Termination Notice",b"private fixture unexpected category"))
+        self.assertEqual(r["unknown_action_rows"],1);self.assertNotIn("private fixture",str(r))
+    def test_fail_closed_bad_header_and_date(self):
+        for raw in (self.fixture().replace(b"Provider CCN #",b"Other"),self.fixture().replace(b"2025-01-02",b"2025-02-30"),self.fixture()+self.fixture()):
+            with self.assertRaises(ValueError):m.qualify(raw)
+
+if __name__=="__main__":unittest.main()
