@@ -214,10 +214,30 @@ def discover_registry(catalog,sources):
         out[old["key"]]={"period":period,"version_api":versions[0],"state":"unchanged" if period==prior["period"] and versions[0]==prior["api"] else "new_version_review"}
     return out
 
-def run(store,national,root):
+def retained_care_compare_denial():
+    """Read explicit prior denial; do not imply a new publisher response."""
+    record=json.loads((ROOT/"research/weekly_care_compare_access_hold_20261201.json").read_text())
+    require(record.get("format_version")==1 and record.get("scope")=="care_compare_provider_data","access hold schema")
+    require(record.get("state")=="blocked_pending_documented_resolution","access hold state")
+    require(record.get("source") in fs.CATALOG and record.get("http_status") in {401,403},"access hold evidence")
+    require(type(record.get("run")) is int and type(record.get("job")) is int and bool(record.get("checked_at")),"access hold provenance")
+    return record
+
+def run(store,national,root,retained_denial=None):
     lock,ledger,pinned,extra=load_evidence()
     results={};failures=[];cms_acquisitions=0;week_acquisitions=0;cms_denial=None
+    if retained_denial is not None:
+        cms_denial=retained_denial["source"]
+        require(cms_denial in pinned,"retained denial not in source scope")
+        failures.append(cms_denial)
+        results[cms_denial]={"state":"blocked_retained_publisher_denial","phase":"metadata",
+                            "prior_http_status":retained_denial["http_status"],
+                            "prior_run":retained_denial["run"],"prior_job":retained_denial["job"],
+                            "prior_checked_at":retained_denial["checked_at"],
+                            "network_attempted":False}
     for key,old in sorted(pinned.items()):
+        if key in results:
+            continue
         if cms_denial:
             results[key]={"state":"deferred_after_publisher_denial","denial_source":cms_denial}
             continue
@@ -309,7 +329,7 @@ def main():
     try:
         national=national_manifest(store)
         with tempfile.TemporaryDirectory(prefix="weekly-refresh-") as d:
-            result=run(store,national,Path(d))
+            result=run(store,national,Path(d),retained_denial=retained_care_compare_denial())
         with a.audit.open("x") as f:json.dump(result,f,indent=2);f.write("\n")
         print("FACILITYSIGNAL_WEEKLY_REFRESH",json.dumps(result,sort_keys=True),flush=True)
         require(not result["failed_checks"],"weekly source checks incomplete")
