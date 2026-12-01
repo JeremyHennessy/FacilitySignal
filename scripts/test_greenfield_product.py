@@ -197,7 +197,7 @@ try:
             page.goto(BASE+"#facility?source=dialysis&state="+r["state"]+"&ccn="+r["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical iQIES dialysis services",exact=True))
             assert section.get_by_text("Continued home peritoneal dialysis",exact=True).count()==1
-            assert section.locator("div").filter(has=section.get_by_text("Continued home peritoneal dialysis",exact=True)).last.get_by_text("Reported yes",exact=True).count()>=1
+            assert section.get_by_text("Continued home peritoneal dialysis",exact=True).locator("..").locator("dd").inner_text()=="Reported yes"
             page.route("**/web/dialysis-home-pd-evidence.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("facility")
             assert section.get_by_text("Source unavailable",exact=True).count()==1
