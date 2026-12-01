@@ -1,0 +1,91 @@
+"""Bounded browser-assisted FS-022 public report search, no rows retained."""
+import argparse
+import hashlib
+import json
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+from scripts import probe_qcor_hospital_deficiency_result as report
+from scripts.qualify_qcor_hospital_deficiency_contract import URL, require
+
+ORIGIN="qcor.cms.gov"
+SUBMIT_LABELS={"submit","submit report","run report","view report","display report","generate report","get report","show report","submit query","run query","view results"}
+
+def allowed(url):
+    p=urlsplit(url)
+    return p.scheme=="https" and p.netloc==ORIGIN and not p.username and not p.password
+
+def choose_submit(labels):
+    matches=[i for i,x in enumerate(labels) if " ".join(x.split()).casefold() in SUBMIT_LABELS]
+    require(len(matches)==1,"one recognized public report submit control")
+    return matches[0]
+
+def probe():
+    stage="browser_setup"
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
+            try:
+                context=browser.new_context(accept_downloads=False,service_workers="block")
+                posts=[]
+                def route(r):
+                    req=r.request
+                    if not allowed(req.url):
+                        r.abort();return
+                    if req.method not in ("GET","HEAD"):
+                        if req.method!="POST" or posts:
+                            r.abort();return
+                        posts.append(req.url)
+                    r.continue_()
+                context.route("**/*",route)
+                page=context.new_page()
+                stage="report_form_load"
+                initial=page.goto(URL,wait_until="domcontentloaded",timeout=45000)
+                require(initial is not None and initial.status==200 and page.url==URL,"official form response")
+                raw=initial.body()
+                contract=report.qualify(raw)
+                require(contract["method"]=="post" and contract["same_origin_action_path"]=="/Deficiency_Count_Hospitals","report contract")
+                stage="explicit_report_selection"
+                f=page.locator("form").filter(has=page.locator('select[name="year_type"]'))
+                require(f.count()==1,"one report form")
+                selector=f.locator('select[name="year_type"]')
+                labels=selector.locator("option").all_text_contents()
+                matches=[v for v in labels if " ".join(v.split()).casefold() in {"calendar","calendar year"}]
+                require(len(matches)==1,"calendar choice")
+                selector.select_option(label=matches[0])
+                for name in ("begin_year","end_year"):
+                    sel=f.locator('select[name="'+name+'"]')
+                    require(sel.count()==1,"year control")
+                    sel.select_option(label=report.YEAR)
+                box=f.locator('input[type="checkbox"][name="uncorrected"]')
+                require(box.count()==1,"uncorrected filter")
+                box.check()
+                require(box.is_checked(),"correction filter checked")
+                stage="report_submit_control"
+                submits=f.locator('input[type="submit"]:visible, button[type="submit"]:visible')
+                labels=submits.evaluate_all("(els) => els.map(e=>e.tagName==='INPUT'?e.value:e.textContent||'')")
+                index=choose_submit(labels)
+                require(not posts,"unexpected prior submission")
+                stage="one_report_query"
+                with context.expect_event("response",predicate=lambda x:x.request.method=="POST" and allowed(x.url),timeout=45000) as result:
+                    submits.nth(index).click(timeout=10000,no_wait_after=True)
+                response=result.value
+                require(len(posts)==1,"one report request")
+                require(response.status==200 and allowed(response.url) and "text/html" in response.headers.get("content-type",""),"official result response")
+                size=response.headers.get("content-length")
+                require(size is None or size.isdigit() and int(size)<=report.MAX_RESULT,"declared response bound")
+                stage="result_shape"
+                raw_result=response.body()
+                out=report.result_contract(raw_result,hashlib.sha256(raw).hexdigest())
+                out["transport"]="publisher_browser_form"
+                out["official_same_origin"]=True
+                out["status"]="RESULT_CONTRACT_PROBE"
+                return out
+            finally:browser.close()
+    except Exception:
+        return {"status":"BROWSER_QUERY_STOP","stage":stage,"retained_source_rows":0,"azure_writes":0,"public_promotion":False}
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--actual",action="store_true",required=True);p.parse_args()
+    result=probe()
+    print("FACILITYSIGNAL_FS022_BROWSER_RESULT",json.dumps(result,sort_keys=True),flush=True)
+    if result["status"]!="RESULT_CONTRACT_PROBE":raise SystemExit(1)
