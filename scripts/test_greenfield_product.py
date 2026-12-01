@@ -418,8 +418,14 @@ try:
             assert page.get_by_text("13,355",exact=True).count()==1
             assert page.get_by_text("cms-hpt-enforcement-july-2026",exact=True).count()==1
             assert page.get_by_text("46739198035",exact=True).count()==1
-            page.get_by_role("heading",name="Pinned receipt evidence",exact=True).scroll_into_view_if_needed()
+            cmp=page.locator("tbody tr").filter(has_text="cms-hpt-cmp-notice-index")
+            assert cmp.count()==1 and cmp.locator("td").nth(2).inner_text()=="28"
+            assert cmp.locator("td").nth(4).inner_text()=="46761853097"
+            assert page.get_by_text("two unresolved digest-only references",exact=False).count()==1
+            assert page.get_by_text("not distinct penalties",exact=False).count()==1
+            page.get_by_role("heading",name="Pinned receipt evidence",exact=True).evaluate("(e)=>e.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'})")
             capture("source-register-hpt-detail")
+            page.screenshot(path=str(OUT/f"{width}-source-register-hpt-detail-full.png"),full_page=True,animations="disabled")
             page.goto(BASE+"#sources?status=blocked");ready("sources")
             assert page.get_by_role("heading",name=f'{register["counts"]["blocked_historical"]} matching source entries',exact=True).count()==1
             page.goto(BASE+"#sources?q=FS-999");ready("sources")
