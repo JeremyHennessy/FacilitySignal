@@ -269,5 +269,31 @@ class RegulatoryBlobTests(unittest.TestCase):
             m.publish(self.store,self.root/"six",six,six_release,self.root/"six-out","bootstrap-124-1","b"*40)
             self.assertEqual(m.restore(self.store,five_release,self.root/"five-again")["receipt_sha256"],f["receipt_sha256"])
 
+    def test_seven_family_preserves_six_and_rejects_partial(self):
+        def candidate(name):
+            p=self.root/name;(p/"shards").mkdir(parents=True)
+            raw=m.a.encode({"fixture":name,"rows":[1]})
+            (p/"shards/AA-1.json").write_bytes(raw)
+            manifest=m.a.encode({"shards":{"AA-1":{"bytes":len(raw),"sha256":m.digest(raw)}}})
+            (p/"manifest.json").write_bytes(manifest)
+            return p,(m.digest(manifest),1,"unused","unused",1)
+        em,es=candidate("em7");hp,hs=candidate("hp7");cp,cs=candidate("cp7")
+        def qualify(root,name):
+            m.members_on_disk(root,name);spec=m.seven_specs()[name]
+            return {"manifest_sha256":spec[0],"source_observations":spec[1],"shards":spec[4],"summary":{}}
+        with patch.object(m,"EMTALA_SPEC",es),patch.object(m,"HPT_SPEC",hs),patch.object(m,"CMP_SPEC",cs),patch.object(m,"qualification",side_effect=qualify):
+            with self.assertRaises(ValueError):m.build(self.fixture,self.root/"partial7",em,None,cp)
+            six,six_release=m.build(self.fixture,self.root/"six7",em,hp)
+            seven,seven_release=m.build(self.fixture,self.root/"seven7",em,hp,cp)
+            self.assertEqual(seven["source_observations"],11)
+            self.assertEqual(seven["shards"],7)
+            self.assertEqual({k:seven["packs"][k] for k in six["packs"]},six["packs"])
+            self.assertEqual(len(m.all_specs()),6)
+            old=m.publish(self.store,self.root/"six7",six,six_release,self.root/"six7-out","bootstrap-123-1","a"*40)
+            m.publish(self.store,self.root/"seven7",seven,seven_release,self.root/"seven7-out","bootstrap-124-1","b"*40)
+            self.assertEqual(m.restore(self.store,six_release,self.root/"six7-again")["receipt_sha256"],old["receipt_sha256"])
+            bad=json.loads(json.dumps(seven));del bad["packs"][m.HPT_NAME]
+            with self.assertRaises(ValueError):m.validate_index(bad)
+
 if __name__ == "__main__":
     unittest.main()
