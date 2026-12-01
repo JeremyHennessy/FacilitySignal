@@ -104,27 +104,105 @@
         "public_promotion": false
       },
       "limitations": "Local authorized output only. Same qualified state identifier literal across editions, not canonical facility, project or installed capacity."
-    }
-  ],
-  "candidates": [
+    },
     {
-      "pr": 308,
       "capability_ids": [
         "F02"
       ],
+      "slice": "Saved portfolio evidence report and scoped CSV",
+      "pr": 308,
       "candidate_sha": "1b8904c324835bbac428568f94185fbbba5c2edd",
-      "status": "CANDIDATE",
+      "deployed_sha": "2bfd54308ca7dc786959d28c3ccc4ec7eca6a067",
+      "candidate_runs": [
+        46646304521,
+        46646304340,
+        46646304427,
+        46646304298,
+        46646304405
+      ],
       "candidate_visual_artifact": 15486683338,
+      "live_run": 46647347084,
+      "live_attempt": 2,
+      "live_artifact": 15489925699,
+      "live_artifact_sha256": "70bdac09c8bcb04b8218a09cece325e680ffaaddc8317460e25ea6e4c03df694",
+      "pages_run": 46647344182,
+      "postmerge_runs": [
+        46647347041,
+        46647347128,
+        46647347035
+      ],
+      "actual_browser_asset_sha256": {
+        "index.html": "aadb99938a01cfa95f05f32522405b46619c4ac1f5ac0a6343e26e74d690eabd",
+        "web/pages.js": "263607b1d1cccee1f93619358150739a54d66d8b9722047301505473da2fe649",
+        "web/pages.css": "f94ca8ab68c09e83a83d2e7fa2043badbb1cb715ad2241f78820a85aa69bfb48"
+      },
+      "ordinary_and_utm_warm": "PASS",
+      "screen_checks": 264,
       "actual_candidate_screenshot_review_widths": [
         390,
         768,
         1024,
         1440
       ],
-      "correction": "Scoped report minimum table widths and intact word wrapping, with scrolled right-hand evidence; test-only live harness amendment retains candidate app bytes.",
-      "remaining": "Final complete candidate check set, exact-head promotion, actual ordinary live report gate and inspection."
+      "actual_live_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "candidate_correction": "Scoped report minimum table widths and intact word wrapping, with scrolled right-hand evidence; test-only live harness amendment retains candidate app bytes.",
+      "live_attempt_1": {
+        "status": "FAIL",
+        "artifact": 15488121780,
+        "cause": "Unconfirmed; timeout waiting for pre-existing county reference qualification locator. Identical SHA attempt 2 passed without edits."
+      },
+      "limitations": "Exact published source records and dated source observations only; missing evidence explicitly unknown or not applicable. Narrow evidence tables intentionally scroll horizontally."
+    },
+    {
+      "capability_ids": [
+        "B02",
+        "E01",
+        "E02"
+      ],
+      "slice": "Private annual emissions evidence through pinned FRS candidate relation",
+      "pr": 311,
+      "candidate_sha": "7fff03cd6d9c23878b09fc2166420da63d2b30b3",
+      "merged_sha": "4a8081959b8fe3fdf675420129ac6350b1f06bcc",
+      "candidate_runs": [
+        46647748664,
+        46647748604
+      ],
+      "trusted_main_run": 46648724379,
+      "postmerge_runs": [
+        46648724451,
+        46648720588
+      ],
+      "aggregate_artifact": 15489570884,
+      "aggregate_artifact_sha256": "ef82fe63e7b1efdfddf6a8c9f1aa91721b99daa94a78af03382b050bb423e9eb",
+      "result": {
+        "status": "PASS",
+        "dossiers_checked": 48004,
+        "checksum_files": 26,
+        "source_observations": 14073,
+        "distinct_source_observations_attached": 14073,
+        "candidate_observation_instances": 14073,
+        "source_observations_without_provider_candidate": 0,
+        "source_registry_keys": 94,
+        "provider_source_records_with_candidate_emissions": 94,
+        "unit_conversions": 0,
+        "azure_writes": 0,
+        "publisher_downloads": 0,
+        "confirmed_properties": 0,
+        "confirmed_ownership": 0,
+        "canonical_merges": 0,
+        "property_risk_attributions": 0,
+        "provider_dossiers_retained_in_ci": 0,
+        "public_promotion": false
+      },
+      "limitations": "Exact native source observations and unconfirmed existing FRS relationships only. No property, exposure, legal ownership, equipment, risk or current compliance inference."
     }
   ],
+  "candidates": [],
   "remaining_limits": [
     "120 of original 176 registered source entries did not have a pinned projection in the audited baseline. Do not represent remaining data as acquired.",
     "CMS publisher HTTP 403 and other source rights/access/semantic limits are unresolved; do not bypass.",

@@ -26,3 +26,18 @@ class ProductExecutionEvidence(unittest.TestCase):
         self.assertFalse(n["public_promotion"])
         self.assertEqual(n["confirmed_cms_provider_links"],0)
         self.assertEqual(n["private_profiles_retained_in_ci"],0)
+
+        q=by_pr[308]
+        self.assertEqual(q["live_attempt"],2)
+        self.assertEqual(q["screen_checks"],264)
+        self.assertEqual(q["ordinary_and_utm_warm"],"PASS")
+        self.assertEqual(q["actual_live_screenshot_review_widths"],[390,768,1024,1440])
+        e=by_pr[311]["result"]
+        self.assertEqual(e["status"],"PASS")
+        self.assertEqual(e["source_observations"],e["distinct_source_observations_attached"]+e["source_observations_without_provider_candidate"])
+        self.assertEqual(e["source_observations"],14073)
+        self.assertEqual(e["provider_source_records_with_candidate_emissions"],94)
+        self.assertEqual(e["checksum_files"],26)
+        self.assertEqual(e["azure_writes"],0)
+        self.assertEqual(e["unit_conversions"],0)
+        self.assertFalse(e["public_promotion"])
