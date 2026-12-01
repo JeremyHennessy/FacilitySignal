@@ -159,6 +159,12 @@ def fetch():
     return raw
 
 
+def require_empty_release(store,digest):
+    """Do not reacquire or alter a release with incomplete prior payloads."""
+    prefix=storage.prefix_for(KEY,digest)+"/files"
+    require(not list(store.list(prefix)),"incomplete prior payloads; recovery required")
+
+
 def independent(store,national,root,digest):
     rec=storage.existing(store,KEY,digest)
     require(rec is not None and rec["base_receipt_sha256"]==national["receipt_sha256"],"archive lineage")
@@ -180,11 +186,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--receipt",type=Path,required=True);p.add_argument("--restore-sha256")
     args=p.parse_args()
+    stage = "receipt_preflight"
     try:
         require(not args.receipt.exists(),"fresh receipt")
+        stage = "environment_preflight"
         a.run_key(os.environ);os.umask(0o077)
+        stage = "storage_initialization"
         store=storage.SourceAzure(os.environ)
         try:
+            stage = "national_manifest_read"
             national=storage.national_manifest(store)
             with tempfile.TemporaryDirectory(prefix="cms-cmp-notice-index-") as td:
                 root=Path(td);downloads=0
@@ -192,10 +202,18 @@ def main():
                     digest=args.restore_sha256;require(digest==PRIOR_DIGEST,"source edition pin")
                 else:
                     digest=PRIOR_DIGEST
+                    stage = "existing_release_lookup"
                     prior=storage.existing(store,KEY,digest)
                     if prior is None:
+                        stage = "partial_archive_preflight"
+                        require_empty_release(store,digest)
+                        stage = "publisher_fetch_and_pin"
                         raw=fetch();downloads=1
-                        rows=parse(raw);db=root/"projection.sqlite3";project(rows,db)
+                        stage = "native_index_parse"
+                        rows=parse(raw)
+                        stage = "private_projection"
+                        db=root/"projection.sqlite3";project(rows,db)
+                        stage = "local_reconciliation"
                         restored,summary=reconcile(db)
                         require(rows==restored,"source/projected row parity")
                         meta={"kind":"cms_hpt_cmp_notice_index","url":structural.URL,"publisher_page_modified":PAGE_EDITION,
@@ -204,15 +222,18 @@ def main():
                               "raw_html_retained":False}
                         audit={"publisher":meta,"summary":summary,"projection_sha256":sha(db),"projection_bytes":db.stat().st_size,
                                "reuse_review":"pending","limits":LIMIT}
+                        stage = "immutable_archive_publish"
                         storage.publish(store,KEY,meta,db,audit,root,national)
+                stage = "independent_archive_readback"
                 rec=independent(store,national,root,digest)
             out={"status":"PASS","source_sha256":digest,"publisher_downloads":downloads,"pdfs_retrieved":0,
                  "receipt":rec,"independent_sqlite_reconciliation":True,"public_promotion":False}
+            stage = "receipt_write"
             with args.receipt.open("xb") as f:f.write(a.encode(out))
             print("FACILITYSIGNAL_CMP_INDEX_ARCHIVE",json.dumps(out,sort_keys=True),flush=True)
         finally:store.close()
     except Exception:
-        p.exit(1,"CMS CMP index archive stopped; no notice values emitted, no public acceptance.\n")
+        p.exit(1,f"CMS CMP index archive stopped at {stage}; no notice values emitted, no public acceptance.\n")
 
 
 if __name__=="__main__":main()
