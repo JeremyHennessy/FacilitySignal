@@ -75,6 +75,21 @@ def scan(getter,eligible):
     require(membership(getter)==ids and metadata(getter)==before,"ACRES source edition drift")
     require(sum(dispositions.values())==len(ids) and sum(counts.values())==dispositions["matched_public_program_features"],"ACRES count reconciliation")
     return counts,{"public_y_features_screened":len(ids),"dispositions":dict(dispositions),"selected_field_stream_sha256":h.hexdigest(),"metadata":before}
+def qualify_sample(getter=get):
+    """One small actual publisher sample, no private inputs, no row output."""
+    before=metadata(getter)
+    result=getter("/0/query",{"where":WHERE,"outFields":",".join(FIELDS),"returnGeometry":"false","orderByFields":"OBJECTID ASC","resultRecordCount":"2","f":"json"})
+    rows=result.get("features")
+    require(isinstance(rows,list) and len(rows)==2,"ACRES sample cardinality")
+    oids=set()
+    for feature in rows:
+        require(set(feature)=={"attributes"} and isinstance(feature["attributes"],dict),"ACRES sample feature scope")
+        a=feature["attributes"]
+        require(set(a)==set(FIELDS) and type(a["OBJECTID"]) is int and a["OBJECTID"]>0 and a["OBJECTID"] not in oids and a["PUBLIC_IND"]=="Y","ACRES sample field contract")
+        require(isinstance(a["REGISTRY_ID"],str) and re.fullmatch(r"[0-9]{12}",a["REGISTRY_ID"]) and a["PGM_SYS_ACRNM"]=="ACRES","ACRES sample identifier/program contract")
+        oids.add(a["OBJECTID"])
+    require(metadata(getter)==before,"ACRES sample edition drift")
+    return {"status":"PASS","sample_features":len(rows),"selected_fields":list(FIELDS),"explicit_public_literal":"Y","private_inputs":0,"retained_feature_rows":0,"public_promotion":False}
 def summarize(rows):
     require(len({k for k,n in rows})==len(rows) and all(re.fullmatch(r"[0-9]{12}",k) and type(n) is int and n>0 for k,n in rows),"ACRES projection domain")
     return {"stored_rows":len(rows),"matched_public_program_features":sum(n for k,n in rows),"confirmed_property_links":0,"confirmed_contamination_or_risk":0,"public_promotion":False,"scope":"Registry-level counts of public Y FRS ACRES interest features; exact parent FRS ID overlap only, not new site, owner, exposure, current status or independent provider confirmation."}
