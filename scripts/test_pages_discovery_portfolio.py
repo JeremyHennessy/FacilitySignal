@@ -50,6 +50,7 @@ try:
             assert [r["ccn"] for r in exported]==selected_ids
             assert all(r["source"]=="nursing" and r["state"]=="NY" and r["capacity_unit"]=="Certified beds" and 100<=int(r["reported_numeric_capacity"])<=199 for r in exported)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            if width==390:assert sel.bounding_box()["height"]<320,"Mobile selection actions consume excessive height"
             sel.screenshot(path=str(OUT/f"{width}-selection-controls.png"),animations="disabled")
             page.locator(".advanced-results").screenshot(path=str(OUT/f"{width}-selected-results.png"),animations="disabled")
             sel.get_by_role("button",name="Save selected to portfolio").click()

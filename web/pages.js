@@ -609,8 +609,8 @@ function searchPortfolioSelection(items,wrapper){
     const controls=el("div",undefined,"links"),status=el("p","Select records on this page to save, compare or export.","intro");
     status.setAttribute("role","status");
     const picked=new Set(),checks=[];
-    const save=el("button","Save selected to portfolio"),compare=el("button","Save and compare selected"),exportSelected=el("button","Export selected records (CSV)");
-    for(const b of [save,compare,exportSelected])b.type="button";
+    const save=el("button","Save selected"),compare=el("button","Save & compare"),exportSelected=el("button","Export CSV");
+    for(const [b,label] of [[save,"Save selected to portfolio"],[compare,"Save and compare selected"],[exportSelected,"Export selected records (CSV)"]]){b.type="button";b.setAttribute("aria-label",label)}
     const eligible=items.map(({s,r})=>({source:s.key,state:r.state,ccn:r.ccn,name:r.name,release:s.release}));
     const multiplicity=new Map();
     for(const r of eligible)if(validPortfolioRecord(r))multiplicity.set(portfolioKey(r),(multiplicity.get(portfolioKey(r))||0)+1);
@@ -648,12 +648,12 @@ function searchPortfolioSelection(items,wrapper){
     save.addEventListener("click",()=>saveSelection(false));
     compare.addEventListener("click",()=>saveSelection(true));
     exportSelected.addEventListener("click",()=>exportAdvancedPage(selected(),"facilitysignal-selected-search-records.csv"));
-    const selectPage=el("button","Select all eligible on page");selectPage.type="button";
+    const selectPage=el("button","Select page");selectPage.type="button";selectPage.setAttribute("aria-label","Select all eligible on page");
     selectPage.addEventListener("click",()=>{for(const [i,c] of checks){c.checked=true;picked.add(i)}update()});
-    const clear=el("button","Clear selection");clear.type="button";
+    const clear=el("button","Clear");clear.type="button";clear.setAttribute("aria-label","Clear selection");
     clear.addEventListener("click",()=>{for(const [,c] of checks)c.checked=false;picked.clear();update()});
-    controls.append(selectPage,clear,save,compare,exportSelected,anchor("Open saved portfolio",route("saved-portfolio",{return:localResearchReturn(location.hash)})));
-    panel.append(controls,status,el("p","Selection is for the displayed page only and resets when leaving or changing results. Saving stores only public source identifiers and labels in this browser; it does not establish common ownership or physical-site identity.","intro"));
+    controls.append(save,compare,exportSelected,selectPage,clear,anchor("Open saved portfolio",route("saved-portfolio",{return:localResearchReturn(location.hash)})));
+    panel.append(status,controls,el("p","Current page only; selection resets on navigation. Saved records are public identifiers in this browser, not property or ownership matches.","intro"));
     update();return panel;
 }
 async function advancedResearch(p,signal,epoch){
