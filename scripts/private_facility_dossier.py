@@ -20,15 +20,18 @@ from scripts import cross_source_candidate_evidence as cross
 from scripts import audit_azure_archive_inventory as inv, azure_verified_extension as ext, azure_source_archive as storage
 from scripts import archive_usgs_hospital_structures as usgs
 from scripts import archive_epa_air_institutional as air
+from scripts import archive_echo_air_emissions_institutional as echo
 from scripts import reconcile_hospital_county_membership as county
 from scripts.public_identity_candidate_audit import load as load_directories
 
 ROOT=Path(__file__).resolve().parents[1]
 USGS=usgs.KEY
 AIR=air.KEY
+ECHO=echo.KEY
 INSTITUTIONAL="institutional-field-observations"
 EXTRA={
     AIR:"ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f",
+    ECHO:"c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae",
     USGS:"841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1",
     INSTITUTIONAL:"c19f08e7c24abf2469d161105f487cd36ef8fc9e2fa725ef64164e4e90e8736c",
     county.CENSUS:"33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
@@ -170,6 +173,31 @@ def build_profile(key,providers,values,fields,observations,geo):
             "property_identity":"unresolved","legal_ownership":"not_established_by_this_dossier",
             "current_compliance":"not_established_by_this_dossier","public_promotion":False}
 
+def annual_emission_index(db,eligible):
+    # Preserve native ordinals and all unit states, including repeated projected
+    # groups. No conversion, aggregation or duplicate deletion.
+    require(tuple(r[1] for r in db.execute("PRAGMA table_info(emissions)"))==echo.COLUMNS,
+            "dossier ECHO column scope")
+    result=defaultdict(list);seen=set()
+    for row in db.execute("SELECT "+",".join(echo.COLUMNS)+" FROM emissions ORDER BY source_ordinal"):
+        item=dict(zip(echo.COLUMNS,row));key=item.pop("registry_id")
+        require(key in eligible and type(item["source_ordinal"]) is int and item["source_ordinal"]>0
+                and item["source_ordinal"] not in seen,"dossier ECHO native observation")
+        seen.add(item["source_ordinal"])
+        result[key].append(item)
+    return dict(result)
+
+
+def annual_emission_section(registry,by_registry,receipt):
+    rows=by_registry.get(registry,[])
+    return {"status":"source_observed" if rows else "not_observed_in_selected_edition",
+            "relationship":"exact_FRS_registry_literal_via_unconfirmed_provider_candidate",
+            "source_sha256":receipt["source_sha256"],
+            "completion_receipt_sha256":receipt["completion_receipt_sha256"],
+            "observations":rows,
+            "scope":"Native annual source observations. Program IDs were omitted by the archive projector; repeated projected groups are not deleted. No cross-program sums, unit conversions, confirmed property, exposure, installed equipment, current compliance or risk inference."}
+
+
 def qualify(store,root,ledger):
     inv.totals(ledger)
     packs,dir_pins=load_directories(ROOT);providers=catalog(packs)
@@ -197,6 +225,21 @@ def qualify(store,root,ledger):
             pairs.add(item)
     require(sum(p[0]=="epa-icis-air" for p in pairs)==ar["summary"]["candidate_pair_rows"],"dossier ICIS-Air pair parity")
     receipts["epa-icis-air"]={"archive_key":AIR,"source_sha256":EXTRA[AIR],"completion_receipt_sha256":ar_receipt["completion_receipt_sha256"],"candidate_pairs":ar["summary"]["candidate_pair_rows"],"checksum_files":ar_receipt["checksum_files"]}
+    er,ep,echo_receipt=extra[ECHO]
+    identity=er["publisher"]["identity"]
+    require(identity["parent_source_sha256"]==receipts["epa-frs"]["source_sha256"]
+            and identity["parent_receipt_sha256"]==receipts["epa-frs"]["completion_receipt_sha256"],
+            "dossier ECHO exact FRS parent")
+    audit=json.loads((ep.parent/"audit.json").read_text())
+    require(audit["publisher"]==er["publisher"] and audit["summary"]==er["summary"]
+            and audit["projection_sha256"]==sha(ep),"dossier ECHO audit parity")
+    with closing(readonly(old/"epa-frs"/"projection.sqlite3")) as db:
+        registry_keys={x[0] for x in db.execute("SELECT registry_id FROM registry")}
+    require(len(registry_keys)==er["summary"]["parent_registry_keys"]==420,"dossier ECHO parent count")
+    require(echo.recover(ep,er["summary"],registry_keys)==14073,"dossier ECHO recovery count")
+    with closing(readonly(ep)) as db:echo_rows=annual_emission_index(db,registry_keys)
+    require(len(echo_rows)==94 and sum(map(len,echo_rows.values()))==14073,"dossier ECHO retained row parity")
+    echo_links=Counter();echo_providers=set();echo_matched_registries=set()
     observations=defaultdict(list);lane_counts=Counter()
     for lane in LANES:
         path=ap if lane=="epa-icis-air" else up if lane=="usgs-structures" else old/lane/"projection.sqlite3"
@@ -206,7 +249,17 @@ def qualify(store,root,ledger):
             for _,native,*key in sorted(current):
                 key=tuple(key)
                 require(key in providers,"dossier candidate outside directory")
-                if native not in by_native:by_native[native]=details(db,lane,tuple(json.loads(native)))
+                if native not in by_native:
+                    by_native[native]=details(db,lane,tuple(json.loads(native)))
+                    if lane=="epa-frs":
+                        by_native[native]["related_annual_emissions"]=annual_emission_section(json.loads(native)[0],echo_rows,echo_receipt)
+                if lane=="epa-frs":
+                    registry=json.loads(native)[0]
+                    section=by_native[native]["related_annual_emissions"]
+                    if section["observations"]:
+                        echo_links["frs_candidate_pairs_with_emissions"]+=1
+                        echo_links["candidate_observation_instances"]+=len(section["observations"])
+                        echo_matched_registries.add(registry);echo_providers.add(key)
                 observations[key].append({"edition":lane,"section":SECTIONS[lane],"source_native_key":json.loads(native),
                                           "source_sha256":receipts[lane]["source_sha256"],"relationship":"unconfirmed_candidate",
                                           "source_fields":by_native[native],"scope":LIMITS[lane]})
@@ -236,12 +289,21 @@ def qualify(store,root,ledger):
             and counts["institutional_field_observations"]==prior["observations"]
             and counts["with_candidate_evidence"]==len(observations)
             and counts["with_geography_outcome"]==len(geo),"dossier full reconciliation")
+    echo_attached_rows=sum(len(echo_rows[k]) for k in echo_matched_registries)
+    require(echo_attached_rows<=14073 and echo_links["candidate_observation_instances"]>=echo_attached_rows,
+            "dossier ECHO attachment accounting")
     ext.unchanged(store,national)
     result={"status":"PASS",**dict(counts),"candidate_source_editions":len(LANES),
             "candidate_observations_by_edition":dict(lane_counts),"provider_candidate_edition_count_histogram":dict(edition_overlap),
             "geography_membership":geo_check["dispositions"],"candidate_receipts":receipts,
             "institutional_and_geography_receipts":[ir,cr,fr],
-            "checksum_files":sum(x["checksum_files"] for x in receipts.values())+sum(x["checksum_files"] for x in (ir,cr,fr)),
+            "annual_emissions":{"receipt":echo_receipt,"source_registry_keys":len(echo_rows),"source_observations":14073,
+                                "registry_keys_with_frs_provider_candidates":len(echo_matched_registries),
+                                "distinct_source_observations_attached":echo_attached_rows,
+                                "source_observations_without_provider_candidate":14073-echo_attached_rows,
+                                "provider_source_records_with_candidate_emissions":len(echo_providers),
+                                **dict(echo_links),"unit_conversions":0,"public_promotion":False},
+            "checksum_files":sum(x["checksum_files"] for x in receipts.values())+sum(x["checksum_files"] for x in (ir,cr,fr,echo_receipt)),
             "confirmed_properties":0,"confirmed_ownership":0,"property_risk_attributions":0,"canonical_merges":0,
             "publisher_downloads":0,"azure_writes":0,"provider_dossiers_retained_in_ci":0,"public_promotion":False}
     return result,(providers,values,fields,observations,geo)
