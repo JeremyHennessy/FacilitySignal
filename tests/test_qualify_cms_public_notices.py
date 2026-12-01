@@ -27,6 +27,13 @@ class PublicNoticeTests(unittest.TestCase):
         self.assertEqual(m.date_shape(""),"missing")
         self.assertEqual(m.date_shape("2025-01-01 10:00:00"),"iso_timestamp")
         with self.assertRaises(ValueError):m.qualify(raw)
+    def test_date_signature_masks_source_values(self):
+        self.assertEqual(m.date_signature("Fixture 2025-01-02"),"AAAAAAA 9999-99-99")
+        raw=self.fixture().replace(b"2025-01-02",b"Date of Notice: 2025-01-02")
+        r=m.date_diagnostic(raw)
+        self.assertEqual(r["known_layout_flags"],{"exact_header_prefix":1,"header_plus_iso":1})
+        self.assertEqual(r["iso_token_counts"],{1:3})
+        self.assertNotIn("2025-01-02",str(r))
     def test_shape_diagnostic_does_not_emit_unknown_headers_or_values(self):
         raw=self.fixture().replace(b"Provider Name",b"Fixture Secret Header")
         shape=m.table_shape(raw)

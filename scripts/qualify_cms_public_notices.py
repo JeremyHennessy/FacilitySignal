@@ -88,9 +88,24 @@ def date_shape(v):
     if len(re.findall(r"\d{4}-\d{2}-\d{2}",v))>1:return "multiple_iso_mentions"
     return "other"
 
+def date_signature(v):
+    # Structural mask only: no letters, digits, date values or source identifiers.
+    return "".join("9" if ch.isdigit() else "A" if ch.isalpha() else ch if ch in " -/.,:()+[]_" else "?" for ch in v[:96])
+
 def date_diagnostic(raw):
     rows=native(raw)
-    return {"date_shapes":dict(sorted(Counter(date_shape(row[0]) for row in rows).items())),
+    values=[r[0] for r in rows]
+    token_counts=Counter(len(re.findall(r"\d{4}-\d{2}-\d{2}",v)) for v in values)
+    flags=Counter()
+    for v in values:
+        if v.startswith("Date of Notice"):flags["exact_header_prefix"]+=1
+        if v.endswith("Date of Notice"):flags["exact_header_suffix"]+=1
+        if re.fullmatch(r"Date of Notice\s*:?\s*\d{4}-\d{2}-\d{2}",v):flags["header_plus_iso"]+=1
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}\s*Date of Notice",v):flags["iso_plus_header"]+=1
+    signatures=Counter(date_signature(v) for v in values)
+    return {"date_shapes":dict(sorted(Counter(date_shape(v) for v in values).items())),
+            "date_signatures":dict(signatures.most_common(12)),"signature_distinct_count":len(signatures),
+            "iso_token_counts":dict(sorted(token_counts.items())),"known_layout_flags":dict(sorted(flags.items())),
             "row_count":len(rows)}
 
 def qualify(raw):
