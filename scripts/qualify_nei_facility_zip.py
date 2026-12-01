@@ -8,6 +8,9 @@ URL="https://gaftp.epa.gov/air/nei/2023/data_summaries/eis_report_38234_2023NEI_
 MAX_BYTES=40*1024*1024
 MAX_EXPANDED=512*1024*1024
 MAX_ROWS=8_000_000
+# Actual bounded directory proof: workflow 46577065915, job 142402102951.
+EDITION_VALIDATORS={"ETag":'"24efe90-657326a982007"',"Last-Modified":"Wed, 22 Jul 2026 12:38:28 GMT","Content-Length":"38731408"}
+EDITION_MEMBERS={"criteria_38234.txt":(367,733,0x001e8042,8),"emis_sum_fac_38234.csv":(38730755,708591111,0x3890de63,8)}
 
 def require(ok, message):
     if not ok: raise ValueError(message)
@@ -16,17 +19,29 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         raise ValueError("NEI unexpected redirect")
 
-def inspect(raw):
+def inspect(raw, expected=None):
     require(0<len(raw)<=MAX_BYTES,"NEI compressed size")
-    result=[]
+    result=[]; metadata=[]
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         members=z.infolist()
         require(0<len(members)<=16 and len({m.filename for m in members})==len(members),"NEI member count")
-        require(sum(m.file_size for m in members)<=MAX_EXPANDED,"NEI expanded size")
+        if expected is None:
+            require(sum(m.file_size for m in members)<=MAX_EXPANDED,"NEI expanded size")
+        else:
+            require({m.filename:(m.compress_size,m.file_size,m.CRC,m.compress_type) for m in members}==expected,"NEI exact edition directory drift")
+            require(sum(m.file_size for m in members)==sum(v[1] for v in expected.values()),"NEI exact expanded size")
         for m in members:
             p=PurePosixPath(m.filename)
             require(not p.is_absolute() and ".." not in p.parts and "\\" not in m.filename and not stat.S_ISLNK(m.external_attr>>16) and not m.flag_bits&1,"NEI member safety")
-            require(not m.is_dir() and p.suffix.lower()==".csv","NEI unexpected member type")
+            require(not m.is_dir(),"NEI directory member forbidden")
+            if expected is not None and m.filename=="criteria_38234.txt":
+                require(m.file_size<=1024,"NEI criteria bound")
+                with z.open(m) as criteria:
+                    payload=criteria.read(1025)
+                require(len(payload)==m.file_size,"NEI criteria size")
+                metadata.append({"member":m.filename,"bytes":len(payload),"sha256":hashlib.sha256(payload).hexdigest(),"zip_crc32":format(m.CRC,"08x")})
+                continue
+            require(p.suffix.lower()==".csv","NEI unexpected member type")
             with z.open(m) as binary,io.TextIOWrapper(binary,encoding="utf-8-sig",newline="") as stream:
                 reader=csv.reader(stream,strict=True)
                 header=next(reader,[])
@@ -42,7 +57,7 @@ def inspect(raw):
                 require(count>0,"NEI empty CSV")
                 result.append({"member":m.filename,"uncompressed_bytes":m.file_size,"rows":count,"header":header,"blank_cells_by_column":missing,"zip_crc32":format(m.CRC,"08x")})
     require(sum(x["rows"] for x in result)<=MAX_ROWS,"NEI total row bound")
-    return {"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"members":result,"rows":sum(x["rows"] for x in result),"retained_rows":0,"azure_writes":0,"public_promotion":False}
+    return {"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"members":result,"metadata_members":metadata,"rows":sum(x["rows"] for x in result),"retained_rows":0,"azure_writes":0,"public_promotion":False}
 
 def fetch():
     opener=urllib.request.build_opener(NoRedirect())
@@ -55,6 +70,7 @@ def fetch():
     with request("HEAD") as response: before=validators(response)
     require(before["ETag"] or before["Last-Modified"],"NEI edition validators unavailable")
     require(before["Content-Length"] and before["Content-Length"].isdigit() and 0<int(before["Content-Length"])<=MAX_BYTES,"NEI declared size")
+    require(before==EDITION_VALIDATORS,"NEI exact diagnosed edition changed")
     with request("GET") as response:
         during=validators(response)
         require(all(during[k]==before[k] for k in ("ETag","Last-Modified")),"NEI GET edition drift")
@@ -62,7 +78,7 @@ def fetch():
         raw=response.read(MAX_BYTES+1)
     with request("HEAD") as response: after=validators(response)
     require(before==after and len(raw)==int(before["Content-Length"]),"NEI source stability")
-    return {**inspect(raw),"publisher_url":URL,"validators":before,"status":"STRUCTURAL_PASS","semantic_qualification":"pending","reuse_review":"pending"}
+    return {**inspect(raw,EDITION_MEMBERS),"publisher_url":URL,"validators":before,"status":"STRUCTURAL_PASS","semantic_qualification":"pending","reuse_review":"pending"}
 
 if __name__=="__main__":
     print("FACILITYSIGNAL_NEI_FACILITY_QUALIFICATION",json.dumps(fetch(),sort_keys=True))
