@@ -19,6 +19,13 @@ class TestBuildingPlanAggregate(unittest.TestCase):
         self.assertEqual(r["retained_rows"],0)
         for s in ("PRIVATE","123456","replace MRI"):
             self.assertNotIn(s,str(r))
+    def test_nonpipe_and_unqualified_native_id(self):
+        result = qualify(page("FacID: 123456-01 FacType: Hospital 01 01/02/2026 MRI "
+                              "FacID: nonnumeric FacType: Hospital 01 01/03/2026 chiller"))
+        self.assertEqual(result["date_marker_occurrences"],2)
+        self.assertEqual(result["unqualified_id_headers"],1)
+        self.assertEqual(result["unqualified_id_markers"],1)
+        self.assertEqual(result["broad_topic_marker_counts"],{"mri":1})
     def test_unparsed_header_fails(self):
         with self.assertRaises(ValueError):
             qualify(page("FacID: not-an-id | FacType: Hospital 01 01/02/2026 MRI"))
