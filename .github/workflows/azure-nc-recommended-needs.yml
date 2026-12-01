@@ -1,0 +1,63 @@
+name: FacilitySignal NC draft recommended needs private archive
+on:
+  pull_request:
+    paths:
+      - scripts/archive_nc_recommended_needs.py
+      - tests/test_nc_recommended_needs_archive.py
+      - scripts/qualify_nc_recommended_needs.py
+      - .github/workflows/azure-nc-recommended-needs.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_nc_recommended_needs.py
+      - tests/test_nc_recommended_needs_archive.py
+      - scripts/qualify_nc_recommended_needs.py
+      - .github/workflows/azure-nc-recommended-needs.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-nc-recommended-needs-private
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pdfplumber==0.11.8 openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - run: python -m unittest discover -s tests -p test_nc_recommended_needs_archive.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pdfplumber==0.11.8 openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Create-only private projection and independent recovery
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_nc_recommended_needs --receipt "$RUNNER_TEMP/nc-recommended-needs-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nc-recommended-needs-aggregate-recovery-receipt
+          path: ${{ runner.temp }}/nc-recommended-needs-receipt.json
+          retention-days: 7
+          if-no-files-found: error
