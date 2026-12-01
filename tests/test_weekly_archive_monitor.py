@@ -123,3 +123,62 @@ class MetadataChangeEvidenceTests(unittest.TestCase):
             discover.assert_called_once();cms.assert_not_called()
         self.assertEqual(results["irs-eo-bmf-healthcare-organizations:"+"a"*12]["state"],"metadata_unchanged")
         self.assertEqual(results["cms-nursing-ownership-organizations:"+"b"*12]["state"],"deferred_after_publisher_denial")
+
+
+class RotatingSourceTests(unittest.TestCase):
+    def test_shared_head_and_historical_pin(self):
+        import json
+        from unittest.mock import Mock,patch
+        from scripts import weekly_archive_monitor as m
+        a={"key":"mn-boiler-aggregate","source_sha256":"a"*64,"kind":"aggregate"}
+        b={**a,"source_sha256":"b"*64}
+        c={"key":"mn-boiler-institutional-candidates","source_sha256":"c"*64,"kind":"publisher"}
+        old={"url":"https://secure.doli.state.mn.us/ccld/data/bpvsnapshot_csv.zip","etag":"old","bytes":10}
+        new={**old,"etag":"new"}
+        records=[{"publisher":old},{"publisher":new},{"publisher":{"source":new}}]
+        with patch.object(m,"LEDGER") as ledger,patch.object(m,"read_small",side_effect=[(r,None,None) for r in records]),patch.object(m,"source_matches") as verify,patch("scripts.archive_state_equipment_directory.head",return_value=new) as head:
+            ledger.read_text.return_value=json.dumps({"receipts":[a,b,c]})
+            out=m.monitor(Mock(),{})
+            self.assertEqual(verify.call_count,3);head.assert_called_once_with(old["url"])
+        self.assertEqual(out["mn-boiler-aggregate:"+"a"*12]["state"],"historical_pinned_edition")
+        self.assertEqual(out["mn-boiler-aggregate:"+"b"*12]["state"],"metadata_unchanged")
+        self.assertEqual(out["mn-boiler-institutional-candidates:"+"c"*12]["state"],"metadata_unchanged")
+    def test_epa_nested_metadata_and_shared_head(self):
+        from unittest.mock import patch
+        from scripts import weekly_archive_monitor as m
+        prior={"url":"https://echo.epa.gov/files/echodownloads/frs_downloads.zip","etag":"old","bytes":10}
+        cache={}
+        with patch.object(m,"head_metadata",return_value={**prior,"etag":"new"}) as head:
+            a=m.observe_transport("epa-frs-healthcare-aggregate",prior,cache)
+            b=m.observe_transport("epa-frs-institutional-corroboration",{"raw_source":prior},cache)
+            head.assert_called_once_with(prior["url"])
+        self.assertEqual(a,b);self.assertEqual(a["state"],"new_version_review")
+        self.assertFalse(a["byte_identity_verified"])
+    def test_explicit_denial_defers_same_host_only(self):
+        import json
+        from urllib.error import HTTPError
+        from unittest.mock import Mock,patch
+        from scripts import weekly_archive_monitor as m
+        keys=["epa-frs-healthcare-aggregate","epa-rcra-healthcare-aggregate","mn-boiler-aggregate"]
+        pins=[{"key":k,"source_sha256":str(i)*64,"kind":"aggregate"} for i,k in enumerate(keys,1)]
+        urls=["https://echo.epa.gov/frs.zip","https://echo.epa.gov/rcra.zip","https://secure.doli.state.mn.us/mn.zip"]
+        recs=[({"publisher":{"url":u,"etag":"old","bytes":1}},None,None) for u in urls]
+        err=HTTPError(urls[0],403,"denied",None,None)
+        with patch.object(m,"LEDGER") as ledger,patch.object(m,"source_matches"),patch.object(m,"read_small",side_effect=recs),patch.object(m,"head_metadata",side_effect=err) as epa,patch("scripts.archive_state_equipment_directory.head",return_value={"etag":"old","bytes":1}) as mn:
+            ledger.read_text.return_value=json.dumps({"receipts":pins})
+            out=m.monitor(Mock(),{})
+            epa.assert_called_once();mn.assert_called_once()
+        self.assertEqual(out[keys[0]+":"+"1"*12]["state"],"failed")
+        self.assertEqual(out[keys[1]+":"+"2"*12]["state"],"deferred_after_publisher_denial")
+        self.assertEqual(out[keys[2]+":"+"3"*12]["state"],"metadata_unchanged")
+    def test_nc_digest_scope(self):
+        import hashlib
+        from unittest.mock import patch
+        from scripts import weekly_archive_monitor as m
+        from scripts import archive_nc_con_decisions as nc
+        b=b"fixture"
+        old={"url":nc.URL,"kind":"nc_con_decisions_2026_jan_oct_projection","sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b),"encoding":"utf-8"}
+        with patch.object(nc,"get",return_value=(b,"utf-8")):
+            self.assertTrue(m.nc_content_monitor(old)["byte_identity_verified"])
+        with patch.object(nc,"get",return_value=(b"other","utf-8")):
+            self.assertEqual(m.nc_content_monitor(old)["state"],"new_version_review")
