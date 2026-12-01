@@ -527,7 +527,7 @@ async function appendNursingRegulatoryDossier(r,signal,epoch){
   const choose=field("Regulatory record type","regulatory_source","survey_dates",nursingRegulatoryOrder.map(s=>[s,nursingRegulatoryLabels[s]]));
   const search=field("Search selected regulatory records","regulatory_q","");
   const form=add(node("form","filterbar"),choose,search,node("button",null,"Apply filters"));
-  const detail=node("div");detail.id="nursing-regulatory-results";detail.setAttribute("aria-live","polite");
+  const detail=node("div","panel");detail.id="nursing-regulatory-results";detail.setAttribute("aria-live","polite");
   let currentSource="survey_dates",query="",page=1;
   function renderDetail(){
    const s=currentSource,fields=nursingRegulatorySources[s][4],raw=records[s],matched=raw.filter(row=>!query||row.some((value,i)=>value!==null&&[String(value),regulatoryCell(fields[i],value)].some(v=>v.toLocaleLowerCase("en-US").includes(query))));
