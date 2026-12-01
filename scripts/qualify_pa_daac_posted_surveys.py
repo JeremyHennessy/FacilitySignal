@@ -66,7 +66,13 @@ def qualify(raw):
     p = Tables()
     p.feed(raw.decode("utf-8-sig", errors="strict"))
     p.close()
-    require(not p.stack, "unfinished table")
+    # A legacy SharePoint layout table can be unclosed. Do not accept an
+    # incomplete *source* table; require exactly one explicitly closed source
+    # table and no target header in an unfinished table. Log only shape counts.
+    open_source = sum(any(tuple(x[0] for x in row) == HEADER for row in t["rows"] + ([t["row"]] if t["row"] is not None else [])) for t in p.stack)
+    closed_source = sum(any(tuple(x[0] for x in row) == HEADER for row in table) for table in p.tables)
+    require(open_source == 0 and closed_source == 1,
+            f"source table closure: closed={closed_source}, open={open_source}, unfinished_tables={len(p.stack)}")
     require(EDITION in clean(" ".join(p.text)), "posting edition not established")
     matching = []
     for table in p.tables:
@@ -102,6 +108,7 @@ def qualify(raw):
     return {"status": "PASS", "source": URL, "posting_month": "2026-10",
             "response_bytes": len(raw), "response_sha256": hashlib.sha256(raw).hexdigest(),
             "source_observations": len(source_rows), "eligible_observations": n,
+            "unclosed_non_source_tables": len(p.stack),
             "excluded_other_facility_types": excluded, "facility_type_counts": dict(eligible),
             "survey_type_counts": dict(kinds), "native_category_counts": dict(categories),
             "distinct_county_literals": len(county),
