@@ -12,7 +12,7 @@ for(const [name,mutate] of [['duplicate receipt',d=>d.inventory.receipts.push(d.
 
 test('FS-039 private scope and persisted reconciliation match',()=>{const row=output.sources.find(x=>x.id==='FS-039');assert.equal(row.qualification,'private_organizational_projection_qualified');assert.equal(row.storage,'private_archive_partial');assert.equal(row.evidence[0].observations,71270);assert.equal(output.register_storage_counts.no_pinned_source_projection,120);const {baseline_commit,input_git_blob_shas,offline_validation_checks,...saved}=require('../docs/storage_coverage_reconciliation_20261126.json');assert.deepEqual(output,saved);});
 
-test('FS-041 structural screening does not imply private archive retention',()=>{const row=output.sources.find(x=>x.id==='FS-041');assert.equal(row.historical_status,'aggregate_screening_qualified');assert.equal(row.qualification,'aggregate_screening_qualified');assert.equal(row.storage,'no_pinned_source_projection');assert.deepEqual(row.evidence,[]);assert.equal(output.discovery_only_entries,109);});
+test('FS-041 structural screening does not imply private archive retention',()=>{const row=output.sources.find(x=>x.id==='FS-041');assert.equal(row.historical_status,'aggregate_screening_qualified');assert.equal(row.qualification,'aggregate_screening_qualified');assert.equal(row.storage,'no_pinned_source_projection');assert.deepEqual(row.evidence,[]);assert.equal(output.discovery_only_entries,108);});
 
 test('FS-042 separate quality grains are not a private archive',()=>{const row=output.sources.find(x=>x.id==='FS-042');assert.equal(row.qualification,'aggregate_screening_qualified');assert.equal(row.storage,'no_pinned_source_projection');assert.deepEqual(row.evidence,[]);});
 
@@ -46,3 +46,5 @@ test('ICIS-Air historical program scope remains private',()=>{const row=output.s
 test('FS-044 publisher workbooks are structural only',()=>{const row=output.sources.find(x=>x.id==='FS-044');assert.equal(row.qualification,'partial_structural_qualification');assert.equal(row.storage,'no_pinned_source_projection');assert.deepEqual(row.evidence,[]);});
 
 test('shared editions overlap and NC decisions remain source-native',()=>{for(const id of ['FS-062','FS-065','FS-066','FS-105','FS-116']){const r=output.sources.find(x=>x.id===id);assert.equal(r.evidence.filter(x=>x.kind==='aggregate').length,2);assert.equal(r.evidence.filter(x=>x.kind==='publisher').length,1);}const nc=output.sources.find(x=>x.id==='FS-120');assert.equal(nc.qualification,'private_con_decision_projection_qualified');assert.equal(nc.evidence[0].observations,121);assert.equal(nc.public_row_redistribution,'not_granted_by_private_archive');});
+
+test("Florida licensure access denial is not archive evidence",()=>{const row=output.sources.find(x=>x.id==="FS-114");assert.equal(row.qualification,"blocked_publisher_access");assert.equal(row.storage,"no_pinned_source_projection");assert.equal(row.blocked,true);assert.deepEqual(row.evidence,[]);});

@@ -2230,7 +2230,18 @@
     },
     {
       "id": "FS-114",
-      "status": "discovered_not_tested"
+      "status": "blocked_publisher_access",
+      "evidence": "46557070171",
+      "note": "Official DBPR HR Elevators positional layout and fixture tests qualified; trusted-main acquisition returned HTTP 403. No source records retained, no Azure writes or public promotion. Do not retry the denied host without publisher-approved access.",
+      "latest_access_attempt": {
+        "workflow_run": 46557070171,
+        "workflow_job": 142334796005,
+        "commit": "6aa88f83c1c9ed202aceaa5a0ff451c46b881bd1",
+        "http_status": 403,
+        "retained_source_rows": 0,
+        "azure_writes": 0,
+        "public_promotion": false
+      }
     },
     {
       "id": "FS-115",
@@ -5548,7 +5559,20 @@
     "independent_monitor_followup_runs": [
       46553858720,
       46554531727
-    ]
+    ],
+    "edition_aware_monitor_run": 46556744436,
+    "edition_aware_monitor_job": 142333805626,
+    "edition_aware_monitor_status": "PARTIAL_BLOCKED_CMS_RETAINED_HTTP_403",
+    "edition_aware_monitor_evidence": {
+      "historical_receipts_verified": 5,
+      "newer_rotating_source_metadata": "unchanged",
+      "nc_con_exact_bytes_unchanged": true,
+      "source_acquisition_attempts": {
+        "care_compare": 0,
+        "nppes_weekly": 0
+      },
+      "public_promotion": false
+    }
   },
   "latest_consolidated_private_checkpoint": {
     "candidate_ledger": "research/azure_archive_inventory_20261126.json",
@@ -5947,7 +5971,27 @@
     "latest_epa_icis_air_acquisition_run": 46504422092,
     "latest_epa_icis_air_acquisition_job": 142150851697,
     "consolidated_metadata_audit_for_266": {
-      "status": "PENDING"
+      "status": "PASS",
+      "run": 46556015114,
+      "job": 142331293300,
+      "totals": {
+        "aggregate_evidence_releases": 14,
+        "aggregate_source_rows_screened": 62631794,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10971944523,
+        "payload_files": 266,
+        "publisher_releases": 75,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118147655,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false,
+      "national_and_extension_pointers_unchanged": true,
+      "writes": 0
     },
     "latest_mn_shared_edition_run": 46553858720,
     "latest_epa_shared_edition_run": 46554531727,
