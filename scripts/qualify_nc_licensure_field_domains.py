@@ -14,8 +14,8 @@ from openpyxl import Workbook, load_workbook
 from scripts.qualify_nc_licensure_workbooks import SOURCES, download, zip_gate, require
 
 CONTRACT = {
-    "hospital": ("10c1f948c60942ec74b0cd45c769e730ba2502104e8a86da96ec18786b281a00",3,4,122,124,43,(11,13)),
-    "ambulatory_surgical": ("f585bee409bb8e44a7b87ccff361599507d8b6627d0945fa003edd77cbde841b",4,5,168,170,22,(11,12)),
+    "hospital": ("10c1f948c60942ec74b0cd45c769e730ba2502104e8a86da96ec18786b281a00",3,4,122,124,43,(11,16)),
+    "ambulatory_surgical": ("f585bee409bb8e44a7b87ccff361599507d8b6627d0945fa003edd77cbde841b",4,5,168,170,22,(11,15)),
 }
 STREET = {"site address","site address 1","site address 2","site street","site street address","physical address","physical address 1","physical address 2","facility address"}
 PROVIDER = {"provider","provider no","provider number","provider id","provider num","providernumber","providerno","prov no","prov num","medicare provider","medicare provider no","medicare provider number","ccn","cms certification number","cms provider number","federal provider number"}
@@ -131,5 +131,5 @@ class Fixture(unittest.TestCase):
 if __name__=="__main__":
     try:print("FACILITYSIGNAL_NC_FIELD_DOMAIN",json.dumps(qualify(),sort_keys=True))
     except Exception as e:
-        print("FACILITYSIGNAL_NC_FIELD_DOMAIN_FAILED",type(e).__name__,getattr(e,"code",None))
+        print("FACILITYSIGNAL_NC_FIELD_DOMAIN_FAILED",type(e).__name__,getattr(e,"code",None),str(e) if isinstance(e,ValueError) and str(e).startswith(("NC field diagnostic ","NC workbook ")) else "")
         raise SystemExit(1) from None
