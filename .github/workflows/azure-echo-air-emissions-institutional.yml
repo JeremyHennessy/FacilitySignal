@@ -1,0 +1,60 @@
+name: FacilitySignal private ECHO emissions candidate projection
+on:
+  pull_request:
+    paths:
+      - scripts/archive_echo_air_emissions_institutional.py
+      - tests/test_echo_air_emissions_institutional.py
+      - .github/workflows/azure-echo-air-emissions-institutional.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_echo_air_emissions_institutional.py
+      - .github/workflows/azure-echo-air-emissions-institutional.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-private-echo-emissions-projection
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - run: python -m unittest discover -s tests -p test_echo_air_emissions_institutional.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Restore parent, stream exact publisher edition and independently recover private projection
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          umask 077
+          python -m scripts.archive_echo_air_emissions_institutional --receipt "$RUNNER_TEMP/echo-emissions-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echo-air-emissions-private-receipt
+          path: ${{ runner.temp }}/echo-emissions-receipt.json
+          retention-days: 7
+          if-no-files-found: error
