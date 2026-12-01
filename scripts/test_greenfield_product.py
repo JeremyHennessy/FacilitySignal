@@ -48,6 +48,7 @@ try:
             def ready(view):
                 page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                assert page.evaluate("""() => [...document.querySelectorAll("a[href]")].every(a=>new URL(a.href,location.href).origin===location.origin)"""),"External navigation link present in product"
                 geometry=page.evaluate("""() => {
                     const w=document.documentElement.clientWidth;
                     const main=document.querySelector("main");
@@ -179,7 +180,45 @@ try:
             page.reload();ready("facility")
             assert page.get_by_text("Qualified coverage evidence unavailable; no ZIP count inferred.").count()==1
             page.unroute("**/web/hospice-service-zip-counts.json?*")
-            page.goto(BASE+"#evidence");ready("evidence");capture("evidence")
+            page.goto(BASE+"#directory?source=dialysis");ready("directory")
+            page.get_by_role("link",name="Research dialysis services",exact=True).click();ready("dialysis-services")
+            assert page.get_by_role("heading",name="2,194 matching source records",exact=True).count()==1
+            page.goto(BASE+"#dialysis-services?field=hmdlys_srvc_sw&value=reported_yes");ready("dialysis-services")
+            assert page.get_by_role("heading",name="2,043 matching source records",exact=True).count()==1
+            page.goto(BASE+"#dialysis-services?field=sp_home_trng_sprt_pd_sw&value=reported_yes");ready("dialysis-services")
+            assert page.get_by_role("heading",name="981 matching source records",exact=True).count()==1
+            capture("dialysis-services")
+            with page.expect_download() as dl:page.get_by_role("button",name="Export matching evidence",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:exported=list(csv.DictReader(f))
+            pd=json.loads((ROOT/"web/dialysis-home-pd-evidence.json").read_text())["records"]
+            assert {r["CCN"] for r in exported}=={k for k,v in pd.items() if v=="reported_yes"}
+            assert all(r["Continued home peritoneal dialysis evidence"]=="Reported yes" and r["iQIES period"]=="2026-07-01/2026-09-30" for r in exported)
+            r=next(r for r in json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"] if pd.get(r["ccn"])=="reported_yes")
+            page.goto(BASE+"#facility?source=dialysis&state="+r["state"]+"&ccn="+r["ccn"]);ready("facility")
+            section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical iQIES dialysis services",exact=True))
+            assert section.get_by_text("Continued home peritoneal dialysis",exact=True).count()==1
+            assert section.locator("div").filter(has=section.get_by_text("Continued home peritoneal dialysis",exact=True)).last.get_by_text("Reported yes",exact=True).count()>=1
+            page.route("**/web/dialysis-home-pd-evidence.json?*",lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("facility")
+            assert section.get_by_text("Source unavailable",exact=True).count()==1
+            page.goto(BASE+"#dialysis-services?field=sp_home_trng_sprt_pd_sw&value=reported_yes");ready("error")
+            page.unroute("**/web/dialysis-home-pd-evidence.json?*")
+            page.reload();ready("dialysis-services")
+            page.goto(BASE+"#historical-reports?source=hospital");ready("historical-reports")
+            assert page.get_by_role("heading",name="3,561 matching historical reports",exact=True).count()==1
+            page.goto(BASE+"#historical-reports?source=nursing&ccn="+report["ccn"]);ready("historical-reports")
+            assert page.get_by_role("heading",name="1 matching historical reports",exact=True).count()==1
+            assert page.get_by_text(report["report_key"],exact=True).count()==1
+            with page.expect_download() as dl:page.get_by_role("button",name="Export matching reports",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:exported=list(csv.DictReader(f))
+            assert len(exported)==1 and exported[0]["Report key"]==report["report_key"]
+            assert exported[0]["Period begin"]==report["period_begin"] and exported[0]["Period end"]==report["period_end"]
+            assert exported[0]["Available beds at period end"]==str(report["measures"]["available_beds_at_period_end"])
+            capture("historical-reports")
+            page.goto(BASE+"#evidence");ready("evidence")
+            assert page.get_by_role("link",name="Browse dialysis data",exact=True).count()==1
+            assert page.get_by_role("link",name="Browse nursing reports",exact=True).count()==1
+            capture("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
             page.goto(BASE+"#directory?source=hospital");ready("error")
