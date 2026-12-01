@@ -61,6 +61,24 @@ try:
             if regfixture:break
         assert regfixture is not None
         regulatory_checks=[]
+        qcorroot=ROOT/"web/cms-qcor-hospital"
+        qcorraw=(qcorroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(qcorraw).hexdigest()=="abf49ff108e06e7444fe8184d7137586866ee6e8f75e9a91a8f418a8cdfb149d"
+        qcormanifest=json.loads(qcorraw)
+        qcorfields=qcormanifest["source"]["fields"]
+        qcorfixture=None;unmatched_qcor=None;ambiguous_qcor=None
+        for shard,pin in sorted(qcormanifest["shards"].items(),key=lambda x:x[1]["bytes"]):
+            raw=(qcorroot/"shards"/(shard+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==pin["sha256"]
+            state=shard.split("-")[0]
+            for ccn,record in json.loads(raw)["records"].items():
+                if qcorfixture is None and len(record["directory_sources"])==1 and len(record["rows"])>25 and {x[7] for x in record["rows"]}=={"memo","tag"}:
+                    qcorfixture=(state,ccn,shard,record)
+                if unmatched_qcor is None and not record["directory_sources"]:unmatched_qcor=(state,ccn,shard,record)
+                if ambiguous_qcor is None and len(record["directory_sources"])>1:ambiguous_qcor=(state,ccn,shard,record)
+            if qcorfixture and unmatched_qcor and ambiguous_qcor:break
+        assert qcorfixture and unmatched_qcor and ambiguous_qcor
+        hospital_qcor_checks=[]
         for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -447,6 +465,49 @@ try:
             assert page.locator("#nursing-regulatory-history[data-ready=error]").get_by_text("Verified individual regulatory records are unavailable.",exact=False).count()==1
             assert page.locator("#nursing-regulatory-history tbody tr").count()==0
             page.unroute(regpattern)
+            # Reconcile the hospital dossier with real source-native rows and all CSV fields.
+            qs,qc,qsh,qr=qcorfixture
+            source=qr["directory_sources"][0]
+            page.goto(BASE+"#facility?"+urlencode({"source":source,"state":qs,"ccn":qc}));ready("facility")
+            hsec=page.locator("#hospital-qcor-history[data-ready=true]");hsec.wait_for(timeout=30000)
+            hd=hsec.locator("#hospital-qcor-results")
+            expected=qr["rows"]
+            assert hd.locator("tbody tr").count()==25
+            assert hd.locator("tbody tr").first.locator("td").first.inner_text()==str(expected[0][0])
+            with page.expect_download() as dl:hd.get_by_role("button",name="Export matching hospital records").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+            assert len(exported)==len(expected)
+            for row,original in zip(exported,expected):
+                assert row["reported_ccn"]==qc and row["reported_state"]==qs and row["source_id"]=="FS-020"
+                assert [row[k] for k in qcorfields]==[csv_value(v) for v in original]
+            hd.scroll_into_view_if_needed();capture("hospital-qcor-all")
+            hd.get_by_role("button",name="Next",exact=True).click()
+            assert hd.locator("tbody tr").first.locator("td").first.inner_text()==str(expected[25][0])
+            hsec.locator('select[name=qcor_kind]').select_option("tag")
+            hsec.get_by_role("button",name="Apply hospital filters").click()
+            tagged=[v for v in expected if v[7]=="tag"]
+            assert hd.get_by_text(f"{len(tagged):,} matching QCOR source rows of {len(expected):,}.",exact=True).count()==1
+            hd.scroll_into_view_if_needed();capture("hospital-qcor-tags")
+            hsec.locator('input[name=qcor_q]').fill("unmatched-test-string-482")
+            hsec.get_by_role("button",name="Apply hospital filters").click()
+            assert hd.get_by_role("button",name="Export matching hospital records").is_disabled()
+            for qstate,qccn,qbucket,qrecord in (unmatched_qcor,ambiguous_qcor):
+                page.goto(BASE+"#hospital-regulatory?"+urlencode({"state":qstate,"ccn":qccn}));ready("hospital-regulatory")
+                qsec=page.locator("#hospital-qcor-history[data-ready=true]")
+                assert qsec.locator("#hospital-qcor-results tbody tr").count()==min(25,len(qrecord["rows"]))
+                assert qsec.get_by_text("No exact directory candidate; source-native record only" if not qrecord["directory_sources"] else "Multiple exact CCN and state directory candidates; unresolved",exact=True).count()==1
+                if qrecord["directory_sources"]:
+                    page.goto(BASE+"#facility?"+urlencode({"source":qrecord["directory_sources"][0],"state":qstate,"ccn":qccn}));ready("facility")
+                    assert page.locator("#hospital-qcor-history #hospital-qcor-results").count()==0
+                    assert page.get_by_role("link",name="Inspect separate QCOR source record").count()==1
+            page.goto(BASE+"#facility?"+urlencode({"source":source,"state":qs,"ccn":qc}));ready("facility")
+            pattern="**/web/cms-qcor-hospital/shards/"+qsh+".json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("facility")
+            assert page.locator("#hospital-qcor-history[data-ready=error]").count()==1
+            assert page.locator("#hospital-qcor-history tbody tr").count()==0
+            page.unroute(pattern)
+            hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -455,6 +516,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
