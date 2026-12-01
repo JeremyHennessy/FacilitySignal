@@ -8,6 +8,15 @@ from scripts import archive_cms_cmp_notice_index as archive
 SAFE = {"official index response":"response_identity_or_media",
         "index byte bound":"response_byte_bound"}
 
+REFERENCE_REASONS = {"nested notice anchor":"nested_anchor",
+    "unclosed anchor":"unclosed_anchor","one native index table":"table_scope",
+    "prior index grain":"index_grain","unexpected notice link position":"link_position",
+    "notice anchor date":"anchor_date","notice URL":"reference_url_shape",
+    "qualified official PDF reference":"reference_url_domain",
+    "institutional index name":"institutional_name_domain",
+    "one official document reference per action date":"reference_date_parity",
+    "notice link scope":"reference_scope","document reference uniqueness":"reference_uniqueness"}
+
 def inspect(raw):
     result = {"status":"PROBE_ONLY","source_sha256":hashlib.sha256(raw).hexdigest(),
               "source_bytes":len(raw),"prior_digest_matches":hashlib.sha256(raw).hexdigest()==archive.PRIOR_DIGEST,
@@ -22,8 +31,12 @@ def inspect(raw):
         rows=archive.parse(raw)
         result["reference_contract_pass"]=True
         result["native_rows_sha256"]=hashlib.sha256(archive.a.encode(rows)).hexdigest()
+    except ValueError as e:
+        result["reference_contract_pass"]=False
+        result["reference_stop_reason"]=REFERENCE_REASONS.get(str(e),"structural_or_other_guard")
     except Exception:
         result["reference_contract_pass"]=False
+        result["reference_stop_reason"]="unclassified"
     return result
 
 def main():
