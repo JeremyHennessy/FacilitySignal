@@ -28,7 +28,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
         self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
-        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],278)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],280)
         current=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_220"]
         self.assertEqual(current["status"],"PASS")
         self.assertEqual(current["run"],46426046823)
@@ -153,17 +153,32 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         expected["payload_bytes"]+=proof["receipt"]["total_bytes"]
         expected["publisher_releases"]+=1
         expected["source_observations"]+=proof["independent_restore"]["restored_rows"]
-        self.assertEqual(current["totals"],expected)
+        self.assertEqual(current["consolidated_metadata_audit_for_278"]["totals"],expected)
         self.assertFalse(proof["receipt"]["public_promotion"])
 
     def test_nei_278_consolidated_metadata_audit(self):
         current=read("coverage_status.json")["current_pinned_archive_inventory"]
         a=current["consolidated_metadata_audit_for_278"]
         self.assertEqual((a["run"],a["job"],a["status"]),(46692125465,142802381920,"PASS"))
-        self.assertEqual(a["totals"],current["totals"])
         self.assertEqual(a["totals"]["payload_files"],278)
         self.assertEqual(a["mode"],"metadata_inventory")
         self.assertFalse(a["payload_sha256_recomputed"])
         self.assertFalse(a["public_promotion"])
         self.assertTrue(a["national_and_extension_pointers_unchanged"])
         self.assertEqual(a["writes"],0)
+
+    def test_hpt_increment_preserves_prior_audit(self):
+        cov=read("coverage_status.json")
+        current=cov["current_pinned_archive_inventory"]
+        p=read("cms_hpt_enforcement_receipt_20261201.json")
+        rec=p["archive"]["receipt"]
+        self.assertEqual(rec,p["independent_readback"]["receipt"])
+        expected=dict(current["consolidated_metadata_audit_for_278"]["totals"])
+        expected["payload_files"]+=len(rec["files"])
+        expected["payload_bytes"]+=rec["total_bytes"]
+        expected["publisher_releases"]+=1
+        expected["source_observations"]+=rec["summary"]["stored_rows"]
+        self.assertEqual(current["totals"],expected)
+        row=next(x for x in cov["sources"] if x["id"]=="FS-169")
+        self.assertFalse(row["verified_private_receipt"]["public_promotion"])
+        self.assertEqual(row["verified_private_receipt"]["stored_action_observations"],13355)

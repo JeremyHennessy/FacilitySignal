@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 80,
-    "source_observations": 118210503,
+    "publisher_releases": 81,
+    "source_observations": 118223858,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 278,
-    "payload_bytes": 10977694797,
+    "payload_files": 280,
+    "payload_bytes": 10980888817,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -3550,6 +3550,16 @@
         "observations": 96,
         "receipt_run": 46638527928
       }
+    },
+    {
+      "storage": "additional_private_publisher_projection",
+      "evidence": {
+        "key": "cms-hpt-enforcement-july-2026",
+        "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+        "kind": "publisher",
+        "observations": 13355,
+        "receipt_run": 46739198035
+      }
     }
   ],
   "public_and_research_evidence": {
@@ -3564,54 +3574,18 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "5eb8a364c0acfc40ac9f9eb20f97f40fc5ea05ae",
+  "baseline_commit": "bda8ac00b2c0713ce41414c9d79df265351bef89",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "b72e6358225b7b6572fca9f1cf4d45408e8e2ed8",
-    "research/azure_archive_inventory_20261126.json": "036ed4cb59da5728304d2d08f32ba9e5c63b2159",
+    "research/coverage_status.json": "b35b3097af2622bf2251a782e13f8fa3d0fc34c5",
+    "research/azure_archive_inventory_20261126.json": "9ce61476811c2fd36eb7c1fd02e93753bef316e2",
     "research/private_source_register_receipt_map_20261126.json": "275009d9b8d2c35831e2a692dbb0fa429aafe24b",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
     "research/procurement_awards_audit_20261126.json": "6542d9c74741b26d402c8f2bcfabdf609e290b4f"
   },
-  "offline_validation_checks": [
-    "all registered and additional national sources",
-    "pinned totals",
-    "new ownership archive overlays",
-    "aggregate-only HRSA and bounded procurement",
-    "duplicate receipt rejected",
-    "altered extension pin rejected",
-    "drifting archive totals rejected",
-    "unknown overlay rejected",
-    "unmapped core source rejected",
-    "append-only archive delta: all 73 prior receipts and two layers unchanged; new corroboration receipt's four input archive hashes, counts and database hashes match; payload bytes and files reconcile; 176 source classifications unchanged",
-    "FS-039 append-only: exact completed private receipt, two payload hashes, 71,270 organizational role rows, unchanged preceding archive receipts and historical source states; source-specific readback, not yet included in a new consolidated audit.",
-    "Latest 216-file metadata audit 45900897912: exact totals and unchanged pointers; prior 212-file full readback scope separate. FS-049/050 now mapped in authoritative coverage metadata; original historical statuses preserved.",
-    "FS-041 aggregate screening 46043049342: 5,786 source rows and 47 columns, no retained source rows or new archive receipt. Historical qualification updated; archive totals, storage scope and other source rows unchanged.",
-    "FS-042 aggregate screening 46070464820: 24,258 provider rows plus 27 national benchmark rows; 23 source-specific column positions; no retained rows, archive receipt or public reuse. Storage counts and other source rows unchanged.",
-    "FS-043 pinned provider quality and same-release directory linkage 46103521521 / 46107662293: 79,430 observations and 1,222 exact source-native CCN/text context relationships. Partial source scope; no retained quality rows or archive receipt; other source rows and storage totals unchanged.",
-    "FS-010 HRSA UDS workbook structure run 46234309867: 61 worksheets and 236,032 nonempty worksheet rows including headers, no retained institutional rows or private archive receipt. Existing storage counts unchanged; discovery-only count decreases by one. Prior visual workflow 46234552451 failed on stale reconciliation before browser launch; exact candidate tests required.",
-    "FS-082 EIA aggregate screening: 2018 C12 evidence run 46375854305; source qualification changes only, no pinned source projection or private archive receipt. Discovery-only count decreases by one. Main visual workflow 46384070199 failed before browser launch on stale reconciliation; candidate gate required.",
-    "2026-11-30 append-only NPPES pin: run 46422488336 completed new source archive SHA-256 readback and independent restoration, despite separate publisher failures. Historical 216-file checksum coverage verified by 46422809099 with no repeat of previous 212 payloads. Latest total 218 files; consolidated metadata check of expanded ledger pending.",
-    "Append one independently restored IRS publisher receipt; retain all 176 original IDs and 76 earlier receipts; recompute exact archive totals.",
-    "2026-11-30 FS-009: independently restored 16646 fixed-site source observations across 13 literal fields; historical screening still separate. Append one new source pin, no historic receipt changes; 222 payloads; new consolidated metadata check pending.",
-    "2026-11-30 FS-052: 2026 annual index projection independently restored, 12,953 filing observations, 11,704 distinct exact BMF EIN matches. 2025 failed source-stability gate; no 2025 pin. 222-file metadata audit passed; 224-file metadata audit pending.",
-    "2026-11-30 FS-052: targeted 2025 transport metadata mismatch corrected without weakening byte or version validation; run 46438152301 independently recovered 19,463 filing observations, 17,552 distinct cohort EINs for this index only. No repeat 2026 acquisition. Prior 224-file audit passed, 226-file audit pending. Both annual indexes remain partial Form 990/Schedule H source coverage.",
-    "FS-080 and FS-084: actual independent recovery PASS for 5,202 derived attempts and 3,232 county source observations. Preserve 226 prior payloads, 176 original register identities, and distinct publisher/derived grains. FS-015 HTTP 403 recorded; no retained source rows. 226-file audit passed; 230-file audit pending.",
-    "Six independently recovered source receipts appended; previous 236-file metadata inventory passed, 248-file audit pending. No public row release.",
-    "ICIS-Air exact source recovery receipt, publisher identity and selected historical count parity; prior 252-file metadata audit PASS; 254-file consolidated verification pending.",
-    "FS-044 exact CDC NHSN workbook acquisition 46527712750: nine public-domain workbooks and 207 worksheets, 10,185 populated worksheet rows including headings and notes; no retained source rows or archive claim. 254-file consolidated metadata audit 46506557351 passed, no writes or fresh payload digest recomputation. Existing archive counts and storage classifications unchanged.",
-    "Exact independent recovery receipts: five refreshed aggregate editions, five unchanged candidate editions, one NC CON source-native edition; six new receipts, 12 additional payloads.",
-    "266-file consolidated metadata audit 46556015114 PASS, all 92 source-register screenshots byte-identical to inspected candidate and main candidate; general and broad live gates passed. Edition-aware monitor actual run 46556744436 verified five historical receipts separately; CMS denial retained without request. FS-114 live publisher 403 (46557070171), no archive receipt.",
-    "DOL OSHA enforcement refresh 46556788418 / 142333941301 independently restored exact new aggregate receipt; 18,513,154 screened source rows; no retained event rows or identifiers; prior edition preserved. 268-file audit pending.",
-    "268-file metadata audit 46558049439 / 142338173722 PASS; NC no-review/exemption 46584475241 / 142426959332 recovered 246 observations and two payloads. Cross-register FID overlap 46584893648 / 142428347659 PASS: 12 exact shared literals, no retained joins. 270-file audit pending.",
-    "270-file metadata audit 46592495246 / 142453705316 PASS; ECHO exact-edition 46600197105 / 142479309670 recovered 14,073 annual observations, 94 exact registry literals, 27 unqualified unit literals. 272-file audit pending. NC licensure workbook structural 46600669186 PASS; header identity unqualified, zero retained rows.",
-    "272-file actual consolidated metadata inventory 46601519025 / 142483841075 PASS; exact archived counts unchanged, no writes or full hash recomputation. ECHO native unit/grain review 46617155698 PASS: 27 E-GGRT MTCO2e spelling candidates and 560 projected multi-observation groups; no conversion or deduplication. NC actual row profile 46617424288 PASS: 119 hospital and 164 ASC license observations; site tuple mapping ambiguous, no archive. See research/echo_nc_native_semantic_evidence_20261201.json.",
-    "NC acute institutional licensure exact recovered edition pair: 276 source observations, 871 separate capacity fields, two payloads 147534 bytes; original register unchanged; 274-file audit pending.",
-    "Actual consolidated 274-file metadata inventory 46636472794 / 142604373258 PASS; unchanged pointers, no writes or full payload hash recomputation. NC directory candidate 46636984651 / 142606099205 PASS; 100 candidate pairs, 42 literal/address agreement, 57 literal-only with different addresses; no confirmed site or provider equivalence.",
-    "NC draft 2027 recommended need edition 46638527928 / 142611390830 PASS: 96 independently restored observations, 35686 payload bytes, no raw/name/contact retention, no confirmed facility or property links or public promotion. 276-file consolidated metadata audit pending."
-  ],
+  "offline_validation_checks": "Pending exact-head qualification of updated evidence (historical validation is preserved by Git history).",
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
     {

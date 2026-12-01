@@ -2443,18 +2443,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "cms-hpt-enforcement-july-2026",
+      "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+      "kind": "publisher",
+      "observations": 13355,
+      "run": 46739198035,
+      "job": 142971466672,
+      "files": [
+        {
+          "bytes": 3190784,
+          "path": "projection.sqlite3",
+          "sha256": "0b32836a8a4ac28d28472edbadf2ab2e0ea6d5b89f01235087ef86b3899d70f9"
+        },
+        {
+          "bytes": 3236,
+          "path": "audit.json",
+          "sha256": "7418111cca3b7a42fced8d2c7d9b8215b657fae2b4151a71c7a12a0012c2768a"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 80,
-    "source_observations": 118210503,
+    "publisher_releases": 81,
+    "source_observations": 118223858,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 278,
-    "payload_bytes": 10977694797,
+    "payload_files": 280,
+    "payload_bytes": 10980888817,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
