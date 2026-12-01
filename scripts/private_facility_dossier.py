@@ -21,8 +21,6 @@ from scripts import audit_azure_archive_inventory as inv, azure_verified_extensi
 from scripts import archive_usgs_hospital_structures as usgs
 from scripts import archive_epa_air_institutional as air
 from scripts import archive_echo_air_emissions_institutional as echo
-from scripts import archive_hrsa_fixed_sites as hrsa_sites
-from scripts import archive_epa_frs_institutional as frs
 from scripts import reconcile_hospital_county_membership as county
 from scripts.public_identity_candidate_audit import load as load_directories
 
@@ -30,10 +28,6 @@ ROOT=Path(__file__).resolve().parents[1]
 USGS=usgs.KEY
 AIR=air.KEY
 ECHO=echo.KEY
-HRSA_FIXED=hrsa_sites.KEY
-HRSA_FIXED_PIN="3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb"
-HRSA_FIXED_BASE_RECEIPT="6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
-HRSA_FIXED_LANE="hrsa-fixed-sites"
 INSTITUTIONAL="institutional-field-observations"
 EXTRA={
     AIR:"ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f",
@@ -204,85 +198,6 @@ def annual_emission_section(registry,by_registry,receipt):
             "scope":"Native annual source observations. Program IDs were omitted by the archive projector; repeated projected groups are not deleted. No cross-program sums, unit conversions, confirmed property, exposure, installed equipment, current compliance or risk inference."}
 
 
-def fixed_site_candidates(db,identity_index,eligible,summary):
-    """Exact normalized name/address/city/state/ZIP5 agreement, not a canonical link."""
-    check_integrity(db)
-    columns=tuple(r[1] for r in db.execute("PRAGMA table_info(sites)"))
-    required=("source_ordinal","site_id","site_name","site_address","site_city","site_state","site_postal",
-              "reported_location_type","reported_setting","reported_organization_id")
-    optional=("reported_hours_text","reported_operator_text","reported_schedule_text",
-              "reported_scope_date_text","reported_record_date_text")
-    require(list(columns)==summary["retained_columns"] and set(required)<=set(columns)
-            and set(columns)<=set(required+optional),"HRSA dossier fixed-site schema")
-    selected=required+tuple(k for k in optional if k in columns)
-    result=[];seen=set();ordinals=set();counts=Counter();provider_keys=set()
-    for row in db.execute("SELECT "+",".join(selected)+" FROM sites ORDER BY source_ordinal"):
-        item=dict(zip(selected,row))
-        ordinal=item["source_ordinal"];site_id=item["site_id"].strip()
-        require(type(ordinal) is int and ordinal>0 and ordinal not in ordinals and
-                re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,79}",site_id) is not None and site_id not in seen,
-                "HRSA dossier fixed-site native key")
-        seen.add(site_id);ordinals.add(ordinal)
-        require(all(isinstance(v,str) and len(v)<=2000 and not hrsa_sites.EXCLUDED.search(v)
-                    and not any(ord(c)<32 for c in v) for k,v in item.items() if k!="source_ordinal")
-                and hrsa_sites.prior.norm(item["reported_location_type"]) in {"permanent","seasonal"}
-                and not hrsa_sites.missing(item["site_address"]) and not hrsa_sites.missing(item["site_postal"]),
-                "HRSA dossier fixed-site exclusion")
-        ident=frs.identity(*(item[k] for k in ("site_name","site_address","site_city","site_state","site_postal")))
-        matches=tuple(sorted(set(identity_index.get(ident,())))) if ident else ()
-        counts["site_observations_checked"]+=1
-        if ident is None:counts["ineligible_exact_text"]+=1;continue
-        if not matches:counts["no_exact_candidate"]+=1;continue
-        counts["matched_native_sites"]+=1
-        counts["ambiguous_native_sites"]+=len(matches)>1
-        # Do not copy site address/name or contact/location details into the dossier.
-        source_fields={k:item[k] for k in ("site_state","reported_location_type","reported_setting",
-                       "reported_organization_id")+optional if k in item}
-        for key in matches:
-            require(key in eligible,"HRSA dossier candidate outside pinned directory")
-            result.append((ordinal,site_id,key,source_fields))
-            provider_keys.add(key)
-    require(len(seen)==counts["site_observations_checked"]==summary["stored_rows"]
-            ==counts["ineligible_exact_text"]+counts["no_exact_candidate"]+counts["matched_native_sites"],
-            "HRSA dossier fixed-site source parity")
-    require(len(result)==len({(o,s,k) for o,s,k,_ in result}),"HRSA dossier duplicate pair")
-    return result,{**dict(counts),"candidate_pairs":len(result),"distinct_candidate_provider_keys":len(provider_keys)}
-
-
-def attach_fixed_sites(store,national,ledger,root,dir_pins,eligible,observations,pairs,receipts):
-    pins=[p for p in ledger["receipts"] if p["key"]==HRSA_FIXED and p["source_sha256"]==HRSA_FIXED_PIN]
-    require(len(pins)==1 and pins[0]["base_receipt_sha256"]==HRSA_FIXED_BASE_RECEIPT,
-            "HRSA dossier exact archive pin")
-    path=storage.prefix_for(HRSA_FIXED,HRSA_FIXED_PIN)+"/complete.json"
-    rec,digest,head=ext.read_small(store,path)
-    inv.source_matches(rec,pins[0],national)
-    require(rec["summary"]["stored_rows"]==pins[0]["observations"]==16646,
-            "HRSA dossier pinned observation count")
-    restored=hrsa_sites.recover(store,national,rec,root)
-    require(restored["status"]=="PASS" and restored["checksum_files"]==2 and
-            restored["restored_site_observations"]==16646,"HRSA dossier verified restoration")
-    require(ext.read_small(store,path,digest)[2]==head,"HRSA dossier receipt changed")
-    index,index_pins,_=frs.load_directory()
-    require(index_pins=={k:{"git_blob":v["git_blob"],"sha256":v["sha256"],"release":v["release"],
-                           "source_rows":v["rows"]} for k,v in dir_pins.items()}
-            and {key for keys in index.values() for key in keys}==eligible,"HRSA dossier exact directory parent")
-    with closing(readonly(root/"projection.sqlite3")) as db:
-        matched,counts=fixed_site_candidates(db,index,eligible,rec["summary"])
-    for ordinal,site_id,key,fields in matched:
-        native=json.dumps([ordinal,site_id],separators=(",",":"))
-        pair=(HRSA_FIXED_LANE,native,*key)
-        require(pair not in pairs,"HRSA dossier duplicate attached pair")
-        pairs.add(pair)
-        observations[key].append({"edition":HRSA_FIXED_LANE,"section":"reported_fixed_health_center_site",
-            "source_native_key":[ordinal,site_id],"source_sha256":HRSA_FIXED_PIN,
-            "relationship":"unconfirmed_candidate","source_fields":fields,
-            "scope":"Exact source text candidate only. HRSA site and reported organization identifiers are source-native, not verified CMS identity, legal ownership, operation or installed equipment. Dates/hours remain source literals."})
-    receipts[HRSA_FIXED_LANE]={"archive_key":HRSA_FIXED,"source_sha256":HRSA_FIXED_PIN,
-            "completion_receipt_sha256":digest,"candidate_pairs":len(matched),"checksum_files":2}
-    return {**counts,"receipt":receipts[HRSA_FIXED_LANE],"directory_pins":index_pins,
-            "confirmed_provider_links":0,"confirmed_properties":0,"public_promotion":False}
-
-
 def qualify(store,root,ledger):
     inv.totals(ledger)
     packs,dir_pins=load_directories(ROOT);providers=catalog(packs)
@@ -350,8 +265,6 @@ def qualify(store,root,ledger):
                                           "source_fields":by_native[native],"scope":LIMITS[lane]})
                 lane_counts[lane]+=1
         require(lane_counts[lane]==receipts[lane]["candidate_pairs"],"dossier candidate row parity")
-    fixed_site_result=attach_fixed_sites(store,national,ledger,root/HRSA_FIXED,dir_pins,eligible,observations,pairs,receipts)
-    lane_counts[HRSA_FIXED_LANE]=fixed_site_result["candidate_pairs"]
     ic,ip,ir=extra[INSTITUTIONAL]
     prior=json.loads((ROOT/"research/institutional_observations_qualification_20261126.json").read_text())
     with closing(readonly(ip)) as db:values,fields=institutional(db,prior,packs,dir_pins)
@@ -380,11 +293,10 @@ def qualify(store,root,ledger):
     require(echo_attached_rows<=14073 and echo_links["candidate_observation_instances"]>=echo_attached_rows,
             "dossier ECHO attachment accounting")
     ext.unchanged(store,national)
-    result={"status":"PASS",**dict(counts),"candidate_source_editions":len(LANES)+1,
+    result={"status":"PASS",**dict(counts),"candidate_source_editions":len(LANES),
             "candidate_observations_by_edition":dict(lane_counts),"provider_candidate_edition_count_histogram":dict(edition_overlap),
             "geography_membership":geo_check["dispositions"],"candidate_receipts":receipts,
             "institutional_and_geography_receipts":[ir,cr,fr],
-            "hrsa_fixed_site_candidates":fixed_site_result,
             "annual_emissions":{"receipt":echo_receipt,"source_registry_keys":len(echo_rows),"source_observations":14073,
                                 "registry_keys_with_frs_provider_candidates":len(echo_matched_registries),
                                 "distinct_source_observations_attached":echo_attached_rows,

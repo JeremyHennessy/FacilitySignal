@@ -5,3 +5,8 @@ B02 / D01 / E02. Exact prior archive source 3e0c54a9224f81385ee11886f67ae2dbbda4
 Candidate tests use fabricated in-memory data to check exact matching, ambiguous provider identities, missing matches, exclusion, source-key retention and fail-closed behavior. Actual counts must come from independent trusted-main restoration.
 
 Pre-promotion review corrected the receipt scope: the ledger's base_receipt_sha256 pins the national parent, not the source completion.json. Read the source receipt independently, validate its exact source/payload/national lineage against the ledger, and recheck its observed digest and ETag after restoration. No failed source read or production change occurred.
+
+
+## Trusted-main rejection and rollback (2026-12-01)
+
+PR #315 at `87d1d1a14bfa6b7df4226b3e1e0c6de0f41da20b` passed unit/general checks but failed trusted-main aggregate readback, run [46653544527](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46653544527), job 142663907953, with `FACILITYSIGNAL_UNIFIED_DOSSIER_FAILED KeyError`. Exact failing key is not disclosed by the safe logger. No evidence of accepted HRSA dossier integration. Restore both private dossier code and test blobs from `0dc73dc3b311c3b5c66c84925e2cdb3b5d505741`; retain this document as rejected-candidate history, not acceptance. No public UI or archive payload modification. Diagnose against exact source and directory schemas in isolation before retry.
