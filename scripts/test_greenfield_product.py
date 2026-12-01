@@ -66,7 +66,10 @@ try:
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
             def ready(view):
                 page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)
-                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                if not page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
+                    page.screenshot(path=str(OUT/f"{width}-{view}-overflow.png"),animations="disabled")
+                    geometry=page.evaluate("""() => ({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main, main *')].map(e=>({tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',x:e.getBoundingClientRect().left,w:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right,scroll:e.scrollWidth})).filter(e=>e.right>innerWidth+1&&e.w>0).slice(0,30)})""")
+                    raise AssertionError(f"Document overflow at {width} / {view}: {geometry}")
                 assert page.evaluate("""() => [...document.querySelectorAll("a[href]")].every(a=>new URL(a.href,location.href).origin===location.origin)"""),"External navigation link present in product"
                 geometry=page.evaluate("""() => {
                     const w=document.documentElement.clientWidth;
