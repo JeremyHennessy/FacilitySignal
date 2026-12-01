@@ -79,6 +79,24 @@ try:
             if qcorfixture and unmatched_qcor and ambiguous_qcor:break
         assert qcorfixture and unmatched_qcor and ambiguous_qcor
         hospital_qcor_checks=[]
+        emroot=ROOT/"web/cms-qcor-emtala"
+        emraw=(emroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(emraw).hexdigest()=="3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713"
+        emmanifest=json.loads(emraw);emfixtures={};emkeys=set();emcount=0
+        for shard,pin in sorted(emmanifest["shards"].items()):
+            raw=(emroot/"shards"/(shard+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==pin["sha256"]
+            state=shard[:2]
+            for ccn,record in json.loads(raw)["records"].items():
+                rows=record["rows"];links=record["directory_sources"];f=(state,ccn,shard,record)
+                emcount+=len(rows);emkeys.add((state,ccn))
+                if len(links)==1 and len(rows)>25:emfixtures.setdefault("pagination",f)
+                if not links:emfixtures.setdefault("unmatched",f)
+                if len(links)>1:emfixtures.setdefault("ambiguous",f)
+                if any(row[3]=="" for row in rows):emfixtures.setdefault("missing",f)
+        assert set(emfixtures)=={"pagination","unmatched","ambiguous","missing"}
+        assert emcount==11772 and len(emkeys)==2665 and all((st,"ZZZZZZ") not in emkeys for st in {k[0] for k in emkeys})
+        emtala_checks=[]
         extroot=ROOT/"web/cms-qcor-extension"
         extraw=(extroot/"manifest.json").read_bytes()
         assert hashlib.sha256(extraw).hexdigest()=="4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5"
@@ -540,6 +558,65 @@ try:
             assert page.locator("#hospital-qcor-history tbody tr").count()==0
             page.unroute(pattern)
             hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True})
+            # Native EMTALA uses the separately retained exact source pack, not a
+            # count added to the already-overlapping hospital findings.
+            es,ec,esh,er=emfixtures["pagination"];ef=er["directory_sources"][0];expected_em=er["rows"]
+            page.goto(BASE+"#facility?"+urlencode({"source":ef,"state":es,"ccn":ec}));ready("facility")
+            emsec=page.locator("#emtala-qcor-history[data-ready=true]");ed=emsec.locator("#emtala-qcor-results")
+            assert ed.locator("tbody tr").count()==25
+            assert ed.locator("tbody tr").first.locator("td").first.inner_text()==str(expected_em[0][0])
+            assert emsec.get_by_text("Exact hospital finding-key overlap rows",exact=True).count()==1
+            assert emsec.get_by_text("Do not add these observations to hospital findings",exact=False).count()==1
+            with page.expect_download() as dl:ed.get_by_role("button",name="Export matching EMTALA records").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+            assert len(exported)==len(expected_em)
+            for row,original in zip(exported,expected_em):
+                assert row["source_key"]=="cms-qcor-emtala" and row["reported_ccn"]==ec and row["reported_state"]==es and row["hospital_exact_finding_key_overlap"]=="yes"
+                assert [row[k] for k in emmanifest["source"]["fields"]]==[csv_value(v) for v in original]
+            ed.scroll_into_view_if_needed();capture("emtala-dossier")
+            ed.get_by_role("button",name="Next",exact=True).click()
+            assert ed.locator("tbody tr").first.locator("td").first.inner_text()==str(expected_em[25][0])
+            emsec.locator('input[name=emtala_q]').fill("no-such-emtala-fixture-482")
+            emsec.get_by_role("button",name="Apply EMTALA filters").click()
+            assert ed.get_by_role("button",name="Export matching EMTALA records").is_disabled()
+            emsec.get_by_role("link",name="Search EMTALA source records").click();ready("emtala-regulatory")
+            assert page.locator("#emtala-qcor-results tbody tr").count()==25
+            page.go_back();ready("facility")
+            for mode in ("unmatched","ambiguous"):
+                st,cc,sh,rec=emfixtures[mode]
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({"state":st,"ccn":cc}));ready("emtala-regulatory")
+                emsec=page.locator("#emtala-qcor-history[data-ready=true]")
+                assert emsec.locator("#emtala-qcor-results tbody tr").count()==min(25,len(rec["rows"]))
+                assert emsec.get_by_text("No exact directory candidate; source-native record only" if mode=="unmatched" else "Multiple exact CCN and state directory candidates; unresolved",exact=True).count()==1
+                emsec.scroll_into_view_if_needed();capture("emtala-"+mode)
+                if mode=="ambiguous":
+                    page.goto(BASE+"#facility?"+urlencode({"source":rec["directory_sources"][0],"state":st,"ccn":cc}));ready("facility")
+                    assert page.locator("#emtala-qcor-history #emtala-qcor-results").count()==0
+                    assert page.locator("#emtala-qcor-history").get_by_text("EMTALA directory association is ambiguous or unresolved",exact=False).count()==1
+            st,cc,sh,rec=emfixtures["missing"]
+            page.goto(BASE+"#emtala-regulatory?"+urlencode({"state":st,"ccn":cc}));ready("emtala-regulatory")
+            emsec=page.locator("#emtala-qcor-history[data-ready=true]")
+            emsec.locator('select[name=emtala_type]').select_option("missing")
+            emsec.get_by_role("button",name="Apply EMTALA filters").click()
+            missing=[row for row in rec["rows"] if row[3]==""]
+            ed=emsec.locator("#emtala-qcor-results")
+            assert ed.locator("tbody tr").count()==min(25,len(missing))
+            assert ed.locator("tbody tr").first.locator("td").nth(3).inner_text()=="Not reported"
+            with page.expect_download() as dl:ed.get_by_role("button",name="Export matching EMTALA records").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+            assert len(exported)==len(missing) and all(row["survey_type"]=="" for row in exported)
+            for row,original in zip(exported,missing):
+                assert [row[k] for k in emmanifest["source"]["fields"]]==[csv_value(v) for v in original]
+            ed.scroll_into_view_if_needed();capture("emtala-missing")
+            pattern="**/web/cms-qcor-emtala/shards/"+sh+".json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("emtala-regulatory")
+            assert page.locator("#emtala-qcor-history[data-ready=error]").count()==1
+            assert page.locator("#emtala-qcor-results").count()==0
+            page.unroute(pattern)
+            page.goto(BASE+"#emtala-regulatory?"+urlencode({"state":st,"ccn":"ZZZZZZ"}));ready("emtala-regulatory")
+            assert page.locator("#emtala-qcor-history").get_by_text("No matching EMTALA observations",exact=False).count()==1
+            emtala_checks.append({"width":width,"csv_parity":True,"overlap_key_checked":True,"pagination":True,"missing_filter_and_csv":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"empty_state":True,"back_navigation":True})
             # Ten source-specific QCOR namespaces; no fabricated state or tag detail.
             for sid,(ecc,esh,erec) in extfixtures.items():
                 esrc=extmanifest["sources"][sid]
@@ -617,6 +694,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
