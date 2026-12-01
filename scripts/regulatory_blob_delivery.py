@@ -324,7 +324,10 @@ def main():
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--release")
     parser.add_argument("--emtala-pack", type=Path, help="exact independently staged EMTALA candidate pack (new immutable edition)")
+    parser.add_argument("--expected-release", help="qualified same-run release pin for publication")
     args = parser.parse_args()
+    require(args.expected_release is None or (args.mode == "publish" and re.fullmatch(HASH, args.expected_release)), "expected release option")
+    require(args.mode != "publish" or args.emtala_pack is None or args.expected_release is not None, "extended edition requires prior candidate release pin")
     os.umask(0o077)
     require(not args.output.exists() and not args.receipt.exists() and not args.output.resolve().is_relative_to(ROOT) and not args.receipt.resolve().is_relative_to(ROOT), "external fresh stage required")
     try:
@@ -349,6 +352,7 @@ def main():
                     with tempfile.TemporaryDirectory(prefix="regulatory-delivery-") as td:
                         stage = Path(td) / "stage"
                         index, release = build(ROOT, stage, args.emtala_pack)
+                        require(args.expected_release is None or release == args.expected_release, "qualified release changed before publication")
                         result = publish(store, stage, index, release, args.output, run, commit)
                 else:
                     require(args.release is not None and args.emtala_pack is None, "restore release only")
