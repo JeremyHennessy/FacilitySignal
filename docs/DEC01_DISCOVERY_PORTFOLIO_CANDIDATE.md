@@ -1,0 +1,5 @@
+# December 1 integrated discovery and portfolio candidate
+
+Owner's December 1 product mandate complements the national corrective mandate. Preserve prior verified production and all historical deep links. Baseline 8cad1c64b2c298f4c0c73932578f0301708f207f; current production assets JS eef405af65a3a112, CSS as pinned in index.html. Browser tab inspection of the real public nursing dossier showed existing per-record save, profile sections and evidence handoffs. No direct screenshot inspection claimed in this session.
+
+Gap: advanced search can export only the page; saving records requires opening each profile and comparison requires another selection. This candidate connects the verified search page to explicit selected-record exports, a browser-local saved portfolio, and the existing exact-record comparison. No new row publication, source attribution, accounts or storage. Existing filters and profile navigation remain intact. Selected records reset when leaving the page; search parameters persist in the return link. Partial searches cannot export or save in bulk. Candidate and live visual gates remain mandatory.

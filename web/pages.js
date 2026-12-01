@@ -576,7 +576,7 @@ function safeCsvCell(v){
     if(/^\s*[=+\-@\t\r\n]/.test(s))s="'"+s;
     return '"'+s.replaceAll('"','""')+'"'
 }
-function exportAdvancedPage(rows){
+function exportAdvancedPage(rows,filename="facilitysignal-public-search-page.csv"){
     const header=["source","release","ccn","reported_name","reported_address","city","state","zip","reported_numeric_capacity","capacity_unit","capacity_evidence"];
     const include=rows.some(x=>x.institutional);
     if(include)header.push("institutional_field","institutional_value","institutional_release");
@@ -585,7 +585,7 @@ function exportAdvancedPage(rows){
     const records=rows.map(({s,r,institutional,hospiceZipCount})=>{const unit=capacityUnits[s.key],n=unit?publicCapacity(r):null;return [s.key,s.release,r.ccn,r.name,r.address,r.city,r.state,r.zip,n,unit?unit.label:"",unit?(n===null?"missing_or_nonnumeric":"numeric_reported"):"no_qualified_public_unit",...(include?[institutional?.field||"",institutional?.value||"",institutional?s.release:""]:[]),...(includeHospiceZip?[hospiceZipCount,hospiceZipPilot.release,hospiceZipOfficial]:[])]});
     const content=[header,...records].map(row=>row.map(safeCsvCell).join(",")).join("\r\n")+"\r\n";
     const url=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8"})),a=el("a");
-    a.href=url;a.download="facilitysignal-public-search-page.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+    a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 function advancedProviderCell(s,r,includeHandoff,includeHospiceHandoff){
     const cell=recordCell(s,r,publicFields);
@@ -601,6 +601,60 @@ function advancedProviderCell(s,r,includeHandoff,includeHospiceHandoff){
         cell.append(add(el("div"),link));
     }
     return cell
+}
+// Selection is limited to the current verified search page. Browser-local portfolio
+// records retain the existing source-scoped identity and v1 storage schema.
+function searchPortfolioSelection(items,wrapper){
+    const panel=el("section",undefined,"advanced-selection");
+    const controls=el("div",undefined,"links"),status=el("p","Select records on this page to save, compare or export.","intro");
+    status.setAttribute("role","status");
+    const picked=new Set(),checks=[];
+    const save=el("button","Save selected to portfolio"),compare=el("button","Save and compare selected"),exportSelected=el("button","Export selected records (CSV)");
+    for(const b of [save,compare,exportSelected])b.type="button";
+    const eligible=items.map(({s,r})=>({source:s.key,state:r.state,ccn:r.ccn,name:r.name,release:s.release}));
+    const multiplicity=new Map();
+    for(const r of eligible)if(validPortfolioRecord(r))multiplicity.set(portfolioKey(r),(multiplicity.get(portfolioKey(r))||0)+1);
+    const enabled=eligible.map(r=>validPortfolioRecord(r)&&multiplicity.get(portfolioKey(r))===1);
+    function update(message){
+        const n=picked.size;
+        save.disabled=n===0;compare.disabled=n<2||n>4;exportSelected.disabled=n===0;
+        status.textContent=message||n+" selected on this page. Select 2–4 to save and compare.";
+    }
+    function selected(){return items.filter((_,i)=>picked.has(i))}
+    function saveSelection(openComparison){
+        try{
+            const rows=readPortfolio(),existing=new Set(rows.map(portfolioKey));
+            const chosen=eligible.filter((_,i)=>picked.has(i));
+            if(!chosen.length||chosen.some(r=>!validPortfolioRecord(r))||new Set(chosen.map(portfolioKey)).size!==chosen.length)throw Error("Invalid selection");
+            if(openComparison&&(chosen.length<2||chosen.length>4))throw Error("Select two to four records");
+            const additions=chosen.filter(r=>!existing.has(portfolioKey(r)));
+            if(rows.length+additions.length>portfolioLimit){update("Portfolio limit reached. No selected records were saved; remove records first.");return}
+            if(additions.length)writePortfolio([...rows,...additions]);
+            if(openComparison){
+                location.hash=route("compare",{records:chosen.map(portfolioKey).join("|"),return:localResearchReturn(location.hash)});
+            }else update(additions.length+" new records saved; "+(chosen.length-additions.length)+" already in your portfolio.");
+        }catch(e){update("Unable to save selection. Browser storage is unavailable or invalid; existing records were not intentionally changed.")}
+    }
+    const rows=wrapper.querySelectorAll("tbody tr");
+    for(let i=0;i<items.length;i++){
+        const cell=rows[i].firstElementChild,old=cell.firstElementChild;
+        if(!enabled[i]||!old)continue;
+        const check=el("input");check.type="checkbox";check.setAttribute("aria-label","Select "+eligible[i].name+" ("+eligible[i].ccn+")");
+        check.addEventListener("change",()=>{if(check.checked)picked.add(i);else picked.delete(i);update()});
+        checks.push([i,check]);
+        cell.replaceChildren(add(el("div",undefined,"portfolio-provider-cell advanced-selection-cell"),check,old));
+    }
+    if(!checks.length)return null;
+    save.addEventListener("click",()=>saveSelection(false));
+    compare.addEventListener("click",()=>saveSelection(true));
+    exportSelected.addEventListener("click",()=>exportAdvancedPage(selected(),"facilitysignal-selected-search-records.csv"));
+    const selectPage=el("button","Select all eligible on page");selectPage.type="button";
+    selectPage.addEventListener("click",()=>{for(const [i,c] of checks){c.checked=true;picked.add(i)}update()});
+    const clear=el("button","Clear selection");clear.type="button";
+    clear.addEventListener("click",()=>{for(const [,c] of checks)c.checked=false;picked.clear();update()});
+    controls.append(selectPage,clear,save,compare,exportSelected,anchor("Open saved portfolio",route("saved-portfolio",{return:localResearchReturn(location.hash)})));
+    panel.append(controls,status,el("p","Selection is for the displayed page only and resets when leaving or changing results. Saving stores only public source identifiers and labels in this browser; it does not establish common ownership or physical-site identity.","intro"));
+    update();return panel;
 }
 async function advancedResearch(p,signal,epoch){
     title("Advanced facility search","Combine provider category, jurisdiction, text or identifier search, source-specific capacity and selected reported institutional characteristics. Results are program records, not unique buildings or confirmed service opportunities.");
@@ -667,6 +721,7 @@ async function advancedResearch(p,signal,epoch){
         // Keep actual source links, not plain text.
         for(let i=0;i<items.length;i++){const td=wrapper.querySelectorAll("tbody tr")[i].lastElementChild;td.replaceChildren(el("span",items[i].s.release),el("small"));td.lastChild.append(sourceLink(items[i].s))}
         wrapper.classList.add("advanced-results");wrapper.setAttribute("aria-label","Matching provider records; scroll horizontally if needed");
+        if(!failed){const selection=searchPortfolioSelection(items,wrapper);if(selection)app.append(selection)}
         app.append(wrapper);
         if(!failed){const exportButton=el("button","Export current page (CSV)");exportButton.type="button";exportButton.addEventListener("click",()=>exportAdvancedPage(items));app.append(add(el("div",undefined,"links"),exportButton))}
     }else app.append(el("div",total?"This page is outside the available matches. Return to the first page.":failed?"No matches were returned from available sources; unavailable sources were not searched.":filterFire?"No verified citation groups satisfy these filters. This does not mean a provider had zero citations.":filterHospiceZip?"No verified historical hospice ZIP counts satisfy these filters. An unmatched record is unknown, not zero.":"No published source records match these filters.","empty"));
@@ -2605,11 +2660,12 @@ function downloadResearchCsv(filename,rows){
 function savedPortfolio(p){
     title("Saved facility portfolio","A personal research list of exact public provider source records, not an inferred company or property portfolio. Stored only in this browser; other applications on the same origin may access browser storage. Do not store confidential information here.");
     app.append(add(el("div",undefined,"links"),anchor("Find facilities",route("advanced")),anchor("Nursing chain evidence",route("nursing-portfolios")),anchor("Hospital infrastructure",route("hospital-infrastructure")),anchor("Financial report research",route("financial-research")),anchor("Procurement research",route("procurement"))));
+    const previous=localResearchReturn(p.return);if(previous&&previous.startsWith("#advanced?"))app.append(add(el("div",undefined,"links"),anchor("Return to discovery results",previous)));
     app.append(savedHistoricalReportBookmarks(p.reports==="1"));
     let rows;try{rows=readPortfolio()}catch(e){app.append(el("div","Saved portfolio unavailable: browser storage is blocked or invalid. Existing storage was not changed.","error"));return}
     const count=el("p",N.format(rows.length)+" saved source records · maximum "+portfolioLimit,"intro portfolio-count");app.append(count);
     const form=el("form",undefined,"toolbar"),source=options("Saved provider category","source",[["","All categories"],...providerSources().map(s=>[s.key,names[s.key]])],p.source||""),state=options("Saved jurisdiction","state",[["","All jurisdictions"],...states.slice().sort().map(s=>[s,s])],p.state||"");
-    form.append(source,state,el("button","Filter"));form.addEventListener("submit",e=>{e.preventDefault();location.hash=route("saved-portfolio",Object.fromEntries(new FormData(form)))});app.append(form);
+    form.append(source,state,el("button","Filter"));form.addEventListener("submit",e=>{e.preventDefault();location.hash=route("saved-portfolio",{...Object.fromEntries(new FormData(form)),return:previous})});app.append(form);
     const filtered=rows.filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
     if(!filtered.length){app.append(el("div",rows.length?"No saved records match these filters.":"No records saved. Open a facility profile and save the exact source record.","notice"));return}
     const picked=new Set(),checks=[],compare=el("button","Compare selected (0 / 4)");compare.type="button";compare.disabled=true;
@@ -2762,7 +2818,8 @@ function historicalCapacityComparison(source,entries,signal,epoch,p,restore){
 
 async function compareFacilities(p,signal,epoch){
     title("Compare saved facilities","Compare 2–4 exact public provider source records. Different capacity units are not combined; national coverage is not attributed to individual facilities.");
-    app.append(add(el("div",undefined,"links"),anchor("Back to saved portfolio",route("saved-portfolio"))));
+    const previous=localResearchReturn(p.return);
+    app.append(add(el("div",undefined,"links"),anchor("Back to saved portfolio",route("saved-portfolio",previous&&previous.startsWith("#advanced?")?{return:previous}:{})),...(previous&&previous.startsWith("#advanced?")?[anchor("Back to discovery results",previous)]:[])));
     let selected;
     try{
         const tokens=(p.records||"").split("|"),rows=readPortfolio(),map=new Map(rows.map(r=>[portfolioKey(r),r]));
