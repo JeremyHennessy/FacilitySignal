@@ -83,5 +83,38 @@ class RegulatoryPagesBundleTests(unittest.TestCase):
             self.build()
 
 
+    def test_five_family_edition_requires_mirror_and_keeps_initial_pin(self):
+        extra = self.restored / "web" / m.blob.EMTALA_NAME
+        (extra / "shards").mkdir(parents=True)
+        raw = b'{"observations":[3]}\n'
+        (extra / "shards/AA-1.json").write_bytes(raw)
+        manifest = m.blob.a.encode({"shards":{"AA-1":{"bytes":len(raw),"sha256":m.blob.digest(raw)}}})
+        (extra / "manifest.json").write_bytes(manifest)
+        idx = json.loads((self.restored/"regulatory-release-index.json").read_text())
+        idx["packs"][m.blob.EMTALA_NAME] = {
+            "archive":{"path":m.blob.EMTALA_NAME+".zip","bytes":1,"sha256":"a"*64},
+            "qualification":{"manifest_sha256":m.blob.digest(manifest),"source_observations":1,"shards":1,"summary":{}}
+        }
+        idx["source_observations"]+=1
+        idx["shards"]+=1
+        encoded=m.blob.a.encode(idx)
+        (self.restored/"regulatory-release-index.json").write_bytes(encoded)
+        rec=json.loads(self.receipt.read_text())
+        rec.update(release=m.blob.digest(encoded),source_observations=3,shards=2)
+        self.receipt.write_bytes(m.blob.a.encode(rec))
+        self.pin.write_bytes(m.blob.a.encode({**rec,"independent_restore":rec}))
+        with patch.object(m.blob,"EMTALA_SPEC",(m.blob.digest(manifest),1,"unused","unused",1)):
+            with self.assertRaises((ValueError,FileNotFoundError)):
+                self.build()
+            self.assertFalse(self.stage.exists())
+            shutil.copytree(extra,self.checkout/"web"/m.blob.EMTALA_NAME)
+            out=self.build()
+            self.assertEqual(out["regulatory_files"],4)
+            self.assertEqual(out["source_observations"],3)
+            self.assertEqual(m.verify(self.stage,self.manifest),out)
+        self.assertNotEqual(m.edition_pin("initial"),m.edition_pin("emtala"))
+        with self.assertRaises(ValueError):
+            m.edition_pin("unknown")
+
 if __name__ == "__main__":
     unittest.main()
