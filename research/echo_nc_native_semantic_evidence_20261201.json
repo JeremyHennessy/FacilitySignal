@@ -1,0 +1,292 @@
+{
+  "scope": "Aggregate actual execution evidence only. No private row publication, no new archive receipts, no unit state promotion or confirmed property links.",
+  "echo": {
+    "run": 46617155698,
+    "job": 142537290724,
+    "executed_commit": "d6d8bd50a995b6f641a8a7336e4361b849ca290e",
+    "result": {
+      "azure_writes": 0,
+      "checksum_files": 2,
+      "confirmed_property_links": 0,
+      "distinct_matched_registry_keys": 94,
+      "native_unit_domains": [
+        {
+          "archived_unit_state": "unqualified",
+          "normalized_literal_or_safe_bucket": "mtco2e",
+          "observations": 27,
+          "program": "E-GGRT",
+          "review_class": "possible_greenhouse_unit_review_required"
+        },
+        {
+          "archived_unit_state": "documented",
+          "normalized_literal_or_safe_bucket": "pounds",
+          "observations": 14046,
+          "program": "EIS",
+          "review_class": "documented_spelling"
+        }
+      ],
+      "numeric_states": {
+        "positive": 13898,
+        "zero": 175
+      },
+      "program_counts": {
+        "E-GGRT": 27,
+        "EIS": 14046
+      },
+      "program_grains": [
+        {
+          "distinct_registry_keys": 1,
+          "distinct_year_literals": 9,
+          "observations": 27,
+          "program": "E-GGRT"
+        },
+        {
+          "distinct_registry_keys": 93,
+          "distinct_year_literals": 6,
+          "observations": 14046,
+          "program": "EIS"
+        }
+      ],
+      "projected_grain": {
+        "groups_with_multiple_observations": 560,
+        "max_group_rows": 2,
+        "registry_year_program_pollutant_groups": 13513,
+        "rows": 14073,
+        "rows_in_multiple_observation_groups": 1120
+      },
+      "public_row_promotion": false,
+      "publisher_definition": "https://echo.epa.gov/tools/data-downloads/air-emissions-download-summary",
+      "publisher_requests": 0,
+      "qualified_calendar_year_range": [
+        2008,
+        2023
+      ],
+      "readback_bytes": 1669428,
+      "scope": "Native unit and projected grain review only; no unit conversion, duplicate deletion, confirmed property identity, new archive or public promotion.",
+      "selected_stream_sha256": "5a7bf7b2896e77d8c5040b016a89f9f694abd3a4e5c2cc23a760581f1bfe45b4",
+      "source_sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae",
+      "status": "PASS",
+      "stored_rows": 14073,
+      "unit_conversions": 0,
+      "unit_states": {
+        "documented": 14046,
+        "unqualified": 27
+      },
+      "year_states": {
+        "qualified_calendar_year": 14073
+      }
+    }
+  },
+  "nc": {
+    "run": 46617424288,
+    "job": 142538028633,
+    "candidate_commit": "f00c98b0746ac2ff0edb8a0f35f66efb814ccfd3",
+    "result": {
+      "azure_writes": 0,
+      "cross_workbook_exact_typed_site_tuple_overlap": null,
+      "private_inputs": 0,
+      "publisher_requests": 2,
+      "scope": "Exact native row ranges, license and physical-site field domains only. No license-to-FID equivalence, row archive, property/site merges, equipment counts, or public data promotion.",
+      "sources": {
+        "ambulatory_surgical": {
+          "complete_license_and_facility_name_rows": 164,
+          "complete_native_site_tuple_rows": 0,
+          "confirmed_project_links": 0,
+          "confirmed_property_links": 0,
+          "distinct_native_site_license_pairs": 0,
+          "distinct_native_site_tuples": 0,
+          "distinct_typed_license_literals": 164,
+          "excluded_nonempty_header_title_or_note_rows": 3,
+          "explicit_fid_header_positions": [],
+          "header_nonempty_cells": 20,
+          "header_row": 4,
+          "header_sha256": "909f4da68e8c32c603c63e6af900fa23d1a39198160b93f618e4b9a49904c86f",
+          "license_key_rows": 164,
+          "license_literals_repeated": 0,
+          "native_column_domains": [
+            {
+              "column": 2,
+              "domains": {
+                "text": 164
+              },
+              "semantic_role": "county"
+            },
+            {
+              "column": 4,
+              "domains": {
+                "text": 164
+              },
+              "semantic_role": "license"
+            },
+            {
+              "column": 5,
+              "domains": {
+                "text": 164
+              },
+              "semantic_role": "facility"
+            },
+            {
+              "column": 11,
+              "domains": {
+                "text": 164
+              },
+              "semantic_role": "site_street"
+            },
+            {
+              "column": 12,
+              "domains": {
+                "text": 164
+              },
+              "semantic_role": "site_city"
+            },
+            {
+              "column": 13,
+              "domains": {
+                "text": 164
+              },
+              "semantic_role": "site_state"
+            },
+            {
+              "column": 14,
+              "domains": {
+                "text": 164
+              },
+              "semantic_role": "site_postal"
+            },
+            {
+              "column": 15,
+              "domains": {
+                "text": 164
+              },
+              "semantic_role": "site_street"
+            }
+          ],
+          "public_promotion": false,
+          "recognized_capacity_header_positions": [],
+          "record_observations": 164,
+          "record_range": [
+            5,
+            168
+          ],
+          "retained_rows": 0,
+          "site_tuple_roles_qualified": false,
+          "site_tuples_repeated": 0,
+          "source_sha256": "f585bee409bb8e44a7b87ccff361599507d8b6627d0945fa003edd77cbde841b"
+        },
+        "hospital": {
+          "complete_license_and_facility_name_rows": 119,
+          "complete_native_site_tuple_rows": 0,
+          "confirmed_project_links": 0,
+          "confirmed_property_links": 0,
+          "distinct_native_site_license_pairs": 0,
+          "distinct_native_site_tuples": 0,
+          "distinct_typed_license_literals": 119,
+          "excluded_nonempty_header_title_or_note_rows": 3,
+          "explicit_fid_header_positions": [],
+          "header_nonempty_cells": 39,
+          "header_row": 3,
+          "header_sha256": "25365843db39289ce8ae943254ea1bb1e77fa7b30588d4202d7834cca1acd3cc",
+          "license_key_rows": 119,
+          "license_literals_repeated": 0,
+          "native_column_domains": [
+            {
+              "column": 2,
+              "domains": {
+                "text": 119
+              },
+              "semantic_role": "county"
+            },
+            {
+              "column": 3,
+              "domains": {
+                "text": 119
+              },
+              "semantic_role": "license"
+            },
+            {
+              "column": 7,
+              "domains": {
+                "text": 119
+              },
+              "semantic_role": "facility"
+            },
+            {
+              "column": 11,
+              "domains": {
+                "text": 119
+              },
+              "semantic_role": "site_street"
+            },
+            {
+              "column": 13,
+              "domains": {
+                "text": 119
+              },
+              "semantic_role": "site_city"
+            },
+            {
+              "column": 14,
+              "domains": {
+                "text": 119
+              },
+              "semantic_role": "site_state"
+            },
+            {
+              "column": 15,
+              "domains": {
+                "text": 119
+              },
+              "semantic_role": "site_postal"
+            },
+            {
+              "column": 16,
+              "domains": {
+                "text": 119
+              },
+              "semantic_role": "site_street"
+            }
+          ],
+          "public_promotion": false,
+          "recognized_capacity_header_positions": [],
+          "record_observations": 119,
+          "record_range": [
+            4,
+            122
+          ],
+          "retained_rows": 0,
+          "site_tuple_roles_qualified": false,
+          "site_tuples_repeated": 0,
+          "source_sha256": "10c1f948c60942ec74b0cd45c769e730ba2502104e8a86da96ec18786b281a00"
+        }
+      },
+      "status": "NATIVE_ROW_PROFILE_PASS"
+    },
+    "interpretation": "Two workbooks downloaded; publisher_requests field counts workbook acquisitions, not actual HTTP requests. Both workbooks have two header columns classified as street. Exact complete site tuple qualification was withheld; zeros in this skipped tuple analysis are not evidence of missing addresses. No explicit FID header recognized."
+  },
+  "consolidated_metadata_audit": {
+    "mode": "metadata_inventory",
+    "national_and_extension_pointers_unchanged": true,
+    "payload_sha256_recomputed": false,
+    "public_promotion": false,
+    "scope": "pinned completed archive only",
+    "status": "PASS",
+    "totals": {
+      "aggregate_evidence_releases": 15,
+      "aggregate_source_rows_screened": 81144948,
+      "derived_candidate_observations": 28722,
+      "derived_enrollment_corroboration_rows": 40709,
+      "derived_institutional_observations": 101534,
+      "payload_bytes": 10973711110,
+      "payload_files": 272,
+      "publisher_releases": 77,
+      "repository_data_evidence_files": 73,
+      "repository_supplemental_data_files": 13,
+      "source_observations": 118161974,
+      "supplemental_numeric_archives": 41,
+      "supplemental_numeric_observations": 107619587
+    },
+    "writes": 0,
+    "run": 46601519025,
+    "job": 142483841075
+  }
+}

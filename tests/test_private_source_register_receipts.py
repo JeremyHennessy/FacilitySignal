@@ -80,6 +80,32 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
             self.assertEqual(r["private_archive_evidence"]["display_status"],"Private archive (partial)")
             self.assertFalse(r["private_archive_evidence"]["public_promotion"])
         self.assertEqual(rows["FS-039"]["private_archive_evidence"]["consolidated_audit_run"],45900897912)
+    def test_dec01_native_semantic_evidence_and_272_audit(self):
+        cov=read("coverage_status.json")
+        proof=read("echo_nc_native_semantic_evidence_20261201.json")
+        current=cov["current_pinned_archive_inventory"]
+        audit=current["consolidated_metadata_audit_for_272"]
+        self.assertEqual(audit,proof["consolidated_metadata_audit"])
+        self.assertEqual(audit["totals"],current["totals"])
+        self.assertEqual(audit["run"],46601519025)
+        self.assertEqual(audit["status"],"PASS")
+        self.assertEqual(audit["writes"],0)
+        self.assertFalse(audit["payload_sha256_recomputed"])
+        echo=proof["echo"]["result"]
+        self.assertEqual(echo["stored_rows"],14073)
+        self.assertEqual(echo["projected_grain"]["groups_with_multiple_observations"],560)
+        self.assertEqual(echo["unit_states"]["unqualified"],27)
+        self.assertEqual(echo["unit_conversions"],0)
+        self.assertFalse(echo["public_row_promotion"])
+        nc=proof["nc"]["result"]
+        self.assertIsNone(nc["cross_workbook_exact_typed_site_tuple_overlap"])
+        for source,n in (("hospital",119),("ambulatory_surgical",164)):
+            row=nc["sources"][source]
+            self.assertEqual(row["distinct_typed_license_literals"],n)
+            self.assertFalse(row["site_tuple_roles_qualified"])
+            self.assertEqual(row["explicit_fid_header_positions"],[])
+            self.assertEqual(row["retained_rows"],0)
+            self.assertEqual(row["confirmed_property_links"],0)
     def test_crosswalk_receipt_scope(self):
         q=read("hcris_direct_measure_crosswalk_20261126.json")
         self.assertEqual(set(q["forms"]),{"hospital","snf"})
