@@ -23,6 +23,8 @@ def run(base):
             checks=dict(plan["sources"])
             if overlay.get("FS-044",{}).get("status")=="partial_structural_qualification":
                 checks["FS-044"]={"display_status":"Structural screening only"}
+            if overlay.get("FS-114",{}).get("status")=="blocked_publisher_access":
+                checks["FS-114"]={"display_status":"blocked_publisher_access"}
             for ident,rule in checks.items():
                 page.goto(base+"#sources?"+urlencode({"q":ident}))
                 row=page.locator("tbody tr").filter(has_text=ident);row.wait_for()
@@ -44,7 +46,7 @@ def run(base):
                     wrap.evaluate("e=>e.scrollLeft=0")
                 else:
                     assert not hint.is_visible(),ident
-                if ident in ("FS-004","FS-009","FS-019","FS-044","FS-049","FS-050","FS-052","FS-053","FS-055","FS-060","FS-062","FS-063","FS-065","FS-066","FS-067","FS-070","FS-080","FS-084","FS-105","FS-116","FS-120","FS-150","FS-157"):
+                if ident in ("FS-004","FS-009","FS-019","FS-044","FS-049","FS-050","FS-052","FS-053","FS-055","FS-060","FS-062","FS-063","FS-065","FS-066","FS-067","FS-070","FS-080","FS-084","FS-105","FS-114","FS-116","FS-120","FS-150","FS-157"):
                     page.screenshot(path=str(OUT/f"{width}-{ident}.png"),full_page=True)
                 seen.append({"width":width,"source":ident,"status":rule["display_status"]})
             ctx.close()
