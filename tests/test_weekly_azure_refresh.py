@@ -151,3 +151,41 @@ class WeeklyRefreshTests(unittest.TestCase):
             self.assertEqual(result["sources"][key],{"state":"deferred_after_publisher_denial","denial_source":"hospital"})
         self.assertIn("monthly",result["sources"]["nppes"])
         self.assertNotIn("sensitive",str(result))
+
+
+    def test_retained_denial_never_recontacts_care_compare(self):
+        from unittest.mock import Mock,patch
+        from contextlib import ExitStack
+        from pathlib import Path
+        import tempfile
+        hold=w.retained_care_compare_denial()
+        old={"release":"2026-10-28","download_url":"https://data.cms.gov/provider-data/a.csv","input_rows":100}
+        monthly={"label":"unchanged","url":"https://download.cms.gov/nppes/m.zip"}
+        ledger={"nppes_v2_qualified_baselines":{}}
+        national={"pointer":{"release":"pinned"}}
+        with tempfile.TemporaryDirectory() as d, ExitStack() as ctx:
+            ctx.enter_context(patch.object(w,"load_evidence",return_value=({"sources":[]},ledger,{"dialysis":old,"hospital":old},{"nursing-penalties":{}})))
+            metadata=ctx.enter_context(patch.object(w.cms,"metadata"))
+            count=ctx.enter_context(patch.object(w.cms,"count"))
+            response=ctx.enter_context(patch.object(w.nppes,"response"))
+            response.return_value.__enter__.return_value.read.return_value=b"index"
+            ctx.enter_context(patch.object(w,"discover_nppes",return_value=([],monthly)))
+            ctx.enter_context(patch.object(w.registry,"get_json",return_value={}))
+            registry=ctx.enter_context(patch.object(w,"discover_registry",return_value={}))
+            monitor=ctx.enter_context(patch("scripts.weekly_archive_monitor.monitor",return_value={}))
+            ctx.enter_context(patch.object(w,"unchanged"))
+            store=Mock()
+            result=w.run(store,national,Path(d),retained_denial=hold)
+        metadata.assert_not_called()
+        count.assert_not_called()
+        registry.assert_called_once()
+        monitor.assert_called_once_with(store,national,cms_denial="dialysis")
+        self.assertEqual(result["failed_checks"],["dialysis"])
+        self.assertEqual(result["sources"]["dialysis"]["state"],"blocked_retained_publisher_denial")
+        self.assertFalse(result["sources"]["dialysis"]["network_attempted"])
+        self.assertEqual(result["sources"]["dialysis"]["prior_run"],46542759980)
+        self.assertNotIn("http_status",result["sources"]["dialysis"])
+        self.assertEqual(result["sources"]["hospital"]["state"],"deferred_after_publisher_denial")
+        self.assertEqual(result["sources"]["nursing-penalties"]["state"],"deferred_after_publisher_denial")
+        self.assertIn("monthly",result["sources"]["nppes"])
+        self.assertFalse(result["public_promotion"])
