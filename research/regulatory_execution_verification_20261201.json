@@ -227,5 +227,108 @@
       "actual_run": 46747449499,
       "actual_qualification": "not yet accepted"
     }
+  },
+  "emtala_live": {
+    "run": 46746400788,
+    "job": 142997232221,
+    "legacy_live_verification_run": 46746400748,
+    "artifact": 15540682310,
+    "artifact_sha256": "515ab7a868d6098b771a5b57cec12669b6356b73465a394848cbbe7dc830c3dc",
+    "download_sha256_verified": true,
+    "screenshot_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "screens_inspected": 28,
+    "layout_checks": 833,
+    "ordinary_utm_warm_reload": "PASS",
+    "acceptance": "PASS_LEGACY_ONLY"
+  },
+  "five_family_pages_prepared": {
+    "run": 46746400848,
+    "job": 142997449269,
+    "artifact": 15540593940,
+    "artifact_sha256": "61b2d4fbad3515fc4af0187523b713d25ad42bef730daa06c56437d176716306",
+    "download_sha256_verified": true,
+    "file_count_including_marker": 1787,
+    "marker_sha256": "30beba414dbd9a413cdb323950c36c270ca68a1ec01d9baf50c2fcdaeda45a77",
+    "runtime_manifest_sha256": "e839c69f56c6d6a85f347d6fc0f6adce13474b60b2b00760896eb53b73e94635",
+    "mode": "legacy",
+    "prepare": "PASS",
+    "production_provenance": "not established"
+  },
+  "hpt_actual_qualification": {
+    "run": 46747449499,
+    "project_job": 143001241308,
+    "stage_job": 143001467225,
+    "status": "PASS",
+    "candidate": "fc6def140f30afd9afdc2b803cf8835befc20748",
+    "manifest_sha256": "75ca8a0f0a14998a4561424f10b9eb0c4cd24f2926bff39decf450ed9d545c2d",
+    "artifact": 15539424014,
+    "artifact_sha256": "ed1c5e59b39e120a11d84ecc73ea7ab9408265a89335f15119d7962542e17f21",
+    "observations": 13355,
+    "case_ids": 8038,
+    "shards": 53,
+    "remaining_field_exceptions": 0
+  },
+  "six_family_archive": {
+    "run": 46749906794,
+    "status": "PASS",
+    "receipt_path": "research/regulatory_blob_delivery_hpt_receipt_20261201.json",
+    "release": "344128d28abc185b5ad42d6a959a3e04790723fcbfc478d3aa6e1aece0ceee06",
+    "receipt_sha256": "6035aa9c907396b7424b829879472fa04bb13c72ad2ac67c5af39326ba1395f4",
+    "observations": 2564544,
+    "shards": 1796,
+    "payloads": 7,
+    "bytes": 38983427,
+    "prior_editions_restored": 2,
+    "public_promotion": false
+  },
+  "hpt_native_candidate": {
+    "pr": 362,
+    "head": "24e21e1b8e43d1a8390c0041b7ffb28bce789e97",
+    "merge": "478cdd42cd80ae4403a6c0465e6e483ce1632509",
+    "run": 46749841435,
+    "status": "PASS_CANDIDATE",
+    "artifact": 15543060767,
+    "artifact_sha256": "640b6180d31c40e2c1f82681e526c184de79da67410a99136a713a7038502689",
+    "screens_inspected": 35,
+    "layout_checks": 896,
+    "live_run": 46751784694,
+    "live_acceptance": "pending"
+  },
+  "fs169_legacy_register": {
+    "pr": 363,
+    "merge": "dcec8ef0a295f8978b2fd7ef97ccbca4854984ba",
+    "run": 46751727637,
+    "job": 143016387430,
+    "artifact": 15542594261,
+    "artifact_sha256": "f60730c62fb3efc24546ee483dcacaa5161033c20863ba3be43b3be36b307983",
+    "screens_inspected": 4,
+    "download_sha256_verified": true,
+    "acceptance": "PASS"
+  },
+  "fs169_product_register": {
+    "pr": 366,
+    "head": "73d42b7e6b28e232763784688d60f242046808e3",
+    "status": "candidate_pending",
+    "pinned": 58,
+    "unpinned": 122
+  },
+  "cmp_index_archive": {
+    "pr": 365,
+    "merge": "b3844dda8aa7c27d2d1831105ac14d8a32123007",
+    "run": 46751941909,
+    "job": 143017284077,
+    "status": "FAILED_CLOSED",
+    "readback": "skipped",
+    "receipt": "not established",
+    "failure_stage": "not established; generic safe diagnostic",
+    "public_acceptance": false
   }
 }
