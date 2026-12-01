@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "run": 46741541917,
+  "job": 142979749928,
+  "commit": "3a7a4057b0efcbe6ab74d00d1041939e2cd62dac",
+  "status": "PASS",
+  "pages_configuration": {
+    "build_type": "legacy",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "html_url": "https://jeremyhennessy.github.io/FacilitySignal/",
+    "status": "building"
+  },
+  "scope": "Read-only GET of production Pages configuration, not a deployment or configuration change.",
+  "settings_writes": 0,
+  "azure_writes": 0,
+  "public_promotion": false,
+  "blocker": "Branch publishing remains enabled. Workflow deployment requires a prepared and verified Actions deployment path and authorized Pages settings cutover; current connector does not expose the settings write endpoint.",
+  "artifacts": [
+    {
+      "id": 15539047293,
+      "name": "facilitysignal-pages-source-preflight",
+      "digest": "sha256:5386088e02d5a6c05107595930294a46b7c3b9a5b8a8a7737f1892265fbc0903"
+    }
+  ]
+}
