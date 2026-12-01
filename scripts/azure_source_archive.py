@@ -45,6 +45,7 @@ KEYS.add("usgs-hospital-structure-candidates")
 KEYS.add("osha-ita-2025-healthcare-aggregate")
 KEYS.add("epa-icis-air-institutional-history")
 KEYS.add("nc-con-2026-decisions")
+KEYS.add("nc-con-2026-no-review-exemptions")
 KEYS.add("fl-elevator-licensure-candidates")
 KEYS.add("epa-acres-frs-registry-membership")
 MAX_DB=1_500_000_000
