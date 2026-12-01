@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1 html5lib==1.1
       - run: python -m unittest discover -s tests -p test_nc_con_no_review_exemptions.py -v
       - name: Actual public response qualification, no retention
         if: github.event_name == 'pull_request'
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1 html5lib==1.1
       - name: Create-only private projection and independently recover
         env:
           AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}

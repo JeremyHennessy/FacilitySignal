@@ -121,8 +121,40 @@ def recover(path,summary):
         require(summarize(rows,topics)==summary,"NC exemption restored summary")
     return len(rows),len(topics)
 
+def diagnose_markup(text):
+    # Read-only diagnostic: no raw cell values, identifiers or repaired rows emitted.
+    from html.parser import HTMLParser
+    import html5lib
+    class Tags(HTMLParser):
+        def __init__(self):
+            super().__init__();self.stack=[];self.opens=0;self.closes=0;self.unmatched_closes=0
+        def handle_starttag(self,tag,attrs):
+            if tag=="table":self.opens+=1;self.stack.append(self.getpos()[0])
+        def handle_endtag(self,tag):
+            if tag=="table":
+                self.closes+=1
+                if self.stack:self.stack.pop()
+                else:self.unmatched_closes+=1
+    tags=Tags();tags.feed(text);tags.close()
+    parser=html5lib.HTMLParser(namespaceHTMLElements=False)
+    doc=parser.parse(text)
+    matches=[]
+    for table in doc.iter("table"):
+        rows=[r for section in list(table) for r in ([section] if section.tag=="tr" else list(section) if section.tag in {"thead","tbody","tfoot"} else []) if r.tag=="tr"]
+        cells=[[c for c in list(r) if c.tag in {"th","td"}] for r in rows]
+        normalized=lambda c:" ".join("".join(c.itertext()).split()).lower()
+        indices=[i for i,cs in enumerate(cells) if tuple(normalized(c) for c in cs)==HEADER]
+        if not indices:continue
+        after=cells[indices[0]+1:]
+        matches.append({"header_matches":len(indices),"row_widths":dict(Counter(len(cs) for cs in after)),"nonempty_rows":sum(any(normalized(c) for c in cs) for cs in after),"span_cells":sum(any(c.get(k,"1")!="1" for k in ("rowspan","colspan")) for cs in after for c in cs)})
+    return {"table_open_tags":tags.opens,"table_close_tags":tags.closes,"unmatched_open_line_numbers":tags.stack,"unmatched_close_tags":tags.unmatched_closes,"html5_error_codes":dict(Counter(e[1] for e in parser.errors)),"html5_matching_tables":len(matches),"html5_table_profiles":matches,"retained_rows":0}
+
 def acquire():
-    raw,encoding=get();rows,topics=parse(raw.decode(encoding,errors="strict"))
+    raw,encoding=get(); decoded=raw.decode(encoding,errors="strict")
+    try: rows,topics=parse(decoded)
+    except ValueError:
+        print("FACILITYSIGNAL_NC_EXEMPTION_MARKUP_DIAGNOSTIC",json.dumps({"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),**diagnose_markup(decoded)},sort_keys=True),flush=True)
+        raise
     other,other_encoding=get()
     require(raw==other and encoding==other_encoding,"NC exemption publisher edition drift")
     source={"url":URL,"documentation":URL,"kind":"nc_con_no_review_exemptions_2026_jan_oct_projection",
