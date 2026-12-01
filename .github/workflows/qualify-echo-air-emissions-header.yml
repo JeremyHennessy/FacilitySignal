@@ -1,0 +1,25 @@
+name: FacilitySignal ECHO air emissions bounded source contract
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - scripts/qualify_echo_air_emissions_header.py
+      - .github/workflows/qualify-echo-air-emissions-header.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-echo-air-emissions-header
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest scripts.qualify_echo_air_emissions_header -v
+      - run: python -m scripts.qualify_echo_air_emissions_header
