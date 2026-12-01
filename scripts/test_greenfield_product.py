@@ -294,12 +294,18 @@ try:
             page.get_by_role("link",name="FS-180",exact=False).click();ready("sources")
             assert page.get_by_role("heading",name="Pinned receipt evidence",exact=True).count()==1
             assert page.get_by_text("48,157",exact=True).count()==1
+            assert page.get_by_role("heading",name="Original discovery note (historical)",exact=True).count()==1
+            assert page.get_by_role("heading",name="Current pinned evidence limit",exact=True).count()==1
             assert page.get_by_text("Private archive evidence does not grant public row redistribution.",exact=True).count()==1
             page.get_by_role("heading",name="Pinned receipt evidence",exact=True).scroll_into_view_if_needed()
             capture("source-register-detail")
             page.get_by_role("link",name="Back to source register",exact=True).click();ready("sources")
             assert page.locator('select[name=scope]').input_value()=="supplemental"
             assert page.get_by_role("heading",name="4 matching source entries",exact=True).count()==1
+            page.goto(BASE+"#sources?status=pinned");ready("sources")
+            assert page.get_by_role("heading",name="57 matching source entries",exact=True).count()==1
+            page.goto(BASE+"#sources?status=no_projection");ready("sources")
+            assert page.get_by_role("heading",name="123 matching source entries",exact=True).count()==1
             page.goto(BASE+"#sources?status=blocked");ready("sources")
             assert page.get_by_role("heading",name=f'{register["counts"]["blocked_historical"]} matching source entries',exact=True).count()==1
             page.goto(BASE+"#sources?q=FS-999");ready("sources")

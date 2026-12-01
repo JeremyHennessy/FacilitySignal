@@ -43,7 +43,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Complement iQIES; historical coverage varies Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -53,7 +52,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c"
         }
-      ]
+      ],
+      "discovery_note": "Complement iQIES; historical coverage varies",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-002",
@@ -68,7 +69,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Dataset endpoint and schema test pending Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -78,7 +78,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "50b3fd74d88e08d2eaaf60e11a9230175acae0045b9fe9f803b91be8b8359dd2"
         }
-      ]
+      ],
+      "discovery_note": "Dataset endpoint and schema test pending",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-003",
@@ -93,7 +95,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Dataset endpoint and schema test pending Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -103,7 +104,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "b7b7dce68abec2ad69b6c3378ff14e0b1c4e12f5dda433d12db2cf8eb4c5b1bf"
         }
-      ]
+      ],
+      "discovery_note": "Dataset endpoint and schema test pending",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-004",
@@ -118,7 +121,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "NPI is not proof of licensure or one physical site Type 2 organization observations only; monthly and weekly releases may overlap. Deactivation, taxonomy semantics and identity review pending.",
       "evidence": [
         {
           "kind": "publisher",
@@ -160,7 +162,9 @@
           "receipt_run": 46422488336,
           "source_sha256": "7505d1bc29d416cac13e1515555a34e1e0236c14e03343810ad6caa63388acdb"
         }
-      ]
+      ],
+      "discovery_note": "NPI is not proof of licensure or one physical site",
+      "current_evidence_limit": "Type 2 organization observations only; monthly and weekly releases may overlap. Deactivation, taxonomy semantics and identity review pending."
     },
     {
       "id": "FS-005",
@@ -175,7 +179,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Enrollment is distinct from physical site Type 2 enrollment projection only; no current active-enrollment or physical-site determination.",
       "evidence": [
         {
           "kind": "publisher",
@@ -185,7 +188,9 @@
           "receipt_run": 45856388645,
           "source_sha256": "c80bda03a8328b838d001aa696d0a26d9113de305fad236fb9eaa182d756ee30"
         }
-      ]
+      ],
+      "discovery_note": "Enrollment is distinct from physical site",
+      "current_evidence_limit": "Type 2 enrollment projection only; no current active-enrollment or physical-site determination."
     },
     {
       "id": "FS-006",
@@ -200,7 +205,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Medicare scope; not entire healthcare market Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -210,7 +214,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559"
         }
-      ]
+      ],
+      "discovery_note": "Medicare scope; not entire healthcare market",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-007",
@@ -225,8 +231,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Catalog, not one data table",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Catalog, not one data table",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-008",
@@ -241,7 +248,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Medicare enrolled only Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -251,7 +257,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "21f6b282b07017f2596d9c3cb84dac3eaa100bd2ec637e0d7f03510e0f0acf89"
         }
-      ]
+      ],
+      "discovery_note": "Medicare enrolled only",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-009",
@@ -266,7 +274,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Program-specific coverage November 30 privacy-screened permanent/seasonal institutional site projection; excludes sensitive, suppressed, incomplete and nonfixed locations, contacts and coordinates. Source-local site/organization keys only; no inferred operating status, property ownership or canonical provider links. Commercial/public reuse and further semantic qualification pending.",
       "evidence": [
         {
           "kind": "publisher",
@@ -276,7 +283,9 @@
           "receipt_run": 46430380119,
           "source_sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb"
         }
-      ]
+      ],
+      "discovery_note": "Program-specific coverage",
+      "current_evidence_limit": "November 30 privacy-screened permanent/seasonal institutional site projection; excludes sensitive, suppressed, incomplete and nonfixed locations, contacts and coordinates. Source-local site/organization keys only; no inferred operating status, property ownership or canonical provider links. Commercial/public reuse and further semantic qualification pending."
     },
     {
       "id": "FS-010",
@@ -291,8 +300,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Awardee-level, not all metrics site-level",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Awardee-level, not all metrics site-level",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-011",
@@ -307,7 +317,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Does not include VHA; not inspection findings Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -317,7 +326,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "fb0c74333ade998ce28c6b5f342324f5ff4c46d716c45332634513edddf1b33a"
         }
-      ]
+      ],
+      "discovery_note": "Does not include VHA; not inspection findings",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-012",
@@ -332,8 +343,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Access conditions apply",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Access conditions apply",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-013",
@@ -348,8 +360,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "US-only filter; bulk route not established",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "US-only filter; bulk route not established",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-014",
@@ -364,8 +377,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Snapshot date varies",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Snapshot date varies",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-015",
@@ -380,8 +394,9 @@
       "blocked": true,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Survey respondents, not complete universe",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Survey respondents, not complete universe",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-016",
@@ -396,8 +411,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Confidentiality-treated; verify identifiable fields before joins",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Confidentiality-treated; verify identifiable fields before joins",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-017",
@@ -412,8 +428,9 @@
       "blocked": true,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Public export and commercial reuse terms not yet checked; pricing restricted",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Public export and commercial reuse terms not yet checked; pricing restricted",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-018",
@@ -428,8 +445,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Historical, not current authoritative register",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Historical, not current authoritative register",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-019",
@@ -444,7 +462,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Not complete healthcare directory 6,550 publisher FCode 80012 mapped hospital/medical-center features screened; 974 retained source-native observations and 974 exact institutional candidate pairs (971 distinct provider-directory keys). July 2024 publisher refresh label. No confirmed building, campus, property or operational identity, geometry requested, raw name/address retention or public row release.",
       "evidence": [
         {
           "kind": "publisher",
@@ -454,7 +471,9 @@
           "receipt_run": 46500772756,
           "source_sha256": "841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1"
         }
-      ]
+      ],
+      "discovery_note": "Not complete healthcare directory",
+      "current_evidence_limit": "6,550 publisher FCode 80012 mapped hospital/medical-center features screened; 974 retained source-native observations and 974 exact institutional candidate pairs (971 distinct provider-directory keys). July 2024 publisher refresh label. No confirmed building, campus, property or operational identity, geometry requested, raw name/address retention or public row release."
     },
     {
       "id": "FS-020",
@@ -469,7 +488,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Not all surveys/accreditation reports represented Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -479,7 +497,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "0827c681005f3fe61b5e46f6448c3128456b5a7b25b0318738ab764d418c4eec"
         }
-      ]
+      ],
+      "discovery_note": "Not all surveys/accreditation reports represented",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-021",
@@ -494,8 +514,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Coverage differs by provider and report",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Coverage differs by provider and report",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-022",
@@ -510,8 +531,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Check query/extract granularity",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Check query/extract granularity",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-023",
@@ -526,7 +548,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -536,7 +557,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "ba7884671a35de85271db27693b1440f1086b75c1d57bc539e9a501975820400"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-024",
@@ -551,7 +574,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -561,7 +583,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "fd21478cc1952c97846dbb131c71d19385cbbff8d5f8ea2bafb3570674737a43"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-025",
@@ -576,7 +600,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -586,7 +609,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-026",
@@ -601,7 +626,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -611,7 +635,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "6bc5ea259da6149770068d823f8223704e05e6505032d7b0528aa98bc3a66fc1"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-027",
@@ -626,7 +652,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -636,7 +661,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "058bd6dbe8dafcb775d1c7eda09fb225197627b4a1a821d3906a65959a63c4ea"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-028",
@@ -651,7 +678,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -661,7 +687,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "1993d3954d0df88e8735343f117795fb1355a728b0f872feb37bcd28fe89d17e"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-029",
@@ -676,7 +704,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -686,7 +713,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "a82e78cb58b6e94099190e353dfd7cf2405cf3f204d738eb3acdbc77e304ae9b"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-030",
@@ -701,7 +730,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -711,7 +739,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "aa9157fb1c59901ab6a38c41aced4fe79a2093a6b238cb9715f7538904184239"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-031",
@@ -726,7 +756,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -736,7 +765,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-032",
@@ -751,7 +782,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Provider-specific link not separately tested Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -761,7 +791,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "a494dbdc6b25d3e96eceb3267494b950a3093ae6cc2d3fa37e700d37c1513ef9"
         }
-      ]
+      ],
+      "discovery_note": "Provider-specific link not separately tested",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-033",
@@ -776,7 +808,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Rolling historical window Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -786,7 +817,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
         }
-      ]
+      ],
+      "discovery_note": "Rolling historical window",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-034",
@@ -801,7 +834,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Rolling history; archive releases Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -811,7 +843,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "f4997d4adbbc155e3e6472a3d12fc1f278766f9f815c300d48f35ea35a813d20"
         }
-      ]
+      ],
+      "discovery_note": "Rolling history; archive releases",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-035",
@@ -826,7 +860,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve dataset ID during onboarding Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -836,7 +869,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
         }
-      ]
+      ],
+      "discovery_note": "Resolve dataset ID during onboarding",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-036",
@@ -851,7 +886,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve dataset ID during onboarding Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -861,7 +895,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "5b2be235e7cfbba04d3a6fb6441b2634aa43d309f4cb61cd247410211207cd01"
         }
-      ]
+      ],
+      "discovery_note": "Resolve dataset ID during onboarding",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-037",
@@ -876,7 +912,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve dataset ID during onboarding Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -886,7 +921,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "2aefb25a631161fc060af82bd3fa10923356e08b93d8521f4061051e8271f687"
         }
-      ]
+      ],
+      "discovery_note": "Resolve dataset ID during onboarding",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-038",
@@ -901,7 +938,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve dataset ID during onboarding Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -911,7 +947,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "ab70309ae6f0ee86b19fe9acb61a6d2953f970d3b09e80bb9b090e4b19ce35a2"
         }
-      ]
+      ],
+      "discovery_note": "Resolve dataset ID during onboarding",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-039",
@@ -926,7 +964,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Cross-check PECOS ownership Pinned October 2026 CMS Care Compare organization-role projection; excludes individuals and unknown owner types. Source dates unresolved; percentage text not interpreted. No canonical property ownership, current relationship or commercial reuse clearance.",
       "evidence": [
         {
           "kind": "publisher",
@@ -936,7 +973,9 @@
           "receipt_run": 45900550088,
           "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045"
         }
-      ]
+      ],
+      "discovery_note": "Cross-check PECOS ownership",
+      "current_evidence_limit": "Pinned October 2026 CMS Care Compare organization-role projection; excludes individuals and unknown owner types. Source dates unresolved; percentage text not interpreted. No canonical property ownership, current relationship or commercial reuse clearance."
     },
     {
       "id": "FS-040",
@@ -951,8 +990,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Not proof of building source or specific service failure",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Not proof of building source or specific service failure",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-041",
@@ -967,8 +1007,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Clinical indicators; not inspections",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Clinical indicators; not inspections",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-042",
@@ -983,8 +1024,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve individual dataset IDs",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Resolve individual dataset IDs",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-043",
@@ -999,8 +1041,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve separate dataset IDs",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Resolve separate dataset IDs",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-044",
@@ -1015,8 +1058,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Aggregate, not named facilities",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Aggregate, not named facilities",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-045",
@@ -1031,7 +1075,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Self-reported; not deed ownership Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -1041,7 +1084,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "4886fc907dd67d56d2c45057a13288b5e74a220f11cd6ba32b908a81728038f0"
         }
-      ]
+      ],
+      "discovery_note": "Self-reported; not deed ownership",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-046",
@@ -1056,7 +1101,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Coverage based on enrolled entities Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -1066,7 +1110,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "a8cb5111dee64780f2c5bd9b10fdd304140848eeeee2e4b2c5012c7421533648"
         }
-      ]
+      ],
+      "discovery_note": "Coverage based on enrolled entities",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-047",
@@ -1081,7 +1127,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Self-reported; not deed ownership Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -1091,7 +1136,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "538b02368085b57139619c643ef5bad19c1c855cc6643e4a7eb2e6f098f46657"
         }
-      ]
+      ],
+      "discovery_note": "Self-reported; not deed ownership",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-048",
@@ -1106,7 +1153,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Medicare enrollment scope Pinned source-native projection; not raw original or public row clearance.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -1116,7 +1162,9 @@
           "receipt_run": 45847538263,
           "source_sha256": "8214fe65ec7c9b291bf579bd9fcdd281fbf9bd8a593613e9db93b6f0d8bdbcb5"
         }
-      ]
+      ],
+      "discovery_note": "Medicare enrollment scope",
+      "current_evidence_limit": "Pinned source-native projection; not raw original or public row clearance."
     },
     {
       "id": "FS-049",
@@ -1131,7 +1179,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Self-reported Organizational role rows only; excludes individual owners; no legal title or current operational control.",
       "evidence": [
         {
           "kind": "publisher",
@@ -1141,7 +1188,9 @@
           "receipt_run": 45850540913,
           "source_sha256": "75f6de0bde699b85de15f8b206b3c287afc05388400b78e7ee42284f15ebbf02"
         }
-      ]
+      ],
+      "discovery_note": "Self-reported",
+      "current_evidence_limit": "Organizational role rows only; excludes individual owners; no legal title or current operational control."
     },
     {
       "id": "FS-050",
@@ -1156,7 +1205,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Self-reported Organizational role rows only; excludes individual owners; no legal title or current operational control.",
       "evidence": [
         {
           "kind": "publisher",
@@ -1166,7 +1214,9 @@
           "receipt_run": 45851139665,
           "source_sha256": "23de741ded45d49bb889fb2df3d8330d0884bf241c876d42cd47d93cf1ba208f"
         }
-      ]
+      ],
+      "discovery_note": "Self-reported",
+      "current_evidence_limit": "Organizational role rows only; excludes individual owners; no legal title or current operational control."
     },
     {
       "id": "FS-051",
@@ -1181,8 +1231,9 @@
       "blocked": true,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Historical vintages and methodology",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Historical vintages and methodology",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-052",
@@ -1197,7 +1248,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Nonprofits only; check reporting vintage 2025 and 2026 annual filing-index observations, exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. 32,416 retained filing observations across two index editions; cross-year distinct organizations not calculated. Excluded 16,506 (2025) and 11,015 (2026) cohort observations with unrecognized filing locators. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established; public/commercial reuse pending.",
       "evidence": [
         {
           "kind": "publisher",
@@ -1215,7 +1265,9 @@
           "receipt_run": 46438152301,
           "source_sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55"
         }
-      ]
+      ],
+      "discovery_note": "Nonprofits only; check reporting vintage",
+      "current_evidence_limit": "2025 and 2026 annual filing-index observations, exact EIN membership in the pinned November 2026 healthcare-related EO BMF cohort. 32,416 retained filing observations across two index editions; cross-year distinct organizations not calculated. Excluded 16,506 (2025) and 11,015 (2026) cohort observations with unrecognized filing locators. No taxpayer names, DLN, return XML, Schedule H presence, financial values or canonical property links established; public/commercial reuse pending."
     },
     {
       "id": "FS-053",
@@ -1230,7 +1282,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Filing address may be headquarters November 2026 IRS EO BMF healthcare-related organization selection; filing state and reported tax values only. Names, addresses and contacts excluded. No established physical-site links or legal property ownership; public reuse review pending.",
       "evidence": [
         {
           "kind": "publisher",
@@ -1240,7 +1291,9 @@
           "receipt_run": 46424938369,
           "source_sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf"
         }
-      ]
+      ],
+      "discovery_note": "Filing address may be headquarters",
+      "current_evidence_limit": "November 2026 IRS EO BMF healthcare-related organization selection; filing state and reported tax values only. Names, addresses and contacts excluded. No established physical-site links or legal property ownership; public reuse review pending."
     },
     {
       "id": "FS-054",
@@ -1255,8 +1308,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Public companies only; follow fair-access requirements",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Public companies only; follow fair-access requirements",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-055",
@@ -1271,7 +1325,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Facility or reporting organization grain varies Eight modern provider-form scopes; report indexes, numeric cells and limited HHA alpha structures, not every form/year. No facility financial attribution; 17 direct hospital/SNF mappings qualified on matching report keys.",
       "evidence": [
         {
           "kind": "publisher",
@@ -1665,7 +1718,9 @@
           "receipt_run": 45861965422,
           "source_sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9"
         }
-      ]
+      ],
+      "discovery_note": "Facility or reporting organization grain varies",
+      "current_evidence_limit": "Eight modern provider-form scopes; report indexes, numeric cells and limited HHA alpha structures, not every form/year. No facility financial attribution; 17 direct hospital/SNF mappings qualified on matching report keys."
     },
     {
       "id": "FS-056",
@@ -1680,7 +1735,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Subset of HCRIS; avoid double counting Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -1690,7 +1744,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782"
         }
-      ]
+      ],
+      "discovery_note": "Subset of HCRIS; avoid double counting",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-057",
@@ -1705,7 +1761,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Subset of HCRIS Pinned private extension; prior ephemeral label is historical.",
       "evidence": [
         {
           "kind": "qualified_private_projection",
@@ -1715,7 +1770,9 @@
           "receipt_run": 45848914611,
           "source_sha256": "adcef64de8d15b772aa37ca03bba162e78f781d22198b8fbb478810685e6c05c"
         }
-      ]
+      ],
+      "discovery_note": "Subset of HCRIS",
+      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
     },
     {
       "id": "FS-058",
@@ -1730,8 +1787,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Public federal opportunities; API limits",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Public federal opportunities; API limits",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-059",
@@ -1746,8 +1804,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Public access constraints; not private contracts",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Public access constraints; not private contracts",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-060",
@@ -1762,7 +1821,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Award location not necessarily facility address 4,325 VA and 161 HHS new prime-contract award observations for October 2026; each agency cohort reconciled to independent publisher count and recovered. Award-level values, not spending transactions, open bids, recipient identity, healthcare-site attribution or complete national procurement. Public/commercial reuse pending.",
       "evidence": [
         {
           "kind": "publisher",
@@ -1780,7 +1838,9 @@
           "receipt_run": 46447704369,
           "source_sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5"
         }
-      ]
+      ],
+      "discovery_note": "Award location not necessarily facility address",
+      "current_evidence_limit": "4,325 VA and 161 HHS new prime-contract award observations for October 2026; each agency cohort reconciled to independent publisher count and recovered. Award-level values, not spending transactions, open bids, recipient identity, healthcare-site attribution or complete national procurement. Public/commercial reuse pending."
     },
     {
       "id": "FS-061",
@@ -1795,7 +1855,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve relevant download, link only verified awards Active and awarded HRSA program/year/state source observations, potentially overlapping. 136 awarded and 30 active exact institutional text candidate pairs; not confirmed provider, property or grant identity. No recipient identifiers, amounts or grant numbers retained; no funding attribution or public row release.",
       "evidence": [
         {
           "kind": "publisher",
@@ -1813,7 +1872,9 @@
           "receipt_run": 46455665592,
           "source_sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5"
         }
-      ]
+      ],
+      "discovery_note": "Resolve relevant download, link only verified awards",
+      "current_evidence_limit": "Active and awarded HRSA program/year/state source observations, potentially overlapping. 136 awarded and 30 active exact institutional text candidate pairs; not confirmed provider, property or grant identity. No recipient identifiers, amounts or grant numbers retained; no funding attribution or public row release."
     },
     {
       "id": "FS-062",
@@ -1828,7 +1889,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Only environmentally regulated entities Two pinned healthcare-sector aggregate editions (overlapping rows), plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -1854,7 +1914,9 @@
           "receipt_run": 46554531727,
           "source_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42"
         }
-      ]
+      ],
+      "discovery_note": "Only environmentally regulated entities",
+      "current_evidence_limit": "Two pinned healthcare-sector aggregate editions (overlapping rows), plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations."
     },
     {
       "id": "FS-063",
@@ -1869,7 +1931,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Discover program-specific files Selected program/sector aggregates, plus 14,073 independently recovered ECHO annual emissions observations for 94 of 420 pinned institutional FRS registry keys. 14,046 EIS and 27 E-GGRT observations; 27 native unit literals unqualified, no conversion or cross-program totals. Historical candidate records, not distinct sites, confirmed healthcare property, exposure, current compliance, or installed equipment. Public reuse pending; not full ECHO coverage.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -1935,7 +1996,9 @@
           "receipt_run": 46600197105,
           "source_sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae"
         }
-      ]
+      ],
+      "discovery_note": "Discover program-specific files",
+      "current_evidence_limit": "Selected program/sector aggregates, plus 14,073 independently recovered ECHO annual emissions observations for 94 of 420 pinned institutional FRS registry keys. 14,046 EIS and 27 E-GGRT observations; 27 native unit literals unqualified, no conversion or cross-program totals. Historical candidate records, not distinct sites, confirmed healthcare property, exposure, current compliance, or installed equipment. Public reuse pending; not full ECHO coverage."
     },
     {
       "id": "FS-064",
@@ -1950,7 +2013,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Utility/regulated system, not necessarily hospital plumbing Drinking-water search extract only; not all SDWIS systems, violations or enforcement.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -1960,7 +2022,9 @@
           "receipt_run": 45855530267,
           "source_sha256": "cad153417ac7f22726bd4b5ebe1cb4aca6088b45910a0b343324fc82cf78ce21"
         }
-      ]
+      ],
+      "discovery_note": "Utility/regulated system, not necessarily hospital plumbing",
+      "current_evidence_limit": "Drinking-water search extract only; not all SDWIS systems, violations or enforcement."
     },
     {
       "id": "FS-065",
@@ -1975,7 +2039,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Regulated facilities only Two pinned sector aggregate editions (overlapping rows), plus 118 selected source program keys, 120 exact institutional text candidate pairs and 705 historical table/year count rows. No confirmed property links, current compliance, event identities or penalties. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -2001,7 +2064,9 @@
           "receipt_run": 46554531727,
           "source_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705"
         }
-      ]
+      ],
+      "discovery_note": "Regulated facilities only",
+      "current_evidence_limit": "Two pinned sector aggregate editions (overlapping rows), plus 118 selected source program keys, 120 exact institutional text candidate pairs and 705 historical table/year count rows. No confirmed property links, current compliance, event identities or penalties. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations."
     },
     {
       "id": "FS-066",
@@ -2016,7 +2081,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Regulated discharges only Two pinned Part 1 sector aggregate editions (overlapping rows), plus 12 selected source program keys, 12 exact institutional text candidate pairs and 34 historical table/year count rows. No confirmed property links or current compliance; Part 2 and effluent/DMR outside scope. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -2042,7 +2106,9 @@
           "receipt_run": 46554531727,
           "source_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed"
         }
-      ]
+      ],
+      "discovery_note": "Regulated discharges only",
+      "current_evidence_limit": "Two pinned Part 1 sector aggregate editions (overlapping rows), plus 12 selected source program keys, 12 exact institutional text candidate pairs and 34 historical table/year count rows. No confirmed property links or current compliance; Part 2 and effluent/DMR outside scope. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations."
     },
     {
       "id": "FS-067",
@@ -2057,7 +2123,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Regulated facilities only ICIS-Air historical institutional program projection: 93 source-native program keys and exact candidate pairs (90 distinct provider-directory keys), 487 table/year-or-state count rows. 2,827 selected historical child rows, including 959 date-review and 28 missing-date outcomes. No confirmed site, emissions, current violation/compliance, event identities, penalties, narratives or public row promotion.",
       "evidence": [
         {
           "kind": "publisher",
@@ -2067,7 +2132,9 @@
           "receipt_run": 46504422092,
           "source_sha256": "ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f"
         }
-      ]
+      ],
+      "discovery_note": "Regulated facilities only",
+      "current_evidence_limit": "ICIS-Air historical institutional program projection: 93 source-native program keys and exact candidate pairs (90 distinct provider-directory keys), 487 table/year-or-state count rows. 2,827 selected historical child rows, including 959 date-review and 28 missing-date outcomes. No confirmed site, emissions, current violation/compliance, event identities, penalties, narratives or public row promotion."
     },
     {
       "id": "FS-068",
@@ -2082,8 +2149,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Coverage varies by program",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Coverage varies by program",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-069",
@@ -2098,8 +2166,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Only reporting facilities; endpoint not checked",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Only reporting facilities; endpoint not checked",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-070",
@@ -2114,7 +2183,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "State-plan coverage varies Inspection and violation source aggregates; activity identifiers not facility IDs, dates unresolved, no row-level inspection records retained. Two independently qualified historical source editions; their screened source rows overlap and must not be summed as unique inspections or violations.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -2132,7 +2200,9 @@
           "receipt_run": 46556788418,
           "source_sha256": "24437f80a29c4f4f5bd6c8660d7991557d440f07cb9fe1f9739d21abda972df3"
         }
-      ]
+      ],
+      "discovery_note": "State-plan coverage varies",
+      "current_evidence_limit": "Inspection and violation source aggregates; activity identifiers not facility IDs, dates unresolved, no row-level inspection records retained. Two independently qualified historical source editions; their screened source rows overlap and must not be summed as unique inspections or violations."
     },
     {
       "id": "FS-071",
@@ -2147,8 +2217,9 @@
       "blocked": true,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Reporting thresholds and coverage",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Reporting thresholds and coverage",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-072",
@@ -2163,8 +2234,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Excludes state-plan jurisdiction reports",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Excludes state-plan jurisdiction reports",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-073",
@@ -2179,8 +2251,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Verify site identifiers and coverage",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Verify site identifiers and coverage",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-074",
@@ -2195,8 +2268,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Agreement state inspections separate",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Agreement state inspections separate",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-075",
@@ -2211,8 +2285,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Not comprehensive violation universe",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Not comprehensive violation universe",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-076",
@@ -2227,8 +2302,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Excludes mammography and other categories; not all hospitals",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Excludes mammography and other categories; not all hospitals",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-077",
@@ -2243,8 +2319,9 @@
       "blocked": true,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Only registered outsourcing facilities",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Only registered outsourcing facilities",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-078",
@@ -2259,8 +2336,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Do not infer identity from names alone; minimize individual data",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Do not infer identity from names alone; minimize individual data",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-079",
@@ -2275,8 +2353,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Certified buildings only",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Certified buildings only",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-080",
@@ -2291,7 +2370,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Address-range estimated coordinates; not parcel proof 5,202 attempted eligible hospital source records; 3,659 corroborated exact Census address-range county/tract candidates across 1,867 counties, 1,543 unresolved. Source release 2026-11-12. Not verified buildings, parcels, operation or property exposure. No precise coordinates or street addresses retained; public/commercial reuse pending.",
       "evidence": [
         {
           "kind": "derived",
@@ -2301,7 +2379,9 @@
           "receipt_run": 46442998008,
           "source_sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337"
         }
-      ]
+      ],
+      "discovery_note": "Address-range estimated coordinates; not parcel proof",
+      "current_evidence_limit": "5,202 attempted eligible hospital source records; 3,659 corroborated exact Census address-range county/tract candidates across 1,867 counties, 1,543 unresolved. Source release 2026-11-12. Not verified buildings, parcels, operation or property exposure. No precise coordinates or street addresses retained; public/commercial reuse pending."
     },
     {
       "id": "FS-081",
@@ -2316,8 +2396,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Not for named property linkage; terms review",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Not for named property linkage; terms review",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-082",
@@ -2332,8 +2413,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Sample data; no named facility link",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Sample data; no named facility link",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-083",
@@ -2348,8 +2430,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Digital coverage incomplete; exposure not proof of damage",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Digital coverage incomplete; exposure not proof of damage",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-084",
@@ -2364,7 +2447,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Area risk not building-level inspection December 2025 National Risk Index county context: 3,232 records, 68 selected fields across 18 hazards; drought building-loss field not provided by publisher. No facility link, property-level exposure, actual loss, underwriting or public/commercial reuse clearance.",
       "evidence": [
         {
           "kind": "publisher",
@@ -2374,7 +2456,9 @@
           "receipt_run": 46443435926,
           "source_sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524"
         }
-      ]
+      ],
+      "discovery_note": "Area risk not building-level inspection",
+      "current_evidence_limit": "December 2025 National Risk Index county context: 3,232 records, 68 selected fields across 18 hazards; drought building-loss field not provided by publisher. No facility link, property-level exposure, actual loss, underwriting or public/commercial reuse clearance."
     },
     {
       "id": "FS-085",
@@ -2389,8 +2473,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Assess public address availability before facility linkage; transition to newer reporting system to check",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Assess public address availability before facility linkage; transition to newer reporting system to check",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-086",
@@ -2405,8 +2490,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Bulk route/terms not checked",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Bulk route/terms not checked",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-087",
@@ -2421,8 +2507,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve stable dataset links",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Resolve stable dataset links",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-088",
@@ -2437,8 +2524,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve stable dataset links",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Resolve stable dataset links",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-089",
@@ -2453,8 +2541,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve stable dataset links",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Resolve stable dataset links",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-090",
@@ -2469,8 +2558,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Bulk route/terms pending",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Bulk route/terms pending",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-091",
@@ -2485,8 +2575,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Verify availability per facility; prior owner attribution",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Verify availability per facility; prior owner attribution",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-092",
@@ -2501,8 +2592,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Current dataset description limits scope to hospitals and extension clinics",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Current dataset description limits scope to hospitals and extension clinics",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-093",
@@ -2517,8 +2609,9 @@
       "blocked": false,
       "reuse": "specific restriction review required",
       "scope": "original",
-      "limitation": "Snapshot, self-reported, retain versions | v0.2 publisher metadata: excludes NYC, weekly snapshot rather than history; operator self-reported. Notes specify statistical reporting and analysis only and disclaimer. Commercial product use must be reviewed before ingestion/publication.",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Snapshot, self-reported, retain versions | v0.2 publisher metadata: excludes NYC, weekly snapshot rather than history; operator self-reported. Notes specify statistical reporting and analysis only and disclaimer. Commercial product use must be reviewed before ingestion/publication.",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-094",
@@ -2533,8 +2626,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "View of underlying registry; commissioned towers only",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "View of underlying registry; commissioned towers only",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-095",
@@ -2549,8 +2643,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Existing TowerSignal ingestion not checked",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Existing TowerSignal ingestion not checked",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-096",
@@ -2565,8 +2660,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Bulk route/terms pending",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Bulk route/terms pending",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-097",
@@ -2581,8 +2677,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Publication lag; bulk route pending",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Publication lag; bulk route pending",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-098",
@@ -2597,8 +2694,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Annual survey, not asset serial inventory",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Annual survey, not asset serial inventory",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-099",
@@ -2613,8 +2711,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Maintenance warning as of Nov 2 2026; data may be stale",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Maintenance warning as of Nov 2 2026; data may be stale",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-100",
@@ -2629,8 +2728,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Verify bulk route and current publication",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Verify bulk route and current publication",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-101",
@@ -2645,8 +2745,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "State-regulated scope",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "State-regulated scope",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-102",
@@ -2661,8 +2762,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Spatial reference only",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Spatial reference only",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-103",
@@ -2677,8 +2779,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Do not scrape DOH search; coverage incomplete; identify permitted bulk/public records route",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Do not scrape DOH search; coverage incomplete; identify permitted bulk/public records route",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-104",
@@ -2693,8 +2796,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Use Open Data Portal for bulk; no scraping or CAPTCHA bypass",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Use Open Data Portal for bulk; no scraping or CAPTCHA bypass",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-105",
@@ -2709,7 +2813,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "CSV advertised; certificate search requires account; insurer inspection lag Two pinned statewide aggregate editions (overlapping rows), plus 11 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -2735,7 +2838,9 @@
           "receipt_run": 46553858720,
           "source_sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f"
         }
-      ]
+      ],
+      "discovery_note": "CSV advertised; certificate search requires account; insurer inspection lag",
+      "current_evidence_limit": "Two pinned statewide aggregate editions (overlapping rows), plus 11 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations."
     },
     {
       "id": "FS-106",
@@ -2750,8 +2855,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Page reports November 2025 data timestamp; verify freshness and bulk availability",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Page reports November 2025 data timestamp; verify freshness and bulk availability",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-107",
@@ -2766,8 +2872,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Multiple records per permit possible; not inspection results",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Multiple records per permit possible; not inspection results",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-108",
@@ -2782,8 +2889,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "29,934 reported rows; not unique machines or sites; exclude personal contact fields",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "29,934 reported rows; not unique machines or sites; exclude personal contact fields",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-109",
@@ -2798,7 +2906,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Catalog metadata dates differ; verify freshness and ODbL/reuse conditions Source registry aggregate; freshness and reuse review pending.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -2808,7 +2915,9 @@
           "receipt_run": 45855530267,
           "source_sha256": "eec10fcf396ed921ba35b2b55b4f4766f77e32470ed466acb29c7d4ba447b0c7"
         }
-      ]
+      ],
+      "discovery_note": "Catalog metadata dates differ; verify freshness and ODbL/reuse conditions",
+      "current_evidence_limit": "Source registry aggregate; freshness and reuse review pending."
     },
     {
       "id": "FS-110",
@@ -2823,8 +2932,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Excludes inactive/delinquent registrations and radioactive material; bulk unknown",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Excludes inactive/delinquent registrations and radioactive material; bulk unknown",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-111",
@@ -2839,8 +2949,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Catalog modified 2020; not evidence of current assets",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Catalog modified 2020; not evidence of current assets",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-112",
@@ -2855,8 +2966,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Data reconciliation gaps disclosed; minimize personal data",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Data reconciliation gaps disclosed; minimize personal data",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-113",
@@ -2871,8 +2983,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Statewide extracts advertised; coverage/schema not tested",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Statewide extracts advertised; coverage/schema not tested",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-114",
@@ -2887,8 +3000,9 @@
       "blocked": true,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Review disclaimer, schema and available download links",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Review disclaimer, schema and available download links",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-115",
@@ -2903,8 +3017,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "License does not establish customer relationship; personal data minimization",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "License does not establish customer relationship; personal data minimization",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-116",
@@ -2919,7 +3034,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Check local jurisdiction exclusions Two pinned statewide aggregate editions (overlapping rows), plus 6 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -2945,7 +3059,9 @@
           "receipt_run": 46553858720,
           "source_sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210"
         }
-      ]
+      ],
+      "discovery_note": "Check local jurisdiction exclusions",
+      "current_evidence_limit": "Two pinned statewide aggregate editions (overlapping rows), plus 6 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations."
     },
     {
       "id": "FS-117",
@@ -2960,8 +3076,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Bulk availability unknown; omit unnecessary equipment serials in published product",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Bulk availability unknown; omit unnecessary equipment serials in published product",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-118",
@@ -2976,8 +3093,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Bulk access and history unresolved",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Bulk access and history unresolved",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-119",
@@ -2992,8 +3110,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "CON-approved facilities; self-reported; 2020–2025 reports listed",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "CON-approved facilities; self-reported; 2020–2025 reports listed",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-120",
@@ -3008,7 +3127,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Proposed projects are not completed installations January–October 2026 North Carolina CON decision and no-review/exemption registers: 121 decisions and 246 response observations, separately retained. Exact state FID literal overlap: 12; no confirmed same project, property, current status, installed equipment or purchasing intent. State FID is not CMS CCN. Application logs, findings, appeals and issued certificates remain separate.",
       "evidence": [
         {
           "kind": "publisher",
@@ -3026,7 +3144,9 @@
           "receipt_run": 46584475241,
           "source_sha256": "fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b"
         }
-      ]
+      ],
+      "discovery_note": "Proposed projects are not completed installations",
+      "current_evidence_limit": "January–October 2026 North Carolina CON decision and no-review/exemption registers: 121 decisions and 246 response observations, separately retained. Exact state FID literal overlap: 12; no confirmed same project, property, current status, installed equipment or purchasing intent. State FID is not CMS CCN. Application logs, findings, appeals and issued certificates remain separate."
     },
     {
       "id": "FS-121",
@@ -3041,8 +3161,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Daily maintenance stated; bulk unknown",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Daily maintenance stated; bulk unknown",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-122",
@@ -3057,8 +3178,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Query parameters may select facility; discover unfiltered export",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Query parameters may select facility; discover unfiltered export",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-123",
@@ -3073,8 +3195,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Directory export format untested",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Directory export format untested",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-124",
@@ -3089,8 +3212,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Check history and exact document endpoints",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Check history and exact document endpoints",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-125",
@@ -3105,8 +3229,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Map search; bulk unknown",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Map search; bulk unknown",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-126",
@@ -3121,8 +3246,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Inspect document scope and history",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Inspect document scope and history",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-127",
@@ -3137,8 +3263,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Legacy portal; freshness to confirm; psychiatric coverage differs",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Legacy portal; freshness to confirm; psychiatric coverage differs",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-128",
@@ -3153,8 +3280,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Do not collect direct care worker records; bulk unknown",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Do not collect direct care worker records; bulk unknown",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-129",
@@ -3169,8 +3297,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Initial nursing home certification survey via FOIA",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Initial nursing home certification survey via FOIA",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-130",
@@ -3185,8 +3314,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Exact endpoints and schemas pending",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Exact endpoints and schemas pending",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-131",
@@ -3201,8 +3331,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Confirm record-level granularity before integration",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Confirm record-level granularity before integration",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-132",
@@ -3217,8 +3348,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "No assumption each facility is separate building",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "No assumption each facility is separate building",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-133",
@@ -3233,8 +3365,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Exact directory export format pending",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Exact directory export format pending",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-134",
@@ -3249,8 +3382,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Not universal hospital inspections",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Not universal hospital inspections",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-135",
@@ -3265,8 +3399,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Bulk access unknown; verify current agency routing",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Bulk access unknown; verify current agency routing",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-136",
@@ -3281,8 +3416,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Adult care scope; 36 month penalty history",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Adult care scope; 36 month penalty history",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-137",
@@ -3297,8 +3433,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Export and schema test pending",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Export and schema test pending",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-138",
@@ -3313,8 +3450,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Older orders and unposted reports via request; confidential complaints excluded",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Older orders and unposted reports via request; confidential complaints excluded",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-139",
@@ -3329,8 +3467,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "36 month online history; health records start October 2023",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "36 month online history; health records start October 2023",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-140",
@@ -3345,8 +3484,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Listed directories dated 2024; validate recency",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Listed directories dated 2024; validate recency",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-141",
@@ -3361,8 +3501,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Nursing home scope; export unknown",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Nursing home scope; export unknown",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-142",
@@ -3377,8 +3518,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Survey migration may delay data",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Survey migration may delay data",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-143",
@@ -3393,8 +3535,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Excludes hospital surveys; prior three years",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Excludes hospital surveys; prior three years",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-144",
@@ -3409,8 +3552,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "New portal linked August 2026; historical completeness untested",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "New portal linked August 2026; historical completeness untested",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-145",
@@ -3425,8 +3569,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Hospital/nursing home/ICF scope; not current condition proof",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Hospital/nursing home/ICF scope; not current condition proof",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-146",
@@ -3441,8 +3586,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Bulk unknown",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Bulk unknown",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-147",
@@ -3457,8 +3603,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Follow source link to verify scope and history",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Follow source link to verify scope and history",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-148",
@@ -3473,8 +3620,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "List last updated September 24 2026; public survey bulk unestablished",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "List last updated September 24 2026; public survey bulk unestablished",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-149",
@@ -3489,8 +3637,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Specific public licensure extract and inspections unresolved; not counted as verified state dataset",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Specific public licensure extract and inspections unresolved; not counted as verified state dataset",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-150",
@@ -3505,7 +3654,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve underlying dataset ID 207 directory observations; license/CCN/site and current operating-status joins unresolved.",
       "evidence": [
         {
           "kind": "publisher",
@@ -3515,7 +3663,9 @@
           "receipt_run": 45866627645,
           "source_sha256": "a4f5bc44dd64b998d0ec92eaff6408318d1b7635d00de12514e138b302123ee4"
         }
-      ]
+      ],
+      "discovery_note": "Resolve underlying dataset ID",
+      "current_evidence_limit": "207 directory observations; license/CCN/site and current operating-status joins unresolved."
     },
     {
       "id": "FS-151",
@@ -3530,8 +3680,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Separate reports; validate years and scopes",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Separate reports; validate years and scopes",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-152",
@@ -3546,8 +3697,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Approval is not completed capacity",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Approval is not completed capacity",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-153",
@@ -3562,8 +3714,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Page updated Nov 16 2026; schema and links not tested",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Page updated Nov 16 2026; schema and links not tested",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-154",
@@ -3578,8 +3731,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Agency contact/complaint pages not facility data feeds; some URLs may be stale",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Agency contact/complaint pages not facility data feeds; some URLs may be stale",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-155",
@@ -3594,8 +3748,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Secondary source; no routine surveys or correction plans; use CMS primary; redistribution review",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Secondary source; no routine surveys or correction plans; use CMS primary; redistribution review",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-156",
@@ -3610,8 +3765,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Older links may be stale; not a full directory",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Older links may be stale; not a full directory",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-157",
@@ -3626,7 +3782,6 @@
       "blocked": true,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Separate view of SDWIS; distinguish hospital-owned/operated water systems from upstream suppliers Medical-area aggregate archived; unresolved publisher identifier formats and facility relationships remain blocked.",
       "evidence": [
         {
           "kind": "aggregate",
@@ -3636,7 +3791,9 @@
           "receipt_run": 45855530267,
           "source_sha256": "cad153417ac7f22726bd4b5ebe1cb4aca6088b45910a0b343324fc82cf78ce21"
         }
-      ]
+      ],
+      "discovery_note": "Separate view of SDWIS; distinguish hospital-owned/operated water systems from upstream suppliers",
+      "current_evidence_limit": "Medical-area aggregate archived; unresolved publisher identifier formats and facility relationships remain blocked."
     },
     {
       "id": "FS-158",
@@ -3651,8 +3808,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "2023–2025 monitoring; covered PWS only, not premise plumbing",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "2023–2025 monitoring; covered PWS only, not premise plumbing",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-159",
@@ -3667,8 +3825,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Coverage and analytes differ by cycle",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Coverage and analytes differ by cycle",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-160",
@@ -3683,8 +3842,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Directory not single national register; specific test methods and certifications vary",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Directory not single national register; specific test methods and certifications vary",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-161",
@@ -3699,8 +3859,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Not all hospital water is separately regulated",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Not all hospital water is separately regulated",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-162",
@@ -3715,8 +3876,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Help page confirms public access; live search endpoint and coverage to test",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Help page confirms public access; live search endpoint and coverage to test",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-163",
@@ -3731,8 +3893,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Resolve direct viewer link; no assumed hospital coverage",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Resolve direct viewer link; no assumed hospital coverage",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-164",
@@ -3747,8 +3910,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Two campuses; no claim of universal VA reporting",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Two campuses; no claim of universal VA reporting",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-165",
@@ -3763,8 +3927,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Regulatory/program context only; not a facility registry or sample data",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Regulatory/program context only; not a facility registry or sample data",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-166",
@@ -3779,8 +3944,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Transporter registration is not hospital generator registration or contract evidence",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Transporter registration is not hospital generator registration or contract evidence",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-167",
@@ -3795,8 +3961,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "No statewide public generator extract established",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "No statewide public generator extract established",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-168",
@@ -3811,8 +3978,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Program reports about 50,000 generators of many types; no bulk file established",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Program reports about 50,000 generators of many types; no bulk file established",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-169",
@@ -3827,8 +3995,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Nonphysical compliance; some actions under review",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Nonphysical compliance; some actions under review",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-170",
@@ -3843,8 +4012,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Decentralized; pricing is not equipment inventory or clinical volume; lower priority",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Decentralized; pricing is not equipment inventory or clinical volume; lower priority",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-171",
@@ -3859,8 +4029,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "2,106 listed October 30 2026; avoid collecting patient data",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "2,106 listed October 30 2026; avoid collecting patient data",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-172",
@@ -3875,8 +4046,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Membership categories overlap; exclude individuals",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Membership categories overlap; exclude individuals",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-173",
@@ -3891,8 +4063,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Not a bulk public dataset; record separately as request-only candidate",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Not a bulk public dataset; record separately as request-only candidate",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-174",
@@ -3907,8 +4080,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "2025 snapshot, verify current legal status; no project records",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "2025 snapshot, verify current legal status; no project records",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-175",
@@ -3923,8 +4097,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Research context, not government project data; reuse license check",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Research context, not government project data; reuse license check",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-176",
@@ -3939,8 +4114,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "limitation": "Historical inactive notice, example for FS-058 ingestion not new feed; no confirmed award",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Historical inactive notice, example for FS-058 ingestion not new feed; no confirmed award",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-177",
@@ -3955,8 +4131,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "supplemental",
-      "limitation": "Vintage differs by jurisdiction (states generally 2018–2019, territories 2020–2021, Tribal lands 2025); not evidence of current tanks or compliance. Version 2.0 not assumed available.",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Vintage differs by jurisdiction (states generally 2018–2019, territories 2020–2021, Tribal lands 2025); not evidence of current tanks or compliance. Version 2.0 not assumed available.",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-178",
@@ -3971,8 +4148,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "supplemental",
-      "limitation": "SEMS location and boundary coverage vary; nearby properties do not automatically bear liability or contamination. No site relationship established.",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "SEMS location and boundary coverage vary; nearby properties do not automatically bear liability or contamination. No site relationship established.",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-179",
@@ -3987,8 +4165,9 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "supplemental",
-      "limitation": "Public extracts are not complete property inventories. Restricted ACRES staff/grantee access is out of scope. No property linkage or remediation status inference.",
-      "evidence": []
+      "evidence": [],
+      "discovery_note": "Public extracts are not complete property inventories. Restricted ACRES staff/grantee access is out of scope. No property linkage or remediation status inference.",
+      "current_evidence_limit": ""
     },
     {
       "id": "FS-180",
@@ -4003,7 +4182,6 @@
       "blocked": false,
       "reuse": "pending",
       "scope": "supplemental",
-      "limitation": "2023 inventory is historical; not a current compliance or property-risk determination. File schema, completeness, exact bytes and redistribution remain unqualified. Private native 2023 inventory observations only (NAICS 621–623); no provider or property relationship, qualified period, current risk or public row redistribution.",
       "evidence": [
         {
           "kind": "publisher",
@@ -4013,7 +4191,9 @@
           "receipt_run": 46690642967,
           "source_sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2"
         }
-      ]
+      ],
+      "discovery_note": "2023 inventory is historical; not a current compliance or property-risk determination. File schema, completeness, exact bytes and redistribution remain unqualified.",
+      "current_evidence_limit": "Private native 2023 inventory observations only (NAICS 621–623); no provider or property relationship, qualified period, current risk or public row redistribution."
     }
   ]
 }
