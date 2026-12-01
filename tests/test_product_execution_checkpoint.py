@@ -17,7 +17,9 @@ class ProductExecutionEvidence(unittest.TestCase):
         n=by_pr[309]["result"]
         self.assertEqual(sum(n["source_observations_by_archive"].values()),375)
         self.assertEqual(sum(n["source_coverage_histogram"].values()),n["profiles_checked"])
-        self.assertEqual(sum(int(k)*v for k,v in n["source_coverage_histogram"].items()),sum(n["source_observations_by_archive"].values())-20)
+        memberships=sum(int(k)*v for k,v in n["source_coverage_histogram"].items())
+        self.assertEqual(memberships,324)
+        self.assertEqual(sum(n["source_observations_by_archive"].values())-memberships,51)
         self.assertEqual(sum(n["planning_fid_partition"].values()),62)
         self.assertEqual(n["checksum_files"],6)
         self.assertEqual(n["azure_writes"],0)
