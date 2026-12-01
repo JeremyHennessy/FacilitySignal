@@ -56,6 +56,29 @@ class HPTPublicFieldTests(unittest.TestCase):
         self.assertEqual(s["hospital_name_exception_reasons"],{"at_sign_spaced":1})
         self.assertNotIn("Hospital @ Campus",str(s))
 
+    def test_only_name_layout_whitespace_is_qualified_and_exact(self):
+        rows,d,states=self.fixture()
+        raw="Example\r\nHospital\tCampus"
+        rows[0]=(1,"case-1",raw,"100 Main Street","Example","NY","Warning Notice","07/08/2026")
+        records,groups,s=m.project(rows,d,states,3)
+        self.assertEqual(s["hospital_name_layout_control_rows"],1)
+        self.assertFalse(s["public_field_domain_exceptions"])
+        self.assertEqual(records[0][3],raw)
+        self.assertEqual(records[0][1],m.hpt.row_facts(tuple(rows[0][1:]),d)[0])
+        meta={"source_sha256":"a"*64,"fields":m.FIELDS}
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"candidate"
+            m.write_pack(p,meta,groups,s)
+            self.assertEqual(m.verify_pack(p,meta,s,d,states,3)["source_rows"],3)
+        for value in ("Hospital\ncontact x@example.test","Hospital\n<Campus>","Hospital\n\u200bCampus","Hospital\nhttps://example.test","Hospital\nphone: 555"):
+            rows[0]=(1,"case-1",value,"100 Main Street","Example","NY","Warning Notice","07/08/2026")
+            _,_,s=m.project(rows,d,states,3)
+            self.assertEqual(s["public_field_domain_exceptions"],{"hospital_name":1})
+            self.assertEqual(s["hospital_name_layout_control_rows"],0)
+        rows[0]=(1,"case-1","Example Hospital","100 Main Street\nSuite 2","Example","NY","Warning Notice","07/08/2026")
+        _,_,s=m.project(rows,d,states,3)
+        self.assertEqual(s["public_field_domain_exceptions"],{"hospital_address":1})
+
     def test_independent_candidate_and_tamper(self):
         rows,d,states=self.fixture()
         _,groups,s=m.project(rows,d,states,3)
