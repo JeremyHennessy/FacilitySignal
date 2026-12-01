@@ -1,0 +1,114 @@
+"""Prepare and verify a public provenance marker for a scoped Blob-derived runtime.
+
+No settings mutation, private URLs, credentials, or publisher access.
+The marker is added only to the verified build tree, never the branch mirror.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import time
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+from build_combined import require, sha
+from scripts import build_regulatory_pages_bundle as bundle
+
+MARKER = "regulatory-delivery.json"
+URL = "https://jeremyhennessy.github.io/FacilitySignal/"
+HASH = r"[a-f0-9]{64}"
+
+
+def prepare(root, manifest, commit, run, attempt):
+    require(re.fullmatch(r"[a-f0-9]{40}", commit) is not None
+            and re.fullmatch(r"[1-9][0-9]*", run) is not None
+            and re.fullmatch(r"[1-9][0-9]*", attempt) is not None, "build lineage")
+    m = bundle.verify(root, manifest)
+    require(re.fullmatch(HASH, m["release"]) is not None and re.fullmatch(HASH, m["receipt_sha256"]) is not None, "release pin")
+    doc = {"format_version": 1, "scope": "Verified public regulatory delivery bundle; source observations may overlap.",
+           "release_sha256": m["release"], "receipt_sha256": m["receipt_sha256"],
+           "runtime_manifest_sha256": sha(manifest), "regulatory_files": m["regulatory_files"],
+           "runtime_files_excluding_marker": m["runtime_files"],
+           "source_observations": m["source_observations"],
+           "source_commit": commit, "workflow_run": run, "workflow_attempt": attempt}
+    target = root / MARKER
+    with target.open("xb") as out:
+        out.write(bundle.blob.a.encode(doc))
+    verify_prepared(root, manifest, sha(target))
+    return doc, sha(target)
+
+
+def verify_prepared(root, manifest, marker_sha):
+    require(re.fullmatch(HASH, marker_sha) is not None, "marker pin")
+    m = bundle.load(manifest)
+    target = root / MARKER
+    require(target.is_file() and not target.is_symlink() and sha(target) == marker_sha, "marker bytes")
+    doc = bundle.load(target)
+    require(set(doc) == {"format_version", "scope", "release_sha256", "receipt_sha256",
+                        "runtime_manifest_sha256", "regulatory_files", "runtime_files_excluding_marker",
+                        "source_observations", "source_commit", "workflow_run", "workflow_attempt"}, "marker scope")
+    require(doc["format_version"] == 1 and doc["runtime_manifest_sha256"] == sha(manifest)
+            and doc["release_sha256"] == m["release"] and doc["receipt_sha256"] == m["receipt_sha256"]
+            and doc["regulatory_files"] == m["regulatory_files"] and doc["source_observations"] == m["source_observations"]
+            and doc["runtime_files_excluding_marker"] == m["runtime_files"], "marker lineage")
+    require(bundle.inventory(root) == {r["path"] for r in m["files"]} | {MARKER}, "deployment file scope")
+    for r in m["files"]:
+        require(bundle.record(root / r["path"], r["path"]) == {k: r[k] for k in ("path","bytes","sha256")}, "runtime drift")
+    return doc
+
+
+def verify_live(marker_sha, manifest_path):
+    require(re.fullmatch(HASH, marker_sha) is not None, "marker pin")
+    m = bundle.load(manifest_path)
+    def get(path, limit):
+        req = Request(URL + path, headers={"Accept": "application/json", "Cache-Control": "no-cache"})
+        with urlopen(req, timeout=20) as response:
+            require(response.geturl() == URL + path and response.status == 200, "unexpected public response")
+            data = response.read(limit + 1)
+            require(len(data) <= limit, "public byte bound")
+            return data
+    marker = None
+    for _ in range(30):
+        try:
+            raw = get(MARKER, 65536)
+            if hashlib.sha256(raw).hexdigest() == marker_sha:
+                marker = bundle.blob.decode(raw)
+                break
+        except (OSError, ValueError):
+            pass
+        time.sleep(5)
+    require(marker is not None, "ordinary public provenance marker unavailable")
+    require(marker["release_sha256"] == m["release"] and marker["runtime_manifest_sha256"] == sha(manifest_path), "live release mismatch")
+    pins = [r for r in m["files"] if r["origin"] == "verified-regulatory-blob" and r["path"].endswith("/manifest.json")]
+    require(len(pins) in (4, 5), "regulatory manifest scope")
+    for p in pins:
+        raw = get(p["path"], p["bytes"])
+        require(len(raw) == p["bytes"] and hashlib.sha256(raw).hexdigest() == p["sha256"], "live regulatory manifest drift")
+    return {"status": "PASS", "scope": "ordinary public marker and regulatory manifest bytes; browser gate separate",
+            "release": m["release"], "marker_sha256": marker_sha, "manifest_count": len(pins)}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("mode", choices=("prepare", "verify", "live"))
+    p.add_argument("--manifest", type=Path, required=True)
+    p.add_argument("--root", type=Path)
+    p.add_argument("--marker-sha256")
+    args = p.parse_args()
+    if args.mode == "prepare":
+        require(args.root is not None, "runtime root")
+        doc, digest = prepare(args.root, args.manifest, os.environ["GITHUB_SHA"],
+                              os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
+        print("FACILITYSIGNAL_PAGES_PREPARED", json.dumps({"marker_sha256":digest,**doc},sort_keys=True), flush=True)
+    elif args.mode == "verify":
+        require(args.root is not None and args.marker_sha256 is not None, "verification pins")
+        verify_prepared(args.root,args.manifest,args.marker_sha256)
+        print("FACILITYSIGNAL_PAGES_PREPARED_RECHECK PASS", flush=True)
+    else:
+        require(args.marker_sha256 is not None, "live marker pin")
+        print("FACILITYSIGNAL_PAGES_LIVE_PROVENANCE",json.dumps(verify_live(args.marker_sha256,args.manifest),sort_keys=True),flush=True)
+
+
+if __name__ == "__main__":
+    main()
