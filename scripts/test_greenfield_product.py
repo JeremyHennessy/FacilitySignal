@@ -94,6 +94,23 @@ try:
                 if sid in extfixtures:break
         assert len(extfixtures)==10
         extension_qcor_checks=[]
+        certroot=ROOT/"web/cms-certification"
+        certbytes=(certroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(certbytes).hexdigest()=="08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d"
+        certmanifest=json.loads(certbytes);certfixtures={};certdirs={}
+        for shard,pin in sorted(certmanifest["shards"].items(),key=lambda x:x[1]["bytes"]):
+            registry=shard.split("-")[0]
+            if registry in certfixtures and (registry=="clia" or all(d in certdirs for d in (("hospital","rehabilitation","long-term-hospital") if registry=="qies" else ("nursing","dialysis","home-health","hospice")))):continue
+            raw=(certroot/"shards"/(shard+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==pin["sha256"]
+            for key,rec in json.loads(raw)["records"].items():
+                if registry not in certfixtures and (registry!="iqies" or rec["record"][-1]=="ambiguous"):
+                    certfixtures[registry]=(key,shard,rec)
+                if len(rec["directory_candidates"])==1:
+                    d,st,*_=rec["directory_candidates"][0]
+                    certdirs.setdefault(d,(registry,key,st,shard,rec))
+        assert set(certfixtures)=={"qies","iqies","clia"} and set(certdirs)==set(certmanifest["directories"])
+        certification_checks=[]
         for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -553,6 +570,45 @@ try:
             assert page.locator("#extension-qcor-history[data-ready=error]").count()==1
             assert page.locator("#extension-qcor-history tbody tr").count()==0
             page.unroute(pattern)
+            # Reconcile native certification records and all seven dossier categories.
+            for registry,(key,shard,rec) in certfixtures.items():
+                page.goto(BASE+"#certification-registry?"+urlencode({"registry":registry,"key":key}));ready("certification-registry")
+                sec=page.locator("#certification-history[data-ready=true]")
+                detail=sec.locator("#certification-results")
+                assert detail.locator(".table-scroll").first.locator("tbody tr").count()==13
+                assert detail.locator(".table-scroll").first.locator("tbody tr").first.locator("td").nth(1).inner_text()==str(rec["record"][0])
+                with page.expect_download() as dl:detail.get_by_role("button",name="Export exact registry record",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+                assert len(exported)==1
+                row=exported[0]
+                assert row["registry"]==registry and row["source_identifier"]==key
+                assert row["source_period"]=="2026-07-01/2026-09-30"
+                assert [row[f] for f in certmanifest["sources"][registry]["fields"]]==[csv_value(v) for v in rec["record"]]
+                if registry=="clia":assert detail.get_by_text("CLIA source identifier only; not joined to the facility directory",exact=True).count()==1
+                if registry=="iqies":
+                    assert rec["record"][-1]=="ambiguous" and rec["record"][-2] is None
+                    assert detail.get_by_text("ambiguous",exact=True).count()==1
+                detail.scroll_into_view_if_needed();capture("certification-"+registry)
+                certification_checks.append({"width":width,"registry":registry,"csv_parity":True})
+            for family,(registry,key,st,shard,rec) in certdirs.items():
+                page.goto(BASE+"#facility?"+urlencode({"source":family,"state":st,"ccn":key}));ready("facility")
+                sec=page.locator("#certification-history[data-ready=true]")
+                assert sec.get_by_text("One exact same-state and provider-type directory candidate; not a confirmed property",exact=True).count()==1
+                assert sec.locator("#certification-results .table-scroll").first.locator("tbody tr").count()==13
+                with page.expect_download() as dl:sec.get_by_role("button",name="Export candidate associations",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+                assert len(exported)==1
+                assert [exported[0][f] for f in certmanifest["pair_fields"]]==[csv_value(v) for v in rec["directory_candidates"][0]]
+                sec.scroll_into_view_if_needed();capture("certification-dossier-"+family)
+                certification_checks.append({"width":width,"directory_source":family,"association_csv_parity":True})
+            key,shard,rec=certfixtures["iqies"]
+            page.goto(BASE+"#certification-registry?"+urlencode({"registry":"iqies","key":key}));ready("certification-registry")
+            pattern="**/web/cms-certification/shards/"+shard+".json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("certification-registry")
+            assert page.locator("#certification-history[data-ready=error]").count()==1
+            assert page.locator("#certification-results").count()==0
+            page.unroute(pattern)
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -561,6 +617,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
