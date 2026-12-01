@@ -1,0 +1,101 @@
+name: CMS CMP qualified native delivery candidate
+on:
+  pull_request:
+    paths:
+      - scripts/build_cms_cmp_notice_candidate.py
+      - tests/test_build_cms_cmp_notice_candidate.py
+      - .github/workflows/cms-cmp-native-delivery-candidate.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_cms_cmp_notice_candidate.py
+      - tests/test_build_cms_cmp_notice_candidate.py
+      - .github/workflows/cms-cmp-native-delivery-candidate.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-cmp-native-delivery-candidate
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_build_cms_cmp_notice_candidate.py -v
+  project:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Build factual notice-index candidate from exact private archive
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.build_cms_cmp_notice_candidate --build "$RUNNER_TEMP/cms-cmp-notice-index" --receipt "$RUNNER_TEMP/cmp-candidate-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cmp-candidate-receipt
+          path: ${{ runner.temp }}/cmp-candidate-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cmp-qualified-structured-candidate
+          path: ${{ runner.temp }}/cms-cmp-notice-index
+          if-no-files-found: error
+          retention-days: 14
+  stage:
+    needs: project
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: cmp-qualified-structured-candidate
+          path: ${{ runner.temp }}/cms-cmp-notice-index
+      - uses: actions/download-artifact@v4
+        with:
+          name: cmp-candidate-receipt
+          path: ${{ runner.temp }}/cmp-pin
+      - name: Independently verify exact candidate and stage only qualified files
+        run: |
+          set -euo pipefail
+          python -m scripts.build_cms_cmp_notice_candidate --verify "$RUNNER_TEMP/cms-cmp-notice-index"
+          python -c 'import json,hashlib,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"cmp-pin/cmp-candidate-receipt.json").read_text());assert x["status"]=="PASS" and x["manifest_sha256"]==hashlib.sha256((p/"cms-cmp-notice-index/manifest.json").read_bytes()).hexdigest() and x["source_rows"]==28'
+          test ! -e web/cms-cmp-notice-index
+          test -z "$(git status --porcelain)"
+          cp -R "$RUNNER_TEMP/cms-cmp-notice-index" web/cms-cmp-notice-index
+          git add -- web/cms-cmp-notice-index
+          if git diff --cached --name-only | grep -Ev '^web/cms-cmp-notice-index/(manifest\.json|shards/notices\.json)$'; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage independently qualified CMP historical notice-index candidate"
+          branch="regulatory/cmp-notice-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Candidate branch: %s\nCandidate commit: %s\n' "$branch" "$(git rev-parse HEAD)"
