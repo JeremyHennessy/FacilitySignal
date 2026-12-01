@@ -13,3 +13,18 @@ Adds source-specific combined search, numeric capacity bounds and sorting, insti
 ## Isolated preview release gate
 
 The owner wants visible UI changes. The new frontend can be published as an explicitly labeled, separately addressed `/product/` development preview on existing Pages, without replacing the ordinary root URL, existing features or public assets. This is not a completed application replacement. Version CSS/JS, verify exact HTML and browser-loaded asset bytes on the ordinary and ChatGPT UTM URLs and warm reload, and independently inspect real candidate and live screenshots. Add direct link to current full workspace. No new dataset or storage exposure. Strengthened actual numerical fire/cost-report fixture checks, rather than only heading visibility. Root index.html and legacy web/ are unchanged. Full functionality migration remains required before promoting the default application.
+
+
+## Verified independent public preview checkpoint — 2026-12-01
+
+**Scope: qualified development preview, not owner approval or default replacement.**
+
+- Published at https://jeremyhennessy.github.io/FacilitySignal/product/ through PR #318; tested candidate `eba70e5225891a4e339aa7d4958d68a8cc73a36c`; deployed merge `3868f55f93f900eb06e0829e09f1f97e66f00378`. Previous root baseline `709404ae618e4d57f97cf2bd6e324ddc83a34c4e` remains unchanged in application files and data packs.
+- Candidate run [46663970216](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46663970216) PASS. Artifact 15495172898 SHA-256 `f77af91ccc4291442bcf819ac882db74301d97bfced227369ddadfda044cbb3e`.
+- Main verification [46664445576](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46664445576) PASS; Pages [46664442848](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46664442848) PASS; actual live browser [46664446020](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/46664446020) PASS.
+- Live artifact 15496128231, independently downloaded and SHA-256 checked: `715527629ae2a289f5fa67c808ff270068728e1cf7d1dc47f3b5c7903c6f4358`. Browser report records ordinary and ChatGPT UTM URLs, warm reloads and exact asset hashes:
+  - HTML `2f4a7e0a39a087abadf10823feec35be1cfe6c34c6d2c16ef9825631e3591a79`
+  - CSS `f7f967602f303c140d52d9de4e9cdda42e5aa28e78cab2f98c975af1ac478f18`
+  - JS `653d84676ad7112e6de2b78fc0da90b2ec842b4fd73300df305ce443acd8724d`
+- Candidate and actual live images compared at 390, 768, 1024, 1440 px for nine screens. 34/36 pixel-identical; remaining 1440 advanced evidence and 390 evidence images differ by 12 and 13 pixels respectively. Actual live landscape screenshots reviewed; candidate landscape/atlas, advanced evidence and historical dossier visually reviewed at all widths. No claim of universal usability or accessibility certification.
+- Current preview includes atlas, directory, applicable capacity filtering, institutional yes/no, historic fire groups, exact provider profiles, qualified FY2024 cost-report fields, reported chain groups, local portfolio and comparison, aggregate source evidence. The root remains the full existing workspace. Outstanding functional parity and mandatory release qualification remain; preserve this tested checkpoint, do not represent the preview as completion of the full national intelligence mandate.
