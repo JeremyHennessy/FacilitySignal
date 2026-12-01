@@ -40,3 +40,8 @@ class TestExemptions(unittest.TestCase):
         rows,topics=parse(table(response="1/2/2026").replace("1/1/2026","1/3/2026"),{1})
         self.assertEqual(rows[0][6:8],("2026-01-03","2026-01-02"))
         self.assertEqual(summarize(rows,topics,{1})["received_after_response_rows"],1)
+
+    def test_blank_approval_is_not_a_denial_or_approval(self):
+        rows,topics=parse(table(approved="&nbsp;"),{1})
+        self.assertEqual(rows[0][9],"")
+        self.assertEqual(summarize(rows,topics,{1})["approval_missing_rows"],1)
