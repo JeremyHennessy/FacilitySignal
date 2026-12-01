@@ -2422,18 +2422,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "epa-nei-2023-native-healthcare",
+      "source_sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2",
+      "kind": "publisher",
+      "observations": 48157,
+      "run": 46690642967,
+      "job": 142796917715,
+      "files": [
+        {
+          "bytes": 3796992,
+          "path": "projection.sqlite3",
+          "sha256": "0424e84c39e7b140b0136e58b2be1d405d6c937d8975c48aef542c17cda28251"
+        },
+        {
+          "bytes": 3475,
+          "path": "audit.json",
+          "sha256": "87fb15c9c51e9492959d1211365adf27f6d13173a3566f974fa39002efb541dc"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 79,
-    "source_observations": 118162346,
+    "publisher_releases": 80,
+    "source_observations": 118210503,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 276,
-    "payload_bytes": 10973894330,
+    "payload_files": 278,
+    "payload_bytes": 10977694797,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

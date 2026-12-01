@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 79,
-    "source_observations": 118162346,
+    "publisher_releases": 80,
+    "source_observations": 118210503,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 276,
-    "payload_bytes": 10973894330,
+    "payload_files": 278,
+    "payload_bytes": 10977694797,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -3564,11 +3564,11 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "a4186d20ec615e8e9e9b0397908752b868b4c2d6",
+  "baseline_commit": "5eb8a364c0acfc40ac9f9eb20f97f40fc5ea05ae",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
     "research/coverage_status.json": "9c30c8822fd3c550784ee8799566a9eae98db22d",
-    "research/azure_archive_inventory_20261126.json": "4614c7d775dbd69f2f890ffbc66210f5c75520cb",
+    "research/azure_archive_inventory_20261126.json": "036ed4cb59da5728304d2d08f32ba9e5c63b2159",
     "research/private_source_register_receipt_map_20261126.json": "275009d9b8d2c35831e2a692dbb0fa429aafe24b",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
@@ -3645,10 +3645,21 @@
       "id": "FS-180",
       "source": "2023 National Emissions Inventory facility point-source summaries",
       "priority": "P1",
-      "qualification": "not_tested",
-      "storage": "no_pinned_source_projection",
-      "classification": "NOT STARTED",
-      "source_url": "https://www.epa.gov/air-emissions-inventories/get-air-emissions-data-0"
+      "qualification": "private_native_nei_projection_qualified",
+      "storage": "private_archive_partial",
+      "classification": "PARTIAL",
+      "source_url": "https://www.epa.gov/air-emissions-inventories/get-air-emissions-data-0",
+      "evidence": [
+        {
+          "key": "epa-nei-2023-native-healthcare",
+          "source_sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2",
+          "kind": "publisher",
+          "observations": 48157,
+          "receipt_run": 46690642967
+        }
+      ],
+      "limit": "Private native 2023 inventory observations only (NAICS 621–623); no provider or property relationship, qualified period, current risk or public row redistribution.",
+      "public_row_redistribution": "not_granted_by_private_archive"
     }
   ]
 }

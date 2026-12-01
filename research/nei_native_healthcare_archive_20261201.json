@@ -1,0 +1,145 @@
+{
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_rows": 48157,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 3796992,
+        "path": "projection.sqlite3",
+        "sha256": "0424e84c39e7b140b0136e58b2be1d405d6c937d8975c48aef542c17cda28251"
+      },
+      {
+        "bytes": 3475,
+        "path": "audit.json",
+        "sha256": "87fb15c9c51e9492959d1211365adf27f6d13173a3566f974fa39002efb541dc"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "epa-nei-2023-native-healthcare",
+    "payload_prefix": "CMS Facility Demo/source-releases/epa-nei-2023-native-healthcare/v1/212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "documentation": "https://www.epa.gov/air-emissions-inventories/2023-nei-supporting-data-and-summaries",
+      "identity": {
+        "criteria_sha256": "42cfb4c4c854db6388e3badaef7d9d59a7f26a1f4701ac04ac3cba9e3ebf5af6",
+        "header": [
+          "epa region code",
+          "state",
+          "fips state code",
+          "tribal name",
+          "fips code",
+          "county",
+          "eis facility id",
+          "program system code",
+          "agency facility id",
+          "tri facility id",
+          "company name",
+          "site name",
+          "primary naics code",
+          "primary naics description",
+          "facility source type",
+          "site latitude",
+          "site longitude",
+          "address",
+          "city",
+          "zip code",
+          "postal abbreviation",
+          "reporting period",
+          "emissions operating type",
+          "pollutant code",
+          "pollutant desc",
+          "pollutant type(s)",
+          "hap type",
+          "total emissions",
+          "emissions uom",
+          "data set",
+          "source data set list",
+          "outlier minimum",
+          "outlier maximum",
+          "outlier?",
+          "national maximum"
+        ],
+        "inventory_year": 2023,
+        "projector_version": 1,
+        "public_edition_sha256": "b938b10ecb83acfac37ebefc1a4d86b383144ee6f473cd0902d6b0343d6cffcd",
+        "publisher_url": "https://gaftp.epa.gov/air/nei/2023/data_summaries/eis_report_38234_2023NEI_facility_summary_21jul2026.zip",
+        "source_scope": "native selected healthcare source observations",
+        "validators": {
+          "Content-Length": "38731408",
+          "ETag": "\"24efe90-657326a982007\"",
+          "Last-Modified": "Wed, 22 Jul 2026 12:38:28 GMT"
+        }
+      },
+      "kind": "epa_nei_2023_native_healthcare_projection",
+      "semantic_documentation": "https://gaftp.epa.gov/Air/nei/2023/doc/TSD/where-can-i-obtain-the-2023-nei-data.html",
+      "sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2",
+    "status": "COMPLETE",
+    "summary": {
+      "confirmed_facility_links": 0,
+      "confirmed_property_links": 0,
+      "confirmed_risk_or_exposure": 0,
+      "dispositions": {
+        "outside_sector_62": 2502129,
+        "retained": 48157,
+        "sensitive_location_text_excluded": 304,
+        "social_assistance_excluded": 2072
+      },
+      "distinct_native_eis_literals": 1451,
+      "native_unit_counts": {
+        "LB": 27856,
+        "TON": 20301
+      },
+      "numeric_states": {
+        "positive": 47703,
+        "zero": 454
+      },
+      "period_states": {
+        "unqualified_literal": 48157
+      },
+      "public_promotion": false,
+      "retained_sector_counts": {
+        "621": 7107,
+        "622": 35475,
+        "623": 5575
+      },
+      "scope": "2023 NEI public facility-pollutant source observations, NAICS 621–623 screen. Native EIS ID is not a CMS/FRS or property identity. Native amount/unit preserved without conversion or aggregation; native reporting period unqualified, no interpreted dates or current emissions. No names, addresses, coordinates, agency IDs, or installation claims.",
+      "selected_stream_sha256": "06f3e964481fc4f9daab7bd08c60dd645633c1feef81955f528a03fe97eaf24b",
+      "source_rows_screened": 2552662,
+      "source_sector_62_counts": {
+        "621": 7119,
+        "622": 35677,
+        "623": 5665,
+        "624": 2072
+      },
+      "stored_rows": 48157
+    },
+    "total_bytes": 3800467
+  },
+  "status": "PASS",
+  "workflow_run": 46690642967,
+  "workflow_job": 142796917715,
+  "artifact": 15509449210,
+  "artifact_sha256": "27403f92b192004d11d3e6ddecb2c6f5927b52fcf51018ffae8bb7e0e9fdec29"
+}

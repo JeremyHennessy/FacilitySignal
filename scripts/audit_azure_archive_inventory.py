@@ -204,6 +204,13 @@ def source_matches(rec,pin,national):
         require(pin["kind"]=="publisher" and p["kind"]=="nc_smfp_draft_recommended_needs_exact_edition" and p["sha256"]==p["identity"]["source_sha256"]==pin["source_sha256"],"NC planning publisher edition")
         require(s["stored_rows"]==z["restored_observations"]==pin["observations"]==96 and s["area_recommendation_rows"]==z["area_rows"]==34 and s["facility_recommendation_rows"]==z["facility_rows"]==62 and sum(s["area_recommendations_by_type"].values())==34 and s["recommended_dialysis_stations"]==433,"NC planning separate native grains")
         require(s["publication_state"]=="draft_recommended_not_governor_approved" and s["planning_year"]==2027 and s["confirmed_facility_links"]==s["confirmed_property_links"]==s["individual_contact_fields_retained"]==0 and all(s[k] is False for k in ("raw_pdf_retained","facility_name_retained","public_promotion")) and z["public_promotion"] is False,"NC planning scope")
+    if pin["key"]=="epa-nei-2023-native-healthcare":
+        proof=json.loads((ROOT/"research/nei_native_healthcare_archive_20261201.json").read_text())
+        z=proof["independent_restore"];s=rec["summary"];p=rec["publisher"]
+        require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and z["status"]=="PASS" and z["checksum_files"]==2 and z["sqlite_integrity"]=="passed","NEI exact recovered receipt")
+        require(pin["kind"]=="publisher" and p["kind"]=="epa_nei_2023_native_healthcare_projection" and p["sha256"]==pin["source_sha256"] and hashlib.sha256(json.dumps(p["identity"],sort_keys=True,separators=(",",":")).encode()).hexdigest()==pin["source_sha256"],"NEI exact native edition")
+        require(s["stored_rows"]==z["restored_rows"]==pin["observations"]==s["dispositions"]["retained"]==sum(s["retained_sector_counts"].values())==sum(s["native_unit_counts"].values())==sum(s["numeric_states"].values())==sum(s["period_states"].values()) and sum(s["dispositions"].values())==s["source_rows_screened"],"NEI native counts")
+        require(set(s["retained_sector_counts"])<={"621","622","623"} and set(s["native_unit_counts"])<={"LB","TON"} and 0<s["distinct_native_eis_literals"]<=s["stored_rows"] and s["confirmed_facility_links"]==s["confirmed_property_links"]==s["confirmed_risk_or_exposure"]==0 and s["public_promotion"] is False and z["public_promotion"] is False,"NEI native scope")
     # Exact source-specific receipt pins preserve independently recovered evidence.
     exact={"census-hospital-range-geography-candidates":"census_hospital_geography_archive_20261130.json",
            "fema-nri-county-context":"fema_nri_county_archive_20261130.json"}
