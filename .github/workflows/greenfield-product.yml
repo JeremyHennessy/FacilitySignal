@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'web/cms-nursing-regulatory/**'
+      - 'web/cms-qcor-hospital/**'
       - 'scripts/test_greenfield_product.py'
   push:
     branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201, ui/regulatory-market-intelligence-20261201, ui/native-historical-report-comparison-20261201, ui/native-source-register-20261201]
@@ -10,6 +11,7 @@ on:
       - 'product/**'
       - 'web/product-source-register-20261201.json'
       - 'web/cms-nursing-regulatory/**'
+      - 'web/cms-qcor-hospital/**'
       - 'scripts/test_greenfield_product.py'
       - 'scripts/stamp_greenfield_assets.py'
       - '.github/workflows/greenfield-product.yml'
@@ -32,6 +34,7 @@ jobs:
         run: |
           python -m pip install openpyxl==3.1.5
           python -m scripts.build_cms_nursing_regulatory --verify-candidate web/cms-nursing-regulatory
+          python -m scripts.build_cms_qcor_hospital_regulatory --verify-candidate web/cms-qcor-hospital
       - run: python scripts/stamp_greenfield_assets.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
