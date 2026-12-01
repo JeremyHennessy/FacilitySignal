@@ -108,6 +108,10 @@ def date_diagnostic(raw):
             "iso_token_counts":dict(sorted(token_counts.items())),"known_layout_flags":dict(sorted(flags.items())),
             "row_count":len(rows)}
 
+def layout_diagnostic(raw):
+    rows=native(raw)
+    return {"row_count":len(rows),"columns":{h:{"exact_prefix":sum(r[i].startswith(h+" ") for r in rows),"label_only":sum(r[i]==h for r in rows),"empty":sum(not r[i] for r in rows)} for i,h in enumerate(HEADER)}}
+
 def strip_uniform_layout_labels(rows):
     # The actual HTML includes responsive column labels in the cell text.
     # Admit only exact, uniformly present column-specific labels; no general
@@ -160,6 +164,7 @@ def acquire():
         allowed={"byte_bound","native_table_contract","row_bound_or_width","institutional_field_bound","notice_date_contract","summary_reconciliation","mixed_layout_label","unqualified_layout_scope","layout_value_missing"}
         return {"status":"CONTRACT_STOP","reason":str(e) if str(e) in allowed else "unclassified_value_guard",
                 "bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"shape":table_shape(raw),
+                **({"layout_diagnostic":layout_diagnostic(raw)} if str(e) in {"mixed_layout_label","unqualified_layout_scope","layout_value_missing"} else {}),
                 **({"notice_date_diagnostic":date_diagnostic(raw)} if str(e)=="notice_date_contract" or str(e) not in allowed else {}),
                 "retained_source_rows":0,"azure_writes":0,"public_promotion":False}
 

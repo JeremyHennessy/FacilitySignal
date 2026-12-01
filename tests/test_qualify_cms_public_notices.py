@@ -19,6 +19,11 @@ class PublicNoticeTests(unittest.TestCase):
     def test_unknown_category_not_emitted(self):
         r=m.qualify(self.fixture().replace(b"Termination Notice",b"private fixture unexpected category"))
         self.assertEqual(r["unknown_action_rows"],1);self.assertNotIn("private fixture",str(r))
+    def test_layout_diagnostic_counts_only(self):
+        raw=self.fixture().replace(b"Private Fixture Lab",b"Provider Name Private Fixture Lab",1)
+        d=m.layout_diagnostic(raw)
+        self.assertEqual(d["columns"]["Provider Name"],{"exact_prefix":1,"label_only":0,"empty":0})
+        self.assertNotIn("Private Fixture Lab",str(d))
     def test_uniform_responsive_labels(self):
         raw=self.fixture()
         rows=m.native(raw)
