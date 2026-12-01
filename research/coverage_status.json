@@ -2700,8 +2700,8 @@
         "ledger": "research/azure_archive_inventory_20261126.json",
         "consolidated_audit_run": 46742903004,
         "receipt_keys": [
-          "cms-hpt-enforcement-july-2026",
-          "cms-hpt-cmp-notice-index"
+          "cms-hpt-cmp-notice-index",
+          "cms-hpt-enforcement-july-2026"
         ],
         "release_observations": 13383,
         "aggregate_source_rows_screened": 0,
