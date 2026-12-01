@@ -2464,18 +2464,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "cms-hpt-cmp-notice-index",
+      "source_sha256": "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6",
+      "kind": "publisher",
+      "observations": 28,
+      "run": 46761853097,
+      "job": 143052455869,
+      "files": [
+        {
+          "bytes": 24576,
+          "path": "projection.sqlite3",
+          "sha256": "fd99d2ce045fbdd3e7217eb53af03c6519b857e074213a5d630d18817a44b661"
+        },
+        {
+          "bytes": 2436,
+          "path": "audit.json",
+          "sha256": "af1e478b1a0cebbe4c70f21d263d87dd8dd91335d33d9b79d32fa635b2e7219a"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 81,
-    "source_observations": 118223858,
+    "publisher_releases": 82,
+    "source_observations": 118223886,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 280,
-    "payload_bytes": 10980888817,
+    "payload_files": 282,
+    "payload_bytes": 10980915829,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

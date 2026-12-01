@@ -28,7 +28,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
         self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
-        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],280)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],282)
         current=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_220"]
         self.assertEqual(current["status"],"PASS")
         self.assertEqual(current["run"],46426046823)
@@ -178,7 +178,22 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         expected["payload_bytes"]+=rec["total_bytes"]
         expected["publisher_releases"]+=1
         expected["source_observations"]+=rec["summary"]["stored_rows"]
-        self.assertEqual(current["totals"],expected)
+        self.assertEqual(current["consolidated_metadata_audit_for_280"]["totals"],expected)
         row=next(x for x in cov["sources"] if x["id"]=="FS-169")
         self.assertFalse(row["verified_private_receipt"]["public_promotion"])
         self.assertEqual(row["verified_private_receipt"]["stored_action_observations"],13355)
+
+    def test_cmp_index_increment_preserves_hpt_audit_scope(self):
+        cov=read("coverage_status.json")
+        current=cov["current_pinned_archive_inventory"]
+        p=read("cms_hpt_cmp_notice_index_receipt_20261201.json")
+        rec=p["archive"]["receipt"]
+        self.assertEqual(rec,p["independent_readback"]["receipt"])
+        expected=dict(current["consolidated_metadata_audit_for_280"]["totals"])
+        expected["payload_files"]+=len(rec["files"])
+        expected["payload_bytes"]+=rec["total_bytes"]
+        expected["publisher_releases"]+=1
+        expected["source_observations"]+=rec["summary"]["stored_rows"]
+        self.assertEqual(current["totals"],expected)
+        self.assertEqual(rec["summary"]["unresolved_document_references"],2)
+        self.assertFalse(rec["public_promotion"])
