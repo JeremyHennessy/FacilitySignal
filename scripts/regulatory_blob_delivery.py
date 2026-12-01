@@ -36,8 +36,18 @@ EMTALA_CANDIDATE = "d5bbcf1311c5e1f4e569d8a75d88a144727e7213"
 EMTALA_SOURCE = "a7ce02e260fb2b2bcbb5838bb3dff97b34674347e2f1c21840386a82e3cb212b"
 
 
-def all_specs():
+HPT_NAME = "cms-hpt-enforcement"
+HPT_SPEC = ("75ca8a0f0a14998a4561424f10b9eb0c4cd24f2926bff39decf450ed9d545c2d", 13355, "qualify_cms_hpt_public_fields", "HPT_PUBLIC_CANDIDATE_RECHECK", 53)
+HPT_CANDIDATE = "fc6def140f30afd9afdc2b803cf8835befc20748"
+HPT_SOURCE = "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9"
+
+
+def five_specs():
     return {**PACKS, EMTALA_NAME: EMTALA_SPEC}
+
+
+def all_specs():
+    return {**five_specs(), HPT_NAME: HPT_SPEC}
 
 
 MAX_MANIFEST = 1024 * 1024
@@ -118,7 +128,7 @@ def members_on_disk(root, name):
 def qualification(root, name):
     pin, rows, module, label, count = all_specs()[name]
     members_on_disk(root, name)
-    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name == EMTALA_NAME else "--verify-candidate", str(root)],
+    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name in (EMTALA_NAME, HPT_NAME) else "--verify-candidate", str(root)],
                             cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
     lines = [x[len(label)+1:] for x in result.stdout.splitlines() if x.startswith(label + " ")]
     require(len(lines) == 1, "missing independent source qualification")
@@ -146,6 +156,17 @@ def qualification(root, name):
         require(q["directory_association_rows"] == {"single": 10880, "multiple": 4, "none": 888} and q["source_event_keys"] == 4822 and q["source_ccn_state_keys"] == 2665, "EMTALA association reconciliation")
         detail = {k: q[k] for k in ("source_sha256", "source_rows", "source_event_keys", "source_ccn_state_keys", "row_kinds", "directory_association_rows", "hospital_overlap_rows", "missing_survey_type_rows", "suppressed_unreviewed_description_rows", "narrative_fields", "canonical_properties_confirmed")}
         detail["qualified_candidate_commit"] = EMTALA_CANDIDATE
+    elif name == HPT_NAME:
+        n = q["source_rows"]
+        detail = dict(q["summary"])
+        require(q["source_sha256"] == HPT_SOURCE and detail["source_observations"] == detail["stored_rows"] == n, "HPT population/source pin")
+        require(detail["distinct_nonblank_case_ids"] == 8038 and detail["case_ids_with_multiple_reported_location_tuples"] == 0 and detail["exact_duplicate_row_excess"] == 0 and detail["canonical_properties_confirmed"] == 0, "HPT case grain")
+        require(detail["action_categories"] == {"Administrative Closure":84,"CAP Request":2107,"CMP Notice":29,"Closure Notice":3869,"Met Requirements":3620,"Warning Notice":3646}, "HPT action reconciliation")
+        require(detail["action_date_states"] == {"ambiguous":4733,"both_same":425,"mdy_only":8197}, "HPT date reconciliation")
+        require(detail["directory_association_rows"] == {"multiple_exact_candidates":3,"no_exact_candidate":10837,"single_exact_candidate":2515} and detail["candidate_relationships"] == 2521, "HPT candidate associations")
+        require(detail["hospital_name_layout_control_rows"] == 3 and not detail["public_field_domain_exceptions"] and not detail["hospital_name_exception_reasons"], "HPT field qualification")
+        detail["source_sha256"] = HPT_SOURCE
+        detail["qualified_candidate_commit"] = HPT_CANDIDATE
     else:
         raise ValueError("unqualified pack")
     require(n == rows, "source population")
@@ -193,7 +214,7 @@ def unpack(archive, name, output):
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
     names = set(index["packs"])
-    require(names in (set(PACKS), set(all_specs())), "release pack set")
+    require(names in (set(PACKS), set(five_specs()), set(all_specs())), "release pack set")
     specs = {k: all_specs()[k] for k in names}
     for name, item in index["packs"].items():
         pin, rows, _, _, count = specs[name]
@@ -205,12 +226,13 @@ def validate_index(index):
     require(sum(v["archive"]["bytes"] for v in index["packs"].values()) <= MAX_TOTAL, "release byte bound")
 
 
-def build(root, stage, emtala_pack=None):
+def build(root, stage, emtala_pack=None, hpt_pack=None):
+    require(hpt_pack is None or emtala_pack is not None, "HPT requires complete prior edition")
     stage.mkdir(mode=0o700)
-    specs = PACKS if emtala_pack is None else all_specs()
+    specs = PACKS if emtala_pack is None else five_specs() if hpt_pack is None else all_specs()
     items = {}
     for name in sorted(specs):
-        p = emtala_pack if name == EMTALA_NAME else root / "web" / name
+        p = emtala_pack if name == EMTALA_NAME else hpt_pack if name == HPT_NAME else root / "web" / name
         q = qualification(p, name)
         f = pack(p, name, stage / (name + ".zip"))
         items[name] = {"archive": f, "qualification": q}
@@ -324,10 +346,11 @@ def main():
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--release")
     parser.add_argument("--emtala-pack", type=Path, help="exact independently staged EMTALA candidate pack (new immutable edition)")
+    parser.add_argument("--hpt-pack", type=Path, help="exact independently staged HPT candidate pack")
     parser.add_argument("--expected-release", help="qualified same-run release pin for publication")
     args = parser.parse_args()
     require(args.expected_release is None or (args.mode == "publish" and re.fullmatch(HASH, args.expected_release)), "expected release option")
-    require(args.mode != "publish" or args.emtala_pack is None or args.expected_release is not None, "extended edition requires prior candidate release pin")
+    require(args.mode != "publish" or (args.emtala_pack is None and args.hpt_pack is None) or args.expected_release is not None, "extended edition requires prior candidate release pin")
     os.umask(0o077)
     require(not args.output.exists() and not args.receipt.exists() and not args.output.resolve().is_relative_to(ROOT) and not args.receipt.resolve().is_relative_to(ROOT), "external fresh stage required")
     try:
@@ -335,7 +358,7 @@ def main():
             require(args.release is None, "no release argument")
             with tempfile.TemporaryDirectory(prefix="regulatory-local-") as td:
                 temp = Path(td)
-                index, release = build(ROOT, temp / "stage", args.emtala_pack)
+                index, release = build(ROOT, temp / "stage", args.emtala_pack, args.hpt_pack)
                 args.output.mkdir()
                 (args.output / "web").mkdir()
                 for name, item in sorted(index["packs"].items()):
@@ -351,11 +374,11 @@ def main():
                     require(args.release is None, "no release argument")
                     with tempfile.TemporaryDirectory(prefix="regulatory-delivery-") as td:
                         stage = Path(td) / "stage"
-                        index, release = build(ROOT, stage, args.emtala_pack)
+                        index, release = build(ROOT, stage, args.emtala_pack, args.hpt_pack)
                         require(args.expected_release is None or release == args.expected_release, "qualified release changed before publication")
                         result = publish(store, stage, index, release, args.output, run, commit)
                 else:
-                    require(args.release is not None and args.emtala_pack is None, "restore release only")
+                    require(args.release is not None and args.emtala_pack is None and args.hpt_pack is None, "restore release only")
                     result = restore(store, args.release, args.output)
             finally:
                 store.close()

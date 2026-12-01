@@ -237,5 +237,37 @@ class RegulatoryBlobTests(unittest.TestCase):
         finally:
             real.start()
 
+    def test_six_family_edition_admission_and_prior_compatibility(self):
+        def candidate(name):
+            p = self.root / name
+            (p / "shards").mkdir(parents=True)
+            raw = m.a.encode({"fixture":name,"rows":[1]})
+            (p / "shards/AA-1.json").write_bytes(raw)
+            manifest = m.a.encode({"shards":{"AA-1":{"bytes":len(raw),"sha256":m.digest(raw)}}})
+            (p / "manifest.json").write_bytes(manifest)
+            return p,(m.digest(manifest),1,"unused","unused",1)
+        em,es = candidate("emtala")
+        hp,hs = candidate("hpt")
+        def qualify(root,name):
+            m.members_on_disk(root,name)
+            spec=m.all_specs()[name]
+            return {"manifest_sha256":spec[0],"source_observations":spec[1],"shards":spec[4],"summary":{}}
+        with patch.object(m,"EMTALA_SPEC",es),patch.object(m,"HPT_SPEC",hs),patch.object(m,"qualification",side_effect=qualify):
+            with self.assertRaises(ValueError):
+                m.build(self.fixture,self.root/"partial",None,hp)
+            five,five_release=m.build(self.fixture,self.root/"five",em)
+            six,six_release=m.build(self.fixture,self.root/"six",em,hp)
+            self.assertEqual(six["source_observations"],10)
+            self.assertEqual(six["shards"],6)
+            self.assertEqual({k:six["packs"][k] for k in five["packs"]},five["packs"])
+            m.validate_index(five)
+            m.validate_index(six)
+            bad=json.loads(json.dumps(six))
+            del bad["packs"][m.EMTALA_NAME]
+            with self.assertRaises(ValueError):m.validate_index(bad)
+            f=m.publish(self.store,self.root/"five",five,five_release,self.root/"five-out","bootstrap-123-1","a"*40)
+            m.publish(self.store,self.root/"six",six,six_release,self.root/"six-out","bootstrap-124-1","b"*40)
+            self.assertEqual(m.restore(self.store,five_release,self.root/"five-again")["receipt_sha256"],f["receipt_sha256"])
+
 if __name__ == "__main__":
     unittest.main()
