@@ -191,8 +191,10 @@
       "keys": [
         "osha-enforcement-healthcare-aggregate"
       ],
-      "limit": "Inspection and violation source aggregates; activity identifiers not facility IDs, dates unresolved, no row-level inspection records retained.",
-      "display_status": "Private aggregate archived"
+      "limit": "Inspection and violation source aggregates; activity identifiers not facility IDs, dates unresolved, no row-level inspection records retained. Two independently qualified historical source editions; their screened source rows overlap and must not be summed as unique inspections or violations.",
+      "display_status": "Private aggregate archived",
+      "archive_readback_run": 46556788418,
+      "consolidated_audit_run": null
     },
     "FS-080": {
       "status": "private_archive_partial",

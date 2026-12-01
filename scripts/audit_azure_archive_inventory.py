@@ -146,6 +146,11 @@ def source_matches(rec,pin,national):
         proof=hits[0];restored=proof["independent_restore"]
         require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and restored["status"]=="PASS" and restored["checksum_files"]==2 and restored["sqlite_integrity"]=="passed" and restored["public_promotion"] is False,"new cohort exact recovery pin")
         require(rec["summary"]["stored_rows"]==pin["observations"] and rec["summary"]["candidate_pair_rows"]==restored["restored_candidate_pairs"] and rec["summary"]["public_promotion"] is False,"new cohort count and scope")
+    if pin["key"]=="osha-enforcement-healthcare-aggregate" and pin["run"]==46556788418:
+        proof=json.loads((ROOT/"research/osha_enforcement_refresh_20261201.json").read_text())
+        z=proof["independent_restore"];s=rec["summary"]
+        require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and z["status"]=="PASS" and z["checksum_files"]==2 and z["sqlite_integrity"]=="passed" and z["source_rows_screened"]==pin["screened_observations"] and s["site_or_event_rows_retained"]==s["source_keys_retained"]==0 and s["public_promotion"] is False and z["public_promotion"] is False,"OSHA exact refreshed recovery scope")
+        require(s["source_rows_screened"]==s["inspection"]["source_rows_screened"]+s["violation"]["source_rows_screened"] and proof["publisher_downloads"]==2,"OSHA source count reconciliation")
     if pin["key"]=="epa-portfolio-manager-wui-2019-aggregate":
         proof=json.loads((ROOT/"research/epa_wui_archive_20261130.json").read_text())
         require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and proof["status"]=="PASS" and proof["checksum_files"]==2,"WUI exact recovered receipt")

@@ -65,7 +65,7 @@ def nursing_ownership_metadata(rec):
 # Prior receipts are still validated; do not interpret this as publisher currentness.
 MN_ROTATING={"mn-boiler-aggregate","mn-elevator-aggregate","mn-boiler-institutional-candidates","mn-elevator-institutional-candidates"}
 EPA_ROTATING={"epa-frs-healthcare-aggregate","epa-rcra-healthcare-aggregate","epa-npdes-part1-healthcare-aggregate","epa-frs-institutional-corroboration","epa-rcra-institutional-history","epa-npdes-institutional-history","epa-icis-air-institutional-history"}
-ROTATING=MN_ROTATING|EPA_ROTATING|{"nc-con-2026-decisions","usgs-hospital-structure-candidates"}
+ROTATING=MN_ROTATING|EPA_ROTATING|{"nc-con-2026-decisions","usgs-hospital-structure-candidates","osha-enforcement-healthcare-aggregate"}
 TRANSPORT_FIELDS=("etag","last_modified","bytes")
 
 def raw_transport(key,old):

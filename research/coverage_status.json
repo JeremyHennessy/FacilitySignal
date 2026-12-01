@@ -1497,23 +1497,25 @@
       "historical_qualification_status": "discovered_not_tested",
       "private_archive_evidence": {
         "ledger": "research/azure_archive_inventory_20261126.json",
-        "consolidated_audit_run": 45900897912,
+        "consolidated_audit_run": null,
         "receipt_keys": [
           "osha-enforcement-healthcare-aggregate"
         ],
         "release_observations": 0,
-        "aggregate_source_rows_screened": 18509801,
+        "aggregate_source_rows_screened": 37022955,
         "publisher_release_count": 0,
         "supplemental_numeric_archive_count": 0,
-        "aggregate_release_count": 1,
+        "aggregate_release_count": 2,
         "qualification_run_ids": [
-          45864494699
+          45864494699,
+          46556788418
         ],
-        "limit": "Inspection and violation source aggregates; activity identifiers not facility IDs, dates unresolved, no row-level inspection records retained.",
-        "scope": "Private archive evidence; observations may overlap across source releases and register entries. No new row-level public data or reuse approval.",
+        "limit": "Inspection and violation source aggregates; activity identifiers not facility IDs, dates unresolved, no row-level inspection records retained. Two independently qualified historical source editions; their screened source rows overlap and must not be summed as unique inspections or violations.",
+        "scope": "Independently recovered private aggregate editions; overlapping rows, no public promotion.",
         "public_promotion": false,
         "status": "private_aggregate_archived",
-        "display_status": "Private aggregate archived"
+        "display_status": "Private aggregate archived",
+        "archive_readback_run": 46556788418
       }
     },
     {
@@ -2230,7 +2232,18 @@
     },
     {
       "id": "FS-114",
-      "status": "discovered_not_tested"
+      "status": "blocked_publisher_access",
+      "evidence": "46557070171",
+      "note": "Official DBPR HR Elevators positional layout and fixture tests qualified; trusted-main acquisition returned HTTP 403. No source records retained, no Azure writes or public promotion. Do not retry the denied host without publisher-approved access.",
+      "latest_access_attempt": {
+        "workflow_run": 46557070171,
+        "workflow_job": 142334796005,
+        "commit": "6aa88f83c1c9ed202aceaa5a0ff451c46b881bd1",
+        "http_status": 403,
+        "retained_source_rows": 0,
+        "azure_writes": 0,
+        "public_promotion": false
+      }
     },
     {
       "id": "FS-115",
@@ -5548,7 +5561,20 @@
     "independent_monitor_followup_runs": [
       46553858720,
       46554531727
-    ]
+    ],
+    "edition_aware_monitor_run": 46556744436,
+    "edition_aware_monitor_job": 142333805626,
+    "edition_aware_monitor_status": "PARTIAL_BLOCKED_CMS_RETAINED_HTTP_403",
+    "edition_aware_monitor_evidence": {
+      "historical_receipts_verified": 5,
+      "newer_rotating_source_metadata": "unchanged",
+      "nc_con_exact_bytes_unchanged": true,
+      "source_acquisition_attempts": {
+        "care_compare": 0,
+        "nppes_weekly": 0
+      },
+      "public_promotion": false
+    }
   },
   "latest_consolidated_private_checkpoint": {
     "candidate_ledger": "research/azure_archive_inventory_20261126.json",
@@ -5680,10 +5706,10 @@
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 28722,
-      "aggregate_evidence_releases": 14,
-      "aggregate_source_rows_screened": 62631794,
-      "payload_files": 266,
-      "payload_bytes": 10971944523,
+      "aggregate_evidence_releases": 15,
+      "aggregate_source_rows_screened": 81144948,
+      "payload_files": 268,
+      "payload_bytes": 10971989758,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -5695,7 +5721,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 266,
+    "checksum_verified_payloads_across_evidence": 268,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -5717,7 +5743,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads). Independently recovered 974 USGS mapped institutional structure candidate observations (two additional payloads). Independently recovered 93 ICIS-Air historical institutional program records (two additional payloads). Five independently recovered EPA/Minnesota aggregate editions (overlapping older editions), plus 121 North Carolina CON decision observations (12 additional files); no duplicate institutional receipts.",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads). Independently recovered 974 USGS mapped institutional structure candidate observations (two additional payloads). Independently recovered 93 ICIS-Air historical institutional program records (two additional payloads). Five independently recovered EPA/Minnesota aggregate editions (overlapping older editions), plus 121 North Carolina CON decision observations (12 additional files); no duplicate institutional receipts. Refreshed DOL OSHA inspection/violation aggregate edition; overlapping earlier edition, no new row-level inspection archive.",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -5947,10 +5973,35 @@
     "latest_epa_icis_air_acquisition_run": 46504422092,
     "latest_epa_icis_air_acquisition_job": 142150851697,
     "consolidated_metadata_audit_for_266": {
-      "status": "PENDING"
+      "status": "PASS",
+      "run": 46556015114,
+      "job": 142331293300,
+      "totals": {
+        "aggregate_evidence_releases": 14,
+        "aggregate_source_rows_screened": 62631794,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10971944523,
+        "payload_files": 266,
+        "publisher_releases": 75,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118147655,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "payload_sha256_recomputed": false,
+      "national_and_extension_pointers_unchanged": true,
+      "writes": 0
     },
     "latest_mn_shared_edition_run": 46553858720,
     "latest_epa_shared_edition_run": 46554531727,
-    "latest_nc_con_acquisition_run": 46554166355
+    "latest_nc_con_acquisition_run": 46554166355,
+    "consolidated_metadata_audit_for_268": {
+      "status": "PENDING"
+    },
+    "latest_osha_enforcement_refresh_run": 46556788418,
+    "latest_osha_enforcement_refresh_job": 142333941301
   }
 }

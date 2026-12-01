@@ -28,7 +28,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
         self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
-        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],266)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],268)
         current=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_220"]
         self.assertEqual(current["status"],"PASS")
         self.assertEqual(current["run"],46426046823)
@@ -57,6 +57,16 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         self.assertIs(audit254["payload_sha256_recomputed"],False)
         self.assertIs(audit254["national_and_extension_pointers_unchanged"],True)
         self.assertEqual(audit254["writes"],0)
+        audit266=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_266"]
+        self.assertEqual(audit266["status"],"PASS")
+        self.assertEqual(audit266["run"],46556015114)
+        self.assertEqual(audit266["job"],142331293300)
+        self.assertEqual(audit266["totals"]["payload_files"],266)
+        self.assertEqual(audit266["totals"]["source_observations"],118147655)
+        self.assertEqual(audit266["totals"]["payload_bytes"],10971944523)
+        self.assertIs(audit266["payload_sha256_recomputed"],False)
+        self.assertIs(audit266["national_and_extension_pointers_unchanged"],True)
+        self.assertEqual(audit266["writes"],0)
         self.assertFalse(current["payload_sha256_recomputed"])
         self.assertEqual(latest["totals"]["source_observations"],117921992)
         self.assertEqual(latest["prior_full_readback"]["payload_files"],212)
