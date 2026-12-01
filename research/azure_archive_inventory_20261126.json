@@ -2316,6 +2316,28 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "osha-enforcement-healthcare-aggregate",
+      "source_sha256": "24437f80a29c4f4f5bd6c8660d7991557d440f07cb9fe1f9739d21abda972df3",
+      "kind": "aggregate",
+      "observations": 0,
+      "screened_observations": 18513154,
+      "run": 46556788418,
+      "job": 142333941301,
+      "files": [
+        {
+          "bytes": 20480,
+          "path": "projection.sqlite3",
+          "sha256": "c8a3dabc3f82210a8b8eb77b4bdd2d7b8670e68bf0020c309ec54fa9a0313fac"
+        },
+        {
+          "bytes": 24755,
+          "path": "audit.json",
+          "sha256": "52972f1854b2156c2db6e8dcb6b8e82ce3ab7cb92d1e760523868d5f86d2d650"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
@@ -2324,10 +2346,10 @@
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
-    "aggregate_evidence_releases": 14,
-    "aggregate_source_rows_screened": 62631794,
-    "payload_files": 266,
-    "payload_bytes": 10971944523,
+    "aggregate_evidence_releases": 15,
+    "aggregate_source_rows_screened": 81144948,
+    "payload_files": 268,
+    "payload_bytes": 10971989758,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
