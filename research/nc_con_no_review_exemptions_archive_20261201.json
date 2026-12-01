@@ -1,0 +1,133 @@
+{
+  "workflow_run": 46584475241,
+  "workflow_job": 142426959332,
+  "executed_commit": "8e6d68d2b0e3eec2822705dfac83f8a1dd7cefe4",
+  "independent_restore": {
+    "checksum_files": 2,
+    "public_promotion": false,
+    "restored_description_mentions": 207,
+    "restored_response_rows": 246,
+    "sqlite_integrity": "passed",
+    "status": "PASS"
+  },
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 49152,
+        "path": "projection.sqlite3",
+        "sha256": "31eda2597b545afa5cbcf19a40217d846bdfe8a2de969c3353b73a258d85ed13"
+      },
+      {
+        "bytes": 2772,
+        "path": "audit.json",
+        "sha256": "da08534543982ecd886990b99a93655fe21540338e49f8282a69bb05c67a9d9a"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "nc-con-2026-no-review-exemptions",
+    "payload_prefix": "CMS Facility Demo/source-releases/nc-con-2026-no-review-exemptions/v1/fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "bytes": 262259,
+      "documentation": "https://info.ncdhhs.gov/dhsr/coneed/reviews/index.html",
+      "encoding": "utf-8",
+      "kind": "nc_con_no_review_exemptions_2026_jan_oct_projection",
+      "response_months": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10"
+      ],
+      "retrieved_at": "2026-12-01T05:39:13.090554+00:00",
+      "sha256": "fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b",
+      "url": "https://info.ncdhhs.gov/dhsr/coneed/reviews/index.html"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b",
+    "status": "COMPLETE",
+    "summary": {
+      "approval_missing_rows": 1,
+      "confirmed_current_project_status": 0,
+      "confirmed_installed_units": 0,
+      "confirmed_property_links": 0,
+      "county_value_states": {
+        "missing": 52,
+        "reported": 194
+      },
+      "description_mention_counts": {
+        "bed": 4,
+        "cardiac_catheterization": 3,
+        "construction": 2,
+        "ct": 17,
+        "emergency_department": 1,
+        "interventional_radiology": 3,
+        "licensee_operator": 30,
+        "linear_accelerator": 4,
+        "mechanical": 1,
+        "mri": 23,
+        "operating_room": 2,
+        "ownership": 43,
+        "pet": 2,
+        "property_acquisition": 4,
+        "relocation": 6,
+        "replacement": 56,
+        "surgical_robot": 6
+      },
+      "description_mention_rows": 207,
+      "distinct_record_num_literals": 243,
+      "distinct_single_fid_literals": 149,
+      "fid_value_states": {
+        "missing": 53,
+        "single_six_digit_fid": 192,
+        "unresolved_fid_literal": 1
+      },
+      "public_promotion": false,
+      "raw_names_descriptions_contacts_addresses_asset_serials_retained": 0,
+      "received_after_response_rows": 3,
+      "repeated_record_num_rows": 3,
+      "reported_approved": {
+        "": 1,
+        "Yes": 245
+      },
+      "reported_requests": {
+        "Exemption": 117,
+        "No Review": 129
+      },
+      "response_rows_by_month": {
+        "2026-01": 22,
+        "2026-02": 13,
+        "2026-03": 18,
+        "2026-04": 23,
+        "2026-05": 22,
+        "2026-06": 53,
+        "2026-07": 4,
+        "2026-08": 34,
+        "2026-09": 30,
+        "2026-10": 27
+      },
+      "scope": "Published 2026 January–October NC no-review/exemption response observations. Record numbers may repeat and are not unique projects; FIDs are state literals, not CMS CCNs. Topic flags are description mentions, not installation, ownership transfer, purchasing intent or current project status. No individual records, raw names, descriptions, analyst names, addresses or serials retained.",
+      "stored_rows": 246
+    },
+    "total_bytes": 51924
+  }
+}
