@@ -1,0 +1,25 @@
+name: FacilitySignal ACRES bounded transport diagnostic
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - scripts/diagnose_acres_registry_transport.py
+      - .github/workflows/diagnose-acres-registry-transport.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-acres-bounded-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - run: python -m scripts.diagnose_acres_registry_transport

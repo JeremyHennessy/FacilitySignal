@@ -2,7 +2,7 @@
 Only registry IDs and counts of explicitly public Y source features are retained.
 No private IDs sent to publisher; no location, program ID, person, or risk claim.
 """
-import argparse, hashlib, json, os, re, sqlite3, tempfile, urllib.parse, urllib.request
+import argparse, hashlib, json, os, re, sqlite3, tempfile, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from contextlib import closing
 from pathlib import Path
@@ -23,12 +23,23 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ValueError("ACRES redirect forbidden")
 def get(path,params):
     url=BASE+path+"?"+urllib.parse.urlencode(params)
-    with urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"FacilitySignal bounded public FRS membership research"}),timeout=30) as response:
-        require(response.status==200 and response.geturl()==url,"ACRES transport")
-        raw=response.read(4*1024*1024+1)
+    stage=("root_metadata" if path=="" else "layer_metadata" if path=="/0" else
+           "count" if params.get("returnCountOnly")=="true" else "object_ids" if params.get("returnIdsOnly")=="true"
+           else "object_id_page" if "objectIds" in params else "sample")
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"FacilitySignal bounded public FRS membership research"}),timeout=30) as response:
+            require(response.status==200 and response.geturl()==url,"ACRES transport")
+            raw=response.read(4*1024*1024+1)
+    except urllib.error.HTTPError as exc:
+        print("FACILITYSIGNAL_ACRES_HTTP_FAILURE",json.dumps({"stage":stage,"http_status":exc.code,"encoded_url_bytes":len(url.encode()),"batch_size":len(params["objectIds"].split(",")) if "objectIds" in params else 0}),flush=True)
+        raise
     require(0<len(raw)<=4*1024*1024,"ACRES response bound")
     obj=json.loads(raw)
-    require(isinstance(obj,dict) and "error" not in obj,"ACRES publisher response error")
+    require(isinstance(obj,dict),"ACRES publisher response type")
+    if "error" in obj:
+        code=obj["error"].get("code") if isinstance(obj["error"],dict) else None
+        print("FACILITYSIGNAL_ACRES_API_FAILURE",json.dumps({"stage":stage,"publisher_error_code":code if type(code) is int else None}),flush=True)
+        raise ValueError("ACRES publisher response error")
     return obj
 def metadata(getter):
     r=getter("",{"f":"json"}); m=getter("/0",{"f":"json"})
@@ -55,7 +66,11 @@ def scan(getter,eligible):
     before=metadata(getter); ids=membership(getter); counts=Counter(); dispositions=Counter(); h=hashlib.sha256()
     for i in range(0,len(ids),before["page_size"]):
         batch=ids[i:i+before["page_size"]]
-        obj=getter("/0/query",{"where":WHERE,"objectIds":",".join(map(str,batch)),"outFields":",".join(FIELDS),"returnGeometry":"false","f":"json"})
+        try:
+            obj=getter("/0/query",{"where":WHERE,"objectIds":",".join(map(str,batch)),"outFields":",".join(FIELDS),"returnGeometry":"false","f":"json"})
+        except urllib.error.HTTPError as exc:
+            print("FACILITYSIGNAL_ACRES_PAGE_FAILURE",json.dumps({"completed_features":i,"batch_size":len(batch),"http_status":exc.code}),flush=True)
+            raise
         rows=obj.get("features")
         require(isinstance(rows,list) and len(rows)==len(batch) and not obj.get("exceededTransferLimit"),"ACRES incomplete page")
         seen={}
@@ -110,7 +125,9 @@ def restore_parent(store,national,root):
     require(len(eligible)==pin["observations"] and ext.read_small(store,prefix+"/complete.json",receipt_sha)[2]==head,"ACRES parent membership drift")
     return eligible,receipt_sha
 def run(store,national,root):
+    print("FACILITYSIGNAL_ACRES_STAGE parent_restore_start",flush=True)
     eligible,parent_receipt=restore_parent(store,national,root)
+    print("FACILITYSIGNAL_ACRES_STAGE parent_restore_pass",flush=True)
     counts,screen=scan(get,eligible);rows=sorted(counts.items());summary={**summarize(rows),"screening":screen,"parent_registry_keys":len(eligible)}
     if not rows:
         ext.unchanged(store,national)
