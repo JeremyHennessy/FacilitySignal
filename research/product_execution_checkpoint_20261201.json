@@ -252,6 +252,64 @@
         "correction": "Explicit five-category identity index; market summary SHA-256/release/count and independent FRS Git blob pin contracts. Regression uses actual pinned files."
       },
       "limitations": "Exact normalized text candidates to five eligible institutional directory categories only. No proven CCN/site/property/organization identity, current operation, raw private location disclosure or public release."
+    },
+    {
+      "capability_ids": [
+        "D01",
+        "F01",
+        "F02"
+      ],
+      "slice": "Exact reported CMS nursing chain membership to saved research portfolio",
+      "pr": 314,
+      "candidate_sha": "b7da314f1885075f91bcb86098cc0572902e7d29",
+      "deployed_sha": "a86381db1b4a054725ca57f04c8bfc394fe28ff4",
+      "candidate_runs": [
+        46654174124,
+        46654187961,
+        46654188191,
+        46654188046,
+        46654187905,
+        46654187991
+      ],
+      "candidate_visual_artifact": 15490428825,
+      "candidate_visual_artifact_sha256": "50f337e40efdd1dda0290914e91fe500f8b0658d513c8a37a7db3c7a81a05d36",
+      "live_run": 46655127542,
+      "live_artifact": 15491823479,
+      "live_artifact_sha256": "aff76f74b7563f8282a3dc0a9bfcf60251ef79d5fe9668ced281075f37b584fb",
+      "general_live_run": 46655127426,
+      "general_live_artifact": 15490598817,
+      "general_live_artifact_sha256": "31c5bd1138128b71da72ffecd0b24acc3fbe46adc0d60c593b5d3b35325f6f35",
+      "pages_run": 46655125132,
+      "postmerge_runs": [
+        46655127569,
+        46655127368,
+        46655127386
+      ],
+      "actual_browser_asset_sha256": {
+        "index.html": "51604112b75869fdff62abcb975ce750b4cc4555df399a706e718a44fdcfae2e",
+        "web/pages.js": "48c2c56afe58974ab2b9bf4d09ae4889c01e077bb8a675fb1f3005ac5dc9bf59",
+        "web/pages.css": "f94ca8ab68c09e83a83d2e7fa2043badbb1cb715ad2241f78820a85aa69bfb48",
+        "web/nursing-chain-evidence.json": "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+        "web/public-directory/nursing.json": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce"
+      },
+      "ordinary_and_utm_warm": "PASS",
+      "actual_candidate_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "actual_live_screenshot_review_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "live_visual_scope": "Downloaded and checksum-verified ZIPs; inspected actual live handoff and saved feedback plus existing overview at four widths. Browser tab inspection confirmed owner still sees legacy National Overview. The stylesheet was unchanged; this is an incremental feature, not a redesign.",
+      "fixture_records": 40,
+      "all_page_scope": true,
+      "candidate_correction": "Expanded test initially failed because the expected origin was captured before explicit page-one navigation; corrected test, no application byte change.",
+      "limitations": "Browser-local exact source record list, 100 record maximum, no ownership assertion. No complete visual or information-architecture redesign."
     }
   ],
   "candidates": [],
