@@ -1,7 +1,7 @@
 name: FacilitySignal NEI bounded ZIP directory diagnostic
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     paths:
       - scripts/diagnose_nei_zip_directory.py
       - .github/workflows/diagnose-nei-zip-directory.yml
