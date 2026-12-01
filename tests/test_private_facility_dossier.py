@@ -55,3 +55,21 @@ class DossierTests(unittest.TestCase):
         self.assertNotIn("current_compliance",v)
         self.assertIn("not distinct incidents",m.LIMITS["epa-icis-air"])
         with self.assertRaises(ValueError):m.details(db,"epa-icis-air",("A","X"))
+
+    def test_annual_emission_native_rows_and_missingness(self):
+        db=sqlite3.connect(":memory:");self.addCleanup(db.close)
+        cols=m.echo.COLUMNS
+        db.execute("CREATE TABLE emissions("+",".join(c+(" INTEGER" if c=="source_ordinal" else " TEXT") for c in cols)+")")
+        rows=[(1,"R1","2020","EIS","P","1","LB","","","positive","qualified_calendar_year","documented"),
+              (2,"R1","2020","EIS","P","2","LB","","","positive","qualified_calendar_year","documented"),
+              (3,"R2","2021","E-GGRT","Q","0","Metric Tons","","","zero","qualified_calendar_year","unqualified")]
+        db.executemany("INSERT INTO emissions VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",rows)
+        grouped=m.annual_emission_index(db,{"R1","R2"})
+        receipt={"source_sha256":"a"*64,"completion_receipt_sha256":"b"*64}
+        x=m.annual_emission_section("R1",grouped,receipt)
+        self.assertEqual([v["annual_emission"] for v in x["observations"]],["1","2"])
+        self.assertEqual([v["source_ordinal"] for v in x["observations"]],[1,2])
+        self.assertEqual(x["relationship"],"exact_FRS_registry_literal_via_unconfirmed_provider_candidate")
+        self.assertEqual(m.annual_emission_section("R2",grouped,receipt)["observations"][0]["unit_state"],"unqualified")
+        self.assertEqual(m.annual_emission_section("R3",grouped,receipt)["status"],"not_observed_in_selected_edition")
+        with self.assertRaises(ValueError):m.annual_emission_index(db,{"R1"})
