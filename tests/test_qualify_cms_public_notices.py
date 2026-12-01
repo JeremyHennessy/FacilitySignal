@@ -19,6 +19,19 @@ class PublicNoticeTests(unittest.TestCase):
     def test_unknown_category_not_emitted(self):
         r=m.qualify(self.fixture().replace(b"Termination Notice",b"private fixture unexpected category"))
         self.assertEqual(r["unknown_action_rows"],1);self.assertNotIn("private fixture",str(r))
+    def test_uniform_responsive_labels(self):
+        raw=self.fixture()
+        rows=m.native(raw)
+        prefixed=[tuple(h+" "+v for h,v in zip(m.HEADER,row)) for row in rows]
+        normalized,counts=m.strip_uniform_layout_labels(prefixed)
+        self.assertEqual(normalized,rows)
+        self.assertTrue(all(n==3 for n in counts.values()))
+        mixed=list(prefixed);mixed[0]=rows[0]
+        with self.assertRaises(ValueError):m.strip_uniform_layout_labels(mixed)
+        header="".join("<th>"+h+"</th>" for h in m.HEADER)
+        payload=("<table><tr>"+header+"</tr>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in row)+"</tr>" for row in prefixed)+"</table>").encode()
+        self.assertEqual(m.qualify(payload)["notice_rows"],3)
+        self.assertEqual(m.qualify(payload)["uniform_layout_label_counts"],counts)
     def test_date_diagnostic_preserves_uncertainty(self):
         raw=self.fixture().replace(b"2025-01-02",b"01/02/2025")
         self.assertEqual(m.date_diagnostic(raw)["date_shapes"],{"iso_day":2,"slash_date":1})

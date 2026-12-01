@@ -108,8 +108,21 @@ def date_diagnostic(raw):
             "iso_token_counts":dict(sorted(token_counts.items())),"known_layout_flags":dict(sorted(flags.items())),
             "row_count":len(rows)}
 
+def strip_uniform_layout_labels(rows):
+    # The actual HTML includes responsive column labels in the cell text.
+    # Admit only exact, uniformly present column-specific labels; no general
+    # substring stripping, whitespace-based identifier inference or mixed mode.
+    counts={h:sum(v[i].startswith(h+" ") for v in rows) for i,h in enumerate(HEADER)}
+    require(all(n in (0,len(rows)) for n in counts.values()),"mixed_layout_label")
+    fields=[i for i,h in enumerate(HEADER) if counts[h]==len(rows)]
+    if fields:
+        require(0 in fields,"unqualified_layout_scope")
+    clean=[tuple(v[len(HEADER[i])+1:] if i in fields else v for i,v in enumerate(row)) for row in rows]
+    require(all(all(v for v in row) for row in clean),"layout_value_missing")
+    return clean,counts
+
 def qualify(raw):
-    rows=native(raw);actions=Counter();types=Counter();states=Counter();shapes=Counter();years=Counter()
+    original=native(raw);rows,layout=strip_uniform_layout_labels(original);actions=Counter();types=Counter();states=Counter();shapes=Counter();years=Counter()
     pair_actions={};id_contexts={};unknown_actions=unknown_types=0;days=[];outside=0
     for day,name,action,identifier,provider_type,state in rows:
         require(bool(name) and len(name)<=300 and len(identifier)<=40,"institutional_field_bound")
@@ -126,7 +139,7 @@ def qualify(raw):
             pair_actions.setdefault((provider_type,state,identifier),set()).add(action)
     require(sum(actions.values())+unknown_actions==len(rows) and sum(shapes.values())==len(rows),"summary_reconciliation")
     return {"status":"STRUCTURAL_PASS","source":URL,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),
-            "notice_rows":len(rows),"notice_date_min":min(days),"notice_date_max":max(days),
+            "notice_rows":len(rows),"uniform_layout_label_counts":layout,"notice_date_min":min(days),"notice_date_max":max(days),
             "notice_year_counts":dict(sorted(years.items())),"known_action_counts":dict(sorted(actions.items())),
             "unknown_action_rows":unknown_actions,"known_provider_type_counts":dict(sorted(types.items())),
             "unknown_provider_type_rows":unknown_types,"jurisdiction_counts":dict(sorted(states.items())),
@@ -144,7 +157,7 @@ def acquire():
         raw=response.read(MAX_BYTES+1)
     try:return qualify(raw)
     except ValueError as e:
-        allowed={"byte_bound","native_table_contract","row_bound_or_width","institutional_field_bound","notice_date_contract","summary_reconciliation"}
+        allowed={"byte_bound","native_table_contract","row_bound_or_width","institutional_field_bound","notice_date_contract","summary_reconciliation","mixed_layout_label","unqualified_layout_scope","layout_value_missing"}
         return {"status":"CONTRACT_STOP","reason":str(e) if str(e) in allowed else "unclassified_value_guard",
                 "bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"shape":table_shape(raw),
                 **({"notice_date_diagnostic":date_diagnostic(raw)} if str(e)=="notice_date_contract" or str(e) not in allowed else {}),
