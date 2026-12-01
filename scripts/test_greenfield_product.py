@@ -410,9 +410,16 @@ try:
             assert page.locator('select[name=scope]').input_value()=="supplemental"
             assert page.get_by_role("heading",name="4 matching source entries",exact=True).count()==1
             page.goto(BASE+"#sources?status=pinned");ready("sources")
-            assert page.get_by_role("heading",name="57 matching source entries",exact=True).count()==1
+            assert page.get_by_role("heading",name="58 matching source entries",exact=True).count()==1
             page.goto(BASE+"#sources?status=no_projection");ready("sources")
-            assert page.get_by_role("heading",name="123 matching source entries",exact=True).count()==1
+            assert page.get_by_role("heading",name="122 matching source entries",exact=True).count()==1
+            page.goto(BASE+"#sources?id=FS-169");ready("sources")
+            assert page.get_by_role("heading",name="Pinned receipt evidence",exact=True).count()==1
+            assert page.get_by_text("13,355",exact=True).count()==1
+            assert page.get_by_text("cms-hpt-enforcement-july-2026",exact=True).count()==1
+            assert page.get_by_text("46739198035",exact=True).count()==1
+            page.get_by_role("heading",name="Pinned receipt evidence",exact=True).scroll_into_view_if_needed()
+            capture("source-register-hpt-detail")
             page.goto(BASE+"#sources?status=blocked");ready("sources")
             assert page.get_by_role("heading",name=f'{register["counts"]["blocked_historical"]} matching source entries',exact=True).count()==1
             page.goto(BASE+"#sources?q=FS-999");ready("sources")
