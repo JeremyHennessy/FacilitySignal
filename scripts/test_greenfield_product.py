@@ -40,12 +40,32 @@ try:
     with sync_playwright() as p:
         b=p.chromium.launch(headless=True,args=["--no-sandbox"])
         entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
-        for width in (390,768,1024,1440):
+        widths=(390,768,1024,1440,1920,2560,3440)
+        layout_checks=[]
+        for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
             def ready(view):
                 page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                geometry=page.evaluate("""() => {
+                    const w=document.documentElement.clientWidth;
+                    const main=document.querySelector("main");
+                    const footer=document.querySelector("footer");
+                    const a=main.getBoundingClientRect(),b=footer.getBoundingClientRect();
+                    const s=getComputedStyle(main);
+                    return {viewport:w,main_width:a.width,main_left:a.left,main_right:a.right,
+                            footer_width:b.width,footer_left:b.left,footer_right:b.right,
+                            padding_left:parseFloat(s.paddingLeft),padding_right:parseFloat(s.paddingRight)};
+                }""")
+                assert abs(geometry["main_width"]-geometry["viewport"])<=1,geometry
+                assert abs(geometry["footer_width"]-geometry["viewport"])<=1,geometry
+                assert abs(geometry["main_left"])<=1 and abs(geometry["footer_left"])<=1,geometry
+                assert abs(geometry["main_right"]-geometry["viewport"])<=1,geometry
+                assert abs(geometry["footer_right"]-geometry["viewport"])<=1,geometry
+                if width>=1920:
+                    assert geometry["padding_left"]==48 and geometry["padding_right"]==48,geometry
+                layout_checks.append({"width":width,"view":view,**geometry})
             def capture(view):
                 page.screenshot(path=str(OUT/f"{width}-{view}.png"),animations="disabled")
             page.goto(BASE);ready("landscape")
@@ -139,6 +159,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":[390,768,1024,1440],"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
