@@ -145,12 +145,17 @@ def reconcile(path, expected_rows=EXPECTED_ROWS, expected_mentions=EXPECTED_MENT
             "pdfs_retrieved":0,"monetary_amounts_retained":0,"confirmed_property_links":0,"public_promotion":False,"limits":LIMIT}
 
 
-def fetch():
+def retrieve_page():
     req=Request(structural.URL,headers={"Accept":"text/html","User-Agent":"FacilitySignal research qualification"})
     with urlopen(req,timeout=45) as response:
         require(response.geturl()==structural.URL and response.headers.get_content_type()=="text/html","official index response")
         raw=response.read(structural.MAX_BYTES+1)
     require(0<len(raw)<=structural.MAX_BYTES,"index byte bound")
+    return raw
+
+
+def fetch():
+    raw=retrieve_page()
     # Pin the previously verified source edition. A changed HTML response is
     # evidence requiring review, not authority to silently accept a new edition.
     digest=hashlib.sha256(raw).hexdigest()

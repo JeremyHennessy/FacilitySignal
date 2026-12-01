@@ -1,0 +1,22 @@
+import unittest
+from unittest.mock import patch
+from scripts import diagnose_cms_cmp_source_pin as d
+
+class PinDiagnosticTests(unittest.TestCase):
+    def test_digest_drift_not_public_clearance(self):
+        with patch.object(d.archive.structural,"qualify",return_value={
+            "notice_index_rows":28,"action_date_mentions":29,"multi_action_date_rows":1,
+            "under_review_marker_rows":1,"action_date_mentions_by_year":{},"effective_date_rows_by_year":{}}), patch.object(d.archive,"parse",return_value=[("private-fixture",)]):
+            r=d.inspect(b"changed page")
+        self.assertFalse(r["prior_digest_matches"])
+        self.assertFalse(r["prior_edition_marker_present"])
+        self.assertTrue(r["reference_contract_pass"])
+        self.assertNotIn("private-fixture",str(r))
+        self.assertEqual(r["retained_rows"],0)
+        self.assertFalse(r["public_promotion"])
+    def test_invalid_reference_is_not_accepted(self):
+        r=d.inspect(b"not a report")
+        self.assertFalse(r["reference_contract_pass"])
+        self.assertFalse(r["public_promotion"])
+
+if __name__=="__main__":unittest.main()
