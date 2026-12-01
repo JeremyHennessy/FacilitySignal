@@ -21,3 +21,22 @@ class OSHAEnforcementCoverageTests(unittest.TestCase):
             with zipfile.ZipFile(p,"w") as z:
                 z.writestr("part1.csv","ACTIVITY_NR,NAICS_CODE,SITE_STATE,OPEN_DATE,INSP_SCOPE\n1,622110,NY,20250101,A\n1,621111,NY,20250101,A\n")
             with self.assertRaises(ValueError):m.inspect(p)
+
+
+class EnforcementRefreshMetadataTests(unittest.TestCase):
+    def test_changed_component_requires_exact_join_requalification(self):
+        from scripts import archive_osha_enforcement_coverage as o
+        old={k:{"etag":"old","last_modified":"a","bytes":12} for k in o.URLS}
+        same={k:dict(v) for k,v in old.items()}
+        needed,checks=o.refresh_required(old,same)
+        self.assertFalse(needed)
+        self.assertTrue(all(v["state"]=="metadata_unchanged" for v in checks.values()))
+        same["violation"]["etag"]="new"
+        needed,checks=o.refresh_required(old,same)
+        self.assertTrue(needed)
+        self.assertEqual(checks["inspection"]["state"],"metadata_unchanged")
+        self.assertEqual(checks["violation"]["state"],"new_version_review")
+        self.assertFalse(checks["violation"]["byte_identity_verified"])
+    def test_missing_component_fails(self):
+        from scripts import archive_osha_enforcement_coverage as o
+        with self.assertRaises(ValueError):o.refresh_required({}, {})

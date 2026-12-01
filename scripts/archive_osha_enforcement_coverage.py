@@ -7,12 +7,15 @@ row-level inspection/citation identities survive the scratch computation.
 """
 import argparse,csv,hashlib,io,json,os,re,tempfile,urllib.request,zipfile
 from collections import Counter
+from contextlib import closing
 from datetime import datetime,timezone,date
 from pathlib import Path
 from urllib.parse import urlsplit
 import azure_national_archive as a
-from build_combined import require,sha
-from scripts import azure_source_archive as storage
+from build_combined import require,sha,readonly,check_integrity
+from scripts import azure_source_archive as storage,azure_verified_extension as ext
+from scripts import audit_azure_archive_inventory as inv
+from scripts.weekly_archive_monitor import metadata_change_evidence
 from scripts.archive_environment_state import write_aggregate
 KEY="osha-enforcement-healthcare-aggregate"
 BASE="https://data.dol.gov/data-catalog/OSHA/"
@@ -120,33 +123,73 @@ def violations(path,ids):
     require(n==sum(counts[k] for k in ("unrecognized_activity_key","outside_resolved_sector62_activity_keys","sector62_activity_key_match")),"violation row reconciliation")
     require(sum(flags.values())==sum(types.values())==counts["sector62_activity_key_match"] and matched<=set(ids),"violation link reconciliation")
     return {"source_rows_screened":n,"members":members,"dispositions":dict(counts),"matched_sector62_activity_keys":len(matched),"matched_rows_by_delete_flag_literal":dict(flags),"matched_rows_by_violation_type_literal":dict(types)}
+def refresh_required(previous,before):
+    require(set(previous)==set(before)==set(URLS),"DOL source manifest components")
+    checks={k:metadata_change_evidence(previous[k],before[k],("etag","last_modified","bytes")) for k in URLS}
+    return any(v["state"]=="new_version_review" for v in checks.values()),checks
+
+def recover(store,national,rec,root):
+    root.mkdir(mode=0o700)
+    for f in rec["files"]:
+        ext.fetch_verified(store,rec["payload_prefix"]+"/"+f["path"],f,root/f["path"])
+    path=root/"projection.sqlite3";audit=json.loads((root/"audit.json").read_text())
+    require(audit["publisher"]==rec["publisher"] and audit["summary"]==rec["summary"] and audit["projection_sha256"]==sha(path),"DOL restored receipt")
+    with closing(readonly(path)) as db:
+        check_integrity(db);rows=db.execute("SELECT id,summary_json FROM aggregate_evidence").fetchall()
+        require(len(rows)==1 and rows[0][0]==1 and json.loads(rows[0][1])==rec["summary"],"DOL aggregate restore")
+    s=rec["summary"]
+    require(s["source_rows_screened"]==s["inspection"]["source_rows_screened"]+s["violation"]["source_rows_screened"] and s["site_or_event_rows_retained"]==s["source_keys_retained"]==0 and s["public_promotion"] is False,"DOL restored scope")
+    ext.unchanged(store,national)
+    return {"status":"PASS","checksum_files":2,"sqlite_integrity":"passed","restored_aggregate_rows":1,"source_rows_screened":s["source_rows_screened"],"public_promotion":False}
+
+def run(store,national,root,ledger):
+    inv.totals(ledger)
+    pins=[p for p in ledger["receipts"] if p["key"]==KEY]
+    require(pins,"DOL refresh predecessor required")
+    pin=pins[-1];previous,_,_=ext.read_small(store,storage.prefix_for(KEY,pin["source_sha256"])+"/complete.json")
+    inv.source_matches(previous,pin,national)
+    old=previous["publisher"]["sources"]
+    require(all(old[k]["url"]==URLS[k] for k in URLS),"DOL pinned source identity")
+    # Stop on explicit denial rather than retrying either component.
+    before={k:head(k) for k in URLS}
+    needed,evidence=refresh_required(old,before)
+    if not needed:
+        restored=recover(store,national,previous,root/"restored")
+        return {"status":"NO_ACQUISITION","publisher_downloads":0,"metadata_evidence":evidence,"archive_created":False,"receipt":previous,"independent_restore":restored,"public_promotion":False}
+    meta={}
+    # Both components are needed for the exact cross-file activity-key join;
+    # a prior aggregate intentionally does not preserve those identifiers.
+    for k in URLS:
+        path=root/(k+".zip");meta[k]=download(k,path)
+        require(bool(before[k]["etag"] or before[k]["last_modified"]) and all(meta[k][f]==v for f,v in before[k].items() if v is not None),"DOL source changed since HEAD")
+        if k=="inspection":ids,ins=inspect(path)
+        else:viol=violations(path,ids)
+        require(sha(path)==meta[k]["sha256"],"DOL source mutated")
+        path.unlink()
+    require(all(head(k)==before[k] for k in URLS),"DOL edition changed during acquisition")
+    combined=hashlib.sha256(json.dumps({k:{"url":v["url"],"sha256":v["sha256"],"bytes":v["bytes"]} for k,v in meta.items()},sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    publisher={"kind":"multi_archive_publisher_manifest","sha256":combined,"documentation":DOC,"sources":meta,"retrieved_at":datetime.now(timezone.utc).isoformat()}
+    summary={"aggregate_rows":1,"source_rows_screened":ins["source_rows_screened"]+viol["source_rows_screened"],"inspection":ins,"violation":viol,"site_or_event_rows_retained":0,"source_keys_retained":0,"scope":"DOL inspection and violation bulk editions, sector 62 code observations and exact activity-number matches. Different member dates may reflect different publisher cuts; counts are source rows, not unique facilities, current unresolved violations, or legal compliance judgments. NAICS is unavailable for older inspections; no SIC crosswalk or injury records. No raw identifiers or narratives retained.","public_promotion":False}
+    rec=storage.existing(store,KEY,combined);created=rec is None
+    if rec is None:
+        out=root/"projection.sqlite3";write_aggregate(out,summary)
+        audit={"publisher":publisher,"summary":summary,"projection_sha256":sha(out),"projection_bytes":out.stat().st_size,"reuse_review":"pending","public_promotion":False}
+        rec=storage.publish(store,KEY,publisher,out,audit,root,national)
+    else:require(rec["summary"]==summary,"DOL prior aggregate differs for same exact source manifest")
+    restored=recover(store,national,rec,root/"restored")
+    return {"status":"PASS","publisher_downloads":2,"metadata_evidence":evidence,"archive_created":created,"receipt":rec,"independent_restore":restored,"public_promotion":False}
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--receipt",type=Path,required=True);args=p.parse_args()
     require(not args.receipt.exists(),"receipt exists");a.run_key(os.environ);store=storage.SourceAzure(os.environ)
     try:
         national=storage.national_manifest(store)
         with tempfile.TemporaryDirectory(prefix="osha-enforcement-coverage-") as d:
-            root=Path(d);before={k:head(k) for k in URLS};meta={}
-            for k in URLS:
-                path=root/(k+".zip");meta[k]=download(k,path)
-                require(all(meta[k][f]==v for f,v in before[k].items() if v is not None),"DOL source changed since HEAD")
-                if k=="inspection":ids,ins=inspect(path)
-                else:viol=violations(path,ids)
-                require(sha(path)==meta[k]["sha256"],"DOL source mutated")
-                path.unlink()
-            require(all(head(k)==before[k] for k in URLS),"DOL edition changed during acquisition")
-            # Combined source identity is explicitly a canonical manifest digest,
-            # not the SHA-256 of either individual publisher ZIP.
-            combined=hashlib.sha256(json.dumps({k:{"url":v["url"],"sha256":v["sha256"],"bytes":v["bytes"]} for k,v in meta.items()},sort_keys=True,separators=(",",":")).encode()).hexdigest()
-            publisher={"kind":"multi_archive_publisher_manifest","sha256":combined,"documentation":DOC,"sources":meta,"retrieved_at":datetime.now(timezone.utc).isoformat()}
-            rec=storage.existing(store,KEY,combined)
-            if rec is None:
-                summary={"aggregate_rows":1,"source_rows_screened":ins["source_rows_screened"]+viol["source_rows_screened"],"inspection":ins,"violation":viol,"site_or_event_rows_retained":0,"source_keys_retained":0,"scope":"DOL inspection and violation bulk editions, sector 62 code observations and exact activity-number matches. Different member dates may reflect different publisher cuts; counts are source rows, not unique facilities, current unresolved violations, or legal compliance judgments. NAICS is unavailable for older inspections; no SIC crosswalk or injury records. No raw identifiers or narratives retained.","public_promotion":False}
-                out=root/"projection.sqlite3";write_aggregate(out,summary)
-                audit={"publisher":publisher,"summary":summary,"projection_sha256":sha(out),"projection_bytes":out.stat().st_size,"reuse_review":"pending","public_promotion":False}
-                rec=storage.publish(store,KEY,publisher,out,audit,root,national)
-            require(rec["summary"]["aggregate_rows"]==1 and rec["summary"]["source_keys_retained"]==0,"aggregate receipt scope")
-        with args.receipt.open("xb") as f:f.write(a.encode(rec))
-        print("PRIVATE_OSHA_ENFORCEMENT_COVERAGE_COMPLETE",json.dumps(rec,sort_keys=True),flush=True)
+            result=run(store,national,Path(d),json.loads(inv.LEDGER.read_text()))
+        with args.receipt.open("xb") as f:f.write(a.encode(result))
+        print("FACILITYSIGNAL_OSHA_ENFORCEMENT_REFRESH",json.dumps(result,sort_keys=True),flush=True)
+    except Exception as e:
+        print("FACILITYSIGNAL_OSHA_ENFORCEMENT_FAILED",json.dumps({"status":"BLOCKED" if getattr(e,"code",None) in (401,403,429) else "FAIL","http_status":getattr(e,"code",None),"error_type":type(e).__name__,"detail":str(e) if isinstance(e,ValueError) and str(e).startswith("DOL ") else None}),flush=True)
+        raise SystemExit(2) from None
     finally:store.close()
 if __name__=="__main__":main()
