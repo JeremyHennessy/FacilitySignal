@@ -1,6 +1,6 @@
 """R01: build an explicit, browser-testable Pages candidate from the verified Blob release.
 
-The four regulatory roots come only from the restored Blob tree, never the checkout
+The qualified regulatory roots come only from the restored Blob tree, never the checkout
 mirror. Compare every restored file with the approved mirror during migration.
 Other already-approved public dependencies remain unchanged. No deployment.
 """
@@ -15,6 +15,12 @@ from scripts.build_pages_bundle_from_blob import record, inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = ROOT / "research/regulatory_blob_delivery_receipt_20261201.json"
+EMTALA_PIN = ROOT / "research/regulatory_blob_delivery_emtala_receipt_20261201.json"
+
+
+def edition_pin(edition):
+    require(edition in ("initial", "emtala"), "unqualified release edition")
+    return PIN if edition == "initial" else EMTALA_PIN
 APP = {"index.html", "web/pages.js", "web/pages.css",
        "product/index.html", "product/product.css", "product/product.js"}
 DATA = {"web/" + k + ".json" for k in (
@@ -48,12 +54,12 @@ def restored_paths(restored, restore_receipt, pin_path=PIN):
     blob.validate_index(index)
     require(index["source_observations"] == pin["source_observations"] and index["shards"] == pin["shards"], "restored index totals")
     paths = set()
-    for name in sorted(blob.PACKS):
+    for name in sorted(index["packs"]):
         prefix = "web/" + name
         members = blob.members_on_disk(restored / prefix, name)
         paths.update(prefix + "/" + k for k in members)
     require(inventory(restored) == paths | {"regulatory-release-index.json"}, "restore file allowlist")
-    require(len(paths) == pin["shards"] + len(blob.PACKS), "regulatory file count")
+    require(len(paths) == pin["shards"] + len(index["packs"]), "regulatory file count")
     return pin, paths
 
 
@@ -109,6 +115,7 @@ def main():
     p.add_argument("--restored", type=Path)
     p.add_argument("--restore-receipt", type=Path)
     p.add_argument("--verify", action="store_true")
+    p.add_argument("--edition", choices=("initial", "emtala"), default="initial")
     args = p.parse_args()
     if args.verify:
         require(args.restored is None and args.restore_receipt is None, "verify only")
@@ -116,7 +123,7 @@ def main():
         print("FACILITYSIGNAL_REGULATORY_PAGES_BUNDLE_RECHECK PASS")
     else:
         require(args.restored is not None and args.restore_receipt is not None, "Blob restore evidence required")
-        build(args.restored, args.restore_receipt, args.out, args.manifest)
+        build(args.restored, args.restore_receipt, args.out, args.manifest, pin_path=edition_pin(args.edition))
 
 
 if __name__ == "__main__":
