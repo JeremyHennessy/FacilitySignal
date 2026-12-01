@@ -1,0 +1,999 @@
+{
+  "format_version": 1,
+  "rows": [
+    [
+      48,
+      "b79ec68e6e3434dde912cea88ee7e9257f97e1b6a3ee9f14f2941a5ae47bedfe",
+      "58",
+      "Providence Alaska Medical Center",
+      "3200 Providence Drive",
+      "Anchorage",
+      "AK",
+      "Warning Notice",
+      "8/25/2021",
+      "Warning Notice",
+      "2021-08-25",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020001"
+        ]
+      ]
+    ],
+    [
+      237,
+      "ef3899d5f0b13374b8042d6812f014f5dcc4d301b77741412222cc312d6fd51c",
+      "269",
+      "Providence Kodiak Island Medical Center",
+      "1915 E Rezanof Dr",
+      "Kodiak",
+      "AK",
+      "Warning Notice",
+      "4/26/2023",
+      "Warning Notice",
+      "2023-04-26",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      238,
+      "1e4432b10a45797430f53d0459b00f44ac0c1f9f5976a13e769efca21b62d51f",
+      "271",
+      "Providence Valdez Medical Center",
+      "911 Meals Ave",
+      "Valdez",
+      "AK",
+      "Warning Notice",
+      "4/21/2023",
+      "Warning Notice",
+      "2023-04-21",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021301"
+        ]
+      ]
+    ],
+    [
+      247,
+      "07f07a33b95bc45d7abf42cdd843342c305c1c6221e55e857c7d3f25f944ae88",
+      "282",
+      "Central Peninsula General Hospital",
+      "250 Hospital Place",
+      "Soldotna",
+      "AK",
+      "Warning Notice",
+      "12/27/2022",
+      "Warning Notice",
+      "2022-12-27",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020024"
+        ]
+      ]
+    ],
+    [
+      262,
+      "9b5f261a3724945e9278ae06a48cc8f06a88f07232dabcefcce4e227499be9cc",
+      "303",
+      "Yukon - Kuskokwim Delta Regional Hospital",
+      "700 Chief Eddie Hoffman Highway",
+      "Bethel",
+      "AK",
+      "Warning Notice",
+      "9/29/2021",
+      "Warning Notice",
+      "2021-09-29",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      311,
+      "0363fbcafb34aac024d35fcbe8f99d007d03297c5da2d918fc6f81fdbceef05e",
+      "362",
+      "North Star Behavioral Health",
+      "2530 Debarr Rd",
+      "Anchorage",
+      "AK",
+      "Warning Notice",
+      "7/12/2023",
+      "Warning Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      578,
+      "9fff98d8b957e65295753b7542a3a17d99f2591c5eef5edad48ddee96816a883",
+      "708",
+      "Alaska Regional Hospital",
+      "2801 Debarr Road",
+      "Anchorage",
+      "AK",
+      "Warning Notice",
+      "9/29/2021",
+      "Warning Notice",
+      "2021-09-29",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020017"
+        ]
+      ]
+    ],
+    [
+      579,
+      "55d8563417be83839af34d1c614a4032165e4851a21c4e69247912fef1668510",
+      "710",
+      "Petersburg Medical Center",
+      "103 Fram Street",
+      "Petersburg",
+      "AK",
+      "Warning Notice",
+      "2/8/2023",
+      "Warning Notice",
+      null,
+      "ambiguous",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021304"
+        ]
+      ]
+    ],
+    [
+      615,
+      "42a0f7336f9c2414f8d8a1595d28dcb57824f709a59bcd76278a5c55416eaf62",
+      "759",
+      "Mat-Su Regional Medical Center",
+      "2500 S Woodworth Loop",
+      "Palmer",
+      "AK",
+      "Warning Notice",
+      "12/20/2022",
+      "Warning Notice",
+      "2022-12-20",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      645,
+      "11dff839bfabce29f2e7bf28e2dd6941a0436a5514af901d898e44fd3b923ed0",
+      "799",
+      "South Peninsula Hospital",
+      "4300 Bartlett Street",
+      "Homer",
+      "AK",
+      "Warning Notice",
+      "2/3/2023",
+      "Warning Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      1293,
+      "1417d941a0665985ac4ec924dd3f9bc771eda128157dab3d781505078b92a8ef",
+      "2295",
+      "South Peninsula Hospital",
+      "4300 Bartlett Street",
+      "Homer",
+      "AK",
+      "Warning Notice",
+      "3/26/2024",
+      "Warning Notice",
+      "2024-03-26",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      1294,
+      "a4cadc8bc65ee2b0f5ad949ac87f612c02a35915f435df68c2b829b6113a3d57",
+      "2296",
+      "Petersburg Medical Center",
+      "103 Fram Street",
+      "Petersburg",
+      "AK",
+      "Warning Notice",
+      "8/8/2024",
+      "Warning Notice",
+      "2024-08-08",
+      "both_same",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021304"
+        ]
+      ]
+    ],
+    [
+      1295,
+      "0d24ee1db7f5b37f666bdfdb8a173caf93fc2e8c0406d4f39f7c334b0ddc4677",
+      "2297",
+      "Fairbanks Memorial Hospital",
+      "1650 Cowles Street",
+      "Fairbanks",
+      "AK",
+      "Warning Notice",
+      "8/8/2024",
+      "Warning Notice",
+      "2024-08-08",
+      "both_same",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020012"
+        ]
+      ]
+    ],
+    [
+      2177,
+      "8081674ea8ae678799f140ef0f26ef2950e1793ebcc6ddb5082774ab1641d026",
+      "4909",
+      "North Star Hospital - Bragaw Campus",
+      "1650 South Bragaw",
+      "Anchorage",
+      "AK",
+      "Warning Notice",
+      "6/5/2025",
+      "Warning Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      2386,
+      "1e18f1a74f7326d51930741193c2b6d0643adce1f35b1b4e59067642c377e883",
+      "5726",
+      "St. Elias Specialty Hospital",
+      "4800 Cordova Street",
+      "Anchorage",
+      "AK",
+      "Warning Notice",
+      "7/18/2025",
+      "Warning Notice",
+      "2025-07-18",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      3692,
+      "96fb4b567720a50a31a863be23f038d6cbd4d28972d6ef89608fad1f0037c451",
+      "58",
+      "Providence Alaska Medical Center",
+      "3200 Providence Drive",
+      "Anchorage",
+      "AK",
+      "CAP Request",
+      "11/29/2022",
+      "CAP Request",
+      "2022-11-29",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020001"
+        ]
+      ]
+    ],
+    [
+      3817,
+      "685a71243057ec0204a2720f6c1440544996a9f55664bcc3c2f790ba41aff527",
+      "269",
+      "Providence Kodiak Island Medical Center",
+      "1915 E Rezanof Dr",
+      "Kodiak",
+      "AK",
+      "CAP Request",
+      "7/28/2023",
+      "CAP Request",
+      "2023-07-28",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      3860,
+      "5bd48109d83a78d5af3b54804aa130e0459317da77db9d1639229c2adbb25a13",
+      "362",
+      "North Star Behavioral Health",
+      "2530 Debarr Rd",
+      "Anchorage",
+      "AK",
+      "CAP Request",
+      "10/30/2023",
+      "CAP Request",
+      "2023-10-30",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      4003,
+      "446b85e66ecfc4bd96f9470a0829a6148ff0eae4b6189a42a68df6619e9fac29",
+      "708",
+      "Alaska Regional Hospital",
+      "2801 Debarr Road",
+      "Anchorage",
+      "AK",
+      "CAP Request",
+      "10/14/2022",
+      "CAP Request",
+      "2022-10-14",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020017"
+        ]
+      ]
+    ],
+    [
+      4192,
+      "e5f6d415a87c654d3c3ef3b26a5614cf8b16571e08e200dc8835323e1e1d64ea",
+      "1434",
+      "Norton Sound Regional Hospital",
+      "1000 Greg Kruschek Ave",
+      "Nome",
+      "AK",
+      "CAP Request",
+      "6/23/2023",
+      "CAP Request",
+      "2023-06-23",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      4553,
+      "081fd594ec25803d5e1fc796a5727f756a729b9f5ef88fa9aeaf7af08e366e0c",
+      "2296",
+      "Petersburg Medical Center",
+      "103 Fram Street",
+      "Petersburg",
+      "AK",
+      "CAP Request",
+      "11/12/2024",
+      "CAP Request",
+      null,
+      "ambiguous",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021304"
+        ]
+      ]
+    ],
+    [
+      4554,
+      "73e57f89eac4a0a2784d2618cd952d0bc73410ac2ca550df9bbc79efdf2ab7e0",
+      "2296",
+      "Petersburg Medical Center",
+      "103 Fram Street",
+      "Petersburg",
+      "AK",
+      "CAP Request",
+      "12/26/2024",
+      "CAP Request",
+      "2024-12-26",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021304"
+        ]
+      ]
+    ],
+    [
+      5830,
+      "725a376e9b7dae1af28151dac3529b1e8b3776c608f6b9d309c2b47bd61c3712",
+      "58",
+      "Providence Alaska Medical Center",
+      "3200 Providence Drive",
+      "Anchorage",
+      "AK",
+      "Closure Notice",
+      "3/23/2023",
+      "Closure Notice",
+      "2023-03-23",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020001"
+        ]
+      ]
+    ],
+    [
+      6021,
+      "cb24923dd8836354b5cc1a70e5895aa1edae398c27e718adf279b80c55deb8f6",
+      "269",
+      "Providence Kodiak Island Medical Center",
+      "1915 E Rezanof Dr",
+      "Kodiak",
+      "AK",
+      "Closure Notice",
+      "8/3/2023",
+      "Closure Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      6022,
+      "2e623d6b1ebcca548d738a1f72848586b83a3dbef21a0b1c5329fd1d869fc141",
+      "271",
+      "Providence Valdez Medical Center",
+      "911 Meals Ave",
+      "Valdez",
+      "AK",
+      "Closure Notice",
+      "8/9/2023",
+      "Closure Notice",
+      null,
+      "ambiguous",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021301"
+        ]
+      ]
+    ],
+    [
+      6031,
+      "df13fe4da575d8b653c552173c5e739356b2f312bdc770fd2618675e64bda2ef",
+      "282",
+      "Central Peninsula General Hospital",
+      "250 Hospital Place",
+      "Soldotna",
+      "AK",
+      "Closure Notice",
+      "4/19/2023",
+      "Closure Notice",
+      "2023-04-19",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020024"
+        ]
+      ]
+    ],
+    [
+      6048,
+      "4b40e46f921ba18a5796bd34367b531b1db6559fc7816b6b8dccdfbaa1d19a61",
+      "303",
+      "Yukon - Kuskokwim Delta Regional Hospital",
+      "700 Chief Eddie Hoffman Highway",
+      "Bethel",
+      "AK",
+      "Closure Notice",
+      "3/22/2022",
+      "Closure Notice",
+      "2022-03-22",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      6098,
+      "598602a1140d3e561af2fb73a9a2755f3f271bd2a9d348b3deba456b61c1a6c3",
+      "362",
+      "North Star Behavioral Health",
+      "2530 Debarr Rd",
+      "Anchorage",
+      "AK",
+      "Closure Notice",
+      "4/1/2024",
+      "Closure Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      6377,
+      "5108e38f1d0aab0fc51273445a6dfe29f72dbae3fcd3d173c7067a81aeec3206",
+      "708",
+      "Alaska Regional Hospital",
+      "2801 Debarr Road",
+      "Anchorage",
+      "AK",
+      "Closure Notice",
+      "7/13/2023",
+      "Closure Notice",
+      "2023-07-13",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020017"
+        ]
+      ]
+    ],
+    [
+      6378,
+      "d7ba2b1095445567c9d4d9e668c7b02e1b58a2592975e796c2966e5907c5079e",
+      "710",
+      "Petersburg Medical Center",
+      "103 Fram Street",
+      "Petersburg",
+      "AK",
+      "Closure Notice",
+      "5/18/2023",
+      "Closure Notice",
+      "2023-05-18",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021304"
+        ]
+      ]
+    ],
+    [
+      6417,
+      "100e04c16cefc75ee768caa2ac55980ce8ab5d1c854971c21160fc9dbae3ef92",
+      "759",
+      "Mat-Su Regional Medical Center",
+      "2500 S Woodworth Loop",
+      "Palmer",
+      "AK",
+      "Closure Notice",
+      "4/7/2023",
+      "Closure Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      6447,
+      "7ec3fe512ec5e508665233c3fd55edce7fb07bab937c135b7b99f3446ce05d29",
+      "799",
+      "South Peninsula Hospital",
+      "4300 Bartlett Street",
+      "Homer",
+      "AK",
+      "Closure Notice",
+      "5/11/2023",
+      "Closure Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      6832,
+      "58ab845f46426bba1abc8c2761b130b5d49a3098c1bc9af04d81fd44f774c52f",
+      "1434",
+      "Norton Sound Regional Hospital",
+      "1000 Greg Kruschek Ave",
+      "Nome",
+      "AK",
+      "Closure Notice",
+      "8/25/2023",
+      "Closure Notice",
+      "2023-08-25",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      7308,
+      "1ef12874cec643b21a3ce948f19fe6533c62c2083aeb76628e5adfe683de3745",
+      "2295",
+      "South Peninsula Hospital",
+      "4300 Bartlett Street",
+      "Homer",
+      "AK",
+      "Closure Notice",
+      "7/3/2024",
+      "Closure Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      7309,
+      "765fb80c20762eb0202d650d1c944e7897ffc5f4a91aa6e1de4328c3a5073e4d",
+      "2296",
+      "Petersburg Medical Center",
+      "103 Fram Street",
+      "Petersburg",
+      "AK",
+      "Closure Notice",
+      "2/13/2025",
+      "Closure Notice",
+      "2025-02-13",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021304"
+        ]
+      ]
+    ],
+    [
+      7310,
+      "fb5745b19c77fbd88de8af9e440c07e612bb66b3871f171d9c55bf6e263ac474",
+      "2297",
+      "Fairbanks Memorial Hospital",
+      "1650 Cowles Street",
+      "Fairbanks",
+      "AK",
+      "Closure Notice",
+      "10/22/2024",
+      "Closure Notice",
+      "2024-10-22",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020012"
+        ]
+      ]
+    ],
+    [
+      8353,
+      "3e26b5337d73324363ba15871c52414e0c9842bd313b99d2940f1e59e8db3212",
+      "4909",
+      "North Star Hospital - Bragaw Campus",
+      "1650 South Bragaw",
+      "Anchorage",
+      "AK",
+      "Closure Notice",
+      "8/6/2025",
+      "Closure Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      8584,
+      "eafd6fabe636e8c6632bb74e7aa4279ad395b3340c40aadea61c05a28b6552ab",
+      "5726",
+      "St. Elias Specialty Hospital",
+      "4800 Cordova Street",
+      "Anchorage",
+      "AK",
+      "Closure Notice",
+      "11/3/2025",
+      "Closure Notice",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      9680,
+      "5cd8f472bcd74271cdde6066d2dc00f0d1854382a8c4159628700bedf5392f96",
+      "2131",
+      "Bristol Bay Area Health Corporation",
+      "6000 Kanakanak Rd",
+      "Dillingham",
+      "AK",
+      "Administrative Closure",
+      "3/4/2024",
+      "Administrative Closure",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      9754,
+      "f2014705d056ab5b1d34057f804a5a27078f543a71a032de6e4107f007ced5c7",
+      "270",
+      "Providence Seward Medical Center",
+      "417 1st Ave",
+      "Seward",
+      "AK",
+      "Met Requirements",
+      "4/18/2023",
+      "Met Requirements",
+      "2023-04-18",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      9830,
+      "cfe7f703a318742603fb93ccde1c3c85e7e8ff72525efbc856dff6f7f23e57de",
+      "709",
+      "Fairbanks Memorial Hospital",
+      "1650 Cowles Street",
+      "Fairbanks",
+      "AK",
+      "Met Requirements",
+      "7/10/2023",
+      "Met Requirements",
+      null,
+      "ambiguous",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020012"
+        ]
+      ]
+    ],
+    [
+      9840,
+      "ed316f9b77c44b6b76f79ba35cbc41b5f17e1fa1729d7c44f384f67c61fff14d",
+      "758",
+      "Bartlett Regional Hospital",
+      "3260 Hospital Drive",
+      "Juneau",
+      "AK",
+      "Met Requirements",
+      "12/28/2022",
+      "Met Requirements",
+      "2022-12-28",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      10020,
+      "04c375755a666eec4d4e14314516d2a2359717eb0586a82da72746f58e4ab111",
+      "1257",
+      "PeaceHealth Ketchikan Medical Center",
+      "3100 Tongass Avenue",
+      "Ketchikan",
+      "AK",
+      "Met Requirements",
+      "8/21/2023",
+      "Met Requirements",
+      "2023-08-21",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021311"
+        ]
+      ]
+    ],
+    [
+      10292,
+      "63d3ebcd2c4186edc86b75ce5176c4457e6f78bd032e1cdfa06a239647b71da9",
+      "2095",
+      "Bartlett Regional Hospital",
+      "3260 Hospital Drive",
+      "Juneau",
+      "AK",
+      "Met Requirements",
+      "12/12/2023",
+      "Met Requirements",
+      "2023-12-12",
+      "both_same",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      10378,
+      "066a52e22557cb3cc2d1d4fb23bfbca8fe40b8bc2b18cb17d13154147195fbd1",
+      "2298",
+      "Bartlett Regional Hospital",
+      "3260 Hospital Drive",
+      "Juneau",
+      "AK",
+      "Met Requirements",
+      "2/28/2024",
+      "Met Requirements",
+      "2024-02-28",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      10929,
+      "4a8781681d5493528dd805e481424bbbed3553f26416db595df1e79703827443",
+      "3761",
+      "Providence Alaska Medical Center",
+      "3200 Providence Drive",
+      "Anchorage",
+      "AK",
+      "Met Requirements",
+      "4/11/2025",
+      "Met Requirements",
+      null,
+      "ambiguous",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020001"
+        ]
+      ]
+    ],
+    [
+      10931,
+      "37b26f49d1553824e2b180619a08f3c64d11d42a6b50675f2a699d6c0dceab2e",
+      "3763",
+      "Alaska Regional Hospital",
+      "2801 Debarr Road",
+      "Anchorage",
+      "AK",
+      "Met Requirements",
+      "4/11/2025",
+      "Met Requirements",
+      null,
+      "ambiguous",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020017"
+        ]
+      ]
+    ],
+    [
+      10932,
+      "bb679a6b29eddad0095f56cf5a559bd4646496e76c0ac6afc8968386ee6b7788",
+      "3765",
+      "Mat-Su Regional Medical Center",
+      "2500 S Woodworth Loop",
+      "Palmer",
+      "AK",
+      "Met Requirements",
+      "4/11/2025",
+      "Met Requirements",
+      null,
+      "ambiguous",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      11299,
+      "341a7411694b02d3a4ceac93e8100fc5e7f8bf65167b9d4c9d25aa516f33c76c",
+      "4267",
+      "Alaska Regional Hospital",
+      "2801 Debarr Road",
+      "Anchorage",
+      "AK",
+      "Met Requirements",
+      "5/1/2025",
+      "Met Requirements",
+      null,
+      "ambiguous",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "020017"
+        ]
+      ]
+    ],
+    [
+      11448,
+      "1995cf6dcb4b9a7c6ca78f7d90101103dec42cb976dd6cdc97bc497c4ecd86b8",
+      "4493",
+      "North Star Behavioral Health",
+      "2530 Debarr Rd",
+      "Anchorage",
+      "AK",
+      "Met Requirements",
+      "5/13/2025",
+      "Met Requirements",
+      "2025-05-13",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      12049,
+      "398bbc698d5015de0c834b17e54b74412a6900c15434c6a97053fd6fe1ff2699",
+      "5276",
+      "Providence Valdez Medical Center",
+      "911 Meals Ave",
+      "Valdez",
+      "AK",
+      "Met Requirements",
+      "6/23/2025",
+      "Met Requirements",
+      "2025-06-23",
+      "mdy_only",
+      "single_exact_candidate",
+      [
+        [
+          "hospital",
+          "AK",
+          "021301"
+        ]
+      ]
+    ],
+    [
+      12051,
+      "2f702554b0dd8f288d11d05fb9149abced5dadd7d6dbaeee74d3447e682142f9",
+      "5281",
+      "Providence Seward Medical Center",
+      "417 1st Ave",
+      "Seward",
+      "AK",
+      "Met Requirements",
+      "6/23/2025",
+      "Met Requirements",
+      "2025-06-23",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ],
+    [
+      12055,
+      "e7a72893ccba0c71ece9117876473aab47be0a6415bf6bef57e5f01117cb76ea",
+      "5286",
+      "Providence Kodiak Island Medical Center",
+      "1915 E Rezanof Dr",
+      "Kodiak",
+      "AK",
+      "Met Requirements",
+      "6/23/2025",
+      "Met Requirements",
+      "2025-06-23",
+      "mdy_only",
+      "no_exact_candidate",
+      []
+    ]
+  ],
+  "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+  "state": "AK"
+}

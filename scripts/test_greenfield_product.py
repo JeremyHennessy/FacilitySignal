@@ -97,6 +97,23 @@ try:
         assert set(emfixtures)=={"pagination","unmatched","ambiguous","missing"}
         assert emcount==11772 and len(emkeys)==2665 and all((st,"ZZZZZZ") not in emkeys for st in {k[0] for k in emkeys})
         emtala_checks=[]
+        hptroot=ROOT/"web/cms-hpt-enforcement"
+        hptraw=(hptroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(hptraw).hexdigest()=="75ca8a0f0a14998a4561424f10b9eb0c4cd24f2926bff39decf450ed9d545c2d"
+        hptmanifest=json.loads(hptraw);hptstates={};hptfixtures={};hptcount=0
+        for st,pin in sorted(hptmanifest["shards"].items()):
+            raw=(hptroot/"shards"/(st+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==pin["sha256"]
+            rows=json.loads(raw)["rows"];hptstates[st]=rows;hptcount+=len(rows)
+            for row in rows:
+                if len(row[13])==1:hptfixtures.setdefault("single",(st,row))
+                if len(row[13])>1:hptfixtures.setdefault("multiple",(st,row))
+                if not row[13]:hptfixtures.setdefault("none",(st,row))
+                if row[11]=="ambiguous":hptfixtures.setdefault("date",(st,row))
+                if any(c in row[3] for c in "\t\r\n"):hptfixtures.setdefault("whitespace",(st,row))
+        assert hptcount==13355 and len(hptstates)==53 and set(hptfixtures)=={"single","multiple","none","date","whitespace"}
+        hpt_checks=[]
+
         extroot=ROOT/"web/cms-qcor-extension"
         extraw=(extroot/"manifest.json").read_bytes()
         assert hashlib.sha256(extraw).hexdigest()=="4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5"
@@ -617,6 +634,64 @@ try:
             page.goto(BASE+"#emtala-regulatory?"+urlencode({"state":st,"ccn":"ZZZZZZ"}));ready("emtala-regulatory")
             assert page.locator("#emtala-qcor-history").get_by_text("No matching EMTALA observations",exact=False).count()==1
             emtala_checks.append({"width":width,"csv_parity":True,"overlap_key_checked":True,"pagination":True,"missing_filter_and_csv":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"empty_state":True,"back_navigation":True})
+            # HPT source-native state/case research, candidate-only dossier and
+            # raw date/whitespace parity, from the exact qualified source rows.
+            st,single=hptfixtures["single"];family,state,ccn=single[13][0]
+            expected_hpt=[r for r in hptstates[st] if r[13]==[[family,state,ccn]]]
+            page.goto(BASE+"#facility?"+urlencode({"source":family,"state":state,"ccn":ccn}));ready("facility")
+            hsec=page.locator("#hpt-enforcement-history[data-ready=true]");hd=hsec.locator("#hpt-enforcement-results")
+            assert hd.locator("tbody tr").count()==min(25,len(expected_hpt))
+            assert hd.locator("tbody tr").first.locator("td").first.inner_text()==str(expected_hpt[0][0])
+            with page.expect_download() as dl:hd.get_by_role("button",name="Export matching enforcement actions").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+            assert len(exported)==len(expected_hpt)
+            for row,original in zip(exported,expected_hpt):
+                assert row["source_id"]=="FS-169" and row["source_sha256"]==hptmanifest["source"]["source_sha256"]
+                assert [row[k] for k in hptmanifest["source"]["fields"][:-1]]==[csv_value(v) for v in original[:-1]]
+                assert json.loads(row["directory_candidates"])==original[-1]
+            hd.scroll_into_view_if_needed();capture("hpt-dossier")
+            hsec.get_by_role("link",name="Search all jurisdiction enforcement actions").click();ready("hpt-enforcement")
+            hsec=page.locator("#hpt-enforcement-history[data-ready=true]");hd=hsec.locator("#hpt-enforcement-results")
+            assert hd.locator("tbody tr").count()==25
+            hd.get_by_role("button",name="Next",exact=True).click()
+            assert hd.locator("tbody tr").first.locator("td").first.inner_text()==str(hptstates[st][25][0])
+            hsec.locator('input[name=hpt_q]').fill("no-such-hpt-fixture-482")
+            hsec.get_by_role("button",name="Apply enforcement filters").click()
+            assert hd.get_by_role("button",name="Export matching enforcement actions").is_disabled()
+            for mode in ("multiple","none","date","whitespace"):
+                st,rec=hptfixtures[mode];case=rec[2]
+                rows=[r for r in hptstates[st] if r[2]==case]
+                page.goto(BASE+"#hpt-enforcement?"+urlencode({"state":st,"case":case}));ready("hpt-enforcement")
+                hsec=page.locator("#hpt-enforcement-history[data-ready=true]");hd=hsec.locator("#hpt-enforcement-results")
+                assert hd.locator("tbody tr").count()==min(25,len(rows))
+                if mode=="date":
+                    hsec.locator('select[name=hpt_date]').select_option("ambiguous")
+                    hsec.get_by_role("button",name="Apply enforcement filters").click()
+                    rows=[r for r in rows if r[11]=="ambiguous"]
+                    assert hd.get_by_text("Not normalized",exact=True).count()==min(25,len(rows))
+                with page.expect_download() as dl:hd.get_by_role("button",name="Export matching enforcement actions").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+                assert len(exported)==len(rows)
+                for row,original in zip(exported,rows):
+                    assert [row[k] for k in hptmanifest["source"]["fields"][:-1]]==[csv_value(v) for v in original[:-1]]
+                    assert json.loads(row["directory_candidates"])==original[-1]
+                hd.scroll_into_view_if_needed();capture("hpt-"+mode)
+                if mode=="multiple":
+                    family,state,ccn=rec[13][0]
+                    page.goto(BASE+"#facility?"+urlencode({"source":family,"state":state,"ccn":ccn}));ready("facility")
+                    hsec=page.locator("#hpt-enforcement-history[data-ready=true]")
+                    assert hsec.get_by_text("Unresolved multi-candidate rows excluded from dossier",exact=True).count()==1
+                    expected=[r for r in hptstates[st] if r[13]==[[family,state,ccn]]]
+                    assert hsec.locator("#hpt-enforcement-results tbody tr").count()==min(25,len(expected))
+            st,rec=hptfixtures["date"]
+            page.goto(BASE+"#hpt-enforcement?"+urlencode({"state":st,"case":rec[2]}));ready("hpt-enforcement")
+            pattern="**/web/cms-hpt-enforcement/shards/"+st+".json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("hpt-enforcement")
+            assert page.locator("#hpt-enforcement-history[data-ready=error]").count()==1
+            assert page.locator("#hpt-enforcement-results").count()==0
+            page.unroute(pattern)
+            hpt_checks.append({"width":width,"csv_parity":True,"single_candidate_dossier":True,"multi_excluded":True,"source_native_cases":True,"date_ambiguity":True,"raw_name_whitespace":True,"pagination":True,"corrupt_shard_rejected":True})
             # Ten source-specific QCOR namespaces; no fabricated state or tag detail.
             for sid,(ecc,esh,erec) in extfixtures.items():
                 esrc=extmanifest["sources"][sid]
@@ -694,6 +769,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

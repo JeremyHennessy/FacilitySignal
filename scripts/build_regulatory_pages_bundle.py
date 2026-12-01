@@ -16,11 +16,12 @@ from scripts.build_pages_bundle_from_blob import record, inventory
 ROOT = Path(__file__).resolve().parents[1]
 PIN = ROOT / "research/regulatory_blob_delivery_receipt_20261201.json"
 EMTALA_PIN = ROOT / "research/regulatory_blob_delivery_emtala_receipt_20261201.json"
+HPT_PIN = ROOT / "research/regulatory_blob_delivery_hpt_receipt_20261201.json"
 
 
 def edition_pin(edition):
-    require(edition in ("initial", "emtala"), "unqualified release edition")
-    return PIN if edition == "initial" else EMTALA_PIN
+    require(edition in ("initial", "emtala", "hpt"), "unqualified release edition")
+    return {"initial": PIN, "emtala": EMTALA_PIN, "hpt": HPT_PIN}[edition]
 APP = {"index.html", "web/pages.js", "web/pages.css",
        "product/index.html", "product/product.css", "product/product.js"}
 DATA = {"web/" + k + ".json" for k in (
@@ -115,7 +116,7 @@ def main():
     p.add_argument("--restored", type=Path)
     p.add_argument("--restore-receipt", type=Path)
     p.add_argument("--verify", action="store_true")
-    p.add_argument("--edition", choices=("initial", "emtala"), default="initial")
+    p.add_argument("--edition", choices=("initial", "emtala", "hpt"), default="initial")
     args = p.parse_args()
     if args.verify:
         require(args.restored is None and args.restore_receipt is None, "verify only")

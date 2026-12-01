@@ -1,0 +1,363 @@
+{
+  "directories": {
+    "hospital": {
+      "records": 5435,
+      "release": "2026-11-12",
+      "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a"
+    },
+    "long-term-hospital": {
+      "records": 311,
+      "release": "2026-09-23",
+      "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9"
+    },
+    "rehabilitation": {
+      "records": 1222,
+      "release": "2026-09-23",
+      "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d"
+    }
+  },
+  "format_version": 1,
+  "scope": "Historical hospital price transparency action observations, not unique penalties or current compliance. Case IDs are investigation identifiers; exact institutional directory candidates are not property matches. Raw action dates are preserved; ambiguous calendar dates are not normalized. Hospital-name layout whitespace is preserved in source strings and normalized only for display. No penalty amounts inferred.",
+  "shards": {
+    "AK": {
+      "bytes": 20792,
+      "rows": 53,
+      "sha256": "d60def80dc50e852302a5ebf459f8156f0bcc96b8200d8fbd22fe3a302d47c93"
+    },
+    "AL": {
+      "bytes": 99749,
+      "rows": 278,
+      "sha256": "5493f88d3b5a682d9ed6d4f69442183c0b05abc4b4bd29a5cef24e186674ef24"
+    },
+    "AR": {
+      "bytes": 94298,
+      "rows": 254,
+      "sha256": "f18937d4225ad1a14a5beedc05b192800e323584f427752bbd54db42c37c27c2"
+    },
+    "AZ": {
+      "bytes": 100478,
+      "rows": 280,
+      "sha256": "dcb4f238827929e3a00cb2bf64c03a24efc07f8654adde6a4cd7c330fb39e8e2"
+    },
+    "CA": {
+      "bytes": 417433,
+      "rows": 1127,
+      "sha256": "2648039e4b9e8b19f96cad9d5c5f4761a16ce14e81d9967d2ea47d7428a03979"
+    },
+    "CO": {
+      "bytes": 81766,
+      "rows": 222,
+      "sha256": "2f732a0fa4a1ca67cd0c0adf9b8bcc09e430b68ea7b8f3b9a3a25f2dd78acd68"
+    },
+    "CT": {
+      "bytes": 29490,
+      "rows": 80,
+      "sha256": "12ed64717ca2105355d7b6e507af81390c57c68ea48fc281971955cf0dc91664"
+    },
+    "DC": {
+      "bytes": 18282,
+      "rows": 48,
+      "sha256": "2ff828377b89cc67703188cbb747dd521c7125128ce9bdc3ffc26d234ae9ff72"
+    },
+    "DE": {
+      "bytes": 22588,
+      "rows": 64,
+      "sha256": "1a44eae7dcc11439cc5272b63bee1a41048e87ae759caa5b761cde712e69ca71"
+    },
+    "FL": {
+      "bytes": 295179,
+      "rows": 765,
+      "sha256": "0f7b92d005226d65576243d816a812a684e110ab91238e8688814129e6b46ab0"
+    },
+    "GA": {
+      "bytes": 122380,
+      "rows": 337,
+      "sha256": "efd539ffd136938791c9978084c8aa31a2bb6184ed525272d5fcf25b5041681d"
+    },
+    "HI": {
+      "bytes": 13740,
+      "rows": 38,
+      "sha256": "911ed0367ab6e1ba4832e7022562fce9877f5220db0cd6dea6aeb640e9173161"
+    },
+    "IA": {
+      "bytes": 96834,
+      "rows": 262,
+      "sha256": "9dec873102dc1a76148c14831bf6d23fffeeec211e032ab2886d4ca8b47c89fc"
+    },
+    "ID": {
+      "bytes": 40124,
+      "rows": 107,
+      "sha256": "d15d3453329f896ef0f6ee8509276de27134362c8cfb85e087fc17ab92c8445c"
+    },
+    "IL": {
+      "bytes": 154682,
+      "rows": 414,
+      "sha256": "f7a7e24e667c2f128802974468a4e883df62804a960870f86f3b2e6bc3feb02a"
+    },
+    "IN": {
+      "bytes": 138622,
+      "rows": 362,
+      "sha256": "101bb967f954883a23bfd5fdc3a50f98443bf00b3e7bf02b6c23404fe816284b"
+    },
+    "KS": {
+      "bytes": 109709,
+      "rows": 300,
+      "sha256": "66cabaa539272a572e1a8e1990546ab6d105877d361572604537dc368573ee85"
+    },
+    "KY": {
+      "bytes": 84767,
+      "rows": 228,
+      "sha256": "ff1ce8067645655f7b05eb3b9ccce425622925dec6a3b9ea3b38eb716e03b9b0"
+    },
+    "LA": {
+      "bytes": 182614,
+      "rows": 503,
+      "sha256": "357a9331d4ec48fed0ea59c6029cebd3ce27c8c97cc08bb5b4cf84c6b2b9ac15"
+    },
+    "MA": {
+      "bytes": 89336,
+      "rows": 246,
+      "sha256": "8ac8c83fea62617fa6781745faeea98b38000a5439cf165e1c96c89140bdfc7a"
+    },
+    "MD": {
+      "bytes": 30880,
+      "rows": 83,
+      "sha256": "8ed361521d2c60c40c66ebc1ac9695238386a96bf4d20d84b68664646ec3998a"
+    },
+    "ME": {
+      "bytes": 20972,
+      "rows": 57,
+      "sha256": "e986eb7ab1fb0f95a21170f64dc479d7afef794c2de6b0c71541dc3e89fc16cf"
+    },
+    "MI": {
+      "bytes": 145906,
+      "rows": 391,
+      "sha256": "762dba6166c83f1ee7630e01d9549ce317b693ee5ee76626a9c7cf260fbd961f"
+    },
+    "MN": {
+      "bytes": 86173,
+      "rows": 239,
+      "sha256": "fe4d2d0b1ae33c60b274d6d5c2aa1ce4db0e2d232fb1da6fc47b279be72c7d03"
+    },
+    "MO": {
+      "bytes": 107143,
+      "rows": 295,
+      "sha256": "d46b454dabe4237771cf5cadb11a57c201792a534264da48b8ce71dca8cb653c"
+    },
+    "MS": {
+      "bytes": 79576,
+      "rows": 213,
+      "sha256": "02d3b3e0093a265b83b5bd0957c0c13a38e03c10bca075a79975e26a0f9420d0"
+    },
+    "MT": {
+      "bytes": 48678,
+      "rows": 130,
+      "sha256": "47e86ebf3c0f5b95abdd55f21594c98c0f108dd8da6780931462249f25e9d14b"
+    },
+    "NC": {
+      "bytes": 120570,
+      "rows": 330,
+      "sha256": "ebbe1005e3b6fee61b8824d6c1d1990651b890277b4e152c5cbd5f54865ebe8d"
+    },
+    "ND": {
+      "bytes": 29915,
+      "rows": 81,
+      "sha256": "39c887b5a51cd73e16345835047085bdd5fe2fa5f67cac6bac0c999dc4cbf7c4"
+    },
+    "NE": {
+      "bytes": 54391,
+      "rows": 143,
+      "sha256": "ab0b299c64560473409d3cda4e3740eea9523b9ce5a968d8bc9d2f2d136b7b61"
+    },
+    "NH": {
+      "bytes": 37269,
+      "rows": 97,
+      "sha256": "b4fa8c466c7332ee3672dd207f20d83909ecce4571302fa7858fa7e78c4b0f8b"
+    },
+    "NJ": {
+      "bytes": 100553,
+      "rows": 271,
+      "sha256": "cf730ab9391e07c289abdcc26dcb445a302065db1f2a865acd75c25c4feb9e68"
+    },
+    "NM": {
+      "bytes": 38629,
+      "rows": 104,
+      "sha256": "fd2a9ce2d5ec688ed458d5a06a6ef58795ef95e62eda7a46c3c9bfa2b0eaa84f"
+    },
+    "NV": {
+      "bytes": 85376,
+      "rows": 226,
+      "sha256": "7464875fc282dcc0d06000103f82d88d8f7492dac507bc501608dc068eeb8245"
+    },
+    "NY": {
+      "bytes": 150939,
+      "rows": 427,
+      "sha256": "8b34fd48b73290360404025498e8b1213810ac285c54cc23126bda0ef2b37eb0"
+    },
+    "OH": {
+      "bytes": 173704,
+      "rows": 478,
+      "sha256": "4c6454e33c9ef52e32f39e57c7b095c9b6fcb26a6f6f200b8d9cc9831e8dea76"
+    },
+    "OK": {
+      "bytes": 88945,
+      "rows": 247,
+      "sha256": "547f259848f42eb96b3284d5f83085f8a318c8d9403a6c1b8173fb25367b580c"
+    },
+    "OR": {
+      "bytes": 41400,
+      "rows": 107,
+      "sha256": "17db37335da1b59682552e1b6e8fbce7eec757c72d9fe7193ff7bfea43e317f9"
+    },
+    "PA": {
+      "bytes": 172714,
+      "rows": 474,
+      "sha256": "b082d4a67bdc9aa5dcbca5c1d358aeee73b088b77dc0a012903a74d1995c70bd"
+    },
+    "PR": {
+      "bytes": 24500,
+      "rows": 68,
+      "sha256": "1df8c0b5413f89b74143b374438d48f50cdea7ba7427f06bf8f58e6bac569ca8"
+    },
+    "RI": {
+      "bytes": 11739,
+      "rows": 32,
+      "sha256": "81496d0f17d9137b28d8f3d707239e696f3481c334ccbb4feb7002e2a7fe93a1"
+    },
+    "SC": {
+      "bytes": 64320,
+      "rows": 175,
+      "sha256": "5218b2bd1c5de7dc075ea577fe5d9de6e600ed5692430a837e6e22e204178ca4"
+    },
+    "SD": {
+      "bytes": 40532,
+      "rows": 112,
+      "sha256": "779e654fc58d100b596d78ebab1c0bb10b7f86faee09d2c3c9facac4f83319ab"
+    },
+    "TN": {
+      "bytes": 115955,
+      "rows": 316,
+      "sha256": "7af4b66b3a998889b124fe7d7ec14ef1d76053d33600ef495a19bb7dbd121261"
+    },
+    "TX": {
+      "bytes": 495619,
+      "rows": 1350,
+      "sha256": "1e765fa91050c67f4a77a1f1b61e77f463cecf7bc487492dedda5083c6ce508a"
+    },
+    "UT": {
+      "bytes": 39179,
+      "rows": 109,
+      "sha256": "110b9224c2e8eb05d4e27a98304169586a09b342271e54fc72deb0bebcba8dad"
+    },
+    "VA": {
+      "bytes": 75904,
+      "rows": 204,
+      "sha256": "023af79bf102c0f557a00860ae07d01978c649802a01c37a42ee439f26c6800f"
+    },
+    "VI": {
+      "bytes": 1204,
+      "rows": 3,
+      "sha256": "1479b8903f374dade8a4dc8e4917203d25871e6da9eafa18f38fbdc116128a85"
+    },
+    "VT": {
+      "bytes": 17023,
+      "rows": 45,
+      "sha256": "8119448830597ffce3083b7a83625959ad287d294435d0cc9a50a757b4a31a3d"
+    },
+    "WA": {
+      "bytes": 71062,
+      "rows": 196,
+      "sha256": "7aaea27e8143591ade9447ee8cdb901a93498eeb38e23a6366d33d09834c4047"
+    },
+    "WI": {
+      "bytes": 79452,
+      "rows": 211,
+      "sha256": "9469f8383f1ac6eb6077360a01c772fc3b37ef0c2c9951c13f9370ca72741942"
+    },
+    "WV": {
+      "bytes": 38656,
+      "rows": 106,
+      "sha256": "f208ba382b97e5d152e46a6ff414c83c3db4058dae4b81a17288b012cf897241"
+    },
+    "WY": {
+      "bytes": 24933,
+      "rows": 67,
+      "sha256": "edacdbafeda8171338345e26d935d3187ea6fbabfed1bb20b8d668dd88a26933"
+    }
+  },
+  "source": {
+    "dictionary": "https://data.cms.gov/sites/default/files/2024-08/cbd7aba9-85fd-4d9c-9250-4135dbcf5ad8/Hospital%20Price%20Transparency%20Enforcement%20Activities%20and%20Outcomes.pdf",
+    "fields": [
+      "source_ordinal",
+      "source_row_sha256",
+      "case_id",
+      "reported_hospital_name",
+      "reported_address",
+      "reported_city",
+      "reported_state",
+      "action",
+      "action_date_raw",
+      "action_category",
+      "action_date_iso",
+      "action_date_state",
+      "directory_association",
+      "directory_candidates"
+    ],
+    "license": "https://www.usa.gov/government-works",
+    "name": "Hospital Price Transparency Enforcement Activities and Outcomes",
+    "period": "2026-07-01/2026-07-31",
+    "publisher_version": "1d33e294-6eed-48eb-a073-0c3e09847526",
+    "source_capture": "2026-12-01T20:34:57.682013+00:00",
+    "source_id": "FS-169",
+    "source_key": "cms-hpt-enforcement-july-2026",
+    "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-08/4ebda06b-a455-4187-8fa1-78d491b5c833/Hospital_Price_Transparency_Enforcement_Activities_and_Outcomes_July_2026.csv"
+  },
+  "summary": {
+    "action_categories": {
+      "Administrative Closure": 84,
+      "CAP Request": 2107,
+      "CMP Notice": 29,
+      "Closure Notice": 3869,
+      "Met Requirements": 3620,
+      "Warning Notice": 3646
+    },
+    "action_date_literal_shapes": {
+      "slash_numeric": 13355
+    },
+    "action_date_states": {
+      "ambiguous": 4733,
+      "both_same": 425,
+      "mdy_only": 8197
+    },
+    "blank_fields": {},
+    "candidate_relationships": 2521,
+    "canonical_properties_confirmed": 0,
+    "case_id_shapes": {
+      "digits": 13355
+    },
+    "case_ids_with_multiple_reported_location_tuples": 0,
+    "directory_association_rows": {
+      "multiple_exact_candidates": 3,
+      "no_exact_candidate": 10837,
+      "single_exact_candidate": 2515
+    },
+    "distinct_nonblank_case_ids": 8038,
+    "exact_duplicate_row_excess": 0,
+    "hospital_name_exception_reasons": {},
+    "hospital_name_layout_control_rows": 3,
+    "jurisdiction_groups": 53,
+    "maximum_field_lengths": {
+      "Action": 22,
+      "Case_ID": 4,
+      "City": 25,
+      "Date_of_Action": 10,
+      "Hosp_Address": 47,
+      "Hosp_Name": 86,
+      "State": 2
+    },
+    "public_field_domain_exceptions": {},
+    "source_observations": 13355,
+    "stored_rows": 13355
+  }
+}
