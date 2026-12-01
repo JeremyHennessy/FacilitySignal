@@ -99,7 +99,7 @@ def parse(text,months=MONTHS,known_edition=False):
             require(re.fullmatch(r"[0-9]{1,9}",record) is not None,"NC exemption record literal")
             r,d=day(received),day(response)
             require(d.year==2026 and d.month in months,"NC exemption date period")
-            require(request.casefold() in {"exemption","no review"} and approved.casefold() in {"yes","no"},"NC exemption response domain")
+            require(request.casefold() in {"exemption","no review"} and approved.casefold() in {"yes","no",""},"NC exemption response domain")
             require(bool(description) and len(description)<=15000,"NC exemption description bound")
             fs="single_six_digit_fid" if re.fullmatch(r"[0-9]{6}",fid) else "missing" if not fid else "unresolved_fid_literal"
             ordinal=len(rows)+1
@@ -118,11 +118,12 @@ def summarize(rows,topics,months=MONTHS):
     for ordinal,month,record,fid,fs,county,received,response,request,approved in rows:
         require(re.fullmatch(r"[0-9]{1,9}",record) and response.startswith(month+"-") and month.startswith("2026-"),"NC exemption retained key/date")
         require(fs in {"single_six_digit_fid","missing","unresolved_fid_literal"} and ((fs=="single_six_digit_fid" and isinstance(fid,str) and re.fullmatch(r"[0-9]{6}",fid)) or (fs!="single_six_digit_fid" and fid is None)),"NC exemption retained FID")
-        require(county in {"reported","missing"} and request.casefold() in {"exemption","no review"} and approved.casefold() in {"yes","no"},"NC exemption retained response")
+        require(county in {"reported","missing"} and request.casefold() in {"exemption","no review"} and approved.casefold() in {"yes","no",""},"NC exemption retained response")
     require(len(topics)==len(set(topics)) and all(type(i) is int and 1<=i<=len(rows) and t in TOPICS for i,t in topics),"NC exemption topic domain")
     return {"stored_rows":len(rows),"response_rows_by_month":dict(Counter(r[1] for r in rows)),
       "received_after_response_rows":sum(r[6]>r[7] for r in rows),
       "reported_requests":dict(Counter(r[8] for r in rows)),"reported_approved":dict(Counter(r[9] for r in rows)),
+      "approval_missing_rows":sum(not r[9] for r in rows),
       "fid_value_states":dict(Counter(r[4] for r in rows)),"county_value_states":dict(Counter(r[5] for r in rows)),
       "distinct_record_num_literals":len({r[2] for r in rows}),"repeated_record_num_rows":len(rows)-len({r[2] for r in rows}),
       "distinct_single_fid_literals":len({r[3] for r in rows if r[3] is not None}),
