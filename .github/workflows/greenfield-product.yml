@@ -1,7 +1,7 @@
 name: FacilitySignal greenfield product candidate
 on:
   push:
-    branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201]
+    branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201]
     paths:
       - 'product/**'
       - 'scripts/test_greenfield_product.py'
