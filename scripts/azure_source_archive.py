@@ -45,6 +45,7 @@ KEYS.add("usgs-hospital-structure-candidates")
 KEYS.add("osha-ita-2025-healthcare-aggregate")
 KEYS.add("epa-icis-air-institutional-history")
 KEYS.add("nc-con-2026-decisions")
+KEYS.add("fl-elevator-licensure-candidates")
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
