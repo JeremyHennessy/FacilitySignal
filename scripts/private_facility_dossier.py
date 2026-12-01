@@ -32,7 +32,7 @@ AIR=air.KEY
 ECHO=echo.KEY
 HRSA_FIXED=hrsa_sites.KEY
 HRSA_FIXED_PIN="3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb"
-HRSA_FIXED_RECEIPT="6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+HRSA_FIXED_BASE_RECEIPT="6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
 HRSA_FIXED_LANE="hrsa-fixed-sites"
 INSTITUTIONAL="institutional-field-observations"
 EXTRA={
@@ -251,10 +251,10 @@ def fixed_site_candidates(db,identity_index,eligible,summary):
 
 def attach_fixed_sites(store,national,ledger,root,dir_pins,eligible,observations,pairs,receipts):
     pins=[p for p in ledger["receipts"] if p["key"]==HRSA_FIXED and p["source_sha256"]==HRSA_FIXED_PIN]
-    require(len(pins)==1 and pins[0]["base_receipt_sha256"]==HRSA_FIXED_RECEIPT,
+    require(len(pins)==1 and pins[0]["base_receipt_sha256"]==HRSA_FIXED_BASE_RECEIPT,
             "HRSA dossier exact archive pin")
     path=storage.prefix_for(HRSA_FIXED,HRSA_FIXED_PIN)+"/complete.json"
-    rec,digest,head=ext.read_small(store,path,HRSA_FIXED_RECEIPT)
+    rec,digest,head=ext.read_small(store,path)
     inv.source_matches(rec,pins[0],national)
     require(rec["summary"]["stored_rows"]==pins[0]["observations"]==16646,
             "HRSA dossier pinned observation count")
