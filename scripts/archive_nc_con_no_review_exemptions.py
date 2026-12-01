@@ -52,11 +52,41 @@ def get():
         require(encoding.lower() in {"utf-8","utf8","windows-1252","iso-8859-1","us-ascii"},"NC exemption encoding")
     return raw,encoding
 
-def parse(text,months=MONTHS):
+def qualified_tables(text, known_edition=False):
+    """Only the observed malformed edition may use HTML5 reconstruction."""
     parser=Tables();parser.feed(text);parser.close()
-    require(parser.depth==0,"NC exemption unfinished table")
+    if parser.depth==0:
+        return parser.tables
+    require(known_edition,"NC exemption unfinished table")
+    import html5lib
+    doc=html5lib.HTMLParser(namespaceHTMLElements=False).parse(text)
+    tables=[]
+    for table in doc.iter("table"):
+        rows=[r for section in list(table) for r in ([section] if section.tag=="tr" else list(section) if section.tag in {"thead","tbody","tfoot"} else []) if r.tag=="tr"]
+        cells=[[c for c in list(r) if c.tag in {"td","th"}] for r in rows]
+        def value(c):
+            return " ".join("".join(c.itertext()).split())
+        indices=[i for i,cs in enumerate(cells) if tuple(value(c).lower() for c in cs)==HEADER]
+        if not indices:continue
+        require(len(indices)==1,"NC exemption repeated header")
+        out=[]
+        for i,cs in enumerate(cells[indices[0]:]):
+            row=[]
+            for c in cs:
+                v=value(c); span=c.get("colspan","1")
+                require(c.get("rowspan","1")=="1" and not list(c.iter("table")),"NC exemption complex row")
+                if span=="1":row.append((v,False))
+                else:
+                    # Only blank County/Facility/FID groups may occupy three columns.
+                    require(i>0 and span=="3" and len(row)==1 and not v,"NC exemption unqualified colspan")
+                    row.extend([("",False)]*3)
+            out.append(row)
+        tables.append(out)
+    return tables
+
+def parse(text,months=MONTHS,known_edition=False):
     rows=[];topics=[];seen=set()
-    for table in parser.tables:
+    for table in qualified_tables(text,known_edition):
         matches=[i for i,r in enumerate(table) if tuple(v.lower() for v,_ in r)==HEADER]
         if not matches:continue
         require(len(matches)==1,"NC exemption repeated header")
@@ -68,7 +98,7 @@ def parse(text,months=MONTHS):
             record,county,_facility,fid,_business,received,request,approved,response,description,_analyst=[v for v,_ in row]
             require(re.fullmatch(r"[0-9]{1,9}",record) is not None,"NC exemption record literal")
             r,d=day(received),day(response)
-            require(r<=d and d.year==2026 and d.month in months,"NC exemption date period")
+            require(d.year==2026 and d.month in months,"NC exemption date period")
             require(request.casefold() in {"exemption","no review"} and approved.casefold() in {"yes","no"},"NC exemption response domain")
             require(bool(description) and len(description)<=15000,"NC exemption description bound")
             fs="single_six_digit_fid" if re.fullmatch(r"[0-9]{6}",fid) else "missing" if not fid else "unresolved_fid_literal"
@@ -86,11 +116,12 @@ def summarize(rows,topics,months=MONTHS):
     require(rows and len(rows)<=MAX_ROWS and [r[0] for r in rows]==list(range(1,len(rows)+1)),"NC exemption ordinal coverage")
     require({int(r[1][-2:]) for r in rows}==months,"NC exemption projected month coverage")
     for ordinal,month,record,fid,fs,county,received,response,request,approved in rows:
-        require(re.fullmatch(r"[0-9]{1,9}",record) and response.startswith(month+"-") and month.startswith("2026-") and received<=response,"NC exemption retained key/date")
+        require(re.fullmatch(r"[0-9]{1,9}",record) and response.startswith(month+"-") and month.startswith("2026-"),"NC exemption retained key/date")
         require(fs in {"single_six_digit_fid","missing","unresolved_fid_literal"} and ((fs=="single_six_digit_fid" and isinstance(fid,str) and re.fullmatch(r"[0-9]{6}",fid)) or (fs!="single_six_digit_fid" and fid is None)),"NC exemption retained FID")
         require(county in {"reported","missing"} and request.casefold() in {"exemption","no review"} and approved.casefold() in {"yes","no"},"NC exemption retained response")
     require(len(topics)==len(set(topics)) and all(type(i) is int and 1<=i<=len(rows) and t in TOPICS for i,t in topics),"NC exemption topic domain")
     return {"stored_rows":len(rows),"response_rows_by_month":dict(Counter(r[1] for r in rows)),
+      "received_after_response_rows":sum(r[6]>r[7] for r in rows),
       "reported_requests":dict(Counter(r[8] for r in rows)),"reported_approved":dict(Counter(r[9] for r in rows)),
       "fid_value_states":dict(Counter(r[4] for r in rows)),"county_value_states":dict(Counter(r[5] for r in rows)),
       "distinct_record_num_literals":len({r[2] for r in rows}),"repeated_record_num_rows":len(rows)-len({r[2] for r in rows}),
@@ -151,7 +182,7 @@ def diagnose_markup(text):
 
 def acquire():
     raw,encoding=get(); decoded=raw.decode(encoding,errors="strict")
-    try: rows,topics=parse(decoded)
+    try: rows,topics=parse(decoded,known_edition=hashlib.sha256(raw).hexdigest()=="fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b")
     except ValueError:
         print("FACILITYSIGNAL_NC_EXEMPTION_MARKUP_DIAGNOSTIC",json.dumps({"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),**diagnose_markup(decoded)},sort_keys=True),flush=True)
         raise
