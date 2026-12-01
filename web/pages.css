@@ -237,3 +237,14 @@ aside nav>.nav-group{border-top:1px solid #345064;margin-top:3px;padding-top:3px
 #app .county-reference-results tbody th[scope="row"]{background:transparent;color:inherit;font:inherit;text-transform:none;letter-spacing:normal;font-weight:650}
 .county-reference-identity{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px;white-space:nowrap}
 @media(max-width:540px){.county-planning-reference .toolbar label{flex:1 1 100%}.county-planning-reference .toolbar button{width:100%}#app .county-reference-results th,#app .county-reference-results td{padding:8px}}
+
+/* Portfolio evidence only: keep all eight record columns legible at intermediate widths. */
+#app :is(.portfolio-evidence-summary,.portfolio-evidence-geography,.portfolio-evidence-citations,.portfolio-evidence-records) table{table-layout:auto}
+#app .portfolio-evidence-summary table{min-width:620px!important}
+#app .portfolio-evidence-geography table{min-width:420px!important}
+#app .portfolio-evidence-citations table{min-width:660px!important}
+#app .portfolio-evidence-records table{min-width:1000px!important}
+#app :is(.portfolio-evidence-summary,.portfolio-evidence-geography,.portfolio-evidence-citations,.portfolio-evidence-records) :is(th,td){overflow-wrap:normal;word-break:normal}
+#app .portfolio-evidence-records :is(th,td):first-child{min-width:210px;overflow-wrap:break-word}
+#app .portfolio-evidence-records :is(th,td):nth-child(n+2){min-width:98px}
+#app .portfolio-evidence-records :is(th,td):nth-child(3){min-width:82px}
