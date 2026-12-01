@@ -172,7 +172,7 @@ def source_matches(rec,pin,national):
         if pin["kind"]=="aggregate":
             require(proof["same_edition_projection_parity"] is True and proof["publisher_downloads"]==1 and proof["raw_source_sha256"]==pin["source_sha256"] and z["restored_aggregate_rows"]==1 and z["source_rows_screened"]==pin["screened_observations"] and s["site_or_system_rows_retained"]==0,"shared edition aggregate scope")
         else:
-            require(pin["key"]=="nc-con-2026-decisions" and pin["kind"]=="publisher" and z["restored_rows"]==s["stored_rows"]==pin["observations"] and s["confirmed_current_projects"]==s["confirmed_facility_links"]==s["confirmed_installed_units"]==s["raw_facility_names_descriptions_contacts_addresses_retained"]==0 and sum(s["reported_decisions"].values())==s["stored_rows"] and sum(s["description_mention_counts"].values())==s["description_mention_rows"],"NC CON decision scope")
+            require(pin["key"]=="nc-con-2026-decisions" and pin["kind"]=="publisher" and z["restored_decision_rows"]==s["stored_rows"]==pin["observations"] and z["restored_description_mentions"]==s["description_mention_rows"] and s["confirmed_current_projects"]==s["confirmed_facility_links"]==s["confirmed_installed_units"]==s["raw_facility_names_descriptions_contacts_addresses_retained"]==0 and sum(s["reported_decisions"].values())==s["stored_rows"] and sum(s["description_mention_counts"].values())==s["description_mention_rows"],"NC CON decision scope")
     # Exact source-specific receipt pins preserve independently recovered evidence.
     exact={"census-hospital-range-geography-candidates":"census_hospital_geography_archive_20261130.json",
            "fema-nri-county-context":"fema_nri_county_archive_20261130.json"}
