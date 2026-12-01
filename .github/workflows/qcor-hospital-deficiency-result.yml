@@ -1,0 +1,22 @@
+name: CMS hospital deficiency count bounded result probe
+on:
+  pull_request:
+    paths:
+      - scripts/probe_qcor_hospital_deficiency_result.py
+      - tests/test_probe_qcor_hospital_deficiency_result.py
+      - .github/workflows/qcor-hospital-deficiency-result.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_probe_qcor_hospital_deficiency_result.py -v
+      - run: python -m scripts.probe_qcor_hospital_deficiency_result --actual

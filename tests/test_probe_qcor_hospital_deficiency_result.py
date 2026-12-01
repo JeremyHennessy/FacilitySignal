@@ -1,0 +1,23 @@
+import unittest
+from urllib.parse import parse_qs
+from scripts import probe_qcor_hospital_deficiency_result as m
+
+class ResultContractTests(unittest.TestCase):
+    def fixture(self):
+        return b'<form action="/Deficiency_Count_Hospitals" method="post"><input type="hidden" name="token" value="fixture-secret"><input type="checkbox" name="uncorrected" value="Y"><select name="year_type"><option value="FY">Fiscal Year</option><option value="CY">Calendar Year</option></select><select name="begin_year"><option value="2025">2025</option></select><select name="end_year"><option value="2025">2025</option></select><select name="other"><option selected value="all">All</option></select></form>'
+    def test_explicit_year_and_correction_filter(self):
+        q=parse_qs(m.form_body(self.fixture()).decode())
+        self.assertEqual(q["year_type"],["CY"])
+        self.assertEqual(q["begin_year"],["2025"])
+        self.assertEqual(q["end_year"],["2025"])
+        self.assertEqual(q["uncorrected"],["Y"])
+        self.assertEqual(q["other"],["all"])
+    def test_fail_closed_when_explicit_year_unavailable(self):
+        with self.assertRaises(ValueError):m.form_body(self.fixture().replace(b'2025',b'2024'))
+    def test_report_metadata_contains_no_row_values(self):
+        r=m.result_contract(b'<table><tr><th>State</th><th>Deficiency Count</th></tr><tr><td>fixture-state</td><td>17</td></tr></table>',"0"*64)
+        self.assertEqual(r["deficiency_header_candidates"],1)
+        self.assertEqual(r["retained_source_rows"],0)
+        self.assertNotIn("fixture-state",str(r))
+        self.assertFalse(r["public_promotion"])
+if __name__=="__main__":unittest.main()
