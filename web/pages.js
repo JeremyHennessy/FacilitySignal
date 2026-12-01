@@ -1083,7 +1083,7 @@ function certificationCoverage(){title("Certifications & laboratories","Qualifie
 
 const profileSections=[["summary","Summary"],["services","Services & capacity"],["compliance","Compliance evidence"],["location","Location & peers"],["sources","Sources & coverage"]];
 function localResearchReturn(hash){
-    if(typeof hash!=="string"||hash.length>1600||!/^#(?:facilities|citations|capacity|historical-capacity|search|advanced|dialysis-services|hha-services|nursing-portfolios|equipment-environment)(?:\?|$)/.test(hash))return "";
+    if(typeof hash!=="string"||hash.length>1600||!/^#(?:facilities|citations|capacity|historical-capacity|search|advanced|dialysis-services|hha-services|nursing-portfolios|equipment-environment|portfolio-evidence)(?:\?|$)/.test(hash))return "";
     return hash
 }
 function profileHref(s,r,f){
@@ -2677,7 +2677,7 @@ function savedPortfolio(p){
         ["source","source_identifier","reported_name_at_save","reported_state","saved_source_release","current_published_release","evidence_scope"],
         ...filtered.map(r=>[r.source,r.ccn,r.name,r.state,r.release,providerSources().find(s=>s.key===r.source)?.release||"Unavailable","Saved public source record; not a unique property or an inferred ownership relationship"])
     ]));
-    app.append(add(el("div",undefined,"links portfolio-compare-controls"),compare,compareStatus,exportList));
+    app.append(add(el("div",undefined,"links portfolio-compare-controls"),compare,compareStatus,exportList,anchor("Investigate portfolio evidence",route("portfolio-evidence",{source:p.source,state:p.state,return:previous}))));
     const grid=el("div",undefined,"metrics"),groups=new Map();
     for(const r of filtered)groups.set(r.source,(groups.get(r.source)||0)+1);
     for(const [source,n] of groups)grid.append(capacityMetric(names[source],n,"Saved source records (not unique sites)"));
@@ -2690,6 +2690,92 @@ function savedPortfolio(p){
     }));
     results.classList.add("portfolio-results");results.setAttribute("aria-label","Saved facility source records; scroll horizontally if needed");
     app.append(grid,el("p","Scroll the saved records table horizontally to view source dates and actions.","portfolio-scroll-hint intro"),results,el("p","Source names and dates are saved snapshots. Open profiles to re-check current published source records; no identity merge or update is inferred.","intro"));
+}
+
+// Exact published source evidence for the filtered local portfolio, not
+// a risk score, physical property inventory or inferred ownership report.
+async function portfolioEvidence(p,signal,epoch){
+    title("Portfolio evidence report","Investigate saved source records and dated evidence. Scroll tables horizontally if needed. Unavailable or missing evidence is not a zero count or a risk conclusion.");
+    const previous=localResearchReturn(p.return),back=route("saved-portfolio",{source:p.source,state:p.state,return:previous&&previous.startsWith("#advanced?")?previous:""});
+    app.append(add(el("div",undefined,"links"),anchor("Back to saved portfolio",back)));
+    let selected;
+    try{
+        if(p.source&&!providerSources().some(s=>s.key===p.source)||p.state&&!states.includes(p.state))throw Error("Invalid report filter");
+        selected=readPortfolio().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
+    }catch(e){app.append(el("div","Portfolio unavailable or invalid filter; no records changed.","error"));return}
+    app.append(el("p",N.format(selected.length)+" saved source records · "+(p.source?names[p.source]:"All categories")+" · "+(p.state||"All jurisdictions"),"intro portfolio-evidence-scope"));
+    if(!selected.length){app.append(el("div","No saved source records match this report scope.","empty"));return}
+    const loading=el("div","Resolving exact public records and historical evidence…","notice");loading.setAttribute("role","status");app.append(loading);
+    const keys=new Set(selected.map(r=>r.source)),hasNursing=keys.has("nursing");
+    if(hasNursing){keys.add("nursing-health");keys.add("nursing-fire")}
+    const datasets=new Map();
+    await Promise.all([...keys].map(async key=>{
+        const s=lock.sources.find(s=>s.family==="care-compare"&&s.key===key);
+        try{
+            if(!s)throw Error("Missing source definition");
+            const pack=await loadShard(s,signal),byKey=new Map();
+            for(const r of pack.records){
+                const k=institutionalKey(r),prior=byKey.get(k)||[];prior.push(r);byKey.set(k,prior);
+            }
+            datasets.set(key,{s,byKey,available:true});
+        }catch(e){datasets.set(key,{s,available:false})}
+    }));
+    if(epoch!==sequence||signal.aborted)return;
+    function match(key,r){
+        const d=datasets.get(key),release=d?.s?.release||"";
+        if(!d?.available)return {state:"Source unavailable",record:null,release};
+        const found=d.byKey.get(r.state+":"+r.ccn)||[];
+        if(found.length!==1)return {state:found.length?"Multiple matches":"No matching record",record:null,release};
+        return {state:"Exact match",record:found[0],release};
+    }
+    const rows=selected.map(saved=>{
+        const m=match(saved.source,saved),unit=capacityUnits[saved.source]?.label||"",capacity=m.record&&unit?publicCapacity(m.record):null;
+        const capacityState=!unit?"Not applicable":!m.record?"Provider unresolved":capacity===null?"Not reported / nonnumeric":"Reported";
+        const evidence=key=>{
+            const release=datasets.get(key)?.s?.release||"";
+            if(saved.source!=="nursing")return {state:"Not applicable",value:null,release:""};
+            if(!m.record)return {state:"Provider unresolved",value:null,release};
+            const c=match(key,saved);
+            return {state:c.record?"Matched historical group":c.state,value:c.record?c.record.citation_rows:null,release:c.release};
+        };
+        return {saved,m,unit,capacity,capacityState,health:evidence("nursing-health"),fire:evidence("nursing-fire")};
+    });
+    const exact=rows.filter(x=>x.m.record).length,unavailable=rows.filter(x=>x.m.state==="Source unavailable").length;
+    loading.replaceWith(el("p",N.format(exact)+" of "+N.format(rows.length)+" exact published source records resolved · "+N.format(unavailable)+" provider records affected by source unavailability.","intro portfolio-evidence-status"));
+    const groups=new Map(),geo=new Map();
+    for(const x of rows){
+        if(!groups.has(x.saved.source))groups.set(x.saved.source,[]);
+        groups.get(x.saved.source).push(x);
+        const g=geo.get(x.saved.state)||[0,0];g[0]++;if(x.m.record)g[1]++;geo.set(x.saved.state,g);
+    }
+    const summary=table(["Category","Saved records","Exact matches","Capacity coverage","Reported capacity sum"],[...groups].map(([source,list])=>{
+        const known=list.filter(x=>x.capacity!==null),unit=capacityUnits[source]?.label||"",total=known.reduce((n,x)=>n+x.capacity,0);
+        return [names[source],N.format(list.length),N.format(list.filter(x=>x.m.record).length),unit?N.format(known.length)+" of "+N.format(list.length):"Not applicable",unit&&known.length&&Number.isSafeInteger(total)?N.format(total)+" "+unit.toLowerCase():unit?"Unavailable":"Not applicable"];
+    }));
+    summary.classList.add("portfolio-evidence-summary");
+    const geography=table(["Reported jurisdiction","Saved records","Exact matches"],[...geo].sort(([a],[b])=>a.localeCompare(b)).map(([state,g])=>[anchor(state,route("geography",{state,source:p.source||"all"})),...g.map(n=>N.format(n))]));
+    geography.classList.add("portfolio-evidence-geography");
+    app.append(el("h2","Coverage and reported capacity"),summary,el("p","Sums include only exact resolved records with a reported number, in separate source units. They are not unique physical inventories.","intro"),el("h2","Geographic concentration"),geography);
+    if(hasNursing){
+        const n=rows.filter(x=>x.saved.source==="nursing");
+        const ct=table(["Historical evidence","Source release","Matched groups","Unresolved / missing","Matched citation rows"],["health","fire"].map(k=>{
+            const known=n.filter(x=>x[k].value!==null),total=known.reduce((s,x)=>s+x[k].value,0);
+            return [k==="health"?"Nursing health citations":"Nursing fire citations",n[0][k].release||"Unavailable",N.format(known.length)+" of "+N.format(n.length),N.format(n.length-known.length),known.length?N.format(total):"Unavailable"];
+        }));
+        ct.classList.add("portfolio-evidence-citations");
+        app.append(el("h2","Historical nursing citation coverage"),ct,el("p","Only matched historical groups contribute to sums. Unmatched providers are unknown, not zero. These are not current outstanding violations or a property risk score.","intro"));
+    }
+    const fields=["Source","CCN","Reported state","Saved name","Saved release","Current source release","Provider lookup","Published name","Reported capacity","Capacity unit","Capacity evidence","Health citation rows","Health evidence","Health release","Fire citation rows","Fire evidence","Fire release","Official provider source","Evidence scope","Facility profile"];
+    const limitation="Source-record report; no unique property, current compliance, legal ownership, current equipment, purchase intent or insurance risk inference. Blank numeric evidence is unknown or not applicable.";
+    const profile=x=>route("detail",{source:x.saved.source,id:x.saved.ccn,state:x.saved.state,return:localResearchReturn(location.hash)});
+    const exported=rows.map(x=>[x.saved.source,x.saved.ccn,x.saved.state,x.saved.name,x.saved.release,x.m.release,x.m.state,x.m.record?.name||"",x.capacity,x.unit,x.capacityState,x.health.value,x.health.state,x.health.release,x.fire.value,x.fire.state,x.fire.release,datasets.get(x.saved.source)?.s?linkSource(datasets.get(x.saved.source).s):"",limitation,new URL(profile(x),location.href).href]);
+    const valueCell=x=>x.value===null?x.state:N.format(x.value)+" historical rows";
+    const results=table(["Saved provider / CCN","Category","Reported state","Record lookup","Reported capacity","Historical health rows","Historical fire rows","Current source release"],rows.map(x=>[add(el("div"),anchor(x.saved.name,profile(x)),el("small",x.saved.ccn)),names[x.saved.source],x.saved.state,x.m.state,x.capacity===null?x.capacityState:N.format(x.capacity)+" "+x.unit.toLowerCase(),valueCell(x.health),valueCell(x.fire),x.m.release||"Unavailable"]));
+    results.classList.add("portfolio-evidence-records");
+    results.setAttribute("aria-label","Portfolio evidence records; scroll horizontally for evidence columns");
+    const exportButton=el("button","Export portfolio evidence CSV");exportButton.type="button";
+    exportButton.addEventListener("click",()=>downloadResearchCsv("facilitysignal-portfolio-evidence.csv",[fields,...exported]));
+    app.append(el("h2","Facility evidence"),add(el("div",undefined,"links"),exportButton),el("p","Export includes only these "+N.format(rows.length)+" saved source records, with dated evidence and explicit missingness. Scroll horizontally for all columns.","intro"),results,el("div",limitation,"notice"));
 }
 
 // A report can return only to an exact, same-form comparison of saved source records.
@@ -2958,7 +3044,7 @@ async function procurementResearch(signal,epoch){
 
 function coverageView(view){const own=view==="ownership",items=byFamily(own?"pecos":"qcor");title(own?"Ownership evidence coverage":"Hospital survey coverage",own?"Aggregate PECOS qualification only. Individual ownership records and organizational projections are not published on this public site.":"QCOR survey rows include tags, memos, repeated projections and historical evidence. Correction status is unknown; narrative and row-level workbook data are not published here.");app.append(historicalNote());if(own){app.append(add(el("div",undefined,"links"),anchor("Nursing portfolio research",route("nursing-portfolios"))));const group=el("div",undefined,"metrics");for(const [label,prefix] of [["Hospital enrollment evidence","hospital"],["Skilled nursing enrollment evidence","snf"]]){const family=items.filter(s=>s.key.startsWith(prefix+"-"));const enroll=family.filter(s=>s.key.endsWith("-enrollment")),roles=family.filter(s=>s.key.endsWith("-owner")),changes=family.filter(s=>s.key.endsWith("-chow"));group.append(capacityMetric(label,aggregate(enroll),"Historical source enrollment rows"),capacityMetric(prefix==="hospital"?"Hospital organizational roles":"SNF organizational roles",aggregate(roles),"Organization role source rows; not unique owners"),capacityMetric(prefix==="hospital"?"Hospital ownership changes":"SNF ownership changes",aggregate(changes),"Historical CHOW source rows"))}app.append(group,el("p","Organization research requires a source-family enrollment ID and provider PAC ID relationship, with separate CCN/state corroboration. Individual source relationships remain local-only; no public portfolio can be inferred from these aggregate counts.","intro"))}app.append(table(["Source","Release period","Historical retained rows","Evidence"],sourceRows(items)),el("div",own?"Exact CCN and state candidates do not establish controlling ownership, physical property title, complete portfolios or current operational responsibility.":"Use the official QCOR report for source research. This site does not publish or infer active hospital violations.","notice"))}
 function sourceRegister(p){title("Source register","Discovered sources, historical qualification, and reuse review are separate. A listed source is not necessarily loaded or publicly searchable.");const f=el("form",undefined,"toolbar");f.append(input("Filter source names, publishers or jurisdiction","q",p.q),el("button","Filter"));f.addEventListener("submit",e=>{e.preventDefault();location.hash=route("sources",Object.fromEntries(new FormData(f)))});app.append(f);let overlay=new Map(coverage.sources.map(s=>[s.id,s]));let q=(p.q||"").toLowerCase();let rows=register.sources.filter(s=>!q||[s.id,s.source,s.publisher,s.jurisdiction,s.category].some(x=>String(x).toLowerCase().includes(q)));let page=Math.max(1,Math.min(Math.ceil(rows.length/pageSize)||1,Number(p.page)||1));app.append(el("p",N.format(rows.length)+" source entries · original register preserved"));const results=table(["Source","Jurisdiction","Qualification","Reuse review","Evidence"],rows.slice((page-1)*pageSize,page*pageSize).map(s=>[s.id+" · "+s.source,s.jurisdiction,overlay.get(s.id)?.private_archive_evidence?.display_status||(s.id==="FS-044"&&overlay.get(s.id)?.status==="partial_structural_qualification"?"Structural screening only":overlay.get(s.id)?.status)||"Discovered / not tested",s.id==="FS-044"&&overlay.get(s.id)?.reuse_review==="publisher_public_domain"?"Publisher public domain":overlay.get(s.id)?.reuse_review||s.reuse_review,safeExternal(s.source_url)?anchor("Publisher source",safeExternal(s.source_url),true):"See register"]));results.classList.add("source-register-table");results.setAttribute("aria-label","Source register results, scroll horizontally for all columns");app.append(el("p","Scroll horizontally to see all source evidence columns.","source-register-scroll-hint"),results);const pager=el("div",undefined,"pager");if(page>1)pager.append(anchor("Previous",route("sources",{...p,page:page-1})));if(page*pageSize<rows.length)pager.append(anchor("Next",route("sources",{...p,page:page+1})));app.append(pager)}
-async function render(){if(!lock)return;if(active)active.abort();active=new AbortController();const {view,p}=read(),epoch=++sequence;for(const a of document.querySelectorAll("nav[aria-label='Primary navigation'] a")){if(a.getAttribute("href")==="#"+(view==="compare"?"saved-portfolio":view==="detail"?"facilities":view==="historical-capacity"?"capacity":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}if(view==="overview")overview();else if(view==="search")await unifiedSearch(p,active.signal,epoch);else if(view==="advanced")await advancedResearch(p,active.signal,epoch);else if(view==="industry")industryResearch(p);else if(view==="procurement")await procurementResearch(active.signal,epoch);else if(view==="saved-portfolio")savedPortfolio(p);else if(view==="compare")await compareFacilities(p,active.signal,epoch);else if(view==="geography")await geography(p,active.signal,epoch);else if(view==="capacity")await capacityExplorer(p,active.signal,epoch);else if(view==="historical-capacity")await historicalCapacityDiscovery(p,active.signal,epoch);else if(view==="dialysis-services")await dialysisServices(p,active.signal,epoch);else if(view==="hha-services")await hhaServices(p,active.signal,epoch);else if(["services","compliance-research","equipment-environment","data-evidence","nursing-portfolios","hospital-infrastructure","financial-research"].includes(view))await intelligence(view,active.signal,epoch);else if(["facilities","citations"].includes(view))await directory(view,p,active.signal,epoch);else if(view==="certifications")certificationCoverage();else if(view==="detail")await detail(p,active.signal,epoch);else if(["ownership","hospital-surveys"].includes(view))coverageView(view);else if(view==="sources")sourceRegister(p);else title("Page not found","Choose an available workspace from navigation.");}
+async function render(){if(!lock)return;if(active)active.abort();active=new AbortController();const {view,p}=read(),epoch=++sequence;for(const a of document.querySelectorAll("nav[aria-label='Primary navigation'] a")){if(a.getAttribute("href")==="#"+((view==="compare"||view==="portfolio-evidence")?"saved-portfolio":view==="detail"?"facilities":view==="historical-capacity"?"capacity":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}if(view==="overview")overview();else if(view==="search")await unifiedSearch(p,active.signal,epoch);else if(view==="advanced")await advancedResearch(p,active.signal,epoch);else if(view==="industry")industryResearch(p);else if(view==="procurement")await procurementResearch(active.signal,epoch);else if(view==="saved-portfolio")savedPortfolio(p);else if(view==="portfolio-evidence")await portfolioEvidence(p,active.signal,epoch);else if(view==="compare")await compareFacilities(p,active.signal,epoch);else if(view==="geography")await geography(p,active.signal,epoch);else if(view==="capacity")await capacityExplorer(p,active.signal,epoch);else if(view==="historical-capacity")await historicalCapacityDiscovery(p,active.signal,epoch);else if(view==="dialysis-services")await dialysisServices(p,active.signal,epoch);else if(view==="hha-services")await hhaServices(p,active.signal,epoch);else if(["services","compliance-research","equipment-environment","data-evidence","nursing-portfolios","hospital-infrastructure","financial-research"].includes(view))await intelligence(view,active.signal,epoch);else if(["facilities","citations"].includes(view))await directory(view,p,active.signal,epoch);else if(view==="certifications")certificationCoverage();else if(view==="detail")await detail(p,active.signal,epoch);else if(["ownership","hospital-surveys"].includes(view))coverageView(view);else if(view==="sources")sourceRegister(p);else title("Page not found","Choose an available workspace from navigation.");}
 $("global-search").addEventListener("submit",e=>{e.preventDefault();let q=$("global-q").value.trim();location.hash=route("search",{field:/^\d{5}$/.test(q)?"zip":/^(?=.*[0-9])[A-Za-z0-9]{6}$/.test(q)?"id":"name",q})});
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("workspace").focus()});
 const mobileSelect=$("mobile-route"),primaryNav=document.querySelector("nav[aria-label='Primary navigation']");
@@ -2966,7 +3052,7 @@ for(const item of primaryNav.children){
     if(item.matches("a")){const o=el("option",item.textContent);o.value=item.getAttribute("href");mobileSelect.append(o)}
     else if(item.matches("details")){const group=el("optgroup");group.label=item.querySelector("summary").textContent;for(const a of item.querySelectorAll("a")){const o=el("option",a.textContent);o.value=a.getAttribute("href");group.append(o)}mobileSelect.append(group)}
 }
-function syncMobileRoute(){const {view}=read();const target=view==="detail"?"#facilities":view==="compare"?"#saved-portfolio":view==="historical-capacity"?"#capacity":"#"+view;
+function syncMobileRoute(){const {view}=read();const target=view==="detail"?"#facilities":(view==="compare"||view==="portfolio-evidence")?"#saved-portfolio":view==="historical-capacity"?"#capacity":"#"+view;
     const activeLink=[...primaryNav.querySelectorAll("a")].find(a=>a.getAttribute("href")===target);
     for(const group of primaryNav.querySelectorAll("details"))group.open=!!activeLink&&group.contains(activeLink);
     if([...mobileSelect.options].some(o=>o.value===target))mobileSelect.value=target;
