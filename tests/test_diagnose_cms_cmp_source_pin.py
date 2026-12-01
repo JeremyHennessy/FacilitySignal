@@ -28,6 +28,11 @@ class PinDiagnosticTests(unittest.TestCase):
         self.assertEqual(s["failed_existing_guard"],1)
         self.assertEqual(s["nonexclusive_failure_flags"],{"query_present":1})
         self.assertNotIn("private",str(s))
+    def test_extensionless_route_scope(self):
+        self.assertEqual(d.extensionless_document_url("/files/document/example-notice"),"https://www.cms.gov/files/document/example-notice")
+        for href in ("https://example.test/files/document/example","/files/document/example.pdf","/files/document/a%2fb","/files/document/example?token=secret"):
+            self.assertIsNone(d.extensionless_document_url(href))
+        self.assertEqual(d.verify_extensionless_heads(b"changed")["head_requests"],0)
     def test_invalid_reference_is_not_accepted(self):
         r=d.inspect(b"not a report")
         self.assertFalse(r["reference_contract_pass"])

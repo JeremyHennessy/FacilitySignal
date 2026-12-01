@@ -6,6 +6,7 @@ import re
 from collections import Counter
 from urllib.parse import urlsplit, urljoin
 from urllib.error import HTTPError, URLError
+from urllib.request import Request, build_opener, HTTPRedirectHandler
 from scripts import archive_cms_cmp_notice_index as archive
 
 SAFE = {"official index response":"response_identity_or_media",
@@ -55,6 +56,50 @@ def reference_shapes(raw):
     return {"status":"AGGREGATE_ONLY","references":total,"failed_existing_guard":failed,
             "passed_existing_guard":counts["existing_guard_pass"],"nonexclusive_failure_flags":dict(sorted(flags.items()))}
 
+OBSERVED_DIGEST="0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6"
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        return None
+
+def extensionless_document_url(href):
+    if not isinstance(href,str) or len(href)>512:return None
+    try:u=urlsplit(urljoin(archive.structural.URL,href))
+    except ValueError:return None
+    if (u.scheme=="https" and u.netloc=="www.cms.gov" and not u.query and not u.fragment
+            and re.fullmatch(r"/files/document/[A-Za-z0-9_-]{1,200}",u.path)):
+        return u.geturl()
+    return None
+
+def verify_extensionless_heads(raw):
+    if hashlib.sha256(raw).hexdigest()!=OBSERVED_DIGEST:
+        return {"status":"SOURCE_DIGEST_CHANGED","head_requests":0}
+    p=archive.NoticeTables();p.feed(raw.decode("utf-8",errors="strict"));p.close()
+    matches=[t for t in p.tables if t["rows"] and t["rows"][0]==archive.structural.HEADER]
+    if len(matches)!=1:return {"status":"TABLE_SCOPE_STOP","head_requests":0}
+    rejected=[];passed=0
+    for _,_,href,_ in p.links[id(matches[0])]:
+        try:archive.valid_url(href);passed+=1
+        except ValueError:rejected.append(extensionless_document_url(href))
+    if passed!=27 or len(rejected)!=2 or None in rejected or len(set(rejected))!=2:
+        return {"status":"REFERENCE_SHAPE_STOP","head_requests":0}
+    out=[];opener=build_opener(NoRedirect())
+    for url in rejected:
+        try:
+            req=Request(url,method="HEAD",headers={"Accept":"application/pdf","User-Agent":"FacilitySignal research qualification"})
+            with opener.open(req,timeout=30) as response:
+                ok=response.geturl()==url and response.status==200 and response.headers.get_content_type()=="application/pdf"
+                out.append({"status":"PDF_MEDIA_CONFIRMED" if ok else "MEDIA_OR_ORIGIN_STOP",
+                            "url_sha256":hashlib.sha256(url.encode()).hexdigest(),"http_status":response.status})
+        except HTTPError as e:
+            out.append({"status":"HTTP_STOP","http_status":e.code})
+            break
+        except Exception:
+            out.append({"status":"TRANSPORT_STOP"})
+            break
+    return {"status":"HEADS_VERIFIED" if len(out)==2 and all(x["status"]=="PDF_MEDIA_CONFIRMED" for x in out) else "HEADS_NOT_QUALIFIED",
+            "head_requests":len(out),"results":out,"pdf_bodies_retrieved":0}
+
 def inspect(raw):
     result = {"status":"PROBE_ONLY","source_sha256":hashlib.sha256(raw).hexdigest(),
               "source_bytes":len(raw),"prior_digest_matches":hashlib.sha256(raw).hexdigest()==archive.PRIOR_DIGEST,
@@ -74,6 +119,7 @@ def inspect(raw):
         result["reference_stop_reason"]=REFERENCE_REASONS.get(str(e),"structural_or_other_guard")
         if result["reference_stop_reason"]=="reference_url_domain":
             result["reference_shapes"]=reference_shapes(raw)
+            result["extensionless_head_probe"]=verify_extensionless_heads(raw)
     except Exception:
         result["reference_contract_pass"]=False
         result["reference_stop_reason"]="unclassified"
