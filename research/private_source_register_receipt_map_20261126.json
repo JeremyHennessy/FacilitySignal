@@ -131,17 +131,19 @@
       "consolidated_audit_run": null
     },
     "FS-063": {
-      "status": "private_aggregate_partial",
+      "status": "private_archive_partial",
       "keys": [
         "epa-frs-healthcare-aggregate",
         "epa-sdwa-aggregate",
         "epa-rcra-healthcare-aggregate",
-        "epa-npdes-part1-healthcare-aggregate"
+        "epa-npdes-part1-healthcare-aggregate",
+        "epa-echo-air-emissions-institutional-history"
       ],
-      "limit": "Selected program/sector aggregates only; not all ECHO datasets. Three refreshed EPA aggregate editions independently recovered; historical editions overlap and are not distinct sites.",
-      "display_status": "Private aggregates (partial)",
-      "archive_readback_run": 46554531727,
-      "consolidated_audit_run": null
+      "limit": "Selected program/sector aggregates, plus 14,073 independently recovered ECHO annual emissions observations for 94 of 420 pinned institutional FRS registry keys. 14,046 EIS and 27 E-GGRT observations; 27 native unit literals unqualified, no conversion or cross-program totals. Historical candidate records, not distinct sites, confirmed healthcare property, exposure, current compliance, or installed equipment. Public reuse pending; not full ECHO coverage.",
+      "display_status": "Private emissions candidates",
+      "archive_readback_run": 46600197105,
+      "consolidated_audit_run": null,
+      "qualification": "private_program_history_candidates_qualified"
     },
     "FS-064": {
       "status": "private_aggregate_partial",

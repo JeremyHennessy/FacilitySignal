@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 76,
-    "source_observations": 118147901,
+    "publisher_releases": 77,
+    "source_observations": 118161974,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 270,
-    "payload_bytes": 10972041682,
+    "payload_files": 272,
+    "payload_bytes": 10973711110,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -21,10 +21,10 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 21,
+    "private_archive_partial": 22,
     "no_pinned_source_projection": 120,
     "extension_private_projection": 16,
-    "private_aggregate_partial": 2,
+    "private_aggregate_partial": 1,
     "private_aggregate_archived": 2,
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
@@ -1608,8 +1608,8 @@
       "source": "ECHO data downloads",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "private_aggregate_partial",
+      "qualification": "private_program_history_candidates_qualified",
+      "storage": "private_archive_partial",
       "evidence": [
         {
           "key": "epa-sdwa-aggregate",
@@ -1666,9 +1666,16 @@
           "observations": 0,
           "screened_observations": 7121281,
           "receipt_run": 46554531727
+        },
+        {
+          "key": "epa-echo-air-emissions-institutional-history",
+          "source_sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae",
+          "kind": "publisher",
+          "observations": 14073,
+          "receipt_run": 46600197105
         }
       ],
-      "limit": "Selected program/sector aggregates only; not all ECHO datasets. Three refreshed EPA aggregate editions independently recovered; historical editions overlap and are not distinct sites.",
+      "limit": "Selected program/sector aggregates, plus 14,073 independently recovered ECHO annual emissions observations for 94 of 420 pinned institutional FRS registry keys. 14,046 EIS and 27 E-GGRT observations; 27 native unit literals unqualified, no conversion or cross-program totals. Historical candidate records, not distinct sites, confirmed healthcare property, exposure, current compliance, or installed equipment. Public reuse pending; not full ECHO coverage.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3537,12 +3544,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "e4625ff28ca346eee30a51ac4fd43c348c0cd925",
+  "baseline_commit": "daca5ed870a9814e9118599268d911efffbb093d",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "5785e6c2f8093f5467e48e8c9682076877cda7fe",
-    "research/azure_archive_inventory_20261126.json": "e27685cc65acbc5a873c55ac1ac342213fcb42cf",
-    "research/private_source_register_receipt_map_20261126.json": "47a03509524fe9e585441d8b3e9426c8d9c82ba0",
+    "research/coverage_status.json": "51ab4072388fb72a2e9d2aed5bb8abb73ab15689",
+    "research/azure_archive_inventory_20261126.json": "2858fbad5976da3097cd685bbd611f427b8350b7",
+    "research/private_source_register_receipt_map_20261126.json": "275009d9b8d2c35831e2a692dbb0fa429aafe24b",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
@@ -3578,7 +3585,8 @@
     "Exact independent recovery receipts: five refreshed aggregate editions, five unchanged candidate editions, one NC CON source-native edition; six new receipts, 12 additional payloads.",
     "266-file consolidated metadata audit 46556015114 PASS, all 92 source-register screenshots byte-identical to inspected candidate and main candidate; general and broad live gates passed. Edition-aware monitor actual run 46556744436 verified five historical receipts separately; CMS denial retained without request. FS-114 live publisher 403 (46557070171), no archive receipt.",
     "DOL OSHA enforcement refresh 46556788418 / 142333941301 independently restored exact new aggregate receipt; 18,513,154 screened source rows; no retained event rows or identifiers; prior edition preserved. 268-file audit pending.",
-    "268-file metadata audit 46558049439 / 142338173722 PASS; NC no-review/exemption 46584475241 / 142426959332 recovered 246 observations and two payloads. Cross-register FID overlap 46584893648 / 142428347659 PASS: 12 exact shared literals, no retained joins. 270-file audit pending."
+    "268-file metadata audit 46558049439 / 142338173722 PASS; NC no-review/exemption 46584475241 / 142426959332 recovered 246 observations and two payloads. Cross-register FID overlap 46584893648 / 142428347659 PASS: 12 exact shared literals, no retained joins. 270-file audit pending.",
+    "270-file metadata audit 46592495246 / 142453705316 PASS; ECHO exact-edition 46600197105 / 142479309670 recovered 14,073 annual observations, 94 exact registry literals, 27 unqualified unit literals. 272-file audit pending. NC licensure workbook structural 46600669186 PASS; header identity unqualified, zero retained rows."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
