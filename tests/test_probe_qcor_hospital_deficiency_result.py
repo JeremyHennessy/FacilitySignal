@@ -14,6 +14,12 @@ class ResultContractTests(unittest.TestCase):
         self.assertEqual(q["other"],["all"])
     def test_fail_closed_when_explicit_year_unavailable(self):
         with self.assertRaises(ValueError):m.form_body(self.fixture().replace(b'2025',b'2024'))
+    def test_unclosed_table_diagnostic_without_cell_values(self):
+        raw=b'<table><tr><td>fixture-private</td></tr><table><tr><td>nested</td></tr></table>'
+        self.assertEqual(m.table_shape_metadata(raw)["closed_tables"],1)
+        self.assertEqual(m.table_shape_metadata(raw)["unclosed_table_depth"],1)
+        self.assertNotIn("fixture-private",str(m.table_shape_metadata(raw)))
+        with self.assertRaisesRegex(ValueError,"table structure bound"):m.result_contract(raw,"0"*64)
     def test_report_metadata_contains_no_row_values(self):
         r=m.result_contract(b'<table><tr><th>State</th><th>Deficiency Count</th></tr><tr><td>fixture-state</td><td>17</td></tr></table>',"0"*64)
         self.assertEqual(r["deficiency_header_candidates"],1)

@@ -121,7 +121,9 @@ def probe(control_diagnostic=False):
                 try:
                     out=report.result_contract(raw_result,hashlib.sha256(raw).hexdigest())
                 except Exception as exc:
-                    return {"status":"BROWSER_QUERY_STOP","stage":stage,"shape_stop_reason":shape_stop(exc),
+                    reason=shape_stop(exc)
+                    metadata=report.table_shape_metadata(raw_result) if reason=="table_structure_bound" else None
+                    return {"status":"BROWSER_QUERY_STOP","stage":stage,"shape_stop_reason":reason,"table_shape_metadata":metadata,
                             "response_bytes":len(raw_result),"response_sha256":hashlib.sha256(raw_result).hexdigest(),
                             "query_submissions":len(posts),"retained_source_rows":0,"azure_writes":0,"public_promotion":False}
                 out["transport"]="publisher_browser_form"

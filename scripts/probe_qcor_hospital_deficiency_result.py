@@ -117,6 +117,17 @@ class Tables(HTMLParser):
         elif tag=="table":self.tables.append(self.stack.pop())
 
 
+def table_shape_metadata(raw):
+    """Bounded aggregate diagnostics only; do not emit cell text or retained records."""
+    require(0<len(raw)<=MAX_RESULT,"result byte bound")
+    parser=Tables();parser.feed(raw.decode("utf-8",errors="strict"));parser.close()
+    return {"closed_tables":len(parser.tables),"unclosed_table_depth":len(parser.stack),
+            "closed_table_row_counts":[len(x["rows"]) for x in parser.tables[:100]],
+            "open_table_row_counts":[len(x["rows"]) for x in parser.stack[:20]],
+            "open_table_pending_row_count":sum(x["row"] is not None for x in parser.stack),
+            "open_table_pending_cell_count":sum(x["cell"] is not None for x in parser.stack)}
+
+
 def result_contract(raw,form_digest):
     require(0<len(raw)<=MAX_RESULT,"result byte bound")
     parser=Tables();parser.feed(raw.decode("utf-8",errors="strict"));parser.close()
