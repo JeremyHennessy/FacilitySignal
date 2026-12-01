@@ -1,0 +1,284 @@
+{
+  "qualification_run_id": 46554507246,
+  "qualification_job_id": 142326058265,
+  "qualified_candidate": "ebc667a3528c854e5ac919a2ff0b6fc7c4778784",
+  "publisher_result": {
+    "catalog": "https://catalog.data.gov/dataset/epa-facility-registry-service-frs-acres",
+    "feature_count": 44762,
+    "grain": "FRS ACRES interest view feature observations; not the full native ACRES property inventory; no current contamination, exposure, risk or remediation attribution",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "public_promotion": false,
+    "retained_feature_rows": 0,
+    "schema": {
+      "editing_info": {
+        "dataLastEditDate": 1796006150486,
+        "lastEditDate": 1796006150486,
+        "schemaLastEditDate": 1796006150486
+      },
+      "fields": [
+        {
+          "alias": "Object ID",
+          "description": "{\"value\":\"Unique identifier for each feature in this ArcGIS Online hosted feature service, practical for optimizing queries, not permanent, may change with each refresh.\",\"fieldValueType\":\"uniqueIdentifier\"}",
+          "length": null,
+          "name": "OBJECTID",
+          "nullable": false,
+          "type": "esriFieldTypeOID"
+        },
+        {
+          "alias": "Registry ID",
+          "description": "{\"value\":\"The identification number assigned by the EPA Facility Registry System to uniquely identify a facility site.\",\"fieldValueType\":\"uniqueIdentifier\"}",
+          "length": 12,
+          "name": "REGISTRY_ID",
+          "nullable": false,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Facility Site Name",
+          "description": "{\"value\":\"The public or commercial name of a facility site (i.e., the full name that commonly appears on invoices, signs, or other business documents, or as assigned by the state when the name is ambiguous).\",\"fieldValueType\":\"nameOrTitle\"}",
+          "length": 150,
+          "name": "PRIMARY_NAME",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Location Address",
+          "description": "{\"value\":\"The address that describes the physical (geographic) location of the front door or main entrance of a facility site, including urban-style street address or rural address.\",\"fieldValueType\":\"locationOrPlaceName\"}",
+          "length": 100,
+          "name": "LOCATION_ADDRESS",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "City Name",
+          "description": "{\"value\":\"The name of the city, town, village or other locality, when identifiable, within whose boundaries (the majority of) the facility site is located. This is not always the same as the city used for USPS mail delivery.\",\"fieldValueType\":\"locationOrPlaceName\"}",
+          "length": 60,
+          "name": "CITY_NAME",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "County Name",
+          "description": "{\"value\":\"The name of the U.S. county or county equivalent in which the facility site is physically located.\",\"fieldValueType\":\"locationOrPlaceName\"}",
+          "length": 35,
+          "name": "COUNTY_NAME",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "County and State FIPS Code ",
+          "description": "{\"value\":\"The Federal Information Processing Standard (FIPS) code identifying the county or county equivalent and the state or state equivalent of the United States where the facility is located.\",\"fieldValueType\":\"uniqueIdentifier\"}",
+          "length": 5,
+          "name": "FIPS_CODE",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "State USPS Code",
+          "description": "{\"value\":\"The U.S. Postal Service abbreviation that represents the state or state equivalent for the U.S. and Canada.\",\"fieldValueType\":\"locationOrPlaceName\"}",
+          "length": 5,
+          "name": "STATE_CODE",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Location Zip Code",
+          "description": "{\"value\":\"The combination of the five digit Zone Improvement Plan (ZIP) code and the four digit extension code (if available) that represents the geographic segment that is a subunit of the ZIP Code, assigned by the U.S. Postal Service to a geographic location; or the postal zone specific to the country, other than the U.S., where the facility site is located.\",\"fieldValueType\":\"locationOrPlaceName\"}",
+          "length": 14,
+          "name": "POSTAL_CODE",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Latitude Measure (NAD83)",
+          "description": "{\"value\":\"The measure of the angular distance on a meridian north or south of the equator standardized to NAD83 horizontal datum. \",\"fieldValueType\":\"coordinate\"}",
+          "length": null,
+          "name": "LATITUDE83",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Longitude Measure (NAD83)",
+          "description": "{\"value\":\"The measure of the angular distance on a meridian east or west of the prime meridian standardized to NAD83 horizontal datum. \",\"fieldValueType\":\"coordinate\"}",
+          "length": null,
+          "name": "LONGITUDE83",
+          "nullable": true,
+          "type": "esriFieldTypeDouble"
+        },
+        {
+          "alias": "Hydrologic Unit Code (HUC) 8-digit ",
+          "description": "{\"value\":\"The 8-digit hydrologic unit code (HUC) that represents a geographic area representing part or all of a surface drainage basin, a combination of drainage basins, or a distinct hydrologic feature.\",\"fieldValueType\":\"uniqueIdentifier\"}",
+          "length": 8,
+          "name": "HUC8_CODE",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Location Accuracy",
+          "description": "{\"value\":\"Estimated ccuracy of the geospatial location in meters; smaller values indicate better location accuracy.\",\"fieldValueType\":\"measurement\"}",
+          "length": null,
+          "name": "ACCURACY_VALUE",
+          "nullable": true,
+          "type": "esriFieldTypeInteger"
+        },
+        {
+          "alias": "Location Collection Method Description",
+          "description": "{\"value\":\"The text that describes the method used to determine the latitude and longitude coordinates for a point on the earth. \",\"fieldValueType\":\"description\"}",
+          "length": 250,
+          "name": "COLLECT_MTH_DESC",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Reference Point Description",
+          "description": "{\"value\":\"Description of the reference point used for the facility's geographic location.\",\"fieldValueType\":\"description\"}",
+          "length": 250,
+          "name": "REF_POINT_DESC",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Record Creation Date",
+          "description": "{\"value\":\"A system-generated value that represents the calendar date and time the corresponding information was first posted to the database.\",\"fieldValueType\":\"dateAndTime\"}",
+          "length": 8,
+          "name": "CREATE_DATE",
+          "nullable": false,
+          "type": "esriFieldTypeDate"
+        },
+        {
+          "alias": "Record Update Date",
+          "description": "{\"value\":\"A system-generated value that represents the most recent calendar date and time the corresponding information was updated in the database.\",\"fieldValueType\":\"dateAndTime\"}",
+          "length": 8,
+          "name": "UPDATE_DATE",
+          "nullable": true,
+          "type": "esriFieldTypeDate"
+        },
+        {
+          "alias": "Last Reported Date",
+          "description": "{\"value\":\"The most recent date the corresponding affiliation data was reported to the Source of Data\",\"fieldValueType\":\"dateAndTime\"}",
+          "length": 8,
+          "name": "LAST_REPORTED_DATE",
+          "nullable": true,
+          "type": "esriFieldTypeDate"
+        },
+        {
+          "alias": "Facility URL",
+          "description": "{\"value\":\"Web link to the EPA Facility Registry Service page for detailed facility information.\",\"fieldValueType\":\"description\"}",
+          "length": 100,
+          "name": "FAC_URL",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Program System ID",
+          "description": "{\"value\":\"The identification number, such as the permit number, assigned by an information management system that represents a facility site, waste site, operable unit, or other feature tracked by that Environmental Information System.\",\"fieldValueType\":\"uniqueIdentifier\"}",
+          "length": 30,
+          "name": "PGM_SYS_ID",
+          "nullable": false,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Program System Acronym",
+          "description": "{\"value\":\"The acronym that represents the name of an information management system for an of the EPA program system associated with the facility.\",\"fieldValueType\":\"typeOrCategory\"}",
+          "length": 20,
+          "name": "PGM_SYS_ACRNM",
+          "nullable": false,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Environmental Interest Type",
+          "description": "{\"value\":\"The environmental permit or regulatory program that applies to the facility site (e.g., TRI Reporter, NPDES Major, Air Stationary Source Major, Hazardous Waste TSD, Hazardous Waste LQG, Superfund NPL).\",\"fieldValueType\":\"typeOrCategory\"}",
+          "length": 60,
+          "name": "INTEREST_TYPE",
+          "nullable": false,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Program URL",
+          "description": "{\"value\":\"Web link to the general-purpose home page of the EPA environmental program related to the facility.\",\"fieldValueType\":\"description\"}",
+          "length": 100,
+          "name": "PROGRAM_URL",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Program Report URL",
+          "description": "{\"value\":\"Direct web link to a program-level report about this facility, if available.\",\"fieldValueType\":\"description\"}",
+          "length": 11,
+          "name": "PGM_REPORT_URL",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Public Indicator",
+          "description": "{\"value\":\"Indicates whether or not the associated data is accessible by the public on the Internet (Yes or No).\",\"fieldValueType\":\"binary\"}",
+          "length": 1,
+          "name": "PUBLIC_IND",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Active Status",
+          "description": "{\"value\":\"The status of the environmental interest at the facility or site (e.g., Active, Inactive, Operating, Proposed for NPL, Deleted from Final NPL, Currently on Final NPL).\",\"fieldValueType\":\"typeOrCategory\"}",
+          "length": 50,
+          "name": "ACTIVE_STATUS",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Federal Agency Name",
+          "description": "{\"value\":\"Name of the federal agency associated with the facility, if applicable.\",\"fieldValueType\":\"nameOrTitle\"}",
+          "length": 100,
+          "name": "FEDERAL_AGENCY_NAME",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Hydrologic Unit Code (HUC) 12-digit",
+          "description": "{\"value\":\"The 12-digit hydrologic unit code (HUC) that represents a geographic area representing part or all of a surface drainage basin, a combination of drainage basins, or a distinct hydrologic feature.\",\"fieldValueType\":\"uniqueIdentifier\"}",
+          "length": 12,
+          "name": "HUC_12",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Federal Land Indicator",
+          "description": "{\"value\":\"Indicates if the facility is located on federal land (Yes or No).\",\"fieldValueType\":\"binary\"}",
+          "length": 1,
+          "name": "FEDERAL_LAND_IND",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Federal Facility Code",
+          "description": "{\"value\":\"Code indicating whether or not the facility is the property of the Federal Government. Allowable Values : Y, for Yes, the facility is the property of the Federal Government. N, for No, the facility is not the property of the Federal Government.\",\"fieldValueType\":\"binary\"}",
+          "length": 1,
+          "name": "FED_FACILITY_CODE",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "EPA Region Code",
+          "description": "{\"value\":\"EPA region code representing the regional office responsible for the facility.\",\"fieldValueType\":\"typeOrCategory\"}",
+          "length": 2,
+          "name": "EPA_REGION_CODE",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        },
+        {
+          "alias": "Key Field",
+          "description": "{\"value\":\"Concatenated key field combining program acronym and system ID, uniquely identifying a record.\",\"fieldValueType\":\"uniqueIdentifier\"}",
+          "length": 50,
+          "name": "KEY_FIELD",
+          "nullable": true,
+          "type": "esriFieldTypeString"
+        }
+      ],
+      "geometry_type": "esriGeometryPoint",
+      "object_id_field": "OBJECTID"
+    },
+    "schema_sha256": "cd4991b39d78ec3303fbb01c43b49b30c81ec6672c82e58a69436e751bcd86fb",
+    "service": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/FRS_INTERESTS_ACRES/FeatureServer",
+    "source_id": "FS-179",
+    "status": "PASS"
+  }
+}
