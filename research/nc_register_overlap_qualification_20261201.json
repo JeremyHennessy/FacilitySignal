@@ -1,0 +1,31 @@
+{
+  "workflow_run": 46584893648,
+  "workflow_job": 142428347659,
+  "executed_commit": "33aa83c6aca2ea6df4ec97525be7990d3118f5b5",
+  "result": {
+    "azure_writes": 0,
+    "confirmed_installed_units": 0,
+    "confirmed_property_links": 0,
+    "confirmed_same_project_links": 0,
+    "decision_distinct_valid_fid_literals": 113,
+    "decision_missing_fid_rows": 0,
+    "decision_only_fid_literals": 101,
+    "decision_rows": 121,
+    "decision_rows_with_shared_fid": 16,
+    "decision_unresolved_fid_rows": 0,
+    "hypothetical_same_fid_observation_pairs": 37,
+    "parent_checksum_files": 4,
+    "public_promotion": false,
+    "publisher_requests": 0,
+    "response_distinct_valid_fid_literals": 149,
+    "response_missing_fid_rows": 53,
+    "response_only_fid_literals": 137,
+    "response_rows": 246,
+    "response_rows_with_shared_fid": 28,
+    "response_unresolved_fid_rows": 1,
+    "retained_join_rows": 0,
+    "scope": "Exact six-digit state FID literal overlap only. Not same project, current operation, physical property, equipment installation or procurement intent.",
+    "shared_exact_state_fid_literals": 12,
+    "status": "PASS"
+  }
+}

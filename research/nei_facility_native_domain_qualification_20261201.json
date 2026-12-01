@@ -1,0 +1,152 @@
+{
+  "workflow_run": 46584316187,
+  "workflow_job": 142426340251,
+  "executed_commit": "4c9a7ca5d3a0255b69fe1e23612d2fe4486e38b4",
+  "result": {
+    "azure_writes": 0,
+    "bytes": 38731408,
+    "members": [
+      {
+        "blank_cells_by_column": [
+          0,
+          5690,
+          5690,
+          2546972,
+          0,
+          5690,
+          0,
+          351,
+          508415,
+          2304570,
+          894249,
+          0,
+          0,
+          0,
+          1332402,
+          40494,
+          40494,
+          40421,
+          40421,
+          40421,
+          40421,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1110406,
+          0,
+          0,
+          0,
+          0,
+          2522632,
+          2520673,
+          0,
+          448708
+        ],
+        "header": [
+          "epa region code",
+          "state",
+          "fips state code",
+          "tribal name",
+          "fips code",
+          "county",
+          "eis facility id",
+          "program system code",
+          "agency facility id",
+          "tri facility id",
+          "company name",
+          "site name",
+          "primary naics code",
+          "primary naics description",
+          "facility source type",
+          "site latitude",
+          "site longitude",
+          "address",
+          "city",
+          "zip code",
+          "postal abbreviation",
+          "reporting period",
+          "emissions operating type",
+          "pollutant code",
+          "pollutant desc",
+          "pollutant type(s)",
+          "hap type",
+          "total emissions",
+          "emissions uom",
+          "data set",
+          "source data set list",
+          "outlier minimum",
+          "outlier maximum",
+          "outlier?",
+          "national maximum"
+        ],
+        "member": "emis_sum_fac_38234.csv",
+        "rows": 2552662,
+        "semantic_profile": {
+          "confirmed_facility_links": 0,
+          "native_unit_counts": {
+            "LB": 1481012,
+            "TON": 1071650
+          },
+          "numeric_value_states": {
+            "positive": 2374605,
+            "zero": 178057
+          },
+          "reporting_period_states": {
+            "other_unqualified_literal": 2552662
+          },
+          "rows_profiled": 2552662,
+          "scope": "Aggregate native-domain profiling only. NAICS 621-624 is a sector screen (624 social assistance), not proof of healthcare physical site. No emission totals, identity rows, names or addresses retained. Unqualified units never converted.",
+          "sector_62_candidate_rows": 50533,
+          "sector_62_distinct_numeric_eis_literals": 1536,
+          "sector_62_identifier_presence": {
+            "agency facility id_present_rows": 50420,
+            "facility source type_present_rows": 25424,
+            "numeric_eis_literal_rows": 50533,
+            "pollutant code_present_rows": 50533,
+            "program system code_present_rows": 50533,
+            "tri facility id_present_rows": 158
+          },
+          "sector_62_numeric_value_states": {
+            "positive": 50074,
+            "zero": 459
+          },
+          "sector_62_subsector_counts": {
+            "621": 7119,
+            "622": 35677,
+            "623": 5665,
+            "624": 2072
+          },
+          "sector_62_unit_counts": {
+            "LB": 29071,
+            "TON": 21462
+          }
+        },
+        "uncompressed_bytes": 708591111,
+        "zip_crc32": "3890de63"
+      }
+    ],
+    "metadata_members": [
+      {
+        "bytes": 733,
+        "member": "criteria_38234.txt",
+        "sha256": "42cfb4c4c854db6388e3badaef7d9d59a7f26a1f4701ac04ac3cba9e3ebf5af6",
+        "zip_crc32": "001e8042"
+      }
+    ],
+    "public_promotion": false,
+    "publisher_url": "https://gaftp.epa.gov/air/nei/2023/data_summaries/eis_report_38234_2023NEI_facility_summary_21jul2026.zip",
+    "retained_rows": 0,
+    "reuse_review": "pending",
+    "rows": 2552662,
+    "semantic_qualification": "aggregate_domain_profile_only",
+    "sha256": "b938b10ecb83acfac37ebefc1a4d86b383144ee6f473cd0902d6b0343d6cffcd",
+    "status": "STRUCTURAL_PASS",
+    "validators": {
+      "Content-Length": "38731408",
+      "ETag": "\"24efe90-657326a982007\"",
+      "Last-Modified": "Wed, 22 Jul 2026 12:38:28 GMT"
+    }
+  }
+}

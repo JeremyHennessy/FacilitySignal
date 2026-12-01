@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 75,
-    "source_observations": 118147655,
+    "publisher_releases": 76,
+    "source_observations": 118147901,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 268,
-    "payload_bytes": 10971989758,
+    "payload_files": 270,
+    "payload_bytes": 10972041682,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -2570,9 +2570,16 @@
           "kind": "publisher",
           "observations": 121,
           "receipt_run": 46554166355
+        },
+        {
+          "key": "nc-con-2026-no-review-exemptions",
+          "source_sha256": "fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b",
+          "kind": "publisher",
+          "observations": 246,
+          "receipt_run": 46584475241
         }
       ],
-      "limit": "January–October 2026 North Carolina CON decision table: 121 decision observations, including 83 conditional approvals and 38 denials; 142 explicit project-description topic mentions. State project and FID keys are not CMS identifiers. No confirmed site links, installation, current project status or purchasing intent; application logs, findings, appeals and issued certificates remain separate.",
+      "limit": "January–October 2026 North Carolina CON decision and no-review/exemption registers: 121 decisions and 246 response observations, separately retained. Exact state FID literal overlap: 12; no confirmed same project, property, current status, installed equipment or purchasing intent. State FID is not CMS CCN. Application logs, findings, appeals and issued certificates remain separate.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3530,12 +3537,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "88de024b1481efc28a021ff49e648ce3cca749b5",
+  "baseline_commit": "e4625ff28ca346eee30a51ac4fd43c348c0cd925",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "ccedd4b7f330879de1fdd3c5a916c1dbff810e78",
-    "research/azure_archive_inventory_20261126.json": "33ca9523aa89d400688b558db964afe92b49284e",
-    "research/private_source_register_receipt_map_20261126.json": "f5001ddc3c2473d62a36c4e84744781871110365",
+    "research/coverage_status.json": "5785e6c2f8093f5467e48e8c9682076877cda7fe",
+    "research/azure_archive_inventory_20261126.json": "e27685cc65acbc5a873c55ac1ac342213fcb42cf",
+    "research/private_source_register_receipt_map_20261126.json": "47a03509524fe9e585441d8b3e9426c8d9c82ba0",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
@@ -3570,7 +3577,8 @@
     "FS-044 exact CDC NHSN workbook acquisition 46527712750: nine public-domain workbooks and 207 worksheets, 10,185 populated worksheet rows including headings and notes; no retained source rows or archive claim. 254-file consolidated metadata audit 46506557351 passed, no writes or fresh payload digest recomputation. Existing archive counts and storage classifications unchanged.",
     "Exact independent recovery receipts: five refreshed aggregate editions, five unchanged candidate editions, one NC CON source-native edition; six new receipts, 12 additional payloads.",
     "266-file consolidated metadata audit 46556015114 PASS, all 92 source-register screenshots byte-identical to inspected candidate and main candidate; general and broad live gates passed. Edition-aware monitor actual run 46556744436 verified five historical receipts separately; CMS denial retained without request. FS-114 live publisher 403 (46557070171), no archive receipt.",
-    "DOL OSHA enforcement refresh 46556788418 / 142333941301 independently restored exact new aggregate receipt; 18,513,154 screened source rows; no retained event rows or identifiers; prior edition preserved. 268-file audit pending."
+    "DOL OSHA enforcement refresh 46556788418 / 142333941301 independently restored exact new aggregate receipt; 18,513,154 screened source rows; no retained event rows or identifiers; prior edition preserved. 268-file audit pending.",
+    "268-file metadata audit 46558049439 / 142338173722 PASS; NC no-review/exemption 46584475241 / 142426959332 recovered 246 observations and two payloads. Cross-register FID overlap 46584893648 / 142428347659 PASS: 12 exact shared literals, no retained joins. 270-file audit pending."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
