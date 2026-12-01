@@ -35,7 +35,20 @@ try:
             page.get_by_role("button",name="Search",exact=True).click();ready("directory")
             assert page.get_by_text("108 matching source records").count()==1
             capture("directory")
+            page.goto(BASE+"#directory?source=hospital&institutional_field=emergency_services&institutional_value=reported_yes")
+            ready("directory")
+            assert page.get_by_text("4,501 matching source records",exact=True).count()==1
+            capture("advanced-evidence")
+            page.goto(BASE+"#directory?source=nursing&fire=1")
+            ready("directory")
+            assert page.get_by_text("13,909 matching source records",exact=True).count()==1
+            page.locator("tbody a").first.click();ready("facility")
+            assert page.get_by_role("heading",name="Historical fire citation evidence").count()==1
+            assert page.get_by_role("heading",name="Historical FY2024 cost-report capacity").count()==1
+            capture("historical-dossier")
+            page.goto(BASE+"#directory?source=hospital&state=AZ");ready("directory")
             page.locator('tbody a').first.click();ready("facility");capture("facility")
+            assert page.get_by_role("heading",name="Historical FY2024 cost-report capacity").count()==1
             page.get_by_role("button",name="Save to portfolio").click()
             page.get_by_role("link",name="Portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("1 saved records").count()==1
@@ -48,6 +61,12 @@ try:
             page.locator('tbody input[type=checkbox]').nth(0).check()
             page.locator('tbody input[type=checkbox]').nth(1).check()
             page.get_by_role("button",name="Compare selected").click();ready("compare");capture("compare")
+            page.goto(BASE+"#directory?source=nursing&min=100&reported=known&sort=capacity_desc");ready("directory")
+            data=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
+            expected=[r for r in data if str(r["capacity"]).strip().isdigit() and int(r["capacity"])>=100]
+            assert page.get_by_text(f"{len(expected):,} matching source records",exact=True).count()==1
+            page.goto(BASE+"#directory?source=hospital&min=1");ready("error")
+            assert page.get_by_text("Choose one capacity-qualified category",exact=False).count()==1
             page.goto(BASE+"#evidence");ready("evidence");capture("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
