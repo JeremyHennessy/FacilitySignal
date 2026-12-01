@@ -163,6 +163,16 @@ def source_matches(rec,pin,national):
         require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and restored["status"]=="PASS" and restored["checksum_files"]==2 and restored["sqlite_integrity"]=="passed","ICIS-Air exact recovery pin")
         require(p["kind"]=="epa_icis_air_institutional_historical_projection" and hashlib.sha256(json.dumps(p["identity"],sort_keys=True,separators=(",",":")).encode()).hexdigest()==pin["source_sha256"] and p["raw_source"]["sha256"]==p["identity"]["raw_sha256"],"ICIS-Air source identity")
         require(s["stored_rows"]==restored["restored_program_keys"]==pin["observations"] and s["candidate_pair_rows"]==restored["restored_candidate_pairs"] and s["historical_table_year_count_rows"]==restored["restored_table_year_counts"] and s["confirmed_property_links"]==s["confirmed_current_compliance"]==s["event_identities_retained"]==s["penalties_narratives_retained"]==s["raw_names_addresses_coordinates_retained"]==0 and s["public_promotion"] is False and restored["public_promotion"] is False,"ICIS-Air candidate scope")
+    if pin["run"] in (46553858720,46554531727,46554166355) or pin["key"]=="nc-con-2026-decisions":
+        proofs=json.loads((ROOT/"research/shared_edition_and_nc_con_recovery_receipts_20261201.json").read_text())["proofs"]
+        hits=[p for p in proofs if p["archive_created"] and p["receipt"]["key"]==pin["key"] and p["receipt"]["source_sha256"]==pin["source_sha256"]]
+        require(len(hits)==1,"shared edition or NC exact version")
+        proof=hits[0];z=proof["independent_restore"];s=rec["summary"]
+        require(rec==proof["receipt"] and proof["workflow_run"]==pin["run"] and proof["workflow_job"]==pin["job"] and z["status"]=="PASS" and z["checksum_files"]==2 and z["sqlite_integrity"]=="passed" and s["public_promotion"] is False and z["public_promotion"] is False,"shared edition or NC exact recovery")
+        if pin["kind"]=="aggregate":
+            require(proof["same_edition_projection_parity"] is True and proof["publisher_downloads"]==1 and proof["raw_source_sha256"]==pin["source_sha256"] and z["restored_aggregate_rows"]==1 and z["source_rows_screened"]==pin["screened_observations"] and (s["site_or_equipment_rows_retained"]==s["source_identifiers_retained"]==0 if pin["key"].startswith("mn-") else s["site_or_system_rows_retained"]==0),"shared edition aggregate scope")
+        else:
+            require(pin["key"]=="nc-con-2026-decisions" and pin["kind"]=="publisher" and z["restored_decision_rows"]==s["stored_rows"]==pin["observations"] and z["restored_description_mentions"]==s["description_mention_rows"] and s["confirmed_current_projects"]==s["confirmed_facility_links"]==s["confirmed_installed_units"]==s["raw_facility_names_descriptions_contacts_addresses_retained"]==0 and sum(s["reported_decisions"].values())==s["stored_rows"] and sum(s["description_mention_counts"].values())==s["description_mention_rows"],"NC CON decision scope")
     # Exact source-specific receipt pins preserve independently recovered evidence.
     exact={"census-hospital-range-geography-candidates":"census_hospital_geography_archive_20261130.json",
            "fema-nri-county-context":"fema_nri_county_archive_20261130.json"}

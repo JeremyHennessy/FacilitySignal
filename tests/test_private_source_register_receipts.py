@@ -8,7 +8,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         plan=read("private_source_register_receipt_map_20261126.json");ledger=read("azure_archive_inventory_20261126.json")
         cov=read("coverage_status.json");overlay={x["id"]:x for x in cov["sources"]}
         original={x["id"] for x in read("facilitysignal_source_register_v0.2.json")["sources"]}
-        self.assertEqual(len(plan["sources"]),26)
+        self.assertEqual(len(plan["sources"]),27)
         for ident,rule in plan["sources"].items():
             with self.subTest(ident=ident):
                 self.assertIn(ident,original);row=overlay[ident];self.assertEqual(row["status"],row["historical_qualification_status"])
@@ -28,7 +28,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
         self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
-        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],254)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],266)
         current=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_220"]
         self.assertEqual(current["status"],"PASS")
         self.assertEqual(current["run"],46426046823)
@@ -50,7 +50,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         self.assertEqual(audit254["status"],"PASS")
         self.assertEqual(audit254["run"],46506557351)
         self.assertEqual(audit254["job"],142158513130)
-        self.assertEqual(audit254["totals"],ledger["totals"])
+        self.assertEqual(audit254["totals"],{"aggregate_evidence_releases":9,"aggregate_source_rows_screened":40787614,"derived_candidate_observations":28722,"derived_enrollment_corroboration_rows":40709,"derived_institutional_observations":101534,"payload_bytes":10971853547,"payload_files":254,"publisher_releases":74,"repository_data_evidence_files":73,"repository_supplemental_data_files":13,"source_observations":118147534,"supplemental_numeric_archives":41,"supplemental_numeric_observations":107619587})
         self.assertEqual(audit254["totals"]["payload_files"],254)
         self.assertEqual(audit254["totals"]["source_observations"],118147534)
         self.assertEqual(audit254["totals"]["payload_bytes"],10971853547)
