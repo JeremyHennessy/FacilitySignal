@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "scope": "Pinned completed archive layers and publisher releases, not a live container-wide listing; observations are source-specific, not unique facilities. Derived records counted separately. Payload bytes exclude pointers, receipts and other unlisted objects.",
-  "evidence_commit": "89bcce6b9519eab2b15815c6989795e208bee357",
+  "evidence_commit": "3b2a59b2fc8970ce97b2334a0653611c415231ff",
   "layers": [
     {
       "key": "national",
