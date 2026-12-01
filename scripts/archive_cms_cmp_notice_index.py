@@ -159,6 +159,12 @@ def fetch():
     return raw
 
 
+def require_empty_release(store,digest):
+    """Do not reacquire or alter a release with incomplete prior payloads."""
+    prefix=storage.prefix_for(KEY,digest)+"/files"
+    require(not list(store.list(prefix)),"incomplete prior payloads; recovery required")
+
+
 def independent(store,national,root,digest):
     rec=storage.existing(store,KEY,digest)
     require(rec is not None and rec["base_receipt_sha256"]==national["receipt_sha256"],"archive lineage")
@@ -199,6 +205,8 @@ def main():
                     stage = "existing_release_lookup"
                     prior=storage.existing(store,KEY,digest)
                     if prior is None:
+                        stage = "partial_archive_preflight"
+                        require_empty_release(store,digest)
                         stage = "publisher_fetch_and_pin"
                         raw=fetch();downloads=1
                         stage = "native_index_parse"

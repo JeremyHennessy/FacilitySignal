@@ -27,6 +27,15 @@ class CMPNoticeArchiveTests(unittest.TestCase):
                     self.fixture().replace(b"example-3.pdf",b"example-2.pdf"),
                     self.fixture().replace(b"/files/document/example-1.pdf",b"/files/document/%2e%2e.pdf")):
             with self.assertRaises(ValueError):m.parse(raw,2,3,1,1)
+    def test_partial_release_blocks_reacquisition(self):
+        class Store:
+            def __init__(self, rows): self.rows=rows; self.prefix=None
+            def list(self, prefix): self.prefix=prefix; return iter(self.rows)
+        empty=Store([])
+        m.require_empty_release(empty,m.PRIOR_DIGEST)
+        self.assertEqual(empty.prefix,m.storage.prefix_for(m.KEY,m.PRIOR_DIGEST)+"/files")
+        for rows in ([{"name":"projection.sqlite3"}],[{"name":"audit.json"}],[{"name":"unexpected"}]):
+            with self.assertRaises(ValueError):m.require_empty_release(Store(rows),m.PRIOR_DIGEST)
     def test_require_date_mention_and_exact_marker(self):
         with self.assertRaises(ValueError):m.parse(self.fixture().replace(b"Under Review *",b"Unspecified"),2,3,1,1)
         with self.assertRaises(ValueError):m.parse(self.fixture().replace(b'<a href="/files/document/example-1.pdf">2025-01-02 (PDF)</a>',b"2025-01-02 (PDF)"),2,3,1,1)
