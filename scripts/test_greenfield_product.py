@@ -277,6 +277,54 @@ try:
             assert page.get_by_role("link",name="Browse dialysis data",exact=True).count()==1
             assert page.get_by_role("link",name="Browse nursing reports",exact=True).count()==1
             capture("evidence")
+            # Exact report dossier and same-form exact-date comparison.
+            page.goto(BASE+"#historical-reports?source=nursing&ccn="+report["ccn"]);ready("historical-reports")
+            page.get_by_role("link",name=report["report_key"],exact=True).click();ready("historical-report")
+            assert page.get_by_role("heading",name="Historical cost report "+report["report_key"],exact=True).count()==1
+            with page.expect_download() as dl:page.get_by_role("button",name="Export exact report",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:exact_report=list(csv.DictReader(f))
+            assert len(exact_report)==1 and exact_report[0]["Report key"]==report["report_key"]
+            assert exact_report[0]["Available beds at period end"]==str(report["measures"]["available_beds_at_period_end"])
+            capture("exact-historical-report")
+            page.get_by_role("link",name="Back to historical research",exact=True).click();ready("historical-reports")
+            assert page.get_by_role("heading",name="1 matching historical reports",exact=True).count()==1
+            from collections import Counter,defaultdict
+            from urllib.parse import urlencode
+            occurrences=Counter(x["ccn"] for x in report_rows)
+            by_period=defaultdict(list)
+            for x in report_rows:
+                if occurrences[x["ccn"]]==1:by_period[(x["period_begin"],x["period_end"])].append(x)
+            pair=next(v[:2] for v in by_period.values() if len(v)>=2 and v[0]["ccn"]!=v[1]["ccn"])
+            for x in pair:
+                page.goto(BASE+"#facility?source=nursing&state="+x["state"]+"&ccn="+x["ccn"]);ready("facility")
+                page.get_by_role("button",name="Save to portfolio",exact=True).click()
+            selection="|".join("nursing:"+x["state"]+":"+x["ccn"] for x in pair)
+            period=pair[0]["period_begin"]+"/"+pair[0]["period_end"]
+            page.goto(BASE+"#compare?"+urlencode({"records":selection,"nursing_period":period}));ready("compare")
+            compare_section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Same fiscal period",exact=False))
+            assert compare_section.locator("tbody tr").count()==2
+            for x in pair:
+                assert compare_section.get_by_role("link",name=x["report_key"],exact=True).count()==1
+            with page.expect_download() as dl:compare_section.get_by_role("button",name="fiscal-period comparison",exact=False).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:comparison=list(csv.DictReader(f))
+            assert len(comparison)==2 and {v["Report key"] for v in comparison}=={x["report_key"] for x in pair}
+            for v in comparison:
+                x=next(x for x in pair if x["report_key"]==v["Report key"])
+                assert (v["Period begin"],v["Period end"])==(x["period_begin"],x["period_end"])
+                for field,label in (("available_beds_at_period_end","Available beds at period end"),("available_bed_days","Available bed days")):
+                    val=x["measures"][field]
+                    assert v[label]==("" if val is None else str(val))
+                    assert v[label+" evidence"]==("not_reported" if val is None else "reported_zero" if val==0 else "reported_positive")
+            compare_section.scroll_into_view_if_needed();capture("historical-comparison")
+            compare_section.get_by_role("link",name=pair[1]["report_key"],exact=True).click();ready("historical-report")
+            page.get_by_role("link",name="Back to historical research",exact=True).click();ready("compare")
+            assert page.locator('select[name=nursing_period]').input_value()==period
+            page.goto(BASE+"#compare?"+urlencode({"records":selection,"nursing_period":"1900-01-01/1900-12-31"}));ready("compare")
+            assert compare_section.get_by_text("Requested fiscal period is unavailable",exact=False).count()==1
+            assert compare_section.locator("tbody tr").count()==0
+            page.goto(BASE+"#historical-report?source=nursing&state="+report["state"]+"&ccn="+report["ccn"]+"&report=99999999999999999999");ready("error")
+            assert page.get_by_text("Exact historical report not found",exact=False).count()==1
+            page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
             page.goto(BASE+"#directory?source=hospital");ready("error")
