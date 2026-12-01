@@ -36,6 +36,13 @@ def safe_control_label(label):
     value=" ".join(label.split())
     return value if re.fullmatch(r"[A-Za-z0-9 /&()_-]{1,60}",value) else None
 
+def shape_stop(exc):
+    if isinstance(exc,UnicodeDecodeError):return "non_utf8"
+    if isinstance(exc,ValueError):
+        return {"result byte bound":"result_byte_bound","table structure bound":"table_structure_bound",
+                "report row bound":"report_row_bound"}.get(str(exc),"other_value_guard")
+    return "unclassified_shape_error"
+
 def probe(control_diagnostic=False):
     stage="browser_setup"
     try:
@@ -108,9 +115,15 @@ def probe(control_diagnostic=False):
                 require(response.status==200 and allowed(response.url) and "text/html" in response.headers.get("content-type",""),"official result response")
                 size=response.headers.get("content-length")
                 require(size is None or size.isdigit() and int(size)<=report.MAX_RESULT,"declared response bound")
-                stage="result_shape"
+                stage="result_body_read"
                 raw_result=response.body()
-                out=report.result_contract(raw_result,hashlib.sha256(raw).hexdigest())
+                stage="result_shape"
+                try:
+                    out=report.result_contract(raw_result,hashlib.sha256(raw).hexdigest())
+                except Exception as exc:
+                    return {"status":"BROWSER_QUERY_STOP","stage":stage,"shape_stop_reason":shape_stop(exc),
+                            "response_bytes":len(raw_result),"response_sha256":hashlib.sha256(raw_result).hexdigest(),
+                            "query_submissions":len(posts),"retained_source_rows":0,"azure_writes":0,"public_promotion":False}
                 out["transport"]="publisher_browser_form"
                 out["official_same_origin"]=True
                 out["status"]="RESULT_CONTRACT_PROBE"

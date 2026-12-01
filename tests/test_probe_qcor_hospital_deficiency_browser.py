@@ -14,6 +14,11 @@ class BrowserContractTests(unittest.TestCase):
                 m.choose_equivalent_submit(["Run Report","Run Report"],[control,{**control,**changed}])
         with self.assertRaises(ValueError):
             m.choose_equivalent_submit(["Run Report","Run Report"],[{**control,"handler":None}]*2)
+    def test_shape_stop_reason_is_allowlisted(self):
+        self.assertEqual(m.shape_stop(ValueError("table structure bound")),"table_structure_bound")
+        self.assertEqual(m.shape_stop(ValueError("fixture private text")),"other_value_guard")
+        self.assertEqual(m.shape_stop(UnicodeDecodeError("utf-8",b"x",0,1,"fixture")),"non_utf8")
+        self.assertEqual(m.shape_stop(RuntimeError("fixture private text")),"unclassified_shape_error")
     def test_control_diagnostic_label_boundary(self):
         self.assertEqual(m.safe_control_label("  Run   Report "), "Run Report")
         for label in ("https://example.test/secret","a"*61,"<script>","secret@example.test",""):
