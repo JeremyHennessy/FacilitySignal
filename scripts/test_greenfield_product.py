@@ -1,20 +1,45 @@
 """Greenfield candidate acceptance: real pinned public data and independent UI."""
-import hashlib,json,os,subprocess,time
+import argparse,hashlib,json,os,subprocess,time
 from pathlib import Path
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"greenfield-product-evidence";OUT.mkdir(exist_ok=True)
-BASE="http://127.0.0.1:8120/product/"
-server=subprocess.Popen(["python","-m","http.server","8120","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-try:
-    for _ in range(100):
+parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
+OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
+BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
+HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","product.js")}
+def entry(browser,query):
+    for attempt in range(30 if args.live else 1):
+        ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
+        responses=[];page.on("response",lambda r:responses.append(r))
         try:
-            with urlopen(BASE,timeout=2):break
-        except OSError:time.sleep(.1)
-    else:raise RuntimeError("HTTP unavailable")
+            for warm in (False,True):
+                responses.clear()
+                response=page.reload(wait_until="load") if warm else page.goto(BASE+query+"#landscape",wait_until="load",timeout=30000)
+                assert response and response.status==200 and hashlib.sha256(response.body()).hexdigest()==HASHES["index.html"],"Stale independent frontend HTML"
+                page.locator('main[data-ready="landscape"]').wait_for(timeout=30000)
+                for path in ("product.css","product.js"):
+                    url=BASE+path+"?v="+HASHES[path][:16]
+                    found=[r for r in responses if r.url==url]
+                    assert found and hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
+                assert page.get_by_text("Development preview",exact=True).count()==1
+            return {"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
+        except Exception:
+            if not args.live or attempt==29:raise
+            time.sleep(5)
+        finally:ctx.close()
+server=None
+try:
+    if not args.live:
+        server=subprocess.Popen(["python","-m","http.server","8120","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        for _ in range(100):
+            try:
+                with urlopen(BASE,timeout=2):break
+            except OSError:time.sleep(.1)
+        else:raise RuntimeError("HTTP unavailable")
     with sync_playwright() as p:
         b=p.chromium.launch(headless=True,args=["--no-sandbox"])
+        entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
         for width in (390,768,1024,1440):
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -27,6 +52,7 @@ try:
             assert page.get_by_text("48,004",exact=True).count()==2
             assert page.locator("svg.map path").count()==56
             capture("landscape")
+            page.locator(".map-panel").scroll_into_view_if_needed();capture("atlas")
             page.locator('select[name=state]').select_option("AZ");ready("landscape")
             assert page.locator(".map-side .count").inner_text()=="810"
             page.get_by_role("link",name="Investigate AZ").click();ready("directory")
@@ -42,10 +68,19 @@ try:
             page.goto(BASE+"#directory?source=nursing&fire=1")
             ready("directory")
             assert page.get_by_text("13,909 matching source records",exact=True).count()==1
-            page.locator("tbody a").first.click();ready("facility")
-            assert page.get_by_role("heading",name="Historical fire citation evidence").count()==1
-            assert page.get_by_role("heading",name="Historical FY2024 cost-report capacity").count()==1
-            capture("historical-dossier")
+            fire=json.loads((ROOT/"web/public-directory/nursing-fire.json").read_text())["records"]
+            fire_record=fire[0]
+            page.goto(BASE+"#facility?source=nursing&state="+fire_record["state"]+"&ccn="+fire_record["ccn"]);ready("facility")
+            section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical fire citation evidence",exact=True))
+            assert section.get_by_text(f'{fire_record["citation_rows"]:,}',exact=True).count()==1
+            report_rows=json.loads((ROOT/"web/hcris-capacity/snf.json").read_text())["records"]
+            report=next(r for r in report_rows if r["measures"]["available_beds_at_period_end"] is not None and sum(x["ccn"]==r["ccn"] for x in report_rows)==1)
+            page.goto(BASE+"#facility?source=nursing&state="+report["state"]+"&ccn="+report["ccn"]);ready("facility")
+            history=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical FY2024 cost-report capacity",exact=True))
+            assert history.get_by_text(report["report_key"],exact=True).count()==1
+            assert history.get_by_text(report["period_begin"]+" to "+report["period_end"],exact=True).count()==1
+            assert history.get_by_text(f'{report["measures"]["available_beds_at_period_end"]:,}',exact=True).count()>=1
+            history.scroll_into_view_if_needed();capture("historical-dossier")
             page.goto(BASE+"#directory?source=hospital&state=AZ");ready("directory")
             page.locator('tbody a').first.click();ready("facility");capture("facility")
             assert page.get_by_role("heading",name="Historical FY2024 cost-report capacity").count()==1
@@ -75,5 +110,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":[390,768,1024,1440],"scope":"isolated greenfield candidate; not production","status":"PASS"},indent=2))
-finally:server.terminate();server.wait(timeout=5)
+    (OUT/"report.json").write_text(json.dumps({"widths":[390,768,1024,1440],"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"status":"PASS"},indent=2))
+finally:
+    if server:server.terminate();server.wait(timeout=5)

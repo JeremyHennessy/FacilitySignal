@@ -1,10 +1,11 @@
 name: FacilitySignal greenfield product candidate
 on:
   push:
-    branches: [ui/greenfield-product-20261201]
+    branches: [main, ui/greenfield-product-20261201]
     paths:
       - 'product/**'
       - 'scripts/test_greenfield_product.py'
+      - 'scripts/stamp_greenfield_assets.py'
       - '.github/workflows/greenfield-product.yml'
   workflow_dispatch:
 permissions:
@@ -21,6 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: node --check product/product.js
+      - run: python scripts/stamp_greenfield_assets.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/test_greenfield_product.py
@@ -31,3 +33,14 @@ jobs:
           path: ${{ runner.temp }}/greenfield-product-evidence/
           retention-days: 7
           if-no-files-found: warn
+
+      - name: Verify ordinary public preview and warm-cache behavior
+        if: github.ref == 'refs/heads/main'
+        run: python scripts/test_greenfield_product.py --live
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref == 'refs/heads/main'
+        with:
+          name: greenfield-product-live
+          path: ${{ runner.temp }}/greenfield-product-live/
+          retention-days: 7
+          if-no-files-found: error
