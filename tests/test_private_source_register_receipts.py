@@ -117,3 +117,29 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
             r=q["forms"][form];self.assertEqual(len(r["measures"]),n)
             self.assertTrue(all(x["qualification"]=="matched_report_parity_supported" and not x["comparisons"].get("unequal_decimal") for x in r["measures"].values()))
             self.assertFalse(r["individual_values_retained"]);self.assertFalse(r["facility_financial_attribution"])
+
+
+    def test_dec01_planning_overlap_and_276_inventory(self):
+        proof=read("nc_planning_overlap_and_276_archive_evidence_20261201.json")
+        cov=read("coverage_status.json")
+        a=proof["consolidated_metadata_audit"]["result"]
+        self.assertEqual(a,cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_276"])
+        self.assertEqual(a["totals"],cov["current_pinned_archive_inventory"]["totals"])
+        self.assertEqual((a["run"],a["job"],a["status"]),(46641357016,142621260894,"PASS"))
+        self.assertFalse(a["payload_sha256_recomputed"]);self.assertTrue(a["national_and_extension_pointers_unchanged"]);self.assertEqual(a["writes"],0)
+        p=proof["nc_planning_overlap"];r=p["result"]
+        self.assertEqual((p["run"],p["job"],r["status"]),(46641813805,142622776053,"PASS"))
+        self.assertEqual((r["planning_facility_rows"],r["decision_rows"],r["response_rows"],r["excluded_area_recommendations"]),(62,121,246,34))
+        self.assertEqual(r["planning_fid_partition"],{"decision_only":8,"response_only":0,"both_prior_registers":0,"neither_prior_register":54})
+        self.assertEqual(r["decision_observations_with_shared_fid"],8)
+        self.assertEqual(r["response_observations_with_shared_fid"],0)
+        self.assertEqual(r["checksum_files"],6)
+        self.assertEqual(set(r["parents"]),{"nc-con-2026-decisions","nc-con-2026-no-review-exemptions","nc-smfp-2027-recommended-needs"})
+        ledger=read("azure_archive_inventory_20261126.json")
+        for key,val in r["parents"].items():
+            pins=[x for x in ledger["receipts"] if x["key"]==key and x["source_sha256"]==val["source_sha256"]]
+            self.assertEqual(len(pins),1)
+            self.assertEqual(pins[0]["observations"],val["observations"])
+        for key in ("retained_pair_rows","confirmed_same_projects","confirmed_facility_or_property_links","confirmed_installed_equipment","confirmed_procurement_intent","publisher_downloads","azure_writes"):
+            self.assertEqual(r[key],0)
+        self.assertFalse(r["public_promotion"]);self.assertTrue(r["national_pointer_unchanged"])
