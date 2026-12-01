@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 74,
-    "source_observations": 118147534,
+    "publisher_releases": 75,
+    "source_observations": 118147655,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
-    "aggregate_evidence_releases": 9,
-    "aggregate_source_rows_screened": 40787614,
-    "payload_files": 254,
-    "payload_bytes": 10971853547,
+    "aggregate_evidence_releases": 14,
+    "aggregate_source_rows_screened": 62631794,
+    "payload_files": 266,
+    "payload_bytes": 10971944523,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -21,15 +21,15 @@
   "additional_national_entries": 6,
   "register_storage_counts": {
     "national_private_projection": 13,
-    "private_archive_partial": 20,
-    "no_pinned_source_projection": 121,
+    "private_archive_partial": 21,
+    "no_pinned_source_projection": 120,
     "extension_private_projection": 16,
     "private_aggregate_partial": 2,
     "private_aggregate_archived": 2,
     "private_directory_archived": 1,
     "private_aggregate_key_review": 1
   },
-  "discovery_only_entries": 110,
+  "discovery_only_entries": 109,
   "sources": [
     {
       "id": "FS-001",
@@ -1588,9 +1588,17 @@
           "kind": "publisher",
           "observations": 420,
           "receipt_run": 46447136897
+        },
+        {
+          "key": "epa-frs-healthcare-aggregate",
+          "source_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+          "kind": "aggregate",
+          "observations": 0,
+          "screened_observations": 10150167,
+          "receipt_run": 46554531727
         }
       ],
-      "limit": "Prior healthcare-sector aggregate plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending.",
+      "limit": "Two pinned healthcare-sector aggregate editions (overlapping rows), plus 420 source-native FRS registry records and 421 exact institutional text candidate pairs (411 distinct provider keys; 21 ambiguous pairs). Selected healthcare projection, not complete FRS, property identity, active permit or compliance. Public/commercial reuse pending. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1634,9 +1642,33 @@
           "observations": 0,
           "screened_observations": 4347789,
           "receipt_run": 45862337827
+        },
+        {
+          "key": "epa-frs-healthcare-aggregate",
+          "source_sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+          "kind": "aggregate",
+          "observations": 0,
+          "screened_observations": 10150167,
+          "receipt_run": 46554531727
+        },
+        {
+          "key": "epa-rcra-healthcare-aggregate",
+          "source_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+          "kind": "aggregate",
+          "observations": 0,
+          "screened_observations": 4349279,
+          "receipt_run": 46554531727
+        },
+        {
+          "key": "epa-npdes-part1-healthcare-aggregate",
+          "source_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+          "kind": "aggregate",
+          "observations": 0,
+          "screened_observations": 7121281,
+          "receipt_run": 46554531727
         }
       ],
-      "limit": "Selected program/sector aggregates only; not all ECHO datasets.",
+      "limit": "Selected program/sector aggregates only; not all ECHO datasets. Three refreshed EPA aggregate editions independently recovered; historical editions overlap and are not distinct sites.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1685,9 +1717,17 @@
           "kind": "publisher",
           "observations": 118,
           "receipt_run": 46455730259
+        },
+        {
+          "key": "epa-rcra-healthcare-aggregate",
+          "source_sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+          "kind": "aggregate",
+          "observations": 0,
+          "screened_observations": 4349279,
+          "receipt_run": 46554531727
         }
       ],
-      "limit": "Prior sector aggregate plus 118 selected source program keys, 120 exact institutional text candidate pairs and 705 historical table/year count rows. No confirmed property links, current compliance, event identities or penalties.",
+      "limit": "Two pinned sector aggregate editions (overlapping rows), plus 118 selected source program keys, 120 exact institutional text candidate pairs and 705 historical table/year count rows. No confirmed property links, current compliance, event identities or penalties. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -1714,9 +1754,17 @@
           "kind": "publisher",
           "observations": 12,
           "receipt_run": 46455730259
+        },
+        {
+          "key": "epa-npdes-part1-healthcare-aggregate",
+          "source_sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+          "kind": "aggregate",
+          "observations": 0,
+          "screened_observations": 7121281,
+          "receipt_run": 46554531727
         }
       ],
-      "limit": "Prior Part 1 sector aggregate plus 12 selected source program keys, 12 exact institutional text candidate pairs and 34 historical table/year count rows. No confirmed property links or current compliance; Part 2 and effluent/DMR outside scope.",
+      "limit": "Two pinned Part 1 sector aggregate editions (overlapping rows), plus 12 selected source program keys, 12 exact institutional text candidate pairs and 34 historical table/year count rows. No confirmed property links or current compliance; Part 2 and effluent/DMR outside scope. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -2270,9 +2318,17 @@
           "kind": "publisher",
           "observations": 11,
           "receipt_run": 46456660211
+        },
+        {
+          "key": "mn-boiler-aggregate",
+          "source_sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+          "kind": "aggregate",
+          "observations": 0,
+          "screened_observations": 171503,
+          "receipt_run": 46553858720
         }
       ],
-      "limit": "Prior statewide aggregate plus 11 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
+      "limit": "Two pinned statewide aggregate editions (overlapping rows), plus 11 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -2438,9 +2494,17 @@
           "kind": "publisher",
           "observations": 6,
           "receipt_run": 46456660211
+        },
+        {
+          "key": "mn-elevator-aggregate",
+          "source_sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+          "kind": "aggregate",
+          "observations": 0,
+          "screened_observations": 51950,
+          "receipt_run": 46553858720
         }
       ],
-      "limit": "Prior statewide aggregate plus 6 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained.",
+      "limit": "Two pinned statewide aggregate editions (overlapping rows), plus 6 exact institutional text candidate observations. Source-native registry literals, not confirmed property/equipment links or current compliance; no owner, address, serial or specifications retained. Latest aggregate edition matches the independently recovered institutional source edition; no additional institutional observations.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -2489,10 +2553,18 @@
       "source": "Certificate of Need applications and decisions",
       "priority": "P0",
       "historical_status": "discovered_not_tested",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
-      "evidence": [],
-      "limit": null,
+      "qualification": "private_con_decision_projection_qualified",
+      "storage": "private_archive_partial",
+      "evidence": [
+        {
+          "key": "nc-con-2026-decisions",
+          "source_sha256": "7f7d5d38f49f253989425f71ba044cd59433d91a07c5c1ca95bb1d1662c15413",
+          "kind": "publisher",
+          "observations": 121,
+          "receipt_run": 46554166355
+        }
+      ],
+      "limit": "January–October 2026 North Carolina CON decision table: 121 decision observations, including 83 conditional approvals and 38 denials; 142 explicit project-description topic mentions. State project and FID keys are not CMS identifiers. No confirmed site links, installation, current project status or purchasing intent; application logs, findings, appeals and issued certificates remain separate.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3450,12 +3522,12 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "af5494c761df5b93aaaf4b477ef767fea3c0876a",
+  "baseline_commit": "c95cc27f09f10ead9cc52126d5011f9a5fe9eee8",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "research/coverage_status.json": "643bc63c2f7e55ac667db99b47aaaa1253f285cd",
-    "research/azure_archive_inventory_20261126.json": "1cc28e63877c2c7868b33df4d68670032381b880",
-    "research/private_source_register_receipt_map_20261126.json": "b228642cdc81ad7633a40f01e6fd066bd8e4fba4",
+    "research/coverage_status.json": "199c8df71e13fa3a703e5df082bee5f9a7e18145",
+    "research/azure_archive_inventory_20261126.json": "d67c4551377ff1d5316b805d9b3db8cd06a24980",
+    "research/private_source_register_receipt_map_20261126.json": "bfa0d8f5bb5c4b6f2540ef186d78fd51a3a38f25",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
@@ -3487,7 +3559,8 @@
     "FS-080 and FS-084: actual independent recovery PASS for 5,202 derived attempts and 3,232 county source observations. Preserve 226 prior payloads, 176 original register identities, and distinct publisher/derived grains. FS-015 HTTP 403 recorded; no retained source rows. 226-file audit passed; 230-file audit pending.",
     "Six independently recovered source receipts appended; previous 236-file metadata inventory passed, 248-file audit pending. No public row release.",
     "ICIS-Air exact source recovery receipt, publisher identity and selected historical count parity; prior 252-file metadata audit PASS; 254-file consolidated verification pending.",
-    "FS-044 exact CDC NHSN workbook acquisition 46527712750: nine public-domain workbooks and 207 worksheets, 10,185 populated worksheet rows including headings and notes; no retained source rows or archive claim. 254-file consolidated metadata audit 46506557351 passed, no writes or fresh payload digest recomputation. Existing archive counts and storage classifications unchanged."
+    "FS-044 exact CDC NHSN workbook acquisition 46527712750: nine public-domain workbooks and 207 worksheets, 10,185 populated worksheet rows including headings and notes; no retained source rows or archive claim. 254-file consolidated metadata audit 46506557351 passed, no writes or fresh payload digest recomputation. Existing archive counts and storage classifications unchanged.",
+    "Exact independent recovery receipts: five refreshed aggregate editions, five unchanged candidate editions, one NC CON source-native edition; six new receipts, 12 additional payloads."
   ],
   "supplemental_discovery_entries": 4,
   "supplemental_discovery_sources": [
