@@ -1,5 +1,5 @@
 """Greenfield candidate acceptance: real pinned public data and independent UI."""
-import argparse,hashlib,json,os,subprocess,time
+import argparse,csv,hashlib,json,os,subprocess,time
 from pathlib import Path
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
@@ -73,6 +73,13 @@ try:
             page.goto(BASE+"#facility?source=nursing&state="+fire_record["state"]+"&ccn="+fire_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical fire citation evidence",exact=True))
             assert section.get_by_text(f'{fire_record["citation_rows"]:,}',exact=True).count()==1
+            page.goto(BASE+"#directory?source=nursing&health=1");ready("directory")
+            assert page.get_by_text("14,624 matching source records",exact=True).count()==1
+            health=json.loads((ROOT/"web/public-directory/nursing-health.json").read_text())["records"]
+            health_record=health[0]
+            page.goto(BASE+"#facility?source=nursing&state="+health_record["state"]+"&ccn="+health_record["ccn"]);ready("facility")
+            section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical health citation evidence",exact=True))
+            assert section.get_by_text(f'{health_record["citation_rows"]:,}',exact=True).count()==1
             report_rows=json.loads((ROOT/"web/hcris-capacity/snf.json").read_text())["records"]
             report=next(r for r in report_rows if r["measures"]["available_beds_at_period_end"] is not None and sum(x["ccn"]==r["ccn"] for x in report_rows)==1)
             page.goto(BASE+"#facility?source=nursing&state="+report["state"]+"&ccn="+report["ccn"]);ready("facility")
@@ -93,6 +100,28 @@ try:
             page.get_by_role("button",name="Save matching members").click()
             page.get_by_role("link",name="Portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("41 saved records").count()==1
+            page.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
+            assert page.get_by_text("41 of 41 exact published source records resolved",exact=False).count()==1
+            page.locator('select[name=source]').select_option("nursing")
+            page.get_by_role("button",name="Apply scope",exact=True).click();ready("portfolio-evidence")
+            assert page.get_by_text("40 of 40 exact published source records resolved",exact=False).count()==1
+            stored=page.evaluate("JSON.parse(localStorage.getItem('facilitysignal.public.portfolio.v1'))")
+            ids={(r["state"],r["ccn"]) for r in stored if r["source"]=="nursing"}
+            for kind,records in [("health",health),("fire",fire)]:
+                matched=[r for r in records if (r["state"],r["ccn"]) in ids]
+                row=page.locator(".portfolio-evidence-citations tbody tr").filter(has_text=f"Nursing {kind} citations")
+                assert row.locator("td").nth(2).inner_text()==f"{len(matched):,} of 40"
+                assert row.locator("td").nth(4).inner_text()==f'{sum(r["citation_rows"] for r in matched):,}'
+            page.locator(".portfolio-evidence-citations").scroll_into_view_if_needed();capture("portfolio-evidence")
+            with page.expect_download() as dl:page.get_by_role("button",name="Export portfolio evidence",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:exported=list(csv.DictReader(f))
+            assert len(exported)==40 and {(r["State"],r["CCN"]) for r in exported}==ids
+            for r in exported:
+                for label,records in [("Health",health),("Fire",fire)]:
+                    found=next((v for v in records if (v["state"],v["ccn"])==(r["State"],r["CCN"])),None)
+                    assert r[label+" citation rows"]==(str(found["citation_rows"]) if found else "")
+                    assert r[label+" evidence"]==("Matched historical group" if found else "No matching historical group")
+            page.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
             page.locator('tbody input[type=checkbox]').nth(0).check()
             page.locator('tbody input[type=checkbox]').nth(1).check()
             page.get_by_role("button",name="Compare selected").click();ready("compare");capture("compare")
