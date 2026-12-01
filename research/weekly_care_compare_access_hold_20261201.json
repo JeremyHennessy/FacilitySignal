@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "scope": "care_compare_provider_data",
+  "state": "blocked_pending_documented_resolution",
+  "source": "dialysis",
+  "http_status": 403,
+  "run": 46542759980,
+  "job": 142285709728,
+  "event": "schedule",
+  "head_sha": "af5494c761df5b93aaaf4b477ef767fea3c0876a",
+  "checked_at": "2026-12-01T00:09:58.591845+00:00",
+  "prior_run": 46426392709,
+  "release_gate": "Incomplete; no public promotion. Retain hold until publisher-documented resolution or a separately qualified authorized alternative.",
+  "acquisition_attempts": {
+    "care_compare": 0,
+    "nppes_weekly": 0
+  },
+  "national_pointer_unchanged": true,
+  "pages_packs_unchanged": true
+}
