@@ -9,7 +9,6 @@ import re
 import urllib.request
 from collections import Counter
 from datetime import datetime
-import pdfplumber
 from scripts.qualify_nc_licensure_workbooks import NoRedirect
 
 URL="https://info.ncdhhs.gov/dhsr/mfp/pdf/2027/01_RecommendedNeeds2027SMFP%20CON%20Schedule.pdf"
@@ -94,6 +93,7 @@ def dialysis_tables(tables):
     return {"source_rows":len(seen_fid),"distinct_fid_literals":len(seen_fid),"distinct_provider_number_literals":len(seen_provider),"distinct_county_literals":len(county_counts),"recommended_dialysis_stations":total,"rows_per_page":rows_per_page}
 
 def profile(raw):
+    import pdfplumber
     require(0<len(raw)<=MAX and raw.startswith(b"%PDF-"),"NC need PDF boundary")
     with pdfplumber.open(io.BytesIO(raw)) as pdf:
         require(len(pdf.pages)==3,"NC need page count")
