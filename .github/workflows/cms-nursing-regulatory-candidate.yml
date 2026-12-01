@@ -1,0 +1,109 @@
+name: FacilitySignal CMS nursing regulatory detail projection
+on:
+  pull_request:
+    paths:
+      - scripts/build_cms_nursing_regulatory.py
+      - tests/test_build_cms_nursing_regulatory.py
+      - .github/workflows/cms-nursing-regulatory-candidate.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_cms_nursing_regulatory.py
+      - tests/test_build_cms_nursing_regulatory.py
+      - .github/workflows/cms-nursing-regulatory-candidate.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cms-nursing-regulatory-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - run: python -m py_compile scripts/build_cms_nursing_regulatory.py
+      - run: python -m unittest discover -s tests -p 'test_build_cms_nursing_regulatory.py' -v
+  readback:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Restore exact pinned archive and qualify public-source projection
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m scripts.build_cms_nursing_regulatory --build-candidate "$RUNNER_TEMP/cms-nursing-regulatory" --receipt "$RUNNER_TEMP/cms-regulatory-aggregate.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-regulatory-aggregate
+          path: ${{ runner.temp }}/cms-regulatory-aggregate.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-regulatory-public-source-candidate
+          path: ${{ runner.temp }}/cms-nursing-regulatory
+          if-no-files-found: error
+          retention-days: 7
+  stage:
+    needs: readback
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: cms-regulatory-public-source-candidate
+          path: ${{ runner.temp }}/cms-nursing-regulatory
+      - name: Stage independently checked data candidate, never deploy
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/cms-nursing-regulatory"
+          python -m scripts.build_cms_nursing_regulatory --verify-candidate "$candidate"
+          test ! -e web/cms-nursing-regulatory
+          test -z "$(git status --porcelain)"
+          cp -R "$candidate" web/cms-nursing-regulatory
+          git add -- web/cms-nursing-regulatory
+          git diff --cached --quiet && exit 1
+          if git diff --cached --name-only | grep -Ev '^web/cms-nursing-regulatory/(manifest\.json|shards/[A-Z]{2}-[0-7]\.json)$'; then
+            echo "Unexpected staged path"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage qualified CMS nursing regulatory public-source detail candidate"
+          branch="regulatory/nursing-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Candidate branch: %s\nCandidate commit: %s\n' "$branch" "$(git rev-parse HEAD)"
