@@ -3597,10 +3597,10 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "2de61a0cdf14061aa89bfac7a80e137516ac2e12",
+  "baseline_commit": "3709b0e6736481bbd17da6e2095d022c5135af37",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "research/coverage_status.json": "f64321d8a897bc016dffcfc21bd7398469ac2e22",
+    "research/coverage_status.json": "e9c730fed4de05790613735559df26c8a606b74c",
     "research/azure_archive_inventory_20261126.json": "d8c9d4e3769972d81ba5c27fcb0ad48b9a7d740d",
     "research/private_source_register_receipt_map_20261126.json": "9adb7b3dc4e3c0976bea3488c90aae07b6eb16de",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
@@ -3608,7 +3608,7 @@
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
     "research/procurement_awards_audit_20261126.json": "6542d9c74741b26d402c8f2bcfabdf609e290b4f"
   },
-  "offline_validation_checks": "286-file consolidated audit PASS; exact independently restored WA DSHS identity receipt admitted as additional private publisher projection. 288-file consolidated metadata audit pending. Original register IDs, existing public checkpoint, historical totals and source-use holds preserved.",
+  "offline_validation_checks": "288-file consolidated metadata audit PASS (46860475497/job 143388351822); independently downloaded receipt artifact 15594740347 checksum verified. Exact WA DSHS archive delta reconciled as additional private publisher projection; do not map to restricted DOH sources. Original register IDs, historical totals and source-use holds preserved; no public row promotion.",
   "supplemental_discovery_entries": 5,
   "supplemental_discovery_sources": [
     {

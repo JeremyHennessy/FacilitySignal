@@ -4,9 +4,9 @@
   "scope": "Pinned public source-register metadata only; not live source access, row publication, or proof of complete data.",
   "provenance": {
     "register_blob": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "reconciliation_blob": "3c871e794254d8f57ba3a80732f1423340232fce",
+    "reconciliation_blob": "4a5e3683a0e4977fe7c016fa393a403169c3404c",
     "hold_blob": "0d0f4394b934922db76705c5bb1f4b50a7d8c00f",
-    "baseline_commit": "01f498929ca9b0ddd6b4b7f94b262b939beef57f"
+    "baseline_commit": "3709b0e6736481bbd17da6e2095d022c5135af37"
   },
   "counts": {
     "original": 176,
@@ -16,10 +16,10 @@
     "blocked_historical": 7
   },
   "archive_checkpoint": {
-    "publisher_releases": 84,
-    "observations": 118225185,
-    "payloads": 286,
-    "scope": "Pinned independently recovered evidence, overlapping source observations, not unique facilities; no full-container assertion."
+    "publisher_releases": 85,
+    "observations": 118225383,
+    "payloads": 288,
+    "scope": "Pinned independently recovered evidence and 288-payload metadata audit; overlapping source observations, not unique facilities or a full-container assertion. Includes separate private WA DSHS identity projection; not DOH access or row reuse approval."
   },
   "scheduled_access_hold": {
     "source": "dialysis",
