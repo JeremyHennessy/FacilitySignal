@@ -266,4 +266,5 @@ class ArchiveInventoryTests(unittest.TestCase):
             q=proof[key];p=next(x for x in self.ledger["receipts"] if x["key"]==q["key"])
             self.assertEqual(p,{k:q[k] for k in p})
             self.assertTrue(q["exact_receipt_equality"] and q["independent_sqlite_reconciliation"])
-        self.assertEqual(len(proof["datasets"]),len({d["id"] for d in proof["datasets"]}),77)
+        self.assertEqual(len(proof["datasets"]),77)
+        self.assertEqual(len({d["id"] for d in proof["datasets"]}),77)
