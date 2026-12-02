@@ -1,0 +1,582 @@
+{
+  "format_version": 1,
+  "scope": "CMS Hospital General Information, source edition 2026-11-12; source-reported institutional information and official aggregate quality context only. Not real-time operation, a property match, individual patient experience, infrastructure risk or compliance. Footnote codes are literal until the edition crosswalk is qualified. Missing values remain distinct. Telephone literals and presence are not in candidate files.",
+  "shards": {
+    "AK": {
+      "bytes": 18998,
+      "rows": 25,
+      "sha256": "54dcb0b11d7329d247cd1eae885dc52ec0c8a50b9415370d16b3e707b34f724d"
+    },
+    "AL": {
+      "bytes": 72395,
+      "rows": 99,
+      "sha256": "bb9b66ec1769b5e7a657f025185bfc1950bd55ca5d88685cc124c7259547b807"
+    },
+    "AR": {
+      "bytes": 67509,
+      "rows": 90,
+      "sha256": "12d7087014fe37184703eb5e1c5a4e32262c14fbc2af002c3fc0c72f7db58b42"
+    },
+    "AS": {
+      "bytes": 1089,
+      "rows": 1,
+      "sha256": "6493d4ac76321f5a0545b405f6eb90e1d184637958a3f8da50e74edbf2b1bbbe"
+    },
+    "AZ": {
+      "bytes": 80230,
+      "rows": 108,
+      "sha256": "cc4751bef71aba07b769f3e243a1053bc4cdc4386d910d4f044c70f8cbbf0196"
+    },
+    "CA": {
+      "bytes": 269613,
+      "rows": 378,
+      "sha256": "e7837e86e548e2bf18d082995f1283ef7edb658d75a621a4565ea74a30c45bb0"
+    },
+    "CO": {
+      "bytes": 69254,
+      "rows": 96,
+      "sha256": "c7ff44aa44b0d2819331902f487c48de76a100b86b1a7bd68d5ebbbfc90b40a8"
+    },
+    "CT": {
+      "bytes": 26223,
+      "rows": 36,
+      "sha256": "f14c2cbb1d93cc0d44782528abccf15ea2a8d025d62da978d532de1cde2a5e4f"
+    },
+    "DC": {
+      "bytes": 8443,
+      "rows": 11,
+      "sha256": "789b33852867aaac789eb17784123b3c81e087412cdaeb50cd3e23ee2db6e123"
+    },
+    "DE": {
+      "bytes": 10141,
+      "rows": 13,
+      "sha256": "7893afc5c29fb5003da1e531913f443701719f9115c73cf06e43dffbd9ea7d80"
+    },
+    "FL": {
+      "bytes": 158527,
+      "rows": 223,
+      "sha256": "611e4807cc43b1e3d991089c47081ca816422ecc50080dd0deca6c152beb7897"
+    },
+    "GA": {
+      "bytes": 107503,
+      "rows": 148,
+      "sha256": "4c708534b7833ae028cbb1bd329141857e379635d305d725c2f06c4b652d406b"
+    },
+    "GU": {
+      "bytes": 1749,
+      "rows": 2,
+      "sha256": "debd3b022ef19adc2b499841343ea5bebf13c478d2cad7db14709f155ae5ec1f"
+    },
+    "HI": {
+      "bytes": 17372,
+      "rows": 23,
+      "sha256": "5935bb462aa3ac53f4e8d0ad755b25c799a764e7307fb7687851b607f2c4e2c0"
+    },
+    "IA": {
+      "bytes": 84341,
+      "rows": 118,
+      "sha256": "994af1603419d776268aa82c2ac649bea332b760638ba4f7b6d1ec800b134ef5"
+    },
+    "ID": {
+      "bytes": 35937,
+      "rows": 49,
+      "sha256": "91d2eb2f0086045d9e3ea3ba23e6c2be164f0ecbe972e717ad97988c1163997c"
+    },
+    "IL": {
+      "bytes": 136742,
+      "rows": 193,
+      "sha256": "bc549d11d233473b6f9a6459ecfc51851f4bb34290e76c2411e01a320156b0ae"
+    },
+    "IN": {
+      "bytes": 105712,
+      "rows": 145,
+      "sha256": "5b563420cffa6c2f42fa7005b10c5e1737cf12f58fda59c693b4502857c31eb2"
+    },
+    "KS": {
+      "bytes": 101334,
+      "rows": 139,
+      "sha256": "1d04c28b81beb1dcdef4dfaac6b860c1a30ac91e03704681c2841d3c1e6c6bc9"
+    },
+    "KY": {
+      "bytes": 73835,
+      "rows": 103,
+      "sha256": "72a954b509f02c52a470f37814b477aec38fb56b9a82c14e89530eaba23aa977"
+    },
+    "LA": {
+      "bytes": 124035,
+      "rows": 162,
+      "sha256": "625654877fce82d5502ef30d5bb871993cc0742ae41e216729b58d8471e9070c"
+    },
+    "MA": {
+      "bytes": 63012,
+      "rows": 85,
+      "sha256": "0661e1cc18b9499f44ff5bee9253b9ea1f624f83b38b4d902dd5fd08311d17f6"
+    },
+    "MD": {
+      "bytes": 41118,
+      "rows": 56,
+      "sha256": "0761ecb4fe6df736507a53a5c9c7ffc0e4898fca74d3b26db1b586ae1faa9063"
+    },
+    "ME": {
+      "bytes": 25755,
+      "rows": 36,
+      "sha256": "33432904c5b9322574df53b2fe58d79f6253ff7155ec8fc0046ba20c10462b22"
+    },
+    "MI": {
+      "bytes": 108484,
+      "rows": 150,
+      "sha256": "83f6f699fb15e6f335bf4b58e32499cbb1ffc891da69a420afbea95f06f080ba"
+    },
+    "MN": {
+      "bytes": 100223,
+      "rows": 136,
+      "sha256": "ebd252f28d6428984a272f00c325743c1c54dfa774d41ffa892b1ab6db0eac30"
+    },
+    "MO": {
+      "bytes": 86081,
+      "rows": 119,
+      "sha256": "ddee0c786fcb2f7e7d8213258288aed5a73d4885d81dd87ac4cd016edf6d44e5"
+    },
+    "MP": {
+      "bytes": 900,
+      "rows": 1,
+      "sha256": "714aa60fff0e0641f51b867b5ff38a5da3f1b435aeaf8835ee9ec16ea8ea60a8"
+    },
+    "MS": {
+      "bytes": 80764,
+      "rows": 109,
+      "sha256": "5a21f0d952276d5abfb5daf9c5e69c29e33779672881c3b7b90f79490c52eaa5"
+    },
+    "MT": {
+      "bytes": 48052,
+      "rows": 63,
+      "sha256": "d5401343ca5cd7bde66b5aceda3c1d628bb1264b872a0ef959693955a1d291ab"
+    },
+    "NC": {
+      "bytes": 85827,
+      "rows": 121,
+      "sha256": "bd7229484513c55e5a2437e37b3254b90d7f571c8160f9d0850a8f1738889e8d"
+    },
+    "ND": {
+      "bytes": 35153,
+      "rows": 47,
+      "sha256": "b57dd0d586f8ad6401ccf342283947d457aef3d753a417e20129db458103ba2f"
+    },
+    "NE": {
+      "bytes": 67984,
+      "rows": 93,
+      "sha256": "8d30c2858f92b48e6adf9f78b20865791b9a803bff9c9167cb59acf9a7cc16ef"
+    },
+    "NH": {
+      "bytes": 18424,
+      "rows": 27,
+      "sha256": "2529c79b38cb86d2c78861ebcdcf035929faf8d18e33910b292a3204a3e98880"
+    },
+    "NJ": {
+      "bytes": 56627,
+      "rows": 79,
+      "sha256": "1ce022a9e346303386839659477ba53439b07ebc2099caf21f70e4a44ef56637"
+    },
+    "NM": {
+      "bytes": 32534,
+      "rows": 45,
+      "sha256": "b97d9316ea6127d523067041a46019f0dc372c0da6011135f4032d2248a052e4"
+    },
+    "NV": {
+      "bytes": 34533,
+      "rows": 46,
+      "sha256": "d317716a4ddf60df68fce1fdaca66be35bc22e7b2cff464bfbc56281b3983dc1"
+    },
+    "NY": {
+      "bytes": 139737,
+      "rows": 193,
+      "sha256": "c22ed4fd710cafe2e15129c1670b7d5df6749e53444bbf7ddd57b395f2d04533"
+    },
+    "OH": {
+      "bytes": 139833,
+      "rows": 193,
+      "sha256": "3502d8d2a7f97df92686bf6a4b12c9fc5291b37f399a5993bcd8705a739b9245"
+    },
+    "OK": {
+      "bytes": 99377,
+      "rows": 135,
+      "sha256": "42fa22d5a4e5bc58b13ba1413d1eb7af52ae45e8ecee097b3c6eba7d9ab7b013"
+    },
+    "OR": {
+      "bytes": 44158,
+      "rows": 62,
+      "sha256": "423d39b95c02451a8f4545a40771d284289ca851cf9afa8603a048a262c60e6d"
+    },
+    "PA": {
+      "bytes": 135568,
+      "rows": 188,
+      "sha256": "bd188f421a3b9e14cc24fefe45845241887afac73e74654c6fd91e4bca523cd1"
+    },
+    "PR": {
+      "bytes": 44557,
+      "rows": 59,
+      "sha256": "43a7d0dae0d79fedcf6b3bf89f5b0734a8d9e6539a87617f1eb821fc449ff751"
+    },
+    "RI": {
+      "bytes": 9231,
+      "rows": 13,
+      "sha256": "a95f1a3de2afce49e27682e783b9efed273636e20cf9ed90d4c27861a3bfe447"
+    },
+    "SC": {
+      "bytes": 46977,
+      "rows": 66,
+      "sha256": "39d2e158b8e11b3a43b4478a208d6d97cdb5ab833b292209aabcb6e4946a0772"
+    },
+    "SD": {
+      "bytes": 45534,
+      "rows": 61,
+      "sha256": "c5bae4eb2208b8d8142ab327700a44e7c50a3bd32bf13aca9d2f2d188a359088"
+    },
+    "TN": {
+      "bytes": 88896,
+      "rows": 121,
+      "sha256": "5b7389e011cbe0eb480a8d6af994d8c191b3bc6a87b5b520a19d60b27d218668"
+    },
+    "TX": {
+      "bytes": 350787,
+      "rows": 470,
+      "sha256": "673585b53f5af0ae074ddc9928cacc64b38e995142261c8629b7d87d27672fdf"
+    },
+    "UT": {
+      "bytes": 37206,
+      "rows": 52,
+      "sha256": "f5e38238d1cac51d0047f385a42d5945112b75f63e6ed92b2f1828b4d7008852"
+    },
+    "VA": {
+      "bytes": 70201,
+      "rows": 98,
+      "sha256": "ed2412a87051207ce59dab7e725d3783aa34a158ba7825acd0377fff58d18c25"
+    },
+    "VI": {
+      "bytes": 1566,
+      "rows": 2,
+      "sha256": "7077483a534b862df68b09dfb4809b003b9ac42db87a4114671c0ec9ddc6ba3f"
+    },
+    "VT": {
+      "bytes": 12036,
+      "rows": 17,
+      "sha256": "80072a005af4ed736804d3e41af76bb7caf2073790ede94a13342483b9e1b0b3"
+    },
+    "WA": {
+      "bytes": 74073,
+      "rows": 101,
+      "sha256": "9daaa54c15deb300122932e4fd290c1ec5d04b233b86718ecf8ddf17382791a0"
+    },
+    "WI": {
+      "bytes": 102787,
+      "rows": 143,
+      "sha256": "bb38e59933882052d1ca18abd6517bcb705127f5bd8912111b35a2f2c03a2509"
+    },
+    "WV": {
+      "bytes": 39460,
+      "rows": 55,
+      "sha256": "11ac53c21545ec57270e1faf4061888f9cd75b889d8909da1fafb04e6429f4e0"
+    },
+    "WY": {
+      "bytes": 22936,
+      "rows": 31,
+      "sha256": "9e6a44fab94e426ce5d9209fb370b8a7c4a3c6a5c70cfab3d308f54216f6d664"
+    }
+  },
+  "source": {
+    "catalog_id": "xubh-q36u",
+    "directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+    "fields": [
+      {
+        "field": "Facility ID",
+        "kind": "identity",
+        "meaning": "Source-native Medicare provider identifier; not a parcel or legal entity.",
+        "ordinal": 1,
+        "unit": "text"
+      },
+      {
+        "field": "Facility Name",
+        "kind": "identity",
+        "meaning": "Reported hospital name, not independently verified owner.",
+        "ordinal": 2,
+        "unit": "text"
+      },
+      {
+        "field": "Address",
+        "kind": "geography",
+        "meaning": "Reported provider address, not a verified campus boundary.",
+        "ordinal": 3,
+        "unit": "text"
+      },
+      {
+        "field": "City/Town",
+        "kind": "geography",
+        "meaning": "Reported municipality or locality.",
+        "ordinal": 4,
+        "unit": "text"
+      },
+      {
+        "field": "State",
+        "kind": "geography",
+        "meaning": "Reported postal jurisdiction.",
+        "ordinal": 5,
+        "unit": "text"
+      },
+      {
+        "field": "ZIP Code",
+        "kind": "geography",
+        "meaning": "Postal routing identifier; preserve leading zeros.",
+        "ordinal": 6,
+        "unit": "text"
+      },
+      {
+        "field": "County/Parish",
+        "kind": "geography",
+        "meaning": "Reported county or parish text; not a FIPS code.",
+        "ordinal": 7,
+        "unit": "text"
+      },
+      {
+        "field": "Hospital Type",
+        "kind": "institutional_category",
+        "meaning": "Publisher hospital type classification; exact nine observed categories remain to be mapped.",
+        "ordinal": 9,
+        "unit": "category"
+      },
+      {
+        "field": "Hospital Ownership",
+        "kind": "institutional_category",
+        "meaning": "Publisher ownership/control classification; twelve observed categories; not property title.",
+        "ordinal": 10,
+        "unit": "category"
+      },
+      {
+        "field": "Emergency Services",
+        "kind": "service_indicator",
+        "meaning": "Reported emergency-service flag; not live hours, operating capacity or security readiness.",
+        "ordinal": 11,
+        "unit": "category"
+      },
+      {
+        "field": "Meets criteria for birthing friendly designation",
+        "kind": "designation",
+        "meaning": "CMS maternal morbidity structural-measure attestation designation; not proof of delivery capacity, clinical outcomes or absence of maternity services when blank.",
+        "ordinal": 12,
+        "unit": "category"
+      },
+      {
+        "field": "Hospital overall rating",
+        "kind": "clinical_rating",
+        "meaning": "Overall CMS quality rating; one to five stars when thresholds met; not infrastructure risk.",
+        "ordinal": 13,
+        "unit": "stars"
+      },
+      {
+        "field": "Hospital overall rating footnote",
+        "kind": "clinical_footnote",
+        "meaning": "Reporting qualification for overall rating; exact codes and scope remain to be joined to release crosswalk.",
+        "ordinal": 14,
+        "unit": "code"
+      },
+      {
+        "field": "MORT Group Measure Count",
+        "kind": "clinical_group_count",
+        "meaning": "Number of measures in the mortality group; April 2026 methodology lists 8. Exact November source numeric values not retained in lexical profile.",
+        "ordinal": 15,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of Facility MORT Measures",
+        "kind": "clinical_facility_count",
+        "meaning": "Number of reported facility measures in the mortality group, not patients or events.",
+        "ordinal": 16,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of MORT Measures Better",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility mortality measures in the better comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 17,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of MORT Measures No Different",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility mortality measures in the not detectably different comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 18,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of MORT Measures Worse",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility mortality measures in the worse comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 19,
+        "unit": "measures"
+      },
+      {
+        "field": "MORT Group Footnote",
+        "kind": "clinical_footnote",
+        "meaning": "Reporting qualification for the mortality group; exact codes and applicability remain unqualified.",
+        "ordinal": 20,
+        "unit": "code"
+      },
+      {
+        "field": "Safety Group Measure Count",
+        "kind": "clinical_group_count",
+        "meaning": "Number of measures in the safety of care group; April 2026 methodology lists 8. Exact November source numeric values not retained in lexical profile.",
+        "ordinal": 21,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of Facility Safety Measures",
+        "kind": "clinical_facility_count",
+        "meaning": "Number of reported facility measures in the safety of care group, not patients or events.",
+        "ordinal": 22,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of Safety Measures Better",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility safety of care measures in the better comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 23,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of Safety Measures No Different",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility safety of care measures in the not detectably different comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 24,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of Safety Measures Worse",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility safety of care measures in the worse comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 25,
+        "unit": "measures"
+      },
+      {
+        "field": "Safety Group Footnote",
+        "kind": "clinical_footnote",
+        "meaning": "Reporting qualification for the safety of care group; exact codes and applicability remain unqualified.",
+        "ordinal": 26,
+        "unit": "code"
+      },
+      {
+        "field": "READM Group Measure Count",
+        "kind": "clinical_group_count",
+        "meaning": "Number of measures in the readmission group; April 2026 methodology lists 11. Exact November source numeric values not retained in lexical profile.",
+        "ordinal": 27,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of Facility READM Measures",
+        "kind": "clinical_facility_count",
+        "meaning": "Number of reported facility measures in the readmission group, not patients or events.",
+        "ordinal": 28,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of READM Measures Better",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility readmission measures in the better comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 29,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of READM Measures No Different",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility readmission measures in the not detectably different comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 30,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of READM Measures Worse",
+        "kind": "clinical_comparison_count",
+        "meaning": "Number of facility readmission measures in the worse comparison category; reference and measure-specific direction require methodology, not an event count.",
+        "ordinal": 31,
+        "unit": "measures"
+      },
+      {
+        "field": "READM Group Footnote",
+        "kind": "clinical_footnote",
+        "meaning": "Reporting qualification for the readmission group; exact codes and applicability remain unqualified.",
+        "ordinal": 32,
+        "unit": "code"
+      },
+      {
+        "field": "Pt Exp Group Measure Count",
+        "kind": "clinical_group_count",
+        "meaning": "Number of measures in the patient experience group; April 2026 methodology lists 15. Exact November source numeric values not retained in lexical profile.",
+        "ordinal": 33,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of Facility Pt Exp Measures",
+        "kind": "clinical_facility_count",
+        "meaning": "Number of reported facility measures in the patient experience group, not patients or events.",
+        "ordinal": 34,
+        "unit": "measures"
+      },
+      {
+        "field": "Pt Exp Group Footnote",
+        "kind": "clinical_footnote",
+        "meaning": "Reporting qualification for the patient experience group; exact codes and applicability remain unqualified.",
+        "ordinal": 35,
+        "unit": "code"
+      },
+      {
+        "field": "TE Group Measure Count",
+        "kind": "clinical_group_count",
+        "meaning": "Number of measures in the timely and effective care group; April 2026 methodology lists 10. Exact November source numeric values not retained in lexical profile.",
+        "ordinal": 36,
+        "unit": "measures"
+      },
+      {
+        "field": "Count of Facility TE Measures",
+        "kind": "clinical_facility_count",
+        "meaning": "Number of reported facility measures in the timely and effective care group, not patients or events.",
+        "ordinal": 37,
+        "unit": "measures"
+      },
+      {
+        "field": "TE Group Footnote",
+        "kind": "clinical_footnote",
+        "meaning": "Reporting qualification for the timely and effective care group; exact codes and applicability remain unqualified.",
+        "ordinal": 38,
+        "unit": "code"
+      }
+    ],
+    "footnote_url": "https://data.cms.gov/provider-data/dataset/y9us-9xdf",
+    "measure_dates_url": "https://data.cms.gov/provider-data/dataset/4j6d-yzce",
+    "methodology_url": "https://data.cms.gov/provider-data/topics/hospitals/overall-hospital-quality-star-rating",
+    "release": "2026-11-12",
+    "source_id": "FS-006",
+    "source_key": "cms-hospital-general-2026-11-12-full-fields",
+    "source_sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+    "source_url": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+    "source_use_scope": "CMS Hospital General Information, source edition 2026-11-12; source-reported institutional information and official aggregate quality context only. Not real-time operation, a property match, individual patient experience, infrastructure risk or compliance. Footnote codes are literal until the edition crosswalk is qualified. Missing values remain distinct. Telephone literals and presence are not in candidate files."
+  },
+  "summary": {
+    "exact_directory_source_keys": 5435,
+    "footnotes": "literal codes; edition crosswalk not yet integrated",
+    "measurement_periods": "source edition; individual measure periods not established",
+    "official_rating_literal_counts": {
+      "1": 198,
+      "2": 659,
+      "3": 981,
+      "4": 944,
+      "5": 384,
+      "Not Available": 2269
+    },
+    "projected_rows_sha256": "f308ce8db78db3d8cb215473e3e74a5a08ffd544540e70af7b7b8e40fc528dea",
+    "public_fields": 37,
+    "public_promotion": false,
+    "source_literal_parity": true,
+    "source_rows": 5435,
+    "unmatched_source_keys": 0,
+    "withheld_fields": [
+      "Telephone Number"
+    ]
+  }
+}
