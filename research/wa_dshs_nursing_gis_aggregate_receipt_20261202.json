@@ -1,0 +1,66 @@
+{
+  "azure_writes": 0,
+  "confirmed_property_links": 0,
+  "counts": {
+    "all": 1479,
+    "archived": 1281,
+    "current": 198
+  },
+  "current_native_types": {
+    "IM": 3,
+    "NF": 195
+  },
+  "current_report_markers": {
+    "NULL": 198
+  },
+  "edition_milliseconds": [
+    1794895260829,
+    1712590578983,
+    1794895260829
+  ],
+  "layer_item": "08be3e4013f845748c0c838236d9d675",
+  "public_promotion": false,
+  "response_evidence": {
+    "all": {
+      "bytes": 14,
+      "sha256": "8812135ee0bf03aef8539e70ff6efb1bce0c59d0e87819d9af9a1525ee16ddbc"
+    },
+    "archived": {
+      "bytes": 16,
+      "sha256": "9e4175bba481a091b388f2bcc8eb330d0b6d2547ede381a4d90545475a4f55f6"
+    },
+    "current": {
+      "bytes": 13,
+      "sha256": "ddc145298a2d10ec990933906b4a12fd2f2deca0834672a665516809d7dd7257"
+    },
+    "current_groups": {
+      "bytes": 888,
+      "sha256": "bc6bd876d0306716084b9680e71238e2476a029e4b783e31c565bad513c0a2df"
+    },
+    "metadata_after": {
+      "bytes": 21564,
+      "sha256": "6a2a5dcbb01bc23f8c39b780342cb4ebf3dcb3aec434e3b00f9033957d4248ba"
+    },
+    "metadata_before": {
+      "bytes": 21564,
+      "sha256": "6a2a5dcbb01bc23f8c39b780342cb4ebf3dcb3aec434e3b00f9033957d4248ba"
+    }
+  },
+  "retained_rows": 0,
+  "scope": "aggregate_only",
+  "status": "PASS",
+  "qualification_run": 46803982526,
+  "qualification_job": 143197238054,
+  "regression_run": 46803982450,
+  "exact_candidate": "3b3be442d3cc0da7b12cf1bfc0a95102a00274fc",
+  "merge": "c9992a8a92c68cdb7cbb4257fd43b070020597c8",
+  "metadata_url": "https://www.arcgis.com/sharing/rest/content/items/08be3e4013f845748c0c838236d9d675/info/metadata/metadata.xml?format=default&output=html",
+  "layer_url": "https://services2.arcgis.com/WW3T8U6q5EkZ9U3n/ArcGIS/rest/services/Long_Term_Care_Nursing_Homes_view/FeatureServer/1",
+  "limitations": [
+    "GDLArchiveDate IS NULL means current GIS records only, not current license standing",
+    "Archive rows are observations not distinct facilities",
+    "All current Has_reports values null; no inference about report availability, inspections, violations or compliance",
+    "No rows retained; staff and personal/contact fields prohibited; rights and site identity qualification pending",
+    "DOH inspection-search automated access hold unchanged; no search query made"
+  ]
+}
