@@ -1,0 +1,33 @@
+import unittest
+from scripts.probe_oig_cia_index import qualify, ContractError
+
+def page(rows, header="Showing 1–2 of 334 Agreements Sorted by Latest Update"):
+    return ("<html><body><p>"+header+"</p>"+rows+"</body></html>").encode()
+
+ROWS = "<h2>PRIVATE NAME</h2><p>Place • Corporate Integrity Agreement • Effective Nov 05, 2026</p><h2>PRIVATE OTHER</h2><p>Place • Integrity Agreement • Closed Oct 07, 2026</p>"
+
+class ProbeTest(unittest.TestCase):
+    def test_scope_and_privacy(self):
+        result = qualify(page(ROWS))
+        self.assertEqual(result["qualified_page_observations"], 2)
+        self.assertEqual(result["catalog_advertised_count"], 334)
+        self.assertEqual(result["types"], {"Corporate Integrity Agreement": 1, "Integrity Agreement": 1})
+        self.assertEqual(result["status_date_labels"], {"Effective": 1, "Closed": 1})
+        self.assertNotIn("PRIVATE", str(result))
+        self.assertEqual(result["retained_rows"], 0)
+        self.assertFalse(result["public_promotion"])
+    def test_incomplete_page(self):
+        with self.assertRaisesRegex(ContractError, "metadata_count"):
+            qualify(page(ROWS, "Showing 1–3 of 334 Agreements Sorted by Latest Update"))
+    def test_unknown_type(self):
+        with self.assertRaisesRegex(ContractError, "metadata_count"):
+            qualify(page(ROWS.replace("Corporate Integrity Agreement", "Unknown Agreement")))
+    def test_invalid_date(self):
+        with self.assertRaisesRegex(ContractError, "date_domain"):
+            qualify(page(ROWS.replace("Nov 05", "Nov 99")))
+    def test_duplicate_header(self):
+        with self.assertRaisesRegex(ContractError, "page_header"):
+            qualify(page(ROWS+"Showing 1–2 of 334 Agreements Sorted by Latest Update"))
+    def test_nonfirst_page(self):
+        with self.assertRaisesRegex(ContractError, "page_range"):
+            qualify(page(ROWS, "Showing 21–22 of 334 Agreements Sorted by Latest Update"))
