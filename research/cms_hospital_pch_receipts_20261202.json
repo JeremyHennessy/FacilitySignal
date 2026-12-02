@@ -1,0 +1,225 @@
+{
+  "format_version": 1,
+  "source_edition": "2026-11-12",
+  "workflow_run": 46955005819,
+  "main_commit": "b9bc13244638cef9d5bae26331521db415add4c5",
+  "receipt_zip_hashes_verified": true,
+  "exact_archive_readback_receipts_equal": true,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation": true,
+  "public_promotion": false,
+  "datasets": {
+    "pch-complications-hospital": {
+      "dataset_id": "z8ax-x9j1",
+      "rows": 44,
+      "columns": 18,
+      "public_fields": 18,
+      "providers": 11,
+      "reported_provider_keys": 11,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 44
+      },
+      "source": "8de9025f6be83962e7849437abafea51736114391870de27ed7f864ced8004aa",
+      "literal": "93a692840a8d8b5d9ebcaacb262d8e430c5f0c366968b9323ac7c1537146a0cb",
+      "db": "e97c3b978097ec9528cb5c08d3410b28e116b126f53e64da24d980b8249e5215",
+      "audit": "abde19af87ae91392b3264323786b06f3a19741c546be7307c5ddb661cb8845c",
+      "archive": 15644793507,
+      "archive_sha256": "6e0b4259296c01b3b494fbd31eed8dde035e6b908e642239e928eb01c12efeeb",
+      "readback": 15646426053,
+      "readback_sha256": "5fd48cbe8b7594f5289efa173e8799accc59a2b14a1e6ebcf1fdfe9a50edd5d3",
+      "phone_presence_states": null,
+      "payload_bytes": 86241
+    },
+    "pch-complications-national": {
+      "dataset_id": "jfnd-nl7s",
+      "rows": 4,
+      "columns": 9,
+      "public_fields": 9,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 4
+      },
+      "source": "26f511db1800e0c41157f869e82e45c3f9fa97a684abfd9de9dc1903ac7ae12e",
+      "literal": "09ad7f854312c68d1cf77aba841d8bca835ea75f0e3d4c40a5cec11bb92b9976",
+      "db": "9ed5916f6ba7f3c3e69cfa4c957167e98368fd4afc762328f6090c93bc3ad378",
+      "audit": "534394a2818e48bb113825a1b2d9ec162fa46a9b829ce37ef2dd7211d00200c1",
+      "archive": 15646056521,
+      "archive_sha256": "5049c5589ca28432ef2ad68711d646a800c785915ba0a9a5244adef222b1a430",
+      "readback": 15644368837,
+      "readback_sha256": "57f697ed16ebfe7269afd5e9e28d44a5593ee2ce468bdcd2a9c9a6acb159a6f2",
+      "phone_presence_states": null,
+      "payload_bytes": 40406
+    },
+    "pch-engagement-hospital": {
+      "dataset_id": "1su6-zfft",
+      "rows": 11,
+      "columns": 15,
+      "public_fields": 15,
+      "providers": 11,
+      "reported_provider_keys": 11,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 11
+      },
+      "source": "fc010fdcec6c850f43742f1e5d28b279708bf5c5adc3ddb02661c8194fa9ccf8",
+      "literal": "65cf8b45bdf03417524426972affc367d11aec9d7d72fae3498c163454bd8f3b",
+      "db": "39d30e31f4788ac1f9e6f4d940ac846fd8b894374cbbe0fdb99909f3d5ca56e4",
+      "audit": "adc4ffbac694a83607266333c822a5e1819d1baa23e1cd3cd7de33998e109c89",
+      "archive": 15645946604,
+      "archive_sha256": "3fab240267ab8c79916d3785b01687c4d14f64a5f5de292783861f2928ad119f",
+      "readback": 15644793628,
+      "readback_sha256": "fbd52ea579affdc460ea9627f82826199e6786fade83bd23eb760c55495d8898",
+      "phone_presence_states": null,
+      "payload_bytes": 57828
+    },
+    "pch-engagement-national": {
+      "dataset_id": "4dyz-5kt1",
+      "rows": 1,
+      "columns": 5,
+      "public_fields": 5,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 1
+      },
+      "source": "107cf46213fa763d43483ec58a8e8e3f3a0fa5f226e043544e4285e80da66411",
+      "literal": "0b9f567d1d3fe2cb8e399fbff89140e1af18e04159c08199d8c08b913a9cf426",
+      "db": "09ff7fccdffb90db3a9af1f7230839e792b47a12827e9c415ea0e7a8926effd9",
+      "audit": "cc76385950064f9a45106e04bf10ffaf7331bdce13b2f7ef8c352384fe6f36a9",
+      "archive": 15646741514,
+      "archive_sha256": "a2c9f2d73c2091963cd28afe2a10b39726d8682007041f1e1472cb7cdd279089",
+      "readback": 15644748622,
+      "readback_sha256": "80ae0fdcbd8f9451db9a4a85a9fda8334dcec3d27acaa8e6cb6bc75c0c1822cf",
+      "phone_presence_states": null,
+      "payload_bytes": 27557
+    },
+    "pch-hcahps-hospital": {
+      "dataset_id": "iy27-wz37",
+      "rows": 1177,
+      "columns": 22,
+      "public_fields": 21,
+      "providers": 11,
+      "reported_provider_keys": 11,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 1177
+      },
+      "source": "49d687f1a61b19a80a4be89239d8574c2e152a40779ecca0a097832bc22a1208",
+      "literal": "67b970e5e5b3d6f073308133b53f01e080b84a0310ec96f485c34846025286f7",
+      "db": "c4765c18ac50a0b80bfa19ca272a084606ce62b9f6af4546d471e77577dd06da",
+      "audit": "2c4f7605de021fd687b4d3cd62b77cd340102cd11bf891eb311efbcc6c0dbf0f",
+      "archive": 15646360916,
+      "archive_sha256": "51b7515344d5fe92f6efa360e923959eedd35f3a475079aed195459e93541735",
+      "readback": 15644408848,
+      "readback_sha256": "7a80816cdf3c8a5d5b77ff9596ce90749f284ea8f26ef8c16c7b22c8763ad749",
+      "phone_presence_states": {
+        "present": 1177
+      },
+      "payload_bytes": 610221
+    },
+    "pch-hcahps-national": {
+      "dataset_id": "9g7e-btyt",
+      "rows": 84,
+      "columns": 6,
+      "public_fields": 6,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 84
+      },
+      "source": "308a03a101ad3290b2383bad577608e6b8f70d14492a9808d7e272549773c554",
+      "literal": "fcd4a9fbaff2e1f23d36456330d12f83b20d1b936012f35b4dfb321a9dd644b2",
+      "db": "a6c204d95dd6a4f87a21d0eaba072354a794fc8417f825acc1affa4b31e7af12",
+      "audit": "53ca1eb17e4d39eb42b9016d2720b8f98821542d89b0b2521e09855d9e3f8c78",
+      "archive": 15645424531,
+      "archive_sha256": "9a43c2cf9b0b783439823eda48d665c7001999aa782bb4dda29181363f089366",
+      "readback": 15645767193,
+      "readback_sha256": "33a8af4fca542d989c3f5c63b5e455054f922b7003cd440d00d89637982c63f6",
+      "phone_presence_states": null,
+      "payload_bytes": 77813
+    },
+    "pch-hcahps-state": {
+      "dataset_id": "qatj-nmws",
+      "rows": 4704,
+      "columns": 7,
+      "public_fields": 7,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 4704
+      },
+      "source": "396a94280b598dfc53a18b4929619d112c390a641c3be0c4809b7483ca782887",
+      "literal": "37535dd883d59aa5bb3715f8698953bbba8cf9fb143dcfabc0959e2824f81b67",
+      "db": "e9d898062a136e14ae6350038d70ed8428920536447b22afe9e5a36f2f25910a",
+      "audit": "a9acd91f8dbd081bce4c36f037e2d7f85c8fe6497cab61ad0af71e512c981d13",
+      "archive": 15645279805,
+      "archive_sha256": "d3b23c4818d6bf8364a289982aa9617a4f8e4f2b81a3701445b7addf7dde8266",
+      "readback": 15646391133,
+      "readback_sha256": "daa1741c42c2504a3df46ed0675edc344de10f4dc716be74e346293321464a4f",
+      "phone_presence_states": null,
+      "payload_bytes": 2327513
+    },
+    "pch-palliative-hospital": {
+      "dataset_id": "qoeg-w7ck",
+      "rows": 44,
+      "columns": 15,
+      "public_fields": 15,
+      "providers": 11,
+      "reported_provider_keys": 11,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 44
+      },
+      "source": "182cf8e0227742148c42d5b0c2f44e8d2455b0e71daf85d207e9baf8fa05ced2",
+      "literal": "5237bd1b78a825c40f0be6311643f7288a3aee65cbd7d6d013ea55f4d6c103f4",
+      "db": "17aae0af8cfb924de0ab33a6dfc6737636ddccceaddb555eacfa8cc69ff1b6f5",
+      "audit": "2b6d4ccf6e53b604a1ad54efed20befd00adfd80475fd3841d891bc4cbf3f248",
+      "archive": 15644243829,
+      "archive_sha256": "7d8aced2192617ce05daa5d20caf62ac53223a33531d9c65905e312c072d6078",
+      "readback": 15646101759,
+      "readback_sha256": "7f2f5453044e897a0d683129f8f8077f00112c00e7680944d7424728420cbb58",
+      "phone_presence_states": null,
+      "payload_bytes": 74075
+    },
+    "pch-palliative-national": {
+      "dataset_id": "qigt-w5cx",
+      "rows": 4,
+      "columns": 5,
+      "public_fields": 5,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 4
+      },
+      "source": "6cb9eb7db7c37c3040ddbf8607c4755cfb908682b60255bfe769673d2a8a0519",
+      "literal": "e7efcfe31ee340873fde6ee62d11a8f5477fa0c0f4d8844c9331be0b1db39946",
+      "db": "de965f520c0ec6980deb8b951bc412bbdbcfe2d9e9be50cba948f112f3b4e483",
+      "audit": "538d66190863449314e40f97308e2ba0bc70208f598d482bc2fdc51881c7ed67",
+      "archive": 15645852016,
+      "archive_sha256": "2e766ea4e25103edf445688c95b464753fc4e8e9e0119d64e92e8db22c60b46d",
+      "readback": 15646597264,
+      "readback_sha256": "4b208a1d1338c7caf7a00c68aa41f1d0f664c958f9d556eb3695020aadb0d4ae",
+      "phone_presence_states": null,
+      "payload_bytes": 27536
+    },
+    "pch-safety-hospital": {
+      "dataset_id": "k653-4ka8",
+      "rows": 319,
+      "columns": 14,
+      "public_fields": 14,
+      "providers": 11,
+      "reported_provider_keys": 11,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 319
+      },
+      "source": "a45b63269010338fe0085791a65e7fd53fb4d176793f01033f470f1a34ce5902",
+      "literal": "513ecf048fb850a61a4ec8a2e2aec920bf8d69329a610aa784987e01aa1bd837",
+      "db": "cee544d1f5272c1d5f6da581a25c83d99099828f43d12f83ca75ae9cff8f00ea",
+      "audit": "c81519fbcc0ab0924bc18d72f3ecbbc867f7eb6dce8118ceb591b2298be9256a",
+      "archive": 15646460744,
+      "archive_sha256": "d4903d5ff62dd82ecf071786a2d9cc7da79c922a547e431eee3a6a81d944dbbe",
+      "readback": 15646487476,
+      "readback_sha256": "1b62e9e0cd16e5c229ab834f4b7da65b5757f99228a25651601a31fd268cc0b5",
+      "phone_presence_states": null,
+      "payload_bytes": 221122
+    }
+  }
+}

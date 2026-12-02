@@ -811,21 +811,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/1su6-zfft",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 11,
+      "source_columns": 15,
+      "acquired_rows": 11,
+      "archived_verified_rows": 11,
+      "retained_exact_literal_fields": 15,
+      "facility_associations": 11,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 11,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-engagement-hospital",
+        "run": 46955005819,
+        "source_sha256": "fc010fdcec6c850f43742f1e5d28b279708bf5c5adc3ddb02661c8194fa9ccf8",
+        "projected_rows_sha256": "65cf8b45bdf03417524426972affc367d11aec9d7d72fae3498c163454bd8f3b",
+        "archive_artifact": 15645946604,
+        "readback_artifact": 15644793628,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 11
+        },
+        "reported_provider_keys": 11
+      }
     },
     {
       "id": "3n5g-6b7f",
@@ -833,11 +847,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/3n5g-6b7f",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 1,
+      "source_columns": 8,
+      "acquired_rows": 1,
+      "archived_verified_rows": 1,
+      "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -846,8 +860,31 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-mspb-national",
+        "run": 46925608426,
+        "source_sha256": "6881d498fab29602894c75d007993c6c4902f2134a233e43f2dfe6c3d67b4143",
+        "projected_rows_sha256": "1b68cf177948b3fcad92434831dff08c43844a137006affc49951d63eb209150",
+        "archive_artifact": 15628589397,
+        "readback_artifact": 15630458045,
+        "association_states": {
+          "not_provider_grain": 1
+        },
+        "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 1,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 1,
+        "live_acceptance": false
+      }
     },
     {
       "id": "48nr-hqxx",
@@ -862,13 +899,13 @@
       "retained_exact_literal_fields": 19,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 169700,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -888,8 +925,12 @@
         "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
         "run": 46935659843,
         "delivery_rows": 169700,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "e0c3d8a9affc8f9750add29d9fcf4408a433f758",
+        "ordinary_live_run": 46952580564
+      },
+      "delivery_verified_rows": 169700,
+      "live_evidence_scope": "Six current OAS scopes; representative source display/search and exact export across seven widths; full literal parity separately verified in immutable packs. ASC identities unlinked. Phone withheld. No claim of direct Blob production or every row individually rendered."
     },
     {
       "id": "4dyz-5kt1",
@@ -897,11 +938,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/4dyz-5kt1",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 1,
+      "source_columns": 5,
+      "acquired_rows": 1,
+      "archived_verified_rows": 1,
+      "retained_exact_literal_fields": 5,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -910,8 +951,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-engagement-national",
+        "run": 46955005819,
+        "source_sha256": "107cf46213fa763d43483ec58a8e8e3f3a0fa5f226e043544e4285e80da66411",
+        "projected_rows_sha256": "0b9f567d1d3fe2cb8e399fbff89140e1af18e04159c08199d8c08b913a9cf426",
+        "archive_artifact": 15646741514,
+        "readback_artifact": 15644748622,
+        "association_states": {
+          "not_provider_grain": 1
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "4gkm-5ypv",
@@ -1027,11 +1082,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/5gv4-jwyv",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 33,
+      "source_columns": 2,
+      "acquired_rows": 33,
+      "archived_verified_rows": 33,
+      "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -1040,8 +1095,31 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-table1",
+        "run": 46925608426,
+        "source_sha256": "18f177f40ad2f96c9853f9abe85c13dccfa84350c45771bf722e2a76e14abb02",
+        "projected_rows_sha256": "cccc281144f3df9162aab5cde3081a0e3c61ec3ec6cfc0997052d4f3367fab14",
+        "archive_artifact": 15630773216,
+        "readback_artifact": 15630218222,
+        "association_states": {
+          "not_provider_grain": 33
+        },
+        "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 33,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 33,
+        "live_acceptance": false
+      }
     },
     {
       "id": "5hk7-b79m",
@@ -1049,11 +1127,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/5hk7-b79m",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 2974,
+      "source_columns": 6,
+      "acquired_rows": 2974,
+      "archived_verified_rows": 2974,
+      "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -1062,8 +1140,31 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-mspb-precision",
+        "run": 46925608426,
+        "source_sha256": "f0ab62003a8be6cfcf55b7dd8e1d24112ebfb26a09cb0649cb36892d30144380",
+        "projected_rows_sha256": "697cf48c30f747f40e235a8ad3af90afb0bda150921205976bb582e7d84fa2a2",
+        "archive_artifact": 15630472714,
+        "readback_artifact": 15631189915,
+        "association_states": {
+          "reported_ccn_only_no_state": 2974
+        },
+        "reported_provider_keys": 2974
+      },
+      "delivery_verified_rows": 2974,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 2974,
+        "live_acceptance": false
+      }
     },
     {
       "id": "632h-zaca",
@@ -1121,13 +1222,13 @@
       "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 840,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1147,8 +1248,12 @@
         "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
         "run": 46935659843,
         "delivery_rows": 840,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "e0c3d8a9affc8f9750add29d9fcf4408a433f758",
+        "ordinary_live_run": 46952580564
+      },
+      "delivery_verified_rows": 840,
+      "live_evidence_scope": "Six current OAS scopes; representative source display/search and exact export across seven widths; full literal parity separately verified in immutable packs. ASC identities unlinked. Phone withheld. No claim of direct Blob production or every row individually rendered."
     },
     {
       "id": "6qxe-iqz8",
@@ -1221,21 +1326,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/7peb-i4pi",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 49,
+      "source_columns": 14,
+      "acquired_rows": 49,
+      "archived_verified_rows": 49,
+      "retained_exact_literal_fields": 13,
+      "facility_associations": 49,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 49,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+        "scope": "supplemental-reh-imaging-hospital",
+        "run": 46956394341,
+        "source_sha256": "a268db0ded46e5f2ce2f2166b2b68a12203d471509933d7505ba38f351983d2e",
+        "projected_rows_sha256": "49c1ed11cad006eb920e19562d874343a0059f8112290a79831dbe82ebe5491b",
+        "archive_artifact": 15646182254,
+        "readback_artifact": 15646267315,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 49
+        },
+        "reported_provider_keys": 49
+      }
     },
     {
       "id": "84jm-wiui",
@@ -1286,21 +1405,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/97xg-v3wv",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 196,
+      "source_columns": 16,
+      "acquired_rows": 196,
+      "archived_verified_rows": 196,
+      "retained_exact_literal_fields": 15,
+      "facility_associations": 49,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 196,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+        "scope": "supplemental-reh-timely-hospital",
+        "run": 46956394341,
+        "source_sha256": "c7eaf7eb30d476b6595177e7e76b3b0c457477d8d44a0fbd811a813d6e91a6a3",
+        "projected_rows_sha256": "92df40dc542a4fdae2ab25f17ffd0b31c9310984ba552ed5aba89238b7ce40e7",
+        "archive_artifact": 15646718365,
+        "readback_artifact": 15646743331,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 196
+        },
+        "reported_provider_keys": 49
+      }
     },
     {
       "id": "99ue-w85f",
@@ -1351,11 +1484,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/9g7e-btyt",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 84,
+      "source_columns": 6,
+      "acquired_rows": 84,
+      "archived_verified_rows": 84,
+      "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -1364,8 +1497,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-hcahps-national",
+        "run": 46955005819,
+        "source_sha256": "308a03a101ad3290b2383bad577608e6b8f70d14492a9808d7e272549773c554",
+        "projected_rows_sha256": "fcd4a9fbaff2e1f23d36456330d12f83b20d1b936012f35b4dfb321a9dd644b2",
+        "archive_artifact": 15645424531,
+        "readback_artifact": 15645767193,
+        "association_states": {
+          "not_provider_grain": 84
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "9n3s-kdb3",
@@ -1373,21 +1520,45 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/9n3s-kdb3",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 18330,
+      "source_columns": 12,
+      "acquired_rows": 18330,
+      "archived_verified_rows": 18330,
+      "retained_exact_literal_fields": 12,
+      "facility_associations": 3018,
+      "unmatched_associations": 222,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 18108,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-hrrp",
+        "run": 46925608426,
+        "source_sha256": "7e7915dd2751a1e59ac46dbc9194fb781e820962a04d47c31344ea2bb30c91f6",
+        "projected_rows_sha256": "4b4a94ca20de7c3e37a6b33694bd676d5e190a0968d51c1be5f988895f999fe2",
+        "archive_artifact": 15630987982,
+        "readback_artifact": 15629763111,
+        "association_states": {
+          "no_exact_ccn_state_candidate": 222,
+          "one_exact_ccn_state_candidate": 18108
+        },
+        "reported_provider_keys": 3055
+      },
+      "delivery_verified_rows": 18330,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 18330,
+        "live_acceptance": false
+      }
     },
     {
       "id": "anxg-51lp",
@@ -1460,21 +1631,45 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/avtz-f2ge",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 2455,
+      "source_columns": 74,
+      "acquired_rows": 2455,
+      "archived_verified_rows": 2455,
+      "retained_exact_literal_fields": 74,
+      "facility_associations": 2439,
+      "unmatched_associations": 16,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 2439,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-engagement",
+        "run": 46925608426,
+        "source_sha256": "75bde896382e6998565692a3af89c9aa5e959aa3b7d738cb659e297d6043f87d",
+        "projected_rows_sha256": "e71e745a1e99517f20a5b49e1ff57ce12290e753df31947c95d1fd7cd5c60ec4",
+        "archive_artifact": 15630629720,
+        "readback_artifact": 15628824431,
+        "association_states": {
+          "no_exact_ccn_state_candidate": 16,
+          "one_exact_ccn_state_candidate": 2439
+        },
+        "reported_provider_keys": 2455
+      },
+      "delivery_verified_rows": 2455,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 2455,
+        "live_acceptance": false
+      }
     },
     {
       "id": "axe7-s95e",
@@ -1634,11 +1829,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/d2k3-k3ac",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 8,
+      "source_columns": 8,
+      "acquired_rows": 8,
+      "archived_verified_rows": 8,
+      "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -1647,8 +1842,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+        "scope": "supplemental-reh-timely-national",
+        "run": 46956394341,
+        "source_sha256": "5674e55601919fa13ed7f2ae89e17eaf2c9b0a6eed8e4b4242cfe7042df5ce6a",
+        "projected_rows_sha256": "0d7933c1d9d8be058287a76122346646142d640af7aa11cb6d2385b643ee3c46",
+        "archive_artifact": 15646167513,
+        "readback_artifact": 15644749758,
+        "association_states": {
+          "not_provider_grain": 8
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "dc76-gh7x",
@@ -1721,21 +1930,45 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/dgmq-aat3",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 2455,
+      "source_columns": 58,
+      "acquired_rows": 2455,
+      "archived_verified_rows": 2455,
+      "retained_exact_literal_fields": 58,
+      "facility_associations": 2439,
+      "unmatched_associations": 16,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 2439,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-safety",
+        "run": 46925608426,
+        "source_sha256": "acbdef525848cb588e96f4a17b14dc32ce44ed8913b5129dba3599837df7f6f8",
+        "projected_rows_sha256": "cb6b225418ab84066e4606b6002649845ced3b763b3632c7abe3114b4d4b423b",
+        "archive_artifact": 15629963291,
+        "readback_artifact": 15629554105,
+        "association_states": {
+          "no_exact_ccn_state_candidate": 16,
+          "one_exact_ccn_state_candidate": 2439
+        },
+        "reported_provider_keys": 2455
+      },
+      "delivery_verified_rows": 2455,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 2455,
+        "live_acceptance": false
+      }
     },
     {
       "id": "di9i-zzrc",
@@ -1786,21 +2019,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/f4ga-b9gx",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 4623,
+      "source_columns": 12,
+      "acquired_rows": 4623,
+      "archived_verified_rows": 4623,
+      "retained_exact_literal_fields": 11,
+      "facility_associations": 4623,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 4623,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+        "scope": "supplemental-interoperability-hospital",
+        "run": 46956394341,
+        "source_sha256": "4909adab27c886686b2f98be1a8f4f260cc00976f00de2f948d7e129b7a68313",
+        "projected_rows_sha256": "9435828a46fc6fa945c68f1feae570e66633992913ffd0a683cf0ee8488993a0",
+        "archive_artifact": 15647181150,
+        "readback_artifact": 15646887135,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 4623
+        },
+        "reported_provider_keys": 4623
+      }
     },
     {
       "id": "hbf-map",
@@ -1916,21 +2163,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/iy27-wz37",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 1177,
+      "source_columns": 22,
+      "acquired_rows": 1177,
+      "archived_verified_rows": 1177,
+      "retained_exact_literal_fields": 21,
+      "facility_associations": 11,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 1177,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-hcahps-hospital",
+        "run": 46955005819,
+        "source_sha256": "49d687f1a61b19a80a4be89239d8574c2e152a40779ecca0a097832bc22a1208",
+        "projected_rows_sha256": "67b970e5e5b3d6f073308133b53f01e080b84a0310ec96f485c34846025286f7",
+        "archive_artifact": 15646360916,
+        "readback_artifact": 15644408848,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 1177
+        },
+        "reported_provider_keys": 11
+      }
     },
     {
       "id": "jfnd-nl7s",
@@ -1938,11 +2199,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/jfnd-nl7s",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 4,
+      "source_columns": 9,
+      "acquired_rows": 4,
+      "archived_verified_rows": 4,
+      "retained_exact_literal_fields": 9,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -1951,8 +2212,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-complications-national",
+        "run": 46955005819,
+        "source_sha256": "26f511db1800e0c41157f869e82e45c3f9fa97a684abfd9de9dc1903ac7ae12e",
+        "projected_rows_sha256": "09ad7f854312c68d1cf77aba841d8bca835ea75f0e3d4c40a5cec11bb92b9976",
+        "archive_artifact": 15646056521,
+        "readback_artifact": 15644368837,
+        "association_states": {
+          "not_provider_grain": 4
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "k2ze-bqvw",
@@ -2003,21 +2278,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/k653-4ka8",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 319,
+      "source_columns": 14,
+      "acquired_rows": 319,
+      "archived_verified_rows": 319,
+      "retained_exact_literal_fields": 14,
+      "facility_associations": 11,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 319,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-safety-hospital",
+        "run": 46955005819,
+        "source_sha256": "a45b63269010338fe0085791a65e7fd53fb4d176793f01033f470f1a34ce5902",
+        "projected_rows_sha256": "513ecf048fb850a61a4ec8a2e2aec920bf8d69329a610aa784987e01aa1bd837",
+        "archive_artifact": 15646460744,
+        "readback_artifact": 15646487476,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 319
+        },
+        "reported_provider_keys": 11
+      }
     },
     {
       "id": "muwa-iene",
@@ -2047,21 +2336,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/mxtu-43qs",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 4623,
+      "source_columns": 15,
+      "acquired_rows": 4623,
+      "archived_verified_rows": 4623,
+      "retained_exact_literal_fields": 14,
+      "facility_associations": 4623,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 4623,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+        "scope": "supplemental-patient-reported-hospital",
+        "run": 46956394341,
+        "source_sha256": "4d648a8c257ef0ae978192c7cae6b1d5c06d6365cd3f6cf50e021d3515ac6d51",
+        "projected_rows_sha256": "6c52d2da7d1ba9d92f7172716e306b69c9bc39d19cd1584db96c4fe189df9abf",
+        "archive_artifact": 15646137449,
+        "readback_artifact": 15646127660,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 4623
+        },
+        "reported_provider_keys": 4623
+      }
     },
     {
       "id": "nrdb-3fcy",
@@ -2069,21 +2372,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/nrdb-3fcy",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 17945,
+      "source_columns": 16,
+      "acquired_rows": 17945,
+      "archived_verified_rows": 17945,
+      "retained_exact_literal_fields": 15,
+      "facility_associations": 4655,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 17945,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+        "scope": "supplemental-maternal-hospital",
+        "run": 46956394341,
+        "source_sha256": "bdb6a60ede8f1d25c08bad267dbf4076468fcc112a0480cb56f8a56018143918",
+        "projected_rows_sha256": "0759addfa4b95fecf4c1395fe8d4251eb78a98f4ea0e71df4494e79a73621a54",
+        "archive_artifact": 15644689645,
+        "readback_artifact": 15647156527,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 17945
+        },
+        "reported_provider_keys": 4655
+      }
     },
     {
       "id": "nrth-mfg3",
@@ -2135,21 +2452,45 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/pudb-wetr",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 2455,
+      "source_columns": 50,
+      "acquired_rows": 2455,
+      "archived_verified_rows": 2455,
+      "retained_exact_literal_fields": 50,
+      "facility_associations": 2439,
+      "unmatched_associations": 16,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 2439,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-clinical",
+        "run": 46925608426,
+        "source_sha256": "942cdee5da3d87f726cf44603c47845f660ff608bf85e3b34341751f8c4f97db",
+        "projected_rows_sha256": "530ae75f21dcd56106c51fa1afcdda05b3b0c4e2fcec2b61669f35e5de708f01",
+        "archive_artifact": 15628699443,
+        "readback_artifact": 15631640263,
+        "association_states": {
+          "no_exact_ccn_state_candidate": 16,
+          "one_exact_ccn_state_candidate": 2439
+        },
+        "reported_provider_keys": 2455
+      },
+      "delivery_verified_rows": 2455,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 2455,
+        "live_acceptance": false
+      }
     },
     {
       "id": "q9vs-r7wp",
@@ -2179,11 +2520,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/qatj-nmws",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 4704,
+      "source_columns": 7,
+      "acquired_rows": 4704,
+      "archived_verified_rows": 4704,
+      "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -2192,8 +2533,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-hcahps-state",
+        "run": 46955005819,
+        "source_sha256": "396a94280b598dfc53a18b4929619d112c390a641c3be0c4809b7483ca782887",
+        "projected_rows_sha256": "37535dd883d59aa5bb3715f8698953bbba8cf9fb143dcfabc0959e2824f81b67",
+        "archive_artifact": 15645279805,
+        "readback_artifact": 15646391133,
+        "association_states": {
+          "not_provider_grain": 4704
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "qigt-w5cx",
@@ -2201,11 +2556,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/qigt-w5cx",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 4,
+      "source_columns": 5,
+      "acquired_rows": 4,
+      "archived_verified_rows": 4,
+      "retained_exact_literal_fields": 5,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -2214,8 +2569,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-palliative-national",
+        "run": 46955005819,
+        "source_sha256": "6cb9eb7db7c37c3040ddbf8607c4755cfb908682b60255bfe769673d2a8a0519",
+        "projected_rows_sha256": "e7efcfe31ee340873fde6ee62d11a8f5477fa0c0f4d8844c9331be0b1db39946",
+        "archive_artifact": 15645852016,
+        "readback_artifact": 15646597264,
+        "association_states": {
+          "not_provider_grain": 4
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "qoeg-w7ck",
@@ -2223,21 +2592,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/qoeg-w7ck",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 44,
+      "source_columns": 15,
+      "acquired_rows": 44,
+      "archived_verified_rows": 44,
+      "retained_exact_literal_fields": 15,
+      "facility_associations": 11,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 44,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-palliative-hospital",
+        "run": 46955005819,
+        "source_sha256": "182cf8e0227742148c42d5b0c2f44e8d2455b0e71daf85d207e9baf8fa05ced2",
+        "projected_rows_sha256": "5237bd1b78a825c40f0be6311643f7288a3aee65cbd7d6d013ea55f4d6c103f4",
+        "archive_artifact": 15644243829,
+        "readback_artifact": 15646101759,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 44
+        },
+        "reported_provider_keys": 11
+      }
     },
     {
       "id": "qqw3-t4ie",
@@ -2288,21 +2671,44 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/rrqw-56er",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 4623,
+      "source_columns": 14,
+      "acquired_rows": 4623,
+      "archived_verified_rows": 4623,
+      "retained_exact_literal_fields": 13,
+      "facility_associations": 4623,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 4623,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-mspb-hospital",
+        "run": 46925608426,
+        "source_sha256": "f4eb06c2b80f55a31d6e6f45525dc0e866e6ee571ab013bdcab720beda19a45e",
+        "projected_rows_sha256": "d3424d0f2c38bb045ec18db278ec7c2f8cf0404b0332bfd0e3837d35b04ffea4",
+        "archive_artifact": 15630094791,
+        "readback_artifact": 15630629972,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 4623
+        },
+        "reported_provider_keys": 4623
+      },
+      "delivery_verified_rows": 4623,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 4623,
+        "live_acceptance": false
+      }
     },
     {
       "id": "rs6n-9qwg",
@@ -2310,11 +2716,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/rs6n-9qwg",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 56,
+      "source_columns": 7,
+      "acquired_rows": 56,
+      "archived_verified_rows": 56,
+      "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -2323,8 +2729,31 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-mspb-state",
+        "run": 46925608426,
+        "source_sha256": "56a0a6061b28dff6002646a7e8ddf58864d52ff7a01f1e7939e6e9b25cd6b3c6",
+        "projected_rows_sha256": "b17db1c912ebccf9961e0f67f2d75323980be01614e6a5cef1c23ba47c22b567",
+        "archive_artifact": 15628939079,
+        "readback_artifact": 15629024313,
+        "association_states": {
+          "not_provider_grain": 56
+        },
+        "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 56,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 56,
+        "live_acceptance": false
+      }
     },
     {
       "id": "s5pj-hua3",
@@ -2339,13 +2768,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 15,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2365,8 +2794,12 @@
         "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
         "run": 46935659843,
         "delivery_rows": 15,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "e0c3d8a9affc8f9750add29d9fcf4408a433f758",
+        "ordinary_live_run": 46952580564
+      },
+      "delivery_verified_rows": 15,
+      "live_evidence_scope": "Six current OAS scopes; representative source display/search and exact export across seven widths; full literal parity separately verified in immutable packs. ASC identities unlinked. Phone withheld. No claim of direct Blob production or every row individually rendered."
     },
     {
       "id": "s5xg-sys6",
@@ -2396,21 +2829,45 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/su9h-3pvj",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 2455,
+      "source_columns": 15,
+      "acquired_rows": 2455,
+      "archived_verified_rows": 2455,
+      "retained_exact_literal_fields": 15,
+      "facility_associations": 2439,
+      "unmatched_associations": 16,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 2439,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-efficiency",
+        "run": 46925608426,
+        "source_sha256": "73a73ebc03d1530ffcbb9d97270093f2afd6be5becddda50f91b702c87e6324f",
+        "projected_rows_sha256": "07266983119160add1c83ba1cc5c7471c214368e4f140c5604a97268ba16f234",
+        "archive_artifact": 15628714442,
+        "readback_artifact": 15629004398,
+        "association_states": {
+          "no_exact_ccn_state_candidate": 16,
+          "one_exact_ccn_state_candidate": 2439
+        },
+        "reported_provider_keys": 2455
+      },
+      "delivery_verified_rows": 2455,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 2455,
+        "live_acceptance": false
+      }
     },
     {
       "id": "tf3h-mrrs",
@@ -2425,13 +2882,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 15,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2451,8 +2908,12 @@
         "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
         "run": 46935659843,
         "delivery_rows": 15,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "e0c3d8a9affc8f9750add29d9fcf4408a433f758",
+        "ordinary_live_run": 46952580564
+      },
+      "delivery_verified_rows": 15,
+      "live_evidence_scope": "Six current OAS scopes; representative source display/search and exact export across seven widths; full literal parity separately verified in immutable packs. ASC identities unlinked. Phone withheld. No claim of direct Blob production or every row individually rendered."
     },
     {
       "id": "tqkv-mgxq",
@@ -2482,11 +2943,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/u625-zae7",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 23,
+      "source_columns": 2,
+      "acquired_rows": 23,
+      "archived_verified_rows": 23,
+      "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -2495,8 +2956,31 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-table3",
+        "run": 46925608426,
+        "source_sha256": "a84ac8ded425c8c370d679e0d7fd11f64cf05a42aac3ccc798f6b44cf85e86b4",
+        "projected_rows_sha256": "38f7049d30db4934c007b4b33328a2d0628a3f0a97791ac138b63c4c5982b3f1",
+        "archive_artifact": 15630744524,
+        "readback_artifact": 15632105122,
+        "association_states": {
+          "not_provider_grain": 23
+        },
+        "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 23,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 23,
+        "live_acceptance": false
+      }
     },
     {
       "id": "uk3n-au7a",
@@ -2504,11 +2988,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/uk3n-au7a",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 1,
+      "source_columns": 10,
+      "acquired_rows": 1,
+      "archived_verified_rows": 1,
+      "retained_exact_literal_fields": 10,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -2517,8 +3001,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+        "scope": "supplemental-reh-unplanned-national",
+        "run": 46956394341,
+        "source_sha256": "f296d65d98bfa2fe71d58054d30c74f197a9db02213d968a032373ffb6bbdb08",
+        "projected_rows_sha256": "0cdf82e5e5fa0d840220782a866d8720a1d3b2fc399566cb53456e0a411b21fc",
+        "archive_artifact": 15647450077,
+        "readback_artifact": 15645013800,
+        "association_states": {
+          "not_provider_grain": 1
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "uyx4-5s7f",
@@ -2548,11 +3046,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/vtqa-m4zn",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 25,
+      "source_columns": 2,
+      "acquired_rows": 25,
+      "archived_verified_rows": 25,
+      "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -2561,8 +3059,31 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-table4",
+        "run": 46925608426,
+        "source_sha256": "2fce4f43e1119b677848c312edeb898f23843674fa5c4e2228fb121724042b1a",
+        "projected_rows_sha256": "b00c2f05936e4135c758764e6a55dc5e1db9563cbab3d514a800dc39b186b121",
+        "archive_artifact": 15631089733,
+        "readback_artifact": 15630179991,
+        "association_states": {
+          "not_provider_grain": 25
+        },
+        "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 25,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 25,
+        "live_acceptance": false
+      }
     },
     {
       "id": "wkfw-kthe",
@@ -2642,13 +3163,13 @@
       "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 840,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2668,8 +3189,12 @@
         "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
         "run": 46935659843,
         "delivery_rows": 840,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "e0c3d8a9affc8f9750add29d9fcf4408a433f758",
+        "ordinary_live_run": 46952580564
+      },
+      "delivery_verified_rows": 840,
+      "live_evidence_scope": "Six current OAS scopes; representative source display/search and exact export across seven widths; full literal parity separately verified in immutable packs. ASC identities unlinked. Phone withheld. No claim of direct Blob production or every row individually rendered."
     },
     {
       "id": "xrgf-x36b",
@@ -2677,11 +3202,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/xrgf-x36b",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 13,
+      "source_columns": 2,
+      "acquired_rows": 13,
+      "archived_verified_rows": 13,
+      "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -2690,8 +3215,31 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-table2",
+        "run": 46925608426,
+        "source_sha256": "2e0a3a1d24042b7b9622affc62421f220a1460c4f69c9c250d14346234a1ff24",
+        "projected_rows_sha256": "7241dd154857c0b22c96ad079bdd01b5b6e9ade8e08f65758bbad4ef6f9c1583",
+        "archive_artifact": 15630248378,
+        "readback_artifact": 15628644707,
+        "association_states": {
+          "not_provider_grain": 13
+        },
+        "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 13,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 13,
+        "live_acceptance": false
+      }
     },
     {
       "id": "xubh-q36u",
@@ -2814,13 +3362,13 @@
       "retained_exact_literal_fields": 19,
       "facility_associations": 4623,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 92460,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 92460,
       "archive_evidence": {
@@ -2840,8 +3388,12 @@
         "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
         "run": 46935659843,
         "delivery_rows": 92460,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "e0c3d8a9affc8f9750add29d9fcf4408a433f758",
+        "ordinary_live_run": 46952580564
+      },
+      "delivery_verified_rows": 92460,
+      "live_evidence_scope": "Six current OAS scopes; representative source display/search and exact export across seven widths; full literal parity separately verified in immutable packs. ASC identities unlinked. Phone withheld. No claim of direct Blob production or every row individually rendered."
     },
     {
       "id": "ynj2-r877",
@@ -2892,21 +3444,45 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/ypbt-wvdk",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 2455,
+      "source_columns": 17,
+      "acquired_rows": 2455,
+      "archived_verified_rows": 2455,
+      "retained_exact_literal_fields": 17,
+      "facility_associations": 2439,
+      "unmatched_associations": 16,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 2439,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-vbp-total",
+        "run": 46925608426,
+        "source_sha256": "68263e795e5cd228b63e9632f50b1613e409f3ff20d85fd0c114aed4085ee103",
+        "projected_rows_sha256": "945f9819289a14d6292302473508897fd0982c6f13fdef2a9b5361c78632807b",
+        "archive_artifact": 15631480798,
+        "readback_artifact": 15628629651,
+        "association_states": {
+          "no_exact_ccn_state_candidate": 16,
+          "one_exact_ccn_state_candidate": 2439
+        },
+        "reported_provider_keys": 2455
+      },
+      "delivery_verified_rows": 2455,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 2455,
+        "live_acceptance": false
+      }
     },
     {
       "id": "yq43-i98g",
@@ -2914,21 +3490,45 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/yq43-i98g",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 3055,
+      "source_columns": 36,
+      "acquired_rows": 3055,
+      "archived_verified_rows": 3055,
+      "retained_exact_literal_fields": 36,
+      "facility_associations": 3018,
+      "unmatched_associations": 37,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 3018,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_candidate_receipt_pins_20261202.json",
+        "scope": "payment-hac",
+        "run": 46925608426,
+        "source_sha256": "5e152d9872e6f3a012eafe312b1f9916c1cc0a830aed0752aa1aef1925a4e5c4",
+        "projected_rows_sha256": "560114ebc471c79382c0146490c6886a8c285500d49331d06455afca08749ef4",
+        "archive_artifact": 15631052723,
+        "readback_artifact": 15631620179,
+        "association_states": {
+          "no_exact_ccn_state_candidate": 37,
+          "one_exact_ccn_state_candidate": 3018
+        },
+        "reported_provider_keys": 3055
+      },
+      "delivery_verified_rows": 3055,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+        "run": 46955511669,
+        "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+        "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+        "delivery_rows": 3055,
+        "live_acceptance": false
+      }
     },
     {
       "id": "yv7e-xc69",
@@ -2979,21 +3579,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/z8ax-x9j1",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 44,
+      "source_columns": 18,
+      "acquired_rows": 44,
+      "archived_verified_rows": 44,
+      "retained_exact_literal_fields": 18,
+      "facility_associations": 11,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 44,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+        "scope": "pch-complications-hospital",
+        "run": 46955005819,
+        "source_sha256": "8de9025f6be83962e7849437abafea51736114391870de27ed7f864ced8004aa",
+        "projected_rows_sha256": "93a692840a8d8b5d9ebcaacb262d8e430c5f0c366968b9323ac7c1537146a0cb",
+        "archive_artifact": 15644793507,
+        "readback_artifact": 15646426053,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 44
+        },
+        "reported_provider_keys": 11
+      }
     },
     {
       "id": "zez1-ka2w",
@@ -3001,21 +3615,35 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/zez1-ka2w",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 49,
+      "source_columns": 18,
+      "acquired_rows": 49,
+      "archived_verified_rows": 49,
+      "retained_exact_literal_fields": 17,
+      "facility_associations": 49,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 49,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+        "scope": "supplemental-reh-unplanned-hospital",
+        "run": 46956394341,
+        "source_sha256": "08ef87fe8c8b116e2f32ba53fbdf0c2c79abf38334bb1a750190749a2ff138d4",
+        "projected_rows_sha256": "dec15f2d3930f3f820522b983285ba5497522c6d859bed851c9dded5d8e3178f",
+        "archive_artifact": 15644379791,
+        "readback_artifact": 15647085758,
+        "association_states": {
+          "one_exact_ccn_state_candidate": 49
+        },
+        "reported_provider_keys": 49
+      }
     },
     {
       "id": "zt3q-3e1z",
@@ -3040,7 +3668,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Qualify exact receipt-pinned #457 combined head and visually inspect candidate; merge only verified revision and perform actual ordinary/UTM/warm-cache seven-width live acceptance. Continue payment and PCH independently. Direct Blob-derived production remains owner Pages-mode gated.",
+  "next": "Implement native payment dossier/research/dashboard from exact delivered pack; qualify all seven widths and ordinary/UTM warm-cache live acceptance. Build PCH and supplemental projections from pinned archives. Reconcile remaining 17 catalog entries; historical and wider mandate OPEN. Direct Blob production owner Pages-mode gated.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -3307,7 +3935,7 @@
     "public_promotion": false
   },
   "hospital_oas_native_candidate": {
-    "status": "BROWSER_CANDIDATE_QUALIFIED_PUBLIC_PROMOTION_BLOCKED",
+    "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
     "candidate_commit": "511ddabe91192a1e994aa45dcc215eae337011bc",
     "public_js_sha256_prefix": "66cb4da32895c905",
     "run": 46934359775,
@@ -3357,6 +3985,126 @@
       "publisher_downloads": 0,
       "public_promotion": false
     },
-    "next": "Qualify exact receipt-pinned #457 combined head and visually inspect candidate; merge only verified revision and perform actual ordinary/UTM/warm-cache seven-width live acceptance. Continue payment and PCH independently. Direct Blob-derived production remains owner Pages-mode gated."
+    "next": "OAS accepted in legacy mirror; owner Pages-mode gate remains."
+  },
+  "hospital_oas_live_acceptance": {
+    "status": "PASS",
+    "mode": "ordinary_live",
+    "source_commit": "e0c3d8a9affc8f9750add29d9fcf4408a433f758",
+    "candidate_commit": "ac1b4d59aa115489525e41cc46d5361d4ad2b16f",
+    "run": 46952580564,
+    "job": 143717794221,
+    "artifact": 15646910157,
+    "artifact_sha256": "4281f30667c11561942e35856031addd5651378f3f7d06760a2edb47e720e7e4",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 1396,
+    "screenshots": 814,
+    "byte_identical_to_qualified_pr": 793,
+    "oas_and_coverage_screenshots_inspected": 70,
+    "oas_and_coverage_byte_identical": 70,
+    "changed_other_screenshot_pairs_inspected": 21,
+    "review_scope": "Prior independently reviewed contact sheets and changed-area comparisons; no material regression observed at reviewed scale.",
+    "warm_reload": true,
+    "asset_sha256": {
+      "html": "e9485e2b6219048eccb482226491d2e52146d254a645e38df4ba3b3bf2500f83",
+      "css": "f807678d80b49893e4f877b4f010bd7adb3293913b46326dc501dac29cb25517",
+      "js": "66cb4da32895c905da622bf4a12e98a2919e7d0c10fcd799032bd14f4f58269b"
+    },
+    "pages_build": 46952575214,
+    "guarded_prepare": 46952580622,
+    "guarded_deploy": "SKIPPED_LEGACY_MODE",
+    "rehearsal": 46952580762,
+    "scope": "Six current OAS scopes; representative source display/search and exact export across seven widths; full literal parity separately verified in immutable packs. ASC identities unlinked. Phone withheld. No claim of direct Blob production or every row individually rendered."
+  },
+  "hospital_payment_delivery": {
+    "format_version": 1,
+    "scope": "Fifteen immutable delivery packs; source observations overlap and are not unique hospitals or patients.",
+    "status": "PASS",
+    "payment_dataset_count": 15,
+    "payment_manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+    "payment_source_rows": 41408,
+    "prior_fourteen_zip_hashes_unchanged": true,
+    "prior_release": "000199a82ba26cf5729d6bbf3c234f3378a8c50bd95c5848579cefb6cd0ca739",
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt_sha256": "bf8ed122095cb803c78e60f120bdf287dde4922a1858d5c1fb2aa75861f3b631",
+    "release": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+    "shards": 2868,
+    "source_observations": 3961197,
+    "payload_files": 16,
+    "payload_bytes": 55592444,
+    "workflow_run": 46955511669,
+    "archive_job": 143728908618,
+    "readback_job": 143731690448,
+    "archive_artifact": {
+      "id": 15645782557,
+      "sha256": "ffc0359d063980a9c02316725885028508c9b506a6237c8bc2614e53e898d8c5"
+    },
+    "readback_artifact": {
+      "id": 15646917067,
+      "sha256": "ca84a293f9960f1a8e4022f9af33d94a9bc85742ef0ddcbec860323bddcbd274"
+    },
+    "candidate_commit": "30950542398c7ed047fd5946f6ac48bc770a573d",
+    "archive_main_commit": "d86516b9b059da9d69f8838d2f2e050367c05d36",
+    "artifact_bytes_independently_verified": true,
+    "independent_restore": {
+      "status": "PASS",
+      "release": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+      "receipt_sha256": "bf8ed122095cb803c78e60f120bdf287dde4922a1858d5c1fb2aa75861f3b631",
+      "shards": 2868,
+      "source_observations": 3961197,
+      "prior_fourteen_zip_hashes_unchanged": true,
+      "payment_manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+      "payment_source_rows": 41408,
+      "payment_dataset_count": 15,
+      "prior_release": "000199a82ba26cf5729d6bbf3c234f3378a8c50bd95c5848579cefb6cd0ca739",
+      "publisher_downloads": 0,
+      "public_promotion": false,
+      "inventory": {
+        "files": 16,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 16
+        }
+      }
+    },
+    "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
+    "native_status": "PENDING"
+  },
+  "hospital_pch_archive": {
+    "status": "PASS",
+    "run": 46955005819,
+    "source_observations": 6392,
+    "datasets": 10,
+    "source_columns": 116,
+    "retained_exact_literal_fields": 115,
+    "additional_verified_payload_files": 20,
+    "additional_verified_payload_bytes": 3550312,
+    "all_archive_readback_receipts_equal": true,
+    "receipt_pin": "research/cms_hospital_pch_receipts_20261202.json",
+    "public_delivery": false
+  },
+  "hospital_supplemental_archive": {
+    "status": "PASS",
+    "run": 46956394341,
+    "source_observations": 27494,
+    "datasets": 8,
+    "source_columns": 109,
+    "retained_exact_literal_fields": 103,
+    "additional_verified_payload_files": 16,
+    "additional_verified_payload_bytes": 9024473,
+    "all_archive_readback_receipts_equal": true,
+    "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
+    "public_delivery": false
   }
 }
