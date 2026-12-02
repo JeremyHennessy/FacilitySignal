@@ -138,6 +138,16 @@ try:
                 if sid in extfixtures:break
         assert len(extfixtures)==10
         extension_qcor_checks=[]
+        pnroot=ROOT/"web/cms-public-certification-notices"
+        pnraw=(pnroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(pnraw).hexdigest()=="ba5a4841dd413564b90a82e3d41377dd16b889e58a75dfcb7430803a47ee5b9a"
+        pnmanifest=json.loads(pnraw)
+        pnshard=(pnroot/"shards/notices.json").read_bytes()
+        assert hashlib.sha256(pnshard).hexdigest()==pnmanifest["shards"]["notices"]["sha256"]=="7e380451a8ae0c2c4927656ba9aa95ea8e967b4c13ed85fe9c12b5f559a5cfbc"
+        pnrows=json.loads(pnshard)["rows"]
+        assert len(pnrows)==382 and sum(x[8] is not None for x in pnrows)==119 and sum(x[7] is None for x in pnrows)==48
+        pncandidate=next(x[8] for x in pnrows if x[8] is not None)
+        public_notice_checks=[]
         certroot=ROOT/"web/cms-certification"
         certbytes=(certroot/"manifest.json").read_bytes()
         assert hashlib.sha256(certbytes).hexdigest()=="08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d"
@@ -827,6 +837,44 @@ try:
             assert page.locator("#certification-history[data-ready=error]").count()==1
             assert page.locator("#certification-results").count()==0
             page.unroute(pattern)
+
+            page.goto(BASE+"#public-notices");ready("public-notices")
+            pn=page.locator("#public-notice-history[data-ready=true]")
+            pd=pn.locator("#public-notice-results")
+            assert pd.get_by_text("382 matching historical notice observations.",exact=True).count()==1
+            assert pd.locator("tbody tr").count()==25
+            with page.expect_download() as dl:pd.get_by_role("button",name="Export matching legal notices",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+            assert len(exported)==382
+            for row,raw in zip(exported,pnrows):
+                assert row["source_id"]=="FS-181" and row["source_sha256"]==pnmanifest["source"]["source_sha256"]
+                assert [row[f] for f in pnmanifest["source"]["fields"][:7]]==[csv_value(v) for v in raw[:7]]
+                assert json.loads(row["registry_candidate"])==raw[7] and json.loads(row["directory_candidate"])==raw[8]
+            pd.locator(".table-scroll").scroll_into_view_if_needed();capture("public-notice-lookup")
+            pd.get_by_role("button",name="Next",exact=True).click()
+            assert pd.locator("tbody tr").first.locator("td").first.inner_text()==str(pnrows[25][0])
+            pn.locator('select[name=pn_link]').select_option("clia_registry_candidate")
+            pn.get_by_role("button",name="Apply legal notice filters").click()
+            assert pd.get_by_text("145 matching historical notice observations.",exact=True).count()==1
+            assert pd.get_by_text("No qualified directory candidate",exact=True).count()==25
+            pn.locator('input[name=pn_q]').fill("no-such-notice-829")
+            pn.get_by_role("button",name="Apply legal notice filters").click()
+            assert pd.locator("tbody tr").count()==0 and pd.get_by_role("button",name="Export matching legal notices",exact=True).is_disabled()
+            family,state,ccn=pncandidate
+            page.goto(BASE+"#facility?"+urlencode({"source":family,"state":state,"ccn":ccn,"return":"#public-notices"}));ready("facility")
+            pn=page.locator("#public-notice-history[data-ready=true]")
+            expected=[x for x in pnrows if x[8]==pncandidate]
+            assert pn.locator("#public-notice-results tbody tr").count()==min(25,len(expected))
+            pn.locator("#public-notice-results .table-scroll").scroll_into_view_if_needed();capture("public-notice-dossier-result")
+            assert pn.get_by_role("link",name="Search all historical legal notices",exact=True).count()==1
+            page.goto(BASE+"#public-notices");ready("public-notices")
+            pattern="**/web/cms-public-certification-notices/shards/notices.json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("public-notices")
+            assert page.locator("#public-notice-history[data-ready=error]").count()==1
+            assert page.locator("#public-notice-results").count()==0
+            page.unroute(pattern)
+            public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -835,6 +883,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
