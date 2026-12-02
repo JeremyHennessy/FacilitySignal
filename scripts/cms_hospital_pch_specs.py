@@ -21,12 +21,12 @@ SAFETY_HOSPITAL=PCH_ID+("Measure ID","Measure Name","Score","Footnote")+PERIOD
 def spec(name,ident,fields,count,grain):
     return ("cms-"+name+"-"+RELEASE,ident,fields,count,grain)
 PCH_SPECS={
-    "pch-hcahps-hospital":spec("pch-hcahps-hospital","iy27-wz37",SURVEY_HOSPITAL,None,"PCHQR hospital aggregate survey measure/response-category observation"),
+    "pch-hcahps-hospital":spec("pch-hcahps-hospital","iy27-wz37",SURVEY_HOSPITAL,1177,"PCHQR hospital aggregate survey measure/response-category observation"),
     "pch-hcahps-state":spec("pch-hcahps-state","qatj-nmws",("State",)+SURVEY_NATIONAL,None,"PCHQR state aggregate survey measure/response-category observation"),
     "pch-hcahps-national":spec("pch-hcahps-national","9g7e-btyt",SURVEY_NATIONAL,84,"PCHQR national aggregate survey measure/response-category observation"),
     "pch-engagement-hospital":spec("pch-engagement-hospital","1su6-zfft",CARE_HOSPITAL,None,"PCHQR hospital patient-engagement measure observation"),
     "pch-engagement-national":spec("pch-engagement-national","4dyz-5kt1",CARE_NATIONAL,None,"PCHQR national patient-engagement benchmark"),
-    "pch-complications-hospital":spec("pch-complications-hospital","z8ax-x9j1",COMPLICATIONS_HOSPITAL,None,"PCHQR hospital complications and unplanned visits measure observation"),
+    "pch-complications-hospital":spec("pch-complications-hospital","z8ax-x9j1",COMPLICATIONS_HOSPITAL,44,"PCHQR hospital complications and unplanned visits measure observation"),
     "pch-complications-national":spec("pch-complications-national","jfnd-nl7s",COMPLICATIONS_NATIONAL,None,"PCHQR national complications and unplanned visits benchmark"),
     "pch-safety-hospital":spec("pch-safety-hospital","k653-4ka8",SAFETY_HOSPITAL,None,"PCHQR hospital healthcare-associated infection measure observation"),
     "pch-palliative-hospital":spec("pch-palliative-hospital","qoeg-w7ck",CARE_HOSPITAL,44,"PCHQR hospital palliative-care measure observation"),
