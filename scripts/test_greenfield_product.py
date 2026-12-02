@@ -138,6 +138,21 @@ try:
         clbench={k:cldecode(k+"-all") for k in clfields if k not in clkeys}
         clabsent=next(x for x in hgrows if (x[2],x[1]) not in clkeys["complications-hospital"])
         clchecks=[]
+        # Exact OAS source oracle, separate hospital and ASC identifier grains.
+        oasroot=ROOT/"web/cms-hospital-oas"
+        oasraw=(oasroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(oasraw).hexdigest()=="d507e43671276c2bd0c29ae813bccfc20c30ffaaace516a196e09c122fd18945"
+        oasm=json.loads(oasraw);oasfields={k:[v["field"] for v in s["fields"]] for k,s in oasm["sources"].items()}
+        assert len(oasfields)==6 and all("Telephone Number" not in v for v in oasfields.values())
+        def oasdecode(kind,group):
+            p=oasm["shards"][kind+"-"+group];raw=(oasroot/"shards"/(kind+"-"+group+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==p["sha256"] and len(raw)==p["bytes"]
+            d=json.loads(raw);assert len(d["rows"])==p["rows"]
+            return [(x[0],[d["dictionary"][i] for i in x[1:]]) for x in d["rows"]]
+        oasstate="AL";oash=oasdecode("oas-hopd-hospital",oasstate);oasa=oasdecode("oas-asc-facility",oasstate)
+        oasccn=oash[0][1][0].strip().upper()
+        oasabsent=next(x for x in hgrows if x[2]==oasstate and x[1] not in {v[0].strip().upper() for _,v in oash})
+        oaschecks=[]
         emroot=ROOT/"web/cms-qcor-emtala"
         emraw=(emroot/"manifest.json").read_bytes()
         assert hashlib.sha256(emraw).hexdigest()=="3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713"
@@ -321,6 +336,7 @@ try:
                 "CMS measure dates":178,"CMS footnote definitions":32,"Browse organizations":612,
                 "Browse source register":181,"Browse regulatory evidence":14686,
             })
+            expected_coverage.update({"Hospital outpatient departments — Facility measures":92460,"Hospital outpatient departments — State benchmark":840,"Hospital outpatient departments — National benchmark":15,"Ambulatory surgical centers — Facility measures":169700,"Ambulatory surgical centers — State benchmark":840,"Ambulatory surgical centers — National benchmark":15})
             for label,count in expected_coverage.items():
                 tile=coverage.get_by_role("link",name=label,exact=True).locator("xpath=../..")
                 assert tile.locator("dd strong").inner_text()==f"{count:,}",label
@@ -328,8 +344,8 @@ try:
             capture("landscape")
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
-            assert coverage.locator(":scope > .dossier-grid > .panel").count()==8
-            assert coverage.locator("a").count()==47
+            assert coverage.locator(":scope > .dossier-grid > .panel").count()==9
+            assert coverage.locator("a").count()==53
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
@@ -1392,6 +1408,51 @@ try:
             assert page.locator("#hospital-hcahps[data-ready=true]").count()==1
             page.unroute(bad)
             clchecks.append({"width":width,"five_dossier_categories_exact_fields_and_exports":True,"fifteen_research_datasets":True,"ten_benchmark_exports":True,"five_full_state_hospital_exports":width==1440,"missing_provider":True,"corrupt_shard_rejected":True})
+            # OAS: every source field, distinct hospital/ASC grains, six native scopes.
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":oasstate,"ccn":oasccn}));ready("facility")
+            sec=page.locator("#hospital-oas[data-ready=true]");result=sec.locator("#oas-dossier-results")
+            expected=[x for x in oash if x[1][0].strip().upper()==oasccn]
+            assert expected and result.locator("tbody tr").count()==min(25,len(expected))
+            with page.expect_download() as dl:result.get_by_role("button",name="Export matching OAS source records").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+            assert [(int(x["Source ordinal"]),[x[k] for k in oasfields["oas-hopd-hospital"]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in expected]
+            first=expected[0];result.get_by_role("button",name="View OAS source row "+str(first[0]),exact=True).click()
+            cells=result.locator(".oas-row-details > section > .table-scroll tbody tr")
+            assert cells.count()==19
+            for i,v in enumerate(first[1]):
+                assert cells.nth(i).locator("td").nth(0).inner_text()==oasfields["oas-hopd-hospital"][i]
+                assert cells.nth(i).locator("td").nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+            result.locator(".oas-row-details").scroll_into_view_if_needed();capture("oas-dossier-fields")
+            sec.locator("input[name=oas_q]").fill("no-match-oas-fixture");sec.get_by_role("button",name="Apply OAS filters").click()
+            assert result.get_by_role("button",name="Export matching OAS source records").is_disabled()
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":oasabsent[2],"ccn":oasabsent[1]}));ready("facility")
+            assert page.locator("#hospital-oas[data-ready=true]").get_by_text("No matching OAS hospital outpatient source rows",exact=False).count()==1
+            for kind in oasfields:
+                provider=kind in ("oas-hopd-hospital","oas-asc-facility")
+                state=oasstate if provider or kind.endswith("-state") else ""
+                page.goto(BASE+"#hospital-outpatient-experience?"+urlencode({"kind":kind,"state":state}));ready("hospital-outpatient-experience")
+                result=page.locator("#oas-research-results")
+                expected=oasdecode(kind,oasstate if provider else "all")
+                if kind.endswith("-state"):expected=[x for x in expected if x[1][0]==oasstate]
+                assert result.locator("tbody tr").count()==min(25,len(expected))
+                if kind=="oas-asc-facility":assert result.locator("a[href^='#facility']").count()==0
+                if width==1440 or not provider:
+                    with page.expect_download() as dl:result.get_by_role("button",name="Export matching OAS source records").click()
+                    with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                    assert [(int(x["Source ordinal"]),[x[k] for k in oasfields[kind]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in expected]
+                if kind=="oas-asc-facility":
+                    first=expected[0];result.get_by_role("button",name="View OAS source row "+str(first[0]),exact=True).click()
+                    assert result.locator(".oas-row-details > section > .table-scroll tbody tr").count()==19
+                    assert result.locator(".oas-row-details").get_by_text("ASC source-native ID; directory linkage not qualified",exact=True).count()==1
+                    assert result.locator(".oas-row-details a[href^='#facility']").count()==0
+                result.scroll_into_view_if_needed();capture("oas-research-"+kind)
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":oasstate,"ccn":oasccn}));ready("facility")
+            bad="**/web/cms-hospital-oas/shards/oas-hopd-hospital-"+oasstate+".json?*"
+            page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
+            assert page.locator("#hospital-oas[data-ready=error]").count()==1
+            assert page.locator("#hospital-hcahps[data-ready=true]").count()==1
+            page.unroute(bad)
+            oaschecks.append({"width":width,"all_six_native_scopes":True,"hospital_19_field_display_and_export":True,"asc_source_identity_not_linked":True,"four_benchmark_exports":True,"two_full_jurisdiction_exports":width==1440,"missing_provider":True,"corrupt_shard_isolated":True})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -1400,6 +1461,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
