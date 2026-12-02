@@ -1,0 +1,264 @@
+{
+  "scope": "Exact OPO private structured source edition; independent archive readback, no publication",
+  "source_commit": "c84668c7857e5f649ca1b02649f2aa3672f2e40e",
+  "workflow_run": 46798177518,
+  "archive_job": 143177498023,
+  "readback_job": 143177679380,
+  "archive": {
+    "independent_sqlite_reconciliation": true,
+    "public_promotion": false,
+    "publisher_downloads": 1,
+    "receipt": {
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+      "base_release": "bootstrap-45845760984-1",
+      "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+      "files": [
+        {
+          "bytes": 77824,
+          "path": "projection.sqlite3",
+          "sha256": "0197dd36fc140d2a2202f8f2725867e196d2784aa739a095f78bca938baf112c"
+        },
+        {
+          "bytes": 2742,
+          "path": "audit.json",
+          "sha256": "8196d6a066f75f5eaa7e60abfdf48c07adeabbb05a514a3558cc606d2db0312d"
+        }
+      ],
+      "format_version": 1,
+      "inventory": {
+        "files": 2,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 2
+        }
+      },
+      "key": "cms-qcor-opo-2567",
+      "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-opo-2567/v1/2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880/files",
+      "projector_version": 1,
+      "public_promotion": false,
+      "publisher": {
+        "bytes": 477601,
+        "etag": null,
+        "kind": "qcor_opo_2567_workbook",
+        "last_modified": null,
+        "projected_rows_sha256": "d6eb17cbe57084e517e1b8a92ae3ba319bc32aa8f94f9c729b34ae8a51fb925b",
+        "projection_schema": 1,
+        "report_url": "https://qcor.cms.gov/OPO_2567_Reports",
+        "retrieved_at": "2026-12-02T02:51:46.405010+00:00",
+        "sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+        "source_use_scope": "Official public factual structured fields; private minimal projection; public reuse pending.",
+        "source_workbook_retained": false,
+        "structural_qualification_run": 46785416048,
+        "url": "https://qcor.cms.gov/downloadOPO2567"
+      },
+      "reuse_review": "pending",
+      "sha256_readback": true,
+      "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+      "status": "COMPLETE",
+      "summary": {
+        "confirmed_property_links": 0,
+        "distinct_provider_keys": 58,
+        "distinct_survey_event_keys": 263,
+        "events_with_nonmemo_tag": 154,
+        "events_without_nonmemo_tag": 109,
+        "identical_projected_tuple_excess": 0,
+        "limits": "Historical OPO workbook source observations. Scoped CCN and survey keys are not confirmed sites; memo is not a citation. Date is survey date, not correction or current compliance. Unqualified state values omitted. No facility names, addresses, narratives, or public redistribution.",
+        "names_addresses_narratives_retained": 0,
+        "public_promotion": false,
+        "reported_state_counts": {
+          "AL": 33,
+          "AR": 11,
+          "AZ": 16,
+          "CA": 69,
+          "CO": 7,
+          "CT": 5,
+          "FL": 88,
+          "GA": 10,
+          "HI": 14,
+          "IA": 8,
+          "IL": 29,
+          "IN": 44,
+          "KS": 18,
+          "KY": 22,
+          "LA": 9,
+          "MA": 9,
+          "MD": 5,
+          "MI": 24,
+          "MN": 8,
+          "MO": 9,
+          "MS": 22,
+          "NC": 24,
+          "NE": 9,
+          "NJ": 10,
+          "NM": 10,
+          "NV": 28,
+          "NY": 40,
+          "OH": 89,
+          "OK": 23,
+          "OR": 23,
+          "PA": 13,
+          "PR": 6,
+          "SC": 23,
+          "TN": 17,
+          "TX": 39,
+          "UT": 20,
+          "VA": 12,
+          "WA": 30,
+          "WI": 41
+        },
+        "row_kinds": {
+          "memo": 342,
+          "nonmemo_tag": 575
+        },
+        "source_observations": 917,
+        "source_rows_removed_as_duplicates": 0,
+        "state_status_counts": {
+          "qualified_postal_code": 917
+        },
+        "stored_rows": 917,
+        "survey_date_max": "2026-11-04",
+        "survey_date_min": "2010-02-11"
+      },
+      "total_bytes": 80566
+    },
+    "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+    "status": "PASS"
+  },
+  "independent_readback": {
+    "independent_sqlite_reconciliation": true,
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt": {
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+      "base_release": "bootstrap-45845760984-1",
+      "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+      "files": [
+        {
+          "bytes": 77824,
+          "path": "projection.sqlite3",
+          "sha256": "0197dd36fc140d2a2202f8f2725867e196d2784aa739a095f78bca938baf112c"
+        },
+        {
+          "bytes": 2742,
+          "path": "audit.json",
+          "sha256": "8196d6a066f75f5eaa7e60abfdf48c07adeabbb05a514a3558cc606d2db0312d"
+        }
+      ],
+      "format_version": 1,
+      "inventory": {
+        "files": 2,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 2
+        }
+      },
+      "key": "cms-qcor-opo-2567",
+      "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-opo-2567/v1/2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880/files",
+      "projector_version": 1,
+      "public_promotion": false,
+      "publisher": {
+        "bytes": 477601,
+        "etag": null,
+        "kind": "qcor_opo_2567_workbook",
+        "last_modified": null,
+        "projected_rows_sha256": "d6eb17cbe57084e517e1b8a92ae3ba319bc32aa8f94f9c729b34ae8a51fb925b",
+        "projection_schema": 1,
+        "report_url": "https://qcor.cms.gov/OPO_2567_Reports",
+        "retrieved_at": "2026-12-02T02:51:46.405010+00:00",
+        "sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+        "source_use_scope": "Official public factual structured fields; private minimal projection; public reuse pending.",
+        "source_workbook_retained": false,
+        "structural_qualification_run": 46785416048,
+        "url": "https://qcor.cms.gov/downloadOPO2567"
+      },
+      "reuse_review": "pending",
+      "sha256_readback": true,
+      "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+      "status": "COMPLETE",
+      "summary": {
+        "confirmed_property_links": 0,
+        "distinct_provider_keys": 58,
+        "distinct_survey_event_keys": 263,
+        "events_with_nonmemo_tag": 154,
+        "events_without_nonmemo_tag": 109,
+        "identical_projected_tuple_excess": 0,
+        "limits": "Historical OPO workbook source observations. Scoped CCN and survey keys are not confirmed sites; memo is not a citation. Date is survey date, not correction or current compliance. Unqualified state values omitted. No facility names, addresses, narratives, or public redistribution.",
+        "names_addresses_narratives_retained": 0,
+        "public_promotion": false,
+        "reported_state_counts": {
+          "AL": 33,
+          "AR": 11,
+          "AZ": 16,
+          "CA": 69,
+          "CO": 7,
+          "CT": 5,
+          "FL": 88,
+          "GA": 10,
+          "HI": 14,
+          "IA": 8,
+          "IL": 29,
+          "IN": 44,
+          "KS": 18,
+          "KY": 22,
+          "LA": 9,
+          "MA": 9,
+          "MD": 5,
+          "MI": 24,
+          "MN": 8,
+          "MO": 9,
+          "MS": 22,
+          "NC": 24,
+          "NE": 9,
+          "NJ": 10,
+          "NM": 10,
+          "NV": 28,
+          "NY": 40,
+          "OH": 89,
+          "OK": 23,
+          "OR": 23,
+          "PA": 13,
+          "PR": 6,
+          "SC": 23,
+          "TN": 17,
+          "TX": 39,
+          "UT": 20,
+          "VA": 12,
+          "WA": 30,
+          "WI": 41
+        },
+        "row_kinds": {
+          "memo": 342,
+          "nonmemo_tag": 575
+        },
+        "source_observations": 917,
+        "source_rows_removed_as_duplicates": 0,
+        "state_status_counts": {
+          "qualified_postal_code": 917
+        },
+        "stored_rows": 917,
+        "survey_date_max": "2026-11-04",
+        "survey_date_min": "2010-02-11"
+      },
+      "total_bytes": 80566
+    },
+    "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+    "status": "PASS"
+  },
+  "artifact_pins": [
+    {
+      "id": 15565610628,
+      "digest": "849d973cb9a15ad5a4f0cf285c6e740eae914083b71c38708e3a93deda08b846"
+    },
+    {
+      "id": 15564113678,
+      "digest": "03b09a8b8e9671ba54ce925226a1ba22b18e8eb6ba1575d748b0dc56019660ac"
+    }
+  ],
+  "independent_readback_json_sha256": "dbb94da8a16d97b2c421b56deb81a4ec05a9865986b761d00fcfb29e70079453",
+  "artifact_bytes_independently_verified": true,
+  "public_promotion": false
+}
