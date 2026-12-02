@@ -71,9 +71,7 @@ def classify(prefix,strings):
                 raise p.ContractError("header_type")
             if not 0<len(value)<=512:
                 raise p.ContractError("header_value_bound")
-            normalized=" ".join(value.casefold().split())
-            cells.append({"column":len(cells)+1,"recognized_category":p.label(value),
-                          "normalized_sha256":hashlib.sha256(normalized.encode()).hexdigest()})
+            cells.append({"column":len(cells)+1,"recognized_category":p.label(value)})
             if len(cells)==9:
                 return cells
     raise p.ContractError("header_prefix_incomplete")
