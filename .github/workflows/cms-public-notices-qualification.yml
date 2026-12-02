@@ -1,0 +1,22 @@
+name: CMS public certification and termination notice qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_cms_public_notices.py
+      - tests/test_qualify_cms_public_notices.py
+      - .github/workflows/cms-public-notices-qualification.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_qualify_cms_public_notices.py -v
+      - run: python -m scripts.qualify_cms_public_notices --actual
