@@ -1,0 +1,61 @@
+{
+  "format_version": 1,
+  "scope": "Eleven verified immutable delivery packs; includes hospital general information, which is provider information, not regulatory events; totals overlap.",
+  "hospital_general_fields": 37,
+  "hospital_general_manifest_sha256": "f6f2d93bd0e8d22a595f2b0acd032df26050e8da897918a8c1af63c910bf0801",
+  "hospital_general_source_rows": 5435,
+  "inventory": {
+    "files": 12,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 12
+    }
+  },
+  "prior_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+  "prior_ten_zip_hashes_unchanged": true,
+  "public_promotion": false,
+  "publisher_downloads": 0,
+  "receipt_sha256": "852edb7a7b6480cec2e33cb13bb1bd878acd46f88e83f953f2fed3fc969cdbee",
+  "release": "972670ef10ad68228760e81f3da0447312a09f816d71d663384889e0c90ed596",
+  "shards": 1900,
+  "source_observations": 2627532,
+  "status": "PASS",
+  "independent_restore": {
+    "hospital_general_fields": 37,
+    "hospital_general_manifest_sha256": "f6f2d93bd0e8d22a595f2b0acd032df26050e8da897918a8c1af63c910bf0801",
+    "hospital_general_source_rows": 5435,
+    "inventory": {
+      "files": 12,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 12
+      }
+    },
+    "prior_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+    "prior_ten_zip_hashes_unchanged": true,
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt_sha256": "852edb7a7b6480cec2e33cb13bb1bd878acd46f88e83f953f2fed3fc969cdbee",
+    "release": "972670ef10ad68228760e81f3da0447312a09f816d71d663384889e0c90ed596",
+    "shards": 1900,
+    "source_observations": 2627532,
+    "status": "PASS"
+  },
+  "workflow_run": 46904917491,
+  "archive_job": 143544534998,
+  "readback_job": 143545909779,
+  "archive_artifact": {
+    "id": 15616702225,
+    "sha256": "5bad81c6708b0e4ab3c57fac8415614f13ab9e6b3041af42e25e97980c02b7f3"
+  },
+  "readback_artifact": {
+    "id": 15619215730,
+    "sha256": "456293f101b7bea0d3f4a5c2f15a33e4fd2882c21fd9ee491f520cf7b85d0c04"
+  },
+  "candidate_commit": "c2cef413428e1e1dd541e5cdb2f64a9a70975145",
+  "archive_main_commit": "856e6abb5d142742a28491e40ff988520f85dee8"
+}

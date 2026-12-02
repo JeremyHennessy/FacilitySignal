@@ -1,0 +1,112 @@
+name: CMS Hospital General Information Blob delivery
+on:
+  pull_request:
+    paths:
+      - scripts/extend_hospital_general_delivery.py
+      - tests/test_hospital_general_delivery.py
+      - .github/workflows/cms-hospital-general-delivery.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/extend_hospital_general_delivery.py
+      - tests/test_hospital_general_delivery.py
+      - .github/workflows/cms-hospital-general-delivery.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-hospital-general-delivery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c2cef413428e1e1dd541e5cdb2f64a9a70975145
+          path: _qualified_hospital_general
+          sparse-checkout: web/cms-hospital-general
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_hospital_general_delivery.py -v
+      - run: |
+          test "$(git -C _qualified_hospital_general rev-parse HEAD)" = c2cef413428e1e1dd541e5cdb2f64a9a70975145
+          python -m scripts.build_cms_hospital_general_candidate --verify _qualified_hospital_general/web/cms-hospital-general
+          test "$(sha256sum _qualified_hospital_general/web/cms-hospital-general/manifest.json | cut -d' ' -f1)" = f6f2d93bd0e8d22a595f2b0acd032df26050e8da897918a8c1af63c910bf0801
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c2cef413428e1e1dd541e5cdb2f64a9a70975145
+          path: _qualified_hospital_general
+          sparse-checkout: web/cms-hospital-general
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive exact verified candidate using existing delivery release
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          test "$(git -C _qualified_hospital_general rev-parse HEAD)" = c2cef413428e1e1dd541e5cdb2f64a9a70975145
+          python -m scripts.extend_hospital_general_delivery --publish _qualified_hospital_general/web/cms-hospital-general --output "$RUNNER_TEMP/extended-delivery" --receipt "$RUNNER_TEMP/hospital-general-delivery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-general-delivery
+          path: ${{ runner.temp }}/hospital-general-delivery.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: hospital-general-delivery
+          path: ${{ runner.temp }}/hospital-general-pin
+      - name: Fresh runner restore and full literal parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"])/"hospital-general-pin/hospital-general-delivery.json";x=json.loads(p.read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.extend_hospital_general_delivery --restore "$RELEASE" --output "$RUNNER_TEMP/hospital-general-restored" --receipt "$RUNNER_TEMP/hospital-general-delivery-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"hospital-general-pin/hospital-general-delivery.json").read_text());b=json.loads((p/"hospital-general-delivery-readback.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards","hospital_general_manifest_sha256","hospital_general_source_rows","hospital_general_fields"));assert b["prior_ten_zip_hashes_unchanged"] and b["status"]=="PASS" and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-general-delivery-readback
+          path: ${{ runner.temp }}/hospital-general-delivery-readback.json
+          if-no-files-found: error
+          retention-days: 30
