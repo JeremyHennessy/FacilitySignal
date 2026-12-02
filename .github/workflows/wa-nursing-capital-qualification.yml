@@ -1,0 +1,30 @@
+name: WA nursing capital workbook structural qualification
+on:
+  pull_request:
+    paths:
+      - scripts/probe_wa_nursing_capital_workbook.py
+      - tests/test_probe_wa_nursing_capital_workbook.py
+      - scripts/diagnose_wa_capital_dimensions.py
+      - tests/test_diagnose_wa_capital_dimensions.py
+      - scripts/qualify_wa_capital_sparse.py
+      - tests/test_qualify_wa_capital_sparse.py
+      - .github/workflows/wa-nursing-capital-qualification.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_probe_wa_nursing_capital_workbook.py -v
+      - run: python -m unittest discover -s tests -p test_diagnose_wa_capital_dimensions.py -v
+      - run: python -m unittest discover -s tests -p test_qualify_wa_capital_sparse.py -v
+      - name: One exact-edition sparse structural qualification
+        run: python -m scripts.qualify_wa_capital_sparse
