@@ -818,13 +818,13 @@
       "retained_exact_literal_fields": 15,
       "facility_associations": 11,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 11,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 11,
       "archive_evidence": {
@@ -847,8 +847,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 11,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "3n5g-6b7f",
@@ -957,13 +960,13 @@
       "retained_exact_literal_fields": 5,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -986,8 +989,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 1,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "4gkm-5ypv",
@@ -1375,13 +1381,13 @@
       "retained_exact_literal_fields": 13,
       "facility_associations": 49,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 49,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 49,
       "archive_evidence": {
@@ -1404,8 +1410,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
         "delivery_rows": 49,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "84jm-wiui",
@@ -1463,13 +1472,13 @@
       "retained_exact_literal_fields": 15,
       "facility_associations": 49,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 196,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 196,
       "archive_evidence": {
@@ -1492,8 +1501,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
         "delivery_rows": 196,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "99ue-w85f",
@@ -1551,13 +1563,13 @@
       "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 84,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1580,8 +1592,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 84,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "9n3s-kdb3",
@@ -1939,13 +1954,13 @@
       "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 8,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1968,8 +1983,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
         "delivery_rows": 8,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "dc76-gh7x",
@@ -2155,13 +2173,13 @@
       "retained_exact_literal_fields": 11,
       "facility_associations": 4623,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 4623,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 4623,
       "archive_evidence": {
@@ -2184,8 +2202,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
         "delivery_rows": 4623,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "hbf-map",
@@ -2308,13 +2329,13 @@
       "retained_exact_literal_fields": 21,
       "facility_associations": 11,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1177,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 1177,
       "archive_evidence": {
@@ -2337,8 +2358,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 1177,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "jfnd-nl7s",
@@ -2353,13 +2377,13 @@
       "retained_exact_literal_fields": 9,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 4,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2382,8 +2406,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 4,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "k2ze-bqvw",
@@ -2441,13 +2468,13 @@
       "retained_exact_literal_fields": 14,
       "facility_associations": 11,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 319,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 319,
       "archive_evidence": {
@@ -2470,8 +2497,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 319,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "muwa-iene",
@@ -2508,13 +2538,13 @@
       "retained_exact_literal_fields": 14,
       "facility_associations": 4623,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 4623,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 4623,
       "archive_evidence": {
@@ -2537,8 +2567,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
         "delivery_rows": 4623,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "nrdb-3fcy",
@@ -2553,13 +2586,13 @@
       "retained_exact_literal_fields": 15,
       "facility_associations": 4655,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 17945,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 17945,
       "archive_evidence": {
@@ -2582,8 +2615,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
         "delivery_rows": 17945,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "nrth-mfg3",
@@ -2728,13 +2764,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 4704,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2757,8 +2793,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 4704,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "qigt-w5cx",
@@ -2773,13 +2812,13 @@
       "retained_exact_literal_fields": 5,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 4,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2802,8 +2841,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 4,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "qoeg-w7ck",
@@ -2818,13 +2860,13 @@
       "retained_exact_literal_fields": 15,
       "facility_associations": 11,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 44,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 44,
       "archive_evidence": {
@@ -2847,8 +2889,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 44,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "qqw3-t4ie",
@@ -3235,13 +3280,13 @@
       "retained_exact_literal_fields": 10,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -3264,8 +3309,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
         "delivery_rows": 1,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "uyx4-5s7f",
@@ -3861,13 +3909,13 @@
       "retained_exact_literal_fields": 18,
       "facility_associations": 11,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 44,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 44,
       "archive_evidence": {
@@ -3890,8 +3938,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
         "delivery_rows": 44,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "zez1-ka2w",
@@ -3906,13 +3957,13 @@
       "retained_exact_literal_fields": 17,
       "facility_associations": 49,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 49,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 49,
       "archive_evidence": {
@@ -3935,8 +3986,11 @@
         "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
         "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
         "delivery_rows": 49,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+        "ordinary_live_run": 46987070077
+      },
+      "live_evidence_scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
     },
     {
       "id": "zt3q-3e1z",
@@ -3961,7 +4015,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Finish #468 exact candidate visual qualification and actual native live acceptance; six-scope public field qualification and delivery; remaining 11 catalog entries and historical scopes OPEN; direct Blob production owner Pages-mode gated.",
+  "next": "Investigate public-mirror readiness timeout in Blob rehearsal 46987070009 without changing production; qualify six archived ASC/IPF/update-history sources for public delivery and native research; reconcile eleven remaining catalog datasets and all historical scopes; direct Blob production owner Pages-mode gated.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -4470,7 +4524,7 @@
       "supplemental_source_rows": 27494
     },
     "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
-    "native_status": "PENDING"
+    "native_status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING"
   },
   "hospital_catalog_additional_archive": {
     "status": "PASS",
@@ -4516,5 +4570,52 @@
     "source_count": 15,
     "permitted_literal_fields": 304,
     "blob_production_provenance": false
+  },
+  "hospital_additional_quality_live_acceptance": {
+    "status": "PASS",
+    "mode": "ordinary_live",
+    "source_commit": "2f3f8ddb614e1be455325f2cb6f182e142fde29e",
+    "candidate_head": "35049cf16699c3512f8e74aa94d9fd2929f7b2c2",
+    "run": 46987070077,
+    "job": 143843604089,
+    "live_artifact": 15665155049,
+    "live_artifact_sha256": "57dec161226ff8de181081ce03a2afd41b29201b4f2dffcfcc68a76d7c3d7918",
+    "main_candidate_artifact": 15664017067,
+    "main_candidate_artifact_sha256": "8c46f815313cb803aa8d4626b8d3164ca889fe5b9f5a897429cab6da0b773d1e",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 1697,
+    "screenshots": 1178,
+    "byte_identical_to_main_candidate": 1157,
+    "additional_quality_screenshots": 203,
+    "additional_quality_screenshots_byte_identical": 203,
+    "coverage_screenshots": 14,
+    "coverage_screenshots_byte_identical": 14,
+    "visual_review": "Representative changed-feature dossier, research and dashboard captures inspected at seven widths; 21 differing non-feature pairs inspected at changed-area contact-sheet scale. No material unrelated regression observed at reviewed scale. At 390 px the existing horizontally scrollable source table requires scrolling to read values; 560 px minimum table width and overflow:auto confirmed in CSS. No mobile redesign or blanket readability claim.",
+    "warm_reload": true,
+    "asset_sha256": {
+      "html": "24ad21f6f0eb50c5063203ae3286556f63ef82e3e5bb3f2a90eaa6a136d949a5",
+      "css": "b57b58fb2527fce87b1a6c642239d104e4cbbbcde5ecb5ee12e3f3cb6408a2b4",
+      "js": "8ddd51f1ba6d25f1f91ae92343d0caca986bab3b40cba7e46eeadce69321e4de"
+    },
+    "source_count": 18,
+    "source_rows": 33886,
+    "source_shards": 278,
+    "dossier_scopes": 11,
+    "benchmark_scopes": 7,
+    "full_jurisdiction_export_width": 1440,
+    "guarded_prepare_run": 46987070507,
+    "guarded_deploy": "SKIPPED_LEGACY_MODE",
+    "blob_rehearsal_run": 46987070009,
+    "blob_rehearsal": "FAIL_PUBLIC_MIRROR_HOSPITAL_QUALITY_READY_TIMEOUT_1440; local restored runtime gate passed; cause unestablished",
+    "blob_production_provenance": false,
+    "scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
   }
 }
