@@ -1,0 +1,91 @@
+name: WA nursing private institutional identity archive
+on:
+  pull_request:
+    paths:
+      - scripts/archive_wa_nursing_identity.py
+      - tests/test_archive_wa_nursing_identity.py
+      - .github/workflows/wa-nursing-private-archive.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_wa_nursing_identity.py
+      - tests/test_archive_wa_nursing_identity.py
+      - .github/workflows/wa-nursing-private-archive.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-wa-nursing-identity-archive
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_archive_wa_nursing_identity.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive exact qualified institutional projection
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.archive_wa_nursing_identity --receipt "$RUNNER_TEMP/wa-nursing-archive.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wa-nursing-archive-receipt
+          path: ${{ runner.temp }}/wa-nursing-archive.json
+          retention-days: 30
+          if-no-files-found: error
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: wa-nursing-archive-receipt
+          path: ${{ runner.temp }}/wa-pin
+      - name: Independent fresh-runner restore (no publisher retrieval)
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          python -m scripts.archive_wa_nursing_identity --restore-only --receipt "$RUNNER_TEMP/wa-nursing-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"wa-pin/wa-nursing-archive.json").read_text());b=json.loads((p/"wa-nursing-readback.json").read_text());assert a["receipt"]==b["receipt"] and b["publisher_projection_retrievals"]==0 and b["independent_sqlite_reconciliation"] is True'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wa-nursing-readback-receipt
+          path: ${{ runner.temp }}/wa-nursing-readback.json
+          retention-days: 30
+          if-no-files-found: error
