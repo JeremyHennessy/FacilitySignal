@@ -1,0 +1,38 @@
+{
+  "source_id": "FS-078",
+  "qualification_run": 46895934660,
+  "qualification_artifact": 15611768033,
+  "qualification_artifact_sha256": "499bd4b781ffbd297659d9bcc8e2e0f62ee564a1fca76db59cf3a615b199bebd",
+  "qualification_head": "cd22f68b71789764b285aa4acf6d34434dda19c7",
+  "publisher": {
+    "edition": "10-2026 Updated LEIE Database",
+    "update": "11-10-2026",
+    "url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv"
+  },
+  "index_before_sha256": "14eb0ce8b2e1d3caad25429dfbb2ef37fc51082b52a759574ca72b79a79cab62",
+  "source": {
+    "bytes": 10820754,
+    "etag": null,
+    "last_modified": "Tue, 10 Nov 2026 10:18:38 GMT",
+    "sha256": "e3c50a291e7ff5e333959fb44173552caaf1c3e8f3d5e1c95b4a79f05346f1eb"
+  },
+  "source_rows": 84224,
+  "candidate_rows": 1301,
+  "row_dispositions": {
+    "individual_marker": 684,
+    "legal_form_candidate": 1301,
+    "person_or_mixed": 80678,
+    "unqualified_business": 1561
+  },
+  "field_dispositions": {
+    "exclusion_code:syntax_qualified": 4,
+    "exclusion_code:unqualified": 1297,
+    "exclusion_date:valid": 1301,
+    "reinstatement_date:unqualified": 1301,
+    "state:valid": 1301,
+    "waiver_date:unqualified": 1301,
+    "waiver_state:blank": 1301
+  },
+  "candidate_projection_sha256": "4105925cdb3b8bbf7d7e3897e88806d2cccbd19b4c77492e12c78b5b17e3b8bc",
+  "scope": "Bounded official publisher qualification; no retained source records, confirmed provider/property links, public promotion or Azure writes."
+}
