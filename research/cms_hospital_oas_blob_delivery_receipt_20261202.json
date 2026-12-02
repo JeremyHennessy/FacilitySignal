@@ -1,0 +1,64 @@
+{
+  "format_version": 1,
+  "scope": "Fourteen immutable delivery packs; six OAS CAHPS populations preserve hospital outpatient, ASC source-native and benchmark grains. Counts overlap and are not unique entities.",
+  "oas_dataset_count": 6,
+  "oas_manifest_sha256": "d507e43671276c2bd0c29ae813bccfc20c30ffaaace516a196e09c122fd18945",
+  "oas_source_rows": 263870,
+  "inventory": {
+    "files": 15,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 15
+    }
+  },
+  "prior_thirteen_zip_hashes_unchanged": true,
+  "prior_release": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+  "public_promotion": false,
+  "publisher_downloads": 0,
+  "receipt_sha256": "1e0e3dcf2146c6ffd67fbadaa48838a5c909c4e5d2f2ee72a742add5ed251432",
+  "release": "000199a82ba26cf5729d6bbf3c234f3378a8c50bd95c5848579cefb6cd0ca739",
+  "shards": 2364,
+  "source_observations": 3919789,
+  "status": "PASS",
+  "independent_restore": {
+    "oas_dataset_count": 6,
+    "oas_manifest_sha256": "d507e43671276c2bd0c29ae813bccfc20c30ffaaace516a196e09c122fd18945",
+    "oas_source_rows": 263870,
+    "inventory": {
+      "files": 15,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 15
+      }
+    },
+    "prior_thirteen_zip_hashes_unchanged": true,
+    "prior_release": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt_sha256": "1e0e3dcf2146c6ffd67fbadaa48838a5c909c4e5d2f2ee72a742add5ed251432",
+    "release": "000199a82ba26cf5729d6bbf3c234f3378a8c50bd95c5848579cefb6cd0ca739",
+    "shards": 2364,
+    "source_observations": 3919789,
+    "status": "PASS"
+  },
+  "workflow_run": 46935659843,
+  "archive_job": 143656768159,
+  "readback_job": 143658839976,
+  "archive_artifact": {
+    "id": 15637243026,
+    "sha256": "3d5830fe0aa55065b2b8c6a53b86fb04be1b1b57b8c4fda937b1026db6ce31c6"
+  },
+  "readback_artifact": {
+    "id": 15637308711,
+    "sha256": "7d4c86fb799f64966e82e41b79bdc4445bff4f4b1f52d64268e8ba071df8a925"
+  },
+  "candidate_commit": "c7413072091ffdaa264ce4b5a236729828653de5",
+  "archive_main_commit": "6fc0356c19be5831b1a8fcb849c3d6b37b29fbe6",
+  "artifact_bytes_independently_verified": true,
+  "payload_bytes": 52989315,
+  "payload_files": 15
+}

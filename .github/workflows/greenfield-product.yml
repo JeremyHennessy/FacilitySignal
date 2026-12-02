@@ -15,9 +15,13 @@ on:
       - 'web/cms-hospital-general/**'
       - 'web/cms-hospital-reference-hcahps/**'
       - 'web/cms-hospital-clinical/**'
+      - 'web/cms-hospital-oas/**'
       - 'scripts/test_greenfield_product.py'
+      - 'research/cms_hospital_oas_blob_delivery_receipt_20261202.json'
+      - 'scripts/build_regulatory_pages_bundle.py'
+      - 'tests/test_regulatory_pages_bundle.py'
   push:
-    branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201, ui/regulatory-market-intelligence-20261201, ui/native-historical-report-comparison-20261201, ui/native-source-register-20261201, ui/cms-hospital-clinical-native-20261202, ui/national-dashboard-coverage-20261202]
+    branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201, ui/regulatory-market-intelligence-20261201, ui/native-historical-report-comparison-20261201, ui/native-source-register-20261201, ui/cms-hospital-clinical-native-20261202, ui/national-dashboard-coverage-20261202, ui/cms-hospital-oas-native-20261202]
     paths:
       - 'product/**'
       - 'web/product-source-register-20261201.json'
@@ -34,7 +38,11 @@ on:
       - 'web/cms-hospital-general/**'
       - 'web/cms-hospital-reference-hcahps/**'
       - 'web/cms-hospital-clinical/**'
+      - 'web/cms-hospital-oas/**'
       - 'scripts/test_greenfield_product.py'
+      - 'research/cms_hospital_oas_blob_delivery_receipt_20261202.json'
+      - 'scripts/build_regulatory_pages_bundle.py'
+      - 'tests/test_regulatory_pages_bundle.py'
       - 'scripts/stamp_greenfield_assets.py'
       - '.github/workflows/greenfield-product.yml'
   workflow_dispatch:
@@ -55,6 +63,7 @@ jobs:
       - name: Independently validate all regulatory candidate shards
         run: |
           python -m pip install openpyxl==3.1.5
+          python -m unittest discover -s tests -p 'test_regulatory_pages_*.py' -v
           python -m scripts.build_cms_nursing_regulatory --verify-candidate web/cms-nursing-regulatory
           python -m scripts.build_cms_qcor_hospital_regulatory --verify-candidate web/cms-qcor-hospital
           if test -d web/cms-qcor-emtala; then python -m scripts.build_cms_emtala_regulatory --verify web/cms-qcor-emtala; fi
@@ -68,6 +77,7 @@ jobs:
           if test -d web/cms-hospital-general; then python -m scripts.build_cms_hospital_general_candidate --verify web/cms-hospital-general; fi
           if test -d web/cms-hospital-reference-hcahps; then python -m scripts.build_cms_hospital_reference_hcahps_candidate --verify web/cms-hospital-reference-hcahps; fi
           if test -d web/cms-hospital-clinical; then python -m scripts.build_cms_hospital_clinical_candidate --verify web/cms-hospital-clinical; fi
+          if test -d web/cms-hospital-oas; then python -m scripts.build_cms_hospital_oas_candidate --verify web/cms-hospital-oas; fi
       - run: python scripts/stamp_greenfield_assets.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
