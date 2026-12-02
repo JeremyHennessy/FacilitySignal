@@ -17,7 +17,7 @@ class HeaderTests(unittest.TestCase):
         self.assertEqual(results[4]["recognized_category"],"square_footage")
         self.assertIsNone(results[6]["recognized_category"])
         self.assertNotIn("private sentinel",str(results))
-        self.assertEqual(set(results[6]),{"column","recognized_category","native_candidate_category"})
+        self.assertEqual(set(results[6]),{"column","recognized_category","native_candidate_category","unclassified_domain"})
     def test_incomplete_header_and_formula(self):
         for raw in (row(range(8)),row(formula=True),row([1,2,3])):
             with self.assertRaises(p.ContractError):
@@ -44,3 +44,14 @@ class HeaderTests(unittest.TestCase):
         self.assertEqual(q.native_label("Actual Facility Age"),"facility_age_unspecified_candidate")
         self.assertEqual(q.native_label("Depreciated Age"),"reimbursement_adjusted_age_candidate")
         self.assertEqual(q.native_label("Number of Beds"),"bed_count_unspecified_candidate")
+
+    def test_unknown_header_domain_is_closed_and_nonidentifying(self):
+        value="UNIQUEPRIVATE 987654 Adj. Age (yrs) / Gross SF %"
+        domain=q.header_domain(value)
+        self.assertEqual(domain["known_tokens"],["adj","age","gross","sf","yrs"])
+        self.assertEqual(domain["unknown_token_count"],1)
+        self.assertEqual(domain["numeric_token_count"],1)
+        self.assertTrue(domain["has_slash"] and domain["has_parentheses"] and domain["has_percent"])
+        self.assertNotIn("uniqueprivate",str(domain).casefold())
+        self.assertNotIn("987654",str(domain))
+        self.assertLessEqual(set(domain["known_tokens"]),q.HEADER_DOMAIN_TOKENS)
