@@ -1,0 +1,22 @@
+name: WA DSHS nursing GIS identifier qualification
+on:
+  pull_request:
+    paths:
+      - scripts/probe_wa_dshs_nursing_identity.py
+      - tests/test_probe_wa_dshs_nursing_identity.py
+      - .github/workflows/wa-dshs-nursing-identity-probe.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_probe_wa_dshs_nursing_identity.py -v
+      - run: python -m scripts.probe_wa_dshs_nursing_identity
