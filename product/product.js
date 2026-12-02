@@ -1646,7 +1646,21 @@ async function researchCoverage(signal){
  ];
  const coverage=add(node("section","panel"),node("p","eyebrow","National source coverage"),node("h2",null,"Research datasets in FacilitySignal"),node("p","small","National published research scope, not filtered by the atlas selection. Counts are source-specific and must not be added as unique facilities, inspections, violations or reviews. Private archives and unpublished candidates are excluded. Select a dataset to open its native research workspace."));
  coverage.id="research-coverage";
- const tiles=groups.map(([title,scope,rows])=>panel(title,node("p","small",scope),add(node("dl","facts"),rows.map(([name,count,unit,url])=>add(node("div"),add(node("dt"),link(name,url)),add(node("dd"),count===null?(url==="#commercial"?null:node("strong",null,"Manifest unavailable")):node("strong",null,n(count)),node("small",null,unit)))))));
+ const metricCell=([name,count,unit,url],short=null)=>{
+  const a=link(short||name,url);if(short)a.setAttribute("aria-label",name);
+  return add(node("div"),add(node("dt"),a),add(node("dd"),count===null?(url==="#commercial"?null:node("strong",null,"Manifest unavailable")):node("strong",null,n(count)),node("small",null,unit)));
+ };
+ const tiles=groups.map(([title,scope,rows])=>{
+  if(rows.every(r=>r[3].startsWith("#hospital-clinical?"))){
+   const familyGrid=node("div","clinical-coverage-families");
+   for(let i=0;i<rows.length;i+=3){
+    const family=rows.slice(i,i+3),familyName=family[0][0].split(" — ")[0];
+    familyGrid.append(add(node("section","clinical-coverage-family"),node("h3",null,familyName),add(node("dl","facts"),family.map((r,j)=>metricCell([r[0],r[1],j===0?"Measure observations":"Benchmark observations",r[3]],["Hospital","State","National"][j])))));
+   }
+   return panel(title,node("p","small",scope),familyGrid);
+  }
+  return panel(title,node("p","small",scope),add(node("dl","facts"),rows.map(r=>metricCell(r))));
+ });
  coverage.append(add(node("div","dossier-grid"),tiles));
  return coverage
 }

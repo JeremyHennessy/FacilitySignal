@@ -17,7 +17,7 @@ on:
       - 'web/cms-hospital-clinical/**'
       - 'scripts/test_greenfield_product.py'
   push:
-    branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201, ui/regulatory-market-intelligence-20261201, ui/native-historical-report-comparison-20261201, ui/native-source-register-20261201]
+    branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201, ui/regulatory-market-intelligence-20261201, ui/native-historical-report-comparison-20261201, ui/native-source-register-20261201, ui/cms-hospital-clinical-native-20261202, ui/national-dashboard-coverage-20261202]
     paths:
       - 'product/**'
       - 'web/product-source-register-20261201.json'

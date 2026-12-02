@@ -330,6 +330,9 @@ try:
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
             assert coverage.locator(":scope > .dossier-grid > .panel").count()==8
             assert coverage.locator("a").count()==47
+            assert coverage.locator(".clinical-coverage-family").count()==5
+            assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
+            assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
             assert coverage.locator(".facts dd strong").first.evaluate("(e) => parseFloat(getComputedStyle(e).fontSize)")>=18
             coverage.screenshot(path=str(OUT/f"{width}-landscape-research-coverage-full.png"),animations="disabled")
             coverage.scroll_into_view_if_needed();capture("landscape-research-coverage")
