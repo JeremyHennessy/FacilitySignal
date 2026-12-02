@@ -1,0 +1,55 @@
+{
+  "format_version": 1,
+  "scope": "Fifteen immutable delivery packs; source observations overlap and are not unique hospitals or patients.",
+  "status": "PASS",
+  "payment_dataset_count": 15,
+  "payment_manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+  "payment_source_rows": 41408,
+  "prior_fourteen_zip_hashes_unchanged": true,
+  "prior_release": "000199a82ba26cf5729d6bbf3c234f3378a8c50bd95c5848579cefb6cd0ca739",
+  "public_promotion": false,
+  "publisher_downloads": 0,
+  "receipt_sha256": "bf8ed122095cb803c78e60f120bdf287dde4922a1858d5c1fb2aa75861f3b631",
+  "release": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+  "shards": 2868,
+  "source_observations": 3961197,
+  "payload_files": 16,
+  "payload_bytes": 55592444,
+  "workflow_run": 46955511669,
+  "archive_job": 143728908618,
+  "readback_job": 143731690448,
+  "archive_artifact": {
+    "id": 15645782557,
+    "sha256": "ffc0359d063980a9c02316725885028508c9b506a6237c8bc2614e53e898d8c5"
+  },
+  "readback_artifact": {
+    "id": 15646917067,
+    "sha256": "ca84a293f9960f1a8e4022f9af33d94a9bc85742ef0ddcbec860323bddcbd274"
+  },
+  "candidate_commit": "30950542398c7ed047fd5946f6ac48bc770a573d",
+  "archive_main_commit": "d86516b9b059da9d69f8838d2f2e050367c05d36",
+  "artifact_bytes_independently_verified": true,
+  "independent_restore": {
+    "status": "PASS",
+    "release": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+    "receipt_sha256": "bf8ed122095cb803c78e60f120bdf287dde4922a1858d5c1fb2aa75861f3b631",
+    "shards": 2868,
+    "source_observations": 3961197,
+    "prior_fourteen_zip_hashes_unchanged": true,
+    "payment_manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+    "payment_source_rows": 41408,
+    "payment_dataset_count": 15,
+    "prior_release": "000199a82ba26cf5729d6bbf3c234f3378a8c50bd95c5848579cefb6cd0ca739",
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "inventory": {
+      "files": 16,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 16
+      }
+    }
+  }
+}

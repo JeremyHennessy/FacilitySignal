@@ -1,0 +1,193 @@
+{
+  "format_version": 1,
+  "source_edition": "2026-11-12",
+  "workflow_run": 46956394341,
+  "main_commit": "d7c09158dfb503010604d8eb7720520628aa11b0",
+  "receipt_zip_hashes_verified": true,
+  "exact_archive_readback_receipts_equal": true,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation": true,
+  "public_promotion": false,
+  "datasets": {
+    "supplemental-interoperability-hospital": {
+      "dataset_id": "f4ga-b9gx",
+      "rows": 4623,
+      "columns": 12,
+      "public_fields": 11,
+      "providers": 4623,
+      "reported_provider_keys": 4623,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 4623
+      },
+      "source": "4909adab27c886686b2f98be1a8f4f260cc00976f00de2f948d7e129b7a68313",
+      "literal": "9435828a46fc6fa945c68f1feae570e66633992913ffd0a683cf0ee8488993a0",
+      "db": "c77f22cbb21f4b3e602a042019e8c36aaae0ac1b261e21a53f6ef254fa0d6352",
+      "audit": "37dd4bab980bd5ff2fd0e9b3933a288a224025f5d8cdc44e5b74c10e0148c969",
+      "archive": 15647181150,
+      "archive_sha256": "72bd4ad8362df16c08677c14be1ddacd79a61d2e0fd132f1080f7bcf469e9f29",
+      "readback": 15646887135,
+      "readback_sha256": "1368239c4c449b1a1c2ecb8ee8330b0ac818f7ab21528d13e18f3f41f10c8823",
+      "phone_presence_states": {
+        "present": 4623
+      },
+      "payload_bytes": 1087758
+    },
+    "supplemental-maternal-hospital": {
+      "dataset_id": "nrdb-3fcy",
+      "rows": 17945,
+      "columns": 16,
+      "public_fields": 15,
+      "providers": 4655,
+      "reported_provider_keys": 4655,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 17945
+      },
+      "source": "bdb6a60ede8f1d25c08bad267dbf4076468fcc112a0480cb56f8a56018143918",
+      "literal": "0759addfa4b95fecf4c1395fe8d4251eb78a98f4ea0e71df4494e79a73621a54",
+      "db": "9f42db24b33bcbb1aa00e449c5a9eee790232f1f8638f24c464a5038d8936a95",
+      "audit": "6a43a47461e2cb18a24e5c103cda07b7957d00ae9788bc16826c6d07d7c74b00",
+      "archive": 15644689645,
+      "archive_sha256": "6b81d7f75eb832549d0771e596e327289d81a1c70f99455ed8e2905f58293616",
+      "readback": 15647156527,
+      "readback_sha256": "7a131f496e0110b0fec13fdbc62fa13cffb822550d936181fedb32f26e54bfc4",
+      "phone_presence_states": {
+        "present": 17945
+      },
+      "payload_bytes": 5728004
+    },
+    "supplemental-patient-reported-hospital": {
+      "dataset_id": "mxtu-43qs",
+      "rows": 4623,
+      "columns": 15,
+      "public_fields": 14,
+      "providers": 4623,
+      "reported_provider_keys": 4623,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 4623
+      },
+      "source": "4d648a8c257ef0ae978192c7cae6b1d5c06d6365cd3f6cf50e021d3515ac6d51",
+      "literal": "6c52d2da7d1ba9d92f7172716e306b69c9bc39d19cd1584db96c4fe189df9abf",
+      "db": "3ec9c612bc096d05bfb15dec4571b9e05131810fb086d1294257985757caa59c",
+      "audit": "36c635a6d999d97b6f555399583a66dbb93e970f57ca6c1e1f5f628db2be17dc",
+      "archive": 15646137449,
+      "archive_sha256": "5d7036b47f83db8c68cef9b5580569180030c904a8a5acbc94d31fe10b7b0d45",
+      "readback": 15646127660,
+      "readback_sha256": "c946d66b778aa87d5278d8d167b7e45494838318be9df918c2f67f32ddd8d87a",
+      "phone_presence_states": {
+        "present": 4623
+      },
+      "payload_bytes": 1852521
+    },
+    "supplemental-reh-imaging-hospital": {
+      "dataset_id": "7peb-i4pi",
+      "rows": 49,
+      "columns": 14,
+      "public_fields": 13,
+      "providers": 49,
+      "reported_provider_keys": 49,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 49
+      },
+      "source": "a268db0ded46e5f2ce2f2166b2b68a12203d471509933d7505ba38f351983d2e",
+      "literal": "49c1ed11cad006eb920e19562d874343a0059f8112290a79831dbe82ebe5491b",
+      "db": "c82755db266b5bba5d0e04fdb4ebae09cbbb290c8b109e95e74606eb40176cd7",
+      "audit": "d313c4dc1656c2b9256b441075e2858eebea5d17cfa25c6cc60d2f7010cff900",
+      "archive": 15646182254,
+      "archive_sha256": "723cc2e555ca151dbb70a58e8f63615437be8a9b349f460d541ac928bb02bec2",
+      "readback": 15646267315,
+      "readback_sha256": "b943134bb0cb34150e088b0dad61ace25250f263c008fa3bd70f4532307ca014",
+      "phone_presence_states": {
+        "present": 49
+      },
+      "payload_bytes": 61372
+    },
+    "supplemental-reh-timely-hospital": {
+      "dataset_id": "97xg-v3wv",
+      "rows": 196,
+      "columns": 16,
+      "public_fields": 15,
+      "providers": 49,
+      "reported_provider_keys": 49,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 196
+      },
+      "source": "c7eaf7eb30d476b6595177e7e76b3b0c457477d8d44a0fbd811a813d6e91a6a3",
+      "literal": "92df40dc542a4fdae2ab25f17ffd0b31c9310984ba552ed5aba89238b7ce40e7",
+      "db": "d0ebdd3d287c537c5bdfc8d47fc013e219b96894017730c365c63002efe05bd9",
+      "audit": "284bbf21f088b56bd4077ad20372cf78083be52c6aace82105f24ee84c834b83",
+      "archive": 15646718365,
+      "archive_sha256": "487c00e880b8d94298d6c68ce26b7b17292817fc0da67365299bc8399bbe2ac6",
+      "readback": 15646743331,
+      "readback_sha256": "1c35dec79ee3cac189dfe58a55b87255b5dfbacb9c651785d1821d183f8192b1",
+      "phone_presence_states": {
+        "present": 196
+      },
+      "payload_bytes": 141110
+    },
+    "supplemental-reh-timely-national": {
+      "dataset_id": "d2k3-k3ac",
+      "rows": 8,
+      "columns": 8,
+      "public_fields": 8,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 8
+      },
+      "source": "5674e55601919fa13ed7f2ae89e17eaf2c9b0a6eed8e4b4242cfe7042df5ce6a",
+      "literal": "0d7933c1d9d8be058287a76122346646142d640af7aa11cb6d2385b643ee3c46",
+      "db": "28846af1a6672e0c99567c9f90389107ef131fa68b8e8bd2273d43bfaa2c36d2",
+      "audit": "adfb30086bb45cce935d74d2b24534c3fe272a68c0987a1c07c3646c48a17214",
+      "archive": 15646167513,
+      "archive_sha256": "d6b87fcaba72d4bfb53a50889243361648d2518beb1003e723c763031df03334",
+      "readback": 15644749758,
+      "readback_sha256": "d270329f7a3752e3fbbbb7349aa1c8f95071be54e4e05d412c13f2ce98f51135",
+      "phone_presence_states": null,
+      "payload_bytes": 38829
+    },
+    "supplemental-reh-unplanned-hospital": {
+      "dataset_id": "zez1-ka2w",
+      "rows": 49,
+      "columns": 18,
+      "public_fields": 17,
+      "providers": 49,
+      "reported_provider_keys": 49,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 49
+      },
+      "source": "08ef87fe8c8b116e2f32ba53fbdf0c2c79abf38334bb1a750190749a2ff138d4",
+      "literal": "dec15f2d3930f3f820522b983285ba5497522c6d859bed851c9dded5d8e3178f",
+      "db": "2ce544f6b88d2a22592e883392345b31bbb3c16678b4230c91a50b8a9658ba41",
+      "audit": "300c0a66115912715b1322e9020df21abd3439311246b045b7160c47090bfe30",
+      "archive": 15644379791,
+      "archive_sha256": "16b1d18c8d9a048aab203b110ceb7ab5b6ecf73b67afae5842274b7954e31abf",
+      "readback": 15647085758,
+      "readback_sha256": "30b1fe28b3f5821600227446d498ad3f278363bf88ed8f0421f8a718eeff7224",
+      "phone_presence_states": {
+        "present": 49
+      },
+      "payload_bytes": 73807
+    },
+    "supplemental-reh-unplanned-national": {
+      "dataset_id": "uk3n-au7a",
+      "rows": 1,
+      "columns": 10,
+      "public_fields": 10,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 1
+      },
+      "source": "f296d65d98bfa2fe71d58054d30c74f197a9db02213d968a032373ffb6bbdb08",
+      "literal": "0cdf82e5e5fa0d840220782a866d8720a1d3b2fc399566cb53456e0a411b21fc",
+      "db": "7412c8f1fd4bc514980438e8d769d1c09700a3542652d9858d8de5acc8e5ce63",
+      "audit": "7ee9f3d3a43852bac32a275902397117207c39f415611c0f5965c73347bdf054",
+      "archive": 15647450077,
+      "archive_sha256": "b394250c5a7521c93a3934fd04ff7a746f21c2ebcfdd0aaa278f0651188736a5",
+      "readback": 15645013800,
+      "readback_sha256": "695abd42227c432d7e72d84519e461d02355ecaabdbea597d948030197010a4b",
+      "phone_presence_states": null,
+      "payload_bytes": 41072
+    }
+  }
+}
