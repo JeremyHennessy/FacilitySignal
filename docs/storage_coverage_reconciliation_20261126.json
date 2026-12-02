@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 83,
-    "source_observations": 118224268,
+    "publisher_releases": 84,
+    "source_observations": 118225185,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 284,
-    "payload_bytes": 10981079527,
+    "payload_files": 286,
+    "payload_bytes": 10981160093,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -3565,6 +3565,16 @@
         "observations": 96,
         "receipt_run": 46638527928
       }
+    },
+    {
+      "storage": "additional_private_publisher_projection",
+      "evidence": {
+        "key": "cms-qcor-opo-2567",
+        "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+        "kind": "publisher",
+        "observations": 917,
+        "receipt_run": 46798177518
+      }
     }
   ],
   "public_and_research_evidence": {
@@ -3579,18 +3589,18 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "0ee52b59a9d2ec46befd813ae111326e602ff2d2",
+  "baseline_commit": "27533c7ec6a39cebb88f22245aedcfb36afcb4ed",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "research/coverage_status.json": "2e82d9d5d861d8759b87b059cf82cbe5efc7e102",
-    "research/azure_archive_inventory_20261126.json": "31cd6cec8fe2106a44d209cb9e5ab5ae8d3053cc",
+    "research/coverage_status.json": "9fd672bf47085d39d34f2cb7cd40d7ce61ce33d7",
+    "research/azure_archive_inventory_20261126.json": "6c6d26fff733f7b189f5602bf44a586713f9f62d",
     "research/private_source_register_receipt_map_20261126.json": "5656a53a6ad0220a34269c71f73a22562ffa44e5",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
     "research/procurement_awards_audit_20261126.json": "6542d9c74741b26d402c8f2bcfabdf609e290b4f"
   },
-  "offline_validation_checks": "Exact prior 282-file metadata audit and independent CMS public notice receipt; 284-file metadata audit pending. Original source register retained, supplemental FS-181 mapped to verified private receipt.",
+  "offline_validation_checks": "Exact prior 284-file metadata audit and independently recovered QCOR OPO archive receipt; 286-file metadata audit pending. Original source-register IDs and existing public checkpoint preserved.",
   "supplemental_discovery_entries": 5,
   "supplemental_discovery_sources": [
     {
