@@ -897,6 +897,7 @@ try:
             for row,raw in zip(exported,oporows):
                 assert row["source_id"]=="FS-021" and row["source_sha256"]==opomanifest["source"]["source_sha256"]
                 assert [row[f] for f in opomanifest["source"]["fields"]]==[csv_value(v) for v in raw]
+            op.locator("form").scroll_into_view_if_needed();capture("opo-filters")
             od.locator(".table-scroll").scroll_into_view_if_needed();capture("opo-lookup")
             od.get_by_role("button",name="Next",exact=True).click()
             assert od.locator("tbody tr").first.locator("td").first.inner_text()==str(oporows[25][0])
@@ -904,6 +905,23 @@ try:
             op.get_by_role("button",name="Apply OPO filters").click()
             assert od.get_by_text("575 matching historical OPO observations.",exact=True).count()==1
             op.locator("select[name=opo_kind]").select_option("all")
+            sample=oporows[0]
+            op.locator("select[name=opo_state]").select_option(sample[6])
+            op.locator("input[name=opo_from]").fill(sample[3])
+            op.locator("input[name=opo_to]").fill(sample[3])
+            op.get_by_role("button",name="Apply OPO filters").click()
+            dated=[x for x in oporows if x[6]==sample[6] and x[3]==sample[3]]
+            assert od.locator("tbody tr").count()==min(25,len(dated))
+            with page.expect_download() as dl:od.get_by_role("button",name="Export matching OPO observations",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f: dated_csv=list(csv.DictReader(f))
+            assert [int(x["source_ordinal"]) for x in dated_csv]==[x[0] for x in dated]
+            op.locator("input[name=opo_to]").fill("1900-01-01")
+            op.get_by_role("button",name="Apply OPO filters").click()
+            assert od.get_by_text("Start date must not follow end date.",exact=True).count()==1
+            assert od.get_by_role("button",name="Export matching OPO observations",exact=True).count()==0
+            op.locator("select[name=opo_state]").select_option("all")
+            op.locator("input[name=opo_from]").fill("")
+            op.locator("input[name=opo_to]").fill("")
             op.locator("input[name=opo_q]").fill(opokey)
             op.get_by_role("button",name="Apply OPO filters").click()
             assert od.locator("tbody tr").count()==min(25,len(opoexpected))
@@ -925,7 +943,7 @@ try:
             page.reload();ready("opo-regulatory")
             assert page.locator("#opo-history[data-ready=error]").count()==1 and page.locator("#opo-results").count()==0
             page.unroute(pattern)
-            opo_checks.append({"width":width,"all_row_csv_parity":True,"filtered_export":True,"registry_dossier":True,"pagination":True,"empty_and_corrupt_rejected":True})
+            opo_checks.append({"width":width,"all_row_csv_parity":True,"filtered_export":True,"registry_dossier":True,"pagination":True,"state_date_export":True,"invalid_date_rejected":True,"empty_and_corrupt_rejected":True})
 
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
