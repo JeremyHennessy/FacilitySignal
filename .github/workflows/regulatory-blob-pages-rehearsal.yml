@@ -19,6 +19,7 @@ on:
       - research/cms_hospital_general_blob_delivery_receipt_20261202.json
       - research/cms_hospital_hcahps_blob_delivery_receipt_20261202.json
       - research/cms_hospital_clinical_blob_delivery_receipt_20261202.json
+      - research/cms_hospital_oas_blob_delivery_receipt_20261202.json
   workflow_dispatch:
 permissions:
   contents: read
@@ -60,13 +61,13 @@ jobs:
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
         run: |
           EDITION=initial
-          if test -e web/cms-hospital-clinical; then EDITION=hospital-clinical; elif test -e web/cms-hospital-reference-hcahps; then EDITION=hospital-hcahps; elif test -e web/cms-hospital-general; then EDITION=hospital-general; elif test -e web/cms-qcor-cah; then EDITION=cah; elif test -e web/cms-qcor-opo; then EDITION=opo; elif test -e web/cms-public-certification-notices; then EDITION=public-notice; elif test -e web/cms-cmp-notice-index; then EDITION=cmp; elif test -e web/cms-hpt-enforcement; then EDITION=hpt; elif test -e web/cms-qcor-emtala; then EDITION=emtala; fi
+          if test -e web/cms-hospital-oas; then EDITION=hospital-oas; elif test -e web/cms-hospital-clinical; then EDITION=hospital-clinical; elif test -e web/cms-hospital-reference-hcahps; then EDITION=hospital-hcahps; elif test -e web/cms-hospital-general; then EDITION=hospital-general; elif test -e web/cms-qcor-cah; then EDITION=cah; elif test -e web/cms-qcor-opo; then EDITION=opo; elif test -e web/cms-public-certification-notices; then EDITION=public-notice; elif test -e web/cms-cmp-notice-index; then EDITION=cmp; elif test -e web/cms-hpt-enforcement; then EDITION=hpt; elif test -e web/cms-qcor-emtala; then EDITION=emtala; fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
       - name: Assemble exact runtime from restored regulatory bytes
         run: |
           EDITION=initial
-          if test -e web/cms-hospital-clinical; then EDITION=hospital-clinical; elif test -e web/cms-hospital-reference-hcahps; then EDITION=hospital-hcahps; elif test -e web/cms-hospital-general; then EDITION=hospital-general; elif test -e web/cms-qcor-cah; then EDITION=cah; elif test -e web/cms-qcor-opo; then EDITION=opo; elif test -e web/cms-public-certification-notices; then EDITION=public-notice; elif test -e web/cms-cmp-notice-index; then EDITION=cmp; elif test -e web/cms-hpt-enforcement; then EDITION=hpt; elif test -e web/cms-qcor-emtala; then EDITION=emtala; fi
+          if test -e web/cms-hospital-oas; then EDITION=hospital-oas; elif test -e web/cms-hospital-clinical; then EDITION=hospital-clinical; elif test -e web/cms-hospital-reference-hcahps; then EDITION=hospital-hcahps; elif test -e web/cms-hospital-general; then EDITION=hospital-general; elif test -e web/cms-qcor-cah; then EDITION=cah; elif test -e web/cms-qcor-opo; then EDITION=opo; elif test -e web/cms-public-certification-notices; then EDITION=public-notice; elif test -e web/cms-cmp-notice-index; then EDITION=cmp; elif test -e web/cms-hpt-enforcement; then EDITION=hpt; elif test -e web/cms-qcor-emtala; then EDITION=emtala; fi
           python -m scripts.build_regulatory_pages_bundle --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Seven-width product and existing legacy local browser gates
