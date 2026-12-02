@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 85,
-    "source_observations": 118225383,
+    "publisher_releases": 86,
+    "source_observations": 118281609,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 288,
-    "payload_bytes": 10981191868,
+    "payload_files": 290,
+    "payload_bytes": 10990920255,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -3583,6 +3583,16 @@
         "observations": 198,
         "receipt_run": 46826418043
       }
+    },
+    {
+      "storage": "additional_private_publisher_projection",
+      "evidence": {
+        "key": "cms-qcor-cah-structured-fields",
+        "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+        "kind": "publisher",
+        "observations": 56226,
+        "receipt_run": 46861324934
+      }
     }
   ],
   "public_and_research_evidence": {
@@ -3597,11 +3607,11 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "3709b0e6736481bbd17da6e2095d022c5135af37",
+  "baseline_commit": "930d4b217b8e29298430b2bf88ad4a85d7ae8893",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "research/coverage_status.json": "e9c730fed4de05790613735559df26c8a606b74c",
-    "research/azure_archive_inventory_20261126.json": "d8c9d4e3769972d81ba5c27fcb0ad48b9a7d740d",
+    "research/coverage_status.json": "67c413323c78ae6450ca90af13cb3ad12cd92032",
+    "research/azure_archive_inventory_20261126.json": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
     "research/private_source_register_receipt_map_20261126.json": "9adb7b3dc4e3c0976bea3488c90aae07b6eb16de",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
