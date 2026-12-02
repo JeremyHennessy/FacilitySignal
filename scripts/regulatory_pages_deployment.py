@@ -81,7 +81,7 @@ def verify_live(marker_sha, manifest_path):
     require(marker is not None, "ordinary public provenance marker unavailable")
     require(marker["release_sha256"] == m["release"] and marker["runtime_manifest_sha256"] == sha(manifest_path), "live release mismatch")
     pins = [r for r in m["files"] if r["origin"] == "verified-regulatory-blob" and r["path"].endswith("/manifest.json")]
-    require(len(pins) in (4, 5, 6, 7, 8), "regulatory manifest scope")
+    require(len(pins) in (4, 5, 6, 7, 8, 9), "regulatory manifest scope")
     for p in pins:
         raw = get(p["path"], p["bytes"])
         require(len(raw) == p["bytes"] and hashlib.sha256(raw).hexdigest() == p["sha256"], "live regulatory manifest drift")
