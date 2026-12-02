@@ -1,0 +1,30 @@
+name: CMS EMTALA public source schema qualification
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_qcor_emtala.py'
+      - '.github/workflows/qcor-emtala-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: One bounded public publisher export; schema and row counts only
+        run: python -m scripts.probe_qcor_emtala --audit "${{ runner.temp }}/emtala-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emtala-schema-audit
+          path: ${{ runner.temp }}/emtala-audit.json
+          if-no-files-found: warn
+          retention-days: 7
