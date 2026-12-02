@@ -17,7 +17,7 @@ class HeaderTests(unittest.TestCase):
         self.assertEqual(results[4]["recognized_category"],"square_footage")
         self.assertIsNone(results[6]["recognized_category"])
         self.assertNotIn("private sentinel",str(results))
-        self.assertEqual(set(results[6]),{"column","recognized_category"})
+        self.assertEqual(set(results[6]),{"column","recognized_category","native_candidate_category"})
     def test_incomplete_header_and_formula(self):
         for raw in (row(range(8)),row(formula=True),row([1,2,3])):
             with self.assertRaises(p.ContractError):
@@ -29,3 +29,18 @@ class HeaderTests(unittest.TestCase):
         obj.CRC=0
         with self.assertRaises(p.ContractError):
             q.shared_strings(raw,obj)
+
+    def test_native_candidates_distinguish_reimbursement_and_measurement(self):
+        vals=["Nursing Facility","Medicaid Vendor No.","Adjusted Facility Age (years)","Gross Square Footage","Allowable Square Footage","Unallowable Square Footage","Licensed Beds","Square Footage Per Bed","sensitive sentinel 123"]
+        got=q.classify(row(),vals)
+        self.assertEqual([x["native_candidate_category"] for x in got],[
+            "institution_name_candidate","medicaid_vendor_candidate","reimbursement_adjusted_age_candidate",
+            "reported_area_candidate","allowable_area_candidate","unallowable_area_candidate",
+            "licensed_beds_candidate","area_per_bed_candidate",None])
+        self.assertNotIn("sensitive sentinel",str(got))
+    def test_candidate_grammar_is_exact_not_substring(self):
+        self.assertIsNone(q.native_label("private name licensed beds"))
+        self.assertIsNone(q.native_label("2026"))
+        self.assertEqual(q.native_label("Actual Facility Age"),"facility_age_unspecified_candidate")
+        self.assertEqual(q.native_label("Depreciated Age"),"reimbursement_adjusted_age_candidate")
+        self.assertEqual(q.native_label("Number of Beds"),"bed_count_unspecified_candidate")
