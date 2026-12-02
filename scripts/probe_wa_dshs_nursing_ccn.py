@@ -70,9 +70,9 @@ def compare(value, index, expected):
             kind="other_format"
         elif n!=1:
             kind="multiple_state_observations"
-        elif index[ccn]==1:
+        elif index.get(ccn,0)==1:
             kind="single_directory_candidate"
-        elif index[ccn]>1:
+        elif index.get(ccn,0)>1:
             kind="multiple_directory_candidates"
         else:
             kind="no_directory_candidate"
