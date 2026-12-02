@@ -430,7 +430,7 @@
           "receipt_run": 46798177518
         }
       ],
-      "limit": "Verified OPO subset of the broader QCOR survey and certification report family: 917 historical source observations, 263 source-scoped survey event keys, 342 memo and 575 nonmemo-tag observations; 58 exact historical iQIES registry candidates. Dates 2010-02-11 to 2026-11-04. No confirmed physical-property links, retained names, addresses or narratives, or current compliance inference. Original workbook not retained. Other QCOR sources and reuse scopes remain separate; private archival does not grant public redistribution. Exact factual OPO delivery separately qualified and independently restored in nine-family Blob release 19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9.",
+      "limit": "Verified OPO subset of the broader QCOR survey and certification report family: 917 historical source observations, 263 source-scoped survey event keys, 342 memo and 575 nonmemo-tag observations; 58 exact historical iQIES registry candidates. Dates 2010-02-11 to 2026-11-04. No confirmed physical-property links, retained names, addresses or narratives, or current compliance inference. Original workbook not retained. Other QCOR sources and reuse scopes remain separate; private archival does not grant public redistribution. Exact factual OPO delivery separately qualified and independently restored in the nine-family Blob release. See the pinned regulatory delivery receipt.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3590,9 +3590,9 @@
   "baseline_commit": "12eac8d8a98e32330633e5b7a506db2124f57a09",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "research/coverage_status.json": "e5577df14fffa25f27dc3e4f113c78dd868c8fef",
+    "research/coverage_status.json": "7da4dbe033832ac7b0684a98c4ad4207e11e4368",
     "research/azure_archive_inventory_20261126.json": "6c6d26fff733f7b189f5602bf44a586713f9f62d",
-    "research/private_source_register_receipt_map_20261126.json": "0b17374b6a9731a79001caf9b9c74adc70b4d60f",
+    "research/private_source_register_receipt_map_20261126.json": "9adb7b3dc4e3c0976bea3488c90aae07b6eb16de",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
