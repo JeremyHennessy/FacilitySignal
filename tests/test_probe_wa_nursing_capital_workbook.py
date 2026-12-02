@@ -49,3 +49,15 @@ class TestCapitalWorkbook(unittest.TestCase):
         w.close()
         with self.assertRaisesRegex(p.ContractError,"dimension_bound"):
             p.inspect(b.getvalue())
+
+    def test_exact_publisher_edition(self):
+        from unittest.mock import patch
+        import hashlib
+        def d(value):
+            return hashlib.sha256(value.encode()).hexdigest()
+        with patch.object(p, "PIN_ETAG_SHA256", d("etag")), patch.object(p, "PIN_MODIFIED_SHA256", d("modified")), patch.object(p, "MAX_BYTES", 123):
+            p.check_exact_edition(("etag", "modified", "123"))
+            p.check_exact_edition(("etag", "modified", None), require_length=False)
+            for bad in (("etag", "modified", "122"), ("etag", "modified", "124"), ("changed", "modified", "123"), ("etag", "changed", "123"), ("etag", "modified", None), (None, "modified", "123")):
+                with self.assertRaisesRegex(p.ContractError, "exact_edition_pin"):
+                    p.check_exact_edition(bad)
