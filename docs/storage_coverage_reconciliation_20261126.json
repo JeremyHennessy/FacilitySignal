@@ -3589,10 +3589,10 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "27533c7ec6a39cebb88f22245aedcfb36afcb4ed",
+  "baseline_commit": "a78d92ee6bee4bb592340c8b9d1f91567f085770",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "research/coverage_status.json": "9fd672bf47085d39d34f2cb7cd40d7ce61ce33d7",
+    "research/coverage_status.json": "06aa7ffcbc21e6deaf5a0c8142d38662821474cd",
     "research/azure_archive_inventory_20261126.json": "6c6d26fff733f7b189f5602bf44a586713f9f62d",
     "research/private_source_register_receipt_map_20261126.json": "5656a53a6ad0220a34269c71f73a22562ffa44e5",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
@@ -3600,7 +3600,7 @@
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
     "research/procurement_awards_audit_20261126.json": "6542d9c74741b26d402c8f2bcfabdf609e290b4f"
   },
-  "offline_validation_checks": "Exact prior 284-file metadata audit and independently recovered QCOR OPO archive receipt; 286-file metadata audit pending. Original source-register IDs and existing public checkpoint preserved.",
+  "offline_validation_checks": "Expanded 286-file consolidated private archive metadata audit PASS (46800009979/job 143183932954), pointers unchanged, zero writes. Historical payload SHA-256 values not recomputed. OPO archive/readback independently verified both new payloads. Original register IDs and pinned public checkpoint preserved.",
   "supplemental_discovery_entries": 5,
   "supplemental_discovery_sources": [
     {
