@@ -6,7 +6,7 @@ on:
       - tests/test_build_cms_hospital_oas_candidate.py
       - .github/workflows/cms-hospital-oas-native-candidate.yml
   push:
-    branches: [main]
+    branches: [main, quality/cms-hospital-oas-candidate-20261202]
     paths:
       - scripts/build_cms_hospital_oas_candidate.py
       - tests/test_build_cms_hospital_oas_candidate.py

@@ -920,13 +920,13 @@
       "retained_exact_literal_fields": 14,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 784,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -937,7 +937,18 @@
         "projected_rows_sha256": "7ff17230d2e7b8e2d365ddaacbe82e42d7f2f83d9bf63664105df5bc0acd0a77",
         "archive_artifact": 15622335828,
         "readback_artifact": 15622286061
-      }
+      },
+      "delivery_verified_rows": 784,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "4j6d-yzce",
@@ -1061,13 +1072,13 @@
       "retained_exact_literal_fields": 19,
       "facility_associations": 4787,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 67018,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 67018,
       "archive_evidence": {
@@ -1078,7 +1089,18 @@
         "projected_rows_sha256": "b8e1a308c16dc8825b39568ebe6e65e1de08df6d793d665b58e49131eccd4612",
         "archive_artifact": 15622135997,
         "readback_artifact": 15622571089
-      }
+      },
+      "delivery_verified_rows": 67018,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "6pfg-whmx",
@@ -1151,13 +1173,13 @@
       "retained_exact_literal_fields": 14,
       "facility_associations": 4787,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 172332,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 172332,
       "archive_evidence": {
@@ -1168,7 +1190,18 @@
         "projected_rows_sha256": "e79797a826aab3c387ad9d5ad9d2245ce6d1755db90686d9917006478e7f998d",
         "archive_artifact": 15621906381,
         "readback_artifact": 15622611143
-      }
+      },
+      "delivery_verified_rows": 172332,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "7peb-i4pi",
@@ -1379,13 +1412,13 @@
       "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2408,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1396,7 +1429,18 @@
         "projected_rows_sha256": "cc56710e9ea6d2e46d102f0a7910c3ad304eb2c2a1d24d99b3bc0c6b7831701c",
         "archive_artifact": 15619259847,
         "readback_artifact": 15619279497
-      }
+      },
+      "delivery_verified_rows": 2408,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "avtz-f2ge",
@@ -1455,13 +1499,13 @@
       "retained_exact_literal_fields": 10,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1120,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1472,7 +1516,18 @@
         "projected_rows_sha256": "cd9ae7bf746055af64304491560b33536622a0d62f3882006675d2ab5823f5a0",
         "archive_artifact": 15622155795,
         "readback_artifact": 15619329074
-      }
+      },
+      "delivery_verified_rows": 1120,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "by6q-6tc4",
@@ -1531,13 +1586,13 @@
       "retained_exact_literal_fields": 14,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 14,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1548,7 +1603,18 @@
         "projected_rows_sha256": "62d2445c789c2fa968cf01b8ab13dd01cf11c45bb96445f18a37626fbaef7650",
         "archive_artifact": 15622300957,
         "readback_artifact": 15622660916
-      }
+      },
+      "delivery_verified_rows": 14,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "d2k3-k3ac",
@@ -1672,13 +1738,13 @@
       "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1689,7 +1755,18 @@
         "projected_rows_sha256": "5d632b028ce9a35f0a47fbd7f116d9965208e287c642f7d7c93e40e1b3a52816",
         "archive_artifact": 15622216091,
         "readback_artifact": 15624150456
-      }
+      },
+      "delivery_verified_rows": 2,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "f4ga-b9gx",
@@ -1748,13 +1825,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 112,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1765,7 +1842,18 @@
         "projected_rows_sha256": "0e39db9f74d4e2573c7116e6915227fe5d6a36086025fffc61b6816b53093a85",
         "archive_artifact": 15620161717,
         "readback_artifact": 15621188045
-      }
+      },
+      "delivery_verified_rows": 112,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "isrn-hqyy",
@@ -1780,13 +1868,13 @@
       "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 57,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1797,7 +1885,18 @@
         "projected_rows_sha256": "12016e3a49460d0f307d2f3856d10888608cc0c86ad361c0d9e6bd7a599e75a0",
         "archive_artifact": 15622495971,
         "readback_artifact": 15622185131
-      }
+      },
+      "delivery_verified_rows": 57,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "iy27-wz37",
@@ -1856,13 +1955,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1008,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1873,7 +1972,18 @@
         "projected_rows_sha256": "c5031540a443231fe29d85ba5b06939392cd169f954931153350457b672460f2",
         "archive_artifact": 15621565870,
         "readback_artifact": 15619682264
-      }
+      },
+      "delivery_verified_rows": 1008,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "k653-4ka8",
@@ -2130,13 +2240,13 @@
       "retained_exact_literal_fields": 10,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 20,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2147,7 +2257,18 @@
         "projected_rows_sha256": "b5e9fb988a0dcd72949cadd6b973b57bc94ddfee8ed19fc206555d6355f967c8",
         "archive_artifact": 15621636872,
         "readback_artifact": 15620548094
-      }
+      },
+      "delivery_verified_rows": 20,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "rrqw-56er",
@@ -2432,13 +2553,13 @@
       "retained_exact_literal_fields": 13,
       "facility_associations": 4623,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 9246,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 9246,
       "archive_evidence": {
@@ -2449,7 +2570,18 @@
         "projected_rows_sha256": "36595cacd354c39518db29df89cc7ffb6c70d63562d62289015f20943bc3cc00",
         "archive_artifact": 15621011246,
         "readback_artifact": 15624700222
-      }
+      },
+      "delivery_verified_rows": 9246,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "wue8-3vwe",
@@ -2609,13 +2741,13 @@
       "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 6,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2626,7 +2758,18 @@
         "projected_rows_sha256": "a8565cbc9aff52c48c29deeb30ce741b29b765439e5b15e2e41bd681d9c78c37",
         "archive_artifact": 15619626983,
         "readback_artifact": 15623160020
-      }
+      },
+      "delivery_verified_rows": 6,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "yizn-abxn",
@@ -2677,13 +2820,13 @@
       "retained_exact_literal_fields": 17,
       "facility_associations": 4787,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 95740,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 95740,
       "archive_evidence": {
@@ -2694,7 +2837,18 @@
         "projected_rows_sha256": "a158fbb5340671186d25b181f6daf36d03c7ebcd680d427772fb13cd2de6e4e0",
         "archive_artifact": 15619828162,
         "readback_artifact": 15622501173
-      }
+      },
+      "delivery_verified_rows": 95740,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "ypbt-wvdk",
@@ -2753,13 +2907,13 @@
       "retained_exact_literal_fields": 15,
       "facility_associations": 4655,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 161313,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 161313,
       "archive_evidence": {
@@ -2770,7 +2924,18 @@
         "projected_rows_sha256": "0d6a5881a4b19bed942f34865b42464a85c37b4c8ad88f08ee740bb01a1e0e56",
         "archive_artifact": 15621131209,
         "readback_artifact": 15624850137
-      }
+      },
+      "delivery_verified_rows": 161313,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+        "run": 46922565952,
+        "release_sha256": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+        "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+        "candidate_run": 46928553875,
+        "native_merge": "1add379034c85a9c7f500fe052b00b4577431f76",
+        "ordinary_live_run": 46930115970
+      },
+      "live_evidence_scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
     },
     {
       "id": "z8ax-x9j1",
@@ -2839,7 +3004,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Qualify and merge #446 clinical native candidate with exact thirteen-pack pin, inspect actual ordinary/UTM/warm-cache browser at seven widths and full literal/source association/export evidence. Build OAS native candidate from six exact archives, keep ASC separate pending qualified directory, verify delivery and live. Continue payment/performance (#448), PCH and remaining current catalog, historical and regulatory scopes. Owner Pages source transition remains required for actual Blob-derived production.",
+  "next": "Build OAS CAHPS native candidate from six independently restored archives through the existing trusted workflow; then qualify immutable Blob delivery, separate hospital outpatient and ASC source-key research (ASC directory linkage not qualified), dossier integration, dashboard coverage and exact ordinary/UTM/warm-cache seven-width acceptance. Coordinate #454 payment/performance, #452 PCHQR and remaining current catalog, regulatory and historical sources. Owner Pages source transition remains required for actual Blob-derived production.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -2977,7 +3142,7 @@
     "actual_live_acceptance": null
   },
   "hospital_clinical_delivery_checkpoint": {
-    "status": "VERIFIED_PRIVATE_DELIVERY_NATIVE_LIVE_PENDING",
+    "status": "VERIFIED_PRIVATE_DELIVERY_NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR",
     "candidate_run": 46915687849,
     "candidate_commit": "a272266346a8b93a07e2906f25d77b364ca68b10",
     "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
@@ -3045,5 +3210,48 @@
     "asc_reported_identifier_keys": 8485,
     "asc_directory_not_qualified": true,
     "public_delivery": false
+  },
+  "hospital_clinical_live_acceptance": {
+    "status": "PASS",
+    "mode": "ordinary_live",
+    "source_commit": "1add379034c85a9c7f500fe052b00b4577431f76",
+    "latest_main": "2457f387695ac006ca89f186c2cc9be154bdbae4",
+    "candidate_commit": "91c2649966b886de05312a11066b873f0f4cab27",
+    "candidate_run": 46928553875,
+    "run": 46930115970,
+    "job": 143636080274,
+    "artifact": 15634518370,
+    "artifact_sha256": "094c92cb0208fd91bd2a962037b04863ade3c6b7a0d5419ca33419ca85fbee1b",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 1326,
+    "screenshots": 765,
+    "byte_identical_to_qualified_pr": 744,
+    "coverage_screenshots_inspected": 14,
+    "coverage_screenshots_byte_identical_to_candidate": 14,
+    "warm_reload": true,
+    "asset_sha256": {
+      "html": "2dc195fcc39c5c9caeddd2ab2b7d5ff45261bfb24aa91075262007da4bea3ac4",
+      "css": "f807678d80b49893e4f877b4f010bd7adb3293913b46326dc501dac29cb25517",
+      "js": "59a87f8e9c1135000b2d85853182d4b3960834c3aafa1441614ae85ea7efb549"
+    },
+    "pages_build": 46930105944,
+    "latest_pages_build": 46930652337,
+    "full_regression_run": 46930658836,
+    "private_workspace_run": 46930658411,
+    "guarded_prepare": 46930116117,
+    "guarded_deploy": "SKIPPED_LEGACY_MODE",
+    "blob_serving_rehearsal": 46930116229,
+    "dashboard_domains": 8,
+    "dashboard_links": 47,
+    "dashboard_numeric_metrics": 46,
+    "scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
   }
 }
