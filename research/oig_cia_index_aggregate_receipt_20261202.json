@@ -1,0 +1,524 @@
+{
+  "scope": "aggregate_only",
+  "source": "https://oig.hhs.gov/compliance/corporate-integrity-agreements/browse-cias/",
+  "date_utc": "2026-12-02",
+  "candidate": "8d4e2b5876a5e94d9864e48c6e36430b4cea63ee",
+  "merged": "eda8ba25d97d0081e66e556c3f14daef9fa15677",
+  "actual_run": 46795285402,
+  "actual_job": 143167766419,
+  "general_run": 46795285421,
+  "tests_passed": 11,
+  "pages": [
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2025": 17,
+        "2026": 3
+      },
+      "page": 3,
+      "page_first": 41,
+      "page_last": 60,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93546,
+      "source_sha256": "9794e35cbed31d118b683066cfe4bf797ae1a4ba8bed8358151290f1f54e83d2",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 12,
+        "Effective": 5,
+        "Refused": 3
+      },
+      "types": {
+        "Corporate Integrity Agreement": 16,
+        "Heightened Scrutiny": 3,
+        "Integrity Agreement": 1
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2025": 20
+      },
+      "page": 4,
+      "page_first": 61,
+      "page_last": 80,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93224,
+      "source_sha256": "e1d375466bca32360670134a404878a2c737307ecf2d94ddb6bb11f4cb6fb8a4",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 15,
+        "Effective": 5
+      },
+      "types": {
+        "Corporate Integrity Agreement": 11,
+        "Integrity Agreement": 9
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2024": 5,
+        "2025": 15
+      },
+      "page": 5,
+      "page_first": 81,
+      "page_last": 100,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93162,
+      "source_sha256": "199fc25d8b8aeb300a09c538e476eb7e72673c722fa94233a11c1c26c5e1ea79",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 13,
+        "Effective": 7
+      },
+      "types": {
+        "Corporate Integrity Agreement": 11,
+        "Integrity Agreement": 8,
+        "Voluntary Tribal Compliance Agreement": 1
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2024": 20
+      },
+      "page": 6,
+      "page_first": 101,
+      "page_last": 120,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 92691,
+      "source_sha256": "ab92e429ec648075b34e0ec433cdf3648c6b24e1f13fc4d5718a40daaadc895d",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 11,
+        "Effective": 8,
+        "Refused": 1
+      },
+      "types": {
+        "Corporate Integrity Agreement": 12,
+        "Heightened Scrutiny": 1,
+        "Integrity Agreement": 7
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2024": 20
+      },
+      "page": 7,
+      "page_first": 121,
+      "page_last": 140,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 94137,
+      "source_sha256": "492f8750a8373368688ef0637d801060034b36a26b849ff10fa598de079912c0",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 10,
+        "Effective": 8,
+        "Refused": 1,
+        "Suspended": 1
+      },
+      "types": {
+        "Corporate Integrity Agreement": 12,
+        "Heightened Scrutiny": 1,
+        "Integrity Agreement": 7
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2023": 12,
+        "2024": 8
+      },
+      "page": 8,
+      "page_first": 141,
+      "page_last": 160,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93125,
+      "source_sha256": "56a4784b25b6553058b5c76a92622660fa4201d6ff94ae698f1f2cc2cdb7c632",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 14,
+        "Effective": 6
+      },
+      "types": {
+        "Corporate Integrity Agreement": 11,
+        "Integrity Agreement": 8,
+        "Recipient Compliance Agreement": 1
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2023": 20
+      },
+      "page": 9,
+      "page_first": 161,
+      "page_last": 180,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 92793,
+      "source_sha256": "15c0ae4c95444f6a96a1f4feacfaf84342921ec66312bd50c5a7ba4c2a236227",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 13,
+        "Effective": 6,
+        "Refused": 1
+      },
+      "types": {
+        "Corporate Integrity Agreement": 11,
+        "Heightened Scrutiny": 1,
+        "Integrity Agreement": 8
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2023": 20
+      },
+      "page": 10,
+      "page_first": 181,
+      "page_last": 200,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93878,
+      "source_sha256": "4b1f39893df8a5b2cef4b9d699f7d42d54733ef4637855b1696d692722584179",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 18,
+        "Effective": 2
+      },
+      "types": {
+        "Corporate Integrity Agreement": 11,
+        "Integrity Agreement": 9
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2023": 20
+      },
+      "page": 11,
+      "page_first": 201,
+      "page_last": 220,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93902,
+      "source_sha256": "d55e9edcfa88ea8fc20a6dd1824cd99b015434a5957d868e815cd89b0d53713b",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 17,
+        "Effective": 3
+      },
+      "types": {
+        "Corporate Integrity Agreement": 13,
+        "Integrity Agreement": 6,
+        "State Agency Compliance Agreement": 1
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2022": 3,
+        "2023": 17
+      },
+      "page": 12,
+      "page_first": 221,
+      "page_last": 240,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93406,
+      "source_sha256": "111b1e12ab92dfd5afad6a99147a2044605c21a8c95aafbdf535719c36bb8b41",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 14,
+        "Effective": 3,
+        "Refused": 2,
+        "Suspended": 1
+      },
+      "types": {
+        "Corporate Integrity Agreement": 11,
+        "Heightened Scrutiny": 2,
+        "Integrity Agreement": 7
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2022": 20
+      },
+      "page": 13,
+      "page_first": 241,
+      "page_last": 260,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 92960,
+      "source_sha256": "40d8dc27b3cbc9169dba5fa82fec139be9ce6d3b0f446b38afa8bdb8abd450a7",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 11,
+        "Effective": 8,
+        "Refused": 1
+      },
+      "types": {
+        "Corporate Integrity Agreement": 15,
+        "Heightened Scrutiny": 1,
+        "Integrity Agreement": 4
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2022": 20
+      },
+      "page": 14,
+      "page_first": 261,
+      "page_last": 280,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93284,
+      "source_sha256": "55e210595897cdfc67d66eb97d3135f59145b4ebd05896f0ed2eed529008435f",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 10,
+        "Effective": 10
+      },
+      "types": {
+        "Corporate Integrity Agreement": 13,
+        "Integrity Agreement": 7
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2021": 16,
+        "2022": 4
+      },
+      "page": 15,
+      "page_first": 281,
+      "page_last": 300,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 92878,
+      "source_sha256": "954a69536891be219f4f91a3b9678f940c0ef7e1e5ddfccf1392eda706070f45",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 9,
+        "Effective": 11
+      },
+      "types": {
+        "Corporate Integrity Agreement": 12,
+        "Integrity Agreement": 8
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2020": 6,
+        "2021": 14
+      },
+      "page": 16,
+      "page_first": 301,
+      "page_last": 320,
+      "public_promotion": false,
+      "qualified_page_observations": 20,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 93568,
+      "source_sha256": "74e19b622b6e0c15d9156f94896dd09114bb25eceb951ea1c73c38fa7f319431",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 15,
+        "Effective": 5
+      },
+      "types": {
+        "Corporate Integrity Agreement": 8,
+        "Integrity Agreement": 12
+      }
+    },
+    {
+      "azure_writes": 0,
+      "catalog_advertised_count": 334,
+      "confirmed_organization_links": 0,
+      "confirmed_property_links": 0,
+      "date_years": {
+        "2018": 2,
+        "2019": 4,
+        "2020": 8
+      },
+      "page": 17,
+      "page_first": 321,
+      "page_last": 334,
+      "public_promotion": false,
+      "qualified_page_observations": 14,
+      "retained_rows": 0,
+      "scope": "additional_page_metadata_only",
+      "source_bytes": 85993,
+      "source_sha256": "afdecd0d738bf09da9f9d9d8e9e1b38c2c92820e80155924e707a36f0c6a0f98",
+      "status": "PASS",
+      "status_date_labels": {
+        "Closed": 8,
+        "Effective": 3,
+        "Refused": 3
+      },
+      "types": {
+        "Corporate Integrity Agreement": 5,
+        "Heightened Scrutiny": 3,
+        "Integrity Agreement": 6
+      }
+    }
+  ],
+  "remaining_total": {
+    "azure_writes": 0,
+    "catalog_advertised_count": 334,
+    "confirmed_organization_links": 0,
+    "confirmed_property_links": 0,
+    "date_years": {
+      "2018": 2,
+      "2019": 4,
+      "2020": 14,
+      "2021": 30,
+      "2022": 47,
+      "2023": 89,
+      "2024": 53,
+      "2025": 52,
+      "2026": 3
+    },
+    "distinct_agreements_established": false,
+    "page_observations": 294,
+    "pages": 15,
+    "public_promotion": false,
+    "retained_rows": 0,
+    "scope": "pages_3_to_17_metadata_only",
+    "snapshot_consistency_established": false,
+    "source_bytes": 1392547,
+    "status": "PASS",
+    "status_date_labels": {
+      "Closed": 190,
+      "Effective": 90,
+      "Refused": 12,
+      "Suspended": 2
+    },
+    "types": {
+      "Corporate Integrity Agreement": 172,
+      "Heightened Scrutiny": 12,
+      "Integrity Agreement": 107,
+      "Recipient Compliance Agreement": 1,
+      "State Agency Compliance Agreement": 1,
+      "Voluntary Tribal Compliance Agreement": 1
+    }
+  },
+  "prior_pages": [
+    {
+      "page": 1,
+      "run": 46779110856,
+      "job": 143112301065,
+      "source_bytes": 92909,
+      "source_sha256": "d5189e2a8048b171474d3dacede8bb31caf989aab6e32059dd9b9dd5dbb4124a"
+    },
+    {
+      "page": 2,
+      "run": 46787397878,
+      "job": 143140800310,
+      "source_bytes": 93504,
+      "source_sha256": "22955d55516fd2fafc4dc3ed93c1937132e1269b68dd36e6ef1491945115adf6"
+    }
+  ],
+  "cumulative": {
+    "page_observations": 334,
+    "source_bytes": 1578960,
+    "status_date_labels": {
+      "Closed": 211,
+      "Effective": 100,
+      "Refused": 14,
+      "Suspended": 9
+    },
+    "types": {
+      "Corporate Integrity Agreement": 201,
+      "Integrity Agreement": 115,
+      "Heightened Scrutiny": 14,
+      "Recipient Compliance Agreement": 2,
+      "State Agency Compliance Agreement": 1,
+      "Voluntary Tribal Compliance Agreement": 1
+    },
+    "snapshot_consistency_established": false,
+    "distinct_agreements_established": false,
+    "retained_rows": 0,
+    "azure_writes": 0,
+    "public_promotion": false
+  }
+}
