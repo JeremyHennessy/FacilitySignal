@@ -1,0 +1,3386 @@
+{
+  "format_version": 1,
+  "scope": "Publisher-reported ASC/IPFQR aggregate quality rows and CMS update metadata; not individual patient records, unique patients, current compliance or confirmed properties. ASC identity remains unlinked to hospital directory; IPF identifiers may be unresolved. Do not infer an NPI relationship or sum repeated measure denominators. Reporting years and named date periods remain distinct. Private archive only; no public promotion. Structured ASC state/national and IPF facility/state factual candidate only. ASC facility and CMS Data Updates excluded pending separate field qualification.",
+  "shards": {
+    "catalog-asc-quality-national-all": {
+      "bytes": 511,
+      "dataset": "catalog-asc-quality-national",
+      "group": "all",
+      "rows": 1,
+      "sha256": "91e41c914176bc0127002ef9a5f99f3c7c6a9f3a56ae8d3223c2d5926721d6de"
+    },
+    "catalog-asc-quality-state-all": {
+      "bytes": 9915,
+      "dataset": "catalog-asc-quality-state",
+      "group": "all",
+      "rows": 54,
+      "sha256": "4b18a9cc69b3ed895bc8867fed4fd6338b8b4b10380448539e3244fb672da8c3"
+    },
+    "catalog-ipf-facility-matched-AK": {
+      "bytes": 2423,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-AK",
+      "rows": 3,
+      "sha256": "2ea8c838cb61e274c2824131419813f520ce1614d97bd2947816d3bd3c7e5918"
+    },
+    "catalog-ipf-facility-matched-AL": {
+      "bytes": 17240,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-AL",
+      "rows": 40,
+      "sha256": "96272d2ba49162707a758ce6f1ad53c049d003c237bc636a76d0758e41b08749"
+    },
+    "catalog-ipf-facility-matched-AR": {
+      "bytes": 12474,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-AR",
+      "rows": 27,
+      "sha256": "fddecdff23ad633215be70a07aa10e65019756b5a530e5ffe50eef69f635d8ff"
+    },
+    "catalog-ipf-facility-matched-AZ": {
+      "bytes": 15089,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-AZ",
+      "rows": 32,
+      "sha256": "d4354bcf4af86c57752b4f5669671163b58d2be2c93a7fc81bbf78c2728aa1e3"
+    },
+    "catalog-ipf-facility-matched-CA": {
+      "bytes": 38965,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-CA",
+      "rows": 90,
+      "sha256": "67688a658367ea7048b4d35ba3b59e732f8dd04d2c04c0084679520fb345357c"
+    },
+    "catalog-ipf-facility-matched-CO": {
+      "bytes": 7485,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-CO",
+      "rows": 15,
+      "sha256": "f3fe5ed0de797d2d7aa5f77e0c41c8059fa11a5a7e531dbe0267cbf13e967489"
+    },
+    "catalog-ipf-facility-matched-CT": {
+      "bytes": 11073,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-CT",
+      "rows": 23,
+      "sha256": "8fefb78731134c4f68c82f486c3eba4100e7d89c75a937b5343cc5821fa3bd6d"
+    },
+    "catalog-ipf-facility-matched-DC": {
+      "bytes": 3339,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-DC",
+      "rows": 5,
+      "sha256": "631d45ad2c96e1fa9a4f8371d180c3d4eca68c8887934a4665d7829e2f1750d6"
+    },
+    "catalog-ipf-facility-matched-DE": {
+      "bytes": 3882,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-DE",
+      "rows": 6,
+      "sha256": "a08a8e44ce65b96079841875403b8e89846cdc54d67da5d0ce41fc36fb9d9fe3"
+    },
+    "catalog-ipf-facility-matched-FL": {
+      "bytes": 27192,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-FL",
+      "rows": 59,
+      "sha256": "a16326c550c2f9f6619f4e2275c559fa49bc3fbd23bb3b735d18bd4e2bc619a4"
+    },
+    "catalog-ipf-facility-matched-GA": {
+      "bytes": 18904,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-GA",
+      "rows": 41,
+      "sha256": "38680286f0d47f87ef869b67f48ccb1e85e301d8fda9cece541a1ef1c3e93fc2"
+    },
+    "catalog-ipf-facility-matched-HI": {
+      "bytes": 1940,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-HI",
+      "rows": 2,
+      "sha256": "3c626dc80fd316a5f7a7f7a0bd3519629b580f4e5143070a5bb8593f54a4a10f"
+    },
+    "catalog-ipf-facility-matched-IA": {
+      "bytes": 6478,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-IA",
+      "rows": 12,
+      "sha256": "0e0c40321c97cc51d39dd228d49fe9f9f644fb4c3ab19898875c803e501a3eab"
+    },
+    "catalog-ipf-facility-matched-ID": {
+      "bytes": 5104,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-ID",
+      "rows": 9,
+      "sha256": "25554cbd21d9b5a1cf4b480493f163b2a413c41b3c0a512ac41527c7417fd78c"
+    },
+    "catalog-ipf-facility-matched-IL": {
+      "bytes": 21172,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-IL",
+      "rows": 48,
+      "sha256": "cd08710fe57963d58e3623ac45eb1e87015b0a757b89d7c5d5dff1afba19fc02"
+    },
+    "catalog-ipf-facility-matched-IN": {
+      "bytes": 17858,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-IN",
+      "rows": 41,
+      "sha256": "236ce278f14e0ba97953667911838515b7008c76b023b6f23a7ef7227e71b8bf"
+    },
+    "catalog-ipf-facility-matched-KS": {
+      "bytes": 6731,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-KS",
+      "rows": 13,
+      "sha256": "041b4a06349d47bf6f97a34812f422ebde42f0d12ef4e569d20ec03b71930003"
+    },
+    "catalog-ipf-facility-matched-KY": {
+      "bytes": 13072,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-KY",
+      "rows": 28,
+      "sha256": "b3ca335cf9a4ee25cd96bf89bd45fbe5c3c421513ca7f824cd7fa9c3cc066327"
+    },
+    "catalog-ipf-facility-matched-LA": {
+      "bytes": 32775,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-LA",
+      "rows": 76,
+      "sha256": "78b513dfb00013bb6bcb2f25652bc7fe89bb475971e99f223e5c3e1591870509"
+    },
+    "catalog-ipf-facility-matched-MA": {
+      "bytes": 21443,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-MA",
+      "rows": 47,
+      "sha256": "4e979d16b34a95759d2c681aa96dbb1a699e4328b205d41300fbda608307eff1"
+    },
+    "catalog-ipf-facility-matched-MD": {
+      "bytes": 4716,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-MD",
+      "rows": 8,
+      "sha256": "4b398d4f3c71fdcfc994414e363af8226ed60cabc041e496aa3bd48e27991d7c"
+    },
+    "catalog-ipf-facility-matched-ME": {
+      "bytes": 4395,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-ME",
+      "rows": 7,
+      "sha256": "0da735b7ddc1d8f3f7697f17c3c255a4bfc1ba852389899157b0ba5a77dc858e"
+    },
+    "catalog-ipf-facility-matched-MI": {
+      "bytes": 21811,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-MI",
+      "rows": 48,
+      "sha256": "db459ca14d2813d1d8795c2c9362164b74da3a1c54373710c84f6e0822c37ca8"
+    },
+    "catalog-ipf-facility-matched-MN": {
+      "bytes": 10302,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-MN",
+      "rows": 21,
+      "sha256": "689989192738de12dda105505a8fabce052d19cbb3c38d29f806fbbea9605c59"
+    },
+    "catalog-ipf-facility-matched-MO": {
+      "bytes": 13934,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-MO",
+      "rows": 30,
+      "sha256": "05dc66dba8efa641184042fc873033396fbfab6f88035a3a3647768a363ed79b"
+    },
+    "catalog-ipf-facility-matched-MS": {
+      "bytes": 13391,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-MS",
+      "rows": 29,
+      "sha256": "6e88f99120e1b1ed440de5b764a5972b396c513c0a2c0329f06c881fd78b0618"
+    },
+    "catalog-ipf-facility-matched-MT": {
+      "bytes": 1638,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-MT",
+      "rows": 2,
+      "sha256": "47315e55e40d85fbe0159d673d4335e9382e220ebbd8cec966829e5e41d67eb3"
+    },
+    "catalog-ipf-facility-matched-NC": {
+      "bytes": 17402,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-NC",
+      "rows": 37,
+      "sha256": "1c67208c3905ce7edf497dce4c58aace334c9cf2406038e5e267b0671e109eca"
+    },
+    "catalog-ipf-facility-matched-ND": {
+      "bytes": 3398,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-ND",
+      "rows": 5,
+      "sha256": "2a046fa667695ff9434c5e1ce31d373c550881c08c86249bc7adbe95a4e3b49c"
+    },
+    "catalog-ipf-facility-matched-NE": {
+      "bytes": 4205,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-NE",
+      "rows": 7,
+      "sha256": "397542c48ea03f638f3a38ea43ddc32355dbd5e9be0b7ccd964383287c8114e2"
+    },
+    "catalog-ipf-facility-matched-NH": {
+      "bytes": 5463,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-NH",
+      "rows": 10,
+      "sha256": "266c49da85c1fde1a720fc3136a1e953abef0d1890fa09e92ca3efaa09043432"
+    },
+    "catalog-ipf-facility-matched-NJ": {
+      "bytes": 18583,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-NJ",
+      "rows": 40,
+      "sha256": "4309475d21bc174f6f2e2c2a33cfd22529f20255b5f5629c99638ce1fc53d44e"
+    },
+    "catalog-ipf-facility-matched-NM": {
+      "bytes": 4831,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-NM",
+      "rows": 8,
+      "sha256": "d00abe5da28fa0693f9775a3dbe7bddd2c82772c9db7d2dce4d02321f76553ff"
+    },
+    "catalog-ipf-facility-matched-NV": {
+      "bytes": 7843,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-NV",
+      "rows": 15,
+      "sha256": "bb39fd645065cc5baea50d654d3030d6c49db5cbfdc3ebf534a997fe11dbf181"
+    },
+    "catalog-ipf-facility-matched-NY": {
+      "bytes": 40934,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-NY",
+      "rows": 95,
+      "sha256": "d950f4b41698902acc63b16de87ec71af40eb38b83e55b20caeb788591c668ac"
+    },
+    "catalog-ipf-facility-matched-OH": {
+      "bytes": 26051,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-OH",
+      "rows": 58,
+      "sha256": "d3998c3725dc225cfbf810b5a9730d01d669a7027a89daffe82c438581f6a976"
+    },
+    "catalog-ipf-facility-matched-OK": {
+      "bytes": 12236,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-OK",
+      "rows": 26,
+      "sha256": "2887c1672f266a122e94b308aae56f355ef832496682600d8d34bcf53402d65f"
+    },
+    "catalog-ipf-facility-matched-OR": {
+      "bytes": 6603,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-OR",
+      "rows": 12,
+      "sha256": "b0962012e9481a56caf062ed4c9ca4c3c5e11d01a91342eb46f670844c0d271c"
+    },
+    "catalog-ipf-facility-matched-PA": {
+      "bytes": 26810,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-PA",
+      "rows": 62,
+      "sha256": "71b37a44d6e4bc7fe63fb004ea6ba7047192cdd06922526a70d66dcb18faf3ec"
+    },
+    "catalog-ipf-facility-matched-PR": {
+      "bytes": 4303,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-PR",
+      "rows": 8,
+      "sha256": "c043bf1e0a4fcb8b8d6172903ada574275e62f3622990b7ed798f8d37a7f375c"
+    },
+    "catalog-ipf-facility-matched-RI": {
+      "bytes": 4754,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-RI",
+      "rows": 8,
+      "sha256": "9a7b346c00a87619cedb0d93194a0908392a5f02a8e1c767d6c3932d6e830165"
+    },
+    "catalog-ipf-facility-matched-SC": {
+      "bytes": 11099,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-SC",
+      "rows": 23,
+      "sha256": "bdc9da2360677b93888cf64024ab58bd94513678e47fd81da36bd72a81b3450d"
+    },
+    "catalog-ipf-facility-matched-SD": {
+      "bytes": 2470,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-SD",
+      "rows": 3,
+      "sha256": "42b0277d195c95089fe884b9469ba5218693e29ef4ee4ef858490a5d7f2bf986"
+    },
+    "catalog-ipf-facility-matched-TN": {
+      "bytes": 18042,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-TN",
+      "rows": 40,
+      "sha256": "9380a6a79fc021750e76b380722dc065428fc30ccae83f65ca332ff26f6af537"
+    },
+    "catalog-ipf-facility-matched-TX": {
+      "bytes": 38261,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-TX",
+      "rows": 89,
+      "sha256": "1e6742483c7a9f7f1dcd147606149aed7803e7f7abfc72999ddbcd14492e2ae7"
+    },
+    "catalog-ipf-facility-matched-UT": {
+      "bytes": 4267,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-UT",
+      "rows": 7,
+      "sha256": "36eaba6b4ff99048f745396ce74fd436c0b77f294c3cb6a531bd2355431467dc"
+    },
+    "catalog-ipf-facility-matched-VA": {
+      "bytes": 17447,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-VA",
+      "rows": 36,
+      "sha256": "df37aecfb14e96eebedd19ea18849ca1269a16f2524616032b6c496fbff7f813"
+    },
+    "catalog-ipf-facility-matched-VT": {
+      "bytes": 2419,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-VT",
+      "rows": 3,
+      "sha256": "5733854f84bc4a5b00e88cd750538552bb41334218324032a190455c4a891553"
+    },
+    "catalog-ipf-facility-matched-WA": {
+      "bytes": 9555,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-WA",
+      "rows": 18,
+      "sha256": "4b27d42fe5bad273f7eae3a189bef003761809ae8b4179a77079cf98ee7599d2"
+    },
+    "catalog-ipf-facility-matched-WI": {
+      "bytes": 10016,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-WI",
+      "rows": 21,
+      "sha256": "d5a63e2b7bfeffb35a6fed1614713191f07dc268973e2876faeb484a4ccc3ba7"
+    },
+    "catalog-ipf-facility-matched-WV": {
+      "bytes": 6785,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-WV",
+      "rows": 13,
+      "sha256": "1c7e1c13c8682afcb83e667ae135dbb984142544c913e0539c7d77057c19346b"
+    },
+    "catalog-ipf-facility-matched-WY": {
+      "bytes": 2903,
+      "dataset": "catalog-ipf-facility",
+      "group": "matched-WY",
+      "rows": 4,
+      "sha256": "e9650f446614074e03fa097ff7266837875c6009754dfd285596db8e1b4c7c6a"
+    },
+    "catalog-ipf-facility-unmatched-AR": {
+      "bytes": 1324,
+      "dataset": "catalog-ipf-facility",
+      "group": "unmatched-AR",
+      "rows": 1,
+      "sha256": "78ccfdcf5f2c2f587bc16f6fe3da94de86fc90d8e451ab7fff61b32072bdf66f"
+    },
+    "catalog-ipf-state-all": {
+      "bytes": 12124,
+      "dataset": "catalog-ipf-state",
+      "group": "all",
+      "rows": 52,
+      "sha256": "88c886730fc86e2c82352954d0a26d64fc21d97237f32e411fc584c9fa76ef71"
+    }
+  },
+  "sources": {
+    "catalog-asc-quality-national": {
+      "dataset_id": "wue8-3vwe",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Year",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "publisher reporting year literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-1 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-1 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-2 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-2 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-3 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-3 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-4 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-4 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-9 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-9 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-11 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-11 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Nat Rate",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Better",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 No Different",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Worse",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Too Small",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-13 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-13 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-14 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 21,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-14 Nat Rate*",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 22,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Nat Rate",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 23,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Better",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 24,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 No Different",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 25,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Worse",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 26,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Too Small",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 27,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Nat Rate",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 28,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Better",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 29,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 No Different",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 30,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Worse",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 31,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Too Small",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 32,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Nat Ratio",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 33,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Better",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 34,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 No Different",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 35,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Worse",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 36,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Too Small",
+          "grain": "ASC quality program national/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 37,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        }
+      ],
+      "grain": "ASC quality program national/year aggregate benchmark",
+      "source_sha256": "7ae70aae0d681662c57bb73f57e5e3864bb3d7e02bcb7e2adb8f379e1d5a9459",
+      "source_url": "https://data.cms.gov/provider-data/dataset/wue8-3vwe",
+      "withheld_fields": []
+    },
+    "catalog-asc-quality-state": {
+      "dataset_id": "axe7-s95e",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Year",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "publisher reporting year literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-1 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-1 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-2 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-2 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-3 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-3 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-4 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-4 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-9 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-9 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-11 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-11 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Better",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 No Different",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Worse",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Too Small",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-13 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-13 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Avg ASC-14 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 21,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Median ASC-14 State Rate*",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 22,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Better",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 23,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 No Different",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 24,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Worse",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 25,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Too Small",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 26,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Better",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 27,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 No Different",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 28,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Worse",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 29,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Too Small",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 30,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Better",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 31,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 No Different",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 32,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Worse",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 33,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Too Small",
+          "grain": "ASC quality program state/year aggregate benchmark",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 34,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        }
+      ],
+      "grain": "ASC quality program state/year aggregate benchmark",
+      "source_sha256": "f6bca00b089a34b0b7d50fb59482bce296d20f41afec5feb0e48b6f7c7516d6c",
+      "source_url": "https://data.cms.gov/provider-data/dataset/axe7-s95e",
+      "withheld_fields": []
+    },
+    "catalog-ipf-facility": {
+      "dataset_id": "q9vs-r7wp",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-2 Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-2 Overall Rate Per 1000",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-2 Overall Num",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-2 Overall Den",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-2 Overall Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-3 Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-3 Overall Rate Per 1000",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-3 Overall Num",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-3 Overall Den",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-3 Overall Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SMD Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SMD %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SMD Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SMD Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 21,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-2/-2a Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 22,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-2 %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 23,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-2 Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 24,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-2 Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 25,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-2a %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 26,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-2a Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 27,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-2a Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 28,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-3/-3a Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 29,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-3 %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 30,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-3 Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 31,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-3 Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 32,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-3a %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 33,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-3a Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 34,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-3a Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 35,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TOB-3/-3a Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 36,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TOB-3 %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 37,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TOB-3 Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 38,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TOB-3 Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 39,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TOB-3a %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 40,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TOB-3a Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 41,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TOB-3a Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 42,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TR-1 Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 43,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TR-1 %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 44,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TR-1 Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 45,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TR-1 Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 46,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 47,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 48,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 49,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH-30 %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 50,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH-30 Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 51,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH-30 Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 52,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH-7 %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 53,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH-7 Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 54,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH-7 Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 55,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH Measure Start Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 56,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH Measure End Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 57,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont Measure Desc",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 58,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 59,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 60,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 61,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont Measure Start Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 62,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont Measure End Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 63,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Measure Desc",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 64,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Category",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 65,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 66,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Rate",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 67,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Lower Estimate",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 68,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Higher Estimate",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 69,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 70,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Start Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 71,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF End Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 72,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "IMM-2 Measure Description",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 73,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "IMM-2 %",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 74,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "IMM-2 Denominator",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 75,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "IMM-2 Footnote",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 76,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Flu Season Start Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 77,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Flu Season End Date",
+          "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 78,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "IPFQR provider program row, multiple distinct measure reporting periods",
+      "source_sha256": "4fd4cb5df839f1ee32e6bf8df297a1563b0bb8589c6c68681d67e4b8a99b4917",
+      "source_url": "https://data.cms.gov/provider-data/dataset/q9vs-r7wp",
+      "withheld_fields": []
+    },
+    "catalog-ipf-state": {
+      "dataset_id": "dc76-gh7x",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-2 Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S HBIPS-2 Overall Rate Per 1000",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S HBIPS-2 Overall Num",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S HBIPS-2 Overall Den",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HBIPS-3 Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S HBIPS-3 Overall Rate Per 1000",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S HBIPS-3 Overall Num",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S HBIPS-3 Overall Den",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SMD Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S SMD %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-2/-2a Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S SUB-2 %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S SUB-2a %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "SUB-3/-3a Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S SUB-3 %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S SUB-3a %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TOB-3/-3a Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S TOB-3 %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S TOB-3a %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "TR-1 Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 21,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S TR-1 %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 22,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 23,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 24,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 25,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S FAPH-30 %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 26,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S FAPH-7 %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 27,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH Measure Start Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 28,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "FAPH Measure End Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 29,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 30,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S MedCont %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 31,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont Measure Start Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 32,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "MedCont Measure End Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 33,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Measure Desc",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 34,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S READM-30-IPF # IPFs Worse",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 35,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S READM-30-IPF # IPFs Same",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 36,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S READM-30-IPF # IPFs Better",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 37,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S READM-30-IPF # IPFs Too Few",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 38,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF Start Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 39,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "READM-30-IPF End Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 40,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "IMM-2 Measure Description",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 41,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "S IMM-2 %",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 42,
+          "type": "exact source-native text",
+          "unit": "publisher percent literal; retain missingness"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Flu Season Start Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 43,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Flu Season End Date",
+          "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 44,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "IPFQR state benchmark row, multiple distinct measure reporting periods",
+      "source_sha256": "c9cfe197885065b15bdb393dd862eac721fab01359ce15191e280a1199c57b44",
+      "source_url": "https://data.cms.gov/provider-data/dataset/dc76-gh7x",
+      "withheld_fields": []
+    }
+  },
+  "summary": {
+    "catalog-asc-quality-national": {
+      "association_states": {
+        "not_provider_grain": 1
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 0,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "ASC-12 Better": {
+          "reported_literal": 1
+        },
+        "ASC-12 Nat Rate": {
+          "reported_literal": 1
+        },
+        "ASC-12 No Different": {
+          "reported_literal": 1
+        },
+        "ASC-12 Too Small": {
+          "reported_literal": 1
+        },
+        "ASC-12 Worse": {
+          "reported_literal": 1
+        },
+        "ASC-17 Better": {
+          "reported_literal": 1
+        },
+        "ASC-17 Nat Rate": {
+          "reported_literal": 1
+        },
+        "ASC-17 No Different": {
+          "reported_literal": 1
+        },
+        "ASC-17 Too Small": {
+          "reported_literal": 1
+        },
+        "ASC-17 Worse": {
+          "reported_literal": 1
+        },
+        "ASC-18 Better": {
+          "reported_literal": 1
+        },
+        "ASC-18 Nat Rate": {
+          "reported_literal": 1
+        },
+        "ASC-18 No Different": {
+          "reported_literal": 1
+        },
+        "ASC-18 Too Small": {
+          "reported_literal": 1
+        },
+        "ASC-18 Worse": {
+          "reported_literal": 1
+        },
+        "ASC-19 Better": {
+          "reported_literal": 1
+        },
+        "ASC-19 Nat Ratio": {
+          "reported_literal": 1
+        },
+        "ASC-19 No Different": {
+          "reported_literal": 1
+        },
+        "ASC-19 Too Small": {
+          "reported_literal": 1
+        },
+        "ASC-19 Worse": {
+          "reported_literal": 1
+        },
+        "Avg ASC-1 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Avg ASC-11 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Avg ASC-13 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Avg ASC-14 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Avg ASC-2 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Avg ASC-3 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Avg ASC-4 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Avg ASC-9 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Median ASC-1 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Median ASC-11 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Median ASC-13 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Median ASC-14 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Median ASC-2 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Median ASC-3 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Median ASC-4 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Median ASC-9 Nat Rate*": {
+          "reported_literal": 1
+        },
+        "Year": {
+          "reported_literal": 1
+        }
+      },
+      "literal_sha256": "719be7f334f770b0b83cf53d866f1c36cdd8087c3cfc5cbd54f53a8878f24968",
+      "named_period_counts": {},
+      "period_counts": [
+        {
+          "end": null,
+          "rows": 1,
+          "start": null,
+          "state": "not_applicable"
+        }
+      ],
+      "public_fields": 37,
+      "reporting_year_literals": {
+        "2025": 1
+      },
+      "rows": 1
+    },
+    "catalog-asc-quality-state": {
+      "association_states": {
+        "not_provider_grain": 54
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 0,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "ASC-12 Better": {
+          "reported_literal": 54
+        },
+        "ASC-12 No Different": {
+          "reported_literal": 54
+        },
+        "ASC-12 Too Small": {
+          "reported_literal": 54
+        },
+        "ASC-12 Worse": {
+          "reported_literal": 54
+        },
+        "ASC-17 Better": {
+          "reported_literal": 54
+        },
+        "ASC-17 No Different": {
+          "reported_literal": 54
+        },
+        "ASC-17 Too Small": {
+          "reported_literal": 54
+        },
+        "ASC-17 Worse": {
+          "reported_literal": 54
+        },
+        "ASC-18 Better": {
+          "reported_literal": 54
+        },
+        "ASC-18 No Different": {
+          "reported_literal": 54
+        },
+        "ASC-18 Too Small": {
+          "reported_literal": 54
+        },
+        "ASC-18 Worse": {
+          "reported_literal": 54
+        },
+        "ASC-19 Better": {
+          "reported_literal": 54
+        },
+        "ASC-19 No Different": {
+          "reported_literal": 54
+        },
+        "ASC-19 Too Small": {
+          "reported_literal": 54
+        },
+        "ASC-19 Worse": {
+          "reported_literal": 54
+        },
+        "Avg ASC-1 State Rate*": {
+          "reported_literal": 54
+        },
+        "Avg ASC-11 State Rate*": {
+          "reported_literal": 54
+        },
+        "Avg ASC-13 State Rate*": {
+          "reported_literal": 54
+        },
+        "Avg ASC-14 State Rate*": {
+          "reported_literal": 54
+        },
+        "Avg ASC-2 State Rate*": {
+          "reported_literal": 54
+        },
+        "Avg ASC-3 State Rate*": {
+          "reported_literal": 54
+        },
+        "Avg ASC-4 State Rate*": {
+          "reported_literal": 54
+        },
+        "Avg ASC-9 State Rate*": {
+          "reported_literal": 54
+        },
+        "Median ASC-1 State Rate*": {
+          "reported_literal": 54
+        },
+        "Median ASC-11 State Rate*": {
+          "reported_literal": 54
+        },
+        "Median ASC-13 State Rate*": {
+          "reported_literal": 54
+        },
+        "Median ASC-14 State Rate*": {
+          "reported_literal": 54
+        },
+        "Median ASC-2 State Rate*": {
+          "reported_literal": 54
+        },
+        "Median ASC-3 State Rate*": {
+          "reported_literal": 54
+        },
+        "Median ASC-4 State Rate*": {
+          "reported_literal": 54
+        },
+        "Median ASC-9 State Rate*": {
+          "reported_literal": 54
+        },
+        "State": {
+          "reported_literal": 54
+        },
+        "Year": {
+          "reported_literal": 54
+        }
+      },
+      "literal_sha256": "753a6b4aef4d2ef33b8be20492a507c2d0b47e21ee80b310a603b456dc1f8eb2",
+      "named_period_counts": {},
+      "period_counts": [
+        {
+          "end": null,
+          "rows": 54,
+          "start": null,
+          "state": "not_applicable"
+        }
+      ],
+      "public_fields": 34,
+      "reporting_year_literals": {
+        "2025": 54
+      },
+      "rows": 54
+    },
+    "catalog-ipf-facility": {
+      "association_states": {
+        "no_exact_ccn_state_candidate": 1,
+        "one_exact_ccn_state_candidate": 1410
+      },
+      "distinct_exact_directory_candidates": 1410,
+      "distinct_measure_literals": 0,
+      "distinct_reported_provider_keys": 1411,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 1411
+        },
+        "City/Town": {
+          "reported_literal": 1411
+        },
+        "County/Parish": {
+          "reported_literal": 1411
+        },
+        "End Date": {
+          "reported_literal": 1411
+        },
+        "FAPH Measure Description": {
+          "reported_literal": 1411
+        },
+        "FAPH Measure End Date": {
+          "reported_literal": 1411
+        },
+        "FAPH Measure Start Date": {
+          "reported_literal": 1411
+        },
+        "FAPH-30 %": {
+          "not_available": 616,
+          "reported_literal": 795
+        },
+        "FAPH-30 Denominator": {
+          "not_available": 616,
+          "reported_literal": 795
+        },
+        "FAPH-30 Footnote": {
+          "blank": 792,
+          "reported_literal": 619
+        },
+        "FAPH-7 %": {
+          "not_available": 616,
+          "reported_literal": 795
+        },
+        "FAPH-7 Denominator": {
+          "not_available": 616,
+          "reported_literal": 795
+        },
+        "FAPH-7 Footnote": {
+          "blank": 792,
+          "reported_literal": 619
+        },
+        "Facility ID": {
+          "reported_literal": 1411
+        },
+        "Facility Name": {
+          "reported_literal": 1411
+        },
+        "Flu Season End Date": {
+          "reported_literal": 1411
+        },
+        "Flu Season Start Date": {
+          "reported_literal": 1411
+        },
+        "HBIPS-2 Measure Description": {
+          "reported_literal": 1411
+        },
+        "HBIPS-2 Overall Den": {
+          "not_available": 100,
+          "reported_literal": 1311
+        },
+        "HBIPS-2 Overall Footnote": {
+          "blank": 1311,
+          "reported_literal": 100
+        },
+        "HBIPS-2 Overall Num": {
+          "not_available": 100,
+          "reported_literal": 1311
+        },
+        "HBIPS-2 Overall Rate Per 1000": {
+          "not_available": 100,
+          "reported_literal": 1311
+        },
+        "HBIPS-3 Measure Description": {
+          "reported_literal": 1411
+        },
+        "HBIPS-3 Overall Den": {
+          "not_available": 98,
+          "reported_literal": 1313
+        },
+        "HBIPS-3 Overall Footnote": {
+          "blank": 1313,
+          "reported_literal": 98
+        },
+        "HBIPS-3 Overall Num": {
+          "not_available": 98,
+          "reported_literal": 1313
+        },
+        "HBIPS-3 Overall Rate Per 1000": {
+          "not_available": 98,
+          "reported_literal": 1313
+        },
+        "IMM-2 %": {
+          "not_available": 123,
+          "reported_literal": 1288
+        },
+        "IMM-2 Denominator": {
+          "not_available": 123,
+          "reported_literal": 1288
+        },
+        "IMM-2 Footnote": {
+          "blank": 1288,
+          "reported_literal": 123
+        },
+        "IMM-2 Measure Description": {
+          "reported_literal": 1411
+        },
+        "MedCont %": {
+          "not_available": 785,
+          "reported_literal": 626
+        },
+        "MedCont Denominator": {
+          "not_available": 785,
+          "reported_literal": 626
+        },
+        "MedCont Footnote": {
+          "blank": 623,
+          "reported_literal": 788
+        },
+        "MedCont Measure Desc": {
+          "reported_literal": 1411
+        },
+        "MedCont Measure End Date": {
+          "reported_literal": 1411
+        },
+        "MedCont Measure Start Date": {
+          "reported_literal": 1411
+        },
+        "READM-30-IPF Category": {
+          "not_available": 114,
+          "reported_literal": 1297
+        },
+        "READM-30-IPF Denominator": {
+          "not_available": 236,
+          "reported_literal": 1175
+        },
+        "READM-30-IPF End Date": {
+          "reported_literal": 1411
+        },
+        "READM-30-IPF Footnote": {
+          "blank": 1161,
+          "reported_literal": 250
+        },
+        "READM-30-IPF Higher Estimate": {
+          "not_available": 236,
+          "reported_literal": 1175
+        },
+        "READM-30-IPF Lower Estimate": {
+          "not_available": 236,
+          "reported_literal": 1175
+        },
+        "READM-30-IPF Measure Desc": {
+          "reported_literal": 1411
+        },
+        "READM-30-IPF Rate": {
+          "not_available": 236,
+          "reported_literal": 1175
+        },
+        "READM-30-IPF Start Date": {
+          "reported_literal": 1411
+        },
+        "SMD %": {
+          "not_available": 97,
+          "reported_literal": 1314
+        },
+        "SMD Denominator": {
+          "not_available": 97,
+          "reported_literal": 1314
+        },
+        "SMD Footnote": {
+          "blank": 1314,
+          "reported_literal": 97
+        },
+        "SMD Measure Description": {
+          "reported_literal": 1411
+        },
+        "SUB-2 %": {
+          "not_available": 365,
+          "reported_literal": 1046
+        },
+        "SUB-2 Denominator": {
+          "not_available": 365,
+          "reported_literal": 1046
+        },
+        "SUB-2 Footnote": {
+          "blank": 1046,
+          "reported_literal": 365
+        },
+        "SUB-2/-2a Measure Description": {
+          "reported_literal": 1411
+        },
+        "SUB-2a %": {
+          "not_available": 452,
+          "reported_literal": 959
+        },
+        "SUB-2a Denominator": {
+          "not_available": 452,
+          "reported_literal": 959
+        },
+        "SUB-2a Footnote": {
+          "blank": 959,
+          "reported_literal": 452
+        },
+        "SUB-3 %": {
+          "not_available": 402,
+          "reported_literal": 1009
+        },
+        "SUB-3 Denominator": {
+          "not_available": 402,
+          "reported_literal": 1009
+        },
+        "SUB-3 Footnote": {
+          "blank": 1009,
+          "reported_literal": 402
+        },
+        "SUB-3/-3a Measure Description": {
+          "reported_literal": 1411
+        },
+        "SUB-3a %": {
+          "not_available": 402,
+          "reported_literal": 1009
+        },
+        "SUB-3a Denominator": {
+          "not_available": 402,
+          "reported_literal": 1009
+        },
+        "SUB-3a Footnote": {
+          "blank": 1009,
+          "reported_literal": 402
+        },
+        "Start Date": {
+          "reported_literal": 1411
+        },
+        "State": {
+          "reported_literal": 1411
+        },
+        "TOB-3 %": {
+          "not_available": 331,
+          "reported_literal": 1080
+        },
+        "TOB-3 Denominator": {
+          "not_available": 331,
+          "reported_literal": 1080
+        },
+        "TOB-3 Footnote": {
+          "blank": 1080,
+          "reported_literal": 331
+        },
+        "TOB-3/-3a Measure Description": {
+          "reported_literal": 1411
+        },
+        "TOB-3a %": {
+          "not_available": 331,
+          "reported_literal": 1080
+        },
+        "TOB-3a Denominator": {
+          "not_available": 331,
+          "reported_literal": 1080
+        },
+        "TOB-3a Footnote": {
+          "blank": 1080,
+          "reported_literal": 331
+        },
+        "TR-1 %": {
+          "not_available": 82,
+          "reported_literal": 1329
+        },
+        "TR-1 Denominator": {
+          "not_available": 82,
+          "reported_literal": 1329
+        },
+        "TR-1 Footnote": {
+          "blank": 1329,
+          "reported_literal": 82
+        },
+        "TR-1 Measure Description": {
+          "reported_literal": 1411
+        },
+        "ZIP Code": {
+          "reported_literal": 1411
+        }
+      },
+      "literal_sha256": "b66e210e60fd0114f60565fa52cc72298f68508270825e66459e787c2ff68201",
+      "named_period_counts": {
+        "FAPH Measure Start Date / FAPH Measure End Date": [
+          {
+            "end": "2024-06-30",
+            "rows": 1411,
+            "start": "2023-07-01",
+            "state": "qualified_period"
+          }
+        ],
+        "Flu Season Start Date / Flu Season End Date": [
+          {
+            "end": "2025-03-31",
+            "rows": 1411,
+            "start": "2024-10-01",
+            "state": "qualified_period"
+          }
+        ],
+        "MedCont Measure Start Date / MedCont Measure End Date": [
+          {
+            "end": "2024-06-30",
+            "rows": 1411,
+            "start": "2022-07-01",
+            "state": "qualified_period"
+          }
+        ],
+        "READM-30-IPF Start Date / READM-30-IPF End Date": [
+          {
+            "end": "2024-06-30",
+            "rows": 1411,
+            "start": "2022-07-01",
+            "state": "qualified_period"
+          }
+        ],
+        "Start Date / End Date": [
+          {
+            "end": "2024-12-31",
+            "rows": 1411,
+            "start": "2024-01-01",
+            "state": "qualified_period"
+          }
+        ]
+      },
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 1411,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 78,
+      "reporting_year_literals": {},
+      "rows": 1411
+    },
+    "catalog-ipf-state": {
+      "association_states": {
+        "not_provider_grain": 52
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 0,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 52
+        },
+        "FAPH Measure Description": {
+          "reported_literal": 52
+        },
+        "FAPH Measure End Date": {
+          "reported_literal": 52
+        },
+        "FAPH Measure Start Date": {
+          "reported_literal": 52
+        },
+        "Flu Season End Date": {
+          "reported_literal": 52
+        },
+        "Flu Season Start Date": {
+          "reported_literal": 52
+        },
+        "HBIPS-2 Measure Description": {
+          "reported_literal": 52
+        },
+        "HBIPS-3 Measure Description": {
+          "reported_literal": 52
+        },
+        "IMM-2 Measure Description": {
+          "reported_literal": 52
+        },
+        "MedCont Measure Description": {
+          "reported_literal": 52
+        },
+        "MedCont Measure End Date": {
+          "reported_literal": 52
+        },
+        "MedCont Measure Start Date": {
+          "reported_literal": 52
+        },
+        "READM-30-IPF End Date": {
+          "reported_literal": 52
+        },
+        "READM-30-IPF Measure Desc": {
+          "reported_literal": 52
+        },
+        "READM-30-IPF Start Date": {
+          "reported_literal": 52
+        },
+        "S FAPH-30 %": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S FAPH-7 %": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S HBIPS-2 Overall Den": {
+          "reported_literal": 52
+        },
+        "S HBIPS-2 Overall Num": {
+          "reported_literal": 52
+        },
+        "S HBIPS-2 Overall Rate Per 1000": {
+          "reported_literal": 52
+        },
+        "S HBIPS-3 Overall Den": {
+          "reported_literal": 52
+        },
+        "S HBIPS-3 Overall Num": {
+          "reported_literal": 52
+        },
+        "S HBIPS-3 Overall Rate Per 1000": {
+          "reported_literal": 52
+        },
+        "S IMM-2 %": {
+          "reported_literal": 52
+        },
+        "S MedCont %": {
+          "not_available": 3,
+          "reported_literal": 49
+        },
+        "S READM-30-IPF # IPFs Better": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S READM-30-IPF # IPFs Same": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S READM-30-IPF # IPFs Too Few": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S READM-30-IPF # IPFs Worse": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S SMD %": {
+          "reported_literal": 52
+        },
+        "S SUB-2 %": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S SUB-2a %": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S SUB-3 %": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S SUB-3a %": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S TOB-3 %": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S TOB-3a %": {
+          "not_available": 1,
+          "reported_literal": 51
+        },
+        "S TR-1 %": {
+          "reported_literal": 52
+        },
+        "SMD Measure Description": {
+          "reported_literal": 52
+        },
+        "SUB-2/-2a Measure Description": {
+          "reported_literal": 52
+        },
+        "SUB-3/-3a Measure Description": {
+          "reported_literal": 52
+        },
+        "Start Date": {
+          "reported_literal": 52
+        },
+        "State": {
+          "reported_literal": 52
+        },
+        "TOB-3/-3a Measure Description": {
+          "reported_literal": 52
+        },
+        "TR-1 Measure Description": {
+          "reported_literal": 52
+        }
+      },
+      "literal_sha256": "e320fb2565038b3f6251ae8a420b107942b7dd1c05dce709f1f64e062242ce11",
+      "named_period_counts": {
+        "FAPH Measure Start Date / FAPH Measure End Date": [
+          {
+            "end": "2024-06-30",
+            "rows": 52,
+            "start": "2023-07-01",
+            "state": "qualified_period"
+          }
+        ],
+        "Flu Season Start Date / Flu Season End Date": [
+          {
+            "end": "2025-03-31",
+            "rows": 52,
+            "start": "2024-10-01",
+            "state": "qualified_period"
+          }
+        ],
+        "MedCont Measure Start Date / MedCont Measure End Date": [
+          {
+            "end": "2024-06-30",
+            "rows": 52,
+            "start": "2022-07-01",
+            "state": "qualified_period"
+          }
+        ],
+        "READM-30-IPF Start Date / READM-30-IPF End Date": [
+          {
+            "end": "2024-06-30",
+            "rows": 52,
+            "start": "2022-07-01",
+            "state": "qualified_period"
+          }
+        ],
+        "Start Date / End Date": [
+          {
+            "end": "2024-12-31",
+            "rows": 52,
+            "start": "2024-01-01",
+            "state": "qualified_period"
+          }
+        ]
+      },
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 52,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 44,
+      "reporting_year_literals": {},
+      "rows": 52
+    }
+  }
+}
