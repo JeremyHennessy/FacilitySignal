@@ -1,0 +1,70 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-02",
+  "scope": "Immutable seventeen-pack hospital and regulatory delivery edition; private only; observations may overlap; not native live acceptance.",
+  "additional_dataset_count": 18,
+  "inventory": {
+    "files": 18,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 18
+    }
+  },
+  "pch_manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+  "pch_source_rows": 6392,
+  "prior_fifteen_zip_hashes_unchanged": true,
+  "prior_release": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+  "public_promotion": false,
+  "publisher_downloads": 0,
+  "receipt_sha256": "5bd21e09d244b747571451c9de7f4f46104eb4d08df133c80b7e883b371160bd",
+  "release": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+  "shards": 3146,
+  "source_observations": 3995083,
+  "status": "PASS",
+  "supplemental_manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+  "supplemental_source_rows": 27494,
+  "pack_count": 17,
+  "payload_files": 18,
+  "payload_bytes": 56701085,
+  "new_pack_bytes": 1071964,
+  "replayed_existing_release": false,
+  "workflow_run": 46965063092,
+  "archive_job": 143763805326,
+  "readback_job": 143765809423,
+  "archive_artifact": 15652196133,
+  "archive_artifact_sha256": "63d19feaf5272b45b87b897bf8740f8333cb3c4cff3f9c6fa91b1e35067a8f87",
+  "readback_artifact": 15654500414,
+  "readback_artifact_sha256": "233c1fada513cdfe1950b9b0f3171d764f8786620dc329acb4ea20ada0d1f6d9",
+  "artifact_bytes_independently_verified": true,
+  "shared_receipt_fields_exact": 14,
+  "archive_main_commit": "86013a4311b7bc4128c347f0b19bad90a6c65ba0",
+  "pch_candidate_commit": "4919e78972cc083b5910892fc0b95359c48542c6",
+  "supplemental_candidate_commit": "638dc1bf94896d23b0638684ab7586c9f4f1a0a0",
+  "independent_restore": {
+    "additional_dataset_count": 18,
+    "inventory": {
+      "files": 18,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 18
+      }
+    },
+    "pch_manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+    "pch_source_rows": 6392,
+    "prior_fifteen_zip_hashes_unchanged": true,
+    "prior_release": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt_sha256": "5bd21e09d244b747571451c9de7f4f46104eb4d08df133c80b7e883b371160bd",
+    "release": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+    "shards": 3146,
+    "source_observations": 3995083,
+    "status": "PASS",
+    "supplemental_manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+    "supplemental_source_rows": 27494
+  }
+}
