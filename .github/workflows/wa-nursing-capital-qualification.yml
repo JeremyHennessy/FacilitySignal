@@ -20,5 +20,37 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
       - run: python -m unittest discover -s tests -p test_probe_wa_nursing_capital_workbook.py -v
-      - name: One bounded official workbook probe
-        run: python -m scripts.probe_wa_nursing_capital_workbook
+      - name: Read-only transport diagnostic after length safeguard
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import urllib.error
+          import urllib.request
+          from scripts.probe_wa_nursing_capital_workbook import URL, MAX_BYTES, NoRedirect
+          opener = urllib.request.build_opener(NoRedirect())
+          req = urllib.request.Request(URL, method="HEAD", headers={"Accept-Encoding":"identity"})
+          def digest(value):
+              return hashlib.sha256(value.encode()).hexdigest() if value else None
+          try:
+              with opener.open(req, timeout=30) as response:
+                  h = response.headers
+                  raw_length = h.get("Content-Length")
+                  length = int(raw_length) if raw_length and raw_length.isascii() and raw_length.isdigit() and len(raw_length) <= 18 else None
+                  kind = "absent" if raw_length is None else "invalid" if length is None else "zero" if length == 0 else "above_bound" if length > MAX_BYTES else "within_bound"
+                  mime = h.get_content_type()
+                  mime_class = "xlsx" if mime == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" else "octet_stream" if mime == "application/octet-stream" else "html" if mime == "text/html" else "other"
+                  print(json.dumps({"status":"HEAD_ONLY_DIAGNOSTIC","http_status":response.status,"exact_url":response.geturl()==URL,
+                    "content_length_class":kind,"content_length":length,"configured_byte_cap":MAX_BYTES,
+                    "content_type_class":mime_class,"identity_encoding":h.get("Content-Encoding") in (None,"identity"),
+                    "etag_sha256":digest(h.get("ETag")),"last_modified_sha256":digest(h.get("Last-Modified")),
+                    "get_requests":0,"body_bytes_read":0,"admitted_rows":0,"azure_writes":0},sort_keys=True))
+                  if response.status != 200 or response.geturl() != URL:
+                      raise SystemExit(1)
+          except urllib.error.HTTPError as exc:
+              print(json.dumps({"status":"STOP","http_status":exc.code,"get_requests":0,"body_bytes_read":0}))
+              raise SystemExit(1)
+          except (OSError, ValueError):
+              print(json.dumps({"status":"STOP","reason":"metadata_transport","get_requests":0,"body_bytes_read":0}))
+              raise SystemExit(1)
+          PY
