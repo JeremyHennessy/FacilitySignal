@@ -868,7 +868,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -883,6 +883,12 @@
           "asc_directory_not_qualified": 169700
         },
         "reported_provider_keys": 8485
+      },
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
+        "run": 46935659843,
+        "delivery_rows": 169700,
+        "live_acceptance": false
       }
     },
     {
@@ -1121,7 +1127,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1136,6 +1142,12 @@
           "not_provider_grain": 840
         },
         "reported_provider_keys": 0
+      },
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
+        "run": 46935659843,
+        "delivery_rows": 840,
+        "live_acceptance": false
       }
     },
     {
@@ -2333,7 +2345,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2348,6 +2360,12 @@
           "not_provider_grain": 15
         },
         "reported_provider_keys": 0
+      },
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
+        "run": 46935659843,
+        "delivery_rows": 15,
+        "live_acceptance": false
       }
     },
     {
@@ -2413,7 +2431,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2428,6 +2446,12 @@
           "not_provider_grain": 15
         },
         "reported_provider_keys": 0
+      },
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
+        "run": 46935659843,
+        "delivery_rows": 15,
+        "live_acceptance": false
       }
     },
     {
@@ -2624,7 +2648,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2639,6 +2663,12 @@
           "not_provider_grain": 840
         },
         "reported_provider_keys": 0
+      },
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
+        "run": 46935659843,
+        "delivery_rows": 840,
+        "live_acceptance": false
       }
     },
     {
@@ -2790,7 +2820,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 92460,
       "archive_evidence": {
@@ -2805,6 +2835,12 @@
           "one_exact_ccn_state_candidate": 92460
         },
         "reported_provider_keys": 4623
+      },
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
+        "run": 46935659843,
+        "delivery_rows": 92460,
+        "live_acceptance": false
       }
     },
     {
@@ -3004,7 +3040,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Observe trusted main delivery archive and fresh-runner readback; reconcile matching receipts and pins, qualify exact combined branch including serving selector; merge only after all gates, then independently inspect ordinary/UTM live evidence. Do not claim OAS production or direct Blob-derived serving before evidence.",
+  "next": "Qualify exact receipt-pinned #457 combined head and visually inspect candidate; merge only verified revision and perform actual ordinary/UTM/warm-cache seven-width live acceptance. Continue payment and PCH independently. Direct Blob-derived production remains owner Pages-mode gated.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -3297,7 +3333,7 @@
     "research_entries": 53,
     "public_promotion": false,
     "delivery_gate": {
-      "status": "MAIN_ARCHIVE_AND_INDEPENDENT_READBACK_NOT_OBSERVED",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "delivery_pr": 455,
       "delivery_candidate_run": 46934065421,
       "delivery_merge": "995eeb76622b4348c79aefb38047ac950f5a05a8",
@@ -3305,8 +3341,22 @@
       "recovery_qualification_run": 46934682664,
       "recovery_merge": "6fc0356c19be5831b1a8fcb849c3d6b37b29fbe6",
       "main_only_archive": true,
-      "manual_dispatch_enabled": true
+      "manual_dispatch_enabled": true,
+      "receipt_pin": "research/cms_hospital_oas_blob_delivery_receipt_20261202.json",
+      "run": 46935659843,
+      "archive_job": 143656768159,
+      "readback_job": 143658839976,
+      "release": "000199a82ba26cf5729d6bbf3c234f3378a8c50bd95c5848579cefb6cd0ca739",
+      "receipt_sha256": "1e0e3dcf2146c6ffd67fbadaa48838a5c909c4e5d2f2ee72a742add5ed251432",
+      "delivery_packs": 14,
+      "delivery_shards": 2364,
+      "source_observations": 3919789,
+      "oas_observations": 263870,
+      "prior_pack_zip_hashes_unchanged": 13,
+      "artifact_bytes_independently_verified": true,
+      "publisher_downloads": 0,
+      "public_promotion": false
     },
-    "next": "Observe trusted main delivery archive and fresh-runner readback; reconcile matching receipts and pins, qualify exact combined branch including serving selector; merge only after all gates, then independently inspect ordinary/UTM live evidence. Do not claim OAS production or direct Blob-derived serving before evidence."
+    "next": "Qualify exact receipt-pinned #457 combined head and visually inspect candidate; merge only verified revision and perform actual ordinary/UTM/warm-cache seven-width live acceptance. Continue payment and PCH independently. Direct Blob-derived production remains owner Pages-mode gated."
   }
 }
