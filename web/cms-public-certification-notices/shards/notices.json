@@ -1,0 +1,6354 @@
+{
+  "format_version": 1,
+  "rows": [
+    [
+      1,
+      "2026-11-27",
+      "Clinical Lab",
+      "FL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        145093,
+        "10D1100352",
+        "FL"
+      ],
+      null
+    ],
+    [
+      2,
+      "2026-11-24",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        40378,
+        "239074",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239074"
+      ]
+    ],
+    [
+      3,
+      "2026-11-20",
+      "Skilled Nursing Facility (SNF)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        57204,
+        "146196",
+        "IL"
+      ],
+      [
+        "nursing",
+        "IL",
+        "146196"
+      ]
+    ],
+    [
+      4,
+      "2026-11-20",
+      "Home Health Agency (HHA)",
+      "PA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        245,
+        "398334",
+        "PA"
+      ],
+      [
+        "home-health",
+        "PA",
+        "398334"
+      ]
+    ],
+    [
+      5,
+      "2026-11-20",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        529709,
+        "40D1043613",
+        "PR"
+      ],
+      null
+    ],
+    [
+      6,
+      "2026-11-20",
+      "Clinical Lab",
+      "MN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        336487,
+        "24D0927853",
+        "MN"
+      ],
+      null
+    ],
+    [
+      7,
+      "2026-11-18",
+      "Clinical Lab",
+      "NC",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        442013,
+        "34D0985184",
+        "NC"
+      ],
+      null
+    ],
+    [
+      8,
+      "2026-11-17",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        98703,
+        "058102",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "058102"
+      ]
+    ],
+    [
+      9,
+      "2026-11-17",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_type_mismatch",
+      null,
+      null
+    ],
+    [
+      10,
+      "2026-11-17",
+      "Ambulatory Surgical Center (ASC)",
+      "CA",
+      "Termination Notice",
+      "other_alphanumeric_10",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      11,
+      "2026-11-17",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        718,
+        "B41657",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B41657"
+      ]
+    ],
+    [
+      12,
+      "2026-11-17",
+      "Ambulatory Surgical Center (ASC)",
+      "ID",
+      "Termination Notice",
+      "other_alphanumeric_10",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      13,
+      "2026-11-17",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        657,
+        "B31503",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B31503"
+      ]
+    ],
+    [
+      14,
+      "2026-11-16",
+      "Home Health Agency (HHA)",
+      "WI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        55430,
+        "527339",
+        "WI"
+      ],
+      [
+        "home-health",
+        "WI",
+        "527339"
+      ]
+    ],
+    [
+      15,
+      "2026-11-16",
+      "Hospital",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        3214,
+        "140084",
+        "IL"
+      ],
+      [
+        "hospital",
+        "IL",
+        "140084"
+      ]
+    ],
+    [
+      16,
+      "2026-11-13",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        652,
+        "B31731",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B31731"
+      ]
+    ],
+    [
+      17,
+      "2026-11-13",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        87459,
+        "757304",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "757304"
+      ]
+    ],
+    [
+      18,
+      "2026-11-13",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        96930,
+        "369002",
+        "OH"
+      ],
+      [
+        "home-health",
+        "OH",
+        "369002"
+      ]
+    ],
+    [
+      19,
+      "2026-11-13",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        64649,
+        "369259",
+        "OH"
+      ],
+      [
+        "home-health",
+        "OH",
+        "369259"
+      ]
+    ],
+    [
+      20,
+      "2026-11-10",
+      "Clinical Lab",
+      "IL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        224943,
+        "14D2049789",
+        "IL"
+      ],
+      null
+    ],
+    [
+      21,
+      "2026-11-09",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        87557,
+        "239199",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239199"
+      ]
+    ],
+    [
+      22,
+      "2026-11-03",
+      "Clinical Lab",
+      "NY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        422016,
+        "33D2042099",
+        "NY"
+      ],
+      null
+    ],
+    [
+      23,
+      "2026-11-02",
+      "Organ Procurement Organization (OPO)",
+      "KY",
+      "Termination Notice",
+      "alphanumeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      24,
+      "2026-10-30",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        606,
+        "B31564",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B31564"
+      ]
+    ],
+    [
+      25,
+      "2026-10-30",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        56950,
+        "A11721",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A11721"
+      ]
+    ],
+    [
+      26,
+      "2026-10-30",
+      "Psychiatric Residential Treatment Facility (PRTF)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      27,
+      "2026-10-30",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        77020,
+        "368355",
+        "OH"
+      ],
+      [
+        "home-health",
+        "OH",
+        "368355"
+      ]
+    ],
+    [
+      28,
+      "2026-10-30",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        71374,
+        "368395",
+        "OH"
+      ],
+      [
+        "home-health",
+        "OH",
+        "368395"
+      ]
+    ],
+    [
+      29,
+      "2026-10-30",
+      "Home Health Agency (HHA)",
+      null,
+      "Termination Notice",
+      "numeric_6",
+      "missing_reported_state",
+      null,
+      null
+    ],
+    [
+      30,
+      "2026-10-30",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        92613,
+        "369309",
+        "OH"
+      ],
+      [
+        "home-health",
+        "OH",
+        "369309"
+      ]
+    ],
+    [
+      31,
+      "2026-10-29",
+      "Clinical Lab",
+      "WV",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        672267,
+        "51D2048673",
+        "WV"
+      ],
+      null
+    ],
+    [
+      32,
+      "2026-10-23",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        2443,
+        "758151",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "758151"
+      ]
+    ],
+    [
+      33,
+      "2026-10-23",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        113,
+        "559673",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "559673"
+      ]
+    ],
+    [
+      34,
+      "2026-10-23",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        71260,
+        "369006",
+        "OH"
+      ],
+      [
+        "home-health",
+        "OH",
+        "369006"
+      ]
+    ],
+    [
+      35,
+      "2026-10-22",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        88805,
+        "057569",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "057569"
+      ]
+    ],
+    [
+      36,
+      "2026-10-22",
+      "Clinical Lab",
+      "KY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        263403,
+        "18D0321506",
+        "KY"
+      ],
+      null
+    ],
+    [
+      37,
+      "2026-10-22",
+      "Clinical Lab",
+      "PA",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        519888,
+        "39D2034974",
+        "PA"
+      ],
+      null
+    ],
+    [
+      38,
+      "2026-10-19",
+      "Home Health Agency (HHA)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        65010,
+        "148269",
+        "IL"
+      ],
+      [
+        "home-health",
+        "IL",
+        "148269"
+      ]
+    ],
+    [
+      39,
+      "2026-10-15",
+      "Clinical Lab",
+      "GA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        184139,
+        "11D0959517",
+        "GA"
+      ],
+      null
+    ],
+    [
+      40,
+      "2026-10-09",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        69443,
+        "059525",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "059525"
+      ]
+    ],
+    [
+      41,
+      "2026-10-05",
+      "Hospice",
+      "TX",
+      "Rescission of Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        1218,
+        "E21509",
+        "TX"
+      ],
+      null
+    ],
+    [
+      42,
+      "2026-10-05",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        903,
+        "748081",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "748081"
+      ]
+    ],
+    [
+      43,
+      "2026-10-02",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        81003,
+        "559197",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "559197"
+      ]
+    ],
+    [
+      44,
+      "2026-10-02",
+      "Clinical Lab",
+      "TN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        546935,
+        "44D0309791",
+        "TN"
+      ],
+      null
+    ],
+    [
+      45,
+      "2026-09-30",
+      "Hospice",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        58348,
+        "971743",
+        "TX"
+      ],
+      [
+        "hospice",
+        "TX",
+        "971743"
+      ]
+    ],
+    [
+      46,
+      "2026-09-30",
+      "Hospice",
+      "TX",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        1218,
+        "E21509",
+        "TX"
+      ],
+      null
+    ],
+    [
+      47,
+      "2026-09-30",
+      "Hospice",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        58628,
+        "971766",
+        "TX"
+      ],
+      [
+        "hospice",
+        "TX",
+        "971766"
+      ]
+    ],
+    [
+      48,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        65626,
+        "453162",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "453162"
+      ]
+    ],
+    [
+      49,
+      "2026-09-30",
+      "Hospice",
+      "TX",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        475,
+        "A91530",
+        "TX"
+      ],
+      [
+        "hospice",
+        "TX",
+        "A91530"
+      ]
+    ],
+    [
+      50,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        34703,
+        "673157",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "673157"
+      ]
+    ],
+    [
+      51,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        903,
+        "748081",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "748081"
+      ]
+    ],
+    [
+      52,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        44184,
+        "747822",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "747822"
+      ]
+    ],
+    [
+      53,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        40959,
+        "747371",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "747371"
+      ]
+    ],
+    [
+      54,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        75428,
+        "677942",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "677942"
+      ]
+    ],
+    [
+      55,
+      "2026-09-30",
+      "Hospice",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        58535,
+        "971758",
+        "TX"
+      ],
+      [
+        "hospice",
+        "TX",
+        "971758"
+      ]
+    ],
+    [
+      56,
+      "2026-09-30",
+      "Hospice",
+      "TX",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        492,
+        "A91579",
+        "TX"
+      ],
+      [
+        "hospice",
+        "TX",
+        "A91579"
+      ]
+    ],
+    [
+      57,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        81112,
+        "747864",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "747864"
+      ]
+    ],
+    [
+      58,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        36827,
+        "679577",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "679577"
+      ]
+    ],
+    [
+      59,
+      "2026-09-30",
+      "Hospice",
+      "TX",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        1037,
+        "A91648",
+        "TX"
+      ],
+      [
+        "hospice",
+        "TX",
+        "A91648"
+      ]
+    ],
+    [
+      60,
+      "2026-09-30",
+      "Home Health Agency (HHA)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        35595,
+        "457915",
+        "TX"
+      ],
+      [
+        "home-health",
+        "TX",
+        "457915"
+      ]
+    ],
+    [
+      61,
+      "2026-09-30",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        57175,
+        "A11750",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A11750"
+      ]
+    ],
+    [
+      62,
+      "2026-09-25",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        86455,
+        "921645",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "921645"
+      ]
+    ],
+    [
+      63,
+      "2026-09-25",
+      "Hospice",
+      "AZ",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        75886,
+        "001520",
+        "AZ"
+      ],
+      [
+        "hospice",
+        "AZ",
+        "001520"
+      ]
+    ],
+    [
+      64,
+      "2026-09-25",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        96793,
+        "B31794",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B31794"
+      ]
+    ],
+    [
+      65,
+      "2026-09-25",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        96793,
+        "B31794",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B31794"
+      ]
+    ],
+    [
+      66,
+      "2026-09-25",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        65142,
+        "B21659",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B21659"
+      ]
+    ],
+    [
+      67,
+      "2026-09-25",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        86249,
+        "921603",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "921603"
+      ]
+    ],
+    [
+      68,
+      "2026-09-24",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        56898,
+        "A11699",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A11699"
+      ]
+    ],
+    [
+      69,
+      "2026-09-23",
+      "Skilled Nursing Facility (SNF)",
+      "OK",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        35374,
+        "375482",
+        "OK"
+      ],
+      [
+        "nursing",
+        "OK",
+        "375482"
+      ]
+    ],
+    [
+      70,
+      "2026-09-23",
+      "Skilled Nursing Facility (SNF)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        45078,
+        "676355",
+        "TX"
+      ],
+      null
+    ],
+    [
+      71,
+      "2026-09-18",
+      "Skilled Nursing Facility (SNF)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        9460,
+        "145548",
+        "IL"
+      ],
+      [
+        "nursing",
+        "IL",
+        "145548"
+      ]
+    ],
+    [
+      72,
+      "2026-09-17",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        529088,
+        "40D0872956",
+        "PR"
+      ],
+      null
+    ],
+    [
+      73,
+      "2026-09-17",
+      "Clinical Lab",
+      "ID",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        205392,
+        "13D0705352",
+        "ID"
+      ],
+      null
+    ],
+    [
+      74,
+      "2026-09-15",
+      "Hospital",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        3183,
+        "140049",
+        "IL"
+      ],
+      [
+        "hospital",
+        "IL",
+        "140049"
+      ]
+    ],
+    [
+      75,
+      "2026-09-15",
+      "Home Health Agency (HHA)",
+      "IN",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        94304,
+        "157487",
+        "IN"
+      ],
+      [
+        "home-health",
+        "IN",
+        "157487"
+      ]
+    ],
+    [
+      76,
+      "2026-09-14",
+      "Hospital",
+      "PR",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        9914,
+        "400005",
+        "PR"
+      ],
+      [
+        "hospital",
+        "PR",
+        "400005"
+      ]
+    ],
+    [
+      77,
+      "2026-09-14",
+      "Home Health Agency (HHA)",
+      "MA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        96147,
+        "227582",
+        "MA"
+      ],
+      [
+        "home-health",
+        "MA",
+        "227582"
+      ]
+    ],
+    [
+      78,
+      "2026-09-12",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        530371,
+        "40D2117678",
+        "PR"
+      ],
+      null
+    ],
+    [
+      79,
+      "2026-09-12",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        90207,
+        "05D2266828",
+        "CA"
+      ],
+      null
+    ],
+    [
+      80,
+      "2026-09-11",
+      "Hospice",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        47850,
+        "231652",
+        "MI"
+      ],
+      [
+        "hospice",
+        "MI",
+        "231652"
+      ]
+    ],
+    [
+      81,
+      "2026-09-11",
+      "Hospice",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_type_mismatch",
+      null,
+      null
+    ],
+    [
+      82,
+      "2026-09-11",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        32976,
+        "237492",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237492"
+      ]
+    ],
+    [
+      83,
+      "2026-09-11",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        66654,
+        "239348",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239348"
+      ]
+    ],
+    [
+      84,
+      "2026-09-11",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        43146,
+        "239232",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239232"
+      ]
+    ],
+    [
+      85,
+      "2026-09-10",
+      "Clinical Lab",
+      "AZ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "registry_state_mismatch",
+      null,
+      null
+    ],
+    [
+      86,
+      "2026-09-10",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        70891,
+        "05D2007334",
+        "CA"
+      ],
+      null
+    ],
+    [
+      87,
+      "2026-09-10",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        105,
+        "757029",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "757029"
+      ]
+    ],
+    [
+      88,
+      "2026-09-10",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        93083,
+        "239278",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239278"
+      ]
+    ],
+    [
+      89,
+      "2026-09-10",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        33608,
+        "237514",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237514"
+      ]
+    ],
+    [
+      90,
+      "2026-09-10",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        87209,
+        "369051",
+        "OH"
+      ],
+      [
+        "home-health",
+        "OH",
+        "369051"
+      ]
+    ],
+    [
+      91,
+      "2026-09-01",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        607749,
+        "45D2113612",
+        "TX"
+      ],
+      null
+    ],
+    [
+      92,
+      "2026-08-28",
+      "Clinical Lab",
+      "NJ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        396204,
+        "31D2311748",
+        "NJ"
+      ],
+      null
+    ],
+    [
+      93,
+      "2026-08-18",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        73423,
+        "757310",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "757310"
+      ]
+    ],
+    [
+      94,
+      "2026-08-13",
+      "Clinical Lab",
+      "AL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        753,
+        "01D0304564",
+        "AL"
+      ],
+      null
+    ],
+    [
+      95,
+      "2026-08-11",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        48478,
+        "059750",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "059750"
+      ]
+    ],
+    [
+      96,
+      "2026-08-10",
+      "Clinical Lab",
+      "PA",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        505559,
+        "39D0175980",
+        "PA"
+      ],
+      null
+    ],
+    [
+      97,
+      "2026-08-10",
+      "Skilled Nursing Facility (SNF)",
+      "NY",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        18826,
+        "335082",
+        "NY"
+      ],
+      [
+        "nursing",
+        "NY",
+        "335082"
+      ]
+    ],
+    [
+      98,
+      "2026-08-08",
+      "Clinical Lab",
+      "NV",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        372239,
+        "29D0904176",
+        "NV"
+      ],
+      null
+    ],
+    [
+      99,
+      "2026-08-08",
+      "Clinical Lab",
+      "NV",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        371730,
+        "29D0539151",
+        "NV"
+      ],
+      null
+    ],
+    [
+      100,
+      "2026-08-07",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        528533,
+        "40D0658206",
+        "PR"
+      ],
+      null
+    ],
+    [
+      101,
+      "2026-08-06",
+      "Clinical Lab",
+      "PA",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        527652,
+        "39D2316334",
+        "PA"
+      ],
+      null
+    ],
+    [
+      102,
+      "2026-08-05",
+      "Organ Procurement Organization (OPO)",
+      "KY",
+      "Termination Notice",
+      "alphanumeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      103,
+      "2026-07-24",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        15085,
+        "237434",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237434"
+      ]
+    ],
+    [
+      104,
+      "2026-07-24",
+      "Clinical Lab",
+      "MI",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        320590,
+        "23D0960104",
+        "MI"
+      ],
+      null
+    ],
+    [
+      105,
+      "2026-07-22",
+      "Clinical Lab",
+      "MT",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        365508,
+        "27D0652518",
+        "MT"
+      ],
+      null
+    ],
+    [
+      106,
+      "2026-07-20",
+      "Clinical Lab",
+      "WY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        684895,
+        "53D1049790",
+        "WY"
+      ],
+      null
+    ],
+    [
+      107,
+      "2026-07-16",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        528565,
+        "40D0658265",
+        "PR"
+      ],
+      null
+    ],
+    [
+      108,
+      "2026-07-15",
+      "Clinical Lab",
+      "IL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      109,
+      "2026-07-15",
+      "Clinical Lab",
+      "LA",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      110,
+      "2026-07-15",
+      "Clinical Lab",
+      "FL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        173989,
+        "10D2308713",
+        "FL"
+      ],
+      null
+    ],
+    [
+      111,
+      "2026-07-15",
+      "Clinical Lab",
+      "FL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        124322,
+        "10D0693972",
+        "FL"
+      ],
+      null
+    ],
+    [
+      112,
+      "2026-07-14",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        76921,
+        "751647",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "751647"
+      ]
+    ],
+    [
+      113,
+      "2026-07-10",
+      "Clinical Lab",
+      "FL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        173309,
+        "10D2301373",
+        "FL"
+      ],
+      null
+    ],
+    [
+      114,
+      "2026-07-10",
+      "Clinical Lab",
+      "FL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        122334,
+        "10D0295239",
+        "FL"
+      ],
+      null
+    ],
+    [
+      115,
+      "2026-07-10",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        528458,
+        "40D0658075",
+        "PR"
+      ],
+      null
+    ],
+    [
+      116,
+      "2026-07-07",
+      "Clinical Lab",
+      "NH",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        377178,
+        "30D0087317",
+        "NH"
+      ],
+      null
+    ],
+    [
+      117,
+      "2026-07-01",
+      "Skilled Nursing Facility (SNF)",
+      "MN",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        15501,
+        "245289",
+        "MN"
+      ],
+      [
+        "nursing",
+        "MN",
+        "245289"
+      ]
+    ],
+    [
+      118,
+      "2026-07-01",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        74102,
+        "559104",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "559104"
+      ]
+    ],
+    [
+      119,
+      "2026-07-01",
+      "Clinical Lab",
+      "PA",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        520088,
+        "39D2042355",
+        "PA"
+      ],
+      null
+    ],
+    [
+      120,
+      "2026-06-29",
+      "Clinical Lab",
+      "NJ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        391584,
+        "31D2135614",
+        "NJ"
+      ],
+      null
+    ],
+    [
+      121,
+      "2026-06-25",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        52369,
+        "553127",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "553127"
+      ]
+    ],
+    [
+      122,
+      "2026-06-23",
+      "Clinical Lab",
+      "CT",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        109018,
+        "07D0101910",
+        "CT"
+      ],
+      null
+    ],
+    [
+      123,
+      "2026-06-16",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        530247,
+        "40D2077572",
+        "PR"
+      ],
+      null
+    ],
+    [
+      124,
+      "2026-06-15",
+      "Skilled Nursing Facility (SNF)",
+      "NY",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        19301,
+        "335744",
+        "NY"
+      ],
+      [
+        "nursing",
+        "NY",
+        "335744"
+      ]
+    ],
+    [
+      125,
+      "2026-06-15",
+      "Clinical Lab",
+      "MD",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        291900,
+        "21D0720027",
+        "MD"
+      ],
+      null
+    ],
+    [
+      126,
+      "2026-06-15",
+      "Clinical Lab",
+      "VA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        652322,
+        "49D2302248",
+        "VA"
+      ],
+      null
+    ],
+    [
+      127,
+      "2026-06-15",
+      "Clinical Lab",
+      "MN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        337091,
+        "24D1003005",
+        "MN"
+      ],
+      null
+    ],
+    [
+      128,
+      "2026-06-15",
+      "Clinical Lab",
+      "NY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        422016,
+        "33D2042099",
+        "NY"
+      ],
+      null
+    ],
+    [
+      129,
+      "2026-06-15",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        529783,
+        "40D1070598",
+        "PR"
+      ],
+      null
+    ],
+    [
+      130,
+      "2026-06-12",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        528528,
+        "40D0658189",
+        "PR"
+      ],
+      null
+    ],
+    [
+      131,
+      "2026-06-05",
+      "Clinical Lab",
+      "NY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        405009,
+        "33D0165718",
+        "NY"
+      ],
+      null
+    ],
+    [
+      132,
+      "2026-06-05",
+      "Clinical Lab",
+      "AZ",
+      "Cancellation of Approval to receive Medicare",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        28021,
+        "03D2303585",
+        "AZ"
+      ],
+      null
+    ],
+    [
+      133,
+      "2026-06-05",
+      "Clinical Lab",
+      "AZ",
+      "Cancellation of Approval to receive Medicare",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        20773,
+        "03D2026817",
+        "AZ"
+      ],
+      null
+    ],
+    [
+      134,
+      "2026-06-04",
+      "Clinical Lab",
+      "KY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        264919,
+        "18D0710565",
+        "KY"
+      ],
+      null
+    ],
+    [
+      135,
+      "2026-06-04",
+      "Clinical Lab",
+      "GA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        187267,
+        "11D1041689",
+        "GA"
+      ],
+      null
+    ],
+    [
+      136,
+      "2026-06-04",
+      "Clinical Lab",
+      "KY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        263648,
+        "18D0323225",
+        "KY"
+      ],
+      null
+    ],
+    [
+      137,
+      "2026-05-29",
+      "Clinical Lab",
+      "NH",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        377872,
+        "30D0979580",
+        "NH"
+      ],
+      null
+    ],
+    [
+      138,
+      "2026-05-28",
+      "Clinical Lab",
+      "IL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        233099,
+        "14D2264781",
+        "IL"
+      ],
+      null
+    ],
+    [
+      139,
+      "2026-05-27",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        57530,
+        "05D0956168",
+        "CA"
+      ],
+      null
+    ],
+    [
+      140,
+      "2026-05-27",
+      "Clinical Lab",
+      "AZ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        27487,
+        "03D2282539",
+        "AZ"
+      ],
+      null
+    ],
+    [
+      141,
+      "2026-05-27",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        76616,
+        "05D2078669",
+        "CA"
+      ],
+      null
+    ],
+    [
+      142,
+      "2026-05-27",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        86713,
+        "05D2216677",
+        "CA"
+      ],
+      null
+    ],
+    [
+      143,
+      "2026-05-26",
+      "Skilled Nursing Facility (SNF)",
+      "NY",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        19301,
+        "335744",
+        "NY"
+      ],
+      [
+        "nursing",
+        "NY",
+        "335744"
+      ]
+    ],
+    [
+      144,
+      "2026-05-26",
+      "Clinical Lab",
+      "LA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        283309,
+        "19D2122735",
+        "LA"
+      ],
+      null
+    ],
+    [
+      145,
+      "2026-05-26",
+      "Clinical Lab",
+      "NY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        411000,
+        "33D0887555",
+        "NY"
+      ],
+      null
+    ],
+    [
+      146,
+      "2026-05-22",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        528808,
+        "40D0692668",
+        "PR"
+      ],
+      null
+    ],
+    [
+      147,
+      "2026-05-19",
+      "Clinical Lab",
+      "MA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        302919,
+        "22D0081797",
+        "MA"
+      ],
+      null
+    ],
+    [
+      148,
+      "2026-05-19",
+      "Clinical Lab",
+      "NJ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        396197,
+        "31D2311701",
+        "NJ"
+      ],
+      null
+    ],
+    [
+      149,
+      "2026-05-13",
+      "Clinical Lab",
+      "OK",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      150,
+      "2026-05-13",
+      "Clinical Lab",
+      "OK",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        488541,
+        "37D0475262",
+        "OK"
+      ],
+      null
+    ],
+    [
+      151,
+      "2026-05-12",
+      "Hospice",
+      "CO",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        957,
+        "061627",
+        "CO"
+      ],
+      [
+        "hospice",
+        "CO",
+        "061627"
+      ]
+    ],
+    [
+      152,
+      "2026-05-12",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        563289,
+        "45D0482673",
+        "TX"
+      ],
+      null
+    ],
+    [
+      153,
+      "2026-05-07",
+      "Clinical Lab",
+      "NJ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      154,
+      "2026-05-05",
+      "Hospice",
+      "UT",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        41845,
+        "461583",
+        "UT"
+      ],
+      null
+    ],
+    [
+      155,
+      "2026-05-01",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        75928,
+        "B21600",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B21600"
+      ]
+    ],
+    [
+      156,
+      "2026-04-29",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        99403,
+        "237714",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237714"
+      ]
+    ],
+    [
+      157,
+      "2026-04-29",
+      "Outpatient Physical Therapy (OPT)",
+      "IN",
+      "Termination Notice",
+      "numeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      158,
+      "2026-04-29",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        34638,
+        "237551",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237551"
+      ]
+    ],
+    [
+      159,
+      "2026-04-29",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        798,
+        "239346",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239346"
+      ]
+    ],
+    [
+      160,
+      "2026-04-29",
+      "Outpatient Physical Therapy (OPT)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      161,
+      "2026-04-28",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        22048,
+        "367734",
+        "OH"
+      ],
+      null
+    ],
+    [
+      162,
+      "2026-04-28",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        40382,
+        "368283",
+        "OH"
+      ],
+      null
+    ],
+    [
+      163,
+      "2026-04-28",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        50953,
+        "369181",
+        "OH"
+      ],
+      null
+    ],
+    [
+      164,
+      "2026-04-28",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        88911,
+        "369203",
+        "OH"
+      ],
+      null
+    ],
+    [
+      165,
+      "2026-04-28",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        41428,
+        "368339",
+        "OH"
+      ],
+      null
+    ],
+    [
+      166,
+      "2026-04-20",
+      "Hospice",
+      "WY",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        1618,
+        "531532",
+        "WY"
+      ],
+      [
+        "hospice",
+        "WY",
+        "531532"
+      ]
+    ],
+    [
+      167,
+      "2026-04-20",
+      "Hospice",
+      "CO",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        83432,
+        "061633",
+        "CO"
+      ],
+      [
+        "hospice",
+        "CO",
+        "061633"
+      ]
+    ],
+    [
+      168,
+      "2026-04-15",
+      "Hospital",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        11692,
+        "454060",
+        "TX"
+      ],
+      [
+        "hospital",
+        "TX",
+        "454060"
+      ]
+    ],
+    [
+      169,
+      "2026-04-15",
+      "Hospice",
+      "CO",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        2362,
+        "061642",
+        "CO"
+      ],
+      [
+        "hospice",
+        "CO",
+        "061642"
+      ]
+    ],
+    [
+      170,
+      "2026-04-14",
+      "Clinical Lab",
+      "MI",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        331388,
+        "23D2222216",
+        "MI"
+      ],
+      null
+    ],
+    [
+      171,
+      "2026-04-10",
+      "Clinical Lab",
+      "FL",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        165826,
+        "10D2215918",
+        "FL"
+      ],
+      null
+    ],
+    [
+      172,
+      "2026-04-09",
+      "Clinical Lab",
+      "IL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        220164,
+        "14D1033727",
+        "IL"
+      ],
+      null
+    ],
+    [
+      173,
+      "2026-03-31",
+      "Ambulatory Surgical Center (ASC)",
+      "MI",
+      "Termination Notice",
+      "other_alphanumeric_10",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      174,
+      "2026-03-20",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        83449,
+        "369046",
+        "OH"
+      ],
+      null
+    ],
+    [
+      175,
+      "2026-03-20",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        22045,
+        "367723",
+        "OH"
+      ],
+      null
+    ],
+    [
+      176,
+      "2026-03-20",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        45589,
+        "369094",
+        "OH"
+      ],
+      null
+    ],
+    [
+      177,
+      "2026-03-20",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        81087,
+        "369108",
+        "OH"
+      ],
+      null
+    ],
+    [
+      178,
+      "2026-03-20",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        38687,
+        "237743",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237743"
+      ]
+    ],
+    [
+      179,
+      "2026-03-20",
+      "Outpatient Physical Therapy (OPT)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      180,
+      "2026-03-20",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        38250,
+        "237709",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237709"
+      ]
+    ],
+    [
+      181,
+      "2026-03-10",
+      "Clinical Lab",
+      "AK",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        12189,
+        "02D1087950",
+        "AK"
+      ],
+      null
+    ],
+    [
+      182,
+      "2026-03-06",
+      "Clinical Lab",
+      "MI",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        331815,
+        "23D2243041",
+        "MI"
+      ],
+      null
+    ],
+    [
+      183,
+      "2026-03-04",
+      "Clinical Lab",
+      "TN",
+      "Limitation of CLIA cert",
+      "other",
+      "unresolved_identifier",
+      null,
+      null
+    ],
+    [
+      184,
+      "2026-02-27",
+      "Clinical Lab",
+      "AL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        626,
+        "01D0303841",
+        "AL"
+      ],
+      null
+    ],
+    [
+      185,
+      "2026-02-26",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        48449,
+        "921554",
+        "CA"
+      ],
+      null
+    ],
+    [
+      186,
+      "2026-02-25",
+      "Clinical Lab",
+      "IL",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "no_registry_candidate",
+      null,
+      null
+    ],
+    [
+      187,
+      "2026-02-24",
+      "Clinical Lab",
+      "IN",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        243702,
+        "15D2006893",
+        "IN"
+      ],
+      null
+    ],
+    [
+      188,
+      "2026-02-19",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        77670,
+        "921508",
+        "CA"
+      ],
+      null
+    ],
+    [
+      189,
+      "2026-02-19",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        48135,
+        "059732",
+        "CA"
+      ],
+      null
+    ],
+    [
+      190,
+      "2026-02-19",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        55024,
+        "A01740",
+        "CA"
+      ],
+      null
+    ],
+    [
+      191,
+      "2026-02-19",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        586,
+        "B51799",
+        "CA"
+      ],
+      null
+    ],
+    [
+      192,
+      "2026-02-19",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        56737,
+        "559308",
+        "CA"
+      ],
+      null
+    ],
+    [
+      193,
+      "2026-02-19",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_type_mismatch",
+      null,
+      null
+    ],
+    [
+      194,
+      "2026-02-19",
+      "Clinical Lab",
+      "ID",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        205396,
+        "13D0705741",
+        "ID"
+      ],
+      null
+    ],
+    [
+      195,
+      "2026-02-19",
+      "Clinical Lab",
+      "OR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        499477,
+        "38D0713345",
+        "OR"
+      ],
+      null
+    ],
+    [
+      196,
+      "2026-02-18",
+      "Clinical Lab",
+      "AL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        65,
+        "01D0300027",
+        "AL"
+      ],
+      null
+    ],
+    [
+      197,
+      "2026-02-18",
+      "Clinical Lab",
+      "TN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      198,
+      "2026-02-18",
+      "Clinical Lab",
+      "MT",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        365636,
+        "27D0689518",
+        "MT"
+      ],
+      null
+    ],
+    [
+      199,
+      "2026-02-12",
+      "Skilled Nursing Facility (SNF)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        29971,
+        "675483",
+        "TX"
+      ],
+      null
+    ],
+    [
+      200,
+      "2026-02-12",
+      "Clinical Lab",
+      "MO",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        351909,
+        "26D0439378",
+        "MO"
+      ],
+      null
+    ],
+    [
+      201,
+      "2026-02-12",
+      "Clinical Lab",
+      "MT",
+      "Cancellation of Approval to receive Medicare",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        365499,
+        "27D0652493",
+        "MT"
+      ],
+      null
+    ],
+    [
+      202,
+      "2026-02-11",
+      "Clinical Lab",
+      "MN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        334969,
+        "24D0405305",
+        "MN"
+      ],
+      null
+    ],
+    [
+      203,
+      "2026-02-10",
+      "Clinical Lab",
+      "VI",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        637315,
+        "48D0702841",
+        "VI"
+      ],
+      null
+    ],
+    [
+      204,
+      "2026-02-09",
+      "Critical Access Hospital (CAH)",
+      "CA",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        1510,
+        "051331",
+        "CA"
+      ],
+      [
+        "hospital",
+        "CA",
+        "051331"
+      ]
+    ],
+    [
+      205,
+      "2026-02-05",
+      "Rural Health Clinic (RHC)",
+      "WI",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      206,
+      "2026-02-05",
+      "Clinical Lab",
+      "WI",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        674454,
+        "52D0392965",
+        "WI"
+      ],
+      null
+    ],
+    [
+      207,
+      "2026-02-03",
+      "Clinical Lab",
+      "NE",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        369361,
+        "28D1035931",
+        "NE"
+      ],
+      null
+    ],
+    [
+      208,
+      "2026-01-29",
+      "Skilled Nursing Facility (SNF)",
+      "NY",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        18873,
+        "335176",
+        "NY"
+      ],
+      null
+    ],
+    [
+      209,
+      "2026-01-29",
+      "Clinical Lab",
+      "TN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        554811,
+        "44D2009082",
+        "TN"
+      ],
+      null
+    ],
+    [
+      210,
+      "2026-01-28",
+      "Critical Access Hospital (CAH)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        1510,
+        "051331",
+        "CA"
+      ],
+      [
+        "hospital",
+        "CA",
+        "051331"
+      ]
+    ],
+    [
+      211,
+      "2026-01-27",
+      "Clinical Lab",
+      "AR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        29334,
+        "04D0465840",
+        "AR"
+      ],
+      null
+    ],
+    [
+      212,
+      "2026-01-27",
+      "Clinical Lab",
+      "AR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        30081,
+        "04D0687360",
+        "AR"
+      ],
+      null
+    ],
+    [
+      213,
+      "2026-01-23",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        94217,
+        "A01517",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A01517"
+      ]
+    ],
+    [
+      214,
+      "2026-01-15",
+      "Clinical Lab",
+      "MN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        335135,
+        "24D0406402",
+        "MN"
+      ],
+      null
+    ],
+    [
+      215,
+      "2026-01-15",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        75744,
+        "239314",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239314"
+      ]
+    ],
+    [
+      216,
+      "2026-01-15",
+      "Outpatient Physical Therapy (OPT)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      217,
+      "2026-01-15",
+      "Home Health Agency (HHA)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        39799,
+        "148068",
+        "IL"
+      ],
+      [
+        "home-health",
+        "IL",
+        "148068"
+      ]
+    ],
+    [
+      218,
+      "2026-01-15",
+      "Ambulatory Surgical Center (ASC)",
+      "MI",
+      "Termination Notice",
+      "other_alphanumeric_10",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      219,
+      "2026-01-15",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_state_mismatch",
+      null,
+      null
+    ],
+    [
+      220,
+      "2026-01-15",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        38515,
+        "237724",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237724"
+      ]
+    ],
+    [
+      221,
+      "2026-01-15",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        78831,
+        "369167",
+        "OH"
+      ],
+      null
+    ],
+    [
+      222,
+      "2026-01-14",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        95853,
+        "A01607",
+        "CA"
+      ],
+      null
+    ],
+    [
+      223,
+      "2026-01-14",
+      "Hospice",
+      "AZ",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        79589,
+        "001544",
+        "AZ"
+      ],
+      null
+    ],
+    [
+      224,
+      "2026-01-14",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        82084,
+        "751544",
+        "CA"
+      ],
+      null
+    ],
+    [
+      225,
+      "2026-01-14",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_type_mismatch",
+      null,
+      null
+    ],
+    [
+      226,
+      "2026-01-14",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        93949,
+        "B21694",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "B21694"
+      ]
+    ],
+    [
+      227,
+      "2026-01-14",
+      "Skilled Nursing Facility (SNF)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        5087,
+        "055464",
+        "CA"
+      ],
+      null
+    ],
+    [
+      228,
+      "2026-01-14",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        73310,
+        "551651",
+        "CA"
+      ],
+      null
+    ],
+    [
+      229,
+      "2026-01-12",
+      "Clinical Lab",
+      "NY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        412218,
+        "33D0921605",
+        "NY"
+      ],
+      null
+    ],
+    [
+      230,
+      "2026-01-08",
+      "Clinical Lab",
+      "TX",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        627860,
+        "45D2323472",
+        "TX"
+      ],
+      null
+    ],
+    [
+      231,
+      "2025-12-31",
+      "Clinical Lab",
+      "PA",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        521158,
+        "39D2081192",
+        "PA"
+      ],
+      null
+    ],
+    [
+      232,
+      "2025-12-15",
+      "Organ Procurement Organization (OPO)",
+      "FL",
+      "Termination Notice",
+      "alphanumeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      233,
+      "2025-12-11",
+      "Clinical Lab",
+      "PA",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        517260,
+        "39D1042129",
+        "PA"
+      ],
+      null
+    ],
+    [
+      234,
+      "2025-12-11",
+      "Clinical Lab",
+      "CT",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        109564,
+        "07D0704444",
+        "CT"
+      ],
+      null
+    ],
+    [
+      235,
+      "2025-12-11",
+      "Clinical Lab",
+      "NJ",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        380976,
+        "31D0117904",
+        "NJ"
+      ],
+      null
+    ],
+    [
+      236,
+      "2025-12-05",
+      "Clinical Lab",
+      "FL",
+      "Suspension of CLIA cert",
+      "other",
+      "unresolved_identifier",
+      null,
+      null
+    ],
+    [
+      237,
+      "2025-12-04",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        582369,
+        "45D0988130",
+        "TX"
+      ],
+      null
+    ],
+    [
+      238,
+      "2025-12-04",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        49909,
+        "05D0876618",
+        "CA"
+      ],
+      null
+    ],
+    [
+      239,
+      "2025-11-25",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert Lifted",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        606952,
+        "45D2105383",
+        "TX"
+      ],
+      null
+    ],
+    [
+      240,
+      "2025-11-25",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        606952,
+        "45D2105383",
+        "TX"
+      ],
+      null
+    ],
+    [
+      241,
+      "2025-11-25",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        577697,
+        "45D0933357",
+        "TX"
+      ],
+      null
+    ],
+    [
+      242,
+      "2025-11-24",
+      "Clinical Lab",
+      "SC",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      243,
+      "2025-11-20",
+      "Clinical Lab",
+      "MI",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        331815,
+        "23D2243041",
+        "MI"
+      ],
+      null
+    ],
+    [
+      244,
+      "2025-11-19",
+      "Critical Access Hospital (CAH)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        1510,
+        "051331",
+        "CA"
+      ],
+      [
+        "hospital",
+        "CA",
+        "051331"
+      ]
+    ],
+    [
+      245,
+      "2025-11-07",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        64751,
+        "559707",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "559707"
+      ]
+    ],
+    [
+      246,
+      "2025-11-05",
+      "Clinical Lab",
+      "MI",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      247,
+      "2025-10-31",
+      "Clinical Lab",
+      "GA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      248,
+      "2025-10-31",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        64751,
+        "559707",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "559707"
+      ]
+    ],
+    [
+      249,
+      "2025-10-30",
+      "Clinical Lab",
+      "TX",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        584488,
+        "45D1010541",
+        "TX"
+      ],
+      null
+    ],
+    [
+      250,
+      "2025-10-21",
+      "Clinical Lab",
+      "MI",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        329959,
+        "23D2181522",
+        "MI"
+      ],
+      null
+    ],
+    [
+      251,
+      "2025-10-18",
+      "Clinical Lab",
+      "IL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        225255,
+        "14D2056591",
+        "IL"
+      ],
+      null
+    ],
+    [
+      252,
+      "2025-10-10",
+      "Clinical Lab",
+      "IL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        221022,
+        "14D1054938",
+        "IL"
+      ],
+      null
+    ],
+    [
+      253,
+      "2025-10-08",
+      "Hospice",
+      "CA",
+      "Rescission of Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        54224,
+        "A01677",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A01677"
+      ]
+    ],
+    [
+      254,
+      "2025-10-07",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        638,
+        "B31589",
+        "CA"
+      ],
+      null
+    ],
+    [
+      255,
+      "2025-09-29",
+      "Clinical Lab",
+      "MI",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        331791,
+        "23D2242011",
+        "MI"
+      ],
+      null
+    ],
+    [
+      256,
+      "2025-09-24",
+      "Hospice",
+      "CA",
+      "Rescission of Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        56816,
+        "A11648",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A11648"
+      ]
+    ],
+    [
+      257,
+      "2025-09-24",
+      "Hospital",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        8529,
+        "360055",
+        "OH"
+      ],
+      [
+        "hospital",
+        "OH",
+        "360055"
+      ]
+    ],
+    [
+      258,
+      "2025-09-24",
+      "Hospital",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "qies",
+        8834,
+        "363026",
+        "OH"
+      ],
+      null
+    ],
+    [
+      259,
+      "2025-09-23",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        528756,
+        "40D0680117",
+        "PR"
+      ],
+      null
+    ],
+    [
+      260,
+      "2025-09-19",
+      "Clinical Lab",
+      "GA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        187921,
+        "11D1058713",
+        "GA"
+      ],
+      null
+    ],
+    [
+      261,
+      "2025-09-18",
+      "Organ Procurement Organization (OPO)",
+      "FL",
+      "Termination Notice",
+      "alphanumeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      262,
+      "2025-09-16",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        36805,
+        "05D0546491",
+        "CA"
+      ],
+      null
+    ],
+    [
+      263,
+      "2025-09-11",
+      "Skilled Nursing Facility (SNF)",
+      "OH",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        21857,
+        "366094",
+        "OH"
+      ],
+      [
+        "nursing",
+        "OH",
+        "366094"
+      ]
+    ],
+    [
+      264,
+      "2025-09-10",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        56816,
+        "A11648",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A11648"
+      ]
+    ],
+    [
+      265,
+      "2025-09-04",
+      "Skilled Nursing Facility (SNF)",
+      "AL",
+      null,
+      "numeric_6",
+      "unresolved_action",
+      null,
+      null
+    ],
+    [
+      266,
+      "2025-09-04",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        54224,
+        "A01677",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A01677"
+      ]
+    ],
+    [
+      267,
+      "2025-09-04",
+      "Clinical Lab",
+      "FL",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        163007,
+        "10D2178495",
+        "FL"
+      ],
+      null
+    ],
+    [
+      268,
+      "2025-09-02",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        46434,
+        "05D0713330",
+        "CA"
+      ],
+      null
+    ],
+    [
+      269,
+      "2025-08-29",
+      "Clinical Lab",
+      "GA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        197030,
+        "11D2200388",
+        "GA"
+      ],
+      null
+    ],
+    [
+      270,
+      "2025-08-29",
+      "Clinical Lab",
+      "GA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      271,
+      "2025-08-28",
+      "Skilled Nursing Facility (SNF)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        21857,
+        "366094",
+        "OH"
+      ],
+      [
+        "nursing",
+        "OH",
+        "366094"
+      ]
+    ],
+    [
+      272,
+      "2025-08-21",
+      "Clinical Lab",
+      "KY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        266108,
+        "18D0953131",
+        "KY"
+      ],
+      null
+    ],
+    [
+      273,
+      "2025-08-15",
+      "Clinical Lab",
+      "NY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        403981,
+        "33D0154840",
+        "NY"
+      ],
+      null
+    ],
+    [
+      274,
+      "2025-08-15",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        78777,
+        "751590",
+        "CA"
+      ],
+      null
+    ],
+    [
+      275,
+      "2025-08-14",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        55980,
+        "369252",
+        "OH"
+      ],
+      null
+    ],
+    [
+      276,
+      "2025-08-14",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        83296,
+        "367791",
+        "OH"
+      ],
+      null
+    ],
+    [
+      277,
+      "2025-08-13",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        44415,
+        "239298",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239298"
+      ]
+    ],
+    [
+      278,
+      "2025-08-13",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        55244,
+        "239316",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239316"
+      ]
+    ],
+    [
+      279,
+      "2025-08-12",
+      "Skilled Nursing Facility (SNF)",
+      "VA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        46212,
+        "495418",
+        "VA"
+      ],
+      null
+    ],
+    [
+      280,
+      "2025-08-12",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        50249,
+        "921717",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "921717"
+      ]
+    ],
+    [
+      281,
+      "2025-08-12",
+      "Outpatient Physical Therapy (OPT)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      282,
+      "2025-08-12",
+      "End Stage Renal Disease Facility (ESRDs)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        60038,
+        "232753",
+        "MI"
+      ],
+      null
+    ],
+    [
+      283,
+      "2025-08-11",
+      "Home Health Agency (HHA)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        89863,
+        "147797",
+        "IL"
+      ],
+      [
+        "home-health",
+        "IL",
+        "147797"
+      ]
+    ],
+    [
+      284,
+      "2025-08-11",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        49934,
+        "053123",
+        "CA"
+      ],
+      [
+        "home-health",
+        "CA",
+        "053123"
+      ]
+    ],
+    [
+      285,
+      "2025-08-11",
+      "Intermediate Care Facility for Individuals with Intellectual Disabilities (ICF/IID)",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      286,
+      "2025-08-08",
+      "Skilled Nursing Facility (SNF)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        44080,
+        "146161",
+        "IL"
+      ],
+      null
+    ],
+    [
+      287,
+      "2025-08-08",
+      "Home Health Agency (HHA)",
+      "GA",
+      "Termination Notice",
+      "numeric_6",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      288,
+      "2025-08-08",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "conflicting_notice_context",
+      null,
+      null
+    ],
+    [
+      289,
+      "2025-08-07",
+      "Home Health Agency (HHA)",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        44627,
+        "369044",
+        "OH"
+      ],
+      null
+    ],
+    [
+      290,
+      "2025-08-07",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        89653,
+        "05D2262146",
+        "CA"
+      ],
+      null
+    ],
+    [
+      291,
+      "2025-08-07",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        88530,
+        "05D2245218",
+        "CA"
+      ],
+      null
+    ],
+    [
+      292,
+      "2025-08-07",
+      "Clinical Lab",
+      "PR",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        528994,
+        "40D0861654",
+        "PR"
+      ],
+      null
+    ],
+    [
+      293,
+      "2025-08-07",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        596,
+        "B41653",
+        "CA"
+      ],
+      null
+    ],
+    [
+      294,
+      "2025-07-31",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert Lifted",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        594118,
+        "45D1088854",
+        "TX"
+      ],
+      null
+    ],
+    [
+      295,
+      "2025-07-25",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        4572,
+        "051689",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "051689"
+      ]
+    ],
+    [
+      296,
+      "2025-07-24",
+      "Hospital",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "qies",
+        3212,
+        "140082",
+        "IL"
+      ],
+      [
+        "hospital",
+        "IL",
+        "140082"
+      ]
+    ],
+    [
+      297,
+      "2025-07-17",
+      "Clinical Lab",
+      "FL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        140046,
+        "10D1044073",
+        "FL"
+      ],
+      null
+    ],
+    [
+      298,
+      "2025-07-17",
+      "Clinical Lab",
+      "FL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        140046,
+        "10D1044073",
+        "FL"
+      ],
+      null
+    ],
+    [
+      299,
+      "2025-07-11",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        47339,
+        "059700",
+        "CA"
+      ],
+      null
+    ],
+    [
+      300,
+      "2025-07-11",
+      "Home Health Agency (HHA)",
+      "NV",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        66,
+        "297301",
+        "NV"
+      ],
+      null
+    ],
+    [
+      301,
+      "2025-07-11",
+      "Skilled Nursing Facility (SNF)",
+      "IN",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        53267,
+        "155857",
+        "IN"
+      ],
+      null
+    ],
+    [
+      302,
+      "2025-06-27",
+      "Skilled Nursing Facility (SNF)",
+      "MO",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        47394,
+        "265857",
+        "MO"
+      ],
+      null
+    ],
+    [
+      303,
+      "2025-06-24",
+      "Nursing Facility (NF)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        9499,
+        "145610",
+        "IL"
+      ],
+      null
+    ],
+    [
+      304,
+      "2025-06-18",
+      "Home Health Agency (HHA)",
+      "NV",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        95099,
+        "297222",
+        "NV"
+      ],
+      null
+    ],
+    [
+      305,
+      "2025-06-18",
+      "Hospice",
+      "AZ",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        44587,
+        "031621",
+        "AZ"
+      ],
+      null
+    ],
+    [
+      306,
+      "2025-06-18",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        45204,
+        "059587",
+        "CA"
+      ],
+      null
+    ],
+    [
+      307,
+      "2025-06-18",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        5634,
+        "058022",
+        "CA"
+      ],
+      null
+    ],
+    [
+      308,
+      "2025-06-18",
+      "Hospice",
+      "KS",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        52048,
+        "171605",
+        "KS"
+      ],
+      null
+    ],
+    [
+      309,
+      "2025-06-16",
+      "Clinical Lab",
+      "IL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        216629,
+        "14D0945905",
+        "IL"
+      ],
+      null
+    ],
+    [
+      310,
+      "2025-06-12",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        975,
+        "757188",
+        "CA"
+      ],
+      null
+    ],
+    [
+      311,
+      "2025-06-11",
+      "Ambulatory Surgical Center (ASC)",
+      "IL",
+      "Termination Notice",
+      "other_alphanumeric_10",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      312,
+      "2025-06-10",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        37526,
+        "237675",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "237675"
+      ]
+    ],
+    [
+      313,
+      "2025-06-06",
+      "Hospital",
+      "PA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "qies",
+        9668,
+        "390290",
+        "PA"
+      ],
+      null
+    ],
+    [
+      314,
+      "2025-06-05",
+      "Clinical Lab",
+      "MI",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        331791,
+        "23D2242011",
+        "MI"
+      ],
+      null
+    ],
+    [
+      315,
+      "2025-05-29",
+      "Clinical Lab",
+      "MI",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        324569,
+        "23D1092620",
+        "MI"
+      ],
+      null
+    ],
+    [
+      316,
+      "2025-05-29",
+      "Clinical Lab",
+      "MA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        309836,
+        "22D2126670",
+        "MA"
+      ],
+      null
+    ],
+    [
+      317,
+      "2025-05-27",
+      "Skilled Nursing Facility (SNF)",
+      "GA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        8362,
+        "115624",
+        "GA"
+      ],
+      null
+    ],
+    [
+      318,
+      "2025-05-23",
+      "Skilled Nursing Facility (SNF)",
+      "MO",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        32732,
+        "265766",
+        "MO"
+      ],
+      [
+        "nursing",
+        "MO",
+        "265766"
+      ]
+    ],
+    [
+      319,
+      "2025-05-23",
+      "Hospice",
+      "UT",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        41993,
+        "461586",
+        "UT"
+      ],
+      null
+    ],
+    [
+      320,
+      "2025-05-22",
+      "Clinical Lab",
+      "OK",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "no_registry_candidate",
+      null,
+      null
+    ],
+    [
+      321,
+      "2025-05-22",
+      "Clinical Lab",
+      "OK",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        496958,
+        "37D2247441",
+        "OK"
+      ],
+      null
+    ],
+    [
+      322,
+      "2025-05-21",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        897,
+        "B51581",
+        "CA"
+      ],
+      null
+    ],
+    [
+      323,
+      "2025-05-20",
+      "Rural Health Clinic (RHC)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "unsupported_provider_type",
+      null,
+      null
+    ],
+    [
+      324,
+      "2025-05-17",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        44084,
+        "239279",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239279"
+      ]
+    ],
+    [
+      325,
+      "2025-05-16",
+      "Home Health Agency (HHA)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        43768,
+        "148343",
+        "IL"
+      ],
+      [
+        "home-health",
+        "IL",
+        "148343"
+      ]
+    ],
+    [
+      326,
+      "2025-05-16",
+      "Hospice",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        912,
+        "231709",
+        "MI"
+      ],
+      null
+    ],
+    [
+      327,
+      "2025-05-16",
+      "Hospice",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        912,
+        "231709",
+        "MI"
+      ],
+      null
+    ],
+    [
+      328,
+      "2025-05-14",
+      "Clinical Lab",
+      "IL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        211384,
+        "14D0667363",
+        "IL"
+      ],
+      null
+    ],
+    [
+      329,
+      "2025-05-12",
+      "Hospital",
+      "OH",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "qies",
+        8556,
+        "360080",
+        "OH"
+      ],
+      null
+    ],
+    [
+      330,
+      "2025-04-25",
+      "Clinical Lab",
+      "MA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        303604,
+        "22D0701773",
+        "MA"
+      ],
+      null
+    ],
+    [
+      331,
+      "2025-04-23",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        660,
+        "B31719",
+        "CA"
+      ],
+      null
+    ],
+    [
+      332,
+      "2025-04-23",
+      "Hospice",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "no_registry_candidate",
+      null,
+      null
+    ],
+    [
+      333,
+      "2025-04-23",
+      "Clinical Lab",
+      "MI",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        327651,
+        "23D2089572",
+        "MI"
+      ],
+      null
+    ],
+    [
+      334,
+      "2025-04-17",
+      "Clinical Lab",
+      "CO",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        105535,
+        "06D2219564",
+        "CO"
+      ],
+      null
+    ],
+    [
+      335,
+      "2025-04-17",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        89653,
+        "05D2262146",
+        "CA"
+      ],
+      null
+    ],
+    [
+      336,
+      "2025-04-17",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        54882,
+        "05D0930454",
+        "CA"
+      ],
+      null
+    ],
+    [
+      337,
+      "2025-04-17",
+      "Clinical Lab",
+      "IL",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        233302,
+        "14D2274413",
+        "IL"
+      ],
+      null
+    ],
+    [
+      338,
+      "2025-04-17",
+      "Clinical Lab",
+      "MA",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        308073,
+        "22D2011324",
+        "MA"
+      ],
+      null
+    ],
+    [
+      339,
+      "2025-04-15",
+      "Clinical Lab",
+      "CO",
+      "Suspension of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        107107,
+        "06D2298708",
+        "CO"
+      ],
+      null
+    ],
+    [
+      340,
+      "2025-04-15",
+      "Skilled Nursing Facility (SNF)",
+      "PA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        23295,
+        "395414",
+        "PA"
+      ],
+      null
+    ],
+    [
+      341,
+      "2025-04-14",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        950,
+        "B51726",
+        "CA"
+      ],
+      null
+    ],
+    [
+      342,
+      "2025-04-11",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        55774,
+        "559237",
+        "CA"
+      ],
+      null
+    ],
+    [
+      343,
+      "2025-04-09",
+      "Clinical Lab",
+      "FL",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        142719,
+        "10D1077790",
+        "FL"
+      ],
+      null
+    ],
+    [
+      344,
+      "2025-04-07",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        98479,
+        "B51528",
+        "CA"
+      ],
+      null
+    ],
+    [
+      345,
+      "2025-04-02",
+      "Clinical Lab",
+      "MI",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        316501,
+        "23D0685754",
+        "MI"
+      ],
+      null
+    ],
+    [
+      346,
+      "2025-04-01",
+      "Clinical Lab",
+      "IN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        239225,
+        "15D0900100",
+        "IN"
+      ],
+      null
+    ],
+    [
+      347,
+      "2025-03-31",
+      "Nursing Facility (NF)",
+      "IL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        9687,
+        "145858",
+        "IL"
+      ],
+      null
+    ],
+    [
+      348,
+      "2025-03-26",
+      "Clinical Lab",
+      "MS",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        345031,
+        "25D0320210",
+        "MS"
+      ],
+      null
+    ],
+    [
+      349,
+      "2025-03-26",
+      "Clinical Lab",
+      "FL",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        126788,
+        "10D0869852",
+        "FL"
+      ],
+      null
+    ],
+    [
+      350,
+      "2025-03-18",
+      "Skilled Nursing Facility (SNF)",
+      "CA",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "no_registry_candidate",
+      null,
+      null
+    ],
+    [
+      351,
+      "2025-03-12",
+      "Home Health Agency (HHA)",
+      "MI",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        40209,
+        "239053",
+        "MI"
+      ],
+      [
+        "home-health",
+        "MI",
+        "239053"
+      ]
+    ],
+    [
+      352,
+      "2025-03-10",
+      "Clinical Lab",
+      "MT",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "no_registry_candidate",
+      null,
+      null
+    ],
+    [
+      353,
+      "2025-03-07",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        53466,
+        "A01626",
+        "CA"
+      ],
+      null
+    ],
+    [
+      354,
+      "2025-03-07",
+      "Hospice",
+      "CA",
+      "Rescission of Termination Notice",
+      "alphanumeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        56085,
+        "A11534",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "A11534"
+      ]
+    ],
+    [
+      355,
+      "2025-03-06",
+      "Clinical Lab",
+      "NJ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        392578,
+        "31D2175510",
+        "NJ"
+      ],
+      null
+    ],
+    [
+      356,
+      "2025-03-06",
+      "Clinical Lab",
+      "NJ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "no_registry_candidate",
+      null,
+      null
+    ],
+    [
+      357,
+      "2025-03-05",
+      "Skilled Nursing Facility (SNF)",
+      "NC",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        19973,
+        "345008",
+        "NC"
+      ],
+      null
+    ],
+    [
+      358,
+      "2025-03-05",
+      "Clinical Lab",
+      "CA",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "registry_state_mismatch",
+      null,
+      null
+    ],
+    [
+      359,
+      "2025-02-20",
+      "Skilled Nursing Facility (SNF)",
+      "FL",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        7529,
+        "105765",
+        "FL"
+      ],
+      [
+        "nursing",
+        "FL",
+        "105765"
+      ]
+    ],
+    [
+      360,
+      "2025-02-20",
+      "Home Health Agency (HHA)",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        119,
+        "559720",
+        "CA"
+      ],
+      null
+    ],
+    [
+      361,
+      "2025-02-20",
+      "Nursing Facility (NF)",
+      "KS",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        11746,
+        "175172",
+        "KS"
+      ],
+      null
+    ],
+    [
+      362,
+      "2025-02-20",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        80724,
+        "551592",
+        "CA"
+      ],
+      [
+        "hospice",
+        "CA",
+        "551592"
+      ]
+    ],
+    [
+      363,
+      "2025-02-20",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        572,
+        "B41772",
+        "CA"
+      ],
+      null
+    ],
+    [
+      364,
+      "2025-02-20",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "alphanumeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        556,
+        "B31528",
+        "CA"
+      ],
+      null
+    ],
+    [
+      365,
+      "2025-01-30",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "registry_state_mismatch",
+      null,
+      null
+    ],
+    [
+      366,
+      "2025-01-25",
+      "Clinical Lab",
+      "MO",
+      "Revocation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        363203,
+        "26D2197233",
+        "MO"
+      ],
+      null
+    ],
+    [
+      367,
+      "2025-01-21",
+      "Skilled Nursing Facility (SNF)",
+      "TX",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        30120,
+        "675764",
+        "TX"
+      ],
+      null
+    ],
+    [
+      368,
+      "2025-01-17",
+      "Skilled Nursing Facility (SNF)",
+      "FL",
+      "Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        7529,
+        "105765",
+        "FL"
+      ],
+      [
+        "nursing",
+        "FL",
+        "105765"
+      ]
+    ],
+    [
+      369,
+      "2025-01-17",
+      "Clinical Lab",
+      "TN",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        547702,
+        "44D0315440",
+        "TN"
+      ],
+      null
+    ],
+    [
+      370,
+      "2025-01-17",
+      "Clinical Lab",
+      "TN",
+      "Limitation of CLIA cert Lifted",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        547702,
+        "44D0315440",
+        "TN"
+      ],
+      null
+    ],
+    [
+      371,
+      "2025-01-16",
+      "Clinical Lab",
+      "MS",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        345150,
+        "25D0666871",
+        "MS"
+      ],
+      null
+    ],
+    [
+      372,
+      "2025-01-15",
+      "Skilled Nursing Facility (SNF)",
+      "NJ",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        17729,
+        "315149",
+        "NJ"
+      ],
+      null
+    ],
+    [
+      373,
+      "2025-01-15",
+      "Nursing Facility (NF)",
+      "IL",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        9395,
+        "145437",
+        "IL"
+      ],
+      [
+        "nursing",
+        "IL",
+        "145437"
+      ]
+    ],
+    [
+      374,
+      "2025-01-15",
+      "Nursing Facility (NF)",
+      "IL",
+      "Rescission of Termination Notice",
+      "numeric_6",
+      "registry_and_directory_candidate",
+      [
+        "iqies",
+        9270,
+        "145111",
+        "IL"
+      ],
+      [
+        "nursing",
+        "IL",
+        "145111"
+      ]
+    ],
+    [
+      375,
+      "2025-01-15",
+      "Hospice",
+      "CA",
+      "Termination Notice",
+      "numeric_6",
+      "registry_candidate_without_directory",
+      [
+        "iqies",
+        51436,
+        "921770",
+        "CA"
+      ],
+      null
+    ],
+    [
+      376,
+      "2025-01-14",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        589225,
+        "45D1047501",
+        "TX"
+      ],
+      null
+    ],
+    [
+      377,
+      "2025-01-14",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert Lifted",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        589225,
+        "45D1047501",
+        "TX"
+      ],
+      null
+    ],
+    [
+      378,
+      "2025-01-14",
+      "Clinical Lab",
+      "NJ",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        390822,
+        "31D2102236",
+        "NJ"
+      ],
+      null
+    ],
+    [
+      379,
+      "2025-01-14",
+      "Clinical Lab",
+      "NJ",
+      "Limitation of CLIA cert Lifted",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        390822,
+        "31D2102236",
+        "NJ"
+      ],
+      null
+    ],
+    [
+      380,
+      "2025-01-14",
+      "Clinical Lab",
+      "NY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "no_registry_candidate",
+      null,
+      null
+    ],
+    [
+      381,
+      "2025-01-14",
+      "Clinical Lab",
+      "NY",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        414167,
+        "33D0961627",
+        "NY"
+      ],
+      null
+    ],
+    [
+      382,
+      "2025-01-13",
+      "Clinical Lab",
+      "TX",
+      "Limitation of CLIA cert",
+      "clia_10",
+      "clia_registry_candidate",
+      [
+        "clia",
+        564234,
+        "45D0490653",
+        "TX"
+      ],
+      null
+    ]
+  ],
+  "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825"
+}
