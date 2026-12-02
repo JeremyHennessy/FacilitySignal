@@ -444,7 +444,7 @@ try:
             assert page.get_by_role("heading",name="60 matching source entries",exact=True).count()==1
             page.goto(BASE+"#sources?status=no_projection");ready("sources")
             assert page.get_by_role("heading",name="121 matching source entries",exact=True).count()==1
-            assert register["archive_checkpoint"]["publisher_releases"]==84 and register["archive_checkpoint"]["payloads"]==286 and register["archive_checkpoint"]["observations"]==118225185
+            assert register["archive_checkpoint"]["publisher_releases"]==85 and register["archive_checkpoint"]["payloads"]==288 and register["archive_checkpoint"]["observations"]==118225383
             page.goto(BASE+"#sources?id=FS-021");ready("sources")
             opo=page.locator("tbody tr").filter(has_text="cms-qcor-opo-2567")
             assert opo.count()==1 and opo.locator("td").nth(2).inner_text()=="917" and opo.locator("td").nth(4).inner_text()=="46798177518"
