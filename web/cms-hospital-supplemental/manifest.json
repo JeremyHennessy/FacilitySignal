@@ -1,0 +1,3362 @@
+{
+  "format_version": 1,
+  "scope": "Published hospital-level or national aggregate measures; not individual patient records, patient reviews, current regulatory compliance, physical property identity, equipment inventories, or cross-program performance comparisons. Provider associations are exact CCN/state candidates only; unmatched rows and missingness retained. CEHRT identifier is publisher reported technology certification context, not proof of installed or currently used equipment. National rows are never provider-linked. No public promotion. All permitted source-native literals preserved; telephone withheld.",
+  "shards": {
+    "supplemental-interoperability-hospital-matched-AK": {
+      "bytes": 3123,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-AK",
+      "rows": 21,
+      "sha256": "911d90f6f71b8a5586439a7cd39e26f6befc7c849fcd233b12171d6530c960d3"
+    },
+    "supplemental-interoperability-hospital-matched-AL": {
+      "bytes": 11924,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-AL",
+      "rows": 87,
+      "sha256": "6fcbffce6cc4be0ae237b4ad116fcfebd65628434c50a75d98dc99ad35ef2bef"
+    },
+    "supplemental-interoperability-hospital-matched-AR": {
+      "bytes": 11135,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-AR",
+      "rows": 78,
+      "sha256": "bb898d7707c2fcab1824eadba0688d64920cccda7198ff7bc8ac5cbaf4201380"
+    },
+    "supplemental-interoperability-hospital-matched-AS": {
+      "bytes": 389,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-AS",
+      "rows": 1,
+      "sha256": "5f7b8a34fe52b5567ef17ae83ab9df22a7eaca878d5da814e8e7e79d2c9fef8b"
+    },
+    "supplemental-interoperability-hospital-matched-AZ": {
+      "bytes": 11302,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-AZ",
+      "rows": 84,
+      "sha256": "15a5eef608137744e7471fcbe3cebfdc133d25620cf66319b687a42db7044c1e"
+    },
+    "supplemental-interoperability-hospital-matched-CA": {
+      "bytes": 42140,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-CA",
+      "rows": 323,
+      "sha256": "3abd47f8b5a454246fb649be54f67367a1bb7dea0f9b6c8b04280505f7f1b7a8"
+    },
+    "supplemental-interoperability-hospital-matched-CO": {
+      "bytes": 11280,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-CO",
+      "rows": 85,
+      "sha256": "e00c4f9246c0ddfab28d3dd1d42b00df1d62eeb5dd554c1be1c5c6b1cc7e9b85"
+    },
+    "supplemental-interoperability-hospital-matched-CT": {
+      "bytes": 3539,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-CT",
+      "rows": 27,
+      "sha256": "e37540131e8785d9375301ecd8dcd8c2709f94eb60cf08e2f64a5f7af10c693a"
+    },
+    "supplemental-interoperability-hospital-matched-DC": {
+      "bytes": 1166,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-DC",
+      "rows": 8,
+      "sha256": "815259e2f91611a5f9eadd9ee31a6b0f233bfd17ae7f5ee9ea295cb845b8691d"
+    },
+    "supplemental-interoperability-hospital-matched-DE": {
+      "bytes": 1149,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-DE",
+      "rows": 7,
+      "sha256": "37c9aa72f47474d2dd5441911247f9444437992bfb8195780c928dc383031b3f"
+    },
+    "supplemental-interoperability-hospital-matched-FL": {
+      "bytes": 23033,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-FL",
+      "rows": 182,
+      "sha256": "068100a7843799d58d5f314d2a15f216802cbc460a8ac933dba485e5fad11545"
+    },
+    "supplemental-interoperability-hospital-matched-GA": {
+      "bytes": 18004,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-GA",
+      "rows": 129,
+      "sha256": "7d80f5151072206b5b3671fdaf0328ce6a55551d9e74a16e23b98c880ab92426"
+    },
+    "supplemental-interoperability-hospital-matched-GU": {
+      "bytes": 487,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-GU",
+      "rows": 2,
+      "sha256": "1668f7bc76949ad39e95f52f1561e4739ed858a15c13ba9f817d4de48190f602"
+    },
+    "supplemental-interoperability-hospital-matched-HI": {
+      "bytes": 2868,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-HI",
+      "rows": 22,
+      "sha256": "056b8f62e49cbc2989c0516a96c556ef50a2c944bb3f1002f1925095f84a381c"
+    },
+    "supplemental-interoperability-hospital-matched-IA": {
+      "bytes": 15566,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-IA",
+      "rows": 112,
+      "sha256": "126b78ba71c92f47a779bc6628e790d69b47034b5fcdcfa65523a41900d9ffa7"
+    },
+    "supplemental-interoperability-hospital-matched-ID": {
+      "bytes": 6026,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-ID",
+      "rows": 43,
+      "sha256": "3937ea342f53c9d715a2ed0320796b909016b3d752de89c88e4e65d4dc1925b4"
+    },
+    "supplemental-interoperability-hospital-matched-IL": {
+      "bytes": 22943,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-IL",
+      "rows": 172,
+      "sha256": "db211298df1973b090cdcd4231bc508ba45ef2b4627b4d17965ed494c9b23a62"
+    },
+    "supplemental-interoperability-hospital-matched-IN": {
+      "bytes": 14735,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-IN",
+      "rows": 112,
+      "sha256": "52c9c34ebfaa5f219bed35eab54c096e28507b527179be5b6978c3dcfd4a4709"
+    },
+    "supplemental-interoperability-hospital-matched-KS": {
+      "bytes": 17580,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-KS",
+      "rows": 130,
+      "sha256": "b874a7faf315f1b64d362f75bfbb7b4bc8ecba0a9d8b919fdc84ad3173098497"
+    },
+    "supplemental-interoperability-hospital-matched-KY": {
+      "bytes": 12787,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-KY",
+      "rows": 90,
+      "sha256": "4c0171e5c34f6c5bbd0389b24cf5e0d188e55c9726ce0a813886e0dceca06425"
+    },
+    "supplemental-interoperability-hospital-matched-LA": {
+      "bytes": 14956,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-LA",
+      "rows": 112,
+      "sha256": "87dbaa78d91a42a7bb2b7a7f576306b7e8f9c2567cd218de7816395dca126198"
+    },
+    "supplemental-interoperability-hospital-matched-MA": {
+      "bytes": 8076,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-MA",
+      "rows": 62,
+      "sha256": "62a7b49ac858522d2bde33137ffda8d7f0c1662879d9c894adf19c4752b678e6"
+    },
+    "supplemental-interoperability-hospital-matched-MD": {
+      "bytes": 6487,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-MD",
+      "rows": 45,
+      "sha256": "5b3d5509d7e394a9568a0039c8be282bbde5fb76fd33bc79046a565617078cba"
+    },
+    "supplemental-interoperability-hospital-matched-ME": {
+      "bytes": 4349,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-ME",
+      "rows": 31,
+      "sha256": "586b1a75cafb2fcc1a87f8adacd5196d41150f95136f1eceb2802a5206b2aa87"
+    },
+    "supplemental-interoperability-hospital-matched-MI": {
+      "bytes": 16875,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-MI",
+      "rows": 127,
+      "sha256": "c037ff58e6b41ac90490b8e6a696f2f551f649d9887a442e91c68e6b24399e9c"
+    },
+    "supplemental-interoperability-hospital-matched-MN": {
+      "bytes": 16913,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-MN",
+      "rows": 124,
+      "sha256": "24479e244e7636741e1a6510d797a78426a746ff0c7e01dbfd064d9c356cc278"
+    },
+    "supplemental-interoperability-hospital-matched-MO": {
+      "bytes": 13918,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-MO",
+      "rows": 101,
+      "sha256": "a88c4935c35ba14ede0ceeb86ea2a0c0461d6bcbe21435e9ad688b2433490fd7"
+    },
+    "supplemental-interoperability-hospital-matched-MP": {
+      "bytes": 385,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-MP",
+      "rows": 1,
+      "sha256": "605e7dfe67d3596a75ca88c2e7f6838ba9b930fa7e0d95c8a2d3b52c16b2b3da"
+    },
+    "supplemental-interoperability-hospital-matched-MS": {
+      "bytes": 13238,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-MS",
+      "rows": 96,
+      "sha256": "cedc8e5c461f7ccd15a4a8e440f237b2ea4b48d236d78f21c6f9cdc7e111c552"
+    },
+    "supplemental-interoperability-hospital-matched-MT": {
+      "bytes": 8398,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-MT",
+      "rows": 61,
+      "sha256": "daf7c569ccf90b6e7971e3b461aaab32c2df85d9a17b6548ef4c62476993d05e"
+    },
+    "supplemental-interoperability-hospital-matched-NC": {
+      "bytes": 13810,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-NC",
+      "rows": 100,
+      "sha256": "d8446c85b48246a8b841cf43125f75b2c2191cd6a7273f1f926cd9519edb5b73"
+    },
+    "supplemental-interoperability-hospital-matched-ND": {
+      "bytes": 5827,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-ND",
+      "rows": 44,
+      "sha256": "1c5fb77eb26abac97fc4b6ede3daa0743d52d33acda240bedb0d5e05e6025c81"
+    },
+    "supplemental-interoperability-hospital-matched-NE": {
+      "bytes": 12461,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-NE",
+      "rows": 90,
+      "sha256": "345259e2c4ef463679b869943874daa8d696d422dc22278e1069ca2d501c387b"
+    },
+    "supplemental-interoperability-hospital-matched-NH": {
+      "bytes": 3561,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-NH",
+      "rows": 26,
+      "sha256": "1e901efd42f781a8c80b2324623dec999b5ff0ffc5cffcd6fc705906e4928de5"
+    },
+    "supplemental-interoperability-hospital-matched-NJ": {
+      "bytes": 8612,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-NJ",
+      "rows": 63,
+      "sha256": "b344bc483fa962909ede33fae4e780269e963e260ea84de3a17a3bfc7cf2204f"
+    },
+    "supplemental-interoperability-hospital-matched-NM": {
+      "bytes": 5671,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-NM",
+      "rows": 40,
+      "sha256": "74153521722655f611e8281d59df81dd87f1396932584045523b5560f47b96b2"
+    },
+    "supplemental-interoperability-hospital-matched-NV": {
+      "bytes": 4858,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-NV",
+      "rows": 35,
+      "sha256": "293e49522fc3063f363317f4f1e6fbe5534ce751b6d4d78848a35bfb36575c07"
+    },
+    "supplemental-interoperability-hospital-matched-NY": {
+      "bytes": 20071,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-NY",
+      "rows": 152,
+      "sha256": "41720a6482076e13a9b7ee30e2c52e73d77d553b34f19e07a4a0ff1abdfe0899"
+    },
+    "supplemental-interoperability-hospital-matched-OH": {
+      "bytes": 20846,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-OH",
+      "rows": 158,
+      "sha256": "8b838b4064725fcc542b67ef444fb52fcaa2543cd54f3fea8013ddec2e2cf3a1"
+    },
+    "supplemental-interoperability-hospital-matched-OK": {
+      "bytes": 16181,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-OK",
+      "rows": 121,
+      "sha256": "dca6ee4e585e3c886d1b5ed981f4f0b1d6f50b427cb3bd448d78a378a31cc60f"
+    },
+    "supplemental-interoperability-hospital-matched-OR": {
+      "bytes": 8153,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-OR",
+      "rows": 58,
+      "sha256": "9621326a1d8ac3da94ac3dd437f83179354a06e38e529d7679ec6b73f76abf6a"
+    },
+    "supplemental-interoperability-hospital-matched-PA": {
+      "bytes": 20102,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-PA",
+      "rows": 154,
+      "sha256": "b2728563cff66f23c48c00590cf3fbfb324c948c30c49568d7e7b8cf4cbdc874"
+    },
+    "supplemental-interoperability-hospital-matched-PR": {
+      "bytes": 7342,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-PR",
+      "rows": 54,
+      "sha256": "64f5b765b4e0f01cfad23bb5f0d6bbe75fa894ca65f554077b134deac32f8fc3"
+    },
+    "supplemental-interoperability-hospital-matched-RI": {
+      "bytes": 1447,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-RI",
+      "rows": 10,
+      "sha256": "b3aa13467715983f63add0bb6580ac58e7d85ad1d916dcff4e1af616edcdfcb6"
+    },
+    "supplemental-interoperability-hospital-matched-SC": {
+      "bytes": 7476,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-SC",
+      "rows": 55,
+      "sha256": "2a07d64513b7152d81058895bffcf218d9d9853e3b02572c995c68db6368b96d"
+    },
+    "supplemental-interoperability-hospital-matched-SD": {
+      "bytes": 8221,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-SD",
+      "rows": 58,
+      "sha256": "0066c950a9305f60d30e38862c7fd5016c1e4bf6570a3877568a89ab5251617e"
+    },
+    "supplemental-interoperability-hospital-matched-TN": {
+      "bytes": 13709,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-TN",
+      "rows": 97,
+      "sha256": "fd688e01efe936f4ec9a964abcfba6ac340ad2f6afa877f55379862efed2af39"
+    },
+    "supplemental-interoperability-hospital-matched-TX": {
+      "bytes": 53065,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-TX",
+      "rows": 400,
+      "sha256": "a5acfd6aa515fe4bbf0ef2e3d361248cc45651bb6588ffd08014afd43370aaff"
+    },
+    "supplemental-interoperability-hospital-matched-UT": {
+      "bytes": 6485,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-UT",
+      "rows": 47,
+      "sha256": "c0ade920536dc71fbeb6f4f8374f819c971b53f050a19d1d9c92506275fbb33f"
+    },
+    "supplemental-interoperability-hospital-matched-VA": {
+      "bytes": 11990,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-VA",
+      "rows": 84,
+      "sha256": "ce1202dc35d2b52954cb6dbb8fc002f7c86d8f277a1aa0df3e3d23bfdc56cb50"
+    },
+    "supplemental-interoperability-hospital-matched-VI": {
+      "bytes": 553,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-VI",
+      "rows": 2,
+      "sha256": "cab6133ffd65b98429ce6bfb5becc703c73a77e9eb5b43125d67f84a32fd4f67"
+    },
+    "supplemental-interoperability-hospital-matched-VT": {
+      "bytes": 2155,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-VT",
+      "rows": 14,
+      "sha256": "cb66a7439a1d2a6469e437a886644a6f9e49bf484dcdd664c7ffd3c051a5301c"
+    },
+    "supplemental-interoperability-hospital-matched-WA": {
+      "bytes": 11834,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-WA",
+      "rows": 88,
+      "sha256": "49cd6a18af66bbcf0d524b41883f83314ef262a5812358cd43092c10e20304e0"
+    },
+    "supplemental-interoperability-hospital-matched-WI": {
+      "bytes": 16474,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-WI",
+      "rows": 124,
+      "sha256": "d5f2edb50b606f9f6bf8694ee1165c233143749e65258972222f3f37d8222e66"
+    },
+    "supplemental-interoperability-hospital-matched-WV": {
+      "bytes": 6580,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-WV",
+      "rows": 46,
+      "sha256": "725479c512ad3239a4a915724112c8a163f575bf85aee4433ec90b17091b543a"
+    },
+    "supplemental-interoperability-hospital-matched-WY": {
+      "bytes": 4095,
+      "dataset": "supplemental-interoperability-hospital",
+      "group": "matched-WY",
+      "rows": 28,
+      "sha256": "fc52d63dcac3fa74f1e8f3d00838e099b5eb575a29ee8be22df718e9e9f2f3d7"
+    },
+    "supplemental-maternal-hospital-matched-AK": {
+      "bytes": 7431,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-AK",
+      "rows": 86,
+      "sha256": "73aae16877fb0aa2380ae2b5fdf7dc12d098329a3305c0d9fdf9e86b33f47788"
+    },
+    "supplemental-maternal-hospital-matched-AL": {
+      "bytes": 26459,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-AL",
+      "rows": 327,
+      "sha256": "713aa54731867210b3e0248999cc6258df4caf406f3589d502eebb2191ac7665"
+    },
+    "supplemental-maternal-hospital-matched-AR": {
+      "bytes": 23505,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-AR",
+      "rows": 279,
+      "sha256": "259ca6e809a142656acd871e27511d90f0583484b94b33394bc96da3a77f7fe1"
+    },
+    "supplemental-maternal-hospital-matched-AS": {
+      "bytes": 459,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-AS",
+      "rows": 1,
+      "sha256": "d4702509f1f47939628708d202522f3582803e750fa20f26a93ad9b3590a2441"
+    },
+    "supplemental-maternal-hospital-matched-AZ": {
+      "bytes": 26172,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-AZ",
+      "rows": 330,
+      "sha256": "1ffd6fbb952428f93b8ee6df833f1d370c7dc5c214a19d2127b614ad12926d89"
+    },
+    "supplemental-maternal-hospital-matched-CA": {
+      "bytes": 104881,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-CA",
+      "rows": 1258,
+      "sha256": "8de28526a48307c5c71215a4623f08e3d8254316a48c75b035d6610f10a4ecdf"
+    },
+    "supplemental-maternal-hospital-matched-CO": {
+      "bytes": 27456,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-CO",
+      "rows": 335,
+      "sha256": "a47203468cb166ea4421db3504098cc77fdbe4fd3d51b22ff6160e56cd2955e9"
+    },
+    "supplemental-maternal-hospital-matched-CT": {
+      "bytes": 8857,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-CT",
+      "rows": 105,
+      "sha256": "59de771e708b70710bfb3a5c8d668623049d062f210b4a32d39ce8f425cbfdf4"
+    },
+    "supplemental-maternal-hospital-matched-DC": {
+      "bytes": 2639,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-DC",
+      "rows": 29,
+      "sha256": "d4b1f0df3309577efd1ee9edcc6af9e8372e3f58763e60c3946a1d317a34bbc3"
+    },
+    "supplemental-maternal-hospital-matched-DE": {
+      "bytes": 2503,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-DE",
+      "rows": 25,
+      "sha256": "45312a260519481176a9c96ae9cc088cbce02d1fcc79146807afc9f8326ae5a7"
+    },
+    "supplemental-maternal-hospital-matched-FL": {
+      "bytes": 58087,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-FL",
+      "rows": 718,
+      "sha256": "8a971590f79c87949e0d7e285446a7307f100e796f7e7dc25299ba74851263f6"
+    },
+    "supplemental-maternal-hospital-matched-GA": {
+      "bytes": 42135,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-GA",
+      "rows": 507,
+      "sha256": "e337311885edc0937a2d56cfa4a8bcaf55d43fd4e97c87648a7ceb4b1f531543"
+    },
+    "supplemental-maternal-hospital-matched-GU": {
+      "bytes": 896,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-GU",
+      "rows": 5,
+      "sha256": "8f3a9918ead71b9ae0cc3e5be12ca34616615411e70ae070a9d82a0291472d8a"
+    },
+    "supplemental-maternal-hospital-matched-HI": {
+      "bytes": 6772,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-HI",
+      "rows": 80,
+      "sha256": "465f11418bb93572d196f0f23a1e50a09a66af47b38513afafdde90efec97659"
+    },
+    "supplemental-maternal-hospital-matched-IA": {
+      "bytes": 36359,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-IA",
+      "rows": 448,
+      "sha256": "4905ac10860b2af357d858a3c6c1183803e945dd37f51bfd88b39504a5544fc2"
+    },
+    "supplemental-maternal-hospital-matched-ID": {
+      "bytes": 14003,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-ID",
+      "rows": 169,
+      "sha256": "f580669e39f89e30d081b7dee47b1e9f4ff51bd57a1815a5e53596a2da2d49df"
+    },
+    "supplemental-maternal-hospital-matched-IL": {
+      "bytes": 54741,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-IL",
+      "rows": 676,
+      "sha256": "cb6f32a6525355b6781aa034068e9878f6c9d226e77284e8c7735bc9120ba4eb"
+    },
+    "supplemental-maternal-hospital-matched-IN": {
+      "bytes": 36585,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-IN",
+      "rows": 448,
+      "sha256": "8bbffb12004854011c66b986cf17a839f2ede0e60fdbedf25db0011cb6f9390e"
+    },
+    "supplemental-maternal-hospital-matched-KS": {
+      "bytes": 40611,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-KS",
+      "rows": 509,
+      "sha256": "ebb31ad52256b479ec67f3487ad46f325ed1cc2aab32de680b8b6e73752f9c63"
+    },
+    "supplemental-maternal-hospital-matched-KY": {
+      "bytes": 29406,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-KY",
+      "rows": 355,
+      "sha256": "3d8f20d241fa7221c26df0f691b5cae2e15e1f89df2d56334ebb02876b2b1326"
+    },
+    "supplemental-maternal-hospital-matched-LA": {
+      "bytes": 35032,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-LA",
+      "rows": 437,
+      "sha256": "6aac715ddf3846514e4adc82018b001217672e81e2d0c1e5321fc699667e45dc"
+    },
+    "supplemental-maternal-hospital-matched-MA": {
+      "bytes": 19258,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-MA",
+      "rows": 233,
+      "sha256": "6ec201fb214c0d9d40dc16cf831d91528482e0a00bab8ff289ca930a9660a21f"
+    },
+    "supplemental-maternal-hospital-matched-MD": {
+      "bytes": 15165,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-MD",
+      "rows": 175,
+      "sha256": "bb42ff6dc98506b218aab2ec4f1da0df523369f37cf0a7356e219c8539e6173e"
+    },
+    "supplemental-maternal-hospital-matched-ME": {
+      "bytes": 10345,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-ME",
+      "rows": 124,
+      "sha256": "30acb9ba9295ac61254580a4add2190b082f5459821605c94bfeefb277df2df1"
+    },
+    "supplemental-maternal-hospital-matched-MI": {
+      "bytes": 40500,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-MI",
+      "rows": 499,
+      "sha256": "b0ebb3484f7aea370a1d325bf0a441aa30d06233e6d3c777394d58030bf75473"
+    },
+    "supplemental-maternal-hospital-matched-MN": {
+      "bytes": 40066,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-MN",
+      "rows": 487,
+      "sha256": "20b7c979d531547f9f4bc672aacfab4316ff59081f0d059c4b0bda562b8f2a9c"
+    },
+    "supplemental-maternal-hospital-matched-MO": {
+      "bytes": 32198,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-MO",
+      "rows": 390,
+      "sha256": "0eeb512a1c07bdb88470c9645047f4704541b018e98baf05e8c6a9f64c120fae"
+    },
+    "supplemental-maternal-hospital-matched-MP": {
+      "bytes": 775,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-MP",
+      "rows": 4,
+      "sha256": "5bc26d720f442d40ebb78ccc405dc6d0e3c70c6cff40eddbf968a0de6ccf3628"
+    },
+    "supplemental-maternal-hospital-matched-MS": {
+      "bytes": 29223,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-MS",
+      "rows": 352,
+      "sha256": "cf801802b06d622f0188ffd06dcc2eacf0c62b37936748e4160bcdd59fea5324"
+    },
+    "supplemental-maternal-hospital-matched-MT": {
+      "bytes": 19853,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-MT",
+      "rows": 238,
+      "sha256": "cb28c5e83a1cb17ca2de25487b1077d7514057c8c2ff1c2b5a4e407092fa00da"
+    },
+    "supplemental-maternal-hospital-matched-NC": {
+      "bytes": 34061,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-NC",
+      "rows": 399,
+      "sha256": "cfbaefdf08e1643a08d9975f27ac31a55d4e61dea5de008245ae012e023bb4cf"
+    },
+    "supplemental-maternal-hospital-matched-ND": {
+      "bytes": 14108,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-ND",
+      "rows": 173,
+      "sha256": "1f26b058321c7b1b2e796973a2ce34df86428c3738b3588a881e2054787aded8"
+    },
+    "supplemental-maternal-hospital-matched-NE": {
+      "bytes": 28131,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-NE",
+      "rows": 348,
+      "sha256": "583d6a9c47156a5f106525a0cdeff54de350b976a68c242c773255178d182a50"
+    },
+    "supplemental-maternal-hospital-matched-NH": {
+      "bytes": 8650,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-NH",
+      "rows": 104,
+      "sha256": "1132df776ba6c701aaeb23751ad445c3c73234ba30286f780f9a0d4970f9c0f9"
+    },
+    "supplemental-maternal-hospital-matched-NJ": {
+      "bytes": 20873,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-NJ",
+      "rows": 246,
+      "sha256": "eb2a9453d51fea54a9dd70f7653958f0b3011671cd6528d4a2f558fc7b5294ab"
+    },
+    "supplemental-maternal-hospital-matched-NM": {
+      "bytes": 13076,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-NM",
+      "rows": 154,
+      "sha256": "80e163cda7acb3a86d4858553f4f12b86cb9891e80080aab1e33d6d51b52b246"
+    },
+    "supplemental-maternal-hospital-matched-NV": {
+      "bytes": 11519,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-NV",
+      "rows": 138,
+      "sha256": "d403d1892565e7e28a2fe080796a73d7a55ad0cd43df8939d92c930b918d6c5e"
+    },
+    "supplemental-maternal-hospital-matched-NY": {
+      "bytes": 49204,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-NY",
+      "rows": 594,
+      "sha256": "31848d6a299fb1f111038a895084581e59b36c0879451260fda783270120e15c"
+    },
+    "supplemental-maternal-hospital-matched-OH": {
+      "bytes": 49978,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-OH",
+      "rows": 609,
+      "sha256": "6b62674d00c0c61dddd3a20ba1222348b5e0c29302dcce0cc77e7082fa8e8d25"
+    },
+    "supplemental-maternal-hospital-matched-OK": {
+      "bytes": 37518,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-OK",
+      "rows": 460,
+      "sha256": "2cc66e7a2728addbf1d6ba47ec0b0e11071f414911f856a245d144ce24d9a239"
+    },
+    "supplemental-maternal-hospital-matched-OR": {
+      "bytes": 19693,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-OR",
+      "rows": 229,
+      "sha256": "46bd25ecac256ff1662937a98cdc9cd9965c01427158d23a707d1bf47b92f92e"
+    },
+    "supplemental-maternal-hospital-matched-PA": {
+      "bytes": 48708,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-PA",
+      "rows": 601,
+      "sha256": "39a9541e5c9bd713bec4f3b78c1ded922a22bf3a467cc5907a20c711a99d41b7"
+    },
+    "supplemental-maternal-hospital-matched-PR": {
+      "bytes": 17076,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-PR",
+      "rows": 210,
+      "sha256": "330292bd1ef88b7fc635a801f22cf5793228e87800ebabed717ae8cd6a1b5f0c"
+    },
+    "supplemental-maternal-hospital-matched-RI": {
+      "bytes": 3380,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-RI",
+      "rows": 40,
+      "sha256": "01ea34f4d5653dea475725a37466142d06d3c3344f50a2057389373bbdf33919"
+    },
+    "supplemental-maternal-hospital-matched-SC": {
+      "bytes": 18460,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-SC",
+      "rows": 218,
+      "sha256": "88fd64ce100abf50cbcc908128353010cc90fc7b883df0b1813c7cba47c7b38c"
+    },
+    "supplemental-maternal-hospital-matched-SD": {
+      "bytes": 19474,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-SD",
+      "rows": 226,
+      "sha256": "1ff334ebda96fa92f4d871cc991f43220582d138b5f0112b9382f1ad545b4f95"
+    },
+    "supplemental-maternal-hospital-matched-TN": {
+      "bytes": 31332,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-TN",
+      "rows": 367,
+      "sha256": "7c92721ac88d1b3457e93acb8f6c3bd29c75282d293fec736f95525aef73a949"
+    },
+    "supplemental-maternal-hospital-matched-TX": {
+      "bytes": 127187,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-TX",
+      "rows": 1504,
+      "sha256": "bfeacfea6eb640b98c83fad35a9071d3fccadfb202a8bd44bdd80a424981c66f"
+    },
+    "supplemental-maternal-hospital-matched-UT": {
+      "bytes": 15811,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-UT",
+      "rows": 182,
+      "sha256": "bb3928fa07373cb6252ce07a0901979a9e2e48ec74d6e63bf90b5789231d90f4"
+    },
+    "supplemental-maternal-hospital-matched-VA": {
+      "bytes": 28324,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-VA",
+      "rows": 329,
+      "sha256": "c15dd7ce35a6ec4804e3b561323372e27937284735fa22afab545855b2709997"
+    },
+    "supplemental-maternal-hospital-matched-VI": {
+      "bytes": 1110,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-VI",
+      "rows": 8,
+      "sha256": "a82e234fc84f9fadf754768ad4e236954e51a48cc0ce5131c6f6d78111a2d95a"
+    },
+    "supplemental-maternal-hospital-matched-VT": {
+      "bytes": 4938,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-VT",
+      "rows": 56,
+      "sha256": "e14c4e826512c65561ca8e5dc51073d8224fc83787647d9e7360db5b97587d15"
+    },
+    "supplemental-maternal-hospital-matched-WA": {
+      "bytes": 28388,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-WA",
+      "rows": 341,
+      "sha256": "72bbea58b1aafd0191967d4555ccd30a66894b46da90c719737523482c662a35"
+    },
+    "supplemental-maternal-hospital-matched-WI": {
+      "bytes": 40243,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-WI",
+      "rows": 490,
+      "sha256": "536b0706a5522b773695edbd1e6e5d3381394ebfa1f385e0de8fdcfbe6b0ae8c"
+    },
+    "supplemental-maternal-hospital-matched-WV": {
+      "bytes": 15362,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-WV",
+      "rows": 184,
+      "sha256": "119a3f6c24b44eda5112a621a7524e660f9a1d993f5ef3dea3aee50d45674a85"
+    },
+    "supplemental-maternal-hospital-matched-WY": {
+      "bytes": 9215,
+      "dataset": "supplemental-maternal-hospital",
+      "group": "matched-WY",
+      "rows": 106,
+      "sha256": "1caeb9cf090d0c43fcd19eca88bbaf6d7c59693092c2124b64ee33209faca557"
+    },
+    "supplemental-patient-reported-hospital-matched-AK": {
+      "bytes": 3161,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-AK",
+      "rows": 21,
+      "sha256": "10912736f8fe9b6483440d367cad25e4b93800581b0b8be150d75fa4f0542d2d"
+    },
+    "supplemental-patient-reported-hospital-matched-AL": {
+      "bytes": 11706,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-AL",
+      "rows": 87,
+      "sha256": "7b6f86f46ecb6b2de865d007f80c2adbf349ab5764b22f1b2c9d1d44a2b8e21d"
+    },
+    "supplemental-patient-reported-hospital-matched-AR": {
+      "bytes": 11176,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-AR",
+      "rows": 78,
+      "sha256": "571bc20345c0312cd69ed396031cb36a1f8ea2c8e2666e48b3481975788a434b"
+    },
+    "supplemental-patient-reported-hospital-matched-AS": {
+      "bytes": 531,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-AS",
+      "rows": 1,
+      "sha256": "c4bccf94e3ea8218e7b1035a083a6d0858bcdd31408c9437e1d79efa5d5c0ab9"
+    },
+    "supplemental-patient-reported-hospital-matched-AZ": {
+      "bytes": 11391,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-AZ",
+      "rows": 84,
+      "sha256": "b6c03ad7f741d49c081e7dc155686d95fd9250709d73d9277d63cb9f2bafb5b6"
+    },
+    "supplemental-patient-reported-hospital-matched-CA": {
+      "bytes": 42696,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-CA",
+      "rows": 323,
+      "sha256": "54deedc7b81a42a007b268d6e168be92722836b4f876638d521a0ab3a2dfa60c"
+    },
+    "supplemental-patient-reported-hospital-matched-CO": {
+      "bytes": 11394,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-CO",
+      "rows": 85,
+      "sha256": "4ba769ba680598ec1b61e75d24864dafddd4b79a6623a2969451b7bb3257e7fc"
+    },
+    "supplemental-patient-reported-hospital-matched-CT": {
+      "bytes": 3654,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-CT",
+      "rows": 27,
+      "sha256": "2bac09736558a341cbb5aabe2bd04fdc14721b6d002e89a221cff53013aff09d"
+    },
+    "supplemental-patient-reported-hospital-matched-DC": {
+      "bytes": 1299,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-DC",
+      "rows": 8,
+      "sha256": "00a278cad059c7984a148dcfd7ccf9be2ce81ed5f9b4b776000324ee2f9d4a98"
+    },
+    "supplemental-patient-reported-hospital-matched-DE": {
+      "bytes": 1259,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-DE",
+      "rows": 7,
+      "sha256": "e34bd6c731efb1b81401162cf428a7f14d0824ac99e2635325506d1c0e905414"
+    },
+    "supplemental-patient-reported-hospital-matched-FL": {
+      "bytes": 23535,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-FL",
+      "rows": 182,
+      "sha256": "f5ae969d86f33ecfec5a7b557c63aa044f6dc0aa53ea1e024099bfad45be7294"
+    },
+    "supplemental-patient-reported-hospital-matched-GA": {
+      "bytes": 18095,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-GA",
+      "rows": 129,
+      "sha256": "0bfbcbcb4f4c48d174c87d80893a1471dcb5cb8facfb6857b98013008f867f4e"
+    },
+    "supplemental-patient-reported-hospital-matched-GU": {
+      "bytes": 641,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-GU",
+      "rows": 2,
+      "sha256": "dccad037da4869e0593617a95235a5df7fcefbd38a6136bcfcc89a1976f1bfac"
+    },
+    "supplemental-patient-reported-hospital-matched-HI": {
+      "bytes": 3012,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-HI",
+      "rows": 22,
+      "sha256": "b3d98bfd6331a58e0e899688be92f298e5c0e9362c2bf8503f5996a10b89356f"
+    },
+    "supplemental-patient-reported-hospital-matched-IA": {
+      "bytes": 15696,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-IA",
+      "rows": 112,
+      "sha256": "6e5f28897f477c7675fff2adf001809dade7b609202e38b730ef073d24d7762e"
+    },
+    "supplemental-patient-reported-hospital-matched-ID": {
+      "bytes": 6043,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-ID",
+      "rows": 43,
+      "sha256": "ab14a25c99766e3bb75ecb096e4f8ad8b8f5cb7b74d1a6d3affb3f9dd6a7f3fa"
+    },
+    "supplemental-patient-reported-hospital-matched-IL": {
+      "bytes": 23015,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-IL",
+      "rows": 172,
+      "sha256": "9ddaaf7987549eb01ea96c67a8e194357f4f110102b5f2df8138ad7b4c54477a"
+    },
+    "supplemental-patient-reported-hospital-matched-IN": {
+      "bytes": 14827,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-IN",
+      "rows": 112,
+      "sha256": "f0fe6f500c637ce88140e501b68b57fb6bc6bc463973feae7d24d82a6f4dd174"
+    },
+    "supplemental-patient-reported-hospital-matched-KS": {
+      "bytes": 17646,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-KS",
+      "rows": 130,
+      "sha256": "8cfbffa77f35f8bb76fcdf004f6a698bbdb622ead2cbca32d517ce36e91ad673"
+    },
+    "supplemental-patient-reported-hospital-matched-KY": {
+      "bytes": 12818,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-KY",
+      "rows": 90,
+      "sha256": "fcb649340127a5756d519d5fcfb0d11f140c8637bba27d54b6d3edd229235b20"
+    },
+    "supplemental-patient-reported-hospital-matched-LA": {
+      "bytes": 14996,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-LA",
+      "rows": 112,
+      "sha256": "23a9ce63b57e0b07faec564425616cc20f86886a301cebbcd356eb6906feb960"
+    },
+    "supplemental-patient-reported-hospital-matched-MA": {
+      "bytes": 8253,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-MA",
+      "rows": 62,
+      "sha256": "537263a3b91f1171a5f2034d76ac17bd5e5e17b0d884bb0e947720efc1657935"
+    },
+    "supplemental-patient-reported-hospital-matched-MD": {
+      "bytes": 6618,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-MD",
+      "rows": 45,
+      "sha256": "58837eb865946bef3b79428c00565bb7204bb3766aa5cdf4b91983f6b3489332"
+    },
+    "supplemental-patient-reported-hospital-matched-ME": {
+      "bytes": 4426,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-ME",
+      "rows": 31,
+      "sha256": "a560a9d910c957e8f5b05a83ac4ca6958a727be3d31a922af0ae98e470583035"
+    },
+    "supplemental-patient-reported-hospital-matched-MI": {
+      "bytes": 17153,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-MI",
+      "rows": 127,
+      "sha256": "9bb943cc5ac1c1298364fb4fa6b2b24beb4d755b4a392ae1e3fde90a9ec844b3"
+    },
+    "supplemental-patient-reported-hospital-matched-MN": {
+      "bytes": 17302,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-MN",
+      "rows": 124,
+      "sha256": "1b4f56ddfabb640857233d30b53ef0ee5479360f2365ac91be6628bd4a402b30"
+    },
+    "supplemental-patient-reported-hospital-matched-MO": {
+      "bytes": 13884,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-MO",
+      "rows": 101,
+      "sha256": "36ba3326a3e0c5e4e398ac7462ed1efc12aaac44bbad6086c4cf373f2ab7c22c"
+    },
+    "supplemental-patient-reported-hospital-matched-MP": {
+      "bytes": 526,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-MP",
+      "rows": 1,
+      "sha256": "1a304826d6b58f50e0943194e59b511154a26c76b91cf7eff7918e416d300aeb"
+    },
+    "supplemental-patient-reported-hospital-matched-MS": {
+      "bytes": 13345,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-MS",
+      "rows": 96,
+      "sha256": "27314579edbf84070263e2f14524fb69fda5631ba0950b32dcf4e452c3530f20"
+    },
+    "supplemental-patient-reported-hospital-matched-MT": {
+      "bytes": 8440,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-MT",
+      "rows": 61,
+      "sha256": "6f156f77a9d0b0a43789bb02b47c7a4a93f17255aead57b5f6214a2729960317"
+    },
+    "supplemental-patient-reported-hospital-matched-NC": {
+      "bytes": 14027,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-NC",
+      "rows": 100,
+      "sha256": "aa4c74fb1e039495f6197fad880532809b5ec0c11ae643fa584d889296391a0f"
+    },
+    "supplemental-patient-reported-hospital-matched-ND": {
+      "bytes": 6032,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-ND",
+      "rows": 44,
+      "sha256": "e82b83790a4d2cae6fcfb274333574182c054de8d7c109c58bd117fd2642a5c0"
+    },
+    "supplemental-patient-reported-hospital-matched-NE": {
+      "bytes": 12362,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-NE",
+      "rows": 90,
+      "sha256": "6992459b9034586bad3d56e27ee0124b8ae734d85724c591a3387685e00b84e5"
+    },
+    "supplemental-patient-reported-hospital-matched-NH": {
+      "bytes": 3583,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-NH",
+      "rows": 26,
+      "sha256": "233d3a684440b794096a2342746a1bd43d5d1f243d40809a1970f941df378f20"
+    },
+    "supplemental-patient-reported-hospital-matched-NJ": {
+      "bytes": 8712,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-NJ",
+      "rows": 63,
+      "sha256": "4d1da6de0751cab2c9cfc623bfebb33e69825bc521907b91c2664bfa1f40e55e"
+    },
+    "supplemental-patient-reported-hospital-matched-NM": {
+      "bytes": 5683,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-NM",
+      "rows": 40,
+      "sha256": "db6092f9258be09ef8cffc214db6ba393121139ee5a01231f460b582a48981df"
+    },
+    "supplemental-patient-reported-hospital-matched-NV": {
+      "bytes": 4914,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-NV",
+      "rows": 35,
+      "sha256": "e07579147a541fd0be88fa4c756513acc6e09e2c58e2c6bab5d59bb5ce04bcbd"
+    },
+    "supplemental-patient-reported-hospital-matched-NY": {
+      "bytes": 20117,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-NY",
+      "rows": 152,
+      "sha256": "4897dd15aea41e04083df6197adbf6ae930148d1a0e3171decfa5e5a6353c29c"
+    },
+    "supplemental-patient-reported-hospital-matched-OH": {
+      "bytes": 20995,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-OH",
+      "rows": 158,
+      "sha256": "95fc6c24b71917cc302c4067198b20a92e12e3b04ad1a5b9cd6f4697b2727860"
+    },
+    "supplemental-patient-reported-hospital-matched-OK": {
+      "bytes": 16305,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-OK",
+      "rows": 121,
+      "sha256": "e1c9e21784934487297589b6e307628c2d24eae302faeaad9bd5c4891f71d629"
+    },
+    "supplemental-patient-reported-hospital-matched-OR": {
+      "bytes": 8172,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-OR",
+      "rows": 58,
+      "sha256": "e06e8c66863f222b5ae88482802773c0b871407ee7e647e86e72786b65637ce1"
+    },
+    "supplemental-patient-reported-hospital-matched-PA": {
+      "bytes": 20328,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-PA",
+      "rows": 154,
+      "sha256": "f94988025f9ca12d927e9f570be7813a9ec887b37f13e25466459a257c4bec3f"
+    },
+    "supplemental-patient-reported-hospital-matched-PR": {
+      "bytes": 7534,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-PR",
+      "rows": 54,
+      "sha256": "4b920ad67e07fe7bb928caed991cbe4f5b71c55f2f8b10f35b253648fc2f9158"
+    },
+    "supplemental-patient-reported-hospital-matched-RI": {
+      "bytes": 1556,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-RI",
+      "rows": 10,
+      "sha256": "015fd79d9d224e39cad94eb0c364d6e720dbaf0bb8c1944666628d96948f55d0"
+    },
+    "supplemental-patient-reported-hospital-matched-SC": {
+      "bytes": 7711,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-SC",
+      "rows": 55,
+      "sha256": "1d81a9f032fd411fe986e187f7ce53c8fa1dbfd5ebb01cac284b0e0265071089"
+    },
+    "supplemental-patient-reported-hospital-matched-SD": {
+      "bytes": 8518,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-SD",
+      "rows": 58,
+      "sha256": "a1d4bfea4d5a81dacfa8c58d3716a6e697990bb8457755b41dbf7608de4a4eff"
+    },
+    "supplemental-patient-reported-hospital-matched-TN": {
+      "bytes": 13916,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-TN",
+      "rows": 97,
+      "sha256": "364cad24e3689eacc36554ffacd140bfd784014401dd3d9379b4aa79c96a0799"
+    },
+    "supplemental-patient-reported-hospital-matched-TX": {
+      "bytes": 53955,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-TX",
+      "rows": 400,
+      "sha256": "0458f748398a7c8cc5e07d75fa4657f5b76794b6de251543807d738d6f518906"
+    },
+    "supplemental-patient-reported-hospital-matched-UT": {
+      "bytes": 6731,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-UT",
+      "rows": 47,
+      "sha256": "f061baa33fd2411121bf9efc984e05d7de495f0ac4a50ba65a4a4ccc01d906ef"
+    },
+    "supplemental-patient-reported-hospital-matched-VA": {
+      "bytes": 12274,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-VA",
+      "rows": 84,
+      "sha256": "7ae7d85e8c1a2470d273e3a02de6533d4eebc8810f4941a9f6203fbb441bbf6a"
+    },
+    "supplemental-patient-reported-hospital-matched-VI": {
+      "bytes": 702,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-VI",
+      "rows": 2,
+      "sha256": "6286283e7b1101b7136f07da6c71b4f85c1fabe931af67e8d9373576049fdc1b"
+    },
+    "supplemental-patient-reported-hospital-matched-VT": {
+      "bytes": 2204,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-VT",
+      "rows": 14,
+      "sha256": "146f1774d45fcf6c8f0e5f9ec1c63473071d27c2a33437a6cec7dd6674942fb2"
+    },
+    "supplemental-patient-reported-hospital-matched-WA": {
+      "bytes": 11860,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-WA",
+      "rows": 88,
+      "sha256": "5992f32dcaebab3f3ba9343d97a669b5c47ab1a275dfd9d59b40a97d4506b4a4"
+    },
+    "supplemental-patient-reported-hospital-matched-WI": {
+      "bytes": 16865,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-WI",
+      "rows": 124,
+      "sha256": "f044757f150668786f56a4a6daa2ea1181a9bfccfe01d8b045e41f9517883e6a"
+    },
+    "supplemental-patient-reported-hospital-matched-WV": {
+      "bytes": 6647,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-WV",
+      "rows": 46,
+      "sha256": "d9019fed020db09b6360cbbdf975ddea8ac730d4c41838c61b8f92560925fa1a"
+    },
+    "supplemental-patient-reported-hospital-matched-WY": {
+      "bytes": 4070,
+      "dataset": "supplemental-patient-reported-hospital",
+      "group": "matched-WY",
+      "rows": 28,
+      "sha256": "97ea362cb18c9d91473e527ac35738e16ae6af3e5150d7455dd5ea6a5122b398"
+    },
+    "supplemental-reh-imaging-hospital-matched-AL": {
+      "bytes": 779,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-AL",
+      "rows": 4,
+      "sha256": "ed40fffecd1c6cb0be651c0a75ff801877a472bf069b2db377f644b6986937fb"
+    },
+    "supplemental-reh-imaging-hospital-matched-AR": {
+      "bytes": 1038,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-AR",
+      "rows": 5,
+      "sha256": "ab263359d78e862dbd5f780e5514a650b96dabd2ecdd67d8013fb5f64ddcf23f"
+    },
+    "supplemental-reh-imaging-hospital-matched-GA": {
+      "bytes": 409,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-GA",
+      "rows": 1,
+      "sha256": "4176234f3ae8c8b013968f6b6482bc865a284debd0d535c6a2aa4744cc694f23"
+    },
+    "supplemental-reh-imaging-hospital-matched-ID": {
+      "bytes": 418,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-ID",
+      "rows": 1,
+      "sha256": "1c49a9b25c17d006c75351c43749ef67fc97bd307815e13c143bdbe63f93516c"
+    },
+    "supplemental-reh-imaging-hospital-matched-KS": {
+      "bytes": 670,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-KS",
+      "rows": 3,
+      "sha256": "7273dcf4ef19ba3c133102e01939ff527910c01db7ca46edc11f97b1dbd881e5"
+    },
+    "supplemental-reh-imaging-hospital-matched-KY": {
+      "bytes": 563,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-KY",
+      "rows": 2,
+      "sha256": "3091943592d485e66c6f672a388ff18a264fab0ddde2a079b62cc1e110f05e53"
+    },
+    "supplemental-reh-imaging-hospital-matched-LA": {
+      "bytes": 446,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-LA",
+      "rows": 1,
+      "sha256": "5982f45ed301dcd363d0f2e52e72b945da4c00fc7b1206bb92f3f638277ded9a"
+    },
+    "supplemental-reh-imaging-hospital-matched-MI": {
+      "bytes": 393,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-MI",
+      "rows": 1,
+      "sha256": "492059c09d9bffa8a4128e6fbdded8be08228cd01a918be04a09a108468708c6"
+    },
+    "supplemental-reh-imaging-hospital-matched-MN": {
+      "bytes": 411,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-MN",
+      "rows": 1,
+      "sha256": "5dbd600779e468872086ad9099b625fb967ff225f0dfbd86dda85bcce44a3fad"
+    },
+    "supplemental-reh-imaging-hospital-matched-MO": {
+      "bytes": 423,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-MO",
+      "rows": 1,
+      "sha256": "84ed2234199dea5a49ad33660694a7f04589386afae65a683d771ad0945689d1"
+    },
+    "supplemental-reh-imaging-hospital-matched-MS": {
+      "bytes": 1210,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-MS",
+      "rows": 7,
+      "sha256": "1b855128c7e9e10a03da18910970a97c08dcff4654e070681b38bbb7fc4c6f32"
+    },
+    "supplemental-reh-imaging-hospital-matched-MT": {
+      "bytes": 417,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-MT",
+      "rows": 1,
+      "sha256": "11c5d472475e2dbc0eb00159f1a4de81e2113aab9b4e542875296a461ddd0e1b"
+    },
+    "supplemental-reh-imaging-hospital-matched-ND": {
+      "bytes": 412,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-ND",
+      "rows": 1,
+      "sha256": "487c9237c5167fc466dce4b6a9f62afadcb9f6e87b56088d5071082832d172f3"
+    },
+    "supplemental-reh-imaging-hospital-matched-NE": {
+      "bytes": 553,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-NE",
+      "rows": 2,
+      "sha256": "b3a013c59756b20bec39f4f48bc90715087a60bbdf423bc6fbbaf3d03d066e54"
+    },
+    "supplemental-reh-imaging-hospital-matched-NM": {
+      "bytes": 421,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-NM",
+      "rows": 1,
+      "sha256": "b15f093cca86b43714fa894e791453c08d1362f67bc5aa7799b75181ac8a7730"
+    },
+    "supplemental-reh-imaging-hospital-matched-NY": {
+      "bytes": 697,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-NY",
+      "rows": 3,
+      "sha256": "31ce565150a34178b81ac4324b2156da69fac3d036753586c93fcc2f453e696c"
+    },
+    "supplemental-reh-imaging-hospital-matched-OK": {
+      "bytes": 1055,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-OK",
+      "rows": 6,
+      "sha256": "b6d405dbf6c7467edb97a14ddbe05eae29570651c2e22669325ab46fbf9d83fb"
+    },
+    "supplemental-reh-imaging-hospital-matched-SD": {
+      "bytes": 436,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-SD",
+      "rows": 1,
+      "sha256": "425d1e5faca2fb48cdd95445b484447c73026c864ba970dba514c2729e6d281b"
+    },
+    "supplemental-reh-imaging-hospital-matched-TN": {
+      "bytes": 564,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-TN",
+      "rows": 2,
+      "sha256": "4f814901a83554a4f2b03736e42a81ed2f49a44bb7e1e29b1ff06982514ebdeb"
+    },
+    "supplemental-reh-imaging-hospital-matched-TX": {
+      "bytes": 814,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-TX",
+      "rows": 4,
+      "sha256": "2505ea5b36a6c77de817bb7da986dd7b6dac5236444c81d4cff3e20b9cbcb5b2"
+    },
+    "supplemental-reh-imaging-hospital-matched-WA": {
+      "bytes": 413,
+      "dataset": "supplemental-reh-imaging-hospital",
+      "group": "matched-WA",
+      "rows": 1,
+      "sha256": "db3252e2576ce8a9d15a27e5eb6c774ea8e2ae5d2b6dd3a40344f06f9e9091f0"
+    },
+    "supplemental-reh-timely-hospital-matched-AL": {
+      "bytes": 2244,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-AL",
+      "rows": 16,
+      "sha256": "6eaa11356e25906af9676ab755f32473ba459b8b06a0b05a4101c1e6dfafc9cd"
+    },
+    "supplemental-reh-timely-hospital-matched-AR": {
+      "bytes": 2760,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-AR",
+      "rows": 20,
+      "sha256": "557eba303b8257967050288349b87ab19dec2d525446474d03275d4053b1823b"
+    },
+    "supplemental-reh-timely-hospital-matched-GA": {
+      "bytes": 1377,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-GA",
+      "rows": 4,
+      "sha256": "e0864e1bf8c59b5043c1a0419354da7ddb491d0e609d886fb0b85cea2987d53e"
+    },
+    "supplemental-reh-timely-hospital-matched-ID": {
+      "bytes": 1379,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-ID",
+      "rows": 4,
+      "sha256": "e897f437b65397c86c56074274b035a848a4db8b77e76253ab2ce153634d77a0"
+    },
+    "supplemental-reh-timely-hospital-matched-KS": {
+      "bytes": 2008,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-KS",
+      "rows": 12,
+      "sha256": "4f0c860c6bcdb294f40dc3b65310c9c2a325f8f956fece69bafd2231c2c07dd5"
+    },
+    "supplemental-reh-timely-hospital-matched-KY": {
+      "bytes": 1708,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-KY",
+      "rows": 8,
+      "sha256": "71f5322369e84260f17290c5fb70b6f64fca99db65b5d3a72e4cc4fc8fdefb04"
+    },
+    "supplemental-reh-timely-hospital-matched-LA": {
+      "bytes": 1414,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-LA",
+      "rows": 4,
+      "sha256": "ac0ef880ba76bd688aaeeef9232d02a294e77bf4e334b16990bd9bbe393fcb0d"
+    },
+    "supplemental-reh-timely-hospital-matched-MI": {
+      "bytes": 1376,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-MI",
+      "rows": 4,
+      "sha256": "f171d3b6c226e963efb30dd720988c4fa23ab4bda2ff316021f673be19110424"
+    },
+    "supplemental-reh-timely-hospital-matched-MN": {
+      "bytes": 1371,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-MN",
+      "rows": 4,
+      "sha256": "ba3d79c79a130407eafa73aeca7a7e1fddfdb055cfbc1d97a0581ea3c6d19571"
+    },
+    "supplemental-reh-timely-hospital-matched-MO": {
+      "bytes": 1408,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-MO",
+      "rows": 4,
+      "sha256": "f08549f821853ceadf2b956857f953b354c67339e1ae4ae51d2359eade25d3e8"
+    },
+    "supplemental-reh-timely-hospital-matched-MS": {
+      "bytes": 3211,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-MS",
+      "rows": 28,
+      "sha256": "5d2bfcf5a22ad12699e099905cfcaabeafcbd44fa48e0d8908d7137a0ad05d44"
+    },
+    "supplemental-reh-timely-hospital-matched-MT": {
+      "bytes": 1353,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-MT",
+      "rows": 4,
+      "sha256": "5989f8578c14e0d78a90489de5a387aeac718eb096759223cfa79b92adf15bd6"
+    },
+    "supplemental-reh-timely-hospital-matched-ND": {
+      "bytes": 1348,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-ND",
+      "rows": 4,
+      "sha256": "0829d76bd6eba2ac5b394603619a32eae4a3010dde5cf54fb9ce2dab4d5d6fc1"
+    },
+    "supplemental-reh-timely-hospital-matched-NE": {
+      "bytes": 1670,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-NE",
+      "rows": 8,
+      "sha256": "cba3f913de1494be05838a67f1fd823bcb537c2db719e4c11a0c5fd05a96f57b"
+    },
+    "supplemental-reh-timely-hospital-matched-NM": {
+      "bytes": 1395,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-NM",
+      "rows": 4,
+      "sha256": "90cf72400fe5947b871d976cea5267c4cf721b43016e56272cbfabd5529f187c"
+    },
+    "supplemental-reh-timely-hospital-matched-NY": {
+      "bytes": 2037,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-NY",
+      "rows": 12,
+      "sha256": "8f3b7e9df4f4dc4b5bca7f656d4fd1cfe0519659e68142b8a288e75db60068ff"
+    },
+    "supplemental-reh-timely-hospital-matched-OK": {
+      "bytes": 2934,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-OK",
+      "rows": 24,
+      "sha256": "48a562adeed0a8e1dbde9f522a38e802f7094d87d25756204b5ed50f2a67e3d6"
+    },
+    "supplemental-reh-timely-hospital-matched-SD": {
+      "bytes": 1414,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-SD",
+      "rows": 4,
+      "sha256": "883e768d13a1c2ba70fca6c623ccbb110c201d8e5978784718eef9697e34c965"
+    },
+    "supplemental-reh-timely-hospital-matched-TN": {
+      "bytes": 1720,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-TN",
+      "rows": 8,
+      "sha256": "201e25746c4e4fbeff3c438c4803d1bcd7f60a1833538ce0647c76f03ae1ac69"
+    },
+    "supplemental-reh-timely-hospital-matched-TX": {
+      "bytes": 2313,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-TX",
+      "rows": 16,
+      "sha256": "034aa5165223f0eac4c681ee0e63e570414e764a923f49c191c0db028a71d3cd"
+    },
+    "supplemental-reh-timely-hospital-matched-WA": {
+      "bytes": 1349,
+      "dataset": "supplemental-reh-timely-hospital",
+      "group": "matched-WA",
+      "rows": 4,
+      "sha256": "a916da57654b3fcee98cf594c61f0078f68d4a9445b9e155905420dd79c56336"
+    },
+    "supplemental-reh-timely-national-all": {
+      "bytes": 2804,
+      "dataset": "supplemental-reh-timely-national",
+      "group": "all",
+      "rows": 8,
+      "sha256": "ba1fe96baa49e201e81415dae2c4b952724ec95fa512ad057bb5a22c725e54ae"
+    },
+    "supplemental-reh-unplanned-hospital-matched-AL": {
+      "bytes": 838,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-AL",
+      "rows": 4,
+      "sha256": "18c1a120a6b35e3209c84314bcea115314bd526d0dad4ff646ac236a00372304"
+    },
+    "supplemental-reh-unplanned-hospital-matched-AR": {
+      "bytes": 1088,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-AR",
+      "rows": 5,
+      "sha256": "cdfe5ddbef44f4241d03dc62b9b8af7cb1d16689bd96e69635fa1cb4bad7148b"
+    },
+    "supplemental-reh-unplanned-hospital-matched-GA": {
+      "bytes": 452,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-GA",
+      "rows": 1,
+      "sha256": "0bb6770c96e74f99d3fa2fe684aaa58a40f5167bb50e7532016b496a079aae6d"
+    },
+    "supplemental-reh-unplanned-hospital-matched-ID": {
+      "bytes": 461,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-ID",
+      "rows": 1,
+      "sha256": "06106e6b09a273ed65db7c261da4274d68b79e6b8abe86e2add900b05cd79771"
+    },
+    "supplemental-reh-unplanned-hospital-matched-KS": {
+      "bytes": 786,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-KS",
+      "rows": 3,
+      "sha256": "661ea26686896478cd5ae59124866c6db9e942cbd1192428a240dfd8e4cd1563"
+    },
+    "supplemental-reh-unplanned-hospital-matched-KY": {
+      "bytes": 645,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-KY",
+      "rows": 2,
+      "sha256": "f313590b3c11d7fbfba45196a82de62be2f9676de7ae7ff5970130b438ea60fc"
+    },
+    "supplemental-reh-unplanned-hospital-matched-LA": {
+      "bytes": 489,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-LA",
+      "rows": 1,
+      "sha256": "9ade287c2635f7f62c188ed493e4e04a71165f1c38afc69fa00fe3c1adb3490a"
+    },
+    "supplemental-reh-unplanned-hospital-matched-MI": {
+      "bytes": 481,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-MI",
+      "rows": 1,
+      "sha256": "56b069de1348c280181b874d204bab740357b340d027b6ac0474fe903354302d"
+    },
+    "supplemental-reh-unplanned-hospital-matched-MN": {
+      "bytes": 454,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-MN",
+      "rows": 1,
+      "sha256": "8afe325df5dc4a674060656fbe44fd3b350674e023c3065dc70469ec7a7272d7"
+    },
+    "supplemental-reh-unplanned-hospital-matched-MO": {
+      "bytes": 477,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-MO",
+      "rows": 1,
+      "sha256": "55421a1355a3d59bc0281ed2ab489d30fb1ed1e32eab5a2a333140b1c49c3ee6"
+    },
+    "supplemental-reh-unplanned-hospital-matched-MS": {
+      "bytes": 1291,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-MS",
+      "rows": 7,
+      "sha256": "fc1e19f15853e149cba7c32fdce8409e62cb02c8bdb77ca94821ea6531c6d45e"
+    },
+    "supplemental-reh-unplanned-hospital-matched-MT": {
+      "bytes": 460,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-MT",
+      "rows": 1,
+      "sha256": "078653f08804552fbfa9fa65966ec0a7c4bedbddf96e1e7216ea0731a1fb5bf6"
+    },
+    "supplemental-reh-unplanned-hospital-matched-ND": {
+      "bytes": 455,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-ND",
+      "rows": 1,
+      "sha256": "1bede28dbc26be73ca6980b618e5737540b51bcda46843943853881911430549"
+    },
+    "supplemental-reh-unplanned-hospital-matched-NE": {
+      "bytes": 600,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-NE",
+      "rows": 2,
+      "sha256": "8b5ce8368fab4209991383fd3ec53eab10106ce883ccca5ea534672a46737fc6"
+    },
+    "supplemental-reh-unplanned-hospital-matched-NM": {
+      "bytes": 475,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-NM",
+      "rows": 1,
+      "sha256": "d34660da00071f38754d523a7ee15158fec3e07454f9efe7eb54d53d95511ff3"
+    },
+    "supplemental-reh-unplanned-hospital-matched-NY": {
+      "bytes": 752,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-NY",
+      "rows": 3,
+      "sha256": "7a86e5ae22a6a9bd33e9522ffe23c7eaa8cfdd5d2532ccaa339530e32e6c05f9"
+    },
+    "supplemental-reh-unplanned-hospital-matched-OK": {
+      "bytes": 1150,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-OK",
+      "rows": 6,
+      "sha256": "115758823e46cfc0ced9eeaaef59205bbe3131c5a67ebd7f118da6cbdc6b9387"
+    },
+    "supplemental-reh-unplanned-hospital-matched-SD": {
+      "bytes": 479,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-SD",
+      "rows": 1,
+      "sha256": "b75e84b1ab1afd4b4f6ba14353852a880e601fb94c83fb185457db494f2aa849"
+    },
+    "supplemental-reh-unplanned-hospital-matched-TN": {
+      "bytes": 605,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-TN",
+      "rows": 2,
+      "sha256": "ce4b1c8f4b5458eed5ecab5a8b95f96bc984f6440ee5ab46e78ba3cf90081d8f"
+    },
+    "supplemental-reh-unplanned-hospital-matched-TX": {
+      "bytes": 868,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-TX",
+      "rows": 4,
+      "sha256": "f3fbec92665abfd937da956fee08ac6c5e35f27bff30308772b291b27e73fb13"
+    },
+    "supplemental-reh-unplanned-hospital-matched-WA": {
+      "bytes": 456,
+      "dataset": "supplemental-reh-unplanned-hospital",
+      "group": "matched-WA",
+      "rows": 1,
+      "sha256": "8e9e2d3bb6e5a016f6834f8e5c27e6b0ec9616da22c05d81a56359e65ad72d47"
+    },
+    "supplemental-reh-unplanned-national-all": {
+      "bytes": 355,
+      "dataset": "supplemental-reh-unplanned-national",
+      "group": "all",
+      "rows": 1,
+      "sha256": "605580bffe7356fee5494ac93ffee3e5db0a0040b815448cb2bc0a40f5f5471c"
+    }
+  },
+  "sources": {
+    "supplemental-interoperability-hospital": {
+      "dataset_id": "f4ga-b9gx",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "CEHRT ID",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native reported certification identifier"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Meets criteria for promoting interoperability of EHRs",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "publisher-reported categorical literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "hospital reported interoperability criteria and CEHRT identifier for reporting period",
+      "source_sha256": "4909adab27c886686b2f98be1a8f4f260cc00976f00de2f948d7e129b7a68313",
+      "source_url": "https://data.cms.gov/provider-data/dataset/f4ga-b9gx",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "supplemental-maternal-hospital": {
+      "dataset_id": "nrdb-3fcy",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Category",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher-reported categorical literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Sample",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "publisher count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "hospital maternal health measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "hospital maternal health measure and reporting period",
+      "source_sha256": "bdb6a60ede8f1d25c08bad267dbf4076468fcc112a0480cb56f8a56018143918",
+      "source_url": "https://data.cms.gov/provider-data/dataset/nrdb-3fcy",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "supplemental-patient-reported-hospital": {
+      "dataset_id": "mxtu-43qs",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Voluntary_Reporting",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher-reported categorical literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "hospital aggregate patient-reported outcome performance measure and reporting period",
+      "source_sha256": "4d648a8c257ef0ae978192c7cae6b1d5c06d6365cd3f6cf50e021d3515ac6d51",
+      "source_url": "https://data.cms.gov/provider-data/dataset/mxtu-43qs",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "supplemental-reh-imaging-hospital": {
+      "dataset_id": "7peb-i4pi",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "rural emergency hospital outpatient imaging measure and reporting period",
+      "source_sha256": "a268db0ded46e5f2ce2f2166b2b68a12203d471509933d7505ba38f351983d2e",
+      "source_url": "https://data.cms.gov/provider-data/dataset/7peb-i4pi",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "supplemental-reh-timely-hospital": {
+      "dataset_id": "97xg-v3wv",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Condition",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Sample",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "publisher count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "rural emergency hospital timely care measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "rural emergency hospital timely care measure and reporting period",
+      "source_sha256": "c7eaf7eb30d476b6595177e7e76b3b0c457477d8d44a0fbd811a813d6e91a6a3",
+      "source_url": "https://data.cms.gov/provider-data/dataset/97xg-v3wv",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "supplemental-reh-timely-national": {
+      "dataset_id": "d2k3-k3ac",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "national rural emergency hospital timely care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "national rural emergency hospital timely care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Condition",
+          "grain": "national rural emergency hospital timely care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Category",
+          "grain": "national rural emergency hospital timely care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "publisher-reported categorical literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "national rural emergency hospital timely care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "national rural emergency hospital timely care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "national rural emergency hospital timely care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "national rural emergency hospital timely care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "national rural emergency hospital timely care benchmark",
+      "source_sha256": "5674e55601919fa13ed7f2ae89e17eaf2c9b0a6eed8e4b4242cfe7042df5ce6a",
+      "source_url": "https://data.cms.gov/provider-data/dataset/d2k3-k3ac",
+      "withheld_fields": []
+    },
+    "supplemental-reh-unplanned-hospital": {
+      "dataset_id": "zez1-ka2w",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Compared to National",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher-reported categorical literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Denominator",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "publisher count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Lower Estimate",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Higher Estimate",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "rural emergency hospital unplanned visit measure and reporting period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "rural emergency hospital unplanned visit measure and reporting period",
+      "source_sha256": "08ef87fe8c8b116e2f32ba53fbdf0c2c79abf38334bb1a750190749a2ff138d4",
+      "source_url": "https://data.cms.gov/provider-data/dataset/zez1-ka2w",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "supplemental-reh-unplanned-national": {
+      "dataset_id": "uk3n-au7a",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "National Rate",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "measure-specific literal; retain original precision and unit pending exact measure dictionary qualification"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Hospitals Worse",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "publisher count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Hospitals Same",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "publisher count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Hospitals Better",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Hospitals Too Few",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "national rural emergency hospital unplanned visit benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "national rural emergency hospital unplanned visit benchmark",
+      "source_sha256": "f296d65d98bfa2fe71d58054d30c74f197a9db02213d968a032373ffb6bbdb08",
+      "source_url": "https://data.cms.gov/provider-data/dataset/uk3n-au7a",
+      "withheld_fields": []
+    }
+  },
+  "summary": {
+    "supplemental-interoperability-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 4623
+      },
+      "distinct_exact_directory_candidates": 4623,
+      "distinct_measure_literals": 0,
+      "distinct_reported_provider_keys": 4623,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 4623
+        },
+        "CEHRT ID": {
+          "not_available": 476,
+          "reported_literal": 4147
+        },
+        "City/Town": {
+          "reported_literal": 4623
+        },
+        "County/Parish": {
+          "reported_literal": 4623
+        },
+        "End Date": {
+          "reported_literal": 4623
+        },
+        "Facility ID": {
+          "reported_literal": 4623
+        },
+        "Facility Name": {
+          "reported_literal": 4623
+        },
+        "Meets criteria for promoting interoperability of EHRs": {
+          "blank": 647,
+          "reported_literal": 3976
+        },
+        "Start Date": {
+          "reported_literal": 4623
+        },
+        "State": {
+          "reported_literal": 4623
+        },
+        "ZIP Code": {
+          "reported_literal": 4623
+        }
+      },
+      "literal_sha256": "9435828a46fc6fa945c68f1feae570e66633992913ffd0a683cf0ee8488993a0",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 4623,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 11,
+      "rows": 4623
+    },
+    "supplemental-maternal-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 17945
+      },
+      "distinct_exact_directory_candidates": 4655,
+      "distinct_measure_literals": 4,
+      "distinct_reported_provider_keys": 4655,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 17945
+        },
+        "Category": {
+          "not_applicable": 9085,
+          "not_available": 4140,
+          "reported_literal": 4720
+        },
+        "City/Town": {
+          "reported_literal": 17945
+        },
+        "County/Parish": {
+          "reported_literal": 17945
+        },
+        "End Date": {
+          "reported_literal": 17945
+        },
+        "Facility ID": {
+          "reported_literal": 17945
+        },
+        "Facility Name": {
+          "reported_literal": 17945
+        },
+        "Footnote": {
+          "blank": 10539,
+          "reported_literal": 7406
+        },
+        "Measure ID": {
+          "reported_literal": 17945
+        },
+        "Measure Name": {
+          "reported_literal": 17945
+        },
+        "Sample": {
+          "not_applicable": 4655,
+          "not_available": 6388,
+          "reported_literal": 6902
+        },
+        "Score": {
+          "not_available": 7406,
+          "reported_literal": 10539
+        },
+        "Start Date": {
+          "reported_literal": 17945
+        },
+        "State": {
+          "reported_literal": 17945
+        },
+        "ZIP Code": {
+          "reported_literal": 17945
+        }
+      },
+      "literal_sha256": "0759addfa4b95fecf4c1395fe8d4251eb78a98f4ea0e71df4494e79a73621a54",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 17945,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 15,
+      "rows": 17945
+    },
+    "supplemental-patient-reported-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 4623
+      },
+      "distinct_exact_directory_candidates": 4623,
+      "distinct_measure_literals": 1,
+      "distinct_reported_provider_keys": 4623,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 4623
+        },
+        "City/Town": {
+          "reported_literal": 4623
+        },
+        "County/Parish": {
+          "reported_literal": 4623
+        },
+        "End Date": {
+          "reported_literal": 4623
+        },
+        "Facility ID": {
+          "reported_literal": 4623
+        },
+        "Facility Name": {
+          "reported_literal": 4623
+        },
+        "Footnote": {
+          "reported_literal": 4623
+        },
+        "Measure ID": {
+          "reported_literal": 4623
+        },
+        "Measure Name": {
+          "reported_literal": 4623
+        },
+        "Score": {
+          "not_available": 4623
+        },
+        "Start Date": {
+          "reported_literal": 4623
+        },
+        "State": {
+          "reported_literal": 4623
+        },
+        "Voluntary_Reporting": {
+          "not_available": 4623
+        },
+        "ZIP Code": {
+          "reported_literal": 4623
+        }
+      },
+      "literal_sha256": "6c52d2da7d1ba9d92f7172716e306b69c9bc39d19cd1584db96c4fe189df9abf",
+      "period_counts": [
+        {
+          "end": "2024-06-30",
+          "rows": 4623,
+          "start": "2023-07-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 14,
+      "rows": 4623
+    },
+    "supplemental-reh-imaging-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 49
+      },
+      "distinct_exact_directory_candidates": 49,
+      "distinct_measure_literals": 1,
+      "distinct_reported_provider_keys": 49,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 49
+        },
+        "City/Town": {
+          "reported_literal": 49
+        },
+        "County/Parish": {
+          "reported_literal": 49
+        },
+        "End Date": {
+          "reported_literal": 49
+        },
+        "Facility ID": {
+          "reported_literal": 49
+        },
+        "Facility Name": {
+          "reported_literal": 49
+        },
+        "Footnote": {
+          "blank": 13,
+          "reported_literal": 36
+        },
+        "Measure ID": {
+          "reported_literal": 49
+        },
+        "Measure Name": {
+          "reported_literal": 49
+        },
+        "Score": {
+          "not_available": 36,
+          "reported_literal": 13
+        },
+        "Start Date": {
+          "reported_literal": 49
+        },
+        "State": {
+          "reported_literal": 49
+        },
+        "ZIP Code": {
+          "reported_literal": 49
+        }
+      },
+      "literal_sha256": "49c1ed11cad006eb920e19562d874343a0059f8112290a79831dbe82ebe5491b",
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 49,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 13,
+      "rows": 49
+    },
+    "supplemental-reh-timely-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 196
+      },
+      "distinct_exact_directory_candidates": 49,
+      "distinct_measure_literals": 4,
+      "distinct_reported_provider_keys": 49,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 196
+        },
+        "City/Town": {
+          "reported_literal": 196
+        },
+        "Condition": {
+          "reported_literal": 196
+        },
+        "County/Parish": {
+          "reported_literal": 196
+        },
+        "End Date": {
+          "reported_literal": 196
+        },
+        "Facility ID": {
+          "reported_literal": 196
+        },
+        "Facility Name": {
+          "reported_literal": 196
+        },
+        "Footnote": {
+          "blank": 93,
+          "reported_literal": 103
+        },
+        "Measure ID": {
+          "reported_literal": 196
+        },
+        "Measure Name": {
+          "reported_literal": 196
+        },
+        "Sample": {
+          "not_available": 70,
+          "reported_literal": 126
+        },
+        "Score": {
+          "not_available": 70,
+          "reported_literal": 126
+        },
+        "Start Date": {
+          "reported_literal": 196
+        },
+        "State": {
+          "reported_literal": 196
+        },
+        "ZIP Code": {
+          "reported_literal": 196
+        }
+      },
+      "literal_sha256": "92df40dc542a4fdae2ab25f17ffd0b31c9310984ba552ed5aba89238b7ce40e7",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 196,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 15,
+      "rows": 196
+    },
+    "supplemental-reh-timely-national": {
+      "association_states": {
+        "not_provider_grain": 8
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 8,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "Category": {
+          "reported_literal": 8
+        },
+        "Condition": {
+          "reported_literal": 8
+        },
+        "End Date": {
+          "reported_literal": 8
+        },
+        "Footnote": {
+          "blank": 8
+        },
+        "Measure ID": {
+          "reported_literal": 8
+        },
+        "Measure Name": {
+          "reported_literal": 8
+        },
+        "Score": {
+          "reported_literal": 8
+        },
+        "Start Date": {
+          "reported_literal": 8
+        }
+      },
+      "literal_sha256": "0d7933c1d9d8be058287a76122346646142d640af7aa11cb6d2385b643ee3c46",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 8,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 8,
+      "rows": 8
+    },
+    "supplemental-reh-unplanned-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 49
+      },
+      "distinct_exact_directory_candidates": 49,
+      "distinct_measure_literals": 1,
+      "distinct_reported_provider_keys": 49,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 49
+        },
+        "City/Town": {
+          "reported_literal": 49
+        },
+        "Compared to National": {
+          "not_available": 45,
+          "reported_literal": 4
+        },
+        "County/Parish": {
+          "reported_literal": 49
+        },
+        "Denominator": {
+          "not_available": 48,
+          "reported_literal": 1
+        },
+        "End Date": {
+          "reported_literal": 49
+        },
+        "Facility ID": {
+          "reported_literal": 49
+        },
+        "Facility Name": {
+          "reported_literal": 49
+        },
+        "Footnote": {
+          "blank": 1,
+          "reported_literal": 48
+        },
+        "Higher Estimate": {
+          "not_available": 48,
+          "reported_literal": 1
+        },
+        "Lower Estimate": {
+          "not_available": 48,
+          "reported_literal": 1
+        },
+        "Measure ID": {
+          "reported_literal": 49
+        },
+        "Measure Name": {
+          "reported_literal": 49
+        },
+        "Score": {
+          "not_available": 48,
+          "reported_literal": 1
+        },
+        "Start Date": {
+          "reported_literal": 49
+        },
+        "State": {
+          "reported_literal": 49
+        },
+        "ZIP Code": {
+          "reported_literal": 49
+        }
+      },
+      "literal_sha256": "dec15f2d3930f3f820522b983285ba5497522c6d859bed851c9dded5d8e3178f",
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 49,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 17,
+      "rows": 49
+    },
+    "supplemental-reh-unplanned-national": {
+      "association_states": {
+        "not_provider_grain": 1
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 1,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 1
+        },
+        "Footnote": {
+          "reported_literal": 1
+        },
+        "Measure ID": {
+          "reported_literal": 1
+        },
+        "Measure Name": {
+          "reported_literal": 1
+        },
+        "National Rate": {
+          "not_available": 1
+        },
+        "Number of Hospitals Better": {
+          "reported_literal": 1
+        },
+        "Number of Hospitals Same": {
+          "reported_literal": 1
+        },
+        "Number of Hospitals Too Few": {
+          "reported_literal": 1
+        },
+        "Number of Hospitals Worse": {
+          "reported_literal": 1
+        },
+        "Start Date": {
+          "reported_literal": 1
+        }
+      },
+      "literal_sha256": "0cdf82e5e5fa0d840220782a866d8720a1d3b2fc399566cb53456e0a411b21fc",
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 1,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 10,
+      "rows": 1
+    }
+  }
+}
