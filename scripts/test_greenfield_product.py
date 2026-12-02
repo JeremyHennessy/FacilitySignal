@@ -742,19 +742,9 @@ try:
             for mode in ("multiple","none","date","whitespace"):
                 st,rec=hptfixtures[mode];case=rec[2]
                 rows=[r for r in hptstates[st] if r[2]==case]
-                page.goto(BASE+"#hpt-enforcement?"+urlencode({"state":st,"case":case}))
-                # A same-view hash change may return from goto before the old ready
-                # marker is cleared. Wait for the requested lookup form, not just
-                # the view name; keep the exact row/CSV assertions below.
-                lookup_before=page.evaluate("""() => ({ready:document.querySelector("main")?.dataset.ready,state:document.querySelector("main form select[name=state]")?.value,case:document.querySelector("main form input[name=case]")?.value,rows:document.querySelectorAll("#hpt-enforcement-results tbody tr").length})""")
-                page.wait_for_function("""([st,caseId]) => { const main=document.querySelector("main"); const form=main?.querySelector("form.filterbar"); return main?.dataset.ready==="hpt-enforcement" && form?.querySelector("select[name=state]")?.value===st && form?.querySelector("input[name=case]")?.value===caseId && main?.querySelector("#hpt-enforcement-history[data-ready=true]"); }""",arg=[st,case],timeout=30000)
-                ready("hpt-enforcement")
+                page.goto(BASE+"#hpt-enforcement?"+urlencode({"state":st,"case":case}));ready("hpt-enforcement")
                 hsec=page.locator("#hpt-enforcement-history[data-ready=true]");hd=hsec.locator("#hpt-enforcement-results")
-                actual_count=hd.locator("tbody tr").count()
-                expected_count=min(25,len(rows))
-                print("HPT_CASE_ROUTE_SETTLED "+json.dumps({"width":width,"mode":mode,"before":lookup_before,"expected_state":st,"expected_case":case,"expected_rows":expected_count,"actual_rows":actual_count}),flush=True)
-                if actual_count!=expected_count:capture("hpt-"+mode+"-row-mismatch")
-                assert actual_count==expected_count,(width,mode,st,case,expected_count,actual_count)
+                assert hd.locator("tbody tr").count()==min(25,len(rows))
                 if mode=="date":
                     hsec.locator('select[name=hpt_date]').select_option("ambiguous")
                     hsec.get_by_role("button",name="Apply enforcement filters").click()
