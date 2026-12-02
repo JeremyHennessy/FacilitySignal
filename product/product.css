@@ -28,3 +28,6 @@ main{max-width:none;margin:auto;padding:clamp(20px,3.6vw,48px);min-height:70vh;d
 #research-coverage .clinical-coverage-family .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
 #research-coverage .clinical-coverage-family .facts dd strong{font-size:clamp(1.15rem,1.35vw,1.55rem)}
 #research-coverage .clinical-coverage-family .facts dd small{font-size:.76rem}
+
+/* Payment record detail only: prevent narrow two-column provenance word fragmentation. */
+@media(max-width:650px){.payment-row-details>section>.facts{grid-template-columns:minmax(0,1fr)}}

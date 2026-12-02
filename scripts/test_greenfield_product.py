@@ -1536,6 +1536,7 @@ try:
                 for i,v in enumerate(expected[0][1]):
                     assert cells.nth(i).locator("td").nth(0).inner_text()==payfields[k][i]
                     assert cells.nth(i).locator("td").nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+                assert result.locator(".payment-row-details > section > .facts").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(\' \').length")== (1 if width<=650 else 2)
                 result.locator(".payment-row-details").scroll_into_view_if_needed();capture("payment-dossier-"+k)
             page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":payabsent[2],"ccn":payabsent[1]}));ready("facility")
             assert page.locator("#hospital-payment[data-ready=true]").get_by_text("No matching payment source rows for this hospital",exact=False).count()==1
@@ -1553,6 +1554,7 @@ try:
                 if expected:
                     result.get_by_role("button",name="View payment source row "+str(expected[0][0]),exact=True).click()
                     assert result.locator(".payment-row-details > section > .table-scroll tbody tr").count()==len(payfields[k])
+                    assert result.locator(".payment-row-details > section > .facts").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(\' \').length")== (1 if width<=650 else 2)
                     result.locator(".payment-row-details").scroll_into_view_if_needed();capture("payment-research-"+k)
                 if k=="payment-mspb-precision":
                     assert result.locator(".payment-row-details").get_by_text("CCN only; no reported state or qualified directory association",exact=True).count()==1
