@@ -1,0 +1,148 @@
+{
+  "format_version": 1,
+  "source_edition": "2026-11-12",
+  "workflow_run": 46966767560,
+  "main_commit": "0a58c31d63718ae6a51dfd0407159d10e41766fd",
+  "receipt_zip_hashes_verified": true,
+  "exact_archive_readback_receipts_equal": true,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation": true,
+  "public_promotion": false,
+  "public_field_qualification": "PENDING; ASC source NPI literals private; no inferred organizational or hospital links.",
+  "datasets": {
+    "catalog-asc-quality-facility": {
+      "dataset_id": "4jcv-atw7",
+      "rows": 5786,
+      "columns": 47,
+      "private_exact_fields": 47,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 5686,
+      "association_states": {
+        "asc_directory_not_qualified": 5784,
+        "unqualified_reported_key": 2
+      },
+      "source": "1b3dd72de9e291b7b73845119499b62a8dfb09d8bc4243a6d6c78568a7635b14",
+      "literal": "c7fb65d657fbac13af981a977e302b169465d9778c974540647b0bc8bdfcf292",
+      "db": "0e7885707ea1dad8cedd3d69e8537b5324bd366a7eb6a870d42cbc4ec2413a0d",
+      "audit": "f03b3a2c3c9f2503cdaa6fad110e4cb6f442af30857aa1db49e9bcd83cc38060",
+      "archive": 15653595967,
+      "archive_sha256": "beab8ab81651901c3dab491bcaaa52167d93796ee938018f3ac99321acbb772d",
+      "readback": 15652561757,
+      "readback_sha256": "187fd28707de309c9491263b6491bb68ad6447b97e00828bb32b6ce90e017cf3",
+      "phone_presence_states": null,
+      "payload_bytes": 4213813
+    },
+    "catalog-asc-quality-national": {
+      "dataset_id": "wue8-3vwe",
+      "rows": 1,
+      "columns": 37,
+      "private_exact_fields": 37,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 1
+      },
+      "source": "7ae70aae0d681662c57bb73f57e5e3864bb3d7e02bcb7e2adb8f379e1d5a9459",
+      "literal": "719be7f334f770b0b83cf53d866f1c36cdd8087c3cfc5cbd54f53a8878f24968",
+      "db": "7abadb8b87d3b72a163a290fe28e14a5e488bc37f6fc695953d5be7df01e22f1",
+      "audit": "fd70ec8ca1dfefe169d3c0419176e038f1d6405cde2bfd6ed93e36e8d50327c9",
+      "archive": 15653185976,
+      "archive_sha256": "2c02de0e886ecf54f5a2d5366fbb654961eb8629c81aecc6f56be02f8208a8dd",
+      "readback": 15653810955,
+      "readback_sha256": "7eeb060231d54819748683b7c758570cd47839d55c92974d71d586556f1b6206",
+      "phone_presence_states": null,
+      "payload_bytes": 101980
+    },
+    "catalog-asc-quality-state": {
+      "dataset_id": "axe7-s95e",
+      "rows": 54,
+      "columns": 34,
+      "private_exact_fields": 34,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 54
+      },
+      "source": "f6bca00b089a34b0b7d50fb59482bce296d20f41afec5feb0e48b6f7c7516d6c",
+      "literal": "753a6b4aef4d2ef33b8be20492a507c2d0b47e21ee80b310a603b456dc1f8eb2",
+      "db": "8a0834103b5824026a6b0177dea0e21f3df30eeb05d179c44ccfe782544da550",
+      "audit": "2b5547c96765bfbcbfabd90d4dd903b88317640785f3d6918b9a9fd946869cef",
+      "archive": 15653875828,
+      "archive_sha256": "03819785a65e6cfe2a68a1cba0dd0bac0bac3b4a88cfc984b0cbf67ef24b72e7",
+      "readback": 15654100925,
+      "readback_sha256": "7fe0ee461fc8ec8b1f651f1e0af35bf4477951764a7a34b2428ab95a578f5d88",
+      "phone_presence_states": null,
+      "payload_bytes": 119301
+    },
+    "catalog-data-updates": {
+      "dataset_id": "bzsr-4my4",
+      "rows": 1305,
+      "columns": 4,
+      "private_exact_fields": 4,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 1305
+      },
+      "source": "7c5d19a3fe5c3b4c77aa790e70e555b369e40b88b31214243050c71869b493d0",
+      "literal": "358bbb291b18349e749832f45e6877ff8131913a3fc5cc83ca0df0f6a84441bb",
+      "db": "53fd2eeacfee7d8df2a71788df117fa15753604d0fa61e2ab90eae83f4e1f7fa",
+      "audit": "d1157b7d891c006621a915cb9b4b679a0f9a47e4597ddc34495b568c2ed8f58c",
+      "archive": 15652401843,
+      "archive_sha256": "24715862f5d81f11e310edb723bed6e9b5b0c42cf3dd4e0b820b7088480cdfd6",
+      "readback": 15653961018,
+      "readback_sha256": "d630b94d4dd5ac85be599cd5b9bdf64a5830ce16043337c829f8f4bd6ade1c08",
+      "phone_presence_states": null,
+      "payload_bytes": 510364
+    },
+    "catalog-ipf-facility": {
+      "dataset_id": "q9vs-r7wp",
+      "rows": 1411,
+      "columns": 78,
+      "private_exact_fields": 78,
+      "public_fields": null,
+      "providers": 1410,
+      "reported_provider_keys": 1411,
+      "association_states": {
+        "no_exact_ccn_state_candidate": 1,
+        "one_exact_ccn_state_candidate": 1410
+      },
+      "source": "4fd4cb5df839f1ee32e6bf8df297a1563b0bb8589c6c68681d67e4b8a99b4917",
+      "literal": "b66e210e60fd0114f60565fa52cc72298f68508270825e66459e787c2ff68201",
+      "db": "2304975fc2ac597614543ae4f68051d63f0676d6c7fb866140be4bac5ad971de",
+      "audit": "7c3be815ea526f91f751787f0215d75762e3c2f0a8085785f552dd82e3970992",
+      "archive": 15652956225,
+      "archive_sha256": "5c20d9c5d4e631ac18bc8c3d8f36bb6f37fd68ad06da21a11e0ee43995412869",
+      "readback": 15654240977,
+      "readback_sha256": "9b29e9b8fe74c0aa04e6ecea2042a0e30bfda0ea7fc082576aab83600a032d09",
+      "phone_presence_states": null,
+      "payload_bytes": 4250471
+    },
+    "catalog-ipf-state": {
+      "dataset_id": "dc76-gh7x",
+      "rows": 52,
+      "columns": 44,
+      "private_exact_fields": 44,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 52
+      },
+      "source": "c9cfe197885065b15bdb393dd862eac721fab01359ce15191e280a1199c57b44",
+      "literal": "e320fb2565038b3f6251ae8a420b107942b7dd1c05dce709f1f64e062242ce11",
+      "db": "237d1bbf1b178abc6c41833990e877a754a9b29b13e1b0c33a0967e9840a239e",
+      "audit": "2fadee059b1e5df32762b7b63920f6f2485a2210000f09bf69205aeb2ccc0aa4",
+      "archive": 15654201366,
+      "archive_sha256": "4e88b06ddf34a518a569c298fe008818947ef20106c23828d1c76629d1313835",
+      "readback": 15652072463,
+      "readback_sha256": "a487a9ce9ea71df386842f73690baa77758c0ab1c2e1f3672289df0d1770e733",
+      "phone_presence_states": null,
+      "payload_bytes": 229112
+    }
+  }
+}
