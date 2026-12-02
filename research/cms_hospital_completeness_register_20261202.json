@@ -824,7 +824,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 11,
       "archive_evidence": {
@@ -839,6 +839,15 @@
           "one_exact_ccn_state_candidate": 11
         },
         "reported_provider_keys": 11
+      },
+      "delivery_verified_rows": 11,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 11,
+        "live_acceptance": false
       }
     },
     {
@@ -951,7 +960,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -966,6 +975,15 @@
           "not_provider_grain": 1
         },
         "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 1,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 1,
+        "live_acceptance": false
       }
     },
     {
@@ -1339,7 +1357,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 49,
       "archive_evidence": {
@@ -1354,6 +1372,15 @@
           "one_exact_ccn_state_candidate": 49
         },
         "reported_provider_keys": 49
+      },
+      "delivery_verified_rows": 49,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+        "delivery_rows": 49,
+        "live_acceptance": false
       }
     },
     {
@@ -1418,7 +1445,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 196,
       "archive_evidence": {
@@ -1433,6 +1460,15 @@
           "one_exact_ccn_state_candidate": 196
         },
         "reported_provider_keys": 49
+      },
+      "delivery_verified_rows": 196,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+        "delivery_rows": 196,
+        "live_acceptance": false
       }
     },
     {
@@ -1497,7 +1533,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1512,6 +1548,15 @@
           "not_provider_grain": 84
         },
         "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 84,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 84,
+        "live_acceptance": false
       }
     },
     {
@@ -1842,7 +1887,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1857,6 +1902,15 @@
           "not_provider_grain": 8
         },
         "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 8,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+        "delivery_rows": 8,
+        "live_acceptance": false
       }
     },
     {
@@ -2032,7 +2086,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 4623,
       "archive_evidence": {
@@ -2047,6 +2101,15 @@
           "one_exact_ccn_state_candidate": 4623
         },
         "reported_provider_keys": 4623
+      },
+      "delivery_verified_rows": 4623,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+        "delivery_rows": 4623,
+        "live_acceptance": false
       }
     },
     {
@@ -2176,7 +2239,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 1177,
       "archive_evidence": {
@@ -2191,6 +2254,15 @@
           "one_exact_ccn_state_candidate": 1177
         },
         "reported_provider_keys": 11
+      },
+      "delivery_verified_rows": 1177,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 1177,
+        "live_acceptance": false
       }
     },
     {
@@ -2212,7 +2284,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2227,6 +2299,15 @@
           "not_provider_grain": 4
         },
         "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 4,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 4,
+        "live_acceptance": false
       }
     },
     {
@@ -2291,7 +2372,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 319,
       "archive_evidence": {
@@ -2306,6 +2387,15 @@
           "one_exact_ccn_state_candidate": 319
         },
         "reported_provider_keys": 11
+      },
+      "delivery_verified_rows": 319,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 319,
+        "live_acceptance": false
       }
     },
     {
@@ -2349,7 +2439,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 4623,
       "archive_evidence": {
@@ -2364,6 +2454,15 @@
           "one_exact_ccn_state_candidate": 4623
         },
         "reported_provider_keys": 4623
+      },
+      "delivery_verified_rows": 4623,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+        "delivery_rows": 4623,
+        "live_acceptance": false
       }
     },
     {
@@ -2385,7 +2484,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 17945,
       "archive_evidence": {
@@ -2400,6 +2499,15 @@
           "one_exact_ccn_state_candidate": 17945
         },
         "reported_provider_keys": 4655
+      },
+      "delivery_verified_rows": 17945,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+        "delivery_rows": 17945,
+        "live_acceptance": false
       }
     },
     {
@@ -2533,7 +2641,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2548,6 +2656,15 @@
           "not_provider_grain": 4704
         },
         "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 4704,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 4704,
+        "live_acceptance": false
       }
     },
     {
@@ -2569,7 +2686,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2584,6 +2701,15 @@
           "not_provider_grain": 4
         },
         "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 4,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 4,
+        "live_acceptance": false
       }
     },
     {
@@ -2605,7 +2731,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 44,
       "archive_evidence": {
@@ -2620,6 +2746,15 @@
           "one_exact_ccn_state_candidate": 44
         },
         "reported_provider_keys": 11
+      },
+      "delivery_verified_rows": 44,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 44,
+        "live_acceptance": false
       }
     },
     {
@@ -3001,7 +3136,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -3016,6 +3151,15 @@
           "not_provider_grain": 1
         },
         "reported_provider_keys": 0
+      },
+      "delivery_verified_rows": 1,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+        "delivery_rows": 1,
+        "live_acceptance": false
       }
     },
     {
@@ -3592,7 +3736,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 44,
       "archive_evidence": {
@@ -3607,6 +3751,15 @@
           "one_exact_ccn_state_candidate": 44
         },
         "reported_provider_keys": 11
+      },
+      "delivery_verified_rows": 44,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+        "delivery_rows": 44,
+        "live_acceptance": false
       }
     },
     {
@@ -3628,7 +3781,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 49,
       "archive_evidence": {
@@ -3643,6 +3796,15 @@
           "one_exact_ccn_state_candidate": 49
         },
         "reported_provider_keys": 49
+      },
+      "delivery_verified_rows": 49,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+        "run": 46965063092,
+        "release_sha256": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+        "manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+        "delivery_rows": 49,
+        "live_acceptance": false
       }
     },
     {
@@ -3668,7 +3830,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Implement native payment dossier/research/dashboard from exact delivered pack; qualify all seven widths and ordinary/UTM warm-cache live acceptance. Build PCH and supplemental projections from pinned archives. Reconcile remaining 17 catalog entries; historical and wider mandate OPEN. Direct Blob production owner Pages-mode gated.",
+  "next": "Reconcile payment ordinary-live and mobile correction gate #464, then integrate all 18 exact delivered additional quality datasets natively. Verify six #465 source archive/readback jobs. Remaining catalog and historical/wider mandate OPEN; guarded direct Blob production remains owner-gated.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -4106,5 +4268,83 @@
     "all_archive_readback_receipts_equal": true,
     "receipt_pin": "research/cms_hospital_supplemental_receipts_20261202.json",
     "public_delivery": false
+  },
+  "hospital_additional_quality_delivery": {
+    "format_version": 1,
+    "scope": "Seventeen immutable delivery packs; source observations overlap and are not unique facilities or patients.",
+    "status": "PASS",
+    "release": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+    "receipt_sha256": "5bd21e09d244b747571451c9de7f4f46104eb4d08df133c80b7e883b371160bd",
+    "source_observations": 3995083,
+    "shards": 3146,
+    "pch_manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+    "supplemental_manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+    "pch_source_rows": 6392,
+    "supplemental_source_rows": 27494,
+    "additional_dataset_count": 18,
+    "prior_fifteen_zip_hashes_unchanged": true,
+    "prior_release": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "payload_files": 18,
+    "payload_bytes": 56701085,
+    "workflow_run": 46965063092,
+    "archive_job": 143763805326,
+    "readback_job": 143765809423,
+    "archive_main_commit": "86013a4311b7bc4128c347f0b19bad90a6c65ba0",
+    "pch_candidate_commit": "4919e78972cc083b5910892fc0b95359c48542c6",
+    "supplemental_candidate_commit": "638dc1bf94896d23b0638684ab7586c9f4f1a0a0",
+    "archive_artifact": {
+      "id": 15652196133,
+      "sha256": "63d19feaf5272b45b87b897bf8740f8333cb3c4cff3f9c6fa91b1e35067a8f87"
+    },
+    "readback_artifact": {
+      "id": 15654500414,
+      "sha256": "233c1fada513cdfe1950b9b0f3171d764f8786620dc329acb4ea20ada0d1f6d9"
+    },
+    "artifact_bytes_independently_verified": true,
+    "independent_restore": {
+      "status": "PASS",
+      "release": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+      "receipt_sha256": "5bd21e09d244b747571451c9de7f4f46104eb4d08df133c80b7e883b371160bd",
+      "source_observations": 3995083,
+      "shards": 3146,
+      "pch_manifest_sha256": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+      "supplemental_manifest_sha256": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",
+      "pch_source_rows": 6392,
+      "supplemental_source_rows": 27494,
+      "additional_dataset_count": 18,
+      "prior_fifteen_zip_hashes_unchanged": true,
+      "prior_release": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
+      "publisher_downloads": 0,
+      "public_promotion": false,
+      "inventory": {
+        "files": 18,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 18
+        }
+      }
+    },
+    "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
+    "native_status": "PENDING"
+  },
+  "hospital_catalog_acquisition_candidate": {
+    "pr": 465,
+    "merged_commit": "0a58c31d63718ae6a51dfd0407159d10e41766fd",
+    "dataset_count": 6,
+    "publisher_advertised_rows": 8609,
+    "publisher_advertised_columns": 244,
+    "status": "QUALIFIED_ADAPTER_MERGED_ARCHIVE_READBACK_PENDING",
+    "scopes": [
+      "catalog-asc-quality-facility",
+      "catalog-asc-quality-state",
+      "catalog-asc-quality-national",
+      "catalog-ipf-facility",
+      "catalog-ipf-state",
+      "catalog-data-updates"
+    ]
   }
 }
