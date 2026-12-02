@@ -28,7 +28,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
         self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
-        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],282)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],284)
         current=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_220"]
         self.assertEqual(current["status"],"PASS")
         self.assertEqual(current["run"],46426046823)
@@ -194,6 +194,20 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         expected["payload_bytes"]+=rec["total_bytes"]
         expected["publisher_releases"]+=1
         expected["source_observations"]+=rec["summary"]["stored_rows"]
-        self.assertEqual(current["totals"],expected)
+        self.assertEqual(current["consolidated_metadata_audit_for_282"]["totals"],expected)
         self.assertEqual(rec["summary"]["unresolved_document_references"],2)
+        self.assertFalse(rec["public_promotion"])
+
+    def test_public_notice_increment_preserves_282_audit(self):
+        current=read("coverage_status.json")["current_pinned_archive_inventory"]
+        p=read("cms_public_notices_archive_receipt_20261202.json")
+        rec=p["archive"]["receipt"]
+        self.assertEqual(rec,p["independent_readback"]["receipt"])
+        expected=dict(current["consolidated_metadata_audit_for_282"]["totals"])
+        expected["payload_files"]+=len(rec["files"])
+        expected["payload_bytes"]+=rec["total_bytes"]
+        expected["publisher_releases"]+=1
+        expected["source_observations"]+=rec["summary"]["stored_rows"]
+        self.assertEqual(current["totals"],expected)
+        self.assertEqual(rec["summary"]["provider_names_retained"],0)
         self.assertFalse(rec["public_promotion"])
