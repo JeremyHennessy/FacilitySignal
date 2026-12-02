@@ -11,7 +11,7 @@ import tempfile
 
 from scripts import regulatory_blob_delivery as d
 
-PIN=d.ROOT/"research/cms_hospital_payment_blob_delivery_receipt_20261202.json"
+PIN=d.ROOT/"research/cms_hospital_oas_blob_delivery_receipt_20261202.json"
 PRIOR="000199a82ba26cf5729d6bbf3c234f3378a8c50bd95c5848579cefb6cd0ca739"
 PRIOR_RECEIPT="1e0e3dcf2146c6ffd67fbadaa48838a5c909c4e5d2f2ee72a742add5ed251432"
 
