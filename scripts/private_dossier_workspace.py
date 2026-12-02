@@ -22,7 +22,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from scripts import private_facility_dossier as dossier
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS_SHA256 = "7bc21da460eb4b917aff8fb875f810f18b8a8c6ba7b402fd6248787847d3dd14"
+CSS_SHA256 = "f807678d80b49893e4f877b4f010bd7adb3293913b46326dc501dac29cb25517"
 DATASETS = ("hospital", "nursing", "dialysis", "home-health", "hospice",
             "rehabilitation", "long-term-hospital")
 LABELS = {"hospital": "Hospitals", "nursing": "Nursing homes", "dialysis": "Dialysis",

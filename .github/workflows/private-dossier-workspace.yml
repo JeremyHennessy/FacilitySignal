@@ -8,7 +8,7 @@ on:
       - product/product.css
       - .github/workflows/private-dossier-workspace.yml
   push:
-    branches: [main, private/native-dossier-workspace-20261201]
+    branches: [main, private/native-dossier-workspace-20261201, fix/private-dossier-dashboard-style-pin-20261202]
     paths:
       - scripts/private_dossier_workspace.py
       - tests/test_private_dossier_workspace.py
