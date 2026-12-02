@@ -1,0 +1,34 @@
+{
+  "status": "PASS_INDEPENDENT_CANDIDATE_RECONCILIATION",
+  "scope": "Qualified public projection; not yet a delivered or live release",
+  "candidate_commit": "30950542398c7ed047fd5946f6ac48bc770a573d",
+  "workflow_run": 46953414988,
+  "receipt_artifact": {
+    "id": 15644562418,
+    "sha256": "e0336d9e496bf80375e5e29b1cb6898589848516c9057d9a01046a09410e25cc",
+    "bytes": 4451
+  },
+  "candidate_artifact": {
+    "id": 15644472644,
+    "sha256": "122540fb12d711a5f4926ec3d2ca4dc036960af8675edb769e89ba0b04d41e3d",
+    "bytes": 2536053
+  },
+  "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
+  "shards": 504,
+  "shard_bytes": 6895547,
+  "source_observations": 41408,
+  "datasets": 15,
+  "retained_exact_fields": 304,
+  "source_fields": 305,
+  "all_shard_hashes_match": true,
+  "all_source_projection_digests_match": true,
+  "source_association_observations": {
+    "exact_ccn_state_candidate": 37944,
+    "unmatched": 339,
+    "ccn_only_state_absent": 2974,
+    "non_provider": 151
+  },
+  "publisher_downloads": 0,
+  "azure_writes": 0,
+  "public_app_deployed": false
+}
