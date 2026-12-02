@@ -5745,15 +5745,15 @@
   "current_pinned_archive_inventory": {
     "ledger": "research/azure_archive_inventory_20261126.json",
     "totals": {
-      "publisher_releases": 83,
-      "source_observations": 118224268,
+      "publisher_releases": 84,
+      "source_observations": 118225185,
       "supplemental_numeric_archives": 41,
       "supplemental_numeric_observations": 107619587,
       "derived_candidate_observations": 28722,
       "aggregate_evidence_releases": 15,
       "aggregate_source_rows_screened": 81144948,
-      "payload_files": 284,
-      "payload_bytes": 10981079527,
+      "payload_files": 286,
+      "payload_bytes": 10981160093,
       "derived_institutional_observations": 101534,
       "repository_data_evidence_files": 73,
       "repository_supplemental_data_files": 13,
@@ -5765,7 +5765,7 @@
     "incremental_readback_job": 141862244446,
     "latest_weekly_acquisition_run": 46422488336,
     "latest_weekly_acquisition_job": 141861116680,
-    "checksum_verified_payloads_across_evidence": 284,
+    "checksum_verified_payloads_across_evidence": 286,
     "consolidated_metadata_audit_for_218": {
       "status": "PASS",
       "run": 46423842532,
@@ -5787,7 +5787,7 @@
       },
       "payload_sha256_recomputed": false
     },
-    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads). Independently recovered 974 USGS mapped institutional structure candidate observations (two additional payloads). Independently recovered 93 ICIS-Air historical institutional program records (two additional payloads). Five independently recovered EPA/Minnesota aggregate editions (overlapping older editions), plus 121 North Carolina CON decision observations (12 additional files); no duplicate institutional receipts. Refreshed DOL OSHA inspection/violation aggregate edition; overlapping earlier edition, no new row-level inspection archive. Independently recovered 246 NC no-review/exemption response observations (two additional payloads); consolidated 270-file inventory audit passed. Independently recovered 14,073 ECHO annual emissions candidate observations (two additional payloads); consolidated 272-file inventory audit passed. Independently recovered NC acute licensure edition pair, 276 institutional license/site observations and 871 separately counted native capacity field observations; consolidated 274-file metadata audit passed. Not a property or provider equivalence. Independently recovered NC draft 2027 recommended need edition, 34 service-area/type and 62 facility recommendation observations; no approval, equipment or property claims. Consolidated 276-file metadata audit passed. Independently recovered 48,157 NEI native healthcare-sector observations (two additional payloads); provider/property and reporting-period relationships remain unqualified, no public promotion. Expanded 278-file consolidated metadata audit passed; prior 276-file audit scope retained. Independently recovered 13,355 historical CMS HPT action observations (two payloads), 8,038 distinct nonblank case IDs, no confirmed properties or current compliance. Public field reuse remains unqualified; 278-file audit retained at its actual historical scope. Expanded 280-file metadata audit passed. Independently recovered separate CMS historical CMP notice index: 28 index observations, 29 action-date references, 27 qualified PDF paths and two unresolved references; no PDF contents, amounts, property linkage or public promotion. Expanded 282-file metadata inventory audit passed. Independently recovered 382 CMS public legal notice observations (two additional payloads), one unresolved action, two unresolved identifiers and one missing state; no names, documents, property linkage or public reuse. Expanded 284-file metadata audit pending.",
+    "scope": "Historical 216-file inventory plus independently verified NPPES, IRS EO BMF, HRSA fixed-site and 2025/2026 IRS filing-index projections (ten files). Counts are source observations, not distinct facilities or organizations; no public row promotion. New independently recovered Census derived candidates and FEMA county context (four payloads), separately counted. Independently recovered FRS registry and two agency contract-award projections (six more payloads). Six independently recovered HRSA grant cohort, EPA program history and Minnesota equipment candidate projections (12 payloads). Three published historical EPA WUI property-type aggregate reference rows, separately counted, independently recovered (two additional payloads). Independently recovered 974 USGS mapped institutional structure candidate observations (two additional payloads). Independently recovered 93 ICIS-Air historical institutional program records (two additional payloads). Five independently recovered EPA/Minnesota aggregate editions (overlapping older editions), plus 121 North Carolina CON decision observations (12 additional files); no duplicate institutional receipts. Refreshed DOL OSHA inspection/violation aggregate edition; overlapping earlier edition, no new row-level inspection archive. Independently recovered 246 NC no-review/exemption response observations (two additional payloads); consolidated 270-file inventory audit passed. Independently recovered 14,073 ECHO annual emissions candidate observations (two additional payloads); consolidated 272-file inventory audit passed. Independently recovered NC acute licensure edition pair, 276 institutional license/site observations and 871 separately counted native capacity field observations; consolidated 274-file metadata audit passed. Not a property or provider equivalence. Independently recovered NC draft 2027 recommended need edition, 34 service-area/type and 62 facility recommendation observations; no approval, equipment or property claims. Consolidated 276-file metadata audit passed. Independently recovered 48,157 NEI native healthcare-sector observations (two additional payloads); provider/property and reporting-period relationships remain unqualified, no public promotion. Expanded 278-file consolidated metadata audit passed; prior 276-file audit scope retained. Independently recovered 13,355 historical CMS HPT action observations (two payloads), 8,038 distinct nonblank case IDs, no confirmed properties or current compliance. Public field reuse remains unqualified; 278-file audit retained at its actual historical scope. Expanded 280-file metadata audit passed. Independently recovered separate CMS historical CMP notice index: 28 index observations, 29 action-date references, 27 qualified PDF paths and two unresolved references; no PDF contents, amounts, property linkage or public promotion. Expanded 282-file metadata inventory audit passed. Independently recovered 382 CMS public legal notice observations (two additional payloads), one unresolved action, two unresolved identifiers and one missing state; no names, documents, property linkage or public reuse. Expanded 284-file metadata audit passed. Independently recovered 917 historical QCOR OPO survey observations (two additional payloads), no public reuse or confirmed physical property links. Expanded 286-file metadata audit pending.",
     "latest_irs_acquisition_run": 46424938369,
     "latest_irs_acquisition_job": 141869606402,
     "consolidated_metadata_audit_for_220": {
@@ -6269,6 +6269,34 @@
       "writes": 0
     },
     "latest_cms_public_notice_acquisition_run": 46779601739,
-    "latest_cms_public_notice_acquisition_job": 143114174046
+    "latest_cms_public_notice_acquisition_job": 143114174046,
+    "consolidated_metadata_audit_for_284": {
+      "run": 46780532593,
+      "job": 143117509220,
+      "mode": "metadata_inventory",
+      "national_and_extension_pointers_unchanged": true,
+      "payload_sha256_recomputed": false,
+      "public_promotion": false,
+      "scope": "pinned completed archive only",
+      "status": "PASS",
+      "totals": {
+        "aggregate_evidence_releases": 15,
+        "aggregate_source_rows_screened": 81144948,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10981079527,
+        "payload_files": 284,
+        "publisher_releases": 83,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118224268,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "writes": 0
+    },
+    "latest_qcor_opo_acquisition_run": 46798177518,
+    "latest_qcor_opo_acquisition_job": 143177498023
   }
 }

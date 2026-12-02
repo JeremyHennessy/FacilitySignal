@@ -259,6 +259,11 @@ def source_matches(rec,pin,national):
         z=proof["independent_readback"];arch=proof["archive"];s=rec["summary"]
         require(rec==arch["receipt"]==z["receipt"] and proof["run"]==pin["run"] and proof["archive_job"]==pin["job"] and z["status"]==arch["status"]=="PASS" and z["independent_sqlite_reconciliation"] is True and z["publisher_downloads"]==0 and arch["publisher_downloads"]==1,"CMS legal notice exact receipt")
         require(s["source_observations"]==s["stored_rows"]==pin["observations"]==382 and sum(s["action_counts"].values())+s["unresolved_action_rows"]==382 and s["unresolved_action_rows"]==1 and s["unresolved_identifier_rows"]==2 and s["missing_reported_state_rows"]==1 and s["provider_names_retained"]==s["document_downloads"]==s["confirmed_property_links"]==0 and s["public_promotion"] is False,"CMS notice grain and privacy")
+    if pin["key"]=="cms-qcor-opo-2567":
+        proof=json.loads((ROOT/"research/qcor_opo_archive_receipt_20261202.json").read_text())
+        z=proof["independent_readback"];arch=proof["archive"];s=rec["summary"]
+        require(rec==arch["receipt"]==z["receipt"] and proof["workflow_run"]==pin["run"] and proof["archive_job"]==pin["job"] and z["status"]==arch["status"]=="PASS" and z["independent_sqlite_reconciliation"] is True and z["publisher_downloads"]==0 and arch["publisher_downloads"]==1,"OPO exact recovered receipt")
+        require(s["source_observations"]==s["stored_rows"]==pin["observations"]==917 and s["distinct_provider_keys"]==58 and s["distinct_survey_event_keys"]==263 and s["row_kinds"]=={"memo":342,"nonmemo_tag":575} and s["state_status_counts"]=={"qualified_postal_code":917} and s["confirmed_property_links"]==s["names_addresses_narratives_retained"]==0 and s["public_promotion"] is False,"OPO source grain and privacy")
     if pin["kind"]=="supplemental_numeric":
         s=rec["summary"];require(s["source_index_key"]==src.SUPPLEMENTAL_NUMERIC_PARENTS[pin["key"]] and s["source_index_publisher_sha256"]==pin["source_sha256"] and s["source_index_sha256"]==pin["parent_database_sha256"] and s["supplemental_numeric_rows"]==pin["observations"] and s["new_publisher_release"] is False and s["alpha_values_retained"]==0,"supplemental lineage")
         if pin["key"] in src.HISTORICAL_NUMERIC_YEARS:
