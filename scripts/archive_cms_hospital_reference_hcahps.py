@@ -29,6 +29,7 @@ from scripts.cms_hospital_oas_specs import OAS_SPECS, LIMIT as OAS_LIMIT
 from scripts.cms_hospital_payment_specs import PAYMENT_SPECS, LIMIT as PAYMENT_LIMIT, unit as payment_unit, period_pairs as payment_period_pairs
 from scripts.cms_hospital_pch_specs import PCH_SPECS, LIMIT as PCH_LIMIT, unit as pch_unit
 from scripts.cms_hospital_supplemental_specs import SUPPLEMENTAL_SPECS, LIMIT as SUPPLEMENTAL_LIMIT, unit as supplemental_unit
+from scripts.cms_hospital_catalog_specs import CATALOG_SPECS, LIMIT as CATALOG_LIMIT, unit as catalog_unit
 
 RELEASE="2026-11-12"
 IDENTITY=("Facility ID","Facility Name","Address","City/Town","State","ZIP Code","County/Parish","Telephone Number")
@@ -51,12 +52,12 @@ def canonical(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=True,separators=(",",":"))
 
 def scope(which):
-    key,ident,fields,n,grain=SPECS[which] if which in SPECS else CLINICAL_SPECS[which] if which in CLINICAL_SPECS else OAS_SPECS[which] if which in OAS_SPECS else PCH_SPECS[which] if which in PCH_SPECS else PAYMENT_SPECS[which] if which in PAYMENT_SPECS else SUPPLEMENTAL_SPECS[which]
+    key,ident,fields,n,grain=SPECS[which] if which in SPECS else CLINICAL_SPECS[which] if which in CLINICAL_SPECS else OAS_SPECS[which] if which in OAS_SPECS else PCH_SPECS[which] if which in PCH_SPECS else PAYMENT_SPECS[which] if which in PAYMENT_SPECS else SUPPLEMENTAL_SPECS[which] if which in SUPPLEMENTAL_SPECS else CATALOG_SPECS[which]
     return key,ident,fields,n,grain
 
 def provider_grain(which):
     fields=scope(which)[2]
-    return fields[:len(IDENTITY)]==IDENTITY or (which in PAYMENT_SPECS or which in PCH_SPECS) and "Facility ID" in fields
+    return fields[:len(IDENTITY)]==IDENTITY or (which in PAYMENT_SPECS or which in PCH_SPECS or which in CATALOG_SPECS) and "Facility ID" in fields
 
 def phone_index(which):
     fields=scope(which)[2]
@@ -75,9 +76,10 @@ def inventory(which):
         if which in PAYMENT_SPECS and not private:unit=payment_unit(which,f)
         if which in PCH_SPECS and not private:unit=pch_unit(f,unit)
         if which in SUPPLEMENTAL_SPECS and not private:unit=supplemental_unit(which,f)
+        if which in CATALOG_SPECS and not private:unit=catalog_unit(f,unit)
         out.append({"ordinal":i,"field":f,"grain":grain,"type":"boolean presence only" if private else "exact source-native text","unit":unit,
             "definition_basis":"publisher column name and catalog description; detailed dictionary interpretation tracked separately",
-            "measurement_period":"source-reported fiscal year and named date-pair periods where present; not source publication date" if which in PAYMENT_SPECS else "source-reported Start Date and End Date where present; not source publication date",
+            "measurement_period":"source-reported fiscal year and named date-pair periods where present; not source publication date" if which in PAYMENT_SPECS else "source reporting year and named date-pair periods where present; not source publication date" if which in CATALOG_SPECS else "source-reported Start Date and End Date where present; not source publication date",
             "missingness":"blank, Not Available, Not Applicable, and other source literals preserved separately",
             "disposition":"restricted_presence_only" if private else "private_exact_literal",
             "exclusion_reason":"existing institutional telephone presence-only restriction" if private else None,
@@ -119,7 +121,11 @@ def dates(values,fields):
 
 def association(which,v,keys):
     if not provider_grain(which):return (None,None,"not_provider_grain")
-    if which in PAYMENT_SPECS or which in PCH_SPECS:
+    if which=="catalog-asc-quality-facility":
+        fields=scope(which)[2];ccn=v[fields.index("Facility ID")].strip().upper();st=v[fields.index("State")].strip().upper()
+        if not re.fullmatch(r"[A-Z0-9]{10}",ccn) or not re.fullmatch(r"[A-Z]{2}",st):return (None,None,"unqualified_reported_key")
+        return (ccn,st,"asc_directory_not_qualified")
+    if which in PAYMENT_SPECS or which in PCH_SPECS or which in CATALOG_SPECS:
         fields=scope(which)[2];ccn=v[fields.index("Facility ID")].strip().upper()
         if not re.fullmatch(r"[A-Z0-9]{6}",ccn):return (None,None,"unqualified_reported_key")
         if "State" not in fields:return (ccn,None,"reported_ccn_only_no_state")
@@ -172,6 +178,8 @@ class Reconciliation:
         self.measure_ids=set()
         self.payment_periods={pair:Counter() for pair in payment_period_pairs(self.fields)} if which in PAYMENT_SPECS else {}
         self.fiscal_years=Counter()
+        self.catalog_years=Counter()
+        self.catalog_periods={start:Counter() for start in self.fields if start.endswith("Start Date") and start.replace("Start Date","End Date") in self.fields} if which in CATALOG_SPECS else {}
     def add(self,row):
         self.n+=1
         require(row[0]==self.n,"source ordinal sequence")
@@ -179,7 +187,7 @@ class Reconciliation:
         self.hash.update((canonical(row)+"\n").encode("ascii"))
         for i,f in enumerate(self.fields):
             classification=("present" if row[2] else "blank") if f=="Telephone Number" else numeric_state(f,v[i])
-            if self.which in PAYMENT_SPECS and f!="Telephone Number":
+            if (self.which in PAYMENT_SPECS or self.which in CATALOG_SPECS) and f!="Telephone Number":
                 if v[i].strip().casefold()=="n/a":classification="publisher_na_literal"
                 elif v[i].strip().casefold()=="too few to report":classification="too_few_to_report"
             self.profiles[i][classification]+=1
@@ -190,6 +198,8 @@ class Reconciliation:
         self.periods[period]+=1
         for (start,end),counts in self.payment_periods.items():counts[dates([v[self.fields.index(start)],v[self.fields.index(end)]],("Start Date","End Date"))]+=1
         if self.which in PAYMENT_SPECS and "Fiscal Year" in self.fields:self.fiscal_years[v[self.fields.index("Fiscal Year")]]+=1
+        if self.which in CATALOG_SPECS and "Year" in self.fields:self.catalog_years[v[self.fields.index("Year")]]+=1
+        for start,counts in self.catalog_periods.items():counts[dates([v[self.fields.index(start)],v[self.fields.index(start.replace("Start Date","End Date"))]],("Start Date","End Date"))]+=1
         if "HCAHPS Measure ID" in self.fields:self.measure_ids.add(v[self.fields.index("HCAHPS Measure ID")])
         elif "OAS CAHPS Measure ID" in self.fields:self.measure_ids.add(v[self.fields.index("OAS CAHPS Measure ID")])
         elif "Measure ID" in self.fields:self.measure_ids.add(v[self.fields.index("Measure ID")])
@@ -206,10 +216,13 @@ class Reconciliation:
             "period_counts":[{"state":k[0],"start":k[1],"end":k[2],"rows":v} for k,v in sorted(self.periods.items(),key=lambda p:canonical(p[0]))],
             "distinct_measure_literals":len(self.measure_ids),
             "raw_csv_retained":raw_retained,"telephone_literals_retained":0,"patient_records_retained":0,
-            "confirmed_property_links":0,"public_promotion":False,"limits":CLINICAL_LIMIT if self.which in CLINICAL_SPECS else OAS_LIMIT if self.which in OAS_SPECS else PAYMENT_LIMIT if self.which in PAYMENT_SPECS else PCH_LIMIT if self.which in PCH_SPECS else SUPPLEMENTAL_LIMIT if self.which in SUPPLEMENTAL_SPECS else LIMIT}
+            "confirmed_property_links":0,"public_promotion":False,"limits":CLINICAL_LIMIT if self.which in CLINICAL_SPECS else OAS_LIMIT if self.which in OAS_SPECS else PAYMENT_LIMIT if self.which in PAYMENT_SPECS else PCH_LIMIT if self.which in PCH_SPECS else SUPPLEMENTAL_LIMIT if self.which in SUPPLEMENTAL_SPECS else CATALOG_LIMIT if self.which in CATALOG_SPECS else LIMIT}
         if self.which in PAYMENT_SPECS:
             out["fiscal_year_literals"]=dict(self.fiscal_years)
             out["named_period_counts"]={start+" / "+end:[{"state":k[0],"start":k[1],"end":k[2],"rows":v} for k,v in sorted(counts.items(),key=lambda p:canonical(p[0]))] for (start,end),counts in self.payment_periods.items()}
+        if self.which in CATALOG_SPECS:
+            out["reporting_year_literals"]=dict(self.catalog_years)
+            out["named_period_counts"]={start+" / "+start.replace("Start Date","End Date"):[{"state":k[0],"start":k[1],"end":k[2],"rows":v} for k,v in sorted(counts.items(),key=lambda p:canonical(p[0]))] for start,counts in self.catalog_periods.items()}
         return out
 
 def table_read(db):
@@ -312,7 +325,7 @@ def restore(store,national,which,digest,root,keys):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--dataset",choices=tuple(SPECS)+tuple(CLINICAL_SPECS)+tuple(OAS_SPECS)+tuple(PAYMENT_SPECS)+tuple(PCH_SPECS)+tuple(SUPPLEMENTAL_SPECS),required=True)
+    p.add_argument("--dataset",choices=tuple(SPECS)+tuple(CLINICAL_SPECS)+tuple(OAS_SPECS)+tuple(PAYMENT_SPECS)+tuple(PCH_SPECS)+tuple(SUPPLEMENTAL_SPECS)+tuple(CATALOG_SPECS),required=True)
     p.add_argument("--receipt",type=Path,required=True);p.add_argument("--restore-only",action="store_true")
     args=p.parse_args();stage="preflight"
     try:
@@ -321,7 +334,7 @@ def main():
         try:
             stage="archive_lookup";national=storage.national_manifest(store)
             store.private()
-            keys=directory_keys(store,national) if provider_grain(args.dataset) and args.dataset!="oas-asc-facility" else set()
+            keys=directory_keys(store,national) if provider_grain(args.dataset) and args.dataset not in ("oas-asc-facility","catalog-asc-quality-facility") else set()
             digest=find_existing(store,args.dataset);downloads=0
             with tempfile.TemporaryDirectory(prefix="cms-hospital-reference-patient-") as tmp:
                 root=Path(tmp)
