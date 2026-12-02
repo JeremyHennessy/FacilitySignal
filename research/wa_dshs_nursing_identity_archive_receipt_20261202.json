@@ -1,0 +1,120 @@
+{
+  "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+  "base_release": "bootstrap-45845760984-1",
+  "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+  "files": [
+    {
+      "bytes": 28672,
+      "path": "projection.sqlite3",
+      "sha256": "d2b09b1bd31c19e905249d1d891846f8379d9b8d0f68b39d4a2448b6d09b924f"
+    },
+    {
+      "bytes": 3103,
+      "path": "audit.json",
+      "sha256": "03d73b55de32a54f204239974c36e431c5f90a1095d28d8d52d83070e954e540"
+    }
+  ],
+  "format_version": 1,
+  "inventory": {
+    "files": 2,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 2
+    }
+  },
+  "key": "wa-dshs-nursing-institutional-identity",
+  "payload_prefix": "CMS Facility Demo/source-releases/wa-dshs-nursing-institutional-identity/v1/9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31/files",
+  "projector_version": 1,
+  "public_promotion": false,
+  "publisher": {
+    "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+    "edition_milliseconds": [
+      1794895260829,
+      1712590578983,
+      1794895260829
+    ],
+    "kind": "wa_dshs_current_nursing_institutional_identity",
+    "layer_item": "08be3e4013f845748c0c838236d9d675",
+    "projected_rows_sha256": "4e3977d9e9f23193d6f4a179c1411c5aec59a0788fea14348754762eaa649070",
+    "qualification_job": 143271067403,
+    "qualification_run": 46825990970,
+    "raw_source_retained": false,
+    "response_evidence": {
+      "after": {
+        "bytes": 21564,
+        "sha256": "6a2a5dcbb01bc23f8c39b780342cb4ebf3dcb3aec434e3b00f9033957d4248ba"
+      },
+      "before": {
+        "bytes": 21564,
+        "sha256": "6a2a5dcbb01bc23f8c39b780342cb4ebf3dcb3aec434e3b00f9033957d4248ba"
+      },
+      "count": {
+        "bytes": 13,
+        "sha256": "ddc145298a2d10ec990933906b4a12fd2f2deca0834672a665516809d7dd7257"
+      },
+      "projection": {
+        "bytes": 25703,
+        "sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31"
+      }
+    },
+    "sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+    "source_metadata_url": "https://www.arcgis.com/sharing/rest/content/items/08be3e4013f845748c0c838236d9d675/info/metadata/metadata.xml?format=default&output=html",
+    "source_use_scope": "Official Category 1 downloadable institutional GIS data; minimal private factual projection; public commercial reuse pending.",
+    "url": "https://services2.arcgis.com/WW3T8U6q5EkZ9U3n/ArcGIS/rest/services/Long_Term_Care_Nursing_Homes_view/FeatureServer/1"
+  },
+  "reuse_review": "pending",
+  "sha256_readback": true,
+  "source_sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+  "status": "COMPLETE",
+  "summary": {
+    "confirmed_property_links": 0,
+    "confirmed_provider_links": 0,
+    "counts": {
+      "IM_rows": 3,
+      "NF_rows": 195,
+      "missing": 2,
+      "other_format": 4,
+      "other_provider_type": 3,
+      "rows": 198,
+      "single_directory_candidate": 189
+    },
+    "distinct_six_digit_literals": 189,
+    "federal_states": {
+      "null": 2,
+      "other_format_omitted": 7,
+      "six_digit_literal": 189
+    },
+    "limits": "Current edition state institutional source identity observations only; source object IDs are edition scoped. Federal matches are historical directory candidates, not confirmed provider, site, parcel or ownership relationships. Null inspection availability markers are not absence of inspections. No names, addresses, geometry or raw responses retained; public reuse pending.",
+    "null_report_markers": 198,
+    "personal_or_address_fields_retained": 0,
+    "projected_rows_sha256": "4e3977d9e9f23193d6f4a179c1411c5aec59a0788fea14348754762eaa649070",
+    "public_promotion": false,
+    "retained_columns": [
+      "source_oid",
+      "provider_type",
+      "license_literal",
+      "federal_literal",
+      "federal_state",
+      "report_marker",
+      "directory_candidate"
+    ],
+    "stored_rows": 198,
+    "unique_state_license_literals": 198
+  },
+  "total_bytes": 31775,
+  "verification": {
+    "run": 46826418043,
+    "archive_job": 143272576606,
+    "readback_job": 143272839161,
+    "archive_artifact": 15576708991,
+    "archive_artifact_sha256": "45cfd0c08a7d6bd34efe9afaa15551eab35c997114bf081587919d8b252539d9",
+    "readback_artifact": 15577492721,
+    "readback_artifact_sha256": "1e6b1cdd7522d0a6c8be20056b22ad039de2f03f8d46cb15a7afdc53a7318521",
+    "evidence": "Both successful job logs independently parsed and receipts compared; artifact ZIPs not independently downloaded.",
+    "publisher_projection_retrievals_archive": 1,
+    "publisher_projection_retrievals_readback": 0,
+    "independent_sqlite_reconciliation": true
+  }
+}
