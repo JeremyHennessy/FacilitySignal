@@ -1,0 +1,121 @@
+{
+  "format_version": 1,
+  "source_edition": "2026-11-12",
+  "workflow_run": 46923948202,
+  "main_commit": "f1bc00cacc1e82a4f16c99b255a95bc269c7dbcd",
+  "receipt_zip_hashes_verified": true,
+  "exact_archive_readback_receipts_equal": true,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation": true,
+  "public_promotion": false,
+  "datasets": {
+    "oas-asc-national": {
+      "dataset_id": "tf3h-mrrs",
+      "rows": 15,
+      "columns": 7,
+      "providers": 0,
+      "source": "d3e48d0adc4cad359f4146b8e6a6b79b8fe720983c986445fd6ebed856221a82",
+      "literal": "05dabf0e3cc24506f2fe335fb3979ad07292779e3a3362e130d8ead6c24260d6",
+      "db": "7742bbc973528a21814dbebc292740f4fd52cf4ddf47b5fabbca76f45a5fdaf4",
+      "audit": "74d4d8ea9d10914c31b6f11937a75cd3ec12defc6de8a10fd4953278bf7885f6",
+      "association_states": {
+        "not_provider_grain": 15
+      },
+      "reported_provider_keys": 0,
+      "readback": 15631282319,
+      "readback_sha256": "03b811e7a5b8576078db8f1f03f5bca6f58719080845fbd44f3eba6b8a76920f",
+      "archive": 15629947338,
+      "archive_sha256": "73f16d586573bc068d8cc3ebf49a0920935aa1d105455214e66d6fbc3dfcf383"
+    },
+    "oas-hopd-state": {
+      "dataset_id": "6pfg-whmx",
+      "rows": 840,
+      "columns": 8,
+      "providers": 0,
+      "source": "75b9f0604e681c65f761f6273a0a981f2f21ff4e5d60248dcf035e8aab4510ab",
+      "literal": "356f104a471bf23e6230fb282bb216134e0a169d62e48e85762ad63c0bed6134",
+      "db": "9594bd8326292c2ca64197c502fa5ff09c0b772dc9d0515c47e5ce169167a4dd",
+      "audit": "91343288bb5bcb4ef8fd641fe18cbdcc4a58eaa596b43e8cdfa400693e77cd5d",
+      "association_states": {
+        "not_provider_grain": 840
+      },
+      "reported_provider_keys": 0,
+      "archive": 15631146909,
+      "archive_sha256": "c50f5d9609387385322fa5f68f0a4764a4dd489e876b67ff4d81939154a14521",
+      "readback": 15628872855,
+      "readback_sha256": "47cbaf70f1da4b55adfc80c350f4992b12dcf19291ed4e7db99cf79e06749e02"
+    },
+    "oas-hopd-national": {
+      "dataset_id": "s5pj-hua3",
+      "rows": 15,
+      "columns": 7,
+      "providers": 0,
+      "source": "d7fa818269a8ccd7c292573cba33a27b52406a934f9397743988c65acd431fb4",
+      "literal": "ad18f8a03dd5e0323389e77123e187eb5a4d4338c78c4208d53d08c3d86a6866",
+      "db": "50f2ddeb83e2424fe8cb48f31f7bd38d5b9150c5357d2875ba6e86b50c981dc1",
+      "audit": "9adf9776533debea700b110bac465224390f45d2b3c47eb0889fcdcc6351b969",
+      "association_states": {
+        "not_provider_grain": 15
+      },
+      "reported_provider_keys": 0,
+      "archive": 15630202221,
+      "archive_sha256": "56181036d285e47037a47a4e4a9225cf3b35759649eaca65afd32be3ab26f272",
+      "readback": 15629827598,
+      "readback_sha256": "71195646fd44d5a0638acc9ee89598edc8fdd954055a80a43e9245def32a69cf"
+    },
+    "oas-asc-facility": {
+      "dataset_id": "48nr-hqxx",
+      "rows": 169700,
+      "columns": 20,
+      "providers": 0,
+      "source": "8086677f9fee021ba84112e6571c3e0f1fbc8af78b707273d9e64cc1e59c3f56",
+      "literal": "820de3684ea483e9c42b695870bf9574e2b7e018fd9c10f9b36fc8452add44bf",
+      "db": "239ecc6dfde20ee6668c3dfe1a6bc0f6a8a00f28dbd076a0a5454989a0dea23b",
+      "audit": "193cf6c5a1816e11653f3f5a679de6306302c1110ff6008a07c2ab1944064a3f",
+      "association_states": {
+        "asc_directory_not_qualified": 169700
+      },
+      "reported_provider_keys": 8485,
+      "readback": 15630101835,
+      "readback_sha256": "04445d94a5b2295609b03fcd80993cf0264d05dddb30f9b4a215a70992b24955",
+      "archive": 15629747453,
+      "archive_sha256": "32543ec5fe18bdc213dac4092948b6aa337525be63be7c43b01a292e7232e91e"
+    },
+    "oas-asc-state": {
+      "dataset_id": "x663-bwbj",
+      "rows": 840,
+      "columns": 8,
+      "providers": 0,
+      "source": "884404c4e5a7a09e48f7690e153a62bdaaf9dbb9458105a912cd3b29e02b7fdc",
+      "literal": "7c77631be6aa7e1524783a2ef69dc2df9ece286a8c2e21b8fd06030c6c1de1a7",
+      "db": "e65c965ec00c47af505d78f5e5fba95737d38000c371cfce1a9d89016424be17",
+      "audit": "928ce01c79f205cd728b145c8312895f40f6ac05fd08f9fa04ac631a1d7bdff8",
+      "association_states": {
+        "not_provider_grain": 840
+      },
+      "reported_provider_keys": 0,
+      "archive": 15629482180,
+      "archive_sha256": "5c8b077905c50b377828da5b33bc7e73f7fae7f3defc07a234678973c4f21662",
+      "readback": 15629162760,
+      "readback_sha256": "c1d2f7f70c8e71fa580fa7e00c49553347f50e853c8bbce02d26faf0ccbf6b79"
+    },
+    "oas-hopd-hospital": {
+      "dataset_id": "yizn-abxn",
+      "rows": 92460,
+      "columns": 20,
+      "providers": 4623,
+      "source": "034e48a936a0fbafdae3ae7525486b9d6a3c617face2128b481da6c331219699",
+      "literal": "0ba9edc9c049df731d563cb051d306de3c06cba04436213017b0939823401109",
+      "db": "50111ab75448c243444c2b2f0cfd5388f9e0bb4c581125a0a198de76aafbeb87",
+      "audit": "b128c87fd662dba4b521e581c7806d278d1ab38e91082cce1eeb1f43cdb2a340",
+      "association_states": {
+        "one_exact_ccn_state_candidate": 92460
+      },
+      "reported_provider_keys": 4623,
+      "readback": 15629172802,
+      "readback_sha256": "27a88347dd05ac98c28488f61ba7ed994befac6abf5c6ed937fcabcb9e7ab450",
+      "archive": 15628802967,
+      "archive_sha256": "9f106da73a1ff4d7eaeac2e6229ac18fcb96fef5f8135dfdded3b41822482b73"
+    }
+  }
+}

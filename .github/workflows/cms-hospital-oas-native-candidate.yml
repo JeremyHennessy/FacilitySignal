@@ -1,0 +1,101 @@
+name: CMS hospital OAS CAHPS qualified native candidate
+on:
+  pull_request:
+    paths:
+      - scripts/build_cms_hospital_oas_candidate.py
+      - tests/test_build_cms_hospital_oas_candidate.py
+      - .github/workflows/cms-hospital-oas-native-candidate.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_cms_hospital_oas_candidate.py
+      - tests/test_build_cms_hospital_oas_candidate.py
+      - .github/workflows/cms-hospital-oas-native-candidate.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-cms-hospital-oas-native-candidate
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_build_cms_hospital_oas_candidate.py -v
+  project:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Restore and qualify only pinned factual fields
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.build_cms_hospital_oas_candidate --build "$RUNNER_TEMP/cms-hospital-oas" --receipt "$RUNNER_TEMP/hospital-oas-candidate-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-oas-candidate-receipt
+          path: ${{ runner.temp }}/hospital-oas-candidate-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-oas-qualified-factual-candidate
+          path: ${{ runner.temp }}/cms-hospital-oas
+          if-no-files-found: error
+          retention-days: 14
+  stage:
+    needs: project
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: hospital-oas-qualified-factual-candidate
+          path: ${{ runner.temp }}/cms-hospital-oas
+      - uses: actions/download-artifact@v4
+        with:
+          name: hospital-oas-candidate-receipt
+          path: ${{ runner.temp }}/oas-pin
+      - name: Independently recheck and stage allowlisted factual files
+        run: |
+          set -euo pipefail
+          python -m scripts.build_cms_hospital_oas_candidate --verify "$RUNNER_TEMP/cms-hospital-oas"
+          python -c 'import json,hashlib,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"oas-pin/hospital-oas-candidate-receipt.json").read_text());assert x["status"]=="PASS" and x["source_rows"]==263870 and len(x["summary"])==6 and x["summary"]["oas-hopd-hospital"]["public_fields"]==19 and x["summary"]["oas-hopd-hospital"]["distinct_exact_directory_candidates"]==4623 and x["summary"]["oas-asc-facility"]["distinct_exact_directory_candidates"]==0 and x["summary"]["oas-asc-facility"]["distinct_reported_provider_keys"]==8485 and x["manifest_sha256"]==hashlib.sha256((p/"cms-hospital-oas/manifest.json").read_bytes()).hexdigest()'
+          test ! -e web/cms-hospital-oas
+          test -z "$(git status --porcelain)"
+          cp -R "$RUNNER_TEMP/cms-hospital-oas" web/cms-hospital-oas
+          git add -- web/cms-hospital-oas
+          if git diff --cached --name-only | grep -Ev '^web/cms-hospital-oas/(manifest\.json|shards/oas-(hopd-hospital-[A-Z]{2}|asc-facility-[A-Z]{2}|(hopd|asc)-(state|national)-all)\.json)$'; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage independently qualified CMS oas data"
+          branch="quality/cms-hospital-oas-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Candidate branch: %s\nCandidate commit: %s\n' "$branch" "$(git rev-parse HEAD)"
