@@ -1,0 +1,1326 @@
+{
+  "format_version": 1,
+  "scope": "Publisher aggregate HCAHPS hospital, state, national, and CMS reference rows. Not individual patient reviews, unique survey respondents, current quality, clinical risk, compliance, or physical properties. Survey counts recur across measures; never sum across rows. Dates and footnotes are original literals. Hospital telephone field omitted under existing policy.",
+  "shards": {
+    "dates-all": {
+      "bytes": 17100,
+      "dataset": "dates",
+      "group": "all",
+      "rows": 178,
+      "sha256": "c42d50cc542389be0f71e69beb7de601291982e3fb5ed505af472a356b2d0a1e"
+    },
+    "footnote-all": {
+      "bytes": 4018,
+      "dataset": "footnote",
+      "group": "all",
+      "rows": 32,
+      "sha256": "a42acb4256e12d86aa12cdd3e79d02bea6ce70aafc83af2c09b3fbae0c37c239"
+    },
+    "hospital-AK": {
+      "bytes": 210359,
+      "dataset": "hospital",
+      "group": "AK",
+      "rows": 2461,
+      "sha256": "90b6431eb33e6e4665e8fba0ed2989749e83ef6c295a345ae6e9a6fb348e509b"
+    },
+    "hospital-AL": {
+      "bytes": 796683,
+      "dataset": "hospital",
+      "group": "AL",
+      "rows": 9630,
+      "sha256": "e00fab2e0e01af28eac1f9006abae0e916f6d146ce1c9d0684737c45fc0dd29d"
+    },
+    "hospital-AR": {
+      "bytes": 725867,
+      "dataset": "hospital",
+      "group": "AR",
+      "rows": 8560,
+      "sha256": "16bc6883a128559a53e2a34b48dfd824f9dea92f66220a76ab22e743e1c67891"
+    },
+    "hospital-AS": {
+      "bytes": 23963,
+      "dataset": "hospital",
+      "group": "AS",
+      "rows": 107,
+      "sha256": "ff35b67565d80340232addfc56ceb286df5b24fa442b6e029aa6d0b188ea3060"
+    },
+    "hospital-AZ": {
+      "bytes": 768482,
+      "dataset": "hospital",
+      "group": "AZ",
+      "rows": 9309,
+      "sha256": "37fee22be68a6e2df347fd4e8e8639a07ba0615c79b0140c53953651f0c7d42b"
+    },
+    "hospital-CA": {
+      "bytes": 3091402,
+      "dataset": "hospital",
+      "group": "CA",
+      "rows": 35952,
+      "sha256": "cbfb125364bd04b0660ae041b32dcdd610015bb2f7f94ec8da48fd803218d9e0"
+    },
+    "hospital-CO": {
+      "bytes": 791118,
+      "dataset": "hospital",
+      "group": "CO",
+      "rows": 9416,
+      "sha256": "3f899e23858cd004d01332a3caa08f7ee0ee6b23e6e29fd3ee3d20baa244624f"
+    },
+    "hospital-CT": {
+      "bytes": 248045,
+      "dataset": "hospital",
+      "group": "CT",
+      "rows": 2996,
+      "sha256": "10bed736562f4006777bc9aedeb2b75d037da558124725afd83ab10df2e98e39"
+    },
+    "hospital-DC": {
+      "bytes": 91440,
+      "dataset": "hospital",
+      "group": "DC",
+      "rows": 963,
+      "sha256": "9b28e102bfd1d4a7a5291ad1666f86454e58f1a2f9b7c287f317713d0a305201"
+    },
+    "hospital-DE": {
+      "bytes": 85646,
+      "dataset": "hospital",
+      "group": "DE",
+      "rows": 856,
+      "sha256": "1d479f108e3a9928273f143cba151f833709fa3c5cbdddda0747cd639d1e2a8f"
+    },
+    "hospital-FL": {
+      "bytes": 1733341,
+      "dataset": "hospital",
+      "group": "FL",
+      "rows": 20437,
+      "sha256": "b22319e45a8afc0e65ff96f3b4905ca78b81b79e24ef0f66c13fefbfc8105f22"
+    },
+    "hospital-GA": {
+      "bytes": 1239643,
+      "dataset": "hospital",
+      "group": "GA",
+      "rows": 14445,
+      "sha256": "d4c21f58f7f04a42dda530ece13f70e5b9a0c1099895134f1eb6175bcef50a38"
+    },
+    "hospital-GU": {
+      "bytes": 32270,
+      "dataset": "hospital",
+      "group": "GU",
+      "rows": 214,
+      "sha256": "4e8fe9acb2a0c7d5903b99d38745a695937902e967b41ac65e1b8c72fee6da01"
+    },
+    "hospital-HI": {
+      "bytes": 209865,
+      "dataset": "hospital",
+      "group": "HI",
+      "rows": 2461,
+      "sha256": "4d97d9f5c68aa02b07eb801a25a8457df8dac3d71c566d8bec025e70b39b1632"
+    },
+    "hospital-IA": {
+      "bytes": 1051954,
+      "dataset": "hospital",
+      "group": "IA",
+      "rows": 12198,
+      "sha256": "444803cd62c74c8279e4da15bef028de5187ca3f3d37e0b827753a88e9cce803"
+    },
+    "hospital-ID": {
+      "bytes": 396528,
+      "dataset": "hospital",
+      "group": "ID",
+      "rows": 4708,
+      "sha256": "b52d11e319523e182d1245106a82b2ca522ad45c4c05428457e21bbe4f1083a6"
+    },
+    "hospital-IL": {
+      "bytes": 1635303,
+      "dataset": "hospital",
+      "group": "IL",
+      "rows": 18939,
+      "sha256": "e7f7a10be0c195eee5a3e4389b2f33bb0f3e7a3774b4db50d060b3997e38a7a6"
+    },
+    "hospital-IN": {
+      "bytes": 1033002,
+      "dataset": "hospital",
+      "group": "IN",
+      "rows": 12198,
+      "sha256": "e1715ced01212eb5a1d005aba961f494fbc89cd8ec9e34349f346163252bc335"
+    },
+    "hospital-KS": {
+      "bytes": 1227397,
+      "dataset": "hospital",
+      "group": "KS",
+      "rows": 14231,
+      "sha256": "fb3f2d34b0f9e4e054378109b5d999613669049041b5ff433322aac73d45805e"
+    },
+    "hospital-KY": {
+      "bytes": 846095,
+      "dataset": "hospital",
+      "group": "KY",
+      "rows": 9951,
+      "sha256": "3b053b67c029e2d1981a9c006bb51ce70745f9b3a5eb2aecdd837dec9fe3d027"
+    },
+    "hospital-LA": {
+      "bytes": 1020262,
+      "dataset": "hospital",
+      "group": "LA",
+      "rows": 12412,
+      "sha256": "9f3a17abc8f593a1c96e4fca39a9873167bd6e359f5d763c6c28075a8a3a8d35"
+    },
+    "hospital-MA": {
+      "bytes": 588628,
+      "dataset": "hospital",
+      "group": "MA",
+      "rows": 6955,
+      "sha256": "3fe7b6205ceeefa75fec1fd33892b21fcb50e18ef28924f5c5a9d59f8208cf53"
+    },
+    "hospital-MD": {
+      "bytes": 441325,
+      "dataset": "hospital",
+      "group": "MD",
+      "rows": 5136,
+      "sha256": "1513d44ed9c8f0e11661e01d08b93c17f2205094a4fc6db4c33dcacc83f09b38"
+    },
+    "hospital-ME": {
+      "bytes": 299472,
+      "dataset": "hospital",
+      "group": "ME",
+      "rows": 3424,
+      "sha256": "1e958efe32ab306965f4ab38fdce5fa926c9ac7f362ce3d9a5d137923c418180"
+    },
+    "hospital-MI": {
+      "bytes": 1198407,
+      "dataset": "hospital",
+      "group": "MI",
+      "rows": 14017,
+      "sha256": "ada31b92a3b5e8f596e381962a291f590d808334c337ef57afe88e3a18e0dfba"
+    },
+    "hospital-MN": {
+      "bytes": 1154794,
+      "dataset": "hospital",
+      "group": "MN",
+      "rows": 13482,
+      "sha256": "3283ca8b8f63ad7421f4c2a6aac770f45c85a2156ad33b525e357218762ff7a7"
+    },
+    "hospital-MO": {
+      "bytes": 960543,
+      "dataset": "hospital",
+      "group": "MO",
+      "rows": 11342,
+      "sha256": "b21d1d056921d5391575e2e182e4dcccb2a7def0e4347c095f750a466a2997dd"
+    },
+    "hospital-MP": {
+      "bytes": 23958,
+      "dataset": "hospital",
+      "group": "MP",
+      "rows": 107,
+      "sha256": "a7b08959949cc8e54104a480976f721a400153e617d15ac4025c3496cd7324bb"
+    },
+    "hospital-MS": {
+      "bytes": 902216,
+      "dataset": "hospital",
+      "group": "MS",
+      "rows": 10593,
+      "sha256": "834cb7d3c62f9eb08112dde6197e6c1e6a579bf09d62ffab8c418389237487f5"
+    },
+    "hospital-MT": {
+      "bytes": 569213,
+      "dataset": "hospital",
+      "group": "MT",
+      "rows": 6634,
+      "sha256": "29411ea783f940096ca4f69418cdf6ed6d439f44f6f168685b984abd820244db"
+    },
+    "hospital-NC": {
+      "bytes": 956809,
+      "dataset": "hospital",
+      "group": "NC",
+      "rows": 11342,
+      "sha256": "84d924da7d34d4032a89816045e771946dbc743f9731758d5c2688f09586d231"
+    },
+    "hospital-ND": {
+      "bytes": 422321,
+      "dataset": "hospital",
+      "group": "ND",
+      "rows": 4815,
+      "sha256": "5f33895d00e2b527b1594ac6f18866ea1ea50744a11f8ca965cb10afd938d4c6"
+    },
+    "hospital-NE": {
+      "bytes": 831493,
+      "dataset": "hospital",
+      "group": "NE",
+      "rows": 9737,
+      "sha256": "88ed39bcc805056180c44e241efa2249d369e67216f3ee56fdfcf2ff575a7eee"
+    },
+    "hospital-NH": {
+      "bytes": 245529,
+      "dataset": "hospital",
+      "group": "NH",
+      "rows": 2782,
+      "sha256": "f730d27456868ac4ec29433b43c0b92c8b1ba1142debcdd759c4765cfd3b6c77"
+    },
+    "hospital-NJ": {
+      "bytes": 579409,
+      "dataset": "hospital",
+      "group": "NJ",
+      "rows": 6848,
+      "sha256": "37bceeb6dfa4ba636e3c47a543edeeff248408e512f51c0009435b38aead1359"
+    },
+    "hospital-NM": {
+      "bytes": 376975,
+      "dataset": "hospital",
+      "group": "NM",
+      "rows": 4387,
+      "sha256": "92ea879c6dc966b491a020270fa3b6073a02d7da618a2c973cb55af68876cdf7"
+    },
+    "hospital-NV": {
+      "bytes": 352449,
+      "dataset": "hospital",
+      "group": "NV",
+      "rows": 4066,
+      "sha256": "75c049a7d2639f989d268fa65d0df863307ec546382f712ca69f73e55c00616b"
+    },
+    "hospital-NY": {
+      "bytes": 1486690,
+      "dataset": "hospital",
+      "group": "NY",
+      "rows": 17334,
+      "sha256": "3a8bfca3a8cdd32386990fcdede2ab9add34467808117f06a955b7e8b0242d04"
+    },
+    "hospital-OH": {
+      "bytes": 1495900,
+      "dataset": "hospital",
+      "group": "OH",
+      "rows": 17441,
+      "sha256": "05637c0411fd0f226de2b1e83a27ef8eec5e4450c8103088528f8515246d8c98"
+    },
+    "hospital-OK": {
+      "bytes": 1094096,
+      "dataset": "hospital",
+      "group": "OK",
+      "rows": 13161,
+      "sha256": "1dad29cc2a1dcc9cfd4ba84ea801208713f4b891a85228f8e328d7deb47a27d5"
+    },
+    "hospital-OR": {
+      "bytes": 549169,
+      "dataset": "hospital",
+      "group": "OR",
+      "rows": 6420,
+      "sha256": "0b654d5ff9ace8c8ad0ceeec7dcfd84430cd28fe341485f2807051dd9da9d8ea"
+    },
+    "hospital-PA": {
+      "bytes": 1477014,
+      "dataset": "hospital",
+      "group": "PA",
+      "rows": 17227,
+      "sha256": "31a0a9fca9a670689d3a79a5892c90933f19752f270120f44bf3354c9bbf19ed"
+    },
+    "hospital-PR": {
+      "bytes": 456497,
+      "dataset": "hospital",
+      "group": "PR",
+      "rows": 5885,
+      "sha256": "447c84d4995f3be809c0e9f1393528d163bc201c18a52bf28f5e5dfaab10a39d"
+    },
+    "hospital-RI": {
+      "bytes": 105990,
+      "dataset": "hospital",
+      "group": "RI",
+      "rows": 1177,
+      "sha256": "a351a4881511ae12c25274a0d727e14e74b19431b9e9d9fa7aac93c3e1dbf31a"
+    },
+    "hospital-SC": {
+      "bytes": 528086,
+      "dataset": "hospital",
+      "group": "SC",
+      "rows": 6206,
+      "sha256": "e6bab194778c7506b499163d8ef107e962645624f87c7ef8a4dd070bb7de1b6a"
+    },
+    "hospital-SD": {
+      "bytes": 550978,
+      "dataset": "hospital",
+      "group": "SD",
+      "rows": 6420,
+      "sha256": "05a5552874060a325cc3a45fa045ac0442226fd560308c11dfa0d0c58234a5fb"
+    },
+    "hospital-TN": {
+      "bytes": 915278,
+      "dataset": "hospital",
+      "group": "TN",
+      "rows": 10807,
+      "sha256": "a5e61c6f3a701078b8e7f46bafb70ea6f59a5cdb87f0a4cad309a811fb2c79ec"
+    },
+    "hospital-TX": {
+      "bytes": 3707470,
+      "dataset": "hospital",
+      "group": "TX",
+      "rows": 43656,
+      "sha256": "f03a264f2edaf0a344b5b9b7ec38741540eccb2f16f8a2a000f435422d089b74"
+    },
+    "hospital-UT": {
+      "bytes": 442573,
+      "dataset": "hospital",
+      "group": "UT",
+      "rows": 5136,
+      "sha256": "de0e6624feb06c0a5368bf16799a9bafc4051c87e4eae0cf75c13bdf0f388f13"
+    },
+    "hospital-VA": {
+      "bytes": 803887,
+      "dataset": "hospital",
+      "group": "VA",
+      "rows": 9523,
+      "sha256": "2f1f11aa713d643f08b8aab687963b299113ae5628982f57dbd7dde61ef01514"
+    },
+    "hospital-VI": {
+      "bytes": 33892,
+      "dataset": "hospital",
+      "group": "VI",
+      "rows": 214,
+      "sha256": "4f4a09625aa674f9401e69539b57dd51891f510e02a14415e00aa2a308fa202d"
+    },
+    "hospital-VT": {
+      "bytes": 148338,
+      "dataset": "hospital",
+      "group": "VT",
+      "rows": 1605,
+      "sha256": "37468c4cc6571f63c2a964e80baf1452f20661407d97eb7d2bc2da87708368ae"
+    },
+    "hospital-WA": {
+      "bytes": 797422,
+      "dataset": "hospital",
+      "group": "WA",
+      "rows": 9737,
+      "sha256": "eb3e995200ecd2812c42725f229c381f7ea82d98f85e9d1013f0318f50d8c522"
+    },
+    "hospital-WI": {
+      "bytes": 1156590,
+      "dataset": "hospital",
+      "group": "WI",
+      "rows": 13589,
+      "sha256": "8eb61c21a4481fc2993ff72bc6a34dbadf793a4ba492b73fd5e2a5c9c3b263f1"
+    },
+    "hospital-WV": {
+      "bytes": 460495,
+      "dataset": "hospital",
+      "group": "WV",
+      "rows": 5350,
+      "sha256": "b5c188c4b8db7717ea2f183e68609342186a28a6c645d2f91f0ab06b56efc566"
+    },
+    "hospital-WY": {
+      "bytes": 283256,
+      "dataset": "hospital",
+      "group": "WY",
+      "rows": 3210,
+      "sha256": "34b8630e36ef1b1f889dca01546e331caae7fa46b89910f687b14a157857d9de"
+    },
+    "national-all": {
+      "bytes": 17843,
+      "dataset": "national",
+      "group": "all",
+      "rows": 84,
+      "sha256": "5cb2a558c185b67100bad330d5755bef8e862f78cda44c194a207e37d2dbe886"
+    },
+    "state-all": {
+      "bytes": 164181,
+      "dataset": "state",
+      "group": "all",
+      "rows": 4704,
+      "sha256": "28bd875dce03d9d8679c4612e3fbd6ff91b90b61a201d8aab290e722f4d9e27b"
+    }
+  },
+  "sources": {
+    "dates": {
+      "dataset_id": "4j6d-yzce",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "publisher measure collection period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "publisher measure collection period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Start Quarter",
+          "grain": "publisher measure collection period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "publisher measure collection period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure End Quarter",
+          "grain": "publisher measure collection period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "publisher measure collection period",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "publisher measure collection period",
+      "source_sha256": "14ee2147903fec299dd1d0a73e47adb0dc381f47688bf30e81953f78b5ac5b94",
+      "source_url": "https://data.cms.gov/provider-data/dataset/4j6d-yzce",
+      "withheld_fields": []
+    },
+    "footnote": {
+      "dataset_id": "y9us-9xdf",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "publisher footnote definition",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote Text",
+          "grain": "publisher footnote definition",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        }
+      ],
+      "grain": "publisher footnote definition",
+      "source_sha256": "5214e1468fb04c5cdeac8920f2c446cccaa65e2f6f929424cd228042a52d963e",
+      "source_url": "https://data.cms.gov/provider-data/dataset/y9us-9xdf",
+      "withheld_fields": []
+    },
+    "hospital": {
+      "dataset_id": "dgck-syfz",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Measure ID",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Question",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Description",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Patient Survey Star Rating",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "stars"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Patient Survey Star Rating Footnote",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Percent",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Percent Footnote",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Linear Mean Value",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Completed Surveys",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "completed questionnaires"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Completed Surveys Footnote",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Survey Response Rate Percent",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Survey Response Rate Percent Footnote",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 21,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 22,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "hospital aggregate survey measure/response-category observation",
+      "source_sha256": "c7cc9241c9726f15a00e9e6c44b7fd72ceb16f173a515776faa0fcb50dd71069",
+      "source_url": "https://data.cms.gov/provider-data/dataset/dgck-syfz",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "national": {
+      "dataset_id": "99ue-w85f",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Measure ID",
+          "grain": "publisher national aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Question",
+          "grain": "publisher national aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Description",
+          "grain": "publisher national aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Percent",
+          "grain": "publisher national aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "publisher national aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "publisher national aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "publisher national aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "publisher national aggregate survey response-category observation",
+      "source_sha256": "53d699851fbabd2791c59ae17b4e725d42846cf44f8fb32f094d2194b43b1f73",
+      "source_url": "https://data.cms.gov/provider-data/dataset/99ue-w85f",
+      "withheld_fields": []
+    },
+    "state": {
+      "dataset_id": "84jm-wiui",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "publisher state aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Measure ID",
+          "grain": "publisher state aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Question",
+          "grain": "publisher state aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Description",
+          "grain": "publisher state aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Percent",
+          "grain": "publisher state aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "publisher state aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "publisher state aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "publisher state aggregate survey response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "publisher state aggregate survey response-category observation",
+      "source_sha256": "7e159a3109dff5a62bbd99ec7c1969c5d0c0c7358ed4167c4cdaac40ffded098",
+      "source_url": "https://data.cms.gov/provider-data/dataset/84jm-wiui",
+      "withheld_fields": []
+    }
+  },
+  "summary": {
+    "dates": {
+      "association_states": {
+        "not_provider_grain": 178
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 178,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 178
+        },
+        "Measure End Quarter": {
+          "reported_literal": 178
+        },
+        "Measure ID": {
+          "reported_literal": 178
+        },
+        "Measure Name": {
+          "reported_literal": 178
+        },
+        "Measure Start Quarter": {
+          "reported_literal": 178
+        },
+        "Start Date": {
+          "reported_literal": 178
+        }
+      },
+      "literal_sha256": "cbd8f334e419fc00acf90e13070bb5a857bb7143679eb467fee817e98de0b1ad",
+      "period_counts": [
+        {
+          "end": "2019-03-31",
+          "rows": 1,
+          "start": "2016-04-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2019-06-30",
+          "rows": 5,
+          "start": "2016-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2024-03-31",
+          "rows": 1,
+          "start": "2021-04-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2024-06-30",
+          "rows": 11,
+          "start": "2021-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2022-12-31",
+          "rows": 9,
+          "start": "2022-01-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2024-12-31",
+          "rows": 2,
+          "start": "2022-01-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2024-06-30",
+          "rows": 3,
+          "start": "2022-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2024-12-31",
+          "rows": 1,
+          "start": "2022-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-06-30",
+          "rows": 8,
+          "start": "2022-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2024-12-31",
+          "rows": 8,
+          "start": "2023-01-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-03-31",
+          "rows": 1,
+          "start": "2023-04-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2024-06-30",
+          "rows": 4,
+          "start": "2023-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-06-30",
+          "rows": 19,
+          "start": "2023-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2024-12-31",
+          "rows": 30,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-06-30",
+          "rows": 10,
+          "start": "2024-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-03-31",
+          "rows": 1,
+          "start": "2024-10-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-09-30",
+          "rows": 1,
+          "start": "2024-10-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-12-31",
+          "rows": 60,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-12-31",
+          "rows": 1,
+          "start": "2025-10-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2026-03-31",
+          "rows": 2,
+          "start": "2025-10-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 6,
+      "rows": 178
+    },
+    "footnote": {
+      "association_states": {
+        "not_provider_grain": 32
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 0,
+      "field_value_states": {
+        "Footnote": {
+          "reported_literal": 32
+        },
+        "Footnote Text": {
+          "reported_literal": 32
+        }
+      },
+      "literal_sha256": "43983c74fed14c2557b569de71cb99000391b24bf3f72afed022009181ac72d0",
+      "period_counts": [
+        {
+          "end": null,
+          "rows": 32,
+          "start": null,
+          "state": "not_applicable"
+        }
+      ],
+      "public_fields": 2,
+      "rows": 32
+    },
+    "hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 512209
+      },
+      "distinct_exact_directory_candidates": 4787,
+      "distinct_measure_literals": 107,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 512209
+        },
+        "City/Town": {
+          "reported_literal": 512209
+        },
+        "County/Parish": {
+          "reported_literal": 512209
+        },
+        "End Date": {
+          "reported_literal": 512209
+        },
+        "Facility ID": {
+          "reported_literal": 512209
+        },
+        "Facility Name": {
+          "reported_literal": 512209
+        },
+        "HCAHPS Answer Description": {
+          "reported_literal": 512209
+        },
+        "HCAHPS Answer Percent": {
+          "not_applicable": 110101,
+          "not_available": 88048,
+          "numeric_percent_0_100": 314060
+        },
+        "HCAHPS Answer Percent Footnote": {
+          "blank": 374197,
+          "reported_literal": 138012
+        },
+        "HCAHPS Linear Mean Value": {
+          "not_applicable": 459552,
+          "not_available": 17666,
+          "numeric_literal": 34991
+        },
+        "HCAHPS Measure ID": {
+          "reported_literal": 512209
+        },
+        "HCAHPS Question": {
+          "reported_literal": 512209
+        },
+        "Number of Completed Surveys": {
+          "nonnegative_integer": 421580,
+          "not_available": 90629
+        },
+        "Number of Completed Surveys Footnote": {
+          "blank": 336408,
+          "reported_literal": 175801
+        },
+        "Patient Survey Star Rating": {
+          "not_applicable": 454765,
+          "not_available": 19272,
+          "qualified_star": 38172
+        },
+        "Patient Survey Star Rating Footnote": {
+          "blank": 492937,
+          "reported_literal": 19272
+        },
+        "Start Date": {
+          "reported_literal": 512209
+        },
+        "State": {
+          "reported_literal": 512209
+        },
+        "Survey Response Rate Percent": {
+          "not_available": 90629,
+          "numeric_percent_0_100": 421580
+        },
+        "Survey Response Rate Percent Footnote": {
+          "blank": 336408,
+          "reported_literal": 175801
+        },
+        "ZIP Code": {
+          "reported_literal": 512209
+        }
+      },
+      "literal_sha256": "1fd07730fe33e3764cb5c5f5307dfe60e765bbfa1608c51439487e0c7b31bcf5",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 512209,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 21,
+      "rows": 512209
+    },
+    "national": {
+      "association_states": {
+        "not_provider_grain": 84
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 84,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 84
+        },
+        "Footnote": {
+          "blank": 84
+        },
+        "HCAHPS Answer Description": {
+          "reported_literal": 84
+        },
+        "HCAHPS Answer Percent": {
+          "numeric_percent_0_100": 84
+        },
+        "HCAHPS Measure ID": {
+          "reported_literal": 84
+        },
+        "HCAHPS Question": {
+          "reported_literal": 84
+        },
+        "Start Date": {
+          "reported_literal": 84
+        }
+      },
+      "literal_sha256": "6f36b877bed4a92212c6249200265c2d74474527d4e4690d793af535e63b6d53",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 84,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 7,
+      "rows": 84
+    },
+    "state": {
+      "association_states": {
+        "not_provider_grain": 4704
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 84,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 4704
+        },
+        "Footnote": {
+          "blank": 4368,
+          "reported_literal": 336
+        },
+        "HCAHPS Answer Description": {
+          "reported_literal": 4704
+        },
+        "HCAHPS Answer Percent": {
+          "not_available": 336,
+          "numeric_percent_0_100": 4368
+        },
+        "HCAHPS Measure ID": {
+          "reported_literal": 4704
+        },
+        "HCAHPS Question": {
+          "reported_literal": 4704
+        },
+        "Start Date": {
+          "reported_literal": 4704
+        },
+        "State": {
+          "reported_literal": 4704
+        }
+      },
+      "literal_sha256": "b2c0557378ed423b48d52e1b00154f14a3499e57f813e467001542ca7a64c19e",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 4704,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 8,
+      "rows": 4704
+    }
+  }
+}
