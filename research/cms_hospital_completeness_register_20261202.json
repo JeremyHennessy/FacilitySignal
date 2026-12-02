@@ -944,7 +944,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -955,6 +955,16 @@
         "projected_rows_sha256": "cbd8f334e419fc00acf90e13070bb5a857bb7143679eb467fee817e98de0b1ad",
         "archive_artifact": 15617042641,
         "readback_artifact": 15617768242
+      },
+      "delivery_verified_rows": 178,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_hcahps_blob_delivery_receipt_20261202.json",
+        "run": 46916685987,
+        "release_sha256": "6858b25046806513d4b8020dfd2e93c9554bfee33032db838f10b5b27330a436",
+        "manifest_sha256": "aafe3f9e3808966de4915b0b5969538f699e85bd4a3b2a7230c07c8d5ed08dc8",
+        "candidate_run": 46918311261,
+        "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
+        "ordinary_live_run": 46919714783
       }
     },
     {
@@ -1172,7 +1182,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1183,6 +1193,16 @@
         "projected_rows_sha256": "b2c0557378ed423b48d52e1b00154f14a3499e57f813e467001542ca7a64c19e",
         "archive_artifact": 15618991106,
         "readback_artifact": 15617633385
+      },
+      "delivery_verified_rows": 4704,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_hcahps_blob_delivery_receipt_20261202.json",
+        "run": 46916685987,
+        "release_sha256": "6858b25046806513d4b8020dfd2e93c9554bfee33032db838f10b5b27330a436",
+        "manifest_sha256": "aafe3f9e3808966de4915b0b5969538f699e85bd4a3b2a7230c07c8d5ed08dc8",
+        "candidate_run": 46918311261,
+        "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
+        "ordinary_live_run": 46919714783
       }
     },
     {
@@ -1226,7 +1246,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1237,6 +1257,16 @@
         "projected_rows_sha256": "6f36b877bed4a92212c6249200265c2d74474527d4e4690d793af535e63b6d53",
         "archive_artifact": 15618631766,
         "readback_artifact": 15618527335
+      },
+      "delivery_verified_rows": 84,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_hcahps_blob_delivery_receipt_20261202.json",
+        "run": 46916685987,
+        "release_sha256": "6858b25046806513d4b8020dfd2e93c9554bfee33032db838f10b5b27330a436",
+        "manifest_sha256": "aafe3f9e3808966de4915b0b5969538f699e85bd4a3b2a7230c07c8d5ed08dc8",
+        "candidate_run": 46918311261,
+        "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
+        "ordinary_live_run": 46919714783
       }
     },
     {
@@ -1552,7 +1582,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 512209,
       "archive_evidence": {
@@ -1563,6 +1593,16 @@
         "projected_rows_sha256": "1fd07730fe33e3764cb5c5f5307dfe60e765bbfa1608c51439487e0c7b31bcf5",
         "archive_artifact": 15618042852,
         "readback_artifact": 15617013280
+      },
+      "delivery_verified_rows": 512209,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_hcahps_blob_delivery_receipt_20261202.json",
+        "run": 46916685987,
+        "release_sha256": "6858b25046806513d4b8020dfd2e93c9554bfee33032db838f10b5b27330a436",
+        "manifest_sha256": "aafe3f9e3808966de4915b0b5969538f699e85bd4a3b2a7230c07c8d5ed08dc8",
+        "candidate_run": 46918311261,
+        "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
+        "ordinary_live_run": 46919714783
       }
     },
     {
@@ -2458,7 +2498,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2469,6 +2509,16 @@
         "projected_rows_sha256": "43983c74fed14c2557b569de71cb99000391b24bf3f72afed022009181ac72d0",
         "archive_artifact": 15616802777,
         "readback_artifact": 15617828093
+      },
+      "delivery_verified_rows": 32,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_hcahps_blob_delivery_receipt_20261202.json",
+        "run": 46916685987,
+        "release_sha256": "6858b25046806513d4b8020dfd2e93c9554bfee33032db838f10b5b27330a436",
+        "manifest_sha256": "aafe3f9e3808966de4915b0b5969538f699e85bd4a3b2a7230c07c8d5ed08dc8",
+        "candidate_run": 46918311261,
+        "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
+        "ordinary_live_run": 46919714783
       }
     },
     {
@@ -2700,7 +2750,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Finish HCAHPS candidate rebuild from verified five-source archives (#438), independent candidate stage, immutable Blob delivery, native patient experience and reference application integration, and ordinary-live acceptance. Qualify fifteen-source clinical candidate from verified 511,180 observations, deliver native clinical and benchmark details. Reconcile remaining catalog and historical/regulatory data; preserve Pages mode owner gate.",
+  "next": "Complete actual #443 ordinary-live evidence inspection and record per-dataset live acceptance only after exact seven-width browser/asset/export checks. #444 clinical thirteen-pack delivery candidate reconciled; independently verify trusted archive/readback, integrate all fifteen native datasets and verify actual live. Continue outstanding CMS hospital catalog, payment/performance, OAS/PCH, historical/regulatory and other CMS categories. Owner Pages Source transition remains separate; no direct Blob production assertion in legacy mode. Overall OPEN.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -2795,5 +2845,60 @@
     "dataset_count": 15,
     "additional_verified_payload_files": 30,
     "scope": "Five hospital and ten separate benchmark grains. Overlapping source observations, not unique hospitals or incidents."
+  },
+  "hospital_reference_hcahps_delivery": {
+    "status": "VERIFIED_IMMUTABLE_BLOB_DELIVERY",
+    "observations": 517207,
+    "shards": 60,
+    "release_pack_count": 12,
+    "total_release_shards": 1960,
+    "total_release_observations": 3144739,
+    "prior_zip_hashes_preserved": 11,
+    "run": 46916685987,
+    "receipt_pin": "research/cms_hospital_hcahps_blob_delivery_receipt_20261202.json",
+    "release_sha256": "6858b25046806513d4b8020dfd2e93c9554bfee33032db838f10b5b27330a436",
+    "receipt_sha256": "43cede72aa1f98ded63cd148188c5691cb8c684962b789865292c17884b4ede1",
+    "archive_artifact": 15624418910,
+    "readback_artifact": 15623449952,
+    "independent_receipt_reconciliation": true
+  },
+  "hospital_reference_hcahps_native_checkpoint": {
+    "status": "MERGED_LIVE_PENDING",
+    "candidate_run": 46918311261,
+    "candidate_head": "dce47ef0d1b6dd855de13fabfd3aea7990f548e5",
+    "candidate_artifact": 15627725323,
+    "candidate_artifact_sha256": "88dfcfb122c3f4e6b6b314451c1fe33c787fcc5f50cf4dde7dd6974a92a425c4",
+    "layout_assertions": 1193,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "candidate_screenshots_inspected": true,
+    "approved_css_unchanged": true,
+    "merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
+    "pages_run": 46919709518,
+    "ordinary_live_run": 46919714783,
+    "guarded_run": 46919715139,
+    "rehearsal_run": 46919715003,
+    "actual_live_acceptance": null
+  },
+  "hospital_clinical_delivery_checkpoint": {
+    "status": "INDEPENDENT_CANDIDATE_VERIFIED_DELIVERY_PENDING",
+    "candidate_run": 46915687849,
+    "candidate_commit": "a272266346a8b93a07e2906f25d77b364ca68b10",
+    "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+    "candidate_artifact": 15623648171,
+    "candidate_artifact_sha256": "289fa8caff7f6636d6f82c28354dfc44eadf2463dcb38c54b1c2e0fbe50399b9",
+    "observations": 511180,
+    "dataset_count": 15,
+    "shards": 290,
+    "independent_projection_digest_reconstruction": true,
+    "delivery_pr": 444,
+    "delivery_pr_head": "83ccb38eb66a0d4b9717e3c877c74081c50295be"
   }
 }
