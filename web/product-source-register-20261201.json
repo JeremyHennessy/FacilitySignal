@@ -4,9 +4,9 @@
   "scope": "Pinned public source-register metadata only; not live source access, row publication, or proof of complete data.",
   "provenance": {
     "register_blob": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "reconciliation_blob": "0d0dd52e9fb4959ec6190c8ac91c7dc2f578007f",
+    "reconciliation_blob": "3c871e794254d8f57ba3a80732f1423340232fce",
     "hold_blob": "0d0f4394b934922db76705c5bb1f4b50a7d8c00f",
-    "baseline_commit": "a5d85a9c4f74c43dd7449cc81f1b0c732601292d"
+    "baseline_commit": "01f498929ca9b0ddd6b4b7f94b262b939beef57f"
   },
   "counts": {
     "original": 176,
@@ -525,7 +525,7 @@
         }
       ],
       "discovery_note": "Coverage differs by provider and report",
-      "current_evidence_limit": "Verified OPO subset of the broader QCOR survey and certification report family: 917 historical source observations, 263 source-scoped survey event keys, 342 memo and 575 nonmemo-tag observations; 58 exact historical iQIES registry candidates. Dates 2010-02-11 to 2026-11-04. No confirmed physical-property links, retained names, addresses or narratives, or current compliance inference. Original workbook not retained. Other QCOR sources and reuse scopes remain separate; private archival does not grant public redistribution. Exact factual OPO delivery separately qualified and independently restored in nine-family Blob release 19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9."
+      "current_evidence_limit": "Verified OPO subset of the broader QCOR survey and certification report family: 917 historical source observations, 263 source-scoped survey event keys, 342 memo and 575 nonmemo-tag observations; 58 exact historical iQIES registry candidates. Dates 2010-02-11 to 2026-11-04. No confirmed physical-property links, retained names, addresses or narratives, or current compliance inference. Original workbook not retained. Other QCOR sources and reuse scopes remain separate; private archival does not grant public redistribution. Exact factual OPO delivery separately qualified and independently restored in the nine-family Blob release. See the pinned regulatory delivery receipt."
     },
     {
       "id": "FS-022",
