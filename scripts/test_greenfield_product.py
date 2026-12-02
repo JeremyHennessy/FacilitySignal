@@ -264,7 +264,28 @@ try:
             page.goto(BASE);ready("landscape")
             assert page.get_by_text("48,004",exact=True).count()==2
             assert page.locator("svg.map path").count()==56
+            assert page.locator(".metrics").get_by_text("Historical nursing citation rows",exact=True).count()==0
+            assert page.locator(".metrics").get_by_text("Provider categories",exact=True).count()==1
+            coverage=page.locator("#research-coverage")
+            assert coverage.get_by_role("heading",name="Research datasets in FacilitySignal",exact=True).count()==1
+            expected_coverage={
+                "Research hospital quality ratings":5435,"Hospital patient experience":512209,
+                "Health deficiency citations":418682,"Fire safety citations":200387,
+                "Survey dates":148956,"Survey summaries":43931,"Penalty records":15007,
+                "Hospital QCOR surveys and tags":284391,"Additional QCOR source families":628073,
+                "Critical access hospital surveys":56226,"EMTALA findings":11772,
+                "Hospital price transparency actions":13355,"OPO surveys":917,
+                "Civil monetary penalty notice index":28,"QIES registry":13598,
+                "iQIES registry":100334,"CLIA laboratory registry":686058,"Public certification notices":382,
+                "Browse home health data":12409,"Browse hospice data":5790,"Browse dialysis data":2194,
+                "Browse hospital reports":3561,"Browse nursing reports":13408,"Browse county ratings":3232,
+            }
+            for label,count in expected_coverage.items():
+                tile=coverage.get_by_role("link",name=label,exact=True).locator("xpath=../..")
+                assert tile.locator("dd strong").inner_text()==f"{count:,}",label
+                assert tile.get_by_role("link").get_attribute("href").startswith("#"),label
             capture("landscape")
+            coverage.scroll_into_view_if_needed();capture("landscape-research-coverage")
             page.locator(".map-panel").scroll_into_view_if_needed();capture("atlas")
             page.locator('select[name=state]').select_option("AZ");ready("landscape")
             assert page.locator(".map-side .count").inner_text()=="810"
@@ -464,6 +485,8 @@ try:
             page.goto(BASE+"#evidence?topic=compliance-research");ready("evidence")
             assert page.get_by_role("heading",name="VA emergency department reporting coverage (OP-22)",exact=True).count()==1
             page.goto(BASE+"#evidence");ready("evidence")
+            assert page.locator("#research-coverage").get_by_role("link",name="Hospital QCOR surveys and tags",exact=True).count()==1
+            assert page.locator("#research-coverage").get_by_role("link",name="Hospital patient experience",exact=True).count()==1
             assert page.get_by_role("link",name="Browse regulatory evidence",exact=True).count()==1
             assert page.get_by_role("link",name="Browse county ratings",exact=True).count()==1
             assert page.get_by_role("link",name="Browse dialysis data",exact=True).count()==1
