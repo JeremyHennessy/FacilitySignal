@@ -3,15 +3,15 @@
   "scope": "Reconciliation of pinned repository evidence, not fresh Azure access or publisher/reuse approval. Register entries and receipt references overlap; never sum source-entry observations. No raw retention or public approval inferred.",
   "archive_evidence_mode": "historical_metadata_inventory_and_prior_upload_sha256",
   "archive_totals": {
-    "publisher_releases": 84,
-    "source_observations": 118225185,
+    "publisher_releases": 85,
+    "source_observations": 118225383,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 286,
-    "payload_bytes": 10981160093,
+    "payload_files": 288,
+    "payload_bytes": 10981191868,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
@@ -3573,6 +3573,16 @@
         "observations": 96,
         "receipt_run": 46638527928
       }
+    },
+    {
+      "storage": "additional_private_publisher_projection",
+      "evidence": {
+        "key": "wa-dshs-nursing-institutional-identity",
+        "source_sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+        "kind": "publisher",
+        "observations": 198,
+        "receipt_run": 46826418043
+      }
     }
   ],
   "public_and_research_evidence": {
@@ -3587,18 +3597,18 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "12eac8d8a98e32330633e5b7a506db2124f57a09",
+  "baseline_commit": "2de61a0cdf14061aa89bfac7a80e137516ac2e12",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "research/coverage_status.json": "7da4dbe033832ac7b0684a98c4ad4207e11e4368",
-    "research/azure_archive_inventory_20261126.json": "6c6d26fff733f7b189f5602bf44a586713f9f62d",
+    "research/coverage_status.json": "f64321d8a897bc016dffcfc21bd7398469ac2e22",
+    "research/azure_archive_inventory_20261126.json": "d8c9d4e3769972d81ba5c27fcb0ad48b9a7d740d",
     "research/private_source_register_receipt_map_20261126.json": "9adb7b3dc4e3c0976bea3488c90aae07b6eb16de",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
     "research/expanded_source_lock_20261126.json": "70a434e2d5a2102b65005d80884f5841302796fb",
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
     "research/procurement_awards_audit_20261126.json": "6542d9c74741b26d402c8f2bcfabdf609e290b4f"
   },
-  "offline_validation_checks": "Expanded 286-file consolidated private archive metadata audit PASS (46800009979/job 143183932954), pointers unchanged, zero writes. Historical payload SHA-256 values not recomputed. OPO archive/readback independently verified both new payloads. Map OPO receipt to original broad FS-021 only at qualified OPO subset scope, preserve all original register IDs and archive totals.",
+  "offline_validation_checks": "286-file consolidated audit PASS; exact independently restored WA DSHS identity receipt admitted as additional private publisher projection. 288-file consolidated metadata audit pending. Original register IDs, existing public checkpoint, historical totals and source-use holds preserved.",
   "supplemental_discovery_entries": 5,
   "supplemental_discovery_sources": [
     {
