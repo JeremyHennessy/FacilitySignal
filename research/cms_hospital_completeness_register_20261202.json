@@ -2500,5 +2500,13 @@
       "source_register_id": null
     }
   ],
-  "next": "Build and independently recheck the hospital general public-field candidate from the verified immutable archive, qualify exact manifest, add it to existing Blob delivery / native hospital dossier and exports, verify ordinary production. Qualify Footnote Crosswalk and Measure Dates, then HCAHPS hospital/state/national; reconcile all remaining catalog and historical editions. Preserve owner Pages transition gate."
+  "next": "Build and independently recheck the hospital general public-field candidate from the verified immutable archive, qualify exact manifest, add it to existing Blob delivery / native hospital dossier and exports, verify ordinary production. Qualify Footnote Crosswalk and Measure Dates, then HCAHPS hospital/state/national; reconcile all remaining catalog and historical editions. Preserve owner Pages transition gate.",
+  "incremental_archive_reconciliation": {
+    "baseline_ledger": "research/azure_archive_inventory_20261126.json",
+    "baseline_consolidated_payload_files": 290,
+    "additional_independently_verified_payload_files": 4,
+    "expanded_consolidated_metadata_audit": "NOT_YET_RUN",
+    "published_coverage_snapshot": "PRESERVED",
+    "scope": "Separate receipt evidence; do not count overlapping observations as unique facilities or claim consolidated audit/public delivery."
+  }
 }

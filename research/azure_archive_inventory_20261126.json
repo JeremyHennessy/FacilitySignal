@@ -2569,60 +2569,18 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
-    },
-    {
-      "key": "oig-leie-2026-10-institutional",
-      "source_sha256": "e3c50a291e7ff5e333959fb44173552caaf1c3e8f3d5e1c95b4a79f05346f1eb",
-      "kind": "publisher",
-      "observations": 1301,
-      "run": 46896930791,
-      "job": 143516024602,
-      "files": [
-        {
-          "bytes": 229376,
-          "path": "projection.sqlite3",
-          "sha256": "7f7331dc794c0698b4111d5719f49f94d2268af8cc2909da46fcb3774efd123b"
-        },
-        {
-          "bytes": 2924,
-          "path": "audit.json",
-          "sha256": "2e8ace00469dbf7ecdb9f25e6568a97ac3670227133565d9afc5deb1327aba35"
-        }
-      ],
-      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
-    },
-    {
-      "key": "cms-hospital-general-2026-11-12-full-fields",
-      "source_sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
-      "kind": "publisher",
-      "observations": 5435,
-      "run": 46901306778,
-      "job": 143531603209,
-      "files": [
-        {
-          "bytes": 2191360,
-          "path": "projection.sqlite3",
-          "sha256": "5be35261dc7f08313d1b024304e05efc1d9aa044ddcbb6a672eab440ee32888c"
-        },
-        {
-          "bytes": 40265,
-          "path": "audit.json",
-          "sha256": "47aa0fff611fa76e59977facaa7be2bdcad4ec3ece1140cdbe5c29af928b6bea"
-        }
-      ],
-      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 88,
-    "source_observations": 118288345,
+    "publisher_releases": 86,
+    "source_observations": 118281609,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 294,
-    "payload_bytes": 10993384180,
+    "payload_files": 290,
+    "payload_bytes": 10990920255,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,

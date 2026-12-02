@@ -5,10 +5,10 @@ class ArchiveInventoryTests(unittest.TestCase):
     def setUp(self): self.ledger=json.loads(audit.LEDGER.read_text())
     def test_counts_and_grain(self):
         t=audit.totals(self.ledger)
-        self.assertEqual(t["publisher_releases"],88)
-        self.assertEqual(t["source_observations"],118288345)
+        self.assertEqual(t["publisher_releases"],86)
+        self.assertEqual(t["source_observations"],118281609)
         self.assertEqual(t["derived_candidate_observations"],28722)
-        self.assertEqual(t["payload_files"],294)
+        self.assertEqual(t["payload_files"],290)
         self.assertEqual(t["derived_enrollment_corroboration_rows"],40709)
         self.assertEqual(t["derived_institutional_observations"],101534)
         self.assertEqual(t["repository_data_evidence_files"],73)
@@ -259,12 +259,3 @@ class ArchiveInventoryTests(unittest.TestCase):
                 self.assertEqual(pin["run"],proof["workflow_run"])
                 bad=copy.deepcopy(rec);bad["summary"]["public_promotion"]=True
                 with self.assertRaises(ValueError):audit.source_matches(bad,pin,national)
-
-    def test_cms_hospital_new_exact_receipt_pins(self):
-        proof=json.loads((audit.ROOT/"research/cms_hospital_completeness_register_20261202.json").read_text())
-        for key in ("hospital_general_archive","leie_archive"):
-            q=proof[key];p=next(x for x in self.ledger["receipts"] if x["key"]==q["key"])
-            self.assertEqual(p,{k:q[k] for k in p})
-            self.assertTrue(q["exact_receipt_equality"] and q["independent_sqlite_reconciliation"])
-        self.assertEqual(len(proof["datasets"]),77)
-        self.assertEqual(len({d["id"] for d in proof["datasets"]}),77)
