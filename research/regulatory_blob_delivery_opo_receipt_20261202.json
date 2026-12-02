@@ -1,0 +1,214 @@
+{
+  "format_version": 1,
+  "scope": "Independent nine-family immutable regulatory delivery qualification; historical overlapping source observations, not unique inspections, facilities, or current compliance.",
+  "prior_receipt": "research/regulatory_blob_delivery_public_notice_receipt_20261202.json",
+  "source_commit": "87432308c873fb74cd41180a69798e98350dee7b",
+  "release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+  "receipt_sha256": "15676be4231f887db792e227beaecaba7fc8b02786ac0ea40e352a24401a8809",
+  "receipt": {
+    "created_from": {
+      "commit": "87432308c873fb74cd41180a69798e98350dee7b",
+      "run": "bootstrap-46802877192-1"
+    },
+    "domain": "FACILITYSIGNAL_REGULATORY_DELIVERY",
+    "files": [
+      {
+        "bytes": 18287,
+        "path": "index.json",
+        "sha256": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9"
+      },
+      {
+        "bytes": 12571106,
+        "path": "cms-certification.zip",
+        "sha256": "da4d10c0623e7f0d83f7376839a295ed9d3f0c6e055685c423a7cd0e3781d499"
+      },
+      {
+        "bytes": 2546,
+        "path": "cms-cmp-notice-index.zip",
+        "sha256": "6de73096196f754d96a1f46e9459740c6ef09a8107fb60bfb4302e341befa1dc"
+      },
+      {
+        "bytes": 1040734,
+        "path": "cms-hpt-enforcement.zip",
+        "sha256": "03b15d4b44fe4b04afc7a012e18e760d328b759f234e559422ca4c786f25a40e"
+      },
+      {
+        "bytes": 17610587,
+        "path": "cms-nursing-regulatory.zip",
+        "sha256": "802a49ac49268bb39fcade8646fdba8702011d5d939dbeee5d39a72386da2270"
+      },
+      {
+        "bytes": 11483,
+        "path": "cms-public-certification-notices.zip",
+        "sha256": "d5871c5026e6b1bdd48522c6e49db1d7930ec2318fc496d526c84824ce47d2d4"
+      },
+      {
+        "bytes": 322509,
+        "path": "cms-qcor-emtala.zip",
+        "sha256": "f23de346c4e6f2bd7efe7c4c2aad1b260800556bed8bcf1eb6d37225f9efd886"
+      },
+      {
+        "bytes": 3492678,
+        "path": "cms-qcor-extension.zip",
+        "sha256": "a57ad932deed92c1621bd12dfee2c99ad9fccb04830be57eef80d082db01cac7"
+      },
+      {
+        "bytes": 3935615,
+        "path": "cms-qcor-hospital.zip",
+        "sha256": "b30a2c11db3a1f0fb636c93396f872e4299e5dab41d16c6e90aaf4992725ec34"
+      },
+      {
+        "bytes": 12221,
+        "path": "cms-qcor-opo.zip",
+        "sha256": "5ba796192155f11a4ec3ba32057fdc98c10d53a86c3c24f7c0300d18ca6d13d4"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 10,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 10
+      }
+    },
+    "payload_prefix": "CMS Facility Demo/delivery/regulatory/v1/19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9/files",
+    "public_promotion": false,
+    "release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+    "sha256_readback": true,
+    "status": "COMPLETE"
+  },
+  "source_observations": 2565871,
+  "shards": 1799,
+  "payload_files": 10,
+  "payload_bytes": 39017766,
+  "workflow_run": 46802877192,
+  "archive_job": 143194537896,
+  "independent_restore_job": 143195721452,
+  "artifacts": [
+    {
+      "id": 15568335983,
+      "name": "regulatory-independent-receipt",
+      "digest": "sha256:e74d6b9dfb669492a9e94d1300f774afa310b60ecd63c99ab2b2a3e5e11c9df5"
+    },
+    {
+      "id": 15567696850,
+      "name": "regulatory-local-receipt",
+      "digest": "sha256:ae730dc41b5610d4b7f150c717349c37391cf3cc99be7fa2c646e8c6341d94e5"
+    },
+    {
+      "id": 15566349364,
+      "name": "regulatory-blob-receipt",
+      "digest": "sha256:e35869a5248caef6c0b94bb4ed0effb5083f240b3c02b6332c7bcd75908ee4db"
+    }
+  ],
+  "independent_restore": {
+    "inventory": {
+      "files": 10,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 10
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "15676be4231f887db792e227beaecaba7fc8b02786ac0ea40e352a24401a8809",
+    "release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+    "shards": 1799,
+    "source_observations": 2565871,
+    "status": "PASS"
+  },
+  "prior_release_restore": {
+    "inventory": {
+      "files": 5,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 5
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "581595627d4783055ef812f3a7cc6bd10d5e5613adf0b55586f234b51998a79d",
+    "release": "ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2",
+    "shards": 1353,
+    "source_observations": 2539417,
+    "status": "PASS"
+  },
+  "prior_five_family_restore": {
+    "inventory": {
+      "files": 6,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 6
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "ec75cd5451d09136d1e763d5f70dfff1acd700f4483ae0b6d9f5516144ab5135",
+    "release": "1bad2086f429ffe54a9699f6419f8836a77b932074afa5a8cce69787a66fc2c4",
+    "shards": 1743,
+    "source_observations": 2551189,
+    "status": "PASS"
+  },
+  "prior_six_family_restore": {
+    "inventory": {
+      "files": 7,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 7
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "6035aa9c907396b7424b829879472fa04bb13c72ad2ac67c5af39326ba1395f4",
+    "release": "344128d28abc185b5ad42d6a959a3e04790723fcbfc478d3aa6e1aece0ceee06",
+    "shards": 1796,
+    "source_observations": 2564544,
+    "status": "PASS"
+  },
+  "prior_seven_family_restore": {
+    "inventory": {
+      "files": 8,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 8
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "12f493cdc3afb06f488e4ab622463efb6c65928c9f8d31e284e244443628bf3a",
+    "release": "b955087c91b291807bf40087ffacfe66c26efd21e296fd7e4574d9056794e2eb",
+    "shards": 1797,
+    "source_observations": 2564572,
+    "status": "PASS"
+  },
+  "prior_eight_family_restore": {
+    "inventory": {
+      "files": 9,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 9
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "d7ec05b60f1e6115006e2b3a7292bb399e8ff14123ddc76b1be066387341b480",
+    "release": "e0f2267dec45003f272278cbe41fbe2ad6c7167519b955fe71d87e223259a7b2",
+    "shards": 1798,
+    "source_observations": 2564954,
+    "status": "PASS"
+  },
+  "prior_eight_zip_hashes_unchanged": true,
+  "public_promotion": false,
+  "artifact_bytes_independently_verified": [
+    15566349364,
+    15568335983
+  ]
+}
