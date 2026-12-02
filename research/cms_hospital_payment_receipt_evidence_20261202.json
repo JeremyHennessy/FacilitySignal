@@ -1,0 +1,529 @@
+{
+  "format_version": 1,
+  "edition": "2026-11-12",
+  "workflow_run": 46925608426,
+  "main_commit": "6af51f300d972a7425cc968dc46fd962e5906be2",
+  "source_observations": 41408,
+  "payload_files": 30,
+  "payload_bytes": 23458717,
+  "source_columns": 305,
+  "exact_literal_columns": 304,
+  "artifact_zip_sha256_verified": 30,
+  "exact_archive_readback_receipts_equal": 15,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation": true,
+  "public_promotion": false,
+  "scope": "Source observations, not distinct facilities or penalties. Unmatched and CCN-only records preserved without false associations. Payment/performance program measures are not civil monetary penalties. Full per-field counts in exact readback receipt pointer; no claim of consolidated audit or native live delivery.",
+  "datasets": [
+    {
+      "key": "payment-hac",
+      "catalog_id": "yq43-i98g",
+      "source_rows": 3055,
+      "source_columns": 36,
+      "exact_literal_columns": 36,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 3018,
+        "no_exact_ccn_state_candidate": 37,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 3018,
+      "source_sha256": "5e152d9872e6f3a012eafe312b1f9916c1cc0a830aed0752aa1aef1925a4e5c4",
+      "archive": {
+        "artifact_id": 15631052723,
+        "sha256": "0d166ac2a8e0c6947436deccaa49f902b5a1dff4cbc76b8d4d75b27dd729d1cd",
+        "bytes": 3298
+      },
+      "readback": {
+        "artifact_id": 15631620179,
+        "sha256": "0f2fd94c90b831d28f8015646cf646374600101683a629d19ec44a5eba8d0083",
+        "bytes": 3299
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-hrrp",
+      "catalog_id": "9n3s-kdb3",
+      "source_rows": 18330,
+      "source_columns": 12,
+      "exact_literal_columns": 12,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 18108,
+        "no_exact_ccn_state_candidate": 222,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 3018,
+      "source_sha256": "7e7915dd2751a1e59ac46dbc9194fb781e820962a04d47c31344ea2bb30c91f6",
+      "archive": {
+        "artifact_id": 15630987982,
+        "sha256": "bc382dcb32a64f7ad20012051ea3ba0ce2586788e768ff8f67273ae4ff4e8e62",
+        "bytes": 2607
+      },
+      "readback": {
+        "artifact_id": 15629763111,
+        "sha256": "5380823e133ac9ac605422c20062088b552604a2411a475e16dd2118e3820238",
+        "bytes": 2609
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-mspb-hospital",
+      "catalog_id": "rrqw-56er",
+      "source_rows": 4623,
+      "source_columns": 14,
+      "exact_literal_columns": 13,
+      "restricted_presence_columns": 1,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 4623,
+        "no_exact_ccn_state_candidate": 0,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 4623,
+      "source_sha256": "f4eb06c2b80f55a31d6e6f45525dc0e866e6ee571ab013bdcab720beda19a45e",
+      "archive": {
+        "artifact_id": 15630094791,
+        "sha256": "b5cc64d5ad60cb716ea3cd2ae16c734a22e366acfcaf51fdf974cea80edbdc0f",
+        "bytes": 2636
+      },
+      "readback": {
+        "artifact_id": 15630629972,
+        "sha256": "0dda5b009f688d2c3c8caa4de5bff8f29a9eddf1ce4d6b8cb9dfa8b9a3683e16",
+        "bytes": 2638
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-mspb-national",
+      "catalog_id": "3n5g-6b7f",
+      "source_rows": 1,
+      "source_columns": 8,
+      "exact_literal_columns": 8,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 0,
+        "no_exact_ccn_state_candidate": 0,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 1
+      },
+      "distinct_exact_directory_candidates": 0,
+      "source_sha256": "6881d498fab29602894c75d007993c6c4902f2134a233e43f2dfe6c3d67b4143",
+      "archive": {
+        "artifact_id": 15628589397,
+        "sha256": "1e0e8c5a52666221720100b7bab0819025a5ebbb20cbd88dd52efac4a9f961d2",
+        "bytes": 2398
+      },
+      "readback": {
+        "artifact_id": 15630458045,
+        "sha256": "f4f590071d6578af88c38e28c8f7eed56f8eb2ee2da846996f85365680e27717",
+        "bytes": 2400
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-mspb-precision",
+      "catalog_id": "5hk7-b79m",
+      "source_rows": 2974,
+      "source_columns": 6,
+      "exact_literal_columns": 6,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 0,
+        "no_exact_ccn_state_candidate": 0,
+        "reported_ccn_only_no_state": 2974,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 0,
+      "source_sha256": "f0ab62003a8be6cfcf55b7dd8e1d24112ebfb26a09cb0649cb36892d30144380",
+      "archive": {
+        "artifact_id": 15630472714,
+        "sha256": "d9d7a4a6990894900da02e5363499d8b014b5ad65654df0d70c293ba7cc2fb38",
+        "bytes": 2369
+      },
+      "readback": {
+        "artifact_id": 15631189915,
+        "sha256": "8c7a2a7ed243aa39d4eb2a35f16229a1b18612fd0fffb1b14e4a91efec691a5f",
+        "bytes": 2371
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-mspb-state",
+      "catalog_id": "rs6n-9qwg",
+      "source_rows": 56,
+      "source_columns": 7,
+      "exact_literal_columns": 7,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 0,
+        "no_exact_ccn_state_candidate": 0,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 56
+      },
+      "distinct_exact_directory_candidates": 0,
+      "source_sha256": "56a0a6061b28dff6002646a7e8ddf58864d52ff7a01f1e7939e6e9b25cd6b3c6",
+      "archive": {
+        "artifact_id": 15628939079,
+        "sha256": "b11a28fc0037e916e6a41b0d087eff08b4ffd8c2a60508f5436dfb079e7b3e51",
+        "bytes": 2363
+      },
+      "readback": {
+        "artifact_id": 15629024313,
+        "sha256": "2400501923f0e0e42fc0110e1847a455554a889eed9b2416934b87f82bbfe0ec",
+        "bytes": 2365
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-clinical",
+      "catalog_id": "pudb-wetr",
+      "source_rows": 2455,
+      "source_columns": 50,
+      "exact_literal_columns": 50,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 2439,
+        "no_exact_ccn_state_candidate": 16,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 2439,
+      "source_sha256": "942cdee5da3d87f726cf44603c47845f660ff608bf85e3b34341751f8c4f97db",
+      "archive": {
+        "artifact_id": 15628699443,
+        "sha256": "2e93d3ce2ba38fcda9e3bca1db3e5739fbf967630068869aab088586e907f555",
+        "bytes": 3513
+      },
+      "readback": {
+        "artifact_id": 15631640263,
+        "sha256": "56d6a8a5b3e943e93fe2a30b24298250a273a0da9d7a5e95c15323897d1796c8",
+        "bytes": 3515
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-efficiency",
+      "catalog_id": "su9h-3pvj",
+      "source_rows": 2455,
+      "source_columns": 15,
+      "exact_literal_columns": 15,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 2439,
+        "no_exact_ccn_state_candidate": 16,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 2439,
+      "source_sha256": "73a73ebc03d1530ffcbb9d97270093f2afd6be5becddda50f91b702c87e6324f",
+      "archive": {
+        "artifact_id": 15628714442,
+        "sha256": "a3c4692796f56851d0aa4ea8df4a1abdbd0e820e076d53abdac81b70354c2257",
+        "bytes": 2588
+      },
+      "readback": {
+        "artifact_id": 15629004398,
+        "sha256": "a07853229af1fbadbeb716a761c1b3075356b44d97ea5ab2ab9acbb644d0b5bc",
+        "bytes": 2590
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-engagement",
+      "catalog_id": "avtz-f2ge",
+      "source_rows": 2455,
+      "source_columns": 74,
+      "exact_literal_columns": 74,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 2439,
+        "no_exact_ccn_state_candidate": 16,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 2439,
+      "source_sha256": "75bde896382e6998565692a3af89c9aa5e959aa3b7d738cb659e297d6043f87d",
+      "archive": {
+        "artifact_id": 15630629720,
+        "sha256": "f17c27f609225cc6fc1188f97b45d67831c397b2b385dbe5a594805556ad96ac",
+        "bytes": 3929
+      },
+      "readback": {
+        "artifact_id": 15628824431,
+        "sha256": "71fb234a3deac8cf15128c19c386747aaf2aa6164472a347acd0529c9ea64e5d",
+        "bytes": 3931
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-safety",
+      "catalog_id": "dgmq-aat3",
+      "source_rows": 2455,
+      "source_columns": 58,
+      "exact_literal_columns": 58,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 2439,
+        "no_exact_ccn_state_candidate": 16,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 2439,
+      "source_sha256": "acbdef525848cb588e96f4a17b14dc32ce44ed8913b5129dba3599837df7f6f8",
+      "archive": {
+        "artifact_id": 15629963291,
+        "sha256": "a14c35696c514c49736ebc81bc0260991b957122281b33e1b8c921fd6ff2724c",
+        "bytes": 3676
+      },
+      "readback": {
+        "artifact_id": 15629554105,
+        "sha256": "47ce3e0983b0ea85fa4d42e6a4e9da7c60e3eaf11bb434b73d9ff36e06e10ffb",
+        "bytes": 3678
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-table1",
+      "catalog_id": "5gv4-jwyv",
+      "source_rows": 33,
+      "source_columns": 2,
+      "exact_literal_columns": 2,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 0,
+        "no_exact_ccn_state_candidate": 0,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 33
+      },
+      "distinct_exact_directory_candidates": 0,
+      "source_sha256": "18f177f40ad2f96c9853f9abe85c13dccfa84350c45771bf722e2a76e14abb02",
+      "archive": {
+        "artifact_id": 15630773216,
+        "sha256": "aa631b9aaf064fbc56bd04c071777e42311753f097cd6fe2fbca26d4a478018d",
+        "bytes": 2189
+      },
+      "readback": {
+        "artifact_id": 15630218222,
+        "sha256": "bdaa515160bba68da89b9217310c4bcb3619f2e4751fe12dbc177f4d111b564b",
+        "bytes": 2191
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-table2",
+      "catalog_id": "xrgf-x36b",
+      "source_rows": 13,
+      "source_columns": 2,
+      "exact_literal_columns": 2,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 0,
+        "no_exact_ccn_state_candidate": 0,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 13
+      },
+      "distinct_exact_directory_candidates": 0,
+      "source_sha256": "2e0a3a1d24042b7b9622affc62421f220a1460c4f69c9c250d14346234a1ff24",
+      "archive": {
+        "artifact_id": 15630248378,
+        "sha256": "5e028be860a3c7eca14fd6958752c8e24998d2945e249f3529d48500dc401b0e",
+        "bytes": 2191
+      },
+      "readback": {
+        "artifact_id": 15628644707,
+        "sha256": "5f421a739043d7be448217a0bc7cf366c48cc3e620efdc42b5bce731c03a3fbb",
+        "bytes": 2193
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-table3",
+      "catalog_id": "u625-zae7",
+      "source_rows": 23,
+      "source_columns": 2,
+      "exact_literal_columns": 2,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 0,
+        "no_exact_ccn_state_candidate": 0,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 23
+      },
+      "distinct_exact_directory_candidates": 0,
+      "source_sha256": "a84ac8ded425c8c370d679e0d7fd11f64cf05a42aac3ccc798f6b44cf85e86b4",
+      "archive": {
+        "artifact_id": 15630744524,
+        "sha256": "5678c7fa2b0637747901f082d0edb9ee37f8cbc8984f43a31604c90a7cd30ca4",
+        "bytes": 2177
+      },
+      "readback": {
+        "artifact_id": 15632105122,
+        "sha256": "d8c7d223429cfb80730854ecfd42ee8c89c647ec83c42152fe08b1c2d78c9220",
+        "bytes": 2178
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-table4",
+      "catalog_id": "vtqa-m4zn",
+      "source_rows": 25,
+      "source_columns": 2,
+      "exact_literal_columns": 2,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 0,
+        "no_exact_ccn_state_candidate": 0,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 25
+      },
+      "distinct_exact_directory_candidates": 0,
+      "source_sha256": "2fce4f43e1119b677848c312edeb898f23843674fa5c4e2228fb121724042b1a",
+      "archive": {
+        "artifact_id": 15631089733,
+        "sha256": "3b4ec631d5ad51bec3f6a102e8b6f1bd47a58047f71ca0352ecc4820d67c35ca",
+        "bytes": 2160
+      },
+      "readback": {
+        "artifact_id": 15630179991,
+        "sha256": "380c5d74d20e878988eb4810610e18e7654270a4cf4eb0c9f66882798aba317b",
+        "bytes": 2161
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    },
+    {
+      "key": "payment-vbp-total",
+      "catalog_id": "ypbt-wvdk",
+      "source_rows": 2455,
+      "source_columns": 17,
+      "exact_literal_columns": 17,
+      "restricted_presence_columns": 0,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 2439,
+        "no_exact_ccn_state_candidate": 16,
+        "reported_ccn_only_no_state": 0,
+        "not_provider_grain": 0
+      },
+      "distinct_exact_directory_candidates": 2439,
+      "source_sha256": "68263e795e5cd228b63e9632f50b1613e409f3ff20d85fd0c114aed4085ee103",
+      "archive": {
+        "artifact_id": 15631480798,
+        "sha256": "3519dcf1a631b3e53ac970f3c63b0ccf15377153e9521e0b507f81eba6e312f3",
+        "bytes": 2686
+      },
+      "readback": {
+        "artifact_id": 15628629651,
+        "sha256": "ae8d7cc7187fea24c11a3a1f9127f3ea3aa5d22677ff1ba31a29916f48b4f6ce",
+        "bytes": 2688
+      },
+      "exact_receipt_equality": true,
+      "field_value_states_reconciled": true,
+      "field_evidence_pointer": [
+        "receipt",
+        "summary",
+        "field_value_states"
+      ],
+      "status": "PRIVATE_ARCHIVE_READBACK_VERIFIED_NATIVE_DELIVERY_PENDING"
+    }
+  ]
+}
