@@ -863,13 +863,13 @@
       "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -892,8 +892,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 1,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "48nr-hqxx",
@@ -1122,13 +1125,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 33,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1151,8 +1154,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 33,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "5hk7-b79m",
@@ -1167,13 +1173,13 @@
       "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2974,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1196,8 +1202,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2974,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "632h-zaca",
@@ -1587,13 +1596,13 @@
       "retained_exact_literal_fields": 12,
       "facility_associations": 3018,
       "unmatched_associations": 222,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 18330,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 18108,
       "archive_evidence": {
@@ -1617,8 +1626,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 18330,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "anxg-51lp",
@@ -1698,13 +1710,13 @@
       "retained_exact_literal_fields": 74,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -1728,8 +1740,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "axe7-s95e",
@@ -2048,13 +2063,13 @@
       "retained_exact_literal_fields": 58,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -2078,8 +2093,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "di9i-zzrc",
@@ -2624,13 +2642,13 @@
       "retained_exact_literal_fields": 50,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -2654,8 +2672,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "q9vs-r7wp",
@@ -2885,13 +2906,13 @@
       "retained_exact_literal_fields": 13,
       "facility_associations": 4623,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 4623,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 4623,
       "archive_evidence": {
@@ -2914,8 +2935,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 4623,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "rs6n-9qwg",
@@ -2930,13 +2954,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 56,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2959,8 +2983,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 56,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "s5pj-hua3",
@@ -3043,13 +3070,13 @@
       "retained_exact_literal_fields": 15,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -3073,8 +3100,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "tf3h-mrrs",
@@ -3157,13 +3187,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 23,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -3186,8 +3216,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 23,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "uk3n-au7a",
@@ -3269,13 +3302,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 25,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -3298,8 +3331,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 25,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "wkfw-kthe",
@@ -3439,13 +3475,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 13,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -3468,8 +3504,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 13,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "xubh-q36u",
@@ -3681,13 +3720,13 @@
       "retained_exact_literal_fields": 17,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -3711,8 +3750,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "yq43-i98g",
@@ -3727,13 +3769,13 @@
       "retained_exact_literal_fields": 36,
       "facility_associations": 3018,
       "unmatched_associations": 37,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 3055,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 3018,
       "archive_evidence": {
@@ -3757,8 +3799,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 3055,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "yv7e-xc69",
@@ -3916,7 +3961,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Complete payment #464 exact qualification and actual ordinary/UTM/warm-cache live acceptance (prior run cancelled); qualify #468 PCH/supplemental native integration after reconciling approved payment correction. Qualify public fields, delivery and native ASC/IPF/update research for six archive-verified sources. Reconcile remaining 11 current catalog entries, historic and wider mandate OPEN. Direct Blob production owner Pages-mode gated.",
+  "next": "Finish #468 exact candidate visual qualification and actual native live acceptance; six-scope public field qualification and delivery; remaining 11 catalog entries and historical scopes OPEN; direct Blob production owner Pages-mode gated.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -4327,7 +4372,7 @@
       }
     },
     "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
-    "native_status": "PENDING"
+    "native_status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING"
   },
   "hospital_pch_archive": {
     "status": "PASS",
@@ -4439,5 +4484,37 @@
     "all_archive_readback_receipts_equal": true,
     "receipt_pin": "research/cms_hospital_catalog_receipts_20261202.json",
     "public_delivery": false
+  },
+  "hospital_payment_live_acceptance": {
+    "status": "PASS",
+    "merge_commit": "579718ead648a0e66921578b6d28189748f5adb9",
+    "ordinary_live_run": 46975791228,
+    "ordinary_live_job": 143802732236,
+    "artifact": 15657149983,
+    "artifact_sha256": "c03bab80115c91feecf9f708b4a6adf73fc38cb92811da859ba814f4b8872817",
+    "candidate_run": 46969344115,
+    "candidate_artifact": 15652889192,
+    "candidate_artifact_sha256": "85105c0032e3a20251e7d6c4cf7e0d7c3c8dd85fe3419b4b6cde8e214cef2902",
+    "layout_checks": 1536,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "screenshots": 975,
+    "identical_candidate_screenshots": 955,
+    "identical_payment_screenshots": 161,
+    "payment_screenshots": 161,
+    "visual_review": "Representative live payment captures at seven widths, all 23 narrow payment captures at 390px, and 20 changed nonpayment pairs reviewed at contact-sheet scale; all payment images identical to qualified candidate.",
+    "ordinary_utm_warm_cache": true,
+    "full_jurisdiction_exports_width": 1440,
+    "source_rows": 41408,
+    "source_count": 15,
+    "permitted_literal_fields": 304,
+    "blob_production_provenance": false
   }
 }
