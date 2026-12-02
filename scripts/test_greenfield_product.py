@@ -441,9 +441,17 @@ try:
             assert page.locator('select[name=scope]').input_value()=="supplemental"
             assert page.get_by_role("heading",name="5 matching source entries",exact=True).count()==1
             page.goto(BASE+"#sources?status=pinned");ready("sources")
-            assert page.get_by_role("heading",name="59 matching source entries",exact=True).count()==1
+            assert page.get_by_role("heading",name="60 matching source entries",exact=True).count()==1
             page.goto(BASE+"#sources?status=no_projection");ready("sources")
-            assert page.get_by_role("heading",name="122 matching source entries",exact=True).count()==1
+            assert page.get_by_role("heading",name="121 matching source entries",exact=True).count()==1
+            assert register["archive_checkpoint"]["publisher_releases"]==84 and register["archive_checkpoint"]["payloads"]==286 and register["archive_checkpoint"]["observations"]==118225185
+            page.goto(BASE+"#sources?id=FS-021");ready("sources")
+            opo=page.locator("tbody tr").filter(has_text="cms-qcor-opo-2567")
+            assert opo.count()==1 and opo.locator("td").nth(2).inner_text()=="917" and opo.locator("td").nth(4).inner_text()=="46798177518"
+            assert page.get_by_text("263 source-scoped survey event keys",exact=False).count()==1
+            assert page.get_by_text("Private archive evidence does not grant public row redistribution.",exact=True).count()==1
+            page.get_by_role("heading",name="Pinned receipt evidence",exact=True).evaluate("(e)=>e.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'})")
+            capture("source-register-fs021-detail")
             page.goto(BASE+"#sources?id=FS-181");ready("sources")
             fs181=page.locator("tbody tr").filter(has_text="cms-public-certification-notices")
             assert fs181.count()==1 and fs181.locator("td").nth(2).inner_text()=="382" and fs181.locator("td").nth(4).inner_text()=="46779601739"

@@ -4,21 +4,21 @@
   "scope": "Pinned public source-register metadata only; not live source access, row publication, or proof of complete data.",
   "provenance": {
     "register_blob": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "reconciliation_blob": "129794e7130ed8cb3e50343d10bb2f3512efc758",
+    "reconciliation_blob": "3c871e794254d8f57ba3a80732f1423340232fce",
     "hold_blob": "0d0f4394b934922db76705c5bb1f4b50a7d8c00f",
-    "baseline_commit": "9fc12bec03a544959dccaddf1032f7cfd775551a"
+    "baseline_commit": "01f498929ca9b0ddd6b4b7f94b262b939beef57f"
   },
   "counts": {
     "original": 176,
     "supplemental": 5,
-    "pinned_projection": 59,
-    "no_pinned_projection": 122,
+    "pinned_projection": 60,
+    "no_pinned_projection": 121,
     "blocked_historical": 7
   },
   "archive_checkpoint": {
-    "publisher_releases": 83,
-    "observations": 118224268,
-    "payloads": 284,
+    "publisher_releases": 84,
+    "observations": 118225185,
+    "payloads": 286,
     "scope": "Pinned independently recovered evidence, overlapping source observations, not unique facilities; no full-container assertion."
   },
   "scheduled_access_hold": {
@@ -509,14 +509,23 @@
       "category": "inspection",
       "priority": "P0",
       "discovery": "catalog",
-      "qualification": "discovered_not_tested",
-      "storage": "no_pinned_source_projection",
+      "qualification": "private_opo_survey_projection_qualified",
+      "storage": "private_archive_partial",
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
-      "evidence": [],
+      "evidence": [
+        {
+          "key": "cms-qcor-opo-2567",
+          "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+          "kind": "publisher",
+          "observations": 917,
+          "receipt_run": 46798177518,
+          "screened_observations": null
+        }
+      ],
       "discovery_note": "Coverage differs by provider and report",
-      "current_evidence_limit": ""
+      "current_evidence_limit": "Verified OPO subset of the broader QCOR survey and certification report family: 917 historical source observations, 263 source-scoped survey event keys, 342 memo and 575 nonmemo-tag observations; 58 exact historical iQIES registry candidates. Dates 2010-02-11 to 2026-11-04. No confirmed physical-property links, retained names, addresses or narratives, or current compliance inference. Original workbook not retained. Other QCOR sources and reuse scopes remain separate; private archival does not grant public redistribution. Exact factual OPO delivery separately qualified and independently restored in the nine-family Blob release. See the pinned regulatory delivery receipt."
     },
     {
       "id": "FS-022",
