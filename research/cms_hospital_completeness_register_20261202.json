@@ -863,13 +863,13 @@
       "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -892,8 +892,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 1,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "48nr-hqxx",
@@ -1078,21 +1081,36 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/4jcv-atw7",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 5786,
+      "source_columns": 47,
+      "acquired_rows": 5786,
+      "archived_verified_rows": 5786,
+      "retained_exact_literal_fields": 47,
+      "facility_associations": 0,
+      "unmatched_associations": 5786,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 0,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_receipts_20261202.json",
+        "scope": "catalog-asc-quality-facility",
+        "run": 46966767560,
+        "source_sha256": "1b3dd72de9e291b7b73845119499b62a8dfb09d8bc4243a6d6c78568a7635b14",
+        "projected_rows_sha256": "c7fb65d657fbac13af981a977e302b169465d9778c974540647b0bc8bdfcf292",
+        "archive_artifact": 15653595967,
+        "readback_artifact": 15652561757,
+        "association_states": {
+          "asc_directory_not_qualified": 5784,
+          "unqualified_reported_key": 2
+        },
+        "reported_provider_keys": 5686
+      }
     },
     {
       "id": "5gv4-jwyv",
@@ -1107,13 +1125,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 33,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1136,8 +1154,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 33,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "5hk7-b79m",
@@ -1152,13 +1173,13 @@
       "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2974,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1181,8 +1202,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2974,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "632h-zaca",
@@ -1572,13 +1596,13 @@
       "retained_exact_literal_fields": 12,
       "facility_associations": 3018,
       "unmatched_associations": 222,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 18330,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 18108,
       "archive_evidence": {
@@ -1602,8 +1626,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 18330,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "anxg-51lp",
@@ -1683,13 +1710,13 @@
       "retained_exact_literal_fields": 74,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -1713,8 +1740,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "axe7-s95e",
@@ -1722,12 +1752,12 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/axe7-s95e",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
+      "source_rows": 54,
+      "source_columns": 34,
+      "acquired_rows": 54,
+      "archived_verified_rows": 54,
+      "retained_exact_literal_fields": 34,
+      "facility_associations": 0,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
@@ -1735,8 +1765,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 0,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_receipts_20261202.json",
+        "scope": "catalog-asc-quality-state",
+        "run": 46966767560,
+        "source_sha256": "f6bca00b089a34b0b7d50fb59482bce296d20f41afec5feb0e48b6f7c7516d6c",
+        "projected_rows_sha256": "753a6b4aef4d2ef33b8be20492a507c2d0b47e21ee80b310a603b456dc1f8eb2",
+        "archive_artifact": 15653875828,
+        "readback_artifact": 15654100925,
+        "association_states": {
+          "not_provider_grain": 54
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "bs2r-24vh",
@@ -1809,12 +1853,12 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/bzsr-4my4",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
+      "source_rows": 1305,
+      "source_columns": 4,
+      "acquired_rows": 1305,
+      "archived_verified_rows": 1305,
+      "retained_exact_literal_fields": 4,
+      "facility_associations": 0,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
@@ -1822,8 +1866,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 0,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_receipts_20261202.json",
+        "scope": "catalog-data-updates",
+        "run": 46966767560,
+        "source_sha256": "7c5d19a3fe5c3b4c77aa790e70e555b369e40b88b31214243050c71869b493d0",
+        "projected_rows_sha256": "358bbb291b18349e749832f45e6877ff8131913a3fc5cc83ca0df0f6a84441bb",
+        "archive_artifact": 15652401843,
+        "readback_artifact": 15653961018,
+        "association_states": {
+          "not_provider_grain": 1305
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "cvcs-xecj",
@@ -1919,12 +1977,12 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/dc76-gh7x",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
+      "source_rows": 52,
+      "source_columns": 44,
+      "acquired_rows": 52,
+      "archived_verified_rows": 52,
+      "retained_exact_literal_fields": 44,
+      "facility_associations": 0,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
@@ -1932,8 +1990,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 0,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_receipts_20261202.json",
+        "scope": "catalog-ipf-state",
+        "run": 46966767560,
+        "source_sha256": "c9cfe197885065b15bdb393dd862eac721fab01359ce15191e280a1199c57b44",
+        "projected_rows_sha256": "e320fb2565038b3f6251ae8a420b107942b7dd1c05dce709f1f64e062242ce11",
+        "archive_artifact": 15654201366,
+        "readback_artifact": 15652072463,
+        "association_states": {
+          "not_provider_grain": 52
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "dgck-syfz",
@@ -1991,13 +2063,13 @@
       "retained_exact_literal_fields": 58,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -2021,8 +2093,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "di9i-zzrc",
@@ -2567,13 +2642,13 @@
       "retained_exact_literal_fields": 50,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -2597,8 +2672,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "q9vs-r7wp",
@@ -2606,21 +2684,36 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/q9vs-r7wp",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 1411,
+      "source_columns": 78,
+      "acquired_rows": 1411,
+      "archived_verified_rows": 1411,
+      "retained_exact_literal_fields": 78,
+      "facility_associations": 1410,
+      "unmatched_associations": 1,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 1410,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_receipts_20261202.json",
+        "scope": "catalog-ipf-facility",
+        "run": 46966767560,
+        "source_sha256": "4fd4cb5df839f1ee32e6bf8df297a1563b0bb8589c6c68681d67e4b8a99b4917",
+        "projected_rows_sha256": "b66e210e60fd0114f60565fa52cc72298f68508270825e66459e787c2ff68201",
+        "archive_artifact": 15652956225,
+        "readback_artifact": 15654240977,
+        "association_states": {
+          "no_exact_ccn_state_candidate": 1,
+          "one_exact_ccn_state_candidate": 1410
+        },
+        "reported_provider_keys": 1411
+      }
     },
     {
       "id": "qatj-nmws",
@@ -2813,13 +2906,13 @@
       "retained_exact_literal_fields": 13,
       "facility_associations": 4623,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 4623,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 4623,
       "archive_evidence": {
@@ -2842,8 +2935,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 4623,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "rs6n-9qwg",
@@ -2858,13 +2954,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 56,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2887,8 +2983,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 56,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "s5pj-hua3",
@@ -2971,13 +3070,13 @@
       "retained_exact_literal_fields": 15,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -3001,8 +3100,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "tf3h-mrrs",
@@ -3085,13 +3187,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 23,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -3114,8 +3216,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 23,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "uk3n-au7a",
@@ -3197,13 +3302,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 25,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -3226,8 +3331,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 25,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "wkfw-kthe",
@@ -3278,12 +3386,12 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/wue8-3vwe",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
+      "source_rows": 1,
+      "source_columns": 37,
+      "acquired_rows": 1,
+      "archived_verified_rows": 1,
+      "retained_exact_literal_fields": 37,
+      "facility_associations": 0,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
@@ -3291,8 +3399,22 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 0,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_receipts_20261202.json",
+        "scope": "catalog-asc-quality-national",
+        "run": 46966767560,
+        "source_sha256": "7ae70aae0d681662c57bb73f57e5e3864bb3d7e02bcb7e2adb8f379e1d5a9459",
+        "projected_rows_sha256": "719be7f334f770b0b83cf53d866f1c36cdd8087c3cfc5cbd54f53a8878f24968",
+        "archive_artifact": 15653185976,
+        "readback_artifact": 15653810955,
+        "association_states": {
+          "not_provider_grain": 1
+        },
+        "reported_provider_keys": 0
+      }
     },
     {
       "id": "x663-bwbj",
@@ -3353,13 +3475,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 13,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -3382,8 +3504,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 13,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "xubh-q36u",
@@ -3595,13 +3720,13 @@
       "retained_exact_literal_fields": 17,
       "facility_associations": 2439,
       "unmatched_associations": 16,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2455,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 2439,
       "archive_evidence": {
@@ -3625,8 +3750,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 2455,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "yq43-i98g",
@@ -3641,13 +3769,13 @@
       "retained_exact_literal_fields": 36,
       "facility_associations": 3018,
       "unmatched_associations": 37,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 3055,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 3018,
       "archive_evidence": {
@@ -3671,8 +3799,11 @@
         "release_sha256": "079195004f5581d838d07dac51c0b31900ede28afee47ec20984c26e6841ed80",
         "manifest_sha256": "a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc",
         "delivery_rows": 3055,
-        "live_acceptance": false
-      }
+        "live_acceptance": true,
+        "native_merge": "579718ead648a0e66921578b6d28189748f5adb9",
+        "ordinary_live_run": 46975791228
+      },
+      "live_evidence_scope": "Fifteen current payment scopes; full source/pack parity previously verified; representative source display and export across seven widths, full jurisdiction exports at 1440; no direct Blob production provenance."
     },
     {
       "id": "yv7e-xc69",
@@ -3830,7 +3961,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Inspect payment #461 actual ordinary/UTM/warm-cache live evidence; qualify isolated payment mobile metadata readability fix #464 before final acceptance. Integrate PCH and supplemental native research/dossiers from exact 17-pack verified delivery. Reconcile remaining 17 current catalog entries, historic and wider mandate OPEN. Direct Blob production owner Pages-mode gated.",
+  "next": "Finish #468 exact candidate visual qualification and actual native live acceptance; six-scope public field qualification and delivery; remaining 11 catalog entries and historical scopes OPEN; direct Blob production owner Pages-mode gated.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -4241,7 +4372,7 @@
       }
     },
     "receipt_pin": "research/cms_hospital_payment_blob_delivery_receipt_20261202.json",
-    "native_status": "PENDING"
+    "native_status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING"
   },
   "hospital_pch_archive": {
     "status": "PASS",
@@ -4340,5 +4471,50 @@
     },
     "receipt_pin": "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json",
     "native_status": "PENDING"
+  },
+  "hospital_catalog_additional_archive": {
+    "status": "PASS",
+    "run": 46966767560,
+    "source_observations": 8609,
+    "datasets": 6,
+    "source_columns": 244,
+    "retained_exact_literal_fields": 244,
+    "additional_verified_payload_files": 12,
+    "additional_verified_payload_bytes": 9425041,
+    "all_archive_readback_receipts_equal": true,
+    "receipt_pin": "research/cms_hospital_catalog_receipts_20261202.json",
+    "public_delivery": false
+  },
+  "hospital_payment_live_acceptance": {
+    "status": "PASS",
+    "merge_commit": "579718ead648a0e66921578b6d28189748f5adb9",
+    "ordinary_live_run": 46975791228,
+    "ordinary_live_job": 143802732236,
+    "artifact": 15657149983,
+    "artifact_sha256": "c03bab80115c91feecf9f708b4a6adf73fc38cb92811da859ba814f4b8872817",
+    "candidate_run": 46969344115,
+    "candidate_artifact": 15652889192,
+    "candidate_artifact_sha256": "85105c0032e3a20251e7d6c4cf7e0d7c3c8dd85fe3419b4b6cde8e214cef2902",
+    "layout_checks": 1536,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "screenshots": 975,
+    "identical_candidate_screenshots": 955,
+    "identical_payment_screenshots": 161,
+    "payment_screenshots": 161,
+    "visual_review": "Representative live payment captures at seven widths, all 23 narrow payment captures at 390px, and 20 changed nonpayment pairs reviewed at contact-sheet scale; all payment images identical to qualified candidate.",
+    "ordinary_utm_warm_cache": true,
+    "full_jurisdiction_exports_width": 1440,
+    "source_rows": 41408,
+    "source_count": 15,
+    "permitted_literal_fields": 304,
+    "blob_production_provenance": false
   }
 }
