@@ -1,0 +1,153 @@
+{
+  "format_version": 1,
+  "source_id": "FS-181",
+  "source_commit": "0efc1077ac27b7dbf1c692928739310efc7987cc",
+  "run": 46781077134,
+  "job": 143119273423,
+  "artifact": {
+    "id": 15556698599,
+    "digest": "sha256:26347c785eead7944d2031ea02c8c2b6c2bfcb6f1f99fe5f88141e1ed447f6b4"
+  },
+  "result": {
+    "association_states": {
+      "clia_registry_candidate": 145,
+      "conflicting_notice_context": 11,
+      "missing_reported_state": 1,
+      "no_registry_candidate": 7,
+      "registry_and_directory_candidate": 119,
+      "registry_candidate_without_directory": 70,
+      "registry_state_mismatch": 4,
+      "registry_type_mismatch": 4,
+      "unresolved_action": 1,
+      "unresolved_identifier": 2,
+      "unsupported_provider_type": 18
+    },
+    "association_states_by_reported_type": {
+      "Ambulatory Surgical Center (ASC)": {
+        "unsupported_provider_type": 5
+      },
+      "Clinical Lab": {
+        "clia_registry_candidate": 145,
+        "conflicting_notice_context": 9,
+        "no_registry_candidate": 5,
+        "registry_state_mismatch": 3,
+        "unresolved_identifier": 2
+      },
+      "Critical Access Hospital (CAH)": {
+        "registry_and_directory_candidate": 3
+      },
+      "End Stage Renal Disease Facility (ESRDs)": {
+        "registry_candidate_without_directory": 1
+      },
+      "Home Health Agency (HHA)": {
+        "conflicting_notice_context": 2,
+        "missing_reported_state": 1,
+        "registry_and_directory_candidate": 60,
+        "registry_candidate_without_directory": 23,
+        "registry_state_mismatch": 1,
+        "registry_type_mismatch": 2
+      },
+      "Hospice": {
+        "no_registry_candidate": 1,
+        "registry_and_directory_candidate": 36,
+        "registry_candidate_without_directory": 27,
+        "registry_type_mismatch": 2
+      },
+      "Hospital": {
+        "registry_and_directory_candidate": 6,
+        "registry_candidate_without_directory": 3
+      },
+      "Intermediate Care Facility for Individuals with Intellectual Disabilities (ICF/IID)": {
+        "unsupported_provider_type": 1
+      },
+      "Nursing Facility (NF)": {
+        "registry_and_directory_candidate": 2,
+        "registry_candidate_without_directory": 3
+      },
+      "Organ Procurement Organization (OPO)": {
+        "unsupported_provider_type": 4
+      },
+      "Outpatient Physical Therapy (OPT)": {
+        "unsupported_provider_type": 5
+      },
+      "Psychiatric Residential Treatment Facility (PRTF)": {
+        "unsupported_provider_type": 1
+      },
+      "Rural Health Clinic (RHC)": {
+        "unsupported_provider_type": 2
+      },
+      "Skilled Nursing Facility (SNF)": {
+        "no_registry_candidate": 1,
+        "registry_and_directory_candidate": 12,
+        "registry_candidate_without_directory": 13,
+        "unresolved_action": 1
+      }
+    },
+    "azure_writes": 0,
+    "candidate_rows_sha256": "f166fffb286d889b2236f476f3580b5481c0eb1e296502cc794f3ef231425805",
+    "certification_manifest_sha256": "08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d",
+    "certification_period": "2026-07-01/2026-09-30",
+    "confirmed_property_links": 0,
+    "delivery_receipt_sha256": "12f493cdc3afb06f488e4ab622463efb6c65928c9f8d31e284e244443628bf3a",
+    "delivery_release": "b955087c91b291807bf40087ffacfe66c26efd21e296fd7e4574d9056794e2eb",
+    "directory_candidate_mentions": {
+      "home-health": 60,
+      "hospice": 36,
+      "hospital": 9,
+      "nursing": 14
+    },
+    "directory_pins": {
+      "dialysis": {
+        "records": 7471,
+        "release": "2026-10-28",
+        "sha256": "e8343f678ec1780ac49047f162754657f60eaa3f61b1d4f48ea4b55d39d4008a"
+      },
+      "home-health": {
+        "records": 12409,
+        "release": "2026-10-21",
+        "sha256": "3b244338ff11e39258aa0620a4b3a6f1813c6b8569f0290380f06493e0344d3d"
+      },
+      "hospice": {
+        "records": 6470,
+        "release": "2026-11-20",
+        "sha256": "3e1cf8b371d40e78ad387a76da5487115c455279087b7672a21bfdc3847b1bb4"
+      },
+      "hospital": {
+        "records": 5435,
+        "release": "2026-11-12",
+        "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a"
+      },
+      "long-term-hospital": {
+        "records": 311,
+        "release": "2026-09-23",
+        "sha256": "e062c2a3c57be0e47f473c48be2c0c8aa1f77d456091c5a041fe1bf2569894d9"
+      },
+      "nursing": {
+        "records": 14686,
+        "release": "2026-10-28",
+        "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce"
+      },
+      "rehabilitation": {
+        "records": 1222,
+        "release": "2026-09-23",
+        "sha256": "65bbd35e32ff5a1379c30c53c316ebcdee5d1712ee3192df01f9b210aef4f28d"
+      }
+    },
+    "distinct_directory_candidates": 109,
+    "distinct_registry_candidate_ordinals": 313,
+    "multi_context_reported_identifiers": 5,
+    "notice_observations": 382,
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "registry_candidate_mentions": {
+      "clia": 145,
+      "iqies": 177,
+      "qies": 12
+    },
+    "retained_public_rows": 0,
+    "scope": "Exact source-reported type/state/identifier historical registry candidates. Hospital includes a broad hospital-category candidate for CAH; no subtype inference. CLIA laboratory registry observations remain separate. Cross-context identifiers, missing states, incompatible namespace, unqualified action and unmatched records remain unresolved. No confirmed properties, effective termination, current status or inferred sanctions.",
+    "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+    "source_use_review": "Factual notice date, reported type/state, qualified action and registry identifiers only; practitioner labels excluded. Public redistribution requires separate release qualification.",
+    "status": "LINKAGE_CANDIDATE_QUALIFIED"
+  }
+}
