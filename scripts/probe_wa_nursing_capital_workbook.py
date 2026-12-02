@@ -20,7 +20,10 @@ URL = "https://dshs.wa.gov/sites/default/files/2026-08/July_1_2026_Rate_2025Cost
 MAX_BYTES = 8404907
 PIN_ETAG_SHA256 = "5a0f4185afe842548d165e4bf1536a9c0fc31d57a74a02b6bc3a3778aaae8da3"
 PIN_MODIFIED_SHA256 = "9aa24d1d25c8d6d37cc745cba19503f5fc37a396f48c0ae32b565286622763e5"
-MAX_EXPANDED = 20 * 1024 * 1024
+# Actual exact-edition 128 KiB central-directory diagnostic 46841910876/job 143324395982.
+MAX_EXPANDED = 56081127
+PIN_ARCHIVE_MEMBERS = 11
+PIN_COMPRESSED_MEMBER_BYTES = 8401807
 MAX_ROWS = 2000
 MAX_COLS = 64
 MAX_SHEETS = 12
@@ -95,7 +98,7 @@ def label(value):
     norm = " ".join(value.casefold().split())
     return next((key for key, pattern in LABELS.items() if re.fullmatch(pattern, norm)), None)
 
-def inspect(raw):
+def inspect(raw, exact_archive=False):
     if not raw or len(raw) > MAX_BYTES:
         raise ContractError("byte_bound")
     try:
@@ -105,6 +108,10 @@ def inspect(raw):
             if (not members or len(members) > 300 or len(set(paths)) != len(paths)
                     or sum(x.file_size for x in members) > MAX_EXPANDED):
                 raise ContractError("zip_bound")
+            if exact_archive and (len(members) != PIN_ARCHIVE_MEMBERS
+                    or sum(x.file_size for x in members) != MAX_EXPANDED
+                    or sum(x.compress_size for x in members) != PIN_COMPRESSED_MEMBER_BYTES):
+                raise ContractError("exact_zip_inventory")
             for item in members:
                 p = PurePosixPath(item.filename)
                 if p.is_absolute() or ".." in p.parts or "\\" in item.filename or item.flag_bits & 1:
@@ -149,7 +156,7 @@ def inspect(raw):
 
 def main():
     try:
-        print(json.dumps(inspect(retrieve()),sort_keys=True))
+        print(json.dumps(inspect(retrieve(), exact_archive=True),sort_keys=True))
     except urllib.error.HTTPError as exc:
         print(json.dumps({"status":"STOP","http_status":exc.code}))
         return 1
