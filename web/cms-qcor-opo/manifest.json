@@ -1,0 +1,92 @@
+{
+  "format_version": 1,
+  "scope": "Historical CMS OPO 2567 source observations. Exact same-state iQIES type 13 registry candidates at Q3 2026, not physical sites or contemporaneous identity proof. Memo is not a citation; date is survey date, not correction. No current compliance, provider names, addresses or narratives. Source-native observations are not distinct surveys.",
+  "shards": {
+    "observations": {
+      "bytes": 150715,
+      "rows": 917,
+      "sha256": "b7213eccf433f5b797aa43ec6d8fbde4625010e951a05b7302dfa3c77f46fc31"
+    }
+  },
+  "source": {
+    "certification_manifest_sha256": "08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d",
+    "certification_period": "2026-07-01/2026-09-30",
+    "fields": [
+      "source_ordinal",
+      "reported_ccn",
+      "survey_event",
+      "survey_date",
+      "deficiency_tag",
+      "row_kind",
+      "reported_state",
+      "state_status",
+      "registry_candidate_ordinal"
+    ],
+    "linkage_qualification_run": 46799119395,
+    "publisher_edition_date": null,
+    "report_url": "https://qcor.cms.gov/OPO_2567_Reports",
+    "source_capture": "2026-12-02T02:51:46.405010+00:00",
+    "source_id": "FS-021",
+    "source_key": "cms-qcor-opo-2567",
+    "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+    "source_url": "https://qcor.cms.gov/downloadOPO2567",
+    "source_use_scope": "Official public CMS QCOR OPO 2567 structured workbook fields only. Exact corroborated public CCN, event ID, survey date, tag code, derived row class, state and source ordinal. No third-party documents, narratives, personal names, unpublished findings or CMS endorsement."
+  },
+  "summary": {
+    "confirmed_property_links": 0,
+    "distinct_provider_keys": 58,
+    "distinct_registry_candidate_ordinals": 58,
+    "distinct_survey_event_keys": 263,
+    "events_with_nonmemo_tag": 154,
+    "events_without_nonmemo_tag": 109,
+    "names_addresses_narratives_retained": 0,
+    "reported_state_counts": {
+      "AL": 33,
+      "AR": 11,
+      "AZ": 16,
+      "CA": 69,
+      "CO": 7,
+      "CT": 5,
+      "FL": 88,
+      "GA": 10,
+      "HI": 14,
+      "IA": 8,
+      "IL": 29,
+      "IN": 44,
+      "KS": 18,
+      "KY": 22,
+      "LA": 9,
+      "MA": 9,
+      "MD": 5,
+      "MI": 24,
+      "MN": 8,
+      "MO": 9,
+      "MS": 22,
+      "NC": 24,
+      "NE": 9,
+      "NJ": 10,
+      "NM": 10,
+      "NV": 28,
+      "NY": 40,
+      "OH": 89,
+      "OK": 23,
+      "OR": 23,
+      "PA": 13,
+      "PR": 6,
+      "SC": 23,
+      "TN": 17,
+      "TX": 39,
+      "UT": 20,
+      "VA": 12,
+      "WA": 30,
+      "WI": 41
+    },
+    "row_kinds": {
+      "memo": 342,
+      "nonmemo_tag": 575
+    },
+    "source_observations": 917,
+    "survey_date_max": "2026-11-04",
+    "survey_date_min": "2010-02-11"
+  }
+}

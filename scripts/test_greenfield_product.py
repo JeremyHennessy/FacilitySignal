@@ -148,6 +148,18 @@ try:
         assert len(pnrows)==382 and sum(x[8] is not None for x in pnrows)==119 and sum(x[7] is None for x in pnrows)==48
         pncandidate=next(x[8] for x in pnrows if x[8] is not None)
         public_notice_checks=[]
+        oporoot=ROOT/"web/cms-qcor-opo"
+        oporaw=(oporoot/"manifest.json").read_bytes()
+        assert hashlib.sha256(oporaw).hexdigest()=="b72d9c8849219baeda87b2afeabc70f1ec2102e87d04e5398c75300844b6ec7a"
+        opomanifest=json.loads(oporaw)
+        oposhard=(oporoot/"shards/observations.json").read_bytes()
+        assert hashlib.sha256(oposhard).hexdigest()==opomanifest["shards"]["observations"]["sha256"]=="b7213eccf433f5b797aa43ec6d8fbde4625010e951a05b7302dfa3c77f46fc31"
+        oporows=json.loads(oposhard)["rows"]
+        assert len(oporows)==917 and len({(x[1],x[2],x[3]) for x in oporows})==263 and len({x[1] for x in oporows})==58
+        opokey=oporows[0][1]
+        opoexpected=[x for x in oporows if x[1]==opokey]
+        opo_checks=[]
+
         certroot=ROOT/"web/cms-certification"
         certbytes=(certroot/"manifest.json").read_bytes()
         assert hashlib.sha256(certbytes).hexdigest()=="08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d"
@@ -875,6 +887,64 @@ try:
             assert page.locator("#public-notice-results").count()==0
             page.unroute(pattern)
             public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True})
+            page.goto(BASE+"#opo-regulatory");ready("opo-regulatory")
+            op=page.locator("#opo-history[data-ready=true]");od=op.locator("#opo-results")
+            assert od.get_by_text("917 matching historical OPO observations.",exact=True).count()==1
+            assert od.locator("tbody tr").count()==25
+            with page.expect_download() as dl:od.get_by_role("button",name="Export matching OPO observations",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
+            assert len(exported)==917
+            for row,raw in zip(exported,oporows):
+                assert row["source_id"]=="FS-021" and row["source_sha256"]==opomanifest["source"]["source_sha256"]
+                assert [row[f] for f in opomanifest["source"]["fields"]]==[csv_value(v) for v in raw]
+            op.locator("form").scroll_into_view_if_needed();capture("opo-filters")
+            od.locator(".table-scroll").scroll_into_view_if_needed();capture("opo-lookup")
+            od.get_by_role("button",name="Next",exact=True).click()
+            assert od.locator("tbody tr").first.locator("td").first.inner_text()==str(oporows[25][0])
+            op.locator("select[name=opo_kind]").select_option("nonmemo_tag")
+            op.get_by_role("button",name="Apply OPO filters").click()
+            assert od.get_by_text("575 matching historical OPO observations.",exact=True).count()==1
+            op.locator("select[name=opo_kind]").select_option("all")
+            sample=oporows[0]
+            op.locator("select[name=opo_state]").select_option(sample[6])
+            op.locator("input[name=opo_from]").fill(sample[3])
+            op.locator("input[name=opo_to]").fill(sample[3])
+            op.get_by_role("button",name="Apply OPO filters").click()
+            dated=[x for x in oporows if x[6]==sample[6] and x[3]==sample[3]]
+            assert od.locator("tbody tr").count()==min(25,len(dated))
+            with page.expect_download() as dl:od.get_by_role("button",name="Export matching OPO observations",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f: dated_csv=list(csv.DictReader(f))
+            assert [int(x["source_ordinal"]) for x in dated_csv]==[x[0] for x in dated]
+            op.locator("input[name=opo_to]").fill("1900-01-01")
+            op.get_by_role("button",name="Apply OPO filters").click()
+            assert od.get_by_text("Start date must not follow end date.",exact=True).count()==1
+            assert od.get_by_role("button",name="Export matching OPO observations",exact=True).count()==0
+            op.locator("select[name=opo_state]").select_option("all")
+            op.locator("input[name=opo_from]").fill("")
+            op.locator("input[name=opo_to]").fill("")
+            op.locator("input[name=opo_q]").fill(opokey)
+            op.get_by_role("button",name="Apply OPO filters").click()
+            assert od.locator("tbody tr").count()==min(25,len(opoexpected))
+            with page.expect_download() as dl:od.get_by_role("button",name="Export matching OPO observations",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:subset=list(csv.DictReader(file))
+            assert [int(x["source_ordinal"]) for x in subset]==[x[0] for x in opoexpected]
+            od.get_by_role("link",name=opokey,exact=True).first.click();ready("certification-registry")
+            op=page.locator("#opo-history[data-ready=true]");od=op.locator("#opo-results")
+            assert od.locator("tbody tr").count()==min(25,len(opoexpected))
+            assert op.get_by_role("link",name="Search all historical OPO observations",exact=True).count()==1
+            od.locator(".table-scroll").scroll_into_view_if_needed();capture("opo-registry-dossier")
+            op.get_by_role("link",name="Search all historical OPO observations",exact=True).click();ready("opo-regulatory")
+            op=page.locator("#opo-history[data-ready=true]");od=op.locator("#opo-results")
+            op.locator("input[name=opo_q]").fill("no-such-opo-829")
+            op.get_by_role("button",name="Apply OPO filters").click()
+            assert od.locator("tbody tr").count()==0 and od.get_by_role("button",name="Export matching OPO observations",exact=True).is_disabled()
+            pattern="**/web/cms-qcor-opo/shards/observations.json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("opo-regulatory")
+            assert page.locator("#opo-history[data-ready=error]").count()==1 and page.locator("#opo-results").count()==0
+            page.unroute(pattern)
+            opo_checks.append({"width":width,"all_row_csv_parity":True,"filtered_export":True,"registry_dossier":True,"pagination":True,"state_date_export":True,"invalid_date_rejected":True,"empty_and_corrupt_rejected":True})
+
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -883,6 +953,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
