@@ -1,0 +1,174 @@
+{
+  "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+  "base_release": "bootstrap-45845760984-1",
+  "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+  "files": [
+    {
+      "bytes": 9723904,
+      "path": "projection.sqlite3",
+      "sha256": "f7cb258b562778c8d03c9f6df0f3e05f3cb71445f8a32c7437cd50fa78f9069a"
+    },
+    {
+      "bytes": 4483,
+      "path": "audit.json",
+      "sha256": "c5a48957163fb6324bde93b1cf8047f54d1100e580e766d88341bd727bde302d"
+    }
+  ],
+  "format_version": 1,
+  "inventory": {
+    "files": 2,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 2
+    }
+  },
+  "key": "cms-qcor-cah-structured-fields",
+  "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-cah-structured-fields/v1/3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386/files",
+  "projector_version": 1,
+  "public_promotion": false,
+  "publisher": {
+    "bytes": 41148705,
+    "directory_release": "2026-11-12",
+    "directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+    "etag": null,
+    "kind": "cms_qcor_cah_structured_fields",
+    "last_modified": null,
+    "prior_delivery_release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+    "prior_workbook_sha256": "ba7884671a35de85271db27693b1440f1086b75c1d57bc539e9a501975820400",
+    "projected_rows_sha256": "f51313b14486f5633cbcba3fc1fb45e482b8fa272f3ac0f5d126bda3e7db0d9e",
+    "qualification_job": 143385763849,
+    "qualification_run": 46859801761,
+    "reduced_rows_sha256": "06854f6b8dd1d79cdda130a692ea02608ea18c24e2f21ee2b337e2333ab648a0",
+    "report_url": "https://qcor.cms.gov/CAH_2567_Reports",
+    "retrieved_at": "2026-12-02T10:29:02.164204+00:00",
+    "sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+    "source_use_scope": "Official public structured factual fields; minimal private projection; public reuse pending.",
+    "source_workbook_retained": false,
+    "url": "https://qcor.cms.gov/downloadCAH2567"
+  },
+  "reuse_review": "pending",
+  "sha256_readback": true,
+  "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+  "status": "COMPLETE",
+  "summary": {
+    "association_rows_sha256": "8fcb394e46ed7df8945619e78acfe5c3b5525adb7f0b307caee7f3d2aa76f242",
+    "association_states": {
+      "no_ccn_candidate": 2205,
+      "one_exact_ccn_state_candidate": 54021
+    },
+    "confirmed_property_links": 0,
+    "confirmed_provider_links": 0,
+    "correction_fields_present": false,
+    "distinct_exact_directory_candidates": 1326,
+    "distinct_provider_keys": 1407,
+    "distinct_reported_ccn_state_contexts": 1407,
+    "event_keys_with_nonmemo_tags": 7831,
+    "event_keys_without_nonmemo_tags": 2887,
+    "historical_reduced_comparison": {
+      "exact_reduced_tuple_multiset_overlap": 56226,
+      "new_observations": 56226,
+      "new_only_tuple_occurrences": 0,
+      "new_reduced_rows_sha256": "06854f6b8dd1d79cdda130a692ea02608ea18c24e2f21ee2b337e2333ab648a0",
+      "prior_observations": 56226,
+      "prior_only_tuple_occurrences": 0,
+      "prior_reduced_rows_sha256": "06854f6b8dd1d79cdda130a692ea02608ea18c24e2f21ee2b337e2333ab648a0",
+      "same_ordinal_reduced_tuple_matches": 56226,
+      "same_raw_workbook": false,
+      "same_reduced_ordinal_population": true
+    },
+    "limits": "Exact CAH structured historical observations in the separately captured workbook edition. Same CCN/state public hospital directory associations are historical candidates only. No confirmed provider, property or current compliance, no correction fields, generic descriptions, names, addresses, narratives or raw workbook. Survey and tag type recognized literals casefolded; unqualified values omitted with explicit status. Prior reduced edition preserved.",
+    "names_addresses_narratives_retained": 0,
+    "public_promotion": false,
+    "recognized_survey_types": {
+      "complaint": 7733,
+      "standard": 46144
+    },
+    "recognized_tag_types": {
+      "condition": 2158,
+      "memo": 7675,
+      "standard": 46393
+    },
+    "reported_state_counts": {
+      "AK": 475,
+      "AL": 236,
+      "AR": 1105,
+      "AZ": 705,
+      "CA": 2130,
+      "CO": 1908,
+      "FL": 306,
+      "GA": 469,
+      "HI": 130,
+      "IA": 4713,
+      "ID": 896,
+      "IL": 2391,
+      "IN": 924,
+      "KS": 3056,
+      "KY": 445,
+      "LA": 973,
+      "MA": 103,
+      "ME": 1280,
+      "MI": 943,
+      "MN": 2939,
+      "MO": 1560,
+      "MS": 831,
+      "MT": 2781,
+      "NC": 437,
+      "ND": 1895,
+      "NE": 2538,
+      "NH": 594,
+      "NM": 308,
+      "NV": 396,
+      "NY": 399,
+      "OH": 558,
+      "OK": 2051,
+      "OR": 1304,
+      "PA": 754,
+      "SC": 223,
+      "SD": 1452,
+      "TN": 390,
+      "TX": 2858,
+      "UT": 328,
+      "VA": 169,
+      "VT": 584,
+      "WA": 2874,
+      "WI": 2929,
+      "WV": 801,
+      "WY": 1085
+    },
+    "row_kinds": {
+      "memo": 10667,
+      "nonmemo_tag": 45559
+    },
+    "source_observations": 56226,
+    "source_scoped_event_keys": 10718,
+    "state_status": {
+      "qualified_postal_code": 56226
+    },
+    "stored_rows": 56226,
+    "survey_date_max": "2026-09-10",
+    "survey_date_min": "2010-01-04",
+    "survey_type_status": {
+      "recognized_literal": 53877,
+      "unqualified_literal": 2349
+    },
+    "tag_type_status": {
+      "recognized_literal": 56226
+    }
+  },
+  "total_bytes": 9728387,
+  "verification": {
+    "run": 46861324934,
+    "archive_job": 143391211858,
+    "readback_job": 143392274546,
+    "archive_artifact": 15593088638,
+    "archive_artifact_sha256": "928f0c5c986a237ae5ad4d10436e3fac6a24f9abc0680867cae55a2abd84ab88",
+    "readback_artifact": 15592459036,
+    "readback_artifact_sha256": "55dc15e1a76404cb09d6d300039b424b3ae9f28a04e6507a9fad70e420e9d11d",
+    "evidence": "Both actual job logs independently parsed and matched; both artifact ZIPs independently downloaded, SHA256 verified and decoded receipts compared equal.",
+    "publisher_downloads_archive": 1,
+    "publisher_downloads_readback": 0,
+    "independent_sqlite_reconciliation": true
+  }
+}
