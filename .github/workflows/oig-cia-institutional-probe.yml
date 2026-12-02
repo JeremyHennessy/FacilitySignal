@@ -1,0 +1,23 @@
+name: OIG CIA institutional directory candidate qualification
+on:
+  pull_request:
+    paths:
+      - scripts/probe_oig_cia_institutional.py
+      - tests/test_probe_oig_cia_institutional.py
+      - .github/workflows/oig-cia-institutional-probe.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_probe_oig_cia_institutional.py -v
+      - name: One first-page institutional comparison (new qualification grain)
+        run: python -m scripts.probe_oig_cia_institutional
