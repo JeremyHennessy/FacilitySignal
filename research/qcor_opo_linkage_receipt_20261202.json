@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "scope": "Actual trusted read-only historical OPO registry association qualification; not public promotion or physical property linkage.",
+  "source_commit": "27c7df4f65cd112aa36205f065b4507c81e14507",
+  "workflow_run": 46799119395,
+  "actual_job": 143180845049,
+  "artifact": {
+    "id": 15565019824,
+    "digest": "sha256:504f15883034326ac2ceb8ae3f6435238806e3f76e3b8350ab68d224a114a691"
+  },
+  "result": {
+    "association_states": {
+      "iqies_registry_candidate": 917
+    },
+    "azure_writes": 0,
+    "candidate_rows_sha256": "54bdb64081fce8f3adc9dbba7ff212fab0c5b01bdf3f45f31943d42331c81f55",
+    "certification_manifest_sha256": "08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d",
+    "certification_period": "2026-07-01/2026-09-30",
+    "confirmed_property_links": 0,
+    "crosswalk_blob": "52c58708bd65156fbac5d2f2c98fabeb72010b07",
+    "delivery_receipt_sha256": "d7ec05b60f1e6115006e2b3a7292bb399e8ff14123ddc76b1be066387341b480",
+    "delivery_release": "e0f2267dec45003f272278cbe41fbe2ad6c7167519b955fe71d87e223259a7b2",
+    "dictionary_blob": "c1a7472e5af9fbfbde15ba0089125bd3667ace32",
+    "distinct_registry_candidate_ordinals": 58,
+    "documented_iqies_type_code": "13",
+    "multi_context_provider_keys": 0,
+    "provider_keys_by_state": {
+      "iqies_registry_candidate": 58
+    },
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "retained_public_rows": 0,
+    "scope": "Exact same-state CCN and documented iQIES type 13 historical registry candidates only. Any QIES namespace collision or conflicting workbook state remains unresolved. The registry edition is Q3 2026, not necessarily contemporaneous with surveys. No physical site, operational status, current compliance or public publication inference.",
+    "source_observations": 917,
+    "source_projection_sha256": "d6eb17cbe57084e517e1b8a92ae3ba319bc32aa8f94f9c729b34ae8a51fb925b",
+    "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+    "status": "LINKAGE_CANDIDATE_QUALIFIED",
+    "survey_event_keys_by_state": {
+      "iqies_registry_candidate": 263
+    }
+  }
+}
