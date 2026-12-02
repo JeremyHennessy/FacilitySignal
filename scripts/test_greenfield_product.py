@@ -2,7 +2,7 @@
 import argparse,csv,hashlib,json,os,subprocess,time
 from pathlib import Path
 from urllib.request import urlopen
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
@@ -742,9 +742,27 @@ try:
             for mode in ("multiple","none","date","whitespace"):
                 st,rec=hptfixtures[mode];case=rec[2]
                 rows=[r for r in hptstates[st] if r[2]==case]
-                page.goto(BASE+"#hpt-enforcement?"+urlencode({"state":st,"case":case}));ready("hpt-enforcement")
-                hsec=page.locator("#hpt-enforcement-history[data-ready=true]");hd=hsec.locator("#hpt-enforcement-results")
-                assert hd.locator("tbody tr").count()==min(25,len(rows))
+                page.goto(BASE+"#hpt-enforcement?"+urlencode({"state":st,"case":case}))
+                # Wait for the requested form values using Playwright's locator
+                # assertions. Do not inject wait_for_function/eval: ordinary
+                # production's existing CSP explicitly rejects that mechanism.
+                lookup=page.locator("main form.filterbar").first
+                try:
+                    expect(lookup.locator('select[name=state]')).to_have_value(st,timeout=30000)
+                    expect(lookup.locator('input[name=case]')).to_have_value(case,timeout=30000)
+                    ready("hpt-enforcement")
+                    hsec=page.locator("#hpt-enforcement-history[data-ready=true]")
+                    hsec.wait_for(timeout=30000)
+                    hd=hsec.locator("#hpt-enforcement-results")
+                except Exception:
+                    capture("hpt-"+mode+"-route-settlement-failure")
+                    print("HPT_LOCATOR_SETTLEMENT_FAILURE "+json.dumps({"width":width,"mode":mode,"state":st,"case":case,"url":page.url}),flush=True)
+                    raise
+                actual_count=hd.locator("tbody tr").count()
+                expected_count=min(25,len(rows))
+                print("HPT_LOCATOR_SETTLED "+json.dumps({"width":width,"mode":mode,"state":st,"case":case,"expected_rows":expected_count,"actual_rows":actual_count}),flush=True)
+                if actual_count!=expected_count:capture("hpt-"+mode+"-row-mismatch")
+                assert actual_count==expected_count,(width,mode,st,case,expected_count,actual_count)
                 if mode=="date":
                     hsec.locator('select[name=hpt_date]').select_option("ambiguous")
                     hsec.get_by_role("button",name="Apply enforcement filters").click()
