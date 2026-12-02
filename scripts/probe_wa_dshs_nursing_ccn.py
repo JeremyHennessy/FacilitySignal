@@ -27,15 +27,19 @@ def directory(raw):
     if d.get("source") != "nursing" or d.get("release") != "2026-10-28" or not isinstance(rows,list) or len(rows)!=14686 or d.get("row_count")!=len(rows):
         raise ContractError("directory_scope")
     index = collections.Counter()
+    other_native_rows = 0
     for row in rows:
         if row.get("state") == "WA":
             ccn = row.get("ccn")
-            if not isinstance(ccn,str) or not re.fullmatch(r"[0-9]{6}",ccn):
+            if not isinstance(ccn,str) or not ccn:
                 raise ContractError("directory_ccn")
-            index[ccn] += 1
+            if re.fullmatch(r"[0-9]{6}",ccn):
+                index[ccn] += 1
+            else:
+                other_native_rows += 1
     if not index:
         raise ContractError("directory_wa_empty")
-    return index
+    return index, other_native_rows
 
 def compare(value, index, expected):
     rows = value.get("features")
@@ -78,7 +82,7 @@ def compare(value, index, expected):
     return dict(sorted(counts.items()))
 
 def qualify(raw,fetch=retrieve):
-    index=directory(raw)
+    index, other_native_rows=directory(raw)
     evidence={}
     def call(label,path,params):
         result,receipt=fetch(path,params)
@@ -95,7 +99,8 @@ def qualify(raw,fetch=retrieve):
         raise ContractError("edition_changed")
     return {"status":"PASS","scope":"current_state_to_historical_federal_directory_candidate_aggregate_only",
         "layer_item":ITEM,"edition_milliseconds":list(before),"directory_sha256":DIRECTORY_SHA,
-        "directory_wa_rows":sum(index.values()),"directory_wa_distinct_ccns":len(index),
+        "directory_wa_rows":sum(index.values())+other_native_rows,"directory_wa_six_digit_rows":sum(index.values()),
+        "directory_wa_other_native_rows":other_native_rows,"directory_wa_distinct_six_digit_ccns":len(index),
         "counts":results,"response_evidence":evidence,"retained_rows":0,"confirmed_provider_links":0,
         "confirmed_property_links":0,"azure_writes":0,"public_promotion":False}
 
