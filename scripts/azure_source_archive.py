@@ -61,6 +61,8 @@ KEYS.add("cms-qcor-cah-structured-fields")
 KEYS.add("oig-leie-2026-10-institutional")
 KEYS.add("cms-hospital-general-2026-11-12-full-fields")
 KEYS.update(["cms-hospital-footnote-crosswalk-2026-11-12","cms-hospital-measure-dates-2026-11-12","cms-hcahps-hospital-2026-11-12","cms-hcahps-state-2026-11-12","cms-hcahps-national-2026-11-12"])
+# Explicit November clinical catalog source scopes only.
+KEYS.update(["cms-hospital-clinical-complications-hospital-2026-11-12","cms-hospital-clinical-complications-state-2026-11-12","cms-hospital-clinical-complications-national-2026-11-12","cms-hospital-clinical-unplanned-hospital-2026-11-12","cms-hospital-clinical-unplanned-state-2026-11-12","cms-hospital-clinical-unplanned-national-2026-11-12","cms-hospital-clinical-infections-hospital-2026-11-12","cms-hospital-clinical-infections-state-2026-11-12","cms-hospital-clinical-infections-national-2026-11-12","cms-hospital-clinical-timely-hospital-2026-11-12","cms-hospital-clinical-timely-state-2026-11-12","cms-hospital-clinical-timely-national-2026-11-12","cms-hospital-clinical-imaging-hospital-2026-11-12","cms-hospital-clinical-imaging-state-2026-11-12","cms-hospital-clinical-imaging-national-2026-11-12"])
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
