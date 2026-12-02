@@ -15,7 +15,11 @@ from pathlib import PurePosixPath
 from openpyxl import load_workbook
 
 URL = "https://dshs.wa.gov/sites/default/files/2026-08/July_1_2026_Rate_2025CostReport_Facility_Age_SquareFootageBeforeAppeals_0.xlsx"
-MAX_BYTES = 2 * 1024 * 1024
+# Exact publisher edition measured by HEAD-only run 46841382083/job 143322591939.
+# Never accept a larger or differently versioned workbook merely because it is valid XLSX.
+MAX_BYTES = 8404907
+PIN_ETAG_SHA256 = "5a0f4185afe842548d165e4bf1536a9c0fc31d57a74a02b6bc3a3778aaae8da3"
+PIN_MODIFIED_SHA256 = "9aa24d1d25c8d6d37cc745cba19503f5fc37a396f48c0ae32b565286622763e5"
 MAX_EXPANDED = 20 * 1024 * 1024
 MAX_ROWS = 2000
 MAX_COLS = 64
@@ -46,6 +50,15 @@ def headers_pin(headers):
         raise ContractError("length_bound")
     return etag, modified, size
 
+def check_exact_edition(pin, require_length=True):
+    etag, modified, length = pin
+    if (not etag or not modified
+            or hashlib.sha256(etag.encode()).hexdigest() != PIN_ETAG_SHA256
+            or hashlib.sha256(modified.encode()).hexdigest() != PIN_MODIFIED_SHA256
+            or (length is None and require_length)
+            or (length is not None and int(length) != MAX_BYTES)):
+        raise ContractError("exact_edition_pin")
+
 def retrieve():
     opener = urllib.request.build_opener(NoRedirect())
     def request(method):
@@ -54,15 +67,22 @@ def retrieve():
         if response.geturl() != URL:
             raise ContractError("redirect")
         before = headers_pin(response.headers)
+        check_exact_edition(before)
+        if response.headers.get_content_type() != "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
+            raise ContractError("content_type")
     with request("GET") as response:
         if response.geturl() != URL or response.headers.get("Content-Encoding") not in (None, "identity"):
             raise ContractError("transport_contract")
         during = headers_pin(response.headers)
+        check_exact_edition(during, require_length=False)
+        if response.headers.get_content_type() != "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
+            raise ContractError("content_type")
         raw = response.read(MAX_BYTES + 1)
     with request("HEAD") as response:
         if response.geturl() != URL:
             raise ContractError("redirect")
         after = headers_pin(response.headers)
+        check_exact_edition(after)
     if before != after or before[:2] != during[:2]:
         raise ContractError("edition_changed")
     if not raw or len(raw) > MAX_BYTES or any(x is not None and int(x) != len(raw) for x in (before[2], during[2])):
