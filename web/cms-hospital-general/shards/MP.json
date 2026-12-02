@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "rows": [
+    [
+      5347,
+      "660001",
+      "MP",
+      [
+        "660001",
+        "COMMONWEALTH HEALTH CENTER",
+        "1 LOWER NAVY HILL ROAD (PO BOX 409CK)",
+        "GARAPAN",
+        "MP",
+        "96950",
+        "SAIPAN",
+        "Acute Care Hospitals",
+        "Government - State",
+        "Yes",
+        "",
+        "Not Available",
+        "16",
+        "8",
+        "5",
+        "0",
+        "3",
+        "2",
+        "",
+        "8",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "5",
+        "11",
+        "5",
+        "0",
+        "2",
+        "3",
+        "",
+        "15",
+        "Not Available",
+        "5",
+        "10",
+        "Not Available",
+        "5"
+      ]
+    ]
+  ],
+  "source_sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+  "state": "MP"
+}

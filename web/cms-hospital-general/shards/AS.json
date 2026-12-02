@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "rows": [
+    [
+      5344,
+      "640001",
+      "AS",
+      [
+        "640001",
+        "LBJ TROPICAL MEDICAL CENTER",
+        "FAGAALU VILLAGE, P O BOX LBJ",
+        "PAGO PAGO",
+        "AS",
+        "96799",
+        "EASTERN DISTRICT",
+        "Acute Care Hospitals",
+        "Government - Hospital District or Authority",
+        "Yes",
+        "",
+        "Not Available",
+        "19",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "19",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "19",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "Not Available",
+        "19",
+        "Not Available",
+        "Not Available",
+        "19",
+        "Not Available",
+        "Not Available",
+        "19"
+      ]
+    ]
+  ],
+  "source_sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+  "state": "AS"
+}
