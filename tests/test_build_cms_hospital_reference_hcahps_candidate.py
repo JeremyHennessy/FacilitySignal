@@ -1,3 +1,4 @@
+import json
 import unittest
 from scripts import build_cms_hospital_reference_hcahps_candidate as c
 from scripts import archive_cms_hospital_reference_hcahps as h
@@ -26,3 +27,14 @@ class TestHcahpsCandidate(unittest.TestCase):
         s=c.Shard();s.add(1,["1","Text"])
         d=s.data("footnote","all","a"*64);d["dictionary"].append("Text")
         with self.assertRaises(ValueError):list(c.reverse("footnote",d,set()))
+
+    def test_compact_shard_roundtrip_and_bound(self):
+        from azure_national_archive import encode
+        shard=c.Shard()
+        for ordinal in range(1,50001):
+            shard.add(ordinal,["0"]*21)
+        data=shard.data("hospital","AL","a"*64)
+        raw=c.encode_shard(data)
+        self.assertEqual(json.loads(raw),data)
+        self.assertLess(len(raw),c.MAX_SHARD)
+        self.assertGreater(len(encode(data)),c.MAX_SHARD)

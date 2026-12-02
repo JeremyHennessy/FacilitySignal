@@ -56,6 +56,10 @@ class Shard:
     def data(self,which,group,source):
         return {"format_version":1,"dataset":which,"group":group,"source_sha256":source,"dictionary":self.dictionary,"rows":self.rows}
 
+def encode_shard(data):
+    # Lossless canonical compact JSON. Whitespace is not part of any source literal.
+    return (json.dumps(data,sort_keys=True,ensure_ascii=True,separators=(",",":"))+"\n").encode("ascii")
+
 def group_key(which,values):
     return values[4].strip().upper() if which=="hospital" else "all"
 
@@ -124,17 +128,24 @@ def build(store,national,out,pins,keys):
     for which,p in sorted(pins.items()):
         with tempfile.TemporaryDirectory(prefix="cms-hcahps-candidate-") as td:
             root=Path(td)
+            print("CMS_HCAHPS_PHASE",which,"restore",flush=True)
             rec=h.restore(store,national,which,p["source"],root,keys if which=="hospital" else set())
             require(rec["status"]=="COMPLETE" and rec["sha256_readback"] is True and rec["public_promotion"] is False and rec["source_sha256"]==p["source"] and rec["summary"]["projected_rows_sha256"]==p["literal"] and {f["path"]:f["sha256"] for f in rec["files"]}=={"projection.sqlite3":p["db"],"audit.json":p["audit"]},"exact independently read archive")
+            print("CMS_HCAHPS_PHASE",which,"project",flush=True)
             with closing(sqlite3.connect((root/"restored.sqlite3").resolve().as_uri()+"?mode=ro",uri=True)) as db:
                 groups=project(which,h.table_read(db),keys)
             for group,s in sorted(groups.items()):
                 name=which+"-"+group;path=out/"shards"/(name+".json")
-                raw=a.encode(s.data(which,group,p["source"]));require(0<len(raw)<=MAX_SHARD,"shard size")
+                raw=encode_shard(s.data(which,group,p["source"]))
+                if not 0<len(raw)<=MAX_SHARD:
+                    print("CMS_HCAHPS_SHARD_BOUND",json.dumps({"dataset":which,"group":group,"bytes":len(raw),"rows":len(s.rows),"limit":MAX_SHARD}),flush=True)
+                    raise ValueError("shard size")
                 path.write_bytes(raw);m["shards"][name]={"bytes":len(raw),"sha256":sha(path),"rows":len(s.rows),"dataset":which,"group":group}
+            print("CMS_HCAHPS_PHASE",which,"reconcile",flush=True)
             m["summary"][which]=summary(which,[reverse(which,s.data(which,g,p["source"]),keys) for g,s in groups.items()],keys,p)
             del groups
     (out/"manifest.json").write_bytes(a.encode(m))
+    print("CMS_HCAHPS_PHASE","all","verify",flush=True)
     return verify_pack(out,pins,keys)
 
 def main():
@@ -152,7 +163,10 @@ def main():
         finally:store.close()
         with args.receipt.open("xb") as f:f.write(a.encode(result))
         print("CMS_HOSPITAL_REFERENCE_HCAHPS_CANDIDATE_BUILD",json.dumps(result,sort_keys=True),flush=True)
-    except Exception:
-        p.exit(1,"CMS patient-experience/reference candidate stopped; no private values or public promotion.\n")
+    except Exception as error:
+        # Report only type and traceback function/line locations; never exception text or source rows.
+        import traceback
+        locations=[{"function":f.name,"line":f.lineno,"file":Path(f.filename).name} for f in traceback.extract_tb(error.__traceback__)[-8:]]
+        p.exit(1,"CMS patient-experience/reference candidate stopped; "+json.dumps({"type":type(error).__name__,"locations":locations},sort_keys=True)+"; no private values or public promotion.\n")
 
 if __name__=="__main__":main()
