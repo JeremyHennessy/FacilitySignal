@@ -1116,7 +1116,8 @@
           "unqualified_reported_key": 2
         },
         "reported_provider_keys": 5686
-      }
+      },
+      "public_candidate_next": "Restore archive; qualify ASC source-native facility fields separately and withhold private NPI literals; no inferred hospital or organizational linkage."
     },
     {
       "id": "5gv4-jwyv",
@@ -1780,7 +1781,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "PUBLIC_CANDIDATE_VERIFIED_PRIVATE_DELIVERY_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -1795,6 +1796,16 @@
           "not_provider_grain": 54
         },
         "reported_provider_keys": 0
+      },
+      "candidate_evidence": {
+        "run": 46996255413,
+        "staged_commit": "5d8c2dc538793dd8398373ad11f0b9c7f153ee86",
+        "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+        "source_rows": 54,
+        "source_fields": 34,
+        "projected_rows_sha256": "753a6b4aef4d2ef33b8be20492a507c2d0b47e21ee80b310a603b456dc1f8eb2",
+        "full_literal_parity": true,
+        "private_delivery_verified": false
       }
     },
     {
@@ -1896,7 +1907,8 @@
           "not_provider_grain": 1305
         },
         "reported_provider_keys": 0
-      }
+      },
+      "public_candidate_next": "Restore archive; qualify publisher update metadata and assess narrative details before any public projection; no facility attribution."
     },
     {
       "id": "cvcs-xecj",
@@ -2008,7 +2020,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "PUBLIC_CANDIDATE_VERIFIED_PRIVATE_DELIVERY_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -2023,6 +2035,16 @@
           "not_provider_grain": 52
         },
         "reported_provider_keys": 0
+      },
+      "candidate_evidence": {
+        "run": 46996255413,
+        "staged_commit": "5d8c2dc538793dd8398373ad11f0b9c7f153ee86",
+        "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+        "source_rows": 52,
+        "source_fields": 44,
+        "projected_rows_sha256": "e320fb2565038b3f6251ae8a420b107942b7dd1c05dce709f1f64e062242ce11",
+        "full_literal_parity": true,
+        "private_delivery_verified": false
       }
     },
     {
@@ -2733,7 +2755,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "PUBLIC_CANDIDATE_VERIFIED_PRIVATE_DELIVERY_PENDING",
       "source_register_id": null,
       "associated_source_rows": 1410,
       "archive_evidence": {
@@ -2749,6 +2771,16 @@
           "one_exact_ccn_state_candidate": 1410
         },
         "reported_provider_keys": 1411
+      },
+      "candidate_evidence": {
+        "run": 46996255413,
+        "staged_commit": "5d8c2dc538793dd8398373ad11f0b9c7f153ee86",
+        "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+        "source_rows": 1411,
+        "source_fields": 78,
+        "projected_rows_sha256": "b66e210e60fd0114f60565fa52cc72298f68508270825e66459e787c2ff68201",
+        "full_literal_parity": true,
+        "private_delivery_verified": false
       }
     },
     {
@@ -3447,7 +3479,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "PUBLIC_CANDIDATE_VERIFIED_PRIVATE_DELIVERY_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -3462,6 +3494,16 @@
           "not_provider_grain": 1
         },
         "reported_provider_keys": 0
+      },
+      "candidate_evidence": {
+        "run": 46996255413,
+        "staged_commit": "5d8c2dc538793dd8398373ad11f0b9c7f153ee86",
+        "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+        "source_rows": 1,
+        "source_fields": 37,
+        "projected_rows_sha256": "719be7f334f770b0b83cf53d866f1c36cdd8087c3cfc5cbd54f53a8878f24968",
+        "full_literal_parity": true,
+        "private_delivery_verified": false
       }
     },
     {
@@ -4015,7 +4057,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Investigate public-mirror readiness timeout in Blob rehearsal 46987070009 without changing production; qualify six archived ASC/IPF/update-history sources for public delivery and native research; reconcile eleven remaining catalog datasets and all historical scopes; direct Blob production owner Pages-mode gated.",
+  "next": "Extend verified seventeen-pack release with exact four-source staged candidate, independently read back, integrate native ASC benchmark/IPF research and dossier then ordinary-live acceptance; separately qualify ASC facility and CMS update-history archives, reconcile eleven remaining current sources and historical editions. Direct Blob production owner Pages-mode gated.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -4616,6 +4658,41 @@
     "blob_rehearsal_run": 46987070009,
     "blob_rehearsal": "FAIL_PUBLIC_MIRROR_HOSPITAL_QUALITY_READY_TIMEOUT_1440; local restored runtime gate passed; cause unestablished",
     "blob_production_provenance": false,
-    "scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open."
+    "scope": "Scoped native legacy-mirror acceptance for the current 18 source editions, not every observation individually rendered; immutable delivery parity verified separately. Historical and other catalog scopes remain open.",
+    "blob_rehearsal_followup": {
+      "run": 46987070009,
+      "job": 143861841108,
+      "status": "PASS_LATEST_ATTEMPT",
+      "artifact": 15667209133,
+      "advertised_sha256": "ab5979f5c879a113fb2a4e9af89766b45d3afee4a499ff94c5dc62d4c418bf54",
+      "artifact_independently_inspected": false,
+      "prior_timeout_cause": "UNESTABLISHED",
+      "direct_blob_public_deployment": false
+    }
+  },
+  "hospital_catalog_structured_candidate": {
+    "status": "PASS",
+    "run": 46996255413,
+    "source_commit": "3eb875675b69b9bd4421df15efd868d4a81ca1e6",
+    "candidate_head": "be8bb8f6be015619452d42bdd72801452a5b8ee7",
+    "staged_commit": "5d8c2dc538793dd8398373ad11f0b9c7f153ee86",
+    "staged_branch": "quality/cms-hospital-catalog-data-46996255413-1",
+    "candidate_artifact": 15666468059,
+    "candidate_artifact_sha256": "97de36eac44f56d70e5b68f0ced9b15be24cf4f0b5a1306d7b59e82050810358",
+    "receipt_artifact": 15665623868,
+    "receipt_artifact_sha256": "f29b3dad9411987504cd8a4f1d5d1e668a8a2cf74a265b900cdcf40b6f01ae65",
+    "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+    "source_rows": 1518,
+    "datasets": 4,
+    "source_fields": 193,
+    "shards": 56,
+    "shard_bytes": 685380,
+    "all_original_projection_digests_independently_reconstructed": true,
+    "all_candidate_shard_hashes_independently_verified": true,
+    "independent_stage": "PASS",
+    "publisher_downloads": 0,
+    "azure_writes": 0,
+    "private_delivery_verified": false,
+    "public_deployment_verified": false
   }
 }
