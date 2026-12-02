@@ -4149,6 +4149,26 @@
         "classification": "NOT STARTED",
         "archived_observations": null,
         "archive_receipt": null
+      },
+      {
+        "id": "FS-181",
+        "category": "enforcement",
+        "publisher": "CMS",
+        "source": "CMS public certification and termination legal notices",
+        "jurisdiction": "US",
+        "priority": "P0",
+        "source_url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/public-notices",
+        "access": "Official public structured notice index",
+        "linkage_or_use": "Reported provider identifiers and notice dates; exact program/state candidate linkage requires independent qualification.",
+        "limitations": "Notice date is not effective termination or current status. No practitioner labels, document content or confirmed property links.",
+        "next_action": "Independently qualify identifier/program/state candidates from the pinned private archive and existing registry editions; verify public-field reuse before application delivery.",
+        "discovery_status": "documented",
+        "ingestion_status": "not_tested",
+        "reuse_review": "pending",
+        "evidence_review_date": "2026-12-01",
+        "classification": "NOT STARTED",
+        "archived_observations": null,
+        "archive_receipt": null
       }
     ]
   }
