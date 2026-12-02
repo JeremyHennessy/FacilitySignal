@@ -1327,7 +1327,7 @@ function hcahpsRowDetails(kind,row,refs){
 function hcahpsTable(sec,kind,rows,options={}){
  const fields=hcahpsSpecs[kind].fields,refs=options.refs;
  const search=field("Search source measures or values","hcahps_q",options.query||""),sort=field("Sort","hcahps_sort","ordinal",[["ordinal","Publisher row order"],["measure","Measure / code"]]),form=add(node("form","filterbar"),search,sort,node("button",null,"Apply patient experience filters"));
- const results=node("div");results.id=options.dossier?"hcahps-dossier-results":"hcahps-research-results";const details=node("div");details.className="hcahps-row-details";let page=1;
+ const results=node("div","panel");results.id=options.dossier?"hcahps-dossier-results":"hcahps-research-results";const details=node("div","hcahps-row-details panel");let page=1;
  function draw(){
   const q=search.querySelector("input").value.trim().toLowerCase(),mode=sort.querySelector("select").value,mi=fields.findIndex(f=>f==="HCAHPS Measure ID"||f==="Measure ID"||f==="Footnote");
   let matches=rows.filter(x=>!q||x[1].some(v=>v.toLowerCase().includes(q))||String(x[0])===q);
@@ -1335,7 +1335,7 @@ function hcahpsTable(sec,kind,rows,options={}){
   const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(page,pages);const subset=matches.slice((page-1)*25,page*25);
   const out=button("Export matching source records",()=>hcahpsExport(kind,matches),"secondary");out.disabled=!matches.length;
   const headers=kind==="hospital"?["Source row",...(options.dossier?[]:["Hospital"]), "Measure","Published answer","Survey stars","Answer percent","Linear mean","Reporting period","Details"]:["Source row",...fields,"Details"];
-  const body=subset.map(x=>{const [o,v]=x,open=button("View source row "+o,()=>{details.replaceChildren(hcahpsRowDetails(kind,x,refs));details.scrollIntoView({block:"nearest"})},"secondary compact");
+  const body=subset.map(x=>{const [o,v]=x,open=button("View source row "+o,()=>{details.replaceChildren(hcahpsRowDetails(kind,x,refs));results.append(details);details.scrollIntoView({block:"nearest"})},"secondary compact");
    if(kind!=="hospital")return [o,...v.map(generalValue),open];
    const r=options.by?.get(v[4].trim().toUpperCase()+":"+v[0].trim().toUpperCase());
    return [o,...(options.dossier?[]:[r?providerLink(r):generalValue(v[1])]),v[7],generalValue(v[9]),generalValue(v[10]),generalValue(v[12]),generalValue(v[14]),v[19]+" to "+v[20],open]
@@ -1345,7 +1345,7 @@ function hcahpsTable(sec,kind,rows,options={}){
   results.replaceChildren(node("p","small",n(matches.length)+" matching source records of "+n(rows.length)+"."),add(controls(),out),matches.length?table(headers,body):node("p","notice","No source records match these filters."),pager);
   details.replaceChildren()
  }
- form.addEventListener("submit",e=>{e.preventDefault();page=1;draw()});sec.append(form,results,details);draw()
+ form.addEventListener("submit",e=>{e.preventDefault();page=1;draw()});sec.append(form,results);draw()
 }
 async function appendHospitalHcahps(r,signal,epoch){
  if(r.source!=="hospital")return;
