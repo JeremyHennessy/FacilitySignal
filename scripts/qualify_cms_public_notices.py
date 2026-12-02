@@ -117,12 +117,18 @@ def strip_uniform_layout_labels(rows):
     # Admit only exact, uniformly present column-specific labels; no general
     # substring stripping, whitespace-based identifier inference or mixed mode.
     counts={h:sum(v[i].startswith(h+" ") for v in rows) for i,h in enumerate(HEADER)}
-    require(all(n in (0,len(rows)) for n in counts.values()),"mixed_layout_label")
-    fields=[i for i,h in enumerate(HEADER) if counts[h]==len(rows)]
+    label_only={h:sum(v[i]==h for v in rows) for i,h in enumerate(HEADER)}
+    # The observed edition has exactly one State label with no value.
+    # Do not infer a state from a CCN, name or other provider field.
+    require(all(counts[h] in (0,len(rows)) and label_only[h]==0 for h in HEADER[:-1]),"mixed_layout_label")
+    require(label_only["State"] in (0,1),"mixed_layout_label")
+    require(counts["State"]==len(rows)-label_only["State"] or (counts["State"]==0 and label_only["State"]==0),"mixed_layout_label")
+    fields=[i for i,h in enumerate(HEADER) if counts[h]+label_only[h]==len(rows)]
     if fields:
-        require(0 in fields,"unqualified_layout_scope")
-    clean=[tuple(v[len(HEADER[i])+1:] if i in fields else v for i,v in enumerate(row)) for row in rows]
-    require(all(all(v for v in row) for row in clean),"layout_value_missing")
+        require(fields==list(range(len(HEADER))),"unqualified_layout_scope")
+    clean=[tuple("" if i==5 and v==HEADER[i] and i in fields else v[len(HEADER[i])+1:] if i in fields else v for i,v in enumerate(row)) for row in rows]
+    require(all(all(v for v in row[:5]) for row in clean),"layout_value_missing")
+    require(sum(not row[5] for row in clean)==label_only["State"],"layout_value_missing")
     return clean,counts
 
 def qualify(raw):
@@ -136,14 +142,14 @@ def qualify(raw):
         else:unknown_actions+=1
         if provider_type in TYPES:types[provider_type]+=1
         else:unknown_types+=1
-        states[state if state in STATES else "unqualified"]+=1
+        states[state if state in STATES else "missing" if not state else "unqualified"]+=1
         shapes[identifier_shape(identifier)]+=1
         if identifier:
             id_contexts.setdefault(identifier,set()).add((provider_type,state))
             pair_actions.setdefault((provider_type,state,identifier),set()).add(action)
-    require(sum(actions.values())+unknown_actions==len(rows) and sum(shapes.values())==len(rows),"summary_reconciliation")
+    require(sum(actions.values())+unknown_actions==len(rows) and sum(shapes.values())==len(rows) and sum(states.values())==len(rows),"summary_reconciliation")
     return {"status":"STRUCTURAL_PASS","source":URL,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),
-            "notice_rows":len(rows),"uniform_layout_label_counts":layout,"notice_date_min":min(days),"notice_date_max":max(days),
+            "notice_rows":len(rows),"uniform_layout_label_counts":layout,"missing_reported_state_rows":states["missing"],"notice_date_min":min(days),"notice_date_max":max(days),
             "notice_year_counts":dict(sorted(years.items())),"known_action_counts":dict(sorted(actions.items())),
             "unknown_action_rows":unknown_actions,"known_provider_type_counts":dict(sorted(types.items())),
             "unknown_provider_type_rows":unknown_types,"jurisdiction_counts":dict(sorted(states.items())),

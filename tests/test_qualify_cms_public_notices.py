@@ -37,6 +37,23 @@ class PublicNoticeTests(unittest.TestCase):
         payload=("<table><tr>"+header+"</tr>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in row)+"</tr>" for row in prefixed)+"</table>").encode()
         self.assertEqual(m.qualify(payload)["notice_rows"],3)
         self.assertEqual(m.qualify(payload)["uniform_layout_label_counts"],counts)
+    def test_single_state_label_only_preserves_missing_state(self):
+        rows=m.native(self.fixture())
+        prefixed=[tuple(h+" "+v for h,v in zip(m.HEADER,row)) for row in rows]
+        prefixed[0]=(*prefixed[0][:-1],"State")
+        clean,counts=m.strip_uniform_layout_labels(prefixed)
+        self.assertEqual(clean[0][5],"")
+        self.assertEqual(counts["State"],2)
+        self.assertEqual(clean[0][:5],rows[0][:5])
+        header="".join("<th>"+h+"</th>" for h in m.HEADER)
+        payload=("<table><tr>"+header+"</tr>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in row)+"</tr>" for row in prefixed)+"</table>").encode()
+        self.assertEqual(m.qualify(payload)["jurisdiction_counts"],{"AL":2,"missing":1})
+        self.assertEqual(m.qualify(payload)["missing_reported_state_rows"],1)
+        for bad in [(*prefixed[1][:-1],"AL"),(*prefixed[1][:-1],"State")]:
+            mixed=list(prefixed);mixed[1]=bad
+            with self.assertRaises(ValueError):m.strip_uniform_layout_labels(mixed)
+        mixed=list(prefixed);mixed[1]=(*mixed[1][:2],"Action Type",*mixed[1][3:])
+        with self.assertRaises(ValueError):m.strip_uniform_layout_labels(mixed)
     def test_date_diagnostic_preserves_uncertainty(self):
         raw=self.fixture().replace(b"2025-01-02",b"01/02/2025")
         self.assertEqual(m.date_diagnostic(raw)["date_shapes"],{"iso_day":2,"slash_date":1})
