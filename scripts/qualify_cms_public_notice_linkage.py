@@ -6,7 +6,7 @@ identifier and an explicit supported provider-family map. Laboratory registry
 candidates are separate from properties. A notice date is not an effective date.
 """
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 import os
 from pathlib import Path
@@ -35,6 +35,7 @@ FAMILIES={
 SCOPE=("Notice-date observations, not effective termination or current certification. "
        "Exact reported identifier and state with an explicit broad provider-family scope "
        "are candidates only. CLIA is a separate laboratory registry, never a property join. "
+       "Conflicting reported identifier contexts and unresolved actions remain unlinked. "
        "No names, document URLs, content, private digests or unsupported identifiers in public output.")
 
 def pinned():
@@ -108,8 +109,13 @@ def association(row,directory,registry):
     registry_candidate=None
     if hit is not None:
         record,_=hit
-        if record[1]==state and record[2] is not None and record[2].isdigit() and str(int(record[2]))==kind:
-            registry_candidate=[reg,ident,state]
+        # Preserve contrary registry evidence rather than silently promoting
+        # a directory candidate through a contradictory registry context.
+        if record[1] is None:return "registry_state_missing",[],None
+        if record[1]!=state:return "registry_state_conflict",[],None
+        if record[2] is None or not record[2].isdigit() or str(int(record[2]))!=kind:
+            return "registry_type_conflict",[],None
+        registry_candidate=[reg,ident,state]
     # Directory linkage and registry corroboration are separate evidence grains.
     if len(candidates)==1:return "single_directory_candidate",candidates,registry_candidate
     if candidates:return "multiple_directory_candidates",candidates,registry_candidate
@@ -120,10 +126,17 @@ def association(row,directory,registry):
 def project(rows,directory,registry,expected_rows):
     result=[];states=Counter();by_type={};pair_count=0;reg_count=Counter();reg_keys=set()
     directory_keys=set();ident_public=0
+    contexts=defaultdict(set)
+    for row in rows:
+        contexts[row[8]].add((row[3],row[4]))
     for row in rows:
         ordinal,_,day,typ,state,action,_,ident,_,shape=row
         require(ordinal==len(result)+1,"source ordinal")
-        st,candidates,reg=association(row,directory,registry)
+        if ident is None:st,candidates,reg="identifier_unresolved",[],None
+        elif state is None:st,candidates,reg="state_missing",[],None
+        elif len(contexts[row[8]])!=1:st,candidates,reg="conflicting_notice_context",[],None
+        elif action is None:st,candidates,reg="unresolved_action",[],None
+        else:st,candidates,reg=association(row,directory,registry)
         states[st]+=1
         by_type.setdefault(typ,Counter())[st]+=1
         pair_count+=len(candidates)
@@ -142,7 +155,7 @@ def project(rows,directory,registry,expected_rows):
         "registry_candidate_observations":dict(sorted(reg_count.items())),
         "distinct_registry_candidates":len(reg_keys),"eligible_public_identifier_rows":ident_public,
         "withheld_identifier_rows":len(result)-ident_public,"unresolved_action_rows":sum(x[4] is None for x in result),
-        "missing_state_rows":sum(x[3] is None for x in result),"confirmed_property_links":0,
+        "missing_state_rows":sum(x[3] is None for x in result),"multi_context_reported_identifiers":sum(len(v)>1 for v in contexts.values()),"confirmed_property_links":0,
         "provider_names_retained":0,"document_downloads":0,"public_promotion":False}
 
 def main():
@@ -172,6 +185,7 @@ def main():
                 directory=cert.load_directory()
                 registry=Registry(restored/"web/cms-certification",directory)
                 projected,result=project(rows,directory,registry,382)
+                require(result["multi_context_reported_identifiers"]==summary["identifiers_with_multiple_provider_type_state_contexts"]==5,"notice context parity")
                 result.update({"status":"FIELD_AND_LINKAGE_CANDIDATE_QUALIFIED","source_sha256":notice.DIGEST,
                                "delivery_release":d["release"],"certification_manifest_sha256":CERT_PIN,
                                "directory_pins":cert.directory_pins(),"projected_rows_sha256":notice.digest(projected),
