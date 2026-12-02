@@ -2527,18 +2527,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "wa-dshs-nursing-institutional-identity",
+      "source_sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+      "kind": "publisher",
+      "observations": 198,
+      "run": 46826418043,
+      "job": 143272576606,
+      "files": [
+        {
+          "bytes": 28672,
+          "path": "projection.sqlite3",
+          "sha256": "d2b09b1bd31c19e905249d1d891846f8379d9b8d0f68b39d4a2448b6d09b924f"
+        },
+        {
+          "bytes": 3103,
+          "path": "audit.json",
+          "sha256": "03d73b55de32a54f204239974c36e431c5f90a1095d28d8d52d83070e954e540"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 84,
-    "source_observations": 118225185,
+    "publisher_releases": 85,
+    "source_observations": 118225383,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 286,
-    "payload_bytes": 10981160093,
+    "payload_files": 288,
+    "payload_bytes": 10981191868,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
