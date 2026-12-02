@@ -44,7 +44,7 @@ def state(v):
     if isinstance(v,str) and v.strip() in STATES:return v.strip(),"qualified_postal_code"
     return None,"unqualified_literal"
 
-def qualify(path):
+def qualify(path,consume=None):
     book=openpyxl.load_workbook(path,read_only=True,data_only=True,keep_links=False)
     try:
         require(len(book.worksheets)==1,"sheet count")
@@ -80,7 +80,9 @@ def qualify(path):
             if tt is not None:tags[tt]+=1
             providers.add(ccn);key=(ccn,event,day);events.add(key);dates.append(day)
             if kind=="nonmemo_tag":tagged.add(key)
-            projected.update(encoded([ordinal,ccn,event,day,st,ss,typ,ts,tag,tt,tts,kind])+b"\n")
+            factual=[ordinal,ccn,event,day,st,ss,typ,ts,tag,tt,tts,kind]
+            projected.update(encoded(factual)+b"\n")
+            if consume is not None:consume(tuple(factual))
             reduced.update(encoded([ordinal,ccn,event,day,kind])+b"\n")
             n+=1
         require(n>0 and sum(kinds.values())==sum(state_status.values())==sum(survey_status.values())==sum(tag_status.values())==sum(desc.values())==n,"population reconciliation")
