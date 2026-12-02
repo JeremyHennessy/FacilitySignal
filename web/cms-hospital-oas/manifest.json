@@ -1,0 +1,1973 @@
+{
+  "format_version": 1,
+  "scope": "Publisher aggregate outpatient surgery patient-experience observations. Hospital outpatient departments and ambulatory surgical centers have distinct identifiers and populations. State and national benchmark grains are not hospital or ASC rows. No individual patient reviews or survey respondents, summed repeated survey counts, clinical risk, current compliance or property inference. ASC facility identifiers remain source-native without a qualified ASC directory link; hospital associations require exact CCN/state. Preserve source literals and dates. No public promotion. All permitted source-native literals preserved; telephone withheld.",
+  "shards": {
+    "oas-asc-facility-AK": {
+      "bytes": 33883,
+      "dataset": "oas-asc-facility",
+      "group": "AK",
+      "rows": 440,
+      "sha256": "c121b5ea4189b8a6c7f6edc74a7c0def8bf3944297761336d7b0db30e3df283d"
+    },
+    "oas-asc-facility-AL": {
+      "bytes": 93607,
+      "dataset": "oas-asc-facility",
+      "group": "AL",
+      "rows": 1260,
+      "sha256": "3c79074dfdd149ce408f14a02739c265429da3ebbd160149b0ce610f4aceb14b"
+    },
+    "oas-asc-facility-AR": {
+      "bytes": 153635,
+      "dataset": "oas-asc-facility",
+      "group": "AR",
+      "rows": 2080,
+      "sha256": "111d9cbe622b373e05cf80d8c768123ca786b221e87a3bc521a2e77e53767cf3"
+    },
+    "oas-asc-facility-AZ": {
+      "bytes": 469055,
+      "dataset": "oas-asc-facility",
+      "group": "AZ",
+      "rows": 6420,
+      "sha256": "51db181e2caf99da17a8e5b00ecb21d3f3d5f89464de1632ed9320c65152f91d"
+    },
+    "oas-asc-facility-CA": {
+      "bytes": 1822494,
+      "dataset": "oas-asc-facility",
+      "group": "CA",
+      "rows": 23540,
+      "sha256": "6ea1d74f46568a9e4854c64ef06f30b53f20e8326196f2cbbf278d2e2c9f2667"
+    },
+    "oas-asc-facility-CO": {
+      "bytes": 279915,
+      "dataset": "oas-asc-facility",
+      "group": "CO",
+      "rows": 3760,
+      "sha256": "19837f52d3fa560eb78b91bf4e3385b0450ce094f214358a1d6b25f8e0613b22"
+    },
+    "oas-asc-facility-CT": {
+      "bytes": 92975,
+      "dataset": "oas-asc-facility",
+      "group": "CT",
+      "rows": 1260,
+      "sha256": "23ded52eda5ffa8cfa671b270e7cc9d8346ea0661d2962d774f7d8329837aa5e"
+    },
+    "oas-asc-facility-DC": {
+      "bytes": 8946,
+      "dataset": "oas-asc-facility",
+      "group": "DC",
+      "rows": 80,
+      "sha256": "adb1fb44113c230beeff8ace185659772b93f51bd5e7295b53e64bc76753a397"
+    },
+    "oas-asc-facility-DE": {
+      "bytes": 45792,
+      "dataset": "oas-asc-facility",
+      "group": "DE",
+      "rows": 580,
+      "sha256": "172e59f62f360a68530da9549ad59cfeb3678ad070f7089e3dfd64ceb7794b66"
+    },
+    "oas-asc-facility-FL": {
+      "bytes": 975030,
+      "dataset": "oas-asc-facility",
+      "group": "FL",
+      "rows": 12500,
+      "sha256": "ea435d27e7c3d231f21aa2cf2e68db88b22987f4303be302bc1c29871b92fac0"
+    },
+    "oas-asc-facility-GA": {
+      "bytes": 796705,
+      "dataset": "oas-asc-facility",
+      "group": "GA",
+      "rows": 10220,
+      "sha256": "4ef451724475e9bb39ddda1da6a68d4eb6bd19cf6fdeb3ac90c387b6a143b56a"
+    },
+    "oas-asc-facility-GU": {
+      "bytes": 6000,
+      "dataset": "oas-asc-facility",
+      "group": "GU",
+      "rows": 40,
+      "sha256": "16043335804995c669f037cedfb94e3c9d70de48ef251eefbbdd1a40e37ee823"
+    },
+    "oas-asc-facility-HI": {
+      "bytes": 39891,
+      "dataset": "oas-asc-facility",
+      "group": "HI",
+      "rows": 500,
+      "sha256": "a39aa480785584444e6bfb33b93b5b95ae9531947eab9f94a965a6480f2753f8"
+    },
+    "oas-asc-facility-IA": {
+      "bytes": 57656,
+      "dataset": "oas-asc-facility",
+      "group": "IA",
+      "rows": 740,
+      "sha256": "a7ae8e9cae626193dce18e6221c998f34f8c513d1a577251b95e5f1ef57b87f3"
+    },
+    "oas-asc-facility-ID": {
+      "bytes": 127300,
+      "dataset": "oas-asc-facility",
+      "group": "ID",
+      "rows": 1700,
+      "sha256": "5a1ead1e66369c451f903ddc53f45659d735eb7e31f5f0ea47f78b6e88451929"
+    },
+    "oas-asc-facility-IL": {
+      "bytes": 259104,
+      "dataset": "oas-asc-facility",
+      "group": "IL",
+      "rows": 3520,
+      "sha256": "00804a8eaac260f25e4a5d1ca2604370e6ae92a727470f3007d86c4a393b6329"
+    },
+    "oas-asc-facility-IN": {
+      "bytes": 290357,
+      "dataset": "oas-asc-facility",
+      "group": "IN",
+      "rows": 3860,
+      "sha256": "35bf021516a44e381b9b43a5d6d867580b5e8e727fedd747bb259498c5db5a2c"
+    },
+    "oas-asc-facility-KS": {
+      "bytes": 146671,
+      "dataset": "oas-asc-facility",
+      "group": "KS",
+      "rows": 1980,
+      "sha256": "04ca8f2c534ee39ea66dab8445928e19a2b7903cc68b9f8c89a222e5b3f928e7"
+    },
+    "oas-asc-facility-KY": {
+      "bytes": 78196,
+      "dataset": "oas-asc-facility",
+      "group": "KY",
+      "rows": 1020,
+      "sha256": "0c565e0dc9c83600cd0dab72f083da229407c0cefd95ee3523ea6cbcc668b18e"
+    },
+    "oas-asc-facility-LA": {
+      "bytes": 166162,
+      "dataset": "oas-asc-facility",
+      "group": "LA",
+      "rows": 2200,
+      "sha256": "144d8cbae75644edc6d2fa7e7a785f72e0aae34e968c9d8d9939b499e0006e62"
+    },
+    "oas-asc-facility-MA": {
+      "bytes": 110120,
+      "dataset": "oas-asc-facility",
+      "group": "MA",
+      "rows": 1440,
+      "sha256": "6775eb5497f7092aa534676ad740112835d309db679496d56ac8119cbedd7618"
+    },
+    "oas-asc-facility-MD": {
+      "bytes": 772856,
+      "dataset": "oas-asc-facility",
+      "group": "MD",
+      "rows": 10160,
+      "sha256": "bf8518a5a0cac7896a06f5b44b4a257f9faac8f012ef8536ecb7c6b0a44bba66"
+    },
+    "oas-asc-facility-ME": {
+      "bytes": 32841,
+      "dataset": "oas-asc-facility",
+      "group": "ME",
+      "rows": 400,
+      "sha256": "9f6f20a4d3144a8acb9bde9b3573e5b683e0630463e3b3a59bc9b996a4f12530"
+    },
+    "oas-asc-facility-MI": {
+      "bytes": 224157,
+      "dataset": "oas-asc-facility",
+      "group": "MI",
+      "rows": 2940,
+      "sha256": "6357d87d0347f3da88ddc9aaa7e27b04498453bbb94c69509b536d8cd4e4223c"
+    },
+    "oas-asc-facility-MN": {
+      "bytes": 175951,
+      "dataset": "oas-asc-facility",
+      "group": "MN",
+      "rows": 2320,
+      "sha256": "b415ee81062f312cfa8da9d40d336d5754afca9af7875fcb1ce384f8d2855d61"
+    },
+    "oas-asc-facility-MO": {
+      "bytes": 211345,
+      "dataset": "oas-asc-facility",
+      "group": "MO",
+      "rows": 2780,
+      "sha256": "0a37bb48be8d17a6c104a43d301c584d5fdd996cedb753380895ce1bf62cfe88"
+    },
+    "oas-asc-facility-MS": {
+      "bytes": 162800,
+      "dataset": "oas-asc-facility",
+      "group": "MS",
+      "rows": 2160,
+      "sha256": "02c60055d82db7961d2c8df94e084c1d61c8b88c0845a44f6ec5cad28e9320a8"
+    },
+    "oas-asc-facility-MT": {
+      "bytes": 47842,
+      "dataset": "oas-asc-facility",
+      "group": "MT",
+      "rows": 600,
+      "sha256": "99674ccfccaa2c634fed3be5546b985c72b226a89537facd824c5762a3cecfe3"
+    },
+    "oas-asc-facility-NC": {
+      "bytes": 250759,
+      "dataset": "oas-asc-facility",
+      "group": "NC",
+      "rows": 3220,
+      "sha256": "849301cf3bfe60c22f833f7b70ec6e030a6f622280f6f99ab80d4a992dcd22c7"
+    },
+    "oas-asc-facility-ND": {
+      "bytes": 30062,
+      "dataset": "oas-asc-facility",
+      "group": "ND",
+      "rows": 360,
+      "sha256": "d5bad665840f1236bd09229a35a08b4a3eae38514d584e04edf68875a9928836"
+    },
+    "oas-asc-facility-NE": {
+      "bytes": 93647,
+      "dataset": "oas-asc-facility",
+      "group": "NE",
+      "rows": 1240,
+      "sha256": "806c5e79bc372b1b712abca412d2ca3d247c78c54ca54de407440764915de250"
+    },
+    "oas-asc-facility-NH": {
+      "bytes": 66862,
+      "dataset": "oas-asc-facility",
+      "group": "NH",
+      "rows": 860,
+      "sha256": "8af80dac925d2c22729111b81f48e53ee79259039bbfb8beca118c1ff82cafa8"
+    },
+    "oas-asc-facility-NJ": {
+      "bytes": 517360,
+      "dataset": "oas-asc-facility",
+      "group": "NJ",
+      "rows": 6700,
+      "sha256": "3692ae7829cef34358bf542ac2ffce2419853e6e2358dbdba1a5975ebd3e518b"
+    },
+    "oas-asc-facility-NM": {
+      "bytes": 54665,
+      "dataset": "oas-asc-facility",
+      "group": "NM",
+      "rows": 700,
+      "sha256": "ec3abf76169ce94cecdec8268dd2300adfa6cbedff6842825bd028070207f369"
+    },
+    "oas-asc-facility-NV": {
+      "bytes": 154266,
+      "dataset": "oas-asc-facility",
+      "group": "NV",
+      "rows": 2080,
+      "sha256": "e3b0283609877ba003378fe3113ef1b6d2df8562ed0e1d5f2981295aea6d5826"
+    },
+    "oas-asc-facility-NY": {
+      "bytes": 314720,
+      "dataset": "oas-asc-facility",
+      "group": "NY",
+      "rows": 4220,
+      "sha256": "849418bc3751348a2edd0b8dfb65c66386095b5d2dc8730dc0f764fb3984cbb6"
+    },
+    "oas-asc-facility-OH": {
+      "bytes": 465688,
+      "dataset": "oas-asc-facility",
+      "group": "OH",
+      "rows": 6040,
+      "sha256": "10f5a35c30b3073ae3cf57e23c98cea2ab64f776911e1794288730d2d1b87d08"
+    },
+    "oas-asc-facility-OK": {
+      "bytes": 102496,
+      "dataset": "oas-asc-facility",
+      "group": "OK",
+      "rows": 1340,
+      "sha256": "43eb26b7e526bcfbb0ab160468384fda60e79f2cffc4fe1c6d63f81b544dd783"
+    },
+    "oas-asc-facility-OR": {
+      "bytes": 169165,
+      "dataset": "oas-asc-facility",
+      "group": "OR",
+      "rows": 2220,
+      "sha256": "dd932a80cac661f556eadaa3d1fbc5b8e66ba16e80712fe0ddde640f762ce41d"
+    },
+    "oas-asc-facility-PA": {
+      "bytes": 546690,
+      "dataset": "oas-asc-facility",
+      "group": "PA",
+      "rows": 7000,
+      "sha256": "2c11a8e55efe7e7c44dc115941f7c6509d76eba5f31689b7f510de757103daab"
+    },
+    "oas-asc-facility-PR": {
+      "bytes": 43974,
+      "dataset": "oas-asc-facility",
+      "group": "PR",
+      "rows": 560,
+      "sha256": "fd5dddb9e0a522efec813ef12e77d5852c90c1fe7bbb2e4d186c4b64af6e8996"
+    },
+    "oas-asc-facility-RI": {
+      "bytes": 35228,
+      "dataset": "oas-asc-facility",
+      "group": "RI",
+      "rows": 440,
+      "sha256": "2f292ae6325c45fe9de28e1ef9d595d090ec203a03390ce7f519129d206e22fd"
+    },
+    "oas-asc-facility-SC": {
+      "bytes": 159412,
+      "dataset": "oas-asc-facility",
+      "group": "SC",
+      "rows": 2120,
+      "sha256": "8b2cef4d59de3ca4a3173137243f569f9aeec6117a9a31c982ef056d67449734"
+    },
+    "oas-asc-facility-SD": {
+      "bytes": 33972,
+      "dataset": "oas-asc-facility",
+      "group": "SD",
+      "rows": 400,
+      "sha256": "81f643e8b99acaf3b0ba0fd3808f8c337db45813e40ccd3f31623140857d0c0e"
+    },
+    "oas-asc-facility-TN": {
+      "bytes": 309131,
+      "dataset": "oas-asc-facility",
+      "group": "TN",
+      "rows": 4040,
+      "sha256": "63f1c8dca8c1ad464ab7ad9fa32c51b741ee66ef503d849b4857d37f250c83d9"
+    },
+    "oas-asc-facility-TX": {
+      "bytes": 1027943,
+      "dataset": "oas-asc-facility",
+      "group": "TX",
+      "rows": 13340,
+      "sha256": "aa2f3d1a75645cdd791f81408af0160cf4875b2befe5a8959a881eddea1d56c7"
+    },
+    "oas-asc-facility-UT": {
+      "bytes": 121952,
+      "dataset": "oas-asc-facility",
+      "group": "UT",
+      "rows": 1600,
+      "sha256": "8054ab691060f18d166f85892fac0edf1b7b692ec23cc9fa2eef36248e4b5d59"
+    },
+    "oas-asc-facility-VA": {
+      "bytes": 146481,
+      "dataset": "oas-asc-facility",
+      "group": "VA",
+      "rows": 1880,
+      "sha256": "cebb11265f70707d72531481949adf6ecdd72a42562c1b7b09638aa1549cf179"
+    },
+    "oas-asc-facility-VI": {
+      "bytes": 7409,
+      "dataset": "oas-asc-facility",
+      "group": "VI",
+      "rows": 60,
+      "sha256": "b3f7794a353f777ac9d7f033c7e2fa03cd0b4fced1b444c31074e78716e35378"
+    },
+    "oas-asc-facility-VT": {
+      "bytes": 6166,
+      "dataset": "oas-asc-facility",
+      "group": "VT",
+      "rows": 40,
+      "sha256": "045e2db8dfb948fc89f19fe8cff6c081aa170a3ee422c2b2ce3a6874ac11a318"
+    },
+    "oas-asc-facility-WA": {
+      "bytes": 404621,
+      "dataset": "oas-asc-facility",
+      "group": "WA",
+      "rows": 5340,
+      "sha256": "e6d282489b4efa74763668bfc6acced3c3993db811063dc9f2dbec5aa5665bb3"
+    },
+    "oas-asc-facility-WI": {
+      "bytes": 209435,
+      "dataset": "oas-asc-facility",
+      "group": "WI",
+      "rows": 2740,
+      "sha256": "86045cd55c8760c694fc18664e183f01d4a8f6e7066b59fbc83090d3234a20eb"
+    },
+    "oas-asc-facility-WV": {
+      "bytes": 20561,
+      "dataset": "oas-asc-facility",
+      "group": "WV",
+      "rows": 240,
+      "sha256": "f5fb0be372b0860b8d3760f74e7c478ff90516c9b3b7ea25ca0ca191f133c2f6"
+    },
+    "oas-asc-facility-WY": {
+      "bytes": 34682,
+      "dataset": "oas-asc-facility",
+      "group": "WY",
+      "rows": 420,
+      "sha256": "1972218cbfa327ae439596af3c186ffb786bed784cef86a6f16badfa5143bb13"
+    },
+    "oas-asc-national-all": {
+      "bytes": 3428,
+      "dataset": "oas-asc-national",
+      "group": "all",
+      "rows": 15,
+      "sha256": "bc312fe80f14e4388c9e89f1f881a23ca41101465212a3dbbe023231d65cbe3e"
+    },
+    "oas-asc-state-all": {
+      "bytes": 26295,
+      "dataset": "oas-asc-state",
+      "group": "all",
+      "rows": 840,
+      "sha256": "eed5ae1403d1b2d904873771a1803afb8299912d012989a2bca48d85b5184de4"
+    },
+    "oas-hopd-hospital-AK": {
+      "bytes": 34458,
+      "dataset": "oas-hopd-hospital",
+      "group": "AK",
+      "rows": 420,
+      "sha256": "24b61a018652bdfeb9cbc1bc1b59b3f22d60a0e6af600195f373f0387b0e92d9"
+    },
+    "oas-hopd-hospital-AL": {
+      "bytes": 131979,
+      "dataset": "oas-hopd-hospital",
+      "group": "AL",
+      "rows": 1740,
+      "sha256": "bf51513c687aa4228fe6106175d11eea8ed6ad376481cf12510c3742901836ab"
+    },
+    "oas-hopd-hospital-AR": {
+      "bytes": 122152,
+      "dataset": "oas-hopd-hospital",
+      "group": "AR",
+      "rows": 1560,
+      "sha256": "40a5e425ffd0eb74d77db8e0dd17423d8069c8004ddd2ce2917bfd868d33d273"
+    },
+    "oas-hopd-hospital-AS": {
+      "bytes": 4704,
+      "dataset": "oas-hopd-hospital",
+      "group": "AS",
+      "rows": 20,
+      "sha256": "8579fffb549517c0af50dc3ca654b4e954d628f86e33e0201a180a585b90261c"
+    },
+    "oas-hopd-hospital-AZ": {
+      "bytes": 126500,
+      "dataset": "oas-hopd-hospital",
+      "group": "AZ",
+      "rows": 1680,
+      "sha256": "71754952b2cbbe3efa98dc5cc0f4914ee9217b5181ba41e4ceb0b2d0f5b2bca4"
+    },
+    "oas-hopd-hospital-CA": {
+      "bytes": 504223,
+      "dataset": "oas-hopd-hospital",
+      "group": "CA",
+      "rows": 6460,
+      "sha256": "e3e6a3d60e69929bc17ba07ae6535889de97e8511b9ee4aaac4a4f1b2e060173"
+    },
+    "oas-hopd-hospital-CO": {
+      "bytes": 132757,
+      "dataset": "oas-hopd-hospital",
+      "group": "CO",
+      "rows": 1700,
+      "sha256": "06f5df771479cd0d9ccfa3b1f826cf3416967417b1e5a52711c22e04d7140f50"
+    },
+    "oas-hopd-hospital-CT": {
+      "bytes": 41952,
+      "dataset": "oas-hopd-hospital",
+      "group": "CT",
+      "rows": 540,
+      "sha256": "ab0ae257a0bea31897591f96411678b02397e67cc5cbc6f311a4ecc15c46fcaa"
+    },
+    "oas-hopd-hospital-DC": {
+      "bytes": 14705,
+      "dataset": "oas-hopd-hospital",
+      "group": "DC",
+      "rows": 160,
+      "sha256": "a938648c37bd7d46c30b8074472a63998a881087520931c2046c085ab9132308"
+    },
+    "oas-hopd-hospital-DE": {
+      "bytes": 13655,
+      "dataset": "oas-hopd-hospital",
+      "group": "DE",
+      "rows": 140,
+      "sha256": "b82712705b2166cae9887bd779299d0e6ea65dba2da1d108ab96e1692d4c0ba3"
+    },
+    "oas-hopd-hospital-FL": {
+      "bytes": 281299,
+      "dataset": "oas-hopd-hospital",
+      "group": "FL",
+      "rows": 3640,
+      "sha256": "50c001727f961a9adb84508c3e9340fafc845e9899de308d5d26d6c2e201b880"
+    },
+    "oas-hopd-hospital-GA": {
+      "bytes": 198905,
+      "dataset": "oas-hopd-hospital",
+      "group": "GA",
+      "rows": 2580,
+      "sha256": "0c370f7b430bbf96538faff49c94282a5555333f0e872a94bf19fb875fc262fe"
+    },
+    "oas-hopd-hospital-GU": {
+      "bytes": 6008,
+      "dataset": "oas-hopd-hospital",
+      "group": "GU",
+      "rows": 40,
+      "sha256": "a1525ea00172d1d5040f9faf34c0f70eb6e488c7e813629dbdc078484505bf5f"
+    },
+    "oas-hopd-hospital-HI": {
+      "bytes": 35615,
+      "dataset": "oas-hopd-hospital",
+      "group": "HI",
+      "rows": 440,
+      "sha256": "29de86038de8b25d380297b29a4dad1c77610ae8bb019120f80baa55b4d9bf20"
+    },
+    "oas-hopd-hospital-IA": {
+      "bytes": 177069,
+      "dataset": "oas-hopd-hospital",
+      "group": "IA",
+      "rows": 2240,
+      "sha256": "8fb8ff619cc0a781ba343700320ce300c4e10fd81cfd46e38c8e39dba4cb71d8"
+    },
+    "oas-hopd-hospital-ID": {
+      "bytes": 66900,
+      "dataset": "oas-hopd-hospital",
+      "group": "ID",
+      "rows": 860,
+      "sha256": "62709a9876be44448eed8b84031c864db139c9d1f24b6777fbd0ea131f6e7877"
+    },
+    "oas-hopd-hospital-IL": {
+      "bytes": 265532,
+      "dataset": "oas-hopd-hospital",
+      "group": "IL",
+      "rows": 3440,
+      "sha256": "8f27c51b0a9673d6e135f25f3400fb816b3618fede50715cffd1903559239166"
+    },
+    "oas-hopd-hospital-IN": {
+      "bytes": 171615,
+      "dataset": "oas-hopd-hospital",
+      "group": "IN",
+      "rows": 2240,
+      "sha256": "8b32806b0bb3488c8b46b53b87edc426b4b46f6e42f86dd876025e80bd7369c1"
+    },
+    "oas-hopd-hospital-KS": {
+      "bytes": 200577,
+      "dataset": "oas-hopd-hospital",
+      "group": "KS",
+      "rows": 2600,
+      "sha256": "9dfcfd650f1a8ca0851f00501d94fe713e38bcf215aebb2ab1b1167aec3274f1"
+    },
+    "oas-hopd-hospital-KY": {
+      "bytes": 139900,
+      "dataset": "oas-hopd-hospital",
+      "group": "KY",
+      "rows": 1800,
+      "sha256": "97fea33e514b23a71cd25d12136db048eda6fe99b2622f5b11a3d67533ee2eb0"
+    },
+    "oas-hopd-hospital-LA": {
+      "bytes": 167714,
+      "dataset": "oas-hopd-hospital",
+      "group": "LA",
+      "rows": 2240,
+      "sha256": "478c9af0ec2f3cf833adc1bea1e443c96dbf57e407023374b08abc5ccce201e3"
+    },
+    "oas-hopd-hospital-MA": {
+      "bytes": 96021,
+      "dataset": "oas-hopd-hospital",
+      "group": "MA",
+      "rows": 1240,
+      "sha256": "b79cf0bf962b1cf6393480f22b888b028b72ece48e0e78067ee88046c0c43e3f"
+    },
+    "oas-hopd-hospital-MD": {
+      "bytes": 70862,
+      "dataset": "oas-hopd-hospital",
+      "group": "MD",
+      "rows": 900,
+      "sha256": "3a24851030aae3d6480aefd77f326d2982e91a7ebfd44619f9ed5a08167ac193"
+    },
+    "oas-hopd-hospital-ME": {
+      "bytes": 49706,
+      "dataset": "oas-hopd-hospital",
+      "group": "ME",
+      "rows": 620,
+      "sha256": "aa3981069499b9646a6d9d684366eef213938d0e2f60b62290cada7a4f6a824f"
+    },
+    "oas-hopd-hospital-MI": {
+      "bytes": 196021,
+      "dataset": "oas-hopd-hospital",
+      "group": "MI",
+      "rows": 2540,
+      "sha256": "fb3779f97ff6b8b234ceeb0c770f583040bd7a2dddb95ce860726456330cde70"
+    },
+    "oas-hopd-hospital-MN": {
+      "bytes": 193546,
+      "dataset": "oas-hopd-hospital",
+      "group": "MN",
+      "rows": 2480,
+      "sha256": "fd7d877e3b6e08b6cb465d6a23f8ed58596b60796d6144dab3bf1e881637baa6"
+    },
+    "oas-hopd-hospital-MO": {
+      "bytes": 157650,
+      "dataset": "oas-hopd-hospital",
+      "group": "MO",
+      "rows": 2020,
+      "sha256": "b60b41f764b4004ffadda12eb34c73ee7ea6b95dfbc6a8bd6855d7ae91292bb7"
+    },
+    "oas-hopd-hospital-MP": {
+      "bytes": 4699,
+      "dataset": "oas-hopd-hospital",
+      "group": "MP",
+      "rows": 20,
+      "sha256": "0976a0c5d4aeb87602be6fd69375f6584c2d389acc3461a75111d846eb40389e"
+    },
+    "oas-hopd-hospital-MS": {
+      "bytes": 146284,
+      "dataset": "oas-hopd-hospital",
+      "group": "MS",
+      "rows": 1920,
+      "sha256": "134b261241f15959c78be2f99aa93ea3a9777433dc87507ada8b59113be1d114"
+    },
+    "oas-hopd-hospital-MT": {
+      "bytes": 95886,
+      "dataset": "oas-hopd-hospital",
+      "group": "MT",
+      "rows": 1220,
+      "sha256": "420cd70ab70ade43d8c78d44750476fce046bcb5fc675c99f7872d3869b78050"
+    },
+    "oas-hopd-hospital-NC": {
+      "bytes": 155234,
+      "dataset": "oas-hopd-hospital",
+      "group": "NC",
+      "rows": 2000,
+      "sha256": "1da8ab5dbe324d1952318df5754fab1fe67f4dc10a15454bd15e58f8f88f8b3f"
+    },
+    "oas-hopd-hospital-ND": {
+      "bytes": 71543,
+      "dataset": "oas-hopd-hospital",
+      "group": "ND",
+      "rows": 880,
+      "sha256": "436935aeee0b3818187e2c2e98256f511fe0541ac0f8b34e58af5254c1297e0b"
+    },
+    "oas-hopd-hospital-NE": {
+      "bytes": 142276,
+      "dataset": "oas-hopd-hospital",
+      "group": "NE",
+      "rows": 1800,
+      "sha256": "13daaf16ae2ddfe717c1ae2ce530eef15ce1a8c7fa9c6dc9d1596034863a2773"
+    },
+    "oas-hopd-hospital-NH": {
+      "bytes": 42054,
+      "dataset": "oas-hopd-hospital",
+      "group": "NH",
+      "rows": 520,
+      "sha256": "7657a9c15fad100d994df2b864f12a9597c746f847bc99231b40cbfdc5878438"
+    },
+    "oas-hopd-hospital-NJ": {
+      "bytes": 97831,
+      "dataset": "oas-hopd-hospital",
+      "group": "NJ",
+      "rows": 1260,
+      "sha256": "2dfad340ea968dca73152a3ae63ac983c9cd4710df693060bb97d70e87bb5b92"
+    },
+    "oas-hopd-hospital-NM": {
+      "bytes": 63968,
+      "dataset": "oas-hopd-hospital",
+      "group": "NM",
+      "rows": 800,
+      "sha256": "e1e0c79ee10098d9c4cfe68d1ca1affd24e5af1c854da06a9533a22ebbfa9a07"
+    },
+    "oas-hopd-hospital-NV": {
+      "bytes": 56153,
+      "dataset": "oas-hopd-hospital",
+      "group": "NV",
+      "rows": 700,
+      "sha256": "2f55bc8252b1ae40938d8d26fa6314dbc23a0a305a1074dcf714c92702b8f05b"
+    },
+    "oas-hopd-hospital-NY": {
+      "bytes": 232270,
+      "dataset": "oas-hopd-hospital",
+      "group": "NY",
+      "rows": 3040,
+      "sha256": "f1275eeda109c090cf97fe01de6a23310e5e56520f5bc7d27dae6c88568cc1bb"
+    },
+    "oas-hopd-hospital-OH": {
+      "bytes": 242715,
+      "dataset": "oas-hopd-hospital",
+      "group": "OH",
+      "rows": 3160,
+      "sha256": "0304d16b69387b3c16001aa542b5b54e4fcaa8963cb100ed1395760965c718af"
+    },
+    "oas-hopd-hospital-OK": {
+      "bytes": 181990,
+      "dataset": "oas-hopd-hospital",
+      "group": "OK",
+      "rows": 2420,
+      "sha256": "066deaecc66dcb4b3314daccbd747f263f815b201f8f77a42564ca4a0486042e"
+    },
+    "oas-hopd-hospital-OR": {
+      "bytes": 91181,
+      "dataset": "oas-hopd-hospital",
+      "group": "OR",
+      "rows": 1160,
+      "sha256": "3d60f2ef33b49a203a2f0f63189d40dd2fd0a355df0f2f5e8761b9e688418d86"
+    },
+    "oas-hopd-hospital-PA": {
+      "bytes": 236547,
+      "dataset": "oas-hopd-hospital",
+      "group": "PA",
+      "rows": 3080,
+      "sha256": "b8f55ec6d0b5516b222123a4c0a59af987803e633a73a1fe7bd2d3aa0dd19aac"
+    },
+    "oas-hopd-hospital-PR": {
+      "bytes": 80016,
+      "dataset": "oas-hopd-hospital",
+      "group": "PR",
+      "rows": 1080,
+      "sha256": "f3632546e04fa427c167791f0eb3000c959164249e6dfb2ca1a9ab2227f495ae"
+    },
+    "oas-hopd-hospital-RI": {
+      "bytes": 17193,
+      "dataset": "oas-hopd-hospital",
+      "group": "RI",
+      "rows": 200,
+      "sha256": "85391ee3bb10efc4965a770798256d621c307124e8d9226dcfaf8effbf976672"
+    },
+    "oas-hopd-hospital-SC": {
+      "bytes": 86252,
+      "dataset": "oas-hopd-hospital",
+      "group": "SC",
+      "rows": 1100,
+      "sha256": "31d8e5e7825c53827318d71006f0f7d571322f66ddbbda286e4dd921553ae24b"
+    },
+    "oas-hopd-hospital-SD": {
+      "bytes": 91908,
+      "dataset": "oas-hopd-hospital",
+      "group": "SD",
+      "rows": 1160,
+      "sha256": "28ce5a54344772640c78f85b5fd5915fa5330f5a0e3972bab5e5fc0345f0ebce"
+    },
+    "oas-hopd-hospital-TN": {
+      "bytes": 151478,
+      "dataset": "oas-hopd-hospital",
+      "group": "TN",
+      "rows": 1940,
+      "sha256": "0ba816de305c31019bf08ed372f091f3ad72b9e9cab504e0f3d0fa640930e7cc"
+    },
+    "oas-hopd-hospital-TX": {
+      "bytes": 625688,
+      "dataset": "oas-hopd-hospital",
+      "group": "TX",
+      "rows": 8000,
+      "sha256": "bc6839eed77ef5405bfb6c36e86b99017b00f471cc1af2400affa2ad61775b2c"
+    },
+    "oas-hopd-hospital-UT": {
+      "bytes": 74383,
+      "dataset": "oas-hopd-hospital",
+      "group": "UT",
+      "rows": 940,
+      "sha256": "d3229214103bfd2b93224164ad64e47c3b487d8e24baf970e58f7ed2bfc9da4b"
+    },
+    "oas-hopd-hospital-VA": {
+      "bytes": 130254,
+      "dataset": "oas-hopd-hospital",
+      "group": "VA",
+      "rows": 1680,
+      "sha256": "e41aaf75db6340416e41fc58c292080625ba5511cfbcef7ba60490b280e5dae1"
+    },
+    "oas-hopd-hospital-VI": {
+      "bytes": 6088,
+      "dataset": "oas-hopd-hospital",
+      "group": "VI",
+      "rows": 40,
+      "sha256": "baa912ecca4a515fc772d3ca04b91f26d6ee95e3f5ef529cee6fab2519f07209"
+    },
+    "oas-hopd-hospital-VT": {
+      "bytes": 24471,
+      "dataset": "oas-hopd-hospital",
+      "group": "VT",
+      "rows": 280,
+      "sha256": "34a4d220ecb10b4e2a9315a1635879b48a6a764d9784c7fff1768a76816ddcef"
+    },
+    "oas-hopd-hospital-WA": {
+      "bytes": 132650,
+      "dataset": "oas-hopd-hospital",
+      "group": "WA",
+      "rows": 1760,
+      "sha256": "ebb886a300221ab01391df054959280a31bc92866e4cb29971fb8d97c925aa59"
+    },
+    "oas-hopd-hospital-WI": {
+      "bytes": 190819,
+      "dataset": "oas-hopd-hospital",
+      "group": "WI",
+      "rows": 2480,
+      "sha256": "6ffade38a3049a7a390b1f9b1e0dd1643316a621f4c50c356ada0215a8d989a9"
+    },
+    "oas-hopd-hospital-WV": {
+      "bytes": 73031,
+      "dataset": "oas-hopd-hospital",
+      "group": "WV",
+      "rows": 920,
+      "sha256": "c66aa409f3fb9675f7388e7e3cc60d72be6fec9be920f8ec2107aaaca212c75c"
+    },
+    "oas-hopd-hospital-WY": {
+      "bytes": 45738,
+      "dataset": "oas-hopd-hospital",
+      "group": "WY",
+      "rows": 560,
+      "sha256": "1738ac945a627dbf1a115578081996004e08d3e6505466dd76b072aeec55b450"
+    },
+    "oas-hopd-national-all": {
+      "bytes": 3430,
+      "dataset": "oas-hopd-national",
+      "group": "all",
+      "rows": 15,
+      "sha256": "57752ba1f11e40f885132eb6f472206091d1c25b4eddeca1fef5945e7a316186"
+    },
+    "oas-hopd-state-all": {
+      "bytes": 26366,
+      "dataset": "oas-hopd-state",
+      "group": "all",
+      "rows": 840,
+      "sha256": "3dfce7a4a7ea97ed48612e689106e30b754a4b2821a06682230cd469f8b3849f"
+    }
+  },
+  "sources": {
+    "oas-asc-facility": {
+      "dataset_id": "48nr-hqxx",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Measure ID",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Question",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Description",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent Footnote",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Linear Mean Value",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Completed Surveys",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "completed questionnaires"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Completed Surveys Footnote",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Survey Response Rate Percent",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Survey Response Rate Percent Footnote",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "ambulatory surgical center aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "ambulatory surgical center aggregate survey measure/response observation",
+      "source_sha256": "8086677f9fee021ba84112e6571c3e0f1fbc8af78b707273d9e64cc1e59c3f56",
+      "source_url": "https://data.cms.gov/provider-data/dataset/48nr-hqxx",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "oas-asc-national": {
+      "dataset_id": "tf3h-mrrs",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Measure ID",
+          "grain": "ambulatory surgical center national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Question",
+          "grain": "ambulatory surgical center national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Description",
+          "grain": "ambulatory surgical center national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent",
+          "grain": "ambulatory surgical center national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent Footnote",
+          "grain": "ambulatory surgical center national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "ambulatory surgical center national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "ambulatory surgical center national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "ambulatory surgical center national benchmark",
+      "source_sha256": "d3e48d0adc4cad359f4146b8e6a6b79b8fe720983c986445fd6ebed856221a82",
+      "source_url": "https://data.cms.gov/provider-data/dataset/tf3h-mrrs",
+      "withheld_fields": []
+    },
+    "oas-asc-state": {
+      "dataset_id": "x663-bwbj",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "ambulatory surgical center state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Measure ID",
+          "grain": "ambulatory surgical center state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Question",
+          "grain": "ambulatory surgical center state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Description",
+          "grain": "ambulatory surgical center state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent",
+          "grain": "ambulatory surgical center state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent Footnote",
+          "grain": "ambulatory surgical center state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "ambulatory surgical center state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "ambulatory surgical center state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "ambulatory surgical center state benchmark",
+      "source_sha256": "884404c4e5a7a09e48f7690e153a62bdaaf9dbb9458105a912cd3b29e02b7fdc",
+      "source_url": "https://data.cms.gov/provider-data/dataset/x663-bwbj",
+      "withheld_fields": []
+    },
+    "oas-hopd-hospital": {
+      "dataset_id": "yizn-abxn",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Measure ID",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Question",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Description",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent Footnote",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Linear Mean Value",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Completed Surveys",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "completed questionnaires"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Completed Surveys Footnote",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Survey Response Rate Percent",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Survey Response Rate Percent Footnote",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "hospital outpatient department aggregate survey measure/response observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "hospital outpatient department aggregate survey measure/response observation",
+      "source_sha256": "034e48a936a0fbafdae3ae7525486b9d6a3c617face2128b481da6c331219699",
+      "source_url": "https://data.cms.gov/provider-data/dataset/yizn-abxn",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "oas-hopd-national": {
+      "dataset_id": "s5pj-hua3",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Measure ID",
+          "grain": "hospital outpatient department national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Question",
+          "grain": "hospital outpatient department national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Description",
+          "grain": "hospital outpatient department national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent",
+          "grain": "hospital outpatient department national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent Footnote",
+          "grain": "hospital outpatient department national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "hospital outpatient department national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "hospital outpatient department national benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "hospital outpatient department national benchmark",
+      "source_sha256": "d7fa818269a8ccd7c292573cba33a27b52406a934f9397743988c65acd431fb4",
+      "source_url": "https://data.cms.gov/provider-data/dataset/s5pj-hua3",
+      "withheld_fields": []
+    },
+    "oas-hopd-state": {
+      "dataset_id": "6pfg-whmx",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "hospital outpatient department state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Measure ID",
+          "grain": "hospital outpatient department state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Question",
+          "grain": "hospital outpatient department state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Description",
+          "grain": "hospital outpatient department state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent",
+          "grain": "hospital outpatient department state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "OAS CAHPS Answer Percent Footnote",
+          "grain": "hospital outpatient department state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "hospital outpatient department state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "hospital outpatient department state benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "hospital outpatient department state benchmark",
+      "source_sha256": "75b9f0604e681c65f761f6273a0a981f2f21ff4e5d60248dcf035e8aab4510ab",
+      "source_url": "https://data.cms.gov/provider-data/dataset/6pfg-whmx",
+      "withheld_fields": []
+    }
+  },
+  "summary": {
+    "oas-asc-facility": {
+      "association_states": {
+        "asc_directory_not_qualified": 169700
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 20,
+      "distinct_reported_provider_keys": 8485,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 169700
+        },
+        "City/Town": {
+          "reported_literal": 169700
+        },
+        "County/Parish": {
+          "blank": 820,
+          "reported_literal": 168880
+        },
+        "End Date": {
+          "reported_literal": 169700
+        },
+        "Facility ID": {
+          "reported_literal": 169700
+        },
+        "Facility Name": {
+          "reported_literal": 169700
+        },
+        "Number of Completed Surveys": {
+          "nonnegative_integer": 93460,
+          "not_available": 76240
+        },
+        "Number of Completed Surveys Footnote": {
+          "blank": 79440,
+          "reported_literal": 90260
+        },
+        "OAS CAHPS Answer Description": {
+          "reported_literal": 169700
+        },
+        "OAS CAHPS Answer Percent": {
+          "not_applicable": 42425,
+          "not_available": 57180,
+          "numeric_percent_0_100": 70095
+        },
+        "OAS CAHPS Answer Percent Footnote": {
+          "blank": 102005,
+          "reported_literal": 67695
+        },
+        "OAS CAHPS Linear Mean Value": {
+          "not_applicable": 127275,
+          "not_available": 19060,
+          "numeric_literal": 23365
+        },
+        "OAS CAHPS Measure ID": {
+          "reported_literal": 169700
+        },
+        "OAS CAHPS Question": {
+          "reported_literal": 169700
+        },
+        "Start Date": {
+          "reported_literal": 169700
+        },
+        "State": {
+          "reported_literal": 169700
+        },
+        "Survey Response Rate Percent": {
+          "not_available": 76240,
+          "numeric_percent_0_100": 93460
+        },
+        "Survey Response Rate Percent Footnote": {
+          "blank": 79440,
+          "reported_literal": 90260
+        },
+        "ZIP Code": {
+          "reported_literal": 169700
+        }
+      },
+      "literal_sha256": "820de3684ea483e9c42b695870bf9574e2b7e018fd9c10f9b36fc8452add44bf",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 169700,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 19,
+      "rows": 169700
+    },
+    "oas-asc-national": {
+      "association_states": {
+        "not_provider_grain": 15
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 15,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 15
+        },
+        "OAS CAHPS Answer Description": {
+          "reported_literal": 15
+        },
+        "OAS CAHPS Answer Percent": {
+          "numeric_percent_0_100": 15
+        },
+        "OAS CAHPS Answer Percent Footnote": {
+          "blank": 15
+        },
+        "OAS CAHPS Measure ID": {
+          "reported_literal": 15
+        },
+        "OAS CAHPS Question": {
+          "reported_literal": 15
+        },
+        "Start Date": {
+          "reported_literal": 15
+        }
+      },
+      "literal_sha256": "05dabf0e3cc24506f2fe335fb3979ad07292779e3a3362e130d8ead6c24260d6",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 15,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 7,
+      "rows": 15
+    },
+    "oas-asc-state": {
+      "association_states": {
+        "not_provider_grain": 840
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 15,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 840
+        },
+        "OAS CAHPS Answer Description": {
+          "reported_literal": 840
+        },
+        "OAS CAHPS Answer Percent": {
+          "not_available": 60,
+          "numeric_percent_0_100": 780
+        },
+        "OAS CAHPS Answer Percent Footnote": {
+          "blank": 780,
+          "reported_literal": 60
+        },
+        "OAS CAHPS Measure ID": {
+          "reported_literal": 840
+        },
+        "OAS CAHPS Question": {
+          "reported_literal": 840
+        },
+        "Start Date": {
+          "reported_literal": 840
+        },
+        "State": {
+          "reported_literal": 840
+        }
+      },
+      "literal_sha256": "7c77631be6aa7e1524783a2ef69dc2df9ece286a8c2e21b8fd06030c6c1de1a7",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 840,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 8,
+      "rows": 840
+    },
+    "oas-hopd-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 92460
+      },
+      "distinct_exact_directory_candidates": 4623,
+      "distinct_measure_literals": 20,
+      "distinct_reported_provider_keys": 4623,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 92460
+        },
+        "City/Town": {
+          "reported_literal": 92460
+        },
+        "County/Parish": {
+          "reported_literal": 92460
+        },
+        "End Date": {
+          "reported_literal": 92460
+        },
+        "Facility ID": {
+          "reported_literal": 92460
+        },
+        "Facility Name": {
+          "reported_literal": 92460
+        },
+        "Number of Completed Surveys": {
+          "nonnegative_integer": 64260,
+          "not_available": 28200
+        },
+        "Number of Completed Surveys Footnote": {
+          "blank": 59740,
+          "reported_literal": 32720
+        },
+        "OAS CAHPS Answer Description": {
+          "reported_literal": 92460
+        },
+        "OAS CAHPS Answer Percent": {
+          "not_applicable": 23115,
+          "not_available": 21150,
+          "numeric_percent_0_100": 48195
+        },
+        "OAS CAHPS Answer Percent Footnote": {
+          "blank": 67920,
+          "reported_literal": 24540
+        },
+        "OAS CAHPS Linear Mean Value": {
+          "not_applicable": 69345,
+          "not_available": 7050,
+          "numeric_literal": 16065
+        },
+        "OAS CAHPS Measure ID": {
+          "reported_literal": 92460
+        },
+        "OAS CAHPS Question": {
+          "reported_literal": 92460
+        },
+        "Start Date": {
+          "reported_literal": 92460
+        },
+        "State": {
+          "reported_literal": 92460
+        },
+        "Survey Response Rate Percent": {
+          "not_available": 28200,
+          "numeric_percent_0_100": 64260
+        },
+        "Survey Response Rate Percent Footnote": {
+          "blank": 59740,
+          "reported_literal": 32720
+        },
+        "ZIP Code": {
+          "reported_literal": 92460
+        }
+      },
+      "literal_sha256": "0ba9edc9c049df731d563cb051d306de3c06cba04436213017b0939823401109",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 92460,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 19,
+      "rows": 92460
+    },
+    "oas-hopd-national": {
+      "association_states": {
+        "not_provider_grain": 15
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 15,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 15
+        },
+        "OAS CAHPS Answer Description": {
+          "reported_literal": 15
+        },
+        "OAS CAHPS Answer Percent": {
+          "numeric_percent_0_100": 15
+        },
+        "OAS CAHPS Answer Percent Footnote": {
+          "blank": 15
+        },
+        "OAS CAHPS Measure ID": {
+          "reported_literal": 15
+        },
+        "OAS CAHPS Question": {
+          "reported_literal": 15
+        },
+        "Start Date": {
+          "reported_literal": 15
+        }
+      },
+      "literal_sha256": "ad18f8a03dd5e0323389e77123e187eb5a4d4338c78c4208d53d08c3d86a6866",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 15,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 7,
+      "rows": 15
+    },
+    "oas-hopd-state": {
+      "association_states": {
+        "not_provider_grain": 840
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 15,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 840
+        },
+        "OAS CAHPS Answer Description": {
+          "reported_literal": 840
+        },
+        "OAS CAHPS Answer Percent": {
+          "not_available": 75,
+          "numeric_percent_0_100": 765
+        },
+        "OAS CAHPS Answer Percent Footnote": {
+          "blank": 765,
+          "reported_literal": 75
+        },
+        "OAS CAHPS Measure ID": {
+          "reported_literal": 840
+        },
+        "OAS CAHPS Question": {
+          "reported_literal": 840
+        },
+        "Start Date": {
+          "reported_literal": 840
+        },
+        "State": {
+          "reported_literal": 840
+        }
+      },
+      "literal_sha256": "356f104a471bf23e6230fb282bb216134e0a169d62e48e85762ad63c0bed6134",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 840,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 8,
+      "rows": 840
+    }
+  }
+}
