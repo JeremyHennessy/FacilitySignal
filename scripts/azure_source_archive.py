@@ -60,6 +60,7 @@ KEYS.add("wa-dshs-nursing-institutional-identity")
 KEYS.add("cms-qcor-cah-structured-fields")
 KEYS.add("oig-leie-2026-10-institutional")
 KEYS.add("cms-hospital-general-2026-11-12-full-fields")
+KEYS.update(["cms-hospital-footnote-crosswalk-2026-11-12","cms-hospital-measure-dates-2026-11-12","cms-hcahps-hospital-2026-11-12","cms-hcahps-state-2026-11-12","cms-hcahps-national-2026-11-12"])
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
