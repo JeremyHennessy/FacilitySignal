@@ -18,8 +18,11 @@ def reconcile(data):
         if "Hospitals" not in item.get("theme",[]):
             continue
         ident=item.get("identifier")
-        if not isinstance(ident,str) or not re.fullmatch(r"[a-z0-9]{4}-[a-z0-9]{4}",ident) or ident in entries:
-            raise ValueError("invalid or duplicate hospital identifier")
+        # Official IDs need not use the former four-plus-four Socrata shape.
+        if not isinstance(ident,str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}",ident):
+            raise ValueError("invalid hospital dataset identifier: "+repr(ident))
+        if ident in entries:
+            raise ValueError("duplicate hospital dataset identifier: "+ident)
         if not isinstance(item.get("title"),str):
             raise ValueError("missing dataset title")
         entries[ident]={"id":ident,"title":item["title"],"publisher_url":BASE+"/dataset/"+ident,

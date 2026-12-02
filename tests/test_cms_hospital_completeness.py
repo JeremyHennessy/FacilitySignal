@@ -59,3 +59,10 @@ class HospitalCompletenessTests(unittest.TestCase):
         self.assertTrue(all(r["application_accessible_rows"] is None for r in result["datasets"]))
         self.assertNotIn("not-retained",json.dumps(result))
         with self.assertRaises(ValueError):c.reconcile([a,a])
+
+    def test_opaque_publisher_identifier(self):
+        a={"identifier":"xubh-q36u","title":"Hospital General Information","theme":["Hospitals"]}
+        b=dict(a,identifier="hospital-example-2026",title="Hospital example")
+        self.assertEqual(c.reconcile([a,b])["dataset_count"],2)
+        for invalid in ("../escape","a/b",""):
+            with self.assertRaises(ValueError):c.reconcile([a,dict(b,identifier=invalid)])
