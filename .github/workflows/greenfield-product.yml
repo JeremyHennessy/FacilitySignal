@@ -14,6 +14,7 @@ on:
       - 'web/cms-certification/**'
       - 'web/cms-hospital-general/**'
       - 'web/cms-hospital-reference-hcahps/**'
+      - 'web/cms-hospital-clinical/**'
       - 'scripts/test_greenfield_product.py'
   push:
     branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201, ui/regulatory-market-intelligence-20261201, ui/native-historical-report-comparison-20261201, ui/native-source-register-20261201]
@@ -32,6 +33,7 @@ on:
       - 'web/cms-certification/**'
       - 'web/cms-hospital-general/**'
       - 'web/cms-hospital-reference-hcahps/**'
+      - 'web/cms-hospital-clinical/**'
       - 'scripts/test_greenfield_product.py'
       - 'scripts/stamp_greenfield_assets.py'
       - '.github/workflows/greenfield-product.yml'
@@ -65,6 +67,7 @@ jobs:
           python -m scripts.build_cms_certification_regulatory --verify-candidate web/cms-certification
           if test -d web/cms-hospital-general; then python -m scripts.build_cms_hospital_general_candidate --verify web/cms-hospital-general; fi
           if test -d web/cms-hospital-reference-hcahps; then python -m scripts.build_cms_hospital_reference_hcahps_candidate --verify web/cms-hospital-reference-hcahps; fi
+          if test -d web/cms-hospital-clinical; then python -m scripts.build_cms_hospital_clinical_candidate --verify web/cms-hospital-clinical; fi
       - run: python scripts/stamp_greenfield_assets.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
