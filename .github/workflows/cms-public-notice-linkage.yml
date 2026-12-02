@@ -1,0 +1,58 @@
+name: CMS public legal notice field and linkage qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_cms_public_notice_linkage.py
+      - tests/test_qualify_cms_public_notice_linkage.py
+      - .github/workflows/cms-public-notice-linkage.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/qualify_cms_public_notice_linkage.py
+      - tests/test_qualify_cms_public_notice_linkage.py
+      - .github/workflows/cms-public-notice-linkage.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-cms-public-notice-linkage
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_qualify_cms_public_notice_linkage.py -v
+  actual:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Restore exact legal notice source and seven-family delivery for scoped candidates
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.qualify_cms_public_notice_linkage --receipt "$RUNNER_TEMP/cms-public-notice-linkage.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-public-notice-linkage
+          path: ${{ runner.temp }}/cms-public-notice-linkage.json
+          if-no-files-found: error
+          retention-days: 30
