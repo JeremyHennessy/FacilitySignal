@@ -629,6 +629,41 @@ try:
                 assert row["reported_ccn"]==qc and row["reported_state"]==qs and row["source_id"]=="FS-020"
                 assert [row[k] for k in qcorfields]==[csv_value(v) for v in original]
             hd.scroll_into_view_if_needed();capture("hospital-qcor-all")
+
+            # R07: reconcile the timeline against independent source-native rows.
+            timeline=page.locator("#hospital-observation-timeline[data-ready=true]")
+            timeline.wait_for(timeout=30000)
+            timeline_results=timeline.locator("#hospital-timeline-results")
+            def expected_timeline(state,ccn,source,bucket,hospital_record):
+                pairs=[]
+                if hospital_record and hospital_record["directory_sources"]==[source]:
+                    pairs.extend(("hospital-qcor",str(x[0]),csv_value(x[2])) for x in hospital_record["rows"])
+                if bucket in emmanifest["shards"]:
+                    em_record=json.loads((emroot/"shards"/(bucket+".json")).read_bytes())["records"].get(ccn)
+                    if em_record and em_record["directory_sources"]==[source]:
+                        pairs.extend(("emtala-qcor",str(x[0]),csv_value(x[2])) for x in em_record["rows"])
+                pairs.extend(("hpt-enforcement",str(x[0]),csv_value(x[8])) for x in hptstates.get(state,[]) if x[13]==[[source,state,ccn]])
+                if source=="hospital":
+                    pairs.extend(("cah-enriched",str(x[0]),csv_value(x[3])) for x in cahrows if x[1]==ccn and x[4]==state and x[12]=="one_exact_ccn_state_candidate" and x[13]==state)
+                return sorted(pairs)
+            def timeline_export():
+                with page.expect_download() as dl:timeline_results.get_by_role("button",name="Export matching timeline observations").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:return list(csv.DictReader(file))
+            timeline_expected=expected_timeline(qs,qc,source,qsh,qr)
+            exported_timeline=timeline_export()
+            assert sorted((x["source_key"],x["source_ordinal"],x["raw_date"]) for x in exported_timeline)==timeline_expected
+            assert all(x["provider_source"]==source and x["reported_state"]==qs and x["provider_ccn"]==qc for x in exported_timeline)
+            assert all("also in hospital QCOR" in x["overlap_scope"] for x in exported_timeline if x["source_key"]=="emtala-qcor")
+            assert all("Prior reduced CAH edition excluded" in x["overlap_scope"] for x in exported_timeline if x["source_key"]=="cah-enriched")
+            assert all(not x["qualified_date"] or len(x["qualified_date"])==10 for x in exported_timeline)
+            timeline.locator('select[name=timeline_source]').select_option("hospital-qcor")
+            timeline.get_by_role("button",name="Apply timeline filters").click()
+            assert sorted((x["source_key"],x["source_ordinal"],x["raw_date"]) for x in timeline_export())==[x for x in timeline_expected if x[0]=="hospital-qcor"]
+            timeline_results.scroll_into_view_if_needed();capture("hospital-timeline")
+            timeline.locator('input[name=timeline_q]').fill("no-match-r07-fixture")
+            timeline.get_by_role("button",name="Apply timeline filters").click()
+            assert timeline_results.get_by_role("button",name="Export matching timeline observations").is_disabled()
+
             hd.get_by_role("button",name="Next",exact=True).click()
             assert hd.locator("tbody tr").first.locator("td").first.inner_text()==str(expected[25][0])
             hsec.locator('select[name=qcor_kind]').select_option("tag")
