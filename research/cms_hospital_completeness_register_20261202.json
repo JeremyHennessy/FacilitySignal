@@ -3004,7 +3004,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Build OAS CAHPS native candidate from six independently restored archives through the existing trusted workflow; then qualify immutable Blob delivery, separate hospital outpatient and ASC source-key research (ASC directory linkage not qualified), dossier integration, dashboard coverage and exact ordinary/UTM/warm-cache seven-width acceptance. Coordinate #454 payment/performance, #452 PCHQR and remaining current catalog, regulatory and historical sources. Owner Pages source transition remains required for actual Blob-derived production.",
+  "next": "Complete OAS immutable fourteen-pack delivery and independent restore, then native research/dossier/dashboard and ordinary live acceptance. Preserve existing thirteen pack archives. Coordinate payment/performance #454 and other active hospital work.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -3253,5 +3253,21 @@
     "dashboard_links": 47,
     "dashboard_numeric_metrics": 46,
     "scope": "Full literal and association parity independently verified in immutable delivery packs; representative browser dossier, filter and CSV checks across all seven widths, all 15 clinical research scopes and ten benchmark exports, five full-jurisdiction hospital exports at 1440. No claim that every row was independently displayed by the browser. Private telephone withheld; direct Blob-derived production remains pending the owner-gated Pages setting."
+  },
+  "hospital_oas_candidate": {
+    "status": "QUALIFIED_ISOLATED_PACK",
+    "run": 46933790758,
+    "project_job": 143649804289,
+    "stage_job": 143650254591,
+    "candidate_commit": "c7413072091ffdaa264ce4b5a236729828653de5",
+    "manifest_sha256": "d507e43671276c2bd0c29ae813bccfc20c30ffaaace516a196e09c122fd18945",
+    "source_observations": 263870,
+    "shards": 114,
+    "artifact": 15635411341,
+    "artifact_sha256": "0946e257ffe937cdfbf1f30956b3fb40ab0c15aa12d24067f7e038ec488a9d72",
+    "receipt_artifact": 15635016612,
+    "receipt_artifact_sha256": "e255de4433485b1ccfee468a25e89ca622e03e5687203ea318afff56a0bb091e",
+    "independent_shard_hash_and_source_ordinal_reconciliation": true,
+    "public_promotion": false
   }
 }
