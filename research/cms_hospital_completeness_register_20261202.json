@@ -938,13 +938,13 @@
       "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 178,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -965,7 +965,8 @@
         "candidate_run": 46918311261,
         "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
         "ordinary_live_run": 46919714783
-      }
+      },
+      "live_evidence_scope": "Representative 21-field dossier display and CSV; jurisdiction-scoped hospital access and AK full-state export at 1440; representative state benchmark and complete national/dates/footnote exports. Full source literal parity verified in immutable packs, not every row independently rendered by browser. Narrow tables retain horizontal scroll. No direct Blob production claim."
     },
     {
       "id": "4jcv-atw7",
@@ -1176,13 +1177,13 @@
       "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 4704,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1203,7 +1204,8 @@
         "candidate_run": 46918311261,
         "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
         "ordinary_live_run": 46919714783
-      }
+      },
+      "live_evidence_scope": "Representative 21-field dossier display and CSV; jurisdiction-scoped hospital access and AK full-state export at 1440; representative state benchmark and complete national/dates/footnote exports. Full source literal parity verified in immutable packs, not every row independently rendered by browser. Narrow tables retain horizontal scroll. No direct Blob production claim."
     },
     {
       "id": "97xg-v3wv",
@@ -1240,13 +1242,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 84,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -1267,7 +1269,8 @@
         "candidate_run": 46918311261,
         "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
         "ordinary_live_run": 46919714783
-      }
+      },
+      "live_evidence_scope": "Representative 21-field dossier display and CSV; jurisdiction-scoped hospital access and AK full-state export at 1440; representative state benchmark and complete national/dates/footnote exports. Full source literal parity verified in immutable packs, not every row independently rendered by browser. Narrow tables retain horizontal scroll. No direct Blob production claim."
     },
     {
       "id": "9g7e-btyt",
@@ -1576,13 +1579,13 @@
       "retained_exact_literal_fields": 21,
       "facility_associations": 4787,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 512209,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 512209,
       "archive_evidence": {
@@ -1603,7 +1606,8 @@
         "candidate_run": 46918311261,
         "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
         "ordinary_live_run": 46919714783
-      }
+      },
+      "live_evidence_scope": "Representative 21-field dossier display and CSV; jurisdiction-scoped hospital access and AK full-state export at 1440; representative state benchmark and complete national/dates/footnote exports. Full source literal parity verified in immutable packs, not every row independently rendered by browser. Narrow tables retain horizontal scroll. No direct Blob production claim."
     },
     {
       "id": "dgmq-aat3",
@@ -2492,13 +2496,13 @@
       "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 32,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_MERGED_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": null,
       "archive_evidence": {
@@ -2519,7 +2523,8 @@
         "candidate_run": 46918311261,
         "native_merge": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
         "ordinary_live_run": 46919714783
-      }
+      },
+      "live_evidence_scope": "Representative 21-field dossier display and CSV; jurisdiction-scoped hospital access and AK full-state export at 1440; representative state benchmark and complete national/dates/footnote exports. Full source literal parity verified in immutable packs, not every row independently rendered by browser. Narrow tables retain horizontal scroll. No direct Blob production claim."
     },
     {
       "id": "yd3s-jyhd",
@@ -2750,7 +2755,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Complete actual #443 ordinary-live evidence inspection and record per-dataset live acceptance only after exact seven-width browser/asset/export checks. #444 clinical thirteen-pack delivery candidate reconciled; independently verify trusted archive/readback, integrate all fifteen native datasets and verify actual live. Continue outstanding CMS hospital catalog, payment/performance, OAS/PCH, historical/regulatory and other CMS categories. Owner Pages Source transition remains separate; no direct Blob production assertion in legacy mode. Overall OPEN.",
+  "next": "Verify #444 trusted clinical thirteen-pack archive/readback, then native clinical source rows and exact benchmark/dossier/search/export, actual ordinary-live screenshots and acceptance. Reconcile remaining current CMS catalog including OAS/PCH/payment, historical and regulatory. Owner Pages source transition remains required for actual Blob-derived production.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -2888,7 +2893,7 @@
     "actual_live_acceptance": null
   },
   "hospital_clinical_delivery_checkpoint": {
-    "status": "INDEPENDENT_CANDIDATE_VERIFIED_DELIVERY_PENDING",
+    "status": "MERGED_ARCHIVE_READBACK_PENDING",
     "candidate_run": 46915687849,
     "candidate_commit": "a272266346a8b93a07e2906f25d77b364ca68b10",
     "manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
@@ -2899,6 +2904,41 @@
     "shards": 290,
     "independent_projection_digest_reconstruction": true,
     "delivery_pr": 444,
-    "delivery_pr_head": "83ccb38eb66a0d4b9717e3c877c74081c50295be"
+    "delivery_pr_head": "83ccb38eb66a0d4b9717e3c877c74081c50295be",
+    "merged_main": "e1f39b976c46f0a5fc8fab0dacde6509a1893c40"
+  },
+  "hospital_reference_hcahps_live_acceptance": {
+    "source_commit": "e39fd09d40e48d3edda0d7fb65d189df8d6be8b2",
+    "run": 46919714783,
+    "job": 143597462603,
+    "artifact": 15627612550,
+    "artifact_sha256": "5aeff78d44d097ead3dff8ba383009eeea16432b4a72666636fd74bad7fd1794",
+    "status": "PASS",
+    "mode": "ordinary_live",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 1193,
+    "screenshots": 604,
+    "byte_identical_to_qualified_pr": 586,
+    "byte_identical_to_main_candidate": 581,
+    "hcahps_screenshots_inspected": 49,
+    "changed_pr_screenshot_pairs_inspected": 18,
+    "warm_reload": true,
+    "asset_sha256": {
+      "html": "8b5c6581c809772aa37f0ef10ebf4cd243a00dc69d06dbe0de28ea8dc122f403",
+      "css": "7bc21da460eb4b917aff8fb875f810f18b8a8c6ba7b402fd6248787847d3dd14",
+      "js": "fd540c25f077da250c9f2dadbc70e697de55213b4e8c81899c3e6bfbb10cf271"
+    },
+    "pages_build": 46919709518,
+    "guarded_prepare": 46919715139,
+    "guarded_deploy": "SKIPPED_LEGACY_MODE",
+    "scope": "Representative 21-field dossier display and CSV; jurisdiction-scoped hospital access and AK full-state export at 1440; representative state benchmark and complete national/dates/footnote exports. Full source literal parity verified in immutable packs, not every row independently rendered by browser. Narrow tables retain horizontal scroll. No direct Blob production claim."
   }
 }
