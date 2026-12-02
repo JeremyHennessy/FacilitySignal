@@ -61,3 +61,15 @@ class TestCapitalWorkbook(unittest.TestCase):
             for bad in (("etag", "modified", "122"), ("etag", "modified", "124"), ("changed", "modified", "123"), ("etag", "changed", "123"), ("etag", "modified", None), (None, "modified", "123")):
                 with self.assertRaisesRegex(p.ContractError, "exact_edition_pin"):
                     p.check_exact_edition(bad)
+
+    def test_exact_archive_inventory(self):
+        from unittest.mock import patch
+        raw=workbook()
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            members=z.infolist()
+        expanded=sum(x.file_size for x in members)
+        compressed=sum(x.compress_size for x in members)
+        with patch.object(p,"PIN_ARCHIVE_MEMBERS",len(members)), patch.object(p,"MAX_EXPANDED",expanded), patch.object(p,"PIN_COMPRESSED_MEMBER_BYTES",compressed):
+            self.assertEqual(p.inspect(raw,exact_archive=True)["status"],"PASS_STRUCTURE_ONLY")
+        with self.assertRaisesRegex(p.ContractError,"exact_zip_inventory"):
+            p.inspect(raw,exact_archive=True)
