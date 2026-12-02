@@ -10,3 +10,21 @@ main{max-width:none;margin:auto;padding:clamp(20px,3.6vw,48px);min-height:70vh;d
 .search-form{display:grid;gap:14px}.search-form>a{justify-self:start;font-size:.85rem}.advanced-options{border-top:1px solid var(--line);padding-top:12px}.advanced-options summary{cursor:pointer;color:var(--accent);font-weight:700;padding:5px 0}.advanced-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.advanced-grid input:disabled,.advanced-grid select:disabled{background:#f0f2ef;color:#78857f}.quick-find{align-items:end}.quick-find label{grid-column:auto}.quick-find button{height:43px}.map{max-height:420px}@media(max-width:1000px){.advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.advanced-grid{grid-template-columns:1fr}.quick-find label{grid-column:1/-1}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:first-child{grid-column:1/-1}.metric:nth-child(2){border-bottom:0;border-right:1px solid var(--line)}.metric{padding:10px 12px}.metric strong{font-size:1.45rem}.map-panel{gap:10px}}
 
 .preview-strip{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;padding:8px clamp(16px,3.6vw,52px);background:#e7efe5;border-bottom:1px solid #cbd8cb;font-size:.79rem;color:#344b40}.preview-strip>div{display:flex;gap:9px 15px;align-items:baseline;flex-wrap:wrap}.preview-strip strong{font-weight:800}.preview-strip a{white-space:nowrap;font-weight:700}@media(max-width:650px){.preview-strip{align-items:flex-start;flex-wrap:wrap;gap:4px;padding:8px 16px}.preview-strip>div{gap:3px 9px}.preview-strip span{font-size:.72rem}}
+
+/* National research coverage only; preserve all other product layouts. */
+#research-coverage>.dossier-grid{grid-template-columns:minmax(0,1fr);align-items:start}
+#research-coverage>.dossier-grid>.panel{align-content:start;gap:12px}
+#research-coverage .facts{align-content:start;align-items:start;gap:0 12px}
+#research-coverage .facts>div{padding:10px 0;min-width:0}
+#research-coverage .facts dt{font-size:.83rem;font-weight:650;line-height:1.35}
+#research-coverage .facts dd{display:grid;gap:4px;margin-top:6px;font-weight:400}
+#research-coverage .facts dd strong{font-size:clamp(1.2rem,1.4vw,1.65rem);line-height:1.18;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#research-coverage .facts dd small{font-weight:400;line-height:1.4;font-size:.8rem}
+@media(min-width:1000px){#research-coverage>.dossier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1440px){#research-coverage>.dossier-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#research-coverage .clinical-coverage-families{display:grid;gap:12px;min-width:0}
+#research-coverage .clinical-coverage-family{display:grid;gap:4px;min-width:0}
+#research-coverage .clinical-coverage-family .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
+#research-coverage .clinical-coverage-family .facts dd strong{font-size:clamp(1.15rem,1.35vw,1.55rem)}
+#research-coverage .clinical-coverage-family .facts dd small{font-size:.76rem}
