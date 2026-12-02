@@ -1,5 +1,5 @@
 import unittest
-from scripts.probe_oig_cia_index import qualify, ContractError
+from scripts.probe_oig_cia_index import qualify, qualify_remaining, ContractError
 
 def page(rows, header="Showing 1–2 of 334 Agreements Sorted by Latest Update"):
     return ("<html><body><p>"+header+"</p>"+rows+"</body></html>").encode()
@@ -43,4 +43,36 @@ class ProbeTest(unittest.TestCase):
 
     def test_page_scope(self):
         with self.assertRaisesRegex(ContractError, "page_scope"):
-            qualify(page(ROWS), page=3)
+            qualify(page(ROWS), page=18)
+
+    def test_final_page_exact_partial_range(self):
+        rows = "<p>Place • Integrity Agreement • Closed May 04, 2026</p>" * 14
+        result = qualify(page(rows, "Showing 321–334 of 334 Agreements Sorted by Latest Update"), page=17)
+        self.assertEqual(result["qualified_page_observations"], 14)
+        with self.assertRaises(ContractError):
+            qualify(page(rows, "Showing 321–334 of 335 Agreements Sorted by Latest Update"), page=17)
+
+    def test_remaining_batch_no_repeat_and_no_identity_claim(self):
+        from contextlib import redirect_stdout
+        import io
+        visited = []
+        def fetch(n):
+            visited.append(n)
+            first, last = (n-1)*20+1, min(n*20,334)
+            rows = "<p>PRIVATE • Integrity Agreement • Closed May 04, 2026</p>" * (last-first+1)
+            return qualify(page(rows, f"Showing {first}–{last} of 334 Agreements Sorted by Latest Update"), page=n)
+        with redirect_stdout(io.StringIO()) as out:
+            result = qualify_remaining(fetch)
+        self.assertEqual(visited, list(range(3,18)))
+        self.assertEqual(result["page_observations"],294)
+        self.assertFalse(result["snapshot_consistency_established"])
+        self.assertNotIn("PRIVATE",out.getvalue())
+
+    def test_remaining_stops_at_first_failure(self):
+        visited = []
+        def fetch(n):
+            visited.append(n)
+            raise ContractError("transport")
+        with self.assertRaisesRegex(ContractError,"transport"):
+            qualify_remaining(fetch)
+        self.assertEqual(visited,[3])
