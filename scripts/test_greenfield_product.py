@@ -740,6 +740,7 @@ try:
             cmp=page.locator("#cmp-notice-history[data-ready=true]")
             assert cmp.locator("tbody tr").count()==1
             cmp.scroll_into_view_if_needed();capture("cmp-notice-dossier")
+            cmp.locator("#cmp-notice-results .table-scroll").scroll_into_view_if_needed();capture("cmp-notice-dossier-result")
             assert cmp.get_by_role("link",name="Search all historical notice references",exact=True).count()==1
             page.goto(BASE+"#cmp-notice");ready("cmp-notice")
             pattern="**/web/cms-cmp-notice-index/shards/notices.json?*"
