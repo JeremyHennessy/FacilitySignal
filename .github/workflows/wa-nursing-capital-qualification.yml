@@ -27,7 +27,7 @@ jobs:
           from scripts.probe_wa_nursing_capital_workbook import URL, MAX_BYTES, MAX_EXPANDED, NoRedirect, check_exact_edition
           SUFFIX=131072
           def examine(raw, total):
-              pos=raw.rfind(b"PK\\x05\\x06")
+              pos=raw.rfind(bytes.fromhex("504b0506"))
               if pos<0 or len(raw)-pos<22:
                   raise ValueError("eocd_missing")
               _,disk,cd_disk,n_disk,n,size,offset,comment=struct.unpack_from("<4s4H2LH",raw,pos)
@@ -40,7 +40,7 @@ jobs:
               paths=set()
               expanded=compressed=encrypted=active=unsafe=0
               for _ in range(n):
-                  if relative+46>end or raw[relative:relative+4]!=b"PK\\x01\\x02":
+                  if relative+46>end or raw[relative:relative+4]!=bytes.fromhex("504b0102"):
                       raise ValueError("central_header")
                   flags=struct.unpack_from("<H",raw,relative+8)[0]
                   c,u=struct.unpack_from("<II",raw,relative+20)
@@ -55,7 +55,7 @@ jobs:
                   encrypted+=bool(flags&1)
                   lower=name.lower()
                   active+=lower.endswith((b".bin",b".exe",b".vba")) or lower.startswith(b"xl/externallinks/")
-                  unsafe+=name.startswith(b"/") or b".." in name.split(b"/") or b"\\\\" in name
+                  unsafe+=name.startswith(b"/") or b".." in name.split(b"/") or bytes([92]) in name
                   relative=next_pos
               if relative!=end:
                   raise ValueError("central_reconciliation")
