@@ -45,6 +45,34 @@ def shared_strings(raw,m):
         raise p.ContractError("shared_string_domain")
     return ["".join(t.text or "" for t in si.iter(N+"t")) for si in root if si.tag==N+"si"]
 
+# These are bounded candidate label grammars, not a claim that any label occurs.
+# WAC 388-96-915/916 and DSHS's 2026 cost-report listing distinguish
+# allowable area and renovation-adjusted age from physical measurements.
+# Keep raw, allowable, adjusted and per-bed values separate.
+import re
+NATIVE_LABELS = {
+    "institution_name_candidate": r"(?:nursing (?:facility|home)|facility|provider)(?: name| legal name| dba| \(name\))?",
+    "medicaid_vendor_candidate": r"(?:medicaid )?vendor(?: number| no\.?| id| #| num)?",
+    "cost_report_year_candidate": r"(?:cost report|reporting|calendar|rate) year|(?:cost report|rate) (?:period|date|effective date)",
+    "licensed_beds_candidate": r"(?:number of |total |# of )?licensed beds|licensed bed (?:count|capacity)",
+    "bed_count_unspecified_candidate": r"(?:number of |total |# of )?beds|bed count",
+    "facility_age_unspecified_candidate": r"(?:average |actual |current |prior |previous )?(?:facility |building )?age(?: \(years\)| years| \(yrs\)| yrs)?",
+    "reimbursement_adjusted_age_candidate": r"(?:adjusted|depreciated|weighted average|renovation-adjusted|new adjusted|final adjusted) (?:facility |building )?age(?: \(years\)| years| \(yrs\)| yrs)?",
+    "reported_area_candidate": r"(?:reported|actual|gross|total) (?:facility |building )?(?:square footage|square feet|sq\.? ft\.?|sqft|sf)",
+    "allowable_area_candidate": r"(?:allowable|adjusted|eligible|reimbursable) (?:facility |building )?(?:square footage|square feet|sq\.? ft\.?|sqft|sf)",
+    "unallowable_area_candidate": r"(?:unallowable|nonallowable|non-allowable|excluded) (?:facility |building )?(?:square footage|square feet|sq\.? ft\.?|sqft|sf)",
+    "area_unspecified_candidate": r"(?:facility |building )?(?:square footage|square feet|sq\.? ft\.?|sqft|sf)",
+    "area_per_bed_candidate": r"(?:allowable |adjusted |reported |actual )?(?:square footage|square feet|sq\.? ft\.?|sqft|sf) (?:per|/) (?:licensed )?bed",
+    "renovation_cost_candidate": r"(?:total |allowable |reported )?(?:renovation|remodel|replacement) (?:cost|costs|amount)(?: \(\$\))?",
+    "replacement_bed_equivalent_candidate": r"(?:new )?(?:replacement bed equivalents|equivalent replacement beds|equivalent number of new replacement beds)",
+}
+def native_label(value):
+    norm = " ".join(value.casefold().split())
+    matches = [key for key, pattern in NATIVE_LABELS.items() if re.fullmatch(pattern, norm)]
+    if len(matches) > 1:
+        raise p.ContractError("ambiguous_native_label")
+    return matches[0] if matches else None
+
 def classify(prefix,strings):
     parser=ET.XMLPullParser(events=("start","end"))
     # A compressed prefix is intentionally incomplete XML. Only the first nine
@@ -71,7 +99,7 @@ def classify(prefix,strings):
                 raise p.ContractError("header_type")
             if not 0<len(value)<=512:
                 raise p.ContractError("header_value_bound")
-            cells.append({"column":len(cells)+1,"recognized_category":p.label(value)})
+            cells.append({"column":len(cells)+1,"recognized_category":p.label(value),"native_candidate_category":native_label(value)})
             if len(cells)==9:
                 return cells
     raise p.ContractError("header_prefix_incomplete")
@@ -100,6 +128,7 @@ def run():
         raise p.ContractError("edition_changed")
     return {"status":"PASS_HEADER_CLASSIFICATION_ONLY","headers":cells,
             "recognized":sum(x["recognized_category"] is not None for x in cells),
+            "native_candidates":sum(x["native_candidate_category"] is not None for x in cells),
             "range_requests":reader.ranges,"range_bytes":reader.bytes,
             "full_workbook_downloads":0,"retained_source_rows":0,
             "retained_literal_values":0,"azure_writes":0,"public_promotion":False,
