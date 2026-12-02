@@ -1,4 +1,5 @@
 """Bounded first-page OIG agreement index qualification; no identity retention."""
+import argparse
 import collections
 import datetime
 import hashlib
@@ -37,7 +38,9 @@ class Visible(HTMLParser):
         if not self.skip:
             self.parts.append(data)
 
-def qualify(raw):
+def qualify(raw, page=1):
+    if page not in (1, 2):
+        raise ContractError("page_scope")
     if not raw or len(raw) > LIMIT:
         raise ContractError("byte_bound")
     parser = Visible()
@@ -52,7 +55,11 @@ def qualify(raw):
         raise ContractError("page_header")
     header = headers[0]
     first, last, total = (int(x.replace(",", "")) for x in header.groups())
-    if first != 1 or not (first <= last <= min(total, 20)):
+    if first != (page - 1) * 20 + 1 or last != min(total, page * 20) or first > last:
+        # Permit small first-page synthetic fixtures only when explicitly complete.
+        if not (page == 1 and first == 1 and first <= last <= min(total, 20)):
+            raise ContractError("page_range")
+    if page == 2 and total != 334:
         raise ContractError("page_range")
     matches = list(META.finditer(flattened[header.end():]))
     if len(matches) != last - first + 1:
@@ -68,7 +75,7 @@ def qualify(raw):
         by_type[kind] += 1
         by_status[status] += 1
         by_year[str(date.year)] += 1
-    return {"status": "PASS", "scope": "first_page_metadata_only",
+    return {"status": "PASS", "scope": "first_page_metadata_only" if page == 1 else "second_page_metadata_only",
             "page_first": first, "page_last": last, "catalog_advertised_count": total,
             "qualified_page_observations": len(matches), "types": dict(by_type),
             "status_date_labels": dict(by_status), "date_years": dict(by_year),
@@ -81,13 +88,16 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 def main():
+    args = argparse.ArgumentParser()
+    args.add_argument("--page", type=int, choices=(1, 2), default=1)
+    page = args.parse_args().page
     try:
         opener = urllib.request.build_opener(NoRedirect())
-        with opener.open(urllib.request.Request(URL, headers={"Accept": "text/html"}), timeout=30) as response:
+        with opener.open(urllib.request.Request(URL if page == 1 else URL + "?page=2", headers={"Accept": "text/html"}), timeout=30) as response:
             if response.headers.get_content_type() != "text/html":
                 raise ContractError("content_type")
             raw = response.read(LIMIT + 1)
-        print(json.dumps(qualify(raw), sort_keys=True))
+        print(json.dumps(qualify(raw, page=page), sort_keys=True))
     except urllib.error.HTTPError as exc:
         print(json.dumps({"status": "STOP", "http_status": exc.code, "azure_writes": 0}))
         return 1

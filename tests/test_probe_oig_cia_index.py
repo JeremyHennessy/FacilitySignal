@@ -31,3 +31,16 @@ class ProbeTest(unittest.TestCase):
     def test_nonfirst_page(self):
         with self.assertRaisesRegex(ContractError, "page_range"):
             qualify(page(ROWS, "Showing 21–22 of 334 Agreements Sorted by Latest Update"))
+
+    def test_second_page_exact_range_and_total(self):
+        rows = "<p>Place • Corporate Integrity Agreement • Effective May 04, 2026</p>" * 20
+        result = qualify(page(rows, "Showing 21–40 of 334 Agreements Sorted by Latest Update"), page=2)
+        self.assertEqual(result["qualified_page_observations"], 20)
+        self.assertEqual(result["scope"], "second_page_metadata_only")
+        for header in ("Showing 1–20 of 334 Agreements Sorted by Latest Update", "Showing 21–40 of 335 Agreements Sorted by Latest Update", "Showing 21–39 of 334 Agreements Sorted by Latest Update"):
+            with self.assertRaises(ContractError):
+                qualify(page(rows, header), page=2)
+
+    def test_page_scope(self):
+        with self.assertRaisesRegex(ContractError, "page_scope"):
+            qualify(page(ROWS), page=3)
