@@ -175,6 +175,41 @@ try:
         payabsent=next(x for x in hgrows if x[2]==paystate and x[1] not in {v[payfields[paykind].index("Facility ID")].strip().upper() for _,v,_ in payhospital})
         payunmatched=next(p for p in paym["shards"].values() if p["group"].startswith("unmatched-"))
         paychecks=[]
+
+        # Exact independent PCHQR and supplemental source oracle.
+        aqpacks={};aqfields={};aqsources={};aqcounts={};aqroots={}
+        for family,pin,count,shards in (("pch","91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",10,45),("supplemental","80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",8,233)):
+            root=ROOT/("web/cms-hospital-"+family);raw=(root/"manifest.json").read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==pin
+            m=json.loads(raw);assert len(m["sources"])==count and len(m["shards"])==shards
+            aqpacks[family]=m;aqroots[family]=root
+            for k,s in m["sources"].items():
+                aqfields[k]=[f["field"] for f in s["fields"]];aqsources[k]=s;aqcounts[k]=m["summary"][k]["rows"]
+                assert "Telephone Number" not in aqfields[k]
+        assert len(aqfields)==18 and sum(aqcounts.values())==33886
+        aqlabels={"pch-hcahps-hospital":"PPS-exempt cancer hospital patient experience — Hospital","pch-hcahps-state":"PPS-exempt cancer hospital patient experience — State","pch-hcahps-national":"PPS-exempt cancer hospital patient experience — National","pch-engagement-hospital":"PPS-exempt cancer hospital patient engagement — Hospital","pch-engagement-national":"PPS-exempt cancer hospital patient engagement — National","pch-complications-hospital":"PPS-exempt cancer hospital complications — Hospital","pch-complications-national":"PPS-exempt cancer hospital complications — National","pch-safety-hospital":"PPS-exempt cancer hospital healthcare-associated infections","pch-palliative-hospital":"PPS-exempt cancer hospital palliative care — Hospital","pch-palliative-national":"PPS-exempt cancer hospital palliative care — National","supplemental-maternal-hospital":"Maternal health — Hospital measures","supplemental-patient-reported-hospital":"Patient-reported outcomes — Hospital measures","supplemental-interoperability-hospital":"Reported EHR interoperability — Hospital","supplemental-reh-timely-hospital":"Rural emergency hospital timely care — Hospital","supplemental-reh-timely-national":"Rural emergency hospital timely care — National","supplemental-reh-unplanned-hospital":"Rural emergency hospital unplanned visits — Hospital","supplemental-reh-unplanned-national":"Rural emergency hospital unplanned visits — National","supplemental-reh-imaging-hospital":"Rural emergency hospital outpatient imaging"}
+        aqhospital=lambda k:"Facility ID" in aqfields[k]
+        def aqdecode(k,state=""):
+            family=k.split("-")[0];g="matched-"+state if aqhospital(k) else "all";name=k+"-"+g
+            p=aqpacks[family]["shards"].get(name)
+            if p is None:
+                assert aqhospital(k)
+                return []
+            raw=(aqroots[family]/"shards"/(name+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==p["sha256"] and len(raw)==p["bytes"]
+            d=json.loads(raw);assert d["group"]==g and d["dataset"]==k and len(d["rows"])==p["rows"]
+            return [(x[0],[d["dictionary"][i] for i in x[1:]]) for x in d["rows"]]
+        aqfixtures={};aqstates={}
+        for k in aqfields:
+            if not aqhospital(k):continue
+            family=k.split("-")[0];state=next(p["group"][8:] for p in aqpacks[family]["shards"].values() if p["dataset"]==k)
+            rows=aqdecode(k,state);assert rows
+            ccn=rows[0][1][aqfields[k].index("Facility ID")].strip().upper()
+            aqfixtures.setdefault((state,ccn),[]).append(k);aqstates[k]=state
+        assert sum(map(len,aqfixtures.values()))==11
+        aqmaternal="supplemental-maternal-hospital";aqstate=aqstates[aqmaternal]
+        aqccn=aqdecode(aqmaternal,aqstate)[0][1][aqfields[aqmaternal].index("Facility ID")].strip().upper()
+        aqchecks=[]
         emroot=ROOT/"web/cms-qcor-emtala"
         emraw=(emroot/"manifest.json").read_bytes()
         assert hashlib.sha256(emraw).hexdigest()=="3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713"
@@ -360,6 +395,7 @@ try:
             })
             expected_coverage.update({"Hospital outpatient departments — Facility measures":92460,"Hospital outpatient departments — State benchmark":840,"Hospital outpatient departments — National benchmark":15,"Ambulatory surgical centers — Facility measures":169700,"Ambulatory surgical centers — State benchmark":840,"Ambulatory surgical centers — National benchmark":15})
             expected_coverage.update({paylabels[k]:v["rows"] for k,v in paym["summary"].items()})
+            expected_coverage.update({aqlabels[k]:count for k,count in aqcounts.items()})
             for label,count in expected_coverage.items():
                 tile=coverage.get_by_role("link",name=label,exact=True).locator("xpath=../..")
                 assert tile.locator("dd strong").inner_text()==f"{count:,}",label
@@ -367,8 +403,8 @@ try:
             capture("landscape")
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
-            assert coverage.locator(":scope > .dossier-grid > .panel").count()==10
-            assert coverage.locator("a").count()==68
+            assert coverage.locator(":scope > .dossier-grid > .panel").count()==12
+            assert coverage.locator("a").count()==86
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
@@ -1538,6 +1574,54 @@ try:
             page.unroute(bad)
             paychecks.append({"width":width,"eight_dossier_program_choices":True,"all_fifteen_research_scopes":True,"source_field_display_and_export":True,"unmatched_and_ccn_only_not_linked":True,"missing_and_corrupt_isolated":True,"full_jurisdiction_exports":width==1440})
 
+            # PCH and supplemental clinical programs: exact hospital scope, all original fields and benchmark grains.
+            def aqexport(result,k,expected):
+                with page.expect_download() as dl:result.get_by_role("button",name="Export matching additional quality source records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                assert [(int(x["Source ordinal"]),[x[f] for f in aqfields[k]]) for x in ex]==[(o,[csv_value(v) for v in vs]) for o,vs in expected]
+                assert all(x["Dataset ID"]==aqsources[k]["dataset_id"] and x["Source SHA-256"]==aqsources[k]["source_sha256"] for x in ex)
+            def aqdetail(result,k,row):
+                result.get_by_role("button",name="View additional quality source row "+str(row[0]),exact=True).click()
+                cells=result.locator(".additional-quality-fields tbody tr");assert cells.count()==len(aqfields[k])
+                for i,v in enumerate(row[1]):
+                    assert cells.nth(i).locator("td").nth(0).inner_text()==aqfields[k][i]
+                    assert cells.nth(i).locator("td").nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            for (state,ccn),kinds in aqfixtures.items():
+                page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":state,"ccn":ccn}));ready("facility")
+                sec=page.locator("#hospital-additional-quality[data-ready=true]")
+                assert sec.locator("select[name=additional_quality_category] option").count()==11
+                for k in kinds:
+                    sec.locator("select[name=additional_quality_category]").select_option(k)
+                    content=sec.locator('#additional-quality-dossier-content[data-ready="true"][data-kind="'+k+'"]');content.wait_for()
+                    expected=[x for x in aqdecode(k,state) if x[1][aqfields[k].index("Facility ID")].strip().upper()==ccn];assert expected
+                    result=content.locator("#additional-quality-dossier-results")
+                    assert result.locator("tbody tr").count()==min(25,len(expected))
+                    aqexport(result,k,expected);aqdetail(result,k,expected[0])
+                    result.locator(".additional-quality-row-details").scroll_into_view_if_needed();capture("additional-quality-dossier-"+k)
+            for k in aqfields:
+                provider=aqhospital(k);state=aqstates[k] if provider else ""
+                if k.endswith("-state"):
+                    reference=aqdecode(k);state=reference[0][1][aqfields[k].index("State")]
+                page.goto(BASE+"#hospital-additional-quality?"+urlencode({"kind":k,"state":state}));ready("hospital-additional-quality")
+                result=page.locator("#additional-quality-research-results");expected=aqdecode(k,state)
+                if k.endswith("-state"):expected=[x for x in expected if x[1][aqfields[k].index("State")]==state]
+                assert expected and result.locator("tbody tr").count()==min(25,len(expected))
+                if not provider:assert result.locator("a[href^='#facility']").count()==0
+                if width==1440 or not provider:aqexport(result,k,expected)
+                aqdetail(result,k,expected[0]);result.locator(".additional-quality-row-details").scroll_into_view_if_needed();capture("additional-quality-research-"+k)
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":aqstate,"ccn":aqccn}));ready("facility")
+            sec=page.locator("#hospital-additional-quality[data-ready=true]")
+            sec.locator("input[name=additional_quality_q]").fill("no-match-additional-quality-fixture");sec.get_by_role("button",name="Apply additional quality filters",exact=True).click()
+            assert sec.get_by_role("button",name="Export matching additional quality source records",exact=True).is_disabled()
+            bad="**/web/cms-hospital-supplemental/shards/"+aqmaternal+"-matched-"+aqstate+".json?*"
+            page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
+            assert page.locator("#hospital-additional-quality[data-ready=error]").count()==1
+            assert page.locator("#hospital-payment[data-ready=true]").count()==1
+            page.unroute(bad)
+            aqchecks.append({"width":width,"eleven_hospital_dossier_scopes":True,"eighteen_native_research_scopes":True,"exact_source_fields_and_dossier_exports":True,"seven_benchmark_exports":True,"full_hospital_jurisdiction_exports":width==1440,"corrupt_shard_isolated":True,"no_match_filter":True})
+
+
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -1546,6 +1630,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
