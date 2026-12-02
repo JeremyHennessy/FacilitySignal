@@ -1529,7 +1529,7 @@ async function researchCoverage(signal){
    item("Hospital QCOR surveys and tags",summary("hospital","rows"),"Historical survey/tag/memo observations","hospital-regulatory"),
    item("Additional QCOR source families",value("additional",m=>sum(Object.values(m.summaries).map(x=>x.rows))),"Ten source families, includes the prior reduced CAH edition","additional-regulatory"),
    item("Critical access hospital surveys",summary("cah","stored_rows"),"Enriched observations overlap the reduced CAH edition","cah-regulatory"),
-   item("EMTALA findings",summary("emtala","source_rows"),"Historical observations may overlap hospital QCOR","emtala-regulatory"),
+   item("EMTALA survey observations",summary("emtala","source_rows"),"Historical observations may overlap hospital QCOR","emtala-regulatory"),
    item("OPO surveys",summary("opo","source_observations"),"Historical survey observations","opo-regulatory"),
    item("Hospital price transparency actions",summary("hpt","source_observations"),"Historical action observations, not distinct penalties","hpt-enforcement"),
    item("Civil monetary penalty notice index",summary("cmp","notice_index_rows"),"Notice index entries, not distinct penalties","cmp-notice")
@@ -1556,7 +1556,7 @@ async function researchCoverage(signal){
  ];
  const coverage=add(node("section","panel"),node("p","eyebrow","National source coverage"),node("h2",null,"Research datasets in FacilitySignal"),node("p","small","National published research scope, not filtered by the atlas selection. Counts are source-specific and must not be added as unique facilities, inspections, violations or reviews. Private archives and unpublished candidates are excluded. Select a dataset to open its native research workspace."));
  coverage.id="research-coverage";
- const tiles=groups.map(([title,scope,rows])=>panel(title,node("p","small",scope),add(node("dl","facts"),rows.map(([name,count,unit,url])=>add(node("div"),add(node("dt"),link(name,url)),add(node("dd"),count===null?(["commercial","sources"].includes(url.slice(1))?null:node("strong",null,"Manifest unavailable")):node("strong",null,n(count)),node("small",null,(count!==null||!["commercial","sources"].includes(url.slice(1))?" · ":"")+unit)))))));
+ const tiles=groups.map(([title,scope,rows])=>panel(title,node("p","small",scope),add(node("dl","facts"),rows.map(([name,count,unit,url])=>add(node("div"),add(node("dt"),link(name,url)),add(node("dd"),count===null?(["commercial","sources"].includes(url.slice(1))?null:node("strong",null,"Manifest unavailable")):node("strong",null,n(count)),node("small",null,unit)))))));
  coverage.append(add(node("div","dossier-grid"),tiles));
  return coverage
 }

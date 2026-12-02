@@ -273,7 +273,7 @@ try:
                 "Health deficiency citations":418682,"Fire safety citations":200387,
                 "Survey dates":148956,"Survey summaries":43931,"Penalty records":15007,
                 "Hospital QCOR surveys and tags":284391,"Additional QCOR source families":628073,
-                "Critical access hospital surveys":56226,"EMTALA findings":11772,
+                "Critical access hospital surveys":56226,"EMTALA survey observations":11772,
                 "Hospital price transparency actions":13355,"OPO surveys":917,
                 "Civil monetary penalty notice index":28,"QIES registry":13598,
                 "iQIES registry":100334,"CLIA laboratory registry":686058,"Public certification notices":382,
@@ -285,6 +285,12 @@ try:
                 assert tile.locator("dd strong").inner_text()==f"{count:,}",label
                 assert tile.get_by_role("link").get_attribute("href").startswith("#"),label
             capture("landscape")
+            expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
+            assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
+            assert coverage.locator(":scope > .dossier-grid > .panel").count()==6
+            assert coverage.locator("a").count()==31
+            assert coverage.locator(".facts dd strong").first.evaluate("(e) => parseFloat(getComputedStyle(e).fontSize)")>=18
+            coverage.screenshot(path=str(OUT/f"{width}-landscape-research-coverage-full.png"),animations="disabled")
             coverage.scroll_into_view_if_needed();capture("landscape-research-coverage")
             page.locator(".map-panel").scroll_into_view_if_needed();capture("atlas")
             page.locator('select[name=state]').select_option("AZ");ready("landscape")
@@ -492,6 +498,7 @@ try:
             assert page.get_by_role("link",name="Browse dialysis data",exact=True).count()==1
             assert page.get_by_role("link",name="Browse nursing reports",exact=True).count()==1
             capture("evidence")
+            page.locator("#research-coverage").screenshot(path=str(OUT/f"{width}-evidence-research-coverage-full.png"),animations="disabled")
             # Native source-register metadata, exact IDs, scopes, coverage and exports.
             register=json.loads((ROOT/"web"/"product-source-register-20261201.json").read_text())
             assert len(register["sources"])==181
