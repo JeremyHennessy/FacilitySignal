@@ -1,0 +1,112 @@
+name: CMS hospital completeness and General Information archive
+on:
+  pull_request:
+    paths:
+      - scripts/archive_cms_hospital_general.py
+      - scripts/cms_hospital_catalog_register.py
+      - tests/test_cms_hospital_completeness.py
+      - .github/workflows/cms-hospital-completeness.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_cms_hospital_general.py
+      - scripts/cms_hospital_catalog_register.py
+      - tests/test_cms_hospital_completeness.py
+      - .github/workflows/cms-hospital-completeness.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-cms-hospital-completeness
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_cms_hospital_completeness.py -v
+  catalog:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m scripts.cms_hospital_catalog_register --output "$RUNNER_TEMP/cms-hospital-catalog.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-hospital-catalog-register
+          path: ${{ runner.temp }}/cms-hospital-catalog.json
+          retention-days: 30
+          if-no-files-found: error
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Recover omitted source fields and archive privately
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.archive_cms_hospital_general --receipt "$RUNNER_TEMP/hospital-general-archive.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-general-archive-receipt
+          path: ${{ runner.temp }}/hospital-general-archive.json
+          retention-days: 30
+          if-no-files-found: error
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: hospital-general-archive-receipt
+          path: ${{ runner.temp }}/hospital-general-pin
+      - name: Independently restore exact archived fields and validate all provider keys
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          python -m scripts.archive_cms_hospital_general --restore-only --receipt "$RUNNER_TEMP/hospital-general-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"hospital-general-pin/hospital-general-archive.json").read_text());b=json.loads((p/"hospital-general-readback.json").read_text());assert a["receipt"]==b["receipt"] and b["publisher_csv_downloads"]==0 and b["independent_sqlite_reconciliation"] is True'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-general-readback-receipt
+          path: ${{ runner.temp }}/hospital-general-readback.json
+          retention-days: 30
+          if-no-files-found: error
