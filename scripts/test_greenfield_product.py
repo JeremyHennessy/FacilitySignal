@@ -93,6 +93,30 @@ try:
         assert len({(x[1],x[2]) for x in hgrows})==5435
         hgfixtures=[next(x for x in hgrows if x[3][11]==v) for v in ("5","Not Available")]
         hgchecks=[]
+        # Full population source oracle and deterministic representative source fixtures.
+        hcroot=ROOT/"web/cms-hospital-reference-hcahps"
+        hcraw=(hcroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(hcraw).hexdigest()=="aafe3f9e3808966de4915b0b5969538f699e85bd4a3b2a7230c07c8d5ed08dc8"
+        hcm=json.loads(hcraw);hcfields={k:[x["field"] for x in v["fields"]] for k,v in hcm["sources"].items()}
+        def hcdecode(name):
+            p=hcm["shards"][name];raw=(hcroot/"shards"/(name+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==p["sha256"] and len(raw)==p["bytes"]
+            d=json.loads(raw);assert len(d["rows"])==p["rows"]
+            return [(x[0],[d["dictionary"][i] for i in x[1:]]) for x in d["rows"]]
+        hctotals={k:0 for k in hcfields};hckeys=set()
+        for name,pin in hcm["shards"].items():
+            rows=hcdecode(name);hctotals[pin["dataset"]]+=len(rows)
+            if pin["dataset"]=="hospital":
+                hckeys.update((v[4].strip().upper(),v[0].strip().upper()) for _,v in rows)
+        assert hctotals=={"hospital":512209,"state":4704,"national":84,"dates":178,"footnote":32}
+        assert len(hckeys)==4787 and len(hcfields["hospital"])==21 and "Telephone Number" not in hcfields["hospital"]
+        hcstate="AK";hcstate_rows=hcdecode("hospital-AK")
+        hcfixture=next(x for x in hcstate_rows if x[1][7]=="H_STAR_RATING" and x[1][10] in ("1","2","3","4","5"))
+        hcccn=hcfixture[1][0].strip().upper()
+        hcdossier=[x for x in hcstate_rows if x[1][0].strip().upper()==hcccn]
+        hcabsent=next(x for x in hgrows if (x[2],x[1]) not in hckeys)
+        hcrefs={k:hcdecode(k+"-all") for k in ("state","national","dates","footnote")}
+        hcchecks=[]
         emroot=ROOT/"web/cms-qcor-emtala"
         emraw=(emroot/"manifest.json").read_bytes()
         assert hashlib.sha256(emraw).hexdigest()=="3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713"
@@ -1202,6 +1226,55 @@ try:
                 assert all([x[k] for k in hgfields]==oracle[x["Source ordinal"]] for x in ex)
                 capture("hospital-quality-national")
             hgchecks.append({"width":width,"rated_and_unavailable":True,"37_field_display_and_export_parity":True,"filtered_export":True,"corrupt_shard_rejected":True,"national_export":width==1440})
+            # Native HCAHPS exact record, full permitted-field detail, filters, benchmark and reference exports.
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":hcstate,"ccn":hcccn}));ready("facility")
+            hcs=page.locator("#hospital-hcahps[data-ready=true]");hcs.wait_for(timeout=30000)
+            assert hcs.locator("tbody tr").count()==25
+            assert hcs.get_by_text(hcfixture[1][19]+" to "+hcfixture[1][20],exact=True).count()>=1
+            hcs.scroll_into_view_if_needed();capture("hcahps-dossier")
+            hd=hcs.locator("#hcahps-dossier-results")
+            with page.expect_download() as dl:hd.get_by_role("button",name="Export matching source records").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+            assert [(int(x["Source ordinal"]),[x[k] for k in hcfields["hospital"]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in hcdossier]
+            first=hcdossier[0]
+            hd.get_by_role("button",name="View source row "+str(first[0]),exact=True).click()
+            detail=hcs.locator(".hcahps-row-details")
+            assert detail.locator("tbody tr").count()==21
+            for i,v in enumerate(first[1]):
+                cells=detail.locator("tbody tr").nth(i).locator("td")
+                assert cells.nth(0).inner_text()==hcfields["hospital"][i]
+                assert cells.nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+            detail.scroll_into_view_if_needed();capture("hcahps-source-detail")
+            hcs.locator('input[name=hcahps_q]').fill("no-match-hcahps-fixture")
+            hcs.get_by_role("button",name="Apply patient experience filters").click()
+            assert hd.get_by_role("button",name="Export matching source records").is_disabled()
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":hcabsent[2],"ccn":hcabsent[1]}));ready("facility")
+            assert page.locator("#hospital-hcahps[data-ready=true]").get_by_text("No matching HCAHPS source rows",exact=False).count()==1
+            page.goto(BASE+"#hospital-patient-experience?"+urlencode({"kind":"hospital","state":hcstate,"q":hcccn}));ready("hospital-patient-experience")
+            hr=page.locator("#hcahps-research-results")
+            assert hr.locator("tbody tr").count()==25
+            hr.scroll_into_view_if_needed();capture("hcahps-hospital-research")
+            for kind in ("state","national","dates","footnote"):
+                page.goto(BASE+"#hospital-patient-experience?"+urlencode({"kind":kind,"state":hcstate if kind=="state" else ""}));ready("hospital-patient-experience")
+                hr=page.locator("#hcahps-research-results")
+                expected=[x for x in hcrefs[kind] if kind!="state" or x[1][0]==hcstate]
+                assert hr.locator("tbody tr").count()==min(25,len(expected))
+                with page.expect_download() as dl:hr.get_by_role("button",name="Export matching source records").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                assert [(int(x["Source ordinal"]),[x[k] for k in hcfields[kind]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in expected]
+                hr.scroll_into_view_if_needed();capture("hcahps-"+kind)
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":hcstate,"ccn":hcccn}));ready("facility")
+            bad="**/web/cms-hospital-reference-hcahps/shards/hospital-"+hcstate+".json?*"
+            page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
+            assert page.locator("#hospital-hcahps[data-ready=error]").count()==1
+            assert page.locator("#hospital-general-information[data-ready=true]").count()==1
+            page.unroute(bad)
+            if width==1440:
+                page.goto(BASE+"#hospital-patient-experience?kind=hospital&state="+hcstate);ready("hospital-patient-experience")
+                with page.expect_download() as dl:page.get_by_role("button",name="Export matching source records").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                assert [(int(x["Source ordinal"]),[x[k] for k in hcfields["hospital"]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in hcstate_rows]
+            hcchecks.append({"width":width,"hospital_dossier":True,"all_21_fields_display_and_export":True,"four_reference_and_benchmark_exports":True,"unmatched_provider":True,"corrupt_shard_rejected":True,"state_population_export":width==1440})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -1210,6 +1283,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

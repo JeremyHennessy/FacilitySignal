@@ -103,6 +103,20 @@ GENERAL_LITERAL_SHA = "f308ce8db78db3d8cb215473e3e74a5a08ffd544540e70af7b7b8e40f
 def eleven_specs():
     return {**ten_specs(), GENERAL_NAME: GENERAL_SPEC}
 
+HCAHPS_NAME = "cms-hospital-reference-hcahps"
+HCAHPS_SPEC = ("aafe3f9e3808966de4915b0b5969538f699e85bd4a3b2a7230c07c8d5ed08dc8", 517207, "build_cms_hospital_reference_hcahps_candidate", "CMS_HOSPITAL_REFERENCE_HCAHPS_CANDIDATE_RECHECK", 60)
+HCAHPS_CANDIDATE = "d0441d708dc52c0392b0fb03621994b68e69f877"
+
+def twelve_specs():
+    return {**eleven_specs(), HCAHPS_NAME: HCAHPS_SPEC}
+
+CLINICAL_NAME = "cms-hospital-clinical"
+CLINICAL_SPEC = ("d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97", 511180, "build_cms_hospital_clinical_candidate", "CMS_HOSPITAL_CLINICAL_CANDIDATE_RECHECK", 290)
+CLINICAL_CANDIDATE = "a272266346a8b93a07e2906f25d77b364ca68b10"
+
+def thirteen_specs():
+    return {**twelve_specs(), CLINICAL_NAME: CLINICAL_SPEC}
+
 
 MAX_MANIFEST = 1024 * 1024
 MAX_SHARD = 64 * 1024 * 1024
@@ -128,7 +142,7 @@ def decode(data):
 
 
 def safe_name(name, directory=False):
-    names = "|".join(re.escape(p + ".zip") for p in eleven_specs())
+    names = "|".join(re.escape(p + ".zip") for p in thirteen_specs())
     suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
     require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
     return name
@@ -153,7 +167,7 @@ class RegulatoryAzure(a.Azure):
 
 
 def manifest_members(raw, name):
-    pin, _, _, _, count = eleven_specs()[name]
+    pin, _, _, _, count = thirteen_specs()[name]
     require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
     manifest = decode(raw)
     shards = manifest["shards"]
@@ -180,9 +194,9 @@ def members_on_disk(root, name):
 
 
 def qualification(root, name):
-    pin, rows, module, label, count = eleven_specs()[name]
+    pin, rows, module, label, count = thirteen_specs()[name]
     members_on_disk(root, name)
-    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME, PUBLIC_NOTICE_NAME, OPO_NAME, CAH_NAME, GENERAL_NAME) else "--verify-candidate", str(root)],
+    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME, PUBLIC_NOTICE_NAME, OPO_NAME, CAH_NAME, GENERAL_NAME, HCAHPS_NAME, CLINICAL_NAME) else "--verify-candidate", str(root)],
                             cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
     lines = [x[len(label)+1:] for x in result.stdout.splitlines() if x.startswith(label + " ")]
     require(len(lines) == 1, "missing independent source qualification")
@@ -305,6 +319,40 @@ def qualification(root, name):
         detail["source_sha256"] = GENERAL_SOURCE
         detail["qualified_candidate_commit"] = GENERAL_CANDIDATE
         detail["grain"] = "hospital provider source row; not an inspection"
+    elif name == HCAHPS_NAME:
+        n = q["source_rows"]
+        detail = dict(q["summary"])
+        from scripts.build_cms_hospital_reference_hcahps_candidate import proof, public_fields
+        expected = proof()
+        require(n == 517207 and set(detail) == set(expected)
+                and q["publisher_downloads"] == q["azure_writes"] == 0
+                and q["public_app_deployed"] is False,"HCAHPS exact source scope")
+        for key, p in expected.items():
+            v = detail[key]
+            require(v["rows"] == p["rows"] and v["literal_sha256"] == p["literal"]
+                    and v["public_fields"] == len(public_fields(key))
+                    and v["distinct_exact_directory_candidates"] == p["providers"]
+                    and v["association_states"] == ({"one_exact_ccn_state_candidate":p["rows"]} if key=="hospital" else {"not_provider_grain":p["rows"]})
+                    and "Telephone Number" not in v["field_value_states"], "HCAHPS literal and association parity")
+        detail["qualified_candidate_commit"] = HCAHPS_CANDIDATE
+        detail["grain"] = "five separate patient-experience and reference source populations; not individual patient reviews"
+    elif name == CLINICAL_NAME:
+        n = q["source_rows"]
+        detail = dict(q["summary"])
+        from scripts.build_cms_hospital_clinical_candidate import proof, public_fields
+        expected = proof()
+        require(n == 511180 and set(detail) == set(expected)
+                and q["publisher_downloads"] == q["azure_writes"] == 0
+                and q["public_app_deployed"] is False,"clinical exact source scope")
+        for key, p in expected.items():
+            v = detail[key]
+            require(v["rows"] == p["rows"] and v["literal_sha256"] == p["literal"]
+                    and v["public_fields"] == len(public_fields(key))
+                    and v["distinct_exact_directory_candidates"] == p["providers"]
+                    and v["association_states"] == ({"one_exact_ccn_state_candidate":p["rows"]} if key.endswith("-hospital") else {"not_provider_grain":p["rows"]})
+                    and "Telephone Number" not in v["field_value_states"],"clinical literal and association parity")
+        detail["qualified_candidate_commit"] = CLINICAL_CANDIDATE
+        detail["grain"] = "fifteen separate clinical measure and benchmark source populations; not unique events or current compliance"
     else:
         raise ValueError("unqualified pack")
     require(n == rows, "source population")
@@ -332,7 +380,7 @@ def unpack(archive, name, output):
     with zipfile.ZipFile(archive) as z:
         entries = z.infolist()
         names = [i.filename for i in entries]
-        require(len(names) == len(set(names)) == eleven_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        require(len(names) == len(set(names)) == thirteen_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
         mi = z.getinfo("manifest.json")
         require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
         members = manifest_members(z.read(mi), name)
@@ -352,8 +400,8 @@ def unpack(archive, name, output):
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
     names = set(index["packs"])
-    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs())), "release pack set")
-    specs = {k: eleven_specs()[k] for k in names}
+    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs())), "release pack set")
+    specs = {k: thirteen_specs()[k] for k in names}
     for name, item in index["packs"].items():
         pin, rows, _, _, count = specs[name]
         require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")
