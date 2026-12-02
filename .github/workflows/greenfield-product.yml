@@ -17,13 +17,16 @@ on:
       - 'web/cms-hospital-clinical/**'
       - 'web/cms-hospital-oas/**'
       - 'web/cms-hospital-payment/**'
+      - 'web/cms-hospital-pch/**'
+      - 'web/cms-hospital-supplemental/**'
       - 'scripts/test_greenfield_product.py'
       - 'research/cms_hospital_oas_blob_delivery_receipt_20261202.json'
       - 'research/cms_hospital_payment_blob_delivery_receipt_20261202.json'
+      - 'research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json'
       - 'scripts/build_regulatory_pages_bundle.py'
       - 'tests/test_regulatory_pages_bundle.py'
   push:
-    branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201, ui/regulatory-market-intelligence-20261201, ui/native-historical-report-comparison-20261201, ui/native-source-register-20261201, ui/cms-hospital-clinical-native-20261202, ui/national-dashboard-coverage-20261202, ui/cms-hospital-oas-native-20261202, ui/cms-hospital-payment-native-20261202]
+    branches: [main, ui/greenfield-product-20261201, ui/greenfield-portfolio-evidence-20261201, ui/greenfield-full-desktop-width-20261201, ui/greenfield-community-service-evidence-20261201, ui/native-research-release-20261201, ui/regulatory-market-intelligence-20261201, ui/native-historical-report-comparison-20261201, ui/native-source-register-20261201, ui/cms-hospital-clinical-native-20261202, ui/national-dashboard-coverage-20261202, ui/cms-hospital-oas-native-20261202, ui/cms-hospital-payment-native-20261202, ui/cms-hospital-additional-quality-native-20261202]
     paths:
       - 'product/**'
       - 'web/product-source-register-20261201.json'
@@ -42,9 +45,12 @@ on:
       - 'web/cms-hospital-clinical/**'
       - 'web/cms-hospital-oas/**'
       - 'web/cms-hospital-payment/**'
+      - 'web/cms-hospital-pch/**'
+      - 'web/cms-hospital-supplemental/**'
       - 'scripts/test_greenfield_product.py'
       - 'research/cms_hospital_oas_blob_delivery_receipt_20261202.json'
       - 'research/cms_hospital_payment_blob_delivery_receipt_20261202.json'
+      - 'research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json'
       - 'scripts/build_regulatory_pages_bundle.py'
       - 'tests/test_regulatory_pages_bundle.py'
       - 'scripts/stamp_greenfield_assets.py'
@@ -83,6 +89,8 @@ jobs:
           if test -d web/cms-hospital-clinical; then python -m scripts.build_cms_hospital_clinical_candidate --verify web/cms-hospital-clinical; fi
           if test -d web/cms-hospital-oas; then python -m scripts.build_cms_hospital_oas_candidate --verify web/cms-hospital-oas; fi
           if test -d web/cms-hospital-payment; then python -m scripts.build_cms_hospital_payment_candidate --verify web/cms-hospital-payment; fi
+          if test -d web/cms-hospital-pch; then python -m scripts.build_cms_hospital_additional_quality_candidate --family pch --verify web/cms-hospital-pch; fi
+          if test -d web/cms-hospital-supplemental; then python -m scripts.build_cms_hospital_additional_quality_candidate --family supplemental --verify web/cms-hospital-supplemental; fi
       - run: python scripts/stamp_greenfield_assets.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium

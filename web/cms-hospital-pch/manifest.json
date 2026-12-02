@@ -1,0 +1,2316 @@
+{
+  "format_version": 1,
+  "scope": "PCHQR aggregate publisher-reported hospital measures and distinct state/national benchmarks. Not individual patient records, reviews, current compliance, unique patient counts, property identity or independently established clinical risk. Measure-specific score and rate units, original periods and missingness must remain distinct. Do not sum repeated denominators or survey counts. No public promotion. All permitted source-native literals preserved; telephone withheld.",
+  "shards": {
+    "pch-complications-hospital-matched-CA": {
+      "bytes": 1337,
+      "dataset": "pch-complications-hospital",
+      "group": "matched-CA",
+      "rows": 8,
+      "sha256": "a7e53c6329267b531cff23bd9fa97dcf0105f13bad5f6f244cb07f5f84046fbf"
+    },
+    "pch-complications-hospital-matched-FL": {
+      "bytes": 1427,
+      "dataset": "pch-complications-hospital",
+      "group": "matched-FL",
+      "rows": 8,
+      "sha256": "afd5b858a2179dfde560d8bd2539663f08f6065541530a8ce700ef5d1aee71ff"
+    },
+    "pch-complications-hospital-matched-MA": {
+      "bytes": 989,
+      "dataset": "pch-complications-hospital",
+      "group": "matched-MA",
+      "rows": 4,
+      "sha256": "9ea5dbcdbe571e08196c97cd1c3c31743291a04b8f01b01c3766287c339d1249"
+    },
+    "pch-complications-hospital-matched-NY": {
+      "bytes": 1364,
+      "dataset": "pch-complications-hospital",
+      "group": "matched-NY",
+      "rows": 8,
+      "sha256": "f7644e1dbe6d104207002f733fe7ac31a01d908686b855498a3baa9e7b727363"
+    },
+    "pch-complications-hospital-matched-OH": {
+      "bytes": 1015,
+      "dataset": "pch-complications-hospital",
+      "group": "matched-OH",
+      "rows": 4,
+      "sha256": "16d4601dafe3d9f0b86a1db6c3f328bfe1c670908a890865bb916abefe4dcee8"
+    },
+    "pch-complications-hospital-matched-PA": {
+      "bytes": 992,
+      "dataset": "pch-complications-hospital",
+      "group": "matched-PA",
+      "rows": 4,
+      "sha256": "93d31da7866876ce84af936f656ea4fadca274d851f831159c9e6c5ef7dc85ad"
+    },
+    "pch-complications-hospital-matched-TX": {
+      "bytes": 1018,
+      "dataset": "pch-complications-hospital",
+      "group": "matched-TX",
+      "rows": 4,
+      "sha256": "432a8f23e64da5a180bde8a29501388de60ae25039573e282794da37f08f1670"
+    },
+    "pch-complications-hospital-matched-WA": {
+      "bytes": 988,
+      "dataset": "pch-complications-hospital",
+      "group": "matched-WA",
+      "rows": 4,
+      "sha256": "81bb282ced1bb08bf5032c23e9a9999440288fea24cc927722d6f6ca054b1912"
+    },
+    "pch-complications-national-all": {
+      "bytes": 719,
+      "dataset": "pch-complications-national",
+      "group": "all",
+      "rows": 4,
+      "sha256": "733e0cf5eb2814bef95526d91c3f51a6e25a5bfb91bd141a66554e752b563b07"
+    },
+    "pch-engagement-hospital-matched-CA": {
+      "bytes": 714,
+      "dataset": "pch-engagement-hospital",
+      "group": "matched-CA",
+      "rows": 2,
+      "sha256": "c74f612ec218013111cac8845cab7b57f755b0bfd54f1b8d0b3d843b75ab461e"
+    },
+    "pch-engagement-hospital-matched-FL": {
+      "bytes": 752,
+      "dataset": "pch-engagement-hospital",
+      "group": "matched-FL",
+      "rows": 2,
+      "sha256": "a382d2b5c9e4b0103cfa4fef8077c7d8a4aebe6a3f9c47257140a8f0bfd8c772"
+    },
+    "pch-engagement-hospital-matched-MA": {
+      "bytes": 562,
+      "dataset": "pch-engagement-hospital",
+      "group": "matched-MA",
+      "rows": 1,
+      "sha256": "888c5613cc07c71766bce8f4a99f7a06ce43456f426467a58da8d6657a02235a"
+    },
+    "pch-engagement-hospital-matched-NY": {
+      "bytes": 718,
+      "dataset": "pch-engagement-hospital",
+      "group": "matched-NY",
+      "rows": 2,
+      "sha256": "44ac7bff410aa1f42f934ff1a6306bb22d754b58407954c3a71fc19824dde8d5"
+    },
+    "pch-engagement-hospital-matched-OH": {
+      "bytes": 588,
+      "dataset": "pch-engagement-hospital",
+      "group": "matched-OH",
+      "rows": 1,
+      "sha256": "a078dc2dbc0a40c26572cece1059a256f4b0bda9a1d4777fa96a1d97006440c1"
+    },
+    "pch-engagement-hospital-matched-PA": {
+      "bytes": 567,
+      "dataset": "pch-engagement-hospital",
+      "group": "matched-PA",
+      "rows": 1,
+      "sha256": "2fc3b456876880d45e300f8b43101d83055ee965483862852262992e1e423bed"
+    },
+    "pch-engagement-hospital-matched-TX": {
+      "bytes": 585,
+      "dataset": "pch-engagement-hospital",
+      "group": "matched-TX",
+      "rows": 1,
+      "sha256": "4a901e4b2929280bae881b77d59cd454a19ccdc471e1f1db00e4efb74fb55eee"
+    },
+    "pch-engagement-hospital-matched-WA": {
+      "bytes": 576,
+      "dataset": "pch-engagement-hospital",
+      "group": "matched-WA",
+      "rows": 1,
+      "sha256": "19c9f0484b6d96423bd1f51ecf8ab00c134ccfa1c78f4c30175b3bb55abb9e21"
+    },
+    "pch-engagement-national-all": {
+      "bytes": 404,
+      "dataset": "pch-engagement-national",
+      "group": "all",
+      "rows": 1,
+      "sha256": "a3767494bfe47d56698a0cf098fb2cfb563cd27544861c2a4b9583a7082a0565"
+    },
+    "pch-hcahps-hospital-matched-CA": {
+      "bytes": 32342,
+      "dataset": "pch-hcahps-hospital",
+      "group": "matched-CA",
+      "rows": 214,
+      "sha256": "287535bd3f4bb861e6936fbe728f043301410328b0e47e740d84b3d4baf6f4e0"
+    },
+    "pch-hcahps-hospital-matched-FL": {
+      "bytes": 32909,
+      "dataset": "pch-hcahps-hospital",
+      "group": "matched-FL",
+      "rows": 214,
+      "sha256": "ecde44a1e5767db38dcd1eb5e812e0507114ec4b9d32a9c172c844851dd60fa3"
+    },
+    "pch-hcahps-hospital-matched-MA": {
+      "bytes": 24217,
+      "dataset": "pch-hcahps-hospital",
+      "group": "matched-MA",
+      "rows": 107,
+      "sha256": "52a22286d8b05729a7e6ab6ea5889e689c12b1a2581444d4a6e2bcb67d6c6a25"
+    },
+    "pch-hcahps-hospital-matched-NY": {
+      "bytes": 31976,
+      "dataset": "pch-hcahps-hospital",
+      "group": "matched-NY",
+      "rows": 214,
+      "sha256": "d376ee309974849593690c53b8596b6eb242d2a844bacdb89a51baf75b07e6e6"
+    },
+    "pch-hcahps-hospital-matched-OH": {
+      "bytes": 24297,
+      "dataset": "pch-hcahps-hospital",
+      "group": "matched-OH",
+      "rows": 107,
+      "sha256": "709b80ca708adbacf08f242ec1073c857bcef6215a17e96a4fb70ec95605d82a"
+    },
+    "pch-hcahps-hospital-matched-PA": {
+      "bytes": 23823,
+      "dataset": "pch-hcahps-hospital",
+      "group": "matched-PA",
+      "rows": 107,
+      "sha256": "214f4319ac3728cad19b1cf0931c1d46d83307eea65300b8dad99c1d8949441b"
+    },
+    "pch-hcahps-hospital-matched-TX": {
+      "bytes": 24370,
+      "dataset": "pch-hcahps-hospital",
+      "group": "matched-TX",
+      "rows": 107,
+      "sha256": "c3250b3e9f42cdab200eba380c7571a2297d9ebfb329e5a125617b223aad5b8b"
+    },
+    "pch-hcahps-hospital-matched-WA": {
+      "bytes": 24357,
+      "dataset": "pch-hcahps-hospital",
+      "group": "matched-WA",
+      "rows": 107,
+      "sha256": "3e8b8dd049ec5e4db9fa3916a34a585f0fe94ff44cde0a442ab8d55b65c982c7"
+    },
+    "pch-hcahps-national-all": {
+      "bytes": 17679,
+      "dataset": "pch-hcahps-national",
+      "group": "all",
+      "rows": 84,
+      "sha256": "074c79471007bcb52ed5b07e0b10ed8e05844f2921f969dee23f099c06407e97"
+    },
+    "pch-hcahps-state-all": {
+      "bytes": 154333,
+      "dataset": "pch-hcahps-state",
+      "group": "all",
+      "rows": 4704,
+      "sha256": "bbdf2fbeb555df76b8390f790be30013349af343e46f982bc91ea8d7b821e381"
+    },
+    "pch-palliative-hospital-matched-CA": {
+      "bytes": 1232,
+      "dataset": "pch-palliative-hospital",
+      "group": "matched-CA",
+      "rows": 8,
+      "sha256": "6e2a9e8ca6befb77179fc6366c6cfbc2f5ab25b9bc2d7d904ad93405644b6edd"
+    },
+    "pch-palliative-hospital-matched-FL": {
+      "bytes": 1283,
+      "dataset": "pch-palliative-hospital",
+      "group": "matched-FL",
+      "rows": 8,
+      "sha256": "f9e28ae61eb733455cb28658e3bc8df34a5499073884dd32e1fca1249229e606"
+    },
+    "pch-palliative-hospital-matched-MA": {
+      "bytes": 922,
+      "dataset": "pch-palliative-hospital",
+      "group": "matched-MA",
+      "rows": 4,
+      "sha256": "17b8906ea1b7644e26d12b2a87074f4eacd49157825d626de404443d657be08b"
+    },
+    "pch-palliative-hospital-matched-NY": {
+      "bytes": 1249,
+      "dataset": "pch-palliative-hospital",
+      "group": "matched-NY",
+      "rows": 8,
+      "sha256": "8e8f25a3daf50beb15d7a909b37377d70dfd66ef165d2da9d10f0418da3dea26"
+    },
+    "pch-palliative-hospital-matched-OH": {
+      "bytes": 946,
+      "dataset": "pch-palliative-hospital",
+      "group": "matched-OH",
+      "rows": 4,
+      "sha256": "042647da0e7ac207c047f25e6f5d0a3dbc158694436c5792007da95c93a6614a"
+    },
+    "pch-palliative-hospital-matched-PA": {
+      "bytes": 924,
+      "dataset": "pch-palliative-hospital",
+      "group": "matched-PA",
+      "rows": 4,
+      "sha256": "066651d3361950fffec8c5f8a92c7b1cab6c5374e00171c9c6a7ab179903d5b1"
+    },
+    "pch-palliative-hospital-matched-TX": {
+      "bytes": 943,
+      "dataset": "pch-palliative-hospital",
+      "group": "matched-TX",
+      "rows": 4,
+      "sha256": "c88efaf352acc84bef001eed4837f190b642b651230f160a477058a1b4d7259e"
+    },
+    "pch-palliative-hospital-matched-WA": {
+      "bytes": 927,
+      "dataset": "pch-palliative-hospital",
+      "group": "matched-WA",
+      "rows": 4,
+      "sha256": "52dd7dbc259cd424013e41c29584120f6a01ae80a720629cc698d57b806512fe"
+    },
+    "pch-palliative-national-all": {
+      "bytes": 675,
+      "dataset": "pch-palliative-national",
+      "group": "all",
+      "rows": 4,
+      "sha256": "76fc1ea68f23dd6e7ac036d061fcb88dd5bd954ca2047f8e80adf8a15f89417f"
+    },
+    "pch-safety-hospital-matched-CA": {
+      "bytes": 5281,
+      "dataset": "pch-safety-hospital",
+      "group": "matched-CA",
+      "rows": 58,
+      "sha256": "22830fc39640ef5f542a1bfcc308819f05f6470e0c5b1aca44c236349b648b2c"
+    },
+    "pch-safety-hospital-matched-FL": {
+      "bytes": 5343,
+      "dataset": "pch-safety-hospital",
+      "group": "matched-FL",
+      "rows": 58,
+      "sha256": "9bbdff194c457c27f9c3323160dfca716a40c8e7f9f4276d094fd7507cf6b977"
+    },
+    "pch-safety-hospital-matched-MA": {
+      "bytes": 3713,
+      "dataset": "pch-safety-hospital",
+      "group": "matched-MA",
+      "rows": 29,
+      "sha256": "ee69d1333d4d7b72b93fb83b9f224619bd60483b70b5a0b97f3dbc77b419fdb2"
+    },
+    "pch-safety-hospital-matched-NY": {
+      "bytes": 5499,
+      "dataset": "pch-safety-hospital",
+      "group": "matched-NY",
+      "rows": 58,
+      "sha256": "1129b6ab88149bd98ff6c10a3753fecad40cbd688e450f9465533e2e4c94b1f9"
+    },
+    "pch-safety-hospital-matched-OH": {
+      "bytes": 3790,
+      "dataset": "pch-safety-hospital",
+      "group": "matched-OH",
+      "rows": 29,
+      "sha256": "337c6f31018da525d4c62dd9b4569aab9e6a51bae2195460bf72a6c43b3f3c24"
+    },
+    "pch-safety-hospital-matched-PA": {
+      "bytes": 3767,
+      "dataset": "pch-safety-hospital",
+      "group": "matched-PA",
+      "rows": 29,
+      "sha256": "655aad721f6666d5903237cca77d0e1717369096592d49d160e296558c6ba1e8"
+    },
+    "pch-safety-hospital-matched-TX": {
+      "bytes": 3794,
+      "dataset": "pch-safety-hospital",
+      "group": "matched-TX",
+      "rows": 29,
+      "sha256": "4ab8a8d2ed42febb9d2def9ab20ad078c2686b019ecd939a2db03b922cf82a01"
+    },
+    "pch-safety-hospital-matched-WA": {
+      "bytes": 3716,
+      "dataset": "pch-safety-hospital",
+      "group": "matched-WA",
+      "rows": 29,
+      "sha256": "11e65c0477e803a849a75483e8fb4bfb8f504e8ea1eee41f78b14c41bb3af76d"
+    }
+  },
+  "sources": {
+    "pch-complications-hospital": {
+      "dataset_id": "z8ax-x9j1",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Hospital Type",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Description",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Total Cases",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher-reported count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Performance Category",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Rate",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Interval Lower Limit",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Interval Upper Limit",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR hospital complications and unplanned visits measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR hospital complications and unplanned visits measure observation",
+      "source_sha256": "8de9025f6be83962e7849437abafea51736114391870de27ed7f864ced8004aa",
+      "source_url": "https://data.cms.gov/provider-data/dataset/z8ax-x9j1",
+      "withheld_fields": []
+    },
+    "pch-complications-national": {
+      "dataset_id": "jfnd-nl7s",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Description",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "National Rate",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Better",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "publisher-reported count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "No Different",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "publisher-reported count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Worse",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher-reported count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Too Small",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher-reported count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR national complications and unplanned visits benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR national complications and unplanned visits benchmark",
+      "source_sha256": "26f511db1800e0c41157f869e82e45c3f9fa97a684abfd9de9dc1903ac7ae12e",
+      "source_url": "https://data.cms.gov/provider-data/dataset/jfnd-nl7s",
+      "withheld_fields": []
+    },
+    "pch-engagement-hospital": {
+      "dataset_id": "1su6-zfft",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Hospital Type",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Description",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Total Cases",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher-reported count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Rate",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR hospital patient-engagement measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR hospital patient-engagement measure observation",
+      "source_sha256": "fc010fdcec6c850f43742f1e5d28b279708bf5c5adc3ddb02661c8194fa9ccf8",
+      "source_url": "https://data.cms.gov/provider-data/dataset/1su6-zfft",
+      "withheld_fields": []
+    },
+    "pch-engagement-national": {
+      "dataset_id": "4dyz-5kt1",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR national patient-engagement benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Description",
+          "grain": "PCHQR national patient-engagement benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "National Rate",
+          "grain": "PCHQR national patient-engagement benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR national patient-engagement benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR national patient-engagement benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR national patient-engagement benchmark",
+      "source_sha256": "107cf46213fa763d43483ec58a8e8e3f3a0fa5f226e043544e4285e80da66411",
+      "source_url": "https://data.cms.gov/provider-data/dataset/4dyz-5kt1",
+      "withheld_fields": []
+    },
+    "pch-hcahps-hospital": {
+      "dataset_id": "iy27-wz37",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Measure ID",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Question",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Description",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Patient Survey Star Rating",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "stars"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Patient Survey Star Rating Footnote",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Percent",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Percent Footnote",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Linear Mean Value",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Completed Surveys",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "completed questionnaires"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Number of Completed Surveys Footnote",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Survey Response Rate Percent",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Survey Response Rate Percent Footnote",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 21,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 22,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR hospital aggregate survey measure/response-category observation",
+      "source_sha256": "49d687f1a61b19a80a4be89239d8574c2e152a40779ecca0a097832bc22a1208",
+      "source_url": "https://data.cms.gov/provider-data/dataset/iy27-wz37",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "pch-hcahps-national": {
+      "dataset_id": "9g7e-btyt",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR national aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Question",
+          "grain": "PCHQR national aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Description",
+          "grain": "PCHQR national aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Percent",
+          "grain": "PCHQR national aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR national aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR national aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR national aggregate survey measure/response-category observation",
+      "source_sha256": "308a03a101ad3290b2383bad577608e6b8f70d14492a9808d7e272549773c554",
+      "source_url": "https://data.cms.gov/provider-data/dataset/9g7e-btyt",
+      "withheld_fields": []
+    },
+    "pch-hcahps-state": {
+      "dataset_id": "qatj-nmws",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "PCHQR state aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR state aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Question",
+          "grain": "PCHQR state aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Description",
+          "grain": "PCHQR state aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "HCAHPS Answer Percent",
+          "grain": "PCHQR state aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "percent"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR state aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR state aggregate survey measure/response-category observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR state aggregate survey measure/response-category observation",
+      "source_sha256": "396a94280b598dfc53a18b4929619d112c390a641c3be0c4809b7483ca782887",
+      "source_url": "https://data.cms.gov/provider-data/dataset/qatj-nmws",
+      "withheld_fields": []
+    },
+    "pch-palliative-hospital": {
+      "dataset_id": "qoeg-w7ck",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Hospital Type",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Description",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Total Cases",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher-reported count literal; not additive across measures"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Rate",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR hospital palliative-care measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR hospital palliative-care measure observation",
+      "source_sha256": "182cf8e0227742148c42d5b0c2f44e8d2455b0e71daf85d207e9baf8fa05ced2",
+      "source_url": "https://data.cms.gov/provider-data/dataset/qoeg-w7ck",
+      "withheld_fields": []
+    },
+    "pch-palliative-national": {
+      "dataset_id": "qigt-w5cx",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR national palliative-care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Description",
+          "grain": "PCHQR national palliative-care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "National Rate",
+          "grain": "PCHQR national palliative-care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR national palliative-care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR national palliative-care benchmark",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR national palliative-care benchmark",
+      "source_sha256": "6cb9eb7db7c37c3040ddbf8607c4755cfb908682b60255bfe769673d2a8a0519",
+      "source_url": "https://data.cms.gov/provider-data/dataset/qigt-w5cx",
+      "withheld_fields": []
+    },
+    "pch-safety-hospital": {
+      "dataset_id": "k653-4ka8",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Hospital Type",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "measure-specific publisher literal; verify measure definition before comparison"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "PCHQR hospital healthcare-associated infection measure observation",
+          "measurement_period": "source-reported Start Date and End Date where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "PCHQR hospital healthcare-associated infection measure observation",
+      "source_sha256": "a45b63269010338fe0085791a65e7fd53fb4d176793f01033f470f1a34ce5902",
+      "source_url": "https://data.cms.gov/provider-data/dataset/k653-4ka8",
+      "withheld_fields": []
+    }
+  },
+  "summary": {
+    "pch-complications-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 44
+      },
+      "distinct_exact_directory_candidates": 11,
+      "distinct_measure_literals": 4,
+      "distinct_reported_provider_keys": 11,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 44
+        },
+        "City/Town": {
+          "reported_literal": 44
+        },
+        "County/Parish": {
+          "reported_literal": 44
+        },
+        "End Date": {
+          "reported_literal": 44
+        },
+        "Facility ID": {
+          "reported_literal": 44
+        },
+        "Facility Name": {
+          "reported_literal": 44
+        },
+        "Footnote": {
+          "blank": 17,
+          "reported_literal": 27
+        },
+        "Hospital Type": {
+          "reported_literal": 44
+        },
+        "Interval Lower Limit": {
+          "not_applicable": 11,
+          "not_available": 22,
+          "reported_literal": 11
+        },
+        "Interval Upper Limit": {
+          "not_applicable": 11,
+          "not_available": 22,
+          "reported_literal": 11
+        },
+        "Measure Description": {
+          "reported_literal": 44
+        },
+        "Measure ID": {
+          "reported_literal": 44
+        },
+        "Performance Category": {
+          "not_applicable": 11,
+          "not_available": 22,
+          "reported_literal": 11
+        },
+        "Rate": {
+          "not_available": 27,
+          "reported_literal": 17
+        },
+        "Start Date": {
+          "reported_literal": 44
+        },
+        "State": {
+          "reported_literal": 44
+        },
+        "Total Cases": {
+          "not_available": 27,
+          "reported_literal": 17
+        },
+        "ZIP Code": {
+          "reported_literal": 44
+        }
+      },
+      "literal_sha256": "93a692840a8d8b5d9ebcaacb262d8e430c5f0c366968b9323ac7c1537146a0cb",
+      "period_counts": [
+        {
+          "end": "2024-06-30",
+          "rows": 11,
+          "start": "2023-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-06-30",
+          "rows": 22,
+          "start": "2024-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-09-30",
+          "rows": 11,
+          "start": "2024-10-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 18,
+      "rows": 44
+    },
+    "pch-complications-national": {
+      "association_states": {
+        "not_provider_grain": 4
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 4,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "Better": {
+          "not_applicable": 1,
+          "not_available": 2,
+          "reported_literal": 1
+        },
+        "End Date": {
+          "reported_literal": 4
+        },
+        "Measure Description": {
+          "reported_literal": 4
+        },
+        "Measure ID": {
+          "reported_literal": 4
+        },
+        "National Rate": {
+          "not_available": 2,
+          "reported_literal": 2
+        },
+        "No Different": {
+          "not_applicable": 1,
+          "not_available": 2,
+          "reported_literal": 1
+        },
+        "Start Date": {
+          "reported_literal": 4
+        },
+        "Too Small": {
+          "not_applicable": 1,
+          "not_available": 2,
+          "reported_literal": 1
+        },
+        "Worse": {
+          "not_applicable": 1,
+          "not_available": 2,
+          "reported_literal": 1
+        }
+      },
+      "literal_sha256": "09ad7f854312c68d1cf77aba841d8bca835ea75f0e3d4c40a5cec11bb92b9976",
+      "period_counts": [
+        {
+          "end": "2024-06-30",
+          "rows": 1,
+          "start": "2023-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-06-30",
+          "rows": 2,
+          "start": "2024-07-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-09-30",
+          "rows": 1,
+          "start": "2024-10-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 9,
+      "rows": 4
+    },
+    "pch-engagement-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 11
+      },
+      "distinct_exact_directory_candidates": 11,
+      "distinct_measure_literals": 1,
+      "distinct_reported_provider_keys": 11,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 11
+        },
+        "City/Town": {
+          "reported_literal": 11
+        },
+        "County/Parish": {
+          "reported_literal": 11
+        },
+        "End Date": {
+          "reported_literal": 11
+        },
+        "Facility ID": {
+          "reported_literal": 11
+        },
+        "Facility Name": {
+          "reported_literal": 11
+        },
+        "Footnote": {
+          "blank": 10,
+          "reported_literal": 1
+        },
+        "Hospital Type": {
+          "reported_literal": 11
+        },
+        "Measure Description": {
+          "reported_literal": 11
+        },
+        "Measure ID": {
+          "reported_literal": 11
+        },
+        "Rate": {
+          "not_available": 1,
+          "reported_literal": 10
+        },
+        "Start Date": {
+          "reported_literal": 11
+        },
+        "State": {
+          "reported_literal": 11
+        },
+        "Total Cases": {
+          "not_available": 1,
+          "reported_literal": 10
+        },
+        "ZIP Code": {
+          "reported_literal": 11
+        }
+      },
+      "literal_sha256": "65cf8b45bdf03417524426972affc367d11aec9d7d72fae3498c163454bd8f3b",
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 11,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 15,
+      "rows": 11
+    },
+    "pch-engagement-national": {
+      "association_states": {
+        "not_provider_grain": 1
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 1,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 1
+        },
+        "Measure Description": {
+          "reported_literal": 1
+        },
+        "Measure ID": {
+          "reported_literal": 1
+        },
+        "National Rate": {
+          "reported_literal": 1
+        },
+        "Start Date": {
+          "reported_literal": 1
+        }
+      },
+      "literal_sha256": "0b9f567d1d3fe2cb8e399fbff89140e1af18e04159c08199d8c08b913a9cf426",
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 1,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 5,
+      "rows": 1
+    },
+    "pch-hcahps-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 1177
+      },
+      "distinct_exact_directory_candidates": 11,
+      "distinct_measure_literals": 107,
+      "distinct_reported_provider_keys": 11,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 1177
+        },
+        "City/Town": {
+          "reported_literal": 1177
+        },
+        "County/Parish": {
+          "reported_literal": 1177
+        },
+        "End Date": {
+          "reported_literal": 1177
+        },
+        "Facility ID": {
+          "reported_literal": 1177
+        },
+        "Facility Name": {
+          "reported_literal": 1177
+        },
+        "HCAHPS Answer Description": {
+          "reported_literal": 1177
+        },
+        "HCAHPS Answer Percent": {
+          "not_applicable": 253,
+          "numeric_percent_0_100": 924
+        },
+        "HCAHPS Answer Percent Footnote": {
+          "blank": 1093,
+          "reported_literal": 84
+        },
+        "HCAHPS Linear Mean Value": {
+          "not_applicable": 1056,
+          "not_available": 11,
+          "numeric_literal": 110
+        },
+        "HCAHPS Measure ID": {
+          "reported_literal": 1177
+        },
+        "HCAHPS Question": {
+          "reported_literal": 1177
+        },
+        "Number of Completed Surveys": {
+          "nonnegative_integer": 1177
+        },
+        "Number of Completed Surveys Footnote": {
+          "blank": 1070,
+          "reported_literal": 107
+        },
+        "Patient Survey Star Rating": {
+          "not_applicable": 1045,
+          "not_available": 12,
+          "qualified_star": 120
+        },
+        "Patient Survey Star Rating Footnote": {
+          "blank": 1165,
+          "reported_literal": 12
+        },
+        "Start Date": {
+          "reported_literal": 1177
+        },
+        "State": {
+          "reported_literal": 1177
+        },
+        "Survey Response Rate Percent": {
+          "numeric_percent_0_100": 1177
+        },
+        "Survey Response Rate Percent Footnote": {
+          "blank": 1070,
+          "reported_literal": 107
+        },
+        "ZIP Code": {
+          "reported_literal": 1177
+        }
+      },
+      "literal_sha256": "67b970e5e5b3d6f073308133b53f01e080b84a0310ec96f485c34846025286f7",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 1177,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 21,
+      "rows": 1177
+    },
+    "pch-hcahps-national": {
+      "association_states": {
+        "not_provider_grain": 84
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 84,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 84
+        },
+        "HCAHPS Answer Description": {
+          "reported_literal": 84
+        },
+        "HCAHPS Answer Percent": {
+          "numeric_percent_0_100": 84
+        },
+        "HCAHPS Question": {
+          "reported_literal": 84
+        },
+        "Measure ID": {
+          "reported_literal": 84
+        },
+        "Start Date": {
+          "reported_literal": 84
+        }
+      },
+      "literal_sha256": "fcd4a9fbaff2e1f23d36456330d12f83b20d1b936012f35b4dfb321a9dd644b2",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 84,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 6,
+      "rows": 84
+    },
+    "pch-hcahps-state": {
+      "association_states": {
+        "not_provider_grain": 4704
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 84,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 4704
+        },
+        "HCAHPS Answer Description": {
+          "reported_literal": 4704
+        },
+        "HCAHPS Answer Percent": {
+          "not_available": 336,
+          "numeric_percent_0_100": 4368
+        },
+        "HCAHPS Question": {
+          "reported_literal": 4704
+        },
+        "Measure ID": {
+          "reported_literal": 4704
+        },
+        "Start Date": {
+          "reported_literal": 4704
+        },
+        "State": {
+          "reported_literal": 4704
+        }
+      },
+      "literal_sha256": "37535dd883d59aa5bb3715f8698953bbba8cf9fb143dcfabc0959e2824f81b67",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 4704,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 7,
+      "rows": 4704
+    },
+    "pch-palliative-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 44
+      },
+      "distinct_exact_directory_candidates": 11,
+      "distinct_measure_literals": 4,
+      "distinct_reported_provider_keys": 11,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 44
+        },
+        "City/Town": {
+          "reported_literal": 44
+        },
+        "County/Parish": {
+          "reported_literal": 44
+        },
+        "End Date": {
+          "reported_literal": 44
+        },
+        "Facility ID": {
+          "reported_literal": 44
+        },
+        "Facility Name": {
+          "reported_literal": 44
+        },
+        "Footnote": {
+          "blank": 44
+        },
+        "Hospital Type": {
+          "reported_literal": 44
+        },
+        "Measure Description": {
+          "reported_literal": 44
+        },
+        "Measure ID": {
+          "reported_literal": 44
+        },
+        "Rate": {
+          "reported_literal": 44
+        },
+        "Start Date": {
+          "reported_literal": 44
+        },
+        "State": {
+          "reported_literal": 44
+        },
+        "Total Cases": {
+          "reported_literal": 44
+        },
+        "ZIP Code": {
+          "reported_literal": 44
+        }
+      },
+      "literal_sha256": "5237bd1b78a825c40f0be6311643f7288a3aee65cbd7d6d013ea55f4d6c103f4",
+      "period_counts": [
+        {
+          "end": "2025-06-30",
+          "rows": 44,
+          "start": "2024-07-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 15,
+      "rows": 44
+    },
+    "pch-palliative-national": {
+      "association_states": {
+        "not_provider_grain": 4
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 4,
+      "distinct_reported_provider_keys": 0,
+      "field_value_states": {
+        "End Date": {
+          "reported_literal": 4
+        },
+        "Measure Description": {
+          "reported_literal": 4
+        },
+        "Measure ID": {
+          "reported_literal": 4
+        },
+        "National Rate": {
+          "reported_literal": 4
+        },
+        "Start Date": {
+          "reported_literal": 4
+        }
+      },
+      "literal_sha256": "e7efcfe31ee340873fde6ee62d11a8f5477fa0c0f4d8844c9331be0b1db39946",
+      "period_counts": [
+        {
+          "end": "2025-06-30",
+          "rows": 4,
+          "start": "2024-07-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 5,
+      "rows": 4
+    },
+    "pch-safety-hospital": {
+      "association_states": {
+        "one_exact_ccn_state_candidate": 319
+      },
+      "distinct_exact_directory_candidates": 11,
+      "distinct_measure_literals": 29,
+      "distinct_reported_provider_keys": 11,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 319
+        },
+        "City/Town": {
+          "reported_literal": 319
+        },
+        "County/Parish": {
+          "reported_literal": 319
+        },
+        "End Date": {
+          "reported_literal": 319
+        },
+        "Facility ID": {
+          "reported_literal": 319
+        },
+        "Facility Name": {
+          "reported_literal": 319
+        },
+        "Footnote": {
+          "blank": 254,
+          "reported_literal": 65
+        },
+        "Hospital Type": {
+          "reported_literal": 319
+        },
+        "Measure ID": {
+          "reported_literal": 319
+        },
+        "Measure Name": {
+          "reported_literal": 319
+        },
+        "Score": {
+          "not_available": 35,
+          "reported_literal": 284
+        },
+        "Start Date": {
+          "reported_literal": 319
+        },
+        "State": {
+          "reported_literal": 319
+        },
+        "ZIP Code": {
+          "reported_literal": 319
+        }
+      },
+      "literal_sha256": "513ecf048fb850a61a4ec8a2e2aec920bf8d69329a610aa784987e01aa1bd837",
+      "period_counts": [
+        {
+          "end": "2025-12-31",
+          "rows": 275,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-12-31",
+          "rows": 22,
+          "start": "2025-10-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2026-03-31",
+          "rows": 22,
+          "start": "2025-10-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 14,
+      "rows": 319
+    }
+  }
+}
