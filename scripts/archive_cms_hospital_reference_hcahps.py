@@ -28,6 +28,7 @@ from scripts.cms_hospital_clinical_specs import CLINICAL_SPECS, LIMIT as CLINICA
 from scripts.cms_hospital_oas_specs import OAS_SPECS, LIMIT as OAS_LIMIT
 from scripts.cms_hospital_payment_specs import PAYMENT_SPECS, LIMIT as PAYMENT_LIMIT, unit as payment_unit, period_pairs as payment_period_pairs
 from scripts.cms_hospital_pch_specs import PCH_SPECS, LIMIT as PCH_LIMIT, unit as pch_unit
+from scripts.cms_hospital_supplemental_specs import SUPPLEMENTAL_SPECS, LIMIT as SUPPLEMENTAL_LIMIT, unit as supplemental_unit
 
 RELEASE="2026-11-12"
 IDENTITY=("Facility ID","Facility Name","Address","City/Town","State","ZIP Code","County/Parish","Telephone Number")
@@ -50,7 +51,7 @@ def canonical(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=True,separators=(",",":"))
 
 def scope(which):
-    key,ident,fields,n,grain=SPECS[which] if which in SPECS else CLINICAL_SPECS[which] if which in CLINICAL_SPECS else OAS_SPECS[which] if which in OAS_SPECS else PCH_SPECS[which] if which in PCH_SPECS else PAYMENT_SPECS[which]
+    key,ident,fields,n,grain=SPECS[which] if which in SPECS else CLINICAL_SPECS[which] if which in CLINICAL_SPECS else OAS_SPECS[which] if which in OAS_SPECS else PCH_SPECS[which] if which in PCH_SPECS else PAYMENT_SPECS[which] if which in PAYMENT_SPECS else SUPPLEMENTAL_SPECS[which]
     return key,ident,fields,n,grain
 
 def provider_grain(which):
@@ -73,6 +74,7 @@ def inventory(which):
             unit="publisher-reported count literal; not additive across measures"
         if which in PAYMENT_SPECS and not private:unit=payment_unit(which,f)
         if which in PCH_SPECS and not private:unit=pch_unit(f,unit)
+        if which in SUPPLEMENTAL_SPECS and not private:unit=supplemental_unit(which,f)
         out.append({"ordinal":i,"field":f,"grain":grain,"type":"boolean presence only" if private else "exact source-native text","unit":unit,
             "definition_basis":"publisher column name and catalog description; detailed dictionary interpretation tracked separately",
             "measurement_period":"source-reported fiscal year and named date-pair periods where present; not source publication date" if which in PAYMENT_SPECS else "source-reported Start Date and End Date where present; not source publication date",
@@ -204,7 +206,7 @@ class Reconciliation:
             "period_counts":[{"state":k[0],"start":k[1],"end":k[2],"rows":v} for k,v in sorted(self.periods.items(),key=lambda p:canonical(p[0]))],
             "distinct_measure_literals":len(self.measure_ids),
             "raw_csv_retained":raw_retained,"telephone_literals_retained":0,"patient_records_retained":0,
-            "confirmed_property_links":0,"public_promotion":False,"limits":CLINICAL_LIMIT if self.which in CLINICAL_SPECS else OAS_LIMIT if self.which in OAS_SPECS else PAYMENT_LIMIT if self.which in PAYMENT_SPECS else PCH_LIMIT if self.which in PCH_SPECS else LIMIT}
+            "confirmed_property_links":0,"public_promotion":False,"limits":CLINICAL_LIMIT if self.which in CLINICAL_SPECS else OAS_LIMIT if self.which in OAS_SPECS else PAYMENT_LIMIT if self.which in PAYMENT_SPECS else PCH_LIMIT if self.which in PCH_SPECS else SUPPLEMENTAL_LIMIT if self.which in SUPPLEMENTAL_SPECS else LIMIT}
         if self.which in PAYMENT_SPECS:
             out["fiscal_year_literals"]=dict(self.fiscal_years)
             out["named_period_counts"]={start+" / "+end:[{"state":k[0],"start":k[1],"end":k[2],"rows":v} for k,v in sorted(counts.items(),key=lambda p:canonical(p[0]))] for (start,end),counts in self.payment_periods.items()}
@@ -310,7 +312,7 @@ def restore(store,national,which,digest,root,keys):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--dataset",choices=tuple(SPECS)+tuple(CLINICAL_SPECS)+tuple(OAS_SPECS)+tuple(PAYMENT_SPECS)+tuple(PCH_SPECS),required=True)
+    p.add_argument("--dataset",choices=tuple(SPECS)+tuple(CLINICAL_SPECS)+tuple(OAS_SPECS)+tuple(PAYMENT_SPECS)+tuple(PCH_SPECS)+tuple(SUPPLEMENTAL_SPECS),required=True)
     p.add_argument("--receipt",type=Path,required=True);p.add_argument("--restore-only",action="store_true")
     args=p.parse_args();stage="preflight"
     try:
