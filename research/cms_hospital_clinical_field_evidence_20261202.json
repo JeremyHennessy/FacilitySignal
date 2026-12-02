@@ -1,0 +1,4043 @@
+{
+  "format_version": 1,
+  "source_edition": "2026-11-12",
+  "workflow_run": 46910818573,
+  "main_commit": "f7497aa56139ce922d3b0247b1dc1434ede3d31b",
+  "receipt_zip_hashes_verified": true,
+  "exact_archive_readback_receipts_equal": true,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation": true,
+  "public_promotion": false,
+  "source_observations": 511180,
+  "provider_candidate_observations": 505649,
+  "payload_files": 30,
+  "payload_bytes": 176319553,
+  "datasets": {
+    "complications-hospital": {
+      "catalog_id": "ynj2-r877",
+      "source": "3cacd2a3b81226b70c72274259a907526588ba558eec5e14fb411553babc735a",
+      "literal": "a158fbb5340671186d25b181f6daf36d03c7ebcd680d427772fb13cd2de6e4e0",
+      "rows": 95740,
+      "columns": 18,
+      "exact_literal_columns": 17,
+      "providers": 4787,
+      "associated_rows": 95740,
+      "unmatched_provider_rows": 0,
+      "archive": 15619828162,
+      "archive_sha256": "1013216ee6bdc2f6bb1615402f8cf8811dbf0840964aad1c4fc3b6cc6cd883f9",
+      "readback": 15622501173,
+      "readback_sha256": "19aa42604ebeab6f0972a0c0e08af6f96f64e8e5a8ae9821b3397b37fc67c43f",
+      "db": "0ea135ffb87c1483d6d5d0d698a87f1c609878471c55feec4cd8b8f69e3cd674",
+      "audit": "bb07fd49760dad864b8280bd727c3f44cb5ef5d2b03c44d7e82428578994062e",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 32993280,
+          "sha256": "0ea135ffb87c1483d6d5d0d698a87f1c609878471c55feec4cd8b8f69e3cd674"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 20727,
+          "sha256": "bb07fd49760dad864b8280bd727c3f44cb5ef5d2b03c44d7e82428578994062e"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Facility ID",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Facility Name",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Address",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Address"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "City/Town",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "City/Town"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "State",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "ZIP Code",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "ZIP Code"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "County/Parish",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "County/Parish"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Telephone Number",
+          "archived_exact_literal_rows": 0,
+          "restricted_presence_rows": 95740,
+          "application_status": "EXCLUDED_PRIVATE_PRESENCE_ONLY",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Telephone Number"
+            ]
+          },
+          "value_state_counts": {
+            "present": 95740
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 11,
+          "field": "Compared to National",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Compared to National"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 61885,
+            "reported_literal": 33855
+          }
+        },
+        {
+          "ordinal": 12,
+          "field": "Denominator",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Denominator"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 4787,
+            "not_available": 42060,
+            "reported_literal": 48893
+          }
+        },
+        {
+          "ordinal": 13,
+          "field": "Score",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 44058,
+            "reported_literal": 51682
+          }
+        },
+        {
+          "ordinal": 14,
+          "field": "Lower Estimate",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Lower Estimate"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 64498,
+            "reported_literal": 31242
+          }
+        },
+        {
+          "ordinal": 15,
+          "field": "Higher Estimate",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Higher Estimate"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 64498,
+            "reported_literal": 31242
+          }
+        },
+        {
+          "ordinal": 16,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 50538,
+            "reported_literal": 45202
+          }
+        },
+        {
+          "ordinal": 17,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        },
+        {
+          "ordinal": 18,
+          "field": "End Date",
+          "archived_exact_literal_rows": 95740,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622501173,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 95740
+          }
+        }
+      ]
+    },
+    "complications-national": {
+      "catalog_id": "qqw3-t4ie",
+      "source": "f9529529ca139f58126cafa66e21550ae323d70ecbd3dc64b0f066a7c2450cc7",
+      "literal": "b5e9fb988a0dcd72949cadd6b973b57bc94ddfee8ed19fc206555d6355f967c8",
+      "rows": 20,
+      "columns": 10,
+      "exact_literal_columns": 10,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15621636872,
+      "archive_sha256": "ee2f061787a793caa25afaf10c7794f8a18b65f73af65a61a3854365aa05d7b7",
+      "readback": 15620548094,
+      "readback_sha256": "eaf13d36c3ad88b179ecda05a2096d4fcc984e215022f484e767e885c5411a9c",
+      "db": "3987abc1d3a7adb48827c8b9477175d858abbd0ba3145823deeb5b0291b481fd",
+      "audit": "56c7ebb0747190ff666c9a29396afc54af16d5fcfe026fbf6519f0f7e60eb40b",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 28672,
+          "sha256": "3987abc1d3a7adb48827c8b9477175d858abbd0ba3145823deeb5b0291b481fd"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 12876,
+          "sha256": "56c7ebb0747190ff666c9a29396afc54af16d5fcfe026fbf6519f0f7e60eb40b"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 20
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 20
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "National Rate",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "National Rate"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 20
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Number of Hospitals Worse",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Worse"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 8,
+            "reported_literal": 12
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Number of Hospitals Same",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Same"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 8,
+            "reported_literal": 12
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "Number of Hospitals Better",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Better"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 8,
+            "reported_literal": 12
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "Number of Hospitals Too Few",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Too Few"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 9,
+            "reported_literal": 11
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 20
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 20
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "End Date",
+          "archived_exact_literal_rows": 20,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15620548094,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 20
+          }
+        }
+      ]
+    },
+    "complications-state": {
+      "catalog_id": "bs2r-24vh",
+      "source": "235fafddd67c68b7fd077dcf4857ea9edbe427f078a6dbd579e7ed34ccd141aa",
+      "literal": "cd9ae7bf746055af64304491560b33536622a0d62f3882006675d2ab5823f5a0",
+      "rows": 1120,
+      "columns": 10,
+      "exact_literal_columns": 10,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15622155795,
+      "archive_sha256": "14a3c987f9b2a86b47cde9c15ffe47efcb6fec44c6532cdc926feb62071b4484",
+      "readback": 15619329074,
+      "readback_sha256": "b91e7248ab9e30c0e3dbaa81d1478d9a8d024caa9f0138bc542d86b11a2d2805",
+      "db": "342ea5707c7033d2cbdea4eca7ece8254cd0a0cfb580c50249baee0cdd9f7dac",
+      "audit": "1d75e8b90d1cd75b42ae11f40697ee41c0e84ac0dfad0619e738732d4bd87211",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 348160,
+          "sha256": "342ea5707c7033d2cbdea4eca7ece8254cd0a0cfb580c50249baee0cdd9f7dac"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 12736,
+          "sha256": "1d75e8b90d1cd75b42ae11f40697ee41c0e84ac0dfad0619e738732d4bd87211"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "State",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1120
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1120
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1120
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Number of Hospitals Worse",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Worse"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 507,
+            "reported_literal": 613
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Number of Hospitals Same",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Same"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 507,
+            "reported_literal": 613
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "Number of Hospitals Better",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Better"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 507,
+            "reported_literal": 613
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "Number of Hospitals Too Few",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Too Few"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 558,
+            "reported_literal": 562
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 1061,
+            "reported_literal": 59
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1120
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "End Date",
+          "archived_exact_literal_rows": 1120,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619329074,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1120
+          }
+        }
+      ]
+    },
+    "imaging-hospital": {
+      "catalog_id": "wkfw-kthe",
+      "source": "00fb2c4d94aa793b3a7ab3f3ad86c3e6f8397df32c8816d4aa2366f185c95b7f",
+      "literal": "36595cacd354c39518db29df89cc7ffb6c70d63562d62289015f20943bc3cc00",
+      "rows": 9246,
+      "columns": 14,
+      "exact_literal_columns": 13,
+      "providers": 4623,
+      "associated_rows": 9246,
+      "unmatched_provider_rows": 0,
+      "archive": 15621011246,
+      "archive_sha256": "dbacdae553121feb2b0dc81153e960d036579da8e701841a6db54534d3ea3a7b",
+      "readback": 15624700222,
+      "readback_sha256": "17981bdf589dcbedfd4db590ef84439e893eb9fba85e8885a4f45eba606c201f",
+      "db": "14f71e428baf405add21f5d435e2c37b023c964d4a7e95fd65f8c7420904c2aa",
+      "audit": "d7e74917521f0bfdbcd65b1a975e23954f36b234bf85f847573a2124ab4419a2",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 2473984,
+          "sha256": "14f71e428baf405add21f5d435e2c37b023c964d4a7e95fd65f8c7420904c2aa"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 16114,
+          "sha256": "d7e74917521f0bfdbcd65b1a975e23954f36b234bf85f847573a2124ab4419a2"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Facility ID",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Facility Name",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Address",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Address"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "City/Town",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "City/Town"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "State",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "ZIP Code",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "ZIP Code"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "County/Parish",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "County/Parish"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Telephone Number",
+          "archived_exact_literal_rows": 0,
+          "restricted_presence_rows": 9246,
+          "application_status": "EXCLUDED_PRIVATE_PRESENCE_ONLY",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Telephone Number"
+            ]
+          },
+          "value_state_counts": {
+            "present": 9246
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 11,
+          "field": "Score",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 2095,
+            "reported_literal": 7151
+          }
+        },
+        {
+          "ordinal": 12,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 7030,
+            "reported_literal": 2216
+          }
+        },
+        {
+          "ordinal": 13,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        },
+        {
+          "ordinal": 14,
+          "field": "End Date",
+          "archived_exact_literal_rows": 9246,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624700222,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 9246
+          }
+        }
+      ]
+    },
+    "imaging-national": {
+      "catalog_id": "di9i-zzrc",
+      "source": "a9bed905bca0e1eeee859ec1449e6eb5acbb6e3c98d395eecedfe05817c9bc15",
+      "literal": "5d632b028ce9a35f0a47fbd7f116d9965208e287c642f7d7c93e40e1b3a52816",
+      "rows": 2,
+      "columns": 6,
+      "exact_literal_columns": 6,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15622216091,
+      "archive_sha256": "0ee8528e1f43b5b230bfa7fe278b388ccc5a10bf0ed692827b0643cd7328ecf5",
+      "readback": 15624150456,
+      "readback_sha256": "07af91d5916c630ca700fe0098245bd56c523f3336c6fc045e72ae0d7c7c438b",
+      "db": "d410d82ac74be5f91cfd3cf59352ed50aa7ecbe287518e262a1f575d3f7fad68",
+      "audit": "2ab5369c32d4feeeb26dcb376b60b45c85f7857a21c9c1a960b2d2323d02e1ac",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 28672,
+          "sha256": "d410d82ac74be5f91cfd3cf59352ed50aa7ecbe287518e262a1f575d3f7fad68"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 8188,
+          "sha256": "2ab5369c32d4feeeb26dcb376b60b45c85f7857a21c9c1a960b2d2323d02e1ac"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 2,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624150456,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 2,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624150456,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Score",
+          "archived_exact_literal_rows": 2,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624150456,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 2,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624150456,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 2
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 2,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624150456,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "End Date",
+          "archived_exact_literal_rows": 2,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624150456,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2
+          }
+        }
+      ]
+    },
+    "imaging-state": {
+      "catalog_id": "if5v-4x48",
+      "source": "1b7a1320642315f1f666c559fca0d4a7109d807df29dcfa0e4e9bd46413d516e",
+      "literal": "0e39db9f74d4e2573c7116e6915227fe5d6a36086025fffc61b6816b53093a85",
+      "rows": 112,
+      "columns": 7,
+      "exact_literal_columns": 7,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15620161717,
+      "archive_sha256": "9e61e5c5fc3d03f7b9b1b221e820b3bc39ee9afaa3823da8744fa1ab3f5c6e6b",
+      "readback": 15621188045,
+      "readback_sha256": "caf1bf14c79c2894e33563416813e96f598862b4f50bfbd0046c2c566c539d24",
+      "db": "a7df1aebe9e1217520f7f7a663f4d1c687ef8368ff251b55c0f60d5f42b85f6b",
+      "audit": "19dd854be0ce5efe53091fda87ecc371b71d40e2657dd6d0d0531983c41989c3",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 53248,
+          "sha256": "a7df1aebe9e1217520f7f7a663f4d1c687ef8368ff251b55c0f60d5f42b85f6b"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 9197,
+          "sha256": "19dd854be0ce5efe53091fda87ecc371b71d40e2657dd6d0d0531983c41989c3"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "State",
+          "archived_exact_literal_rows": 112,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15621188045,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 112
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 112,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15621188045,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 112
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 112,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15621188045,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 112
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Score",
+          "archived_exact_literal_rows": 112,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15621188045,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 8,
+            "reported_literal": 104
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 112,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15621188045,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 104,
+            "reported_literal": 8
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 112,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15621188045,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 112
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "End Date",
+          "archived_exact_literal_rows": 112,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15621188045,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 112
+          }
+        }
+      ]
+    },
+    "infections-hospital": {
+      "catalog_id": "77hc-ibv8",
+      "source": "586b831541f567106c438c7f72cb312786282a55fe8a98559e8d990fa8144001",
+      "literal": "e79797a826aab3c387ad9d5ad9d2245ce6d1755db90686d9917006478e7f998d",
+      "rows": 172332,
+      "columns": 15,
+      "exact_literal_columns": 14,
+      "providers": 4787,
+      "associated_rows": 172332,
+      "unmatched_provider_rows": 0,
+      "archive": 15621906381,
+      "archive_sha256": "1b2197e4e2b3250bd238c5e57108842dc463060bd9e206b9393b9d1c0c6e8a8a",
+      "readback": 15622611143,
+      "readback_sha256": "114614d10f58189435f6e0185797ad156d6c8c1aacfb5fa3dac95d72d24adf93",
+      "db": "ca0f5d26b02673f2cd658028fd885635b36bc1e82668a88be24112fdd9c2195f",
+      "audit": "4fa76a405b031d67019145a95322241e4a2b74f391f6762ce3d57b45afdb0008",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 55787520,
+          "sha256": "ca0f5d26b02673f2cd658028fd885635b36bc1e82668a88be24112fdd9c2195f"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 17212,
+          "sha256": "4fa76a405b031d67019145a95322241e4a2b74f391f6762ce3d57b45afdb0008"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Facility ID",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Facility Name",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Address",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Address"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "City/Town",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "City/Town"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "State",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "ZIP Code",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "ZIP Code"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "County/Parish",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "County/Parish"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Telephone Number",
+          "archived_exact_literal_rows": 0,
+          "restricted_presence_rows": 172332,
+          "application_status": "EXCLUDED_PRIVATE_PRESENCE_ONLY",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Telephone Number"
+            ]
+          },
+          "value_state_counts": {
+            "present": 172332
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 11,
+          "field": "Compared to National",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Compared to National"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 109752,
+            "reported_literal": 62580
+          }
+        },
+        {
+          "ordinal": 12,
+          "field": "Score",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 78690,
+            "reported_literal": 93642
+          }
+        },
+        {
+          "ordinal": 13,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 92229,
+            "reported_literal": 80103
+          }
+        },
+        {
+          "ordinal": 14,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        },
+        {
+          "ordinal": 15,
+          "field": "End Date",
+          "archived_exact_literal_rows": 172332,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622611143,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 172332
+          }
+        }
+      ]
+    },
+    "infections-national": {
+      "catalog_id": "yd3s-jyhd",
+      "source": "f9c710762693648a5eddc0047a9e0f39d057e826142057b61ec6637cb8d384b4",
+      "literal": "a8565cbc9aff52c48c29deeb30ce741b29b765439e5b15e2e41bd681d9c78c37",
+      "rows": 6,
+      "columns": 6,
+      "exact_literal_columns": 6,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15619626983,
+      "archive_sha256": "4c0f88ee280ae60bb96b5cfa0fff3ebb25205cbb96e177e7a509414623518b0a",
+      "readback": 15623160020,
+      "readback_sha256": "788c34793bcd8bbd7419a8302784906ee56bb8a445cea0bfca8a30fc57fcefb4",
+      "db": "c774475a8e083d7a755e03eddee44289de70b5a1b72c3a22460616025cd39790",
+      "audit": "3b60a32b0ef020e7b56a8a5d711da1a758032f28634b3d4e508d629e67ea05a3",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 28672,
+          "sha256": "c774475a8e083d7a755e03eddee44289de70b5a1b72c3a22460616025cd39790"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 8205,
+          "sha256": "3b60a32b0ef020e7b56a8a5d711da1a758032f28634b3d4e508d629e67ea05a3"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 6,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15623160020,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 6
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 6,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15623160020,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 6
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Score",
+          "archived_exact_literal_rows": 6,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15623160020,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 6
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 6,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15623160020,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 6
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 6,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15623160020,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 6
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "End Date",
+          "archived_exact_literal_rows": 6,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15623160020,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 6
+          }
+        }
+      ]
+    },
+    "infections-state": {
+      "catalog_id": "k2ze-bqvw",
+      "source": "97433a18652a22e2b7390880b8f732f5e9c1ba8fcfb9fb2259bf69bced017cd2",
+      "literal": "c5031540a443231fe29d85ba5b06939392cd169f954931153350457b672460f2",
+      "rows": 1008,
+      "columns": 7,
+      "exact_literal_columns": 7,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15621565870,
+      "archive_sha256": "c97fbe071e66b5ec851af8cdef0469a3047f7d01a57449ffe733c51789dd8598",
+      "readback": 15619682264,
+      "readback_sha256": "cfeb641567263277bf3f05519febfe8143c45bf4623ed443f40b55344e81e53e",
+      "db": "5df0c05ee9d2e68276013d865944671cfa7b76f1c81277c352712845247341ab",
+      "audit": "ee697663d251facff9122c5413f3ae6ea42484890854423209678aaab1435f57",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 290816,
+          "sha256": "5df0c05ee9d2e68276013d865944671cfa7b76f1c81277c352712845247341ab"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 9232,
+          "sha256": "ee697663d251facff9122c5413f3ae6ea42484890854423209678aaab1435f57"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "State",
+          "archived_exact_literal_rows": 1008,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619682264,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1008
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 1008,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619682264,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1008
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 1008,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619682264,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1008
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Score",
+          "archived_exact_literal_rows": 1008,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619682264,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 75,
+            "reported_literal": 933
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 1008,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619682264,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 933,
+            "reported_literal": 75
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 1008,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619682264,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1008
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "End Date",
+          "archived_exact_literal_rows": 1008,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619682264,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 1008
+          }
+        }
+      ]
+    },
+    "timely-hospital": {
+      "catalog_id": "yv7e-xc69",
+      "source": "473241c09b40010baa4b734d0b8bed540d2c275491368da5d08be4f19a019b92",
+      "literal": "0d6a5881a4b19bed942f34865b42464a85c37b4c8ad88f08ee740bb01a1e0e56",
+      "rows": 161313,
+      "columns": 16,
+      "exact_literal_columns": 15,
+      "providers": 4655,
+      "associated_rows": 161313,
+      "unmatched_provider_rows": 0,
+      "archive": 15621131209,
+      "archive_sha256": "fd85aee5ce0ea51df7548463c86ea9a63e912e7bb8de08056165f92cc5a5ea7d",
+      "readback": 15624850137,
+      "readback_sha256": "f283703d061f0a468bbd3b9e661e06b1f469cce950d49515b675797197ccbb96",
+      "db": "5afb27eb03bc60980c867fbda81bce435c2ecc4c99a2f8702c0f3221030619b9",
+      "audit": "2933e78fba8f78e921a3d92fbb2264b7db694d0f527670a6574755d8f9db77c6",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 55902208,
+          "sha256": "5afb27eb03bc60980c867fbda81bce435c2ecc4c99a2f8702c0f3221030619b9"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 18421,
+          "sha256": "2933e78fba8f78e921a3d92fbb2264b7db694d0f527670a6574755d8f9db77c6"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Facility ID",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Facility Name",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Address",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Address"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "City/Town",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "City/Town"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "State",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "ZIP Code",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "ZIP Code"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "County/Parish",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "County/Parish"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Telephone Number",
+          "archived_exact_literal_rows": 0,
+          "restricted_presence_rows": 161313,
+          "application_status": "EXCLUDED_PRIVATE_PRESENCE_ONLY",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Telephone Number"
+            ]
+          },
+          "value_state_counts": {
+            "present": 161313
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Condition",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Condition"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 11,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 12,
+          "field": "Score",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 93953,
+            "reported_literal": 67360
+          }
+        },
+        {
+          "ordinal": 13,
+          "field": "Sample",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Sample"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 4655,
+            "not_applicable": 9310,
+            "not_available": 90453,
+            "reported_literal": 56895
+          }
+        },
+        {
+          "ordinal": 14,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 56128,
+            "reported_literal": 105185
+          }
+        },
+        {
+          "ordinal": 15,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        },
+        {
+          "ordinal": 16,
+          "field": "End Date",
+          "archived_exact_literal_rows": 161313,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15624850137,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 161313
+          }
+        }
+      ]
+    },
+    "timely-national": {
+      "catalog_id": "isrn-hqyy",
+      "source": "3ff3550e2c367fa89f97fe126148a9f5d4eae066173aff426ae8f9cc225947ea",
+      "literal": "12016e3a49460d0f307d2f3856d10888608cc0c86ad361c0d9e6bd7a599e75a0",
+      "rows": 57,
+      "columns": 8,
+      "exact_literal_columns": 8,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15622495971,
+      "archive_sha256": "3ca83f26358f5003a06742253d5e5122dcbabe40aeee710c94ca4e8ed6eebe1a",
+      "readback": 15622185131,
+      "readback_sha256": "12555df91bf968a8b264ecaa17816d4133bec7b98b6852330e64094464f0be5e",
+      "db": "562e3e90c49c915ce3a9bf9893722424ac4f493aa2002b9b1b66d4a4ff4aa288",
+      "audit": "6bfbe3e20fa65e294a9b33e0c8612c555e4ba8eb5400212fe86c80ac61abc1ba",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 61440,
+          "sha256": "562e3e90c49c915ce3a9bf9893722424ac4f493aa2002b9b1b66d4a4ff4aa288"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 10378,
+          "sha256": "6bfbe3e20fa65e294a9b33e0c8612c555e4ba8eb5400212fe86c80ac61abc1ba"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 57,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622185131,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 57
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 57,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622185131,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 57
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Condition",
+          "archived_exact_literal_rows": 57,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622185131,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Condition"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 57
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Category",
+          "archived_exact_literal_rows": 57,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622185131,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Category"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 57
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Score",
+          "archived_exact_literal_rows": 57,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622185131,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 57
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 57,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622185131,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 29,
+            "reported_literal": 28
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 57,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622185131,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 57
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "End Date",
+          "archived_exact_literal_rows": 57,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622185131,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 57
+          }
+        }
+      ]
+    },
+    "timely-state": {
+      "catalog_id": "apyc-v239",
+      "source": "07e6b3399ad5e53c5ee77b074a8ae49df76a917a46a636ec1aafa98c2ea8872c",
+      "literal": "cc56710e9ea6d2e46d102f0a7910c3ad304eb2c2a1d24d99b3bc0c6b7831701c",
+      "rows": 2408,
+      "columns": 8,
+      "exact_literal_columns": 8,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15619259847,
+      "archive_sha256": "8fac6b0083904d82f19bdbd383f30c2b363a549a72c242c5be7e9eca1c25a1e0",
+      "readback": 15619279497,
+      "readback_sha256": "3030599b7b606635feda11722ac236cae6c250aa4caf8e76e5c3fd16f1ddccb8",
+      "db": "bd88d5f7b25c07f7350775fb2752bd7d697870d6d89b86e37e521ba784f395c0",
+      "audit": "d72b0ca504e0a7e6f854a56efbb24f232e92ecc146e2b7b6ffbe2f907e1a053c",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 1142784,
+          "sha256": "bd88d5f7b25c07f7350775fb2752bd7d697870d6d89b86e37e521ba784f395c0"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 10406,
+          "sha256": "d72b0ca504e0a7e6f854a56efbb24f232e92ecc146e2b7b6ffbe2f907e1a053c"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "State",
+          "archived_exact_literal_rows": 2408,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619279497,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2408
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Condition",
+          "archived_exact_literal_rows": 2408,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619279497,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Condition"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2408
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 2408,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619279497,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2408
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 2408,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619279497,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2408
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Score",
+          "archived_exact_literal_rows": 2408,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619279497,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 268,
+            "reported_literal": 2140
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 2408,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619279497,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 1230,
+            "reported_literal": 1178
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 2408,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619279497,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2408
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "End Date",
+          "archived_exact_literal_rows": 2408,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15619279497,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 2408
+          }
+        }
+      ]
+    },
+    "unplanned-hospital": {
+      "catalog_id": "632h-zaca",
+      "source": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+      "literal": "b8e1a308c16dc8825b39568ebe6e65e1de08df6d793d665b58e49131eccd4612",
+      "rows": 67018,
+      "columns": 20,
+      "exact_literal_columns": 19,
+      "providers": 4787,
+      "associated_rows": 67018,
+      "unmatched_provider_rows": 0,
+      "archive": 15622135997,
+      "archive_sha256": "ab0217de863c03001cdf297486a98ab2c6ebb025fab6da657978258c4871707c",
+      "readback": 15622571089,
+      "readback_sha256": "64846020a935962fe0eaef9a75a56c24090405c1b90a354f351ee984d3b9e522",
+      "db": "a084fcaf9429443bf7ed00cd5d5edeaaca45d90c5456fe61ab0af079eadc8376",
+      "audit": "01fb8dff54b6f8661e6641ed6de8163d7cae15a6ba8923bf0c16cbeb0610ce9d",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 26521600,
+          "sha256": "a084fcaf9429443bf7ed00cd5d5edeaaca45d90c5456fe61ab0af079eadc8376"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 23280,
+          "sha256": "01fb8dff54b6f8661e6641ed6de8163d7cae15a6ba8923bf0c16cbeb0610ce9d"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Facility ID",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Facility Name",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Facility Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Address",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Address"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "City/Town",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "City/Town"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "State",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "ZIP Code",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "ZIP Code"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "County/Parish",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "County/Parish"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Telephone Number",
+          "archived_exact_literal_rows": 0,
+          "restricted_presence_rows": 67018,
+          "application_status": "EXCLUDED_PRIVATE_PRESENCE_ONLY",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Telephone Number"
+            ]
+          },
+          "value_state_counts": {
+            "present": 67018
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 11,
+          "field": "Compared to National",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Compared to National"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 53197,
+            "reported_literal": 13821
+          }
+        },
+        {
+          "ordinal": 12,
+          "field": "Denominator",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Denominator"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 30942,
+            "reported_literal": 36076
+          }
+        },
+        {
+          "ordinal": 13,
+          "field": "Score",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Score"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 30942,
+            "reported_literal": 36076
+          }
+        },
+        {
+          "ordinal": 14,
+          "field": "Lower Estimate",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Lower Estimate"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 58181,
+            "reported_literal": 8837
+          }
+        },
+        {
+          "ordinal": 15,
+          "field": "Higher Estimate",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Higher Estimate"
+            ]
+          },
+          "value_state_counts": {
+            "not_available": 58181,
+            "reported_literal": 8837
+          }
+        },
+        {
+          "ordinal": 16,
+          "field": "Number of Patients",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Patients"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 52657,
+            "not_available": 6093,
+            "reported_literal": 8268
+          }
+        },
+        {
+          "ordinal": 17,
+          "field": "Number of Patients Returned",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Patients Returned"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 52657,
+            "not_available": 6093,
+            "reported_literal": 8268
+          }
+        },
+        {
+          "ordinal": 18,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 35417,
+            "reported_literal": 31601
+          }
+        },
+        {
+          "ordinal": 19,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        },
+        {
+          "ordinal": 20,
+          "field": "End Date",
+          "archived_exact_literal_rows": 67018,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622571089,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 67018
+          }
+        }
+      ]
+    },
+    "unplanned-national": {
+      "catalog_id": "cvcs-xecj",
+      "source": "fcf5beb1973e80bcb40b329694c1fcb31fb22a42aa758e2219f005268beb85c0",
+      "literal": "62d2445c789c2fa968cf01b8ab13dd01cf11c45bb96445f18a37626fbaef7650",
+      "rows": 14,
+      "columns": 14,
+      "exact_literal_columns": 14,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15622300957,
+      "archive_sha256": "e88701bd3987601ccfdcc20b31515896741f9aed28bebccf2087c6d30799ba18",
+      "readback": 15622660916,
+      "readback_sha256": "a37656ae3729b748eadfd628a0cfd3d00dc470f1c69b580c536bdcdfeb385818",
+      "db": "1a4f1d02849421f7aca52c691c113ade7c59b28ef2a9afc037d44e17eabda6be",
+      "audit": "b2959f0e5c7b4ef0fe1863f599d07aac9890073bad0f9982877ce53c90ffc942",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 32768,
+          "sha256": "1a4f1d02849421f7aca52c691c113ade7c59b28ef2a9afc037d44e17eabda6be"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 17610,
+          "sha256": "b2959f0e5c7b4ef0fe1863f599d07aac9890073bad0f9982877ce53c90ffc942"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 14
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 14
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "National Rate",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "National Rate"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 4,
+            "reported_literal": 10
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Number of Hospitals Worse",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Worse"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 3,
+            "not_available": 7,
+            "reported_literal": 4
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Number of Hospitals Same",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Same"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 3,
+            "not_available": 7,
+            "reported_literal": 4
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "Number of Hospitals Better",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Better"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 3,
+            "not_available": 7,
+            "reported_literal": 4
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "Number of Hospitals Too Few",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Too Few"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 3,
+            "not_available": 7,
+            "reported_literal": 4
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 14
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 14
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "End Date",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 14
+          }
+        },
+        {
+          "ordinal": 11,
+          "field": "Number of Hospitals Fewer",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Fewer"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 11,
+            "not_available": 3
+          }
+        },
+        {
+          "ordinal": 12,
+          "field": "Number of Hospitals Average",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Average"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 11,
+            "not_available": 3
+          }
+        },
+        {
+          "ordinal": 13,
+          "field": "Number of Hospitals More",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals More"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 11,
+            "not_available": 3
+          }
+        },
+        {
+          "ordinal": 14,
+          "field": "Number of Hospitals Too Small",
+          "archived_exact_literal_rows": 14,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622660916,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Too Small"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 11,
+            "not_available": 3
+          }
+        }
+      ]
+    },
+    "unplanned-state": {
+      "catalog_id": "4gkm-5ypv",
+      "source": "509be240641f843a859ff60d7ddd25b30ecf61e3356bff8634c91b95fabec82e",
+      "literal": "7ff17230d2e7b8e2d365ddaacbe82e42d7f2f83d9bf63664105df5bc0acd0a77",
+      "rows": 784,
+      "columns": 14,
+      "exact_literal_columns": 14,
+      "providers": 0,
+      "associated_rows": null,
+      "unmatched_provider_rows": null,
+      "archive": 15622335828,
+      "archive_sha256": "9666eea6b26f9e0032a3c559490665e7dd49b2fcfed5226d4618324d625e5835",
+      "readback": 15622286061,
+      "readback_sha256": "757fbe258721e19672ffc6700f7b2f4810c233f7ef00531d98139cc3344e1a52",
+      "db": "d08229b5af717de313230d76876cb8b4010650587de319fb6970dc427ff08a75",
+      "audit": "598bdab6d831ade65c7ccfd8f9dfa41b04c1f1ea001bc8eb9d64771399061a73",
+      "files": [
+        {
+          "path": "projection.sqlite3",
+          "bytes": 413696,
+          "sha256": "d08229b5af717de313230d76876cb8b4010650587de319fb6970dc427ff08a75"
+        },
+        {
+          "path": "audit.json",
+          "bytes": 17451,
+          "sha256": "598bdab6d831ade65c7ccfd8f9dfa41b04c1f1ea001bc8eb9d64771399061a73"
+        }
+      ],
+      "field_inventory": [
+        {
+          "ordinal": 1,
+          "field": "State",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "State"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 784
+          }
+        },
+        {
+          "ordinal": 2,
+          "field": "Measure ID",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure ID"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 784
+          }
+        },
+        {
+          "ordinal": 3,
+          "field": "Measure Name",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Measure Name"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 784
+          }
+        },
+        {
+          "ordinal": 4,
+          "field": "Number of Hospitals Worse",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Worse"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 168,
+            "not_available": 408,
+            "reported_literal": 208
+          }
+        },
+        {
+          "ordinal": 5,
+          "field": "Number of Hospitals Same",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Same"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 168,
+            "not_available": 408,
+            "reported_literal": 208
+          }
+        },
+        {
+          "ordinal": 6,
+          "field": "Number of Hospitals Better",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Better"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 168,
+            "not_available": 408,
+            "reported_literal": 208
+          }
+        },
+        {
+          "ordinal": 7,
+          "field": "Number of Hospitals Too Few",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Too Few"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 168,
+            "not_available": 408,
+            "reported_literal": 208
+          }
+        },
+        {
+          "ordinal": 8,
+          "field": "Footnote",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Footnote"
+            ]
+          },
+          "value_state_counts": {
+            "blank": 768,
+            "reported_literal": 16
+          }
+        },
+        {
+          "ordinal": 9,
+          "field": "Start Date",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Start Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 784
+          }
+        },
+        {
+          "ordinal": 10,
+          "field": "End Date",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "End Date"
+            ]
+          },
+          "value_state_counts": {
+            "reported_literal": 784
+          }
+        },
+        {
+          "ordinal": 11,
+          "field": "Number of Hospitals Fewer",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Fewer"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 616,
+            "not_available": 168
+          }
+        },
+        {
+          "ordinal": 12,
+          "field": "Number of Hospitals Average",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Average"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 616,
+            "not_available": 168
+          }
+        },
+        {
+          "ordinal": 13,
+          "field": "Number of Hospitals More",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals More"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 616,
+            "not_available": 168
+          }
+        },
+        {
+          "ordinal": 14,
+          "field": "Number of Hospitals Too Small",
+          "archived_exact_literal_rows": 784,
+          "restricted_presence_rows": 0,
+          "application_status": "ARCHIVED_NATIVE_DELIVERY_PENDING",
+          "value_state_counts_evidence": {
+            "artifact": 15622286061,
+            "member": "readback.json",
+            "path": [
+              "receipt",
+              "summary",
+              "field_value_states",
+              "Number of Hospitals Too Small"
+            ]
+          },
+          "value_state_counts": {
+            "not_applicable": 616,
+            "not_available": 168
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Supplement to main clinical receipts and completeness register, not a new source release or delivery pack. Independent 30 ZIP checks and full receipt equality; each field's value-state counts sum to its source row population. Do not interpret reported literal as clinically qualified numeric measurement.",
+  "source_receipt_pin": "research/cms_hospital_clinical_receipts_20261202.json",
+  "completeness_register": "research/cms_hospital_completeness_register_20261202.json",
+  "field_count": 173,
+  "hcahps_candidate_independent_verification": {
+    "run": 46914819339,
+    "source_revision": "8b5416e30cf3026fdec23af4d19120d2a32dc7c1",
+    "artifact": 15624763802,
+    "artifact_sha256": "657b88c0e90ce0dab552edf8db15ca48d50df25f9d17991e6006e80ad0ab123a",
+    "receipt_artifact": 15624453957,
+    "receipt_sha256": "059456aaf9dda7cd18f4baa46ce716018860de4bb4fe499a978a10258c3c4655",
+    "manifest_sha256": "aafe3f9e3808966de4915b0b5969538f699e85bd4a3b2a7230c07c8d5ed08dc8",
+    "shards": 60,
+    "shard_bytes": 43858969,
+    "source_rows": 517207,
+    "all_shard_hashes_verified": true,
+    "all_five_projection_hashes_reconstructed": true,
+    "source_ordinals_reconciled": true,
+    "publisher_downloads": 0,
+    "azure_writes": 0,
+    "public_app_deployed": false,
+    "source_receipts": "research/cms_hospital_reference_hcahps_receipts_20261202.json",
+    "next": "Coordinate #441 immutable Blob archive/readback; then native dossier and production acceptance."
+  },
+  "corrected_rehearsal": {
+    "run": 46910512979,
+    "conclusion": "success",
+    "artifact": 15623632115,
+    "artifact_sha256": "89ea9c4bb78c7b20157741ffe511ce30ea1076f04a35bffe7707578ab8ffd7a0",
+    "independent_artifact_inspection": false,
+    "actual_blob_production": false
+  }
+}
