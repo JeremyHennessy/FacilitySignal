@@ -3,14 +3,19 @@ on:
   pull_request:
     paths:
       - scripts/extend_hospital_oas_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - scripts/build_cms_hospital_oas_candidate.py
       - tests/test_hospital_oas_delivery.py
       - .github/workflows/cms-hospital-oas-delivery.yml
   push:
-    branches: [main, quality/cms-hospital-oas-delivery-20261202]
+    branches: [main, quality/cms-hospital-oas-delivery-20261202, quality/cms-hospital-oas-delivery-trigger-20261202]
     paths:
       - scripts/extend_hospital_oas_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - scripts/build_cms_hospital_oas_candidate.py
       - tests/test_hospital_oas_delivery.py
       - .github/workflows/cms-hospital-oas-delivery.yml
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

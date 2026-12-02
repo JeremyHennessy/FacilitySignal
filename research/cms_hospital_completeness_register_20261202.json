@@ -3004,7 +3004,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Complete OAS immutable fourteen-pack delivery and independent restore, then native research/dossier/dashboard and ordinary live acceptance. Preserve existing thirteen pack archives. Coordinate payment/performance #454 and other active hospital work.",
+  "next": "Observe trusted main delivery archive and fresh-runner readback; reconcile matching receipts and pins, qualify exact combined branch including serving selector; merge only after all gates, then independently inspect ordinary/UTM live evidence. Do not claim OAS production or direct Blob-derived serving before evidence.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -3269,5 +3269,44 @@
     "receipt_artifact_sha256": "e255de4433485b1ccfee468a25e89ca622e03e5687203ea318afff56a0bb091e",
     "independent_shard_hash_and_source_ordinal_reconciliation": true,
     "public_promotion": false
+  },
+  "hospital_oas_native_candidate": {
+    "status": "BROWSER_CANDIDATE_QUALIFIED_PUBLIC_PROMOTION_BLOCKED",
+    "candidate_commit": "511ddabe91192a1e994aa45dcc215eae337011bc",
+    "public_js_sha256_prefix": "66cb4da32895c905",
+    "run": 46934359775,
+    "job": 143651764285,
+    "artifact": 15635022697,
+    "artifact_sha256": "fbfcab991f8b27aad7c17de8aa2ed616d3bd0633747779b0b868442cfbc373f2",
+    "layout_checks": 1396,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "new_oas_screenshots_inspected": 49,
+    "dashboard_coverage_screenshots_inspected": 14,
+    "prior_common_screenshots": 765,
+    "prior_byte_identical": 628,
+    "representative_changed_prior_screen_types_inspected": 27,
+    "domains": 9,
+    "research_entries": 53,
+    "public_promotion": false,
+    "delivery_gate": {
+      "status": "MAIN_ARCHIVE_AND_INDEPENDENT_READBACK_NOT_OBSERVED",
+      "delivery_pr": 455,
+      "delivery_candidate_run": 46934065421,
+      "delivery_merge": "995eeb76622b4348c79aefb38047ac950f5a05a8",
+      "recovery_pr": 458,
+      "recovery_qualification_run": 46934682664,
+      "recovery_merge": "6fc0356c19be5831b1a8fcb849c3d6b37b29fbe6",
+      "main_only_archive": true,
+      "manual_dispatch_enabled": true
+    },
+    "next": "Observe trusted main delivery archive and fresh-runner readback; reconcile matching receipts and pins, qualify exact combined branch including serving selector; merge only after all gates, then independently inspect ordinary/UTM live evidence. Do not claim OAS production or direct Blob-derived serving before evidence."
   }
 }
