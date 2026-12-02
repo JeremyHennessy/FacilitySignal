@@ -1,0 +1,101 @@
+name: CMS QCOR OPO qualified native survey candidate
+on:
+  pull_request:
+    paths:
+      - scripts/build_qcor_opo_candidate.py
+      - tests/test_build_qcor_opo_candidate.py
+      - .github/workflows/qcor-opo-native-candidate.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_qcor_opo_candidate.py
+      - tests/test_build_qcor_opo_candidate.py
+      - .github/workflows/qcor-opo-native-candidate.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-qcor-opo-native-candidate
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_build_qcor_opo_candidate.py -v
+  project:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Restore exact OPO and regulatory releases and qualify factual fields
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.build_qcor_opo_candidate --build "$RUNNER_TEMP/cms-qcor-opo" --receipt "$RUNNER_TEMP/qcor-opo-candidate-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcor-opo-candidate-receipt
+          path: ${{ runner.temp }}/qcor-opo-candidate-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcor-opo-qualified-structured-candidate
+          path: ${{ runner.temp }}/cms-qcor-opo
+          if-no-files-found: error
+          retention-days: 14
+  stage:
+    needs: project
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: qcor-opo-qualified-structured-candidate
+          path: ${{ runner.temp }}/cms-qcor-opo
+      - uses: actions/download-artifact@v4
+        with:
+          name: qcor-opo-candidate-receipt
+          path: ${{ runner.temp }}/qcor-opo-pin
+      - name: Independently recheck and stage only allowlisted factual files
+        run: |
+          set -euo pipefail
+          python -m scripts.build_qcor_opo_candidate --verify "$RUNNER_TEMP/cms-qcor-opo"
+          python -c 'import json,hashlib,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"qcor-opo-pin/qcor-opo-candidate-receipt.json").read_text());assert x["status"]=="PASS" and x["source_rows"]==917 and x["manifest_sha256"]==hashlib.sha256((p/"cms-qcor-opo/manifest.json").read_bytes()).hexdigest()'
+          test ! -e web/cms-qcor-opo
+          test -z "$(git status --porcelain)"
+          cp -R "$RUNNER_TEMP/cms-qcor-opo" web/cms-qcor-opo
+          git add -- web/cms-qcor-opo
+          if git diff --cached --name-only | grep -Ev '^web/cms-qcor-opo/(manifest\.json|shards/observations\.json)$'; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage independently qualified OPO historical public survey candidate"
+          branch="regulatory/qcor-opo-survey-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Candidate branch: %s\nCandidate commit: %s\n' "$branch" "$(git rev-parse HEAD)"
