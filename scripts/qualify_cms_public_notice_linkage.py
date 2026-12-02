@@ -16,10 +16,12 @@ import azure_national_archive as a
 from build_combined import require, sha
 from scripts import archive_cms_public_notices as archive
 from scripts import build_cms_certification_regulatory as cert
+from scripts import regulatory_blob_delivery as delivery
 
 ROOT=Path(__file__).resolve().parents[1]
 PIN=ROOT/"research/cms_public_notices_archive_receipt_20261202.json"
 CERT_PIN="08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d"
+DELIVERY_PIN=ROOT/"research/regulatory_blob_delivery_cmp_receipt_20261201.json"
 TYPE_FAMILY={
     "Hospital":"hospital",
     "Critical Access Hospital (CAH)":"hospital",
@@ -46,9 +48,17 @@ def pinned():
             rec["public_promotion"] is False,"pinned notice archive")
     return rec
 
+def pinned_delivery():
+    p=json.loads(DELIVERY_PIN.read_text())
+    require(p["release"]=="b955087c91b291807bf40087ffacfe66c26efd21e296fd7e4574d9056794e2eb"
+            and p["source_observations"]==2564572 and p["shards"]==1797
+            and p["public_promotion"] is False and p["independent_restore"]["status"]=="PASS"
+            and p["independent_restore"]["receipt_sha256"]==p["receipt_sha256"],"delivery pin")
+    return p
+
 class RegistryLookup:
-    def __init__(self,root=ROOT):
-        self.root=root;self.pack=root/"web/cms-certification"
+    def __init__(self,root=ROOT,pack=None):
+        self.root=root;self.pack=pack if pack is not None else root/"web/cms-certification"
         self.directory=cert.load_directory(root)
         require(sha(self.pack/"manifest.json")==CERT_PIN,"exact registry manifest pin")
         self.verified=cert.verify_candidate(self.pack,self.directory)
@@ -127,8 +137,7 @@ def main():
     stage="preflight"
     try:
         require(not args.receipt.exists(),"fresh output")
-        pin=pinned();expected=archive.proof()
-        stage="registry_edition_verification";lookup=RegistryLookup()
+        pin=pinned();expected=archive.proof();d=pinned_delivery()
         stage="private_archive_readback"
         a.run_key(os.environ);os.umask(0o077)
         store=archive.storage.SourceAzure(os.environ)
@@ -139,11 +148,21 @@ def main():
                 require(archive.independent(store,national,root,expected)==pin,"exact notice archive receipt")
                 rows,summary=archive.read(root/"restored.sqlite3",expected)
                 require(summary==pin["summary"],"source summary parity")
+                stage="verified_regulatory_delivery_readback"
+                delivery_store=delivery.RegulatoryAzure(os.environ)
+                try:
+                    restored=root/"delivery"
+                    receipt=delivery.restore(delivery_store,d["release"],restored)
+                    require(receipt==d["independent_restore"],"exact delivery receipt")
+                finally:delivery_store.close()
+                stage="registry_edition_verification"
+                lookup=RegistryLookup(pack=restored/"web/cms-certification")
                 stage="exact_candidate_qualification"
                 pairs,result=analyze(rows,lookup,382)
                 require(result["multi_context_reported_identifiers"]==5,"conflicting context partition")
                 result.update({"status":"LINKAGE_CANDIDATE_QUALIFIED","source_sha256":archive.DIGEST,
                                "certification_manifest_sha256":CERT_PIN,"certification_period":cert.PERIOD,
+                               "delivery_release":d["release"],"delivery_receipt_sha256":d["receipt_sha256"],
                                "directory_pins":cert.directory_pins(),"candidate_rows_sha256":archive.digest(pairs),
                                "source_use_review":"Factual notice date, reported type/state, qualified action and registry identifiers only; practitioner labels excluded. Public redistribution requires separate release qualification."})
                 archive.ext.unchanged(store,national)
