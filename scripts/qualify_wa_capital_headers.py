@@ -73,6 +73,32 @@ def native_label(value):
         raise p.ContractError("ambiguous_native_label")
     return matches[0] if matches else None
 
+# Closed, non-identifying field-domain diagnostics. Never return source tokens
+# outside this fixed vocabulary, order, literal digits, or hashes of unknown text.
+HEADER_DOMAIN_TOKENS = frozenset("""
+    adjusted adj age ages average avg weighted renovation renovations remodel
+    capital cost costs facility facilities fac nursing home name provider
+    vendor medicaid number no num id license licensed beds bed capacity
+    square sq footage feet foot ft sf sqft total gross actual allowable
+    unallowable nonallowable excluded exclusion exclusions reimbursable
+    eligible reported per prior previous new old current final effective date
+    year years yr yrs fy cy report reporting rate rates replacement equivalent
+    equivalents depreciation depreciated construction built original base
+    acres area building bldg calculated calculation calc fiscal calendar
+    dshs nf reimbursement formula max maximum minimum limit factor
+""".split())
+
+def header_domain(value):
+    tokens = re.findall(r"[a-z]+|[0-9]+", value.casefold())
+    return {
+        "known_tokens": sorted(set(tokens) & HEADER_DOMAIN_TOKENS),
+        "unknown_token_count": sum(t not in HEADER_DOMAIN_TOKENS and not t.isdecimal() for t in tokens),
+        "numeric_token_count": sum(t.isdecimal() for t in tokens),
+        "has_slash": "/" in value,
+        "has_parentheses": "(" in value or ")" in value,
+        "has_percent": "%" in value,
+    }
+
 def classify(prefix,strings):
     parser=ET.XMLPullParser(events=("start","end"))
     # A compressed prefix is intentionally incomplete XML. Only the first nine
@@ -99,7 +125,12 @@ def classify(prefix,strings):
                 raise p.ContractError("header_type")
             if not 0<len(value)<=512:
                 raise p.ContractError("header_value_bound")
-            cells.append({"column":len(cells)+1,"recognized_category":p.label(value),"native_candidate_category":native_label(value)})
+            recognized=p.label(value)
+            candidate=native_label(value)
+            cell={"column":len(cells)+1,"recognized_category":recognized,"native_candidate_category":candidate}
+            if recognized is None and candidate is None:
+                cell["unclassified_domain"]=header_domain(value)
+            cells.append(cell)
             if len(cells)==9:
                 return cells
     raise p.ContractError("header_prefix_incomplete")
