@@ -28,7 +28,7 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         latest=cov["latest_consolidated_private_checkpoint"]
         self.assertEqual(latest["consolidated_audit_run"],45900897912)
         self.assertEqual(cov["current_pinned_archive_inventory"]["totals"],ledger["totals"])
-        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],288)
+        self.assertEqual(cov["current_pinned_archive_inventory"]["checksum_verified_payloads_across_evidence"],290)
         current=cov["current_pinned_archive_inventory"]["consolidated_metadata_audit_for_220"]
         self.assertEqual(current["status"],"PASS")
         self.assertEqual(current["run"],46426046823)
@@ -234,7 +234,19 @@ class PrivateSourceRegisterReceiptTest(unittest.TestCase):
         expected["payload_bytes"]+=rec["total_bytes"]
         expected["publisher_releases"]+=1
         expected["source_observations"]+=rec["summary"]["stored_rows"]
-        self.assertEqual(current["totals"],expected)
+        self.assertEqual(current["consolidated_metadata_audit_for_288"]["totals"],expected)
         self.assertFalse(rec["public_promotion"])
         self.assertEqual(rec["summary"]["confirmed_provider_links"],0)
         self.assertEqual(rec["summary"]["confirmed_property_links"],0)
+
+    def test_cah_structured_increment_preserves_288_audit(self):
+        current=read("coverage_status.json")["current_pinned_archive_inventory"]
+        rec=read("qcor_cah_structured_archive_receipt_20261202.json")
+        expected=dict(current["consolidated_metadata_audit_for_288"]["totals"])
+        expected["payload_files"]+=len(rec["files"])
+        expected["payload_bytes"]+=rec["total_bytes"]
+        expected["publisher_releases"]+=1
+        expected["source_observations"]+=rec["summary"]["stored_rows"]
+        self.assertEqual(current["totals"],expected)
+        self.assertEqual(rec["summary"]["historical_reduced_comparison"]["exact_reduced_tuple_multiset_overlap"],56226)
+        self.assertFalse(rec["public_promotion"])

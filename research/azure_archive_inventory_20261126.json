@@ -2548,18 +2548,39 @@
         }
       ],
       "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
+    },
+    {
+      "key": "cms-qcor-cah-structured-fields",
+      "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+      "kind": "publisher",
+      "observations": 56226,
+      "run": 46861324934,
+      "job": 143391211858,
+      "files": [
+        {
+          "bytes": 9723904,
+          "path": "projection.sqlite3",
+          "sha256": "f7cb258b562778c8d03c9f6df0f3e05f3cb71445f8a32c7437cd50fa78f9069a"
+        },
+        {
+          "bytes": 4483,
+          "path": "audit.json",
+          "sha256": "c5a48957163fb6324bde93b1cf8047f54d1100e580e766d88341bd727bde302d"
+        }
+      ],
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e"
     }
   ],
   "totals": {
-    "publisher_releases": 85,
-    "source_observations": 118225383,
+    "publisher_releases": 86,
+    "source_observations": 118281609,
     "supplemental_numeric_archives": 41,
     "supplemental_numeric_observations": 107619587,
     "derived_candidate_observations": 28722,
     "aggregate_evidence_releases": 15,
     "aggregate_source_rows_screened": 81144948,
-    "payload_files": 288,
-    "payload_bytes": 10981191868,
+    "payload_files": 290,
+    "payload_bytes": 10990920255,
     "derived_institutional_observations": 101534,
     "repository_data_evidence_files": 73,
     "repository_supplemental_data_files": 13,
