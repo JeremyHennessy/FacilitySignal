@@ -41,6 +41,17 @@
       "archive_readback_run": 46500772756,
       "consolidated_audit_run": null
     },
+    "FS-021": {
+      "status": "private_archive_partial",
+      "keys": [
+        "cms-qcor-opo-2567"
+      ],
+      "limit": "Verified OPO subset of the broader QCOR survey and certification report family: 917 historical source observations, 263 source-scoped survey event keys, 342 memo and 575 nonmemo-tag observations; 58 exact historical iQIES registry candidates. Dates 2010-02-11 to 2026-11-04. No confirmed physical-property links, retained names, addresses or narratives, or current compliance inference. Original workbook not retained. Other QCOR sources and reuse scopes remain separate; private archival does not grant public redistribution. Exact factual OPO delivery separately qualified and independently restored in nine-family Blob release 19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9.",
+      "display_status": "Private OPO survey history",
+      "qualification": "private_opo_survey_projection_qualified",
+      "archive_readback_run": 46798177518,
+      "consolidated_audit_run": 46800009979
+    },
     "FS-039": {
       "status": "private_archive_partial",
       "keys": [
