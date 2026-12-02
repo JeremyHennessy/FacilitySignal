@@ -259,6 +259,12 @@ def source_matches(rec,pin,national):
         z=proof["independent_readback"];arch=proof["archive"];s=rec["summary"]
         require(rec==arch["receipt"]==z["receipt"] and proof["run"]==pin["run"] and proof["archive_job"]==pin["job"] and z["status"]==arch["status"]=="PASS" and z["independent_sqlite_reconciliation"] is True and z["publisher_downloads"]==0 and arch["publisher_downloads"]==1,"CMS legal notice exact receipt")
         require(s["source_observations"]==s["stored_rows"]==pin["observations"]==382 and sum(s["action_counts"].values())+s["unresolved_action_rows"]==382 and s["unresolved_action_rows"]==1 and s["unresolved_identifier_rows"]==2 and s["missing_reported_state_rows"]==1 and s["provider_names_retained"]==s["document_downloads"]==s["confirmed_property_links"]==0 and s["public_promotion"] is False,"CMS notice grain and privacy")
+    if pin["key"]=="wa-dshs-nursing-institutional-identity":
+        proof=json.loads((ROOT/"research/wa_dshs_nursing_identity_archive_receipt_20261202.json").read_text())
+        v=proof.pop("verification");s=rec["summary"]
+        require(rec==proof and pin["run"]==v["run"] and pin["job"]==v["archive_job"] and v["independent_sqlite_reconciliation"] is True and v["publisher_projection_retrievals_archive"]==1 and v["publisher_projection_retrievals_readback"]==0,"WA nursing exact independent recovery")
+        require(pin["kind"]=="publisher" and s["stored_rows"]==s["unique_state_license_literals"]==pin["observations"]==198 and s["counts"]=={"IM_rows":3,"NF_rows":195,"missing":2,"other_format":4,"other_provider_type":3,"rows":198,"single_directory_candidate":189} and s["federal_states"]=={"null":2,"other_format_omitted":7,"six_digit_literal":189},"WA nursing observation grain")
+        require(s["null_report_markers"]==198 and s["confirmed_provider_links"]==s["confirmed_property_links"]==s["personal_or_address_fields_retained"]==0 and s["public_promotion"] is False and rec["publisher"]["raw_source_retained"] is False and rec["reuse_review"]=="pending","WA nursing association and privacy limits")
     if pin["key"]=="cms-qcor-opo-2567":
         proof=json.loads((ROOT/"research/qcor_opo_archive_receipt_20261202.json").read_text())
         z=proof["independent_readback"];arch=proof["archive"];s=rec["summary"]
