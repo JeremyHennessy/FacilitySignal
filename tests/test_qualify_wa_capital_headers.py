@@ -1,4 +1,3 @@
-import hashlib
 import unittest
 from types import SimpleNamespace
 from scripts import qualify_wa_capital_headers as q
@@ -18,7 +17,7 @@ class HeaderTests(unittest.TestCase):
         self.assertEqual(results[4]["recognized_category"],"square_footage")
         self.assertIsNone(results[6]["recognized_category"])
         self.assertNotIn("private sentinel",str(results))
-        self.assertEqual(results[6]["normalized_sha256"],hashlib.sha256(b"private sentinel").hexdigest())
+        self.assertEqual(set(results[6]),{"column","recognized_category"})
     def test_incomplete_header_and_formula(self):
         for raw in (row(range(8)),row(formula=True),row([1,2,3])):
             with self.assertRaises(p.ContractError):
