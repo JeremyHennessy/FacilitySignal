@@ -1,0 +1,356 @@
+{
+  "format_version": 1,
+  "scope": "Historical CMS QCOR CAH structured survey observations. Every reduced tuple and source ordinal matches the earlier FS-023 projection. Do not add these editions as distinct surveys or findings. Memo rows are not deficiency citations. Same CCN/state hospital directory associations are historical candidates, not confirmed provider or physical property links. No correction or current compliance inference.",
+  "shards": {
+    "AK": {
+      "bytes": 139678,
+      "rows": 475,
+      "sha256": "ec4e5b2d2960809da5222400d60b624c0bb10b41ff228bdf133cfa4865c1378f"
+    },
+    "AL": {
+      "bytes": 69441,
+      "rows": 236,
+      "sha256": "3224bd212bcb895489c1a8c72688580f967b7fa2d36fb0529469b3a949753986"
+    },
+    "AR": {
+      "bytes": 324135,
+      "rows": 1105,
+      "sha256": "58dcc60ca8ace48ee9b05bf28959a840ea82c12abd31ea747ddcaa0d389af0d3"
+    },
+    "AZ": {
+      "bytes": 207994,
+      "rows": 705,
+      "sha256": "8cc36c815e551cee197c908324b3787eb18f49ba844ad87af0529c72eca28916"
+    },
+    "CA": {
+      "bytes": 631505,
+      "rows": 2130,
+      "sha256": "93e679f1e29ec44968ae77345272aac9f8ca73e8aaec10d609d5004a5db89c5f"
+    },
+    "CO": {
+      "bytes": 565714,
+      "rows": 1908,
+      "sha256": "1e438d689992eca976b82a40c98e5671652923a9370a5bb65a1c61d8d101a6a1"
+    },
+    "FL": {
+      "bytes": 89839,
+      "rows": 306,
+      "sha256": "0eb19c58265379d30c89f240f76ad3ed5bf4fb14672a28e81970f8c97165701f"
+    },
+    "GA": {
+      "bytes": 138166,
+      "rows": 469,
+      "sha256": "4a9a73a6453aa90e94da0693a1e90c1c548ea7fd24d974c1a1c3f3726898a33f"
+    },
+    "HI": {
+      "bytes": 38376,
+      "rows": 130,
+      "sha256": "f75cc9bbe7219b0b583da696c29f139a9b845c6eded3276d2152938fe1f046ae"
+    },
+    "IA": {
+      "bytes": 1400137,
+      "rows": 4713,
+      "sha256": "e58512527adc807c5bf8f68dc48c78a0c3d975a4c7feaf9f9ba0d954fff2c49e"
+    },
+    "ID": {
+      "bytes": 264362,
+      "rows": 896,
+      "sha256": "0a3adaa93964cd30f92e5d0001d9720651151f92af14b0b2b63331a43b11878e"
+    },
+    "IL": {
+      "bytes": 709895,
+      "rows": 2391,
+      "sha256": "63f0c521f24a587e1e1513a37d0a0620b8b4a11669fc74fefc2f4e610062477c"
+    },
+    "IN": {
+      "bytes": 274217,
+      "rows": 924,
+      "sha256": "fb12408c9583e66d38bd998093430f4a13988efa413e857fe8abb4cf9831ed7a"
+    },
+    "KS": {
+      "bytes": 906119,
+      "rows": 3056,
+      "sha256": "44d2caff3d608d51ec0d9f4a9fc92c021ae36b985515df49012eae3670892067"
+    },
+    "KY": {
+      "bytes": 131497,
+      "rows": 445,
+      "sha256": "b00ad1ccb1f425182ce915aa3e07f85f2a6652a3f9f805e56dba24027189152d"
+    },
+    "LA": {
+      "bytes": 288293,
+      "rows": 973,
+      "sha256": "23e04ceccead450af4a6da1a9cde9657d95a3715077e7b186f9bb903736a1391"
+    },
+    "MA": {
+      "bytes": 30817,
+      "rows": 103,
+      "sha256": "ba1b4b886440516bfa776404e6e813a2222d34bb4134838b757d0758f98c9a14"
+    },
+    "ME": {
+      "bytes": 380192,
+      "rows": 1280,
+      "sha256": "dbd21cf12341486ee2d7d049ef37538bf52d19da4043df5d45abf39b9a467534"
+    },
+    "MI": {
+      "bytes": 279630,
+      "rows": 943,
+      "sha256": "1a646d76ef42c3b7f047c6d4b2b9b190d1a0a7bb73d3a9daa45f7952149cc186"
+    },
+    "MN": {
+      "bytes": 870715,
+      "rows": 2939,
+      "sha256": "9c50c60a2648d0a0ea1bcb670068c128d8fc4ca767ee1b6a55828c7e5f500a2f"
+    },
+    "MO": {
+      "bytes": 462530,
+      "rows": 1560,
+      "sha256": "7e328478bf9779bb3b07da36462ec648c308ba25627b04aaeb4344f1def56dbb"
+    },
+    "MS": {
+      "bytes": 244336,
+      "rows": 831,
+      "sha256": "abf837957eca70824c99b85fbd788c35236360c17f9eb2430b352d78cd5d6124"
+    },
+    "MT": {
+      "bytes": 826486,
+      "rows": 2781,
+      "sha256": "7a0b4575eb816a8dbf1179f11ea6b5859ab685dd515dcecddc0c425c80930429"
+    },
+    "NC": {
+      "bytes": 128854,
+      "rows": 437,
+      "sha256": "bb5f3f95b88624233f5908dc3e74ad9efcfe606259e1d136c9ea0fe76c7161c2"
+    },
+    "ND": {
+      "bytes": 562752,
+      "rows": 1895,
+      "sha256": "3369919bd8eea15614dd69d881e2e9423d851ffb7b92f2696334f48de2a41140"
+    },
+    "NE": {
+      "bytes": 750545,
+      "rows": 2538,
+      "sha256": "8bbee428d54f96573ac2fb35fcfc7d6a359cccb404aad5e130ad41a8643d0cee"
+    },
+    "NH": {
+      "bytes": 176512,
+      "rows": 594,
+      "sha256": "26afcf5ee71b148c8ff6055c4cb73a5dc878bfe333ae6f59a1e1520ec2ea2a1b"
+    },
+    "NM": {
+      "bytes": 91478,
+      "rows": 308,
+      "sha256": "bef7ff979b673283068c7e251d82a64fc9db69d8333da724d376d859174d0a6f"
+    },
+    "NV": {
+      "bytes": 117475,
+      "rows": 396,
+      "sha256": "6e168c4aeccd22be8408426253e88c8844c94a0a1cd2be09476973baa05de5bf"
+    },
+    "NY": {
+      "bytes": 117615,
+      "rows": 399,
+      "sha256": "9993e716741eda0ac66888583cc88c6c3f1f15d4e3ab5d4a5757b974f7db49f7"
+    },
+    "OH": {
+      "bytes": 165666,
+      "rows": 558,
+      "sha256": "c6d6d293b04a99d5651e453f859da87b0b0609094827cf5383b6e919109076b9"
+    },
+    "OK": {
+      "bytes": 609283,
+      "rows": 2051,
+      "sha256": "909be778a692f37a19fa5453e80da64f6c768644a9fe0443fb1b5ba6ab3e70e2"
+    },
+    "OR": {
+      "bytes": 388773,
+      "rows": 1304,
+      "sha256": "35e2fe4780fc4cfb9cf9b090083b07a341eafbab6ac531141ea74a68eae1ce50"
+    },
+    "PA": {
+      "bytes": 223610,
+      "rows": 754,
+      "sha256": "8756590c274fdf4d5cc10ea29e14a9caa4844d64c9ca79f961d95414981db004"
+    },
+    "SC": {
+      "bytes": 65610,
+      "rows": 223,
+      "sha256": "fdb4f67d854b70218af110fc6f719e5e986014b5bea9ec918c8a51369d862f40"
+    },
+    "SD": {
+      "bytes": 430656,
+      "rows": 1452,
+      "sha256": "ead7e579213336331c8ee9a9540d2be623d416525dbf83ab676f290916218952"
+    },
+    "TN": {
+      "bytes": 114618,
+      "rows": 390,
+      "sha256": "42b1e3559f7a0f5c6e83afba3649e1d9ea017cc91ea3bf717abdc436065036a6"
+    },
+    "TX": {
+      "bytes": 846604,
+      "rows": 2858,
+      "sha256": "aece39903d5662f9e5a15a6bddf959299291fe0b6109e0c46c5e0cf665536129"
+    },
+    "UT": {
+      "bytes": 97562,
+      "rows": 328,
+      "sha256": "889fce83b0a5a636e9560af58f0ee8f78f8f6afcf4d7c316e3105d47e33872dc"
+    },
+    "VA": {
+      "bytes": 49952,
+      "rows": 169,
+      "sha256": "7b0387649eeefe8ede4390626c30aebdca08724b4b00071ce7866c04e159ed7f"
+    },
+    "VT": {
+      "bytes": 173071,
+      "rows": 584,
+      "sha256": "8185d2675b9b2cefd8e04c574d5700d7cdd13f9c826610ae2cab120d28434786"
+    },
+    "WA": {
+      "bytes": 855045,
+      "rows": 2874,
+      "sha256": "1e4153b977a9f405eab86ed35f567881483bff8945a802ab4cff0180d7540578"
+    },
+    "WI": {
+      "bytes": 871728,
+      "rows": 2929,
+      "sha256": "634cae5b286f48ce12d8a60001f1b8eca9ddd441948496879b59eed895d4ac34"
+    },
+    "WV": {
+      "bytes": 237436,
+      "rows": 801,
+      "sha256": "9e77e54352fb0776697046ceaf4898a932c045a39bb24e806e3b1bbb24147f8c"
+    },
+    "WY": {
+      "bytes": 322235,
+      "rows": 1085,
+      "sha256": "62b4cb015c16d8ffe4af2f7fd290d1b5f7ba00cb521f8e392bf83a775a40f47f"
+    }
+  },
+  "source": {
+    "archive_run": 46861324934,
+    "directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+    "fields": [
+      "source_ordinal",
+      "reported_ccn",
+      "survey_event",
+      "survey_date",
+      "reported_state",
+      "state_status",
+      "survey_type",
+      "survey_type_status",
+      "deficiency_tag",
+      "tag_type",
+      "tag_type_status",
+      "row_kind",
+      "directory_association",
+      "candidate_directory_state"
+    ],
+    "prior_reduced_manifest_sha256": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5",
+    "prior_reduced_source_sha256": "ba7884671a35de85271db27693b1440f1086b75c1d57bc539e9a501975820400",
+    "publisher_edition_date": null,
+    "report_url": "https://qcor.cms.gov/CAH_2567_Reports",
+    "source_capture": "2026-12-02T10:29:02.164204+00:00",
+    "source_id": "FS-023",
+    "source_key": "cms-qcor-cah-structured-fields",
+    "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+    "source_url": "https://qcor.cms.gov/downloadCAH2567",
+    "source_use_scope": "Official published CAH 2567 structured factual fields only: CCN, state, event, date, recognized survey type, tag code/type and derived dispositions. Unknown survey-type values withheld. No narratives, descriptions, names, addresses, third-party documents or government endorsement."
+  },
+  "summary": {
+    "association_states": {
+      "no_ccn_candidate": 2205,
+      "one_exact_ccn_state_candidate": 54021
+    },
+    "confirmed_property_links": 0,
+    "confirmed_provider_links": 0,
+    "correction_fields_present": false,
+    "distinct_exact_directory_candidates": 1326,
+    "distinct_provider_keys": 1407,
+    "distinct_reported_ccn_state_contexts": 1407,
+    "event_keys_with_nonmemo_tags": 7831,
+    "event_keys_without_nonmemo_tags": 2887,
+    "historical_reduced_comparison": {
+      "exact_reduced_tuple_multiset_overlap": 56226,
+      "new_observations": 56226,
+      "new_only_tuple_occurrences": 0,
+      "new_reduced_rows_sha256": "06854f6b8dd1d79cdda130a692ea02608ea18c24e2f21ee2b337e2333ab648a0",
+      "prior_observations": 56226,
+      "prior_only_tuple_occurrences": 0,
+      "prior_reduced_rows_sha256": "06854f6b8dd1d79cdda130a692ea02608ea18c24e2f21ee2b337e2333ab648a0",
+      "same_ordinal_reduced_tuple_matches": 56226,
+      "same_raw_workbook": false,
+      "same_reduced_ordinal_population": true
+    },
+    "names_addresses_narratives_retained": 0,
+    "recognized_survey_types": {
+      "complaint": 7733,
+      "standard": 46144
+    },
+    "recognized_tag_types": {
+      "condition": 2158,
+      "memo": 7675,
+      "standard": 46393
+    },
+    "reported_state_counts": {
+      "AK": 475,
+      "AL": 236,
+      "AR": 1105,
+      "AZ": 705,
+      "CA": 2130,
+      "CO": 1908,
+      "FL": 306,
+      "GA": 469,
+      "HI": 130,
+      "IA": 4713,
+      "ID": 896,
+      "IL": 2391,
+      "IN": 924,
+      "KS": 3056,
+      "KY": 445,
+      "LA": 973,
+      "MA": 103,
+      "ME": 1280,
+      "MI": 943,
+      "MN": 2939,
+      "MO": 1560,
+      "MS": 831,
+      "MT": 2781,
+      "NC": 437,
+      "ND": 1895,
+      "NE": 2538,
+      "NH": 594,
+      "NM": 308,
+      "NV": 396,
+      "NY": 399,
+      "OH": 558,
+      "OK": 2051,
+      "OR": 1304,
+      "PA": 754,
+      "SC": 223,
+      "SD": 1452,
+      "TN": 390,
+      "TX": 2858,
+      "UT": 328,
+      "VA": 169,
+      "VT": 584,
+      "WA": 2874,
+      "WI": 2929,
+      "WV": 801,
+      "WY": 1085
+    },
+    "row_kinds": {
+      "memo": 10667,
+      "nonmemo_tag": 45559
+    },
+    "source_scoped_event_keys": 10718,
+    "stored_rows": 56226,
+    "survey_date_max": "2026-09-10",
+    "survey_date_min": "2010-01-04",
+    "survey_type_status": {
+      "recognized_literal": 53877,
+      "unqualified_literal": 2349
+    }
+  }
+}

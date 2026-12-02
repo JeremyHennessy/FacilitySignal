@@ -159,6 +159,22 @@ try:
         opokey=oporows[0][1]
         opoexpected=[x for x in oporows if x[1]==opokey]
         opo_checks=[]
+        cahroot=ROOT/"web/cms-qcor-cah"
+        cahraw=(cahroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(cahraw).hexdigest()=="ee1bbc91c01ead95af58838a1d6c4733fdbd0aff5e91e5662441618cd8a3dd38"
+        cahmanifest=json.loads(cahraw);cahrows=[]
+        for st,pin in cahmanifest["shards"].items():
+            raw=(cahroot/"shards"/(st+".json")).read_bytes()
+            assert len(raw)==pin["bytes"] and hashlib.sha256(raw).hexdigest()==pin["sha256"]
+            rr=json.loads(raw)["rows"];assert len(rr)==pin["rows"]
+            cahrows.extend(rr)
+        assert len(cahrows)==56226 and len({x[0] for x in cahrows})==56226
+        cahsort=lambda rows: sorted(rows,key=lambda x:(-int(x[3].replace("-","")),x[0]))
+        cahknown=next(x for x in cahrows if x[12]=="one_exact_ccn_state_candidate" and x[6]=="complaint" and x[11]=="nonmemo_tag")
+        cahunmatched=next(x for x in cahrows if x[12]=="no_ccn_candidate")
+        cahunknown=next(x for x in cahrows if x[7]=="unqualified_literal")
+        cah_checks=[]
+
 
         certroot=ROOT/"web/cms-certification"
         certbytes=(certroot/"manifest.json").read_bytes()
@@ -444,7 +460,7 @@ try:
             assert page.get_by_role("heading",name="60 matching source entries",exact=True).count()==1
             page.goto(BASE+"#sources?status=no_projection");ready("sources")
             assert page.get_by_role("heading",name="121 matching source entries",exact=True).count()==1
-            assert register["archive_checkpoint"]["publisher_releases"]==85 and register["archive_checkpoint"]["payloads"]==288 and register["archive_checkpoint"]["observations"]==118225383
+            assert register["archive_checkpoint"]["publisher_releases"]==86 and register["archive_checkpoint"]["payloads"]==290 and register["archive_checkpoint"]["observations"]==118281609
             page.goto(BASE+"#sources?id=FS-021");ready("sources")
             opo=page.locator("tbody tr").filter(has_text="cms-qcor-opo-2567")
             assert opo.count()==1 and opo.locator("td").nth(2).inner_text()=="917" and opo.locator("td").nth(4).inner_text()=="46798177518"
@@ -452,6 +468,11 @@ try:
             assert page.get_by_text("Private archive evidence does not grant public row redistribution.",exact=True).count()==1
             page.get_by_role("heading",name="Pinned receipt evidence",exact=True).evaluate("(e)=>e.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'})")
             capture("source-register-fs021-detail")
+            page.goto(BASE+"#sources?id=FS-023");ready("sources")
+            assert page.locator("tbody tr").filter(has_text="cms-qcor-cah-structured-fields").count()==1
+            assert page.locator("tbody tr").filter(has_text="cms-qcor-cah-structured-fields").locator("td").nth(2).inner_text()=="56,226"
+            assert page.get_by_text("not 112,452 distinct findings",exact=False).count()==1
+            page.get_by_role("heading",name="Pinned receipt evidence",exact=True).scroll_into_view_if_needed();capture("source-register-fs023-detail")
             page.goto(BASE+"#sources?id=FS-181");ready("sources")
             fs181=page.locator("tbody tr").filter(has_text="cms-public-certification-notices")
             assert fs181.count()==1 and fs181.locator("td").nth(2).inner_text()=="382" and fs181.locator("td").nth(4).inner_text()=="46779601739"
@@ -803,7 +824,9 @@ try:
                     assert row["source_id"]==sid and row["source_ccn"]==ecc and row["source_state"]==""
                     assert [row[k] for k in esrc["fields"]]==[csv_value(v) for v in original]
                 ed.scroll_into_view_if_needed();capture("extension-qcor-"+sid)
-                if erec["directory_candidates"]:
+                if sid=="FS-023":
+                    assert page.get_by_role("link",name="Research structured CAH surveys",exact=True).count()==1
+                elif erec["directory_candidates"]:
                     family,st=erec["directory_candidates"][0]
                     page.goto(BASE+"#facility?"+urlencode({"source":family,"state":st,"ccn":ecc}));ready("facility")
                     esec=page.locator("#extension-qcor-history[data-ready=true]")
@@ -953,6 +976,79 @@ try:
             page.unroute(pattern)
             opo_checks.append({"width":width,"all_row_csv_parity":True,"filtered_export":True,"registry_dossier":True,"pagination":True,"state_date_export":True,"invalid_date_rejected":True,"empty_and_corrupt_rejected":True})
 
+
+            # CAH enrichment: source-native state/date/type/tag scopes and historical candidate dossier.
+            st=cahknown[4];state_rows=cahsort([x for x in cahrows if x[4]==st])
+            page.goto(BASE+"#cah-regulatory");ready("cah-regulatory")
+            sec=page.locator("#cah-history[data-ready=true]")
+            sec.locator("select[name=state]").select_option(st)
+            sec.get_by_role("button",name="Apply CAH filters").click();ready("cah-regulatory")
+            sec=page.locator("#cah-history[data-ready=true]");detail=sec.locator("#cah-results")
+            assert detail.get_by_text(f"{len(state_rows):,} matching historical CAH observations.",exact=True).count()==1
+            assert detail.locator("tbody tr").count()==min(25,len(state_rows))
+            assert detail.locator("tbody tr").first.locator("td").first.inner_text()==str(state_rows[0][0])
+            with page.expect_download() as dl:detail.get_by_role("button",name="Export matching CAH observations").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:exported=list(csv.DictReader(f))
+            assert len(exported)==len(state_rows)
+            for row,raw in zip(exported,state_rows):
+                assert row["source_id"]=="FS-023" and row["source_sha256"]==cahmanifest["source"]["source_sha256"] and row["prior_reduced_source_sha256"]==cahmanifest["source"]["prior_reduced_source_sha256"]
+                assert [row[k] for k in cahmanifest["source"]["fields"]]==[csv_value(v) for v in raw]
+            sec.locator("form").scroll_into_view_if_needed();capture("cah-filters")
+            detail.locator(".table-scroll").scroll_into_view_if_needed();capture("cah-lookup")
+            if len(state_rows)>25:
+                detail.get_by_role("button",name="Next",exact=True).click()
+                assert detail.locator("tbody tr").first.locator("td").first.inner_text()==str(state_rows[25][0])
+            sec.locator("select[name=type]").select_option("complaint")
+            sec.locator("select[name=kind]").select_option("nonmemo_tag")
+            sec.locator("input[name=from]").fill(cahknown[3]);sec.locator("input[name=to]").fill(cahknown[3])
+            sec.locator("input[name=q]").fill(cahknown[8])
+            sec.get_by_role("button",name="Apply CAH filters").click();ready("cah-regulatory")
+            detail=page.locator("#cah-results")
+            expected=cahsort([x for x in state_rows if x[6]=="complaint" and x[11]=="nonmemo_tag" and x[3]==cahknown[3] and x[8]==cahknown[8]])
+            assert len(expected)>0
+            assert detail.locator("tbody tr").count()==min(25,len(expected))
+            with page.expect_download() as dl:detail.get_by_role("button",name="Export matching CAH observations").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:filtered=list(csv.DictReader(f))
+            assert [int(x["source_ordinal"]) for x in filtered]==[x[0] for x in expected]
+            page.goto(BASE+"#cah-regulatory?"+urlencode({"state":st,"ccn":cahknown[1]}));ready("cah-regulatory")
+            detail=page.locator("#cah-results")
+            detail.get_by_role("link",name=cahknown[1],exact=True).first.click();ready("facility")
+            sec=page.locator("#cah-history[data-ready=true]");detail=sec.locator("#cah-results")
+            expected=cahsort([x for x in state_rows if x[1]==cahknown[1] and x[12]=="one_exact_ccn_state_candidate"])
+            assert detail.locator("tbody tr").count()==min(25,len(expected))
+            assert page.locator("#extension-qcor-history").count()==0
+            assert sec.get_by_role("link",name="Prior reduced CAH edition",exact=True).count()==1
+            detail.locator(".table-scroll").scroll_into_view_if_needed();capture("cah-dossier")
+            with page.expect_download() as dl:detail.get_by_role("button",name="Export matching CAH observations").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:dossier=list(csv.DictReader(f))
+            assert [int(x["source_ordinal"]) for x in dossier]==[x[0] for x in expected]
+            page.get_by_role("link",name="Back to research",exact=True).click();ready("cah-regulatory")
+            page.goto(BASE+"#cah-regulatory?"+urlencode({"state":cahunmatched[4],"q":str(cahunmatched[0]),"association":"no_ccn_candidate"}));ready("cah-regulatory")
+            detail=page.locator("#cah-results")
+            assert detail.locator("tbody tr").count()==1 and detail.locator("tbody a").count()==0
+            assert detail.get_by_text("No directory CCN candidate",exact=True).count()==1
+            page.goto(BASE+"#cah-regulatory?"+urlencode({"state":cahunknown[4],"q":str(cahunknown[0]),"type":"unqualified_literal"}));ready("cah-regulatory")
+            detail=page.locator("#cah-results");assert detail.locator("tbody tr").count()==1
+            assert detail.get_by_text("Withheld unqualified type",exact=True).count()==1
+            page.goto(BASE+"#cah-regulatory?"+urlencode({"state":st,"q":"NO-SUCH-CAH"}));ready("cah-regulatory")
+            assert page.locator("#cah-results tbody tr").count()==0 and page.locator("#cah-results").get_by_role("button",name="Export matching CAH observations").is_disabled()
+            page.goto(BASE+"#cah-regulatory?"+urlencode({"state":st,"from":"2025-01-01","to":"2024-01-01"}));ready("cah-regulatory")
+            assert page.locator("#cah-results").get_by_text("Enter a valid survey date range.",exact=True).count()==1
+            if width==1440:
+                page.goto(BASE+"#cah-regulatory?run=1");ready("cah-regulatory")
+                assert page.locator("#cah-results").get_by_text("56,226 matching historical CAH observations.",exact=True).count()==1
+                with page.expect_download() as dl:page.locator("#cah-results").get_by_role("button",name="Export matching CAH observations").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:national=list(csv.DictReader(f))
+                assert [int(x["source_ordinal"]) for x in national]==[x[0] for x in cahsort(cahrows)]
+                capture("cah-national")
+            page.goto(BASE+"#cah-regulatory?state="+st);ready("cah-regulatory")
+            pattern="**/web/cms-qcor-cah/shards/"+st+".json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.reload();ready("cah-regulatory")
+            assert page.locator("#cah-history[data-ready=error]").count()==1 and page.locator("#cah-results").count()==0
+            page.unroute(pattern)
+            cah_checks.append({"width":width,"state_csv_parity":True,"type_tag_date_export":True,"exact_dossier":True,"unmatched_and_unknown":True,"empty_and_invalid_date":True,"corrupt_shard_rejected":True,"national_export":width==1440})
+
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -961,6 +1057,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

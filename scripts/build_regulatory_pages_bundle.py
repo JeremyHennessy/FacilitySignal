@@ -20,11 +20,12 @@ HPT_PIN = ROOT / "research/regulatory_blob_delivery_hpt_receipt_20261201.json"
 CMP_PIN = ROOT / "research/regulatory_blob_delivery_cmp_receipt_20261201.json"
 PUBLIC_NOTICE_PIN = ROOT / "research/regulatory_blob_delivery_public_notice_receipt_20261202.json"
 OPO_PIN = ROOT / "research/regulatory_blob_delivery_opo_receipt_20261202.json"
+CAH_PIN = ROOT / "research/regulatory_blob_delivery_cah_receipt_20261202.json"
 
 
 def edition_pin(edition):
-    require(edition in ("initial", "emtala", "hpt", "cmp", "public-notice", "opo"), "unqualified release edition")
-    return {"initial": PIN, "emtala": EMTALA_PIN, "hpt": HPT_PIN, "cmp": CMP_PIN, "public-notice": PUBLIC_NOTICE_PIN, "opo": OPO_PIN}[edition]
+    require(edition in ("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah"), "unqualified release edition")
+    return {"initial": PIN, "emtala": EMTALA_PIN, "hpt": HPT_PIN, "cmp": CMP_PIN, "public-notice": PUBLIC_NOTICE_PIN, "opo": OPO_PIN, "cah": CAH_PIN}[edition]
 APP = {"index.html", "web/pages.js", "web/pages.css",
        "product/index.html", "product/product.css", "product/product.js"}
 DATA = {"web/" + k + ".json" for k in (
@@ -119,7 +120,7 @@ def main():
     p.add_argument("--restored", type=Path)
     p.add_argument("--restore-receipt", type=Path)
     p.add_argument("--verify", action="store_true")
-    p.add_argument("--edition", choices=("initial", "emtala", "hpt", "cmp", "public-notice", "opo"), default="initial")
+    p.add_argument("--edition", choices=("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah"), default="initial")
     args = p.parse_args()
     if args.verify:
         require(args.restored is None and args.restore_receipt is None, "verify only")

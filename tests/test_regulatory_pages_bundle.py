@@ -251,5 +251,52 @@ class RegulatoryPagesBundleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.blob.validate_index(idx)
 
+    def test_cah_edition_requires_complete_prior_families_and_exact_mirrors(self):
+        idx = json.loads((self.restored / "regulatory-release-index.json").read_text())
+        for name, attribute in ((m.blob.EMTALA_NAME, "EMTALA_SPEC"),
+                                (m.blob.HPT_NAME, "HPT_SPEC"),
+                                (m.blob.CMP_NAME, "CMP_SPEC"),
+                                (m.blob.PUBLIC_NOTICE_NAME, "PUBLIC_NOTICE_SPEC"),
+                                (m.blob.OPO_NAME, "OPO_SPEC"),
+                                (m.blob.CAH_NAME, "CAH_SPEC")):
+            extra = self.restored / "web" / name
+            (extra / "shards").mkdir(parents=True)
+            raw = m.blob.a.encode({"observations": [name]})
+            (extra / "shards/AA-1.json").write_bytes(raw)
+            manifest = m.blob.a.encode({"shards": {"AA-1": {"bytes": len(raw), "sha256": m.blob.digest(raw)}}})
+            (extra / "manifest.json").write_bytes(manifest)
+            idx["packs"][name] = {
+                "archive": {"path": name + ".zip", "bytes": 1, "sha256": "a"*64},
+                "qualification": {"manifest_sha256": m.blob.digest(manifest),
+                                  "source_observations": 1, "shards": 1, "summary": {}}}
+            idx["source_observations"] += 1
+            idx["shards"] += 1
+            p = patch.object(m.blob, attribute, (m.blob.digest(manifest), 1, "unused", "unused", 1))
+            p.start()
+            self.addCleanup(p.stop)
+            if name != m.blob.CAH_NAME:
+                shutil.copytree(extra, self.checkout / "web" / name)
+        encoded = m.blob.a.encode(idx)
+        (self.restored / "regulatory-release-index.json").write_bytes(encoded)
+        rec = json.loads(self.receipt.read_text())
+        rec.update(release=m.blob.digest(encoded), source_observations=8, shards=7)
+        self.receipt.write_bytes(m.blob.a.encode(rec))
+        self.pin.write_bytes(m.blob.a.encode({**rec, "independent_restore": rec}))
+        with self.assertRaises((ValueError, FileNotFoundError)):
+            self.build()
+        self.assertFalse(self.stage.exists())
+        shutil.copytree(self.restored / "web" / m.blob.CAH_NAME, self.checkout / "web" / m.blob.CAH_NAME)
+        out = self.build()
+        self.assertEqual(out["regulatory_files"], 14)
+        self.assertEqual(out["source_observations"], 8)
+        self.assertEqual(m.verify(self.stage, self.manifest), out)
+        self.assertEqual(m.edition_pin("cah"), m.CAH_PIN)
+        self.assertNotEqual(m.edition_pin("cah"), m.edition_pin("opo"))
+        del idx["packs"][m.blob.CMP_NAME]
+        idx["source_observations"] -= 1
+        idx["shards"] -= 1
+        with self.assertRaises(ValueError):
+            m.blob.validate_index(idx)
+
 if __name__ == "__main__":
     unittest.main()

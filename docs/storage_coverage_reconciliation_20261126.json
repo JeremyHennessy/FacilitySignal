@@ -453,7 +453,7 @@
       "source": "Critical access hospital 2567",
       "priority": "P0",
       "historical_status": "ephemeral_projection_qualified",
-      "qualification": "ephemeral_projection_qualified",
+      "qualification": "private_cah_structured_projection_qualified",
       "storage": "extension_private_projection",
       "evidence": [
         {
@@ -463,9 +463,16 @@
           "observations": 56226,
           "layer": "extension",
           "receipt_run": 45848914611
+        },
+        {
+          "key": "cms-qcor-cah-structured-fields",
+          "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+          "kind": "publisher",
+          "observations": 56226,
+          "receipt_run": 46861324934
         }
       ],
-      "limit": "Pinned private extension; prior ephemeral label is historical.",
+      "limit": "Two retained CAH editions cover the same 56,226 reduced observations, not 112,452 distinct findings. The enriched structured edition retains reported state, survey type and tag code/type, with 2,349 unqualified survey-type values withheld. 1,326 exact historical hospital-directory candidate keys; no confirmed provider or property links. Memo rows are not citations. No correction fields, descriptions or narratives retained. Separate factual public projection and ten-family Blob delivery verified; private archival does not grant broader reuse.",
       "blocked": false,
       "raw_original_retention": "not_established_by_this_ledger",
       "public_row_redistribution": "not_granted_by_private_archive"
@@ -3583,16 +3590,6 @@
         "observations": 198,
         "receipt_run": 46826418043
       }
-    },
-    {
-      "storage": "additional_private_publisher_projection",
-      "evidence": {
-        "key": "cms-qcor-cah-structured-fields",
-        "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
-        "kind": "publisher",
-        "observations": 56226,
-        "receipt_run": 46861324934
-      }
     }
   ],
   "public_and_research_evidence": {
@@ -3607,10 +3604,10 @@
     },
     "limit": "Historical pack parity and pinned evidence inventory; not an ordinary-live browser check or new publication."
   },
-  "baseline_commit": "930d4b217b8e29298430b2bf88ad4a85d7ae8893",
+  "baseline_commit": "8342727a18c8bd03c20efc2ac31cb561eb97a263",
   "input_git_blob_shas": {
     "research/facilitysignal_source_register_v0.2.json": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "research/coverage_status.json": "67c413323c78ae6450ca90af13cb3ad12cd92032",
+    "research/coverage_status.json": "e44a7da36639f6e57996f7e7c7fda3051f045fea",
     "research/azure_archive_inventory_20261126.json": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
     "research/private_source_register_receipt_map_20261126.json": "9adb7b3dc4e3c0976bea3488c90aae07b6eb16de",
     "research/snapshot_release_20261125.json": "9162fbdcc3ee591b63429df3279cdf11a8ddf125",
@@ -3618,7 +3615,7 @@
     "research/azure_extension_recovery_pin_20261126.json": "1ffce7f894fae7589b4072e6c234292295ffd342",
     "research/procurement_awards_audit_20261126.json": "6542d9c74741b26d402c8f2bcfabdf609e290b4f"
   },
-  "offline_validation_checks": "288-file consolidated metadata audit PASS (46860475497/job 143388351822); independently downloaded receipt artifact 15594740347 checksum verified. Exact WA DSHS archive delta reconciled as additional private publisher projection; do not map to restricted DOH sources. Original register IDs, historical totals and source-use holds preserved; no public row promotion.",
+  "offline_validation_checks": "290-file consolidated metadata audit PASS (46864397610/job 143402075877), independently downloaded checksum-verified receipt 15595441596. FS-023 retains both exact overlapping editions under one source ID; no double count of unique events, no broader publication grant or property inference. All historical audits and source holds preserved.",
   "supplemental_discovery_entries": 5,
   "supplemental_discovery_sources": [
     {
