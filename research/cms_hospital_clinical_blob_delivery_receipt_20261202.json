@@ -1,0 +1,62 @@
+{
+  "format_version": 1,
+  "scope": "Thirteen immutable delivery packs; fifteen clinical source populations retain separate hospital and benchmark grains. Counts overlap and are not unique inspections, providers or patients.",
+  "clinical_dataset_count": 15,
+  "clinical_manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+  "clinical_source_rows": 511180,
+  "inventory": {
+    "files": 14,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 14
+    }
+  },
+  "prior_twelve_zip_hashes_unchanged": true,
+  "prior_release": "6858b25046806513d4b8020dfd2e93c9554bfee33032db838f10b5b27330a436",
+  "public_promotion": false,
+  "publisher_downloads": 0,
+  "receipt_sha256": "d1a764dfae70a8c834020582be89dffe636cc6b72b481a7229207ad0907c8ff0",
+  "release": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+  "shards": 2250,
+  "source_observations": 3655919,
+  "status": "PASS",
+  "independent_restore": {
+    "clinical_dataset_count": 15,
+    "clinical_manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+    "clinical_source_rows": 511180,
+    "inventory": {
+      "files": 14,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 14
+      }
+    },
+    "prior_twelve_zip_hashes_unchanged": true,
+    "prior_release": "6858b25046806513d4b8020dfd2e93c9554bfee33032db838f10b5b27330a436",
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt_sha256": "d1a764dfae70a8c834020582be89dffe636cc6b72b481a7229207ad0907c8ff0",
+    "release": "1a9e2dca9d528767842a77eb0b638d44d89427a6558d19be084534747a2cfbb4",
+    "shards": 2250,
+    "source_observations": 3655919,
+    "status": "PASS"
+  },
+  "workflow_run": 46922565952,
+  "archive_job": 143608481261,
+  "readback_job": 143610376609,
+  "archive_artifact": {
+    "id": 15629951284,
+    "sha256": "da5ff384b9b3302627ad5db15fdb284f21da6dec2e056633b53edb6bc48777ea"
+  },
+  "readback_artifact": {
+    "id": 15629182135,
+    "sha256": "f8282d82447eba1cb8157333551c9181a3c95c89f24919de77e9b3c0426645d0"
+  },
+  "candidate_commit": "a272266346a8b93a07e2906f25d77b364ca68b10",
+  "archive_main_commit": "e1f39b976c46f0a5fc8fab0dacde6509a1893c40",
+  "artifact_bytes_independently_verified": true
+}
