@@ -117,6 +117,27 @@ try:
         hcabsent=next(x for x in hgrows if (x[2],x[1]) not in hckeys)
         hcrefs={k:hcdecode(k+"-all") for k in ("state","national","dates","footnote")}
         hcchecks=[]
+        # Independent source-pack oracle: all 15 populations, all shard hashes, exact literal row fields.
+        clroot=ROOT/"web/cms-hospital-clinical";clraw=(clroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(clraw).hexdigest()=="d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97"
+        clm=json.loads(clraw);clfields={k:[f["field"] for f in s["fields"]] for k,s in clm["sources"].items()}
+        def cldecode(name):
+            p=clm["shards"][name];raw=(clroot/"shards"/(name+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==p["sha256"] and len(raw)==p["bytes"]
+            d=json.loads(raw);assert len(d["rows"])==p["rows"] and d["dataset"]==p["dataset"]
+            return [(x[0],[d["dictionary"][i] for i in x[1:]]) for x in d["rows"]]
+        cltotals={k:0 for k in clfields};clkeys={k:set() for k in clfields if k.endswith("-hospital")}
+        for name,pin in clm["shards"].items():
+            rows=cldecode(name);k=pin["dataset"];cltotals[k]+=len(rows)
+            if k in clkeys:clkeys[k].update((v[4].strip().upper(),v[0].strip().upper()) for _,v in rows)
+        assert len(clfields)==15 and sum(cltotals.values())==511180 and len(clm["shards"])==290
+        assert all(cltotals[k]==clm["summary"][k]["rows"] and "Telephone Number" not in clfields[k] for k in clfields)
+        assert all(len(v)==clm["summary"][k]["distinct_exact_directory_candidates"] for k,v in clkeys.items())
+        clstate="AK";clccn=next(c for s,c in sorted(set.intersection(*clkeys.values())) if s==clstate)
+        clhospital={k:cldecode(k+"-"+clstate) for k in clkeys}
+        clbench={k:cldecode(k+"-all") for k in clfields if k not in clkeys}
+        clabsent=next(x for x in hgrows if (x[2],x[1]) not in clkeys["complications-hospital"])
+        clchecks=[]
         emroot=ROOT/"web/cms-qcor-emtala"
         emraw=(emroot/"manifest.json").read_bytes()
         assert hashlib.sha256(emraw).hexdigest()=="3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713"
@@ -1275,6 +1296,48 @@ try:
                 with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
                 assert [(int(x["Source ordinal"]),[x[k] for k in hcfields["hospital"]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in hcstate_rows]
             hcchecks.append({"width":width,"hospital_dossier":True,"all_21_fields_display_and_export":True,"four_reference_and_benchmark_exports":True,"unmatched_provider":True,"corrupt_shard_rejected":True,"state_population_export":width==1440})
+            # Native clinical acceptance: all five hospital categories and ten distinct benchmark datasets.
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":clstate,"ccn":clccn}));ready("facility")
+            clsec=page.locator("#hospital-clinical[data-ready=true]");clsec.wait_for(timeout=30000)
+            for kind in clhospital:
+                clsec.locator("select[name=clinical_category]").select_option(kind)
+                detail=clsec.locator('#clinical-dossier-content[data-ready=true][data-kind="'+kind+'"]');detail.wait_for(timeout=30000)
+                result=detail.locator("#clinical-dossier-results")
+                expected=[x for x in clhospital[kind] if x[1][0].strip().upper()==clccn]
+                assert expected and result.locator("tbody tr").count()==min(25,len(expected))
+                with page.expect_download() as dl:result.get_by_role("button",name="Export matching clinical source records").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                assert [(int(x["Source ordinal"]),[x[k] for k in clfields[kind]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in expected]
+                first=expected[0];result.get_by_role("button",name="View clinical source row "+str(first[0]),exact=True).click()
+                fields=result.locator(".clinical-row-details > section > .table-scroll tbody tr")
+                assert fields.count()==len(clfields[kind])
+                for i,v in enumerate(first[1]):
+                    cells=fields.nth(i).locator("td")
+                    assert cells.nth(0).inner_text()==clfields[kind][i]
+                    assert cells.nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+                result.locator(".clinical-row-details").scroll_into_view_if_needed();capture("clinical-detail-"+kind)
+                detail.locator("input[name=clinical_q]").fill("no-match-clinical-fixture")
+                detail.get_by_role("button",name="Apply clinical filters").click()
+                assert result.get_by_role("button",name="Export matching clinical source records").is_disabled()
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":clabsent[2],"ccn":clabsent[1]}));ready("facility")
+            assert page.locator("#hospital-clinical[data-ready=true]").get_by_text("No matching clinical source rows",exact=False).count()==1
+            for kind in clfields:
+                page.goto(BASE+"#hospital-clinical?"+urlencode({"kind":kind,"state":clstate if kind.endswith(("-state","-hospital")) else ""}));ready("hospital-clinical")
+                result=page.locator("#clinical-research-results")
+                expected=clhospital[kind] if kind in clhospital else [x for x in clbench[kind] if not kind.endswith("-state") or x[1][clfields[kind].index("State")]==clstate]
+                assert result.locator("tbody tr").count()==min(25,len(expected))
+                if width==1440 or kind not in clhospital:
+                    with page.expect_download() as dl:result.get_by_role("button",name="Export matching clinical source records").click()
+                    with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                    assert [(int(x["Source ordinal"]),[x[k] for k in clfields[kind]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in expected]
+                result.scroll_into_view_if_needed();capture("clinical-research-"+kind)
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":clstate,"ccn":clccn}));ready("facility")
+            bad="**/web/cms-hospital-clinical/shards/complications-hospital-"+clstate+".json?*"
+            page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
+            assert page.locator("#hospital-clinical[data-ready=error]").count()==1
+            assert page.locator("#hospital-hcahps[data-ready=true]").count()==1
+            page.unroute(bad)
+            clchecks.append({"width":width,"five_dossier_categories_exact_fields_and_exports":True,"fifteen_research_datasets":True,"ten_benchmark_exports":True,"five_full_state_hospital_exports":width==1440,"missing_provider":True,"corrupt_shard_rejected":True})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -1283,6 +1346,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
