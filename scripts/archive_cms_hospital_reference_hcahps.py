@@ -25,6 +25,7 @@ from build_combined import require, sha
 from scripts import archive_cms_hospital_general as h
 from scripts import azure_source_archive as storage, azure_verified_extension as ext
 from scripts.cms_hospital_clinical_specs import CLINICAL_SPECS, LIMIT as CLINICAL_LIMIT
+from scripts.cms_hospital_oas_specs import OAS_SPECS, LIMIT as OAS_LIMIT
 
 RELEASE="2026-11-12"
 IDENTITY=("Facility ID","Facility Name","Address","City/Town","State","ZIP Code","County/Parish","Telephone Number")
@@ -47,7 +48,7 @@ def canonical(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=True,separators=(",",":"))
 
 def scope(which):
-    key,ident,fields,n,grain=SPECS[which] if which in SPECS else CLINICAL_SPECS[which]
+    key,ident,fields,n,grain=SPECS[which] if which in SPECS else CLINICAL_SPECS[which] if which in CLINICAL_SPECS else OAS_SPECS[which]
     return key,ident,fields,n,grain
 
 def provider_grain(which):
@@ -87,12 +88,12 @@ def numeric_state(f,raw):
     v=raw.strip()
     if f=="Patient Survey Star Rating":
         return "qualified_star" if v in {"1","2","3","4","5"} else "unqualified_literal"
-    if f in ("HCAHPS Answer Percent","Survey Response Rate Percent"):
+    if f in ("HCAHPS Answer Percent","OAS CAHPS Answer Percent","Survey Response Rate Percent"):
         if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?",v):return "unqualified_literal"
         return "numeric_percent_0_100" if 0<=float(v)<=100 else "numeric_outside_percent_domain"
     if f=="Number of Completed Surveys":
         return "nonnegative_integer" if re.fullmatch(r"[0-9]+",v) else "unqualified_literal"
-    if f=="HCAHPS Linear Mean Value":
+    if f in ("HCAHPS Linear Mean Value","OAS CAHPS Linear Mean Value"):
         return "numeric_literal" if re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+)?",v) else "unqualified_literal"
     return status
 
@@ -108,6 +109,9 @@ def dates(values,fields):
 def association(which,v,keys):
     if not provider_grain(which):return (None,None,"not_provider_grain")
     ccn,st=v[0].strip().upper(),v[4].strip().upper()
+    if which=="oas-asc-facility":
+        if not re.fullmatch(r"[A-Z0-9]{10}",ccn) or not re.fullmatch(r"[A-Z]{2}",st):return (None,None,"unqualified_reported_key")
+        return (ccn,st,"asc_directory_not_qualified")
     if not re.fullmatch(r"[A-Z0-9]{6}",ccn) or not re.fullmatch(r"[A-Z]{2}",st):
         return (None,None,"unqualified_reported_key")
     return (ccn,st,"one_exact_ccn_state_candidate" if (ccn,st) in keys else "no_exact_ccn_state_candidate")
@@ -160,6 +164,7 @@ class Reconciliation:
         period=dates(v,self.fields)
         self.periods[period]+=1
         if "HCAHPS Measure ID" in self.fields:self.measure_ids.add(v[self.fields.index("HCAHPS Measure ID")])
+        elif "OAS CAHPS Measure ID" in self.fields:self.measure_ids.add(v[self.fields.index("OAS CAHPS Measure ID")])
         elif "Measure ID" in self.fields:self.measure_ids.add(v[self.fields.index("Measure ID")])
     def summary(self,expected,raw_retained):
         require(self.n==expected and self.n>0,"independent publisher row count")
@@ -174,7 +179,7 @@ class Reconciliation:
             "period_counts":[{"state":k[0],"start":k[1],"end":k[2],"rows":v} for k,v in sorted(self.periods.items(),key=lambda p:canonical(p[0]))],
             "distinct_measure_literals":len(self.measure_ids),
             "raw_csv_retained":raw_retained,"telephone_literals_retained":0,"patient_records_retained":0,
-            "confirmed_property_links":0,"public_promotion":False,"limits":CLINICAL_LIMIT if self.which in CLINICAL_SPECS else LIMIT}
+            "confirmed_property_links":0,"public_promotion":False,"limits":CLINICAL_LIMIT if self.which in CLINICAL_SPECS else OAS_LIMIT if self.which in OAS_SPECS else LIMIT}
 
 def table_read(db):
     return db.execute("SELECT source_ordinal,values_json,phone_present,ccn,state,association FROM observations ORDER BY source_ordinal")
@@ -276,7 +281,7 @@ def restore(store,national,which,digest,root,keys):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--dataset",choices=tuple(SPECS)+tuple(CLINICAL_SPECS),required=True)
+    p.add_argument("--dataset",choices=tuple(SPECS)+tuple(CLINICAL_SPECS)+tuple(OAS_SPECS),required=True)
     p.add_argument("--receipt",type=Path,required=True);p.add_argument("--restore-only",action="store_true")
     args=p.parse_args();stage="preflight"
     try:
@@ -285,7 +290,7 @@ def main():
         try:
             stage="archive_lookup";national=storage.national_manifest(store)
             store.private()
-            keys=directory_keys(store,national) if provider_grain(args.dataset) else set()
+            keys=directory_keys(store,national) if provider_grain(args.dataset) and args.dataset!="oas-asc-facility" else set()
             digest=find_existing(store,args.dataset);downloads=0
             with tempfile.TemporaryDirectory(prefix="cms-hospital-reference-patient-") as tmp:
                 root=Path(tmp)
