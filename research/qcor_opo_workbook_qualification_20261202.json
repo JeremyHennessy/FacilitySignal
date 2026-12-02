@@ -1,0 +1,59 @@
+{
+  "scope": "Aggregate-only exact publisher qualification; no retained source rows or public publication",
+  "run": 46785416048,
+  "job": 143133986929,
+  "result": {
+    "source_id": "FS-021",
+    "report_url": "https://qcor.cms.gov/OPO_2567_Reports",
+    "header": [
+      "CCN",
+      "Facility Name",
+      "Street Address",
+      "City",
+      "State/Territory",
+      "ZIP",
+      "CMS Region",
+      "Survey Event ID",
+      "Survey Date",
+      "Survey Type",
+      "Deficiency Tag",
+      "Deficiency Description",
+      "Deficiency Tag Type",
+      "Statement of Deficiency Text"
+    ],
+    "columns": 14,
+    "field_mapping": {
+      "ccn": "CCN",
+      "event": "Survey Event ID",
+      "date": "Survey Date",
+      "tag": "Deficiency Tag",
+      "kind": "Deficiency Tag Type"
+    },
+    "mapping_complete": true,
+    "input_rows": 917,
+    "blank_rows": 0,
+    "stored_rows": 917,
+    "rejected_rows": 0,
+    "reject_reasons": {},
+    "rejected_tag_shapes": {},
+    "row_kinds": {
+      "memo": 342,
+      "nonmemo_tag": 575
+    },
+    "distinct_provider_keys": 58,
+    "distinct_survey_event_keys": 263,
+    "events_with_nonmemo_tag": 154,
+    "events_without_nonmemo_tag": 109,
+    "retained_row_level_records": 0,
+    "limits": "Source-scoped historical observations, not unique sites, current compliance or purchasing intent. Provider key shape only, not confirmed provider type. No source narratives or individual identifiers retained. No independent publisher workbook-count comparison available.",
+    "source": {
+      "url": "https://qcor.cms.gov/downloadOPO2567",
+      "bytes": 477601,
+      "sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+      "last_modified": null,
+      "etag": null,
+      "retrieved_at": "2026-12-02T01:13:15.009824+00:00"
+    },
+    "reuse_review": "pending"
+  }
+}
