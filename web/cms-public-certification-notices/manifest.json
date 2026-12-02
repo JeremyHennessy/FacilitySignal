@@ -1,0 +1,158 @@
+{
+  "format_version": 1,
+  "scope": "Historical CMS public notice observations, not effective termination or current certification. Only identifiers already corroborated in the exact public registry are included. Directory and CLIA associations are source-scoped candidates, not confirmed properties. Unresolved wording, jurisdiction, identifiers and associations are not inferred. No provider names, document URLs/bodies, or private field digests.",
+  "shards": {
+    "notices": {
+      "bytes": 103947,
+      "rows": 382,
+      "sha256": "7e380451a8ae0c2c4927656ba9aa95ea8e967b4c13ed85fe9c12b5f559a5cfbc"
+    }
+  },
+  "source": {
+    "certification_manifest_sha256": "08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d",
+    "certification_period": "2026-07-01/2026-09-30",
+    "directory_candidate_fields": [
+      "directory_source",
+      "reported_state",
+      "ccn"
+    ],
+    "fields": [
+      "source_ordinal",
+      "notice_date",
+      "reported_provider_type",
+      "reported_state",
+      "qualified_action",
+      "reported_identifier_shape",
+      "association_state",
+      "registry_candidate",
+      "directory_candidate"
+    ],
+    "linkage_qualification_run": 46781077134,
+    "publisher_edition_date": null,
+    "registry_candidate_fields": [
+      "registry",
+      "source_ordinal",
+      "reported_identifier",
+      "reported_state"
+    ],
+    "source_capture": "2026-12-02T00:32:00.707028+00:00",
+    "source_id": "FS-181",
+    "source_key": "cms-public-certification-notices",
+    "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+    "source_url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/public-notices",
+    "source_use_scope": "Public factual notice dates, provider categories, jurisdictions and qualified action labels only; already-public exact registry identifiers in matched scope. No practitioner labels or third-party documents. CMS public source attribution; no endorsement. Historical capture, not a claim of current publication, completeness or effective sanctions."
+  },
+  "summary": {
+    "action_counts": {
+      "Cancellation of Approval to receive Medicare": 3,
+      "Limitation of CLIA cert": 125,
+      "Limitation of CLIA cert Lifted": 5,
+      "Rescission of Termination Notice": 15,
+      "Revocation of CLIA cert": 15,
+      "Suspension of CLIA cert": 17,
+      "Termination Notice": 201
+    },
+    "association_states": {
+      "clia_registry_candidate": 145,
+      "conflicting_notice_context": 11,
+      "missing_reported_state": 1,
+      "no_registry_candidate": 7,
+      "registry_and_directory_candidate": 119,
+      "registry_candidate_without_directory": 70,
+      "registry_state_mismatch": 4,
+      "registry_type_mismatch": 4,
+      "unresolved_action": 1,
+      "unresolved_identifier": 2,
+      "unsupported_provider_type": 18
+    },
+    "confirmed_property_links": 0,
+    "directory_candidate_mentions": {
+      "home-health": 60,
+      "hospice": 36,
+      "hospital": 9,
+      "nursing": 14
+    },
+    "distinct_directory_candidates": 109,
+    "distinct_registry_candidate_ordinals": 313,
+    "document_downloads": 0,
+    "identifier_shape_counts": {
+      "alphanumeric_6": 41,
+      "clia_10": 163,
+      "numeric_6": 171,
+      "other": 2,
+      "other_alphanumeric_10": 5
+    },
+    "jurisdiction_counts": {
+      "AK": 1,
+      "AL": 4,
+      "AR": 2,
+      "AZ": 7,
+      "CA": 89,
+      "CO": 5,
+      "CT": 2,
+      "FL": 16,
+      "GA": 8,
+      "ID": 3,
+      "IL": 26,
+      "IN": 5,
+      "KS": 2,
+      "KY": 6,
+      "LA": 2,
+      "MA": 5,
+      "MD": 1,
+      "MI": 44,
+      "MN": 5,
+      "MO": 4,
+      "MS": 2,
+      "MT": 4,
+      "NC": 2,
+      "NE": 1,
+      "NH": 2,
+      "NJ": 10,
+      "NV": 4,
+      "NY": 12,
+      "OH": 25,
+      "OK": 5,
+      "OR": 1,
+      "PA": 9,
+      "PR": 13,
+      "SC": 1,
+      "TN": 6,
+      "TX": 36,
+      "UT": 2,
+      "VA": 2,
+      "VI": 1,
+      "WI": 3,
+      "WV": 1,
+      "WY": 2,
+      "missing": 1
+    },
+    "notice_date_max": "2026-11-27",
+    "notice_date_min": "2025-01-13",
+    "provider_names_retained": 0,
+    "provider_type_counts": {
+      "Ambulatory Surgical Center (ASC)": 5,
+      "Clinical Lab": 164,
+      "Critical Access Hospital (CAH)": 3,
+      "End Stage Renal Disease Facility (ESRDs)": 1,
+      "Home Health Agency (HHA)": 89,
+      "Hospice": 66,
+      "Hospital": 9,
+      "Intermediate Care Facility for Individuals with Intellectual Disabilities (ICF/IID)": 1,
+      "Nursing Facility (NF)": 5,
+      "Organ Procurement Organization (OPO)": 4,
+      "Outpatient Physical Therapy (OPT)": 5,
+      "Psychiatric Residential Treatment Facility (PRTF)": 1,
+      "Rural Health Clinic (RHC)": 2,
+      "Skilled Nursing Facility (SNF)": 27
+    },
+    "registry_candidate_mentions": {
+      "clia": 145,
+      "iqies": 177,
+      "qies": 12
+    },
+    "source_observations": 382,
+    "unresolved_action_rows": 1,
+    "withheld_identifier_rows": 48
+  }
+}
