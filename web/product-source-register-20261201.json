@@ -1,24 +1,24 @@
 {
   "format_version": 1,
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "scope": "Pinned public source-register metadata only; not live source access, row publication, or proof of complete data.",
   "provenance": {
-    "register_blob": "13b6609cd97d5820e74e5194a9d3b68cfbc541e9",
-    "reconciliation_blob": "149f9b2b25a3459ca687505f5ab24af73f033777",
+    "register_blob": "8c76068a0030cf713e03a77f07504ef4993544db",
+    "reconciliation_blob": "129794e7130ed8cb3e50343d10bb2f3512efc758",
     "hold_blob": "0d0f4394b934922db76705c5bb1f4b50a7d8c00f",
-    "baseline_commit": "d58a2d5d190b4d9d742bd89cfbc7c21589187d84"
+    "baseline_commit": "9fc12bec03a544959dccaddf1032f7cfd775551a"
   },
   "counts": {
     "original": 176,
-    "supplemental": 4,
-    "pinned_projection": 58,
+    "supplemental": 5,
+    "pinned_projection": 59,
     "no_pinned_projection": 122,
     "blocked_historical": 7
   },
   "archive_checkpoint": {
-    "publisher_releases": 82,
-    "observations": 118223886,
-    "payloads": 282,
+    "publisher_releases": 83,
+    "observations": 118224268,
+    "payloads": 284,
     "scope": "Pinned independently recovered evidence, overlapping source observations, not unique facilities; no full-container assertion."
   },
   "scheduled_access_hold": {
@@ -4211,6 +4211,32 @@
       ],
       "discovery_note": "2023 inventory is historical; not a current compliance or property-risk determination. File schema, completeness, exact bytes and redistribution remain unqualified.",
       "current_evidence_limit": "Private native 2023 inventory observations only (NAICS 621–623); no provider or property relationship, qualified period, current risk or public row redistribution."
+    },
+    {
+      "id": "FS-181",
+      "name": "CMS public certification and termination legal notices",
+      "publisher": "CMS",
+      "jurisdiction": "US",
+      "category": "enforcement",
+      "priority": "P0",
+      "discovery": "documented",
+      "qualification": "private_cms_public_notice_projection_qualified",
+      "storage": "private_archive_partial",
+      "blocked": false,
+      "reuse": "pending",
+      "scope": "supplemental",
+      "evidence": [
+        {
+          "key": "cms-public-certification-notices",
+          "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+          "kind": "publisher",
+          "observations": 382,
+          "receipt_run": 46779601739,
+          "screened_observations": null
+        }
+      ],
+      "discovery_note": "Notice date is not effective termination or current status. No practitioner labels, document content or confirmed property links.",
+      "current_evidence_limit": "Private historical legal-notice projection, 382 observations: one unresolved action, two unresolved identifier values and one missing state. Names and document contents excluded; no current certification, effective termination, confirmed property or public row redistribution. Exact linkage qualification run 46781077134: 119 registry-and-directory candidate observations (109 distinct directory candidates), 70 registry-only, 145 CLIA registry candidates and 48 unresolved or unsupported; no confirmed property or current sanction. Independent 284-payload metadata audit run 46780532593 passed; this audit did not recompute every payload hash."
     }
   ]
 }
