@@ -153,6 +153,28 @@ try:
         oasccn=oash[0][1][0].strip().upper()
         oasabsent=next(x for x in hgrows if x[2]==oasstate and x[1] not in {v[0].strip().upper() for _,v in oash})
         oaschecks=[]
+
+        # Independent exact payment source oracle.
+        payroot=ROOT/"web/cms-hospital-payment";payraw=(payroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(payraw).hexdigest()=="a3f2fb6f552f007a154b8e60dfeefa8541aec87db1b33a7c6279d4b2bd5344bc"
+        paym=json.loads(payraw);payfields={k:[x["field"] for x in v["fields"]] for k,v in paym["sources"].items()}
+        assert len(payfields)==15 and len(paym["shards"])==504 and all("Telephone Number" not in fs for fs in payfields.values())
+        paylabels={"payment-mspb-hospital":"Medicare spending per beneficiary — Hospital","payment-mspb-state":"Medicare spending per beneficiary — State","payment-mspb-national":"Medicare spending per beneficiary — National","payment-mspb-precision":"Medicare spending per beneficiary — Additional decimal places","payment-hrrp":"Hospital Readmissions Reduction Program","payment-hac":"Hospital-Acquired Condition Reduction Program","payment-vbp-total":"Hospital VBP — Total performance score","payment-vbp-clinical":"Hospital VBP — Clinical outcomes","payment-vbp-safety":"Hospital VBP — Safety","payment-vbp-engagement":"Hospital VBP — Person and community engagement","payment-vbp-efficiency":"Hospital VBP — Efficiency","payment-vbp-table1":"FY2024 VBP — Net DRG payment change ranges","payment-vbp-table2":"FY2024 VBP — Net DRG payment change percentiles","payment-vbp-table3":"FY2024 VBP — Percentage payment change","payment-vbp-table4":"FY2024 VBP — Incentive payment ranges"}
+        payprovider=lambda k:"Facility ID" in payfields[k] and "State" in payfields[k]
+        def paydecode(k,g):
+            p=paym["shards"].get(k+"-"+g)
+            if p is None:
+                assert payprovider(k)
+                return []
+            raw=(payroot/"shards"/(k+"-"+g+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==p["sha256"] and len(raw)==p["bytes"]
+            d=json.loads(raw);assert d["group"]==g and len(d["rows"])==p["rows"]
+            return [(x[0],[d["dictionary"][i] for i in x[1:]],g) for x in d["rows"]]
+        paystate="AL";paykind="payment-mspb-hospital";payhospital=paydecode(paykind,"matched-"+paystate)
+        payccn=payhospital[0][1][payfields[paykind].index("Facility ID")].strip().upper()
+        payabsent=next(x for x in hgrows if x[2]==paystate and x[1] not in {v[payfields[paykind].index("Facility ID")].strip().upper() for _,v,_ in payhospital})
+        payunmatched=next(p for p in paym["shards"].values() if p["group"].startswith("unmatched-"))
+        paychecks=[]
         emroot=ROOT/"web/cms-qcor-emtala"
         emraw=(emroot/"manifest.json").read_bytes()
         assert hashlib.sha256(emraw).hexdigest()=="3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713"
@@ -337,6 +359,7 @@ try:
                 "Browse source register":181,"Browse regulatory evidence":14686,
             })
             expected_coverage.update({"Hospital outpatient departments — Facility measures":92460,"Hospital outpatient departments — State benchmark":840,"Hospital outpatient departments — National benchmark":15,"Ambulatory surgical centers — Facility measures":169700,"Ambulatory surgical centers — State benchmark":840,"Ambulatory surgical centers — National benchmark":15})
+            expected_coverage.update({paylabels[k]:v["rows"] for k,v in paym["summary"].items()})
             for label,count in expected_coverage.items():
                 tile=coverage.get_by_role("link",name=label,exact=True).locator("xpath=../..")
                 assert tile.locator("dd strong").inner_text()==f"{count:,}",label
@@ -344,8 +367,8 @@ try:
             capture("landscape")
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
-            assert coverage.locator(":scope > .dossier-grid > .panel").count()==9
-            assert coverage.locator("a").count()==53
+            assert coverage.locator(":scope > .dossier-grid > .panel").count()==10
+            assert coverage.locator("a").count()==68
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
@@ -1453,6 +1476,68 @@ try:
             assert page.locator("#hospital-hcahps[data-ready=true]").count()==1
             page.unroute(bad)
             oaschecks.append({"width":width,"all_six_native_scopes":True,"hospital_19_field_display_and_export":True,"asc_source_identity_not_linked":True,"four_benchmark_exports":True,"two_full_jurisdiction_exports":width==1440,"missing_provider":True,"corrupt_shard_isolated":True})
+
+            # Payment: exact fields, native research, matched and unresolved identity separation.
+            def payexport(result,k,expected):
+                with page.expect_download() as dl:result.get_by_role("button",name="Export matching payment source records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                status=lambda g:"one_exact_ccn_state_candidate" if g.startswith("matched-") else "no_exact_ccn_state_candidate" if g.startswith("unmatched-") else "reported_ccn_only_no_state" if g=="ccn-only" else "not_provider_grain"
+                assert [(int(x["Source ordinal"]),[x[f] for f in payfields[k]],x["Association status"]) for x in ex]==[(o,[csv_value(v) for v in vs],status(g)) for o,vs,g in expected]
+                assert all(x["Dataset ID"]==paym["sources"][k]["dataset_id"] and x["Source SHA-256"]==paym["sources"][k]["source_sha256"] for x in ex)
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":paystate,"ccn":payccn}));ready("facility")
+            sec=page.locator("#hospital-payment[data-ready=true]")
+            for k in [x for x in payfields if payprovider(x)]:
+                sec.locator("select[name=payment_category]").select_option(k)
+                content=sec.locator('#payment-dossier-content[data-ready="true"][data-kind="'+k+'"]');content.wait_for()
+                expected=[x for x in paydecode(k,"matched-"+paystate) if x[1][payfields[k].index("Facility ID")].strip().upper()==payccn]
+                if not expected:
+                    assert content.get_by_text("No matching payment source rows for this hospital",exact=False).count()==1
+                    continue
+                result=content.locator("#payment-dossier-results");assert result.locator("tbody tr").count()==min(25,len(expected))
+                payexport(result,k,expected)
+                result.get_by_role("button",name="View payment source row "+str(expected[0][0]),exact=True).click()
+                cells=result.locator(".payment-row-details > section > .table-scroll tbody tr");assert cells.count()==len(payfields[k])
+                for i,v in enumerate(expected[0][1]):
+                    assert cells.nth(i).locator("td").nth(0).inner_text()==payfields[k][i]
+                    assert cells.nth(i).locator("td").nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+                result.locator(".payment-row-details").scroll_into_view_if_needed();capture("payment-dossier-"+k)
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":payabsent[2],"ccn":payabsent[1]}));ready("facility")
+            assert page.locator("#hospital-payment[data-ready=true]").get_by_text("No matching payment source rows for this hospital",exact=False).count()==1
+            for k in payfields:
+                provider=payprovider(k)
+                state=paystate if provider or k=="payment-mspb-state" else ""
+                page.goto(BASE+"#hospital-payment?"+urlencode({"kind":k,"state":state}));ready("hospital-payment")
+                result=page.locator("#payment-research-results")
+                groups=["matched-"+state,"unmatched-"+state] if provider else ["ccn-only" if k=="payment-mspb-precision" else "all"]
+                expected=sorted([x for g in groups for x in paydecode(k,g)],key=lambda x:x[0])
+                if k=="payment-mspb-state":expected=[x for x in expected if x[1][payfields[k].index("State")].strip().upper()==state]
+                assert result.locator("tbody tr").count()==min(25,len(expected))
+                if not provider:assert result.locator("a[href^='#facility']").count()==0
+                if expected and (width==1440 or not provider):payexport(result,k,expected)
+                if expected:
+                    result.get_by_role("button",name="View payment source row "+str(expected[0][0]),exact=True).click()
+                    assert result.locator(".payment-row-details > section > .table-scroll tbody tr").count()==len(payfields[k])
+                    result.locator(".payment-row-details").scroll_into_view_if_needed();capture("payment-research-"+k)
+                if k=="payment-mspb-precision":
+                    assert result.locator(".payment-row-details").get_by_text("CCN only; no reported state or qualified directory association",exact=True).count()==1
+                    assert result.locator(".payment-row-details a[href^='#facility']").count()==0
+            uk=payunmatched["dataset"];us=payunmatched["group"][-2:]
+            page.goto(BASE+"#hospital-payment?"+urlencode({"kind":uk,"state":us}));ready("hospital-payment")
+            page.locator("select[name=payment_association]").select_option("no_exact_ccn_state_candidate")
+            page.get_by_role("button",name="Apply payment filters",exact=True).click()
+            result=page.locator("#payment-research-results");unmatched=paydecode(uk,"unmatched-"+us)
+            assert unmatched and result.locator("a[href^='#facility']").count()==0
+            payexport(result,uk,unmatched)
+            page.locator("input[name=payment_q]").fill("no-match-payment-fixture");page.get_by_role("button",name="Apply payment filters",exact=True).click()
+            assert result.get_by_role("button",name="Export matching payment source records").is_disabled()
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":paystate,"ccn":payccn}));ready("facility")
+            bad="**/web/cms-hospital-payment/shards/payment-mspb-hospital-matched-"+paystate+".json?*"
+            page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
+            assert page.locator("#hospital-payment[data-ready=error]").count()==1
+            assert page.locator("#hospital-oas[data-ready=true]").count()==1
+            page.unroute(bad)
+            paychecks.append({"width":width,"eight_dossier_program_choices":True,"all_fifteen_research_scopes":True,"source_field_display_and_export":True,"unmatched_and_ccn_only_not_linked":True,"missing_and_corrupt_isolated":True,"full_jurisdiction_exports":width==1440})
+
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -1461,6 +1546,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
