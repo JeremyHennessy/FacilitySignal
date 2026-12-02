@@ -1,0 +1,20 @@
+name: FacilitySignal PA survey history qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_pa_daac_history.py
+      - tests/test_pa_daac_history.py
+      - .github/workflows/qualify-pa-daac-history.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_pa_daac_history.py
+      - run: python scripts/qualify_pa_daac_history.py
