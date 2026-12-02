@@ -1,4 +1,4 @@
-"""Aggregate-only qualification of eight additional official QCOR reports.
+"""Aggregate-only qualification of additional official QCOR reports.
 
 Resolve each workbook link from its publisher page. Source-scoped identifier shape
 is not a certification type crosswalk. Never retain survey narratives, site names,
@@ -28,6 +28,14 @@ SOURCES={
  "icf":("FS-031","ICF-IID_2567_Reports","ICF-IID"),
  "hha":("FS-032","HHA_2567_Reports","HHA"),
 }
+# Separate, not admitted to the historical eight-report source lock. FS-021 is
+# the umbrella QCOR register entry; this probe is explicitly scoped by report URL.
+# The ESRD workbook returned HTTP 403; do not add it to an executable matrix.
+SUPPLEMENTAL_REPORTS={"opo":("FS-021","OPO_2567_Reports","OPO")}
+
+def report_spec(key):
+    return SOURCES[key] if key in SOURCES else SUPPLEMENTAL_REPORTS[key]
+
 MAX_PAGE=5_000_000
 MAX_BYTES=350_000_000
 MAX_EXPANDED=2_000_000_000
@@ -46,7 +54,7 @@ class Links(HTMLParser):
             self.href=None;self.parts=[]
 
 def resolve_download(html,key):
-    _,page,label=SOURCES[key];parser=Links();parser.feed(html)
+    _,page,label=report_spec(key);parser=Links();parser.feed(html)
     pattern=re.compile(r"Download full "+re.escape(label)+r" 2567 dataset\s*\(Excel/XLSX\)",re.I)
     matches=set()
     for href,caption in parser.links:
@@ -56,10 +64,11 @@ def resolve_download(html,key):
                 and re.fullmatch(r"/download[A-Za-z0-9_-]*2567",p.path,re.I),"unexpected workbook link")
         matches.add(url)
     require(len(matches)==1,"missing or ambiguous official workbook link")
+    if key=="opo":require(matches=={ROOT+"downloadOPO2567"},"unexpected OPO workbook endpoint")
     return matches.pop()
 
 def download(key,path):
-    _,page,_=SOURCES[key];page_url=ROOT+page
+    _,page,_=report_spec(key);page_url=ROOT+page
     with request(page_url,"text/html") as response:
         require(response.geturl()==page_url,"unexpected report redirect")
         html=response.read(MAX_PAGE+1)
@@ -157,7 +166,7 @@ def inspect(path,key,tag_domain=None):
             with_tag=db.execute("SELECT count(*) FROM (SELECT DISTINCT ccn,event,day FROM survey WHERE kind='nonmemo_tag')").fetchone()[0]
             require(db.execute("PRAGMA integrity_check").fetchone()[0]=="ok","SQLite integrity")
             if ready:require(total==stored+sum(reject.values()) and stored==sum(kinds.values()),"row reconciliation")
-            return {"source_id":SOURCES[key][0],"report_url":ROOT+SOURCES[key][1],"header":list(header),"columns":len(header),
+            return {"source_id":report_spec(key)[0],"report_url":ROOT+report_spec(key)[1],"header":list(header),"columns":len(header),
                     "field_mapping":{k:header[i] for k,i in m.items()},"mapping_complete":ready,
                     "input_rows":total,"blank_rows":blank,"stored_rows":stored,"rejected_rows":sum(reject.values()),
                     "reject_reasons":dict(reject),"rejected_tag_shapes":dict(tag_shapes),"row_kinds":dict(kinds),"distinct_provider_keys":providers,
@@ -167,7 +176,7 @@ def inspect(path,key,tag_domain=None):
     finally:book.close()
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--source",choices=SOURCES,required=True);p.add_argument("--audit",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--source",choices=tuple(SOURCES)+tuple(SUPPLEMENTAL_REPORTS),required=True);p.add_argument("--audit",type=Path,required=True);a=p.parse_args()
     require(not a.audit.exists(),"audit exists")
     with tempfile.TemporaryDirectory(prefix="qcor-expansion-") as t:
         path=Path(t)/"source.xlsx";meta=download(a.source,path);result=inspect(path,a.source)

@@ -1,0 +1,33 @@
+name: QCOR OPO bounded workbook qualification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/qcor-opo-workbook-qualification.yml'
+      - 'scripts/qualify_qcor_expansion.py'
+      - 'tests/test_qcor_expansion.py'
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-qcor-opo-workbook
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.event.pull_request.head.ref == 'regulatory/qcor-opo-bounded-workbook-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_qcor_expansion.py -v
+      - run: python -m scripts.qualify_qcor_expansion --source opo --audit "$RUNNER_TEMP/qcor-opo.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qcor-opo-qualification-aggregate-only
+          path: ${{ runner.temp }}/qcor-opo.json
+          retention-days: 14
+          if-no-files-found: warn
