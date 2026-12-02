@@ -24,6 +24,7 @@ import collect_cms as cms
 from build_combined import require, sha
 from scripts import archive_cms_hospital_general as h
 from scripts import azure_source_archive as storage, azure_verified_extension as ext
+from scripts.cms_hospital_clinical_specs import CLINICAL_SPECS, LIMIT as CLINICAL_LIMIT
 
 RELEASE="2026-11-12"
 IDENTITY=("Facility ID","Facility Name","Address","City/Town","State","ZIP Code","County/Parish","Telephone Number")
@@ -46,8 +47,11 @@ def canonical(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=True,separators=(",",":"))
 
 def scope(which):
-    key,ident,fields,n,grain=SPECS[which]
+    key,ident,fields,n,grain=SPECS[which] if which in SPECS else CLINICAL_SPECS[which]
     return key,ident,fields,n,grain
+
+def provider_grain(which):
+    return scope(which)[2][:len(IDENTITY)]==IDENTITY
 
 def inventory(which):
     key,ident,fields,n,grain=scope(which)
@@ -55,6 +59,10 @@ def inventory(which):
     for i,f in enumerate(fields,1):
         private=f=="Telephone Number"
         unit=("presence only" if private else "percent" if f.endswith("Percent") else "stars" if f=="Patient Survey Star Rating" else "completed questionnaires" if f=="Number of Completed Surveys" else "publisher date literal" if f.endswith(" Date") else "source-native text")
+        if which in CLINICAL_SPECS and f in ("Score","National Rate","Lower Estimate","Higher Estimate","Denominator","Sample"):
+            unit="measure-specific publisher literal; definition qualification pending"
+        if which in CLINICAL_SPECS and (f.startswith("Number of Hospitals ") or f in ("Number of Patients","Number of Patients Returned")):
+            unit="publisher-reported count literal; not additive across measures"
         out.append({"ordinal":i,"field":f,"grain":grain,"type":"boolean presence only" if private else "exact source-native text","unit":unit,
             "definition_basis":"publisher column name and catalog description; detailed dictionary interpretation tracked separately",
             "measurement_period":"source-reported Start Date and End Date where present; not source publication date",
@@ -98,7 +106,7 @@ def dates(values,fields):
     return ("qualified_period",*d) if d[0]<=d[1] else ("reversed_period",None,None)
 
 def association(which,v,keys):
-    if which!="hospital":return (None,None,"not_provider_grain")
+    if not provider_grain(which):return (None,None,"not_provider_grain")
     ccn,st=v[0].strip().upper(),v[4].strip().upper()
     if not re.fullmatch(r"[A-Z0-9]{6}",ccn) or not re.fullmatch(r"[A-Z]{2}",st):
         return (None,None,"unqualified_reported_key")
@@ -109,7 +117,7 @@ def project_row(which,ordinal,raw,keys):
     require(len(raw)==len(fields) and type(ordinal) is int and ordinal>0,"source row shape")
     require(all(type(v) is str and len(v)<=4096 and all(c.isprintable() or c in "\t\r\n" for c in v) for v in raw),"bounded structured source literal")
     v=list(raw);phone=None
-    if which=="hospital":phone=int(bool(v[7].strip()));v[7]=None
+    if provider_grain(which):phone=int(bool(v[7].strip()));v[7]=None
     ccn,st,status=association(which,v,keys)
     return (ordinal,canonical(v),phone,ccn,st,status)
 
@@ -118,10 +126,10 @@ def validate_row(which,row,keys):
     _,_,fields,_,_=scope(which)
     v=json.loads(encoded)
     require(type(o) is int and o>0 and type(v) is list and len(v)==len(fields) and canonical(v)==encoded,"stored literal schema")
-    if which=="hospital":
+    if provider_grain(which):
         require(v[7] is None and phone in (0,1) and type(phone) is int,"telephone restriction")
     else:require(phone is None,"unexpected telephone presence")
-    require(all(type(x) is str and len(x)<=4096 and all(c.isprintable() or c in "\t\r\n" for c in x) for i,x in enumerate(v) if not (which=="hospital" and i==7)),"stored literal domain")
+    require(all(type(x) is str and len(x)<=4096 and all(c.isprintable() or c in "\t\r\n" for c in x) for i,x in enumerate(v) if not (provider_grain(which) and i==7)),"stored literal domain")
     require((ccn,st,status)==association(which,v,keys),"provider candidate parity")
     return v
 
@@ -156,8 +164,8 @@ class Reconciliation:
     def summary(self,expected,raw_retained):
         require(self.n==expected and self.n>0,"independent publisher row count")
         return {"stored_rows":self.n,"source_observations":self.n,"source_columns":len(self.fields),
-            "exact_literal_columns":len(self.fields)-(self.which=="hospital"),
-            "restricted_presence_columns":int(self.which=="hospital"),
+            "exact_literal_columns":len(self.fields)-(provider_grain(self.which)),
+            "restricted_presence_columns":int(provider_grain(self.which)),
             "projected_rows_sha256":self.hash.hexdigest(),
             "field_inventory":inventory(self.which),
             "field_value_states":{f:dict(c) for f,c in zip(self.fields,self.profiles)},
@@ -166,13 +174,13 @@ class Reconciliation:
             "period_counts":[{"state":k[0],"start":k[1],"end":k[2],"rows":v} for k,v in sorted(self.periods.items(),key=lambda p:canonical(p[0]))],
             "distinct_measure_literals":len(self.measure_ids),
             "raw_csv_retained":raw_retained,"telephone_literals_retained":0,"patient_records_retained":0,
-            "confirmed_property_links":0,"public_promotion":False,"limits":LIMIT}
+            "confirmed_property_links":0,"public_promotion":False,"limits":CLINICAL_LIMIT if self.which in CLINICAL_SPECS else LIMIT}
 
 def table_read(db):
     return db.execute("SELECT source_ordinal,values_json,phone_present,ccn,state,association FROM observations ORDER BY source_ordinal")
 
 def summarize(which,dbpath,keys,expected,source_sha):
-    raw_retained=which!="hospital"
+    raw_retained=not provider_grain(which)
     with closing(sqlite3.connect(dbpath.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         require(db.execute("PRAGMA integrity_check").fetchall()==[("ok",)],"SQLite integrity")
         require(db.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").fetchall()==([("field_inventory",),("observations",),("source_original",)] if raw_retained else [("field_inventory",),("observations",)]),"table scope")
@@ -200,12 +208,12 @@ def write_db(which,raw,dbpath,keys,expected,source_sha):
             if len(batch)>=5000:db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)",batch);batch=[]
         db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)",batch)
         db.execute("CREATE INDEX observations_provider ON observations(state,ccn)")
-        if which!="hospital":
+        if not provider_grain(which):
             require(raw.stat().st_size<=RAW_LIMIT,"reference/benchmark raw retention size")
             db.execute("CREATE TABLE source_original(content BLOB NOT NULL)")
             db.execute("INSERT INTO source_original VALUES(?)",(raw.read_bytes(),))
         db.commit()
-    summary=acc.summary(expected,which!="hospital")
+    summary=acc.summary(expected,not provider_grain(which))
     require(sha(raw)==source_sha and summarize(which,dbpath,keys,expected,source_sha)==summary,"archive source parity")
     return summary
 
@@ -268,7 +276,7 @@ def restore(store,national,which,digest,root,keys):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--dataset",choices=tuple(SPECS),required=True)
+    p.add_argument("--dataset",choices=tuple(SPECS)+tuple(CLINICAL_SPECS),required=True)
     p.add_argument("--receipt",type=Path,required=True);p.add_argument("--restore-only",action="store_true")
     args=p.parse_args();stage="preflight"
     try:
@@ -277,7 +285,7 @@ def main():
         try:
             stage="archive_lookup";national=storage.national_manifest(store)
             store.private()
-            keys=directory_keys(store,national) if args.dataset=="hospital" else set()
+            keys=directory_keys(store,national) if provider_grain(args.dataset) else set()
             digest=find_existing(store,args.dataset);downloads=0
             with tempfile.TemporaryDirectory(prefix="cms-hospital-reference-patient-") as tmp:
                 root=Path(tmp)
