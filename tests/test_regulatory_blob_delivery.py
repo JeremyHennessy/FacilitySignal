@@ -295,5 +295,32 @@ class RegulatoryBlobTests(unittest.TestCase):
             bad=json.loads(json.dumps(seven));del bad["packs"][m.HPT_NAME]
             with self.assertRaises(ValueError):m.validate_index(bad)
 
+    def test_eight_family_preserves_seven_and_rejects_partial(self):
+        def candidate(name):
+            p=self.root/name;(p/"shards").mkdir(parents=True)
+            raw=m.a.encode({"fixture":name,"rows":[1]})
+            (p/"shards/AA-1.json").write_bytes(raw)
+            manifest=m.a.encode({"shards":{"AA-1":{"bytes":len(raw),"sha256":m.digest(raw)}}})
+            (p/"manifest.json").write_bytes(manifest)
+            return p,(m.digest(manifest),1,"unused","unused",1)
+        em,es=candidate("em8");hp,hs=candidate("hp8");cp,cs=candidate("cp8");pn,ps=candidate("pn8")
+        def qualify(root,name):
+            m.members_on_disk(root,name);spec=m.eight_specs()[name]
+            return {"manifest_sha256":spec[0],"source_observations":spec[1],"shards":spec[4],"summary":{}}
+        with patch.object(m,"EMTALA_SPEC",es),patch.object(m,"HPT_SPEC",hs),patch.object(m,"CMP_SPEC",cs),patch.object(m,"PUBLIC_NOTICE_SPEC",ps),patch.object(m,"qualification",side_effect=qualify):
+            with self.assertRaises(ValueError):m.build(self.fixture,self.root/"partial8",em,hp,None,pn)
+            seven,seven_release=m.build(self.fixture,self.root/"seven8",em,hp,cp)
+            eight,eight_release=m.build(self.fixture,self.root/"eight8",em,hp,cp,pn)
+            self.assertEqual(eight["source_observations"],12)
+            self.assertEqual(eight["shards"],8)
+            self.assertEqual({k:eight["packs"][k] for k in seven["packs"]},seven["packs"])
+            self.assertEqual(len(m.seven_specs()),7)
+            old=m.publish(self.store,self.root/"seven8",seven,seven_release,self.root/"seven8-out","bootstrap-123-1","a"*40)
+            m.publish(self.store,self.root/"eight8",eight,eight_release,self.root/"eight8-out","bootstrap-124-1","b"*40)
+            self.assertEqual(m.restore(self.store,eight_release,self.root/"eight8-again")["source_observations"],12)
+            self.assertEqual(m.restore(self.store,seven_release,self.root/"seven8-again")["receipt_sha256"],old["receipt_sha256"])
+            bad=json.loads(json.dumps(eight));del bad["packs"][m.CMP_NAME]
+            with self.assertRaises(ValueError):m.validate_index(bad)
+
 if __name__ == "__main__":
     unittest.main()

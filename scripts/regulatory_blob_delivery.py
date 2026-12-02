@@ -48,6 +48,12 @@ CMP_CANDIDATE = "272a61edba050b5633c424649182c30055e6e301"
 CMP_SOURCE = "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6"
 
 
+PUBLIC_NOTICE_NAME = "cms-public-certification-notices"
+PUBLIC_NOTICE_SPEC = ("ba5a4841dd413564b90a82e3d41377dd16b889e58a75dfcb7430803a47ee5b9a", 382, "build_cms_public_notice_candidate", "CMS_PUBLIC_NOTICE_CANDIDATE_RECHECK", 1)
+PUBLIC_NOTICE_CANDIDATE = "f017e5e706d526f0e31712c6feca9ed92d1c90ed"
+PUBLIC_NOTICE_SOURCE = "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825"
+
+
 def five_specs():
     return {**PACKS, EMTALA_NAME: EMTALA_SPEC}
 
@@ -59,6 +65,10 @@ def all_specs():
 
 def seven_specs():
     return {**all_specs(), CMP_NAME: CMP_SPEC}
+
+
+def eight_specs():
+    return {**seven_specs(), PUBLIC_NOTICE_NAME: PUBLIC_NOTICE_SPEC}
 
 
 MAX_MANIFEST = 1024 * 1024
@@ -85,7 +95,7 @@ def decode(data):
 
 
 def safe_name(name, directory=False):
-    names = "|".join(re.escape(p + ".zip") for p in seven_specs())
+    names = "|".join(re.escape(p + ".zip") for p in eight_specs())
     suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
     require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
     return name
@@ -110,7 +120,7 @@ class RegulatoryAzure(a.Azure):
 
 
 def manifest_members(raw, name):
-    pin, _, _, _, count = seven_specs()[name]
+    pin, _, _, _, count = eight_specs()[name]
     require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
     manifest = decode(raw)
     shards = manifest["shards"]
@@ -137,9 +147,9 @@ def members_on_disk(root, name):
 
 
 def qualification(root, name):
-    pin, rows, module, label, count = seven_specs()[name]
+    pin, rows, module, label, count = eight_specs()[name]
     members_on_disk(root, name)
-    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME) else "--verify-candidate", str(root)],
+    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME, PUBLIC_NOTICE_NAME) else "--verify-candidate", str(root)],
                             cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
     lines = [x[len(label)+1:] for x in result.stdout.splitlines() if x.startswith(label + " ")]
     require(len(lines) == 1, "missing independent source qualification")
@@ -193,6 +203,21 @@ def qualification(root, name):
                 "CMP candidate and missingness reconciliation")
         detail["source_sha256"] = CMP_SOURCE
         detail["qualified_candidate_commit"] = CMP_CANDIDATE
+    elif name == PUBLIC_NOTICE_NAME:
+        n = q["source_rows"]
+        detail = dict(q["summary"])
+        require(q["source_sha256"] == PUBLIC_NOTICE_SOURCE and detail["source_observations"] == n == 382, "public notice source population")
+        require(detail["association_states"] == {"clia_registry_candidate":145,"conflicting_notice_context":11,
+                "missing_reported_state":1,"no_registry_candidate":7,"registry_and_directory_candidate":119,
+                "registry_candidate_without_directory":70,"registry_state_mismatch":4,"registry_type_mismatch":4,
+                "unresolved_action":1,"unresolved_identifier":2,"unsupported_provider_type":18}
+                and detail["distinct_directory_candidates"] == 109 and detail["distinct_registry_candidate_ordinals"] == 313
+                and detail["withheld_identifier_rows"] == 48 and detail["unresolved_action_rows"] == 1
+                and detail["confirmed_property_links"] == detail["document_downloads"] == detail["provider_names_retained"] == 0
+                and q["publisher_downloads"] == q["azure_writes"] == 0 and q["public_app_deployed"] is False,
+                "public notice association and exclusion reconciliation")
+        detail["source_sha256"] = PUBLIC_NOTICE_SOURCE
+        detail["qualified_candidate_commit"] = PUBLIC_NOTICE_CANDIDATE
     else:
         raise ValueError("unqualified pack")
     require(n == rows, "source population")
@@ -220,7 +245,7 @@ def unpack(archive, name, output):
     with zipfile.ZipFile(archive) as z:
         entries = z.infolist()
         names = [i.filename for i in entries]
-        require(len(names) == len(set(names)) == seven_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        require(len(names) == len(set(names)) == eight_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
         mi = z.getinfo("manifest.json")
         require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
         members = manifest_members(z.read(mi), name)
@@ -240,8 +265,8 @@ def unpack(archive, name, output):
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
     names = set(index["packs"])
-    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs())), "release pack set")
-    specs = {k: seven_specs()[k] for k in names}
+    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs())), "release pack set")
+    specs = {k: eight_specs()[k] for k in names}
     for name, item in index["packs"].items():
         pin, rows, _, _, count = specs[name]
         require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")
@@ -252,14 +277,15 @@ def validate_index(index):
     require(sum(v["archive"]["bytes"] for v in index["packs"].values()) <= MAX_TOTAL, "release byte bound")
 
 
-def build(root, stage, emtala_pack=None, hpt_pack=None, cmp_pack=None):
+def build(root, stage, emtala_pack=None, hpt_pack=None, cmp_pack=None, public_notice_pack=None):
     require(hpt_pack is None or emtala_pack is not None, "HPT requires complete prior edition")
     require(cmp_pack is None or (hpt_pack is not None and emtala_pack is not None), "CMP requires complete prior edition")
+    require(public_notice_pack is None or (cmp_pack is not None and hpt_pack is not None and emtala_pack is not None), "public notices require complete prior edition")
     stage.mkdir(mode=0o700)
-    specs = PACKS if emtala_pack is None else five_specs() if hpt_pack is None else all_specs() if cmp_pack is None else seven_specs()
+    specs = PACKS if emtala_pack is None else five_specs() if hpt_pack is None else all_specs() if cmp_pack is None else seven_specs() if public_notice_pack is None else eight_specs()
     items = {}
     for name in sorted(specs):
-        p = emtala_pack if name == EMTALA_NAME else hpt_pack if name == HPT_NAME else cmp_pack if name == CMP_NAME else root / "web" / name
+        p = emtala_pack if name == EMTALA_NAME else hpt_pack if name == HPT_NAME else cmp_pack if name == CMP_NAME else public_notice_pack if name == PUBLIC_NOTICE_NAME else root / "web" / name
         q = qualification(p, name)
         f = pack(p, name, stage / (name + ".zip"))
         items[name] = {"archive": f, "qualification": q}
@@ -375,10 +401,11 @@ def main():
     parser.add_argument("--emtala-pack", type=Path, help="exact independently staged EMTALA candidate pack (new immutable edition)")
     parser.add_argument("--hpt-pack", type=Path, help="exact independently staged HPT candidate pack")
     parser.add_argument("--cmp-pack", type=Path, help="exact independently staged CMP notice-index candidate pack")
+    parser.add_argument("--public-notice-pack", type=Path, help="exact independently staged public notice candidate pack")
     parser.add_argument("--expected-release", help="qualified same-run release pin for publication")
     args = parser.parse_args()
     require(args.expected_release is None or (args.mode == "publish" and re.fullmatch(HASH, args.expected_release)), "expected release option")
-    require(args.mode != "publish" or (args.emtala_pack is None and args.hpt_pack is None and args.cmp_pack is None) or args.expected_release is not None, "extended edition requires prior candidate release pin")
+    require(args.mode != "publish" or (args.emtala_pack is None and args.hpt_pack is None and args.cmp_pack is None and args.public_notice_pack is None) or args.expected_release is not None, "extended edition requires prior candidate release pin")
     os.umask(0o077)
     require(not args.output.exists() and not args.receipt.exists() and not args.output.resolve().is_relative_to(ROOT) and not args.receipt.resolve().is_relative_to(ROOT), "external fresh stage required")
     try:
@@ -386,7 +413,7 @@ def main():
             require(args.release is None, "no release argument")
             with tempfile.TemporaryDirectory(prefix="regulatory-local-") as td:
                 temp = Path(td)
-                index, release = build(ROOT, temp / "stage", args.emtala_pack, args.hpt_pack, args.cmp_pack)
+                index, release = build(ROOT, temp / "stage", args.emtala_pack, args.hpt_pack, args.cmp_pack, args.public_notice_pack)
                 args.output.mkdir()
                 (args.output / "web").mkdir()
                 for name, item in sorted(index["packs"].items()):
@@ -402,11 +429,11 @@ def main():
                     require(args.release is None, "no release argument")
                     with tempfile.TemporaryDirectory(prefix="regulatory-delivery-") as td:
                         stage = Path(td) / "stage"
-                        index, release = build(ROOT, stage, args.emtala_pack, args.hpt_pack, args.cmp_pack)
+                        index, release = build(ROOT, stage, args.emtala_pack, args.hpt_pack, args.cmp_pack, args.public_notice_pack)
                         require(args.expected_release is None or release == args.expected_release, "qualified release changed before publication")
                         result = publish(store, stage, index, release, args.output, run, commit)
                 else:
-                    require(args.release is not None and args.emtala_pack is None and args.hpt_pack is None and args.cmp_pack is None, "restore release only")
+                    require(args.release is not None and args.emtala_pack is None and args.hpt_pack is None and args.cmp_pack is None and args.public_notice_pack is None, "restore release only")
                     result = restore(store, args.release, args.output)
             finally:
                 store.close()
