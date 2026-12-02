@@ -1,0 +1,231 @@
+{
+  "format_version": 1,
+  "scope": "Independently restored ten-family immutable regulatory delivery; CAH structured observations fully overlap earlier reduced CAH edition. Counts are overlapping source observations, not unique inspections or current compliance.",
+  "prior_receipt": "research/regulatory_blob_delivery_opo_receipt_20261202.json",
+  "source_commit": "8141f4471685991e34873243bd087bf2ed484976",
+  "release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+  "receipt_sha256": "8a15c4a0a3f9de90601a0f452025ad163eda180a50f405d565799b5311afc2fd",
+  "receipt": {
+    "created_from": {
+      "commit": "8141f4471685991e34873243bd087bf2ed484976",
+      "run": "bootstrap-46869960416-1"
+    },
+    "domain": "FACILITYSIGNAL_REGULATORY_DELIVERY",
+    "files": [
+      {
+        "bytes": 21850,
+        "path": "index.json",
+        "sha256": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b"
+      },
+      {
+        "bytes": 12571106,
+        "path": "cms-certification.zip",
+        "sha256": "da4d10c0623e7f0d83f7376839a295ed9d3f0c6e055685c423a7cd0e3781d499"
+      },
+      {
+        "bytes": 2546,
+        "path": "cms-cmp-notice-index.zip",
+        "sha256": "6de73096196f754d96a1f46e9459740c6ef09a8107fb60bfb4302e341befa1dc"
+      },
+      {
+        "bytes": 1040734,
+        "path": "cms-hpt-enforcement.zip",
+        "sha256": "03b15d4b44fe4b04afc7a012e18e760d328b759f234e559422ca4c786f25a40e"
+      },
+      {
+        "bytes": 17610587,
+        "path": "cms-nursing-regulatory.zip",
+        "sha256": "802a49ac49268bb39fcade8646fdba8702011d5d939dbeee5d39a72386da2270"
+      },
+      {
+        "bytes": 11483,
+        "path": "cms-public-certification-notices.zip",
+        "sha256": "d5871c5026e6b1bdd48522c6e49db1d7930ec2318fc496d526c84824ce47d2d4"
+      },
+      {
+        "bytes": 559532,
+        "path": "cms-qcor-cah.zip",
+        "sha256": "fe099a899cd5d28575a15526825032cd38b7c1b90d33442c22eab5212f56db91"
+      },
+      {
+        "bytes": 322509,
+        "path": "cms-qcor-emtala.zip",
+        "sha256": "f23de346c4e6f2bd7efe7c4c2aad1b260800556bed8bcf1eb6d37225f9efd886"
+      },
+      {
+        "bytes": 3492678,
+        "path": "cms-qcor-extension.zip",
+        "sha256": "a57ad932deed92c1621bd12dfee2c99ad9fccb04830be57eef80d082db01cac7"
+      },
+      {
+        "bytes": 3935615,
+        "path": "cms-qcor-hospital.zip",
+        "sha256": "b30a2c11db3a1f0fb636c93396f872e4299e5dab41d16c6e90aaf4992725ec34"
+      },
+      {
+        "bytes": 12221,
+        "path": "cms-qcor-opo.zip",
+        "sha256": "5ba796192155f11a4ec3ba32057fdc98c10d53a86c3c24f7c0300d18ca6d13d4"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 11,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 11
+      }
+    },
+    "payload_prefix": "CMS Facility Demo/delivery/regulatory/v1/abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b/files",
+    "public_promotion": false,
+    "release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+    "sha256_readback": true,
+    "status": "COMPLETE"
+  },
+  "source_observations": 2622097,
+  "shards": 1844,
+  "payload_files": 11,
+  "payload_bytes": 39580861,
+  "workflow_run": 46869960416,
+  "archive_job": 143422392293,
+  "independent_restore_job": 143424548241,
+  "artifacts": [
+    {
+      "id": 15598034110,
+      "name": "regulatory-blob-receipt",
+      "digest": "sha256:30cdc10ece8aaa1a1c19c5219916fd559f2b2cff1d30bec81af0b395936b83a4"
+    },
+    {
+      "id": 15598386949,
+      "name": "regulatory-independent-receipt",
+      "digest": "sha256:ba35f92d1ca6e5b02d0afc37995510ebf6da58bda7bc2bb395e67f7328442885"
+    }
+  ],
+  "independent_restore": {
+    "inventory": {
+      "files": 11,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 11
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "8a15c4a0a3f9de90601a0f452025ad163eda180a50f405d565799b5311afc2fd",
+    "release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+    "shards": 1844,
+    "source_observations": 2622097,
+    "status": "PASS"
+  },
+  "prior_release_restore": {
+    "inventory": {
+      "files": 5,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 5
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "581595627d4783055ef812f3a7cc6bd10d5e5613adf0b55586f234b51998a79d",
+    "release": "ef9e45102ff2210e83217def3cd8fc4365d3c2dc67039b77c5094979bbed8da2",
+    "shards": 1353,
+    "source_observations": 2539417,
+    "status": "PASS"
+  },
+  "prior_five_family_restore": {
+    "inventory": {
+      "files": 6,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 6
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "ec75cd5451d09136d1e763d5f70dfff1acd700f4483ae0b6d9f5516144ab5135",
+    "release": "1bad2086f429ffe54a9699f6419f8836a77b932074afa5a8cce69787a66fc2c4",
+    "shards": 1743,
+    "source_observations": 2551189,
+    "status": "PASS"
+  },
+  "prior_six_family_restore": {
+    "inventory": {
+      "files": 7,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 7
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "6035aa9c907396b7424b829879472fa04bb13c72ad2ac67c5af39326ba1395f4",
+    "release": "344128d28abc185b5ad42d6a959a3e04790723fcbfc478d3aa6e1aece0ceee06",
+    "shards": 1796,
+    "source_observations": 2564544,
+    "status": "PASS"
+  },
+  "prior_seven_family_restore": {
+    "inventory": {
+      "files": 8,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 8
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "12f493cdc3afb06f488e4ab622463efb6c65928c9f8d31e284e244443628bf3a",
+    "release": "b955087c91b291807bf40087ffacfe66c26efd21e296fd7e4574d9056794e2eb",
+    "shards": 1797,
+    "source_observations": 2564572,
+    "status": "PASS"
+  },
+  "prior_eight_family_restore": {
+    "inventory": {
+      "files": 9,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 9
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "d7ec05b60f1e6115006e2b3a7292bb399e8ff14123ddc76b1be066387341b480",
+    "release": "e0f2267dec45003f272278cbe41fbe2ad6c7167519b955fe71d87e223259a7b2",
+    "shards": 1798,
+    "source_observations": 2564954,
+    "status": "PASS"
+  },
+  "prior_nine_family_restore": {
+    "inventory": {
+      "files": 10,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 10
+      }
+    },
+    "public_promotion": false,
+    "receipt_sha256": "15676be4231f887db792e227beaecaba7fc8b02786ac0ea40e352a24401a8809",
+    "release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+    "shards": 1799,
+    "source_observations": 2565871,
+    "status": "PASS"
+  },
+  "prior_nine_zip_hashes_unchanged": true,
+  "public_promotion": false,
+  "artifact_bytes_independently_verified": [
+    15598034110,
+    15598386949
+  ]
+}

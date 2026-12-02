@@ -4,9 +4,9 @@
   "scope": "Pinned public source-register metadata only; not live source access, row publication, or proof of complete data.",
   "provenance": {
     "register_blob": "8c76068a0030cf713e03a77f07504ef4993544db",
-    "reconciliation_blob": "4a5e3683a0e4977fe7c016fa393a403169c3404c",
+    "reconciliation_blob": "f5d0c3cc1e117c39e5de4635b2809bcf527cff8f",
     "hold_blob": "0d0f4394b934922db76705c5bb1f4b50a7d8c00f",
-    "baseline_commit": "3709b0e6736481bbd17da6e2095d022c5135af37"
+    "baseline_commit": "8342727a18c8bd03c20efc2ac31cb561eb97a263"
   },
   "counts": {
     "original": 176,
@@ -16,10 +16,10 @@
     "blocked_historical": 7
   },
   "archive_checkpoint": {
-    "publisher_releases": 85,
-    "observations": 118225383,
-    "payloads": 288,
-    "scope": "Pinned independently recovered evidence and 288-payload metadata audit; overlapping source observations, not unique facilities or a full-container assertion. Includes separate private WA DSHS identity projection; not DOH access or row reuse approval."
+    "publisher_releases": 86,
+    "observations": 118281609,
+    "payloads": 290,
+    "scope": "Pinned independently recovered evidence and 290-payload metadata audit. Overlapping source observations, not unique facilities or a full-container assertion. Includes enriched CAH edition that overlaps prior reduced observations and separate private WA DSHS identity evidence."
   },
   "scheduled_access_hold": {
     "source": "dialysis",
@@ -552,23 +552,32 @@
       "category": "inspection",
       "priority": "P0",
       "discovery": "catalog",
-      "qualification": "ephemeral_projection_qualified",
+      "qualification": "private_cah_structured_projection_qualified",
       "storage": "extension_private_projection",
       "blocked": false,
       "reuse": "pending",
       "scope": "original",
       "evidence": [
         {
-          "kind": "qualified_private_projection",
           "key": "qcor-cah",
+          "source_sha256": "ba7884671a35de85271db27693b1440f1086b75c1d57bc539e9a501975820400",
+          "kind": "qualified_private_projection",
           "observations": 56226,
-          "screened_observations": null,
+          "layer": "extension",
           "receipt_run": 45848914611,
-          "source_sha256": "ba7884671a35de85271db27693b1440f1086b75c1d57bc539e9a501975820400"
+          "screened_observations": null
+        },
+        {
+          "key": "cms-qcor-cah-structured-fields",
+          "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+          "kind": "publisher",
+          "observations": 56226,
+          "receipt_run": 46861324934,
+          "screened_observations": null
         }
       ],
       "discovery_note": "Provider-specific link not separately tested",
-      "current_evidence_limit": "Pinned private extension; prior ephemeral label is historical."
+      "current_evidence_limit": "Two retained CAH editions cover the same 56,226 reduced observations, not 112,452 distinct findings. The enriched structured edition retains reported state, survey type and tag code/type, with 2,349 unqualified survey-type values withheld. 1,326 exact historical hospital-directory candidate keys; no confirmed provider or property links. Memo rows are not citations. No correction fields, descriptions or narratives retained. Separate factual public projection and ten-family Blob delivery verified; private archival does not grant broader reuse."
     },
     {
       "id": "FS-024",
