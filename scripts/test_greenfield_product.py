@@ -79,6 +79,20 @@ try:
             if qcorfixture and unmatched_qcor and ambiguous_qcor:break
         assert qcorfixture and unmatched_qcor and ambiguous_qcor
         hospital_qcor_checks=[]
+        # Independent full population oracle for the 37-field general information pack.
+        hgroot=ROOT/"web/cms-hospital-general"
+        hgraw=(hgroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(hgraw).hexdigest()=="f6f2d93bd0e8d22a595f2b0acd032df26050e8da897918a8c1af63c910bf0801"
+        hgmanifest=json.loads(hgraw);hgrows=[];hgfields=[x["field"] for x in hgmanifest["source"]["fields"]]
+        for state,pin in hgmanifest["shards"].items():
+            raw=(hgroot/"shards"/(state+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==pin["sha256"] and len(raw)==pin["bytes"]
+            shard=json.loads(raw);assert shard["state"]==state and len(shard["rows"])==pin["rows"]
+            hgrows.extend(shard["rows"])
+        assert len(hgrows)==5435 and len(hgfields)==37 and "Telephone Number" not in hgfields
+        assert len({(x[1],x[2]) for x in hgrows})==5435
+        hgfixtures=[next(x for x in hgrows if x[3][11]==v) for v in ("5","Not Available")]
+        hgchecks=[]
         emroot=ROOT/"web/cms-qcor-emtala"
         emraw=(emroot/"manifest.json").read_bytes()
         assert hashlib.sha256(emraw).hexdigest()=="3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713"
@@ -1141,6 +1155,53 @@ try:
             page.unroute(pattern)
             cah_checks.append({"width":width,"state_csv_parity":True,"type_tag_date_export":True,"exact_dossier":True,"unmatched_and_unknown":True,"empty_and_invalid_date":True,"corrupt_shard_rejected":True,"national_export":width==1440})
 
+            # Official rating, missingness, all source literals, filtered and national exports.
+            for hgrow in hgfixtures:
+                ordinal,ccn,state,values=hgrow
+                page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":state,"ccn":ccn}));ready("facility")
+                hs=page.locator("#hospital-general-information[data-ready=true]");hs.wait_for(timeout=30000)
+                assert hs.get_by_text(values[11]+" of 5 stars" if values[11]!="Not Available" else "Not Available",exact=True).count()>=1
+                hs.scroll_into_view_if_needed();capture("hospital-quality-dossier-"+("rated" if values[11]!="Not Available" else "unavailable"))
+                hs.locator("summary").click()
+                assert hs.locator("tbody tr").count()==37
+                for i,v in enumerate(values):
+                    cells=hs.locator("tbody tr").nth(i).locator("td")
+                    assert cells.nth(1).inner_text()==hgfields[i]
+                    assert cells.nth(2).inner_text().split()==(v or "Not reported (blank)").split()
+                hs.locator('input[name=hospital_general_field]').fill("Hospital overall rating")
+                assert hs.locator("tbody tr").count()==2
+                hs.locator('input[name=hospital_general_field]').fill("no-match-general-fixture")
+                assert hs.locator("tbody tr").count()==0
+                with page.expect_download() as dl:hs.get_by_role("button",name="Export all 37 hospital fields").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                assert len(ex)==1 and ex[0]["Source ordinal"]==str(ordinal) and [ex[0][k] for k in hgfields]==[csv_value(v) for v in values]
+            st=hgfixtures[0][2]
+            page.goto(BASE+"#hospital-quality?"+urlencode({"state":st,"rating":"5","sort":"name"}));ready("hospital-quality")
+            hr=page.locator("#hospital-quality-results")
+            expected=[x for x in hgrows if x[2]==st and x[3][11]=="5"]
+            assert hr.locator("tbody tr").count()==min(25,len(expected))
+            with page.expect_download() as dl:hr.get_by_role("button",name="Export matching hospital source rows").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+            oracle={str(x[0]):[csv_value(v) for v in x[3]] for x in expected}
+            assert len(ex)==len(oracle) and all([x[k] for k in hgfields]==oracle[x["Source ordinal"]] for x in ex)
+            hr.scroll_into_view_if_needed();capture("hospital-quality-research")
+            page.locator('input[name=q]').fill("no-match-hospital-quality-fixture")
+            page.get_by_role("button",name="Apply quality filters").click();ready("hospital-quality")
+            assert page.get_by_role("button",name="Export matching hospital source rows").is_disabled()
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":st,"ccn":hgfixtures[0][1]}));ready("facility")
+            bad="**/web/cms-hospital-general/shards/"+st+".json?*"
+            page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
+            assert page.locator("#hospital-general-information[data-ready=error]").count()==1
+            page.unroute(bad)
+            if width==1440:
+                page.goto(BASE+"#hospital-quality");ready("hospital-quality")
+                with page.expect_download() as dl:page.get_by_role("button",name="Export matching hospital source rows").click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                oracle={str(x[0]):[csv_value(v) for v in x[3]] for x in hgrows}
+                assert len(ex)==len({x["Source ordinal"] for x in ex})==len(oracle)==5435
+                assert all([x[k] for k in hgfields]==oracle[x["Source ordinal"]] for x in ex)
+                capture("hospital-quality-national")
+            hgchecks.append({"width":width,"rated_and_unavailable":True,"37_field_display_and_export_parity":True,"filtered_export":True,"corrupt_shard_rejected":True,"national_export":width==1440})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -1149,6 +1210,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
