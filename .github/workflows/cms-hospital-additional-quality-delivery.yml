@@ -1,0 +1,141 @@
+name: CMS hospital PCHQR and supplemental Blob delivery
+on:
+  pull_request:
+    paths:
+      - scripts/extend_hospital_additional_quality_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - scripts/build_cms_hospital_additional_quality_candidate.py
+      - tests/test_hospital_additional_quality_delivery.py
+      - research/cms_hospital_pch_receipts_20261202.json
+      - research/cms_hospital_supplemental_receipts_20261202.json
+      - research/cms_hospital_payment_blob_delivery_receipt_20261202.json
+      - .github/workflows/cms-hospital-additional-quality-delivery.yml
+  push:
+    branches: [main, quality/cms-hospital-additional-quality-delivery-20261202]
+    paths:
+      - scripts/extend_hospital_additional_quality_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - scripts/build_cms_hospital_additional_quality_candidate.py
+      - tests/test_hospital_additional_quality_delivery.py
+      - research/cms_hospital_pch_receipts_20261202.json
+      - research/cms_hospital_supplemental_receipts_20261202.json
+      - research/cms_hospital_payment_blob_delivery_receipt_20261202.json
+      - .github/workflows/cms-hospital-additional-quality-delivery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-hospital-additional-quality-delivery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4919e78972cc083b5910892fc0b95359c48542c6
+          path: _qualified_hospital_pch
+          sparse-checkout: web/cms-hospital-pch
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 638dc1bf94896d23b0638684ab7586c9f4f1a0a0
+          path: _qualified_hospital_supplemental
+          sparse-checkout: web/cms-hospital-supplemental
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_hospital_additional_quality_delivery.py -v
+      - run: |
+          test "$(git -C _qualified_hospital_pch rev-parse HEAD)" = 4919e78972cc083b5910892fc0b95359c48542c6
+          test "$(git -C _qualified_hospital_supplemental rev-parse HEAD)" = 638dc1bf94896d23b0638684ab7586c9f4f1a0a0
+          python -m scripts.build_cms_hospital_additional_quality_candidate --family pch --verify _qualified_hospital_pch/web/cms-hospital-pch
+          python -m scripts.build_cms_hospital_additional_quality_candidate --family supplemental --verify _qualified_hospital_supplemental/web/cms-hospital-supplemental
+          test "$(sha256sum _qualified_hospital_pch/web/cms-hospital-pch/manifest.json | cut -d' ' -f1)" = 91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330
+          test "$(sha256sum _qualified_hospital_supplemental/web/cms-hospital-supplemental/manifest.json | cut -d' ' -f1)" = 80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4919e78972cc083b5910892fc0b95359c48542c6
+          path: _qualified_hospital_pch
+          sparse-checkout: web/cms-hospital-pch
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 638dc1bf94896d23b0638684ab7586c9f4f1a0a0
+          path: _qualified_hospital_supplemental
+          sparse-checkout: web/cms-hospital-supplemental
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive exact verified candidate using existing delivery release
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          test "$(git -C _qualified_hospital_pch rev-parse HEAD)" = 4919e78972cc083b5910892fc0b95359c48542c6
+          test "$(git -C _qualified_hospital_supplemental rev-parse HEAD)" = 638dc1bf94896d23b0638684ab7586c9f4f1a0a0
+          python -m scripts.extend_hospital_additional_quality_delivery --publish _qualified_hospital_pch/web/cms-hospital-pch --supplemental _qualified_hospital_supplemental/web/cms-hospital-supplemental --output "$RUNNER_TEMP/extended-delivery" --receipt "$RUNNER_TEMP/hospital-additional-quality-delivery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-additional-quality-delivery
+          path: ${{ runner.temp }}/hospital-additional-quality-delivery.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: hospital-additional-quality-delivery
+          path: ${{ runner.temp }}/hospital-additional-quality-pin
+      - name: Fresh runner restore and full literal parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"])/"hospital-additional-quality-pin/hospital-additional-quality-delivery.json";x=json.loads(p.read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.extend_hospital_additional_quality_delivery --restore "$RELEASE" --output "$RUNNER_TEMP/hospital-additional-quality-restored" --receipt "$RUNNER_TEMP/hospital-additional-quality-delivery-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"hospital-additional-quality-pin/hospital-additional-quality-delivery.json").read_text());b=json.loads((p/"hospital-additional-quality-delivery-readback.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards","pch_manifest_sha256","supplemental_manifest_sha256","pch_source_rows","supplemental_source_rows","additional_dataset_count"));assert b["prior_fifteen_zip_hashes_unchanged"] and b["status"]=="PASS" and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-additional-quality-delivery-readback
+          path: ${{ runner.temp }}/hospital-additional-quality-delivery-readback.json
+          if-no-files-found: error
+          retention-days: 30
