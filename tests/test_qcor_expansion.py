@@ -1,7 +1,7 @@
 import tempfile,unittest
 from pathlib import Path
 import openpyxl
-from scripts.qualify_qcor_expansion import resolve_download,provider_key,inspect,classify
+from scripts.qualify_qcor_expansion import resolve_download,provider_key,inspect,classify,SOURCES,SUPPLEMENTAL_REPORTS
 
 class QCORExpansionTests(unittest.TestCase):
     def test_publisher_link_scope(self):
@@ -51,3 +51,24 @@ class QCORExpansionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"tag_key_shape"):classify((*row[:3],code,row[4]),m,"icf",domain)
         with self.assertRaisesRegex(ValueError,"tag_key_shape"):classify(row,m,"icf")
         with self.assertRaisesRegex(ValueError,"tag_key_shape"):classify(row,m,"cah",domain)
+
+    def test_opo_supplemental_report_isolated_from_archive_lock(self):
+        self.assertEqual(set(SOURCES),{"cah","transplant","rhc","fqhc","prtf","corf","icf","hha"})
+        self.assertEqual(set(SUPPLEMENTAL_REPORTS),{"opo"})
+        html='<a href="/downloadOPO2567">Download full OPO 2567 dataset (Excel/XLSX)</a>'
+        self.assertEqual(resolve_download(html,"opo"),"https://qcor.cms.gov/downloadOPO2567")
+        for invalid in (html.replace("/downloadOPO2567","/downloadOther2567"),html.replace("/downloadOPO2567","https://example.org/downloadOPO2567"),html.replace("OPO 2567","ESRD 2567")):
+            with self.assertRaises(ValueError):resolve_download(invalid,"opo")
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"opo.xlsx";b=openpyxl.Workbook();s=b.active
+            s.append(["CCN","Facility Name","Survey Event ID","Survey Date","Deficiency Tag","Deficiency Tag Type","Statement of Deficiency Text"])
+            s.append(["01P001","Synthetic Site","ABC123","2024-11-01","Z0000","Memo","Not retained"])
+            s.append(["01P001","Synthetic Site","ABC123","2024-11-01","Z0100","Condition","Not retained"])
+            b.save(p);b.close()
+            a=inspect(p,"opo")
+            self.assertEqual(a["source_id"],"FS-021")
+            self.assertEqual(a["report_url"],"https://qcor.cms.gov/OPO_2567_Reports")
+            self.assertEqual((a["input_rows"],a["stored_rows"],a["rejected_rows"]),(2,2,0))
+            self.assertEqual(a["distinct_survey_event_keys"],1)
+            self.assertEqual(a["retained_row_level_records"],0)
+            for v in ("Synthetic Site","Not retained","01P001","ABC123"):self.assertNotIn(v,str(a))
