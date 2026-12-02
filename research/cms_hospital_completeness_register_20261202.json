@@ -82,7 +82,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXISTING_REDUCED_IDENTITY_CONTEXT; expanded field parity not verified",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "existing_identity_context",
       "exclusion_reason": null
     },
@@ -99,7 +99,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXISTING_REDUCED_IDENTITY_CONTEXT; expanded field parity not verified",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "existing_identity_context",
       "exclusion_reason": null
     },
@@ -116,7 +116,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXISTING_REDUCED_IDENTITY_CONTEXT; expanded field parity not verified",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "existing_identity_context",
       "exclusion_reason": null
     },
@@ -133,7 +133,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXISTING_REDUCED_IDENTITY_CONTEXT; expanded field parity not verified",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "existing_identity_context",
       "exclusion_reason": null
     },
@@ -150,7 +150,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXISTING_REDUCED_IDENTITY_CONTEXT; expanded field parity not verified",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "existing_identity_context",
       "exclusion_reason": null
     },
@@ -167,7 +167,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXISTING_REDUCED_IDENTITY_CONTEXT; expanded field parity not verified",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "existing_identity_context",
       "exclusion_reason": null
     },
@@ -184,7 +184,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXISTING_REDUCED_IDENTITY_CONTEXT; expanded field parity not verified",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "existing_identity_context",
       "exclusion_reason": null
     },
@@ -218,7 +218,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "institutional_candidate_requires_projection_review",
       "exclusion_reason": null
     },
@@ -235,7 +235,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "institutional_candidate_requires_projection_review",
       "exclusion_reason": null
     },
@@ -252,7 +252,7 @@
       "value_states": {
         "other_nonblank": 5435
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "institutional_candidate_requires_projection_review",
       "exclusion_reason": null
     },
@@ -270,7 +270,7 @@
         "blank": 3193,
         "other_nonblank": 2242
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "institutional_candidate_requires_projection_review",
       "exclusion_reason": null
     },
@@ -288,7 +288,7 @@
         "not_available": 2269,
         "other_nonblank": 3166
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -306,7 +306,7 @@
         "blank": 3095,
         "other_nonblank": 2340
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -324,7 +324,7 @@
         "not_available": 880,
         "other_nonblank": 4555
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -342,7 +342,7 @@
         "not_available": 1353,
         "other_nonblank": 4082
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -360,7 +360,7 @@
         "not_available": 1353,
         "other_nonblank": 4082
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -378,7 +378,7 @@
         "not_available": 1353,
         "other_nonblank": 4082
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -396,7 +396,7 @@
         "not_available": 1353,
         "other_nonblank": 4082
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -414,7 +414,7 @@
         "blank": 4009,
         "other_nonblank": 1426
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -432,7 +432,7 @@
         "not_available": 880,
         "other_nonblank": 4555
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -450,7 +450,7 @@
         "not_available": 2101,
         "other_nonblank": 3334
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -468,7 +468,7 @@
         "not_available": 2101,
         "other_nonblank": 3334
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -486,7 +486,7 @@
         "not_available": 2101,
         "other_nonblank": 3334
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -504,7 +504,7 @@
         "not_available": 2101,
         "other_nonblank": 3334
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -522,7 +522,7 @@
         "blank": 3260,
         "other_nonblank": 2175
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -540,7 +540,7 @@
         "not_available": 880,
         "other_nonblank": 4555
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -558,7 +558,7 @@
         "not_available": 1186,
         "other_nonblank": 4249
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -576,7 +576,7 @@
         "not_available": 1186,
         "other_nonblank": 4249
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -594,7 +594,7 @@
         "not_available": 1186,
         "other_nonblank": 4249
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -612,7 +612,7 @@
         "not_available": 1186,
         "other_nonblank": 4249
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -630,7 +630,7 @@
         "blank": 4181,
         "other_nonblank": 1254
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -648,7 +648,7 @@
         "not_available": 880,
         "other_nonblank": 4555
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -666,7 +666,7 @@
         "not_available": 1983,
         "other_nonblank": 3452
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -684,7 +684,7 @@
         "blank": 3391,
         "other_nonblank": 2044
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -702,7 +702,7 @@
         "not_available": 880,
         "other_nonblank": 4555
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -720,7 +720,7 @@
         "not_available": 955,
         "other_nonblank": 4480
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     },
@@ -738,7 +738,7 @@
         "blank": 4392,
         "other_nonblank": 1043
       },
-      "application_status": "EXPANDED_NATIVE_DELIVERY_NOT_VERIFIED",
+      "application_status": "NATIVE_LIVE_ACCEPTED; exact 37-field export and representative dossier display parity verified",
       "prior_qualification": "clinical_context_only",
       "exclusion_reason": null
     }
@@ -921,11 +921,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/4j6d-yzce",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 178,
+      "source_columns": 6,
+      "acquired_rows": 178,
+      "archived_verified_rows": 178,
+      "retained_exact_literal_fields": 6,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -934,8 +934,18 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_reference_hcahps_receipts_20261202.json",
+        "scope": "dates",
+        "run": 46905958752,
+        "source_sha256": "14ee2147903fec299dd1d0a73e47adb0dc381f47688bf30e81953f78b5ac5b94",
+        "projected_rows_sha256": "cbd8f334e419fc00acf90e13070bb5a857bb7143679eb467fee817e98de0b1ad",
+        "archive_artifact": 15617042641,
+        "readback_artifact": 15617768242
+      }
     },
     {
       "id": "4jcv-atw7",
@@ -1119,11 +1129,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/84jm-wiui",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 4704,
+      "source_columns": 8,
+      "acquired_rows": 4704,
+      "archived_verified_rows": 4704,
+      "retained_exact_literal_fields": 8,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -1132,8 +1142,18 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_reference_hcahps_receipts_20261202.json",
+        "scope": "state",
+        "run": 46905958752,
+        "source_sha256": "7e159a3109dff5a62bbd99ec7c1969c5d0c0c7358ed4167c4cdaac40ffded098",
+        "projected_rows_sha256": "b2c0557378ed423b48d52e1b00154f14a3499e57f813e467001542ca7a64c19e",
+        "archive_artifact": 15618991106,
+        "readback_artifact": 15617633385
+      }
     },
     {
       "id": "97xg-v3wv",
@@ -1163,11 +1183,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/99ue-w85f",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 84,
+      "source_columns": 7,
+      "acquired_rows": 84,
+      "archived_verified_rows": 84,
+      "retained_exact_literal_fields": 7,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -1176,8 +1196,18 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_reference_hcahps_receipts_20261202.json",
+        "scope": "national",
+        "run": 46905958752,
+        "source_sha256": "53d699851fbabd2791c59ae17b4e725d42846cf44f8fb32f094d2194b43b1f73",
+        "projected_rows_sha256": "6f36b877bed4a92212c6249200265c2d74474527d4e4690d793af535e63b6d53",
+        "archive_artifact": 15618631766,
+        "readback_artifact": 15618527335
+      }
     },
     {
       "id": "9g7e-btyt",
@@ -1449,21 +1479,31 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/dgck-syfz",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
-      "facility_associations": null,
-      "unmatched_associations": null,
+      "source_rows": 512209,
+      "source_columns": 22,
+      "acquired_rows": 512209,
+      "archived_verified_rows": 512209,
+      "retained_exact_literal_fields": 21,
+      "facility_associations": 4787,
+      "unmatched_associations": 0,
       "application_accessible_expanded_rows": null,
       "search_verified": null,
       "export_verified": null,
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": 512209,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_reference_hcahps_receipts_20261202.json",
+        "scope": "hospital",
+        "run": 46905958752,
+        "source_sha256": "c7cc9241c9726f15a00e9e6c44b7fd72ceb16f173a515776faa0fcb50dd71069",
+        "projected_rows_sha256": "1fd07730fe33e3764cb5c5f5307dfe60e765bbfa1608c51439487e0c7b31bcf5",
+        "archive_artifact": 15618042852,
+        "readback_artifact": 15617013280
+      }
     },
     {
       "id": "dgmq-aat3",
@@ -2270,13 +2310,13 @@
       "retained_exact_literal_fields": 37,
       "facility_associations": 5435,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 5435,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": "FS-006"
     },
     {
@@ -2285,11 +2325,11 @@
       "publisher_url": "https://data.cms.gov/provider-data/dataset/y9us-9xdf",
       "access": "public",
       "released": "2026-11-12",
-      "source_rows": null,
-      "source_columns": null,
-      "acquired_rows": null,
-      "archived_verified_rows": null,
-      "retained_exact_literal_fields": null,
+      "source_rows": 32,
+      "source_columns": 2,
+      "acquired_rows": 32,
+      "archived_verified_rows": 32,
+      "retained_exact_literal_fields": 2,
       "facility_associations": null,
       "unmatched_associations": null,
       "application_accessible_expanded_rows": null,
@@ -2298,8 +2338,18 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "CATALOG_DISCOVERED_RECONCILIATION_PENDING",
-      "source_register_id": null
+      "status": "ARCHIVE_RESTORED_NATIVE_DELIVERY_PENDING",
+      "source_register_id": null,
+      "associated_source_rows": null,
+      "archive_evidence": {
+        "receipt_pin": "research/cms_hospital_reference_hcahps_receipts_20261202.json",
+        "scope": "footnote",
+        "run": 46905958752,
+        "source_sha256": "5214e1468fb04c5cdeac8920f2c446cccaa65e2f6f929424cd228042a52d963e",
+        "projected_rows_sha256": "43983c74fed14c2557b569de71cb99000391b24bf3f72afed022009181ac72d0",
+        "archive_artifact": 15616802777,
+        "readback_artifact": 15617828093
+      }
     },
     {
       "id": "yd3s-jyhd",
@@ -2500,13 +2550,89 @@
       "source_register_id": null
     }
   ],
-  "next": "Build and independently recheck the hospital general public-field candidate from the verified immutable archive, qualify exact manifest, add it to existing Blob delivery / native hospital dossier and exports, verify ordinary production. Qualify Footnote Crosswalk and Measure Dates, then HCAHPS hospital/state/national; reconcile all remaining catalog and historical editions. Preserve owner Pages transition gate.",
+  "next": "Requalify corrected #436 Blob rehearsal and build verified HCAHPS/reference native pack from the five verified source archives (#435). Integrate the pack through existing immutable Blob delivery, dossier/benchmark/research/export and live acceptance. Reconcile #437 fifteen clinical source scopes, actual archive/readback and native delivery. Continue remaining CMS catalog, regulatory and historical sources. Owner must change Pages Source to GitHub Actions for actual Blob-derived production; preserve branch mirror until then.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
-    "additional_independently_verified_payload_files": 4,
+    "additional_independently_verified_payload_files": 14,
     "expanded_consolidated_metadata_audit": "NOT_YET_RUN",
     "published_coverage_snapshot": "PRESERVED",
     "scope": "Separate receipt evidence; do not count overlapping observations as unique facilities or claim consolidated audit/public delivery."
+  },
+  "hospital_reference_hcahps_archive": {
+    "receipt_pin": "research/cms_hospital_reference_hcahps_receipts_20261202.json",
+    "source_edition": "2026-11-12",
+    "run": 46905958752,
+    "independent_receipt_equality": true,
+    "publisher_downloads_readback": 0,
+    "verified_source_rows": 517207,
+    "dataset_count": 5,
+    "additional_verified_payload_files": 10,
+    "scope": "Separate source observations at hospital, state, national and reference grains; not unique patients or facilities; public delivery not yet verified."
+  },
+  "hospital_general_delivery": {
+    "receipt_pin": "research/cms_hospital_general_blob_delivery_receipt_20261202.json",
+    "release_sha256": "972670ef10ad68228760e81f3da0447312a09f816d71d663384889e0c90ed596",
+    "receipt_sha256": "852edb7a7b6480cec2e33cb13bb1bd878acd46f88e83f953f2fed3fc969cdbee",
+    "delivery_run": 46904917491,
+    "independent_readback": true,
+    "previous_pack_count_unchanged": 10,
+    "merged_main": "cc18db8f0d203198e0bf33f588d7a6afaa9a0bab",
+    "production_pages_run": 46907748769,
+    "ordinary_live_run": 46907753567,
+    "guarded_prepare_run": 46907753523,
+    "live_acceptance": "PASS",
+    "scope": "Eleven-pack immutable delivery verified; actual Blob-derived production provenance not established.",
+    "guarded_prepare": "PASS",
+    "guarded_deploy": "SKIPPED_LEGACY_PAGES_MODE",
+    "guarded_live": "SKIPPED_LEGACY_PAGES_MODE",
+    "prepared_artifact": 15619410657,
+    "prepared_artifact_sha256": "29594eb0081863b87b6695b8581b14944920d23e8e526007c610a6ffdbf887ed",
+    "runtime_manifest_sha256": "2fbb3988220a69451bf22f4dc80fb31c72149bad7a208c62c64a42338bb33cb7",
+    "runtime_files_excluding_marker": 1949,
+    "pages_mode": {
+      "build_type": "legacy",
+      "source": {
+        "branch": "main",
+        "path": "/"
+      }
+    }
+  },
+  "hospital_general_live_acceptance": {
+    "source_commit": "cc18db8f0d203198e0bf33f588d7a6afaa9a0bab",
+    "run": 46907753567,
+    "job": 143554508593,
+    "artifact": 15620895298,
+    "artifact_sha256": "20c6e4fd4f5134cf0584af390f86bf16273353a2db4d4eddff436b7d0af5d16d",
+    "status": "PASS",
+    "mode": "ordinary_live",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 1129,
+    "screenshots": 555,
+    "byte_identical_to_main_candidate": 547,
+    "hospital_quality_screenshots": 22,
+    "hospital_quality_screenshots_byte_identical": 22,
+    "independent_visual_inspection": true,
+    "remaining_eight_differences": "Inspected differences in pre-existing certification and source-register screenshots; minor line/vertical placement only, no observed material regression.",
+    "entry_urls": [
+      "https://jeremyhennessy.github.io/FacilitySignal/product/",
+      "https://jeremyhennessy.github.io/FacilitySignal/product/?utm_source=chatgpt.com"
+    ],
+    "warm_reload": true,
+    "asset_sha256": {
+      "html": "2632d964a01ff13c5f63836145bfb3972406a5cc58571409c6c588f0e4100936",
+      "css": "7bc21da460eb4b917aff8fb875f810f18b8a8c6ba7b402fd6248787847d3dd14",
+      "js": "cc6ecded561a879377534d57976839b84f65967e86612292cb52087980787a95"
+    },
+    "national_export_test_width": 1440,
+    "scope": "Current November 12 General Information exact public-field pack; not complete clinical quality, HCAHPS, dates/footnotes, historical or direct Blob-derived production provenance."
   }
 }

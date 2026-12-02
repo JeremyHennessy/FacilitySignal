@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "source_edition": "2026-11-12",
+  "workflow_run": 46905958752,
+  "main_commit": "3ddcafb28618d8dc2fbb6af6d629ee3c154c01c9",
+  "receipt_zip_hashes_verified": true,
+  "exact_archive_readback_receipts_equal": true,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation": true,
+  "public_promotion": false,
+  "datasets": {
+    "hospital": {
+      "source": "c7cc9241c9726f15a00e9e6c44b7fd72ceb16f173a515776faa0fcb50dd71069",
+      "literal": "1fd07730fe33e3764cb5c5f5307dfe60e765bbfa1608c51439487e0c7b31bcf5",
+      "rows": 512209,
+      "columns": 22,
+      "providers": 4787,
+      "archive": 15618042852,
+      "archive_sha256": "2385e1487fece029550860ae8713af8d3eb12485e4767d9bd760cf8b03f04f6a",
+      "readback": 15617013280,
+      "readback_sha256": "37e57800d7ea4baa054101f9fe1194027d72c6ef7addcd44ac9b41afdc8cf83a",
+      "db": "9dd405f426dcc1ab7a6af3a231fcd4aa81d5fda573999182a12c8304eb63f5d3",
+      "audit": "ac2f0cfb22a521e623bf091cf20a287fec35881cbed0184f83a1a3c5b4dd3783"
+    },
+    "state": {
+      "source": "7e159a3109dff5a62bbd99ec7c1969c5d0c0c7358ed4167c4cdaac40ffded098",
+      "literal": "b2c0557378ed423b48d52e1b00154f14a3499e57f813e467001542ca7a64c19e",
+      "rows": 4704,
+      "columns": 8,
+      "providers": 0,
+      "archive": 15618991106,
+      "archive_sha256": "2fc1c85b4673130ddaa76ab473a33c2c9188df4a14c04eb12c63d7538bd1d2d3",
+      "readback": 15617633385,
+      "readback_sha256": "eadbebc61ab53b2722b6783ac1af62742d4cf1252d6a8befece7b91bf80e44df",
+      "db": "f2dee523ba85c3eebc9637fa0bc41d892926d371ea39cc2d67d6eadf2126e37e",
+      "audit": "96280e15fae9e86e6ab46909563e812c7ac222b820943d9906b83b0d49037b4f"
+    },
+    "national": {
+      "source": "53d699851fbabd2791c59ae17b4e725d42846cf44f8fb32f094d2194b43b1f73",
+      "literal": "6f36b877bed4a92212c6249200265c2d74474527d4e4690d793af535e63b6d53",
+      "rows": 84,
+      "columns": 7,
+      "providers": 0,
+      "archive": 15618631766,
+      "archive_sha256": "7efaa6a6630b32cff0a26477c5b1b520c8fdc1c40e90e3eaa5fbfe29810e93b4",
+      "readback": 15618527335,
+      "readback_sha256": "1be2d308676677f2c28f1f13a26d2640310b2fcd4520175c5db55fac1bf6f0e5",
+      "db": "14a475c70524c5104e15d87b1673323259cf220fc698b646d6c6ca3010ece97a",
+      "audit": "108cee439b282afd6393249d2b62862134abecf03a7b24c4377ab3cf0ffbcfa0"
+    },
+    "dates": {
+      "source": "14ee2147903fec299dd1d0a73e47adb0dc381f47688bf30e81953f78b5ac5b94",
+      "literal": "cbd8f334e419fc00acf90e13070bb5a857bb7143679eb467fee817e98de0b1ad",
+      "rows": 178,
+      "columns": 6,
+      "providers": 0,
+      "archive": 15617042641,
+      "archive_sha256": "b0f71d24db3ae237ddd6ab83d102654e4e4bb11ef9d263a9d2a675e8a322a9ee",
+      "readback": 15617768242,
+      "readback_sha256": "3e148634848925616da46816b2db98aa566e6c7345841504fb0e95165edaf006",
+      "db": "f029e1fa61a3284012518eac6f46ddba6d45d2d54502e69541af243c19f4f2d2",
+      "audit": "5969c8310fd8348796c639e310f1e3c3fb4e85db4bb064edc76955553686c335"
+    },
+    "footnote": {
+      "source": "5214e1468fb04c5cdeac8920f2c446cccaa65e2f6f929424cd228042a52d963e",
+      "literal": "43983c74fed14c2557b569de71cb99000391b24bf3f72afed022009181ac72d0",
+      "rows": 32,
+      "columns": 2,
+      "providers": 0,
+      "archive": 15616802777,
+      "archive_sha256": "b33f6e1fe4d5277150fd90e4715d6c3b2d3f96ac4d9a06658abf4eb9fd0694f1",
+      "readback": 15617828093,
+      "readback_sha256": "82d1065b96a2d72f3397faf8893bca891e9bbb8b206be1198bb5b212a33bff24",
+      "db": "4a00cffa3963c6ff9aee7d5231336e7b7724fc42581873be7514a2fcbbf271ea",
+      "audit": "2aa41408317deac1062f5951ca1f1f15dead2e0a28a457743a2a0fcb3c1c7ec6"
+    }
+  }
+}
