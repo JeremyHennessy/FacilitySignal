@@ -81,6 +81,16 @@ def nine_specs():
     return {**eight_specs(), OPO_NAME: OPO_SPEC}
 
 
+CAH_NAME = "cms-qcor-cah"
+CAH_SPEC = ("ee1bbc91c01ead95af58838a1d6c4733fdbd0aff5e91e5662441618cd8a3dd38", 56226, "build_qcor_cah_candidate", "QCOR_CAH_CANDIDATE_RECHECK", 45)
+CAH_CANDIDATE = "2dfe3c10ba93254ed167542fe3384111a85412f7"
+CAH_SOURCE = "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386"
+
+
+def ten_specs():
+    return {**nine_specs(), CAH_NAME: CAH_SPEC}
+
+
 MAX_MANIFEST = 1024 * 1024
 MAX_SHARD = 64 * 1024 * 1024
 MAX_ARCHIVE = 512 * 1024 * 1024
@@ -105,7 +115,7 @@ def decode(data):
 
 
 def safe_name(name, directory=False):
-    names = "|".join(re.escape(p + ".zip") for p in nine_specs())
+    names = "|".join(re.escape(p + ".zip") for p in ten_specs())
     suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
     require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
     return name
@@ -130,7 +140,7 @@ class RegulatoryAzure(a.Azure):
 
 
 def manifest_members(raw, name):
-    pin, _, _, _, count = nine_specs()[name]
+    pin, _, _, _, count = ten_specs()[name]
     require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
     manifest = decode(raw)
     shards = manifest["shards"]
@@ -157,9 +167,9 @@ def members_on_disk(root, name):
 
 
 def qualification(root, name):
-    pin, rows, module, label, count = nine_specs()[name]
+    pin, rows, module, label, count = ten_specs()[name]
     members_on_disk(root, name)
-    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME, PUBLIC_NOTICE_NAME, OPO_NAME) else "--verify-candidate", str(root)],
+    result = subprocess.run([sys.executable, "-m", "scripts." + module, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME, PUBLIC_NOTICE_NAME, OPO_NAME, CAH_NAME) else "--verify-candidate", str(root)],
                             cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
     lines = [x[len(label)+1:] for x in result.stdout.splitlines() if x.startswith(label + " ")]
     require(len(lines) == 1, "missing independent source qualification")
@@ -243,6 +253,29 @@ def qualification(root, name):
                 "OPO historical association and exclusion reconciliation")
         detail["source_sha256"] = OPO_SOURCE
         detail["qualified_candidate_commit"] = OPO_CANDIDATE
+    elif name == CAH_NAME:
+        n = q["source_rows"]
+        detail = dict(q["summary"])
+        h = detail["historical_reduced_comparison"]
+        require(q["source_sha256"] == CAH_SOURCE and detail["stored_rows"] == n == 56226
+                and detail["distinct_provider_keys"] == detail["distinct_reported_ccn_state_contexts"] == 1407
+                and detail["source_scoped_event_keys"] == 10718
+                and detail["row_kinds"] == {"memo":10667,"nonmemo_tag":45559}
+                and detail["recognized_survey_types"] == {"complaint":7733,"standard":46144}
+                and detail["survey_type_status"] == {"recognized_literal":53877,"unqualified_literal":2349}
+                and sum(detail["reported_state_counts"].values()) == n,
+                "CAH structured source population")
+        require(h["exact_reduced_tuple_multiset_overlap"] == h["same_ordinal_reduced_tuple_matches"] == h["prior_observations"] == h["new_observations"] == n
+                and h["prior_only_tuple_occurrences"] == h["new_only_tuple_occurrences"] == 0
+                and h["same_raw_workbook"] is False and h["same_reduced_ordinal_population"] is True
+                and detail["association_states"] == {"no_ccn_candidate":2205,"one_exact_ccn_state_candidate":54021}
+                and detail["distinct_exact_directory_candidates"] == 1326
+                and detail["confirmed_provider_links"] == detail["confirmed_property_links"] == detail["names_addresses_narratives_retained"] == 0
+                and detail["correction_fields_present"] is False
+                and q["publisher_downloads"] == q["azure_writes"] == 0 and q["public_app_deployed"] is False,
+                "CAH historical overlap, association and exclusion reconciliation")
+        detail["source_sha256"] = CAH_SOURCE
+        detail["qualified_candidate_commit"] = CAH_CANDIDATE
     else:
         raise ValueError("unqualified pack")
     require(n == rows, "source population")
@@ -270,7 +303,7 @@ def unpack(archive, name, output):
     with zipfile.ZipFile(archive) as z:
         entries = z.infolist()
         names = [i.filename for i in entries]
-        require(len(names) == len(set(names)) == nine_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        require(len(names) == len(set(names)) == ten_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
         mi = z.getinfo("manifest.json")
         require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
         members = manifest_members(z.read(mi), name)
@@ -290,8 +323,8 @@ def unpack(archive, name, output):
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
     names = set(index["packs"])
-    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs())), "release pack set")
-    specs = {k: nine_specs()[k] for k in names}
+    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs())), "release pack set")
+    specs = {k: ten_specs()[k] for k in names}
     for name, item in index["packs"].items():
         pin, rows, _, _, count = specs[name]
         require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")
@@ -302,16 +335,17 @@ def validate_index(index):
     require(sum(v["archive"]["bytes"] for v in index["packs"].values()) <= MAX_TOTAL, "release byte bound")
 
 
-def build(root, stage, emtala_pack=None, hpt_pack=None, cmp_pack=None, public_notice_pack=None, opo_pack=None):
+def build(root, stage, emtala_pack=None, hpt_pack=None, cmp_pack=None, public_notice_pack=None, opo_pack=None, cah_pack=None):
     require(hpt_pack is None or emtala_pack is not None, "HPT requires complete prior edition")
     require(cmp_pack is None or (hpt_pack is not None and emtala_pack is not None), "CMP requires complete prior edition")
     require(public_notice_pack is None or (cmp_pack is not None and hpt_pack is not None and emtala_pack is not None), "public notices require complete prior edition")
     require(opo_pack is None or public_notice_pack is not None, "OPO requires complete prior edition")
+    require(cah_pack is None or opo_pack is not None, "CAH requires complete prior edition")
     stage.mkdir(mode=0o700)
-    specs = PACKS if emtala_pack is None else five_specs() if hpt_pack is None else all_specs() if cmp_pack is None else seven_specs() if public_notice_pack is None else eight_specs() if opo_pack is None else nine_specs()
+    specs = PACKS if emtala_pack is None else five_specs() if hpt_pack is None else all_specs() if cmp_pack is None else seven_specs() if public_notice_pack is None else eight_specs() if opo_pack is None else nine_specs() if cah_pack is None else ten_specs()
     items = {}
     for name in sorted(specs):
-        p = emtala_pack if name == EMTALA_NAME else hpt_pack if name == HPT_NAME else cmp_pack if name == CMP_NAME else public_notice_pack if name == PUBLIC_NOTICE_NAME else opo_pack if name == OPO_NAME else root / "web" / name
+        p = emtala_pack if name == EMTALA_NAME else hpt_pack if name == HPT_NAME else cmp_pack if name == CMP_NAME else public_notice_pack if name == PUBLIC_NOTICE_NAME else opo_pack if name == OPO_NAME else cah_pack if name == CAH_NAME else root / "web" / name
         q = qualification(p, name)
         f = pack(p, name, stage / (name + ".zip"))
         items[name] = {"archive": f, "qualification": q}
@@ -429,10 +463,11 @@ def main():
     parser.add_argument("--cmp-pack", type=Path, help="exact independently staged CMP notice-index candidate pack")
     parser.add_argument("--public-notice-pack", type=Path, help="exact independently staged public notice candidate pack")
     parser.add_argument("--opo-pack", type=Path, help="exact independently staged OPO candidate pack")
+    parser.add_argument("--cah-pack", type=Path, help="exact independently staged CAH structured candidate pack")
     parser.add_argument("--expected-release", help="qualified same-run release pin for publication")
     args = parser.parse_args()
     require(args.expected_release is None or (args.mode == "publish" and re.fullmatch(HASH, args.expected_release)), "expected release option")
-    require(args.mode != "publish" or (args.emtala_pack is None and args.hpt_pack is None and args.cmp_pack is None and args.public_notice_pack is None and args.opo_pack is None) or args.expected_release is not None, "extended edition requires prior candidate release pin")
+    require(args.mode != "publish" or (args.emtala_pack is None and args.hpt_pack is None and args.cmp_pack is None and args.public_notice_pack is None and args.opo_pack is None and args.cah_pack is None) or args.expected_release is not None, "extended edition requires prior candidate release pin")
     os.umask(0o077)
     require(not args.output.exists() and not args.receipt.exists() and not args.output.resolve().is_relative_to(ROOT) and not args.receipt.resolve().is_relative_to(ROOT), "external fresh stage required")
     try:
@@ -440,7 +475,7 @@ def main():
             require(args.release is None, "no release argument")
             with tempfile.TemporaryDirectory(prefix="regulatory-local-") as td:
                 temp = Path(td)
-                index, release = build(ROOT, temp / "stage", args.emtala_pack, args.hpt_pack, args.cmp_pack, args.public_notice_pack, args.opo_pack)
+                index, release = build(ROOT, temp / "stage", args.emtala_pack, args.hpt_pack, args.cmp_pack, args.public_notice_pack, args.opo_pack, args.cah_pack)
                 args.output.mkdir()
                 (args.output / "web").mkdir()
                 for name, item in sorted(index["packs"].items()):
@@ -456,11 +491,11 @@ def main():
                     require(args.release is None, "no release argument")
                     with tempfile.TemporaryDirectory(prefix="regulatory-delivery-") as td:
                         stage = Path(td) / "stage"
-                        index, release = build(ROOT, stage, args.emtala_pack, args.hpt_pack, args.cmp_pack, args.public_notice_pack, args.opo_pack)
+                        index, release = build(ROOT, stage, args.emtala_pack, args.hpt_pack, args.cmp_pack, args.public_notice_pack, args.opo_pack, args.cah_pack)
                         require(args.expected_release is None or release == args.expected_release, "qualified release changed before publication")
                         result = publish(store, stage, index, release, args.output, run, commit)
                 else:
-                    require(args.release is not None and args.emtala_pack is None and args.hpt_pack is None and args.cmp_pack is None and args.public_notice_pack is None and args.opo_pack is None, "restore release only")
+                    require(args.release is not None and args.emtala_pack is None and args.hpt_pack is None and args.cmp_pack is None and args.public_notice_pack is None and args.opo_pack is None and args.cah_pack is None, "restore release only")
                     result = restore(store, args.release, args.output)
             finally:
                 store.close()

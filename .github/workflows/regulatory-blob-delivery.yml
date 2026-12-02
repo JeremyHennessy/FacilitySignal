@@ -70,13 +70,22 @@ jobs:
           persist-credentials: false
       - name: Confirm exact retained OPO candidate commit
         run: test "$(git -C _qualified_opo rev-parse HEAD)" = d91712db7d49442e2fef1df5003ce7972a28cfce
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dfe3c10ba93254ed167542fe3384111a85412f7
+          path: _qualified_cah
+          sparse-checkout: web/cms-qcor-cah
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Confirm exact retained CAH candidate commit
+        run: test "$(git -C _qualified_cah rev-parse HEAD)" = 2dfe3c10ba93254ed167542fe3384111a85412f7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
       - run: python -m unittest discover -s tests -p test_regulatory_blob_delivery.py -v
       - name: Real qualified pack roundtrip with no Azure credentials
-        run: python -m scripts.regulatory_blob_delivery check-local --emtala-pack "$GITHUB_WORKSPACE/_qualified_emtala/web/cms-qcor-emtala" --hpt-pack "$GITHUB_WORKSPACE/_qualified_hpt/web/cms-hpt-enforcement" --cmp-pack "$GITHUB_WORKSPACE/_qualified_cmp/web/cms-cmp-notice-index" --public-notice-pack "$GITHUB_WORKSPACE/_qualified_public_notice/web/cms-public-certification-notices" --opo-pack "$GITHUB_WORKSPACE/_qualified_opo/web/cms-qcor-opo" --output "$RUNNER_TEMP/regulatory-local" --receipt "$RUNNER_TEMP/regulatory-local-receipt.json"
+        run: python -m scripts.regulatory_blob_delivery check-local --emtala-pack "$GITHUB_WORKSPACE/_qualified_emtala/web/cms-qcor-emtala" --hpt-pack "$GITHUB_WORKSPACE/_qualified_hpt/web/cms-hpt-enforcement" --cmp-pack "$GITHUB_WORKSPACE/_qualified_cmp/web/cms-cmp-notice-index" --public-notice-pack "$GITHUB_WORKSPACE/_qualified_public_notice/web/cms-public-certification-notices" --opo-pack "$GITHUB_WORKSPACE/_qualified_opo/web/cms-qcor-opo" --cah-pack "$GITHUB_WORKSPACE/_qualified_cah/web/cms-qcor-cah" --output "$RUNNER_TEMP/regulatory-local" --receipt "$RUNNER_TEMP/regulatory-local-receipt.json"
       - uses: actions/upload-artifact@v4
         with:
           name: regulatory-local-receipt
@@ -138,6 +147,15 @@ jobs:
           persist-credentials: false
       - name: Confirm exact retained OPO candidate commit
         run: test "$(git -C _qualified_opo rev-parse HEAD)" = d91712db7d49442e2fef1df5003ce7972a28cfce
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dfe3c10ba93254ed167542fe3384111a85412f7
+          path: _qualified_cah
+          sparse-checkout: web/cms-qcor-cah
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Confirm exact retained CAH candidate commit
+        run: test "$(git -C _qualified_cah rev-parse HEAD)" = 2dfe3c10ba93254ed167542fe3384111a85412f7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -153,8 +171,8 @@ jobs:
           AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
         run: |
-          RELEASE=$(python -c 'import json,os;from pathlib import Path;x=json.loads((Path(os.environ["RUNNER_TEMP"])/"regulatory-candidate-pin/regulatory-local-receipt.json").read_text());assert x["status"]=="PASS" and x["source_observations"]==2565871 and x["shards"]==1799;print(x["release"])')
-          python -m scripts.regulatory_blob_delivery publish --emtala-pack "$GITHUB_WORKSPACE/_qualified_emtala/web/cms-qcor-emtala" --hpt-pack "$GITHUB_WORKSPACE/_qualified_hpt/web/cms-hpt-enforcement" --cmp-pack "$GITHUB_WORKSPACE/_qualified_cmp/web/cms-cmp-notice-index" --public-notice-pack "$GITHUB_WORKSPACE/_qualified_public_notice/web/cms-public-certification-notices" --opo-pack "$GITHUB_WORKSPACE/_qualified_opo/web/cms-qcor-opo" --expected-release "$RELEASE" --output "$RUNNER_TEMP/regulatory-blob-restore" --receipt "$RUNNER_TEMP/regulatory-blob-receipt.json"
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;x=json.loads((Path(os.environ["RUNNER_TEMP"])/"regulatory-candidate-pin/regulatory-local-receipt.json").read_text());assert x["status"]=="PASS" and x["source_observations"]==2622097 and x["shards"]==1844;print(x["release"])')
+          python -m scripts.regulatory_blob_delivery publish --emtala-pack "$GITHUB_WORKSPACE/_qualified_emtala/web/cms-qcor-emtala" --hpt-pack "$GITHUB_WORKSPACE/_qualified_hpt/web/cms-hpt-enforcement" --cmp-pack "$GITHUB_WORKSPACE/_qualified_cmp/web/cms-cmp-notice-index" --public-notice-pack "$GITHUB_WORKSPACE/_qualified_public_notice/web/cms-public-certification-notices" --opo-pack "$GITHUB_WORKSPACE/_qualified_opo/web/cms-qcor-opo" --cah-pack "$GITHUB_WORKSPACE/_qualified_cah/web/cms-qcor-cah" --expected-release "$RELEASE" --output "$RUNNER_TEMP/regulatory-blob-restore" --receipt "$RUNNER_TEMP/regulatory-blob-receipt.json"
       - uses: actions/upload-artifact@v4
         with:
           name: regulatory-blob-receipt
@@ -215,7 +233,7 @@ jobs:
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
         run: |
           python -m scripts.regulatory_blob_delivery restore --release 344128d28abc185b5ad42d6a959a3e04790723fcbfc478d3aa6e1aece0ceee06 --output "$RUNNER_TEMP/regulatory-six-restore" --receipt "$RUNNER_TEMP/regulatory-six-receipt.json"
-          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"regulatory-six-receipt.json").read_text());assert x["status"]=="PASS" and x["receipt_sha256"]=="6035aa9c907396b7424b829879472fa04bb13c72ad2ac67c5af39326ba1395f4" and x["source_observations"]==2564544;old=json.loads((p/"regulatory-six-restore/regulatory-release-index.json").read_text());new=json.loads((p/"regulatory-independent/regulatory-release-index.json").read_text());assert len(new["packs"])==9 and all(new["packs"][k]==v for k,v in old["packs"].items())'
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"regulatory-six-receipt.json").read_text());assert x["status"]=="PASS" and x["receipt_sha256"]=="6035aa9c907396b7424b829879472fa04bb13c72ad2ac67c5af39326ba1395f4" and x["source_observations"]==2564544;old=json.loads((p/"regulatory-six-restore/regulatory-release-index.json").read_text());new=json.loads((p/"regulatory-independent/regulatory-release-index.json").read_text());assert len(new["packs"])==10 and all(new["packs"][k]==v for k,v in old["packs"].items())'
       - name: Restore prior seven-family edition and verify all seven pack pins unchanged
         env:
           AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
@@ -224,7 +242,7 @@ jobs:
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
         run: |
           python -m scripts.regulatory_blob_delivery restore --release b955087c91b291807bf40087ffacfe66c26efd21e296fd7e4574d9056794e2eb --output "$RUNNER_TEMP/regulatory-seven-restore" --receipt "$RUNNER_TEMP/regulatory-seven-receipt.json"
-          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"regulatory-seven-receipt.json").read_text());assert x["status"]=="PASS" and x["receipt_sha256"]=="12f493cdc3afb06f488e4ab622463efb6c65928c9f8d31e284e244443628bf3a" and x["source_observations"]==2564572;old=json.loads((p/"regulatory-seven-restore/regulatory-release-index.json").read_text());new=json.loads((p/"regulatory-independent/regulatory-release-index.json").read_text());assert len(new["packs"])==9 and all(new["packs"][k]==v for k,v in old["packs"].items())'
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"regulatory-seven-receipt.json").read_text());assert x["status"]=="PASS" and x["receipt_sha256"]=="12f493cdc3afb06f488e4ab622463efb6c65928c9f8d31e284e244443628bf3a" and x["source_observations"]==2564572;old=json.loads((p/"regulatory-seven-restore/regulatory-release-index.json").read_text());new=json.loads((p/"regulatory-independent/regulatory-release-index.json").read_text());assert len(new["packs"])==10 and all(new["packs"][k]==v for k,v in old["packs"].items())'
       - name: Restore prior eight-family edition and verify all eight pack pins unchanged
         env:
           AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
@@ -233,7 +251,16 @@ jobs:
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
         run: |
           python -m scripts.regulatory_blob_delivery restore --release e0f2267dec45003f272278cbe41fbe2ad6c7167519b955fe71d87e223259a7b2 --output "$RUNNER_TEMP/regulatory-eight-restore" --receipt "$RUNNER_TEMP/regulatory-eight-receipt.json"
-          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"regulatory-eight-receipt.json").read_text());assert x["status"]=="PASS" and x["receipt_sha256"]=="d7ec05b60f1e6115006e2b3a7292bb399e8ff14123ddc76b1be066387341b480" and x["source_observations"]==2564954;old=json.loads((p/"regulatory-eight-restore/regulatory-release-index.json").read_text());new=json.loads((p/"regulatory-independent/regulatory-release-index.json").read_text());assert len(new["packs"])==9 and all(new["packs"][k]==v for k,v in old["packs"].items())'
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"regulatory-eight-receipt.json").read_text());assert x["status"]=="PASS" and x["receipt_sha256"]=="d7ec05b60f1e6115006e2b3a7292bb399e8ff14123ddc76b1be066387341b480" and x["source_observations"]==2564954;old=json.loads((p/"regulatory-eight-restore/regulatory-release-index.json").read_text());new=json.loads((p/"regulatory-independent/regulatory-release-index.json").read_text());assert len(new["packs"])==10 and all(new["packs"][k]==v for k,v in old["packs"].items())'
+      - name: Restore prior nine-family edition and verify all nine pack pins unchanged
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          python -m scripts.regulatory_blob_delivery restore --release 19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9 --output "$RUNNER_TEMP/regulatory-nine-restore" --receipt "$RUNNER_TEMP/regulatory-nine-receipt.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);x=json.loads((p/"regulatory-nine-receipt.json").read_text());assert x["status"]=="PASS" and x["receipt_sha256"]=="15676be4231f887db792e227beaecaba7fc8b02786ac0ea40e352a24401a8809" and x["source_observations"]==2565871;old=json.loads((p/"regulatory-nine-restore/regulatory-release-index.json").read_text());new=json.loads((p/"regulatory-independent/regulatory-release-index.json").read_text());assert len(new["packs"])==10 and all(new["packs"][k]==v for k,v in old["packs"].items())'
       - uses: actions/upload-artifact@v4
         with:
           name: regulatory-independent-receipt
@@ -244,5 +271,6 @@ jobs:
             ${{ runner.temp }}/regulatory-six-receipt.json
             ${{ runner.temp }}/regulatory-seven-receipt.json
             ${{ runner.temp }}/regulatory-eight-receipt.json
+            ${{ runner.temp }}/regulatory-nine-receipt.json
           if-no-files-found: error
           retention-days: 30

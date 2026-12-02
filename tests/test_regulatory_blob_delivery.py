@@ -350,5 +350,33 @@ class RegulatoryBlobTests(unittest.TestCase):
             with self.assertRaises(ValueError):m.validate_index(bad)
 
 
+    def test_ten_family_preserves_nine_and_rejects_partial(self):
+        def candidate(name):
+            p=self.root/name;(p/"shards").mkdir(parents=True)
+            raw=m.a.encode({"fixture":name,"rows":[1]})
+            (p/"shards/AA-1.json").write_bytes(raw)
+            manifest=m.a.encode({"shards":{"AA-1":{"bytes":len(raw),"sha256":m.digest(raw)}}})
+            (p/"manifest.json").write_bytes(manifest)
+            return p,(m.digest(manifest),1,"unused","unused",1)
+        em,es=candidate("em9");hp,hs=candidate("hp9");cp,cs=candidate("cp9");pn,ps=candidate("pn9");op,ospec=candidate("opo10");ca,cspec=candidate("cah10")
+        def qualify(root,name):
+            m.members_on_disk(root,name);spec=m.ten_specs()[name]
+            return {"manifest_sha256":spec[0],"source_observations":spec[1],"shards":spec[4],"summary":{}}
+        with patch.object(m,"EMTALA_SPEC",es),patch.object(m,"HPT_SPEC",hs),patch.object(m,"CMP_SPEC",cs),patch.object(m,"PUBLIC_NOTICE_SPEC",ps),patch.object(m,"OPO_SPEC",ospec),patch.object(m,"CAH_SPEC",cspec),patch.object(m,"qualification",side_effect=qualify):
+            with self.assertRaises(ValueError):m.build(self.fixture,self.root/"partial10",em,hp,cp,pn,None,ca)
+            nine,nine_release=m.build(self.fixture,self.root/"nine10",em,hp,cp,pn,op)
+            ten,ten_release=m.build(self.fixture,self.root/"ten10",em,hp,cp,pn,op,ca)
+            self.assertEqual(ten["source_observations"],14)
+            self.assertEqual(ten["shards"],10)
+            self.assertEqual({k:ten["packs"][k] for k in nine["packs"]},nine["packs"])
+            self.assertEqual(len(m.nine_specs()),9)
+            old=m.publish(self.store,self.root/"nine10",nine,nine_release,self.root/"nine10-out","bootstrap-123-1","a"*40)
+            m.publish(self.store,self.root/"ten10",ten,ten_release,self.root/"ten10-out","bootstrap-124-1","b"*40)
+            self.assertEqual(m.restore(self.store,ten_release,self.root/"ten10-again")["source_observations"],14)
+            self.assertEqual(m.restore(self.store,nine_release,self.root/"nine10-again")["receipt_sha256"],old["receipt_sha256"])
+            bad=json.loads(json.dumps(ten));del bad["packs"][m.OPO_NAME]
+            with self.assertRaises(ValueError):m.validate_index(bad)
+
+
 if __name__ == "__main__":
     unittest.main()
