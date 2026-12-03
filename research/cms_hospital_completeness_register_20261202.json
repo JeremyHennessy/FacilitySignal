@@ -1805,7 +1805,7 @@
         "source_fields": 34,
         "projected_rows_sha256": "753a6b4aef4d2ef33b8be20492a507c2d0b47e21ee80b310a603b456dc1f8eb2",
         "full_literal_parity": true,
-        "private_delivery_verified": false
+        "private_delivery_verified": true
       },
       "delivery_verified_rows": 54,
       "delivery_evidence": {
@@ -2054,7 +2054,7 @@
         "source_fields": 44,
         "projected_rows_sha256": "e320fb2565038b3f6251ae8a420b107942b7dd1c05dce709f1f64e062242ce11",
         "full_literal_parity": true,
-        "private_delivery_verified": false
+        "private_delivery_verified": true
       },
       "delivery_verified_rows": 52,
       "delivery_evidence": {
@@ -2800,7 +2800,7 @@
         "source_fields": 78,
         "projected_rows_sha256": "b66e210e60fd0114f60565fa52cc72298f68508270825e66459e787c2ff68201",
         "full_literal_parity": true,
-        "private_delivery_verified": false
+        "private_delivery_verified": true
       },
       "delivery_verified_rows": 1411,
       "delivery_evidence": {
@@ -3533,7 +3533,7 @@
         "source_fields": 37,
         "projected_rows_sha256": "719be7f334f770b0b83cf53d866f1c36cdd8087c3cfc5cbd54f53a8878f24968",
         "full_literal_parity": true,
-        "private_delivery_verified": false
+        "private_delivery_verified": true
       },
       "delivery_verified_rows": 1,
       "delivery_evidence": {
@@ -4732,7 +4732,7 @@
     "independent_stage": "PASS",
     "publisher_downloads": 0,
     "azure_writes": 0,
-    "private_delivery_verified": false,
+    "private_delivery_verified": true,
     "public_deployment_verified": false
   },
   "hospital_catalog_structured_delivery": {
