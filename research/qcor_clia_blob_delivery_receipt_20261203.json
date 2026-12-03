@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Independent immutable private CLIA append/readback; no public promotion or native live acceptance.",
+  "source_commit": "0f9b01086b044f1a04a57f757e340756d019451e",
+  "delivery_pr": 517,
+  "workflow_run": 47186366670,
+  "qualify_job": 144539333487,
+  "archive_job": 144539762030,
+  "readback_job": 144542575615,
+  "prior_release": "242d74c8b082dff275da926d47a376e5d6e5b9d204b01d38229066c8ce0e63bf",
+  "release": "63096e0aa8400afe6356c5cd3725c51b22bce55fc38206ccecc988fbe3c949b2",
+  "receipt_sha256": "568177182b4b627ee7287d6920e0045988769cf337d28a673819d39ea5195f20",
+  "packs": 23,
+  "shards": 3588,
+  "source_observations": 4313268,
+  "payload_files": 24,
+  "payload_bytes": 61802467,
+  "clia_source_rows": 187643,
+  "clia_shards": 56,
+  "clia_manifest_sha256": "805a4ef4baaadb6c48335a22717ba8a5813ed4d6d30e41f9ae59a4d8ab8b3cfb",
+  "clia_source_sha256": "38231292777ec333da8db8055a6b92dc7881cc4083d661564dc5b2f8ebd26d0f",
+  "clia_archive_bytes": 2398051,
+  "clia_archive_sha256": "9b6b1856a832765878fb176c33ff17e67f650f1d1b53422bb349ede0dda1d497",
+  "staged_candidate": "d767fe97325c81b903410b91c894fde36d9b1041",
+  "archive_artifact": {
+    "id": 15764409612,
+    "bytes": 2230,
+    "sha256": "4642a18b18225dabec91ef92f67702e1fecb0fb813bdfd00a84a4d915728576c"
+  },
+  "readback_artifact": {
+    "id": 15765606972,
+    "bytes": 640,
+    "sha256": "a524dad8caea52915d9dd8f82a4ca58cd864f80a8481dec6b03c144a5413fd2e"
+  },
+  "prior_archive_artifact": {
+    "id": 15738949714,
+    "bytes": 2283,
+    "sha256": "cb80b9491695d2baaa201ccca7b0b60bad5760f4bdadfb3d5dea5fd281d7f02f"
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_shared_field_parity": true,
+  "shared_fields_compared": 13,
+  "independent_nested_receipt_hash": true,
+  "independent_inventory_reconciliation": true,
+  "independent_prior_zip_map_equality": true,
+  "prior_twentytwo_zip_hashes_unchanged": true,
+  "publisher_downloads": 0,
+  "public_promotion": false,
+  "live_acceptance": false,
+  "replayed_existing_release": false
+}
