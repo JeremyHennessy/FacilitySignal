@@ -1,0 +1,433 @@
+{
+  "format_version": 1,
+  "source_scope": "QCOR hospice posted deficiency surveys",
+  "qualification_pr": 506,
+  "initial_candidate": "d28040085c854a33a5d72bacec5c407f6b23962f",
+  "initial_run": 47166188960,
+  "initial_status": "STOPPED_PUBLISHER_REPORT",
+  "diagnostic_head": "84f74ecc7b348bfa6be160237e8acff27fc2420e",
+  "diagnostic_run": 47166919029,
+  "diagnostic_job": 144469427482,
+  "diagnostic_artifact": {
+    "id": 15757360985,
+    "bytes": 594,
+    "sha256": "e869d13f9cdcbdf421129e8edea118e19707ba2cb3d555961131dc2f940dbc9b",
+    "independently_rehashed": true
+  },
+  "diagnostic": {
+    "azure_writes": 0,
+    "disposition": "path_encoding_only",
+    "exact_final_url": true,
+    "http_status": 200,
+    "links": {
+      "data dictionary for hospice surveys report": {
+        "canonical_exact": true,
+        "distinct_candidates": 1,
+        "literal_exact": false
+      },
+      "download all deficiencies in excel": {
+        "canonical_exact": true,
+        "distinct_candidates": 1,
+        "literal_exact": false
+      }
+    },
+    "public_promotion": false,
+    "publisher_dictionary_downloads": 0,
+    "publisher_report_requests": 1,
+    "publisher_report_url": "https://qcor.cms.gov/hosp_surveys/Hospice_Survey_Reports",
+    "publisher_workbook_downloads": 0,
+    "report_bytes": 9044,
+    "report_sha256": "989975214c1aa5acb2fd6440644d0de2ac5d8d281915a1641fb8144db468d52c",
+    "response_is_html": true,
+    "retained_row_level_records": 0,
+    "status": "REPORT_DIAGNOSTIC_COMPLETE"
+  },
+  "qualified_head": "8c7606d022f3bd09443e9ac1ee1659ebbd19f2aa",
+  "qualification_run": 47167328014,
+  "qualification_job": 144470889508,
+  "general_run": 47167327976,
+  "qualification_artifact": {
+    "id": 15754254959,
+    "bytes": 1919,
+    "sha256": "05ff0cb62d0ff19e1e1cf9faf285a110d3b7750bd909d9feae910fd18ca26f41",
+    "independently_rehashed": true
+  },
+  "qualification": {
+    "azure_writes": 0,
+    "confirmed_facility_associations": 0,
+    "dictionary": {
+      "document_xml_sha256": "7a8fc42f32ac09024f207b87416071049f59844d99b9571a0d6413b7effe79f0",
+      "paragraph_count": 37,
+      "table_count": 0,
+      "table_rows": 0
+    },
+    "dictionary_download": {
+      "bytes": 211881,
+      "retrieved_at": "2026-12-03T17:52:39.932359+00:00",
+      "sha256": "0d47d1ee2032b470e9c037917478981bc1db442fe9fd4dace7a8285ed2657616",
+      "url": "https://qcor.cms.gov/documents/Data%20Dictionary%20-%20CMS%20Hospice%20Surveys%20Report.docx"
+    },
+    "public_promotion": false,
+    "publisher_dictionary_downloads": 1,
+    "publisher_report_url": "https://qcor.cms.gov/hosp_surveys/Hospice_Survey_Reports",
+    "publisher_workbook_downloads": 1,
+    "report_sha256": "989975214c1aa5acb2fd6440644d0de2ac5d8d281915a1641fb8144db468d52c",
+    "retained_narratives": 0,
+    "retained_row_level_records": 0,
+    "reuse_review": "pending",
+    "schema_profile_complete": true,
+    "scope": "Schema and lexical shape evidence only. Candidate roles are not semantic qualification; no assumption of all surveys, unique events, current compliance, correction or privacy clearance.",
+    "source_data_rows": 89041,
+    "source_id": "FS-021",
+    "source_scope": "QCOR hospice posted deficiency surveys, October 2021 through September 2026",
+    "status": "SCHEMA_PROFILED",
+    "workbook": {
+      "bytes": 38702621,
+      "retrieved_at": "2026-12-03T17:52:40.165172+00:00",
+      "sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+      "url": "https://qcor.cms.gov/documents/Hospice%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx"
+    },
+    "worksheets": [
+      {
+        "blank_rows": 0,
+        "candidate_roles": {
+          "event_identifier": 12,
+          "provider_identifier": 1,
+          "reported_state": 5,
+          "severity": 18,
+          "survey_date": 11,
+          "survey_type": 10,
+          "tag": 14
+        },
+        "data_rows": 89041,
+        "extra_column_rows": 0,
+        "fields": [
+          {
+            "candidate_role": "provider_identifier",
+            "dictionary_exact_label_match": false,
+            "header": "CCN",
+            "header_withheld": false,
+            "ordinal": 1,
+            "shape_counts": {
+              "six_character_alphanumeric": 87663,
+              "text": 1378
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": "Facility Name",
+            "header_withheld": false,
+            "ordinal": 2,
+            "shape_counts": {
+              "text": 89041
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": "Street Address",
+            "header_withheld": false,
+            "ordinal": 3,
+            "shape_counts": {
+              "text": 89041
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": "City",
+            "header_withheld": false,
+            "ordinal": 4,
+            "shape_counts": {
+              "six_character_alphanumeric": 10218,
+              "text": 78823
+            }
+          },
+          {
+            "candidate_role": "reported_state",
+            "dictionary_exact_label_match": false,
+            "header": "State/Territory",
+            "header_withheld": false,
+            "ordinal": 5,
+            "shape_counts": {
+              "text": 89041
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": "ZIP",
+            "header_withheld": false,
+            "ordinal": 6,
+            "shape_counts": {
+              "digits": 89041
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": "CMS Region",
+            "header_withheld": false,
+            "ordinal": 7,
+            "shape_counts": {
+              "text": 89041
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 8,
+            "shape_counts": {
+              "blank": 56485,
+              "text": 32556
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 9,
+            "shape_counts": {
+              "text": 89041
+            }
+          },
+          {
+            "candidate_role": "survey_type",
+            "dictionary_exact_label_match": false,
+            "header": "Survey Type",
+            "header_withheld": false,
+            "ordinal": 10,
+            "shape_counts": {
+              "text": 89041
+            }
+          },
+          {
+            "candidate_role": "survey_date",
+            "dictionary_exact_label_match": false,
+            "header": "Survey End Date",
+            "header_withheld": false,
+            "ordinal": 11,
+            "shape_counts": {
+              "datetime": 89041
+            }
+          },
+          {
+            "candidate_role": "event_identifier",
+            "dictionary_exact_label_match": false,
+            "header": "Survey Event ID",
+            "header_withheld": false,
+            "ordinal": 12,
+            "shape_counts": {
+              "digits": 43949,
+              "six_character_alphanumeric": 6702,
+              "text": 38390
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 13,
+            "shape_counts": {
+              "blank": 56485,
+              "digits": 32556
+            }
+          },
+          {
+            "candidate_role": "tag",
+            "dictionary_exact_label_match": false,
+            "header": "Deficiency Tag",
+            "header_withheld": false,
+            "ordinal": 14,
+            "shape_counts": {
+              "blank": 5361,
+              "letter_numeric_code": 83680
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 15,
+            "shape_counts": {
+              "blank": 5361,
+              "text": 83680
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 16,
+            "shape_counts": {
+              "blank": 17196,
+              "text": 71845
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 17,
+            "shape_counts": {
+              "blank": 5302,
+              "text": 83739
+            }
+          },
+          {
+            "candidate_role": "severity",
+            "dictionary_exact_label_match": false,
+            "header": "Immediate Jeopardy?",
+            "header_withheld": false,
+            "ordinal": 18,
+            "shape_counts": {
+              "blank": 9654,
+              "text": 79387
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 19,
+            "shape_counts": {
+              "blank": 77166,
+              "digits": 1,
+              "text": 11871,
+              "whitespace": 3
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 20,
+            "shape_counts": {
+              "blank": 75753,
+              "text": 13288
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 21,
+            "shape_counts": {
+              "blank": 15531,
+              "digits": 2,
+              "text": 73508
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 22,
+            "shape_counts": {
+              "blank": 86487,
+              "digits": 1,
+              "six_character_alphanumeric": 1,
+              "text": 2552
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 23,
+            "shape_counts": {
+              "blank": 88398,
+              "text": 643
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 24,
+            "shape_counts": {
+              "blank": 88913,
+              "text": 128
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 25,
+            "shape_counts": {
+              "blank": 89021,
+              "text": 20
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 26,
+            "shape_counts": {
+              "blank": 89038,
+              "text": 3
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 27,
+            "shape_counts": {
+              "blank": 89039,
+              "text": 2
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 28,
+            "shape_counts": {
+              "blank": 89039,
+              "text": 2
+            }
+          },
+          {
+            "candidate_role": null,
+            "dictionary_exact_label_match": false,
+            "header": null,
+            "header_withheld": true,
+            "ordinal": 29,
+            "shape_counts": {
+              "blank": 89040,
+              "text": 1
+            }
+          }
+        ],
+        "header_qualified": true,
+        "header_row": 1,
+        "header_sha256": "e02793c0d70e0dcfc360aec89f098c12bdd5644b411f911158f1b6a9ef2cbdc0",
+        "original_columns": 29,
+        "rows_before_header": 0,
+        "sheet_ordinal": 1
+      }
+    ]
+  },
+  "limits": "Actual source bytes digests from trusted qualification; independently rehashed aggregate artifacts, not publisher originals. No source rows retained or field semantics/public clearance."
+}
