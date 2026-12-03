@@ -4,7 +4,8 @@
   "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
   "mandates": [
     "2026-11-30 national data corrective action",
-    "2026-12-01 integrated commercial application development"
+    "2026-12-01 integrated commercial application development",
+    "2026-12-02 comprehensive product transformation and data utilization"
   ],
   "status": "PARTIAL",
   "baseline": {
@@ -810,5 +811,144 @@
       ],
       "acceptance": "Responsive four-width candidate and ordinary live screenshots actually inspected, cache/asset and user workflow verification."
     }
-  ]
+  ],
+  "transformation": {
+    "mandate": "docs/COMPREHENSIVE_PRODUCT_TRANSFORMATION_20261202.md",
+    "as_of": "2026-12-03T01:34:00Z",
+    "reconciled_main": "0c5d07c7eca68361b4284bcd94986acd300672f7",
+    "status": "OPEN",
+    "scope": "Existing capability records and baseline preserved; this is a scoped evidence checkpoint and phase mapping, not comprehensive production acceptance or current container-wide audit.",
+    "hospital_catalog": {
+      "catalog_entries": 77,
+      "archive_verified": 66,
+      "native_live_accepted_legacy_mirror": 60,
+      "delivery_verified_native_pending": 4,
+      "archive_only_public_candidate_pending": 2,
+      "catalog_reconciliation_pending": 11,
+      "register": "research/cms_hospital_completeness_register_20261202.json",
+      "release_receipt": "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json",
+      "blob_serving_provenance_verified": false
+    },
+    "phases": [
+      {
+        "id": "A",
+        "objective": "Exact baseline and approved-state reconstruction",
+        "status": "PARTIAL",
+        "next": "Reconcile main and production asset/visual baseline; inspect actual routes; preserve recovery refs."
+      },
+      {
+        "id": "B",
+        "objective": "Hospital and regulatory source delivery",
+        "status": "ACTIVE",
+        "capabilities": [
+          "B01",
+          "E01",
+          "G04"
+        ],
+        "next": "Four delivered ASC/IPF scopes need native integration; separately qualify two archive-only sources and eleven catalog gaps; finish historical/regulatory and guarded serving."
+      },
+      {
+        "id": "C",
+        "objective": "Full source/edition/field inventory and utilization",
+        "status": "OPEN",
+        "capabilities": [
+          "G03"
+        ],
+        "next": "Reconcile 290-payload historical inventory with all later receipts, authorized container-wide metadata audit, explicit source/field/workflow matrix and unused archives."
+      },
+      {
+        "id": "D",
+        "objective": "Unified navigation and market intelligence dashboard",
+        "status": "PARTIAL",
+        "capabilities": [
+          "A01",
+          "C01",
+          "G03"
+        ],
+        "next": "Preserve eleven-domain prior work; qualified market metrics, definitions, denominators, native drilldowns, data coverage separately; actual route tests."
+      },
+      {
+        "id": "E",
+        "objective": "Facility-type-adaptive complete native dossiers",
+        "status": "PARTIAL",
+        "capabilities": [
+          "B01",
+          "B02",
+          "E01",
+          "E02"
+        ],
+        "next": "Integrate qualified overview, regulation, clinical/experience, finance, ownership, infrastructure, environment, history and original records across relevant categories."
+      },
+      {
+        "id": "F",
+        "objective": "Advanced discovery, geographic and organization intelligence",
+        "status": "OPEN",
+        "capabilities": [
+          "C01",
+          "C02",
+          "D01"
+        ],
+        "next": "Cross-domain indexed discovery, precise geography, qualified organization relationships and handoffs."
+      },
+      {
+        "id": "G",
+        "objective": "Benchmarking, history and financial intelligence",
+        "status": "OPEN",
+        "capabilities": [
+          "G01",
+          "G02",
+          "B01"
+        ],
+        "next": "Equivalent-measure/time/grain comparison without mandatory portfolio, HCRIS/finance qualification and native matrices/export."
+      },
+      {
+        "id": "H",
+        "objective": "Infrastructure/equipment, commercial research and portfolios",
+        "status": "OPEN",
+        "capabilities": [
+          "E02",
+          "F01",
+          "F02"
+        ],
+        "next": "Evidence-backed opportunities, market sizing, projects, segmentation and private local portfolios with change tracking."
+      },
+      {
+        "id": "I",
+        "objective": "Other healthcare categories and geographic regulatory coverage",
+        "status": "OPEN",
+        "capabilities": [
+          "B01",
+          "E01",
+          "E02"
+        ],
+        "next": "Reconcile all CMS category editions plus qualified federal/state/local sources, preserve holds and unmatched records."
+      },
+      {
+        "id": "J",
+        "objective": "Data administration, operational automation and resilience",
+        "status": "OPEN",
+        "capabilities": [
+          "G02",
+          "G03",
+          "G04"
+        ],
+        "next": "Existing custodian and source schedules, safe freshness/health, rollback, performance, failures and complete lifecycle coverage."
+      },
+      {
+        "id": "K",
+        "objective": "Comprehensive actual live acceptance",
+        "status": "OPEN",
+        "capabilities": [
+          "G04"
+        ],
+        "next": "Exact source/row/field and association parity, ordinary/UTM warm-cache, actual assets, screenshots inspected at all seven widths, native flows, performance and direct Blob serving proof."
+      }
+    ],
+    "blockers": [
+      "Legacy Pages deployment source requires repository admin transition; guarded rehearsal latest attempt PASS but artifact inspection outstanding.",
+      "Independent agent 18-pack receipt ZIP byte rehash still outstanding; no native acceptance for four new scopes.",
+      "Current container-wide metadata audit and full field/workflow utilization matrix not complete.",
+      "Restricted fields and source-specific holds remain in effect; no inferred physical identity or full nationwide regulatory completeness."
+    ]
+  }
 }
