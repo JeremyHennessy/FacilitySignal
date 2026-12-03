@@ -1,0 +1,270 @@
+{
+  "format_version": 1,
+  "source_edition": "2026-11-12",
+  "workflow_run": 47103629665,
+  "main_commit": "23f2f08b02b734ecfd4639d7aef9e749b953a856",
+  "receipt_zip_hashes_verified": true,
+  "exact_archive_readback_receipts_equal": true,
+  "publisher_downloads_archive": 11,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation": true,
+  "all_field_value_state_populations_reconciled": true,
+  "public_promotion": false,
+  "public_field_qualification": "PENDING; three VHA telephone columns retained as presence only, VHA identifiers not joined, CJR ID-only and unmatched rows preserved, reported geocodes not confirmed properties.",
+  "source_observations": 121933,
+  "source_columns": 172,
+  "private_exact_fields": 169,
+  "additional_verified_payload_files": 22,
+  "additional_verified_payload_bytes": 51841101,
+  "datasets": {
+    "remaining-birthing-map": {
+      "dataset_id": "hbf-map",
+      "rows": 2242,
+      "columns": 7,
+      "private_exact_fields": 7,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 2242
+      },
+      "source": "e0c82788a826d5f4f6a1df7d97b96178af3a01c878cc9acfa844eb57943e01ae",
+      "literal": "193423ece18d944b5760c9694d35c7ca854af0509ddcdee253fb4acd4b4c54b4",
+      "db": "c549d17da261feeff75c27762d85340510e467f24ff32554d936454a66967c71",
+      "audit": "6e5a9dcd970fc79ae5e49962c259b7b70f500d14b9a132a553b67451b60ddd3e",
+      "archive": 15715898799,
+      "archive_sha256": "4cfd0d542ac30b17d8f1b268202e7fc4650d8e89a16cd5b05ff2178328f74de7",
+      "readback": 15717236029,
+      "readback_sha256": "4b053602655d4410007062235446889bfd464517e28fcf62f038749047a440fd",
+      "phone_presence_states": null,
+      "payload_bytes": 574621
+    },
+    "remaining-cjr-provider": {
+      "dataset_id": "tqkv-mgxq",
+      "rows": 320,
+      "columns": 18,
+      "private_exact_fields": 18,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 320,
+      "association_states": {
+        "reported_ccn_only_no_state": 320
+      },
+      "source": "fedebc2d26b7affca6c13eb3adabe3b8aa7baf96d034f748214a12567876da08",
+      "literal": "6af3854118530bccf514c38ce5f5a06e3a8475b949dd129e35394ea05150d9f4",
+      "db": "e84831485ebd19564c04cbb6e88b55b2ad935a04864084ef8e68f5fa0682b72e",
+      "audit": "b3990552a18d53ff3effaa5bbe733d5f867837d9b22ccf480b294f09c8954bdc",
+      "archive": 15715992696,
+      "archive_sha256": "f124ffdafa5680e1f64bd894deaa36e9690763353c8d418764980d862e16c4ed",
+      "readback": 15716578950,
+      "readback_sha256": "73d4c69858687f372bd1ecec1b27fdff7e232bf2b28d8bf11768bf6f5ac45ab0",
+      "phone_presence_states": null,
+      "payload_bytes": 201413
+    },
+    "remaining-ipf-national": {
+      "dataset_id": "s5xg-sys6",
+      "rows": 1,
+      "columns": 56,
+      "private_exact_fields": 56,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 1
+      },
+      "source": "c7f5614ccf5bf5458fd7dffb4b2e6deebc1184b7a941df0c088f508a92ed4204",
+      "literal": "11b01337d5dce9c8864c4781dad6f3b3e2079a19a10cad08a48c85401c42bf87",
+      "db": "a8203ce07a695df97dd2f529d7fde9e81e5b617fa73b3f537f7a087db91be2a5",
+      "audit": "f868afc252bfb7d08940ca2d607045d733426e640ded551312a8bba32780411f",
+      "archive": 15715394393,
+      "archive_sha256": "53d69174bda55108e2c4c42434f7131e023171d94758da31af3cbdf72f2fb6dd",
+      "readback": 15717726531,
+      "readback_sha256": "c39ccc5f2f5f2f0bc6505507f23db65fccb78626dc83535b68f92d2c997be4d8",
+      "phone_presence_states": null,
+      "payload_bytes": 129980
+    },
+    "remaining-maternal-national": {
+      "dataset_id": "anxg-51lp",
+      "rows": 10,
+      "columns": 6,
+      "private_exact_fields": 6,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 10
+      },
+      "source": "e71ac92e9b5e74cd998449176704fbe9eacd038b77e25dc8272148799a5c98d3",
+      "literal": "ed582038c3777e47b63240b4230bde6a5b96d0703dbe8abe0dfb2c9a9459fd4b",
+      "db": "b91af3d7d797f8998ecae4be4e4e34a35a42c3f87a1461348ddcd5f3783b348c",
+      "audit": "d29c39e9853df9d113e209a685e206dd473e55a0eb38f5e0d0114bbf7408cb93",
+      "archive": 15716017557,
+      "archive_sha256": "0a50826784514e4d3f19d10524cbff19d0933a85e3cc3ea5ac253eedbaec3ba2",
+      "readback": 15716704639,
+      "readback_sha256": "c945811d169d15924678b642e9c93996c455f1052e3fb0c20ec5054564f937cc",
+      "phone_presence_states": null,
+      "payload_bytes": 37086
+    },
+    "remaining-maternal-state": {
+      "dataset_id": "by6q-6tc4",
+      "rows": 504,
+      "columns": 7,
+      "private_exact_fields": 7,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 504
+      },
+      "source": "dd27ef490f8a8f773abd6b6462fe68bd67cf5870bf2bc60f9c67d8ee090f05f0",
+      "literal": "f8841d9a98519614d7b04323844c8f0384e52ae0c2700351c85805918371eb99",
+      "db": "594635bfa6aadd1b43f3bd2bf9719c7d6e7315bf3e99d3877a2dc89900516e7e",
+      "audit": "991612202ee9c593a1ada2668c0684cd4409a63acb012a0a6800fb604479a811",
+      "archive": 15717217364,
+      "archive_sha256": "9e1f4f1415863da9849216030f5ca450819a1eeaa99abe5c2e3f156dc69b9b11",
+      "readback": 15716607352,
+      "readback_sha256": "ceb208a3273736d91afdc073f77a2c8400b005fd6fba7a63a08a405ec2e6b14e",
+      "phone_presence_states": null,
+      "payload_bytes": 201928
+    },
+    "remaining-psi-precision": {
+      "dataset_id": "muwa-iene",
+      "rows": 52305,
+      "columns": 13,
+      "private_exact_fields": 13,
+      "public_fields": null,
+      "providers": 4755,
+      "reported_provider_keys": 4755,
+      "association_states": {
+        "one_exact_ccn_state_candidate": 52305
+      },
+      "source": "238b483415f7d947d111ef8b6e82ad337863c3623908de589aef63da2eecd7d6",
+      "literal": "5c8cc6a95cd480ad204dda97973b9104d3d83f2d66400654bbb36fafbd0540e8",
+      "db": "3cab990deef273f3a19b1644875eafa470b4355a8739a3cbee5961e5a7057931",
+      "audit": "e293cbed4542568546dffa2a12bc491adda3b3737ca324d2bddc85fad9acd521",
+      "archive": 15717845121,
+      "archive_sha256": "3a9c8a07938e6f9838f398a2dbd7563d54da7a66e4bfb7fbad3ea7a6012abd27",
+      "readback": 15716023831,
+      "readback_sha256": "c895b1f7b5434ec6c3b30ebce5bdcaf4a5a80ef6c54284ece91681a5857df8b1",
+      "phone_presence_states": null,
+      "payload_bytes": 23338299
+    },
+    "remaining-reh-imaging-national": {
+      "dataset_id": "zt3q-3e1z",
+      "rows": 1,
+      "columns": 6,
+      "private_exact_fields": 6,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 0,
+      "association_states": {
+        "not_provider_grain": 1
+      },
+      "source": "a786d125bc74a699c6bfa362a250a57c777ed208e24cb7b4165affb3cee13357",
+      "literal": "2018ede725f4824076eac16869c014f55e1a8b3102b05505cf131c76f1f37308",
+      "db": "a57aad71ff4b4e305e515dd1d5ee2b4822abeae08142ef1a94d0d342d5a82783",
+      "audit": "9802dff062059c1e8db446258268516e0aaa8ec9da1d011698604a35d617691a",
+      "archive": 15717860436,
+      "archive_sha256": "0412c40aa9482cc53e2be89aae7cd1454987c67d54c0b21b14fad916ca3c7217",
+      "readback": 15716868633,
+      "readback_sha256": "283c8aa972203f1f7cb1a540f7cebb3e8f0644c1ee6f6236f6bdf759114ccfd3",
+      "phone_presence_states": null,
+      "payload_bytes": 37200
+    },
+    "remaining-spending-claim": {
+      "dataset_id": "nrth-mfg3",
+      "rows": 63646,
+      "columns": 13,
+      "private_exact_fields": 13,
+      "public_fields": null,
+      "providers": 2861,
+      "reported_provider_keys": 2893,
+      "association_states": {
+        "no_exact_ccn_state_candidate": 704,
+        "one_exact_ccn_state_candidate": 62942
+      },
+      "source": "b48954a77373199480e5c1cc1b160f7f92ad90a934316e3099b75dd23b13ee52",
+      "literal": "9f790e67a2480dc75d2708c52fe184d7284cdba8841ff83fb6ae9b02d184a341",
+      "db": "fdf0d20db20a8cd0d3b97385446aa718d7f8eb9a5b76643ccb25a8c9e2ad4021",
+      "audit": "51f10ae88bd4b48e64025092bc6753edbec002e0708fa39a776acdde36e63a52",
+      "archive": 15717595369,
+      "archive_sha256": "c5bb8a3d2971cf6438d3dc59f13fe8988968961a7b7d023f1f9d28ba2de0b9d3",
+      "readback": 15716587485,
+      "readback_sha256": "3b73617073277f542822e54a9de41e35140892a1fc3e1d1769bb14490db43866",
+      "phone_presence_states": null,
+      "payload_bytes": 26181370
+    },
+    "remaining-vha-behavioral": {
+      "dataset_id": "6qxe-iqz8",
+      "rows": 660,
+      "columns": 16,
+      "private_exact_fields": 15,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 132,
+      "association_states": {
+        "vha_directory_not_qualified": 660
+      },
+      "source": "a6e0c64a4c9c66be76e84ea84c5ddd99e4f1ee713f12bde5a06a1197ac604f42",
+      "literal": "54ee9644096ba0ff352e7594a8474409ae10f20b4ba64756f97a9dee88537458",
+      "db": "2ce199d8d83f296d746a2682459d22cc6a8c2a36a1196e131db550aa03279e6e",
+      "audit": "4dff6f30e1a5b7519c95c8c19252f34e2707ebe900f67c2182791f257ddd7cb1",
+      "archive": 15718066171,
+      "archive_sha256": "e3b835f12c99635114bd740700c77553d85b3b5cd7f249220d360de3db14faa3",
+      "readback": 15717425720,
+      "readback_sha256": "49ba9329e756d5e09d0eb66f2ec1f402cf8e6c5655e628e110dba1e1a1785c81",
+      "phone_presence_states": {
+        "present": 660
+      },
+      "payload_bytes": 276454
+    },
+    "remaining-vha-provider": {
+      "dataset_id": "uyx4-5s7f",
+      "rows": 132,
+      "columns": 13,
+      "private_exact_fields": 12,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 132,
+      "association_states": {
+        "vha_directory_not_qualified": 132
+      },
+      "source": "38f66d4778899952199796835fb747d8aaab2ae15ff00d8dbed66894718a2dcd",
+      "literal": "e7beb5a367320823a59f1f95da4c8cac134cfdce823d69cd0401fa705b825251",
+      "db": "4e859f953c181f990aa3b5cd76a82555dc63c01bd2087f87415666da83d102b8",
+      "audit": "49fcd9316f8286b510d03ab5897abb8e3b10ab8417dcbe68436ef611d01f296c",
+      "archive": 15716573608,
+      "archive_sha256": "42142a3de4fed21e86f70dabdc92c13500d1c34dd45dae99b70d0b37fc8be140",
+      "readback": 15716773615,
+      "readback_sha256": "53245dee11dd4117feef6cb8fb482fefeff642ab6a52b376d53e08a462ebb0a2",
+      "phone_presence_states": {
+        "present": 132
+      },
+      "payload_bytes": 80960
+    },
+    "remaining-vha-timely": {
+      "dataset_id": "ptds-r8im",
+      "rows": 2112,
+      "columns": 17,
+      "private_exact_fields": 16,
+      "public_fields": null,
+      "providers": 0,
+      "reported_provider_keys": 132,
+      "association_states": {
+        "vha_directory_not_qualified": 2112
+      },
+      "source": "37994d190cfabb4a9b6bff6f787a25c7d5e8e30273bb6734aaf72a9aaef74408",
+      "literal": "ebb8e9e7d01b4e02bd58a5fbe3cbf841a327b7ee79a0a962fb36d97dcf5f8d2e",
+      "db": "34bbf88452e5f7e406f88deb8e13f5d3ccb75522dc51146dfe0a4fe33c43e5df",
+      "audit": "ec4268467e9d3ae42565418bd604051b447644588a018540dbbee0e4eb506329",
+      "archive": 15715927697,
+      "archive_sha256": "a86279d81c3e42aa9009e030f7fb1b336aca7941e37c4bbc64fda37b2bf9bc8e",
+      "readback": 15715844348,
+      "readback_sha256": "a1f420f7b14ebf8c1cbd8080bdf4efeef10a5b36488bfed2cd61034e90a1867c",
+      "phone_presence_states": {
+        "present": 2112
+      },
+      "payload_bytes": 781790
+    }
+  }
+}
