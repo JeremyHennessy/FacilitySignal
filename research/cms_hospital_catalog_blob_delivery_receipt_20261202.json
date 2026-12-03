@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "status": "PASS",
-  "scope": "Eighteen-pack immutable private delivery; actual archive and fresh-runner readback logs inspected, artifact metadata checked; ZIP bytes have not been independently downloaded and rehashed in this session. Source observations overlap; no public promotion or direct Blob serving provenance.",
+  "scope": "Eighteen-pack immutable private delivery; actual archive and fresh-runner readback logs inspected; both downloaded receipt ZIP bytes independently SHA-256 verified; seven shared fields equal, nested archive receipt digest and 19-file/18-pack/byte inventory reconciled. Source observations overlap; no public promotion or direct Blob serving provenance.",
   "source_commit": "0c5d07c7eca68361b4284bcd94986acd300672f7",
   "delivery_pr": 473,
   "staged_candidate": "5d8c2dc538793dd8398373ad11f0b9c7f153ee86",
@@ -33,6 +33,12 @@
     "id": 15673948001,
     "sha256": "44046813e21abe6c2afa4ff604cf986bf193b699f77eb11d06b6e6adf5d89563"
   },
-  "readback_assertions": "Fresh runner restored exact release; seven shared fields equal, previous seventeen ZIP hashes unchanged, PASS and public_promotion false; workflow log and job results observed. Independent agent ZIP byte inspection still pending.",
-  "live_acceptance": false
+  "readback_assertions": "Fresh runner restored exact release; seven shared fields equal, previous seventeen ZIP hashes unchanged, PASS and public_promotion false; workflow log and job results observed; independently downloaded and checked both ZIP digests, receipt field equality, nested receipt digest and 19-file byte sum.",
+  "live_acceptance": false,
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_shared_field_parity": true,
+  "independent_nested_receipt_hash": true,
+  "independent_inventory_reconciliation": true,
+  "catalog_pack_sha256": "dec207bd41a5011781d2b06deb728ab05a437fa0102246d39c578a4ef0271f3d",
+  "catalog_pack_bytes": 277113
 }
