@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "status": "FAILED_CLOSED",
+  "source_id": "FS-032",
+  "candidate_commit": "5a3a0f959c890ba6d2c104fa9407b03e67381e75",
+  "workflow_run": 47199390355,
+  "job_id": 144586450676,
+  "artifact": {
+    "id": 15769729857,
+    "bytes": 338,
+    "sha256": "b6527debd159c01302b62cacb6a76ae07a0707147bc0376a9b72e31ba281c216"
+  },
+  "independent_artifact_byte_rehash": true,
+  "failed_stage": "field_qualification",
+  "exception_type": "ValueError",
+  "http_status": 200,
+  "publisher_report_requests": 1,
+  "publisher_workbook_requests": 1,
+  "retained_row_level_records": 0,
+  "azure_writes": 0,
+  "public_promotion": false,
+  "exact_inner_reason_known": false,
+  "prior_reduced_rows": 95789,
+  "prior_source_sha256": "a494dbdc6b25d3e96eceb3267494b950a3093ae6cc2d3fa37e700d37c1513ef9",
+  "current_url": "https://qcor.cms.gov/documents/HHA%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx",
+  "automatic_retry_permitted": false
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": 1,
+  "status": "PASS_SCOPED_NURSING_RELEASE",
+  "source_commit": "e3032fce542a0f725aaf3b42cd90a6cad89165f6",
+  "release": "242d74c8b082dff275da926d47a376e5d6e5b9d204b01d38229066c8ce0e63bf",
+  "marker_sha256": "d5291a3b8eb9b6ee0221facd2a201b08babae6f45439c20de0a0c19d0f6e1393",
+  "guard_run": 47190029592,
+  "actual_artifact": {
+    "id": 15769728008,
+    "bytes": 228406897,
+    "sha256": "97c50eb7d1994aae853f14567249e32852ff688a86e985f2d62187cb4edf91a7"
+  },
+  "preparation_artifact": {
+    "id": 15767928233,
+    "bytes": 228615325,
+    "sha256": "21ef1c889dfeddfd7aecd2ade3162ec1461b737c9cd2d0278b1041b2a859f9ac"
+  },
+  "product_layout_checks": 1984,
+  "legacy_screens": 264,
+  "screenshots": {
+    "product": 1388,
+    "legacy": 728,
+    "product_byte_identical": 1369,
+    "legacy_byte_identical": 700,
+    "differing_regions_reviewed": 47
+  },
+  "focused_actual_findings": {
+    "run": 47194843364,
+    "checks": 56,
+    "sessions": 28,
+    "artifact_id": 15770676625,
+    "sha256": "6a15bf514ad64826c422c5dfc6001ef21dc84eb8e637ca115038101e99ccf07c"
+  },
+  "legacy_capture_discrepancy": {
+    "earlier_blank": "390px Lubbock actual, 768px Abilene preparation",
+    "root_cause_known": false,
+    "reproduced_in_focused": false,
+    "checks": [
+      {
+        "run": 47198057264,
+        "artifact_id": 15770904349,
+        "sha256": "9052ac587bd3e27a9556cd3b9fa3f1a880eae75325692bd8d4252a37f23e4f57",
+        "sessions": 8,
+        "captures": 32,
+        "distinct_reviewed": 6
+      },
+      {
+        "run": 47198287242,
+        "artifact_id": 15769564798,
+        "sha256": "e17d6ce1cee00ab768553d36db5d43d90243ad823f1d4febbea828d09833179c",
+        "sessions": 16,
+        "captures": 96,
+        "distinct_reviewed": 12,
+        "horizontal_scroll_pass": true
+      }
+    ],
+    "runtime_changes": false
+  },
+  "overall_mandate_complete": false
+}
