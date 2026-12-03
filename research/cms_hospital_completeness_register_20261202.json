@@ -1781,7 +1781,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "PUBLIC_CANDIDATE_VERIFIED_PRIVATE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -1806,6 +1806,16 @@
         "projected_rows_sha256": "753a6b4aef4d2ef33b8be20492a507c2d0b47e21ee80b310a603b456dc1f8eb2",
         "full_literal_parity": true,
         "private_delivery_verified": false
+      },
+      "delivery_verified_rows": 54,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json",
+        "run": 47011675633,
+        "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+        "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+        "delivery_rows": 54,
+        "live_acceptance": false,
+        "scope": "Successful trusted archive and independent fresh readback logs; artifact metadata verified; independent agent receipt ZIP byte rehash still outstanding."
       }
     },
     {
@@ -2020,7 +2030,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "PUBLIC_CANDIDATE_VERIFIED_PRIVATE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -2045,6 +2055,16 @@
         "projected_rows_sha256": "e320fb2565038b3f6251ae8a420b107942b7dd1c05dce709f1f64e062242ce11",
         "full_literal_parity": true,
         "private_delivery_verified": false
+      },
+      "delivery_verified_rows": 52,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json",
+        "run": 47011675633,
+        "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+        "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+        "delivery_rows": 52,
+        "live_acceptance": false,
+        "scope": "Successful trusted archive and independent fresh readback logs; artifact metadata verified; independent agent receipt ZIP byte rehash still outstanding."
       }
     },
     {
@@ -2755,7 +2775,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "PUBLIC_CANDIDATE_VERIFIED_PRIVATE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 1410,
       "archive_evidence": {
@@ -2781,6 +2801,16 @@
         "projected_rows_sha256": "b66e210e60fd0114f60565fa52cc72298f68508270825e66459e787c2ff68201",
         "full_literal_parity": true,
         "private_delivery_verified": false
+      },
+      "delivery_verified_rows": 1411,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json",
+        "run": 47011675633,
+        "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+        "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+        "delivery_rows": 1411,
+        "live_acceptance": false,
+        "scope": "Successful trusted archive and independent fresh readback logs; artifact metadata verified; independent agent receipt ZIP byte rehash still outstanding."
       }
     },
     {
@@ -3479,7 +3509,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "PUBLIC_CANDIDATE_VERIFIED_PRIVATE_DELIVERY_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -3504,6 +3534,16 @@
         "projected_rows_sha256": "719be7f334f770b0b83cf53d866f1c36cdd8087c3cfc5cbd54f53a8878f24968",
         "full_literal_parity": true,
         "private_delivery_verified": false
+      },
+      "delivery_verified_rows": 1,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json",
+        "run": 47011675633,
+        "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+        "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+        "delivery_rows": 1,
+        "live_acceptance": false,
+        "scope": "Successful trusted archive and independent fresh readback logs; artifact metadata verified; independent agent receipt ZIP byte rehash still outstanding."
       }
     },
     {
@@ -4057,7 +4097,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Extend verified seventeen-pack release with exact four-source staged candidate, independently read back, integrate native ASC benchmark/IPF research and dossier then ordinary-live acceptance; separately qualify ASC facility and CMS update-history archives, reconcile eleven remaining current sources and historical editions. Direct Blob production owner Pages-mode gated.",
+  "next": "Independently retrieve and rehash the two 18-pack receipt ZIPs; integrate exact delivered four-source ASC state/national and IPF facility/state native research and IPF dossier/dashboard; qualify ordinary/UTM warm-cache at seven widths, search/export and unmatched preservation. Separately qualify ASC facility NPI and CMS update-history narrative, reconcile eleven remaining current sources and historical editions. Direct Blob production owner Pages-mode gated. Execute consolidated product transformation in parallel without duplicating active work.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -4694,5 +4734,25 @@
     "azure_writes": 0,
     "private_delivery_verified": false,
     "public_deployment_verified": false
+  },
+  "hospital_catalog_structured_delivery": {
+    "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+    "receipt_pin": "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json",
+    "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+    "receipt_sha256": "974ca4bcc4539f9da67e3ced131524eb3bb6f5e33b172a047f6da17e8f833fca",
+    "run": 47011675633,
+    "archive_job": 143931010243,
+    "readback_job": 143932498093,
+    "delivery_packs": 18,
+    "delivery_shards": 3202,
+    "source_observations": 3996601,
+    "additional_source_observations": 1518,
+    "datasets": 4,
+    "prior_seventeen_zip_hashes_unchanged": true,
+    "publisher_downloads": 0,
+    "independent_workflow_readback": true,
+    "independent_agent_artifact_byte_rehash": false,
+    "public_promotion": false,
+    "live_acceptance": false
   }
 }
