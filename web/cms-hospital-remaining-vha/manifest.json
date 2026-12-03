@@ -1,0 +1,1796 @@
+{
+  "format_version": 1,
+  "scope": "Publisher-reported CMS current source observations; preserve distinct reporting grains, source literals, missingness, dates, and exact source ordinals. VHA identity remains source-specific; reported geocodes do not confirm properties. CJR provider ID without state is not a confirmed provider association. Spending rows are aggregate claim-type/episode measures, not individual claims or patients. Do not sum repeated denominators, infer current compliance, or promote private data. Institutional telephone presence only; private archive. Factual vha candidate; preserve all qualified original fields and withhold telephone literals. No inferred provider, property, ownership or current compliance links.",
+  "shards": {
+    "remaining-vha-behavioral-vha-unlinked-AL": {
+      "bytes": 1657,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-AL",
+      "rows": 15,
+      "sha256": "c16fe831299d8a40a999c0b2c45ad9c97ba8d48f86ccaff6f0750f0d02a7676d"
+    },
+    "remaining-vha-behavioral-vha-unlinked-AR": {
+      "bytes": 1333,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-AR",
+      "rows": 10,
+      "sha256": "2ffa76ad01c95e6fc2026ce568c6677755e20b4de0f8acaf965d8ca628f21b3b"
+    },
+    "remaining-vha-behavioral-vha-unlinked-AZ": {
+      "bytes": 1684,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-AZ",
+      "rows": 15,
+      "sha256": "71080638e497a7bc318a4f6933893f3e261313e792932d214aab031c4669934f"
+    },
+    "remaining-vha-behavioral-vha-unlinked-CA": {
+      "bytes": 3597,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-CA",
+      "rows": 40,
+      "sha256": "44d076b15e986d6a2a925c0a204dd232ba001a22ae7a32a7b520d13f441678ab"
+    },
+    "remaining-vha-behavioral-vha-unlinked-CO": {
+      "bytes": 1303,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-CO",
+      "rows": 10,
+      "sha256": "0c4554deead0f69f9ccc4bddb3e76cfc18e84fb03194fbd4bca8122429d2bb17"
+    },
+    "remaining-vha-behavioral-vha-unlinked-CT": {
+      "bytes": 918,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-CT",
+      "rows": 5,
+      "sha256": "1927fb2795b51c4c6584f14fb29406625f4fbdc4168445adb9b09cc7d5d1abe6"
+    },
+    "remaining-vha-behavioral-vha-unlinked-DC": {
+      "bytes": 936,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-DC",
+      "rows": 5,
+      "sha256": "47b9da37d4ba16130e4999615ae2ffaef1c14c72b4ad024a090a2c83b3ce652b"
+    },
+    "remaining-vha-behavioral-vha-unlinked-DE": {
+      "bytes": 919,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-DE",
+      "rows": 5,
+      "sha256": "58fb9296d8711eb305027853f690137cce34b79b2ac129c00da75eb8b65b5e6f"
+    },
+    "remaining-vha-behavioral-vha-unlinked-FL": {
+      "bytes": 3257,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-FL",
+      "rows": 35,
+      "sha256": "30e143f21bb5d095432c6e35218696faac81db00ed89d46b9da3d3a6a7e3527e"
+    },
+    "remaining-vha-behavioral-vha-unlinked-GA": {
+      "bytes": 1661,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-GA",
+      "rows": 15,
+      "sha256": "0cf58092b4b5a58f77c26eff73a1c898d9f83f6fd5edd98c1e6abf469b2b1150"
+    },
+    "remaining-vha-behavioral-vha-unlinked-IA": {
+      "bytes": 1302,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-IA",
+      "rows": 10,
+      "sha256": "2d9125e3aedd9555a23429dec66710f090fb497cf35eb44bbf642415a1e584f2"
+    },
+    "remaining-vha-behavioral-vha-unlinked-ID": {
+      "bytes": 900,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-ID",
+      "rows": 5,
+      "sha256": "4bfef1730591a1c31331ab0ce4dbb7632ddb0ef70d6cb18d0180838706192f74"
+    },
+    "remaining-vha-behavioral-vha-unlinked-IL": {
+      "bytes": 2438,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-IL",
+      "rows": 25,
+      "sha256": "d9547c2323e083c472db22ceeb766058693685ea4686129ef85562ecbb1b4112"
+    },
+    "remaining-vha-behavioral-vha-unlinked-IN": {
+      "bytes": 1295,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-IN",
+      "rows": 10,
+      "sha256": "dcf32b6d21d3dc4d8bf5c6573bfb1373ef5ea6911a729ca607b43b6a95147002"
+    },
+    "remaining-vha-behavioral-vha-unlinked-KS": {
+      "bytes": 1303,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-KS",
+      "rows": 10,
+      "sha256": "c8d90f324e48b4585adb1d2f5accd934958eb2b64990d994a272eaab9aacd985"
+    },
+    "remaining-vha-behavioral-vha-unlinked-KY": {
+      "bytes": 1285,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-KY",
+      "rows": 10,
+      "sha256": "09cf9a209bceccfaecd41b53adc2e766bd6fa7cd528f691b4c05b6aad9096552"
+    },
+    "remaining-vha-behavioral-vha-unlinked-LA": {
+      "bytes": 1721,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-LA",
+      "rows": 15,
+      "sha256": "b9b3727f226db19fe107a86ce63661ff33eeea619d4e83f478a859b0deeed498"
+    },
+    "remaining-vha-behavioral-vha-unlinked-MA": {
+      "bytes": 1693,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-MA",
+      "rows": 15,
+      "sha256": "25594ecf62f0f8efb348e0c3ba3ff205e833efac10bb51532b03bb5c5b9309b6"
+    },
+    "remaining-vha-behavioral-vha-unlinked-MD": {
+      "bytes": 1321,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-MD",
+      "rows": 10,
+      "sha256": "4950a86b966068bb0c298665a4ab721cca061e8c7bed93b228f12bac54dec1d8"
+    },
+    "remaining-vha-behavioral-vha-unlinked-ME": {
+      "bytes": 909,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-ME",
+      "rows": 5,
+      "sha256": "a8712fdce649a8a961d89b3089a3d290e5ec51deb69e1d7725f1aab7a67bbdd9"
+    },
+    "remaining-vha-behavioral-vha-unlinked-MI": {
+      "bytes": 2080,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-MI",
+      "rows": 20,
+      "sha256": "9947c89d8746b973a942d490d3e9b5457026982b898158fe6ec011a027e89f80"
+    },
+    "remaining-vha-behavioral-vha-unlinked-MN": {
+      "bytes": 1310,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-MN",
+      "rows": 10,
+      "sha256": "bcc5e3dff122a6b4da3da8c19ad5c174a8a4b39debafda2fc2bccb91ec46e5b1"
+    },
+    "remaining-vha-behavioral-vha-unlinked-MO": {
+      "bytes": 2073,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-MO",
+      "rows": 20,
+      "sha256": "a3974a3f98c71d6895ee178b7e536ba54a939c0736d774f969cad214dfe24fc9"
+    },
+    "remaining-vha-behavioral-vha-unlinked-MS": {
+      "bytes": 1335,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-MS",
+      "rows": 10,
+      "sha256": "46867ed4f99814de51eeab2a7a434e9e2072480802d452d7ae41053d6ad2b5ec"
+    },
+    "remaining-vha-behavioral-vha-unlinked-MT": {
+      "bytes": 930,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-MT",
+      "rows": 5,
+      "sha256": "ccba85effac9c64ed5799af17f9ba4dd1a97cc90b8453d52987dc6cc579a1786"
+    },
+    "remaining-vha-behavioral-vha-unlinked-NC": {
+      "bytes": 2073,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-NC",
+      "rows": 20,
+      "sha256": "a32432332669eee2e66ae8b2c037b7d5bc0fcb9b36335feeb0c3824e123eaac3"
+    },
+    "remaining-vha-behavioral-vha-unlinked-ND": {
+      "bytes": 899,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-ND",
+      "rows": 5,
+      "sha256": "aca604fabea23cc3a67df33ccd13d208e3786ea8d811e5e1e99fe9550bc4378b"
+    },
+    "remaining-vha-behavioral-vha-unlinked-NE": {
+      "bytes": 955,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-NE",
+      "rows": 5,
+      "sha256": "c3ef1031c12738dda19704b65829b07a7d2abcc7e3c7de9ef4b4c348dd6f578a"
+    },
+    "remaining-vha-behavioral-vha-unlinked-NJ": {
+      "bytes": 924,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-NJ",
+      "rows": 5,
+      "sha256": "9354ad49c83be162ad595f441cf37460be6c240ece61949a1250ada246b22b5a"
+    },
+    "remaining-vha-behavioral-vha-unlinked-NM": {
+      "bytes": 935,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-NM",
+      "rows": 5,
+      "sha256": "edcdff0562f5aa3cc682cfcff2b54ccebaf4e1b9f5f6737a7d895297843b457e"
+    },
+    "remaining-vha-behavioral-vha-unlinked-NV": {
+      "bytes": 1311,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-NV",
+      "rows": 10,
+      "sha256": "90fc603f067b5759270bb618460df05bfd040ec32af6ecb8a54c9a8560bd95e7"
+    },
+    "remaining-vha-behavioral-vha-unlinked-NY": {
+      "bytes": 3947,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-NY",
+      "rows": 45,
+      "sha256": "fe05fbaca018d9f4f50158b744561b65b321afc86bd7d66ee8d9e4e7c47d0448"
+    },
+    "remaining-vha-behavioral-vha-unlinked-OH": {
+      "bytes": 2054,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-OH",
+      "rows": 20,
+      "sha256": "95adc2e7aaf69b631e2a3f955591fcef5e1cc0777a35901e692887c27225e249"
+    },
+    "remaining-vha-behavioral-vha-unlinked-OK": {
+      "bytes": 1301,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-OK",
+      "rows": 10,
+      "sha256": "57f6700fc5f1235f211c86c86b1beb7e7e71aa5ecbaa419b66ae183c85a6cc68"
+    },
+    "remaining-vha-behavioral-vha-unlinked-OR": {
+      "bytes": 1319,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-OR",
+      "rows": 10,
+      "sha256": "4ba9380a3fd25e5887758ee46682b3c81451187a1e783bed2b2b0a56c942cd4d"
+    },
+    "remaining-vha-behavioral-vha-unlinked-PA": {
+      "bytes": 3203,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-PA",
+      "rows": 35,
+      "sha256": "5a220ccfc01c0921a89fcdf2dc3f22ff455749f5a4f5dae6540758fe77bfcb98"
+    },
+    "remaining-vha-behavioral-vha-unlinked-PR": {
+      "bytes": 902,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-PR",
+      "rows": 5,
+      "sha256": "7775a6677cbb852517a694ef7c245f313ab1ee5b5dedd2113029f67b82f5347e"
+    },
+    "remaining-vha-behavioral-vha-unlinked-RI": {
+      "bytes": 915,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-RI",
+      "rows": 5,
+      "sha256": "ccd64a9516c758259078bbd8de8cd9cb35ed9886f7947062597c8cefa7bc0042"
+    },
+    "remaining-vha-behavioral-vha-unlinked-SC": {
+      "bytes": 1293,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-SC",
+      "rows": 10,
+      "sha256": "d0f4bd25720b02e730be32021c5da2e88b7c6d6a1067242a096609914547737d"
+    },
+    "remaining-vha-behavioral-vha-unlinked-SD": {
+      "bytes": 1309,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-SD",
+      "rows": 10,
+      "sha256": "cbe15d6c95885977abcdf4eede086bfc1e492f6c357dea32efc61d4fc8bbfc63"
+    },
+    "remaining-vha-behavioral-vha-unlinked-TN": {
+      "bytes": 2116,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-TN",
+      "rows": 20,
+      "sha256": "1953b09b5c7400f8317e20a5cc842196649a107641f75aa68c5c03c6b2c5c8d9"
+    },
+    "remaining-vha-behavioral-vha-unlinked-TX": {
+      "bytes": 2543,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-TX",
+      "rows": 25,
+      "sha256": "2e979c1f736786bb23e840526317b673a4c958472b7e36971daf31ae2beffb01"
+    },
+    "remaining-vha-behavioral-vha-unlinked-UT": {
+      "bytes": 969,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-UT",
+      "rows": 5,
+      "sha256": "24c670f2fba08bd358aba63f5cf98476ffb7b6f8df66074126209769754be7de"
+    },
+    "remaining-vha-behavioral-vha-unlinked-VA": {
+      "bytes": 1699,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-VA",
+      "rows": 15,
+      "sha256": "e407de242cf0dfbb26922d38e7bdded1867a1099e65a125ba815a9e2e45a1127"
+    },
+    "remaining-vha-behavioral-vha-unlinked-VT": {
+      "bytes": 930,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-VT",
+      "rows": 5,
+      "sha256": "c2d8b2ae796f75aefe183788b00de46e7a17d25266514cc81d9aa8e600754c91"
+    },
+    "remaining-vha-behavioral-vha-unlinked-WA": {
+      "bytes": 1312,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-WA",
+      "rows": 10,
+      "sha256": "9adffb404a91f861a4a90a03e7e0a190e07724cf25d39b8bee5ecd8679477250"
+    },
+    "remaining-vha-behavioral-vha-unlinked-WI": {
+      "bytes": 1647,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-WI",
+      "rows": 15,
+      "sha256": "206ee06c641137a0e9ed265838aa44168cb88018d4db57b2c138791faec2d918"
+    },
+    "remaining-vha-behavioral-vha-unlinked-WV": {
+      "bytes": 2025,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-WV",
+      "rows": 20,
+      "sha256": "a36d7a756c122c60aced9977f999ff9289524151dec784531b91c82e9cca10f8"
+    },
+    "remaining-vha-behavioral-vha-unlinked-WY": {
+      "bytes": 1293,
+      "dataset": "remaining-vha-behavioral",
+      "group": "vha-unlinked-WY",
+      "rows": 10,
+      "sha256": "d9788b83b4c328b8a932defa60a05a252ec7721a5edd8032e5a0d2304a7ec89e"
+    },
+    "remaining-vha-provider-vha-unlinked-AL": {
+      "bytes": 692,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-AL",
+      "rows": 3,
+      "sha256": "d443e891f48bb28c2f89931e2378053ba5744db1b0db7b5562d05bfd190c8e05"
+    },
+    "remaining-vha-provider-vha-unlinked-AR": {
+      "bytes": 570,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-AR",
+      "rows": 2,
+      "sha256": "27539882b9519128827fbdbbb430920d6b098f1cbcf17f9c37de46e0b46add17"
+    },
+    "remaining-vha-provider-vha-unlinked-AZ": {
+      "bytes": 669,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-AZ",
+      "rows": 3,
+      "sha256": "5a1c0c6ff3e0a2c929b4c2621905ee1feca2cc87886fa3ba429ef19dab731206"
+    },
+    "remaining-vha-provider-vha-unlinked-CA": {
+      "bytes": 1351,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-CA",
+      "rows": 8,
+      "sha256": "4626906083677f749399b90f2fb68203777ebbed0af26758367641752b6a3320"
+    },
+    "remaining-vha-provider-vha-unlinked-CO": {
+      "bytes": 543,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-CO",
+      "rows": 2,
+      "sha256": "2844a20bcefe0c440f7e9e76ef4bb966bce75f16ca74d128b34b64ef6018005e"
+    },
+    "remaining-vha-provider-vha-unlinked-CT": {
+      "bytes": 405,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-CT",
+      "rows": 1,
+      "sha256": "170c18946f23031990ba1fc94f540fb73090b04d455291d7362ca94c50e10400"
+    },
+    "remaining-vha-provider-vha-unlinked-DC": {
+      "bytes": 413,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-DC",
+      "rows": 1,
+      "sha256": "f70c6d9e72e540cb2f9221c043f82dcf7e283b9dc5602008108d88427205deb5"
+    },
+    "remaining-vha-provider-vha-unlinked-DE": {
+      "bytes": 408,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-DE",
+      "rows": 1,
+      "sha256": "4e72313808d97782a3933a8769721542150340298e32e2eef34cc92d95d1b209"
+    },
+    "remaining-vha-provider-vha-unlinked-FL": {
+      "bytes": 1285,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-FL",
+      "rows": 7,
+      "sha256": "2230e6ca10350910e1dabf1c20776569286764bc993645ee1ca4e20673c78875"
+    },
+    "remaining-vha-provider-vha-unlinked-GA": {
+      "bytes": 677,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-GA",
+      "rows": 3,
+      "sha256": "05df48ee14dda0446b64876ec85be81f5c4ea0c3cabecdeafb23f7ee04cdfb8f"
+    },
+    "remaining-vha-provider-vha-unlinked-IA": {
+      "bytes": 533,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-IA",
+      "rows": 2,
+      "sha256": "f4d65d7ed5892fea31fde2bae28ef3d7db927c6f9a8fec3c8e6007e190dcbdff"
+    },
+    "remaining-vha-provider-vha-unlinked-ID": {
+      "bytes": 388,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-ID",
+      "rows": 1,
+      "sha256": "3b9ce2dcbe98c8498c1ad3fdc5ef7fc091b8c5806e7e3e5b6ecc4ded05d89640"
+    },
+    "remaining-vha-provider-vha-unlinked-IL": {
+      "bytes": 959,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-IL",
+      "rows": 5,
+      "sha256": "978d195ed948aedb67d07aa50ae8bde73db2b89c8da04d5fbb4cfbb28b6ae071"
+    },
+    "remaining-vha-provider-vha-unlinked-IN": {
+      "bytes": 528,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-IN",
+      "rows": 2,
+      "sha256": "d57a2eba56287857cc0113ac2156ffea405fda39cec3314393713a22ee220edf"
+    },
+    "remaining-vha-provider-vha-unlinked-KS": {
+      "bytes": 533,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-KS",
+      "rows": 2,
+      "sha256": "37c085c49e2cfda78101f4972d340b686964c68f5859ec256b506ae1ad11eea3"
+    },
+    "remaining-vha-provider-vha-unlinked-KY": {
+      "bytes": 533,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-KY",
+      "rows": 2,
+      "sha256": "63b37d62a9702f58e1c9d807e7a9fe47b34694d30a1973ab59467af392087187"
+    },
+    "remaining-vha-provider-vha-unlinked-LA": {
+      "bytes": 739,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-LA",
+      "rows": 3,
+      "sha256": "6cfaca7233c37e234d69861e7d342ab7470fcb1161db6fe312f0819a0e450f49"
+    },
+    "remaining-vha-provider-vha-unlinked-MA": {
+      "bytes": 698,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-MA",
+      "rows": 3,
+      "sha256": "871fff964e70ebbb742f09d609235582d8df772f68702e1640f4194d3a0332e0"
+    },
+    "remaining-vha-provider-vha-unlinked-MD": {
+      "bytes": 594,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-MD",
+      "rows": 2,
+      "sha256": "37f3e520756dfa5210c5367e65623376c309df9988f06d0e114baa714b644e21"
+    },
+    "remaining-vha-provider-vha-unlinked-ME": {
+      "bytes": 388,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-ME",
+      "rows": 1,
+      "sha256": "ab6016ced9d3d17865971245316fd4fb7d97e9fdf9f60aef4e88e519decb6b57"
+    },
+    "remaining-vha-provider-vha-unlinked-MI": {
+      "bytes": 836,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-MI",
+      "rows": 4,
+      "sha256": "81e8a23a1a5d2e4a68f9cade4d44633e545807b424295a7e4515804dfc6684ed"
+    },
+    "remaining-vha-provider-vha-unlinked-MN": {
+      "bytes": 559,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-MN",
+      "rows": 2,
+      "sha256": "0aa9dfc065e4a44c3a70b0e4156df58e19b2eff1751064b137169e387c3cfd15"
+    },
+    "remaining-vha-provider-vha-unlinked-MO": {
+      "bytes": 820,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-MO",
+      "rows": 4,
+      "sha256": "c9c9cdccd04689c5f8f3ab443f934635ffd1199552ab8fee1910c389baf87b66"
+    },
+    "remaining-vha-provider-vha-unlinked-MS": {
+      "bytes": 565,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-MS",
+      "rows": 2,
+      "sha256": "2d767e89a02fbb5f4986e1c0ff7d3eec49e495235749e5e6c3689e26c81720fd"
+    },
+    "remaining-vha-provider-vha-unlinked-MT": {
+      "bytes": 414,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-MT",
+      "rows": 1,
+      "sha256": "14fd61ba02163a7fd41e1796ec9e97d615eb031adc72f1a6913815b9434c977a"
+    },
+    "remaining-vha-provider-vha-unlinked-NC": {
+      "bytes": 817,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-NC",
+      "rows": 4,
+      "sha256": "5457aec9b60c6e7aeac4250283fa7077f547f96487192336d3cce9646004d7c0"
+    },
+    "remaining-vha-provider-vha-unlinked-ND": {
+      "bytes": 386,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-ND",
+      "rows": 1,
+      "sha256": "0410fcf8f4ccc065eacf6932e0a82db9b6cfff94c976ee4d9baa472966c72712"
+    },
+    "remaining-vha-provider-vha-unlinked-NE": {
+      "bytes": 440,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-NE",
+      "rows": 1,
+      "sha256": "4e629997315cd876695bef063c55aaeae4a117f4da0f622d310ce8cfe46f5552"
+    },
+    "remaining-vha-provider-vha-unlinked-NJ": {
+      "bytes": 405,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-NJ",
+      "rows": 1,
+      "sha256": "e133e206810884296ac0318bfd79dc84999b8e816966b6a309167706df88f8c6"
+    },
+    "remaining-vha-provider-vha-unlinked-NM": {
+      "bytes": 414,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-NM",
+      "rows": 1,
+      "sha256": "2b3a73610193e6228bdfbb947a2b5ee60d1563b559e2828feba505a27245a4ef"
+    },
+    "remaining-vha-provider-vha-unlinked-NV": {
+      "bytes": 540,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-NV",
+      "rows": 2,
+      "sha256": "23099e6ca2fd264caf1dc9ff7ed476f0a019133b343521a72242bd17b67e38df"
+    },
+    "remaining-vha-provider-vha-unlinked-NY": {
+      "bytes": 1488,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-NY",
+      "rows": 9,
+      "sha256": "c3a39693087c97d1cf004daff678d912c5e5e3428f2796fba90422b3f6c79933"
+    },
+    "remaining-vha-provider-vha-unlinked-OH": {
+      "bytes": 829,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-OH",
+      "rows": 4,
+      "sha256": "0344f9aeb567657d00fcc3c8be345c31485814e72c155a65ffd19428b4300c87"
+    },
+    "remaining-vha-provider-vha-unlinked-OK": {
+      "bytes": 533,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-OK",
+      "rows": 2,
+      "sha256": "32ece7e8dcc538c6fa6faab94d32a09d1c7589562ed1b3213e37d98e25c42cdc"
+    },
+    "remaining-vha-provider-vha-unlinked-OR": {
+      "bytes": 567,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-OR",
+      "rows": 2,
+      "sha256": "ee7eb4f54874c21be1b786648bfa2ebc4a2a60c8546bc77b5077236dc0efc625"
+    },
+    "remaining-vha-provider-vha-unlinked-PA": {
+      "bytes": 1236,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-PA",
+      "rows": 7,
+      "sha256": "ce0cac86571675573c8dfdad9e78ed3ae370f8536a2fcab93e776233df8257f6"
+    },
+    "remaining-vha-provider-vha-unlinked-PR": {
+      "bytes": 384,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-PR",
+      "rows": 1,
+      "sha256": "6a5d8efc6339853b15cc1aa3cb2aab7ab1bd935e8dfcea82cf2c770936c62a16"
+    },
+    "remaining-vha-provider-vha-unlinked-RI": {
+      "bytes": 395,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-RI",
+      "rows": 1,
+      "sha256": "c3b6f907666dd89b17fc256263618ddfa4fc1473ee3c9b3368ea50475f9df23c"
+    },
+    "remaining-vha-provider-vha-unlinked-SC": {
+      "bytes": 524,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-SC",
+      "rows": 2,
+      "sha256": "623bc58314d00bce4f12a3c748f085893c0629b6b3f625df7d12665e06b4a90f"
+    },
+    "remaining-vha-provider-vha-unlinked-SD": {
+      "bytes": 541,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-SD",
+      "rows": 2,
+      "sha256": "823b35fce0c4f4b125043206dea6e7d02fe2c18b7f4253cd1fd96cdec03a3e01"
+    },
+    "remaining-vha-provider-vha-unlinked-TN": {
+      "bytes": 891,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-TN",
+      "rows": 4,
+      "sha256": "0e5c883016444d3770bd2739ff8738f4bed4fa2dd94ced086ed589cf02ccc700"
+    },
+    "remaining-vha-provider-vha-unlinked-TX": {
+      "bytes": 1027,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-TX",
+      "rows": 5,
+      "sha256": "fa43daa600cc2ba28bd6e5d005c74226a2915d3234b87e74dd984a75e2f3e399"
+    },
+    "remaining-vha-provider-vha-unlinked-UT": {
+      "bytes": 446,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-UT",
+      "rows": 1,
+      "sha256": "4dafd423ce591e03a0a085f9c6ba63f9e0defeff4052a35eb396b26e88e5e917"
+    },
+    "remaining-vha-provider-vha-unlinked-VA": {
+      "bytes": 676,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-VA",
+      "rows": 3,
+      "sha256": "d95560844caecfd974985f6a2f138de7847389a86db38bb9fa3518c72bda3f61"
+    },
+    "remaining-vha-provider-vha-unlinked-VT": {
+      "bytes": 418,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-VT",
+      "rows": 1,
+      "sha256": "3df98e678c1dde917bb3ad6a681b7af509c83351fc131f99e469b90cd969f3c0"
+    },
+    "remaining-vha-provider-vha-unlinked-WA": {
+      "bytes": 549,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-WA",
+      "rows": 2,
+      "sha256": "4c206d3a768e92d6793d37ea9e18298c4ceebfa9690d91d9c8b536c7f1bf1dc8"
+    },
+    "remaining-vha-provider-vha-unlinked-WI": {
+      "bytes": 677,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-WI",
+      "rows": 3,
+      "sha256": "9410a4d511aeedda287b050bbf98ff0aa695678c552339b30c3868fb070412fe"
+    },
+    "remaining-vha-provider-vha-unlinked-WV": {
+      "bytes": 800,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-WV",
+      "rows": 4,
+      "sha256": "4b74a1d980b29dbfa225696afda5fc316721ad8909a7c3e4eca4b2a92350820d"
+    },
+    "remaining-vha-provider-vha-unlinked-WY": {
+      "bytes": 542,
+      "dataset": "remaining-vha-provider",
+      "group": "vha-unlinked-WY",
+      "rows": 2,
+      "sha256": "320e4081a42c246f18d1fa8768a583c45153c9bbd478640a1317347f21b015b3"
+    },
+    "remaining-vha-timely-vha-unlinked-AL": {
+      "bytes": 4507,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-AL",
+      "rows": 48,
+      "sha256": "d1162abbd8c301f84970bcd2c7bd56fe751290e9f1e76d25f7df8cdf1ff9c2b9"
+    },
+    "remaining-vha-timely-vha-unlinked-AR": {
+      "bytes": 3619,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-AR",
+      "rows": 32,
+      "sha256": "14ccba65f59ff20c184d73cb3c28cfb0258b1abcb1bdca72841487b5e5d4d94a"
+    },
+    "remaining-vha-timely-vha-unlinked-AZ": {
+      "bytes": 4728,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-AZ",
+      "rows": 48,
+      "sha256": "07362ed192fc3bb3a865221be1bde37dbd379827e80bd6428e918f5e9172cdd3"
+    },
+    "remaining-vha-timely-vha-unlinked-CA": {
+      "bytes": 10438,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-CA",
+      "rows": 128,
+      "sha256": "c2cdc53f72d84eb3246103cd9c8ab538db03557a8ae5ebf7a1bba3b2e15b4c0c"
+    },
+    "remaining-vha-timely-vha-unlinked-CO": {
+      "bytes": 3616,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-CO",
+      "rows": 32,
+      "sha256": "cef775cf0e84dc4088e738059e508c718949b53e2e07376ddd62a493baad717d"
+    },
+    "remaining-vha-timely-vha-unlinked-CT": {
+      "bytes": 2564,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-CT",
+      "rows": 16,
+      "sha256": "0fefc06436f799b287bfce6062966e9752ac331c0443046a7fd6f5ad856e2bdd"
+    },
+    "remaining-vha-timely-vha-unlinked-DC": {
+      "bytes": 2588,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-DC",
+      "rows": 16,
+      "sha256": "eebd09fed302835374d4988e0545b999b7409e6bdc79fc4776fd3b66687b747b"
+    },
+    "remaining-vha-timely-vha-unlinked-DE": {
+      "bytes": 2536,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-DE",
+      "rows": 16,
+      "sha256": "034ae59321a47ff7e64e0c8237bcee8182e4ffeced317a6d0397458ce6785f5b"
+    },
+    "remaining-vha-timely-vha-unlinked-FL": {
+      "bytes": 9237,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-FL",
+      "rows": 112,
+      "sha256": "e0a1aa53e5f6c2a3e847641b7b22b91405206732f9ca9f612863861193c0b857"
+    },
+    "remaining-vha-timely-vha-unlinked-GA": {
+      "bytes": 4703,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-GA",
+      "rows": 48,
+      "sha256": "7267980b678cbc976f9fcda011d5521dd5071724ea5c2a6fef6d7858c5d9d912"
+    },
+    "remaining-vha-timely-vha-unlinked-IA": {
+      "bytes": 3551,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-IA",
+      "rows": 32,
+      "sha256": "b278885c43a83403f61ab3218bd9479bce3ec022236362a33b61ce244407b154"
+    },
+    "remaining-vha-timely-vha-unlinked-ID": {
+      "bytes": 2524,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-ID",
+      "rows": 16,
+      "sha256": "4c894a4975c98ff87d3ce3e406f86230eb4dedbf0d97261f1081ddd5e0ebbc8e"
+    },
+    "remaining-vha-timely-vha-unlinked-IL": {
+      "bytes": 6835,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-IL",
+      "rows": 80,
+      "sha256": "fe2472f7d3c08695c12dc24905f0840231f71bfe2c42d8ae578610ded650e377"
+    },
+    "remaining-vha-timely-vha-unlinked-IN": {
+      "bytes": 3532,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-IN",
+      "rows": 32,
+      "sha256": "64517c01fdf3192472fcbd02f142c2573041b4245f5eddbfb3ab7f084a534e53"
+    },
+    "remaining-vha-timely-vha-unlinked-KS": {
+      "bytes": 3549,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-KS",
+      "rows": 32,
+      "sha256": "cae91685d9fcd2e6d563d49e32d4e4723d09fd720770ecb9ed002a2a1de106d9"
+    },
+    "remaining-vha-timely-vha-unlinked-KY": {
+      "bytes": 3592,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-KY",
+      "rows": 32,
+      "sha256": "b1e96d65324637a193b1d98ad661ecbb0bd1b1d5208b5964d30767faeacafda8"
+    },
+    "remaining-vha-timely-vha-unlinked-LA": {
+      "bytes": 4613,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-LA",
+      "rows": 48,
+      "sha256": "24c82585dffd265f80052362391e949bf70568b3a6fd9f705a6959705ef61b05"
+    },
+    "remaining-vha-timely-vha-unlinked-MA": {
+      "bytes": 4476,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-MA",
+      "rows": 48,
+      "sha256": "470af43c735fb1592eba442c136057b5e316263c3fb5de2c740620bdf4f9c1fe"
+    },
+    "remaining-vha-timely-vha-unlinked-MD": {
+      "bytes": 3531,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-MD",
+      "rows": 32,
+      "sha256": "7f3b089b9daec6f4cfee8487343ac7f0bb62eced86a63b3e9b1bfe40e730d1aa"
+    },
+    "remaining-vha-timely-vha-unlinked-ME": {
+      "bytes": 2523,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-ME",
+      "rows": 16,
+      "sha256": "ec3b8215159c434011558812e49c34d15ae2e32ff571a7d67d24e9b2c9637d0f"
+    },
+    "remaining-vha-timely-vha-unlinked-MI": {
+      "bytes": 5654,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-MI",
+      "rows": 64,
+      "sha256": "8514e0655829fe71be8a05755575d72f6b3702e9955c3f8712a0e33bba50af3c"
+    },
+    "remaining-vha-timely-vha-unlinked-MN": {
+      "bytes": 3546,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-MN",
+      "rows": 32,
+      "sha256": "42d03952b3645bc44b4bceae3e73bab0720305dd26d7865adad100d985a426eb"
+    },
+    "remaining-vha-timely-vha-unlinked-MO": {
+      "bytes": 5762,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-MO",
+      "rows": 64,
+      "sha256": "b08e53793d97606467980ec46b3691a324af47a9641a083480fc1ea6045fe716"
+    },
+    "remaining-vha-timely-vha-unlinked-MS": {
+      "bytes": 3586,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-MS",
+      "rows": 32,
+      "sha256": "fe51f6d614c0c398e4e23fb085e93bbae930a46d7bfdd9dfa3daa405594f46a9"
+    },
+    "remaining-vha-timely-vha-unlinked-MT": {
+      "bytes": 2562,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-MT",
+      "rows": 16,
+      "sha256": "8a7e3c896defeafa3dfab31c98c210ee9bcac9ba9f57e129f2c2dbaca1773d9d"
+    },
+    "remaining-vha-timely-vha-unlinked-NC": {
+      "bytes": 5973,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-NC",
+      "rows": 64,
+      "sha256": "2df264a4fca3ee4317f4208f0b828d71f669ee7ad9612fcf329fdd9afa646db9"
+    },
+    "remaining-vha-timely-vha-unlinked-ND": {
+      "bytes": 2540,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-ND",
+      "rows": 16,
+      "sha256": "ce788df1c3ce536bde8460595ad61f94e348ab075346ac95eaaf690264eff4ee"
+    },
+    "remaining-vha-timely-vha-unlinked-NE": {
+      "bytes": 2599,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-NE",
+      "rows": 16,
+      "sha256": "c099f0e6ac7857e3f8432010fff36cb77f99bf3b2e1c0dbb8101939250be169a"
+    },
+    "remaining-vha-timely-vha-unlinked-NJ": {
+      "bytes": 2556,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-NJ",
+      "rows": 16,
+      "sha256": "afc1aae43662facf68c88b65fe438bb28c54487e5aa07f176fbf70696bc690bc"
+    },
+    "remaining-vha-timely-vha-unlinked-NM": {
+      "bytes": 2590,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-NM",
+      "rows": 16,
+      "sha256": "51c7e656b8e21cc58b3837ec26f7836806fcfc7ef845fb0b53a3ed19c81ff3d7"
+    },
+    "remaining-vha-timely-vha-unlinked-NV": {
+      "bytes": 3604,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-NV",
+      "rows": 32,
+      "sha256": "eec5edc834e8639513ec1f078095015019a6183bd3fa91a09a53e1e3f6201b3f"
+    },
+    "remaining-vha-timely-vha-unlinked-NY": {
+      "bytes": 11279,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-NY",
+      "rows": 144,
+      "sha256": "c6f44cc8ff72cd000f1ef11fa71c4c2b3153ef1fe51ac1f4c0d438c191be7eed"
+    },
+    "remaining-vha-timely-vha-unlinked-OH": {
+      "bytes": 5864,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-OH",
+      "rows": 64,
+      "sha256": "e69c979b321beba9372ceadfcf9feaac6a7a529e859fafcf5add501e50d1cad6"
+    },
+    "remaining-vha-timely-vha-unlinked-OK": {
+      "bytes": 3620,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-OK",
+      "rows": 32,
+      "sha256": "713e87f2a1e97cdc1159c5bc8b5e70642b0aaf18170df2453aeac7cbd4bb4b6c"
+    },
+    "remaining-vha-timely-vha-unlinked-OR": {
+      "bytes": 3594,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-OR",
+      "rows": 32,
+      "sha256": "ee4828c8d340cc9781e48dfaeff2ed60d848ef21d997dc9219d49461a64b5503"
+    },
+    "remaining-vha-timely-vha-unlinked-PA": {
+      "bytes": 8976,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-PA",
+      "rows": 112,
+      "sha256": "a22898bb276e9a822a9fe6128e1fe186e11bf22282aacb482ab9adaf0fa09512"
+    },
+    "remaining-vha-timely-vha-unlinked-PR": {
+      "bytes": 2560,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-PR",
+      "rows": 16,
+      "sha256": "e4adf590eea891511ad331cb7bf7593fb42471bcbb4d110d089df7d9d3316125"
+    },
+    "remaining-vha-timely-vha-unlinked-RI": {
+      "bytes": 2545,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-RI",
+      "rows": 16,
+      "sha256": "c83d26535c110af7ca3ab7e6e583c350c505826461b539a761c28669ad70a536"
+    },
+    "remaining-vha-timely-vha-unlinked-SC": {
+      "bytes": 3635,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-SC",
+      "rows": 32,
+      "sha256": "7d7f852fb0766a8d0b3bc3906cb8a0e9b4a1715e034b519596137bcb6c54d58d"
+    },
+    "remaining-vha-timely-vha-unlinked-SD": {
+      "bytes": 3563,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-SD",
+      "rows": 32,
+      "sha256": "edc5ad1992503dad5efb95a380bd9a799966092b0c0219f4aad337888f524b6d"
+    },
+    "remaining-vha-timely-vha-unlinked-TN": {
+      "bytes": 5960,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-TN",
+      "rows": 64,
+      "sha256": "950f094b18f0ee54c3ec1996d3ce47cf57a62cf5933f656896b9ad4ea1b31429"
+    },
+    "remaining-vha-timely-vha-unlinked-TX": {
+      "bytes": 7271,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-TX",
+      "rows": 80,
+      "sha256": "e51008af22d409ec1c32c8337429305ba7ef1dbe9cdc2636f339b40d8fefdf1a"
+    },
+    "remaining-vha-timely-vha-unlinked-UT": {
+      "bytes": 2611,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-UT",
+      "rows": 16,
+      "sha256": "77541c1849b97e86890fbd930b721691683e765846a618c2231b26e53c64dfa3"
+    },
+    "remaining-vha-timely-vha-unlinked-VA": {
+      "bytes": 4795,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-VA",
+      "rows": 48,
+      "sha256": "03e5354d5cc4fd46d587a5f15a9a98185b6066764e37f9d7b19a8a6095522a3b"
+    },
+    "remaining-vha-timely-vha-unlinked-VT": {
+      "bytes": 2562,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-VT",
+      "rows": 16,
+      "sha256": "199708a1656cf3f8f28f390211eec4dcd000a40cb5c64a31851531568789385a"
+    },
+    "remaining-vha-timely-vha-unlinked-WA": {
+      "bytes": 3643,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-WA",
+      "rows": 32,
+      "sha256": "541551fbaa5dc221cbcbaaebc618bc8eeb1310b6a6d8ad3be004087c11a64994"
+    },
+    "remaining-vha-timely-vha-unlinked-WI": {
+      "bytes": 4657,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-WI",
+      "rows": 48,
+      "sha256": "11a47099b2a41a8ec1db7ffae9b722e791ec094ea579610bb65b6f0556048d1f"
+    },
+    "remaining-vha-timely-vha-unlinked-WV": {
+      "bytes": 5865,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-WV",
+      "rows": 64,
+      "sha256": "a5fbbf63c410580115d824441eb1ed7659fc296a5b75d9f3ea19a64f6817a4d5"
+    },
+    "remaining-vha-timely-vha-unlinked-WY": {
+      "bytes": 3512,
+      "dataset": "remaining-vha-timely",
+      "group": "vha-unlinked-WY",
+      "rows": 32,
+      "sha256": "9414e00cc2ad522d81de3ec4c76fe9ffe241d165aeace3eda330da09cd8e3f38"
+    }
+  },
+  "sources": {
+    "remaining-vha-behavioral": {
+      "dataset_id": "6qxe-iqz8",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Condition",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Sample",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "VHA provider/condition/behavioral measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "VHA provider/condition/behavioral measure source observation",
+      "source_sha256": "a6e0c64a4c9c66be76e84ea84c5ddd99e4f1ee713f12bde5a06a1197ac604f42",
+      "source_url": "https://data.cms.gov/provider-data/dataset/6qxe-iqz8",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "remaining-vha-provider": {
+      "dataset_id": "uyx4-5s7f",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Hospital Type",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Hospital Ownership",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Emergency Services",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Hospital overall rating",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Hospital overall rating footnote",
+          "grain": "VHA provider characteristics and publisher rating observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        }
+      ],
+      "grain": "VHA provider characteristics and publisher rating observation",
+      "source_sha256": "38f66d4778899952199796835fb747d8aaab2ae15ff00d8dbed66894718a2dcd",
+      "source_url": "https://data.cms.gov/provider-data/dataset/uyx4-5s7f",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    },
+    "remaining-vha-timely": {
+      "dataset_id": "ptds-r8im",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Address",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "County/Parish",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Condition",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure ID",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Measure Name",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "STTag",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Score",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Sample",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Footnote",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Start Date",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "End Date",
+          "grain": "VHA provider/condition/timely measure source observation",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "VHA provider/condition/timely measure source observation",
+      "source_sha256": "37994d190cfabb4a9b6bff6f787a25c7d5e8e30273bb6734aaf72a9aaef74408",
+      "source_url": "https://data.cms.gov/provider-data/dataset/ptds-r8im",
+      "withheld_fields": [
+        "Telephone Number"
+      ]
+    }
+  },
+  "summary": {
+    "remaining-vha-behavioral": {
+      "association_states": {
+        "vha_directory_not_qualified": 660
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 5,
+      "distinct_reported_provider_keys": 132,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 660
+        },
+        "City/Town": {
+          "reported_literal": 660
+        },
+        "Condition": {
+          "reported_literal": 660
+        },
+        "County/Parish": {
+          "reported_literal": 660
+        },
+        "End Date": {
+          "reported_literal": 660
+        },
+        "Facility ID": {
+          "reported_literal": 660
+        },
+        "Facility Name": {
+          "reported_literal": 660
+        },
+        "Footnote": {
+          "reported_literal": 660
+        },
+        "Measure ID": {
+          "reported_literal": 660
+        },
+        "Measure Name": {
+          "reported_literal": 660
+        },
+        "Sample": {
+          "not_available": 63,
+          "reported_literal": 597
+        },
+        "Score": {
+          "not_available": 63,
+          "reported_literal": 597
+        },
+        "Start Date": {
+          "reported_literal": 660
+        },
+        "State": {
+          "reported_literal": 660
+        },
+        "ZIP Code": {
+          "reported_literal": 660
+        }
+      },
+      "literal_sha256": "54ee9644096ba0ff352e7594a8474409ae10f20b4ba64756f97a9dee88537458",
+      "named_period_counts": {
+        "Start Date / End Date": [
+          {
+            "end": "2024-12-31",
+            "rows": 660,
+            "start": "2024-01-01",
+            "state": "qualified_period"
+          }
+        ]
+      },
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 660,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 15,
+      "reporting_year_literals": {},
+      "rows": 660
+    },
+    "remaining-vha-provider": {
+      "association_states": {
+        "vha_directory_not_qualified": 132
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 0,
+      "distinct_reported_provider_keys": 132,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 132
+        },
+        "City/Town": {
+          "reported_literal": 132
+        },
+        "County/Parish": {
+          "reported_literal": 132
+        },
+        "Emergency Services": {
+          "reported_literal": 132
+        },
+        "Facility ID": {
+          "reported_literal": 132
+        },
+        "Facility Name": {
+          "reported_literal": 132
+        },
+        "Hospital Ownership": {
+          "reported_literal": 132
+        },
+        "Hospital Type": {
+          "reported_literal": 132
+        },
+        "Hospital overall rating": {
+          "not_available": 20,
+          "reported_literal": 112
+        },
+        "Hospital overall rating footnote": {
+          "blank": 112,
+          "reported_literal": 20
+        },
+        "State": {
+          "reported_literal": 132
+        },
+        "ZIP Code": {
+          "reported_literal": 132
+        }
+      },
+      "literal_sha256": "e7beb5a367320823a59f1f95da4c8cac134cfdce823d69cd0401fa705b825251",
+      "named_period_counts": {},
+      "period_counts": [
+        {
+          "end": null,
+          "rows": 132,
+          "start": null,
+          "state": "not_applicable"
+        }
+      ],
+      "public_fields": 12,
+      "reporting_year_literals": {},
+      "rows": 132
+    },
+    "remaining-vha-timely": {
+      "association_states": {
+        "vha_directory_not_qualified": 2112
+      },
+      "distinct_exact_directory_candidates": 0,
+      "distinct_measure_literals": 16,
+      "distinct_reported_provider_keys": 132,
+      "field_value_states": {
+        "Address": {
+          "reported_literal": 2112
+        },
+        "City/Town": {
+          "reported_literal": 2112
+        },
+        "Condition": {
+          "reported_literal": 2112
+        },
+        "County/Parish": {
+          "reported_literal": 2112
+        },
+        "End Date": {
+          "reported_literal": 2112
+        },
+        "Facility ID": {
+          "reported_literal": 2112
+        },
+        "Facility Name": {
+          "reported_literal": 2112
+        },
+        "Footnote": {
+          "blank": 1482,
+          "reported_literal": 630
+        },
+        "Measure ID": {
+          "reported_literal": 2112
+        },
+        "Measure Name": {
+          "reported_literal": 2112
+        },
+        "STTag": {
+          "reported_literal": 2112
+        },
+        "Sample": {
+          "blank": 132,
+          "not_available": 623,
+          "reported_literal": 1357
+        },
+        "Score": {
+          "not_available": 627,
+          "reported_literal": 1485
+        },
+        "Start Date": {
+          "reported_literal": 2112
+        },
+        "State": {
+          "reported_literal": 2112
+        },
+        "ZIP Code": {
+          "reported_literal": 2112
+        }
+      },
+      "literal_sha256": "ebb8e9e7d01b4e02bd58a5fbe3cbf841a327b7ee79a0a962fb36d97dcf5f8d2e",
+      "named_period_counts": {
+        "Start Date / End Date": [
+          {
+            "end": "2024-12-31",
+            "rows": 396,
+            "start": "2024-01-01",
+            "state": "qualified_period"
+          },
+          {
+            "end": "2025-12-31",
+            "rows": 1584,
+            "start": "2025-01-01",
+            "state": "qualified_period"
+          },
+          {
+            "end": "2026-03-31",
+            "rows": 132,
+            "start": "2025-10-01",
+            "state": "qualified_period"
+          }
+        ]
+      },
+      "period_counts": [
+        {
+          "end": "2024-12-31",
+          "rows": 396,
+          "start": "2024-01-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2025-12-31",
+          "rows": 1584,
+          "start": "2025-01-01",
+          "state": "qualified_period"
+        },
+        {
+          "end": "2026-03-31",
+          "rows": 132,
+          "start": "2025-10-01",
+          "state": "qualified_period"
+        }
+      ],
+      "public_fields": 16,
+      "reporting_year_literals": {},
+      "rows": 2112
+    }
+  }
+}
