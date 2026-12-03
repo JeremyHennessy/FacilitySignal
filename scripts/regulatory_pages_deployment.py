@@ -65,7 +65,7 @@ def live_manifest_pins(m):
                 blob.eight_specs(), blob.nine_specs(), blob.ten_specs(), blob.eleven_specs(),
                 blob.twelve_specs(), blob.thirteen_specs(), blob.fourteen_specs(),
                 blob.fifteen_specs(), blob.seventeen_specs(), blob.eighteen_specs(),
-                blob.nineteen_specs(), blob.twentytwo_specs())
+                blob.nineteen_specs(), blob.twentytwo_specs(), blob.twentythree_specs())
     pins = [r for r in m["files"] if r["origin"] == "verified-regulatory-blob"
             and r["path"].endswith("/manifest.json")]
     actual = {r["path"]: r["sha256"] for r in pins}

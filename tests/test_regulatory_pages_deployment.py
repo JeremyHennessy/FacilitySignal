@@ -67,7 +67,7 @@ class LiveManifestScopeTests(unittest.TestCase):
                       b.eight_specs(),b.nine_specs(),b.ten_specs(),b.eleven_specs(),
                       b.twelve_specs(),b.thirteen_specs(),b.fourteen_specs(),
                       b.fifteen_specs(),b.seventeen_specs(),b.eighteen_specs(),
-                      b.nineteen_specs(),b.twentytwo_specs()):
+                      b.nineteen_specs(),b.twentytwo_specs(),b.twentythree_specs()):
             with self.subTest(packs=len(specs)):
                 self.assertEqual(len(d.live_manifest_pins(self.fixture(specs))),len(specs))
 
@@ -79,6 +79,16 @@ class LiveManifestScopeTests(unittest.TestCase):
         self.assertEqual(m["regulatory_files"],3554)
         self.assertEqual({r["path"] for r in d.live_manifest_pins(m)},
                          {"web/"+name+"/manifest.json" for name in specs})
+
+    def test_exact_clia_scope_and_totals(self):
+        specs=d.bundle.blob.twentythree_specs()
+        m=self.fixture(specs)
+        self.assertEqual(len(d.live_manifest_pins(m)),23)
+        self.assertEqual(m["source_observations"],4313268)
+        self.assertEqual(m["regulatory_files"],3611)
+        m["files"].remove(next(x for x in m["files"] if x["path"]=="web/cms-qcor-clia/manifest.json"))
+        with self.assertRaises(ValueError):
+            d.live_manifest_pins(m)
 
     def test_reject_wrong_or_incomplete_live_scope(self):
         specs=d.bundle.blob.twentytwo_specs()
