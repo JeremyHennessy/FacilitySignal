@@ -1,0 +1,104 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-03",
+  "overall": "OPEN",
+  "production": {
+    "source_commit": "39ec602fc2dd1604e1409299d969f49dda2943fc",
+    "workflow_run": 47218301565,
+    "jobs": {
+      "qualify": 144653511323,
+      "prepare": 144653689662,
+      "deploy": 144663866959,
+      "live": 144664077467
+    },
+    "jobs_passed": 4,
+    "release_sha256": "63096e0aa8400afe6356c5cd3725c51b22bce55fc38206ccecc988fbe3c949b2",
+    "receipt_sha256": "568177182b4b627ee7287d6920e0045988769cf337d28a673819d39ea5195f20",
+    "manifest_sha256": "1e5ce1663754bab99d12bf28670eceb71451239008b8ef63e81a2fb6e5891a8d",
+    "marker_sha256": "05855edeb560bb868e7f65d94409cbd2eceaa4d01baa1307013a26aa084fa630",
+    "runtime_files_including_marker": 3651,
+    "regulatory_files": 3611,
+    "source_observations": 4313268,
+    "packs": 23,
+    "artifacts": [
+      {
+        "id": 15784205087,
+        "bytes": 234561771,
+        "sha256": "110267124998a279299410ffe94c749fe2879775b14ee2478c532099bdeb416b",
+        "role": "actual_live"
+      },
+      {
+        "id": 15782021303,
+        "bytes": 234818525,
+        "sha256": "6f662dccc575eaa1888b34385271536b55e3af855e59363875662c656e295ca1",
+        "role": "restored_preparation"
+      }
+    ],
+    "artifact_sha256_independently_verified": true,
+    "product_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2090,
+    "legacy_screen_checks": 264,
+    "product_screenshots": 1445,
+    "product_byte_identical": 1426,
+    "legacy_screenshots": 728,
+    "legacy_byte_identical": 707,
+    "new_client_screenshots_inspected": 42,
+    "new_client_screenshots_byte_identical": 41,
+    "differing_pairs_inspected": 40,
+    "inspection_method": "Reduced-scale contact sheets and changed-region comparisons; not complete native-scale review",
+    "ordinary_utm_warm_asset_parity": true,
+    "asset_hashes": {
+      "html": "0774574771dfdd21bd917ccc0dc320e7f8be21eb89eadb70e67c4d82cb4afc62",
+      "product_css": "4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+      "client_css": "f530acdb98cd89a871e751738b1718c2959ac152bfc47f5c782812d001ca0f1c",
+      "product_js": "ac433a86b317cef92ef8fb9b8d8711936f534088ec3f664ccfa706e9d53c4ecc"
+    },
+    "status": "DEPLOYED_AUTOMATED_GATE_PASS_VISUAL_LIMITATIONS_OPEN",
+    "limitations": [
+      "390 and 768 navigation visibly clips labels; 1024 header does not show all links simultaneously. Keyboard/touch reachability and responsive navigation not yet qualified.",
+      "Legacy saved portfolio differences at 390/768/1024 include scroll framing; no root cause or exhaustive new parity asserted.",
+      "No full route migration or root retirement approval. Preserve old route, exact recovery refs and all source holds."
+    ],
+    "cms_catalog_count": 77,
+    "cms_catalog_url": "https://data.cms.gov/provider-data/topics/hospitals"
+  },
+  "hospice": {
+    "pr": 528,
+    "qualified_head": "fdd625b7b421a228b541dd4a21a376216b4d43b5",
+    "candidate_runs": [
+      47221121449,
+      47221121700
+    ],
+    "merge_commit": "bff99327efa7768b615c11ab80e0ebee07f5f511",
+    "merged_file_parity": "6/6 exact Git blob and content equality",
+    "trusted_run": 47229183947,
+    "general_run": 47229183847,
+    "status": "TRUSTED_PRIVATE_BUILD_IN_PROGRESS",
+    "source_observations": 89041,
+    "eligible_candidate": 78509,
+    "held_pre_cutoff_ao": 10532,
+    "public_rows": 0,
+    "notes": "Temporary state-sharded candidate only, no public upload, source downloads or Azure writes intended; verify actual aggregate receipt; separate reuse approval and immutable append/readback required."
+  },
+  "hha": {
+    "pr": 527,
+    "qualified_head": "675b705ba7dda554de03c341edad96c3d8428798",
+    "targeted_run": 47219085173,
+    "status": "PR_TESTS_PASS_TRUSTED_ARCHIVE_READBACK_SKIPPED",
+    "next": "Reconcile exact latest main and overlapping status register changes, retest, merge only after exact qualification; archive/readback and disclosure screening remain separate."
+  },
+  "next": [
+    "Independent actual hospice candidate receipt checksum, full row/field/hash aggregate reconciliation and source-use review; append to existing delivery only if separately admitted.",
+    "Reconcile HHA enrichment candidate without overwriting current evidence; retain all held fields and prior archive.",
+    "Qualify clipped navigation access and legacy scroll framing via focused actual browser tests; preserve full-width approved desktop and root recovery.",
+    "Continue historical CMS and wider native field/route integration."
+  ]
+}
