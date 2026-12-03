@@ -4530,7 +4530,7 @@
       "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     }
   ],
-  "next": "77/77 current catalog archives and qualified delivery verified; 77/77 scoped native accepted in legacy mirror. Corrected guarded deployment 47162838170 at 5fab5b78e363c57c84a953288e31d2b55466b363: qualify/prepare/deploy PASS and actual public provenance/all manifest verification PASS; ordinary live product/legacy browser and screenshot acceptance pending. Preserve main through gate. Continue CLIA archive #505, hospice dictionary/field qualification #506, native hospital finding candidate #507 and remaining regulatory, historical and wider product work. Overall OPEN.",
+  "next": "Scoped current 77 native hospital workspaces and guarded Blob production cutover verified in run 47162838170, see regulatory_pages_cutover_live_acceptance_20261203.json. Earlier legacy mirror statuses are retained as prior evidence, not current serving provenance. Overall OPEN: CLIA private archive/readback #505, hospice structured field qualification #508, hospital finding detail #507 qualification and live acceptance, remaining regulatory/held fields, historical catalog and wider mandate.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -5508,5 +5508,17 @@
     "rehearsal_run": 47145229165,
     "rehearsal_status": "FAILED_PUBLIC_MIRROR_TIMEOUT_AFTER_LOCAL_RESTORED_RUNTIME_PASS; cause not established",
     "direct_blob_provenance": false
+  },
+  "guarded_blob_pages_live_acceptance": {
+    "status": "PASS",
+    "scope": "Existing 77 current CMS hospital native source workspaces and verified regulatory delivery, not historical or all-CMS completeness. Representative live fixtures and full retained immutable delivery parity; not every source observation individually rendered.",
+    "receipt_pin": "research/regulatory_pages_cutover_live_acceptance_20261203.json",
+    "source_commit": "5fab5b78e363c57c84a953288e31d2b55466b363",
+    "run": 47162838170,
+    "public_manifest_count": 22,
+    "current_catalog_scope_count": 77,
+    "direct_blob_provenance": true,
+    "ordinary_utm_warm_reload": true,
+    "actual_visual_review": true
   }
 }
