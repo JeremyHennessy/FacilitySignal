@@ -33,3 +33,29 @@ class HHAFields(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"bad.xlsx";b=openpyxl.Workbook();b.active.append(list(q.HEADER)+["UNREVIEWED EXTRA"]);b.save(p);b.close()
             with self.assertRaises(ValueError):q.qualify(p)
+
+
+class ReportDiagnostic(unittest.TestCase):
+    def test_report_only_never_fetches_workbook(self):
+        from unittest.mock import patch
+        from email.message import Message
+        from io import BytesIO
+        class Response(BytesIO):
+            status=200
+            def geturl(self):return q.REPORT
+            headers=Message()
+        raw=b'<a href="/downloadHHA2567">Download full HHA 2567 dataset (Excel/XLSX)</a>'
+        with patch.object(q.q,"request",return_value=Response(raw)) as call:
+            out=q.report_diagnostic()
+        self.assertEqual(out["status"],"REPORT_LINK_VERIFIED")
+        self.assertEqual(out["publisher_workbook_requests"],0)
+        call.assert_called_once_with(q.REPORT,"text/html")
+    def test_denial_is_reported_without_retry(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        with patch.object(q.q,"request",side_effect=HTTPError(q.REPORT,403,"Forbidden",None,None)) as call:
+            out=q.report_diagnostic()
+        self.assertEqual(out["http_status"],403)
+        self.assertFalse(out["retry_permitted"])
+        self.assertEqual(out["publisher_workbook_requests"],0)
+        call.assert_called_once_with(q.REPORT,"text/html")

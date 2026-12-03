@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import tempfile
+from urllib.error import HTTPError, URLError
 import zipfile
 import openpyxl
 from build_combined import require
@@ -123,12 +124,50 @@ def acquire(path):
         require(not any("vbaProject" in n or n.startswith("xl/externalLinks/") for n in names),"active or external content")
     return meta
 
+def report_diagnostic():
+    """One publisher report-page request only. Never open the workbook link."""
+    out={"format_version":1,"source_id":"FS-032","scope":"Report metadata only, no workbook requests or row retention",
+         "report_url":REPORT,"expected_workbook_url":URL,"publisher_report_requests":1,
+         "publisher_workbook_requests":0,"azure_writes":0,"public_promotion":False}
+    stage="report_request"
+    try:
+        with q.request(REPORT,"text/html") as response:
+            out["http_status"]=response.status
+            out["exact_report_url"]=response.geturl()==REPORT
+            require(out["exact_report_url"],"report URL drift")
+            stage="report_body"
+            raw=response.read(q.MAX_PAGE+1)
+            out["report_bytes_read"]=len(raw)
+            out["report_content_type"]=response.headers.get_content_type()
+            require(0<len(raw)<=q.MAX_PAGE,"report bound")
+        stage="official_link_contract"
+        out["report_sha256"]=hashlib.sha256(raw).hexdigest()
+        link=q.resolve_download(raw.decode("utf-8",errors="strict"),"hha")
+        out["exact_workbook_link"]=link==URL
+        require(out["exact_workbook_link"],"workbook URL drift")
+        out["status"]="REPORT_LINK_VERIFIED"
+    except HTTPError as exc:
+        out.update(status="REPORT_HTTP_FAILURE",failed_stage=stage,http_status=exc.code,
+                   retry_permitted=False if exc.code in (401,403,429) else None)
+    except URLError:
+        out.update(status="REPORT_NETWORK_FAILURE",failed_stage=stage)
+    except (TimeoutError,OSError):
+        out.update(status="REPORT_TRANSPORT_FAILURE",failed_stage=stage)
+    except (ValueError,UnicodeError):
+        out.update(status="REPORT_CONTRACT_FAILURE",failed_stage=stage)
+    return out
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--audit",type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--audit",type=Path,required=True);p.add_argument("--report-only",action="store_true");args=p.parse_args()
     require(not args.audit.exists() and not args.audit.resolve().is_relative_to(ROOT),"external fresh audit required")
     stage="prior_source_pin"
     try:
         validate_prior()
+        if args.report_only:
+            result=report_diagnostic()
+            with args.audit.open("x") as f:json.dump(result,f,sort_keys=True,indent=2);f.write("\n")
+            print("FACILITYSIGNAL_HHA_REPORT_DIAGNOSTIC",json.dumps(result,sort_keys=True),flush=True)
+            return
         stage="publisher_transport"
         with tempfile.TemporaryDirectory(prefix="qcor-hha-fields-") as td:
             path=Path(td)/"source.xlsx";meta=acquire(path);stage="field_qualification";result=qualify(path)

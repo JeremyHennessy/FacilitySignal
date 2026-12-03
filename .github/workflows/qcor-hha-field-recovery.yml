@@ -25,7 +25,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
       - run: python -m unittest discover -s tests -p test_qualify_qcor_hha_fields.py -v
-      - run: python -m scripts.qualify_qcor_hha_fields --audit "$RUNNER_TEMP/qcor-hha-fields.json"
+      - run: python -m scripts.qualify_qcor_hha_fields --report-only --audit "$RUNNER_TEMP/qcor-hha-fields.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
