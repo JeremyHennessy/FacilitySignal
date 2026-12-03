@@ -1,0 +1,95 @@
+{
+  "format_version": 1,
+  "status": "LINKAGE_CANDIDATE_QUALIFIED",
+  "source_commit": "361f86e4509caf4851d68c7e4d8ae6f193d07e55",
+  "workflow_run": 47198339528,
+  "qualify_job": 144582657998,
+  "associate_job": 144582879478,
+  "artifact": {
+    "id": 15770538784,
+    "bytes": 1654,
+    "sha256": "460b9d686bfe529582d226fd02fbce09aecffc4648aafc925f050a1ca3bcd961"
+  },
+  "independent_artifact_byte_rehash": true,
+  "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+  "source_projection_sha256": "e423b243e8f064ee764170c6052b534c2ce966b6344290db1dc92590f3136b00",
+  "enriched_receipt_sha256": "a1de29a10a0fb9240f48a256dd75ee8f77ea3949b152873f03bb8d283f70c96c",
+  "source_observations": 89041,
+  "ccn_qualification_counts": {
+    "documented_same_state": 87583,
+    "outside_hospice_range": 36,
+    "pending": 1378,
+    "reported_state_conflict": 16,
+    "unqualified_shape": 28
+  },
+  "directory_association_states": {
+    "conflicting_source_state": 3,
+    "hospice_directory_candidate": 75169,
+    "no_hospice_directory_candidate": 12411,
+    "source_outside_hospice_range": 36,
+    "source_pending": 1378,
+    "source_reported_state_conflict": 16,
+    "source_unqualified_shape": 28
+  },
+  "registry_association_states": {
+    "conflicting_source_state": 3,
+    "iqies_hospice_registry_candidate": 87573,
+    "no_iqies_candidate": 7,
+    "source_outside_hospice_range": 36,
+    "source_pending": 1378,
+    "source_reported_state_conflict": 16,
+    "source_unqualified_shape": 28
+  },
+  "joint_candidate_states": {
+    "directory_registry": 75169,
+    "no_directory_no_registry": 1468,
+    "no_directory_registry": 12404
+  },
+  "distinct_directory_candidates": 6288,
+  "distinct_documented_source_identifiers": 7628,
+  "distinct_registry_candidate_ordinals": 7621,
+  "multi_context_source_identifiers": 2,
+  "candidate_rows_sha256": "fea10038bfff58b993782600377fc82df1a446c3367d413220ca223ebcaac7dd",
+  "disclosure_dispositions_sha256": "44d6ad628144272fee464aa2df6d588ff5fef600658a27af478ae5739ccebb74",
+  "disclosure_eligibility_counts": {
+    "held_ao_before_2022_10_01": 10532,
+    "posted_ao_factual_review_candidate": 45953,
+    "posted_state_agency_factual_review_candidate": 32556
+  },
+  "disclosure_eligibility_by_row_kind": {
+    "held_ao_before_2022_10_01": {
+      "no_tag_reported": 581,
+      "nonmemo_tag": 9951
+    },
+    "posted_ao_factual_review_candidate": {
+      "no_tag_reported": 1229,
+      "nonmemo_tag": 44724
+    },
+    "posted_state_agency_factual_review_candidate": {
+      "memo": 11894,
+      "no_tag_reported": 3551,
+      "nonmemo_tag": 17111
+    }
+  },
+  "certification_manifest_sha256": "08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d",
+  "certification_period": "2026-07-01/2026-09-30",
+  "hospice_directory_release": "2026-11-20",
+  "hospice_directory_sha256": "3e1cf8b371d40e78ad387a76da5487115c455279087b7672a21bfdc3847b1bb4",
+  "prior_delivery_release": "e0f2267dec45003f272278cbe41fbe2ad6c7167519b955fe71d87e223259a7b2",
+  "prior_delivery_receipt_sha256": "d7ec05b60f1e6115006e2b3a7292bb399e8ff14123ddc76b1be066387341b480",
+  "registry_type": "12",
+  "confirmed_facility_associations": 0,
+  "confirmed_property_links": 0,
+  "retained_public_rows": 0,
+  "publisher_downloads": 0,
+  "azure_writes": 0,
+  "public_promotion": false,
+  "disclosure_policy": {
+    "authority": "CMS QSO-25-19-All / 42 CFR 488.7(c)",
+    "ao_eligible_on_or_after": "2022-10-01",
+    "public_approval": false,
+    "structured_factual_review_only": true,
+    "narrative_hold": true,
+    "generic_description_hold": true
+  }
+}
