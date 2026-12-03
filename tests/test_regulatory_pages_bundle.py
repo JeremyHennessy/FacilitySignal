@@ -472,5 +472,29 @@ class ASCFactualEditionTest(unittest.TestCase):
                     m.validate_asc_factual_pin({**pin, key: bad})
 
 
+class FinalCatalogEditionTest(unittest.TestCase):
+    def test_exact_final_catalog_pin_and_reject_mutations(self):
+        self.assertEqual(m.edition_pin("hospital-final-catalog"), m.FINAL_CATALOG_PIN)
+        self.assertNotEqual(m.FINAL_CATALOG_PIN, m.ASC_FACTUAL_PIN)
+        self.assertEqual(m.edition_pin("hospital-asc-factual"), m.ASC_FACTUAL_PIN)
+        pin = m.load(m.FINAL_CATALOG_PIN)
+        m.validate_final_catalog_pin(pin)
+        for key, bad in (
+            ("packs", 21), ("shards", 3256), ("source_observations", 4002387),
+            ("public_promotion", True), ("live_acceptance", True),
+            ("independent_prior_zip_map_equality", False),
+            ("independent_artifact_byte_rehash", False),
+            ("prior_nineteen_zip_hashes_unchanged", False),
+            ("final_manifest_sha256", {}), ("staged_candidates", {}),
+            ("final_archives", {}), ("final_catalog_dataset_count", 11),
+            ("final_catalog_permitted_fields", 175),
+            ("guard_withheld_metadata_cells", 0), ("publisher_blank_locations", 0),
+            ("publisher_downloads", 1), ("prior_release", "0"*64),
+        ):
+            with self.subTest(key=key):
+                with self.assertRaises(ValueError):
+                    m.validate_final_catalog_pin({**pin, key: bad})
+
+
 if __name__ == "__main__":
     unittest.main()
