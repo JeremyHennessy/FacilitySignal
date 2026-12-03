@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Focused actual legacy portfolio screenshot diagnostic; scoped anomaly not reproduced; root cause unknown",
+  "source_commit": "30dd78dc698a2e0a1ddae286f17db5dcc88bf26d",
+  "diagnostic_commit": "c64000f47d436b8a908d3c79f73f84738dbf6106",
+  "diagnostic_branch": "qa/legacy-portfolio-live-20261203",
+  "workflow_run": 47185167688,
+  "marker_sha256": "dc26ac0e3214ce42eb28b027770409e170944981c6daed2dab88ef084e45c5cb",
+  "assets": {
+    "index.html": "51604112b75869fdff62abcb975ce750b4cc4555df399a706e718a44fdcfae2e",
+    "web/pages.js": "48c2c56afe58974ab2b9bf4d09ae4889c01e077bb8a675fb1f3005ac5dc9bf59",
+    "web/pages.css": "f94ca8ab68c09e83a83d2e7fa2043badbb1cb715ad2241f78820a85aa69bfb48"
+  },
+  "artifact": {
+    "id": 15765506500,
+    "bytes": 6872329,
+    "sha256": "ef287e1d9d709d47c561e3a4474b3ef827e7aff393a8299b64b298dc3a5bee26"
+  },
+  "widths": [
+    390,
+    768,
+    1024
+  ],
+  "entry_variants": [
+    "ordinary",
+    "utm"
+  ],
+  "cache_states": [
+    "fresh",
+    "warm"
+  ],
+  "sessions": 12,
+  "exact_csv_asset_dom_checks": true,
+  "independent_artifact_byte_rehash": true,
+  "actual_screenshots_reviewed": 72,
+  "original_blank_regions_reproduced": false,
+  "root_cause_known": false,
+  "runtime_changed": false,
+  "serving_pointer_changed": false,
+  "overall_mandate_complete": false
+}
