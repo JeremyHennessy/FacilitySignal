@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## Controlling owner update — December 3, 2026, 21:20 UTC
+
+[Single canonical client application mandate](SINGLE_CLIENT_APPLICATION_MANDATE_20261203.md) is binding. /product/ is the canonical UI and visual source of truth. Execute the client-first redesign and complete legacy migration with [the route migration register](../research/canonical_client_migration_register_20261203.json). All prior source/field, identity, security, exact data, actual browser and rollback gates remain binding. Any earlier description of two coequal applications is superseded. Serve property managers, underwriters and service prospects from one native workspace.
+
 **Owner-approved direction:** December 3, 2026 (Halifax). **Company:** Pharm3r.
 **Repository:** JeremyHennessy/FacilitySignal. **Production:** https://jeremyhennessy.github.io/FacilitySignal/ and https://jeremyhennessy.github.io/FacilitySignal/product/.
 

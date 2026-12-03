@@ -1,0 +1,175 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-03",
+  "canonical": "/FacilitySignal/product/",
+  "visual_baseline": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
+  "candidate": "1fde85be74458e8b7c492bffaa049817b9b3775f",
+  "status": "OPEN_CANDIDATE",
+  "legacy_retirement_allowed": false,
+  "portfolio_storage_key": "facilitysignal.public.portfolio.v1",
+  "note": "Initial route inventory from actual root router. Equivalents are proposed, not full query, data or capability parity. Preserve original detailed source/field registers, all old paths and bookmarks until verified.",
+  "routes": [
+    {
+      "legacy": "overview",
+      "product": "home",
+      "status": "CANDIDATE",
+      "gap": "New client landing; root redirect not enabled"
+    },
+    {
+      "legacy": "advanced",
+      "product": "directory",
+      "status": "PARTIAL",
+      "gap": "Exact legacy filter and export parity"
+    },
+    {
+      "legacy": "search",
+      "product": "directory",
+      "status": "PARTIAL",
+      "gap": "Query translation and exact match semantics"
+    },
+    {
+      "legacy": "facilities",
+      "product": "directory",
+      "status": "PARTIAL",
+      "gap": "Source/field/page query translation"
+    },
+    {
+      "legacy": "detail",
+      "product": "facility",
+      "status": "PARTIAL",
+      "gap": "Translate id to ccn, preserve section/return/report context; adaptive summaries"
+    },
+    {
+      "legacy": "geography",
+      "product": "landscape",
+      "status": "PARTIAL",
+      "gap": "Verify full region/category/metric/selection parity"
+    },
+    {
+      "legacy": "capacity",
+      "product": "capacity",
+      "status": "CANDIDATE",
+      "gap": "Native unit/state/known/filter/CSV; compare legacy bands"
+    },
+    {
+      "legacy": "historical-capacity",
+      "product": "historical-reports",
+      "status": "PARTIAL",
+      "gap": "Pinned report bookmarks and all historical filters"
+    },
+    {
+      "legacy": "industry",
+      "product": "markets/commercial",
+      "status": "CANDIDATE",
+      "gap": "New hub plus existing cohorts; all industry contexts"
+    },
+    {
+      "legacy": "procurement",
+      "product": "commercial",
+      "status": "PARTIAL",
+      "gap": "Permitted procurement records beyond bounded aggregate"
+    },
+    {
+      "legacy": "saved-portfolio",
+      "product": "portfolio",
+      "status": "PARTIAL",
+      "gap": "Same storage key; legacy filters and historical bookmarks"
+    },
+    {
+      "legacy": "portfolio-evidence",
+      "product": "portfolio-evidence",
+      "status": "PARTIAL",
+      "gap": "Evidence filters and export parity"
+    },
+    {
+      "legacy": "compare",
+      "product": "compare",
+      "status": "PARTIAL",
+      "gap": "Selection query and all comparison fields"
+    },
+    {
+      "legacy": "citations",
+      "product": "regulatory",
+      "status": "PARTIAL",
+      "gap": "Health/fire detail; old query mapping"
+    },
+    {
+      "legacy": "compliance-research",
+      "product": "inspections/evidence",
+      "status": "PARTIAL",
+      "gap": "All public aggregate groups and native records"
+    },
+    {
+      "legacy": "hospital-surveys",
+      "product": "hospital-regulatory",
+      "status": "PARTIAL",
+      "gap": "Source coverage semantics and native records"
+    },
+    {
+      "legacy": "services",
+      "product": "markets/evidence",
+      "status": "PARTIAL",
+      "gap": "All service aggregates and permitted underlying records"
+    },
+    {
+      "legacy": "dialysis-services",
+      "product": "dialysis-services",
+      "status": "PARTIAL",
+      "gap": "Exact controls and CSV"
+    },
+    {
+      "legacy": "hha-services",
+      "product": "community-services",
+      "status": "PARTIAL",
+      "gap": "HHA scope and exact controls"
+    },
+    {
+      "legacy": "hospital-infrastructure",
+      "product": "evidence",
+      "status": "PARTIAL",
+      "gap": "All permitted infrastructure metrics and details"
+    },
+    {
+      "legacy": "equipment-environment",
+      "product": "counties/evidence",
+      "status": "PARTIAL",
+      "gap": "All aggregate and permitted underlying rows"
+    },
+    {
+      "legacy": "nursing-portfolios",
+      "product": "organizations",
+      "status": "PARTIAL",
+      "gap": "Chain group search, exports and context"
+    },
+    {
+      "legacy": "ownership",
+      "product": "evidence",
+      "status": "PARTIAL",
+      "gap": "Relationship coverage and permitted native records"
+    },
+    {
+      "legacy": "financial-research",
+      "product": "historical-reports/evidence",
+      "status": "PARTIAL",
+      "gap": "Report families, periods and permitted finance fields"
+    },
+    {
+      "legacy": "certifications",
+      "product": "certification-registry",
+      "status": "PARTIAL",
+      "gap": "Registry lookup and route compatibility"
+    },
+    {
+      "legacy": "sources",
+      "product": "sources",
+      "status": "PARTIAL",
+      "gap": "Metadata and filter parity"
+    },
+    {
+      "legacy": "data-evidence",
+      "product": "evidence",
+      "status": "PARTIAL",
+      "gap": "Every aggregate and delivered source population"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
-HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","product.js")}
+HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
 def entry(browser,query):
     for attempt in range(30 if args.live else 1):
         ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
@@ -18,11 +18,12 @@ def entry(browser,query):
                 response=page.reload(wait_until="load") if warm else page.goto(BASE+query+"#landscape",wait_until="load",timeout=30000)
                 assert response and response.status==200 and hashlib.sha256(response.body()).hexdigest()==HASHES["index.html"],"Stale independent frontend HTML"
                 page.locator('main[data-ready="landscape"]').wait_for(timeout=30000)
-                for path in ("product.css","product.js"):
+                for path in ("product.css","client.css","product.js"):
                     url=BASE+path+"?v="+HASHES[path][:16]
                     found=[r for r in responses if r.url==url]
                     assert found and hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
-                assert page.get_by_text("Development preview",exact=True).count()==1
+                assert page.get_by_text("Facility intelligence workspace",exact=True).count()==1
+                assert page.locator('a[href="../#overview"]').count()==0
             return {"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
         except Exception:
             if not args.live or attempt==29:raise
@@ -464,7 +465,29 @@ try:
                 layout_checks.append({"width":width,"view":view,**geometry})
             def capture(view):
                 page.screenshot(path=str(OUT/f"{width}-{view}.png"),animations="disabled")
-            page.goto(BASE);ready("landscape")
+            page.goto(BASE);ready("home")
+            assert page.locator("#client-home").get_by_role("heading",name="Know the facility. Understand the evidence.").count()==1
+            assert page.locator("#primary a[aria-current=page]").get_attribute("href")=="#home"
+            assert page.locator(".client-task-grid a").count()==9
+            capture("client-home")
+            page.locator("#client-home input[name=q]").fill("030094")
+            page.locator("#client-home").get_by_role("button",name="Find facilities").click();ready("directory")
+            assert page.locator("tbody tr").count()>=1
+            page.goto(BASE+"#inspections");ready("inspections")
+            assert page.locator(".client-task-grid a").count()==12
+            assert page.locator("a[href='#clia-regulatory']").count()==1
+            capture("client-inspections")
+            page.goto(BASE+"#markets");ready("markets")
+            assert page.locator("a[href='#capacity']").count()==1
+            capture("client-markets")
+            page.goto(BASE+"#capacity?source=nursing&state=AZ&reported=known");ready("capacity")
+            source=json.loads((ROOT/"web/public-directory/nursing.json").read_text())
+            known=[r for r in source["records"] if r["state"]=="AZ" and str(r.get("capacity","")).strip().isdigit()]
+            cs=page.locator("#client-capacity-summary")
+            assert cs.locator(".facts div").filter(has_text="With numeric capacity").locator("dd").inner_text()==f"{len(known):,}"
+            assert cs.locator(".facts div").filter(has_text="Total reported certified beds").locator("dd").inner_text()==f"{sum(int(r['capacity']) for r in known):,}"
+            capture("client-capacity")
+            page.goto(BASE+"#landscape");ready("landscape")
             assert page.get_by_text("48,004",exact=True).count()==2
             assert page.locator("svg.map path").count()==56
             assert page.locator(".metrics").get_by_text("Historical nursing citation rows",exact=True).count()==0
@@ -563,13 +586,13 @@ try:
             page.locator('tbody a').first.click();ready("facility");capture("facility")
             assert page.get_by_role("heading",name="Historical FY2024 cost-report capacity").count()==1
             page.get_by_role("button",name="Save to portfolio").click()
-            page.get_by_role("link",name="Portfolio",exact=True).click();ready("portfolio")
+            page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("1 saved records").count()==1
             capture("portfolio")
             page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             assert page.get_by_text("40 matching source records").count()==1
             page.get_by_role("button",name="Save matching members").click()
-            page.get_by_role("link",name="Portfolio",exact=True).click();ready("portfolio")
+            page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("41 saved records").count()==1
             page.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
             assert page.get_by_text("41 of 41 exact published source records resolved",exact=False).count()==1
@@ -855,6 +878,13 @@ try:
             regccn,regstate,regshard,regobs=regfixture
             regurl=BASE+"#facility?source=nursing&state="+regstate+"&ccn="+regccn
             page.goto(regurl);ready("facility")
+            summary=page.locator("#client-facility-summary[data-ready=true]")
+            for family in ("health_citations","fire_citations","penalties"):
+                assert summary.locator(f'[data-metric="{family}"] strong').inner_text()==f"{len(regobs[family]):,}"
+            page.evaluate("window.scrollTo(0,0)")
+            capture("client-nursing-summary")
+            summary.get_by_role("button",name="CMS inspections & regulatory history",exact=True).click()
+            assert page.locator("#nursing-regulatory-history h2").evaluate("e=>document.activeElement===e")
             regsec=page.locator("#nursing-regulatory-history[data-ready=true]")
             regsec.wait_for(timeout=30000)
             regdetail=regsec.locator("#nursing-regulatory-results")
@@ -955,6 +985,11 @@ try:
             hsec=page.locator("#hospital-qcor-history[data-ready=true]");hsec.wait_for(timeout=30000)
             hd=hsec.locator("#hospital-qcor-results")
             expected=qr["rows"]
+            summary=page.locator("#client-facility-summary[data-ready=true]")
+            for metric,kind in (("hospital-tag-rows","tag"),("hospital-memo-rows","memo")):
+                assert summary.locator(f'[data-metric="{metric}"] strong').inner_text()==f"{sum(x[7]==kind for x in expected):,}"
+            page.evaluate("window.scrollTo(0,0)")
+            capture("client-hospital-summary")
             assert hd.locator("tbody tr").count()==25
             assert hd.locator("tbody tr").first.locator("td").first.inner_text()==str(expected[0][0])
             with page.expect_download() as dl:hd.get_by_role("button",name="Export matching hospital records").click()
@@ -1988,6 +2023,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

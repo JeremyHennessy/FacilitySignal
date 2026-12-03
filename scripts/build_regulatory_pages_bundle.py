@@ -37,7 +37,7 @@ def edition_pin(edition):
     require(edition in ("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual", "hospital-final-catalog", "clia"), "unqualified release edition")
     return {"initial": PIN, "emtala": EMTALA_PIN, "hpt": HPT_PIN, "cmp": CMP_PIN, "public-notice": PUBLIC_NOTICE_PIN, "opo": OPO_PIN, "cah": CAH_PIN, "hospital-general": GENERAL_PIN, "hospital-hcahps": HCAHPS_PIN, "hospital-clinical": CLINICAL_PIN, "hospital-oas": OAS_PIN, "hospital-payment": PAYMENT_PIN, "hospital-additional-quality": ADDITIONAL_QUALITY_PIN, "hospital-catalog": CATALOG_PIN, "hospital-asc-factual": ASC_FACTUAL_PIN, "hospital-final-catalog": FINAL_CATALOG_PIN, "clia": CLIA_PIN}[edition]
 APP = {"index.html", "web/pages.js", "web/pages.css",
-       "product/index.html", "product/product.css", "product/product.js"}
+       "product/index.html", "product/product.css", "product/client.css", "product/product.js"}
 DATA = {"web/" + k + ".json" for k in (
     "dialysis-home-pd-evidence", "dialysis-service-evidence", "fema-county-reference",
     "hha-service-evidence", "home-health-service-zip-counts", "hospice-service-zip-counts",
