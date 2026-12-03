@@ -19,10 +19,12 @@ on:
       - 'web/cms-hospital-payment/**'
       - 'web/cms-hospital-pch/**'
       - 'web/cms-hospital-supplemental/**'
+      - 'web/cms-hospital-catalog/**'
       - 'scripts/test_greenfield_product.py'
       - 'research/cms_hospital_oas_blob_delivery_receipt_20261202.json'
       - 'research/cms_hospital_payment_blob_delivery_receipt_20261202.json'
       - 'research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json'
+      - 'research/cms_hospital_catalog_blob_delivery_receipt_20261202.json'
       - 'scripts/build_regulatory_pages_bundle.py'
       - 'tests/test_regulatory_pages_bundle.py'
   push:
@@ -47,10 +49,12 @@ on:
       - 'web/cms-hospital-payment/**'
       - 'web/cms-hospital-pch/**'
       - 'web/cms-hospital-supplemental/**'
+      - 'web/cms-hospital-catalog/**'
       - 'scripts/test_greenfield_product.py'
       - 'research/cms_hospital_oas_blob_delivery_receipt_20261202.json'
       - 'research/cms_hospital_payment_blob_delivery_receipt_20261202.json'
       - 'research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json'
+      - 'research/cms_hospital_catalog_blob_delivery_receipt_20261202.json'
       - 'scripts/build_regulatory_pages_bundle.py'
       - 'tests/test_regulatory_pages_bundle.py'
       - 'scripts/stamp_greenfield_assets.py'
@@ -91,6 +95,7 @@ jobs:
           if test -d web/cms-hospital-payment; then python -m scripts.build_cms_hospital_payment_candidate --verify web/cms-hospital-payment; fi
           if test -d web/cms-hospital-pch; then python -m scripts.build_cms_hospital_additional_quality_candidate --family pch --verify web/cms-hospital-pch; fi
           if test -d web/cms-hospital-supplemental; then python -m scripts.build_cms_hospital_additional_quality_candidate --family supplemental --verify web/cms-hospital-supplemental; fi
+          if test -d web/cms-hospital-catalog; then python -m scripts.build_cms_hospital_catalog_candidate --family catalog --verify web/cms-hospital-catalog; fi
       - run: python scripts/stamp_greenfield_assets.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium

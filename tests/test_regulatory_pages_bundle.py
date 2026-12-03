@@ -439,5 +439,16 @@ class RegulatoryPagesBundleTests(unittest.TestCase):
             m.blob.validate_index(idx)
 
 
+
+class CatalogEditionTest(unittest.TestCase):
+    def test_catalog_edition_has_separate_verified_pin(self):
+        self.assertEqual(m.edition_pin("hospital-catalog"), m.CATALOG_PIN)
+        self.assertNotEqual(m.edition_pin("hospital-catalog"), m.ADDITIONAL_QUALITY_PIN)
+        pin=m.load(m.CATALOG_PIN)
+        self.assertEqual(pin["catalog_manifest_sha256"],m.blob.CATALOG_SPEC[0])
+        self.assertEqual(pin["packs"],18)
+        self.assertTrue(pin["independent_receipt_shared_field_parity"])
+        self.assertFalse(pin["public_promotion"])
+
 if __name__ == "__main__":
     unittest.main()
