@@ -1673,7 +1673,7 @@ try:
             result=page.locator("#catalog-research-results")
             page.locator("input[name=catalog_q]").fill(cunmatched[0][1][cfields[ck].index("Facility ID")])
             page.get_by_role("button",name="Apply ASC/IPF filters",exact=True).click()
-            row=result.locator("tbody tr").filter(has=result.get_by_role("button",name="View ASC/IPF source row "+str(cunmatched[0][0]),exact=True))
+            row=result.locator("tbody tr").filter(has=page.get_by_role("button",name="View ASC/IPF source row "+str(cunmatched[0][0]),exact=True))
             assert row.count()==1 and row.locator("a[href^='#facility']").count()==0
             cdetail(result,ck,cunmatched[0]);capture("catalog-unmatched")
             page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":cstate,"ccn":cccn}));ready("facility")
