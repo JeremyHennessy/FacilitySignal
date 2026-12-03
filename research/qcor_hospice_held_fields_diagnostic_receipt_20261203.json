@@ -1,0 +1,61 @@
+{
+  "scope": "Aggregate held-field diagnostic only; no row-level raw values, identity equivalence, new qualified literal domains, publication or archive writes.",
+  "candidate_sha": "bbdcdbe450c495c755374ec0e2450aedaefee813",
+  "run_id": 47175791765,
+  "job_id": 144501144421,
+  "workflow_conclusion": "success",
+  "general_run_id": 47175791479,
+  "general_conclusion": "success",
+  "artifact": {
+    "id": 15761415540,
+    "bytes": 977,
+    "sha256": "028df6a62d673c2df92a67d9de2a926b72368ac642b2cbdf2bd2b4f740f11efc",
+    "independently_rehashed": true
+  },
+  "diagnostic": {
+    "azure_writes": 0,
+    "cited_regulation_shape_counts": {
+      "blank": 17196,
+      "bounded_cfr_text_shape": 70790,
+      "unqualified_text_shape": 1055
+    },
+    "confirmed_facility_associations": 0,
+    "generic_description_bounded_max_length": 66,
+    "generic_description_distinct_bounded_count": 227,
+    "generic_description_shape_counts": {
+      "blank": 5361,
+      "bounded_single_line_text": 83680
+    },
+    "prior_projection_sha256": "b9e35f080e91ea7c68abc4ab5e71457bf662b8132622cc0c05d8e55c4300c7ec",
+    "public_promotion": false,
+    "publisher": {
+      "bytes": 38702621,
+      "retrieved_at": "2026-12-03T18:37:09.804770+00:00",
+      "sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+      "url": "https://qcor.cms.gov/documents/Hospice%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx"
+    },
+    "publisher_workbook_downloads": 1,
+    "retained_narratives": 0,
+    "retained_row_level_records": 0,
+    "scope": "Aggregate lexical shapes and closed dictionary category candidates only; no identity equivalence, newly qualified literals or public reuse approval.",
+    "source_rows": 89041,
+    "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+    "status": "HELD_FIELD_DOMAINS_PROFILED",
+    "tag_description_pair_cardinality": 428,
+    "unqualified_ccn_shape_counts": {
+      "documented_additional_prefix_shape": 19171
+    },
+    "unqualified_event_shape_counts": {
+      "9999999S": 257,
+      "9999999SS": 10,
+      "AAA9999PAAAP9999999PA": 6226,
+      "AAA9999PAAAP999999PA": 6206,
+      "AAA9999PAAAP9999PA": 54,
+      "AAA9999PAAAP999PA": 42,
+      "AAA9999PAAAP99PA": 8
+    },
+    "unqualified_survey_type_candidate_counts": {
+      "unknown_literal": 2896
+    }
+  }
+}
