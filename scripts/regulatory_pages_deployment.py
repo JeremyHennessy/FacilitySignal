@@ -58,6 +58,30 @@ def verify_prepared(root, manifest, marker_sha):
     return doc
 
 
+def live_manifest_pins(m):
+    """Require the exact manifest paths, SHA-256 pins and totals of an admitted release."""
+    blob = bundle.blob
+    approved = (blob.PACKS, blob.five_specs(), blob.all_specs(), blob.seven_specs(),
+                blob.eight_specs(), blob.nine_specs(), blob.ten_specs(), blob.eleven_specs(),
+                blob.twelve_specs(), blob.thirteen_specs(), blob.fourteen_specs(),
+                blob.fifteen_specs(), blob.seventeen_specs(), blob.eighteen_specs(),
+                blob.nineteen_specs(), blob.twentytwo_specs())
+    pins = [r for r in m["files"] if r["origin"] == "verified-regulatory-blob"
+            and r["path"].endswith("/manifest.json")]
+    actual = {r["path"]: r["sha256"] for r in pins}
+    require(len(actual) == len(pins), "duplicate regulatory manifest")
+    for specs in approved:
+        expected = {"web/" + name + "/manifest.json": spec[0] for name, spec in specs.items()}
+        if actual == expected:
+            require(m["source_observations"] == sum(spec[1] for spec in specs.values())
+                    and m["regulatory_files"] == sum(spec[4] + 1 for spec in specs.values()),
+                    "live regulatory manifest totals")
+            require(all(type(r["bytes"]) is int and 0 < r["bytes"] <= blob.MAX_MANIFEST for r in pins),
+                    "live regulatory manifest size bound")
+            return pins
+    raise ValueError("unqualified live regulatory manifest scope")
+
+
 def verify_live(marker_sha, manifest_path):
     require(re.fullmatch(HASH, marker_sha) is not None, "marker pin")
     m = bundle.load(manifest_path)
@@ -80,8 +104,7 @@ def verify_live(marker_sha, manifest_path):
         time.sleep(5)
     require(marker is not None, "ordinary public provenance marker unavailable")
     require(marker["release_sha256"] == m["release"] and marker["runtime_manifest_sha256"] == sha(manifest_path), "live release mismatch")
-    pins = [r for r in m["files"] if r["origin"] == "verified-regulatory-blob" and r["path"].endswith("/manifest.json")]
-    require(len(pins) in (4, 5, 6, 7, 8, 9, 10, 11, 12, 13), "regulatory manifest scope")
+    pins = live_manifest_pins(m)
     for p in pins:
         raw = get(p["path"], p["bytes"])
         require(len(raw) == p["bytes"] and hashlib.sha256(raw).hexdigest() == p["sha256"], "live regulatory manifest drift")
