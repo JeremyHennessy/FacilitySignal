@@ -1,0 +1,93 @@
+{
+  "format_version": 1,
+  "scope": "Publisher update register; every original ordinal retained. Exact qualified metadata literals only. JSON null means withheld by existing field guard; empty text is an original publisher blank. Narrative is entirely withheld. No facility attribution, inspection, current compliance or public promotion.",
+  "shards": {
+    "update-metadata-all": {
+      "bytes": 214551,
+      "dataset": "catalog-data-updates",
+      "group": "all",
+      "rows": 1305,
+      "sha256": "3f38ff112ecea57f3332f3c8bffaa74a1e8b7a9f304c10b45dad790e1530eb14"
+    }
+  },
+  "sources": {
+    "catalog-data-updates": {
+      "dataset_id": "bzsr-4my4",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "https://data.cms.gov/provider-data/ location affected",
+          "grain": "CMS publisher dataset-update register observation, not a facility measure",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Downloadable CSV revised file affected",
+          "grain": "CMS publisher dataset-update register observation, not a facility measure",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Data Last Updated",
+          "grain": "CMS publisher dataset-update register observation, not a facility measure",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 3,
+          "type": "exact source-native text",
+          "unit": "publisher date literal"
+        }
+      ],
+      "grain": "CMS publisher dataset-update register observation, not a facility measure",
+      "source_sha256": "7c5d19a3fe5c3b4c77aa790e70e555b369e40b88b31214243050c71869b493d0",
+      "source_url": "https://data.cms.gov/provider-data/dataset/bzsr-4my4",
+      "withheld_fields": [
+        "Data Last Updated Details"
+      ],
+      "withheld_reason": "Narrative entirely withheld. Individual metadata cells withheld where the unchanged guard fails; null is not publisher missingness."
+    }
+  },
+  "summary": {
+    "catalog-data-updates": {
+      "confirmed_facility_links": 0,
+      "field_guard_counts": {
+        "date": {
+          "fail": 0,
+          "pass": 1305
+        },
+        "filename": {
+          "fail": 72,
+          "pass": 1233
+        },
+        "location": {
+          "fail": 18,
+          "pass": 1287
+        }
+      },
+      "public_fields": 3,
+      "public_projection_sha256": "270d38d978fda19056cd8f121be88fca35f9aa33ff4b23ed3bcdcbb390a9d8e1",
+      "published_blank_counts": {
+        "date": 0,
+        "filename": 0,
+        "location": 1
+      },
+      "rows": 1305,
+      "whole_guard_counts": {
+        "fail": 90,
+        "pass": 1215
+      },
+      "withheld_narrative_rows": 1305
+    }
+  }
+}
