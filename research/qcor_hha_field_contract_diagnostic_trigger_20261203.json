@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "scope": "Distinct header and row-domain diagnostic after successful transport and exact field rejection; not qualification or public release",
+  "prior_failure_run": 47199390355,
+  "prior_failure_artifact_sha256": "b6527debd159c01302b62cacb6a76ae07a0707147bc0376a9b72e31ba281c216",
+  "prior_failed_stage": "field_qualification",
+  "prior_http_status": 200,
+  "current_url": "https://qcor.cms.gov/documents/HHA%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx",
+  "one_bounded_request": true,
+  "public_promotion": false
+}

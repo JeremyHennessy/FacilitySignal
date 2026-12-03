@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "status": "PASS_LINK_METADATA_ONLY",
+  "report_url": "https://qcor.cms.gov/HHA_2567_Reports",
+  "report_http_status": 200,
+  "report_bytes": 226683,
+  "report_sha256": "df04d7f288e1c4756930b283382129e22661d434ed1fd83e95071fd7e1e33979",
+  "historical_url": "https://qcor.cms.gov/downloadHHA2567",
+  "current_path": "/documents/HHA Survey Reports - Oct 2021 through Sep 2026.xlsx",
+  "current_url": "https://qcor.cms.gov/documents/HHA%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx",
+  "current_path_sha256": "aa6805236dc1ffbf159421718c6594cf2cef796456800d326359b1ef3f08dc1b",
+  "unique_exact_caption": true,
+  "same_https_origin": true,
+  "query": false,
+  "fragment": false,
+  "metadata_workflow_run": 47198686734,
+  "artifact": {
+    "id": 15772185371,
+    "bytes": 767,
+    "sha256": "08b7f254b34b7f78ce3081af8576e032f97365fc6c8de5165872ad708be0c086"
+  },
+  "independent_artifact_byte_rehash": true,
+  "workbook_requests": 0,
+  "public_promotion": false
+}
