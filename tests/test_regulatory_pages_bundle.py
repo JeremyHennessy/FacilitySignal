@@ -450,5 +450,27 @@ class CatalogEditionTest(unittest.TestCase):
         self.assertTrue(pin["independent_receipt_shared_field_parity"])
         self.assertFalse(pin["public_promotion"])
 
+class ASCFactualEditionTest(unittest.TestCase):
+    def test_exact_independent_pin_and_reject_mutations(self):
+        self.assertEqual(m.edition_pin("hospital-asc-factual"), m.ASC_FACTUAL_PIN)
+        self.assertNotEqual(m.ASC_FACTUAL_PIN, m.CATALOG_PIN)
+        self.assertEqual(m.edition_pin("hospital-catalog"), m.CATALOG_PIN)
+        pin = m.load(m.ASC_FACTUAL_PIN)
+        m.validate_asc_factual_pin(pin)
+        for key, bad in (
+            ("packs", 18), ("shards", 3202), ("source_observations", 3996601),
+            ("public_promotion", True), ("live_acceptance", True),
+            ("independent_prior_zip_map_equality", False),
+            ("independent_artifact_byte_rehash", False),
+            ("prior_eighteen_zip_hashes_unchanged", False),
+            ("asc_manifest_sha256", "0"*64), ("staged_candidate", "0"*40),
+            ("asc_permitted_fields", 47), ("withheld_field", ""),
+            ("publisher_downloads", 1), ("prior_release", "0"*64),
+        ):
+            with self.subTest(key=key):
+                with self.assertRaises(ValueError):
+                    m.validate_asc_factual_pin({**pin, key: bad})
+
+
 if __name__ == "__main__":
     unittest.main()
