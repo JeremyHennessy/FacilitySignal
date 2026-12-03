@@ -182,6 +182,16 @@ def twentytwo_specs():
             REMAINING_VHA_NAME: REMAINING_VHA_SPEC, UPDATE_CELL_NAME: UPDATE_CELL_SPEC}
 
 
+CLIA_NAME = "cms-qcor-clia"
+CLIA_SPEC = ("805a4ef4baaadb6c48335a22717ba8a5813ed4d6d30e41f9ae59a4d8ab8b3cfb", 187643, "build_qcor_clia_candidate", "QCOR_CLIA_CANDIDATE_RECHECK", 56)
+CLIA_CANDIDATE = "d767fe97325c81b903410b91c894fde36d9b1041"
+CLIA_SOURCE = "38231292777ec333da8db8055a6b92dc7881cc4083d661564dc5b2f8ebd26d0f"
+
+
+def twentythree_specs():
+    return {**twentytwo_specs(), CLIA_NAME: CLIA_SPEC}
+
+
 MAX_MANIFEST = 1024 * 1024
 MAX_SHARD = 64 * 1024 * 1024
 MAX_ARCHIVE = 512 * 1024 * 1024
@@ -206,7 +216,7 @@ def decode(data):
 
 
 def safe_name(name, directory=False):
-    names = "|".join(re.escape(p + ".zip") for p in twentytwo_specs())
+    names = "|".join(re.escape(p + ".zip") for p in twentythree_specs())
     suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
     require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
     return name
@@ -231,7 +241,7 @@ class RegulatoryAzure(a.Azure):
 
 
 def manifest_members(raw, name):
-    pin, _, _, _, count = twentytwo_specs()[name]
+    pin, _, _, _, count = twentythree_specs()[name]
     require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
     manifest = decode(raw)
     shards = manifest["shards"]
@@ -258,7 +268,7 @@ def members_on_disk(root, name):
 
 
 def qualification(root, name):
-    pin, rows, module, label, count = twentytwo_specs()[name]
+    pin, rows, module, label, count = twentythree_specs()[name]
     members_on_disk(root, name)
     if name == ASC_FACTUAL_NAME:
         from scripts.build_cms_held_factual_candidate import proof, verify_pack
@@ -273,7 +283,7 @@ def qualification(root, name):
         q = verify_pack(root, p, g)
     else:
         family_args = ["--family", "catalog"] if name == CATALOG_NAME else ["--family", "pch" if name == PCH_NAME else "supplemental"] if name in (PCH_NAME, SUPPLEMENTAL_NAME) else []
-        result = subprocess.run([sys.executable, "-m", "scripts." + module, *family_args, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME, PUBLIC_NOTICE_NAME, OPO_NAME, CAH_NAME, GENERAL_NAME, HCAHPS_NAME, CLINICAL_NAME, OAS_NAME, PAYMENT_NAME, PCH_NAME, SUPPLEMENTAL_NAME, CATALOG_NAME) else "--verify-candidate", str(root)],
+        result = subprocess.run([sys.executable, "-m", "scripts." + module, *family_args, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME, PUBLIC_NOTICE_NAME, OPO_NAME, CAH_NAME, GENERAL_NAME, HCAHPS_NAME, CLINICAL_NAME, OAS_NAME, PAYMENT_NAME, PCH_NAME, SUPPLEMENTAL_NAME, CATALOG_NAME, CLIA_NAME) else "--verify-candidate", str(root)],
                                 cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
         lines = [x[len(label)+1:] for x in result.stdout.splitlines() if x.startswith(label + " ")]
         require(len(lines) == 1, "missing independent source qualification")
@@ -555,6 +565,22 @@ def qualification(root, name):
         detail["private_literal_sha256"] = q["private_literal_sha256"]
         detail["qualified_candidate_commit"] = FINAL_CANDIDATES[name]
         detail["grain"] = "Publisher update metadata; null guard-withheld, empty publisher blank; narrative entirely withheld."
+    elif name == CLIA_NAME:
+        n = q["source_rows"]
+        detail = dict(q["summary"])
+        require(n == rows and q["source_sha256"] == CLIA_SOURCE and q["shard_bytes"] == 38458958
+                and detail["source_observations"] == rows
+                and detail["source_scoped_event_keys"] == 82873
+                and detail["distinct_clia_identifiers"] == 28843
+                and detail["distinct_registry_candidate_ordinals"] == 28815
+                and detail["association_states"] == {"clia_registry_candidate":187568,"no_clia_registry_candidate":46,"registry_state_mismatch":29}
+                and detail["row_kinds"] == {"memo":62679,"nonmemo_tag":124964}
+                and detail["confirmed_facility_associations"] == detail["confirmed_property_links"] == detail["names_addresses_narratives_retained"] == 0
+                and q["publisher_downloads"] == q["azure_writes"] == 0
+                and q["public_app_deployed"] is False, "CLIA exact qualification and association parity")
+        detail["source_sha256"] = CLIA_SOURCE
+        detail["qualified_candidate_commit"] = CLIA_CANDIDATE
+        detail["grain"] = "Historical CLIA source observations; exact same-state registry candidates, not confirmed facilities/properties, CCNs or unique inspections. Memo is not a citation."
     else:
         raise ValueError("unqualified pack")
     require(n == rows, "source population")
@@ -582,7 +608,7 @@ def unpack(archive, name, output):
     with zipfile.ZipFile(archive) as z:
         entries = z.infolist()
         names = [i.filename for i in entries]
-        require(len(names) == len(set(names)) == twentytwo_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        require(len(names) == len(set(names)) == twentythree_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
         mi = z.getinfo("manifest.json")
         require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
         members = manifest_members(z.read(mi), name)
@@ -602,8 +628,8 @@ def unpack(archive, name, output):
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
     names = set(index["packs"])
-    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs()), set(fourteen_specs()), set(fifteen_specs()), set(seventeen_specs()), set(eighteen_specs()), set(nineteen_specs()), set(twentytwo_specs())), "release pack set")
-    specs = {k: twentytwo_specs()[k] for k in names}
+    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs()), set(fourteen_specs()), set(fifteen_specs()), set(seventeen_specs()), set(eighteen_specs()), set(nineteen_specs()), set(twentytwo_specs()), set(twentythree_specs())), "release pack set")
+    specs = {k: twentythree_specs()[k] for k in names}
     for name, item in index["packs"].items():
         pin, rows, _, _, count = specs[name]
         require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")

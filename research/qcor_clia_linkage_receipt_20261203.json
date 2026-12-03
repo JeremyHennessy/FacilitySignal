@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "source_commit": "6716cc2ea792c95f3d1b21540871504492ceed8c",
+  "workflow_run": 47173101795,
+  "actual_job": 144491850558,
+  "artifact": {
+    "id": 15760330098,
+    "bytes": 1070,
+    "sha256": "4e870e7e4515b2010167aad8c323d7241af6a53da67914e8ff828bd8b1ab3d53",
+    "independently_rehashed": true
+  },
+  "result": {
+    "association_states": {
+      "clia_registry_candidate": 187568,
+      "no_clia_registry_candidate": 46,
+      "registry_state_mismatch": 29
+    },
+    "azure_writes": 0,
+    "candidate_rows_sha256": "e6c77b2c78e0f8a9596b45ca98ff6b2338a9c559beee6ad3bcb4d7f4b42ecd97",
+    "certification_manifest_sha256": "08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d",
+    "certification_period": "2026-07-01/2026-09-30",
+    "clia_registry_source_sha256": "b7b7dce68abec2ad69b6c3378ff14e0b1c4e12f5dda433d12db2cf8eb4c5b1bf",
+    "confirmed_facility_associations": 0,
+    "confirmed_property_links": 0,
+    "delivery_receipt_sha256": "d7ec05b60f1e6115006e2b3a7292bb399e8ff14123ddc76b1be066387341b480",
+    "delivery_release": "e0f2267dec45003f272278cbe41fbe2ad6c7167519b955fe71d87e223259a7b2",
+    "distinct_registry_candidate_ordinals": 28815,
+    "multi_context_provider_keys": 0,
+    "provider_keys_by_state": {
+      "clia_registry_candidate": 28815,
+      "no_clia_registry_candidate": 20,
+      "registry_state_mismatch": 8
+    },
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "retained_public_rows": 0,
+    "scope": "Exact CLIA identifier and reported-state match to Q3 2026 CLIA registry only. The registry edition need not be contemporaneous with the historical survey. All conflicting workbook-state, missing-state and unmatched records remain separate. No CCN, facility, physical-property, current certification or compliance assertion.",
+    "source_observations": 187643,
+    "source_projection_sha256": "d249fbebc041bb2f10d4c0fbd1cc841fb0725c4873fa45c52d2a0823172cae3f",
+    "source_sha256": "38231292777ec333da8db8055a6b92dc7881cc4083d661564dc5b2f8ebd26d0f",
+    "status": "LINKAGE_CANDIDATE_QUALIFIED",
+    "survey_event_keys_by_state": {
+      "clia_registry_candidate": 82836,
+      "no_clia_registry_candidate": 25,
+      "registry_state_mismatch": 12
+    }
+  }
+}
