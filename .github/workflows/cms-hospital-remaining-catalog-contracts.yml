@@ -1,0 +1,52 @@
+name: CMS eleven remaining catalog distribution contracts
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_cms_hospital_remaining_contracts.py
+      - tests/test_cms_hospital_remaining_contracts.py
+      - research/cms_hospital_remaining_catalog_distribution_pins_20261203.json
+      - .github/workflows/cms-hospital-remaining-catalog-contracts.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-cms-hospital-remaining-contracts
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_cms_hospital_remaining_contracts.py -v
+  probe:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        dataset: [6qxe-iqz8, anxg-51lp, by6q-6tc4, hbf-map, muwa-iene, nrth-mfg3, ptds-r8im, s5xg-sys6, tqkv-mgxq, uyx4-5s7f, zt3q-3e1z]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check pinned edition, publisher count and bounded CSV header
+        env:
+          DATASET: ${{ matrix.dataset }}
+        run: python -m scripts.qualify_cms_hospital_remaining_contracts --dataset "$DATASET" --receipt "$RUNNER_TEMP/catalog-contract.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-remaining-contract-${{ matrix.dataset }}
+          path: ${{ runner.temp }}/catalog-contract.json
+          if-no-files-found: error
+          retention-days: 30
