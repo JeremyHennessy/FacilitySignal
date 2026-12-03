@@ -25,7 +25,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
       - run: python -m unittest discover -s tests -p test_qcor_hospice_workbook.py -v
-      - run: python -m scripts.qualify_qcor_hospice_workbook --report-diagnostic --audit "$RUNNER_TEMP/qcor-hospice-contract.json"
+      - run: python -m scripts.qualify_qcor_hospice_workbook --audit "$RUNNER_TEMP/qcor-hospice-contract.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

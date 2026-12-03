@@ -27,8 +27,9 @@ class HospiceContractTests(unittest.TestCase):
         self.assertTrue(all(not v["literal_exact"] for v in diagnostic.values()))
         self.assertIsNone(q.canonical_pinned_link(q.WORKBOOK+"?other=1"))
         self.assertIsNone(q.canonical_pinned_link(q.WORKBOOK.replace("qcor.cms.gov","other.example")))
+        self.assertEqual(q.resolve_links(raw),q.LINKS)
         with self.assertRaises(ValueError):
-            q.resolve_links(raw)
+            q.resolve_links(raw+b'<a href="/other.xlsx">Download all deficiencies in Excel</a>')
 
     def dictionary(self,path):
         with zipfile.ZipFile(path,"w") as z:

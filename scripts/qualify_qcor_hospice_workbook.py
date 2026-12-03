@@ -96,13 +96,15 @@ def resolve_links(raw):
     p = PublisherLinks()
     p.feed(raw.decode("utf-8", errors="strict"))
     p.close()
-    require(all(p.found[k] == {v} for k, v in LINKS.items()),
+    require(all(p.found[k] and {canonical_pinned_link(x) for x in p.found[k]} == {v}
+                for k, v in LINKS.items()),
             "publisher workbook/dictionary link changed or ambiguous")
     return dict(LINKS)
 
 
 def canonical_pinned_link(value):
-    # Diagnostic only. Never navigate to an extracted alternate URL.
+    # Normalize only to an already pinned exact publisher destination.
+    # Never navigate to an extracted alternate URL.
     try:
         p = urlsplit(value)
         if (p.scheme != "https" or p.netloc != "qcor.cms.gov" or
