@@ -1696,7 +1696,7 @@ async function catalogRows(m,k,state,signal,by=new Map(),matchedOnly=false){
 }
 function catalogExport(m,k,rows){const s=m.sources[k];csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields.map(f=>f.field)],...rows.map(([o,v])=>[s.edition,s.dataset_id,s.source_sha256,o,...v])])}
 function catalogDetails(m,k,row){
- const [o,v,g]=row,s=m.sources[k],sec=panel("ASC/IPF source record "+o,facts([["Source edition",s.edition],["Dataset ID",s.dataset_id],["Reporting grain",s.grain],["Association",catalogProvider(k)?(g.startsWith("matched-")?"Exact reported CCN/state candidate":"No exact CCN/state candidate; unlinked"):"Separate benchmark population"]]),node("p","small","Source SHA-256: "+s.source_sha256));
+ const [o,v,g]=row,s=m.sources[k],sec=panel("ASC/IPF source record "+o,facts([["Source edition",s.edition],["Dataset ID",s.dataset_id],["Reporting grain",s.grain],["Association",catalogProvider(k)?(g.startsWith("matched-")?"Exact reported CCN/state candidate":"No exact CCN/state candidate; unlinked"):"Separate benchmark population"]]),facts([["Source SHA-256",s.source_sha256]]));
  const fields=table(["Original source field","Published value","Source unit / semantics"],s.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit]));fields.classList.add("catalog-fields");sec.append(fields,node("p","small","Field definitions retain publisher column semantics; detailed measure interpretation remains separate. No cross-measure or cross-period comparison is inferred."),button("Export this ASC/IPF source record",()=>catalogExport(m,k,[row]),"secondary"));return sec
 }
 function catalogTable(sec,m,k,rows,opts={}){
