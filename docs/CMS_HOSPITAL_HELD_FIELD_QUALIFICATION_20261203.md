@@ -1,0 +1,9 @@
+# CMS hospital held-field qualification — 2026-12-03
+
+Current main at reconciliation: 08c6a16db70f908f324d735f976cf3ec5541cf0f. #477 postmerge run 47086054079 tests PASS. 64/77 native ordinary-live, 66/77 archive verified, 18 delivery packs; overall OPEN. Existing Pages owner gate unchanged. Two retained source archives (5,786 ASC rows / 47 columns; 1,305 update-history rows / 4 columns) require additional field qualification. This candidate is diagnostic, not public release.
+
+- Restore exact pinned CMS November 12 source archives from existing Azure scope, independently reconcile SQLite/source bytes and projection digest; no publisher downloads, Azure writes or raw artifacts.
+- ASC: count single valid-checksum NPI literals and exact membership in existing pinned November monthly Type 2 NPPES projection, practice-state agreement, one-to-many/many-to-one key counts, missing/nonmatching shapes. Nonmembership cannot establish individual status. No site, hospital, licensing, active status or ownership inference. No literal identifiers emitted.
+- CMS Data Updates: full-population fixed-vocabulary aggregate screening for date/location shape, missingness, narrative length, email/phone/identifier/URL/markup/multiline markers. Screening is not a privacy certification; no raw narrative emitted.
+- Both public-field holds remain in force. After candidate tests and exact-head merge, inspect trusted aggregate receipts and decide whether to create a separately qualified public projection of permitted fields with explicit exclusions. Do not re-download existing sources.
+- Remaining eleven current catalog datasets, historical editions and broader regulatory delivery remain open. Next independent acquisition targets are IPF national and REH national imaging, which require independently confirmed publisher schemas and edition counts.
