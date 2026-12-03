@@ -59,3 +59,8 @@ class ReportDiagnostic(unittest.TestCase):
         self.assertFalse(out["retry_permitted"])
         self.assertEqual(out["publisher_workbook_requests"],0)
         call.assert_called_once_with(q.REPORT,"text/html")
+
+    def test_safe_link_metadata_distinguishes_path_and_caption(self):
+        actual=q.link_metadata('<a href="/downloadHHA2567?private=123">Download full HHA 2567 dataset (Excel/XLSX)</a>')
+        self.assertEqual(len(actual),1);self.assertTrue(actual[0]["caption_exact_contract"]);self.assertTrue(actual[0]["has_query"])
+        self.assertEqual(actual[0]["bounded_path"],"/downloadHHA2567");self.assertFalse(actual[0]["exact_expected_url"]);self.assertNotIn("private",str(actual))

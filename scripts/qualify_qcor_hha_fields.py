@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import tempfile
 from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin,urlsplit
 import zipfile
 import openpyxl
 from build_combined import require
@@ -124,6 +125,24 @@ def acquire(path):
         require(not any("vbaProject" in n or n.startswith("xl/externalLinks/") for n in names),"active or external content")
     return meta
 
+def link_metadata(html):
+    """Bounded non-row link facts only, no queries or arbitrary URL text."""
+    parser=q.Links();parser.feed(html)
+    candidates=[]
+    for href,caption in parser.links:
+        if not ("download" in caption.casefold() and ("hha" in caption.casefold() or "2567" in caption.casefold())):
+            continue
+        require(len(candidates)<20,"bounded link candidate count")
+        parts=urlsplit(urljoin(REPORT,href))
+        safe_path=parts.path if re.fullmatch(r"/[A-Za-z0-9_-]{1,100}/?",parts.path) else None
+        candidates.append({"caption_exact_contract":bool(re.fullmatch(r"Download full HHA 2567 dataset\s*\(Excel/XLSX\)",caption,re.I)),
+            "caption_has_hha":"hha" in caption.casefold(),"caption_has_2567":"2567" in caption,
+            "caption_length":len(caption),"same_https_origin":parts.scheme=="https" and parts.netloc=="qcor.cms.gov",
+            "bounded_path":safe_path if parts.netloc=="qcor.cms.gov" else None,
+            "has_query":bool(parts.query),"has_fragment":bool(parts.fragment),
+            "exact_expected_url":urljoin(REPORT,href)==URL})
+    return candidates
+
 def report_diagnostic():
     """One publisher report-page request only. Never open the workbook link."""
     out={"format_version":1,"source_id":"FS-032","scope":"Report metadata only, no workbook requests or row retention",
@@ -142,7 +161,9 @@ def report_diagnostic():
             require(0<len(raw)<=q.MAX_PAGE,"report bound")
         stage="official_link_contract"
         out["report_sha256"]=hashlib.sha256(raw).hexdigest()
-        link=q.resolve_download(raw.decode("utf-8",errors="strict"),"hha")
+        html=raw.decode("utf-8",errors="strict")
+        out["download_link_candidates"]=link_metadata(html)
+        link=q.resolve_download(html,"hha")
         out["exact_workbook_link"]=link==URL
         require(out["exact_workbook_link"],"workbook URL drift")
         out["status"]="REPORT_LINK_VERIFIED"
