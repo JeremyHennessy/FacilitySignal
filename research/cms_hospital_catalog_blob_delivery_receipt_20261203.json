@@ -1,0 +1,66 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-03",
+  "scope": "Immutable eighteen-pack delivery edition, private only; overlapping observations; not native live acceptance.",
+  "catalog_dataset_count": 4,
+  "catalog_manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+  "catalog_source_rows": 1518,
+  "prior_release": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+  "prior_seventeen_zip_hashes_unchanged": true,
+  "public_promotion": false,
+  "publisher_downloads": 0,
+  "receipt_sha256": "974ca4bcc4539f9da67e3ced131524eb3bb6f5e33b172a047f6da17e8f833fca",
+  "release": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+  "shards": 3202,
+  "source_observations": 3996601,
+  "status": "PASS",
+  "inventory": {
+    "files": 19,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 19
+    }
+  },
+  "pack_count": 18,
+  "payload_files": 19,
+  "payload_bytes": 57005388,
+  "new_pack_bytes": 277113,
+  "replayed_existing_release": false,
+  "workflow_run": 47011675633,
+  "archive_job": 143931010243,
+  "readback_job": 143932498093,
+  "archive_artifact": 15674781666,
+  "archive_artifact_sha256": "c29aab0b89f7e48f9d6c040323d8bcb42e6407f7ea7b6a43a5334036e88e344b",
+  "readback_artifact": 15673948001,
+  "readback_artifact_sha256": "44046813e21abe6c2afa4ff604cf986bf193b699f77eb11d06b6e6adf5d89563",
+  "artifact_bytes_independently_verified": true,
+  "shared_receipt_fields_exact": 12,
+  "nested_inventory_exact": true,
+  "archive_main_commit": "0c5d07c7eca68361b4284bcd94986acd300672f7",
+  "catalog_candidate_commit": "5d8c2dc538793dd8398373ad11f0b9c7f153ee86",
+  "independent_restore": {
+    "catalog_dataset_count": 4,
+    "catalog_manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+    "catalog_source_rows": 1518,
+    "prior_release": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+    "prior_seventeen_zip_hashes_unchanged": true,
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt_sha256": "974ca4bcc4539f9da67e3ced131524eb3bb6f5e33b172a047f6da17e8f833fca",
+    "release": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+    "shards": 3202,
+    "source_observations": 3996601,
+    "status": "PASS",
+    "inventory": {
+      "files": 19,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 19
+      }
+    }
+  }
+}
