@@ -1,0 +1,103 @@
+name: CMS update independently guarded metadata candidate
+on:
+  pull_request:
+    paths:
+      - scripts/build_cms_update_cell_candidate.py
+      - tests/test_cms_update_cell_candidate.py
+      - .github/workflows/cms-update-cell-candidate.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_cms_update_cell_candidate.py
+      - tests/test_cms_update_cell_candidate.py
+      - .github/workflows/cms-update-cell-candidate.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-cms-update-cell-candidate
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_cms_update_cell_candidate.py -v
+      - run: python -m unittest discover -s tests -p test_cms_update_metadata_guard.py -v
+  project:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Restore exact archive and project independently qualified cells
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.build_cms_update_cell_candidate --build "$RUNNER_TEMP/cms-update-cells" --receipt "$RUNNER_TEMP/cms-update-cell-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-update-cell-candidate
+          path: ${{ runner.temp }}/cms-update-cells
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-update-cell-receipt
+          path: ${{ runner.temp }}/cms-update-cell-receipt.json
+          if-no-files-found: error
+          retention-days: 30
+  stage:
+    needs: project
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: cms-update-cell-candidate
+          path: ${{ runner.temp }}/cms-update-cells
+      - uses: actions/download-artifact@v4
+        with:
+          name: cms-update-cell-receipt
+          path: ${{ runner.temp }}/receipt
+      - name: Fresh-runner exact projection verification and isolated staging
+        run: |
+          set -euo pipefail
+          python -m scripts.build_cms_update_cell_candidate --verify "$RUNNER_TEMP/cms-update-cells" --receipt "$RUNNER_TEMP/rechecked.json"
+          python -c 'import os,json;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"receipt/cms-update-cell-receipt.json").read_text());b=json.loads((p/"rechecked.json").read_text());assert a==b and b["status"]=="PASS" and b["source_rows"]==1305 and b["public_promotion"] is False'
+          dst=web/cms-update-cells
+          test ! -e "$dst"
+          test -z "$(git status --porcelain)"
+          cp -R "$RUNNER_TEMP/cms-update-cells" "$dst"
+          git add -- "$dst"
+          if git diff --cached --name-only | grep -Ev '^web/cms-update-cells/(manifest\.json|shards/update-metadata-all\.json)$'; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage independently qualified CMS update metadata cells"
+          branch="quality/cms-update-cells-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Candidate branch: %s\nCandidate commit: %s\n' "$branch" "$(git rev-parse HEAD)"
