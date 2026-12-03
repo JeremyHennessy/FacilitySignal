@@ -176,6 +176,29 @@ try:
         payunmatched=next(p for p in paym["shards"].values() if p["group"].startswith("unmatched-"))
         paychecks=[]
 
+        # Independently reconstruct all four new catalog populations from exact staged bytes.
+        catalogroot=ROOT/"web/cms-hospital-catalog"
+        craw=(catalogroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(craw).hexdigest()=="82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3"
+        cm=json.loads(craw);cfields={k:[f["field"] for f in v["fields"]] for k,v in cm["sources"].items()}
+        clabels={"catalog-ipf-facility":"Inpatient psychiatric facility quality — Facility","catalog-ipf-state":"Inpatient psychiatric facility quality — State benchmarks","catalog-asc-quality-state":"Ambulatory surgical center quality — State benchmarks","catalog-asc-quality-national":"Ambulatory surgical center quality — National benchmarks"}
+        crows={k:[] for k in cfields}
+        for name,pin in cm["shards"].items():
+            raw=(catalogroot/"shards"/(name+".json")).read_bytes()
+            assert len(raw)==pin["bytes"] and hashlib.sha256(raw).hexdigest()==pin["sha256"]
+            x=json.loads(raw);d=x["dictionary"];k=pin["dataset"]
+            assert x["dataset"]==k and x["group"]==pin["group"] and len(x["rows"])==pin["rows"]
+            crows[k].extend((row[0],[d[i] for i in row[1:]],x["group"]) for row in x["rows"])
+        for rows in crows.values():rows.sort(key=lambda x:x[0])
+        assert {k:(len(v),len(cfields[k])) for k,v in crows.items()}=={"catalog-ipf-facility":(1411,78),"catalog-ipf-state":(52,44),"catalog-asc-quality-state":(54,34),"catalog-asc-quality-national":(1,37)}
+        assert all([o for o,_,_ in rows]==list(range(1,len(rows)+1)) for rows in crows.values())
+        ck="catalog-ipf-facility"
+        cfixture=next(x for x in crows[ck] if x[2].startswith("matched-"))
+        cstate=cfixture[1][cfields[ck].index("State")].strip().upper()
+        cccn=cfixture[1][cfields[ck].index("Facility ID")].strip().upper()
+        cunmatched=[x for x in crows[ck] if x[2].startswith("unmatched-")]
+        assert len(cunmatched)==1
+        cchecks=[]
         # Exact independent PCHQR and supplemental source oracle.
         aqpacks={};aqfields={};aqsources={};aqcounts={};aqroots={}
         for family,pin,count,shards in (("pch","91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",10,45),("supplemental","80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",8,233)):
@@ -396,6 +419,7 @@ try:
             expected_coverage.update({"Hospital outpatient departments — Facility measures":92460,"Hospital outpatient departments — State benchmark":840,"Hospital outpatient departments — National benchmark":15,"Ambulatory surgical centers — Facility measures":169700,"Ambulatory surgical centers — State benchmark":840,"Ambulatory surgical centers — National benchmark":15})
             expected_coverage.update({paylabels[k]:v["rows"] for k,v in paym["summary"].items()})
             expected_coverage.update({aqlabels[k]:count for k,count in aqcounts.items()})
+            expected_coverage.update({clabels[k]:len(rows) for k,rows in crows.items()})
             for label,count in expected_coverage.items():
                 tile=coverage.get_by_role("link",name=label,exact=True).locator("xpath=../..")
                 assert tile.locator("dd strong").inner_text()==f"{count:,}",label
@@ -403,8 +427,8 @@ try:
             capture("landscape")
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
-            assert coverage.locator(":scope > .dossier-grid > .panel").count()==12
-            assert coverage.locator("a").count()==86
+            assert coverage.locator(":scope > .dossier-grid > .panel").count()==13
+            assert coverage.locator("a").count()==90
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
@@ -1624,6 +1648,50 @@ try:
             aqchecks.append({"width":width,"eleven_hospital_dossier_scopes":True,"eighteen_native_research_scopes":True,"exact_source_fields_and_dossier_exports":True,"seven_benchmark_exports":True,"full_hospital_jurisdiction_exports":width==1440,"corrupt_shard_isolated":True,"no_match_filter":True})
 
 
+            # New ASC/IPF native routes: full fields, all populations, exports and exact link boundary.
+            def cexport(result,k,expected):
+                with page.expect_download() as dl:result.get_by_role("button",name="Export matching ASC/IPF source records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                assert [(int(x["Source ordinal"]),[x[f] for f in cfields[k]]) for x in ex]==[(o,[csv_value(v) for v in vs]) for o,vs,_ in expected]
+                assert all(x["Dataset ID"]==cm["sources"][k]["dataset_id"] and x["Source SHA-256"]==cm["sources"][k]["source_sha256"] for x in ex)
+            def cdetail(result,k,row):
+                result.get_by_role("button",name="View ASC/IPF source row "+str(row[0]),exact=True).click()
+                metadata=result.locator(".catalog-row-details > section > .facts")
+                assert metadata.count()==2
+                for i in range(metadata.count()):
+                    assert metadata.nth(i).evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")== (1 if width<=650 else 2)
+                cells=result.locator(".catalog-fields tbody tr")
+                assert cells.count()==len(cfields[k])
+                for i,v in enumerate(row[1]):
+                    assert cells.nth(i).locator("td").nth(0).inner_text()==cfields[k][i]
+                    assert cells.nth(i).locator("td").nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            for k,expected in crows.items():
+                page.goto(BASE+"#hospital-catalog-quality?"+urlencode({"kind":k}));ready("hospital-catalog-quality")
+                result=page.locator("#catalog-research-results")
+                assert result.locator("tbody tr").count()==min(25,len(expected))
+                if k!=ck:assert result.locator("a[href^='#facility']").count()==0
+                cexport(result,k,expected);cdetail(result,k,expected[0])
+                result.locator(".catalog-row-details").scroll_into_view_if_needed();capture("catalog-research-"+k)
+            page.goto(BASE+"#hospital-catalog-quality?"+urlencode({"kind":ck,"state":cunmatched[0][2][-2:]}));ready("hospital-catalog-quality")
+            result=page.locator("#catalog-research-results")
+            page.locator("input[name=catalog_q]").fill(cunmatched[0][1][cfields[ck].index("Facility ID")])
+            page.get_by_role("button",name="Apply ASC/IPF filters",exact=True).click()
+            row=result.locator("tbody tr").filter(has=page.get_by_role("button",name="View ASC/IPF source row "+str(cunmatched[0][0]),exact=True))
+            assert row.count()==1 and row.locator("a[href^='#facility']").count()==0
+            cdetail(result,ck,cunmatched[0]);capture("catalog-unmatched")
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":cstate,"ccn":cccn}));ready("facility")
+            sec=page.locator("#hospital-catalog-quality[data-ready=true]");result=sec.locator("#catalog-dossier-results")
+            expected=[x for x in crows[ck] if x[2]=="matched-"+cstate and x[1][cfields[ck].index("Facility ID")].strip().upper()==cccn]
+            assert expected;cexport(result,ck,expected);cdetail(result,ck,expected[0]);result.locator(".catalog-row-details").scroll_into_view_if_needed();capture("catalog-dossier")
+            sec.locator("input[name=catalog_q]").fill("no-match-catalog-fixture");sec.get_by_role("button",name="Apply ASC/IPF filters",exact=True).click()
+            assert result.get_by_role("button",name="Export matching ASC/IPF source records",exact=True).is_disabled()
+            bad="**/web/cms-hospital-catalog/shards/"+ck+"-matched-"+cstate+".json?*"
+            page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
+            assert page.locator("#hospital-catalog-quality[data-ready=error]").count()==1
+            assert page.locator("#hospital-payment[data-ready=true]").count()==1
+            page.unroute(bad)
+            cchecks.append({"width":width,"four_research_scopes":True,"full_population_exports":True,"all_source_fields":True,"unmatched_not_linked":True,"dossier_export_and_corrupt_shard_isolated":True})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -1632,6 +1700,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
