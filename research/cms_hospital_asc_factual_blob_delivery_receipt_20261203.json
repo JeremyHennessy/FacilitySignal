@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Verified immutable private delivery; no native acceptance or public promotion",
+  "source_commit": "d0e9b5cf7c5ac9211c10bedc3016886064e218ea",
+  "delivery_pr": 483,
+  "staged_candidate": "3b8f81d64fcdaf961508c0dd723a8dde7cc94d58",
+  "workflow_run": 47107087368,
+  "qualify_job": 144255650413,
+  "archive_job": 144255887259,
+  "readback_job": 144257591816,
+  "asc_dataset_count": 1,
+  "asc_source_rows": 5786,
+  "asc_source_fields": 47,
+  "asc_permitted_fields": 46,
+  "withheld_field": "NPI",
+  "asc_manifest_sha256": "7b38e0a261edb626708270843e3caf36e1ff0cacf7215d08f1d62ce7c75c0dba",
+  "prior_release": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+  "release": "3048b3c66116862cd54cc53d04d80b2c5adbb3c8fe8119d70a7af476fed73113",
+  "receipt_sha256": "3cf950bcea4a86ce0077dc92caf9aff24f19d1c90f168ce5dfc19beceac9843e",
+  "packs": 19,
+  "shards": 3256,
+  "source_observations": 4002387,
+  "payload_files": 20,
+  "payload_bytes": 57348848,
+  "prior_eighteen_zip_hashes_unchanged": true,
+  "publisher_downloads": 0,
+  "public_promotion": false,
+  "replayed_existing_release": false,
+  "archive_artifact": {
+    "id": 15720892613,
+    "sha256": "fee45f7da07ca9ee1760f0e073662abbd37a143a2eba213ff82f74917d42f1d8"
+  },
+  "readback_artifact": {
+    "id": 15721387893,
+    "sha256": "d6393d97092f14767dbafbf83f60ecb72b5b8d03f82c9b8bc7f59e20692b1d33"
+  },
+  "prior_archive_artifact": {
+    "id": 15674781666,
+    "sha256": "c29aab0b89f7e48f9d6c040323d8bcb42e6407f7ea7b6a43a5334036e88e344b"
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_shared_field_parity": true,
+  "shared_fields_compared": 12,
+  "independent_nested_receipt_hash": true,
+  "independent_inventory_reconciliation": true,
+  "independent_prior_zip_map_equality": true,
+  "asc_pack_sha256": "a0b816f71e059f8594a456e328859e2bda98115014999e016e826f1d5e7269c8",
+  "asc_pack_bytes": 337661,
+  "live_acceptance": false
+}
