@@ -896,6 +896,10 @@ try:
             assert page.locator("#nursing-regulatory-history[data-ready=error]").get_by_text("Verified individual regulatory records are unavailable.",exact=False).count()==1
             assert page.locator("#nursing-regulatory-history tbody tr").count()==0
             page.unroute(regpattern)
+            # The preceding deliberate corruption is still rendered at the same hash.
+            # Reload after removing the interception and require verified data recovery.
+            page.reload();ready("facility")
+            regsec.wait_for(timeout=30000)
             # Native citation detail uses immutable array position, never a fabricated CMS ID.
             for family in ("health_citations","fire_citations"):
                 page.goto(regurl);ready("facility")
