@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
-HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","product.js")}
+HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
 def entry(browser,query):
     for attempt in range(30 if args.live else 1):
         ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
@@ -18,7 +18,7 @@ def entry(browser,query):
                 response=page.reload(wait_until="load") if warm else page.goto(BASE+query+"#landscape",wait_until="load",timeout=30000)
                 assert response and response.status==200 and hashlib.sha256(response.body()).hexdigest()==HASHES["index.html"],"Stale independent frontend HTML"
                 page.locator('main[data-ready="landscape"]').wait_for(timeout=30000)
-                for path in ("product.css","product.js"):
+                for path in ("product.css","client.css","product.js"):
                     url=BASE+path+"?v="+HASHES[path][:16]
                     found=[r for r in responses if r.url==url]
                     assert found and hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
@@ -878,6 +878,13 @@ try:
             regccn,regstate,regshard,regobs=regfixture
             regurl=BASE+"#facility?source=nursing&state="+regstate+"&ccn="+regccn
             page.goto(regurl);ready("facility")
+            summary=page.locator("#client-facility-summary[data-ready=true]")
+            for family in ("health_citations","fire_citations","penalties"):
+                assert summary.locator(f'[data-metric="{family}"] strong').inner_text()==f"{len(regobs[family]):,}"
+            page.evaluate("window.scrollTo(0,0)")
+            capture("client-nursing-summary")
+            summary.get_by_role("button",name="CMS inspections & regulatory history",exact=True).click()
+            assert page.locator("#nursing-regulatory-history h2").evaluate("e=>document.activeElement===e")
             regsec=page.locator("#nursing-regulatory-history[data-ready=true]")
             regsec.wait_for(timeout=30000)
             regdetail=regsec.locator("#nursing-regulatory-results")
@@ -978,6 +985,11 @@ try:
             hsec=page.locator("#hospital-qcor-history[data-ready=true]");hsec.wait_for(timeout=30000)
             hd=hsec.locator("#hospital-qcor-results")
             expected=qr["rows"]
+            summary=page.locator("#client-facility-summary[data-ready=true]")
+            for metric,kind in (("hospital-tag-rows","tag"),("hospital-memo-rows","memo")):
+                assert summary.locator(f'[data-metric="{metric}"] strong').inner_text()==f"{sum(x[7]==kind for x in expected):,}"
+            page.evaluate("window.scrollTo(0,0)")
+            capture("client-hospital-summary")
             assert hd.locator("tbody tr").count()==25
             assert hd.locator("tbody tr").first.locator("td").first.inner_text()==str(expected[0][0])
             with page.expect_download() as dl:hd.get_by_role("button",name="Export matching hospital records").click()
