@@ -1,0 +1,121 @@
+name: CMS ASC factual quality Blob delivery
+on:
+  pull_request:
+    paths:
+      - scripts/extend_asc_factual_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - scripts/build_cms_held_factual_candidate.py
+      - tests/test_asc_factual_delivery.py
+      - research/cms_hospital_held_field_profile_receipts_20261203.json
+      - research/cms_hospital_catalog_blob_delivery_receipt_20261202.json
+      - .github/workflows/cms-asc-factual-delivery.yml
+  push:
+    branches: [main, quality/cms-asc-factual-blob-delivery-20261203]
+    paths:
+      - scripts/extend_asc_factual_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - scripts/build_cms_held_factual_candidate.py
+      - tests/test_asc_factual_delivery.py
+      - research/cms_hospital_held_field_profile_receipts_20261203.json
+      - research/cms_hospital_catalog_blob_delivery_receipt_20261202.json
+      - .github/workflows/cms-asc-factual-delivery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-asc-factual-delivery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b8f81d64fcdaf961508c0dd723a8dde7cc94d58
+          path: _qualified_asc
+          sparse-checkout: web/cms-held-factual-asc
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_asc_factual_delivery.py -v
+      - run: |
+          test "$(git -C _qualified_asc rev-parse HEAD)" = 3b8f81d64fcdaf961508c0dd723a8dde7cc94d58
+          python -m scripts.build_cms_held_factual_candidate --family asc --verify _qualified_asc/web/cms-held-factual-asc --receipt "$RUNNER_TEMP/asc-qualified.json"
+          test "$(sha256sum _qualified_asc/web/cms-held-factual-asc/manifest.json | cut -d' ' -f1)" = 7b38e0a261edb626708270843e3caf36e1ff0cacf7215d08f1d62ce7c75c0dba
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b8f81d64fcdaf961508c0dd723a8dde7cc94d58
+          path: _qualified_asc
+          sparse-checkout: web/cms-held-factual-asc
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive exact verified candidate using existing delivery release
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          test "$(git -C _qualified_asc rev-parse HEAD)" = 3b8f81d64fcdaf961508c0dd723a8dde7cc94d58
+          python -m scripts.extend_asc_factual_delivery --publish _qualified_asc/web/cms-held-factual-asc --output "$RUNNER_TEMP/extended-delivery" --receipt "$RUNNER_TEMP/asc-factual-delivery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asc-factual-delivery
+          path: ${{ runner.temp }}/asc-factual-delivery.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: asc-factual-delivery
+          path: ${{ runner.temp }}/hospital-catalog-pin
+      - name: Fresh runner restore and full literal parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"])/"hospital-catalog-pin/asc-factual-delivery.json";x=json.loads(p.read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.extend_asc_factual_delivery --restore "$RELEASE" --output "$RUNNER_TEMP/hospital-catalog-restored" --receipt "$RUNNER_TEMP/asc-factual-delivery-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"hospital-catalog-pin/asc-factual-delivery.json").read_text());b=json.loads((p/"asc-factual-delivery-readback.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards","asc_manifest_sha256","asc_source_rows","asc_dataset_count"));assert b["prior_eighteen_zip_hashes_unchanged"] and b["status"]=="PASS" and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asc-factual-delivery-readback
+          path: ${{ runner.temp }}/asc-factual-delivery-readback.json
+          if-no-files-found: error
+          retention-days: 30
