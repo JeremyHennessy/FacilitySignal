@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Independent exact enriched hospice private archive and fresh-runner readback; reuse and association remain unqualified.",
+  "source_commit": "f4699b1501298b19fe8252f93bc5178b131dcce1",
+  "workflow_run": 47183659419,
+  "archive_artifact": {
+    "id": 15764622665,
+    "bytes": 2165,
+    "sha256": "dde823048e23d6b2463a2adf7ef90e066f46033ee1d0293c7f8e226b0f415a0c"
+  },
+  "readback_artifact": {
+    "id": 15764122077,
+    "bytes": 2167,
+    "sha256": "b3d479659176d5bb027765ce6eabe5cc0bddaac74598f1e62a97eac1e717a248"
+  },
+  "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+  "receipt_sha256": "a1de29a10a0fb9240f48a256dd75ee8f77ea3949b152873f03bb8d283f70c96c",
+  "prior_projection_sha256": "b9e35f080e91ea7c68abc4ab5e71457bf662b8132622cc0c05d8e55c4300c7ec",
+  "projected_rows_sha256": "e423b243e8f064ee764170c6052b534c2ce966b6344290db1dc92590f3136b00",
+  "source_observations": 89041,
+  "projected_columns": 31,
+  "files": [
+    {
+      "path": "projection.sqlite3",
+      "bytes": 26832896,
+      "sha256": "407f68953cd654e5e88ad71a9ab8cf23629f422965b98e689bf2cd601aeb328f"
+    },
+    {
+      "path": "audit.json",
+      "bytes": 4454,
+      "sha256": "2b61df737df2fdd6acf88bcf796e6ace3c2105f4472ffbe5f21e910211623e4b"
+    }
+  ],
+  "ccn_qualification_counts": {
+    "documented_same_state": 87583,
+    "outside_hospice_range": 36,
+    "pending": 1378,
+    "reported_state_conflict": 16,
+    "unqualified_shape": 28
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_parity": true,
+  "independent_nested_receipt_hash": true,
+  "independent_sqlite_reconciliation": true,
+  "publisher_downloads_archive": 1,
+  "publisher_downloads_readback": 0,
+  "public_promotion": false,
+  "reuse_review": "pending"
+}
