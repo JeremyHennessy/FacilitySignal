@@ -22,7 +22,8 @@ def entry(browser,query):
                     url=BASE+path+"?v="+HASHES[path][:16]
                     found=[r for r in responses if r.url==url]
                     assert found and hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
-                assert page.get_by_text("Development preview",exact=True).count()==1
+                assert page.get_by_text("Facility intelligence workspace",exact=True).count()==1
+                assert page.locator('a[href="../#overview"]').count()==0
             return {"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
         except Exception:
             if not args.live or attempt==29:raise
@@ -464,7 +465,29 @@ try:
                 layout_checks.append({"width":width,"view":view,**geometry})
             def capture(view):
                 page.screenshot(path=str(OUT/f"{width}-{view}.png"),animations="disabled")
-            page.goto(BASE);ready("landscape")
+            page.goto(BASE);ready("home")
+            assert page.locator("#client-home").get_by_role("heading",name="Know the facility. Understand the evidence.").count()==1
+            assert page.locator("#primary a[aria-current=page]").get_attribute("href")=="#home"
+            assert page.locator(".client-task-grid a").count()==9
+            capture("client-home")
+            page.locator("#client-home input[name=q]").fill("030094")
+            page.locator("#client-home").get_by_role("button",name="Find facilities").click();ready("directory")
+            assert page.locator("tbody tr").count()>=1
+            page.goto(BASE+"#inspections");ready("inspections")
+            assert page.locator(".client-task-grid a").count()==12
+            assert page.locator("a[href='#clia-regulatory']").count()==1
+            capture("client-inspections")
+            page.goto(BASE+"#markets");ready("markets")
+            assert page.locator("a[href='#capacity']").count()==1
+            capture("client-markets")
+            page.goto(BASE+"#capacity?source=nursing&state=AZ&reported=known");ready("capacity")
+            source=json.loads((ROOT/"web/public-directory/nursing.json").read_text())
+            known=[r for r in source["records"] if r["state"]=="AZ" and str(r.get("capacity","")).strip().isdigit()]
+            cs=page.locator("#client-capacity-summary")
+            assert cs.locator(".facts div").filter(has_text="With numeric capacity").locator("dd").inner_text()==f"{len(known):,}"
+            assert cs.locator(".facts div").filter(has_text="Total reported certified beds").locator("dd").inner_text()==f"{sum(int(r['capacity']) for r in known):,}"
+            capture("client-capacity")
+            page.goto(BASE+"#landscape");ready("landscape")
             assert page.get_by_text("48,004",exact=True).count()==2
             assert page.locator("svg.map path").count()==56
             assert page.locator(".metrics").get_by_text("Historical nursing citation rows",exact=True).count()==0
@@ -1988,6 +2011,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
