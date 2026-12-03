@@ -198,6 +198,35 @@ try:
         cccn=cfixture[1][cfields[ck].index("Facility ID")].strip().upper()
         cunmatched=[x for x in crows[ck] if x[2].startswith("unmatched-")]
         assert len(cunmatched)==1
+        # The nineteenth pack is independent; reconstruct its exact 46-field public projection.
+        asck="catalog-asc-quality-facility"
+        ascroot=ROOT/"web/cms-held-factual-asc"
+        araw=(ascroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(araw).hexdigest()=="7b38e0a261edb626708270843e3caf36e1ff0cacf7215d08f1d62ce7c75c0dba"
+        am=json.loads(araw);assert set(am["sources"])==set(am["summary"])=={asck} and len(am["shards"])==54
+        asrc=am["sources"][asck];cfields[asck]=[f["field"] for f in asrc["fields"]]
+        assert asrc["dataset_id"]=="4jcv-atw7" and asrc["withheld_fields"]==["NPI"] and len(cfields[asck])==46 and "NPI" not in cfields[asck]
+        assert [f["ordinal"] for f in asrc["fields"]]==[1,2,*range(4,48)]
+        crows[asck]=[]
+        for name,pin in am["shards"].items():
+            raw=(ascroot/"shards"/(name+".json")).read_bytes()
+            assert len(raw)==pin["bytes"] and hashlib.sha256(raw).hexdigest()==pin["sha256"]
+            x=json.loads(raw);d=x["dictionary"]
+            assert x["dataset"]==asck and x["group"]==pin["group"] and x["group"].startswith("unmatched-") and len(x["rows"])==pin["rows"]
+            crows[asck].extend((row[0],[d[i] for i in row[1:]],x["group"]) for row in x["rows"])
+        crows[asck].sort(key=lambda x:x[0])
+        assert [o for o,_,_ in crows[asck]]==list(range(1,5787))
+        adigest=hashlib.sha256()
+        for o,v,g in crows[asck]:
+            adigest.update((json.dumps([o,v],ensure_ascii=True,sort_keys=True,separators=(",",":"))+"\n").encode("ascii"))
+            assert g=="unmatched-"+v[cfields[asck].index("State")].strip().upper()
+        assert adigest.hexdigest()==am["summary"][asck]["public_projection_sha256"]=="78e815f88e123e7fc9a6cc980ae392f5c1b21cbd6502ed40b31dd1d6ecb23cd0"
+        assert sum(not v[cfields[asck].index("Facility ID")].strip() for _,v,_ in crows[asck])==2
+        assert am["summary"][asck]["association_states"]=={"asc_directory_not_qualified":5784,"unqualified_reported_key":2}
+        cm["sources"][asck]=asrc
+        clabels[asck]="Ambulatory surgical center quality — Facility"
+        ascstate=crows[asck][0][1][cfields[asck].index("State")].strip().upper()
+        ascstate_rows=[r for r in crows[asck] if r[2]=="unmatched-"+ascstate]
         cchecks=[]
         # Exact independent PCHQR and supplemental source oracle.
         aqpacks={};aqfields={};aqsources={};aqcounts={};aqroots={}
@@ -428,7 +457,7 @@ try:
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
             assert coverage.locator(":scope > .dossier-grid > .panel").count()==13
-            assert coverage.locator("a").count()==90
+            assert coverage.locator("a").count()==91
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
@@ -1673,6 +1702,21 @@ try:
                 if k!=ck:assert result.locator("a[href^='#facility']").count()==0
                 cexport(result,k,expected);cdetail(result,k,expected[0])
                 result.locator(".catalog-row-details").scroll_into_view_if_needed();capture("catalog-research-"+k)
+            # State scope, explicit withheld field, no fabricated provider link, empty results and corrupt shard isolation.
+            page.goto(BASE+"#hospital-catalog-quality?"+urlencode({"kind":asck,"state":ascstate}));ready("hospital-catalog-quality")
+            result=page.locator("#catalog-research-results")
+            assert result.locator("tbody tr").count()==min(25,len(ascstate_rows))
+            assert result.locator("a[href^='#facility']").count()==0
+            cexport(result,asck,ascstate_rows);cdetail(result,asck,ascstate_rows[0])
+            assert result.get_by_text("NPI — organizational identity not qualified",exact=True).count()==1
+            assert result.locator(".catalog-fields tbody tr").count()==46
+            capture("catalog-asc-facility-state")
+            page.locator("input[name=catalog_q]").fill("no-match-asc-factual-fixture")
+            page.get_by_role("button",name="Apply ASC/IPF filters",exact=True).click()
+            assert result.get_by_role("button",name="Export matching ASC/IPF source records",exact=True).is_disabled()
+            abad="**/web/cms-held-factual-asc/shards/"+asck+"-unmatched-"+ascstate+".json?*"
+            page.route(abad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("error")
+            page.unroute(abad)
             page.goto(BASE+"#hospital-catalog-quality?"+urlencode({"kind":ck,"state":cunmatched[0][2][-2:]}));ready("hospital-catalog-quality")
             result=page.locator("#catalog-research-results")
             page.locator("input[name=catalog_q]").fill(cunmatched[0][1][cfields[ck].index("Facility ID")])
@@ -1691,7 +1735,7 @@ try:
             assert page.locator("#hospital-catalog-quality[data-ready=error]").count()==1
             assert page.locator("#hospital-payment[data-ready=true]").count()==1
             page.unroute(bad)
-            cchecks.append({"width":width,"four_research_scopes":True,"full_population_exports":True,"all_source_fields":True,"unmatched_not_linked":True,"dossier_export_and_corrupt_shard_isolated":True})
+            cchecks.append({"width":width,"five_research_scopes":True,"asc_facility_state_export":True,"asc_withheld_npi":True,"asc_corrupt_shard_rejected":True,"full_population_exports":True,"all_source_fields":True,"unmatched_not_linked":True,"dossier_export_and_corrupt_shard_isolated":True})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
