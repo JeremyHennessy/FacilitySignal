@@ -7,8 +7,8 @@
   "general_verification_run": 47163679776,
   "artifact_id": 15755945475,
   "artifact_sha256_reported": "d852d35fd4ed7a94ef7e526b29ee494da5ba9e845cb5e7446a36fe08440068bf",
-  "artifact_independent_rehash": false,
-  "evidence_basis": "Actual workflow log qualification JSON and GitHub artifact digest metadata; no independent ZIP byte rehash.",
+  "artifact_independent_rehash": true,
+  "evidence_basis": "Actual downloaded artifact ZIP independently SHA-256 verified and parsed; aggregate values reconciled to recorded workflow receipt. Source workbook itself not independently downloaded or rehashed in this review.",
   "qualification": {
     "azure_writes": 0,
     "blank_rows": 0,
@@ -85,5 +85,8 @@
     "source_scope": "CLIA 2567",
     "source_scoped_event_keys": 82873,
     "status": "STRUCTURED_CONTRACT_QUALIFIED"
-  }
+  },
+  "artifact_sha256_independent": "d852d35fd4ed7a94ef7e526b29ee494da5ba9e845cb5e7446a36fe08440068bf",
+  "artifact_zip_bytes": 1055,
+  "independent_review_url": "https://github.com/JeremyHennessy/FacilitySignal/pull/504#issuecomment-7386793374"
 }
