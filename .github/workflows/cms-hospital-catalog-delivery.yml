@@ -1,0 +1,121 @@
+name: CMS hospital structured catalog Blob delivery
+on:
+  pull_request:
+    paths:
+      - scripts/extend_hospital_catalog_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - scripts/build_cms_hospital_catalog_candidate.py
+      - tests/test_hospital_catalog_delivery.py
+      - research/cms_hospital_catalog_receipts_20261202.json
+      - research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json
+      - .github/workflows/cms-hospital-catalog-delivery.yml
+  push:
+    branches: [main, quality/cms-hospital-catalog-delivery-20261202]
+    paths:
+      - scripts/extend_hospital_catalog_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - scripts/build_cms_hospital_catalog_candidate.py
+      - tests/test_hospital_catalog_delivery.py
+      - research/cms_hospital_catalog_receipts_20261202.json
+      - research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json
+      - .github/workflows/cms-hospital-catalog-delivery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-hospital-catalog-delivery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5d8c2dc538793dd8398373ad11f0b9c7f153ee86
+          path: _qualified_hospital_catalog
+          sparse-checkout: web/cms-hospital-catalog
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_hospital_catalog_delivery.py -v
+      - run: |
+          test "$(git -C _qualified_hospital_catalog rev-parse HEAD)" = 5d8c2dc538793dd8398373ad11f0b9c7f153ee86
+          python -m scripts.build_cms_hospital_catalog_candidate --family catalog --verify _qualified_hospital_catalog/web/cms-hospital-catalog
+          test "$(sha256sum _qualified_hospital_catalog/web/cms-hospital-catalog/manifest.json | cut -d' ' -f1)" = 82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5d8c2dc538793dd8398373ad11f0b9c7f153ee86
+          path: _qualified_hospital_catalog
+          sparse-checkout: web/cms-hospital-catalog
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive exact verified candidate using existing delivery release
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          test "$(git -C _qualified_hospital_catalog rev-parse HEAD)" = 5d8c2dc538793dd8398373ad11f0b9c7f153ee86
+          python -m scripts.extend_hospital_catalog_delivery --publish _qualified_hospital_catalog/web/cms-hospital-catalog --output "$RUNNER_TEMP/extended-delivery" --receipt "$RUNNER_TEMP/hospital-catalog-delivery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-catalog-delivery
+          path: ${{ runner.temp }}/hospital-catalog-delivery.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: hospital-catalog-delivery
+          path: ${{ runner.temp }}/hospital-catalog-pin
+      - name: Fresh runner restore and full literal parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"])/"hospital-catalog-pin/hospital-catalog-delivery.json";x=json.loads(p.read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.extend_hospital_catalog_delivery --restore "$RELEASE" --output "$RUNNER_TEMP/hospital-catalog-restored" --receipt "$RUNNER_TEMP/hospital-catalog-delivery-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"hospital-catalog-pin/hospital-catalog-delivery.json").read_text());b=json.loads((p/"hospital-catalog-delivery-readback.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards","catalog_manifest_sha256","catalog_source_rows","catalog_dataset_count"));assert b["prior_seventeen_zip_hashes_unchanged"] and b["status"]=="PASS" and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-catalog-delivery-readback
+          path: ${{ runner.temp }}/hospital-catalog-delivery-readback.json
+          if-no-files-found: error
+          retention-days: 30
