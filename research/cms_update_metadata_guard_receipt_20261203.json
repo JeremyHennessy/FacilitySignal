@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Aggregate-only guard evidence. No source literals, no field hold lifted, no public promotion.",
+  "source_commit": "3ae1fda9dc0cb06821a147c138dcbfbcdafe0188",
+  "workflow_run": 47115877442,
+  "job_id": 144286792531,
+  "artifact_id": 15726065984,
+  "artifact_sha256": "573eb0f4b31399341e9b7b94b18fbcba1deab27248212d6a4e0b1441feb79c88",
+  "independent_artifact_byte_rehash": true,
+  "rows": 1305,
+  "field_guard_counts": {
+    "date": {
+      "fail": 0,
+      "pass": 1305
+    },
+    "filename": {
+      "fail": 72,
+      "pass": 1233
+    },
+    "location": {
+      "fail": 18,
+      "pass": 1287
+    }
+  },
+  "whole_guard_counts": {
+    "fail": 90,
+    "pass": 1215
+  },
+  "filename_failure_reason_counts": {
+    "character_colon": 72,
+    "disallowed_character": 72
+  },
+  "reason_counts_may_overlap": true,
+  "source_sha256": "7c5d19a3fe5c3b4c77aa790e70e555b369e40b88b31214243050c71869b493d0",
+  "private_literal_sha256": "358bbb291b18349e749832f45e6877ff8131913a3fc5cc83ca0df0f6a84441bb",
+  "projection_sha256": "53fd2eeacfee7d8df2a71788df117fa15753604d0fa61e2ab90eae83f4e1f7fa",
+  "candidate_guard_changed": false,
+  "hold_lifted": false,
+  "public_promotion": false,
+  "publisher_downloads": 0,
+  "azure_writes": 0
+}
