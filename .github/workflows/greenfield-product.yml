@@ -111,8 +111,8 @@ jobs:
           if test -e web/cms-held-factual-asc; then test -d web/cms-held-factual-asc; python -m scripts.build_cms_held_factual_candidate --family asc --verify web/cms-held-factual-asc --receipt "$RUNNER_TEMP/asc-factual-candidate.json"; fi
           if test -e web/cms-hospital-remaining-structured || test -e web/cms-hospital-remaining-vha || test -e web/cms-update-cells; then
             test -d web/cms-hospital-remaining-structured && test -d web/cms-hospital-remaining-vha && test -d web/cms-update-cells
-            python -m scripts.build_cms_hospital_remaining_candidate --family structured --verify web/cms-hospital-remaining-structured --receipt "$RUNNER_TEMP/final-structured-candidate.json"
-            python -m scripts.build_cms_hospital_remaining_candidate --family vha --verify web/cms-hospital-remaining-vha --receipt "$RUNNER_TEMP/final-vha-candidate.json"
+            python -m scripts.build_cms_hospital_remaining_candidate --family structured --verify web/cms-hospital-remaining-structured
+            python -m scripts.build_cms_hospital_remaining_candidate --family vha --verify web/cms-hospital-remaining-vha
             python -m scripts.build_cms_update_cell_candidate --verify web/cms-update-cells --receipt "$RUNNER_TEMP/final-update-candidate.json"
           fi
       - run: python scripts/stamp_greenfield_assets.py
