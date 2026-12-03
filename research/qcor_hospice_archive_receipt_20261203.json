@@ -1,0 +1,423 @@
+{
+  "format_version": 1,
+  "source_commit": "238e8624ccb74a129505ff4b349b03d29efb2090",
+  "workflow_run": 47174096121,
+  "archive_job": 144495399171,
+  "readback_job": 144496094506,
+  "archive_artifact": {
+    "id": 15760680592,
+    "bytes": 2422,
+    "sha256": "6f65994499b69a618377fe7aa4cbaab2d89665f0c3c3a3e1585113047dd38d37"
+  },
+  "readback_artifact": {
+    "id": 15759601757,
+    "bytes": 2424,
+    "sha256": "e01614e155cb337a87d1ed52762b73793b7b843a560f31e36c503a318ce92985"
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_parity": true,
+  "archive": {
+    "independent_sqlite_reconciliation": true,
+    "public_promotion": false,
+    "publisher_downloads": 1,
+    "receipt": {
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+      "base_release": "bootstrap-45845760984-1",
+      "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+      "files": [
+        {
+          "bytes": 18231296,
+          "path": "projection.sqlite3",
+          "sha256": "e3e11ad268226736fef0c1ff000714676a4e8de52da75679e272b0f9f9edb81d"
+        },
+        {
+          "bytes": 13353,
+          "path": "audit.json",
+          "sha256": "f4c9f5e490ad08f6c5b57c034b2a43d08f437ae31309c0a67a90e7a9e5884faf"
+        }
+      ],
+      "format_version": 1,
+      "inventory": {
+        "files": 2,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 2
+        }
+      },
+      "key": "cms-qcor-hospice-posted-deficiencies",
+      "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-hospice-posted-deficiencies/v1/a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6/files",
+      "projector_version": 1,
+      "public_promotion": false,
+      "publisher": {
+        "bytes": 38702621,
+        "dictionary_review_run": 47168644296,
+        "dictionary_sha256": "0d47d1ee2032b470e9c037917478981bc1db442fe9fd4dace7a8285ed2657616",
+        "kind": "qcor_hospice_posted_deficiencies",
+        "original_header_sha256": "e02793c0d70e0dcfc360aec89f098c12bdd5644b411f911158f1b6a9ef2cbdc0",
+        "projected_rows_sha256": "b9e35f080e91ea7c68abc4ab5e71457bf662b8132622cc0c05d8e55c4300c7ec",
+        "projection_schema": 1,
+        "report_url": "https://qcor.cms.gov/hosp_surveys/Hospice_Survey_Reports",
+        "retrieved_at": "2026-12-03T18:29:00.284994+00:00",
+        "sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+        "source_use_scope": "Public official factual structured fields; private bounded projection; public reuse pending.",
+        "source_workbook_retained": false,
+        "structural_qualification_run": 47167328014,
+        "url": "https://qcor.cms.gov/documents/Hospice%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx"
+      },
+      "reuse_review": "pending",
+      "sha256_readback": true,
+      "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+      "status": "COMPLETE",
+      "summary": {
+        "confirmed_facility_associations": 0,
+        "confirmed_property_links": 0,
+        "field_states": {
+          "certification_status": {
+            "blank": 56485,
+            "qualified": 32556
+          },
+          "deficiency_tag": {
+            "blank": 5361,
+            "qualified": 83680
+          },
+          "immediate_jeopardy": {
+            "blank": 9654,
+            "qualified": 79387
+          },
+          "reported_ccn": {
+            "pending": 1378,
+            "qualified": 68492,
+            "unqualified_literal": 19171
+          },
+          "reported_state": {
+            "qualified": 89041
+          },
+          "survey_authority": {
+            "qualified": 89041
+          },
+          "survey_end_date": {
+            "qualified": 89041
+          },
+          "survey_event": {
+            "qualified": 76238,
+            "unqualified_literal": 12803
+          },
+          "survey_type": {
+            "qualified": 86145,
+            "unqualified_literal": 2896
+          },
+          "survey_visit": {
+            "blank": 56485,
+            "qualified": 32556
+          },
+          "tag_level": {
+            "blank": 5302,
+            "qualified": 83739
+          }
+        },
+        "held_original_column_ordinals": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          15,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "projected_columns": [
+          "source_ordinal",
+          "reported_ccn",
+          "reported_ccn_status",
+          "reported_state",
+          "reported_state_status",
+          "certification_status",
+          "certification_status_status",
+          "survey_authority",
+          "survey_authority_status",
+          "survey_type",
+          "survey_type_status",
+          "survey_end_date",
+          "survey_end_date_status",
+          "survey_event",
+          "survey_event_status",
+          "survey_visit",
+          "survey_visit_status",
+          "deficiency_tag",
+          "deficiency_tag_status",
+          "tag_level",
+          "tag_level_status",
+          "immediate_jeopardy",
+          "immediate_jeopardy_status",
+          "row_kind"
+        ],
+        "projected_rows_sha256": "b9e35f080e91ea7c68abc4ab5e71457bf662b8132622cc0c05d8e55c4300c7ec",
+        "public_promotion": false,
+        "qualified_literal_domains": {
+          "certification_status": {
+            "Certified": 27649,
+            "Terminated": 4907
+          },
+          "immediate_jeopardy": {
+            "No": 79093,
+            "Yes": 294
+          },
+          "survey_authority": {
+            "ACHC": 27631,
+            "CHAP": 12536,
+            "State Agency": 32556,
+            "TJC": 16318
+          },
+          "survey_type": {
+            "Complaint": 10790,
+            "Focused Infection Control": 10,
+            "Follow-Up": 3450,
+            "Initial": 9169,
+            "Initial Certification": 273,
+            "Initial with CCN": 6669,
+            "Initial with CCN Follow-Up": 207,
+            "Other-Fed": 99,
+            "Reaccreditation": 36248,
+            "Recertification": 19230
+          },
+          "tag_level": {
+            "Condition": 4209,
+            "Memo": 11894,
+            "Standard": 67636
+          }
+        },
+        "qualified_reported_ccn_state_contexts": 5602,
+        "qualified_source_scoped_event_keys": 12075,
+        "retained_narratives": 0,
+        "row_kinds": {
+          "memo": 11894,
+          "no_tag_reported": 5361,
+          "nonmemo_tag": 71786
+        },
+        "scope": "Historical posted hospice deficiency survey observations, 2021-10 through 2026-09. Dictionary-qualified structured roles only; unrecognized literals held with field status. Survey visit number is sequential, not proof of correction. Pending/unknown CCN not merged. AO and state agency scopes kept distinct. Reported certification status as of September 30, 2026 only, state-agency scope. Memo and no-tag rows not citations. No current compliance, confirmed provider/property identity, narrative or public redistribution.",
+        "source_observations": 89041,
+        "source_rows_removed_as_duplicates": 0,
+        "stored_rows": 89041,
+        "survey_date_max": "2026-09-30",
+        "survey_date_min": "2021-10-01"
+      },
+      "total_bytes": 18244649
+    },
+    "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+    "status": "PASS"
+  },
+  "independent_readback": {
+    "independent_sqlite_reconciliation": true,
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt": {
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+      "base_release": "bootstrap-45845760984-1",
+      "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+      "files": [
+        {
+          "bytes": 18231296,
+          "path": "projection.sqlite3",
+          "sha256": "e3e11ad268226736fef0c1ff000714676a4e8de52da75679e272b0f9f9edb81d"
+        },
+        {
+          "bytes": 13353,
+          "path": "audit.json",
+          "sha256": "f4c9f5e490ad08f6c5b57c034b2a43d08f437ae31309c0a67a90e7a9e5884faf"
+        }
+      ],
+      "format_version": 1,
+      "inventory": {
+        "files": 2,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 2
+        }
+      },
+      "key": "cms-qcor-hospice-posted-deficiencies",
+      "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-hospice-posted-deficiencies/v1/a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6/files",
+      "projector_version": 1,
+      "public_promotion": false,
+      "publisher": {
+        "bytes": 38702621,
+        "dictionary_review_run": 47168644296,
+        "dictionary_sha256": "0d47d1ee2032b470e9c037917478981bc1db442fe9fd4dace7a8285ed2657616",
+        "kind": "qcor_hospice_posted_deficiencies",
+        "original_header_sha256": "e02793c0d70e0dcfc360aec89f098c12bdd5644b411f911158f1b6a9ef2cbdc0",
+        "projected_rows_sha256": "b9e35f080e91ea7c68abc4ab5e71457bf662b8132622cc0c05d8e55c4300c7ec",
+        "projection_schema": 1,
+        "report_url": "https://qcor.cms.gov/hosp_surveys/Hospice_Survey_Reports",
+        "retrieved_at": "2026-12-03T18:29:00.284994+00:00",
+        "sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+        "source_use_scope": "Public official factual structured fields; private bounded projection; public reuse pending.",
+        "source_workbook_retained": false,
+        "structural_qualification_run": 47167328014,
+        "url": "https://qcor.cms.gov/documents/Hospice%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx"
+      },
+      "reuse_review": "pending",
+      "sha256_readback": true,
+      "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+      "status": "COMPLETE",
+      "summary": {
+        "confirmed_facility_associations": 0,
+        "confirmed_property_links": 0,
+        "field_states": {
+          "certification_status": {
+            "blank": 56485,
+            "qualified": 32556
+          },
+          "deficiency_tag": {
+            "blank": 5361,
+            "qualified": 83680
+          },
+          "immediate_jeopardy": {
+            "blank": 9654,
+            "qualified": 79387
+          },
+          "reported_ccn": {
+            "pending": 1378,
+            "qualified": 68492,
+            "unqualified_literal": 19171
+          },
+          "reported_state": {
+            "qualified": 89041
+          },
+          "survey_authority": {
+            "qualified": 89041
+          },
+          "survey_end_date": {
+            "qualified": 89041
+          },
+          "survey_event": {
+            "qualified": 76238,
+            "unqualified_literal": 12803
+          },
+          "survey_type": {
+            "qualified": 86145,
+            "unqualified_literal": 2896
+          },
+          "survey_visit": {
+            "blank": 56485,
+            "qualified": 32556
+          },
+          "tag_level": {
+            "blank": 5302,
+            "qualified": 83739
+          }
+        },
+        "held_original_column_ordinals": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          15,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "projected_columns": [
+          "source_ordinal",
+          "reported_ccn",
+          "reported_ccn_status",
+          "reported_state",
+          "reported_state_status",
+          "certification_status",
+          "certification_status_status",
+          "survey_authority",
+          "survey_authority_status",
+          "survey_type",
+          "survey_type_status",
+          "survey_end_date",
+          "survey_end_date_status",
+          "survey_event",
+          "survey_event_status",
+          "survey_visit",
+          "survey_visit_status",
+          "deficiency_tag",
+          "deficiency_tag_status",
+          "tag_level",
+          "tag_level_status",
+          "immediate_jeopardy",
+          "immediate_jeopardy_status",
+          "row_kind"
+        ],
+        "projected_rows_sha256": "b9e35f080e91ea7c68abc4ab5e71457bf662b8132622cc0c05d8e55c4300c7ec",
+        "public_promotion": false,
+        "qualified_literal_domains": {
+          "certification_status": {
+            "Certified": 27649,
+            "Terminated": 4907
+          },
+          "immediate_jeopardy": {
+            "No": 79093,
+            "Yes": 294
+          },
+          "survey_authority": {
+            "ACHC": 27631,
+            "CHAP": 12536,
+            "State Agency": 32556,
+            "TJC": 16318
+          },
+          "survey_type": {
+            "Complaint": 10790,
+            "Focused Infection Control": 10,
+            "Follow-Up": 3450,
+            "Initial": 9169,
+            "Initial Certification": 273,
+            "Initial with CCN": 6669,
+            "Initial with CCN Follow-Up": 207,
+            "Other-Fed": 99,
+            "Reaccreditation": 36248,
+            "Recertification": 19230
+          },
+          "tag_level": {
+            "Condition": 4209,
+            "Memo": 11894,
+            "Standard": 67636
+          }
+        },
+        "qualified_reported_ccn_state_contexts": 5602,
+        "qualified_source_scoped_event_keys": 12075,
+        "retained_narratives": 0,
+        "row_kinds": {
+          "memo": 11894,
+          "no_tag_reported": 5361,
+          "nonmemo_tag": 71786
+        },
+        "scope": "Historical posted hospice deficiency survey observations, 2021-10 through 2026-09. Dictionary-qualified structured roles only; unrecognized literals held with field status. Survey visit number is sequential, not proof of correction. Pending/unknown CCN not merged. AO and state agency scopes kept distinct. Reported certification status as of September 30, 2026 only, state-agency scope. Memo and no-tag rows not citations. No current compliance, confirmed provider/property identity, narrative or public redistribution.",
+        "source_observations": 89041,
+        "source_rows_removed_as_duplicates": 0,
+        "stored_rows": 89041,
+        "survey_date_max": "2026-09-30",
+        "survey_date_min": "2021-10-01"
+      },
+      "total_bytes": 18244649
+    },
+    "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+    "status": "PASS"
+  }
+}
