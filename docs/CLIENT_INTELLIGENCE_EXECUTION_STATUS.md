@@ -2,6 +2,19 @@
 
 **Overall: OPEN.** This index supplements the master rolling register, source/field completeness register and immutable receipts; it is not a substitute for them. Update after every meaningful execution checkpoint. Preserve previous checkpoints below or link to their immutable evidence. Read current main and actual workflow results before relying on any status.
 
+## Current reconciled checkpoint — 2026-12-03 22:32+ UTC
+
+**Overall OPEN.** Main at observation `39ec602fc2dd1604e1409299d969f49dda2943fc`; canonical client candidate #525 exact `5581166310403ada8b80a63089cae74afc67fac2` merged after automated and scoped visual review. Guarded exact-main deployment [47218301565](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47218301565) preparing; do not move main during guard or assert live until actual screenshots inspected. Prior known production `f95cca83e5accdef14ef89a713b29f73c4259b9c` and verified 23-pack release retained. Root stays compatibility/recovery, 27-route migration OPEN.
+
+| Workstream | Evidence-backed state | Next executable action |
+| --- | --- | --- |
+| CI-P0 | Existing scoped 77-dataset hospital acceptance retained; prior 23-pack guard 47199707515 PASS, exact live artifact independently rehashed. | Inspect new actual guarded release at all seven widths, no claim yet. |
+| CI-P1 | HHA archive/readback 47207327486 independently rehashed and matching receipts; HHA association 47211673976 PASS, all 134,770 observations reconciled; 118,557 dual candidates, 9,104 registry-only, 7,109 neither. Hospice private factual review 47207165345 independently rehashed, 78,509 eligible review rows and 10,532 held. | HHA exact source field enrichment candidate; hospice separate field/reuse review, immutable public projection and native app. No public promotion. |
+| CI-P2–P3 | Canonical #525 exact candidate 47209520557 PASS, 2,090 layout checks, 1,445 screenshots; all 42 new screenshots reviewed at 390/768/1024/1440/1920/2560/3440. | Guarded deployment/live visual acceptance; preserve existing detailed routes and legacy compatibility; narrow primary nav discoverability/keyboard refinement and route parity. |
+| CI-P4–P5 | OPEN | Continue historical, cross-category and full processed source/field utilization under original mandate. |
+
+Actual prior live artifact 15775610947 (230,037,035 bytes), independently rehashed SHA256 `23186b8bd9c224f65f14a2a7ab69c31ddae4bc69815544a3c9609b9c85b9f51e`; candidate artifact 15777457510 (149,571,237 bytes), SHA256 `ced7d737d049ede9977e47231f7f2eb2d6580e9a887009422be05adfe9c9e05c`. 1,403 common product screenshot filenames, 55 CRC equal, 1,348 different; all 42 new feature screenshots and representative 390/1440/2560 live/candidate pairs for facility, hospital finding, nursing finding, CLIA, directory and landscape inspected. No material regression observed in reviewed areas; not an exhaustive per-image manual review. New mobile nav requires horizontal scrolling. Exact main guard and actual release not yet accepted. HHA receipt pins: `research/qcor_hha_current_verified_association_20261203.json`; hospice artifact 15775151708 SHA256 `c569b3bfd703337b49cee61020bb00f3933e1d4a9f50f7f39c19c28ca90085cb`. HHA enrichment candidate: `docs/QCOR_HHA_CURRENT_ENRICHED_20261203.md` (no acquisition/publication yet).
+
 ## Latest checkpoint — 2026-12-03 (19:42+ UTC evidence window)
 
 **Overall OPEN.** Main at observation `90049b48a0b2aafbba2ef8f244c5242ccb3f6de0`, main verification 47187027587 PASS; actual public serving source remains the independently accepted hospital release `30dd78dc698a2e0a1ddae286f17db5dcc88bf26d`, original 22-pack release `242d74c8b082dff275da926d47a376e5d6e5b9d204b01d38229066c8ce0e63bf`. Do not confuse main or private delivery with actual public deployment. Existing approved CSS, source holds, current scoped 77-dataset acceptance and recovery path preserved.
