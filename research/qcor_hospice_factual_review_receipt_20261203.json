@@ -1,0 +1,218 @@
+{
+  "format_version": 1,
+  "source_commit": "573310df93a18ae53900420d6e2c016dc026b931",
+  "workflow_run": 47207165345,
+  "job_id": 144614648045,
+  "artifact": {
+    "id": 15775151708,
+    "sha256": "c569b3bfd703337b49cee61020bb00f3933e1d4a9f50f7f39c19c28ca90085cb",
+    "independently_rehashed": true
+  },
+  "result": {
+    "association_rows_sha256": "fea10038bfff58b993782600377fc82df1a446c3367d413220ca223ebcaac7dd",
+    "azure_writes": 0,
+    "candidate_rows_sha256": "f9891ea4eb58db53c4951b108e371dc3a3a922ff4965220f778d2d633d7c4569",
+    "confirmed_facility_associations": 0,
+    "confirmed_property_links": 0,
+    "directory_association_states": {
+      "conflicting_source_state": 3,
+      "hospice_directory_candidate": 67089,
+      "no_hospice_directory_candidate": 10226,
+      "source_outside_hospice_range": 36,
+      "source_pending": 1125,
+      "source_reported_state_conflict": 10,
+      "source_unqualified_shape": 20
+    },
+    "disclosure_dispositions_sha256": "44d6ad628144272fee464aa2df6d588ff5fef600658a27af478ae5739ccebb74",
+    "eligible_conflicting_or_unqualified_identity_literals_held": 13,
+    "eligible_dispositions": {
+      "posted_ao_factual_review_candidate": 45953,
+      "posted_state_agency_factual_review_candidate": 32556
+    },
+    "eligible_review_observations": 78509,
+    "field_presence": {
+      "ccn_prefix_state": {
+        "null": 1181,
+        "retained": 77328
+      },
+      "ccn_qualification": {
+        "retained": 78509
+      },
+      "certification_status": {
+        "null": 45953,
+        "retained": 32556
+      },
+      "certification_status_status": {
+        "retained": 78509
+      },
+      "cfr_literal": {
+        "null": 17697,
+        "retained": 60812
+      },
+      "cfr_literal_status": {
+        "retained": 78509
+      },
+      "deficiency_tag": {
+        "null": 4780,
+        "retained": 73729
+      },
+      "deficiency_tag_status": {
+        "retained": 78509
+      },
+      "directory_association_state": {
+        "retained": 78509
+      },
+      "directory_candidate": {
+        "null": 11420,
+        "retained": 67089
+      },
+      "disclosure_eligibility": {
+        "retained": 78509
+      },
+      "event_literal": {
+        "null": 267,
+        "retained": 78242
+      },
+      "event_literal_status": {
+        "retained": 78509
+      },
+      "immediate_jeopardy": {
+        "null": 9570,
+        "retained": 68939
+      },
+      "immediate_jeopardy_status": {
+        "retained": 78509
+      },
+      "qualified_ccn_literal": {
+        "null": 1194,
+        "retained": 77315
+      },
+      "registry_association_state": {
+        "retained": 78509
+      },
+      "registry_candidate": {
+        "null": 1201,
+        "retained": 77308
+      },
+      "reported_ccn_status": {
+        "retained": 78509
+      },
+      "reported_state": {
+        "retained": 78509
+      },
+      "reported_state_status": {
+        "retained": 78509
+      },
+      "row_kind": {
+        "retained": 78509
+      },
+      "source_ordinal": {
+        "retained": 78509
+      },
+      "survey_authority": {
+        "retained": 78509
+      },
+      "survey_authority_status": {
+        "retained": 78509
+      },
+      "survey_end_date": {
+        "retained": 78509
+      },
+      "survey_end_date_status": {
+        "retained": 78509
+      },
+      "survey_event": {
+        "null": 10843,
+        "retained": 67666
+      },
+      "survey_event_status": {
+        "retained": 78509
+      },
+      "survey_type": {
+        "null": 2896,
+        "retained": 75613
+      },
+      "survey_type_status": {
+        "retained": 78509
+      },
+      "survey_visit": {
+        "null": 45953,
+        "retained": 32556
+      },
+      "survey_visit_status": {
+        "retained": 78509
+      },
+      "tag_level": {
+        "null": 4750,
+        "retained": 73759
+      },
+      "tag_level_status": {
+        "retained": 78509
+      }
+    },
+    "held_dispositions": {
+      "held_ao_before_2022_10_01": 10532
+    },
+    "held_observations": 10532,
+    "projected_fields": [
+      "source_ordinal",
+      "reported_ccn_status",
+      "qualified_ccn_literal",
+      "ccn_prefix_state",
+      "ccn_qualification",
+      "reported_state",
+      "reported_state_status",
+      "certification_status",
+      "certification_status_status",
+      "survey_authority",
+      "survey_authority_status",
+      "survey_type",
+      "survey_type_status",
+      "survey_end_date",
+      "survey_end_date_status",
+      "survey_event",
+      "survey_event_status",
+      "survey_visit",
+      "survey_visit_status",
+      "deficiency_tag",
+      "deficiency_tag_status",
+      "tag_level",
+      "tag_level_status",
+      "immediate_jeopardy",
+      "immediate_jeopardy_status",
+      "row_kind",
+      "event_literal",
+      "event_literal_status",
+      "cfr_literal",
+      "cfr_literal_status",
+      "disclosure_eligibility",
+      "directory_association_state",
+      "directory_candidate",
+      "registry_association_state",
+      "registry_candidate"
+    ],
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "registry_association_states": {
+      "conflicting_source_state": 3,
+      "iqies_hospice_registry_candidate": 77308,
+      "no_iqies_candidate": 7,
+      "source_outside_hospice_range": 36,
+      "source_pending": 1125,
+      "source_reported_state_conflict": 10,
+      "source_unqualified_shape": 20
+    },
+    "retained_public_rows": 0,
+    "reuse_review": "pending",
+    "row_kinds": {
+      "memo": 11894,
+      "no_tag_reported": 4780,
+      "nonmemo_tag": 61835
+    },
+    "scope": "Private factual review candidate, no public approval: exact eligible posted SA/AO hospice observations only; pre-cutoff AO and unresolved rows remain private. Preserve source ordinal, original/opaque event semantics, exact reported fields and value states, qualified historical candidate associations. No names, addresses, generic descriptions, narratives, inferred correction or current compliance.",
+    "source_observations": 89041,
+    "source_projection_sha256": "e423b243e8f064ee764170c6052b534c2ce966b6344290db1dc92590f3136b00",
+    "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+    "status": "FACTUAL_REVIEW_CANDIDATE_QUALIFIED"
+  }
+}
