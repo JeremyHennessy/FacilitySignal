@@ -13,8 +13,9 @@ import json
 from pathlib import Path
 import re
 import tempfile
-from urllib.parse import urljoin
+from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError, URLError
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -98,6 +99,79 @@ def resolve_links(raw):
     require(all(p.found[k] == {v} for k, v in LINKS.items()),
             "publisher workbook/dictionary link changed or ambiguous")
     return dict(LINKS)
+
+
+def canonical_pinned_link(value):
+    # Diagnostic only. Never navigate to an extracted alternate URL.
+    try:
+        p = urlsplit(value)
+        if (p.scheme != "https" or p.netloc != "qcor.cms.gov" or
+                p.query or p.fragment or re.search(r"%(?![0-9a-fA-F]{2})", p.path)):
+            return None
+        path = quote(unquote(p.path, errors="strict"), safe="/")
+        canonical = "https://qcor.cms.gov" + path
+        return canonical if canonical in LINKS.values() else None
+    except (UnicodeError, ValueError):
+        return None
+
+
+def diagnose_links(raw):
+    require(0 < len(raw) <= LIMITS[REPORT], "report page bound")
+    p = PublisherLinks()
+    p.feed(raw.decode("utf-8", errors="strict"))
+    p.close()
+    return {key: {
+        "distinct_candidates": len(values),
+        "literal_exact": values == {LINKS[key]},
+        "canonical_exact": bool(values) and
+            {canonical_pinned_link(v) for v in values} == {LINKS[key]},
+    } for key, values in p.found.items()}
+
+
+def report_diagnostic():
+    result = {"status": "OPEN", "publisher_report_url": REPORT,
+              "publisher_report_requests": 1, "publisher_workbook_downloads": 0,
+              "publisher_dictionary_downloads": 0, "azure_writes": 0,
+              "retained_row_level_records": 0, "public_promotion": False}
+    try:
+        with request(REPORT, "text/html") as response:
+            result.update(http_status=response.status,
+                          exact_final_url=response.geturl() == REPORT,
+                          response_is_html=response.headers.get_content_type() == "text/html")
+            if (response.status != 200 or not result["exact_final_url"]
+                    or not result["response_is_html"]):
+                result["disposition"] = "unexpected_report_response"
+                return result
+            raw = response.read(LIMITS[REPORT] + 1)
+        result["report_bytes"] = len(raw)
+        if not 0 < len(raw) <= LIMITS[REPORT]:
+            result["disposition"] = "report_byte_bound"
+            return result
+        result["report_sha256"] = hashlib.sha256(raw).hexdigest()
+        try:
+            result["links"] = diagnose_links(raw)
+        except UnicodeError:
+            result["disposition"] = "utf8_decode_failed"
+            return result
+        if all(v["literal_exact"] for v in result["links"].values()):
+            result["disposition"] = "literal_links_exact"
+            result["status"] = "REPORT_DIAGNOSTIC_COMPLETE"
+        elif all(v["canonical_exact"] for v in result["links"].values()):
+            result["disposition"] = "path_encoding_only"
+            result["status"] = "REPORT_DIAGNOSTIC_COMPLETE"
+        else:
+            result["disposition"] = "link_contract_unresolved"
+        return result
+    except HTTPError as exc:
+        result["http_status"] = exc.code
+        result["disposition"] = "http_access_denied" if exc.code in (401, 403, 429) else "http_error"
+        return result
+    except URLError:
+        result["disposition"] = "transport_error"
+        return result
+    except Exception:
+        result["disposition"] = "unclassified_report_failure"
+        return result
 
 
 def request(url, accept):
@@ -298,9 +372,17 @@ def inspect(workbook,dictionary):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--audit",type=Path,required=True)
+    p.add_argument("--report-diagnostic",action="store_true")
     args=p.parse_args()
     require(not args.audit.exists() and not args.audit.resolve().is_relative_to(ROOT),
             "fresh external audit path required")
+    if args.report_diagnostic:
+        result=report_diagnostic()
+        with args.audit.open("x",encoding="utf-8") as f:
+            json.dump(result,f,sort_keys=True,indent=2)
+            f.write("\n")
+        print("FACILITYSIGNAL_QCOR_HOSPICE_REPORT_DIAGNOSTIC",json.dumps(result,sort_keys=True),flush=True)
+        return
     stage="publisher_report"
     try:
         with tempfile.TemporaryDirectory(prefix="qcor-hospice-") as tmp:

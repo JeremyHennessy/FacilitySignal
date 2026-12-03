@@ -20,6 +20,16 @@ class HospiceContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             q.resolve_links(self.links()+b'<a href="/other.xlsx">Download all deficiencies in Excel</a>')
 
+    def test_diagnose_path_encoding_without_admitting_new_destination(self):
+        raw=self.links().replace(b"%20",b" ")
+        diagnostic=q.diagnose_links(raw)
+        self.assertTrue(all(v["canonical_exact"] for v in diagnostic.values()))
+        self.assertTrue(all(not v["literal_exact"] for v in diagnostic.values()))
+        self.assertIsNone(q.canonical_pinned_link(q.WORKBOOK+"?other=1"))
+        self.assertIsNone(q.canonical_pinned_link(q.WORKBOOK.replace("qcor.cms.gov","other.example")))
+        with self.assertRaises(ValueError):
+            q.resolve_links(raw)
+
     def dictionary(self,path):
         with zipfile.ZipFile(path,"w") as z:
             z.writestr("word/document.xml",f'<w:document xmlns:w="{q.W[1:-1]}"><w:body>'
