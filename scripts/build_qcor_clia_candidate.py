@@ -66,8 +66,8 @@ def validate(rows,lookup,expected,q,pin):
     pairs,actual=qual.analyze(source,lookup,len(source))
     require(all(actual[k]==expected[k] for k in actual) and archive.digest(pairs)==expected["candidate_rows_sha256"]
             and project(source,pairs)==rows,"exact linkage replay")
-    keys=("distinct_clia_identifiers","source_scoped_event_keys","row_kinds","events_with_nonmemo_tags",
-          "events_without_nonmemo_tags","reported_state_counts","survey_date_min","survey_date_max")
+    keys=("distinct_clia_identifiers","source_scoped_event_keys","row_kinds","event_keys_with_nonmemo_tags",
+          "event_keys_without_nonmemo_tags","reported_state_counts","survey_date_min","survey_date_max")
     return {"source_observations":len(rows),**{k:s[k] for k in keys},"association_states":actual["association_states"],
             "distinct_registry_candidate_ordinals":actual["distinct_registry_candidate_ordinals"],
             "confirmed_facility_associations":0,"confirmed_property_links":0,"names_addresses_narratives_retained":0}
