@@ -1,0 +1,59 @@
+name: FacilitySignal authorized current Azure prefix metadata audit
+on:
+  pull_request:
+    paths:
+      - scripts/audit_current_azure_prefix.py
+      - tests/test_current_azure_prefix_audit.py
+      - .github/workflows/current-azure-prefix-audit.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/audit_current_azure_prefix.py
+      - tests/test_current_azure_prefix_audit.py
+      - .github/workflows/current-azure-prefix-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-current-azure-prefix-audit
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_current_azure_prefix_audit.py -v
+  audit:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Stable read-only prefix metadata reconciliation
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.audit_current_azure_prefix --receipt "$RUNNER_TEMP/current-prefix-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: current-azure-prefix-audit
+          path: ${{ runner.temp }}/current-prefix-audit.json
+          if-no-files-found: error
+          retention-days: 30
