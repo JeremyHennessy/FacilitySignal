@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Eighteen-pack immutable private delivery; actual archive and fresh-runner readback logs inspected, artifact metadata checked; ZIP bytes have not been independently downloaded and rehashed in this session. Source observations overlap; no public promotion or direct Blob serving provenance.",
+  "source_commit": "0c5d07c7eca68361b4284bcd94986acd300672f7",
+  "delivery_pr": 473,
+  "staged_candidate": "5d8c2dc538793dd8398373ad11f0b9c7f153ee86",
+  "workflow_run": 47011675633,
+  "qualify_job": 143930855178,
+  "archive_job": 143931010243,
+  "readback_job": 143932498093,
+  "catalog_dataset_count": 4,
+  "catalog_source_rows": 1518,
+  "catalog_source_fields": 193,
+  "catalog_manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+  "prior_release": "11f57c321aefa95fdf398a4b2ebf06891b8d188ad2501ad6990e7048a562e162",
+  "release": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+  "receipt_sha256": "974ca4bcc4539f9da67e3ced131524eb3bb6f5e33b172a047f6da17e8f833fca",
+  "packs": 18,
+  "shards": 3202,
+  "source_observations": 3996601,
+  "payload_files": 19,
+  "payload_bytes": 57005388,
+  "prior_seventeen_zip_hashes_unchanged": true,
+  "publisher_downloads": 0,
+  "public_promotion": false,
+  "replayed_existing_release": false,
+  "archive_artifact": {
+    "id": 15674781666,
+    "sha256": "c29aab0b89f7e48f9d6c040323d8bcb42e6407f7ea7b6a43a5334036e88e344b"
+  },
+  "readback_artifact": {
+    "id": 15673948001,
+    "sha256": "44046813e21abe6c2afa4ff604cf986bf193b699f77eb11d06b6e6adf5d89563"
+  },
+  "readback_assertions": "Fresh runner restored exact release; seven shared fields equal, previous seventeen ZIP hashes unchanged, PASS and public_promotion false; workflow log and job results observed. Independent agent ZIP byte inspection still pending.",
+  "live_acceptance": false
+}
