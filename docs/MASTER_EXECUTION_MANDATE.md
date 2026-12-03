@@ -1,6 +1,11 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
-## Current execution checkpoint — 2026-12-03 19:22 UTC
+## Current execution checkpoint — 2026-12-03 19:32 UTC
+
+Read [the rolling client intelligence status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md). Overall OPEN. Scoped hospital actual acceptance completed with prior legacy portfolio anomaly not reproduced in focused actual QA 47185167688 (12 sessions, 72 inspected images, exact marker/assets/CSV); no application changes or known original cause. #517 exact CLIA append candidate da2225f6e75edc2968c0aad564faf377a0f21ae7 targeted qualification PASS; broad shared roundtrip still in progress. Preserve prior 22 pack hashes, no pointer changes; trusted archive/readback, native integration and guarded actual release remain open. Nursing candidate 47183541451 still running. Standalone greenfield 47183178808 PASS. Follow existing full completion mandate; no duplicate custodian.
+
+
+## Prior execution checkpoint — 2026-12-03 19:22 UTC
 
 Read [the rolling client intelligence status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for exact runs, SHA256 evidence, candidate refs and next executable actions. Overall OPEN: hospital finding detail is deployed and specifically verified in 28 actual sessions, but broader legacy portfolio screenshot discrepancy remains open; diagnose affected viewport captures without speculative runtime changes. CLIA 187,643-observation candidate staged at d767fe97325c81b903410b91c894fde36d9b1041, trusted run 47183574338 PASS, no new delivery writes/public promotion; next immutable append/readback then native workspace. Hospice 89,041-row enriched private archive and independent readback 47183659419 PASS; reuse/linkage/held fields remain open. Nursing #516 test-only recovery correction 258104879c042aa9c50175832c31e976321116df awaiting full candidate browser 47183541451. Preserve all controlling directives and existing source holds; no release-wide acceptance or full mandate completion claimed.
 
