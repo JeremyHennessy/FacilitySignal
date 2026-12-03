@@ -1,0 +1,279 @@
+{
+  "format_version": 1,
+  "status": "HEADER_DOMAIN_DIAGNOSTIC",
+  "source_id": "FS-032",
+  "candidate_commit": "65572e6a9ead31477751296d5f6c22498e88b8b7",
+  "workflow_run": 47200688691,
+  "artifact": {
+    "id": 15773485639,
+    "bytes": 1305,
+    "sha256": "7626010721021e758dbe83b9f862bd20dc69135cf3588b033d2986c9c1d2f705"
+  },
+  "independent_artifact_byte_rehash": true,
+  "source": {
+    "bytes": 61192557,
+    "etag": "W/\"61192557-1796159995360\"",
+    "last_modified": "Tue, 01 Dec 2026 21:19:55 GMT",
+    "report_url": "https://qcor.cms.gov/HHA_2567_Reports",
+    "retrieved_at": "2026-12-03T20:53:23.108944+00:00",
+    "sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+    "url": "https://qcor.cms.gov/documents/HHA%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx"
+  },
+  "historical_source_sha256": "a494dbdc6b25d3e96eceb3267494b950a3093ae6cc2d3fa37e700d37c1513ef9",
+  "historical_reduced_observations": 95789,
+  "header_exact_prior": false,
+  "header_sha256": "2d297ecbc7567348ac36b4f7f181d239fc1d947b277d34b8430ebc4b4079a069",
+  "original_columns": 30,
+  "header_roles": [
+    {
+      "ordinal": 1,
+      "role": "CCN"
+    },
+    {
+      "ordinal": 2,
+      "role": "Facility Name"
+    },
+    {
+      "ordinal": 3,
+      "role": "Street Address"
+    },
+    {
+      "ordinal": 4,
+      "role": "City"
+    },
+    {
+      "ordinal": 5,
+      "role": "State/Territory"
+    },
+    {
+      "ordinal": 6,
+      "role": "ZIP"
+    },
+    {
+      "ordinal": 7,
+      "role": "CMS Region"
+    },
+    {
+      "ordinal": 8,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 9,
+      "role": "Surveyed By"
+    },
+    {
+      "ordinal": 10,
+      "role": "Survey Type"
+    },
+    {
+      "ordinal": 11,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 12,
+      "role": "Survey Event ID"
+    },
+    {
+      "ordinal": 13,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 14,
+      "role": "Deficiency Tag"
+    },
+    {
+      "ordinal": 15,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 16,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 17,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 18,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 19,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 20,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 21,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 22,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 23,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 24,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 25,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 26,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 27,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 28,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 29,
+      "role": "unqualified_header_literal"
+    },
+    {
+      "ordinal": 30,
+      "role": "unqualified_header_literal"
+    }
+  ],
+  "column_presence": [
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "blank": 74969,
+      "nonblank": 59801
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "nonblank": 134770
+    },
+    {
+      "blank": 74969,
+      "nonblank": 59801
+    },
+    {
+      "blank": 8021,
+      "nonblank": 126749
+    },
+    {
+      "blank": 8021,
+      "nonblank": 126749
+    },
+    {
+      "blank": 29620,
+      "nonblank": 105150
+    },
+    {
+      "blank": 7880,
+      "nonblank": 126890
+    },
+    {
+      "blank": 7187,
+      "nonblank": 127583
+    },
+    {
+      "blank": 113033,
+      "nonblank": 21737
+    },
+    {
+      "blank": 103555,
+      "nonblank": 31215
+    },
+    {
+      "blank": 27510,
+      "nonblank": 107260
+    },
+    {
+      "blank": 129862,
+      "nonblank": 4908
+    },
+    {
+      "blank": 133864,
+      "nonblank": 906
+    },
+    {
+      "blank": 134618,
+      "nonblank": 152
+    },
+    {
+      "blank": 134741,
+      "nonblank": 29
+    },
+    {
+      "blank": 134763,
+      "nonblank": 7
+    },
+    {
+      "blank": 134768,
+      "nonblank": 2
+    },
+    {
+      "blank": 134768,
+      "nonblank": 2
+    },
+    {
+      "blank": 134769,
+      "nonblank": 1
+    },
+    {
+      "blank": 134769,
+      "nonblank": 1
+    }
+  ],
+  "core_role_mapping": {
+    "ccn": 1,
+    "event": 12,
+    "tag": 14
+  },
+  "core_mapping_complete": false,
+  "source_observations": 134770,
+  "blank_rows": 0,
+  "prior_core_guard_passed": 0,
+  "prior_core_guard_rejected": {
+    "unresolved_core_role_mapping": 134770
+  },
+  "event_shape_counts": {},
+  "publisher_report_requests": 1,
+  "publisher_workbook_requests": 1,
+  "retained_row_level_records": 0,
+  "azure_writes": 0,
+  "public_promotion": false,
+  "reuse_review": "pending"
+}
