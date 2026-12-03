@@ -134,11 +134,13 @@ def link_metadata(html):
             continue
         require(len(candidates)<20,"bounded link candidate count")
         parts=urlsplit(urljoin(REPORT,href))
+        raw_path=unquote(urlsplit(href).path,errors="strict")
+        raw_path_safe=all(segment not in (".","..") for segment in raw_path.split("/"))
         decoded=unquote(parts.path,errors="strict")
         safe_path=parts.path if re.fullmatch(r"/[A-Za-z0-9_-]{1,100}/?",parts.path) else None
         # Only publish the exact bounded path for a static official XLSX link;
         # never include arbitrary URL queries, external origins or record keys.
-        static_xlsx=parts.scheme=="https" and parts.netloc=="qcor.cms.gov" and not parts.query and not parts.fragment and len(parts.path)<=300 and bool(re.fullmatch(r"/(?:[A-Za-z0-9 _().-]+/)*[A-Za-z0-9 _().-]+\.xlsx",decoded,re.I)) and all(segment not in (".","..") for segment in decoded.split("/"))
+        static_xlsx=raw_path_safe and parts.scheme=="https" and parts.netloc=="qcor.cms.gov" and not parts.query and not parts.fragment and len(parts.path)<=300 and bool(re.fullmatch(r"/(?:[A-Za-z0-9 _().-]+/)*[A-Za-z0-9 _().-]+\.xlsx",decoded,re.I)) and all(segment not in (".","..") for segment in decoded.split("/"))
         if static_xlsx:safe_path=parts.path
         candidates.append({"caption_exact_contract":bool(re.fullmatch(r"Download full HHA 2567 dataset\s*\(Excel/XLSX\)",caption,re.I)),
             "caption_has_hha":"hha" in caption.casefold(),"caption_has_2567":"2567" in caption,
