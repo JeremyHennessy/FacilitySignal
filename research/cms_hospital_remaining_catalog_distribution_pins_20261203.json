@@ -1,0 +1,88 @@
+{
+  "format_version": 1,
+  "source_catalog_artifact": 15615936019,
+  "source_catalog_artifact_sha256": "49fc0d52be30199c03b6618f962b1d5ddf89b172aa73f63464b6531ca53137af",
+  "source_catalog_metadata_sha256": "7ffbcc3afd9e44f631a1ece3df7a0c492bdc01d42dfd54e8e5ceb0c93d6b47e8",
+  "source_catalog_run": 46901306778,
+  "source_catalog_artifact_sha256_verified": true,
+  "scope": "Eleven unresolved exact public distribution contracts extracted from the independently verified 77-dataset catalog artifact. Not acquired, archived, associated or publicly delivered.",
+  "datasets": {
+    "6qxe-iqz8": {
+      "title": "Veterans Health Administration Behavioral Health Data",
+      "id": "6qxe-iqz8",
+      "released": "2026-11-12",
+      "modified": "2026-10-19",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/0742f326b7a19b57bc01136b2cd8b7b6_1792599946/VA_IPF.csv"
+    },
+    "anxg-51lp": {
+      "title": "Maternal Health - National",
+      "id": "anxg-51lp",
+      "released": "2026-11-12",
+      "modified": "2026-10-29",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/3b8db31465ccde13863f75e79020a151_1793289945/Maternal_Health-National_2.csv"
+    },
+    "by6q-6tc4": {
+      "title": "Maternal Health - State",
+      "id": "by6q-6tc4",
+      "released": "2026-11-12",
+      "modified": "2026-10-29",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/52a494440bd6cb67fa3b9c80a53faf9d_1793289946/Maternal_Health-State_2.csv"
+    },
+    "hbf-map": {
+      "title": "Birthing Friendly Hospitals with Geocoded Addresses",
+      "id": "hbf-map",
+      "released": "2026-11-12",
+      "modified": "2026-10-26",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/e7f75e0803a17e22c4e26acf2183e622_1794017119/Birthing_Friendly_Hospitals_Geocoded.csv"
+    },
+    "muwa-iene": {
+      "title": "CMS Medicare PSI-90 and component measures - six-digit estimate dataset",
+      "id": "muwa-iene",
+      "released": "2026-11-12",
+      "modified": "2026-10-19",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/84bd78c1b4e386185bcef2af963d8cf9_1792599552/CMS_PSI_6_decimal_file.csv"
+    },
+    "nrth-mfg3": {
+      "title": "Medicare Hospital Spending by Claim",
+      "id": "nrth-mfg3",
+      "released": "2026-11-12",
+      "modified": "2026-01-26",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/1f8cde9e222d5d49f88a894bcf7a8981_1770163638/Medicare_Hospital_Spending_by_Claim.csv"
+    },
+    "ptds-r8im": {
+      "title": "Veterans Health Administration Timely and Effective Care Data",
+      "id": "ptds-r8im",
+      "released": "2026-11-12",
+      "modified": "2026-10-29",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/de674281723b58da8dd14f8c1373e7f3_1793289944/VA_TE_2.csv"
+    },
+    "s5xg-sys6": {
+      "title": "Inpatient Psychiatric Facility Quality Measure Data - National",
+      "id": "s5xg-sys6",
+      "released": "2026-11-12",
+      "modified": "2026-10-19",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/463e16600bec8c0aeb75ebfaef253ab7_1792599837/IPFQR_QualityMeasures_National.csv"
+    },
+    "tqkv-mgxq": {
+      "title": "Comprehensive Care For Joint Replacement Model - Provider Data",
+      "id": "tqkv-mgxq",
+      "released": "2026-11-12",
+      "modified": "2026-01-26",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/c1017e56164f4774560619c9020116fa_1770163562/CJR_Quality_Reporting_January_2026_Production_File.csv"
+    },
+    "uyx4-5s7f": {
+      "title": "Veterans Health Administration Provider Level Data",
+      "id": "uyx4-5s7f",
+      "released": "2026-11-12",
+      "modified": "2026-10-19",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/9cea8696850b78e02559183bd6071fd6_1792599957/Veterans_Health_Administration_Provider_Level_Data.csv"
+    },
+    "zt3q-3e1z": {
+      "title": "Rural Emergency Hospital Outpatient Imaging Efficiency - National",
+      "id": "zt3q-3e1z",
+      "released": "2026-11-12",
+      "modified": "2026-10-19",
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/400efdf48b2a73bfef6217d28bf082e3_1792600024/REH_Outpatient_Imaging_Efficiency-National.csv"
+    }
+  }
+}
