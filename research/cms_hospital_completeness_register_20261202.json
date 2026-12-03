@@ -1094,13 +1094,13 @@
       "retained_exact_literal_fields": 47,
       "facility_associations": 0,
       "unmatched_associations": 5786,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 5786,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -1117,7 +1117,6 @@
         },
         "reported_provider_keys": 5686
       },
-      "public_candidate_next": "Integrate exact delivered ASC facility research, original permitted fields and scoped exports; retain independent ASC identity and qualify actual seven-width native live gate.",
       "held_field_evidence": {
         "receipt_pin": "research/cms_hospital_held_field_profile_receipts_20261203.json",
         "workflow_run": 47101393284,
@@ -1139,9 +1138,12 @@
         "withheld_fields": [
           "NPI"
         ],
-        "live_acceptance": false,
-        "scope": "Independent immutable delivery readback; no inferred ASC-hospital, organization or property link."
-      }
+        "live_acceptance": true,
+        "scope": "Independent immutable delivery readback; no inferred ASC-hospital, organization or property link.",
+        "native_merge": "b6640ee15bff9a0483a08e00b35d304fc6c2069c",
+        "ordinary_live_run": 47137138971
+      },
+      "live_evidence_scope": "Exact permitted ASC source rows; all 5,786 accessible through native research and full-population CSV; all 46 permitted fields inspected in representative source detail at seven widths. NPI held and no hospital/organization/property link inferred."
     },
     {
       "id": "5gv4-jwyv",
@@ -4504,7 +4506,7 @@
       }
     }
   ],
-  "next": "77/77 current catalog source archive and qualified private delivery verified (22 packs, 3,532 shards, 4,125,625 overlapping source observations). 64/77 recorded native live accepted in legacy mirror; ASC PR 487 merged b6640ee15bff9a0483a08e00b35d304fc6c2069c, actual ordinary product live run 47137138971 remains unaccepted pending evidence; final twelve native candidate PR 494 awaits seven-width candidate and actual live review. Guarded ASC runtime qualification succeeded; deployment/live skipped in legacy Pages mode. Preserve field and identity holds. Historical editions, related regulatory and other source populations, consolidated inventory and direct Blob production remain open.",
+  "next": "77/77 current catalog source archives and qualified private delivery verified (22 packs). 65/77 scoped native accepted in legacy Pages mirror. PR 494 final twelve native source workspaces and 22-pack serving path awaiting exact candidate and actual production review. Preserve all field and identity holds, qualify historical/related regulatory sources, reconcile complete authorized Azure prefix and full data estate, complete direct Blob production and wider mandate.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -5361,5 +5363,67 @@
     "native_candidate_pr": 494,
     "native_candidate_head": "089464b0b02a646d5f05e63a9659a060774cd48f",
     "native_acceptance": false
+  },
+  "hospital_asc_factual_live_acceptance": {
+    "format_version": 1,
+    "status": "PASS",
+    "scope": "Ordinary product preview live acceptance of exact ASC facility source-native quality research, using legacy Pages mirror; direct Blob serving provenance not established.",
+    "native_pr": 487,
+    "tested_candidate_head": "c19a029b54d3cb83d0dbd0913edb15265ff625cf",
+    "native_merge": "b6640ee15bff9a0483a08e00b35d304fc6c2069c",
+    "candidate_run": 47133411993,
+    "ordinary_live_run": 47137138971,
+    "ordinary_live_job": 144362225691,
+    "live_artifact": {
+      "id": 15743812636,
+      "sha256": "a34996f5f53ca5ac760514b1f6e7124c6abae807678520951fc8b91f84c54afb"
+    },
+    "main_candidate_artifact": {
+      "id": 15743450741,
+      "sha256": "45477a3e8651b6d0a94974e01bb133ed6868ce94c42bcc4edfb68465e25ec374"
+    },
+    "pr_candidate_artifact": {
+      "id": 15739257842,
+      "sha256": "60d42bc869a6aabfd1335bf0cfe13c8c0eb0476f71b69d87ba24641f7fc1cf51"
+    },
+    "all_three_artifact_byte_hashes_verified": true,
+    "layout_checks": 1767,
+    "screenshots": 1234,
+    "pr_candidate_live_identical_screenshots": 1213,
+    "changed_nonfeature_screenshots": 21,
+    "new_asc_screenshots": 14,
+    "new_asc_screenshots_byte_identical": true,
+    "visual_review": "All 14 new ASC views inspected at contact-sheet scale across seven widths; all 21 changed non-feature pairs reviewed as changed-area crops. No material regression apparent at reviewed scale. Existing horizontal source-table scrolling persists at 390 px.",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "ordinary_and_utm_warm_reload": true,
+    "browser_assets": {
+      "index_html": "79e54be4e83c54c25896f6270ad48b54347702feb8a1973991465d4fea0e676c",
+      "product_css": "4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+      "product_js": "2223b993251ea83591fa2bda0d661ce29207f9f93afe1656faddda659b0bac7d"
+    },
+    "source_rows": 5786,
+    "source_fields": 47,
+    "permitted_fields": 46,
+    "withheld_fields": [
+      "NPI"
+    ],
+    "source_manifest_sha256": "7b38e0a261edb626708270843e3caf36e1ff0cacf7215d08f1d62ce7c75c0dba",
+    "qualified_source_native_identity_only": true,
+    "full_population_export_parity": true,
+    "representative_full_permitted_field_display": true,
+    "state_filter_and_empty_state": true,
+    "corrupt_shard_rejected": true,
+    "guarded_blob_prepare_run": 47137138933,
+    "guarded_blob_prepare_status": "PASS",
+    "guarded_blob_deploy_and_live": "SKIPPED; legacy Pages source mode",
+    "direct_blob_provenance": false
   }
 }
