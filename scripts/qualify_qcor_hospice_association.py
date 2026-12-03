@@ -101,7 +101,7 @@ def analyze(rows,lookup,expected,code):
     require(len(pairs)==sum(dc.values())==sum(rc.values())==sum(joint.values())==sum(ccn_counts.values())==expected,
             "all observations accounted")
     require(sum(n for k,n in joint.items() if k.startswith("directory_"))==dc["hospice_directory_candidate"]
-            and sum(n for k,n in joint.items() if k.endswith("_registry"))==rc["iqies_hospice_registry_candidate"],
+            and sum(joint[k] for k in ("directory_registry","no_directory_registry"))==rc["iqies_hospice_registry_candidate"],
             "association totals")
     return pairs,{"source_observations":expected,"ccn_qualification_counts":dict(sorted(ccn_counts.items())),
         "directory_association_states":dict(sorted(dc.items())),"registry_association_states":dict(sorted(rc.items())),
