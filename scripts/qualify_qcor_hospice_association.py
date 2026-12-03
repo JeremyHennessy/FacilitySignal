@@ -7,6 +7,7 @@ row-level output, Azure writes or public promotion.
 """
 import argparse
 from collections import Counter, defaultdict
+from datetime import date
 import hashlib
 import json
 import os
@@ -80,6 +81,25 @@ def classify(d,contexts,lookup,code):
     require(len(matches)==(1 if dp else 0),"registry directory candidate parity")
     return ds,dp,"iqies_hospice_registry_candidate",("iqies",rec[0])
 
+def disclosure_eligibility(d):
+    """Source-use screening only; not row/field publication approval."""
+    authority=d.get("survey_authority");day=d.get("survey_end_date")
+    if d.get("survey_authority_status")!="qualified" or d.get("survey_end_date_status")!="qualified":
+        return "held_unqualified_authority_or_date"
+    if not isinstance(authority,str) or authority.casefold() not in original.AUTHORITY or not isinstance(day,str):
+        return "held_unqualified_authority_or_date"
+    try:
+        parsed=date.fromisoformat(day)
+        if parsed.isoformat()!=day or not date(2021,10,1)<=parsed<=date(2026,9,30):
+            return "held_unqualified_authority_or_date"
+    except ValueError:
+        return "held_unqualified_authority_or_date"
+    if authority.casefold() in original.STATE_AUTHORITY:
+        return "posted_state_agency_factual_review_candidate"
+    if parsed<date(2022,10,1):
+        return "held_ao_before_2022_10_01"
+    return "posted_ao_factual_review_candidate"
+
 def analyze(rows,lookup,expected,code):
     require(len(rows)==expected,"source population")
     contexts=defaultdict(set);decoded=[]
@@ -89,16 +109,20 @@ def analyze(rows,lookup,expected,code):
         if d["qualified_ccn_literal"] is not None:
             contexts[d["qualified_ccn_literal"]].add(reported_state(d))
     dc=Counter();rc=Counter();joint=Counter();ccn_counts=Counter();dkeys=set();rkeys=set();pairs=[];cache={}
+    disclosure=Counter();disclosure_by_kind=defaultdict(Counter);dispositions=[]
     for d in decoded:
         key=(d["qualified_ccn_literal"],d["ccn_prefix_state"],d["ccn_qualification"],reported_state(d))
         if key not in cache:cache[key]=classify(d,contexts,lookup,code)
         ds,dp,rs,rp=cache[key]
         ccn_counts[d["ccn_qualification"]]+=1;dc[ds]+=1;rc[rs]+=1
+        use=disclosure_eligibility(d)
+        disclosure[use]+=1;disclosure_by_kind[use][d.get("row_kind") or "unknown"]+=1
+        dispositions.append((d["source_ordinal"],use))
         joint[("directory" if dp else "no_directory")+("_registry" if rp else "_no_registry")]+=1
         if dp:dkeys.add(dp)
         if rp:rkeys.add(rp)
         pairs.append((d["source_ordinal"],ds,dp,rs,rp))
-    require(len(pairs)==sum(dc.values())==sum(rc.values())==sum(joint.values())==sum(ccn_counts.values())==expected,
+    require(len(pairs)==sum(dc.values())==sum(rc.values())==sum(joint.values())==sum(ccn_counts.values())==sum(disclosure.values())==expected,
             "all observations accounted")
     require(sum(n for k,n in joint.items() if k.startswith("directory_"))==dc["hospice_directory_candidate"]
             and sum(joint[k] for k in ("directory_registry","no_directory_registry"))==rc["iqies_hospice_registry_candidate"],
@@ -108,6 +132,12 @@ def analyze(rows,lookup,expected,code):
         "joint_candidate_states":dict(sorted(joint.items())),"distinct_directory_candidates":len(dkeys),
         "distinct_registry_candidate_ordinals":len(rkeys),"distinct_documented_source_identifiers":len(contexts),
         "multi_context_source_identifiers":sum(len(v)>1 for v in contexts.values()),
+        "disclosure_eligibility_counts":dict(sorted(disclosure.items())),
+        "disclosure_eligibility_by_row_kind":{k:dict(sorted(v.items())) for k,v in sorted(disclosure_by_kind.items())},
+        "disclosure_dispositions_sha256":original.rows_digest(dispositions),
+        "disclosure_policy":{"authority":"CMS QSO-25-19-All / 42 CFR 488.7(c)","ao_eligible_on_or_after":"2022-10-01",
+            "source_is_posted_deficiency_workbook":True,"structured_factual_review_only":True,
+            "public_approval":False,"narrative_hold":True,"generic_description_hold":True},
         "confirmed_facility_associations":0,"confirmed_property_links":0,"retained_public_rows":0,
         "publisher_downloads":0,"azure_writes":0,"public_promotion":False,"scope":SCOPE}
 

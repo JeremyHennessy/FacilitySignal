@@ -40,6 +40,17 @@ class HospiceAssociation(unittest.TestCase):
         self.assertEqual(pairs[1][1],"source_reported_state_conflict")
         self.assertTrue(all(p[2] is None and p[4] is None for p in pairs))
         self.assertEqual(s["multi_context_source_identifiers"],1)
+    def test_disclosure_policy_boundary_and_unknowns(self):
+        def d(authority,day,authority_status="qualified",day_status="qualified"):
+            return {"survey_authority":authority,"survey_end_date":day,
+                    "survey_authority_status":authority_status,"survey_end_date_status":day_status}
+        self.assertEqual(q.disclosure_eligibility(d("State Agency","2021-10-01")),"posted_state_agency_factual_review_candidate")
+        for authority in ("ACHC","CHAP","TJC"):
+            self.assertEqual(q.disclosure_eligibility(d(authority,"2022-09-30")),"held_ao_before_2022_10_01")
+            self.assertEqual(q.disclosure_eligibility(d(authority,"2022-10-01")),"posted_ao_factual_review_candidate")
+        for x in (d("Other","2024-01-01"),d("ACHC","2024-02-30"),d("CHAP","2024-01-01","unqualified_literal"),
+                  d("SA","2024-01-01",day_status="blank"),d("TJC","2026-10-01")):
+            self.assertEqual(q.disclosure_eligibility(x),"held_unqualified_authority_or_date")
     def test_reject_ordinal_and_registry_pair_drift(self):
         with self.assertRaises(ValueError):q.analyze([row(3,"A01501","California")],Lookup(),1,"12")
         l=Lookup();l.directory={}
