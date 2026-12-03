@@ -586,13 +586,13 @@ try:
             page.locator('tbody a').first.click();ready("facility");capture("facility")
             assert page.get_by_role("heading",name="Historical FY2024 cost-report capacity").count()==1
             page.get_by_role("button",name="Save to portfolio").click()
-            page.get_by_role("link",name="Portfolio",exact=True).click();ready("portfolio")
+            page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("1 saved records").count()==1
             capture("portfolio")
             page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             assert page.get_by_text("40 matching source records").count()==1
             page.get_by_role("button",name="Save matching members").click()
-            page.get_by_role("link",name="Portfolio",exact=True).click();ready("portfolio")
+            page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("41 saved records").count()==1
             page.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
             assert page.get_by_text("41 of 41 exact published source records resolved",exact=False).count()==1
