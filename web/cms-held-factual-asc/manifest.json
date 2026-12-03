@@ -1,0 +1,1072 @@
+{
+  "format_version": 1,
+  "scope": "Exact public-source factual projection from independently verified private CMS archive. Restricted source field excluded; no inference of NPI, organization, property, hospital identity, current compliance or individual patient evidence. Publisher update entries are source metadata, not facility events. No public promotion.",
+  "shards": {
+    "catalog-asc-quality-facility-unmatched-AK": {
+      "bytes": 4302,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-AK",
+      "rows": 17,
+      "sha256": "c2e1987c10cadec6429e3f7639563754e6af95c1a5101bd18753303cc6777acd"
+    },
+    "catalog-asc-quality-facility-unmatched-AL": {
+      "bytes": 12434,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-AL",
+      "rows": 50,
+      "sha256": "b9e55864da87d69d33e353fb1ac572c741aa959a54cfafa3e30136c9e77e9ac2"
+    },
+    "catalog-asc-quality-facility-unmatched-AR": {
+      "bytes": 14169,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-AR",
+      "rows": 70,
+      "sha256": "d524c35bbc3cc86de0b65cf8474f9797efe26139a08010c8ffc550e9f18b14f5"
+    },
+    "catalog-asc-quality-facility-unmatched-AZ": {
+      "bytes": 46534,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-AZ",
+      "rows": 215,
+      "sha256": "8a467dc992c9c0a50b07ba55f09b5f655b97b08aed89c7a77ead46d6bbea1aae"
+    },
+    "catalog-asc-quality-facility-unmatched-CA": {
+      "bytes": 142917,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-CA",
+      "rows": 662,
+      "sha256": "1420838640a20092bb4ac20b5eb0c4fc699ffb135cf06668820033ff765bece1"
+    },
+    "catalog-asc-quality-facility-unmatched-CO": {
+      "bytes": 30164,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-CO",
+      "rows": 136,
+      "sha256": "f4bf2483b43a8ab879395babf045c698bbe91ac8ddbfcb702970b82e16cb39bf"
+    },
+    "catalog-asc-quality-facility-unmatched-CT": {
+      "bytes": 12320,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-CT",
+      "rows": 50,
+      "sha256": "1d7f8dfc77821efa7691219b6f5462f163deace9ab13e74fbd256015aae3a6a6"
+    },
+    "catalog-asc-quality-facility-unmatched-DC": {
+      "bytes": 834,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-DC",
+      "rows": 2,
+      "sha256": "24498690d2798490728e27d43767c6d3d5285bed25c03416973f191557000b9a"
+    },
+    "catalog-asc-quality-facility-unmatched-DE": {
+      "bytes": 5626,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-DE",
+      "rows": 22,
+      "sha256": "8e41709fd9f9d0db2b944aff8ade0c1c47100372decfabc9d192f9fbb23fd009"
+    },
+    "catalog-asc-quality-facility-unmatched-FL": {
+      "bytes": 111575,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-FL",
+      "rows": 502,
+      "sha256": "d9a2184bcf43d5420b926e87e0f998e08a3f5e3b966641ebe77cbe8f8388db06"
+    },
+    "catalog-asc-quality-facility-unmatched-GA": {
+      "bytes": 66860,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-GA",
+      "rows": 349,
+      "sha256": "8a861cc75acadc6bb1d25d226f2f4d5f8964d998ac9c2025c220657fdd13c613"
+    },
+    "catalog-asc-quality-facility-unmatched-GU": {
+      "bytes": 802,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-GU",
+      "rows": 2,
+      "sha256": "f17b06235fae0b506404dbaa23986ba356a8722711f5a50e3dc165e6c60eb079"
+    },
+    "catalog-asc-quality-facility-unmatched-HI": {
+      "bytes": 4592,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-HI",
+      "rows": 21,
+      "sha256": "1c38062e8b4bd2359f8f19da0d74acd34583dd9b857e64e78546a0eb3409773b"
+    },
+    "catalog-asc-quality-facility-unmatched-IA": {
+      "bytes": 7910,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-IA",
+      "rows": 32,
+      "sha256": "97742fecfdf90378505fed970acfd250b98fbaf301c3512cf2727662c52b6953"
+    },
+    "catalog-asc-quality-facility-unmatched-ID": {
+      "bytes": 11462,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-ID",
+      "rows": 52,
+      "sha256": "c29990fcb2fc6630a39b6a791c8171b1917815426483ce0c62ecec65c54c456d"
+    },
+    "catalog-asc-quality-facility-unmatched-IL": {
+      "bytes": 30354,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-IL",
+      "rows": 129,
+      "sha256": "ab07bb3f9756895f74d624a34de617be9876601b7f12861292685e5ebd3bb70b"
+    },
+    "catalog-asc-quality-facility-unmatched-IN": {
+      "bytes": 29211,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-IN",
+      "rows": 143,
+      "sha256": "97b3024d6fb430b0e98be6fd27bbc2add0ad434a37c5d565d437bfd69ff18876"
+    },
+    "catalog-asc-quality-facility-unmatched-KS": {
+      "bytes": 14982,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-KS",
+      "rows": 71,
+      "sha256": "8c6f5416dabb032ea39a89632309c95bf9b0a809838644463f55dd2026088096"
+    },
+    "catalog-asc-quality-facility-unmatched-KY": {
+      "bytes": 8290,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-KY",
+      "rows": 33,
+      "sha256": "71cbc5e5eecf806a8779c7891f91b3164f1997e7cf275239c3ec8367cd49eb83"
+    },
+    "catalog-asc-quality-facility-unmatched-LA": {
+      "bytes": 17491,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-LA",
+      "rows": 86,
+      "sha256": "57e124712743a143ce83476ae74be40d863dd8e8acf2f74f406953cde7f6a7a4"
+    },
+    "catalog-asc-quality-facility-unmatched-MA": {
+      "bytes": 13562,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-MA",
+      "rows": 56,
+      "sha256": "9b413a1155177136a67bfc2bb1822dfc1f8dc3ad3e0e9c7c3ac11c46a7cdd693"
+    },
+    "catalog-asc-quality-facility-unmatched-MD": {
+      "bytes": 55954,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-MD",
+      "rows": 289,
+      "sha256": "d59c21a2b9ca7fc679da229fd23dbe5b5b66836c1ab02e933da239d4bb027772"
+    },
+    "catalog-asc-quality-facility-unmatched-ME": {
+      "bytes": 3008,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-ME",
+      "rows": 14,
+      "sha256": "17df62ae35da8bdee97a4e2fad5509bef0310e9d28c1da9925c16a537914e347"
+    },
+    "catalog-asc-quality-facility-unmatched-MI": {
+      "bytes": 24452,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-MI",
+      "rows": 117,
+      "sha256": "869730a08f1825f49b5c842ad7e746c1fd0c2b956982d1a668c3f5d0ba97a3d3"
+    },
+    "catalog-asc-quality-facility-unmatched-MN": {
+      "bytes": 18701,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-MN",
+      "rows": 88,
+      "sha256": "f0c9df914a972c03f3ae0aece08bde3d56d45dd2bbf537f40e11000cfd11be70"
+    },
+    "catalog-asc-quality-facility-unmatched-MO": {
+      "bytes": 21576,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-MO",
+      "rows": 102,
+      "sha256": "3e541a882f0bdab997604826cdace08d7034a21f378109e79ae22ea373d42d82"
+    },
+    "catalog-asc-quality-facility-unmatched-MS": {
+      "bytes": 14952,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-MS",
+      "rows": 72,
+      "sha256": "149de0ac97377c1572e02674f2d049face6c40277f2be72de7f608ffb4b70d91"
+    },
+    "catalog-asc-quality-facility-unmatched-MT": {
+      "bytes": 6056,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-MT",
+      "rows": 25,
+      "sha256": "8355437ccf42437f190d395efa6f4563aaf8eddbd3801b0c09ed8c67d194dcfb"
+    },
+    "catalog-asc-quality-facility-unmatched-NC": {
+      "bytes": 32824,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-NC",
+      "rows": 143,
+      "sha256": "80dcab58c7ad9f5329b8efd5654a45e5ffa984d343ce5d88398b1c6758c42522"
+    },
+    "catalog-asc-quality-facility-unmatched-ND": {
+      "bytes": 2779,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-ND",
+      "rows": 11,
+      "sha256": "405a79d5766cbd1785bcb6ac75b2aa29c5b3da0d30dc1bc30d99ba9d9cf333b1"
+    },
+    "catalog-asc-quality-facility-unmatched-NE": {
+      "bytes": 11409,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-NE",
+      "rows": 49,
+      "sha256": "4d02677f9307c318ba091f836435e203d61d11ab72566e6297e1eb9314ef0b63"
+    },
+    "catalog-asc-quality-facility-unmatched-NH": {
+      "bytes": 6826,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-NH",
+      "rows": 31,
+      "sha256": "927f1396e4b48e7cdd79a9368fbf3bd6569874a449adbf5a746759b2405618b2"
+    },
+    "catalog-asc-quality-facility-unmatched-NJ": {
+      "bytes": 45582,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-NJ",
+      "rows": 220,
+      "sha256": "b2c0f48a5a25c20574d2cf0750d6caaf6ba272624171170b5eee393d8e04cc80"
+    },
+    "catalog-asc-quality-facility-unmatched-NM": {
+      "bytes": 4120,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-NM",
+      "rows": 19,
+      "sha256": "1711b16f91bb1525f3988805249065df5050a3ef0a2eb35a335f0c4d580d7849"
+    },
+    "catalog-asc-quality-facility-unmatched-NV": {
+      "bytes": 14408,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-NV",
+      "rows": 74,
+      "sha256": "9825c173e46f7fde626099559b7555a5f5f88d4edd6a030f154710b516238935"
+    },
+    "catalog-asc-quality-facility-unmatched-NY": {
+      "bytes": 39818,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-NY",
+      "rows": 174,
+      "sha256": "2527d46d280a4358cb96639b2e5d083a942194da5d4f3c9862381c269185640c"
+    },
+    "catalog-asc-quality-facility-unmatched-OH": {
+      "bytes": 40970,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-OH",
+      "rows": 184,
+      "sha256": "15d32d2a3ef6c8768e3d5a9082e86ce74f29bf717c5eb3f3fd8adade70f9663d"
+    },
+    "catalog-asc-quality-facility-unmatched-OK": {
+      "bytes": 8275,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-OK",
+      "rows": 40,
+      "sha256": "a4ac82c2eefcad5e2e3a6020e1d24a71d5edebef6a49e17e287c73b445b52a81"
+    },
+    "catalog-asc-quality-facility-unmatched-OR": {
+      "bytes": 19737,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-OR",
+      "rows": 88,
+      "sha256": "e32c5869355055c5fe042ca03780dadc77d34b83f3b76a0da28d1c94d6ad8a1c"
+    },
+    "catalog-asc-quality-facility-unmatched-PA": {
+      "bytes": 48144,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-PA",
+      "rows": 231,
+      "sha256": "1b981467f90b2774cced7ae2cb542d80cb29f33d2b7e3ee181db6ebdc7c68a7e"
+    },
+    "catalog-asc-quality-facility-unmatched-PR": {
+      "bytes": 3293,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-PR",
+      "rows": 16,
+      "sha256": "0659ddb38ca1f6e298282658f4ddb4f97de3b52328f3cf61a54263f8c662881b"
+    },
+    "catalog-asc-quality-facility-unmatched-RI": {
+      "bytes": 4587,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-RI",
+      "rows": 19,
+      "sha256": "6c586e7ad65b508a928ffe017dfdb6104d60c9ebf74313dcd78d44d3053d8542"
+    },
+    "catalog-asc-quality-facility-unmatched-SC": {
+      "bytes": 17491,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-SC",
+      "rows": 81,
+      "sha256": "62cdbea068af84832c3fa1bbdcbd43d45d90251925deb4fb369ebdb916cefae6"
+    },
+    "catalog-asc-quality-facility-unmatched-SD": {
+      "bytes": 3473,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-SD",
+      "rows": 14,
+      "sha256": "5f9a7470e3be0278b5b229da860682873e8772ec237b3af877218cf86fca7b16"
+    },
+    "catalog-asc-quality-facility-unmatched-TN": {
+      "bytes": 28301,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-TN",
+      "rows": 141,
+      "sha256": "a75b1318a8c02162036278eae85b9152eebfe5e06c1b4fb149dfd2a8f38b410f"
+    },
+    "catalog-asc-quality-facility-unmatched-TX": {
+      "bytes": 97580,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-TX",
+      "rows": 442,
+      "sha256": "fc536ee446c0c612c39dfa5d0e08530f6b7879f6b1562225fd2a8aa029e36114"
+    },
+    "catalog-asc-quality-facility-unmatched-UT": {
+      "bytes": 12526,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-UT",
+      "rows": 53,
+      "sha256": "a41bbba6265eb07f4dcbfe18a67a73f3476c925d35bc1b62aad5125acd016f77"
+    },
+    "catalog-asc-quality-facility-unmatched-VA": {
+      "bytes": 15835,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-VA",
+      "rows": 69,
+      "sha256": "5b28d6e4da54c81361991f8b313706821eb544b32dea62a1853b3790df9783c6"
+    },
+    "catalog-asc-quality-facility-unmatched-VI": {
+      "bytes": 1041,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-VI",
+      "rows": 3,
+      "sha256": "3826576f36fab596d1c086e78663033ea492da62f7d192dc8b2b66218f547180"
+    },
+    "catalog-asc-quality-facility-unmatched-VT": {
+      "bytes": 862,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-VT",
+      "rows": 2,
+      "sha256": "a9d17ab34bc6daea7b43d136f75e5fff1577c29a2cf0e46876ebe9e64c44e524"
+    },
+    "catalog-asc-quality-facility-unmatched-WA": {
+      "bytes": 33170,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-WA",
+      "rows": 171,
+      "sha256": "c50dfd3e45c0ed4d0791fb17131a4a37d9560b3b933aab6b8eda2fd15ec39c0d"
+    },
+    "catalog-asc-quality-facility-unmatched-WI": {
+      "bytes": 18337,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-WI",
+      "rows": 79,
+      "sha256": "b82b9e64345193540b25ebdbb34e92d1f0d054128c69b7d6bbc0a49d5acd8438"
+    },
+    "catalog-asc-quality-facility-unmatched-WV": {
+      "bytes": 1614,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-WV",
+      "rows": 6,
+      "sha256": "def35a1edad0df8cd1e769946d1f165a147e71d37623244ab3a781db3d43fe9d"
+    },
+    "catalog-asc-quality-facility-unmatched-WY": {
+      "bytes": 4604,
+      "dataset": "catalog-asc-quality-facility",
+      "group": "unmatched-WY",
+      "rows": 19,
+      "sha256": "ac547c06dbdfae5044aaf78ceb8789e82696e860f32fe78ceac23ec77668f3f1"
+    }
+  },
+  "sources": {
+    "catalog-asc-quality-facility": {
+      "dataset_id": "4jcv-atw7",
+      "edition": "2026-11-12",
+      "fields": [
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility Name",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 1,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Facility ID",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 2,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "City/Town",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 4,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "State",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 5,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ZIP Code",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 6,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "Year",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 7,
+          "type": "exact source-native text",
+          "unit": "publisher reporting year literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-1 Rate*",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 8,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-1 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 9,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-2 Rate*",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 10,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-2 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 11,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-3 Rate*",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 12,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-3 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 13,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-4 Rate*",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 14,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-4 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 15,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-9 Rate*",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 16,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-9 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 17,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-11 Rate*",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 18,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-11 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 19,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Total Cases",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 20,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Performance Category",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 21,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 RSHV Rate",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 22,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Interval Lower Limit",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 23,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Interval Upper Limit",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 24,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-12 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 25,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-13 Rate*",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 26,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-13 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 27,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-14 Rate*",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 28,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-14 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 29,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Total Cases",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 30,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Performance Category",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 31,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 RSHV Rate",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 32,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Interval Lower Limit",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 33,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Interval Upper Limit",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 34,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-17 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 35,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Total Cases",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 36,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Performance Category",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 37,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 RSHV Rate",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 38,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Interval Lower Limit",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 39,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Interval Upper Limit",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 40,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-18 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 41,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Total Cases",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 42,
+          "type": "exact source-native text",
+          "unit": "publisher measure-specific count or denominator literal; not additive"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Performance Category",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 43,
+          "type": "exact source-native text",
+          "unit": "source-native text"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 RSHV Ratio",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 44,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Interval Lower Limit",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 45,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Interval Upper Limit",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 46,
+          "type": "exact source-native text",
+          "unit": "measure-specific source literal; definition qualification required"
+        },
+        {
+          "definition_basis": "publisher column name and catalog description; detailed dictionary interpretation tracked separately",
+          "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+          "field": "ASC-19 Footnote",
+          "grain": "ASC quality program facility/year source row; source ASC identity only",
+          "measurement_period": "source reporting year and named date-pair periods where present; not source publication date",
+          "missingness": "blank, Not Available, Not Applicable, and other source literals preserved separately",
+          "ordinal": 47,
+          "type": "exact source-native text",
+          "unit": "publisher footnote literal"
+        }
+      ],
+      "grain": "ASC quality program facility/year source row; source ASC identity only",
+      "source_sha256": "1b3dd72de9e291b7b73845119499b62a8dfb09d8bc4243a6d6c78568a7635b14",
+      "source_url": "https://data.cms.gov/provider-data/dataset/4jcv-atw7",
+      "withheld_fields": [
+        "NPI"
+      ],
+      "withheld_reason": "Private source NPI; organization/site identity not qualified"
+    }
+  },
+  "summary": {
+    "catalog-asc-quality-facility": {
+      "association_states": {
+        "asc_directory_not_qualified": 5784,
+        "unqualified_reported_key": 2
+      },
+      "distinct_reported_provider_keys": 5686,
+      "field_value_states": {
+        "ASC-1 Footnote": {
+          "blank": 4641,
+          "reported_literal": 1145
+        },
+        "ASC-1 Rate*": {
+          "reported_literal": 5786
+        },
+        "ASC-11 Footnote": {
+          "blank": 130,
+          "reported_literal": 5656
+        },
+        "ASC-11 Rate*": {
+          "reported_literal": 5786
+        },
+        "ASC-12 Footnote": {
+          "blank": 1988,
+          "reported_literal": 3798
+        },
+        "ASC-12 Interval Lower Limit": {
+          "reported_literal": 5786
+        },
+        "ASC-12 Interval Upper Limit": {
+          "reported_literal": 5786
+        },
+        "ASC-12 Performance Category": {
+          "reported_literal": 5786
+        },
+        "ASC-12 RSHV Rate": {
+          "reported_literal": 5786
+        },
+        "ASC-12 Total Cases": {
+          "reported_literal": 5786
+        },
+        "ASC-13 Footnote": {
+          "blank": 2267,
+          "reported_literal": 3519
+        },
+        "ASC-13 Rate*": {
+          "reported_literal": 5786
+        },
+        "ASC-14 Footnote": {
+          "blank": 1618,
+          "reported_literal": 4168
+        },
+        "ASC-14 Rate*": {
+          "reported_literal": 5786
+        },
+        "ASC-17 Footnote": {
+          "blank": 1863,
+          "reported_literal": 3923
+        },
+        "ASC-17 Interval Lower Limit": {
+          "reported_literal": 5786
+        },
+        "ASC-17 Interval Upper Limit": {
+          "reported_literal": 5786
+        },
+        "ASC-17 Performance Category": {
+          "reported_literal": 5786
+        },
+        "ASC-17 RSHV Rate": {
+          "reported_literal": 5786
+        },
+        "ASC-17 Total Cases": {
+          "reported_literal": 5786
+        },
+        "ASC-18 Footnote": {
+          "blank": 584,
+          "reported_literal": 5202
+        },
+        "ASC-18 Interval Lower Limit": {
+          "reported_literal": 5786
+        },
+        "ASC-18 Interval Upper Limit": {
+          "reported_literal": 5786
+        },
+        "ASC-18 Performance Category": {
+          "reported_literal": 5786
+        },
+        "ASC-18 RSHV Rate": {
+          "reported_literal": 5786
+        },
+        "ASC-18 Total Cases": {
+          "reported_literal": 5786
+        },
+        "ASC-19 Footnote": {
+          "blank": 1429,
+          "reported_literal": 4357
+        },
+        "ASC-19 Interval Lower Limit": {
+          "reported_literal": 5786
+        },
+        "ASC-19 Interval Upper Limit": {
+          "reported_literal": 5786
+        },
+        "ASC-19 Performance Category": {
+          "reported_literal": 5786
+        },
+        "ASC-19 RSHV Ratio": {
+          "reported_literal": 5786
+        },
+        "ASC-19 Total Cases": {
+          "reported_literal": 5786
+        },
+        "ASC-2 Footnote": {
+          "blank": 4628,
+          "reported_literal": 1158
+        },
+        "ASC-2 Rate*": {
+          "reported_literal": 5786
+        },
+        "ASC-3 Footnote": {
+          "blank": 4640,
+          "reported_literal": 1146
+        },
+        "ASC-3 Rate*": {
+          "reported_literal": 5786
+        },
+        "ASC-4 Footnote": {
+          "blank": 4587,
+          "reported_literal": 1199
+        },
+        "ASC-4 Rate*": {
+          "reported_literal": 5786
+        },
+        "ASC-9 Footnote": {
+          "blank": 1749,
+          "reported_literal": 4037
+        },
+        "ASC-9 Rate*": {
+          "reported_literal": 5786
+        },
+        "City/Town": {
+          "blank": 7,
+          "reported_literal": 5779
+        },
+        "Facility ID": {
+          "blank": 2,
+          "reported_literal": 5784
+        },
+        "Facility Name": {
+          "reported_literal": 5786
+        },
+        "State": {
+          "reported_literal": 5786
+        },
+        "Year": {
+          "reported_literal": 5786
+        },
+        "ZIP Code": {
+          "blank": 34,
+          "reported_literal": 5752
+        }
+      },
+      "public_fields": 46,
+      "public_projection_sha256": "78e815f88e123e7fc9a6cc980ae392f5c1b21cbd6502ed40b31dd1d6ecb23cd0",
+      "rows": 5786
+    }
+  }
+}
