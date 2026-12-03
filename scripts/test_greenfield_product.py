@@ -977,7 +977,38 @@ try:
             assert timeline.locator("tbody tr").filter(has_text="Hospital QCOR").filter(has_text="Unavailable").count()==1
             assert timeline.locator("#hospital-timeline-results .facts div").filter(has_text="Hospital QCOR").get_by_text("Unavailable",exact=True).count()==1
             page.unroute(pattern)
-            hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True})
+            # Read an exact QCOR finding and its source-scoped event through native links.
+            page.goto(BASE+"#hospital-regulatory?"+urlencode({"state":qs,"ccn":qc,"kind":"tag"}));ready("hospital-regulatory")
+            hsrc=page.locator("#hospital-qcor-results")
+            selected=next(x for x in expected if x[7]=="tag")
+            selected_ordinal=str(selected[0])
+            hsrc.locator("tbody tr").first.get_by_role("link",name=selected_ordinal,exact=True).click()
+            ready("hospital-finding")
+            finding=page.locator("#hospital-finding-record")
+            for label,value in (("CMS certification number (CCN)",qc),("Reported state",qs),("Source row",selected_ordinal),("Survey event ID",selected[1]),("Survey date",selected[2]),("Reported tag",selected[4])):
+                assert finding.locator(".facts div").filter(has=page.get_by_text(label,exact=True)).locator("dd").inner_text()==str(value)
+            assert page.get_by_text("This is the publisher's generic tag description",exact=False).count()==1
+            assert page.get_by_text("Inspection narrative, plan of correction",exact=False).count()==1
+            group=[x for x in expected if x[1]==selected[1] and x[2]==selected[2]]
+            event=page.locator("#hospital-finding-event")
+            assert event.locator("tbody tr").count()==min(25,len(group))
+            with page.expect_download() as dl:event.get_by_role("button",name="Export exact survey-key records").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:event_rows=list(csv.DictReader(file))
+            assert len(event_rows)==len(group)
+            assert [[r[k] for k in qcorfields] for r in event_rows]==[[csv_value(v) for v in x] for x in group]
+            capture("hospital-finding-detail")
+            event.scroll_into_view_if_needed();capture("hospital-finding-event")
+            page.get_by_role("link",name="Back to matching QCOR records",exact=True).click();ready("hospital-regulatory")
+            assert page.locator('select[name=qcor_kind]').input_value()=="tag"
+            assert page.locator("#hospital-qcor-results tbody tr").first.locator("td").first.inner_text()==selected_ordinal
+            for qstate,qccn,qbucket,qrecord in (unmatched_qcor,ambiguous_qcor):
+                ordinal=qrecord["rows"][0][0]
+                page.goto(BASE+"#hospital-finding?"+urlencode({"state":qstate,"ccn":qccn,"ordinal":ordinal}));ready("hospital-finding")
+                assert page.get_by_role("link",name="directory candidate",exact=False).count()==0
+                assert page.locator("#hospital-finding-record").get_by_text("unresolved" if qrecord["directory_sources"] else "source-native record only",exact=False).count()==1
+            page.goto(BASE+"#hospital-finding?"+urlencode({"state":qs,"ccn":qc,"ordinal":99999999}));ready("error")
+            assert page.get_by_text("No unique finding at this source ordinal and provider key",exact=True).count()==1
+            hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"finding_detail_and_survey_key_export":True})
             # Native EMTALA uses the separately retained exact source pack, not a
             # count added to the already-overlapping hospital findings.
             es,ec,esh,er=emfixtures["pagination"];ef=er["directory_sources"][0];expected_em=er["rows"]
