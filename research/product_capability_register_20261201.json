@@ -815,14 +815,14 @@
   "transformation": {
     "mandate": "docs/COMPREHENSIVE_PRODUCT_TRANSFORMATION_20261202.md",
     "as_of": "2026-12-03",
-    "reconciled_main": "bb760b3ea2abec894b463007ad7f8b4bd341d099",
+    "reconciled_main": "08c1fab84376415ac2277a7cf5e44fe21e0e1ccd",
     "status": "OPEN",
     "scope": "Existing capability records and baseline preserved; this is a scoped evidence checkpoint and phase mapping, not comprehensive production acceptance or current container-wide audit.",
     "hospital_catalog": {
       "catalog_entries": 77,
       "archive_verified": 77,
-      "native_live_accepted_legacy_mirror": 65,
-      "delivery_verified_native_pending": 12,
+      "native_live_accepted_legacy_mirror": 77,
+      "delivery_verified_native_pending": 0,
       "archive_only_public_candidate_pending": 0,
       "catalog_reconciliation_pending": 0,
       "register": "research/cms_hospital_completeness_register_20261202.json",
@@ -846,7 +846,7 @@
           "E01",
           "G04"
         ],
-        "next": "All 77 current catalog archives and qualified delivery verified, 65 scoped native accepted in legacy mirror. Complete PR 494 final twelve current source native and actual production acceptance; historical, related regulatory and direct Blob production remain open."
+        "next": "77/77 current catalog scoped native legacy mirror acceptance and immutable delivery verified; owner reports Actions mode enabled, trusted cutover run 47156982216 pending. Historical and related regulatory sources remain open."
       },
       {
         "id": "C",
@@ -855,7 +855,7 @@
         "capabilities": [
           "G03"
         ],
-        "next": "Reconcile 290-payload historical inventory with all later receipts, authorized container-wide metadata audit, explicit source/field/workflow matrix and unused archives."
+        "next": "Authorized prefix metadata audit and 190-edition/1,272-field current catalog matrix verified. Reconcile two unclassified objects and complete historical field/use qualification."
       },
       {
         "id": "D",
@@ -946,9 +946,9 @@
       }
     ],
     "blockers": [
-      "Legacy Pages deployment source requires repository admin transition; guarded rehearsal latest attempt PASS but artifact inspection outstanding.",
-      "Twelve current catalog scopes have verified immutable delivery but no native live acceptance; 65 scopes accepted in legacy mirror.",
-      "Current container-wide metadata audit and full field/workflow utilization matrix not complete.",
+      "Owner reports Pages Actions source mode enabled; actual trusted deployment and ordinary provenance/browser checks pending.",
+      "All 77 current catalog scopes have legacy native acceptance; post-cutover direct Blob provenance remains pending.",
+      "Authorized prefix metadata audit and current matrix verified; two unclassified objects and older per-field utilization remain unresolved.",
       "Restricted fields and source-specific holds remain in effect; no inferred physical identity or full nationwide regulatory completeness."
     ]
   }

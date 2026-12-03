@@ -1343,13 +1343,13 @@
       "retained_exact_literal_fields": 15,
       "facility_associations": 0,
       "unmatched_associations": 660,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 660,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -1366,7 +1366,6 @@
         "reported_provider_keys": 132,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 660,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -1379,9 +1378,12 @@
         "withheld_fields": [
           "institutional telephone"
         ],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "77hc-ibv8",
@@ -1718,13 +1720,13 @@
       "retained_exact_literal_fields": 6,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 10,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -1741,7 +1743,6 @@
         "reported_provider_keys": 0,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 10,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -1752,9 +1753,12 @@
         "source_fields": 6,
         "permitted_field_columns": 6,
         "withheld_fields": [],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "apyc-v239",
@@ -1963,13 +1967,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 504,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -1986,7 +1990,6 @@
         "reported_provider_keys": 0,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 504,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -1997,9 +2000,12 @@
         "source_fields": 7,
         "permitted_field_columns": 7,
         "withheld_fields": [],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "bzsr-4my4",
@@ -2014,13 +2020,13 @@
       "retained_exact_literal_fields": 4,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1305,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -2036,7 +2042,6 @@
         },
         "reported_provider_keys": 0
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "held_field_evidence": {
         "receipt_pin": "research/cms_hospital_held_field_profile_receipts_20261203.json",
         "workflow_run": 47101393284,
@@ -2077,11 +2082,14 @@
         "withheld_fields": [
           "narrative"
         ],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted.",
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
         "guard_withheld_metadata_cells": 90,
-        "publisher_blank_locations": 1
-      }
+        "publisher_blank_locations": 1,
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "cvcs-xecj",
@@ -2429,13 +2437,13 @@
       "retained_exact_literal_fields": 7,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2242,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -2452,7 +2460,6 @@
         "reported_provider_keys": 0,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 2242,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -2463,9 +2470,12 @@
         "source_fields": 7,
         "permitted_field_columns": 7,
         "withheld_fields": [],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "if5v-4x48",
@@ -2753,13 +2763,13 @@
       "retained_exact_literal_fields": 13,
       "facility_associations": 4755,
       "unmatched_associations": 0,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 52305,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 52305,
       "archive_evidence": {
@@ -2776,7 +2786,6 @@
         "reported_provider_keys": 4755,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 52305,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -2787,9 +2796,12 @@
         "source_fields": 13,
         "permitted_field_columns": 13,
         "withheld_fields": [],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "mxtu-43qs",
@@ -2900,13 +2912,13 @@
       "retained_exact_literal_fields": 13,
       "facility_associations": 2861,
       "unmatched_associations": 704,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 63646,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 62942,
       "archive_evidence": {
@@ -2924,7 +2936,6 @@
         "reported_provider_keys": 2893,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 63646,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -2935,9 +2946,12 @@
         "source_fields": 13,
         "permitted_field_columns": 13,
         "withheld_fields": [],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "ptds-r8im",
@@ -2952,13 +2966,13 @@
       "retained_exact_literal_fields": 16,
       "facility_associations": 0,
       "unmatched_associations": 2112,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 2112,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -2975,7 +2989,6 @@
         "reported_provider_keys": 132,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 2112,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -2988,9 +3001,12 @@
         "withheld_fields": [
           "institutional telephone"
         ],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "pudb-wetr",
@@ -3443,13 +3459,13 @@
       "retained_exact_literal_fields": 56,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -3466,7 +3482,6 @@
         "reported_provider_keys": 0,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 1,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -3477,9 +3492,12 @@
         "source_fields": 56,
         "permitted_field_columns": 56,
         "withheld_fields": [],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "su9h-3pvj",
@@ -3589,13 +3607,13 @@
       "retained_exact_literal_fields": 18,
       "facility_associations": 0,
       "unmatched_associations": 320,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 320,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -3612,7 +3630,6 @@
         "reported_provider_keys": 320,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 320,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -3623,9 +3640,12 @@
         "source_fields": 18,
         "permitted_field_columns": 18,
         "withheld_fields": [],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "u625-zae7",
@@ -3736,13 +3756,13 @@
       "retained_exact_literal_fields": 12,
       "facility_associations": 0,
       "unmatched_associations": 132,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 132,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -3759,7 +3779,6 @@
         "reported_provider_keys": 132,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 132,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -3772,9 +3791,12 @@
         "withheld_fields": [
           "institutional telephone"
         ],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     },
     {
       "id": "vtqa-m4zn",
@@ -4467,13 +4489,13 @@
       "retained_exact_literal_fields": 6,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -4490,7 +4512,6 @@
         "reported_provider_keys": 0,
         "scope_limits": "Full exact source archive/readback receipt equality and independently verified ZIPs; all source field populations reconcile. No native acceptance."
       },
-      "public_candidate_next": "Native candidate PR 494: exact candidate and ordinary live browser/visual acceptance; preserve all restricted fields and association boundaries.",
       "delivery_verified_rows": 1,
       "delivery_evidence": {
         "receipt_pin": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
@@ -4501,12 +4522,15 @@
         "source_fields": 6,
         "permitted_field_columns": 6,
         "withheld_fields": [],
-        "live_acceptance": false,
-        "scope": "Immutable private delivery; exact independently rehashed archive/readback and prior nineteen ZIP preservation. No new association qualification. Native candidate PR 494 not yet accepted."
-      }
+        "live_acceptance": true,
+        "scope": "Immutable private delivery and independently inspected scoped ordinary-live legacy mirror acceptance. Direct Blob-derived public provenance not yet verified.",
+        "native_merge": "23317978ffa98f2b7d9bffd6416597251626479e",
+        "ordinary_live_run": 47145229065
+      },
+      "live_evidence_scope": "Current edition scoped native research and representative permitted field display; exact full source/delivery parity separately verified. Full national exports at 1440, source-specific research and applicable hospital dossier checks at seven widths. All existing withheld-field and identity restrictions remain."
     }
   ],
-  "next": "77/77 current catalog source archives and qualified private delivery verified (22 packs). 65/77 scoped native accepted in legacy Pages mirror. PR 494 final twelve native source workspaces and 22-pack serving path awaiting exact candidate and actual production review. Preserve all field and identity holds, qualify historical/related regulatory sources, reconcile complete authorized Azure prefix and full data estate, complete direct Blob production and wider mandate.",
+  "next": "Scoped current 77 native hospital workspaces and guarded Blob production cutover verified in run 47162838170, see regulatory_pages_cutover_live_acceptance_20261203.json. Earlier legacy mirror statuses are retained as prior evidence, not current serving provenance. Overall OPEN: CLIA private archive/readback #505, hospice structured field qualification #508, hospital finding detail #507 qualification and live acceptance, remaining regulatory/held fields, historical catalog and wider mandate.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -5425,5 +5449,76 @@
     "guarded_blob_prepare_status": "PASS",
     "guarded_blob_deploy_and_live": "SKIPPED; legacy Pages source mode",
     "direct_blob_provenance": false
+  },
+  "hospital_final_catalog_live_acceptance": {
+    "format_version": 1,
+    "status": "PASS",
+    "scope": "All twelve final current-catalog scopes accepted through ordinary live product under the preceding legacy Pages serving path. This is not post-cutover Blob-derived production evidence.",
+    "source_commit": "23317978ffa98f2b7d9bffd6416597251626479e",
+    "native_pr": 494,
+    "tested_candidate_head": "4fc92312e5076d3fa3f84a8dfe399b941386444e",
+    "ordinary_live_run": 47145229065,
+    "ordinary_live_job": 144391331064,
+    "live_artifact": {
+      "id": 15750570439,
+      "sha256": "5a651309e09ad5aeb185c47e85030b108239e3b7ad4b172338e0881ae317714e"
+    },
+    "main_candidate_artifact": {
+      "id": 15748087048,
+      "sha256": "da6b6db999a512d38c2d09a5fb7c897e7f99a3dcea49673b61f72a81694b0e57"
+    },
+    "pr_candidate_artifact": {
+      "id": 15743719120,
+      "sha256": "e06d8e990360f543ad0f58112739eb4a41c35a9f3c4ee036d36d6d55d86668f4"
+    },
+    "all_three_artifact_byte_hashes_verified": true,
+    "layout_checks": 1879,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "screenshots": 1346,
+    "identical_to_pr_candidate": 1327,
+    "identical_to_main_candidate": 1335,
+    "final_feature_screenshots": 112,
+    "final_feature_screenshots_identical_to_both_candidates": 112,
+    "visual_review": "All 112 actual final-feature views inspected at seven-width contact-sheet scale; all 19 changed regions versus PR candidate reviewed. No material unrelated regression apparent at reviewed scale. Existing narrow source-table horizontal scroll remains.",
+    "ordinary_and_utm_warm_reload": true,
+    "browser_assets": {
+      "index_html": "7c8d577f0f7005ab47bfd432c1ad7bdd7b71751a0089d804887ee900f0ba4274",
+      "product_css": "4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+      "product_js": "c96f435b6a1801adedfc0208829b53adf64bc785a97f638a93f2232ef6f1431c"
+    },
+    "source_count": 12,
+    "source_rows": 123238,
+    "permitted_field_columns": 172,
+    "guard_withheld_metadata_cells": 90,
+    "full_national_export_width": 1440,
+    "all_seven_widths_native_research_and_representative_permitted_field_display": true,
+    "all_seven_widths_two_exact_hospital_dossier_exports": true,
+    "unmatched_and_corrupt_shard_isolation": true,
+    "guarded_prepare_run": 47145229023,
+    "guarded_prepare_status": "PASS",
+    "guarded_deploy_and_live": "SKIPPED_LEGACY_MODE",
+    "rehearsal_run": 47145229165,
+    "rehearsal_status": "FAILED_PUBLIC_MIRROR_TIMEOUT_AFTER_LOCAL_RESTORED_RUNTIME_PASS; cause not established",
+    "direct_blob_provenance": false
+  },
+  "guarded_blob_pages_live_acceptance": {
+    "status": "PASS",
+    "scope": "Existing 77 current CMS hospital native source workspaces and verified regulatory delivery, not historical or all-CMS completeness. Representative live fixtures and full retained immutable delivery parity; not every source observation individually rendered.",
+    "receipt_pin": "research/regulatory_pages_cutover_live_acceptance_20261203.json",
+    "source_commit": "5fab5b78e363c57c84a953288e31d2b55466b363",
+    "run": 47162838170,
+    "public_manifest_count": 22,
+    "current_catalog_scope_count": 77,
+    "direct_blob_provenance": true,
+    "ordinary_utm_warm_reload": true,
+    "actual_visual_review": true
   }
 }

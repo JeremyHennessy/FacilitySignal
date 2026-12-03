@@ -1,0 +1,103 @@
+{
+  "format_version": 1,
+  "status": "PASS_SCOPED_LIVE_CUTOVER",
+  "scope": "Existing 77 current CMS hospital native source workspaces and verified regulatory delivery, not historical or all-CMS completeness. Representative live fixtures and full retained immutable delivery parity; not every source observation individually rendered.",
+  "source_commit": "5fab5b78e363c57c84a953288e31d2b55466b363",
+  "production_run": 47162838170,
+  "pages_build_type": "workflow",
+  "jobs": {
+    "qualify": 144454841411,
+    "prepare": 144455164127,
+    "deploy": 144466653791,
+    "live": 144467004472
+  },
+  "all_jobs_pass": true,
+  "release_sha256": "242d74c8b082dff275da926d47a376e5d6e5b9d204b01d38229066c8ce0e63bf",
+  "receipt_sha256": "400254b9b2c3987344b881a4debc2e27f517c61ca6d044fb721802ff8a157f4a",
+  "runtime_manifest_sha256": "bb8ee5fe2905940811f38e5f8cca3a33fccf414d68444dd1e94c36d19cad7dbd",
+  "live_marker_sha256": "b170981757b11f672bb9dd93bf713c2c1427e5889e7164ad9a103f9526ee8af9",
+  "public_manifest_count": 22,
+  "source_observations_overlapping": 4125625,
+  "regulatory_files": 3554,
+  "runtime_files_excluding_marker": 3592,
+  "pages_tar_verified_files": 3593,
+  "pages_tar_verified_bytes": 542992268,
+  "pages_tar_exact_manifest_parity": true,
+  "public_marker_all_manifests_pass": true,
+  "artifacts": {
+    "prepare": {
+      "id": 15755129974,
+      "bytes": 224534117,
+      "sha256": "2ded08e89b44e196572c750a520c78c2685d3b421bdc4b7a8c740dba448cbbe9"
+    },
+    "pages": {
+      "id": 15756675389,
+      "bytes": 59967936,
+      "sha256": "7bd98f57c344d82a92892b0399c63c2aa5544ac40331e47df52b16c389aa9499"
+    },
+    "live": {
+      "id": 15756144663,
+      "bytes": 224263087,
+      "sha256": "febd8c43791215b61be264c55ddd16675c99310f6c80a4cf0c79b4d6d9f65f13"
+    },
+    "prior_accepted_product": {
+      "id": 15750570439,
+      "sha256": "5a651309e09ad5aeb185c47e85030b108239e3b7ad4b172338e0881ae317714e"
+    }
+  },
+  "all_artifact_bytes_independently_rehashed": true,
+  "product": {
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 1879,
+    "screenshots": 1346,
+    "identical_to_restored": 1327,
+    "identical_to_prior_live": 1337,
+    "ordinary_and_utm_warm_reload": true,
+    "browser_assets": {
+      "index_html": "7c8d577f0f7005ab47bfd432c1ad7bdd7b71751a0089d804887ee900f0ba4274",
+      "product_css": "4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+      "product_js": "c96f435b6a1801adedfc0208829b53adf64bc785a97f638a93f2232ef6f1431c"
+    },
+    "review": "Inspected all 19 changed-region pairs versus restored and all 9 versus prior live, plus seven-width actual hospital timeline, PSI dossier and VHA research contact sheets. No material regression apparent at reviewed scale. Existing narrow table scrolling remains."
+  },
+  "legacy": {
+    "widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "screen_checks": 264,
+    "screenshots": 728,
+    "identical_to_restored": 717,
+    "ordinary_and_utm_fresh_warm_map": true,
+    "browser_assets": {
+      "index_html": "51604112b75869fdff62abcb975ce750b4cc4555df399a706e718a44fdcfae2e",
+      "pages_js": "48c2c56afe58974ab2b9bf4d09ae4889c01e077bb8a675fb1f3005ac5dc9bf59",
+      "pages_css": "f94ca8ab68c09e83a83d2e7fa2043badbb1cb715ad2241f78820a85aa69bfb48"
+    },
+    "review": "Inspected all 11 changed-region pairs plus four-width overview/citations/map screenshots. One original 390px HHA Lubbock full-page capture showed blank top evidence-table portion. Targeted same-release live ordinary and UTM fresh/warm diagnostic passed all eight DOM rows and actual initial/settled full-page, viewport and table visuals. Not reproduced, consistent with isolated capture anomaly; precise cause not established. No runtime edits.",
+    "diagnostic": {
+      "branch_commit": "58d0dd64498b086ffda075cb7e41246440423d06",
+      "run": 47170461648,
+      "job": 144482075682,
+      "artifact": 15758711126,
+      "bytes": 1902498,
+      "sha256": "f1df7401d15bd21c578586d7e0a14717eb947757344783b678678cf6caa24ee7",
+      "artifact_rehashed": true,
+      "actual_sessions": 4,
+      "rows_each": 8,
+      "original_marker_and_assets_verified": true,
+      "actual_review": "All four initial-full, settled-full, viewport and table screenshot sets inspected; complete table visible, no page errors; horizontal scroll preserved."
+    }
+  },
+  "overall_mandate": "OPEN"
+}
