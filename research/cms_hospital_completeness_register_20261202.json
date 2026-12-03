@@ -1815,7 +1815,7 @@
         "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
         "delivery_rows": 54,
         "live_acceptance": false,
-        "scope": "Successful trusted archive and independent fresh readback logs; artifact metadata verified; independent agent receipt ZIP byte rehash still outstanding."
+        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled."
       }
     },
     {
@@ -2064,7 +2064,7 @@
         "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
         "delivery_rows": 52,
         "live_acceptance": false,
-        "scope": "Successful trusted archive and independent fresh readback logs; artifact metadata verified; independent agent receipt ZIP byte rehash still outstanding."
+        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled."
       }
     },
     {
@@ -2810,7 +2810,7 @@
         "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
         "delivery_rows": 1411,
         "live_acceptance": false,
-        "scope": "Successful trusted archive and independent fresh readback logs; artifact metadata verified; independent agent receipt ZIP byte rehash still outstanding."
+        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled."
       }
     },
     {
@@ -3543,7 +3543,7 @@
         "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
         "delivery_rows": 1,
         "live_acceptance": false,
-        "scope": "Successful trusted archive and independent fresh readback logs; artifact metadata verified; independent agent receipt ZIP byte rehash still outstanding."
+        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled."
       }
     },
     {
@@ -4097,7 +4097,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Independently retrieve and rehash the two 18-pack receipt ZIPs; integrate exact delivered four-source ASC state/national and IPF facility/state native research and IPF dossier/dashboard; qualify ordinary/UTM warm-cache at seven widths, search/export and unmatched preservation. Separately qualify ASC facility NPI and CMS update-history narrative, reconcile eleven remaining current sources and historical editions. Direct Blob production owner Pages-mode gated. Execute consolidated product transformation in parallel without duplicating active work.",
+  "next": "Integrate exact delivered four-source ASC state/national and IPF facility/state native research and IPF dossier/dashboard; qualify ordinary/UTM warm-cache at seven widths, search/export and unmatched preservation. Separately qualify ASC facility NPI and CMS update-history narrative, reconcile eleven remaining current sources and historical editions. Direct Blob production owner Pages-mode gated. Execute consolidated product transformation in parallel without duplicating active work.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -4751,8 +4751,11 @@
     "prior_seventeen_zip_hashes_unchanged": true,
     "publisher_downloads": 0,
     "independent_workflow_readback": true,
-    "independent_agent_artifact_byte_rehash": false,
+    "independent_agent_artifact_byte_rehash": true,
     "public_promotion": false,
-    "live_acceptance": false
+    "live_acceptance": false,
+    "independent_receipt_shared_field_parity": true,
+    "independent_nested_receipt_hash": true,
+    "independent_inventory_reconciliation": true
   }
 }
