@@ -100,5 +100,18 @@ class LiveManifestScopeTests(unittest.TestCase):
                     d.live_manifest_pins(m)
 
 
+class LiveWorkflowDependencyTests(unittest.TestCase):
+    def test_live_verifier_dependencies_installed_before_import(self):
+        # Each Actions job has a fresh runner. The provenance module imports
+        # azure_verified_extension -> openpyxl before browser qualification.
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/regulatory-pages-deployment.yml").read_text()
+        live=workflow.split("\n  live:\n",1)[1]
+        install="      - run: python -m pip install openpyxl==3.1.5 playwright==1.51.0"
+        verifier="      - name: Verify actual ordinary URL provenance and every regulatory manifest"
+        self.assertEqual(live.count(install),1)
+        self.assertLess(live.index(install),live.index(verifier))
+
+
+
 if __name__=="__main__":
     unittest.main()
