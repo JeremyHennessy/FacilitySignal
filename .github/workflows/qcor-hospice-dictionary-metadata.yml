@@ -1,0 +1,34 @@
+name: QCOR hospice exact public dictionary metadata review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/review_qcor_hospice_dictionary.py'
+      - 'tests/test_qcor_hospice_dictionary.py'
+      - '.github/workflows/qcor-hospice-dictionary-metadata.yml'
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-qcor-hospice-dictionary-metadata
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.event.pull_request.head.ref == 'regulatory/qcor-hospice-dictionary-metadata-20261203'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_qcor_hospice_dictionary.py -v
+      - run: python -m scripts.review_qcor_hospice_dictionary --audit "$RUNNER_TEMP/qcor-hospice-dictionary-review.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcor-hospice-dictionary-metadata
+          path: ${{ runner.temp }}/qcor-hospice-dictionary-review.json
+          retention-days: 14
+          if-no-files-found: error
