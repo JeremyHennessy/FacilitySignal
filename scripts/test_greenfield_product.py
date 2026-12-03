@@ -228,6 +228,47 @@ try:
         ascstate=crows[asck][0][1][cfields[asck].index("State")].strip().upper()
         ascstate_rows=[r for r in crows[asck] if r[2]=="unmatched-"+ascstate]
         cchecks=[]
+        # Final three independently qualified packs: staged bytes are the source oracle.
+        final_labels={"remaining-birthing-map":"Birthing-friendly hospital map — reported locations","remaining-cjr-provider":"Comprehensive Care for Joint Replacement — provider records","remaining-ipf-national":"Inpatient psychiatric facility quality — national benchmarks","remaining-maternal-national":"Maternal health — national benchmarks","remaining-maternal-state":"Maternal health — state benchmarks","remaining-psi-precision":"Patient safety indicators — precision","remaining-reh-imaging-national":"Rural emergency hospital imaging — national benchmarks","remaining-spending-claim":"Medicare spending per episode — claim type","remaining-vha-behavioral":"Veterans Health Administration — behavioral health","remaining-vha-provider":"Veterans Health Administration — provider records","remaining-vha-timely":"Veterans Health Administration — timely and effective care","catalog-data-updates":"CMS dataset update register"}
+        final_counts={"remaining-birthing-map":(2242,7),"remaining-cjr-provider":(320,18),"remaining-ipf-national":(1,56),"remaining-maternal-national":(10,6),"remaining-maternal-state":(504,7),"remaining-psi-precision":(52305,13),"remaining-reh-imaging-national":(1,6),"remaining-spending-claim":(63646,13),"remaining-vha-behavioral":(660,15),"remaining-vha-provider":(132,12),"remaining-vha-timely":(2112,16),"catalog-data-updates":(1305,3)}
+        final_rows={};final_fields={};final_sources={};final_roots={}
+        for pack,pin,nshards in (("cms-hospital-remaining-structured","29cc4cce39e7a4f1a10c07d00b58473cf9e208f2ba6b787f927134b3fff93c0c",128),("cms-hospital-remaining-vha","000c5443bbf2af551f2eb8b44b09d804b65a89bb46e20827f5287643ef1c85f3",147),("cms-update-cells","fffb459ebdd90f0846f2f787e47cf1701dc797b3a8399461cc92fdf2d573ee0d",1)):
+            root=ROOT/"web"/pack;raw=(root/"manifest.json").read_bytes();assert hashlib.sha256(raw).hexdigest()==pin
+            m=json.loads(raw);assert len(m["shards"])==nshards
+            for k,s in m["sources"].items():
+                assert k not in final_rows
+                final_rows[k]=[];final_fields[k]=[f["field"] for f in s["fields"]];final_sources[k]=s;final_roots[k]=pack
+                assert len(final_fields[k])==len(set(final_fields[k]))
+                assert "Telephone Number" not in final_fields[k]
+                assert s["withheld_fields"]==(["Telephone Number"] if k.startswith("remaining-vha-") else ["Data Last Updated Details"] if k=="catalog-data-updates" else [])
+            for name,s in m["shards"].items():
+                raw=(root/"shards"/(name+".json")).read_bytes();assert len(raw)==s["bytes"] and hashlib.sha256(raw).hexdigest()==s["sha256"]
+                x=json.loads(raw);k=x["dataset"];assert k==s["dataset"] and x["group"]==s["group"] and len(x["rows"])==s["rows"]
+                assert x["source_sha256"]==final_sources[k]["source_sha256"]
+                for row in x["rows"]:
+                    vals=row[1:] if k=="catalog-data-updates" else [x["dictionary"][i] for i in row[1:]]
+                    assert len(vals)==len(final_fields[k])
+                    final_rows[k].append((row[0],vals,x["group"]))
+        for rows in final_rows.values():
+            rows.sort(key=lambda x:x[0]);assert [r[0] for r in rows]==list(range(1,len(rows)+1))
+        assert {k:(len(rows),len(final_fields[k])) for k,rows in final_rows.items()}==final_counts
+        assert sum(len(rows) for rows in final_rows.values())==123238
+        update_key="catalog-data-updates"
+        assert [sum(r[1][i] is None for r in final_rows[update_key]) for i in range(3)]==[18,72,0]
+        assert sum(r[1][0]=="" for r in final_rows[update_key])==1
+        digest=hashlib.sha256()
+        for o,v,g in final_rows[update_key]:
+            digest.update((json.dumps([o,*v],ensure_ascii=True,separators=(",",":"))+"\n").encode("ascii"))
+        assert digest.hexdigest()=="270d38d978fda19056cd8f121be88fca35f9aa33ff4b23ed3bcdcbb390a9d8e1"
+        final_hospital=("remaining-psi-precision","remaining-spending-claim")
+        def final_provider_key(k,row):
+            return (row[1][final_fields[k].index("State")].strip().upper(),row[1][final_fields[k].index("Facility ID")].strip().upper())
+        final_matched={k:{final_provider_key(k,r) for r in final_rows[k] if r[2].startswith("matched-")} for k in final_hospital}
+        final_state,final_ccn=sorted(set.intersection(*(final_matched[k] for k in final_hospital)))[0]
+        assert len(final_matched[final_hospital[0]])==4755 and len(final_matched[final_hospital[1]])==2861
+        assert sum(r[2].startswith("unmatched-") for r in final_rows[final_hospital[1]])==704
+        assert all(r[2].startswith("vha-unlinked-") for k in final_rows if k.startswith("remaining-vha-") for r in final_rows[k])
+        final_checks=[]
         # Exact independent PCHQR and supplemental source oracle.
         aqpacks={};aqfields={};aqsources={};aqcounts={};aqroots={}
         for family,pin,count,shards in (("pch","91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",10,45),("supplemental","80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973",8,233)):
@@ -449,6 +490,7 @@ try:
             expected_coverage.update({paylabels[k]:v["rows"] for k,v in paym["summary"].items()})
             expected_coverage.update({aqlabels[k]:count for k,count in aqcounts.items()})
             expected_coverage.update({clabels[k]:len(rows) for k,rows in crows.items()})
+            expected_coverage.update({final_labels[k]:len(rows) for k,rows in final_rows.items()})
             for label,count in expected_coverage.items():
                 tile=coverage.get_by_role("link",name=label,exact=True).locator("xpath=../..")
                 assert tile.locator("dd strong").inner_text()==f"{count:,}",label
@@ -456,8 +498,8 @@ try:
             capture("landscape")
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
-            assert coverage.locator(":scope > .dossier-grid > .panel").count()==13
-            assert coverage.locator("a").count()==91
+            assert coverage.locator(":scope > .dossier-grid > .panel").count()==14
+            assert coverage.locator("a").count()==103
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
@@ -1736,6 +1778,67 @@ try:
             assert page.locator("#hospital-payment[data-ready=true]").count()==1
             page.unroute(bad)
             cchecks.append({"width":width,"five_research_scopes":True,"asc_facility_state_export":True,"asc_withheld_npi":True,"asc_corrupt_shard_rejected":True,"full_population_exports":True,"all_source_fields":True,"unmatched_not_linked":True,"dossier_export_and_corrupt_shard_isolated":True})
+            # All twelve new source populations; full national exports at 1440px, scoped large-provider exports at other widths.
+            def final_export(result,k,expected):
+                with page.expect_download() as dl:result.get_by_role("button",name="Export matching final catalog source records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
+                assert [(int(x["Source ordinal"]),[x[f] for f in final_fields[k]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals,_ in expected]
+                assert all(x["Dataset ID"]==final_sources[k]["dataset_id"] and x["Source SHA-256"]==final_sources[k]["source_sha256"] for x in ex)
+                if k==update_key:
+                    for row,(_,vals,_) in zip(ex,expected):
+                        assert [row[f+" — cell disposition"] for f in final_fields[k]]==["guard_withheld" if v is None else "publisher_blank" if v=="" else "published_literal" for v in vals]
+            def final_detail(result,k,row):
+                result.get_by_role("button",name="View final catalog source row "+str(row[0]),exact=True).click()
+                cells=result.locator(".final-catalog-fields tbody tr");assert cells.count()==len(final_fields[k])
+                for i,v in enumerate(row[1]):
+                    assert cells.nth(i).locator("td").nth(0).inner_text()==final_fields[k][i]
+                    expected="Withheld — publication guard" if v is None else "Not reported (blank)" if v=="" else v
+                    assert cells.nth(i).locator("td").nth(1).inner_text().split()==expected.split()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            for k,rows in final_rows.items():
+                state=final_state if k in final_hospital and width!=1440 else ""
+                expected=[r for r in rows if r[2].endswith("-"+state)] if state else rows
+                page.goto(BASE+"#hospital-final-catalog?"+urlencode({"kind":k,"state":state}));ready("hospital-final-catalog")
+                result=page.locator("#final-catalog-research-results")
+                assert expected and result.locator("tbody tr").count()==min(25,len(expected))
+                if k not in final_hospital:assert result.locator("a[href^='#facility']").count()==0
+                final_export(result,k,expected);final_detail(result,k,expected[0])
+                result.locator(".final-catalog-row-details").scroll_into_view_if_needed();capture("final-catalog-research-"+k)
+            # Explicit guard-withheld cell display: first withheld filename occurs on page 3.
+            page.goto(BASE+"#hospital-final-catalog?kind="+update_key);ready("hospital-final-catalog")
+            result=page.locator("#final-catalog-research-results")
+            withheld=next(r for r in final_rows[update_key] if None in r[1])
+            for _ in range((withheld[0]-1)//25):result.get_by_role("button",name="Next",exact=True).click()
+            final_detail(result,update_key,withheld)
+            assert result.locator(".final-catalog-fields").get_by_text("Withheld — publication guard",exact=True).count()==sum(v is None for v in withheld[1])
+            capture("final-catalog-update-withheld")
+            # No invented hospital association for unmatched source rows.
+            spending=final_hospital[1];unmatched=next(r for r in final_rows[spending] if r[2].startswith("unmatched-"))
+            ust,uccn=final_provider_key(spending,unmatched)
+            page.goto(BASE+"#hospital-final-catalog?"+urlencode({"kind":spending,"state":ust}));ready("hospital-final-catalog")
+            result=page.locator("#final-catalog-research-results")
+            page.locator("input[name=final_catalog_q]").fill(uccn);page.get_by_role("button",name="Apply final catalog filters",exact=True).click()
+            row=result.locator("tbody tr").filter(has=page.get_by_role("button",name="View final catalog source row "+str(unmatched[0]),exact=True))
+            assert row.count()==1 and row.locator("a[href^='#facility']").count()==0
+            final_detail(result,spending,unmatched);capture("final-catalog-spending-unmatched")
+            # Exact matched dossier rows and independently isolated corrupt shard.
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":final_state,"ccn":final_ccn}));ready("facility")
+            for k in final_hospital:
+                sub=page.locator("#final-catalog-dossier-"+k+"[data-ready=true]")
+                result=sub.locator("#final-catalog-dossier-results-"+k)
+                expected=[r for r in final_rows[k] if r[2]=="matched-"+final_state and final_provider_key(k,r)==(final_state,final_ccn)]
+                assert expected;final_export(result,k,expected);final_detail(result,k,expected[0])
+                result.locator(".final-catalog-row-details").scroll_into_view_if_needed();capture("final-catalog-dossier-"+k)
+            page.locator("#final-catalog-dossier-"+spending+" input[name=final_catalog_q]").fill("no-match-final-catalog-fixture")
+            page.locator("#final-catalog-dossier-"+spending).get_by_role("button",name="Apply final catalog filters",exact=True).click()
+            assert page.locator("#final-catalog-dossier-"+spending).get_by_role("button",name="Export matching final catalog source records",exact=True).is_disabled()
+            bad="**/web/"+final_roots[spending]+"/shards/"+spending+"-matched-"+final_state+".json?*"
+            page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
+            assert page.locator("#final-catalog-dossier-"+spending+"[data-ready=error]").count()==1
+            assert page.locator("#final-catalog-dossier-"+final_hospital[0]+"[data-ready=true]").count()==1
+            assert page.locator("#hospital-payment[data-ready=true]").count()==1
+            page.unroute(bad)
+            final_checks.append({"width":width,"twelve_native_research_scopes":True,"full_national_exports":width==1440,"all_source_fields":True,"guard_withheld_cells_distinct_from_publisher_blank":True,"unmatched_not_linked":True,"two_exact_hospital_dossier_exports":True,"corrupt_shard_isolation":True,"no_match_filter":True})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
@@ -1744,6 +1847,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

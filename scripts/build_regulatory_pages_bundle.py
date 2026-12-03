@@ -29,11 +29,12 @@ PAYMENT_PIN = ROOT / "research/cms_hospital_payment_blob_delivery_receipt_202612
 ADDITIONAL_QUALITY_PIN = ROOT / "research/cms_hospital_additional_quality_blob_delivery_receipt_20261202.json"
 CATALOG_PIN = ROOT / "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json"
 ASC_FACTUAL_PIN = ROOT / "research/cms_hospital_asc_factual_blob_delivery_receipt_20261203.json"
+FINAL_CATALOG_PIN = ROOT / "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json"
 
 
 def edition_pin(edition):
-    require(edition in ("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual"), "unqualified release edition")
-    return {"initial": PIN, "emtala": EMTALA_PIN, "hpt": HPT_PIN, "cmp": CMP_PIN, "public-notice": PUBLIC_NOTICE_PIN, "opo": OPO_PIN, "cah": CAH_PIN, "hospital-general": GENERAL_PIN, "hospital-hcahps": HCAHPS_PIN, "hospital-clinical": CLINICAL_PIN, "hospital-oas": OAS_PIN, "hospital-payment": PAYMENT_PIN, "hospital-additional-quality": ADDITIONAL_QUALITY_PIN, "hospital-catalog": CATALOG_PIN, "hospital-asc-factual": ASC_FACTUAL_PIN}[edition]
+    require(edition in ("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual", "hospital-final-catalog"), "unqualified release edition")
+    return {"initial": PIN, "emtala": EMTALA_PIN, "hpt": HPT_PIN, "cmp": CMP_PIN, "public-notice": PUBLIC_NOTICE_PIN, "opo": OPO_PIN, "cah": CAH_PIN, "hospital-general": GENERAL_PIN, "hospital-hcahps": HCAHPS_PIN, "hospital-clinical": CLINICAL_PIN, "hospital-oas": OAS_PIN, "hospital-payment": PAYMENT_PIN, "hospital-additional-quality": ADDITIONAL_QUALITY_PIN, "hospital-catalog": CATALOG_PIN, "hospital-asc-factual": ASC_FACTUAL_PIN, "hospital-final-catalog": FINAL_CATALOG_PIN}[edition]
 APP = {"index.html", "web/pages.js", "web/pages.css",
        "product/index.html", "product/product.css", "product/product.js"}
 DATA = {"web/" + k + ".json" for k in (
@@ -74,11 +75,38 @@ def validate_asc_factual_pin(pin):
             "independent ASC factual release pin")
 
 
+def validate_final_catalog_pin(pin):
+    final_names = set(blob.FINAL_CANDIDATES)
+    require(pin["status"] == "PASS" and pin["public_promotion"] is False
+            and pin["live_acceptance"] is False
+            and all(pin[k] is True for k in ("independent_artifact_byte_rehash",
+                "independent_receipt_shared_field_parity", "independent_nested_receipt_hash",
+                "independent_inventory_reconciliation", "independent_prior_zip_map_equality",
+                "prior_nineteen_zip_hashes_unchanged"))
+            and pin["shared_fields_compared"] == 13
+            and pin["packs"] == 22 and pin["shards"] == 3532
+            and pin["source_observations"] == 4125625 and pin["payload_files"] == 23
+            and pin["final_catalog_dataset_count"] == 12
+            and pin["final_catalog_source_rows"] == 123238
+            and pin["final_catalog_shards"] == 276
+            and pin["final_catalog_permitted_fields"] == 172
+            and pin["guard_withheld_metadata_cells"] == 90
+            and pin["publisher_blank_locations"] == 1
+            and pin["final_manifest_sha256"] == {k: blob.twentytwo_specs()[k][0] for k in final_names}
+            and pin["staged_candidates"] == blob.FINAL_CANDIDATES
+            and set(pin["final_archives"]) == final_names
+            and pin["publisher_downloads"] == 0
+            and pin["prior_release"] == load(ASC_FACTUAL_PIN)["release"],
+            "independent final catalog release pin")
+
+
 def restored_paths(restored, restore_receipt, pin_path=PIN):
     pin, rec = load(pin_path), load(restore_receipt)
     require(rec["status"] == "PASS" and rec["public_promotion"] is False, "restore receipt")
     require(all(rec[k] == pin[k] for k in ("release", "receipt_sha256", "source_observations", "shards")), "verified release identity")
-    if pin_path == ASC_FACTUAL_PIN:
+    if pin_path == FINAL_CATALOG_PIN:
+        validate_final_catalog_pin(pin)
+    elif pin_path == ASC_FACTUAL_PIN:
         validate_asc_factual_pin(pin)
     elif pin_path == CATALOG_PIN:
         require(pin["status"] == "PASS" and pin["public_promotion"] is False
@@ -93,7 +121,13 @@ def restored_paths(restored, restore_receipt, pin_path=PIN):
     require(idx.is_file() and not idx.is_symlink() and sha(idx) == pin["release"], "restored release index checksum")
     index = load(idx)
     blob.validate_index(index)
-    if pin_path == ASC_FACTUAL_PIN:
+    if pin_path == FINAL_CATALOG_PIN:
+        require(set(index["packs"]) == set(blob.twentytwo_specs())
+                and all(index["packs"][name]["archive"]["sha256"] == v["sha256"]
+                        and index["packs"][name]["archive"]["bytes"] == v["bytes"]
+                        for name, v in pin["final_archives"].items()),
+                "exact twenty-second-pack index and archives")
+    elif pin_path == ASC_FACTUAL_PIN:
         require(set(index["packs"]) == set(blob.nineteen_specs())
                 and index["packs"][blob.ASC_FACTUAL_NAME]["archive"]["sha256"] == pin["asc_pack_sha256"]
                 and index["packs"][blob.ASC_FACTUAL_NAME]["archive"]["bytes"] == pin["asc_pack_bytes"],
@@ -161,7 +195,7 @@ def main():
     p.add_argument("--restored", type=Path)
     p.add_argument("--restore-receipt", type=Path)
     p.add_argument("--verify", action="store_true")
-    p.add_argument("--edition", choices=("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual"), default="initial")
+    p.add_argument("--edition", choices=("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual", "hospital-final-catalog"), default="initial")
     args = p.parse_args()
     if args.verify:
         require(args.restored is None and args.restore_receipt is None, "verify only")
