@@ -1,0 +1,97 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-03",
+  "status": "INDEPENDENT_ARCHIVE_READBACK_RECEIPTS_RECONCILED",
+  "source_commit": "d7ff594dd5e849d1474b6bcadc8b2d9dd7fc8439",
+  "pr": 527,
+  "qualified_head": "1dc1c60c418da71d7c1f1bc47555ad51aae6c210",
+  "workflow_run": 47229762840,
+  "jobs": {
+    "qualify": 144693436540,
+    "archive": 144693605186,
+    "readback": 144694142056
+  },
+  "artifacts": [
+    {
+      "id": 15785193357,
+      "bytes": 2149,
+      "sha256": "690d6aa35a9c908d6d3e7c222a78b6f000f16c8351e43d5616b07da9de36f6b8"
+    },
+    {
+      "id": 15785853797,
+      "bytes": 2151,
+      "sha256": "d1a1a6cdaf3be666069d7e28469ef8a5e569b157c0c35483d5a5e7da263c6fef"
+    }
+  ],
+  "all_artifact_hashes_independently_verified": true,
+  "nested_receipts_equal": true,
+  "source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+  "original_header_sha256": "2d297ecbc7567348ac36b4f7f181d239fc1d947b277d34b8430ebc4b4079a069",
+  "prior_receipt_sha256": "5213eae237943527e8be1637f7060951b21388125fc34f218acb3439d6c0f584",
+  "prior_projection_sha256": "ed2c34ae542940349de387fcf97e5fd16aa467271743b71f18e761775e6d5a28",
+  "enriched_projection_sha256": "d36f0dd6718e7d4d46a322d1860d2aeeb5743d01879a30813d2712b3b0cbdb50",
+  "archive_key": "cms-qcor-hha-current-enriched-structured",
+  "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-hha-current-enriched-structured/v1/6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56/files",
+  "files": [
+    {
+      "path": "projection.sqlite3",
+      "bytes": 46727168,
+      "sha256": "4a9669720e542a6155286d59987f52d8feed08e6baf90b7f8afa45780fdb594a"
+    },
+    {
+      "path": "audit.json",
+      "bytes": 5357,
+      "sha256": "6ea6a0aa7668dfce3d7a2cbb8363e720ead951b5d77a4aa36d6cd2a3be60021b"
+    }
+  ],
+  "total_bytes": 46732525,
+  "source_observations": 134770,
+  "stored_rows": 134770,
+  "prior_projected_columns": 20,
+  "enriched_projected_columns": 32,
+  "field_states": {
+    "reported_certification": {
+      "blank": 74969,
+      "qualified": 59801
+    },
+    "reported_cfr": {
+      "blank": 29620,
+      "bounded_reported_reference": 100439,
+      "unqualified_literal": 4711
+    },
+    "reported_ij": {
+      "blank": 7187,
+      "qualified": 127583
+    },
+    "reported_tag_level": {
+      "blank": 7880,
+      "qualified": 108267,
+      "unqualified_literal": 18623
+    },
+    "reported_visit": {
+      "blank": 74969,
+      "qualified": 59801
+    }
+  },
+  "row_kinds": {
+    "memo": 21740,
+    "no_tag_reported": 7880,
+    "nonmemo_tag": 86386,
+    "unresolved_tag_kind": 18764
+  },
+  "disclosure_review_states": {
+    "posted_ao_hha_factual_review_candidate": 74969,
+    "posted_sa_factual_review_candidate": 59801
+  },
+  "source_rows_removed_as_duplicates": 0,
+  "retained_narratives": 0,
+  "confirmed_facility_associations": 0,
+  "confirmed_property_links": 0,
+  "publisher_downloads_archive": 1,
+  "publisher_downloads_readback": 0,
+  "independent_sqlite_reconciliation_reported": true,
+  "public_promotion": false,
+  "reuse_review": "pending",
+  "limitations": "Trusted independent fresh-runner readback passed; locally verified both aggregate receipt artifacts, not the private SQLite payload itself. No downstream public release or confirmed physical identity. Preserve original 20 columns and earlier archive, all source holds, no inference of correction or current compliance.",
+  "next": "Qualify source-use and unresolved tag/CFR literals against official dictionaries without guessing; build native factual pack through existing Blob pipeline, independent readback and guarded actual release. Continue hospice candidate reuse qualification, narrow nav access and historical/route parity."
+}
