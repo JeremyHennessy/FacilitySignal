@@ -1,0 +1,100 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "source_run": 47101393284,
+  "source_commit": "0db7ad2fc96f21ca0e76372edd31bbb0f988fbd3",
+  "artifact_zip_sha256_independently_verified": true,
+  "scope": "Aggregate held-field qualification only; no hold lifted, no public promotion. Exact source archive digests retained.",
+  "profiles": {
+    "catalog-data-updates": {
+      "job_id": 144235930276,
+      "artifact_id": 15715882881,
+      "artifact_sha256": "74a50caa35c5e5d2a2f4053bfc8e3e221b974a26682c45a8e78c632d95617ef4",
+      "azure_writes": 0,
+      "dataset": "catalog-data-updates",
+      "hold_lifted": false,
+      "literal_sha256": "358bbb291b18349e749832f45e6877ff8131913a3fc5cc83ca0df0f6a84441bb",
+      "nppes_monthly_projection_sha256": null,
+      "profile": {
+        "field_value_states": {
+          "Data Last Updated": {
+            "reported_literal": 1305
+          },
+          "Data Last Updated Details": {
+            "blank": 69,
+            "reported_literal": 1236
+          },
+          "Downloadable CSV revised file affected": {
+            "reported_literal": 1305
+          },
+          "https://data.cms.gov/provider-data/ location affected": {
+            "blank": 1,
+            "reported_literal": 1304
+          }
+        },
+        "limits": "Aggregate screening signals only; not a proof of privacy, narrative accuracy, public suitability or completeness. No narrative or filename values emitted.",
+        "location_and_date_states": {
+          "date_other_literal": 1305,
+          "location_blank": 1,
+          "location_cms_absolute_url_shape": 1304
+        },
+        "narrative_length_bands": {
+          "101_500": 84,
+          "1_100": 1152,
+          "empty": 69
+        },
+        "rows": 1305,
+        "shape_markers": {
+          "email_shape": 0,
+          "markup_shape": 0,
+          "multiline": 0,
+          "phone_shape": 0,
+          "ssn_shape": 0,
+          "ten_digit_shape": 0,
+          "url_shape": 0
+        }
+      },
+      "projection_sha256": "53fd2eeacfee7d8df2a71788df117fa15753604d0fa61e2ab90eae83f4e1f7fa",
+      "public_promotion": false,
+      "publisher_downloads": 0,
+      "source_sha256": "7c5d19a3fe5c3b4c77aa790e70e555b369e40b88b31214243050c71869b493d0",
+      "status": "PASS"
+    },
+    "catalog-asc-quality-facility": {
+      "job_id": 144235930282,
+      "artifact_id": 15716130909,
+      "artifact_sha256": "10c5b4fc1de723dc004c0c30629b07129931f9a5c7387e5ab3e00012ef0f4b45",
+      "azure_writes": 0,
+      "dataset": "catalog-asc-quality-facility",
+      "hold_lifted": false,
+      "literal_sha256": "c7fb65d657fbac13af981a977e302b169465d9778c974540647b0bc8bdfcf292",
+      "nppes_monthly_projection_sha256": "5a96956900039839bcf31017cf54d4f4e4f4388128281e6c98ba0d7e072d7bf7",
+      "profile": {
+        "association_states": {
+          "asc_directory_not_qualified": 5784,
+          "unqualified_reported_key": 2
+        },
+        "distinct_type2_candidates": 5610,
+        "distinct_valid_npis": 5655,
+        "limits": "Exact membership in pinned monthly Type 2 projection only; nonmembership is not evidence of individual status, invalid registration or current operation. No site, hospital, licensing or ownership links.",
+        "npi_states": {
+          "valid_checksum_single": 5786,
+          "valid_in_pinned_type2": 5740,
+          "valid_not_in_pinned_type2": 46
+        },
+        "reported_keys_with_multiple_valid_npis": 98,
+        "rows": 5786,
+        "type2_practice_state": {
+          "different": 8,
+          "same": 5732
+        },
+        "valid_npis_with_multiple_reported_keys": 109
+      },
+      "projection_sha256": "0e7885707ea1dad8cedd3d69e8537b5324bd366a7eb6a870d42cbc4ec2413a0d",
+      "public_promotion": false,
+      "publisher_downloads": 0,
+      "source_sha256": "1b3dd72de9e291b7b73845119499b62a8dfb09d8bc4243a6d6c78568a7635b14",
+      "status": "PASS"
+    }
+  }
+}
