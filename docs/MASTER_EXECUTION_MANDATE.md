@@ -1,6 +1,10 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
-## Current execution checkpoint — 2026-12-03 (20:46+ UTC)
+## Current execution checkpoint — 2026-12-03 (21:10+ UTC)
+
+Read [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for exact evidence. Overall OPEN. CLIA source `f95cca83e5accdef14ef89a713b29f73c4259b9c` guard 47199707515 qualify/prepare/deploy PASS, live provenance PASS, full live browser gate active. Independent sealed tar checksum/inventory: 3,650 files, 581,486,867 bytes; 23 packs, 4,313,268 overlapping observations, exact release 63096e0aa8400afe6356c5cd3725c51b22bce55fc38206ccecc988fbe3c949b2. Main candidate and restored prep visual comparisons reviewed. Focused actual CLIA 47203780252 running. Preserve main through full actual acceptance. HHA #523 exact fa0901eda7596dc40839a67b41a05d582b1d78ed private new-edition archive candidate targeted/general PASS; trusted archive/readback skipped on PR, no new public approval. Hospice #524 tested exact head awaiting trusted main factual review. Prior nursing accepted release preserved. Continue full controlling mandate; no duplicate custodian.
+
+## Prior execution checkpoint — 2026-12-03 (20:46+ UTC)
 
 Read [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md). Overall OPEN. Nursing guard 47190029592 all PASS, independent actual comparison reviewed; affected legacy HHA tables rendered in 8+16 actual focused sessions, all distinct captures reviewed; no root cause claim or runtime changes. Scoped nursing release accepted. Exact CLIA #519 `1bb3056fdbb4d5799561069cc4d1bd1f98a12340` qualified and merged `f95cca83e5accdef14ef89a713b29f73c4259b9c`; guarded production 47199707515 active. Preserve main until actual acceptance. Hospice #521 trusted association 47198339528 PASS over 89,041 rows: 75,169 directory candidates, 87,573 registry candidates, 10,532 pre-cutoff AO held, 78,509 factual review candidates only, no public approval. HHA current official static link verified; single bounded acquisition 47199390355 HTTP 200 then field qualification failed closed; exact inner reason unknown. No automatic retry; preserve original archive. Full controlling mandate remains binding.
 
