@@ -1,5 +1,9 @@
 # FacilitySignal release instructions
 
+## Owner direction — canonical client application, 2026-12-03 21:20 UTC
+
+Read [SINGLE_CLIENT_APPLICATION_MANDATE_20261203.md](docs/SINGLE_CLIENT_APPLICATION_MANDATE_20261203.md) and [the migration ledger](research/canonical_client_migration_register_20261203.json) before any continuation. /product/ is the single canonical customer application and design reference. Redesign around property managers, underwriters and service-provider prospecting; all permitted processed evidence must be natively searchable, summarized and drillable. Root legacy is recovery/compatibility only until exact migration is qualified. No competing UI or premature redirect. Existing regulatory/data/actual browser gates stay binding.
+
 ## Owner-approved client intelligence execution guide — 2026-12-03
 
 For every FacilitySignal manual continuation or scheduled custodian run, also read [the client intelligence execution guide](docs/FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and its [rolling status](docs/CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) from current main. The approved direction is facility-first native CMS/regulatory intelligence, comprehensible client workflows, complete permitted source/field integration and actual verified production. These supplement (not replace) the December 2 controlling mandates, source holds and existing acceptance gates. Follow CI-P0–P5, coordinate with active work, preserve approved functionality and exact recovery references, and update the rolling status and authoritative evidence registers after meaningful work. A short continuation request invokes the whole guide; do not require the owner to repeat it.
