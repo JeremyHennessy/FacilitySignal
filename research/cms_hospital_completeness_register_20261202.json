@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "status": "OPEN",
   "scope": "Current official CMS Hospitals PDC catalog; other CMS hospital sources and historical editions remain separate outstanding obligations. Metadata retrieval is not source acquisition. Unknown downstream states require reconciliation against earlier receipts, not assertions of absence.",
   "source_register": "research/facilitysignal_source_register_v0.2.json",
@@ -1775,13 +1775,13 @@
       "retained_exact_literal_fields": 34,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 54,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -1814,9 +1814,12 @@
         "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
         "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
         "delivery_rows": 54,
-        "live_acceptance": false,
-        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled."
-      }
+        "live_acceptance": true,
+        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled.",
+        "native_merge": "e9d6710dc31a9e78707afa7b9eac3a0d37162c27",
+        "ordinary_live_run": 47068088737
+      },
+      "live_evidence_scope": "Scoped current-edition native ordinary-live acceptance in legacy Pages mirror only; full source literal parity verified independently via exact candidate and private immutable delivery, not every record individually browser-rendered. Measure-specific semantic qualification and historical editions remain open. Narrow source tables require horizontal scrolling."
     },
     {
       "id": "bs2r-24vh",
@@ -2024,13 +2027,13 @@
       "retained_exact_literal_fields": 44,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 52,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -2063,9 +2066,12 @@
         "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
         "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
         "delivery_rows": 52,
-        "live_acceptance": false,
-        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled."
-      }
+        "live_acceptance": true,
+        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled.",
+        "native_merge": "e9d6710dc31a9e78707afa7b9eac3a0d37162c27",
+        "ordinary_live_run": 47068088737
+      },
+      "live_evidence_scope": "Scoped current-edition native ordinary-live acceptance in legacy Pages mirror only; full source literal parity verified independently via exact candidate and private immutable delivery, not every record individually browser-rendered. Measure-specific semantic qualification and historical editions remain open. Narrow source tables require horizontal scrolling."
     },
     {
       "id": "dgck-syfz",
@@ -2769,13 +2775,13 @@
       "retained_exact_literal_fields": 78,
       "facility_associations": 1410,
       "unmatched_associations": 1,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1411,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 1410,
       "archive_evidence": {
@@ -2809,9 +2815,12 @@
         "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
         "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
         "delivery_rows": 1411,
-        "live_acceptance": false,
-        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled."
-      }
+        "live_acceptance": true,
+        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled.",
+        "native_merge": "e9d6710dc31a9e78707afa7b9eac3a0d37162c27",
+        "ordinary_live_run": 47068088737
+      },
+      "live_evidence_scope": "Scoped current-edition native ordinary-live acceptance in legacy Pages mirror only; full source literal parity verified independently via exact candidate and private immutable delivery, not every record individually browser-rendered. Measure-specific semantic qualification and historical editions remain open. Narrow source tables require horizontal scrolling."
     },
     {
       "id": "qatj-nmws",
@@ -3503,13 +3512,13 @@
       "retained_exact_literal_fields": 37,
       "facility_associations": 0,
       "unmatched_associations": null,
-      "application_accessible_expanded_rows": null,
-      "search_verified": null,
-      "export_verified": null,
-      "production_deployment_verified": null,
-      "live_acceptance_verified": null,
+      "application_accessible_expanded_rows": 1,
+      "search_verified": true,
+      "export_verified": true,
+      "production_deployment_verified": true,
+      "live_acceptance_verified": true,
       "historical_editions": null,
-      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+      "status": "NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -3542,9 +3551,12 @@
         "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
         "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
         "delivery_rows": 1,
-        "live_acceptance": false,
-        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled."
-      }
+        "live_acceptance": true,
+        "scope": "Successful trusted archive and independent fresh readback; actual downloaded receipt ZIPs independently SHA-256 verified, seven shared fields equal, nested receipt digest and 19-file inventory reconciled.",
+        "native_merge": "e9d6710dc31a9e78707afa7b9eac3a0d37162c27",
+        "ordinary_live_run": 47068088737
+      },
+      "live_evidence_scope": "Scoped current-edition native ordinary-live acceptance in legacy Pages mirror only; full source literal parity verified independently via exact candidate and private immutable delivery, not every record individually browser-rendered. Measure-specific semantic qualification and historical editions remain open. Narrow source tables require horizontal scrolling."
     },
     {
       "id": "x663-bwbj",
@@ -4097,7 +4109,7 @@
       "source_register_id": null
     }
   ],
-  "next": "Integrate exact delivered four-source ASC state/national and IPF facility/state native research and IPF dossier/dashboard; qualify ordinary/UTM warm-cache at seven widths, search/export and unmatched preservation. Separately qualify ASC facility NPI and CMS update-history narrative, reconcile eleven remaining current sources and historical editions. Direct Blob production owner Pages-mode gated. Execute consolidated product transformation in parallel without duplicating active work.",
+  "next": "Separately qualify ASC facility NPI and CMS update-history narrative from the exact verified private archives; reconcile the eleven remaining current CMS catalog datasets and historical editions. Direct Blob production owner Pages-mode gated. Continue consolidated product transformation without duplicating active work.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -4733,10 +4745,10 @@
     "publisher_downloads": 0,
     "azure_writes": 0,
     "private_delivery_verified": true,
-    "public_deployment_verified": false
+    "public_deployment_verified": true
   },
   "hospital_catalog_structured_delivery": {
-    "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
+    "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_ACCEPTED_LEGACY_MIRROR_BLOB_PROVENANCE_PENDING",
     "receipt_pin": "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json",
     "release_sha256": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
     "receipt_sha256": "974ca4bcc4539f9da67e3ced131524eb3bb6f5e33b172a047f6da17e8f833fca",
@@ -4753,9 +4765,54 @@
     "independent_workflow_readback": true,
     "independent_agent_artifact_byte_rehash": true,
     "public_promotion": false,
-    "live_acceptance": false,
+    "live_acceptance": true,
     "independent_receipt_shared_field_parity": true,
     "independent_nested_receipt_hash": true,
     "independent_inventory_reconciliation": true
+  },
+  "hospital_catalog_structured_live_acceptance": {
+    "status": "PASS",
+    "mode": "ordinary_live",
+    "source_commit": "e9d6710dc31a9e78707afa7b9eac3a0d37162c27",
+    "candidate_head": "e1f2a5b20a0597a6339abbe0ede4e1a5d5aec539",
+    "run": 47068088737,
+    "job": 144120165306,
+    "live_artifact": 15701169519,
+    "live_artifact_sha256": "4c0265c1a2c1df3dd11b4572e5b6f71c512254e6b2cf1960d1a64318b1343b4b",
+    "pr_candidate_run": 47059055279,
+    "pr_candidate_artifact": 15697077965,
+    "pr_candidate_artifact_sha256": "d1e1602f06094259c02214c8300b3ec6b3939d64fd1623e9683683c98909cd63",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 1746,
+    "screenshots": 1220,
+    "byte_identical_to_pr_candidate": 1204,
+    "catalog_screenshots": 42,
+    "catalog_screenshots_byte_identical": 42,
+    "visual_review": "All 42 actual ASC/IPF screenshots reviewed at seven widths at contact-sheet scale, and 16 differing non-feature pairs inspected at changed-area contact-sheet scale. No material regression observed at reviewed scale. Mobile metadata single-column; existing horizontal source table scroll remains.",
+    "warm_reload": true,
+    "asset_sha256": {
+      "html": "7c1231247abdf77a844d0f5c1b60d9210bfb2c348575974baeaf105347bc6882",
+      "css": "4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+      "js": "368fb1ea1bd471f3313d687a9a4f0f5705ba3e4a7bc54151309e3bbe0c812a05"
+    },
+    "source_count": 4,
+    "source_rows": 1518,
+    "source_fields": 193,
+    "source_shards": 56,
+    "full_population_exports_all_seven_widths": true,
+    "guarded_prepare_run": 47068088552,
+    "guarded_deploy": "SKIPPED_LEGACY_MODE",
+    "blob_rehearsal_run": 47068088677,
+    "blob_rehearsal": "PASS_WORKFLOW_RESTORED_RUNTIME_AND_PUBLIC_MIRROR_ONLY",
+    "blob_production_provenance": false,
+    "scope": "Scoped current-edition native ordinary-live acceptance in legacy Pages mirror only; full source literal parity verified independently via exact candidate and private immutable delivery, not every record individually browser-rendered. Measure-specific semantic qualification and historical editions remain open. Narrow source tables require horizontal scrolling."
   }
 }
