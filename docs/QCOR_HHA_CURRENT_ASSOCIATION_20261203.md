@@ -1,0 +1,9 @@
+# Current HHA exact association candidate — December 3, 2026
+
+Trusted main 3b3eff1211702bfe5b1bdcc668d616b7b33447d5: archive and readback [47207327486](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47207327486) PASS. Parsed logged receipts match exactly, 134,770 occurrences and 30 original fields accounted for; 130,159 qualified CCN occurrences, 126,749 qualified tags. No workbook retained. Artifact hashes are reported by GitHub, not independently rehashed in this session. The trusted candidate restores and independently verifies the actual private archive again before use.
+
+All 134,770 row kinds remain unresolved: exact header ordinal 17 "Condition, Standard, or Memo Tag" is held, not mapped. Immediate jeopardy role also unresolved. Do not infer finding kinds from tag presence. Separate exact-edition enrichment and disclosure review are necessary; preserve both historical and current archive and do not re-download solely for linkage.
+
+The isolated candidate qualifies exact same-state HHA directory and iQIES type 3 historical candidates against the pinned existing registry and PDC, retaining source row ordinal, conflicting contexts, mismatch, unresolved states and source restrictions. A separate trusted replay after exact-head candidate qualification is mandatory. No publisher requests, Azure writes, raw row output, public rows, physical identity, inferred current compliance or runtime/serving changes. All HHA records remain private pending source-use and field qualification.
+
+Next: run PR tests, reconcile with current main/active canonical client candidate, merge exact qualified revision only when no exact-main deployment is in progress; then inspect trusted association receipt and proceed to source-qualified enrichment/public-use review and existing immutable delivery pipeline.
