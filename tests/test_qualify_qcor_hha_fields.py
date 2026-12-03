@@ -70,3 +70,12 @@ class ReportDiagnostic(unittest.TestCase):
         meta=q.link_metadata(raw)[0];self.assertTrue(meta["static_xlsx_path"]);self.assertEqual(meta["bounded_path"],"/documents/HHA%20Survey%20Reports.xlsx")
         bad=q.link_metadata(raw.replace("/documents/","/documents/../"))[0];self.assertFalse(bad["static_xlsx_path"])
         self.assertIsNone(bad["bounded_path"])
+
+    def test_exact_current_link_admission(self):
+        q.validate_current_link_pin()
+        caption="Download full HHA 2567 dataset (Excel/XLSX)"
+        for href in (q.CURRENT_PATH,q.CURRENT_URL):
+            self.assertEqual(q.current_download(f'<a href="{href}">{caption}</a>'),q.CURRENT_URL)
+        for href in ("/downloadHHA2567","/documents/another.xlsx",q.CURRENT_PATH+"?x=1","https://example.com"+q.CURRENT_PATH,"/documents/../"+q.CURRENT_PATH.rsplit("/",1)[-1]):
+            with self.assertRaises(ValueError):q.current_download(f'<a href="{href}">{caption}</a>')
+        with self.assertRaises(ValueError):q.current_download(f'<a href="{q.CURRENT_PATH}">{caption}</a><a href="{q.CURRENT_PATH}">{caption}</a>')

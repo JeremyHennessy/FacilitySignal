@@ -13,7 +13,8 @@ from pathlib import Path
 import re
 import tempfile
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin,urlsplit,unquote
+from urllib.parse import urljoin,urlsplit,unquote,quote
+import urllib.request
 import zipfile
 import openpyxl
 from build_combined import require
@@ -21,7 +22,10 @@ from scripts import qualify_qcor_expansion as q
 from scripts.qualify_cms_public_notices import STATES
 
 ROOT=Path(__file__).resolve().parents[1]
-URL="https://qcor.cms.gov/downloadHHA2567"
+URL="https://qcor.cms.gov/downloadHHA2567"  # Immutable historical acquisition URL.
+CURRENT_PATH="/documents/HHA Survey Reports - Oct 2021 through Sep 2026.xlsx"
+CURRENT_URL="https://qcor.cms.gov"+quote(CURRENT_PATH,safe="/")
+LINK_PIN=ROOT/"research/qcor_hha_report_link_receipt_20261203.json"
 REPORT="https://qcor.cms.gov/HHA_2567_Reports"
 OLD_SHA="a494dbdc6b25d3e96eceb3267494b950a3093ae6cc2d3fa37e700d37c1513ef9"
 HEADER=("CCN","Facility Name","Street Address","City","State/Territory","ZIP","CMS Region","Survey Event ID","Survey Date","Survey Type","Deficiency Tag","Deficiency Description","Deficiency Tag Type","Statement of Deficiency Text (Part 1)","Statement of Deficiency Text (Part 2)","Statement of Deficiency Text (Part 3)","Statement of Deficiency Text (Part 4)")
@@ -105,19 +109,47 @@ def qualify(path,consume=None):
         return {"status":"FIELD_RECOVERY_QUALIFIED","source_id":"FS-032","historical_archive_sha256":OLD_SHA,"header":list(HEADER),"source_observations":n,"blank_rows":blank,"distinct_provider_keys":len(providers),"distinct_reported_ccn_state_contexts":len(contexts),"source_scoped_event_keys":len(events),"event_keys_with_nonmemo_tags":len(tagged),"event_keys_without_nonmemo_tags":len(events-tagged),"survey_date_min":min(dates),"survey_date_max":max(dates),"row_kinds":dict(kinds),"reported_state_counts":dict(states),"state_status":dict(state_status),"recognized_survey_types":dict(survey),"survey_type_status":dict(survey_status),"recognized_tag_types":dict(tags),"tag_type_status":dict(tag_status),"unqualified_literal_counts":dict(unknown),"description_shape_counts":dict(desc),"bounded_description_digest_cardinality":len(desc_hashes),"projected_fields":list(FIELDS),"projected_rows_sha256":projected.hexdigest(),"reduced_rows_sha256":reduced.hexdigest(),"correction_fields_present":False,"survey_authority_field_present":False,"immediate_jeopardy_field_present":False,"names_addresses_narratives_retained":0,"retained_row_level_records":0,"confirmed_provider_links":0,"confirmed_property_links":0,"azure_writes":0,"public_promotion":False,"scope":"Current retrieved structured HHA edition only; source event and tag rows not distinct inspections or current compliance. Unknown category values suppressed. Generic descriptions profiled, not qualified for retention. No survey-authority, immediate-jeopardy, correction dates or plan fields in exact header. Do not infer State Agency versus AO from survey type; separate release qualification required."}
     finally:book.close()
 
-def acquire(path):
-    # The exact URL was qualified in the original source lock and remains linked
-    # by the official report page; never follow alternate or denied endpoints.
+def current_download(html):
+    """Admit only the exact independently reviewed current same-origin static path."""
+    candidates=link_metadata(html)
+    matches=[c for c in candidates if c["caption_exact_contract"]]
+    require(len(matches)==1,"unique official HHA link")
+    c=matches[0]
+    require(c["static_xlsx_path"] and c["same_https_origin"] and not c["has_query"] and not c["has_fragment"]
+            and c["bounded_path"] is not None and unquote(c["bounded_path"],errors="strict")==CURRENT_PATH,
+            "current official workbook path mismatch")
+    return CURRENT_URL
+
+def validate_current_link_pin():
+    p=json.loads(LINK_PIN.read_text())
+    require(p["status"]=="PASS_LINK_METADATA_ONLY" and p["current_path"]==CURRENT_PATH and p["current_url"]==CURRENT_URL
+            and p["report_url"]==REPORT and p["report_sha256"]=="df04d7f288e1c4756930b283382129e22661d434ed1fd83e95071fd7e1e33979"
+            and p["metadata_workflow_run"]==47198686734 and p["workbook_requests"]==0
+            and p["independent_artifact_byte_rehash"] is True and p["public_promotion"] is False,"exact link evidence")
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        raise HTTPError(req.full_url,code,"Workbook redirect not authorized",headers,None)
+
+def acquire(path,progress):
+    validate_current_link_pin()
+    progress["stage"]="report_request"
+    progress["report_requests"]+=1
     with q.request(REPORT,"text/html") as r:
         require(r.geturl()==REPORT,"report URL drift")
         html=r.read(q.MAX_PAGE+1);require(0<len(html)<=q.MAX_PAGE,"report bound")
-    require(q.resolve_download(html.decode("utf-8",errors="strict"),"hha")==URL,"workbook URL drift")
+    progress["stage"]="official_link_contract"
+    require(current_download(html.decode("utf-8",errors="strict"))==CURRENT_URL,"workbook URL drift")
+    progress["stage"]="workbook_request";progress["workbook_requests"]+=1
     size=0;h=hashlib.sha256()
-    with q.request(URL,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") as r,path.open("xb") as f:
-        require(r.geturl()==URL,"source URL drift")
+    req=urllib.request.Request(CURRENT_URL,headers={"User-Agent":"FacilitySignal-development/0.1","Accept":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})
+    with urllib.request.build_opener(NoRedirect()).open(req,timeout=180) as r,path.open("xb") as f:
+        require(r.geturl()==CURRENT_URL,"source URL drift")
+        progress["stage"]="workbook_body";progress["http_status"]=r.status
         while chunk:=r.read(1024*1024):
             size+=len(chunk);require(size<=MAX_BYTES,"download bound");h.update(chunk);f.write(chunk)
-        meta={"url":URL,"report_url":REPORT,"bytes":size,"sha256":h.hexdigest(),"retrieved_at":datetime.now(timezone.utc).isoformat(),"etag":r.headers.get("ETag"),"last_modified":r.headers.get("Last-Modified")}
+        meta={"url":CURRENT_URL,"report_url":REPORT,"bytes":size,"sha256":h.hexdigest(),"retrieved_at":datetime.now(timezone.utc).isoformat(),"etag":r.headers.get("ETag"),"last_modified":r.headers.get("Last-Modified")}
+    progress["stage"]="workbook_zip_contract"
     with zipfile.ZipFile(path) as z:
         items=z.infolist();names=[x.filename for x in items]
         require(len(items)<=2000 and len(names)==len(set(names)) and sum(x.file_size for x in items)<=MAX_EXPANDED and "xl/workbook.xml" in names,"workbook inventory bound")
@@ -189,7 +221,7 @@ def report_diagnostic():
 def main():
     p=argparse.ArgumentParser();p.add_argument("--audit",type=Path,required=True);p.add_argument("--report-only",action="store_true");args=p.parse_args()
     require(not args.audit.exists() and not args.audit.resolve().is_relative_to(ROOT),"external fresh audit required")
-    stage="prior_source_pin"
+    progress={"stage":"prior_source_pin","report_requests":0,"workbook_requests":0}
     try:
         validate_prior()
         if args.report_only:
@@ -197,15 +229,21 @@ def main():
             with args.audit.open("x") as f:json.dump(result,f,sort_keys=True,indent=2);f.write("\n")
             print("FACILITYSIGNAL_HHA_REPORT_DIAGNOSTIC",json.dumps(result,sort_keys=True),flush=True)
             return
-        stage="publisher_transport"
         with tempfile.TemporaryDirectory(prefix="qcor-hha-fields-") as td:
-            path=Path(td)/"source.xlsx";meta=acquire(path);stage="field_qualification";result=qualify(path)
+            path=Path(td)/"source.xlsx";meta=acquire(path,progress);progress["stage"]="field_qualification";result=qualify(path)
         result.update(source=meta,same_historical_workbook=meta["sha256"]==OLD_SHA,publisher_downloads=1,reuse_review="pending",previous_reduced=validate_prior())
         if result["same_historical_workbook"]:
             require(result["source_observations"]==95789 and result["distinct_provider_keys"]==8593 and result["source_scoped_event_keys"]==21637
                     and result["row_kinds"]=={"memo":32460,"nonmemo_tag":63329},"exact historical aggregate parity")
         with args.audit.open("x") as f:json.dump(result,f,sort_keys=True,indent=2);f.write("\n")
         print("FACILITYSIGNAL_HHA_FIELD_RECOVERY",json.dumps(result,sort_keys=True),flush=True)
-    except Exception:
-        p.exit(1,f"HHA field recovery stopped at {stage}; no source values emitted.\n")
+    except Exception as exc:
+        failure={"status":"FAILED_CLOSED","failed_stage":progress["stage"],"exception_type":type(exc).__name__,
+                 "publisher_report_requests":progress["report_requests"],"publisher_workbook_requests":progress["workbook_requests"],
+                 "http_status":exc.code if isinstance(exc,HTTPError) else progress.get("http_status"),
+                 "azure_writes":0,"retained_row_level_records":0,"public_promotion":False}
+        if not args.audit.exists():
+            with args.audit.open("x") as f:json.dump(failure,f,sort_keys=True,indent=2);f.write("\n")
+        print("FACILITYSIGNAL_HHA_QUALIFICATION_FAILURE",json.dumps(failure,sort_keys=True),flush=True)
+        p.exit(1,"HHA field recovery failed closed; no source values emitted.\n")
 if __name__=="__main__":main()
