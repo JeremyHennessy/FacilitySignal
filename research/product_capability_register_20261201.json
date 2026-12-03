@@ -815,18 +815,18 @@
   "transformation": {
     "mandate": "docs/COMPREHENSIVE_PRODUCT_TRANSFORMATION_20261202.md",
     "as_of": "2026-12-03",
-    "reconciled_main": "59c924cad6bf8fec394e326b86e316975ef934ae",
+    "reconciled_main": "bb760b3ea2abec894b463007ad7f8b4bd341d099",
     "status": "OPEN",
     "scope": "Existing capability records and baseline preserved; this is a scoped evidence checkpoint and phase mapping, not comprehensive production acceptance or current container-wide audit.",
     "hospital_catalog": {
       "catalog_entries": 77,
       "archive_verified": 77,
-      "native_live_accepted_legacy_mirror": 64,
-      "delivery_verified_native_pending": 0,
-      "archive_only_public_candidate_pending": 13,
+      "native_live_accepted_legacy_mirror": 65,
+      "delivery_verified_native_pending": 12,
+      "archive_only_public_candidate_pending": 0,
       "catalog_reconciliation_pending": 0,
       "register": "research/cms_hospital_completeness_register_20261202.json",
-      "release_receipt": "research/cms_hospital_catalog_blob_delivery_receipt_20261202.json",
+      "release_receipt": "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json",
       "blob_serving_provenance_verified": false,
       "remaining_archive_receipt": "research/cms_hospital_remaining_catalog_receipts_20261203.json"
     },
@@ -846,7 +846,7 @@
           "E01",
           "G04"
         ],
-        "next": "All 77 current catalog scopes archive verified, 64 native accepted in legacy mirror. Complete #481 held factual candidates; qualify and deliver eleven newly archived scopes; verify native research/dossiers and actual production, then finish historical/regulatory and guarded serving."
+        "next": "All 77 current catalog archives and qualified delivery verified, 65 scoped native accepted in legacy mirror. Complete PR 494 final twelve current source native and actual production acceptance; historical, related regulatory and direct Blob production remain open."
       },
       {
         "id": "C",
@@ -947,7 +947,7 @@
     ],
     "blockers": [
       "Legacy Pages deployment source requires repository admin transition; guarded rehearsal latest attempt PASS but artifact inspection outstanding.",
-      "Thirteen current-catalog scopes have verified archives but not native acceptance; 64 prior scopes accepted in legacy mirror.",
+      "Twelve current catalog scopes have verified immutable delivery but no native live acceptance; 65 scopes accepted in legacy mirror.",
       "Current container-wide metadata audit and full field/workflow utilization matrix not complete.",
       "Restricted fields and source-specific holds remain in effect; no inferred physical identity or full nationwide regulatory completeness."
     ]
