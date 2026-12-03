@@ -1,0 +1,72 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Verified immutable private delivery for all remaining current CMS hospital catalog source populations; no native acceptance or public promotion",
+  "source_commit": "d382fec1a456faf752f91a7a60677655e88f8ae6",
+  "delivery_pr": 490,
+  "workflow_run": 47137208120,
+  "qualify_job": 144362489138,
+  "archive_job": 144362938972,
+  "readback_job": 144366571583,
+  "final_catalog_dataset_count": 12,
+  "final_catalog_source_rows": 123238,
+  "final_catalog_shards": 276,
+  "final_catalog_permitted_fields": 172,
+  "final_manifest_sha256": {
+    "cms-hospital-remaining-structured": "29cc4cce39e7a4f1a10c07d00b58473cf9e208f2ba6b787f927134b3fff93c0c",
+    "cms-hospital-remaining-vha": "000c5443bbf2af551f2eb8b44b09d804b65a89bb46e20827f5287643ef1c85f3",
+    "cms-update-cells": "fffb459ebdd90f0846f2f787e47cf1701dc797b3a8399461cc92fdf2d573ee0d"
+  },
+  "staged_candidates": {
+    "cms-hospital-remaining-structured": "7f3b5594fda5b3580c1393810c31b9b7d0276a2b",
+    "cms-hospital-remaining-vha": "cf2eca60470f383c0efac8b239cc442a3ec08bcd",
+    "cms-update-cells": "004376267060d3b7347846f0e371dd7e2dad1e12"
+  },
+  "final_archives": {
+    "cms-hospital-remaining-structured": {
+      "bytes": 1835328,
+      "sha256": "f50041e24c774edd3d66fd959c518a853a00338510172093b7a9228b875f9782"
+    },
+    "cms-hospital-remaining-vha": {
+      "bytes": 172769,
+      "sha256": "991c5560c5f51a0903b0b4c8c172bffb4c4df48c98b68b15ce7482da970c221a"
+    },
+    "cms-update-cells": {
+      "bytes": 11876,
+      "sha256": "520f378dbe55c6bc107f845d301024289743bf48a22ed8894b078e9fea7b7515"
+    }
+  },
+  "prior_release": "3048b3c66116862cd54cc53d04d80b2c5adbb3c8fe8119d70a7af476fed73113",
+  "release": "242d74c8b082dff275da926d47a376e5d6e5b9d204b01d38229066c8ce0e63bf",
+  "receipt_sha256": "400254b9b2c3987344b881a4debc2e27f517c61ca6d044fb721802ff8a157f4a",
+  "packs": 22,
+  "shards": 3532,
+  "source_observations": 4125625,
+  "payload_files": 23,
+  "payload_bytes": 59401449,
+  "prior_nineteen_zip_hashes_unchanged": true,
+  "publisher_downloads": 0,
+  "public_promotion": false,
+  "replayed_existing_release": false,
+  "archive_artifact": {
+    "id": 15738949714,
+    "sha256": "cb80b9491695d2baaa201ccca7b0b60bad5760f4bdadfb3d5dea5fd281d7f02f"
+  },
+  "readback_artifact": {
+    "id": 15744795119,
+    "sha256": "7715486e80358f22a6267ff4039b7dae17e55d8d23618b3db8231707ab0f6087"
+  },
+  "prior_archive_artifact": {
+    "id": 15720892613,
+    "sha256": "fee45f7da07ca9ee1760f0e073662abbd37a143a2eba213ff82f74917d42f1d8"
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_shared_field_parity": true,
+  "shared_fields_compared": 13,
+  "independent_nested_receipt_hash": true,
+  "independent_inventory_reconciliation": true,
+  "independent_prior_zip_map_equality": true,
+  "guard_withheld_metadata_cells": 90,
+  "publisher_blank_locations": 1,
+  "live_acceptance": false
+}
