@@ -64,3 +64,9 @@ class ReportDiagnostic(unittest.TestCase):
         actual=q.link_metadata('<a href="/downloadHHA2567?private=123">Download full HHA 2567 dataset (Excel/XLSX)</a>')
         self.assertEqual(len(actual),1);self.assertTrue(actual[0]["caption_exact_contract"]);self.assertTrue(actual[0]["has_query"])
         self.assertEqual(actual[0]["bounded_path"],"/downloadHHA2567");self.assertFalse(actual[0]["exact_expected_url"]);self.assertNotIn("private",str(actual))
+
+    def test_static_workbook_path_metadata_never_fetches(self):
+        raw='<a href="/documents/HHA%20Survey%20Reports.xlsx">Download full HHA 2567 dataset (Excel/XLSX)</a>'
+        meta=q.link_metadata(raw)[0];self.assertTrue(meta["static_xlsx_path"]);self.assertEqual(meta["bounded_path"],"/documents/HHA%20Survey%20Reports.xlsx")
+        bad=q.link_metadata(raw.replace("/documents/","/documents/../"))[0];self.assertFalse(bad["static_xlsx_path"])
+        self.assertIsNone(bad["bounded_path"])
