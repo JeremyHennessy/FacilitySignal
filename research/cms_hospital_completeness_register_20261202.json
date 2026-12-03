@@ -1100,7 +1100,7 @@
       "production_deployment_verified": null,
       "live_acceptance_verified": null,
       "historical_editions": null,
-      "status": "ARCHIVE_READBACK_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+      "status": "BLOB_DELIVERY_VERIFIED_NATIVE_LIVE_PENDING",
       "source_register_id": null,
       "associated_source_rows": 0,
       "archive_evidence": {
@@ -1117,7 +1117,7 @@
         },
         "reported_provider_keys": 5686
       },
-      "public_candidate_next": "Restore archive; qualify ASC source-native facility fields separately and withhold private NPI literals; no inferred hospital or organizational linkage.",
+      "public_candidate_next": "Integrate exact delivered ASC facility research, original permitted fields and scoped exports; retain independent ASC identity and qualify actual seven-width native live gate.",
       "held_field_evidence": {
         "receipt_pin": "research/cms_hospital_held_field_profile_receipts_20261203.json",
         "workflow_run": 47101393284,
@@ -1125,7 +1125,22 @@
         "hold_lifted": false,
         "candidate_implementation_pr": 481,
         "candidate_merge": "59c924cad6bf8fec394e326b86e316975ef934ae",
-        "candidate_result": null
+        "candidate_result": "QUALIFIED_46_FIELD_FACTUAL_PROJECTION_NPI_HOLD_RETAINED"
+      },
+      "delivery_verified_rows": 5786,
+      "delivery_evidence": {
+        "receipt_pin": "research/cms_hospital_asc_factual_blob_delivery_receipt_20261203.json",
+        "run": 47107087368,
+        "release_sha256": "3048b3c66116862cd54cc53d04d80b2c5adbb3c8fe8119d70a7af476fed73113",
+        "manifest_sha256": "7b38e0a261edb626708270843e3caf36e1ff0cacf7215d08f1d62ce7c75c0dba",
+        "delivery_rows": 5786,
+        "source_fields": 47,
+        "permitted_literal_fields": 46,
+        "withheld_fields": [
+          "NPI"
+        ],
+        "live_acceptance": false,
+        "scope": "Independent immutable delivery readback; no inferred ASC-hospital, organization or property link."
       }
     },
     {
@@ -1978,7 +1993,7 @@
         },
         "reported_provider_keys": 0
       },
-      "public_candidate_next": "Restore archive; qualify publisher update metadata and assess narrative details before any public projection; no facility attribution.",
+      "public_candidate_next": "Inspect trusted aggregate-only guard profile, then minimally qualify metadata if supported; narrative remains withheld.",
       "held_field_evidence": {
         "receipt_pin": "research/cms_hospital_held_field_profile_receipts_20261203.json",
         "workflow_run": 47101393284,
@@ -1986,7 +2001,13 @@
         "hold_lifted": false,
         "candidate_implementation_pr": 481,
         "candidate_merge": "59c924cad6bf8fec394e326b86e316975ef934ae",
-        "candidate_result": null
+        "candidate_result": "FAILED_CLOSED_FILENAME_GUARD",
+        "guard_profile": {
+          "pr": 484,
+          "merge": "3ae1fda9dc0cb06821a147c138dcbfbcdafe0188",
+          "run": 47115877442,
+          "status": "PENDING_ACTUAL_PROFILE_RESULT"
+        }
       }
     },
     {
@@ -4304,7 +4325,7 @@
       "public_candidate_next": "Qualify exact archived source literals, preserve unmatched and benchmark grains, and extend the existing immutable delivery and native research."
     }
   ],
-  "next": "All 77 current CMS hospital catalog scopes archive verified, 64 scoped native accepted in legacy mirror, 13 private archive scopes require native qualification/delivery. Complete #481 ASC/update factual candidate readback/stage; qualify all eleven newly archived scopes from exact receipts, extend immutable delivery with preserved prior packs, and implement native dossiers/research, exports, actual seven-width live gate. Preserve withheld NPI/narrative, VHA telephone and association holds; historical/related regulatory, full-estate utilization, direct Blob production remain open.",
+  "next": "77/77 current catalog archive verified, 64 native live accepted in legacy mirror, ASC facility private delivery verified (46/47 fields, NPI held), twelve further private archives require qualification/delivery. Integrate ASC native research from exact nineteenth pack; inspect trusted #484 CMS update guard profile; qualify eleven remaining archived sources, preserving VHA telephone and association holds; complete actual seven-width live gates, historical/related regulatory and direct Blob production.",
   "incremental_archive_reconciliation": {
     "baseline_ledger": "research/azure_archive_inventory_20261126.json",
     "baseline_consolidated_payload_files": 290,
@@ -5030,5 +5051,57 @@
     "current_catalog_native_live_accepted_legacy_mirror": 64,
     "public_promotion": false,
     "scope": "Current November 12 publisher editions of the previously reconciled 77-dataset CMS Hospitals catalog. No historical catalog, external regulatory, or direct Blob production completeness assertion."
+  },
+  "hospital_asc_factual_delivery": {
+    "format_version": 1,
+    "status": "PASS",
+    "scope": "Verified immutable private delivery; no native acceptance or public promotion",
+    "source_commit": "d0e9b5cf7c5ac9211c10bedc3016886064e218ea",
+    "delivery_pr": 483,
+    "staged_candidate": "3b8f81d64fcdaf961508c0dd723a8dde7cc94d58",
+    "workflow_run": 47107087368,
+    "qualify_job": 144255650413,
+    "archive_job": 144255887259,
+    "readback_job": 144257591816,
+    "asc_dataset_count": 1,
+    "asc_source_rows": 5786,
+    "asc_source_fields": 47,
+    "asc_permitted_fields": 46,
+    "withheld_field": "NPI",
+    "asc_manifest_sha256": "7b38e0a261edb626708270843e3caf36e1ff0cacf7215d08f1d62ce7c75c0dba",
+    "prior_release": "fa72182fee252039d35ab01442c736ec70cc6ecb87cc3c7aa179527a6357084e",
+    "release": "3048b3c66116862cd54cc53d04d80b2c5adbb3c8fe8119d70a7af476fed73113",
+    "receipt_sha256": "3cf950bcea4a86ce0077dc92caf9aff24f19d1c90f168ce5dfc19beceac9843e",
+    "packs": 19,
+    "shards": 3256,
+    "source_observations": 4002387,
+    "payload_files": 20,
+    "payload_bytes": 57348848,
+    "prior_eighteen_zip_hashes_unchanged": true,
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "replayed_existing_release": false,
+    "archive_artifact": {
+      "id": 15720892613,
+      "sha256": "fee45f7da07ca9ee1760f0e073662abbd37a143a2eba213ff82f74917d42f1d8"
+    },
+    "readback_artifact": {
+      "id": 15721387893,
+      "sha256": "d6393d97092f14767dbafbf83f60ecb72b5b8d03f82c9b8bc7f59e20692b1d33"
+    },
+    "prior_archive_artifact": {
+      "id": 15674781666,
+      "sha256": "c29aab0b89f7e48f9d6c040323d8bcb42e6407f7ea7b6a43a5334036e88e344b"
+    },
+    "independent_artifact_byte_rehash": true,
+    "independent_receipt_shared_field_parity": true,
+    "shared_fields_compared": 12,
+    "independent_nested_receipt_hash": true,
+    "independent_inventory_reconciliation": true,
+    "independent_prior_zip_map_equality": true,
+    "asc_pack_sha256": "a0b816f71e059f8594a456e328859e2bda98115014999e016e826f1d5e7269c8",
+    "asc_pack_bytes": 337661,
+    "live_acceptance": false,
+    "receipt_pin": "research/cms_hospital_asc_factual_blob_delivery_receipt_20261203.json"
   }
 }
