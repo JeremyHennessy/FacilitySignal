@@ -896,6 +896,41 @@ try:
             assert page.locator("#nursing-regulatory-history[data-ready=error]").get_by_text("Verified individual regulatory records are unavailable.",exact=False).count()==1
             assert page.locator("#nursing-regulatory-history tbody tr").count()==0
             page.unroute(regpattern)
+            # The preceding deliberate corruption is still rendered at the same hash.
+            # Reload after removing the interception and require verified data recovery.
+            page.reload();ready("facility")
+            regsec.wait_for(timeout=30000)
+            # Native citation detail uses immutable array position, never a fabricated CMS ID.
+            for family in ("health_citations","fire_citations"):
+                page.goto(regurl);ready("facility")
+                regsec.locator('select[name=regulatory_source]').select_option(family)
+                first=regobs[family][0]
+                regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").click()
+                ready("nursing-finding")
+                finding=page.locator("#nursing-finding-record")
+                assert finding.get_by_text(first[2],exact=True).count()>=1
+                assert finding.get_by_text(first[4] or "Not reported",exact=True).count()>=1
+                assert page.locator("#nursing-finding-correction").get_by_role("heading",name="Reported correction evidence").count()==1
+                assert page.locator("#nursing-finding-provenance").get_by_text("1",exact=True).count()==1
+                assert page.get_by_text("not a CMS citation ID",exact=False).count()==1
+                with page.expect_download() as dl:page.get_by_role("button",name="Export exact finding",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:one=list(csv.DictReader(f))
+                assert len(one)==1 and one[0]["retained_pack_position"]=="1"
+                assert one[0]["directory_ccn"]==regccn and one[0]["directory_state"]==regstate
+                assert one[0]["source"]==family and one[0]["dataset_id"]==regmanifest["sources"][family]["dataset"]
+                assert one[0]["pack_manifest_sha256"]=="509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948"
+                assert [one[0][k] for k in regmanifest["sources"][family]["fields"]]==[csv_value(v) for v in first]
+                page.evaluate("window.scrollTo(0,0)");capture("nursing-finding-"+family)
+                page.locator("#nursing-finding-correction").scroll_into_view_if_needed();capture("nursing-correction-"+family)
+                page.get_by_role("link",name="Back to facility regulatory history").click();ready("facility")
+                assert regsec.locator('select[name=regulatory_source]').input_value()==family
+                assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==first[2]
+            invalid={"ccn":regccn,"state":regstate,"family":"health_citations","edition":"2026-10-28","pack":"509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948","position":len(regobs["health_citations"])+1}
+            page.goto(BASE+"#nursing-finding?"+urlencode(invalid));ready("error")
+            assert page.get_by_text("Exact retained nursing finding not found",exact=True).count()==1
+            invalid.update(position=1,pack="0"*64)
+            page.goto(BASE+"#nursing-finding?"+urlencode(invalid));ready("error")
+            assert page.get_by_text("Nursing finding edition is unavailable",exact=False).count()==1
             # Reconcile the hospital dossier with real source-native rows and all CSV fields.
             qs,qc,qsh,qr=qcorfixture
             source=qr["directory_sources"][0]
