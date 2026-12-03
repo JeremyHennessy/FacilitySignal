@@ -1,0 +1,30 @@
+name: Legacy portfolio actual release visual diagnosis
+on:
+  push:
+    branches: [qa/legacy-portfolio-live-20261203]
+    paths:
+      - scripts/verify_legacy_portfolio_actual.py
+      - .github/workflows/legacy-portfolio-actual-visual.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/verify_legacy_portfolio_actual.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-portfolio-actual-visual
+          path: ${{ runner.temp }}/legacy-portfolio-live/
+          retention-days: 14
+          if-no-files-found: error
