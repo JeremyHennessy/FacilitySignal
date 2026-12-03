@@ -1656,6 +1656,10 @@ try:
                 assert all(x["Dataset ID"]==cm["sources"][k]["dataset_id"] and x["Source SHA-256"]==cm["sources"][k]["source_sha256"] for x in ex)
             def cdetail(result,k,row):
                 result.get_by_role("button",name="View ASC/IPF source row "+str(row[0]),exact=True).click()
+                metadata=result.locator(".catalog-row-details > section > .facts")
+                assert metadata.count()==2
+                for i in range(metadata.count()):
+                    assert metadata.nth(i).evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")== (1 if width<=650 else 2)
                 cells=result.locator(".catalog-fields tbody tr")
                 assert cells.count()==len(cfields[k])
                 for i,v in enumerate(row[1]):
