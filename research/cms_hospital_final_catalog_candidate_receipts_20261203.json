@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Independent candidate ZIP byte hashes, complete source ordinal/literal reconstruction, and manifest/shard checks. No delivery or live promotion.",
+  "remaining_candidate_run": 47134321092,
+  "remaining_candidate_commit": "9e51c72e96f7216f5a34750ec3a9874bf515b6c6",
+  "update_candidate_run": 47135205747,
+  "update_candidate_commit": "ed3c9df61ab7706c409372f639681905a8befd62",
+  "independent_artifact_byte_rehash": true,
+  "independent_projection_reconciliation": true,
+  "public_promotion": false,
+  "source_observations": 123238,
+  "shards": 276,
+  "packs": {
+    "cms-hospital-remaining-structured": {
+      "datasets": 8,
+      "rows": 119029,
+      "fields": 126,
+      "shards": 128,
+      "shard_bytes": 7686184,
+      "manifest_sha256": "29cc4cce39e7a4f1a10c07d00b58473cf9e208f2ba6b787f927134b3fff93c0c",
+      "staged_commit": "7f3b5594fda5b3580c1393810c31b9b7d0276a2b",
+      "project_job": 144352403347,
+      "stage_job": 144353279994,
+      "candidate_artifact": {
+        "id": 15738782749,
+        "sha256": "d0ce2a930b9b8a7d3febad893c522d3687c2d309f1f7c2e4580d82ac12cc3e44"
+      },
+      "receipt_artifact": {
+        "id": 15739172546,
+        "sha256": "01cf4c6804475a8afd83616d00c7bd1cf89b7a126a78f1b054124b1dbfc0e9db"
+      }
+    },
+    "cms-hospital-remaining-vha": {
+      "datasets": 3,
+      "rows": 2904,
+      "fields": 43,
+      "shards": 147,
+      "shard_bytes": 323405,
+      "manifest_sha256": "000c5443bbf2af551f2eb8b44b09d804b65a89bb46e20827f5287643ef1c85f3",
+      "staged_commit": "cf2eca60470f383c0efac8b239cc442a3ec08bcd",
+      "project_job": 144352402846,
+      "stage_job": 144353280057,
+      "candidate_artifact": {
+        "id": 15737917277,
+        "sha256": "04260a32ca795816865e6cc6f308504592ff00bb99e2e43248f5d5b6b70b86c4"
+      },
+      "receipt_artifact": {
+        "id": 15738521565,
+        "sha256": "1de8fb1ff6765a8ba2c4e229b0ee748a91948c9caa890a8f02c3de7a2e1e2f1c"
+      }
+    },
+    "cms-update-cells": {
+      "datasets": 1,
+      "rows": 1305,
+      "fields": 3,
+      "shards": 1,
+      "shard_bytes": 214551,
+      "manifest_sha256": "fffb459ebdd90f0846f2f787e47cf1701dc797b3a8399461cc92fdf2d573ee0d",
+      "public_projection_sha256": "270d38d978fda19056cd8f121be88fca35f9aa33ff4b23ed3bcdcbb390a9d8e1",
+      "staged_commit": "004376267060d3b7347846f0e371dd7e2dad1e12",
+      "project_job": 144355580758,
+      "stage_job": 144356043535,
+      "withheld_cells": {
+        "location": 18,
+        "filename": 72,
+        "date": 0
+      },
+      "narrative_withheld_rows": 1305,
+      "original_location_blank": 1,
+      "candidate_artifact": {
+        "id": 15738557332,
+        "sha256": "cb55f9cfb85b4522d20a5f173dde92a77bba9e0d451ec85fb956a797580715cd"
+      },
+      "receipt_artifact": {
+        "id": 15739977059,
+        "sha256": "00ab499296e6371ed07657b7d858a3a051144ef0bbae6be97c4331424eecd2dc"
+      }
+    }
+  }
+}

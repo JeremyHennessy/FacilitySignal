@@ -163,6 +163,25 @@ def nineteen_specs():
     return {**eighteen_specs(), ASC_FACTUAL_NAME: ASC_FACTUAL_SPEC}
 
 
+REMAINING_STRUCTURED_NAME = "cms-hospital-remaining-structured"
+REMAINING_VHA_NAME = "cms-hospital-remaining-vha"
+UPDATE_CELL_NAME = "cms-update-cells"
+REMAINING_STRUCTURED_SPEC = ("29cc4cce39e7a4f1a10c07d00b58473cf9e208f2ba6b787f927134b3fff93c0c", 119029, "build_cms_hospital_remaining_candidate", "CMS_HOSPITAL_REMAINING_FACTUAL_RECHECK", 128)
+REMAINING_VHA_SPEC = ("000c5443bbf2af551f2eb8b44b09d804b65a89bb46e20827f5287643ef1c85f3", 2904, "build_cms_hospital_remaining_candidate", "CMS_HOSPITAL_REMAINING_FACTUAL_RECHECK", 147)
+UPDATE_CELL_SPEC = ("fffb459ebdd90f0846f2f787e47cf1701dc797b3a8399461cc92fdf2d573ee0d", 1305, "build_cms_update_cell_candidate", "CMS_UPDATE_CELL_CANDIDATE", 1)
+FINAL_CANDIDATES = {
+    REMAINING_STRUCTURED_NAME: "7f3b5594fda5b3580c1393810c31b9b7d0276a2b",
+    REMAINING_VHA_NAME: "cf2eca60470f383c0efac8b239cc442a3ec08bcd",
+    UPDATE_CELL_NAME: "004376267060d3b7347846f0e371dd7e2dad1e12",
+}
+UPDATE_CELL_PUBLIC_LITERAL = "270d38d978fda19056cd8f121be88fca35f9aa33ff4b23ed3bcdcbb390a9d8e1"
+
+
+def twentytwo_specs():
+    return {**nineteen_specs(), REMAINING_STRUCTURED_NAME: REMAINING_STRUCTURED_SPEC,
+            REMAINING_VHA_NAME: REMAINING_VHA_SPEC, UPDATE_CELL_NAME: UPDATE_CELL_SPEC}
+
+
 MAX_MANIFEST = 1024 * 1024
 MAX_SHARD = 64 * 1024 * 1024
 MAX_ARCHIVE = 512 * 1024 * 1024
@@ -187,7 +206,7 @@ def decode(data):
 
 
 def safe_name(name, directory=False):
-    names = "|".join(re.escape(p + ".zip") for p in nineteen_specs())
+    names = "|".join(re.escape(p + ".zip") for p in twentytwo_specs())
     suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
     require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
     return name
@@ -212,14 +231,14 @@ class RegulatoryAzure(a.Azure):
 
 
 def manifest_members(raw, name):
-    pin, _, _, _, count = nineteen_specs()[name]
+    pin, _, _, _, count = twentytwo_specs()[name]
     require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
     manifest = decode(raw)
     shards = manifest["shards"]
     require(type(shards) is dict and len(shards) == count, "shard inventory")
     members = {"manifest.json": {"bytes": len(raw), "sha256": pin}}
     for key, p in shards.items():
-        require(re.fullmatch(r"[A-Za-z0-9-]{1,64}" if name in (PCH_NAME, SUPPLEMENTAL_NAME, ASC_FACTUAL_NAME) else r"[A-Za-z0-9-]{1,40}", key) is not None, "unsafe shard key")
+        require(re.fullmatch(r"[A-Za-z0-9-]{1,64}" if name in (PCH_NAME, SUPPLEMENTAL_NAME, ASC_FACTUAL_NAME, REMAINING_STRUCTURED_NAME, REMAINING_VHA_NAME, UPDATE_CELL_NAME) else r"[A-Za-z0-9-]{1,40}", key) is not None, "unsafe shard key")
         require(type(p["bytes"]) is int and 0 < p["bytes"] <= MAX_SHARD and re.fullmatch(HASH, p["sha256"]), "shard pin")
         members["shards/" + key + ".json"] = {"bytes": p["bytes"], "sha256": p["sha256"]}
     require(sum(p["bytes"] for p in members.values()) <= MAX_ARCHIVE, "pack size bound")
@@ -239,11 +258,19 @@ def members_on_disk(root, name):
 
 
 def qualification(root, name):
-    pin, rows, module, label, count = nineteen_specs()[name]
+    pin, rows, module, label, count = twentytwo_specs()[name]
     members_on_disk(root, name)
     if name == ASC_FACTUAL_NAME:
         from scripts.build_cms_held_factual_candidate import proof, verify_pack
         q = verify_pack("asc", root, proof("asc"))
+    elif name in (REMAINING_STRUCTURED_NAME, REMAINING_VHA_NAME):
+        from scripts.build_cms_hospital_remaining_candidate import proof, verify_pack, offline_keys
+        family = "structured" if name == REMAINING_STRUCTURED_NAME else "vha"
+        q = verify_pack(root, proof(family), offline_keys() if family == "structured" else set(), family)
+    elif name == UPDATE_CELL_NAME:
+        from scripts.build_cms_update_cell_candidate import proof, verify_pack
+        p, g = proof()
+        q = verify_pack(root, p, g)
     else:
         family_args = ["--family", "catalog"] if name == CATALOG_NAME else ["--family", "pch" if name == PCH_NAME else "supplemental"] if name in (PCH_NAME, SUPPLEMENTAL_NAME) else []
         result = subprocess.run([sys.executable, "-m", "scripts." + module, *family_args, "--verify" if name in (EMTALA_NAME, HPT_NAME, CMP_NAME, PUBLIC_NOTICE_NAME, OPO_NAME, CAH_NAME, GENERAL_NAME, HCAHPS_NAME, CLINICAL_NAME, OAS_NAME, PAYMENT_NAME, PCH_NAME, SUPPLEMENTAL_NAME, CATALOG_NAME) else "--verify-candidate", str(root)],
@@ -492,6 +519,42 @@ def qualification(root, name):
         detail["withheld_fields"] = ["NPI"]
         detail["qualified_candidate_commit"] = ASC_FACTUAL_CANDIDATE
         detail["grain"] = "ASC facility/year source-native quality; no hospital, property or organizational join"
+    elif name in (REMAINING_STRUCTURED_NAME, REMAINING_VHA_NAME):
+        from scripts.build_cms_hospital_remaining_candidate import proof, public_fields
+        family = "structured" if name == REMAINING_STRUCTURED_NAME else "vha"
+        expected = proof(family)
+        n = q["source_rows"]
+        detail = dict(q["summary"])
+        require(n == rows and set(detail) == set(expected) and q["publisher_downloads"] == q["azure_writes"] == 0
+                and q["public_app_deployed"] is False, "remaining exact source scope")
+        for key, p in expected.items():
+            v = detail[key]
+            require(v["rows"] == p["rows"] and v["literal_sha256"] == p["literal"]
+                    and v["public_fields"] == len(public_fields(key))
+                    and v["distinct_exact_directory_candidates"] == p["providers"]
+                    and v["distinct_reported_provider_keys"] == p["reported_provider_keys"]
+                    and v["association_states"] == p["association_states"]
+                    and not ({"NPI","Telephone Number"} & set(v["field_value_states"])),
+                    "remaining literal and source association parity")
+        detail["qualified_candidate_commit"] = FINAL_CANDIDATES[name]
+        detail["grain"] = ("Separate exact source populations. VHA identities unlinked; CJR reported CCN-only; "
+                           "reported geocodes do not confirm properties; no inferred current compliance.")
+    elif name == UPDATE_CELL_NAME:
+        n = q["source_rows"]
+        detail = dict(q["summary"])
+        require(n == 1305 and q["source_sha256"] == "7c5d19a3fe5c3b4c77aa790e70e555b369e40b88b31214243050c71869b493d0"
+                and q["private_literal_sha256"] == "358bbb291b18349e749832f45e6877ff8131913a3fc5cc83ca0df0f6a84441bb"
+                and q["public_projection_sha256"] == UPDATE_CELL_PUBLIC_LITERAL
+                and detail["field_guard_counts"] == {"location":{"pass":1287,"fail":18},"filename":{"pass":1233,"fail":72},"date":{"pass":1305,"fail":0}}
+                and detail["whole_guard_counts"] == {"pass":1215,"fail":90}
+                and detail["withheld_narrative_rows"] == 1305 and detail["confirmed_facility_links"] == 0
+                and detail["published_blank_counts"] == {"location":1,"filename":0,"date":0}
+                and q["publisher_downloads"] == q["azure_writes"] == 0 and q["hold_lifted"] is False
+                and q["candidate_guard_changed"] is False and q["public_promotion"] is False, "update field-level guard parity")
+        detail["source_sha256"] = q["source_sha256"]
+        detail["private_literal_sha256"] = q["private_literal_sha256"]
+        detail["qualified_candidate_commit"] = FINAL_CANDIDATES[name]
+        detail["grain"] = "Publisher update metadata; null guard-withheld, empty publisher blank; narrative entirely withheld."
     else:
         raise ValueError("unqualified pack")
     require(n == rows, "source population")
@@ -519,7 +582,7 @@ def unpack(archive, name, output):
     with zipfile.ZipFile(archive) as z:
         entries = z.infolist()
         names = [i.filename for i in entries]
-        require(len(names) == len(set(names)) == nineteen_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        require(len(names) == len(set(names)) == twentytwo_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
         mi = z.getinfo("manifest.json")
         require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
         members = manifest_members(z.read(mi), name)
@@ -539,8 +602,8 @@ def unpack(archive, name, output):
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
     names = set(index["packs"])
-    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs()), set(fourteen_specs()), set(fifteen_specs()), set(seventeen_specs()), set(eighteen_specs()), set(nineteen_specs())), "release pack set")
-    specs = {k: nineteen_specs()[k] for k in names}
+    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs()), set(fourteen_specs()), set(fifteen_specs()), set(seventeen_specs()), set(eighteen_specs()), set(nineteen_specs()), set(twentytwo_specs())), "release pack set")
+    specs = {k: twentytwo_specs()[k] for k in names}
     for name, item in index["packs"].items():
         pin, rows, _, _, count = specs[name]
         require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")

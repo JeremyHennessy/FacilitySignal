@@ -1,0 +1,148 @@
+name: CMS final current catalog Blob delivery
+on:
+  pull_request:
+    paths:
+      - scripts/extend_final_catalog_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - tests/test_final_catalog_delivery.py
+      - research/cms_hospital_final_catalog_candidate_receipts_20261203.json
+      - .github/workflows/cms-hospital-final-catalog-delivery.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/extend_final_catalog_delivery.py
+      - tests/test_final_catalog_delivery.py
+      - research/cms_hospital_final_catalog_candidate_receipts_20261203.json
+      - .github/workflows/cms-hospital-final-catalog-delivery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-final-catalog-delivery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f3b5594fda5b3580c1393810c31b9b7d0276a2b
+          path: _qualified_structured
+          sparse-checkout: web/cms-hospital-remaining-structured
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: cf2eca60470f383c0efac8b239cc442a3ec08bcd
+          path: _qualified_vha
+          sparse-checkout: web/cms-hospital-remaining-vha
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 004376267060d3b7347846f0e371dd7e2dad1e12
+          path: _qualified_updates
+          sparse-checkout: web/cms-update-cells
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_final_catalog_delivery.py -v
+      - name: Verify exact staged candidate commits and all three pack contents
+        run: |
+          test "$(git -C _qualified_structured rev-parse HEAD)" = 7f3b5594fda5b3580c1393810c31b9b7d0276a2b
+          test "$(git -C _qualified_vha rev-parse HEAD)" = cf2eca60470f383c0efac8b239cc442a3ec08bcd
+          test "$(git -C _qualified_updates rev-parse HEAD)" = 004376267060d3b7347846f0e371dd7e2dad1e12
+          python -c 'from pathlib import Path;from scripts import regulatory_blob_delivery as d;paths={d.REMAINING_STRUCTURED_NAME:Path("_qualified_structured/web/cms-hospital-remaining-structured"),d.REMAINING_VHA_NAME:Path("_qualified_vha/web/cms-hospital-remaining-vha"),d.UPDATE_CELL_NAME:Path("_qualified_updates/web/cms-update-cells")};assert sum(d.qualification(p,k)["source_observations"] for k,p in paths.items())==123238'
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f3b5594fda5b3580c1393810c31b9b7d0276a2b
+          path: _qualified_structured
+          sparse-checkout: web/cms-hospital-remaining-structured
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: cf2eca60470f383c0efac8b239cc442a3ec08bcd
+          path: _qualified_vha
+          sparse-checkout: web/cms-hospital-remaining-vha
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 004376267060d3b7347846f0e371dd7e2dad1e12
+          path: _qualified_updates
+          sparse-checkout: web/cms-update-cells
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Extend existing immutable delivery with exact verified candidate packs
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          test "$(git -C _qualified_structured rev-parse HEAD)" = 7f3b5594fda5b3580c1393810c31b9b7d0276a2b
+          test "$(git -C _qualified_vha rev-parse HEAD)" = cf2eca60470f383c0efac8b239cc442a3ec08bcd
+          test "$(git -C _qualified_updates rev-parse HEAD)" = 004376267060d3b7347846f0e371dd7e2dad1e12
+          python -m scripts.extend_final_catalog_delivery --publish _qualified_structured/web/cms-hospital-remaining-structured _qualified_vha/web/cms-hospital-remaining-vha _qualified_updates/web/cms-update-cells --output "$RUNNER_TEMP/final-delivery" --receipt "$RUNNER_TEMP/final-catalog-delivery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-catalog-delivery
+          path: ${{ runner.temp }}/final-catalog-delivery.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-catalog-delivery
+          path: ${{ runner.temp }}/final-catalog-pin
+      - name: Independent fresh runner restore and prior-pack parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"])/"final-catalog-pin/final-catalog-delivery.json";x=json.loads(p.read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.extend_final_catalog_delivery --restore "$RELEASE" --output "$RUNNER_TEMP/final-catalog-restored" --receipt "$RUNNER_TEMP/final-catalog-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"final-catalog-pin/final-catalog-delivery.json").read_text());b=json.loads((p/"final-catalog-readback.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards","prior_release","prior_nineteen_zip_hashes_unchanged","final_catalog_dataset_count","final_catalog_source_rows","final_catalog_shards","final_manifest_sha256","publisher_downloads","public_promotion","status"));assert b["status"]=="PASS" and b["prior_nineteen_zip_hashes_unchanged"] and b["source_observations"]==4125625 and b["shards"]==3532 and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-catalog-readback
+          path: ${{ runner.temp }}/final-catalog-readback.json
+          if-no-files-found: error
+          retention-days: 30
