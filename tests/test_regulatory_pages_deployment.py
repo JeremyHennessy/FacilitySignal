@@ -48,5 +48,57 @@ class PreparedDeploymentTests(unittest.TestCase):
         self.assertFalse((self.root/d.MARKER).exists())
 
 
+class LiveManifestScopeTests(unittest.TestCase):
+    @staticmethod
+    def fixture(specs):
+        return {
+            "source_observations":sum(spec[1] for spec in specs.values()),
+            "regulatory_files":sum(spec[4]+1 for spec in specs.values()),
+            "files":[{"path":"web/"+name+"/manifest.json","sha256":spec[0],
+                      "bytes":123,"origin":"verified-regulatory-blob"}
+                     for name,spec in specs.items()]
+                + [{"path":"web/public-directory/manifest.json","sha256":"a"*64,
+                    "bytes":12,"origin":"approved-checkout"}]
+        }
+
+    def test_all_admitted_release_manifest_sets(self):
+        b=d.bundle.blob
+        for specs in (b.PACKS,b.five_specs(),b.all_specs(),b.seven_specs(),
+                      b.eight_specs(),b.nine_specs(),b.ten_specs(),b.eleven_specs(),
+                      b.twelve_specs(),b.thirteen_specs(),b.fourteen_specs(),
+                      b.fifteen_specs(),b.seventeen_specs(),b.eighteen_specs(),
+                      b.nineteen_specs(),b.twentytwo_specs()):
+            with self.subTest(packs=len(specs)):
+                self.assertEqual(len(d.live_manifest_pins(self.fixture(specs))),len(specs))
+
+    def test_exact_current_scope_and_totals(self):
+        specs=d.bundle.blob.twentytwo_specs()
+        m=self.fixture(specs)
+        self.assertEqual(len(d.live_manifest_pins(m)),22)
+        self.assertEqual(m["source_observations"],4125625)
+        self.assertEqual(m["regulatory_files"],3554)
+        self.assertEqual({r["path"] for r in d.live_manifest_pins(m)},
+                         {"web/"+name+"/manifest.json" for name in specs})
+
+    def test_reject_wrong_or_incomplete_live_scope(self):
+        specs=d.bundle.blob.twentytwo_specs()
+        mutations=(
+            lambda m:m["files"].pop(0),
+            lambda m:m["files"][0].update(sha256="0"*64),
+            lambda m:m["files"][0].update(path="web/unapproved/manifest.json"),
+            lambda m:m["files"].append(dict(m["files"][0])),
+            lambda m:m["files"][0].update(origin="approved-checkout"),
+            lambda m:m["files"][0].update(bytes=0),
+            lambda m:m.update(source_observations=1),
+            lambda m:m.update(regulatory_files=3553),
+        )
+        for i,mutate in enumerate(mutations):
+            with self.subTest(mutation=i):
+                m=self.fixture(specs)
+                mutate(m)
+                with self.assertRaises(ValueError):
+                    d.live_manifest_pins(m)
+
+
 if __name__=="__main__":
     unittest.main()
