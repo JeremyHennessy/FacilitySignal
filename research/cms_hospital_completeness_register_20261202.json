@@ -1993,7 +1993,7 @@
         },
         "reported_provider_keys": 0
       },
-      "public_candidate_next": "Inspect trusted aggregate-only guard profile, then minimally qualify metadata if supported; narrative remains withheld.",
+      "public_candidate_next": "Qualify the exact 72 colon-bearing filename and 18 location failures under bounded field-specific rules before full metadata projection; narrative remains withheld. Do not infer privacy suitability from aggregate PASS.",
       "held_field_evidence": {
         "receipt_pin": "research/cms_hospital_held_field_profile_receipts_20261203.json",
         "workflow_run": 47101393284,
@@ -2006,7 +2006,18 @@
           "pr": 484,
           "merge": "3ae1fda9dc0cb06821a147c138dcbfbcdafe0188",
           "run": 47115877442,
-          "status": "PENDING_ACTUAL_PROFILE_RESULT"
+          "status": "PASS_AGGREGATE_PROFILE_GUARD_REMAINS_HELD",
+          "receipt_pin": "research/cms_update_metadata_guard_receipt_20261203.json",
+          "artifact_id": 15726065984,
+          "artifact_sha256": "573eb0f4b31399341e9b7b94b18fbcba1deab27248212d6a4e0b1441feb79c88",
+          "independent_artifact_byte_rehash": true,
+          "rows": 1305,
+          "whole_guard_pass": 1215,
+          "whole_guard_fail": 90,
+          "date_guard_fail": 0,
+          "filename_guard_fail": 72,
+          "location_guard_fail": 18,
+          "hold_lifted": false
         }
       }
     },
