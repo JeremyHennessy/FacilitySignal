@@ -112,9 +112,14 @@ def build(ledger,catalog,old,pin):
         elif identity in original:
             p=original[identity]
             if identity in prior:
-                family=prior[identity];f=families[family]
-                base.update(family=family,native_status="PRIOR_FAMILY_EVIDENCE_ONLY",prior_routes=f["routes"],
-                            prior_family_stages=f["stages"],scope=f["scope"])
+                family=prior[identity]
+                if family=="evidence_bundle_not_publisher":
+                    require(p["kind"]=="evidence_bundle","repository evidence grain")
+                    base.update(family=family,native_status="REPOSITORY_EVIDENCE_NOT_PUBLISHER_SOURCE",scope="Retained repository data evidence snapshot; not a new source population or publication clearance.")
+                else:
+                    f=families[family]
+                    base.update(family=family,native_status="PRIOR_FAMILY_EVIDENCE_ONLY",prior_routes=f["routes"],
+                                prior_family_stages=f["stages"],scope=f["scope"])
             else:
                 family,route,scope=ADDITIONS[key]
                 base.update(family=family,native_status="ROUTE_PRESENT_EXACT_EDITION_UTILIZATION_RECONCILIATION_PENDING" if route else "PRIVATE_QUALIFICATION_RECONCILIATION_PENDING",
