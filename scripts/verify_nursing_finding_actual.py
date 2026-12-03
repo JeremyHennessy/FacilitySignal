@@ -93,39 +93,38 @@ def check_nursing(page,stem):
     for path,expected in [("web/cms-nursing-regulatory/manifest.json",PIN),("web/cms-nursing-regulatory/shards/"+SHARD+".json",manifest["shards"][SHARD]["sha256"])]:
         r=page.request.get(BASE+path);assert r.ok and sha(r.body())==expected
     marker(page)
-def hha(page,stem):
+def hha(page,stem,expected):
     heading=page.get_by_role("heading",name="Evidence availability for this record",exact=True)
     expect(heading).to_be_visible(timeout=30000)
     table=page.locator("table").filter(has=page.get_by_role("columnheader",name="Evidence area",exact=True))
     expect(table).to_be_visible();assert table.locator("tbody tr").count()==8
     assert table.get_by_text("Provider identity",exact=True).count()==1 and table.get_by_text("Property / procurement",exact=True).count()==1
-    expected="https://www.medicare.gov/care-compare/details/home-health/457383/view-all?state=TX"
     assert page.locator(".hha-care-compare").get_by_role("link",name="Medicare.gov quality details").get_attribute("href")==expected
+    def geometry():
+        return table.evaluate("""e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {x:r.x,y:r.y,width:r.width,height:r.height,scrollY:window.scrollY,viewportHeight:innerHeight,documentHeight:document.documentElement.scrollHeight,visibility:s.visibility,display:s.display,opacity:s.opacity,rows:e.querySelectorAll('tbody tr').length}}""")
     page.evaluate("window.scrollTo(0,0)");settle(page)
-    page.screenshot(path=str(OUT/(stem+"-full.png")),full_page=True,animations="disabled")
+    before=geometry()
+    page.screenshot(path=str(OUT/(stem+"-full-before.png")),full_page=True,animations="disabled")
     capture(page,table,stem+"-table")
-    marker(page);HHA.append({"session":stem,"rows":8,"table_visible":True})
+    after=geometry()
+    page.evaluate("window.scrollTo(0,0)");settle(page)
+    page.screenshot(path=str(OUT/(stem+"-full-after-scroll.png")),full_page=True,animations="disabled")
+    marker(page);HHA.append({"session":stem,"rows":8,"table_visible":True,"before":before,"after":after})
 REPORT=[];HHA=[]
 with sync_playwright() as p:
     b=p.chromium.launch(headless=True)
-    for width in (390,768,1024,1440,1920,2560,3440):
+    fixtures=((390,"lubbock","457548","https://www.medicare.gov/care-compare/details/home-health/457548/view-all"),
+              (768,"abilene","457383","https://www.medicare.gov/care-compare/details/home-health/457383/view-all?state=TX"))
+    for width,name,ccn,expected in fixtures:
         for label,query in (("ordinary",""),("utm","?utm_source=chatgpt.com")):
-            ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True);page=ctx.new_page()
+            ctx=b.new_context(viewport={"width":width,"height":900});page=ctx.new_page()
             responses=[];page.on("response",lambda r:responses.append(r))
             try:
-                entry(page,responses,lambda:page.goto(PRODUCT+query+URL,wait_until="load"))
-                check_nursing(page,f"{width}-{label}-fresh")
-                entry(page,responses,lambda:page.reload(wait_until="load"))
-                check_nursing(page,f"{width}-{label}-warm")
+                entry(page,responses,lambda:page.goto(BASE+query+"#detail?source=home-health&id="+ccn+"&state=TX&section=sources",wait_until="load"),False)
+                hha(page,f"{width}-hha-{name}-{label}-fresh",expected)
+                entry(page,responses,lambda:page.reload(wait_until="load"),False)
+                hha(page,f"{width}-hha-{name}-{label}-warm",expected)
             finally:ctx.close()
-    for label,query in (("ordinary",""),("utm","?utm_source=chatgpt.com")):
-        ctx=b.new_context(viewport={"width":768,"height":900});page=ctx.new_page()
-        responses=[];page.on("response",lambda r:responses.append(r))
-        try:
-            entry(page,responses,lambda:page.goto(BASE+query+"#detail?source=home-health&id=457383&state=TX&section=sources",wait_until="load"),False)
-            hha(page,"768-hha-"+label+"-fresh")
-            entry(page,responses,lambda:page.reload(wait_until="load"),False);hha(page,"768-hha-"+label+"-warm")
-        finally:ctx.close()
     b.close()
-assert len(REPORT)==56 and len(HHA)==4
-(OUT/"report.json").write_text(json.dumps({"status":"PASS","scope":"actual nursing findings and legacy Abilene capture recheck","source_commit":REV,"marker_sha256":MARKER,"release":RELEASE,"assets":PINS,"source_manifest_sha256":PIN,"fixture":{"ccn":CCN,"state":STATE,"shard":SHARD},"finding_checks":REPORT,"hha_checks":HHA,"visual_review_required":True},indent=2)+"\n")
+assert len(HHA)==8
+(OUT/"report.json").write_text(json.dumps({"status":"PASS","scope":"focused actual legacy HHA Lubbock 390px recurrence and Abilene 768px comparison; no nursing rerun","source_commit":REV,"marker_sha256":MARKER,"release":RELEASE,"assets":PINS,"hha_checks":HHA,"visual_review_required":True},indent=2)+"\n")
