@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Independent candidate-only verification and trusted staging; no delivery/public promotion",
+  "workflow_run": 47183574338,
+  "source_commit": "d7cf36b70913ceb8c36539de3b3742537f924508",
+  "staged_commit": "d767fe97325c81b903410b91c894fde36d9b1041",
+  "staged_branch": "regulatory/qcor-clia-survey-data-47183574338-1",
+  "source_sha256": "38231292777ec333da8db8055a6b92dc7881cc4083d661564dc5b2f8ebd26d0f",
+  "manifest_sha256": "805a4ef4baaadb6c48335a22717ba8a5813ed4d6d30e41f9ae59a4d8ab8b3cfb",
+  "source_observations": 187643,
+  "shards": 56,
+  "shard_bytes": 38458958,
+  "candidate_artifact": {
+    "id": 15765352480,
+    "bytes": 2392941,
+    "sha256": "55ff282cc78609e7610a2d1ba94e0e7a074ee03c6390f3a9b0296edbaf1f61a7"
+  },
+  "receipt_artifact": {
+    "id": 15763587331,
+    "bytes": 1077,
+    "sha256": "23a5bb0810b115b2825ace0300a335ff11711edbbe1992bc05637de2e1b7b8a8"
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_shard_byte_state_row_reconciliation": true,
+  "trusted_independent_staging_job": 144530588900,
+  "publisher_downloads": 0,
+  "azure_writes": 0,
+  "public_promotion": false
+}

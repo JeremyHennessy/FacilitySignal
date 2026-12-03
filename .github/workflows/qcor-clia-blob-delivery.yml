@@ -1,0 +1,116 @@
+name: CMS QCOR CLIA immutable Blob delivery
+on:
+  pull_request:
+    paths:
+      - scripts/extend_clia_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - tests/test_clia_delivery.py
+      - research/qcor_clia_candidate_receipt_20261203.json
+      - .github/workflows/qcor-clia-blob-delivery.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/extend_clia_delivery.py
+      - tests/test_clia_delivery.py
+      - research/qcor_clia_candidate_receipt_20261203.json
+      - .github/workflows/qcor-clia-blob-delivery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-clia-delivery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d767fe97325c81b903410b91c894fde36d9b1041
+          path: _qualified_clia
+          sparse-checkout: web/cms-qcor-clia
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_clia_delivery.py -v
+      - name: Verify exact staged CLIA candidate and every pack member
+        run: |
+          test "$(git -C _qualified_clia rev-parse HEAD)" = d767fe97325c81b903410b91c894fde36d9b1041
+          python -c 'from pathlib import Path;from scripts import regulatory_blob_delivery as d;assert d.qualification(Path("_qualified_clia/web/cms-qcor-clia"),d.CLIA_NAME)["source_observations"]==187643'
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d767fe97325c81b903410b91c894fde36d9b1041
+          path: _qualified_clia
+          sparse-checkout: web/cms-qcor-clia
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Create-only append in existing verified private delivery
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          test "$(git -C _qualified_clia rev-parse HEAD)" = d767fe97325c81b903410b91c894fde36d9b1041
+          python -m scripts.extend_clia_delivery --publish _qualified_clia/web/cms-qcor-clia --output "$RUNNER_TEMP/clia-delivery" --receipt "$RUNNER_TEMP/clia-delivery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clia-blob-delivery
+          path: ${{ runner.temp }}/clia-delivery.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: clia-blob-delivery
+          path: ${{ runner.temp }}/clia-pin
+      - name: Independent fresh-runner restore and all prior pack parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"])/"clia-pin/clia-delivery.json";x=json.loads(p.read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.extend_clia_delivery --restore "$RELEASE" --output "$RUNNER_TEMP/clia-restored" --receipt "$RUNNER_TEMP/clia-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"clia-pin/clia-delivery.json").read_text());b=json.loads((p/"clia-readback.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards","prior_release","prior_twentytwo_zip_hashes_unchanged","clia_source_rows","clia_shards","clia_manifest_sha256","clia_source_sha256","publisher_downloads","public_promotion","status"));assert b["status"]=="PASS" and b["prior_twentytwo_zip_hashes_unchanged"] and b["source_observations"]==4313268 and b["shards"]==3588 and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clia-blob-readback
+          path: ${{ runner.temp }}/clia-readback.json
+          if-no-files-found: error
+          retention-days: 30
