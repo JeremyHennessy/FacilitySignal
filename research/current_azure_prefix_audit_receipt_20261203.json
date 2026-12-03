@@ -1,0 +1,80 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "scope": "Stable current metadata audit of authorized FacilitySignal prefix, not new full payload checksum or publication acceptance.",
+  "source_commit": "bb760b3ea2abec894b463007ad7f8b4bd341d099",
+  "workflow_run": 47142675490,
+  "audit_job": 144382397087,
+  "artifact_id": 15744139692,
+  "artifact_sha256": "fefe518ff4d91c2780721d221d983de69f6ce1ea66eb9ecca48d75025fefd144",
+  "artifact_byte_hash_independently_verified": true,
+  "receipt_json_sha256": "2c139c14972252e216a553b55e4298ee0dc427d584145d1893ccdf7e7b1ed64b",
+  "source_edition_identity_sha256": "112563875a5b00a5aaad97c956da8e7c97f7c9f6508f28f844b99079f312b40b",
+  "source_edition_records_sha256": "84d52267b2c64185f84f581f2ee2a2e78574103dae8838d69028ca1463f16fb8",
+  "metadata_snapshot_sha256": "6db15284d1877bd1ac73bb9c72e9d8b1fd6cd50ea58215b851a71634b668f975",
+  "stable_double_listing": true,
+  "object_count": 1650,
+  "object_bytes": 12377344782,
+  "object_class_totals": {
+    "folder_marker": {
+      "bytes": 0,
+      "objects": 786
+    },
+    "known_pointer": {
+      "bytes": 872,
+      "objects": 2
+    },
+    "national_or_extension_release": {
+      "bytes": 1031465495,
+      "objects": 68
+    },
+    "recognized_source_release": {
+      "bytes": 10600958228,
+      "objects": 570
+    },
+    "regulatory_delivery": {
+      "bytes": 744906271,
+      "objects": 222
+    },
+    "unclassified": {
+      "bytes": 13916,
+      "objects": 2
+    }
+  },
+  "expected_known_source_editions": 190,
+  "complete_known_source_editions": 190,
+  "complete_unmapped_source_editions": 0,
+  "missing_known_source_editions": 0,
+  "incomplete_known_source_editions": 0,
+  "source_payload_files": 380,
+  "source_payload_bytes": 10598769073,
+  "historical_base_layers": [
+    {
+      "layer": "national",
+      "payload_files": 63,
+      "payload_bytes": 923646425,
+      "release": "bootstrap-45845760984-1"
+    },
+    {
+      "layer": "extension",
+      "payload_files": 3,
+      "payload_bytes": 107804429,
+      "release": "extension-45847822268-1"
+    }
+  ],
+  "delivery_release_count": 16,
+  "delivery_completion_markers_present": 16,
+  "latest_delivery": {
+    "release": "242d74c8b082dff275da926d47a376e5d6e5b9d204b01d38229066c8ce0e63bf",
+    "receipt_sha256": "400254b9b2c3987344b881a4debc2e27f517c61ca6d044fb721802ff8a157f4a",
+    "payload_files": 23,
+    "payload_bytes": 59401449,
+    "index_verified": true
+  },
+  "unclassified_objects": 2,
+  "unclassified_bytes": 13916,
+  "payload_sha256_recomputed": false,
+  "azure_writes": 0,
+  "publisher_downloads": 0,
+  "public_promotion": false
+}
