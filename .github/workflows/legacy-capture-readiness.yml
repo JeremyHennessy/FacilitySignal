@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - scripts/diagnose_legacy_capture_readiness.py
+      - scripts/diagnose_legacy_profile_table_capture.py
       - .github/workflows/legacy-capture-readiness.yml
 permissions:
   contents: read
@@ -22,14 +23,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m py_compile scripts/diagnose_legacy_capture_readiness.py
+      - run: python -m py_compile scripts/diagnose_legacy_capture_readiness.py scripts/diagnose_legacy_profile_table_capture.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
-      - run: python scripts/diagnose_legacy_capture_readiness.py
+      - name: Observe exact legacy profile table capture differences (not a release gate)
+        run: python scripts/diagnose_legacy_profile_table_capture.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: legacy-capture-readiness-public-evidence
-          path: ${{ runner.temp }}/legacy-capture-readiness
+          name: legacy-profile-table-public-observations
+          path: ${{ runner.temp }}/legacy-profile-table-observation
           if-no-files-found: warn
           retention-days: 30
