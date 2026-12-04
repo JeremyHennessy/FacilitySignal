@@ -232,6 +232,17 @@ def twentynine_private_specs():
     return {**twentyseven_private_specs(), TRANSPLANT_2567_NAME: TRANSPLANT_2567_SPEC, RHC_2567_NAME: RHC_2567_SPEC}
 
 
+FOUR_REMAINING_PRIVATE_SPECS = {
+    "cms-qcor-fqhc-factual": ("96c191e187219c95f8e90b31e558f9d5690ea5e9cf6e44503436d4ae3b2e974e", 880, "extend_four_remaining_private_delivery", "QCOR_FQHC_PRIVATE_DELIVERY_RECHECK", 34),
+    "cms-qcor-xray-factual": ("73fb480b9b57ca2931149d1c18542089e26208fc7c855b2d9e7a4ed7b9402f8b", 753, "extend_four_remaining_private_delivery", "QCOR_XRAY_PRIVATE_DELIVERY_RECHECK", 45),
+    "cms-qcor-prtf-factual": ("bbaaaae1737ea266c1b91d5470429f717267133609abd715b97431a9ec199b5b", 3467, "extend_four_remaining_private_delivery", "QCOR_PRTF_PRIVATE_DELIVERY_RECHECK", 35),
+    "cms-qcor-corf-factual": ("3742a479dec3b7e7f24995f7101a99ee4342dcb781bcd11693bf0a00e2b514a2", 1104, "extend_four_remaining_private_delivery", "QCOR_CORF_PRIVATE_DELIVERY_RECHECK", 24),
+}
+
+def thirtythree_private_specs():
+    return {**twentynine_private_specs(), **FOUR_REMAINING_PRIVATE_SPECS}
+
+
 MAX_MANIFEST = 1024 * 1024
 MAX_SHARD = 64 * 1024 * 1024
 MAX_ARCHIVE = 512 * 1024 * 1024
@@ -256,7 +267,7 @@ def decode(data):
 
 
 def safe_name(name, directory=False):
-    names = "|".join(re.escape(p + ".zip") for p in twentynine_private_specs())
+    names = "|".join(re.escape(p + ".zip") for p in thirtythree_private_specs())
     suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
     require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
     return name
@@ -281,7 +292,7 @@ class RegulatoryAzure(a.Azure):
 
 
 def manifest_members(raw, name):
-    pin, _, _, _, count = twentynine_private_specs()[name]
+    pin, _, _, _, count = thirtythree_private_specs()[name]
     require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
     manifest = decode(raw)
     shards = manifest["shards"]
@@ -308,8 +319,11 @@ def members_on_disk(root, name):
 
 
 def qualification(root, name):
-    pin, rows, module, label, count = twentynine_private_specs()[name]
+    pin, rows, module, label, count = thirtythree_private_specs()[name]
     members_on_disk(root, name)
+    if name in FOUR_REMAINING_PRIVATE_SPECS:
+        from scripts.extend_four_remaining_private_delivery import qualify_pack
+        return qualify_pack(root, name)
     if name in (TRANSPLANT_2567_NAME, RHC_2567_NAME):
         from scripts.extend_transplant_rhc_private_delivery import qualify_pack
         return qualify_pack(root, name)
@@ -660,7 +674,7 @@ def unpack(archive, name, output):
     with zipfile.ZipFile(archive) as z:
         entries = z.infolist()
         names = [i.filename for i in entries]
-        require(len(names) == len(set(names)) == twentynine_private_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        require(len(names) == len(set(names)) == thirtythree_private_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
         mi = z.getinfo("manifest.json")
         require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
         members = manifest_members(z.read(mi), name)
@@ -680,14 +694,14 @@ def unpack(archive, name, output):
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
     names = set(index["packs"])
-    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs()), set(fourteen_specs()), set(fifteen_specs()), set(seventeen_specs()), set(eighteen_specs()), set(nineteen_specs()), set(twentytwo_specs()), set(twentythree_specs()), set(twentyfour_private_specs()), set(twentyfive_private_specs()), set(twentyseven_private_specs()), set(twentynine_private_specs())), "release pack set")
-    specs = {k: twentynine_private_specs()[k] for k in names}
+    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs()), set(fourteen_specs()), set(fifteen_specs()), set(seventeen_specs()), set(eighteen_specs()), set(nineteen_specs()), set(twentytwo_specs()), set(twentythree_specs()), set(twentyfour_private_specs()), set(twentyfive_private_specs()), set(twentyseven_private_specs()), set(twentynine_private_specs()), set(thirtythree_private_specs())), "release pack set")
+    specs = {k: thirtythree_private_specs()[k] for k in names}
     for name, item in index["packs"].items():
         pin, rows, _, _, count = specs[name]
         require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")
         q, f = item["qualification"], item["archive"]
         require(q["manifest_sha256"] == pin and q["source_observations"] == rows and q["shards"] == count and type(q["summary"]) is dict, "qualification index pin")
-        if name in (HOSPICE_NAME, HHA_FACTUAL_NAME, ICF_2567_NAME, ASC_2567_NAME, TRANSPLANT_2567_NAME, RHC_2567_NAME):
+        if name in (HOSPICE_NAME, HHA_FACTUAL_NAME, ICF_2567_NAME, ASC_2567_NAME, TRANSPLANT_2567_NAME, RHC_2567_NAME, *FOUR_REMAINING_PRIVATE_SPECS):
             require(q["summary"].get("publication_status") == "CANDIDATE_NOT_APPROVED", "factual private-only scope")
         require(set(f) == {"path", "bytes", "sha256"} and f["path"] == name + ".zip" and type(f["bytes"]) is int and 0 < f["bytes"] <= MAX_ARCHIVE and re.fullmatch(HASH, f["sha256"]), "archive file pin")
     require(index["source_observations"] == sum(p[1] for p in specs.values()) and index["shards"] == sum(p[4] for p in specs.values()), "index totals")

@@ -1,0 +1,604 @@
+{
+  "format_version": 1,
+  "status": "INDEPENDENT_NATIVE_CANDIDATE_RECEIPTS_RECONCILED_PRIVATE_ONLY",
+  "source_commit": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+  "workflow_run": 47399100914,
+  "qualify_job": 145272384718,
+  "all_five_jobs_pass": true,
+  "all_four_artifact_byte_hashes_verified": true,
+  "log_json_byte_parity": true,
+  "independent_original_source_field_parity": true,
+  "source_observations": 6204,
+  "registry_candidate_occurrences": 6193,
+  "unmatched_occurrences": 11,
+  "shards": 138,
+  "shard_bytes": 1958593,
+  "public_promotion": false,
+  "families": {
+    "fqhc": {
+      "job_id": 145272553221,
+      "artifact": {
+        "id": 15877118427,
+        "bytes": 1295,
+        "sha256": "f91c6942cd283be5fbbb103efc6069de133845be4217e1c4352dcd94a50b27d2",
+        "json_sha256": "f85400f049079eb4d8d0be591c8e7ba06525d0317b749ac33649435ce5ed08fe",
+        "independently_rehashed": true,
+        "log_json_byte_parity": true
+      },
+      "result": {
+        "azure_writes": 0,
+        "manifest_sha256": "96c191e187219c95f8e90b31e558f9d5690ea5e9cf6e44503436d4ae3b2e974e",
+        "projected_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "reported_state",
+          "state_status",
+          "survey_type",
+          "survey_type_status",
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "row_kind",
+          "enriched_row_kind",
+          "registry_association_state",
+          "registry_candidate_ordinal"
+        ],
+        "public_promotion": false,
+        "publisher_downloads": 0,
+        "retained_public_rows": 0,
+        "row_artifacts_uploaded": false,
+        "scope": "Historical source observations and exact same-state, documented type and identifier iQIES registry candidates only. Keep original source identifiers and unmatched occurrences. No physical property, operational status, survey authority, current compliance or correction inference. Public reuse separately qualified.",
+        "shard_bytes": 270005,
+        "shards": 34,
+        "source_observations": 880,
+        "source_sha256": "e96e1bbc5a31dfd0c7f4bb1a01551b29a3fa495738f343329106439cc01b819e",
+        "status": "FQHC_NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+        "summary": {
+          "distinct_registry_candidate_ordinals": 485,
+          "distinct_source_identifiers": 486,
+          "enriched_row_kinds": {
+            "memo": 705,
+            "nonmemo_tag": 175
+          },
+          "field_presence": {
+            "deficiency_tag": {
+              "retained": 880
+            },
+            "enriched_row_kind": {
+              "retained": 880
+            },
+            "registry_association_state": {
+              "retained": 880
+            },
+            "registry_candidate_ordinal": {
+              "null": 1,
+              "retained": 879
+            },
+            "reported_ccn": {
+              "retained": 880
+            },
+            "reported_state": {
+              "retained": 880
+            },
+            "row_kind": {
+              "retained": 880
+            },
+            "source_ordinal": {
+              "retained": 880
+            },
+            "state_status": {
+              "retained": 880
+            },
+            "survey_date": {
+              "retained": 880
+            },
+            "survey_event": {
+              "retained": 880
+            },
+            "survey_type": {
+              "null": 26,
+              "retained": 854
+            },
+            "survey_type_status": {
+              "retained": 880
+            },
+            "tag_type": {
+              "retained": 880
+            },
+            "tag_type_status": {
+              "retained": 880
+            }
+          },
+          "original_projection_sha256": "703c1abb18aa14581e176244ddfda32b2622c5f5a37bd2ba102be1f3bbfef459",
+          "projected_rows_sha256": "a50de6d23001227e622ee6ef7ca504278d208360a5b6c13d9267ce5ae15b9f4c",
+          "registry_association_states": {
+            "iqies_registry_candidate": 879,
+            "no_iqies_candidate": 1
+          },
+          "source_observations": 880,
+          "state_observations": {
+            "AK": 3,
+            "AZ": 44,
+            "CA": 403,
+            "CO": 51,
+            "CT": 1,
+            "DE": 1,
+            "FL": 2,
+            "HI": 6,
+            "IA": 3,
+            "IL": 17,
+            "IN": 7,
+            "KS": 4,
+            "LA": 26,
+            "ME": 92,
+            "MI": 35,
+            "MN": 4,
+            "MO": 2,
+            "MT": 1,
+            "NC": 7,
+            "NE": 3,
+            "NH": 3,
+            "NY": 19,
+            "OH": 10,
+            "OR": 5,
+            "PA": 17,
+            "RI": 1,
+            "SD": 1,
+            "TN": 12,
+            "TX": 74,
+            "UT": 1,
+            "VT": 13,
+            "WI": 3,
+            "WV": 7,
+            "WY": 2
+          },
+          "survey_type_status": {
+            "recognized_literal": 854,
+            "unqualified_literal": 26
+          }
+        }
+      }
+    },
+    "xray": {
+      "job_id": 145272553191,
+      "artifact": {
+        "id": 15876362375,
+        "bytes": 1341,
+        "sha256": "bfc58c4384c17db2ffc9fee4d2b710b79f5a1ef172f4caf06b4e9fbf60983bf9",
+        "json_sha256": "63c659080f88f93ad4cc931f21b8394188d27f5f3876f476a3754e2c3c54b29b",
+        "independently_rehashed": true,
+        "log_json_byte_parity": true
+      },
+      "result": {
+        "azure_writes": 0,
+        "manifest_sha256": "73fb480b9b57ca2931149d1c18542089e26208fc7c855b2d9e7a4ed7b9402f8b",
+        "projected_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "reported_state",
+          "state_status",
+          "survey_type",
+          "survey_type_status",
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "row_kind",
+          "enriched_row_kind",
+          "registry_association_state",
+          "registry_candidate_ordinal"
+        ],
+        "public_promotion": false,
+        "publisher_downloads": 0,
+        "retained_public_rows": 0,
+        "row_artifacts_uploaded": false,
+        "scope": "Historical source observations and exact same-state, documented type and identifier iQIES registry candidates only. Keep original source identifiers and unmatched occurrences. No physical property, operational status, survey authority, current compliance or correction inference. Public reuse separately qualified.",
+        "shard_bytes": 245831,
+        "shards": 45,
+        "source_observations": 753,
+        "source_sha256": "061f46e09d55302c6b292333e2c77ccbfa64fb5dad9d3d2f964b5999e2aa0bef",
+        "status": "XRAY_NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+        "summary": {
+          "distinct_registry_candidate_ordinals": 339,
+          "distinct_source_identifiers": 347,
+          "enriched_row_kinds": {
+            "memo": 400,
+            "nonmemo_tag": 353
+          },
+          "field_presence": {
+            "deficiency_tag": {
+              "retained": 753
+            },
+            "enriched_row_kind": {
+              "retained": 753
+            },
+            "registry_association_state": {
+              "retained": 753
+            },
+            "registry_candidate_ordinal": {
+              "null": 10,
+              "retained": 743
+            },
+            "reported_ccn": {
+              "retained": 753
+            },
+            "reported_state": {
+              "retained": 753
+            },
+            "row_kind": {
+              "retained": 753
+            },
+            "source_ordinal": {
+              "retained": 753
+            },
+            "state_status": {
+              "retained": 753
+            },
+            "survey_date": {
+              "retained": 753
+            },
+            "survey_event": {
+              "retained": 753
+            },
+            "survey_type": {
+              "null": 27,
+              "retained": 726
+            },
+            "survey_type_status": {
+              "retained": 753
+            },
+            "tag_type": {
+              "retained": 753
+            },
+            "tag_type_status": {
+              "retained": 753
+            }
+          },
+          "original_projection_sha256": "9f94a6d9c67a7cab741ee5d77fed3d3b2dec06fe57a9b6467f1a03b883695f13",
+          "projected_rows_sha256": "e6280b80e1a46b0273185ea6a7faef9e8e1bbbb7173229611e5d2db7da920a2e",
+          "registry_association_states": {
+            "iqies_registry_candidate": 743,
+            "no_iqies_candidate": 10
+          },
+          "source_observations": 753,
+          "state_observations": {
+            "AL": 9,
+            "AR": 7,
+            "AZ": 42,
+            "CA": 66,
+            "CO": 15,
+            "DC": 1,
+            "DE": 5,
+            "FL": 86,
+            "GA": 11,
+            "HI": 3,
+            "IA": 14,
+            "ID": 1,
+            "IL": 57,
+            "IN": 39,
+            "KS": 4,
+            "KY": 4,
+            "LA": 16,
+            "MA": 17,
+            "MD": 28,
+            "MI": 30,
+            "MN": 6,
+            "MO": 40,
+            "MS": 3,
+            "MT": 2,
+            "NC": 5,
+            "NE": 8,
+            "NH": 5,
+            "NJ": 32,
+            "NM": 36,
+            "NV": 16,
+            "NY": 1,
+            "OH": 16,
+            "OK": 1,
+            "OR": 5,
+            "PA": 60,
+            "RI": 6,
+            "SC": 2,
+            "SD": 1,
+            "TN": 13,
+            "TX": 10,
+            "UT": 4,
+            "VA": 14,
+            "VT": 1,
+            "WA": 5,
+            "WV": 6
+          },
+          "survey_type_status": {
+            "recognized_literal": 726,
+            "unqualified_literal": 27
+          }
+        }
+      }
+    },
+    "prtf": {
+      "job_id": 145272553142,
+      "artifact": {
+        "id": 15873724361,
+        "bytes": 1304,
+        "sha256": "396a76f32e5b116c48fa8efedf3e6a358045f60db3f5c864921f40ea7eeeafa4",
+        "json_sha256": "dd2d6ead3e58b52ffece865c327386d5bd6086d3f6f2ac148f77c8682d90ef11",
+        "independently_rehashed": true,
+        "log_json_byte_parity": true
+      },
+      "result": {
+        "azure_writes": 0,
+        "manifest_sha256": "bbaaaae1737ea266c1b91d5470429f717267133609abd715b97431a9ec199b5b",
+        "projected_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "reported_state",
+          "state_status",
+          "survey_type",
+          "survey_type_status",
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "row_kind",
+          "enriched_row_kind",
+          "registry_association_state",
+          "registry_candidate_ordinal"
+        ],
+        "public_promotion": false,
+        "publisher_downloads": 0,
+        "retained_public_rows": 0,
+        "row_artifacts_uploaded": false,
+        "scope": "Historical source observations and exact same-state, documented type and identifier iQIES registry candidates only. Keep original source identifiers and unmatched occurrences. No physical property, operational status, survey authority, current compliance or correction inference. Public reuse separately qualified.",
+        "shard_bytes": 1088683,
+        "shards": 35,
+        "source_observations": 3467,
+        "source_sha256": "b24915e23a743d130b1c0f315e949c8dd2f62b1d6f352e4c43f246505d8a8ba4",
+        "status": "PRTF_NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+        "summary": {
+          "distinct_registry_candidate_ordinals": 335,
+          "distinct_source_identifiers": 335,
+          "enriched_row_kinds": {
+            "memo": 1274,
+            "nonmemo_tag": 2193
+          },
+          "field_presence": {
+            "deficiency_tag": {
+              "retained": 3467
+            },
+            "enriched_row_kind": {
+              "retained": 3467
+            },
+            "registry_association_state": {
+              "retained": 3467
+            },
+            "registry_candidate_ordinal": {
+              "retained": 3467
+            },
+            "reported_ccn": {
+              "retained": 3467
+            },
+            "reported_state": {
+              "retained": 3467
+            },
+            "row_kind": {
+              "retained": 3467
+            },
+            "source_ordinal": {
+              "retained": 3467
+            },
+            "state_status": {
+              "retained": 3467
+            },
+            "survey_date": {
+              "retained": 3467
+            },
+            "survey_event": {
+              "retained": 3467
+            },
+            "survey_type": {
+              "null": 330,
+              "retained": 3137
+            },
+            "survey_type_status": {
+              "retained": 3467
+            },
+            "tag_type": {
+              "retained": 3467
+            },
+            "tag_type_status": {
+              "retained": 3467
+            }
+          },
+          "original_projection_sha256": "ca679b5556298d583f8847812997501f7b99da9a6c163633d7e262e4c858dd4a",
+          "projected_rows_sha256": "1d4b40277e226d89102e875dbe8a4aaab5fae482620647da557b0d3cfa513407",
+          "registry_association_states": {
+            "iqies_registry_candidate": 3467
+          },
+          "source_observations": 3467,
+          "state_observations": {
+            "AK": 1,
+            "AL": 61,
+            "AR": 162,
+            "CO": 51,
+            "CT": 146,
+            "FL": 91,
+            "GA": 29,
+            "IA": 269,
+            "ID": 12,
+            "IL": 27,
+            "IN": 185,
+            "KY": 151,
+            "LA": 48,
+            "MD": 64,
+            "MN": 101,
+            "MO": 21,
+            "MS": 153,
+            "MT": 60,
+            "NC": 3,
+            "ND": 64,
+            "NE": 58,
+            "NM": 1,
+            "NV": 10,
+            "NY": 418,
+            "OH": 31,
+            "OK": 10,
+            "OR": 154,
+            "PA": 239,
+            "SC": 118,
+            "SD": 131,
+            "TN": 219,
+            "UT": 24,
+            "VA": 291,
+            "WV": 53,
+            "WY": 11
+          },
+          "survey_type_status": {
+            "recognized_literal": 3137,
+            "unqualified_literal": 330
+          }
+        }
+      }
+    },
+    "corf": {
+      "job_id": 145272553121,
+      "artifact": {
+        "id": 15873504695,
+        "bytes": 1240,
+        "sha256": "bfee768e8cd60a7ee96ca6fccabe379cf5721d7e16187dd06d37690543f7b87f",
+        "json_sha256": "70cef67aca27306b13842c104a5e0964b7ea114019aae7d7338b978ef31b89f0",
+        "independently_rehashed": true,
+        "log_json_byte_parity": true
+      },
+      "result": {
+        "azure_writes": 0,
+        "manifest_sha256": "3742a479dec3b7e7f24995f7101a99ee4342dcb781bcd11693bf0a00e2b514a2",
+        "projected_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "reported_state",
+          "state_status",
+          "survey_type",
+          "survey_type_status",
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "row_kind",
+          "enriched_row_kind",
+          "registry_association_state",
+          "registry_candidate_ordinal"
+        ],
+        "public_promotion": false,
+        "publisher_downloads": 0,
+        "retained_public_rows": 0,
+        "row_artifacts_uploaded": false,
+        "scope": "Historical source observations and exact same-state, documented type and identifier iQIES registry candidates only. Keep original source identifiers and unmatched occurrences. No physical property, operational status, survey authority, current compliance or correction inference. Public reuse separately qualified.",
+        "shard_bytes": 354074,
+        "shards": 24,
+        "source_observations": 1104,
+        "source_sha256": "40f1330f31b378b5e2b170678cc333a4f4f609ac8a73412076cbc73024afd254",
+        "status": "CORF_NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+        "summary": {
+          "distinct_registry_candidate_ordinals": 118,
+          "distinct_source_identifiers": 118,
+          "enriched_row_kinds": {
+            "memo": 259,
+            "nonmemo_tag": 845
+          },
+          "field_presence": {
+            "deficiency_tag": {
+              "retained": 1104
+            },
+            "enriched_row_kind": {
+              "retained": 1104
+            },
+            "registry_association_state": {
+              "retained": 1104
+            },
+            "registry_candidate_ordinal": {
+              "retained": 1104
+            },
+            "reported_ccn": {
+              "retained": 1104
+            },
+            "reported_state": {
+              "retained": 1104
+            },
+            "row_kind": {
+              "retained": 1104
+            },
+            "source_ordinal": {
+              "retained": 1104
+            },
+            "state_status": {
+              "retained": 1104
+            },
+            "survey_date": {
+              "retained": 1104
+            },
+            "survey_event": {
+              "retained": 1104
+            },
+            "survey_type": {
+              "null": 29,
+              "retained": 1075
+            },
+            "survey_type_status": {
+              "retained": 1104
+            },
+            "tag_type": {
+              "retained": 1104
+            },
+            "tag_type_status": {
+              "retained": 1104
+            }
+          },
+          "original_projection_sha256": "f1993f9520c69e4d267209afe3a6a79444467c115984bf487f7d12ebe4a95bd9",
+          "projected_rows_sha256": "3a4c7ec71222c4508d7495063864e634f2fd7f3205d53933858ad8b93894d747",
+          "registry_association_states": {
+            "iqies_registry_candidate": 1104
+          },
+          "source_observations": 1104,
+          "state_observations": {
+            "AR": 4,
+            "AZ": 88,
+            "CA": 94,
+            "CO": 1,
+            "FL": 302,
+            "GA": 7,
+            "IL": 2,
+            "KY": 6,
+            "LA": 6,
+            "MI": 45,
+            "MN": 1,
+            "MO": 9,
+            "NC": 20,
+            "NJ": 97,
+            "NV": 50,
+            "NY": 6,
+            "OH": 2,
+            "OR": 37,
+            "PA": 81,
+            "PR": 32,
+            "TN": 25,
+            "TX": 134,
+            "WA": 47,
+            "WY": 8
+          },
+          "survey_type_status": {
+            "recognized_literal": 1075,
+            "unqualified_literal": 29
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Trusted native packs built transiently; not yet immutable delivery. Independent receipt verification compared original source field presence and projection digest, state counts and row kinds with all four archive receipts. Historical exact same-state and documented-type registry candidates are not physical properties, confirmed provider associations or current compliance."
+  ]
+}
