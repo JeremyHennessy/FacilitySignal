@@ -1,0 +1,64 @@
+name: QCOR four remaining native factual pack qualification
+on:
+  pull_request:
+    paths:
+      - scripts/build_qcor_four_remaining_native_candidate.py
+      - tests/test_build_qcor_four_remaining_native_candidate.py
+      - .github/workflows/qcor-four-remaining-native-candidate.yml
+      - research/qcor_four_remaining_private_archive_receipt_20261204.json
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_qcor_four_remaining_native_candidate.py
+      - tests/test_build_qcor_four_remaining_native_candidate.py
+      - .github/workflows/qcor-four-remaining-native-candidate.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-four-remaining-native-candidate
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_build_qcor_four_remaining_native_candidate.py -v
+  build:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        family: [fqhc, xray, prtf, corf]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Restore exact source and historical registry, qualify private native pack
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.build_qcor_four_remaining_native_candidate --family "${{ matrix.family }}" --receipt "$RUNNER_TEMP/native-candidate.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcor-${{ matrix.family }}-native-factual-aggregate-receipt
+          path: ${{ runner.temp }}/native-candidate.json
+          if-no-files-found: error
+          retention-days: 30

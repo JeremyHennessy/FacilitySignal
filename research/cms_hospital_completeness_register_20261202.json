@@ -5520,5 +5520,41 @@
     "direct_blob_provenance": true,
     "ordinary_utm_warm_reload": true,
     "actual_visual_review": true
+  },
+  "current_serving_reconciliation": {
+    "as_of": "2026-12-04",
+    "observed_main": "197a0e86cb0266516b13f21be273a44f3621375f",
+    "status": "OPEN_SCOPED_CURRENT_CATALOG_GUARDED_BLOB_PROVENANCE_PREVIOUSLY_VERIFIED",
+    "current_catalog_scopes": 77,
+    "archived_verified_scopes": 77,
+    "previous_guarded_cutover": {
+      "status": "PASS",
+      "scope": "Existing 77 current CMS hospital native source workspaces and verified regulatory delivery, not historical or all-CMS completeness. Representative live fixtures and full retained immutable delivery parity; not every source observation individually rendered.",
+      "receipt_pin": "research/regulatory_pages_cutover_live_acceptance_20261203.json",
+      "source_commit": "5fab5b78e363c57c84a953288e31d2b55466b363",
+      "run": 47162838170,
+      "public_manifest_count": 22,
+      "current_catalog_scope_count": 77,
+      "direct_blob_provenance": true,
+      "ordinary_utm_warm_reload": true,
+      "actual_visual_review": true
+    },
+    "latest_accepted_public_regulatory": {
+      "packs": 25,
+      "source_observations": 4526547,
+      "source_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56",
+      "run": 47360281073,
+      "receipt": "research/client_navigation_live_acceptance_20261204.json"
+    },
+    "active_guard": {
+      "source_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+      "run": 47377165884,
+      "status": "DEPLOYED_ACTUAL_BROWSER_FAILED",
+        "failure": "390px unplanned-hospital clinical dossier readiness timeout; ordinary provenance passed, legacy checks not reached",
+        "failed_actual_artifact": 15862653707,
+        "failed_actual_artifact_sha256": "19212b50dbe3e943734706e9a32e5967410aaa6f21582f28bc4f2c604d3aa4f7"
+    },
+    "historical_dataset_status_policy": "Retain existing per-dataset status and evidence_scope as prior legacy-mirror acceptance evidence; the 77 current scopes were subsequently covered by guarded Blob cutover, not 77 individual new browser rerenders. Historical editions and wider field/source restrictions remain open.",
+    "next": "Read current client intelligence guide and rolling status; preserve active guard. Historical archive discovered-only (#556/#557/#564), regulatory authority and other facility categories remain open. Do not repeat completed cutover."
   }
 }

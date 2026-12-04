@@ -1,0 +1,108 @@
+name: QCOR FQHC, X-ray, PRTF and CORF exact private source archives
+on:
+  pull_request:
+    paths:
+      - scripts/archive_qcor_four_remaining_fields.py
+      - scripts/qualify_qcor_four_remaining_fields.py
+      - scripts/azure_source_archive.py
+      - tests/test_archive_qcor_four_remaining_fields.py
+      - research/qcor_fqhc_field_recovery_receipt_20261204.json
+      - research/qcor_xray_field_recovery_receipt_20261204.json
+      - research/qcor_prtf_field_recovery_receipt_20261204.json
+      - research/qcor_corf_field_recovery_receipt_20261204.json
+      - .github/workflows/qcor-four-remaining-private-archive.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_qcor_four_remaining_fields.py
+      - tests/test_archive_qcor_four_remaining_fields.py
+      - .github/workflows/qcor-four-remaining-private-archive.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-qcor-four-remaining-private-archive
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_qualify_qcor_four_remaining_fields.py -v
+      - run: python -m unittest discover -s tests -p test_archive_qcor_four_remaining_fields.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        family: [fqhc, xray, prtf, corf]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Exact qualified source archive and old-edition multiset reconciliation
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.archive_qcor_four_remaining_fields --family "${{ matrix.family }}" --receipt "$RUNNER_TEMP/source-archive.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcor-${{ matrix.family }}-structured-archive
+          path: ${{ runner.temp }}/source-archive.json
+          retention-days: 30
+          if-no-files-found: error
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        family: [fqhc, xray, prtf, corf]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: qcor-${{ matrix.family }}-structured-archive
+          path: ${{ runner.temp }}/archive-pin
+      - name: Independent fresh-runner restore and receipt parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          python -m scripts.archive_qcor_four_remaining_fields --family "${{ matrix.family }}" --restore-only --receipt "$RUNNER_TEMP/source-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"archive-pin/source-archive.json").read_text());b=json.loads((p/"source-readback.json").read_text());assert a["receipt"]==b["receipt"] and b["publisher_downloads"]==0 and b["independent_sqlite_reconciliation"] is True and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcor-${{ matrix.family }}-structured-independent-readback
+          path: ${{ runner.temp }}/source-readback.json
+          retention-days: 30
+          if-no-files-found: error

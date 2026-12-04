@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "status": "TARGETED_CLINICAL_READINESS_ALL_OBSERVED_ORIGINAL_FAILURE_NOT_REPRODUCED",
+  "source_commit": "6053bdbe1e4cb9f64438ee058ec516807d2848b0",
+  "workflow_run": 47399051896,
+  "job": 145272210313,
+  "artifact": {
+    "id": 15877225578,
+    "bytes": 1877083,
+    "sha256": "7229931c3f5fbdf6531f8cb4d84e69bfe4954fa78eafd241722bf7e3e126c582",
+    "report_sha256": "4860056074b40ba0dde6f7eb72d3f9cf46df3f88c33dfd907e1e6e22d7a81f00",
+    "independently_rehashed": true
+  },
+  "deployed_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+  "previous_accepted_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56",
+  "marker_sha256": "1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae",
+  "fixture": {
+    "state": "AK",
+    "ccn": "020001"
+  },
+  "cases": 8,
+  "complete_cases": 8,
+  "clinical_selections": 40,
+  "terminal_ready": 40,
+  "csv_exact": 40,
+  "empty_filter_checks": 40,
+  "watched_responses": 208,
+  "watched_exact_http_200": 208,
+  "page_errors": 0,
+  "failed_requests": 0,
+  "screenshot_hashes_verified": 40,
+  "unplanned_viewports_inspected": 8,
+  "unplanned_expected_rows": 14,
+  "unplanned_ready_ms": [
+    21,
+    18,
+    190,
+    19,
+    36,
+    21,
+    38,
+    20
+  ],
+  "original_failure_reproduced": false,
+  "full_public_acceptance": false,
+  "limitations": [
+    "Direct fixture visits do not reproduce the preceding long workflow state. All 40 screenshot hashes verified; visually inspected eight unplanned viewport captures. Targeted success is not full seven-width acceptance.",
+    "Exact prior failed live-only job rerun requested for guard 47377165884, attempt 2; no new application change or requested redeployment. Retain failed attempt evidence and prior scoped accepted baseline until full actual report and screenshots independently reconciled."
+  ]
+}

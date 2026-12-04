@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "status": "DIAGNOSTIC_VERIFIED_HHA_CAPTURE_TIMING_REPRODUCED_OTHER_DISCREPANCIES_OPEN",
+  "source_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56",
+  "diagnostic_commit": "aa940240b62c80e54b38908656d2729c0125cebb",
+  "workflow_run": 47372222374,
+  "job": 145177834442,
+  "artifact": {
+    "id": 15859608745,
+    "bytes": 6707786,
+    "sha256": "c119e78c1126081fbaa31622acbc58dcafa0845e50bb25a2b73abae2be04949f",
+    "independently_rehashed": true
+  },
+  "report_sha256": "20aed8d34383760c5510908eccc7449f6638986bc88088c703a4ee793f323ee0",
+  "cases": 24,
+  "terminal_reached": 24,
+  "screenshot_hashes_verified": 48,
+  "initial_terminal_identical_pairs": 23,
+  "page_errors": 0,
+  "failed_requests": {
+    "count": 4,
+    "type": "net::ERR_ABORTED",
+    "scope": "nursing citation requests during fresh portfolio hash handoff; cause not independently established"
+  },
+  "assets": {
+    "case_asset_checks_exact": 60,
+    "case_asset_checks_unobserved": 12,
+    "unobserved_scope": "four first target-route portfolio hash navigations reused the already loaded document; no new asset responses recorded",
+    "mismatched": 0
+  },
+  "hha_reproduction": {
+    "width": 1024,
+    "entry": "utm",
+    "visit": "fresh",
+    "initial_state": "verifying",
+    "terminal_state": "qualified",
+    "initial_ms": 453,
+    "terminal_ms": 567,
+    "primary_panel_text_sha256": "00dcd4ce8b50de94c5e187302a068ba4fdb000837163b2c9abf928f419b2a9a2",
+    "initial_screenshot_sha256": "f9ae5a04cb84c9188c14926c06f99099ee55c8b46e4ec916dc6531f1408fe23a",
+    "terminal_screenshot_sha256": "01d5bf748b3efdb366497cb0ebe293b7b8f9dd1d4f6162ad5e4cdd7bc13bda51",
+    "primary_nursing_care": "Unknown (source dash)",
+    "observation": "DOM changed from verifying to qualified during initial capture; supplementary historical ZIP heading appeared, primary panel hash unchanged."
+  },
+  "dialysis_and_portfolio_initial_terminal_differences_reproduced": false,
+  "limitations": [
+    "Read-only scoped live diagnostic, not full legacy parity or a new release.",
+    "No cause assigned to the earlier dialysis or portfolio differences.",
+    "Fresh portfolio asset checks lacked new responses after hash navigation; do not assert every case independently reloaded exact assets.",
+    "No app, data, private storage or deployment changes."
+  ]
+}

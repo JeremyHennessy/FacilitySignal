@@ -613,8 +613,49 @@ def county_reference_entry(ctx,base,width,query):
     assert not errors,errors
     return {"width":width,"route":"county-reference","entry":label,"warm_reload":True,"payload_sha256":COUNTY_HASH,"screenshot":f"{width}-county-reference-{label}-filtered.png"}
 
+def capture_profile_evidence_table(page,width,name):
+    """Supplement the original full-page capture with visible evidence-table proof.
+    
+    Warm off-screen captures can omit painted rows despite a complete DOM.
+    Keep the original screenshot, prove the table is complete, and capture the
+    actual table and post-scroll full page without mutating production styles.
+    """
+    expected={"federal-lake-city":9,"irf-one-letter":8}[name]
+    table=page.locator(".profile-evidence-table")
+    expect(page.get_by_role("heading",name="Evidence availability for this record",exact=True)).to_have_count(1)
+    expect(table).to_have_count(1)
+    expect(table.locator("tbody tr")).to_have_count(expected)
+    original_scroll=page.evaluate("()=>[window.scrollX,window.scrollY]")
+    original_horizontal=table.evaluate("(e)=>e.scrollLeft")
+    def state():
+        rows=table.locator("tbody tr").count()
+        text=table.inner_text()
+        assert rows==expected and text.strip(),(width,name,"incomplete evidence table")
+        return {"rows":rows,"text_sha256":sha(text.encode("utf-8"))}
+    before=state()
+    paths={}
+    def snap(label,locator=None,full=False):
+        dest=OUT/f"{width}-{name}-evidence-{label}.png"
+        if locator is not None:locator.screenshot(path=str(dest),animations="disabled")
+        else:page.screenshot(path=str(dest),animations="disabled",full_page=full)
+        assert state()==before,(width,name,label,"evidence changed during capture")
+        paths[label]={"file":dest.name,"sha256":sha(dest.read_bytes())}
+    try:
+        table.scroll_into_view_if_needed(timeout=8000)
+        expect(table).to_be_visible()
+        snap("table",locator=table)
+        snap("viewport")
+        page.evaluate("window.scrollTo(0,0)")
+        snap("post-scroll-full",full=True)
+    finally:
+        table.evaluate("(e,x)=>e.scrollLeft=x",original_horizontal)
+        page.evaluate("([x,y])=>window.scrollTo(x,y)",original_scroll)
+    assert state()==before,(width,name,"evidence changed after restoring scroll")
+    assert page.evaluate("()=>[window.scrollX,window.scrollY]")==original_scroll,(width,name,"scroll restoration")
+    return {"width":width,"fixture":name,**before,"screenshots":paths}
+
 def run(base,local):
-    results=[]
+    results=[];profile_table_checks=[]
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
         entries=[ordinary_entry(browser,base,q,1 if local else 36) for q in ("","?utm_source=chatgpt.com")]
@@ -628,6 +669,14 @@ def run(base,local):
                 responses.clear()
                 page.goto(base+"#"+route,wait_until="load",timeout=30000)
                 ready(page).wait_for(timeout=30000)
+                if name=="hha-profile":
+                    # Primary offerings can render before the historical ZIP panel.
+                    # This exact fixture has qualified ZIP evidence; unavailable is a failure,
+                    # not an acceptable capture. Do not change application timing or layout.
+                    zip_panel=page.locator('[data-hha-national-zip="qualified"] .hha-national-zip[data-evidence="reported"]')
+                    zip_panel.wait_for(timeout=6500)
+                    expected_zip_count=json.loads((ROOT/HHA_ZIP_PATH).read_bytes())["records"][HHA_PROFILE["ccn"]]
+                    expect(zip_panel.locator("dd")).to_have_text(f"{expected_zip_count:,}")
                 assert not errors,(name,errors)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,name)
                 page.evaluate("window.scrollTo(0,0)")
@@ -682,6 +731,8 @@ def run(base,local):
                         assert evidence.count()==0
                     card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
                     page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
+                    if name=="federal-lake-city":
+                        profile_table_checks.append(capture_profile_evidence_table(page,width,name))
                 if name=="hospital-care-compare":
                     card=page.locator(".hospital-care-compare")
                     link=card.get_by_role("link",name="Open this hospital on Medicare.gov")
@@ -698,6 +749,8 @@ def run(base,local):
                     card,_=irf_source_card(page,base,responses,ccn,state)
                     card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
                     page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
+                    if name=="irf-one-letter":
+                        profile_table_checks.append(capture_profile_evidence_table(page,width,name))
                 if name=="ltch-quality-publisher":
                     link=page.locator(".ltch-quality-source a")
                     assert link.get_attribute("href")=="https://www.medicare.gov/care-compare/details/long-term-care/012006/view-all"
@@ -1104,7 +1157,8 @@ def run(base,local):
                 try:results.append(dialysis_combined_entry(dialysis_ctx,base,width,query))
                 finally:dialysis_ctx.close()
         browser.close()
-    report={"scope":"local candidate" if local else "ordinary public URL","revision":os.environ.get("GITHUB_SHA","local"),"entry_checks":entries,"screens":results,"visual_review_required":True}
+    assert len(profile_table_checks)==8,"eight exact profile/width supplemental table checks required"
+    report={"scope":"local candidate" if local else "ordinary public URL","revision":os.environ.get("GITHUB_SHA","local"),"entry_checks":entries,"screens":results,"profile_table_checks":profile_table_checks,"visual_review_required":True}
     (OUT/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     print("PAGES_VISUAL_CAPTURE_PASS",json.dumps({"scope":report["scope"],"screens":len(results),"entry_checks":entries}),flush=True)
 def main():
