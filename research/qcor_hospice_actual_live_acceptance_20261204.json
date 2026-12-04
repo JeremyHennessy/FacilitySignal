@@ -1,0 +1,108 @@
+{
+  "format_version": 1,
+  "status": "LIVE_ACCEPTED_SCOPED",
+  "scope": "Exact admitted historical CMS hospice factual projection; not all surveys, current compliance, physical identity, narratives or correction outcomes.",
+  "as_of": "2026-12-04",
+  "deployed_source": "3f40a5f37fa64d92cd188f3fe7285dc9bfe0aa1c",
+  "prior_accepted_source": "39ec602fc2dd1604e1409299d969f49dda2943fc",
+  "guarded_run": 47289271179,
+  "jobs": {
+    "qualify": 144893442549,
+    "prepare": 144893544481,
+    "deploy": 144904029865,
+    "live": 144904213522
+  },
+  "all_jobs_pass": true,
+  "release": "14e2b857885204124db5e2d0b0ed3ec11be6dee8f7d0fda284031448d9bf33f9",
+  "receipt_sha256": "1fe2a2fa9cdf8e1904889a1b45239760cbe1ac096b5b59a0fb28cfab219fbc93",
+  "manifest_sha256": "836ac1149849f36903be11689b2275a873a3400896dfe2a2f05acf620712f336",
+  "marker_sha256": "d38f3eaa2d2729b04a7377d08b703eac7aa250ab8c4aaec63572d66e969dadfd",
+  "packs": 24,
+  "overlapping_source_observations": 4391777,
+  "shards": 3642,
+  "source_observations": 89041,
+  "admitted_observations": 78509,
+  "held_observations": 10532,
+  "projected_fields": 31,
+  "source_field_presence_receipt": "research/qcor_hospice_native_pack_receipt_20261204.json",
+  "source_admission": "docs/QCOR_HOSPICE_PUBLIC_ADMISSION_20261204.md",
+  "admitted_manifest_sha256": "2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3",
+  "admitted_rows_sha256": "7ffc719f8f366910a7dbf0cf98a12962a10ac643b5962e118e39d5eae2d88864",
+  "artifacts": [
+    {
+      "id": 15820812879,
+      "bytes": 236546281,
+      "sha256": "3e37c4ecccd9e6a53225819ed4f9790683555647b90b7215a590eab5421b7fb4"
+    },
+    {
+      "id": 15820870607,
+      "bytes": 236828252,
+      "sha256": "80d8924a3bf0637b861a4f49461ae2f7999cd8a3f0fc6d2cd22e72edce3bd36a"
+    },
+    {
+      "id": 15820790678,
+      "bytes": 63664760,
+      "sha256": "92ce07b8cb3580ac1f4a925407f61e92fbb43920cfc8d4d36342c123d0a5f954"
+    }
+  ],
+  "all_artifacts_independently_rehashed": true,
+  "tar_verification": {
+    "manifest_files": 3705,
+    "regulatory_files": 3666,
+    "manifest_bytes": 631932460,
+    "extra_expected_marker_bytes": 642,
+    "total_bytes": 631933102,
+    "missing": 0,
+    "mismatches": 0,
+    "unexpected_files": 0
+  },
+  "live_report": {
+    "mode": "ordinary_live",
+    "status": "PASS",
+    "layout_checks": 2114,
+    "legacy_screen_checks": 264,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "product_screenshots": 1467,
+    "product_crc_size_equal": 1452,
+    "product_changed_pairs_reviewed": 15,
+    "legacy_screenshots": 728,
+    "legacy_crc_size_equal": 699,
+    "legacy_changed_pairs_reviewed": 29,
+    "hospice_related_product_screenshots_reviewed": 29,
+    "ordinary_and_utm_warm_assets_match_preparation": true,
+    "product_asset_sha256": {
+      "index.html": "460328abecd0cc7eb8cbab142134495ea2f30bca41d7f0c8d8ebf94295a289b8",
+      "product.css": "4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+      "client.css": "f530acdb98cd89a871e751738b1718c2959ac152bfc47f5c782812d001ca0f1c",
+      "product.js": "72e78c7a9d016ddd799063878b0b084644d4f46523e5316789b9e8494ecec42f"
+    }
+  },
+  "limitations": [
+    "Visual review used reduced-scale contact sheets, not independent browser enumeration of every row or field.",
+    "Narrow primary navigation remains clipped and narrow tables scroll; legacy minor scroll framing differences remain open.",
+    "Full population parity relies on exact source-qualified pack and guarded runtime checks; independently verified tar files and actual browser report, not separate re-acquisition."
+  ],
+  "hha_next": {
+    "pr": 533,
+    "exact_tested_head": "e6fc553430d672e8eaf1fc173959758b46c9434e",
+    "merged_main": "2d9b448837c81406563bf94743fcdb3fa35ba4bd",
+    "candidate_run": 47289722562,
+    "trusted_run": 47299086847,
+    "source_rows": 134770,
+    "projected_fields": 30,
+    "shards": 55,
+    "target_packs": 25,
+    "target_source_observations": 4526547,
+    "target_shards": 3697,
+    "status": "MERGED_TRUSTED_ARCHIVE_READBACK_PENDING",
+    "public_promotion": false
+  }
+}
