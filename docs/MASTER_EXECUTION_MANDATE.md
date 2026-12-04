@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 4 — current operational queue
+
+Use the [current reconciled execution checkpoint and executable priorities](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [latest rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) before interpreting older dated handoffs below. The historical owner mandates and original acceptance gates remain binding. Existing hourly custodian instructions updated; no competing task. 77 current hospital catalog scopes have prior guarded direct Blob provenance; public 25-pack/4,526,547 observation scope and private 29-pack/4,996,893 scope remain distinct. Four-family archive/readback accepted; native candidate and current HHA guard not yet accepted as new production. No further main promotion during exact-main guard. Overall OPEN.
+
 ## December 4 — 29-pack private delivery independently verified; next four-family archive promoted (overall OPEN)
 
 - Trusted [47370818349](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47370818349) all three jobs PASS. [Independent 29-pack receipt](../research/qcor_transplant_rhc_private_delivery_receipt_20261204.json): release `6df054e066b63887323e16cc70a823c0831163419a7506f03b4409f4cba38e3c`, receipt `705dfdedc9285012c998126e124a007124571ec3280f5008313a666748bb8595`. Independent rehash of archive 15859955910, readback 15860856515 and prior archive 15850350808; both nested hashes, all 14 shared fields, all 27 previous ZIP pins, exactly two new ZIPs and exact inventory. 29 packs / 4,996,893 overlapping observations / 3,899 shards / 30 files / 70,437,754 bytes. No publisher downloads or public promotion; existing 25-pack public serving and source-use holds preserved. Do not repeat delivery.
