@@ -19,7 +19,6 @@ import time
 import traceback
 from urllib.parse import urlsplit
 
-from scripts.diagnose_vha_national_catalog_readiness import unpack, MARKER, DEPLOYED
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT_TEST_BLOB = "fdda4150b07062c45b96a0188ff35d091037097d"
@@ -188,6 +187,8 @@ class FullLiveObserver:
             print("OBSERVER_CAPTURE_SECONDARY_ERROR",type(e).__name__,flush=True)
 
 def main():
+    # Browser-only dependencies belong to executable diagnostics, not pure unit-test imports.
+    from scripts.diagnose_vha_national_catalog_readiness import unpack, MARKER, DEPLOYED
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sealed",type=Path,required=True)
     args=p.parse_args()
