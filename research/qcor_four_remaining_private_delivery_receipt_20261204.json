@@ -1,0 +1,93 @@
+{
+  "format_version": 1,
+  "status": "BLOB_DELIVERY_VERIFIED_PRIVATE_ONLY",
+  "as_of": "2026-12-04",
+  "source_commit": "f95e91ba65c500fe7b8e6c39d27508c4f25e5954",
+  "workflow_run": 47409199250,
+  "jobs": {
+    "qualify": 145307839569,
+    "archive": 145308167916,
+    "readback": 145316033052
+  },
+  "all_jobs_pass": true,
+  "archive_artifact": {
+    "id": 15881489812,
+    "bytes": 2963,
+    "sha256": "bb4473d666474cf5be09149546446b58df55befd9e49ab8abbde419abf1a8dac",
+    "json_sha256": "1d9c528ce6988943967ba3005f0ce9cdd4ac1af26a8b9f3912d1f1f8af61cc0b"
+  },
+  "readback_artifact": {
+    "id": 15881298147,
+    "bytes": 1049,
+    "sha256": "44606b8e92c8dbd7ba0d45e7a1a1cd3057b6772579ae8a4c9cf439923a7f8f9d",
+    "json_sha256": "62841fbb2dd6b4d21b53856865a33d4a43fec9cde00058002bb7468efcbfdc02"
+  },
+  "prior_archive_artifact": {
+    "id": 15859955910,
+    "bytes": 2660,
+    "sha256": "fbd2e81feb8d23ec098e6988473e0ceca1a0f18e758a66e401c10dccc5a26bcd"
+  },
+  "independent_artifact_byte_rehash": true,
+  "shared_fields_compared": 14,
+  "independent_receipt_shared_field_parity": true,
+  "independent_nested_receipt_hash": true,
+  "independent_prior_zip_map_equality": true,
+  "prior_twentynine_zip_hashes_unchanged": true,
+  "independent_payload_inventory_reconciliation": true,
+  "independent_native_manifest_pin_parity": true,
+  "release": "594a06b12594dc38ce4e916511e59ad410b69860d61d98c0aab36fd2335df3cc",
+  "receipt_sha256": "3ac8789ceeeb9db8934ea007d0ab96b190c813fbbe2183477c36333921d279ec",
+  "prior_release": "6df054e066b63887323e16cc70a823c0831163419a7506f03b4409f4cba38e3c",
+  "packs": 33,
+  "source_observations": 5003097,
+  "shards": 4037,
+  "payload_files": 34,
+  "payload_bytes": 70600073,
+  "new_source_observations": 6204,
+  "new_shards": 138,
+  "new_packs": {
+    "cms-qcor-corf-factual": {
+      "bytes": 23009,
+      "path": "cms-qcor-corf-factual.zip",
+      "sha256": "be6edec2bdf95d8bb0b1261a2bfb56cb66dcfa44cde8bcc0b504eb51cc6ec2fc"
+    },
+    "cms-qcor-fqhc-factual": {
+      "bytes": 31386,
+      "path": "cms-qcor-fqhc-factual.zip",
+      "sha256": "fe6f66425561ab9eed0d05d45e36280da5dc57959f136f77a4a636a1c8dd7bfb"
+    },
+    "cms-qcor-prtf-factual": {
+      "bytes": 56346,
+      "path": "cms-qcor-prtf-factual.zip",
+      "sha256": "708a9c479a6dad3dca7bae897dc5ee9449454e285561077aabe9be459961cabf"
+    },
+    "cms-qcor-xray-factual": {
+      "bytes": 34007,
+      "path": "cms-qcor-xray-factual.zip",
+      "sha256": "763ed694615df5a872aa897fd8cce88977bf2012892d20eba918498bad455794"
+    }
+  },
+  "new_manifest_sha256": {
+    "cms-qcor-corf-factual": "3742a479dec3b7e7f24995f7101a99ee4342dcb781bcd11693bf0a00e2b514a2",
+    "cms-qcor-fqhc-factual": "96c191e187219c95f8e90b31e558f9d5690ea5e9cf6e44503436d4ae3b2e974e",
+    "cms-qcor-prtf-factual": "bbaaaae1737ea266c1b91d5470429f717267133609abd715b97431a9ec199b5b",
+    "cms-qcor-xray-factual": "73fb480b9b57ca2931149d1c18542089e26208fc7c855b2d9e7a4ed7b9402f8b"
+  },
+  "readback_inventory": {
+    "files": 34,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 34
+    }
+  },
+  "publisher_downloads": 0,
+  "publication_status": "CANDIDATE_NOT_APPROVED",
+  "public_promotion": false,
+  "live_acceptance": false,
+  "limitations": [
+    "Independent review verified three aggregate ZIPs, both canonical nested receipt hashes, 14 shared fields, 29 previous ZIP inventory entries, four exact new entries and native manifest pins, and full byte inventory totals. Private payload readback by trusted fresh runner, not local private payload download.",
+    "Separate source-use and public admission gates remain open."
+  ]
+}
