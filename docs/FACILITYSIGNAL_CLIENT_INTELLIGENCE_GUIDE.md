@@ -24,6 +24,10 @@ Design shared workflows for all approved customer groups:
 
 Use one shared facility-first data and relationship model and contextual customer workflows, not separate competing applications or duplicated source pipelines. Measure representative end-to-end task completion for each customer group, reusing existing CI-P0–P5 acceptance gates. This clarification does not reorder the controlling regulatory-first and hospital completeness priorities, waive source restrictions, authorize unrelated redesign or change the storage/deployment architecture.
 
+## Latest scoped execution handoff — December 4, 2026
+
+Read the newest rolling status first. Navigation-only actual release accepted at `22df22c2d2be62ec14e380dee13993042e5f6d56` under guard 47360281073; 25 public packs unchanged. Legacy capture investigation remains OPEN. Next exact #554 private 29-pack candidate qualification, immutable delivery/readback, then #559 four-family archive/readback. No new public fields or broader completion implied. [Actual receipt](../research/client_navigation_live_acceptance_20261204.json).
+
 ## December 4, 2026 — integrated execution reconciliation and operating priorities
 
 This engineering reconciliation implements existing owner mandates, not a new authorization or a declaration of completion. Review anchor: main `a63b858ef0d93abc727e022aee1d005e71d5fc3a` (2026-12-04 13:43 UTC, #544; verification 47346582440 successful). Latest recorded actual release: 25-pack HHA guard in CI-P0. Repository source, registers and recorded actual acceptance reviewed; no fresh browser visual inspection or direct full Azure readback. Public URLs unavailable to this review's web reader; retain previous scoped live acceptance rather than claiming new live evidence.
