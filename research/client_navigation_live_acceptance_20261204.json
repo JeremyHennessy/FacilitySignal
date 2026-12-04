@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "status": "LIVE_ACCEPTED_SCOPED_NAVIGATION_LEGACY_CAPTURE_INVESTIGATION_OPEN",
+  "source_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56",
+  "previous_accepted_source_commit": "1a9f4f1acde27000ce3229c7a622f77719d303d3",
+  "workflow_run": 47360281073,
+  "jobs": {
+    "qualification": 145135622729,
+    "preparation": 145135771031,
+    "deployment": 145149389982,
+    "actual_live": 145152193894
+  },
+  "all_four_jobs_pass": true,
+  "actual_ordinary_url_provenance_all_manifest_verification": true,
+  "preparation_receipt": "research/client_navigation_preparation_receipt_20261204.json",
+  "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+  "receipt_sha256": "9fbde702fbd4a42f311eaccc30b02e82b8e652cba50f7e45ed81f43c2ed4ad73",
+  "packs": 25,
+  "source_observations": 4526547,
+  "shards": 3697,
+  "live_evidence_artifact": {
+    "id": 15857692161,
+    "bytes": 238814548,
+    "sha256": "e3d5bf6d892812eebfe6938735d3e26a6eb6bde9177e5e909eea1293cbdafb84",
+    "independently_rehashed": true
+  },
+  "browser": {
+    "product_report_sha256": "d1db8f8d0395efd3a6cd839d1680ac99e02b856fb5cdce7039cb76c00231c37a",
+    "legacy_report_sha256": "d33ecb5e6080f57a1e09616daba3d8af68386b0f211d67672bd440e1eb5e0e7a",
+    "product_layout_checks": 2152,
+    "legacy_screen_checks": 264,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "ordinary_utm_warm_cache_asset_parity": true,
+    "primary_nav_links": 7,
+    "primary_nav_clipped_links": 0,
+    "actual_assets": {
+      "index.html": "ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
+      "client.css": "2d3ebb13e18628ef8964f132b8d0d1e5d833170729024ee64b7c0de37714bbcf",
+      "product.css": "4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+      "product.js": "aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60"
+    },
+    "screenshots": 2217,
+    "matching_preparation_crc_and_size": 2160,
+    "differing_images_reviewed": 57,
+    "product_differing_images": 23,
+    "legacy_differing_images": 34,
+    "home_all_seven_pixel_identical_to_preparation": true,
+    "desktop_masthead_top_120px_unchanged_at": [
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "review_scope": "Seven actual home mastheads, all 57 paired changed-region contact sheets at reduced scale, five legacy viewport comparisons to prior accepted actual captures; independent evidence-panel image hashes checked."
+  },
+  "open_legacy_capture_investigation": {
+    "status": "OPEN_CAUSE_UNESTABLISHED",
+    "screens": [
+      "1024-hha-profile.png",
+      "1440-hha-profile.png",
+      "1024-dialysis-linked.png",
+      "1440-dialysis-linked.png",
+      "1440-saved-portfolio-populated.png"
+    ],
+    "observation": "HHA lower viewport service-ZIP section differs; linked dialysis lower viewport content differs; saved portfolio framing differs. Separately captured HHA and dialysis evidence-panel PNG bytes match prior actual and preparation at both widths. No assertion that every legacy section rendered at the same capture time; no causal inference from unchanged assets or automated passes.",
+    "next": "Read-only targeted ordinary and UTM fresh/warm readiness and screenshot/DOM reproduction at 1024/1440; compare exact section contents and saved portfolio, establish cause before changing legacy UI.",
+    "prior_actual_artifact": 15837920741
+  },
+  "actual_live_acceptance": true,
+  "acceptance_scope": "Responsive primary navigation only; no wider legacy visual-parity or mandate-completion claim.",
+  "public_data_expansion": false,
+  "rollback_ref": "1a9f4f1acde27000ce3229c7a622f77719d303d3"
+}
