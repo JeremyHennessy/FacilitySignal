@@ -1,0 +1,60 @@
+{
+  "format_version": 1,
+  "status": "INDEPENDENT_AGGREGATE_ARTIFACT_RECONCILED_RENDER_HOLD",
+  "source_commit": "6886b2c7569fcbb4c44e2884707818cec854a21b",
+  "workflow_run": 47365496415,
+  "job_id": 145154071623,
+  "artifact": {
+    "id": 15857205519,
+    "bytes": 744,
+    "sha256": "78510928530aaad49039592fe03e872dac45cca6dd4795095b8c443407c9d105",
+    "json_sha256": "96a8dbfee318766be0591129aba90f3546e29a773658e005fa34075602da0d00",
+    "independently_rehashed": true
+  },
+  "result": {
+    "archive_downloads": 0,
+    "azure_writes": 0,
+    "blocked_counts": {
+      "blocked_other_origin": 2
+    },
+    "console_errors": 2,
+    "dom_bytes": 2750,
+    "dom_sha256": "3699f4273505ab17d520ed56f47061ce4921981ae3bb4e21d4fc2857020a854c",
+    "download_controls_clicked": 0,
+    "exact_date_label_count": 0,
+    "exact_heading_visible": false,
+    "http_status": 200,
+    "listing": "https://data.cms.gov/provider-data/archived-data/hospitals",
+    "markers": {
+      "access_denied_marker": false,
+      "date_text": false,
+      "heading_count": 0,
+      "hospital_archive_text": false,
+      "javascript_shell": false,
+      "root_children": 0,
+      "script_count": 3
+    },
+    "page_errors": 1,
+    "public_promotion": false,
+    "request_count": 5,
+    "request_counts": {
+      "document:same_origin_read": 1,
+      "script:blocked_other_origin": 2,
+      "script:same_origin_read": 1,
+      "stylesheet:same_origin_read": 1
+    },
+    "request_failure_counts": {
+      "script:blocked_other_origin": 2
+    },
+    "response_counts": {
+      "document:200": 1,
+      "script:200": 1,
+      "stylesheet:200": 1
+    },
+    "scope": "Single unchanged-origin render diagnostic, not an archive availability or crosswalk decision.",
+    "source_acquisition": false,
+    "status": "READ_ONLY_RENDER_DIAGNOSTIC_OBSERVED"
+  },
+  "conclusion": "Official page and its allowed same-origin script/stylesheet responded HTTP 200; empty root and one page error, two cross-origin scripts blocked by diagnostic policy. Causality and necessity of blocked scripts unestablished. No archive download or evidence of denied publisher access.",
+  "next_action": "Inspect exact official HTML script references as metadata, establish source and necessity before any change in request allowlist; avoid repeated acquisition or alternate guessed endpoints."
+}
