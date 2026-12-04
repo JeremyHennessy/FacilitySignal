@@ -1,0 +1,211 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-04T11:10Z onward",
+  "overall": "OPEN",
+  "observed_main": "1a9f4f1acde27000ce3229c7a622f77719d303d3",
+  "previous_scoped_live_acceptance": {
+    "commit": "3f40a5f37fa64d92cd188f3fe7285dc9bfe0aa1c",
+    "run": 47289271179,
+    "packs": 24,
+    "source_observations": 4391777
+  },
+  "hha": {
+    "pr": 535,
+    "exact_tested_head": "4a0073507423c64c2b829323f2529055ce6e656f",
+    "merged_main": "1a9f4f1acde27000ce3229c7a622f77719d303d3",
+    "candidate_and_merge_tree": "6ce10e81fe0702d3210add713129a73acd6d958a",
+    "candidate_workflows": [
+      47317886584,
+      47317886509,
+      47317886616,
+      47317886756
+    ],
+    "all_candidate_workflows_pass": true,
+    "candidate_artifact": {
+      "id": 15833695769,
+      "bytes": 149862579,
+      "sha256": "162e1a4fd7446527713fdb966b79a4f0e402faaeab27da0352609e962f3d8d29",
+      "independent_byte_rehash": true
+    },
+    "layout_checks": 2104,
+    "screenshots": 1445,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visual_review": "21 reduced-scale inspections, landscape, data-library contact-sheet captures; narrow primary navigation remains clipped; checkout has no HHA or hospice direct-Blob rows, actual data UI not accepted here",
+    "guarded_run": 47320482689,
+    "qualify_job": 144998398214,
+    "qualify": "PASS",
+    "prepare_job": 144998555090,
+    "restore_step": "PASS",
+    "prepare": "PASS",
+    "prepare_active_step": [],
+    "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+    "source_observations": 134770,
+    "projected_fields": 30,
+    "target_packs": 25,
+    "target_source_observations": 4526547,
+    "target_shards": 3697,
+    "public_live_acceptance": true,
+    "actual_acceptance": {
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "run": 47320482689,
+      "live_job": 145012107594,
+      "all_four_jobs_pass": true,
+      "actual_artifact": {
+        "id": 15837920741,
+        "bytes": 238977052,
+        "sha256": "3ac4928b96e40767e3295d2c3cc21f62d01b460a0fb1798e20b50525dfcebeff",
+        "independently_rehashed": true
+      },
+      "prepare_artifact": {
+        "id": 15836277263,
+        "bytes": 239241737,
+        "sha256": "3c2cd736d7b9c9f3690466b67a3712072c49e1d7df61ffcede4cac9ea33b2d9d",
+        "independently_rehashed": true
+      },
+      "product_report_sha256": "600a5e4cd6ea88b1294d0955a0f91aa32e24ce174f562143a391f8063527e905",
+      "legacy_report_sha256": "38c9ff32725108b863c44b71458df4ab78888114e3575fc623e2e5e8cef049f6",
+      "manifest_sha256": "db75133868d3a72361421b1e2e202dc930c4940a73d62475505a3bf8565f3d30",
+      "marker_sha256": "e72b82465512cc33491ccdbf7d62d635f0e75c01810e538e688ec78321256856",
+      "runtime_files_including_marker": 3762,
+      "product_layout_checks": 2152,
+      "legacy_screens": 264,
+      "product_captures": 1489,
+      "product_crc_size_equal": 1468,
+      "legacy_captures": 728,
+      "legacy_crc_size_equal": 706,
+      "changed_pairs_reviewed": 43,
+      "hha_captures_reviewed": 22,
+      "ordinary_utm_warm_assets_match_preparation": true,
+      "review_scale": "reduced-scale contact sheets",
+      "limitations": "Mobile nav clipping, horizontal table scroll, legacy framing; full national hospital export checked at 1440 only; earlier parallel rehearsal timeout not diagnosed.",
+      "pages_artifact": {
+        "id": 15835302113,
+        "bytes": 65869581,
+        "sha256": "fc96cb6622001685d8cb1d0a3ae547cb5d32eb6e3177bc52b77d5011c680679a",
+        "independently_rehashed": true
+      },
+      "tar_verification": {
+        "runtime_manifest_files": 3761,
+        "regulatory_files": 3722,
+        "runtime_bytes": 712698808,
+        "marker_bytes": 642,
+        "total_bytes": 712699450,
+        "files_including_marker": 3762,
+        "missing": 0,
+        "mismatched": 0,
+        "unexpected": 0
+      },
+      "reverified_actual_visual_review": true,
+      "parallel_rehearsal": {
+        "run": 47320482711,
+        "job": 144998589051,
+        "status": "FAILED_ORDINARY_PUBLIC_TIMEOUT",
+        "step": "Ordinary public mirror parity only; not Blob-derived deployment",
+        "test_line": 2121,
+        "route": "hospital-final-catalog",
+        "timeout_ms": 30000,
+        "authoritative_live_run": 47320482689,
+        "root_cause": "UNRESOLVED; exact release guard actual provenance passed at 11:22:05 UTC and full live browser passed later. Rehearsal and authoritative actual check overlapped; do not infer stale revision or cause.",
+        "action": "Keep separate failure evidence; do not weaken browser gate or replay publisher requests."
+      }
+    }
+  },
+  "asc": {
+    "qualification_pr": 536,
+    "qualification_commit": "36e07822b9dfa1ff893ff73c21cd3fc6241550c9",
+    "qualification_run": 47318801242,
+    "qualification_job": 144992643343,
+    "status": "FIELD_RECOVERY_QUALIFIED",
+    "artifact": {
+      "id": 15832357714,
+      "bytes": 1799,
+      "sha256": "61b2e97bbe348b2bb6596b8d1e225d789401f2731ab065ff1da97ceb178b2b86",
+      "json_sha256": "94b43d827c779505fcbc8466ae9ecff7ca0781a61308bd66b3d52ed7f20e4b82",
+      "independent_rehash": true
+    },
+    "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+    "source_observations": 61524,
+    "prior_observations": 61443,
+    "nonmemo": 42413,
+    "memo": 19111,
+    "unresolved_survey_type": 5641,
+    "archive_pr": 537,
+    "archive_candidate_head": "190367e40bd8e5413d6b3f02efd1850a47fa7f6f",
+    "archive_candidate_run": 47321486405,
+    "targeted_tests": 12,
+    "all_11_candidate_workflows_pass": true,
+    "registry_contract": "iQIES provider type 11 and exact long ASC identifier/state; four observed sample matches, full population unverified",
+    "private_archive_verified": false,
+    "public_live_acceptance": false,
+    "qualification_merged_main": "420b99369f72ba12751f3b126a8ed4887249c31f",
+    "reconciled_candidate_head": "8cf1748a2e4e11502fca6629f563f17afbe160c7",
+    "reconciled_candidate_workflows_pass": true,
+    "archive_merged_main": "f7cef690b3bdde7482a2eebe7b6937814e9b735c",
+    "main_workflows": [
+      {
+        "id": 47337919251,
+        "name": "FacilitySignal verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47337919108,
+        "name": "ASC exact structured private archive",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "icf": {
+    "qualification_pr": 538,
+    "qualification_commit": "70d82e093d53d417607b89ecd3cf9c035b3d4d4f",
+    "qualification_run": 47322046189,
+    "qualification_job": 145003715930,
+    "status": "FIELD_RECOVERY_QUALIFIED",
+    "artifact": {
+      "id": 15834013174,
+      "bytes": 2204,
+      "sha256": "6b9f3d45bcf0cb6aed3ebb540a1c3e49f83b83bd796d9c1f2a21c8de07ab7129",
+      "json_sha256": "cc59640bed3ca9b0b590c7fd0f176bd2199156030f01fcf65baf14d393570f8b",
+      "independent_rehash": true
+    },
+    "source_sha256": "95c23b4b2657386d28225e43cea70c49151bb7121ce9620e9c70d8b46a1265e2",
+    "source_observations": 385707,
+    "prior_observations": 385312,
+    "nonmemo": 241866,
+    "memo": 143841,
+    "unresolved_survey_type": 40325,
+    "selector_code_count": 639,
+    "selector_sha256": "e6c5b63e6f7696ee6b0b82e7c757e7544bdcd4edc6675550342af06de4cd2aa2",
+    "archive_pr": 539,
+    "archive_candidate_head": "715148a6fc175640be481cae4c6370c502081eff",
+    "archive_candidate_run": 47322721413,
+    "targeted_tests": 6,
+    "archive_candidate_qualification_pass": true,
+    "private_archive_verified": true,
+    "public_live_acceptance": false,
+    "archive_merged_main": "1abc9674eb40e5b74c5407a0f88b8555bdf46eeb",
+    "actual_archive_receipt": "research/qcor_icf_private_archive_receipt_20261204.json",
+    "actual_archive_run": 47336515320,
+    "receipt_sha256": "3198a23757895ec8f83325a96f06c4a658df3a24bc37a936aad9709b111110bc",
+    "independent_readback": true
+  },
+  "next": "Exact ICF private archive verified. Qualify ICF historical iQIES association and bounded native pack with zero additional publisher downloads, preserve unresolved identity/type states. Reconcile ASC trusted archive/readback and linkage once complete. Then immutable append(s), separate source-use review and native guarded serving/live acceptance. Continue hospital historical and full legacy migration; keep overall OPEN.",
+  "current_scoped_live_acceptance": {
+    "commit": "1a9f4f1acde27000ce3229c7a622f77719d303d3",
+    "run": 47320482689,
+    "packs": 25,
+    "source_observations": 4526547,
+    "shards": 3697
+  },
+  "latest_observed_main": "f7cef690b3bdde7482a2eebe7b6937814e9b735c",
+  "latest_observation": "2026-12-04 after 12:47 UTC"
+}
