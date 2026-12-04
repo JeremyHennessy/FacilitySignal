@@ -1,0 +1,59 @@
+name: FacilitySignal instrumented full read-only live acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/observe_full_product_live.py
+      - tests/test_observe_full_product_live.py
+      - .github/workflows/observe-full-product-live.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facilitysignal-instrumented-full-live
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.event.pull_request.head.ref == 'diagnostic/vha-national-catalog-readiness-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_observe_full_product_live.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 47377165884
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/full-live-sealed-artifact
+      - uses: actions/download-artifact@v4
+        with:
+          name: regulatory-pages-preparation-evidence
+          run-id: 47377165884
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/full-live-prepared
+      - name: Exact deployed provenance and all 25 manifest bytes
+        run: |
+          set -euo pipefail
+          MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
+          test -n "$MANIFEST"
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = ce59f7483ad5fa9f36f4ea8aa7bd95cc823df6e858fb0871a4545f0249f14ef0
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m scripts.observe_full_product_live --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instrumented-full-live-evidence
+          path: |
+            ${{ runner.temp }}/full-live-observer/
+            ${{ runner.temp }}/greenfield-product-live/
+            ${{ runner.temp }}/pages-live-visual-evidence/
+          if-no-files-found: warn
+          retention-days: 30

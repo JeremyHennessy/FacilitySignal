@@ -1,0 +1,122 @@
+{
+  "format_version": 1,
+  "status": "LIVE_RETRY_PARTIAL_FAILURE_RECONCILED",
+  "run": 47377165884,
+  "attempt": 2,
+  "job": 145297890931,
+  "deployed_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+  "prior_scoped_accepted_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56",
+  "provenance_pass": true,
+  "public_manifests": 25,
+  "marker_sha256": "1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae",
+  "sealed_artifact_unchanged": true,
+  "artifact": {
+    "id": 15881346227,
+    "bytes": 74603997,
+    "sha256": "4d16efcca9ed632f23f553ab3730f50902ac33fe2ab436989cd96e79187c89ba",
+    "independently_rehashed": true,
+    "files": 846,
+    "screenshots": 846,
+    "completed_report": false
+  },
+  "comparison": {
+    "prior_actual_artifact": 15857692161,
+    "common_pngs": 846,
+    "byte_identical": 841,
+    "differing": 5,
+    "differing_pairs_inspected": 5,
+    "clinical_and_catalog_pairs_inspected": 7,
+    "width_counts": {
+      "390": 212,
+      "768": 212,
+      "1024": 212,
+      "1440": 210
+    },
+    "not_reached_widths": [
+      1920,
+      2560,
+      3440
+    ],
+    "differing_regions": [
+      [
+        "1024-historical-reports.png",
+        [
+          309,
+          846,
+          459,
+          848
+        ]
+      ],
+      [
+        "1440-clia-state.png",
+        [
+          48,
+          511,
+          1392,
+          556
+        ]
+      ],
+      [
+        "1440-hospital-finding-detail.png",
+        [
+          48,
+          131,
+          1392,
+          176
+        ]
+      ],
+      [
+        "1440-hospital-finding-event.png",
+        [
+          48,
+          6,
+          1392,
+          10
+        ]
+      ],
+      [
+        "390-client-hospital-summary.png",
+        [
+          16,
+          676,
+          374,
+          680
+        ]
+      ]
+    ]
+  },
+  "original_clinical_failure_reproduced": false,
+  "new_failure": {
+    "script": "scripts/test_greenfield_product.py",
+    "line": 2136,
+    "helper_line": 485,
+    "selector": "main[data-ready=\"hospital-final-catalog\"]",
+    "timeout_ms": 30000,
+    "width": 1440,
+    "likely_dataset": "remaining-vha-provider",
+    "basis": "Exact sealed manifest order and prior capture inventory: all eight structured research captures and remaining-vha-behavioral present at 1440; next remaining-vha-provider capture absent. Job log does not directly emit dataset or failure DOM. No cause established."
+  },
+  "vha_scope": {
+    "manifest_sha256": "000c5443bbf2af551f2eb8b44b09d804b65a89bb46e20827f5287643ef1c85f3",
+    "datasets": {
+      "remaining-vha-behavioral": {
+        "rows": 660,
+        "shards": 49
+      },
+      "remaining-vha-provider": {
+        "rows": 132,
+        "shards": 49
+      },
+      "remaining-vha-timely": {
+        "rows": 2112,
+        "shards": 49
+      }
+    }
+  },
+  "live_acceptance": false,
+  "limitations": [
+    "Only prior accepted product screenshots are comparison baseline; no full new product or legacy actual report.",
+    "No production code or public data changes. A moving failure point does not establish network fault or justify broad timeout changes.",
+    "Independent targeted VHA diagnostic records actual readiness/error and response evidence, no third unchanged full gate retry."
+  ]
+}
