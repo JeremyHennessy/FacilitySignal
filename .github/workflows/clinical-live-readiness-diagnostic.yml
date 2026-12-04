@@ -1,0 +1,42 @@
+name: FacilitySignal bounded clinical live readiness diagnostic
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/diagnose_clinical_live_readiness.py
+      - .github/workflows/clinical-live-readiness-diagnostic.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facilitysignal-clinical-live-readiness-diagnostic
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.event.pull_request.head.ref == 'diagnostic/clinical-dossier-live-readiness-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/diagnose_clinical_live_readiness.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 47377165884
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/clinical-sealed-artifact
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/diagnose_clinical_live_readiness.py --sealed "$RUNNER_TEMP/clinical-sealed-artifact/artifact.tar"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clinical-live-readiness-observations
+          path: ${{ runner.temp }}/clinical-live-readiness/
+          if-no-files-found: warn
+          retention-days: 30
