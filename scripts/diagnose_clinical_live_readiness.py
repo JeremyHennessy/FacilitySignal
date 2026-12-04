@@ -126,6 +126,41 @@ def observations(responses, root, base):
                       "response_end_ms":res.request.timing.get("responseEnd")})
     return items
 
+def wait_app(page):
+    page.locator('main[data-ready="facility"],main[data-ready="error"]').wait_for(
+        state="attached",timeout=90000)
+
+def wait_category(page, kind):
+    # The production qualification already uses locator waits for these exact
+    # attributes. Observe both terminal outcomes without changing their meaning.
+    require(kind in ("complications-hospital","imaging-hospital","infections-hospital",
+                     "timely-hospital","unplanned-hospital"),"known category")
+    page.locator('#clinical-dossier-content[data-kind="'+kind+'"][data-ready="true"],'
+                 '#clinical-dossier-content[data-kind="'+kind+'"][data-ready="error"]').wait_for(
+                     state="attached",timeout=30000)
+
+def error_record(exc, stage):
+    return {"error_type":type(exc).__name__,"error_stage":stage,
+            "error_message":str(exc).replace("\n"," ")[:1000]}
+
+def qualify_observer(browser):
+    page=browser.new_page()
+    try:
+        page.set_content("""<!doctype html><meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self';
+          img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+          <main data-ready="facility"><div id="clinical-dossier-content"
+          data-kind="unplanned-hospital" data-ready="true"></div></main>""")
+        wait_app(page);wait_category(page,"unplanned-hospital")
+        require(dom(page)["content_ready"]=="true","ready fixture")
+        page.locator("#clinical-dossier-content").evaluate("(e)=>e.dataset.ready='error'")
+        wait_category(page,"unplanned-hospital")
+        require(dom(page)["content_ready"]=="error","error fixture")
+        page.locator("main").evaluate("(e)=>e.dataset.ready='error'")
+        wait_app(page)
+        require(dom(page)["app_ready"]=="error","app error fixture")
+    finally:page.close()
+
 def run_case(browser, root, base, label, width, query, kinds, fields, ccn, expected, report):
     ctx = browser.new_context(viewport={"width":width,"height":900},accept_downloads=True)
     page = ctx.new_page()
@@ -142,11 +177,14 @@ def run_case(browser, root, base, label, width, query, kinds, fields, ccn, expec
             case={"target":label,"width":width,"entry":"utm" if query else "ordinary","visit":visit,
                   "fixture":{"state":STATE,"ccn":ccn},"selections":[]}
             prefix=f"{label}-{width}-{'utm' if query else 'ordinary'}-{visit}"
+            stage="navigation"
             try:
                 start=time.monotonic()
                 if visit=="fresh":page.goto(url,wait_until="load",timeout=30000)
                 else:page.reload(wait_until="load",timeout=30000)
-                page.wait_for_function("['facility','error'].includes(document.querySelector('main')?.dataset.ready)",timeout=90000)
+                stage="app_readiness_locator"
+                wait_app(page)
+                stage="initial_clinical_dom"
                 case["initial"]=dom(page)
                 case["initial_ms"]=round((time.monotonic()-start)*1000)
                 if case["initial"]["app_ready"]!="facility" or case["initial"]["section_ready"]!="true":
@@ -155,17 +193,20 @@ def run_case(browser, root, base, label, width, query, kinds, fields, ccn, expec
                 for kind in kinds:
                     start=time.monotonic()
                     selection={"kind":kind,"expected_rows":len(expected[kind])}
+                    selection_stage="select_category"
                     try:
                         sec.locator("select[name=clinical_category]").select_option(kind)
+                        selection_stage="category_readiness_locator"
                         try:
-                            page.wait_for_function("""k=>{const e=document.querySelector('#clinical-dossier-content');
-                              return e?.dataset.kind===k&&['true','error'].includes(e.dataset.ready)}""",
-                              arg=kind,timeout=30000)
+                            wait_category(page,kind)
                             selection["terminal_reached"]=True
-                        except BrowserTimeout:
+                        except BrowserTimeout as exc:
                             selection["terminal_reached"]=False
+                            selection.update(error_record(exc,selection_stage))
+                        selection_stage="category_dom"
                         selection["state"]=dom(page)
                         selection["elapsed_ms"]=round((time.monotonic()-start)*1000)
+                        selection_stage="screenshot"
                         detail=page.locator("#clinical-dossier-content")
                         detail.scroll_into_view_if_needed(timeout=5000)
                         shot=prefix+"-"+kind+".png"
@@ -173,6 +214,7 @@ def run_case(browser, root, base, label, width, query, kinds, fields, ccn, expec
                         selection["screenshot"]=shot
                         selection["screenshot_sha256"]=digest((OUT/shot).read_bytes())
                         if selection["state"]["content_ready"]=="true" and selection["state"]["kind"]==kind:
+                            selection_stage="csv_and_detail"
                             result=detail.locator("#clinical-dossier-results")
                             with page.expect_download(timeout=15000) as dl:
                                 result.get_by_role("button",name="Export matching clinical source records").click()
@@ -185,12 +227,13 @@ def run_case(browser, root, base, label, width, query, kinds, fields, ccn, expec
                             detail.get_by_role("button",name="Apply clinical filters").click()
                             selection["empty_filter_export_disabled"]=result.get_by_role("button",name="Export matching clinical source records").is_disabled()
                     except Exception as e:
-                        selection["error_type"]=type(e).__name__
+                        selection.update(error_record(e,selection_stage))
                     case["selections"].append(selection)
-                case["status"]="OBSERVED"
+                case["status"]="OBSERVED" if len(case["selections"])==len(kinds) and all(
+                    "state" in x for x in case["selections"]) else "INCOMPLETE"
             except Exception as e:
                 case["status"]="INCOMPLETE"
-                case["error_type"]=type(e).__name__
+                case.update(error_record(e,stage))
                 case["final"]=dom(page)
                 shot=prefix+"-incomplete.png"
                 page.screenshot(path=str(OUT/shot),animations="disabled")
@@ -225,6 +268,8 @@ def main():
             else:raise RuntimeError("local sealed HTTP unavailable")
             with sync_playwright() as pw:
                 browser=pw.chromium.launch(headless=True,args=["--no-sandbox"])
+                qualify_observer(browser)
+                report["observer_fixture_pass"]=True
                 for base,label,width,query in [(local,"sealed",390,""),(PUBLIC,"public",390,""),
                                                (PUBLIC,"public",390,"?utm_source=chatgpt.com"),
                                                (PUBLIC,"public",1440,"")]:
@@ -237,5 +282,7 @@ def main():
               "observed":sum(x["status"]=="OBSERVED" for x in report["cases"]),
               "unplanned_ready":sum(s.get("state",{}).get("content_ready")=="true" and s.get("csv_exact") is True
                                     for c in report["cases"] for s in c["selections"] if s["kind"]=="unplanned-hospital")}))
+        require(any(c["status"]=="OBSERVED" for c in report["cases"]),
+                "no complete diagnostic observation; inspect retained errors")
 if __name__=="__main__":
     main()

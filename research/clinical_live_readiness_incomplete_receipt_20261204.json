@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "status": "INCOMPLETE_OBSERVER_EVIDENCE",
+  "source_commit": "c7150f5617a252ed3074109fd009ecffde3375fc",
+  "workflow_run": 47397903371,
+  "job": 145268237187,
+  "workflow_conclusion": "success",
+  "artifact": {
+    "id": 15875737168,
+    "bytes": 478133,
+    "sha256": "06372d6f1e89c138a6efd2ae5216968d3cf8340062bf0d748ffec2f4aebdcc63",
+    "report_sha256": "053161a4c624f3944273ab6d9ca6e2bc38f560bb99089d54718c9cf6660d390f",
+    "independently_rehashed": true
+  },
+  "cases": 8,
+  "complete_observations": 0,
+  "clinical_selections": 0,
+  "watched_responses": 56,
+  "watched_exact_http_200": 56,
+  "failed_requests": 6,
+  "failed_request_scope": "unwatched paths; net::ERR_ABORTED",
+  "page_errors": 0,
+  "screenshots_inspected": 8,
+  "fixture": {
+    "state": "AK",
+    "ccn": "020001"
+  },
+  "observation": "All eight cases ended with generic Playwright Error before recording initial readiness. All showed unready app/clinical DOM; four distinct screenshot hashes. Local sealed control also incomplete. No category-level comparison or production causality.",
+  "local_fixture": {
+    "scope": "in-memory CSP fixture in session Chromium, not GitHub runner and not actual app",
+    "original_wait_expression_pass": true,
+    "category_wait_expression_pass": true,
+    "locator_wait_pass": true,
+    "loopback_navigation": "blocked by administrator policy; not an application failure"
+  },
+  "next": "Use established locator-based readiness with exact stage and bounded error message; qualify synthetic terminal true/error fixture, fail run if zero complete observations. No application change or increased readiness timeout.",
+  "public_acceptance": false
+}
