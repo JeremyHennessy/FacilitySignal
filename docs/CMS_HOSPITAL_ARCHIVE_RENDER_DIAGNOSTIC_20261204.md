@@ -1,0 +1,5 @@
+# CMS hospital archive listing render diagnostic — December 4, 2026
+
+Prior exact source attempt #556 / 47363894656 stopped before acquiring any ZIP at the visible heading assertion, with no evidence of publisher denial. Official indexed listing still advertises September 30 2026 (3 MB); raw page shows a JavaScript shell. CMS About states historical editions are ZIP-only. One read-only reproduction of the same official rendered listing, same origin, no download control, no archive transfer, no alternative origins, no retry, no source values or arbitrary page/network messages in receipt. Gather status/resource-type counts, known DOM markers, page-error counts and exact visible heading/date status. No inference from a timeout alone. If blocked by publisher or environment, retain hold. If render succeeds, investigate actual scoped anchor without acquiring a ZIP until the earlier failure and contract are reconciled. This is a diagnostic, not an acquisition or public acceptance.
+
+Preserve main during current guarded live verification 47360281073. No deployment or private data changes.
