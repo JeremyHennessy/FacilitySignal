@@ -9,6 +9,21 @@
 
 This is a continuing implementation assignment, not a request for another strategy report. The owner approved the December 3 plan to make FacilitySignal a facility-first intelligence product and asked for this durable guide and rolling status to avoid repeating the instructions. Approval covers the direction and priorities, not an implemented mockup, release, or new visual baseline.
 
+## Owner-approved product mission and customer scope — December 4, 2026, 14:22 UTC
+
+Owner confirmation: “perfect that is the goal, unified connected hospital/healthcare tool designed for all your Customer recommendations”. Approval applies to the product mission and target customer scope, not current implementation, visual acceptance, commercial uniqueness or willingness to pay. Approval anchor: main `66be7f8358713328eb3d4f59051e6f98a0b72404`; last recorded scoped accepted public release `1a9f4f1acde27000ce3229c7a622f77719d303d3` (guard 47320482689). No new UI baseline is implied.
+
+**Positioning:** FacilitySignal is one connected healthcare property, regulatory and commercial intelligence platform, not merely a CMS data browser. Connect qualified facility/provider, organization/operator, property/campus, regulatory history, clinical quality and patient experience, financial/cost-report, services/capacity, equipment/infrastructure, environmental/hazard and documented procurement/capital-project evidence into the canonical native client application. Retain source-native identities, periods, uncertainty, relationship evidence and publication boundaries; do not invent links, installed equipment, risk or purchase intent.
+
+Design shared workflows for all approved customer groups:
+- Insurance companies and commercial insurance brokers: traceable underwriting evidence, property/hazard context, dated regulatory and performance history, valid comparisons and reports; no unsupported risk scores.
+- Healthcare REITs and private equity firms: facility/operator/organization due diligence, qualified ownership relationships, financial trends, regulatory history and portfolio comparisons.
+- Hospital and healthcare property managers: portfolio monitoring, services/capacity, life-safety and infrastructure evidence, inspections, documented corrective actions and practical drill-down.
+- Water-treatment companies, HVAC/mechanical contractors, fire-protection companies and medical-equipment suppliers: source-supported facility and service discovery, equipment evidence where qualified, relevant regulatory findings, documented capital projects, tenders and awards; distinguish historical evidence, proposed work and actual active opportunities.
+- Healthcare consultants: comprehensive facility, organization and market research, comparable cohorts, provenance and reusable scoped exports.
+
+Use one shared facility-first data and relationship model and contextual customer workflows, not separate competing applications or duplicated source pipelines. Measure representative end-to-end task completion for each customer group, reusing existing CI-P0–P5 acceptance gates. This clarification does not reorder the controlling regulatory-first and hospital completeness priorities, waive source restrictions, authorize unrelated redesign or change the storage/deployment architecture.
+
 ## December 4, 2026 — integrated execution reconciliation and operating priorities
 
 This engineering reconciliation implements existing owner mandates, not a new authorization or a declaration of completion. Review anchor: main `a63b858ef0d93abc727e022aee1d005e71d5fc3a` (2026-12-04 13:43 UTC, #544; verification 47346582440 successful). Latest recorded actual release: 25-pack HHA guard in CI-P0. Repository source, registers and recorded actual acceptance reviewed; no fresh browser visual inspection or direct full Azure readback. Public URLs unavailable to this review's web reader; retain previous scoped live acceptance rather than claiming new live evidence.
