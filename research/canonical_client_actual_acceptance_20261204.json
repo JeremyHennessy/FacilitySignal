@@ -1,0 +1,64 @@
+{
+  "format_version": 1,
+  "status": "LIVE_ACCEPTED_SCOPED_CANONICAL",
+  "source_commit": "39ec602fc2dd1604e1409299d969f49dda2943fc",
+  "workflow_run": 47218301565,
+  "live_job": 144664077467,
+  "release": "63096e0aa8400afe6356c5cd3725c51b22bce55fc38206ccecc988fbe3c949b2",
+  "receipt_sha256": "568177182b4b627ee7287d6920e0045988769cf337d28a673819d39ea5195f20",
+  "runtime_manifest_sha256": "1e5ce1663754bab99d12bf28670eceb71451239008b8ef63e81a2fb6e5891a8d",
+  "marker_sha256": "05855edeb560bb868e7f65d94409cbd2eceaa4d01baa1307013a26aa084fa630",
+  "artifacts": {
+    "live": {
+      "id": 15784205087,
+      "bytes": 234561771,
+      "sha256": "110267124998a279299410ffe94c749fe2879775b14ee2478c532099bdeb416b"
+    },
+    "preparation": {
+      "id": 15782021303,
+      "bytes": 234818525,
+      "sha256": "6f662dccc575eaa1888b34385271536b55e3af855e59363875662c656e295ca1"
+    },
+    "pages": {
+      "id": 15781891321,
+      "bytes": 62376311,
+      "sha256": "0c5c77e104754d117279c6582117bd5b592b596024098dd28442542e31f62a91"
+    }
+  },
+  "live_and_preparation_artifacts_independently_rehashed": true,
+  "product": {
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2090,
+    "screenshots": 1445,
+    "crc_size_equal_to_preparation": 1426,
+    "differing_screenshots": 19,
+    "all_difference_regions_inspected": true,
+    "new_feature_captures_inspected": 42,
+    "ordinary_utm_warm_cache_pass": true,
+    "assets": {
+      "html": "0774574771dfdd21bd917ccc0dc320e7f8be21eb89eadb70e67c4d82cb4afc62",
+      "css": "4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+      "client_css": "f530acdb98cd89a871e751738b1718c2959ac152bfc47f5c782812d001ca0f1c",
+      "js": "ac433a86b317cef92ef8fb9b8d8711936f534088ec3f664ccfa706e9d53c4ecc"
+    }
+  },
+  "legacy": {
+    "screens": 264,
+    "screenshots": 728,
+    "crc_size_equal_to_preparation": 707,
+    "differing_screenshots": 21,
+    "all_difference_regions_inspected": true,
+    "portfolio_viewport_position_differences_open": true,
+    "automated_pass": true
+  },
+  "legacy_retirement_allowed": false,
+  "scope": "Canonical first slice accepted on actual ordinary/UTM warm browser evidence. Contact sheets reviewed for six changed features across seven widths and all 40 differing product/legacy regions. Legacy portfolio scroll-position discrepancies remain open; no exact full migration or user approval claim."
+}

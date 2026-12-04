@@ -1,0 +1,240 @@
+{
+  "format_version": 1,
+  "source_commit": "bff99327efa7768b615c11ab80e0ebee07f5f511",
+  "workflow_run": 47229183947,
+  "job_id": 144691605388,
+  "artifact": {
+    "id": 15784917411,
+    "bytes": 1822,
+    "sha256": "3b9c759fb874e2e01d7586120ceef314e29b1267007f9ab50058ecdfdbb50055",
+    "independently_rehashed": true
+  },
+  "result": {
+    "azure_writes": 0,
+    "eligible_observations": 78509,
+    "held_observations": 10532,
+    "manifest_sha256": "2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3",
+    "projected_fields": [
+      "source_ordinal",
+      "state_code",
+      "reported_state",
+      "reported_ccn_status",
+      "qualified_ccn_literal",
+      "ccn_qualification",
+      "survey_authority",
+      "survey_type",
+      "survey_type_status",
+      "survey_end_date",
+      "survey_event",
+      "survey_event_status",
+      "additional_event_disposition",
+      "survey_visit",
+      "survey_visit_status",
+      "certification_status",
+      "certification_status_status",
+      "deficiency_tag",
+      "deficiency_tag_status",
+      "tag_level",
+      "tag_level_status",
+      "immediate_jeopardy",
+      "immediate_jeopardy_status",
+      "row_kind",
+      "cfr_literal",
+      "cfr_literal_status",
+      "disclosure_eligibility",
+      "directory_association_state",
+      "directory_candidate",
+      "registry_association_state",
+      "registry_candidate_ordinal"
+    ],
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "retained_public_rows": 0,
+    "row_artifacts_uploaded": false,
+    "scope": "Posted historical CMS hospice deficiency-report observations, October 2021–September 2026; state agency and AO on or after October 1 2022 eligible for factual qualification only. Pre-cutoff AO remains private. No claim of all inspections, current compliance, property identity, correction or approved plan. No names, addresses, personal details, generic descriptions, narrative text, opaque additional event literals or unqualified CCN literals. Candidate is not public delivery approval.",
+    "shard_bytes": 50397820,
+    "shards": 54,
+    "source_observations": 89041,
+    "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+    "status": "NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+    "summary": {
+      "additional_event_dispositions": {
+        "held_opaque_compound": 10576,
+        "prior_qualified": 67666,
+        "unqualified_literal": 267
+      },
+      "disclosure_eligibility": {
+        "posted_ao_factual_review_candidate": 45953,
+        "posted_state_agency_factual_review_candidate": 32556
+      },
+      "field_presence": {
+        "additional_event_disposition": {
+          "retained": 78509
+        },
+        "ccn_qualification": {
+          "retained": 78509
+        },
+        "certification_status": {
+          "null": 45953,
+          "retained": 32556
+        },
+        "certification_status_status": {
+          "retained": 78509
+        },
+        "cfr_literal": {
+          "null": 17697,
+          "retained": 60812
+        },
+        "cfr_literal_status": {
+          "retained": 78509
+        },
+        "deficiency_tag": {
+          "null": 4780,
+          "retained": 73729
+        },
+        "deficiency_tag_status": {
+          "retained": 78509
+        },
+        "directory_association_state": {
+          "retained": 78509
+        },
+        "directory_candidate": {
+          "retained": 78509
+        },
+        "disclosure_eligibility": {
+          "retained": 78509
+        },
+        "immediate_jeopardy": {
+          "null": 9570,
+          "retained": 68939
+        },
+        "immediate_jeopardy_status": {
+          "retained": 78509
+        },
+        "qualified_ccn_literal": {
+          "null": 1194,
+          "retained": 77315
+        },
+        "registry_association_state": {
+          "retained": 78509
+        },
+        "registry_candidate_ordinal": {
+          "null": 1201,
+          "retained": 77308
+        },
+        "reported_ccn_status": {
+          "retained": 78509
+        },
+        "reported_state": {
+          "retained": 78509
+        },
+        "row_kind": {
+          "retained": 78509
+        },
+        "source_ordinal": {
+          "retained": 78509
+        },
+        "state_code": {
+          "retained": 78509
+        },
+        "survey_authority": {
+          "retained": 78509
+        },
+        "survey_end_date": {
+          "retained": 78509
+        },
+        "survey_event": {
+          "null": 10843,
+          "retained": 67666
+        },
+        "survey_event_status": {
+          "retained": 78509
+        },
+        "survey_type": {
+          "null": 2896,
+          "retained": 75613
+        },
+        "survey_type_status": {
+          "retained": 78509
+        },
+        "survey_visit": {
+          "null": 45953,
+          "retained": 32556
+        },
+        "survey_visit_status": {
+          "retained": 78509
+        },
+        "tag_level": {
+          "null": 4750,
+          "retained": 73759
+        },
+        "tag_level_status": {
+          "retained": 78509
+        }
+      },
+      "projected_rows_sha256": "7ffc719f8f366910a7dbf0cf98a12962a10ac643b5962e118e39d5eae2d88864",
+      "row_kinds": {
+        "memo": 11894,
+        "no_tag_reported": 4780,
+        "nonmemo_tag": 61835
+      },
+      "source_observations": 78509,
+      "state_observations": {
+        "AK": 105,
+        "AL": 1036,
+        "AR": 478,
+        "AZ": 2338,
+        "CA": 23669,
+        "CO": 1091,
+        "CT": 229,
+        "DC": 48,
+        "DE": 109,
+        "FL": 1076,
+        "GA": 3005,
+        "GU": 28,
+        "HI": 143,
+        "IA": 1470,
+        "ID": 608,
+        "IL": 1715,
+        "IN": 1937,
+        "KS": 824,
+        "KY": 238,
+        "LA": 1284,
+        "MA": 711,
+        "MD": 302,
+        "ME": 204,
+        "MI": 2362,
+        "MN": 856,
+        "MO": 2696,
+        "MS": 690,
+        "MT": 326,
+        "NC": 1136,
+        "ND": 106,
+        "NE": 378,
+        "NH": 166,
+        "NJ": 756,
+        "NM": 715,
+        "NV": 2041,
+        "NY": 933,
+        "OH": 2165,
+        "OK": 1797,
+        "OR": 641,
+        "PA": 1728,
+        "PR": 688,
+        "RI": 135,
+        "SC": 1107,
+        "SD": 98,
+        "TN": 748,
+        "TX": 9572,
+        "UT": 483,
+        "VA": 1212,
+        "VI": 93,
+        "VT": 38,
+        "WA": 476,
+        "WI": 1171,
+        "WV": 221,
+        "WY": 327
+      }
+    }
+  }
+}

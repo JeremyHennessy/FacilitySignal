@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
-HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","product.js")}
+HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
 def entry(browser,query):
     for attempt in range(30 if args.live else 1):
         ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
@@ -18,11 +18,12 @@ def entry(browser,query):
                 response=page.reload(wait_until="load") if warm else page.goto(BASE+query+"#landscape",wait_until="load",timeout=30000)
                 assert response and response.status==200 and hashlib.sha256(response.body()).hexdigest()==HASHES["index.html"],"Stale independent frontend HTML"
                 page.locator('main[data-ready="landscape"]').wait_for(timeout=30000)
-                for path in ("product.css","product.js"):
+                for path in ("product.css","client.css","product.js"):
                     url=BASE+path+"?v="+HASHES[path][:16]
                     found=[r for r in responses if r.url==url]
                     assert found and hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
-                assert page.get_by_text("Development preview",exact=True).count()==1
+                assert page.get_by_text("Facility intelligence workspace",exact=True).count()==1
+                assert page.locator('a[href="../#overview"]').count()==0
             return {"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
         except Exception:
             if not args.live or attempt==29:raise
@@ -383,6 +384,23 @@ try:
         opokey=oporows[0][1]
         opoexpected=[x for x in oporows if x[1]==opokey]
         opo_checks=[]
+        # Verify the CLIA candidate directly from all exact pinned state files.
+        cliaroot=ROOT/"web/cms-qcor-clia"
+        cliaraw=(cliaroot/"manifest.json").read_bytes()
+        assert hashlib.sha256(cliaraw).hexdigest()=="805a4ef4baaadb6c48335a22717ba8a5813ed4d6d30e41f9ae59a4d8ab8b3cfb"
+        cliam=json.loads(cliaraw);cliarows={}
+        for st,pin in cliam["shards"].items():
+            raw=(cliaroot/"shards"/(st+".json")).read_bytes()
+            assert len(raw)==pin["bytes"] and hashlib.sha256(raw).hexdigest()==pin["sha256"]
+            shard=json.loads(raw)
+            assert shard["state"]==st and len(shard["rows"])==pin["rows"]
+            cliarows[st]=shard["rows"]
+        cliaall=sorted((r for rows in cliarows.values() for r in rows),key=lambda x:x[0])
+        assert len(cliaall)==187643 and [r[0] for r in cliaall]==list(range(2,187645))
+        cliaknown=next(x for x in cliarows["AK"] if x[8]=="clia_registry_candidate" and x[5]=="nonmemo_tag")
+        cliaunmatched=next(x for x in cliaall if x[8]=="no_clia_registry_candidate")
+        cliamismatch=next(x for x in cliaall if x[8]=="registry_state_mismatch")
+        clia_checks=[]
         cahroot=ROOT/"web/cms-qcor-cah"
         cahraw=(cahroot/"manifest.json").read_bytes()
         assert hashlib.sha256(cahraw).hexdigest()=="ee1bbc91c01ead95af58838a1d6c4733fdbd0aff5e91e5662441618cd8a3dd38"
@@ -447,7 +465,29 @@ try:
                 layout_checks.append({"width":width,"view":view,**geometry})
             def capture(view):
                 page.screenshot(path=str(OUT/f"{width}-{view}.png"),animations="disabled")
-            page.goto(BASE);ready("landscape")
+            page.goto(BASE);ready("home")
+            assert page.locator("#client-home").get_by_role("heading",name="Know the facility. Understand the evidence.").count()==1
+            assert page.locator("#primary a[aria-current=page]").get_attribute("href")=="#home"
+            assert page.locator(".client-task-grid a").count()==9
+            capture("client-home")
+            page.locator("#client-home input[name=q]").fill("030094")
+            page.locator("#client-home").get_by_role("button",name="Find facilities").click();ready("directory")
+            assert page.locator("tbody tr").count()>=1
+            page.goto(BASE+"#inspections");ready("inspections")
+            assert page.locator(".client-task-grid a").count()==12
+            assert page.locator("a[href='#clia-regulatory']").count()==1
+            capture("client-inspections")
+            page.goto(BASE+"#markets");ready("markets")
+            assert page.locator("a[href='#capacity']").count()==1
+            capture("client-markets")
+            page.goto(BASE+"#capacity?source=nursing&state=AZ&reported=known");ready("capacity")
+            source=json.loads((ROOT/"web/public-directory/nursing.json").read_text())
+            known=[r for r in source["records"] if r["state"]=="AZ" and str(r.get("capacity","")).strip().isdigit()]
+            cs=page.locator("#client-capacity-summary")
+            assert cs.locator(".facts div").filter(has_text="With numeric capacity").locator("dd").inner_text()==f"{len(known):,}"
+            assert cs.locator(".facts div").filter(has_text="Total reported certified beds").locator("dd").inner_text()==f"{sum(int(r['capacity']) for r in known):,}"
+            capture("client-capacity")
+            page.goto(BASE+"#landscape");ready("landscape")
             assert page.get_by_text("48,004",exact=True).count()==2
             assert page.locator("svg.map path").count()==56
             assert page.locator(".metrics").get_by_text("Historical nursing citation rows",exact=True).count()==0
@@ -460,7 +500,7 @@ try:
                 "Survey dates":148956,"Survey summaries":43931,"Penalty records":15007,
                 "Hospital QCOR surveys and tags":284391,"Additional QCOR source families":628073,
                 "Critical access hospital surveys":56226,"EMTALA survey observations":11772,
-                "Hospital price transparency actions":13355,"OPO surveys":917,
+                "Hospital price transparency actions":13355,"OPO surveys":917,"CLIA laboratory surveys":187643,
                 "Civil monetary penalty notice index":28,"QIES registry":13598,
                 "iQIES registry":100334,"CLIA laboratory registry":686058,"Public certification notices":382,
                 "Browse home health data":12409,"Browse hospice data":5790,"Browse dialysis data":2194,
@@ -499,7 +539,7 @@ try:
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
             assert coverage.locator(":scope > .dossier-grid > .panel").count()==14
-            assert coverage.locator("a").count()==103
+            assert coverage.locator("a").count()==104
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
@@ -546,13 +586,13 @@ try:
             page.locator('tbody a').first.click();ready("facility");capture("facility")
             assert page.get_by_role("heading",name="Historical FY2024 cost-report capacity").count()==1
             page.get_by_role("button",name="Save to portfolio").click()
-            page.get_by_role("link",name="Portfolio",exact=True).click();ready("portfolio")
+            page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("1 saved records").count()==1
             capture("portfolio")
             page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             assert page.get_by_text("40 matching source records").count()==1
             page.get_by_role("button",name="Save matching members").click()
-            page.get_by_role("link",name="Portfolio",exact=True).click();ready("portfolio")
+            page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("41 saved records").count()==1
             page.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
             assert page.get_by_text("41 of 41 exact published source records resolved",exact=False).count()==1
@@ -838,6 +878,13 @@ try:
             regccn,regstate,regshard,regobs=regfixture
             regurl=BASE+"#facility?source=nursing&state="+regstate+"&ccn="+regccn
             page.goto(regurl);ready("facility")
+            summary=page.locator("#client-facility-summary[data-ready=true]")
+            for family in ("health_citations","fire_citations","penalties"):
+                assert summary.locator(f'[data-metric="{family}"] strong').inner_text()==f"{len(regobs[family]):,}"
+            page.evaluate("window.scrollTo(0,0)")
+            capture("client-nursing-summary")
+            summary.get_by_role("button",name="CMS inspections & regulatory history",exact=True).click()
+            assert page.locator("#nursing-regulatory-history h2").evaluate("e=>document.activeElement===e")
             regsec=page.locator("#nursing-regulatory-history[data-ready=true]")
             regsec.wait_for(timeout=30000)
             regdetail=regsec.locator("#nursing-regulatory-results")
@@ -938,6 +985,11 @@ try:
             hsec=page.locator("#hospital-qcor-history[data-ready=true]");hsec.wait_for(timeout=30000)
             hd=hsec.locator("#hospital-qcor-results")
             expected=qr["rows"]
+            summary=page.locator("#client-facility-summary[data-ready=true]")
+            for metric,kind in (("hospital-tag-rows","tag"),("hospital-memo-rows","memo")):
+                assert summary.locator(f'[data-metric="{metric}"] strong').inner_text()==f"{sum(x[7]==kind for x in expected):,}"
+            page.evaluate("window.scrollTo(0,0)")
+            capture("client-hospital-summary")
             assert hd.locator("tbody tr").count()==25
             assert hd.locator("tbody tr").first.locator("td").first.inner_text()==str(expected[0][0])
             with page.expect_download() as dl:hd.get_by_role("button",name="Export matching hospital records").click()
@@ -1406,6 +1458,64 @@ try:
             page.unroute(pattern)
             opo_checks.append({"width":width,"all_row_csv_parity":True,"filtered_export":True,"registry_dossier":True,"pagination":True,"state_date_export":True,"invalid_date_rejected":True,"empty_and_corrupt_rejected":True})
 
+
+
+            # CLIA: exact state scope, all retained fields, unmatched and mismatch
+            # preservation, registry candidate and failure-closed shard behavior.
+            page.goto(BASE+"#clia-regulatory");ready("clia-regulatory")
+            clsec=page.locator("#clia-history[data-ready=true]")
+            assert clsec.locator("tbody tr").count()==56
+            clsec.get_by_role("link",name="AK",exact=True).click();ready("clia-regulatory")
+            clsec=page.locator("#clia-history[data-ready=true]");cldetail=clsec.locator("#clia-results")
+            assert cldetail.locator("tbody tr").count()==25
+            assert cldetail.locator("tbody tr").first.locator("td").first.inner_text()==str(cliarows["AK"][0][0])
+            cldetail.get_by_role("button",name="Next",exact=True).click()
+            assert cldetail.locator("tbody tr").first.locator("td").first.inner_text()==str(cliarows["AK"][25][0])
+            cldetail.get_by_role("button",name="Previous",exact=True).click()
+            def clia_export_matches(expected):
+                with page.expect_download() as dl:
+                    page.locator("#clia-results").get_by_role("button",name="Export matching CLIA observations",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:actual=list(csv.DictReader(f))
+                assert len(actual)==len(expected)
+                assert [[r[k] for k in cliam["source"]["fields"]] for r in actual]==[[csv_value(v) for v in x] for x in expected]
+                assert all(r["source_sha256"]==cliam["source"]["source_sha256"] for r in actual)
+            clia_export_matches(cliarows["AK"])
+            page.evaluate("window.scrollTo(0,0)");capture("clia-state")
+            clsec.locator('input[name=q]').fill(cliaknown[1])
+            clsec.get_by_role("button",name="Search CLIA surveys").click();ready("clia-regulatory")
+            expected=[x for x in cliarows["AK"] if x[1]==cliaknown[1]]
+            clia_export_matches(expected)
+            cldetail=page.locator("#clia-results")
+            cldetail.get_by_role("link",name=cliaknown[1],exact=True).first.click();ready("certification-registry")
+            assert page.locator("#certification-history[data-ready=true]").count()==1
+            clsec=page.locator("#clia-history[data-ready=true]")
+            assert clsec.locator("#clia-results tbody tr").count()==min(25,len(expected))
+            clia_export_matches(expected)
+            clsec.scroll_into_view_if_needed();capture("clia-registry-dossier")
+            clsec.get_by_role("link",name="Search source CLIA observations",exact=True).click();ready("clia-regulatory")
+            assert page.locator('#clia-history input[name=q]').input_value()==cliaknown[1]
+            for sample in (cliaunmatched,cliamismatch):
+                page.goto(BASE+"#clia-regulatory?"+urlencode({"state":sample[6],"q":str(sample[0]),"association":sample[8]}));ready("clia-regulatory")
+                cldetail=page.locator("#clia-results")
+                assert cldetail.locator("tbody tr").count()==1
+                assert cldetail.locator("tbody tr a").count()==0
+                clia_export_matches([sample])
+            page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","q":"no-such-clia-829"}));ready("clia-regulatory")
+            assert page.locator("#clia-results tbody tr").count()==0
+            assert page.get_by_role("button",name="Export matching CLIA observations").is_disabled()
+            page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","from":"2026-01-01","to":"2025-01-01"}));ready("clia-regulatory")
+            assert page.get_by_text("Start date must not follow end date.",exact=True).count()==1
+            if width==1440:
+                page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"all","q":cliaknown[1]}));ready("clia-regulatory")
+                clia_export_matches([x for x in cliaall if x[1]==cliaknown[1]])
+                capture("clia-national-search")
+            pattern="**/web/cms-qcor-clia/shards/AK.json?*"
+            page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+            page.goto(BASE+"#clia-regulatory?state=AK");page.reload();ready("clia-regulatory")
+            assert page.locator("#clia-history[data-ready=error]").count()==1
+            assert page.locator("#clia-results").count()==0
+            page.unroute(pattern)
+            clia_checks.append({"width":width,"exact_state_csv":True,"pagination":True,"registry_candidate":True,"unmatched_and_mismatch":True,"invalid_date_empty_corrupt":True,"national_search":width==1440})
 
             # CAH enrichment: source-native state/date/type/tag scopes and historical candidate dossier.
             st=cahknown[4];state_rows=cahsort([x for x in cahrows if x[4]==st])
@@ -1913,6 +2023,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"independent frontend preview, not default replacement","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

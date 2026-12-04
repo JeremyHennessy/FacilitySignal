@@ -1,0 +1,284 @@
+{
+  "status": "WORKFLOW_LOG_RECEIPT_RECONCILED",
+  "source_commit": "3b3eff1211702bfe5b1bdcc668d616b7b33447d5",
+  "workflow_run": 47207327486,
+  "archive_job": 144615242841,
+  "readback_job": 144615954356,
+  "archive_artifact": {
+    "id": 15776845939,
+    "reported_sha256": "e0a9e4e7160ead14bdcd07d1e7d1cb31aaa8af4a397cc3d0a057847d9c1f607e"
+  },
+  "readback_artifact": {
+    "id": 15775501613,
+    "reported_sha256": "2bb08fefc65ff83321d07af4f760e048c1084b961c81a7b5ce4b70373f5547ef"
+  },
+  "independent_artifact_byte_rehash": false,
+  "archive_readback_log_receipt_equal": true,
+  "independent_sqlite_reconciliation": true,
+  "source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+  "source_observations": 134770,
+  "projected_rows_sha256": "ed2c34ae542940349de387fcf97e5fd16aa467271743b71f18e761775e6d5a28",
+  "files": [
+    {
+      "bytes": 27258880,
+      "path": "projection.sqlite3",
+      "sha256": "ee46b19c68f6c6cf27c50ea08adbe6c4422e547177304602ba525af193264029"
+    },
+    {
+      "bytes": 12246,
+      "path": "audit.json",
+      "sha256": "7abd9afed6358499d3683b934b13ce82527136128922a557c271953c2d33195a"
+    }
+  ],
+  "field_states": {
+    "deficiency_tag": {
+      "blank": 8021,
+      "qualified": 126749
+    },
+    "immediate_jeopardy": {
+      "unresolved_header": 134770
+    },
+    "reported_ccn": {
+      "qualified": 130159,
+      "unqualified_literal": 4611
+    },
+    "reported_state": {
+      "qualified": 134770
+    },
+    "survey_authority": {
+      "qualified": 134770
+    },
+    "survey_date": {
+      "qualified": 134770
+    },
+    "survey_event": {
+      "qualified": 134770
+    },
+    "survey_type": {
+      "qualified": 123319,
+      "unqualified_literal": 11451
+    },
+    "tag_level": {
+      "unresolved_header": 134770
+    }
+  },
+  "row_kinds": {
+    "unresolved_tag_kind": 134770
+  },
+  "original_fields": [
+    {
+      "disposition": "private_factual_role",
+      "header_label": "CCN",
+      "header_literal_sha256": "c4a9b106555ef387049238b8083ca645334f413e66bdc2f7db385f362889f386",
+      "ordinal": 1,
+      "role": "reported_ccn"
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "Facility Name",
+      "header_literal_sha256": "e1acd20f00c82431a569378b560d4effbd80232ab36f1e25d4a1fdffd508ba84",
+      "ordinal": 2,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "Street Address",
+      "header_literal_sha256": "a2e3f225d40a393ae19ab42c273d4d8c145b89ade3a372aee72f364ef9d71c96",
+      "ordinal": 3,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "City",
+      "header_literal_sha256": "fc33f73246f48295702f404001e74d56f14d2f82689b2816422dc1a4c2ec4fb2",
+      "ordinal": 4,
+      "role": null
+    },
+    {
+      "disposition": "private_factual_role",
+      "header_label": "State/Territory",
+      "header_literal_sha256": "2a8091d166b2c95a4d2245f674305e6eb107a9eca1d6632cb88e4a9bb706de5e",
+      "ordinal": 5,
+      "role": "reported_state"
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "ZIP",
+      "header_literal_sha256": "eaca4b30692888d0183a2b77143637676909413108ce72808d7bf7438679536a",
+      "ordinal": 6,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "CMS Region",
+      "header_literal_sha256": "3f38b9f547031d95930db80a7ac21cd8a7f9349dc2cf1a14a6709502e7f62f4c",
+      "ordinal": 7,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "Certification Status",
+      "header_literal_sha256": "398b98be03900a0f0057c3100857d93e3fd8a55b90a6abc47d96262081b6172e",
+      "ordinal": 8,
+      "role": null
+    },
+    {
+      "disposition": "private_factual_role",
+      "header_label": "Surveyed By",
+      "header_literal_sha256": "9f4d0de154ce600d346802d81e064354c5e9cfec26bdf6df661bf9f9cacaa0af",
+      "ordinal": 9,
+      "role": "survey_authority"
+    },
+    {
+      "disposition": "private_factual_role",
+      "header_label": "Survey Type",
+      "header_literal_sha256": "09bf5824348a4f9c73456248c0f7b955229c457d446f3c8e7d4144d567a19dde",
+      "ordinal": 10,
+      "role": "survey_type"
+    },
+    {
+      "disposition": "private_factual_role",
+      "header_label": "Survey End Date",
+      "header_literal_sha256": "83c5c5e2608372fb3a0844c1751851f03b8c72d3df8be668f1a21ad114dfe400",
+      "ordinal": 11,
+      "role": "survey_date"
+    },
+    {
+      "disposition": "private_factual_role",
+      "header_label": "Survey Event ID",
+      "header_literal_sha256": "6006860d5ef53d9aec23748a12edea30f91ef7e4e328dbe47883b680f13de11a",
+      "ordinal": 12,
+      "role": "survey_event"
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "386f984b0b7cda20e40e62b9de2cf6df1ea49becbb90a0da3db40fd3d916f6a1",
+      "ordinal": 13,
+      "role": null
+    },
+    {
+      "disposition": "private_factual_role",
+      "header_label": "Deficiency Tag",
+      "header_literal_sha256": "31def70dff4ca6e2b0180abec0a5f6054e34b07390383fe6a3c5f87f65690e78",
+      "ordinal": 14,
+      "role": "deficiency_tag"
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "Tag Short Description",
+      "header_literal_sha256": "a2cd3e30f394edee5482fb17b1cf5d42b0fd5b6bf3d41752a56abc87773ee72a",
+      "ordinal": 15,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "Cited Regulation, CFR",
+      "header_literal_sha256": "aea2246a1da8d67706ab0f70c6eafb185964d84155b7a3c130cf0f44a0434095",
+      "ordinal": 16,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "Condition, Standard, or Memo Tag",
+      "header_literal_sha256": "f272cd32065778683d11912869fcf2c15b4f6dadccef0aa19812651cd56f95eb",
+      "ordinal": 17,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "cb3edd3c920af1a7360e62756c070d1efcb62960df4d0645630a7483f6e9ccb2",
+      "ordinal": 18,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "Memo Statement",
+      "header_literal_sha256": "7e8fc8ef175d89615af2cbeed4c06418241fdd0d89d028e5e14281606c71b51f",
+      "ordinal": 19,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": "Practice Statement",
+      "header_literal_sha256": "71520a7634b72a34f1b72b0398c7e23f694dceb75e232ac81f8fabbe46efcd88",
+      "ordinal": 20,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "791000d0035e767f92642c688f7d36ccd00b433a72d6e76418b8aee528ea021c",
+      "ordinal": 21,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "cb2a4f7abf2eb7503de29684deb470eb9aafc86a7d66453ed1cb2d8fd9849b19",
+      "ordinal": 22,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "2fbd8f30b5edee41a2760885f2ad954b18080558fe69086b1a8d31e9a2fbd572",
+      "ordinal": 23,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "5ca65877261bebaa88252e6ae04269c7b5c7e27336bd71e489f1eb704d299f65",
+      "ordinal": 24,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "9004cf6d1edf380a7bd7b3d208d28ac809c6d6510f7b119860fda2f33ea58ac5",
+      "ordinal": 25,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "ad13ef832b426efa5d89a9af8ffa220eb69e20cff4e7af09efde441ecd90bed5",
+      "ordinal": 26,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "c110f34024242f2f48b2aca04b3400457ef2ce8a164918d85970e6f16a1e922a",
+      "ordinal": 27,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "eaf522ebb94edb8238e09dd36b42f740ef9a271c0bdc4a354a50e1e7a427c3fc",
+      "ordinal": 28,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "1b998c5447acf6b582ba087b1e30d8f3df43b283c09d7d1ca9d5936dafc16adc",
+      "ordinal": 29,
+      "role": null
+    },
+    {
+      "disposition": "held_source_field",
+      "header_label": null,
+      "header_literal_sha256": "b5a2a7c8a3019c75687db5da277ddfb634c7acef6254adb3d6411b9a4c00839a",
+      "ordinal": 30,
+      "role": null
+    }
+  ],
+  "public_promotion": false,
+  "reuse_review": "pending",
+  "publisher_downloads_readback": 0,
+  "scope": "Parsed and compared trusted workflow log receipts; artifact bytes not independently downloaded. Candidate re-verifies exact private Blob content before use."
+}

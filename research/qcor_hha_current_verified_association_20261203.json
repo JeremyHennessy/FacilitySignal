@@ -1,0 +1,72 @@
+{
+  "status": "INDEPENDENT_ARTIFACT_RECONCILED",
+  "source_commit": "3b3eff1211702bfe5b1bdcc668d616b7b33447d5",
+  "archive_run": 47207327486,
+  "association_commit": "7b704cad949f1ad3acada6994aac5695059f16cb",
+  "association_run": 47211673976,
+  "archive_artifact_independently_rehashed": true,
+  "readback_artifact_independently_rehashed": true,
+  "association_artifact_independently_rehashed": true,
+  "archive_receipt_sha256": "5213eae237943527e8be1637f7060951b21388125fc34f218acb3439d6c0f584",
+  "artifact_hashes": {
+    "15776845939": "e0a9e4e7160ead14bdcd07d1e7d1cb31aaa8af4a397cc3d0a057847d9c1f607e",
+    "15775501613": "2bb08fefc65ff83321d07af4f760e048c1084b961c81a7b5ce4b70373f5547ef",
+    "15777700386": "360c4ccb69908e24680abc35db6955b94693fd476c4a1ed0386e75e1be959ae1"
+  },
+  "archive_readback_receipt_parity": true,
+  "source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+  "source_observations": 134770,
+  "prior_projection_sha256": "ed2c34ae542940349de387fcf97e5fd16aa467271743b71f18e761775e6d5a28",
+  "association": {
+    "azure_writes": 0,
+    "candidate_rows_sha256": "974bec27f2f53cbb827906a79c8f49058dc58a829f5ddb3dcd05340b1a4fc0fb",
+    "certification_manifest_sha256": "08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d",
+    "certification_period": "2026-07-01/2026-09-30",
+    "confirmed_facility_associations": 0,
+    "confirmed_property_links": 0,
+    "directory_association_states": {
+      "hha_directory_candidate": 118557,
+      "no_hha_directory_candidate": 9178,
+      "reported_state_prefix_conflict": 10,
+      "unqualified_ccn_shape_or_prefix": 2414,
+      "unqualified_reported_ccn": 4611
+    },
+    "disclosure_review": "pending",
+    "distinct_directory_candidates": 11577,
+    "distinct_registry_candidate_ordinals": 12696,
+    "hha_directory_release": "2026-10-21",
+    "hha_directory_sha256": "3b244338ff11e39258aa0620a4b3a6f1813c6b8569f0290380f06493e0344d3d",
+    "joint_candidate_states": {
+      "directory_registry": 118557,
+      "no_directory_no_registry": 7109,
+      "no_directory_registry": 9104
+    },
+    "multi_context_source_identifiers": 0,
+    "prior_delivery_receipt_sha256": "d7ec05b60f1e6115006e2b3a7292bb399e8ff14123ddc76b1be066387341b480",
+    "prior_delivery_release": "e0f2267dec45003f272278cbe41fbe2ad6c7167519b955fe71d87e223259a7b2",
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "registry_association_states": {
+      "iqies_hha_registry_candidate": 127661,
+      "no_iqies_candidate": 73,
+      "registry_type_mismatch": 1,
+      "reported_state_prefix_conflict": 10,
+      "unqualified_ccn_shape_or_prefix": 2414,
+      "unqualified_reported_ccn": 4611
+    },
+    "registry_type": "3",
+    "retained_public_rows": 0,
+    "scope": "Exact same-state HHA PDC and iQIES historical candidates only; no confirmed site, compliance, disclosure approval or event equivalence.",
+    "source_context_counts": {
+      "reported_state_prefix_conflict": 10,
+      "same_state": 127735,
+      "unqualified_ccn_shape_or_prefix": 2414,
+      "unqualified_reported_ccn": 4611
+    },
+    "source_observations": 134770,
+    "source_projection_sha256": "ed2c34ae542940349de387fcf97e5fd16aa467271743b71f18e761775e6d5a28",
+    "source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+    "status": "HHA_LINKAGE_CANDIDATE_QUALIFIED"
+  },
+  "public_promotion": false
+}

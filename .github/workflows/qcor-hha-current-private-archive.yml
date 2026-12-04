@@ -1,0 +1,92 @@
+name: QCOR HHA private structured archive
+on:
+  pull_request:
+    paths:
+      - scripts/archive_qcor_hha_current.py
+      - tests/test_archive_qcor_hha_current.py
+      - .github/workflows/qcor-hha-current-private-archive.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/archive_qcor_hha_current.py
+      - tests/test_archive_qcor_hha_current.py
+      - .github/workflows/qcor-hha-current-private-archive.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-qcor-hha-current-private-archive
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_archive_qcor_hha_current.py -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Archive pinned new HHA structured facts and field inventory
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.archive_qcor_hha_current --receipt "$RUNNER_TEMP/qcor-hha-current-archive.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcor-hha-current-archive-receipt
+          path: ${{ runner.temp }}/qcor-hha-current-archive.json
+          retention-days: 30
+          if-no-files-found: error
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: qcor-hha-current-archive-receipt
+          path: ${{ runner.temp }}/hha-current-pin
+      - name: Independently restore and reconcile all HHA observations
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          DIGEST=$(python -c 'import json,os;from pathlib import Path;x=json.loads((Path(os.environ["RUNNER_TEMP"])/"hha-current-pin/qcor-hha-current-archive.json").read_text());assert x["status"]=="PASS";print(x["source_sha256"])')
+          python -m scripts.archive_qcor_hha_current --restore-sha256 "$DIGEST" --receipt "$RUNNER_TEMP/qcor-hha-current-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"hha-current-pin/qcor-hha-current-archive.json").read_text());b=json.loads((p/"qcor-hha-current-readback.json").read_text());assert a["receipt"]==b["receipt"] and b["publisher_downloads"]==0 and b["independent_sqlite_reconciliation"] is True'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcor-hha-current-readback-receipt
+          path: ${{ runner.temp }}/qcor-hha-current-readback.json
+          retention-days: 30
+          if-no-files-found: error

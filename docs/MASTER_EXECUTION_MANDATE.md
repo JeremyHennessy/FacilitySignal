@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## Current execution checkpoint — 2026-12-04 02:35 UTC
+
+Read [rolling client intelligence status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md). Overall OPEN. Current observed main `b8bf49150aa7d04e96d0d69845197690ff57c5a3`; canonical first slice scoped accepted at 39ec602fc2dd1604e1409299d969f49dda2943fc. 23 packs public; 24-pack hospice private release independently verified and HHA factual candidate verified; no new public acceptance. Exact #531 candidate local/general PASS; private restoration main-only, rehearsal skipped and guarded candidate cancelled. Do not bypass trusted gate. Continue HHA immutable delivery and exact hospice restored candidate/guarded production acceptance, historical and canonical migration under all source holds. Preserve current production and prior evidence.
+
 ## Canonical client application — owner direction 2026-12-03 21:20 UTC; implementation checkpoint 21:40+ UTC
 
 **Overall OPEN; controlling owner direction now requires one client-facing application at `/product/`.** Read [single application mandate](SINGLE_CLIENT_APPLICATION_MANDATE_20261203.md) and [27-route migration register](../research/canonical_client_migration_register_20261203.json). The existing product's green/cream visual identity and full-width desktop theme are the source of truth. Client tasks: property management, underwriting and service-provider prospecting, facility-first summaries, detail and provenance accessible natively. No blanket redirects or retirement before route, subfeature, query, bookmark, data and export parity. Preserve private qualification and public field holds; no publication of restricted archives or unsupported risk/compliance/property assertions.

@@ -496,5 +496,27 @@ class FinalCatalogEditionTest(unittest.TestCase):
                     m.validate_final_catalog_pin({**pin, key: bad})
 
 
+class CliaEditionTest(unittest.TestCase):
+    def test_exact_clia_release_pin_and_reject_mutations(self):
+        self.assertEqual(m.edition_pin("clia"), m.CLIA_PIN)
+        self.assertNotEqual(m.CLIA_PIN, m.FINAL_CATALOG_PIN)
+        self.assertEqual(m.edition_pin("hospital-final-catalog"), m.FINAL_CATALOG_PIN)
+        pin = m.load(m.CLIA_PIN)
+        m.validate_clia_pin(pin)
+        for key, bad in (
+            ("packs",22), ("shards",3532), ("source_observations",4125625),
+            ("public_promotion",True), ("live_acceptance",True),
+            ("independent_prior_zip_map_equality",False), ("independent_artifact_byte_rehash",False),
+            ("independent_nested_receipt_hash",False), ("prior_twentytwo_zip_hashes_unchanged",False),
+            ("clia_manifest_sha256","0"*64), ("clia_archive_sha256","0"*64),
+            ("clia_archive_bytes",1), ("staged_candidate","0"*40),
+            ("receipt_sha256","0"*64), ("release","0"*64),
+            ("publisher_downloads",1), ("prior_release","0"*64),
+        ):
+            with self.subTest(key=key):
+                with self.assertRaises(ValueError):
+                    m.validate_clia_pin({**pin,key:bad})
+
+
 if __name__ == "__main__":
     unittest.main()
