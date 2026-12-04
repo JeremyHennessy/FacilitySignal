@@ -1,0 +1,223 @@
+{
+  "format_version": 1,
+  "status": "INDEPENDENT_ARTIFACT_RECONCILED",
+  "source_commit": "70d82e093d53d417607b89ecd3cf9c035b3d4d4f",
+  "workflow_run": 47322046189,
+  "job_id": 145003715930,
+  "artifact": {
+    "id": 15834013174,
+    "bytes": 2204,
+    "sha256": "6b9f3d45bcf0cb6aed3ebb540a1c3e49f83b83bd796d9c1f2a21c8de07ab7129",
+    "json_sha256": "cc59640bed3ca9b0b590c7fd0f176bd2199156030f01fcf65baf14d393570f8b",
+    "independently_rehashed": true
+  },
+  "result": {
+    "azure_writes": 0,
+    "blank_rows": 0,
+    "bounded_description_digest_cardinality": 207,
+    "confirmed_property_links": 0,
+    "confirmed_provider_links": 0,
+    "correction_fields_present": false,
+    "description_shape_counts": {
+      "bounded_text": 385707
+    },
+    "distinct_provider_keys": 6239,
+    "distinct_reported_ccn_state_contexts": 6239,
+    "enriched_row_kinds": {
+      "memo": 143841,
+      "nonmemo_tag": 241866
+    },
+    "event_keys_with_nonmemo_tags": 60872,
+    "event_keys_without_nonmemo_tags": 52283,
+    "header": [
+      "CCN",
+      "Facility Name",
+      "Street Address",
+      "City",
+      "State/Territory",
+      "ZIP",
+      "CMS Region",
+      "Survey Event ID",
+      "Survey Date",
+      "Survey Type",
+      "Deficiency Tag",
+      "Deficiency Description",
+      "Deficiency Tag Type",
+      "Statement of Deficiency Text (Part 1)",
+      "Statement of Deficiency Text (Part 2)",
+      "Statement of Deficiency Text (Part 3)",
+      "Statement of Deficiency Text (Part 4)"
+    ],
+    "historical_archive_sha256": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda",
+    "names_addresses_narratives_retained": 0,
+    "projected_fields": [
+      "source_ordinal",
+      "reported_ccn",
+      "survey_event",
+      "survey_date",
+      "reported_state",
+      "state_status",
+      "survey_type",
+      "survey_type_status",
+      "deficiency_tag",
+      "tag_type",
+      "tag_type_status",
+      "row_kind",
+      "enriched_row_kind"
+    ],
+    "projected_rows_sha256": "7b5dfa582926373e39adfaae1a3e21264a5a261d96fac67eb3d31f7c5b377ce6",
+    "public_promotion": false,
+    "publisher_downloads": 1,
+    "recognized_survey_types": {
+      "Complaint": 58058,
+      "Initial Certification": 1633,
+      "Other-Fed": 595,
+      "Recertification": 285096
+    },
+    "recognized_tag_types": {
+      "Condition": 6882,
+      "Memo": 143841,
+      "Standard": 234984
+    },
+    "reduced_rows_sha256": "86443ba6c6622509ca9a8a9915ed8535c59ff0a8ff74f1f7d26f10202b20c3b9",
+    "reported_state_counts": {
+      "AL": 136,
+      "AR": 2161,
+      "AZ": 935,
+      "CA": 101971,
+      "CO": 1025,
+      "CT": 2992,
+      "DC": 3131,
+      "DE": 65,
+      "FL": 6681,
+      "GA": 191,
+      "HI": 974,
+      "IA": 7764,
+      "ID": 3347,
+      "IL": 16382,
+      "IN": 45246,
+      "KS": 1289,
+      "KY": 577,
+      "LA": 21552,
+      "MA": 128,
+      "MD": 272,
+      "ME": 1060,
+      "MN": 8863,
+      "MO": 1166,
+      "MS": 931,
+      "MT": 25,
+      "NC": 15364,
+      "ND": 3722,
+      "NE": 1176,
+      "NH": 45,
+      "NJ": 411,
+      "NM": 1550,
+      "NV": 981,
+      "NY": 24687,
+      "OH": 18155,
+      "OK": 4424,
+      "PA": 7889,
+      "RI": 53,
+      "SC": 3884,
+      "SD": 106,
+      "TN": 9280,
+      "TX": 56199,
+      "UT": 1333,
+      "VA": 1816,
+      "VT": 7,
+      "WA": 1500,
+      "WI": 593,
+      "WV": 3528,
+      "WY": 140
+    },
+    "retained_row_level_records": 0,
+    "reuse_review": "pending",
+    "row_kinds": {
+      "memo": 143841,
+      "nonmemo_tag": 241866
+    },
+    "same_historical_workbook": false,
+    "scope": "Distinct current source edition, preserve earlier reduced archive. Explicit unknown categories, exact qualified two-letter tag membership, generic descriptions profiled only. No unique inspection, correction, current compliance or site inference.",
+    "source": {
+      "bytes": 254857586,
+      "etag": null,
+      "last_modified": null,
+      "report_url": "https://qcor.cms.gov/ICF-IID_2567_Reports",
+      "retrieved_at": "2026-12-04T11:06:16.517972+00:00",
+      "sha256": "95c23b4b2657386d28225e43cea70c49151bb7121ce9620e9c70d8b46a1265e2",
+      "url": "https://qcor.cms.gov/downloadICFIID2567"
+    },
+    "source_id": "FS-031",
+    "source_observations": 385707,
+    "source_scoped_event_keys": 113155,
+    "source_selector_contract": {
+      "code_family_counts": {
+        "E": 25,
+        "K": 118,
+        "KA": 31,
+        "KL": 46,
+        "KS": 47,
+        "W": 372
+      },
+      "html_bytes": 276669,
+      "html_sha256": "d2394c77dd7e00abaf0e89cec2eb1b47a5796c609ea73bd204988f4e9a183b9f",
+      "publisher_code_domain_sha256": "e6c5b63e6f7696ee6b0b82e7c757e7544bdcd4edc6675550342af06de4cd2aa2",
+      "publisher_code_domain_size": 639,
+      "selector_metadata": {
+        "qualified_selector_candidates": 1,
+        "selector_count": 8,
+        "tag_named_selectors": [
+          {
+            "blank_options": 0,
+            "code_family_counts": {},
+            "distinct_exact_code_values": 0,
+            "option_count": 2,
+            "other_option_count": 2
+          },
+          {
+            "blank_options": 0,
+            "code_family_counts": {
+              "E": 25,
+              "K": 118,
+              "KA": 31,
+              "KL": 46,
+              "KS": 47,
+              "W": 372
+            },
+            "distinct_exact_code_values": 639,
+            "option_count": 639,
+            "other_option_count": 0
+          }
+        ]
+      }
+    },
+    "state_status": {
+      "qualified_postal_code": 385707
+    },
+    "status": "FIELD_RECOVERY_QUALIFIED",
+    "survey_date_max": "2026-11-24",
+    "survey_date_min": "2018-01-02",
+    "survey_type_status": {
+      "recognized_literal": 345382,
+      "unqualified_literal": 40325
+    },
+    "tag_code_families": {
+      "E": 59953,
+      "K": 49046,
+      "KA": 479,
+      "KL": 643,
+      "KS": 49612,
+      "W": 225974
+    },
+    "tag_selector_membership": {
+      "selector_member": 241866,
+      "single_letter_shape_only": 143841
+    },
+    "tag_type_status": {
+      "recognized_literal": 385707
+    },
+    "unqualified_literal_counts": {
+      "survey_type": 40325
+    }
+  }
+}
