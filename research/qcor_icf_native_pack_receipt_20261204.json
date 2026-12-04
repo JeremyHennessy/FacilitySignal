@@ -1,0 +1,160 @@
+{
+  "format_version": 1,
+  "source_commit": "68d921c77c82de14c5cf4a2ba64ba58f44767c04",
+  "workflow_run": 47338683707,
+  "job_id": 145060668946,
+  "artifact": {
+    "id": 15843011356,
+    "bytes": 1507,
+    "sha256": "baea25116475772b112d092dd0d6633969291a053e8ae629a51b9332c519f181",
+    "json_sha256": "dcb09c6bf23fba6ae0cac3defd6da6fcb234c5eda37ee6eaffc0aa846c676cc8",
+    "independently_rehashed": true
+  },
+  "result": {
+    "azure_writes": 0,
+    "manifest_sha256": "edd2c7ba60a4d62c9f0ad00cdf09810bdbfd15c7a9be42753813d4cd0afd2303",
+    "projected_fields": [
+      "source_ordinal",
+      "reported_ccn",
+      "survey_event",
+      "survey_date",
+      "reported_state",
+      "state_status",
+      "survey_type",
+      "survey_type_status",
+      "deficiency_tag",
+      "tag_type",
+      "tag_type_status",
+      "row_kind",
+      "enriched_row_kind",
+      "registry_association_state",
+      "registry_candidate_ordinal"
+    ],
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "retained_public_rows": 0,
+    "row_artifacts_uploaded": false,
+    "scope": "Historical ICF-IID source observations; preserve exact normalized source identifiers, reported jurisdictions, source tags, unknown survey-type states and separate memo semantics. Same-state exact iQIES type-8 candidate only; no confirmed facility, property, correction or current compliance. Source authority is not established by this projection. Public reuse and delivery remain pending.",
+    "shard_bytes": 122971330,
+    "shards": 59,
+    "source_observations": 385707,
+    "source_sha256": "95c23b4b2657386d28225e43cea70c49151bb7121ce9620e9c70d8b46a1265e2",
+    "status": "ICF_NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+    "summary": {
+      "distinct_registry_candidate_ordinals": 6239,
+      "distinct_source_identifiers": 6239,
+      "enriched_row_kinds": {
+        "memo": 143841,
+        "nonmemo_tag": 241866
+      },
+      "field_presence": {
+        "deficiency_tag": {
+          "retained": 385707
+        },
+        "enriched_row_kind": {
+          "retained": 385707
+        },
+        "registry_association_state": {
+          "retained": 385707
+        },
+        "registry_candidate_ordinal": {
+          "retained": 385707
+        },
+        "reported_ccn": {
+          "retained": 385707
+        },
+        "reported_state": {
+          "retained": 385707
+        },
+        "row_kind": {
+          "retained": 385707
+        },
+        "source_ordinal": {
+          "retained": 385707
+        },
+        "state_status": {
+          "retained": 385707
+        },
+        "survey_date": {
+          "retained": 385707
+        },
+        "survey_event": {
+          "retained": 385707
+        },
+        "survey_type": {
+          "null": 40325,
+          "retained": 345382
+        },
+        "survey_type_status": {
+          "retained": 385707
+        },
+        "tag_type": {
+          "retained": 385707
+        },
+        "tag_type_status": {
+          "retained": 385707
+        }
+      },
+      "original_projection_sha256": "7b5dfa582926373e39adfaae1a3e21264a5a261d96fac67eb3d31f7c5b377ce6",
+      "projected_rows_sha256": "d3f3e73b6003f439ed0526b4b5fdea91172183ba79a1d71907b3077fd724bd14",
+      "registry_association_states": {
+        "iqies_icf_registry_candidate": 385707
+      },
+      "source_observations": 385707,
+      "state_observations": {
+        "AL": 136,
+        "AR": 2161,
+        "AZ": 935,
+        "CA": 101971,
+        "CO": 1025,
+        "CT": 2992,
+        "DC": 3131,
+        "DE": 65,
+        "FL": 6681,
+        "GA": 191,
+        "HI": 974,
+        "IA": 7764,
+        "ID": 3347,
+        "IL": 16382,
+        "IN": 45246,
+        "KS": 1289,
+        "KY": 577,
+        "LA": 21552,
+        "MA": 128,
+        "MD": 272,
+        "ME": 1060,
+        "MN": 8863,
+        "MO": 1166,
+        "MS": 931,
+        "MT": 25,
+        "NC": 15364,
+        "ND": 3722,
+        "NE": 1176,
+        "NH": 45,
+        "NJ": 411,
+        "NM": 1550,
+        "NV": 981,
+        "NY": 24687,
+        "OH": 18155,
+        "OK": 4424,
+        "PA": 7889,
+        "RI": 53,
+        "SC": 3884,
+        "SD": 106,
+        "TN": 9280,
+        "TX": 56199,
+        "UT": 1333,
+        "VA": 1816,
+        "VT": 7,
+        "WA": 1500,
+        "WI": 593,
+        "WV": 3528,
+        "WY": 140
+      },
+      "survey_type_status": {
+        "recognized_literal": 345382,
+        "unqualified_literal": 40325
+      }
+    }
+  }
+}
