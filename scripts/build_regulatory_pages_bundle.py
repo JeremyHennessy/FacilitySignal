@@ -32,11 +32,12 @@ ASC_FACTUAL_PIN = ROOT / "research/cms_hospital_asc_factual_blob_delivery_receip
 FINAL_CATALOG_PIN = ROOT / "research/cms_hospital_final_catalog_blob_delivery_receipt_20261203.json"
 CLIA_PIN = ROOT / "research/qcor_clia_blob_delivery_receipt_20261203.json"
 HOSPICE_PIN = ROOT / "research/qcor_hospice_private_delivery_receipt_20261204.json"
+HHA_PIN = ROOT / "research/qcor_hha_private_delivery_receipt_20261204.json"
 
 
 def edition_pin(edition):
-    require(edition in ("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual", "hospital-final-catalog", "clia", "hospice"), "unqualified release edition")
-    return {"initial": PIN, "emtala": EMTALA_PIN, "hpt": HPT_PIN, "cmp": CMP_PIN, "public-notice": PUBLIC_NOTICE_PIN, "opo": OPO_PIN, "cah": CAH_PIN, "hospital-general": GENERAL_PIN, "hospital-hcahps": HCAHPS_PIN, "hospital-clinical": CLINICAL_PIN, "hospital-oas": OAS_PIN, "hospital-payment": PAYMENT_PIN, "hospital-additional-quality": ADDITIONAL_QUALITY_PIN, "hospital-catalog": CATALOG_PIN, "hospital-asc-factual": ASC_FACTUAL_PIN, "hospital-final-catalog": FINAL_CATALOG_PIN, "clia": CLIA_PIN, "hospice": HOSPICE_PIN}[edition]
+    require(edition in ("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual", "hospital-final-catalog", "clia", "hospice", "hha-factual"), "unqualified release edition")
+    return {"initial": PIN, "emtala": EMTALA_PIN, "hpt": HPT_PIN, "cmp": CMP_PIN, "public-notice": PUBLIC_NOTICE_PIN, "opo": OPO_PIN, "cah": CAH_PIN, "hospital-general": GENERAL_PIN, "hospital-hcahps": HCAHPS_PIN, "hospital-clinical": CLINICAL_PIN, "hospital-oas": OAS_PIN, "hospital-payment": PAYMENT_PIN, "hospital-additional-quality": ADDITIONAL_QUALITY_PIN, "hospital-catalog": CATALOG_PIN, "hospital-asc-factual": ASC_FACTUAL_PIN, "hospital-final-catalog": FINAL_CATALOG_PIN, "clia": CLIA_PIN, "hospice": HOSPICE_PIN, "hha-factual": HHA_PIN}[edition]
 APP = {"index.html", "web/pages.js", "web/pages.css",
        "product/index.html", "product/product.css", "product/client.css", "product/product.js"}
 DATA = {"web/" + k + ".json" for k in (
@@ -130,7 +131,10 @@ def restored_paths(restored, restore_receipt, pin_path=PIN):
     pin, rec = load(pin_path), load(restore_receipt)
     require(rec["status"] == "PASS" and rec["public_promotion"] is False, "restore receipt")
     require(all(rec[k] == pin[k] for k in ("release", "receipt_sha256", "source_observations", "shards")), "verified release identity")
-    if pin_path == HOSPICE_PIN:
+    if pin_path == HHA_PIN:
+        from scripts import hha_public_admission as admission
+        admission.validate_pin(pin)
+    elif pin_path == HOSPICE_PIN:
         from scripts import hospice_public_admission as admission
         admission.validate_pin(pin)
     elif pin_path == CLIA_PIN:
@@ -152,7 +156,10 @@ def restored_paths(restored, restore_receipt, pin_path=PIN):
     require(idx.is_file() and not idx.is_symlink() and sha(idx) == pin["release"], "restored release index checksum")
     index = load(idx)
     blob.validate_index(index)
-    if pin_path == HOSPICE_PIN:
+    if pin_path == HHA_PIN:
+        from scripts import hha_public_admission as admission
+        admission.qualify_restored(restored, index, pin)
+    elif pin_path == HOSPICE_PIN:
         from scripts import hospice_public_admission as admission
         admission.qualify_restored(restored / "web" / blob.HOSPICE_NAME, index, pin)
     elif pin_path == CLIA_PIN:
@@ -204,10 +211,11 @@ def build(restored, restore_receipt, out, manifest, root=ROOT, pin_path=PIN):
     # During migration the checkout mirror is an independent expected-byte oracle.
     # It never supplies the regulatory bytes to the new runtime bundle.
     for k in sorted(reg):
-        if pin_path == HOSPICE_PIN and k.startswith("web/" + blob.HOSPICE_NAME + "/"):
-            # The newly admitted exact pack uses its independently verified Blob manifest,
-            # ordered row digest and source-use gate as the expected-byte oracle.
-            require(not (root / "web" / blob.HOSPICE_NAME).exists(), "unexpected hospice checkout mirror")
+        direct = (blob.HOSPICE_NAME, blob.HHA_FACTUAL_NAME) if pin_path == HHA_PIN else (blob.HOSPICE_NAME,) if pin_path == HOSPICE_PIN else ()
+        direct_name = next((name for name in direct if k.startswith("web/" + name + "/")), None)
+        if direct_name:
+            # Exact source-use and restored manifest/row checks above replace the Git row mirror.
+            require(not (root / "web" / direct_name).exists(), "unexpected direct Blob checkout mirror")
         else:
             require(record(restored / k, k) == record(root / k, k), "approved regulatory mirror differs")
     out.mkdir(parents=True)
@@ -239,7 +247,7 @@ def main():
     p.add_argument("--restored", type=Path)
     p.add_argument("--restore-receipt", type=Path)
     p.add_argument("--verify", action="store_true")
-    p.add_argument("--edition", choices=("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual", "hospital-final-catalog", "clia", "hospice"), default="initial")
+    p.add_argument("--edition", choices=("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual", "hospital-final-catalog", "clia", "hospice", "hha-factual"), default="initial")
     args = p.parse_args()
     if args.verify:
         require(args.restored is None and args.restore_receipt is None, "verify only")
