@@ -1,0 +1,26 @@
+# Eight-family QCOR source-use and authority reconciliation — December 4, 2026
+
+This is a bounded review of existing qualified private factual projections, not a publication grant or legal opinion. [Machine-readable exact evidence register](../research/qcor_eight_family_source_use_review_20261204.json). All eight native candidate receipts pin the exact source, manifest, 15 fields and population; none contains an authority field. Current total 476,550 overlapping source observations; zero additional admitted.
+
+## Publisher and authority evidence
+
+The [official QCOR landing](https://qcor.cms.gov/main.jsp) announces the eight public extracts (April–November 2026), but source availability does not prove historical event authority. The [June 18 2025 QSO-25-19-All](https://www.cms.gov/files/document/qso-25-19-all.pdf) page 2 was visually inspected: accelerated CMS-2567 release is distinct from approved correction documents, and AO restrictions remain. [Current §488.7](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-A/section-488.7), eCFR displayed up to December 2, 2026, maintains its AO restriction and HHA/hospice exceptions. [§431.115 official 2025 CFR volume](https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/html/CFR-2025-title42-vol4.htm) defines Medicaid State survey disclosure procedures. Direct current §431.115 eCFR page returned an access challenge; do not circumvent. The 2025 official text and independently available Cornell text were compared, not a verified fresh eCFR copy for that section. [Current CMS deeming list](https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/accrediting-organizations-aos) identifies ASC and RHC among certified deeming programs. ICF-IID, FQHC, portable X-ray, PRTF and CORF are not on that list. Nonlisting alone does not establish past events' agency or lack of other accreditation. Transplant program identity is separate from hospital status.
+
+| Family | Observations | Source-use review |
+| --- | ---: | --- |
+| ICF-IID | 385,707 | Confirm exact report authority scope including federal and state health/life-safety surveys; no AO identity inference. |
+| ASC | 61,524 | Establish source-specific inclusion criteria or exact event-level authority; preserve SA/AO/unknown and enforcement exception separately. |
+| Transplant | 6,634 | Confirm exact official program survey scope and authority; separate authoritative program/host crosswalk; no host inferred from CCN. |
+| Rural health clinics | 16,481 | Establish exact publisher source authority scope or qualified event-level linkage. |
+| FQHC | 880 | Qualify source-specific federal/state certification and report inclusion scope; absence from current list alone cannot establish historical authority. |
+| Portable X-ray suppliers | 753 | Qualify portable X-ray survey source scope, not advanced diagnostic imaging accreditation; retain long identifier namespace. |
+| PRTF | 3,467 | Qualify exact CMS-2567 source scope versus separate Medicaid accreditation/attestation requirements; no youth/patient details. |
+| CORF | 1,104 | Qualify exact CORF certification/report scope; distinguish OPT and other accreditation pathways. |
+
+ICF-IID: [CMS program page](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/intermediate-care-facilities) and [42 CFR 442.30](https://www.law.cornell.edu/cfr/text/42/442.30) support the distinct Medicaid State survey certification review. PRTF: [CMS program page](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/psychiatric-residential-treatment-facility-providers) and [Admin Info 24-17-PRTF](https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/administrative-information-memos-states-and-regions/psychiatric-residential-treatment-facility-prtf-self-attestation-compliance-restraint-and-seclusion) support the State recertification/validation distinction; do not conflate Medicaid accreditation with Medicare deeming. Neither establishes the exact historical workbook's row authority.
+
+## Next executable source-use evidence
+
+Prioritize ICF-IID and PRTF exact publisher inclusion-scope evidence, followed by FQHC/portable X-ray/CORF program-specific report scope; ASC and RHC require explicit authority or exact event-level corroboration. Transplant also requires the separate authoritative host crosswalk. Review official documented report definitions or official event-authority data, and qualify exact source editions and original authority/missingness at the source layer before any admission decision. A current registry match or generic tag text cannot substitute. No unchanged blocked-source retries or guessed endpoints. If authority cannot be established, preserve private pack and explicit hold rather than fabricate a public projection. Scope must separately permit each retained factual field, not narratives, unapproved corrections, private identities or unqualified free text. Prior HHA/hospice source-specific admissions remain unchanged.
+
+The 33-pack delivery candidate #568 is still separate; no production or storage changes here. Existing public allowlist remains 25. Do not promote during active exact live gate.

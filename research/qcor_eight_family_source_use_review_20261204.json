@@ -1,0 +1,238 @@
+{
+  "format_version": 1,
+  "status": "SOURCE_USE_CONTEXT_RECONCILED_HOLDS_RETAINED",
+  "as_of": "2026-12-04",
+  "reviewed_main": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+  "scope": "Eight exact private native regulatory candidates, not a publication grant or legal opinion.",
+  "source_observations": 476550,
+  "public_admitted_observations": 0,
+  "public_promotion": false,
+  "accepted_public_packs": 25,
+  "verified_private_packs": 29,
+  "authority_evidence": {
+    "qcor_announcements": "https://qcor.cms.gov/main.jsp",
+    "qso": {
+      "url": "https://www.cms.gov/files/document/qso-25-19-all.pdf",
+      "date": "2025-06-18",
+      "page": 2,
+      "visually_inspected": true,
+      "interpretation": "Immediate CMS-2567 disclosure after provider receipt is separate from approval of POC/AOC. AO findings are excluded except HHA and the specified hospice exception."
+    },
+    "cfr4887": {
+      "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-A/section-488.7",
+      "as_of": "2026-12-02",
+      "interpretation": "General AO disclosure restricted outside HHA/hospice; enforcement-related disclosure is limited, not a blanket exception."
+    },
+    "medicaid": {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/html/CFR-2025-title42-vol4.htm",
+      "section": "431.115",
+      "interpretation": "State Medicaid survey findings are subject to public disclosure procedures; does not resolve every record's survey authority."
+    },
+    "icf": {
+      "url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/intermediate-care-facilities",
+      "certification_rule": "https://www.law.cornell.edu/cfr/text/42/442.30",
+      "interpretation": "ICF/IID Medicaid certification framework and survey agency role."
+    },
+    "prtf": {
+      "url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/psychiatric-residential-treatment-facility-providers",
+      "state_survey_memo": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/administrative-information-memos-states-and-regions/psychiatric-residential-treatment-facility-prtf-self-attestation-compliance-restraint-and-seclusion",
+      "interpretation": "Separate Medicaid PRTF category and State Agency recertification validation; not an event-level authority crosswalk."
+    },
+    "deeming": {
+      "url": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/accrediting-organizations-aos",
+      "certified_programs": [
+        "ASC",
+        "CAH",
+        "ESRD",
+        "HHA",
+        "Hospice",
+        "Hospital including psychiatric hospitals",
+        "OPT",
+        "RHC",
+        "CLIA"
+      ],
+      "noncertified_programs": [
+        "ADI",
+        "DSMT",
+        "HIT"
+      ],
+      "limitation": "Current list does not establish historic event authority, third-party accreditation absence, or transplant program/host equivalence."
+    }
+  },
+  "families": {
+    "icf": {
+      "label": "ICF-IID",
+      "source_observations": 385707,
+      "source_sha256": "95c23b4b2657386d28225e43cea70c49151bb7121ce9620e9c70d8b46a1265e2",
+      "manifest_sha256": "edd2c7ba60a4d62c9f0ad00cdf09810bdbfd15c7a9be42753813d4cd0afd2303",
+      "publication_announcement": "2026-09-28",
+      "report_name": "ICF-IID_2567_Reports",
+      "source_authority_field_present": false,
+      "authority_partition_verified": false,
+      "program_context": "MEDICAID_STATE_SURVEY_DISCLOSURE_REVIEW",
+      "applicable_review": "42 CFR 431.115; 442.30; CMS ICF/IID program guidance",
+      "next_evidence": "Confirm exact report authority scope including federal and state health/life-safety surveys; no AO identity inference.",
+      "public_admission": "HOLD",
+      "public_promotion": false,
+      "immutable_delivery_status": "VERIFIED_PRIVATE_29_PACK",
+      "native_receipt": {
+        "ref": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+        "path": "research/qcor_icf_native_pack_receipt_20261204.json",
+        "git_blob": "fc2e4df2a70cd6562ebedf2654cf0b6218f6854a"
+      }
+    },
+    "asc": {
+      "label": "ASC",
+      "source_observations": 61524,
+      "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+      "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+      "publication_announcement": "2026-08-14",
+      "report_name": "ASC_2567_Reports",
+      "source_authority_field_present": false,
+      "authority_partition_verified": false,
+      "program_context": "EXPLICIT_MEDICARE_DEEMING_PROGRAM",
+      "applicable_review": "42 CFR 488.7(b); QSO-25-19-All",
+      "next_evidence": "Establish source-specific inclusion criteria or exact event-level authority; preserve SA/AO/unknown and enforcement exception separately.",
+      "public_admission": "HOLD",
+      "public_promotion": false,
+      "immutable_delivery_status": "VERIFIED_PRIVATE_29_PACK",
+      "native_receipt": {
+        "ref": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+        "path": "research/qcor_asc_native_pack_receipt_20261204.json",
+        "git_blob": "e27e8f20d2806f0719de0a87fdcbc1b0af8bcaad"
+      }
+    },
+    "transplant": {
+      "label": "Transplant",
+      "source_observations": 6634,
+      "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+      "manifest_sha256": "1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da",
+      "publication_announcement": "2026-04-06",
+      "report_name": "Transplant_2567_Reports",
+      "source_authority_field_present": false,
+      "authority_partition_verified": false,
+      "program_context": "PROGRAM_AND_HOST_HOSPITAL_AUTHORITY_UNRESOLVED",
+      "applicable_review": "QSO-25-19-All; 42 CFR 488.7(b); hospital deeming distinct from transplant program",
+      "next_evidence": "Confirm exact official program survey scope and authority; separate authoritative program/host crosswalk; no host inferred from CCN.",
+      "public_admission": "HOLD",
+      "public_promotion": false,
+      "immutable_delivery_status": "VERIFIED_PRIVATE_29_PACK",
+      "native_receipt": {
+        "ref": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+        "path": "research/qcor_transplant_native_pack_receipt_20261204.json",
+        "git_blob": "622c0d0e628bd794d82296f583ac1396755bb52e"
+      }
+    },
+    "rhc": {
+      "label": "Rural health clinics",
+      "source_observations": 16481,
+      "source_sha256": "a901d2f57afb6c73014b2d123e688b8539f12fee4d865d3e855346fe6aaa1c1a",
+      "manifest_sha256": "7fb96fea370508652b49db8296b418b0d99f10b5a40592fcfbf0981940af8638",
+      "publication_announcement": "2026-05-04",
+      "report_name": "RHC_2567_Reports",
+      "source_authority_field_present": false,
+      "authority_partition_verified": false,
+      "program_context": "EXPLICIT_MEDICARE_DEEMING_PROGRAM",
+      "applicable_review": "42 CFR 488.7(b); QSO-25-19-All",
+      "next_evidence": "Establish exact publisher source authority scope or qualified event-level linkage.",
+      "public_admission": "HOLD",
+      "public_promotion": false,
+      "immutable_delivery_status": "VERIFIED_PRIVATE_29_PACK",
+      "native_receipt": {
+        "ref": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+        "path": "research/qcor_rhc_native_pack_receipt_20261204.json",
+        "git_blob": "56382fd33dce7bdfcc27204cce4e049a472feb32"
+      }
+    },
+    "fqhc": {
+      "label": "FQHC",
+      "source_observations": 880,
+      "source_sha256": "e96e1bbc5a31dfd0c7f4bb1a01551b29a3fa495738f343329106439cc01b819e",
+      "manifest_sha256": "96c191e187219c95f8e90b31e558f9d5690ea5e9cf6e44503436d4ae3b2e974e",
+      "publication_announcement": "2026-10-08",
+      "report_name": "FQHC_2567_Reports",
+      "source_authority_field_present": false,
+      "authority_partition_verified": false,
+      "program_context": "NOT_LISTED_CURRENT_CERTIFIED_DEEMING_PROGRAMS",
+      "applicable_review": "CMS current deeming list; QSO-25-19-All",
+      "next_evidence": "Qualify source-specific federal/state certification and report inclusion scope; absence from current list alone cannot establish historical authority.",
+      "public_admission": "HOLD",
+      "public_promotion": false,
+      "immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+      "native_receipt": {
+        "ref": "74e61066f86b291db47da14162cce8c23dcfb46a",
+        "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
+        "git_blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c"
+      }
+    },
+    "xray": {
+      "label": "Portable X-ray suppliers",
+      "source_observations": 753,
+      "source_sha256": "061f46e09d55302c6b292333e2c77ccbfa64fb5dad9d3d2f964b5999e2aa0bef",
+      "manifest_sha256": "73fb480b9b57ca2931149d1c18542089e26208fc7c855b2d9e7a4ed7b9402f8b",
+      "publication_announcement": "2026-11-13",
+      "report_name": "X-Ray_Supplier_2567_Reports",
+      "source_authority_field_present": false,
+      "authority_partition_verified": false,
+      "program_context": "NOT_LISTED_CURRENT_CERTIFIED_DEEMING_PROGRAMS",
+      "applicable_review": "CMS current deeming list; QSO-25-19-All",
+      "next_evidence": "Qualify portable X-ray survey source scope, not advanced diagnostic imaging accreditation; retain long identifier namespace.",
+      "public_admission": "HOLD",
+      "public_promotion": false,
+      "immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+      "native_receipt": {
+        "ref": "74e61066f86b291db47da14162cce8c23dcfb46a",
+        "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
+        "git_blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c"
+      }
+    },
+    "prtf": {
+      "label": "PRTF",
+      "source_observations": 3467,
+      "source_sha256": "b24915e23a743d130b1c0f315e949c8dd2f62b1d6f352e4c43f246505d8a8ba4",
+      "manifest_sha256": "bbaaaae1737ea266c1b91d5470429f717267133609abd715b97431a9ec199b5b",
+      "publication_announcement": "2026-10-28",
+      "report_name": "PRTF_2567_Reports",
+      "source_authority_field_present": false,
+      "authority_partition_verified": false,
+      "program_context": "MEDICAID_STATE_SURVEY_DISCLOSURE_REVIEW",
+      "applicable_review": "42 CFR 431.115; CMS PRTF guidance and Admin Info 24-17-PRTF",
+      "next_evidence": "Qualify exact CMS-2567 source scope versus separate Medicaid accreditation/attestation requirements; no youth/patient details.",
+      "public_admission": "HOLD",
+      "public_promotion": false,
+      "immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+      "native_receipt": {
+        "ref": "74e61066f86b291db47da14162cce8c23dcfb46a",
+        "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
+        "git_blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c"
+      }
+    },
+    "corf": {
+      "label": "CORF",
+      "source_observations": 1104,
+      "source_sha256": "40f1330f31b378b5e2b170678cc333a4f4f609ac8a73412076cbc73024afd254",
+      "manifest_sha256": "3742a479dec3b7e7f24995f7101a99ee4342dcb781bcd11693bf0a00e2b514a2",
+      "publication_announcement": "2026-10-16",
+      "report_name": "CORF_2567_Reports",
+      "source_authority_field_present": false,
+      "authority_partition_verified": false,
+      "program_context": "NOT_LISTED_CURRENT_CERTIFIED_DEEMING_PROGRAMS",
+      "applicable_review": "CMS current deeming list; QSO-25-19-All",
+      "next_evidence": "Qualify exact CORF certification/report scope; distinguish OPT and other accreditation pathways.",
+      "public_admission": "HOLD",
+      "public_promotion": false,
+      "immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+      "native_receipt": {
+        "ref": "74e61066f86b291db47da14162cce8c23dcfb46a",
+        "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
+        "git_blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c"
+      }
+    }
+  },
+  "limitations": [
+    "Exact public extract announcement is evidence of publisher availability, not general authority or a new reusable row license.",
+    "Current and historical program scope must be qualified separately. Do not infer state agency from survey type, tag, program, registry match or missing field.",
+    "No narratives, correction plans, identifying patient or surveyor information, withheld literal values, inferred current compliance, or property relationships admitted. Preserve all old holds.",
+    "No source reacquisition, Azure writes, production change, or new public dataset."
+  ]
+}
