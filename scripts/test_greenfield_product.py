@@ -679,7 +679,11 @@ try:
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
             assert coverage.locator(":scope > .dossier-grid > .panel").count()==14
-            assert coverage.locator("a").count()==104
+            assert coverage.locator("a").count()==106
+            for label,present,count,href in (("Hospice surveys",hospice_present,78509,"#hospice-regulatory"),("Home health surveys",hha_present,134770,"#hha-regulatory")):
+                tile=coverage.get_by_role("link",name=label,exact=True).locator("xpath=../..")
+                assert tile.locator("dd strong").inner_text()==(f"{count:,}" if present else "Manifest unavailable"),label
+                assert tile.get_by_role("link").get_attribute("href")==href,label
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
