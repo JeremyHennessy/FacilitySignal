@@ -625,5 +625,72 @@
     "azure_writes": 0,
     "public_promotion": false,
     "next_evidence": "Official extract-specific inclusion and authority semantics or qualified event-level mapping; retain all private holds. Ask publisher for precise documentation rather than infer from report labels, tag values, enrollment rules or current registry."
+  },
+  "asc_rhc_transplant_program_context_followup": {
+    "as_of": "2026-12-04",
+    "status": "PROGRAM_AUTHORITY_CONTEXT_VERIFIED_EXACT_EDITION_PUBLIC_HOLDS_RETAINED",
+    "reviewed_main": "e99806c785efcf9c8b6a70fa9cdb2f9376635234",
+    "manual": {
+      "url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107c02.pdf",
+      "cover_revision": 251,
+      "cover_issued": "2026-11-04",
+      "section_2062_revision": 227,
+      "section_effective": "2024-12-13",
+      "pdf_pages_visually_inspected_one_based": [
+        25,
+        79,
+        80
+      ],
+      "complaint_section_text_reviewed": "2062B.3 (PDF page 83)",
+      "revision_original": "https://www.cms.gov/files/document/r227soma.pdf",
+      "revision_pdf_page_visually_inspected": 15
+    },
+    "current_deeming_list": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/accrediting-organizations-aos",
+    "families": {
+      "asc": {
+        "source_observations": 61524,
+        "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+        "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+        "report_url": "https://qcor.cms.gov/ASC_2567_Reports",
+        "displayed_default_records": 8731,
+        "report_observation_kind": "opened public report interface; counts not archive rows",
+        "program_context": "Active CMS-approved Medicare deeming category; source report does not identify survey organization.",
+        "source_authority_field_present": false,
+        "authority_partition_verified": false,
+        "public_admission": "HOLD"
+      },
+      "rhc": {
+        "source_observations": 16481,
+        "source_sha256": "a901d2f57afb6c73014b2d123e688b8539f12fee4d865d3e855346fe6aaa1c1a",
+        "manifest_sha256": "7fb96fea370508652b49db8296b418b0d99f10b5a40592fcfbf0981940af8638",
+        "report_url": "https://qcor.cms.gov/RHC_2567_Reports",
+        "displayed_default_records": 1992,
+        "report_observation_kind": "opened public report interface; counts not archive rows",
+        "program_context": "Active CMS-approved Medicare deeming category; source report does not identify survey organization.",
+        "source_authority_field_present": false,
+        "authority_partition_verified": false,
+        "public_admission": "HOLD"
+      },
+      "transplant": {
+        "source_observations": 6634,
+        "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+        "manifest_sha256": "1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da",
+        "report_url": "https://qcor.cms.gov/Transplant_2567_Reports",
+        "displayed_default_records": 702,
+        "report_observation_kind": "opened public report interface; counts not archive rows",
+        "program_context": "SOM 2062A explicitly distinguishes state oversight of transplant programs from hospital deeming and separates the two survey forms; section 2062B.3 distinguishes complaint triage and possible host hospital AO investigation. Program oversight is not row-level historical event authority.",
+        "source_authority_field_present": false,
+        "authority_partition_verified": false,
+        "public_admission": "HOLD"
+      }
+    },
+    "source_observations_reviewed": 84639,
+    "additional_public_admitted_observations": 0,
+    "private_delivery_packs": 33,
+    "public_delivery_packs": 25,
+    "publisher_workbook_downloads": 0,
+    "azure_writes": 0,
+    "public_promotion": false,
+    "next_evidence": "Prioritize a bounded transplant program-specific factual admission review against exact archived event date ranges and report inclusion policy, plus authoritative program-to-host mapping separately. For ASC/RHC, require explicit survey authority partition or qualified enforcement exception. Preserve all eight holds pending evidence; no inferred authority from provider type, tag, identifier or current registry."
   }
 }
