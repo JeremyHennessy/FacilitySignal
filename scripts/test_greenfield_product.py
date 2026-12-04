@@ -451,6 +451,32 @@ try:
             hrows=json.loads(raw)["rows"]
             hlinked=next(x for x in hrows if x[28] and x[4] and x[23]=="nonmemo_tag")
             hccn=hlinked[4]
+        # HHA is Blob-only, no row mirror. Full source assertions run in restored/live gates.
+        hha_present=args.live or (ROOT/"web/cms-qcor-hha-factual/manifest.json").is_file()
+        def hha_bytes(path):
+            if args.live:
+                with urlopen(BASE+"../web/cms-qcor-hha-factual/"+path,timeout=45) as r:return r.read()
+            return (ROOT/"web/cms-qcor-hha-factual"/path).read_bytes()
+        if hha_present:
+            hha_raw=hha_bytes("manifest.json")
+            assert hashlib.sha256(hha_raw).hexdigest()=="5f9b09fa60bec68d849215a0a2fd01cb89893220a4664b1e483079fa03cb2243"
+            hha_m=json.loads(hha_raw);hha_fields=hha_m["source"]["fields"]
+            assert len(hha_m["shards"])==55 and hha_m["summary"]["source_observations"]==134770 and len(hha_fields)==30
+            for hha_state in sorted(hha_m["shards"],key=lambda k:(k!="AL",hha_m["shards"][k]["rows"])):
+                hha_raw=hha_bytes("shards/"+hha_state+".json")
+                assert hashlib.sha256(hha_raw).hexdigest()==hha_m["shards"][hha_state]["sha256"]
+                hha_rows=json.loads(hha_raw)["rows"]
+                hha_linked=next((x for x in hha_rows if x[27] and x[4] and x[24]=="nonmemo_tag"),None)
+                hha_unresolved=next((x for x in hha_rows if x[24]=="unresolved_tag_kind"),None)
+                hha_unlinked=next((x for x in hha_rows if x[4] is None and not x[27]),None)
+                if hha_linked and hha_unresolved and hha_unlinked:break
+            else:raise AssertionError("No HHA state fixture with all expected row types")
+            hha_ccn=hha_linked[4]
+        def hha_csv(v):
+            if v is None:return ""
+            if isinstance(v,bool):return str(v).lower()
+            s=str(v)
+            return "'"+s if s.lstrip().startswith(("=","+","@","-")) else s
         certification_checks=[]
         for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
@@ -491,7 +517,8 @@ try:
             page.locator("#client-home").get_by_role("button",name="Find facilities").click();ready("directory")
             assert page.locator("tbody tr").count()>=1
             page.goto(BASE+"#inspections");ready("inspections")
-            assert page.locator(".client-task-grid a").count()==13
+            assert page.locator(".client-task-grid a").count()==14
+            assert page.locator("a[href='#hha-regulatory']").count()==1
             assert page.locator("a[href='#hospice-regulatory']").count()==1
             assert page.locator("a[href='#clia-regulatory']").count()==1
             capture("client-inspections")
@@ -537,6 +564,59 @@ try:
             else:
                 page.goto(BASE+"#hospice-regulatory?state=AL");ready("hospice-regulatory")
                 assert page.locator("#hospice-regulatory-history").get_attribute("data-ready")=="error"
+            if hha_present:
+                page.goto(BASE+"#hha-regulatory?state="+hha_state);ready("hha-regulatory")
+                hha_history=page.locator("#hha-regulatory-history")
+                assert hha_history.get_attribute("data-ready")=="true"
+                hha_result=hha_history.locator("#hha-results")
+                assert hha_result.get_attribute("data-rows")==str(len(hha_rows))
+                capture("hha-research")
+                hha_result.get_by_role("button",name=str(hha_rows[0][0]),exact=True).click()
+                hha_detail=hha_history.locator("#hha-row-detail")
+                assert hha_detail.get_attribute("data-ordinal")==str(hha_rows[0][0])
+                assert hha_detail.locator("tbody tr").count()==30
+                for i,v in enumerate(hha_rows[0]):
+                    expected="Not reported" if v is None or v=="" else str(v).lower() if isinstance(v,bool) else str(v)
+                    assert hha_detail.locator("tbody tr").nth(i).locator("td").nth(1).inner_text().split()==expected.split()
+                capture("hha-finding")
+                with page.expect_download() as hha_dl:hha_result.get_by_role("button",name="Export matching home health observations",exact=True).click()
+                with open(hha_dl.value.path(),newline="",encoding="utf-8") as f:
+                    hha_reader=csv.reader(f);assert next(hha_reader)==["source_id","source_sha256","source_period",*hha_fields];hha_export=list(hha_reader)
+                assert hha_export==[[hha_m["source"]["source_id"],hha_m["source"]["source_sha256"],hha_m["source"]["report_period"],*[hha_csv(v) for v in x]] for x in hha_rows]
+                page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q="+hha_ccn);ready("hha-regulatory")
+                assert page.locator("#hha-results").get_attribute("data-rows")==str(sum(hha_ccn.upper() in [str(x[i]).upper() for i in (0,4,10,12) if x[i] is not None] for x in hha_rows))
+                page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q="+str(hha_unresolved[0]));ready("hha-regulatory")
+                assert page.locator("#hha-results tbody").get_by_text("Finding type unresolved",exact=True).count()>=1
+                page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q="+str(hha_unlinked[0]));ready("hha-regulatory")
+                assert page.locator("#hha-results tbody a[href^='#facility']").count()==0
+                page.goto(BASE+"#facility?source=home-health&state="+hha_state+"&ccn="+hha_ccn);ready("facility")
+                hha_history=page.locator("#hha-regulatory-history")
+                assert hha_history.get_attribute("data-ready")=="true"
+                hha_expected=[x for x in hha_rows if x[27] and x[4]==hha_ccn and x[1]==hha_state]
+                assert hha_history.locator("#hha-results").get_attribute("data-rows")==str(len(hha_expected))
+                hha_summary=page.locator("#client-facility-summary[data-ready=true]")
+                assert hha_summary.locator("[data-metric=hha-tag-rows] strong").inner_text()==f"{sum(x[24]=='nonmemo_tag' for x in hha_expected):,}"
+                assert hha_summary.locator("[data-metric=hha-unresolved-rows] strong").inner_text()==f"{sum(x[24]=='unresolved_tag_kind' for x in hha_expected):,}"
+                with page.expect_download() as hha_dl:hha_history.get_by_role("button",name="Export matching home health observations",exact=True).click()
+                with open(hha_dl.value.path(),newline="",encoding="utf-8") as f:
+                    hha_reader=csv.reader(f);assert next(hha_reader)==["source_id","source_sha256","source_period",*hha_fields];hha_export=list(hha_reader)
+                assert hha_export==[[hha_m["source"]["source_id"],hha_m["source"]["source_sha256"],hha_m["source"]["report_period"],*[hha_csv(v) for v in x]] for x in hha_expected]
+                hha_history.scroll_into_view_if_needed();capture("hha-dossier")
+                if width==1440:
+                    page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q=NO_MATCH_TEST");ready("hha-regulatory")
+                    assert page.locator("#hha-results").get_attribute("data-rows")=="0"
+                    assert page.get_by_role("button",name="Export matching home health observations",exact=True).is_disabled()
+                    page.route("**/web/cms-qcor-hha-factual/shards/"+hha_state+".json?*",lambda route:route.fulfill(status=200,body="{}"))
+                    page.goto(BASE+"#hha-regulatory?state="+hha_state);page.reload();ready("hha-regulatory")
+                    assert page.locator("#hha-regulatory-history").get_attribute("data-ready")=="error"
+                    page.unroute("**/web/cms-qcor-hha-factual/shards/"+hha_state+".json?*")
+                    page.goto(BASE+"#hha-regulatory?state=all")
+                    page.locator('main[data-ready="hha-regulatory"]').wait_for(timeout=120000);ready("hha-regulatory")
+                    assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
+                    capture("hha-national")
+            else:
+                page.goto(BASE+"#hha-regulatory?state=AL");ready("hha-regulatory")
+                assert page.locator("#hha-regulatory-history").get_attribute("data-ready")=="error"
             page.goto(BASE+"#markets");ready("markets")
             assert page.locator("a[href='#capacity']").count()==1
             capture("client-markets")
@@ -599,7 +679,11 @@ try:
             expected_columns=3 if width>=1440 else 2 if width>=1000 else 1
             assert coverage.locator(":scope > .dossier-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected_columns
             assert coverage.locator(":scope > .dossier-grid > .panel").count()==14
-            assert coverage.locator("a").count()==104
+            assert coverage.locator("a").count()==106
+            for label,present,count,href in (("Hospice surveys",hospice_present,78509,"#hospice-regulatory"),("Home health surveys",hha_present,134770,"#hha-regulatory")):
+                tile=coverage.get_by_role("link",name=label,exact=True).locator("xpath=../..")
+                assert tile.locator("dd strong").inner_text()==(f"{count:,}" if present else "Manifest unavailable"),label
+                assert tile.get_by_role("link").get_attribute("href")==href,label
             assert coverage.locator(".clinical-coverage-family").count()==5
             assert coverage.locator(".clinical-coverage-family .facts>div").count()==15
             assert coverage.locator(".clinical-coverage-family a[aria-label]").count()==15
