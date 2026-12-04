@@ -1,0 +1,35 @@
+name: CMS hospital archive listing read-only render diagnostic
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/diagnose_cms_hospital_archive_render.py
+      - tests/test_diagnose_cms_hospital_archive_render.py
+      - .github/workflows/cms-hospital-archive-render-diagnostic.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-hospital-archive-render-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: github.event.pull_request.head.ref == 'research/cms-hospital-archive-render-diagnostic-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_diagnose_cms_hospital_archive_render.py -v
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m scripts.diagnose_cms_hospital_archive_render --audit "$RUNNER_TEMP/archive-render-diagnostic.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-hospital-archive-render-diagnostic-aggregate
+          path: ${{ runner.temp }}/archive-render-diagnostic.json
+          if-no-files-found: error
+          retention-days: 30
