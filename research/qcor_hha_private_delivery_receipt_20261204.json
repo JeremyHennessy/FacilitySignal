@@ -1,0 +1,72 @@
+{
+  "format_version": 1,
+  "status": "BLOB_DELIVERY_VERIFIED_PRIVATE_ONLY",
+  "as_of": "2026-12-04",
+  "source_commit": "2d9b448837c81406563bf94743fcdb3fa35ba4bd",
+  "workflow_run": 47299086847,
+  "jobs": {
+    "qualify": 144925811787,
+    "archive": 144925940726,
+    "readback": 144929429642
+  },
+  "all_jobs_pass": true,
+  "archive_artifact": {
+    "id": 15822653688,
+    "bytes": 2355,
+    "sha256": "da3b67c058091680d8fab019a7c11245e3faf01c7613de386fea42d4566244f7"
+  },
+  "readback_artifact": {
+    "id": 15823632773,
+    "bytes": 672,
+    "sha256": "f5362fd123ba48f06dbde855cbb7166d50274799aa0a3e10d6c099e4cbf1796d"
+  },
+  "prior_archive_artifact": {
+    "id": 15790395186,
+    "bytes": 2327,
+    "sha256": "daaf4ead4ee6c7d5c6d7a13bc3c3aa0a95de78a3102fa24b274a6861cb1a7084"
+  },
+  "independent_artifact_byte_rehash": true,
+  "shared_fields_compared": 14,
+  "independent_receipt_shared_field_parity": true,
+  "independent_nested_receipt_hash": true,
+  "independent_prior_zip_map_equality": true,
+  "prior_twentyfour_zip_hashes_unchanged": true,
+  "independent_payload_inventory_reconciliation": true,
+  "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+  "receipt_sha256": "9fbde702fbd4a42f311eaccc30b02e82b8e652cba50f7e45ed81f43c2ed4ad73",
+  "prior_release": "14e2b857885204124db5e2d0b0ed3ec11be6dee8f7d0fda284031448d9bf33f9",
+  "packs": 25,
+  "source_observations": 4526547,
+  "shards": 3697,
+  "payload_files": 26,
+  "payload_bytes": 65349806,
+  "hha_source_rows": 134770,
+  "hha_shards": 55,
+  "projected_fields": 30,
+  "hha_manifest_sha256": "5f9b09fa60bec68d849215a0a2fd01cb89893220a4664b1e483079fa03cb2243",
+  "hha_source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+  "projected_rows_sha256": "d0e6b615d9e9183f166d95d34730460454ae78192483cd3e04e58aeb1088fbfa",
+  "source_field_presence_receipt": "research/qcor_hha_native_pack_receipt_20261204.json",
+  "hha_archive": {
+    "path": "cms-qcor-hha-factual.zip",
+    "bytes": 2224478,
+    "sha256": "2947169744e4a3473ba3bf65fd9943f33e6452e529308bfdbccd82fbd2c42154"
+  },
+  "readback_inventory": {
+    "files": 26,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 26
+    }
+  },
+  "publisher_downloads": 0,
+  "publication_status": "CANDIDATE_NOT_APPROVED",
+  "public_promotion": false,
+  "live_acceptance": false,
+  "limitations": [
+    "Independent review checked three receipt ZIPs, not private payload bytes directly; trusted archive/readback performed full pack and source qualification.",
+    "Separate HHA factual field admission required; AO posted eligibility alone is not permission. No new public data or screenshots."
+  ]
+}
