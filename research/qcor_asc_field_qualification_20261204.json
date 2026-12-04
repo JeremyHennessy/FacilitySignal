@@ -1,0 +1,172 @@
+{
+  "format_version": 1,
+  "status": "INDEPENDENT_ARTIFACT_RECONCILED",
+  "source_commit": "36e07822b9dfa1ff893ff73c21cd3fc6241550c9",
+  "workflow_run": 47318801242,
+  "job_id": 144992643343,
+  "artifact": {
+    "id": 15832357714,
+    "bytes": 1799,
+    "sha256": "61b2e97bbe348b2bb6596b8d1e225d789401f2731ab065ff1da97ceb178b2b86",
+    "json_sha256": "94b43d827c779505fcbc8466ae9ecff7ca0781a61308bd66b3d52ed7f20e4b82",
+    "independently_rehashed": true
+  },
+  "result": {
+    "azure_writes": 0,
+    "blank_rows": 0,
+    "bounded_description_digest_cardinality": 201,
+    "confirmed_property_links": 0,
+    "confirmed_provider_links": 0,
+    "correction_fields_present": false,
+    "description_shape_counts": {
+      "bounded_text": 61524
+    },
+    "distinct_provider_keys": 4483,
+    "distinct_reported_ccn_state_contexts": 4483,
+    "enriched_row_kinds": {
+      "memo": 19111,
+      "nonmemo_tag": 42413
+    },
+    "event_keys_with_nonmemo_tags": 8730,
+    "event_keys_without_nonmemo_tags": 5046,
+    "header": [
+      "CCN",
+      "Facility Name",
+      "Street Address",
+      "City",
+      "State/Territory",
+      "ZIP",
+      "CMS Region",
+      "Survey Event ID",
+      "Survey Date",
+      "Survey Type",
+      "Deficiency Tag",
+      "Deficiency Description",
+      "Deficiency Tag Type",
+      "Statement of Deficiency Text (Part 1)",
+      "Statement of Deficiency Text (Part 2)",
+      "Statement of Deficiency Text (Part 3)",
+      "Statement of Deficiency Text (Part 4)"
+    ],
+    "historical_archive_sha256": "87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb",
+    "names_addresses_narratives_retained": 0,
+    "projected_fields": [
+      "source_ordinal",
+      "reported_ccn",
+      "survey_event",
+      "survey_date",
+      "reported_state",
+      "state_status",
+      "survey_type",
+      "survey_type_status",
+      "deficiency_tag",
+      "tag_type",
+      "tag_type_status",
+      "row_kind",
+      "enriched_row_kind"
+    ],
+    "projected_rows_sha256": "e7071bb1d96bf66aa071194dacd864a4b405e171656f2423067530ca88ade8e7",
+    "public_promotion": false,
+    "publisher_downloads": 1,
+    "recognized_survey_types": {
+      "Complaint": 2878,
+      "Recertification": 53005
+    },
+    "recognized_tag_types": {
+      "Condition": 3153,
+      "Memo": 19111,
+      "Standard": 39260
+    },
+    "reduced_rows_sha256": "8d6a1ee1b482169843681653219d19882c2422ae459dbdf44001a0c55bf00e66",
+    "reported_state_counts": {
+      "AK": 39,
+      "AL": 500,
+      "AR": 628,
+      "AZ": 2339,
+      "CA": 7393,
+      "CO": 1710,
+      "CT": 722,
+      "DC": 15,
+      "DE": 290,
+      "FL": 4435,
+      "GA": 1594,
+      "GU": 54,
+      "HI": 81,
+      "IA": 196,
+      "ID": 551,
+      "IL": 1858,
+      "IN": 2607,
+      "KS": 1123,
+      "KY": 130,
+      "LA": 783,
+      "MA": 497,
+      "MD": 5134,
+      "ME": 155,
+      "MI": 1273,
+      "MN": 481,
+      "MO": 2560,
+      "MS": 401,
+      "MT": 300,
+      "NC": 453,
+      "ND": 135,
+      "NE": 695,
+      "NH": 283,
+      "NJ": 3240,
+      "NM": 177,
+      "NV": 562,
+      "NY": 770,
+      "OH": 1025,
+      "OK": 409,
+      "OR": 1199,
+      "PA": 2081,
+      "PR": 699,
+      "RI": 66,
+      "SC": 948,
+      "SD": 192,
+      "TN": 891,
+      "TX": 2492,
+      "UT": 347,
+      "VA": 954,
+      "WA": 4663,
+      "WI": 905,
+      "WV": 184,
+      "WY": 305
+    },
+    "retained_row_level_records": 0,
+    "reuse_review": "pending",
+    "row_kinds": {
+      "memo": 19111,
+      "nonmemo_tag": 42413
+    },
+    "same_historical_workbook": false,
+    "scope": "Current retrieved structured ASC edition only; source event and tag rows not distinct inspections or current compliance. Unknown category values suppressed. Generic descriptions profiled, not qualified for retention. No correction dates or plans in exact header.",
+    "source": {
+      "bytes": 37461627,
+      "etag": null,
+      "last_modified": null,
+      "report_url": "https://qcor.cms.gov/ASC_2567_Reports",
+      "retrieved_at": "2026-12-04T10:45:09.275876+00:00",
+      "sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+      "url": "https://qcor.cms.gov/downloadASC2567"
+    },
+    "source_id": "FS-025",
+    "source_observations": 61524,
+    "source_scoped_event_keys": 13776,
+    "state_status": {
+      "qualified_postal_code": 61524
+    },
+    "status": "FIELD_RECOVERY_QUALIFIED",
+    "survey_date_max": "2026-11-23",
+    "survey_date_min": "2018-01-02",
+    "survey_type_status": {
+      "recognized_literal": 55883,
+      "unqualified_literal": 5641
+    },
+    "tag_type_status": {
+      "recognized_literal": 61524
+    },
+    "unqualified_literal_counts": {
+      "survey_type": 5641
+    }
+  }
+}
