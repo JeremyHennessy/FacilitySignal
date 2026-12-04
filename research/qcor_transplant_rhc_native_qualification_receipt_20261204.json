@@ -1,0 +1,148 @@
+{
+  "status": "PRIVATE_NATIVE_CANDIDATES_QUALIFIED_NOT_DELIVERED_NOT_PUBLIC",
+  "source_commit": "31523d7acb99eec1fc1fb553143c687aa9b19797",
+  "run": 47354873802,
+  "verification": "Independent aggregate ZIP rehash and original source digest/count reconciliation against pinned archive/readback receipts; underlying rows verified by trusted workflow, not separately downloaded.",
+  "transplant": {
+    "artifact": 15851566386,
+    "zip_sha256": "a1295b169c78b15f934fb6f686808899949713a8e7a60c4c7495ac37a952af5a",
+    "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+    "original_projection_sha256": "f49ce42129c40a448a0fa416493f1ed07aa2936e5967b84ca5e3d5178ba286ca",
+    "projected_rows_sha256": "c21ad46904007c25392670941a04f0ed1ff493c855deb2d162e8a47d3b683ccd",
+    "manifest_sha256": "1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da",
+    "observations": 6634,
+    "shards": 48,
+    "shard_bytes": 2154970,
+    "distinct_source_identifiers": 263,
+    "association_states": {
+      "transplant_program_crosswalk_required": 6634
+    },
+    "row_kinds": {
+      "memo": 1023,
+      "nonmemo_tag": 5532,
+      "unresolved_tag_kind": 79
+    },
+    "field_presence": {
+      "source_ordinal": {
+        "retained": 6634
+      },
+      "reported_ccn": {
+        "retained": 6634
+      },
+      "survey_event": {
+        "retained": 6634
+      },
+      "survey_date": {
+        "retained": 6634
+      },
+      "reported_state": {
+        "retained": 6634
+      },
+      "state_status": {
+        "retained": 6634
+      },
+      "survey_type": {
+        "retained": 6400,
+        "null": 234
+      },
+      "survey_type_status": {
+        "retained": 6634
+      },
+      "deficiency_tag": {
+        "retained": 6634
+      },
+      "tag_type": {
+        "retained": 6634
+      },
+      "tag_type_status": {
+        "retained": 6634
+      },
+      "row_kind": {
+        "retained": 6634
+      },
+      "enriched_row_kind": {
+        "retained": 6634
+      },
+      "registry_association_state": {
+        "retained": 6634
+      },
+      "registry_candidate_ordinal": {
+        "retained": 0,
+        "null": 6634
+      }
+    }
+  },
+  "rhc": {
+    "artifact": 15853280297,
+    "zip_sha256": "2e655309e19902f4a06dc29f4ba192753b9674c612c0df81492b18f626f88df0",
+    "source_sha256": "a901d2f57afb6c73014b2d123e688b8539f12fee4d865d3e855346fe6aaa1c1a",
+    "original_projection_sha256": "7fa8e6866effb07a7754d316f1e67ea2a17a722cdd0034746796634d6d86f916",
+    "projected_rows_sha256": "b83b36600901b6015ed866f7e29faa993bef75fc1d5c02c59cb0b29965d6b0fa",
+    "manifest_sha256": "7fb96fea370508652b49db8296b418b0d99f10b5a40592fcfbf0981940af8638",
+    "observations": 16481,
+    "shards": 43,
+    "shard_bytes": 5124192,
+    "distinct_source_identifiers": 3284,
+    "distinct_registry_candidate_ordinals": 3222,
+    "association_states": {
+      "iqies_rhc_registry_candidate": 16109,
+      "no_iqies_candidate": 372
+    },
+    "row_kinds": {
+      "memo": 7537,
+      "nonmemo_tag": 8944
+    },
+    "field_presence": {
+      "source_ordinal": {
+        "retained": 16481
+      },
+      "reported_ccn": {
+        "retained": 16481
+      },
+      "survey_event": {
+        "retained": 16481
+      },
+      "survey_date": {
+        "retained": 16481
+      },
+      "reported_state": {
+        "retained": 16481
+      },
+      "state_status": {
+        "retained": 16481
+      },
+      "survey_type": {
+        "retained": 15301,
+        "null": 1180
+      },
+      "survey_type_status": {
+        "retained": 16481
+      },
+      "deficiency_tag": {
+        "retained": 16481
+      },
+      "tag_type": {
+        "retained": 16481
+      },
+      "tag_type_status": {
+        "retained": 16481
+      },
+      "row_kind": {
+        "retained": 16481
+      },
+      "enriched_row_kind": {
+        "retained": 16481
+      },
+      "registry_association_state": {
+        "retained": 16481
+      },
+      "registry_candidate_ordinal": {
+        "retained": 16109,
+        "null": 372
+      }
+    }
+  },
+  "publisher_downloads": 0,
+  "azure_writes": 0,
+  "public_promotion": false
+}
