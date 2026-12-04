@@ -4,6 +4,10 @@ on:
     paths:
       - scripts/build_regulatory_pages_bundle.py
       - scripts/hospice_public_admission.py
+      - scripts/hha_public_admission.py
+      - tests/test_regulatory_pages_hha_admission.py
+      - research/qcor_hha_public_admission_20261204.json
+      - research/qcor_hha_private_delivery_receipt_20261204.json
       - tests/test_regulatory_pages_hospice_admission.py
       - research/qcor_hospice_public_admission_20261204.json
       - research/qcor_hospice_private_delivery_receipt_20261204.json
@@ -14,6 +18,10 @@ on:
     paths:
       - scripts/build_regulatory_pages_bundle.py
       - scripts/hospice_public_admission.py
+      - scripts/hha_public_admission.py
+      - tests/test_regulatory_pages_hha_admission.py
+      - research/qcor_hha_public_admission_20261204.json
+      - research/qcor_hha_private_delivery_receipt_20261204.json
       - tests/test_regulatory_pages_hospice_admission.py
       - research/qcor_hospice_public_admission_20261204.json
       - research/qcor_hospice_private_delivery_receipt_20261204.json
@@ -80,6 +88,10 @@ jobs:
             test "$EDITION" = clia
             EDITION=hospice
           fi
+          if test -f research/qcor_hha_public_admission_20261204.json; then
+            test "$EDITION" = hospice
+            EDITION=hha-factual
+          fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
       - name: Assemble exact runtime from restored regulatory bytes
@@ -89,6 +101,10 @@ jobs:
           if test -f research/qcor_hospice_public_admission_20261204.json; then
             test "$EDITION" = clia
             EDITION=hospice
+          fi
+          if test -f research/qcor_hha_public_admission_20261204.json; then
+            test "$EDITION" = hospice
+            EDITION=hha-factual
           fi
           python -m scripts.build_regulatory_pages_bundle --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
