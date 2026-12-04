@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "status": "BLOB_DELIVERY_VERIFIED_PRIVATE_ONLY",
+  "as_of": "2026-12-04",
+  "source_commit": "27eb92aef9e77e6d3b3666494976c67872001d9a",
+  "workflow_run": 47347780417,
+  "jobs": {
+    "qualify": 145091896396,
+    "archive": 145092063077,
+    "readback": 145096721562
+  },
+  "all_jobs_pass": true,
+  "archive_artifact": {
+    "id": 15850350808,
+    "bytes": 2537,
+    "sha256": "95a5f379741b3f4dda53b9ee73579c281dd0a150d252dcc59d203140455dc1de"
+  },
+  "readback_artifact": {
+    "id": 15850681495,
+    "bytes": 845,
+    "sha256": "413dfb25b86499b5d3c921f9d7121de86b5de2c8175e46c97bf5f3e2bfeb5a34"
+  },
+  "prior_archive_artifact": {
+    "id": 15822653688,
+    "bytes": 2355,
+    "sha256": "da3b67c058091680d8fab019a7c11245e3faf01c7613de386fea42d4566244f7"
+  },
+  "independent_artifact_byte_rehash": true,
+  "shared_fields_compared": 14,
+  "independent_receipt_shared_field_parity": true,
+  "independent_nested_receipt_hash": true,
+  "independent_prior_zip_map_equality": true,
+  "prior_twentyfive_zip_hashes_unchanged": true,
+  "independent_payload_inventory_reconciliation": true,
+  "release": "6ce02585f36301f67c734c3649e5516acb7e54a147097fe02476b72f2e591b24",
+  "receipt_sha256": "479eac0bd832106805c6bdac6a82a05ce6bea891504d4427753f3833aa62da29",
+  "prior_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+  "packs": 27,
+  "source_observations": 4973778,
+  "shards": 3808,
+  "payload_files": 28,
+  "payload_bytes": 70136526,
+  "new_source_observations": 447231,
+  "new_shards": 111,
+  "new_packs": {
+    "cms-qcor-asc-2567-factual": {
+      "bytes": 699880,
+      "path": "cms-qcor-asc-2567-factual.zip",
+      "sha256": "ac05084505d75b15d77d1c15f909700dfb46c9b2502c2762fac16b409259fc18"
+    },
+    "cms-qcor-icf-factual": {
+      "bytes": 4076959,
+      "path": "cms-qcor-icf-factual.zip",
+      "sha256": "0c679a64957fa97e8a8cc79917ba8e566d896084ffb9a9bf099e3380dc7334e8"
+    }
+  },
+  "new_manifest_sha256": {
+    "cms-qcor-asc-2567-factual": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+    "cms-qcor-icf-factual": "edd2c7ba60a4d62c9f0ad00cdf09810bdbfd15c7a9be42753813d4cd0afd2303"
+  },
+  "readback_inventory": {
+    "files": 28,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 28
+    }
+  },
+  "publisher_downloads": 0,
+  "publication_status": "CANDIDATE_NOT_APPROVED",
+  "public_promotion": false,
+  "live_acceptance": false,
+  "limitations": [
+    "Independent review rehashed three receipt ZIPs and reconciled all 14 shared fields and both nested archive receipts; private payload bytes independently verified by trusted fresh-runner workflow, not downloaded into this session.",
+    "Source-use admission remains separate for ASC and ICF-IID; no new public data or live screenshots."
+  ]
+}
