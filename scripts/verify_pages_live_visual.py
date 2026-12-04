@@ -628,6 +628,14 @@ def run(base,local):
                 responses.clear()
                 page.goto(base+"#"+route,wait_until="load",timeout=30000)
                 ready(page).wait_for(timeout=30000)
+                if name=="hha-profile":
+                    # Primary offerings can render before the historical ZIP panel.
+                    # This exact fixture has qualified ZIP evidence; unavailable is a failure,
+                    # not an acceptable capture. Do not change application timing or layout.
+                    zip_panel=page.locator('[data-hha-national-zip="qualified"] .hha-national-zip[data-evidence="reported"]')
+                    zip_panel.wait_for(timeout=6500)
+                    expected_zip_count=json.loads((ROOT/HHA_ZIP_PATH).read_bytes())["records"][HHA_PROFILE["ccn"]]
+                    expect(zip_panel.locator("dd")).to_have_text(f"{expected_zip_count:,}")
                 assert not errors,(name,errors)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,name)
                 page.evaluate("window.scrollTo(0,0)")
