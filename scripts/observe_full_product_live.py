@@ -1,0 +1,233 @@
+"""Instrument the exact existing live acceptance suite without changing its test actions.
+
+The original source remains untouched. Wrap its per-width body with failure-only
+observation, execute the same assertions and limits against the deployed public
+URL, then execute the unchanged legacy suite only if product passes. Read-only.
+"""
+import argparse
+import ast
+from collections import Counter, deque
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+from urllib.parse import urlsplit
+
+from scripts.diagnose_vha_national_catalog_readiness import unpack, MARKER, DEPLOYED
+
+ROOT = Path(__file__).resolve().parents[1]
+PRODUCT_TEST_BLOB = "fdda4150b07062c45b96a0188ff35d091037097d"
+LEGACY_TEST_BLOB = "3464cacdbf1a39463296e65cb91072a1f08a3b3a"
+BASE = "https://jeremyhennessy.github.io/FacilitySignal/"
+OUT = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "full-live-observer"
+TAIL = 256
+MAX_PENDING = 2048
+MAX_HASH_BYTES = 20_000_000
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def git_blob(raw):
+    return hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()
+
+def instrument(raw):
+    # The AST statements of the original loop are reused, not rewritten.
+    # No changes to its routes, waits, assertions, screenshots or CSV comparisons.
+    tree = ast.parse(raw)
+    loops = [n for n in ast.walk(tree) if isinstance(n, ast.For) and
+             isinstance(n.target, ast.Name) and n.target.id == "width" and
+             isinstance(n.iter, ast.Name) and n.iter.id == "widths"]
+    require(len(loops)==1,"exact width loop")
+    loop = loops[0]
+    starts = [i for i,n in enumerate(loop.body) if isinstance(n,ast.FunctionDef) and n.name=="ready"]
+    require(len(starts)==1 and starts[0]==4,"exact observer insertion boundary")
+    i = starts[0]
+    require(ast.unparse(loop.body[0]).startswith("ctx = b.new_context(")
+            and ast.unparse(loop.body[1]) == "page = ctx.new_page()"
+            and ast.unparse(loop.body[2]) == "errors = []"
+            and ast.unparse(loop.body[3]).startswith("page.on('pageerror',")
+            and ast.unparse(loop.body[-1]) == "ctx.close()", "exact per-width boundary")
+    original = loop.body[i:-1]
+    before = ast.dump(ast.Module(body=original,type_ignores=[]))
+    setup = ast.parse("_observer = _observer_factory(page, width)").body[0]
+    guard = ast.parse("try:\n    pass\nexcept Exception as _failure:\n    _observer.capture_failure(_failure)\n    raise\nelse:\n    _observer.completed()").body[0]
+    guard.body=original
+    require(ast.dump(ast.Module(body=guard.body,type_ignores=[]))==before,
+            "original assertions/action AST preserved")
+    ast.copy_location(setup,original[0])
+    ast.copy_location(guard,original[0])
+    loop.body=loop.body[:i]+[setup,guard,loop.body[-1]]
+    return ast.fix_missing_locations(tree)
+
+def public_path(url):
+    p,b=urlsplit(url),urlsplit(BASE)
+    if (p.scheme,p.netloc)!=(b.scheme,b.netloc) or not p.path.startswith(b.path):
+        return None
+    rel=p.path[len(b.path):]
+    if not rel: rel="index.html"
+    if rel=="product/": rel="product/index.html"
+    if not re.fullmatch(r"[A-Za-z0-9._/-]{1,512}",rel) or ".." in Path(rel).parts:
+        return None
+    return rel
+
+class FullLiveObserver:
+    def __init__(self,page,width,sealed,report):
+        self.page,self.width,self.sealed,self.report=page,width,sealed,report
+        self.started=time.monotonic()
+        self.pending={}
+        self.tail=deque(maxlen=TAIL)
+        self.completed_responses=deque(maxlen=TAIL)
+        self.counts=Counter()
+        self.page_errors=deque(maxlen=32)
+        self.instrumentation_errors=Counter()
+        self.pending_overflow=0
+        self.page.on("request",self.safe(self.on_request))
+        self.page.on("response",self.safe(self.on_response))
+        self.page.on("requestfinished",self.safe(self.on_finished))
+        self.page.on("requestfailed",self.safe(self.on_failed))
+        self.page.on("pageerror",self.safe(lambda e:self.page_errors.append(str(e)[:500])))
+    def safe(self,fn):
+        def record(event):
+            try:fn(event)
+            except Exception as e:self.instrumentation_errors[type(e).__name__]+=1
+        return record
+    def now(self):
+        return round((time.monotonic()-self.started)*1000)
+    def on_request(self,req):
+        path=public_path(req.url)
+        if path is None:return
+        self.counts["started"]+=1
+        if len(self.pending)>=MAX_PENDING:
+            self.pending_overflow+=1
+            return
+        self.pending[req]={"path":path,"start_ms":self.now(),"resource_type":req.resource_type}
+    def on_response(self,res):
+        if res.request not in self.pending:return
+        item=self.pending[res.request]
+        item["status"]=res.status
+        item["response_ms"]=self.now()
+        item["_response"]=res
+        self.counts["http_"+str(res.status)]+=1
+    def settle(self,req,failed):
+        item=self.pending.pop(req,None)
+        if item is None:return
+        res=item.pop("_response",None)
+        item.update(end_ms=self.now(),failure=req.failure if failed else None)
+        self.counts["failed" if failed else "finished"]+=1
+        self.tail.append(item)
+        if not failed and res is not None:
+            self.completed_responses.append((item,res))
+    def on_finished(self,req):
+        self.settle(req,False)
+    def on_failed(self,req):
+        self.settle(req,True)
+    def summary(self):
+        return {"width":self.width,"elapsed_ms":self.now(),"network_counts":dict(self.counts),
+                "pending_count":len(self.pending),"pending_overflow":self.pending_overflow,
+                "observer_errors":dict(self.instrumentation_errors),"page_errors":list(self.page_errors)}
+    def persist(self):
+        OUT.mkdir(parents=True,exist_ok=True)
+        (OUT/"observer-report.json").write_text(json.dumps(self.report,indent=2)+"\n")
+    def completed(self):
+        self.report["completed_widths"].append(self.summary())
+        self.persist()
+    def capture_failure(self,exc):
+        # Never replace the original exception with a secondary diagnostic failure.
+        try:
+            result=self.summary()
+            result.update(error_type=type(exc).__name__,error_message=str(exc)[:2000],
+                          traceback=[{"file":Path(x.filename).name,"line":x.lineno,"function":x.name}
+                                     for x in traceback.extract_tb(exc.__traceback__)[-12:]],
+                          route=urlsplit(self.page.url).fragment[:1000])
+            try:
+                result["dom"]=self.page.evaluate("""()=>{
+                  const a=document.querySelector('main');
+                  return {ready:a?.dataset.ready??null,heading:a?.querySelector('h1')?.innerText??null,
+                    error:a?.querySelector('.error')?.innerText?.slice(0,500)??null,
+                    loading:a?.querySelector('.loading')?.innerText?.slice(0,500)??null,
+                    terminal:[...document.querySelectorAll('main [data-ready]')].slice(0,100).map(e=>({
+                        id:e.id,ready:e.dataset.ready,kind:e.dataset.kind??null})),
+                    selects:[...document.querySelectorAll('main select[name]')].slice(0,30).map(e=>({name:e.name,value:e.value})),
+                    width:innerWidth,document_width:document.documentElement.scrollWidth};
+                }""")
+            except Exception as e:result["dom_error"]=type(e).__name__
+            try:
+                shot=OUT/("failure-"+str(self.width)+".png")
+                self.page.screenshot(path=str(shot),animations="disabled",timeout=8000)
+                result["screenshot"]={"file":shot.name,"sha256":digest(shot.read_bytes())}
+            except Exception as e:result["screenshot_error"]=type(e).__name__
+            result["pending"]=[{k:v for k,v in x.items() if k!="_response"} for x in self.pending.values()]
+            result["recent_requests"]=list(self.tail)
+            # Rehash only completed public responses from the bounded tail, and
+            # only where the exact sealed file exists. Never read pending bodies.
+            checked=[]
+            for item,res in list(self.completed_responses):
+                path=self.sealed/item["path"]
+                if not path.is_file() or not 0<path.stat().st_size<=MAX_HASH_BYTES:continue
+                record={"path":item["path"],"status":item["status"],"end_ms":item["end_ms"],
+                        "expected_sha256":digest(path.read_bytes())}
+                try:
+                    record["actual_sha256"]=digest(res.body())
+                    record["exact"]=record["actual_sha256"]==record["expected_sha256"]
+                except Exception as e:record["body_error"]=type(e).__name__
+                checked.append(record)
+            result["completed_response_checks"]=checked
+            self.report["failure"]=result
+            self.persist()
+        except Exception as e:
+            print("OBSERVER_CAPTURE_SECONDARY_ERROR",type(e).__name__,flush=True)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sealed",type=Path,required=True)
+    args=p.parse_args()
+    product=ROOT/"scripts/test_greenfield_product.py"
+    legacy=ROOT/"scripts/verify_pages_live_visual.py"
+    raw=product.read_bytes()
+    require(git_blob(raw)==PRODUCT_TEST_BLOB and git_blob(legacy.read_bytes())==LEGACY_TEST_BLOB,
+            "exact original acceptance scripts")
+    tree=instrument(raw)
+    OUT.mkdir(parents=True,exist_ok=True)
+    report={"scope":"Read-only full ordinary/UTM warm-cache acceptance, original test AST preserved",
+            "deployed_commit":DEPLOYED,"marker_sha256":MARKER,
+            "product_test_blob":PRODUCT_TEST_BLOB,"product_test_sha256":digest(raw),
+            "legacy_test_blob":LEGACY_TEST_BLOB,"legacy_test_sha256":digest(legacy.read_bytes()),
+            "completed_widths":[],"status":"RUNNING"}
+    try:
+        with tempfile.TemporaryDirectory(prefix="full-live-sealed-") as td:
+            sealed=Path(td)
+            unpack(args.sealed,sealed)
+            for name in ("index.html","product/index.html","product/product.js","product/product.css","product/client.css","web/pages.js","web/pages.css"):
+                require(digest((sealed/name).read_bytes())==digest((ROOT/name).read_bytes()),"checkout versus sealed asset parity")
+            (OUT/"observer-report.json").write_text(json.dumps(report,indent=2)+"\n")
+            sys.argv=[str(product),"--live"]
+            globals_={"__name__":"__main__","__file__":str(product),
+                      "_observer_factory":lambda page,width:FullLiveObserver(page,width,sealed,report)}
+            exec(compile(tree,str(product),"exec"),globals_)
+            require([x["width"] for x in report["completed_widths"]]==[390,768,1024,1440,1920,2560,3440],
+                    "complete product width evidence")
+            report["product_pass"]=True
+            (OUT/"observer-report.json").write_text(json.dumps(report,indent=2)+"\n")
+            subprocess.run([sys.executable,str(legacy)],cwd=ROOT,check=True)
+            report["legacy_pass"]=True
+            report["status"]="PASS"
+    except Exception as e:
+        report["status"]="FAIL"
+        report["outer_error_type"]=type(e).__name__
+        report["outer_error_message"]=str(e)[:1000]
+        raise
+    finally:
+        (OUT/"observer-report.json").write_text(json.dumps(report,indent=2)+"\n")
+
+if __name__=="__main__":
+    main()
