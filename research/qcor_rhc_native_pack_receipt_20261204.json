@@ -1,0 +1,157 @@
+{
+  "format_version": 1,
+  "source_commit": "31523d7acb99eec1fc1fb553143c687aa9b19797",
+  "workflow_run": 47354873802,
+  "job_id": 145116738608,
+  "artifact": {
+    "id": 15853280297,
+    "bytes": 1387,
+    "sha256": "2e655309e19902f4a06dc29f4ba192753b9674c612c0df81492b18f626f88df0",
+    "json_sha256": "c2a3947e90cc36413e5e26b8dc9ac32fd68dac2eac6ee8436199a5347af90e39",
+    "independently_rehashed": true
+  },
+  "result": {
+    "azure_writes": 0,
+    "manifest_sha256": "7fb96fea370508652b49db8296b418b0d99f10b5a40592fcfbf0981940af8638",
+    "projected_fields": [
+      "source_ordinal",
+      "reported_ccn",
+      "survey_event",
+      "survey_date",
+      "reported_state",
+      "state_status",
+      "survey_type",
+      "survey_type_status",
+      "deficiency_tag",
+      "tag_type",
+      "tag_type_status",
+      "row_kind",
+      "enriched_row_kind",
+      "registry_association_state",
+      "registry_candidate_ordinal"
+    ],
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "retained_public_rows": 0,
+    "row_artifacts_uploaded": false,
+    "scope": "Historical RHC source observations; exact same-state reported identifier, documented state prefix and iQIES type-9 historical registry candidate only. No physical property, current certification, correction or compliance. No surveyor-authority inference. Public reuse pending.",
+    "shard_bytes": 5124192,
+    "shards": 43,
+    "source_observations": 16481,
+    "source_sha256": "a901d2f57afb6c73014b2d123e688b8539f12fee4d865d3e855346fe6aaa1c1a",
+    "status": "RHC_NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+    "summary": {
+      "distinct_registry_candidate_ordinals": 3222,
+      "distinct_source_identifiers": 3284,
+      "enriched_row_kinds": {
+        "memo": 7537,
+        "nonmemo_tag": 8944
+      },
+      "field_presence": {
+        "deficiency_tag": {
+          "retained": 16481
+        },
+        "enriched_row_kind": {
+          "retained": 16481
+        },
+        "registry_association_state": {
+          "retained": 16481
+        },
+        "registry_candidate_ordinal": {
+          "null": 372,
+          "retained": 16109
+        },
+        "reported_ccn": {
+          "retained": 16481
+        },
+        "reported_state": {
+          "retained": 16481
+        },
+        "row_kind": {
+          "retained": 16481
+        },
+        "source_ordinal": {
+          "retained": 16481
+        },
+        "state_status": {
+          "retained": 16481
+        },
+        "survey_date": {
+          "retained": 16481
+        },
+        "survey_event": {
+          "retained": 16481
+        },
+        "survey_type": {
+          "null": 1180,
+          "retained": 15301
+        },
+        "survey_type_status": {
+          "retained": 16481
+        },
+        "tag_type": {
+          "retained": 16481
+        },
+        "tag_type_status": {
+          "retained": 16481
+        }
+      },
+      "original_projection_sha256": "7fa8e6866effb07a7754d316f1e67ea2a17a722cdd0034746796634d6d86f916",
+      "projected_rows_sha256": "b83b36600901b6015ed866f7e29faa993bef75fc1d5c02c59cb0b29965d6b0fa",
+      "registry_association_states": {
+        "iqies_rhc_registry_candidate": 16109,
+        "no_iqies_candidate": 372
+      },
+      "source_observations": 16481,
+      "state_observations": {
+        "AL": 1011,
+        "AR": 461,
+        "AZ": 226,
+        "CA": 618,
+        "CO": 220,
+        "FL": 648,
+        "GA": 451,
+        "HI": 6,
+        "IA": 1233,
+        "ID": 18,
+        "IL": 1010,
+        "IN": 274,
+        "KS": 116,
+        "KY": 423,
+        "LA": 402,
+        "ME": 78,
+        "MI": 590,
+        "MN": 53,
+        "MO": 1260,
+        "MS": 434,
+        "MT": 274,
+        "NC": 199,
+        "ND": 152,
+        "NE": 525,
+        "NH": 90,
+        "NM": 41,
+        "NV": 8,
+        "NY": 56,
+        "OH": 21,
+        "OK": 109,
+        "OR": 690,
+        "PA": 401,
+        "SC": 981,
+        "SD": 187,
+        "TN": 1120,
+        "TX": 877,
+        "UT": 22,
+        "VA": 310,
+        "VT": 29,
+        "WA": 130,
+        "WI": 256,
+        "WV": 380,
+        "WY": 91
+      },
+      "survey_type_status": {
+        "recognized_literal": 15301,
+        "unqualified_literal": 1180
+      }
+    }
+  }
+}
