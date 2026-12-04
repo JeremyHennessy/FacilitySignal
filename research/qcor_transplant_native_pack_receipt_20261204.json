@@ -1,0 +1,161 @@
+{
+  "format_version": 1,
+  "source_commit": "31523d7acb99eec1fc1fb553143c687aa9b19797",
+  "workflow_run": 47354873802,
+  "job_id": 145116738529,
+  "artifact": {
+    "id": 15851566386,
+    "bytes": 1422,
+    "sha256": "a1295b169c78b15f934fb6f686808899949713a8e7a60c4c7495ac37a952af5a",
+    "json_sha256": "c2d764207c75fc502c3910256b09d04efcb872cc65ee8c6f43feeb665db64f72",
+    "independently_rehashed": true
+  },
+  "result": {
+    "azure_writes": 0,
+    "manifest_sha256": "1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da",
+    "projected_fields": [
+      "source_ordinal",
+      "reported_ccn",
+      "survey_event",
+      "survey_date",
+      "reported_state",
+      "state_status",
+      "survey_type",
+      "survey_type_status",
+      "deficiency_tag",
+      "tag_type",
+      "tag_type_status",
+      "row_kind",
+      "enriched_row_kind",
+      "registry_association_state",
+      "registry_candidate_ordinal"
+    ],
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "retained_public_rows": 0,
+    "row_artifacts_uploaded": false,
+    "scope": "Historical transplant source observations in their reported certification-number namespace; documented 9800-series classification only. No registry or host hospital association without an authoritative program-to-hospital crosswalk. No physical property, correction or current compliance. Public reuse pending.",
+    "shard_bytes": 2154970,
+    "shards": 48,
+    "source_observations": 6634,
+    "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+    "status": "TRANSPLANT_NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+    "summary": {
+      "distinct_registry_candidate_ordinals": 0,
+      "distinct_source_identifiers": 263,
+      "enriched_row_kinds": {
+        "memo": 1023,
+        "nonmemo_tag": 5532,
+        "unresolved_tag_kind": 79
+      },
+      "field_presence": {
+        "deficiency_tag": {
+          "retained": 6634
+        },
+        "enriched_row_kind": {
+          "retained": 6634
+        },
+        "registry_association_state": {
+          "retained": 6634
+        },
+        "registry_candidate_ordinal": {
+          "null": 6634
+        },
+        "reported_ccn": {
+          "retained": 6634
+        },
+        "reported_state": {
+          "retained": 6634
+        },
+        "row_kind": {
+          "retained": 6634
+        },
+        "source_ordinal": {
+          "retained": 6634
+        },
+        "state_status": {
+          "retained": 6634
+        },
+        "survey_date": {
+          "retained": 6634
+        },
+        "survey_event": {
+          "retained": 6634
+        },
+        "survey_type": {
+          "null": 234,
+          "retained": 6400
+        },
+        "survey_type_status": {
+          "retained": 6634
+        },
+        "tag_type": {
+          "retained": 6634
+        },
+        "tag_type_status": {
+          "retained": 6634
+        }
+      },
+      "original_projection_sha256": "f49ce42129c40a448a0fa416493f1ed07aa2936e5967b84ca5e3d5178ba286ca",
+      "projected_rows_sha256": "c21ad46904007c25392670941a04f0ed1ff493c855deb2d162e8a47d3b683ccd",
+      "registry_association_states": {
+        "transplant_program_crosswalk_required": 6634
+      },
+      "source_observations": 6634,
+      "state_observations": {
+        "AL": 6,
+        "AR": 82,
+        "AZ": 90,
+        "CA": 632,
+        "CO": 92,
+        "CT": 57,
+        "DC": 79,
+        "DE": 20,
+        "FL": 264,
+        "GA": 130,
+        "HI": 10,
+        "IA": 54,
+        "IL": 281,
+        "IN": 79,
+        "KS": 30,
+        "KY": 81,
+        "LA": 119,
+        "MA": 246,
+        "MD": 82,
+        "ME": 56,
+        "MI": 226,
+        "MN": 116,
+        "MO": 218,
+        "MS": 44,
+        "NC": 145,
+        "ND": 60,
+        "NE": 27,
+        "NH": 23,
+        "NJ": 218,
+        "NM": 73,
+        "NV": 18,
+        "NY": 419,
+        "OH": 280,
+        "OK": 161,
+        "OR": 82,
+        "PA": 438,
+        "PR": 24,
+        "RI": 58,
+        "SC": 56,
+        "SD": 22,
+        "TN": 196,
+        "TX": 713,
+        "UT": 22,
+        "VA": 187,
+        "VT": 15,
+        "WA": 138,
+        "WI": 143,
+        "WV": 22
+      },
+      "survey_type_status": {
+        "recognized_literal": 6400,
+        "unqualified_literal": 234
+      }
+    }
+  }
+}

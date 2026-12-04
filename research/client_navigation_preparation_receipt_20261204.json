@@ -1,0 +1,74 @@
+{
+  "format_version": 1,
+  "status": "PREPARED_BLOB_RUNTIME_VERIFIED_NOT_LIVE_ACCEPTED",
+  "source_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56",
+  "workflow_run": 47360281073,
+  "qualification_job": 145135622729,
+  "preparation_job": 145135771031,
+  "qualification_pass": true,
+  "preparation_pass": true,
+  "sealed_artifact": {
+    "id": 15856415932,
+    "bytes": 65872155,
+    "sha256": "65dcb8532b9e584048e309465598016d2eee453ec931b7bab4094daee025a63d",
+    "independently_rehashed": true
+  },
+  "preparation_evidence_artifact": {
+    "id": 15854483924,
+    "bytes": 239076676,
+    "sha256": "1a1aeb8f72bf3241a5e72ffb3f9ce86b362287bc211947dcee4577b83caf250d",
+    "independently_rehashed": true
+  },
+  "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+  "receipt_sha256": "9fbde702fbd4a42f311eaccc30b02e82b8e652cba50f7e45ed81f43c2ed4ad73",
+  "packs": 25,
+  "source_observations": 4526547,
+  "shards": 3697,
+  "regulatory_files": 3722,
+  "runtime_files_excluding_marker": 3761,
+  "total_runtime_files": 3762,
+  "runtime_bytes_excluding_marker": 712699334,
+  "total_runtime_bytes": 712699976,
+  "runtime_manifest_sha256": "ce59f7483ad5fa9f36f4ea8aa7bd95cc823df6e858fb0871a4545f0249f14ef0",
+  "marker_sha256": "773f5f1e2e56f3c763491a03b338403ca4003c01c776203359f8549de39200cc",
+  "independent_sealed_manifest_file_bytes_hash_parity": true,
+  "baseline_comparison": {
+    "baseline_artifact": 15835302113,
+    "baseline_sha256": "fc96cb6622001685d8cb1d0a3ae547cb5d32eb6e3177bc52b77d5011c680679a",
+    "baseline_source_commit": "1a9f4f1acde27000ce3229c7a622f77719d303d3",
+    "identical_files": 3759,
+    "added_files": 0,
+    "removed_files": 0,
+    "changed_files": [
+      "product/client.css",
+      "product/index.html",
+      "regulatory-delivery.json"
+    ]
+  },
+  "browser": {
+    "product_report_sha256": "33d87819f47027a4cc2097ad3628290a19918e1c62d61fa7ce692a3e311afd97",
+    "legacy_report_sha256": "c0d8209a31f2bd929342fb15e3c2b64b3206420a486975807b8d2bbf75956677",
+    "product_layout_checks": 2152,
+    "legacy_screen_checks": 264,
+    "screenshots": 2217,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "primary_nav_clipped_links": 0,
+    "ordinary_utm_local_warm_asset_parity": true,
+    "restored_home_mastheads_reviewed": true,
+    "review_scale": "contact sheet, scaled to 1000 px maximum width"
+  },
+  "public_promotion": false,
+  "actual_live_acceptance": false,
+  "limitations": [
+    "Preparation and sealed package verified independently; public deployment and ordinary/UTM warm-cache live acceptance must be separately reconciled.",
+    "No change in underlying regulatory delivery; previous 25-pack public baseline remains controlling until actual release acceptance."
+  ]
+}
