@@ -288,5 +288,50 @@
     "guard_run": 47377165884,
     "guard_live_status_at_review": "in_progress",
     "next_register_action": "Consolidate this receipt into rolling status after active guard clears and dependency-ordered #568/#569 reconciliation. Do not alter qualified #568 head to record this independent review."
+  },
+  "publisher_interface_followup": {
+    "as_of": "2026-12-04",
+    "status": "PROGRAM_AUTHORITY_CONTEXT_ADVANCED_EXACT_SOURCE_ADMISSION_HELD",
+    "reviewed_private_delivery": {
+      "verified_packs": 33,
+      "source_observations": 5003097,
+      "delivery_run": 47409199250,
+      "independent_receipt_candidate": "e209ed36c558610f2c5f77643c8509fb8bda3cee",
+      "scope": "Later evidence; original 29-pack review fields above retain historical scope."
+    },
+    "prtf": {
+      "source_observations": 3467,
+      "report_url": "https://qcor.cms.gov/PRTF_2567_Reports",
+      "report_observation": "Opened official public interface. Default shows deficiency-bearing surveys; All option described. Visible columns include CCN, survey completion date, event ID, survey type and deficiency detail; no survey-conducting-organization selector or authority column in visible interface. Full XLSX link available. The displayed 435 records are UI records under the reported default, not 3,467 archived source observations or a unique facility count.",
+      "memo": {
+        "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/surveycertificationgeninfo/downloads/scletter05-37.pdf",
+        "date": "2005-07-14",
+        "pages_visually_inspected": [
+          1,
+          2
+        ],
+        "finding": "Historical CMS guidance assigns PRTF survey responsibility to the same State Survey Agency responsible for Medicare surveys; State Medicaid Agency has ultimate program responsibility, and agreements with other agencies/contractors are permitted under state accountability."
+      },
+      "qualification": "Program-level state accountability evidence strengthened, not a current or historical event-level authority determination, exact extract inclusion guarantee, or permission to republish all fields.",
+      "public_admission": "HOLD"
+    },
+    "icf": {
+      "source_observations": 385707,
+      "indexed_report_url": "https://qcor.cms.gov/ICF-IID_2567_Reports?page=1",
+      "indexed_report_observation": "Official indexed result includes full XLSX link and the deficiency-bearing default/all-surveys distinction; survey event ID/type and deficiency details visible. Indexed count 61,445 is not the 385,707 native workbook row population. Direct retrieval through reader unavailable; do not infer publisher denial or exact current HTML parity, and do not repeat unchanged request.",
+      "memo": {
+        "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/surveycertificationgeninfo/downloads/qso18-16-icfiid.pdf",
+        "date": "2018-04-06",
+        "page_visually_inspected": 8,
+        "finding": "Historical Appendix J survey protocol separates three health-survey levels from Life Safety Code surveys required at initial certification and recertification."
+      },
+      "qualification": "Preserve distinct survey-event and tag semantics; source-specific authority and edition-level inclusion still unknown.",
+      "public_admission": "HOLD"
+    },
+    "new_source_workbook_downloads": 0,
+    "individual_row_values_retained": false,
+    "azure_writes": 0,
+    "new_public_admitted_observations": 0,
+    "next_evidence": "Official documented exact inclusion scope for each 2567 extract or qualified event-level authority mapping from publisher-controlled source. No inference from tag, name, current registry or general program responsibilities; no narrative or identity expansion."
   }
 }
