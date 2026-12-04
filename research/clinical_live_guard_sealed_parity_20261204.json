@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "status": "SEALED_RUNTIME_IDENTICAL_ACTUAL_CLINICAL_ACCEPTANCE_OPEN",
+  "source_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+  "prior_accepted_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56",
+  "guard_run": 47377165884,
+  "prior_guard_run": 47360281073,
+  "prior_sealed": {
+    "id": 15856415932,
+    "bytes": 65872155,
+    "sha256": "65dcb8532b9e584048e309465598016d2eee453ec931b7bab4094daee025a63d"
+  },
+  "current_sealed": {
+    "id": 15864270106,
+    "bytes": 65870344,
+    "sha256": "f9a1b118a062ec215c58df6ca6c6be7071aeb9e28c26438a4b0f173707ad55ed"
+  },
+  "independent_artifact_rehash": true,
+  "files_compared": 3762,
+  "identical_files": 3761,
+  "added_files": 0,
+  "removed_files": 0,
+  "changed_files": [
+    "regulatory-delivery.json"
+  ],
+  "runtime_manifest_sha256": "ce59f7483ad5fa9f36f4ea8aa7bd95cc823df6e858fb0871a4545f0249f14ef0",
+  "public_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+  "public_observations": 4526547,
+  "public_manifests": 25,
+  "actual_partial": {
+    "id": 15862653707,
+    "bytes": 7604508,
+    "sha256": "19212b50dbe3e943734706e9a32e5967410aaa6f21582f28bc4f2c604d3aa4f7",
+    "files": 113,
+    "inspected_clinical_detail_captures": 4,
+    "completed_report": false
+  },
+  "separate_legacy": {
+    "run": 47377166154,
+    "artifact": 15862244173,
+    "bytes": 84859262,
+    "sha256": "39baf4ed55d6305d80f09babb54ee35dc4cf2a6a5ee1d22883477d4a230ec066",
+    "screens": 264,
+    "pngs": 728,
+    "compared_candidate_pngs": 728,
+    "identical_pngs": 691,
+    "all_four_hha_viewports_identical": true,
+    "completed_at": "2026-12-04T16:35:36Z",
+    "new_deploy_completed_at": "2026-12-04T16:51:22Z",
+    "post_deploy_proof": false
+  },
+  "live_acceptance": false,
+  "limitations": [
+    "Both exact sealed archives independently streamed per-file sizes and SHA256, including marker; no other file difference. This is build evidence, not a guarantee every live response matched.",
+    "Ordinary public marker and 25 manifests passed. Actual clinical selected-category failure not reproduced by this receipt; cause remains unestablished.",
+    "The successful standalone legacy run preceded the new deployment; do not substitute it for post-deploy acceptance. No new data publication or rollback."
+  ]
+}
