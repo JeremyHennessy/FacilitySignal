@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-03",
+  "overall": "OPEN",
+  "observed_main": "7b704cad949f1ad3acada6994aac5695059f16cb",
+  "scope": "Independent artifact verification; no public promotion or new Azure writes",
+  "catalog": {
+    "count": 77,
+    "url": "https://data.cms.gov/provider-data/topics/hospitals"
+  },
+  "production": {
+    "last_recorded_accepted_commit": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
+    "packs": 23,
+    "observations": 4313268,
+    "new_live_acceptance": false
+  },
+  "hospice": {
+    "run": 47207165345,
+    "artifact": 15775151708,
+    "artifact_bytes": 1652,
+    "artifact_sha256": "c569b3bfd703337b49cee61020bb00f3933e1d4a9f50f7f39c19c28ca90085cb",
+    "source_observations": 89041,
+    "eligible_review": 78509,
+    "eligible_state_agency": 32556,
+    "eligible_ao": 45953,
+    "held_ao_before_2022_10_01": 10532,
+    "directory_candidates": 67089,
+    "registry_candidates": 77308,
+    "source_projection_sha256": "e423b243e8f064ee764170c6052b534c2ce966b6344290db1dc92590f3136b00",
+    "candidate_rows_sha256": "f9891ea4eb58db53c4951b108e371dc3a3a922ff4965220f778d2d633d7c4569",
+    "association_rows_sha256": "fea10038bfff58b993782600377fc82df1a446c3367d413220ca223ebcaac7dd",
+    "status": "FACTUAL_REVIEW_CANDIDATE_QUALIFIED",
+    "projected_fields": 34,
+    "field_presence": {
+      "ccn_prefix_state": [
+        77328,
+        1181
+      ],
+      "certification_status": [
+        32556,
+        45953
+      ],
+      "cfr_literal": [
+        60812,
+        17697
+      ],
+      "deficiency_tag": [
+        73729,
+        4780
+      ],
+      "directory_candidate": [
+        67089,
+        11420
+      ],
+      "event_literal": [
+        78242,
+        267
+      ],
+      "immediate_jeopardy": [
+        68939,
+        9570
+      ],
+      "qualified_ccn_literal": [
+        77315,
+        1194
+      ],
+      "registry_candidate": [
+        77308,
+        1201
+      ],
+      "survey_event": [
+        67666,
+        10843
+      ],
+      "survey_type": [
+        75613,
+        2896
+      ],
+      "survey_visit": [
+        32556,
+        45953
+      ],
+      "tag_level": [
+        73759,
+        4750
+      ]
+    },
+    "field_presence_array_order": [
+      "retained",
+      "null"
+    ],
+    "reuse_review": "pending",
+    "public_rows": 0,
+    "confirmed_facility_associations": 0,
+    "confirmed_property_links": 0,
+    "publisher_downloads": 0,
+    "azure_writes": 0
+  },
+  "hha": {
+    "archive_run": 47207327486,
+    "archive_artifact": 15776845939,
+    "archive_sha256": "e0a9e4e7160ead14bdcd07d1e7d1cb31aaa8af4a397cc3d0a057847d9c1f607e",
+    "readback_artifact": 15775501613,
+    "readback_sha256": "2bb08fefc65ff83321d07af4f760e048c1084b961c81a7b5ce4b70373f5547ef",
+    "nested_receipts_equal": true,
+    "source_field_inventories_equal": true,
+    "only_top_level_difference": "publisher_downloads: archive 1, readback 0",
+    "source_observations": 134770,
+    "original_fields": 30,
+    "private_factual_original_fields": 7,
+    "held_original_fields": 23,
+    "projected_columns": 20,
+    "source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+    "projection_sha256": "ed2c34ae542940349de387fcf97e5fd16aa467271743b71f18e761775e6d5a28",
+    "field_states": {
+      "deficiency_tag": {
+        "blank": 8021,
+        "qualified": 126749
+      },
+      "immediate_jeopardy": {
+        "unresolved_header": 134770
+      },
+      "reported_ccn": {
+        "qualified": 130159,
+        "unqualified_literal": 4611
+      },
+      "reported_state": {
+        "qualified": 134770
+      },
+      "survey_authority": {
+        "qualified": 134770
+      },
+      "survey_date": {
+        "qualified": 134770
+      },
+      "survey_event": {
+        "qualified": 134770
+      },
+      "survey_type": {
+        "qualified": 123319,
+        "unqualified_literal": 11451
+      },
+      "tag_level": {
+        "unresolved_header": 134770
+      }
+    },
+    "association_run": 47211673976,
+    "association_artifact": 15777700386,
+    "association_sha256": "360c4ccb69908e24680abc35db6955b94693fd476c4a1ed0386e75e1be959ae1",
+    "candidate_rows_sha256": "974bec27f2f53cbb827906a79c8f49058dc58a829f5ddb3dcd05340b1a4fc0fb",
+    "directory_states": {
+      "hha_directory_candidate": 118557,
+      "no_hha_directory_candidate": 9178,
+      "reported_state_prefix_conflict": 10,
+      "unqualified_ccn_shape_or_prefix": 2414,
+      "unqualified_reported_ccn": 4611
+    },
+    "registry_states": {
+      "iqies_hha_registry_candidate": 127661,
+      "no_iqies_candidate": 73,
+      "registry_type_mismatch": 1,
+      "reported_state_prefix_conflict": 10,
+      "unqualified_ccn_shape_or_prefix": 2414,
+      "unqualified_reported_ccn": 4611
+    },
+    "joint_states": {
+      "directory_registry": 118557,
+      "no_directory_no_registry": 7109,
+      "no_directory_registry": 9104
+    },
+    "disclosure_review": "pending",
+    "public_rows": 0,
+    "confirmed_facility_associations": 0,
+    "confirmed_property_links": 0
+  },
+  "canonical_candidate": {
+    "pr": 525,
+    "head": "5581166310403ada8b80a63089cae74afc67fac2",
+    "candidate_browser_run": 47209520557,
+    "reported_workflows_success": [
+      47209520589,
+      47209520558,
+      47209520551,
+      47209520557
+    ],
+    "behind_main": 7,
+    "visual_review": "not performed in this checkpoint",
+    "promotion": false
+  },
+  "next_actions": [
+    "Review hospice factual reuse and AO disclosure gate; pin exact candidate evidence and independently stage eligible native projection only after authorization.",
+    "Qualify HHA unresolved roles and disclosure eligibility; preserve 23 held source fields and exact current archive; avoid duplicate downloads.",
+    "Reconcile canonical client candidate against latest main, inspect exact seven-width evidence and qualify exact reconciled head before promotion.",
+    "Integrate independent receipt into rolling main register after reconciliation; preserve historical and wider mandate open."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-03",
+  "overall": "OPEN",
+  "hospice": {
+    "source_id": "FS-021",
+    "source_commit": "bff99327efa7768b615c11ab80e0ebee07f5f511",
+    "run_id": 47229183947,
+    "qualify_job": 144691418427,
+    "build_job": 144691605388,
+    "artifact": {
+      "id": 15784917411,
+      "bytes": 1822,
+      "sha256": "3b9c759fb874e2e01d7586120ceef314e29b1267007f9ab50058ecdfdbb50055",
+      "independently_rehashed": true
+    },
+    "status": "NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+    "source_observations": 89041,
+    "eligible_observations": 78509,
+    "held_pre_cutoff_ao": 10532,
+    "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+    "manifest_sha256": "2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3",
+    "projected_rows_sha256": "7ffc719f8f366910a7dbf0cf98a12962a10ac643b5962e118e39d5eae2d88864",
+    "shards": 54,
+    "shard_bytes": 50397820,
+    "row_kinds": {
+      "memo": 11894,
+      "no_tag_reported": 4780,
+      "nonmemo_tag": 61835
+    },
+    "disclosure_eligibility": {
+      "state_agency": 32556,
+      "accrediting_organization": 45953
+    },
+    "additional_event_dispositions": {
+      "held_opaque_compound": 10576,
+      "prior_qualified": 67666,
+      "unqualified_literal": 267
+    },
+    "field_presence": {
+      "source_ordinal": {
+        "retained": 78509,
+        "null": 0
+      },
+      "state_code": {
+        "retained": 78509,
+        "null": 0
+      },
+      "reported_state": {
+        "retained": 78509,
+        "null": 0
+      },
+      "reported_ccn_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "qualified_ccn_literal": {
+        "retained": 77315,
+        "null": 1194
+      },
+      "ccn_qualification": {
+        "retained": 78509,
+        "null": 0
+      },
+      "survey_authority": {
+        "retained": 78509,
+        "null": 0
+      },
+      "survey_type": {
+        "retained": 75613,
+        "null": 2896
+      },
+      "survey_type_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "survey_end_date": {
+        "retained": 78509,
+        "null": 0
+      },
+      "survey_event": {
+        "retained": 67666,
+        "null": 10843
+      },
+      "survey_event_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "additional_event_disposition": {
+        "retained": 78509,
+        "null": 0
+      },
+      "survey_visit": {
+        "retained": 32556,
+        "null": 45953
+      },
+      "survey_visit_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "certification_status": {
+        "retained": 32556,
+        "null": 45953
+      },
+      "certification_status_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "deficiency_tag": {
+        "retained": 73729,
+        "null": 4780
+      },
+      "deficiency_tag_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "tag_level": {
+        "retained": 73759,
+        "null": 4750
+      },
+      "tag_level_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "immediate_jeopardy": {
+        "retained": 68939,
+        "null": 9570
+      },
+      "immediate_jeopardy_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "row_kind": {
+        "retained": 78509,
+        "null": 0
+      },
+      "cfr_literal": {
+        "retained": 60812,
+        "null": 17697
+      },
+      "cfr_literal_status": {
+        "retained": 78509,
+        "null": 0
+      },
+      "disclosure_eligibility": {
+        "retained": 78509,
+        "null": 0
+      },
+      "directory_association_state": {
+        "retained": 78509,
+        "null": 0
+      },
+      "directory_candidate": {
+        "retained": 78509,
+        "null": 0
+      },
+      "registry_association_state": {
+        "retained": 78509,
+        "null": 0
+      },
+      "registry_candidate_ordinal": {
+        "retained": 77308,
+        "null": 1201
+      }
+    },
+    "all_31_field_counts_and_state_row_kind_disclosure_counts_reconciled": true,
+    "publisher_downloads": 0,
+    "azure_writes": 0,
+    "retained_public_rows": 0,
+    "row_artifacts_uploaded": false,
+    "public_promotion": false,
+    "limitation": "Verified downloaded aggregate receipt; private candidate row bytes were not uploaded or independently retrieved locally. Trusted build reports roundtrip verification. Source-use approval and immutable Blob delivery/readback, native integration and live verification remain open."
+  },
+  "hha": {
+    "pr": 527,
+    "original_head": "675b705ba7dda554de03c341edad96c3d8428798",
+    "reconciled_head": "1dc1c60c418da71d7c1f1bc47555ad51aae6c210",
+    "candidate_base": "bff99327efa7768b615c11ab80e0ebee07f5f511",
+    "candidate_targeted_run": 47229540608,
+    "candidate_general_run": 47229540763,
+    "all_11_pr_workflow_runs": "success",
+    "merged_sha": "d7ff594dd5e849d1474b6bcadc8b2d9dd7fc8439",
+    "merged_changed_file_parity": "7/7 exact content and blob SHA equality",
+    "trusted_archive_readback_run": 47229762840,
+    "general_run": 47229763126,
+    "status": "TRUSTED_ARCHIVE_READBACK_IN_PROGRESS",
+    "source_observations": 134770,
+    "public_promotion": false
+  },
+  "production_source": "39ec602fc2dd1604e1409299d969f49dda2943fc",
+  "next_action": "Read HHA trusted archive/readback and independently verify artifacts. Qualify hospice separate release/source-use admission; append exact qualified pack only via existing Blob path. Continue responsive navigation accessibility and legacy scroll framing qualification, route migration, historical editions and all source holds."
+}

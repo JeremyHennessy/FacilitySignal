@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "status": "PASS_SCOPED_ACTUAL_CLIA_WORKSPACE",
+  "source_commit": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
+  "release": "63096e0aa8400afe6356c5cd3725c51b22bce55fc38206ccecc988fbe3c949b2",
+  "marker_sha256": "0696d07b0e8f2ab701febbb143c3daf983d6b69a970d76cb8dfac47955efe098",
+  "runtime_manifest_sha256": "be8e4c845e92fb9f856ac16240750dd98fb32231185f02292621c49c315792df",
+  "clia_manifest_sha256": "805a4ef4baaadb6c48335a22717ba8a5813ed4d6d30e41f9ae59a4d8ab8b3cfb",
+  "guard_run": 47199707515,
+  "guard_live_status_at_checkpoint": "in_progress",
+  "qa_run": 47203780252,
+  "qa_job": 144602248343,
+  "qa_commit": "1240dcd54743246539669d90f720846aad469574",
+  "artifact": {
+    "id": 15771434745,
+    "bytes": 17041131,
+    "sha256": "32fe7d4b24d2e489f956e2d79365480d68eb17adfb8fdd25bc645b8e59419e4b"
+  },
+  "independent_artifact_byte_rehash": true,
+  "sessions": 28,
+  "widths": [
+    390,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3440
+  ],
+  "entry_variants": [
+    "ordinary",
+    "utm"
+  ],
+  "cache_states": [
+    "fresh",
+    "warm"
+  ],
+  "exact_state_csv": true,
+  "exact_registry_csv": true,
+  "unmatched_and_mismatch_csv": true,
+  "pagination": true,
+  "invalid_date_and_empty_scope": true,
+  "national_search_sessions": 4,
+  "national_search_width": 1440,
+  "actual_screenshots": 172,
+  "distinct_screenshots_reviewed": 45,
+  "byte_identical_duplicates": 127,
+  "material_unintended_regression_observed": false,
+  "source_observations": 187643,
+  "confirmed_facility_associations": 0,
+  "overall_mandate_complete": false
+}
