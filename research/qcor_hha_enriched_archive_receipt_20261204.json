@@ -1,0 +1,159 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "source_commit": "d7ff594dd5e849d1474b6bcadc8b2d9dd7fc8439",
+  "workflow_run": 47229762840,
+  "archive_job": 144693605186,
+  "readback_job": 144694142056,
+  "archive_artifact": {
+    "id": 15785193357,
+    "bytes": 2149,
+    "sha256": "690d6aa35a9c908d6d3e7c222a78b6f000f16c8351e43d5616b07da9de36f6b8"
+  },
+  "readback_artifact": {
+    "id": 15785853797,
+    "bytes": 2151,
+    "sha256": "d1a1a6cdaf3be666069d7e28469ef8a5e569b157c0c35483d5a5e7da263c6fef"
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_parity": true,
+  "independent_nested_receipt_hash": true,
+  "receipt_sha256": "7f18b93c0b902c6414723e84dc90394804a3a3c06fd04487c72565079ba49001",
+  "source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+  "source_observations": 134770,
+  "receipt": {
+    "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+    "base_release": "bootstrap-45845760984-1",
+    "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+    "files": [
+      {
+        "bytes": 46727168,
+        "path": "projection.sqlite3",
+        "sha256": "4a9669720e542a6155286d59987f52d8feed08e6baf90b7f8afa45780fdb594a"
+      },
+      {
+        "bytes": 5357,
+        "path": "audit.json",
+        "sha256": "6ea6a0aa7668dfce3d7a2cbb8363e720ead951b5d77a4aa36d6cd2a3be60021b"
+      }
+    ],
+    "format_version": 1,
+    "inventory": {
+      "files": 2,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 2
+      }
+    },
+    "key": "cms-qcor-hha-current-enriched-structured",
+    "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-hha-current-enriched-structured/v1/6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56/files",
+    "projector_version": 1,
+    "public_promotion": false,
+    "publisher": {
+      "bytes": 61192557,
+      "etag": "W/\"61192557-1796159995360\"",
+      "kind": "cms-qcor-hha-current-enriched-structured",
+      "last_modified": "Tue, 01 Dec 2026 21:19:55 GMT",
+      "original_header_sha256": "2d297ecbc7567348ac36b4f7f181d239fc1d947b277d34b8430ebc4b4079a069",
+      "prior_receipt_sha256": "5213eae237943527e8be1637f7060951b21388125fc34f218acb3439d6c0f584",
+      "projected_rows_sha256": "d36f0dd6718e7d4d46a322d1860d2aeeb5743d01879a30813d2712b3b0cbdb50",
+      "projection_schema": 1,
+      "report_url": "https://qcor.cms.gov/HHA_2567_Reports",
+      "retrieved_at": "2026-12-03T23:43:08.763113+00:00",
+      "sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+      "source_use_scope": "Exact posted HHA source, October 2021–September 2026. Prior 20 columns unchanged, append source-native structured categories and bounded references only. Historical observations; no current certification/compliance, inferred correction, unique-survey or physical site claim. State agency and AO kept separate. Disclosure-screen candidates only under QSO-25-19-All and 42 CFR 401.126(b)(2)(ii)(A); no blanket public approval. No patient/practitioner information, names, addresses, narrative, generic description or raw source workbook retained.",
+      "source_workbook_retained": false,
+      "url": "https://qcor.cms.gov/documents/HHA%20Survey%20Reports%20-%20Oct%202021%20through%20Sep%202026.xlsx"
+    },
+    "reuse_review": "pending",
+    "sha256_readback": true,
+    "source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+    "status": "COMPLETE",
+    "summary": {
+      "confirmed_facility_associations": 0,
+      "confirmed_property_links": 0,
+      "disclosure_review_states": {
+        "posted_ao_hha_factual_review_candidate": 74969,
+        "posted_sa_factual_review_candidate": 59801
+      },
+      "enriched_field_states": {
+        "reported_certification": {
+          "blank": 74969,
+          "qualified": 59801
+        },
+        "reported_cfr": {
+          "blank": 29620,
+          "bounded_reported_reference": 100439,
+          "unqualified_literal": 4711
+        },
+        "reported_ij": {
+          "blank": 7187,
+          "qualified": 127583
+        },
+        "reported_tag_level": {
+          "blank": 7880,
+          "qualified": 108267,
+          "unqualified_literal": 18623
+        },
+        "reported_visit": {
+          "blank": 74969,
+          "qualified": 59801
+        }
+      },
+      "prior_projection_sha256": "ed2c34ae542940349de387fcf97e5fd16aa467271743b71f18e761775e6d5a28",
+      "projected_columns": [
+        "source_ordinal",
+        "reported_ccn",
+        "reported_ccn_status",
+        "reported_state",
+        "reported_state_status",
+        "survey_authority",
+        "survey_authority_status",
+        "survey_type",
+        "survey_type_status",
+        "survey_date",
+        "survey_date_status",
+        "survey_event",
+        "survey_event_status",
+        "deficiency_tag",
+        "deficiency_tag_status",
+        "tag_level",
+        "tag_level_status",
+        "immediate_jeopardy",
+        "immediate_jeopardy_status",
+        "row_kind",
+        "reported_tag_level",
+        "reported_tag_level_status",
+        "reported_ij",
+        "reported_ij_status",
+        "reported_certification",
+        "reported_certification_status",
+        "reported_cfr",
+        "reported_cfr_status",
+        "reported_visit",
+        "reported_visit_status",
+        "enriched_row_kind",
+        "disclosure_review_state"
+      ],
+      "projected_rows_sha256": "d36f0dd6718e7d4d46a322d1860d2aeeb5743d01879a30813d2712b3b0cbdb50",
+      "public_promotion": false,
+      "retained_narratives": 0,
+      "row_kinds": {
+        "memo": 21740,
+        "no_tag_reported": 7880,
+        "nonmemo_tag": 86386,
+        "unresolved_tag_kind": 18764
+      },
+      "scope": "Exact posted HHA source, October 2021–September 2026. Prior 20 columns unchanged, append source-native structured categories and bounded references only. Historical observations; no current certification/compliance, inferred correction, unique-survey or physical site claim. State agency and AO kept separate. Disclosure-screen candidates only under QSO-25-19-All and 42 CFR 401.126(b)(2)(ii)(A); no blanket public approval. No patient/practitioner information, names, addresses, narrative, generic description or raw source workbook retained.",
+      "source_observations": 134770,
+      "source_rows_removed_as_duplicates": 0,
+      "stored_rows": 134770
+    },
+    "total_bytes": 46732525
+  },
+  "publisher_downloads_readback": 0,
+  "public_promotion": false,
+  "reuse_review": "pending"
+}

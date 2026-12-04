@@ -2,6 +2,19 @@
 
 **Overall: OPEN.** This index supplements the master rolling register, source/field completeness register and immutable receipts; it is not a substitute for them. Update after every meaningful execution checkpoint. Preserve previous checkpoints below or link to their immutable evidence. Read current main and actual workflow results before relying on any status.
 
+## Current reconciled checkpoint — 2026-12-04 00:19+ UTC (December 3 Halifax)
+
+**Overall OPEN.** Main observation `d7ff594dd5e849d1474b6bcadc8b2d9dd7fc8439`. Canonical first slice **LIVE_ACCEPTED_SCOPED** at exact public revision `39ec602fc2dd1604e1409299d969f49dda2943fc`; guarded [47218301565](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47218301565) qualify/prepare/deploy/live PASS; actual live artifact 15784205087 independently rehashed `110267124998a279299410ffe94c749fe2879775b14ee2478c532099bdeb416b`. Product 2,090 layout checks, 1,445 actual screenshots; 1,426 CRC/size equal to restored preparation, 19 differences reviewed, all 42 new-feature captures across seven widths reviewed in contact sheets; no apparent material product regression. Legacy 264 automated screens / 728 captures, 707 CRC/size equal; all 21 differences reviewed, portfolio scroll/viewport differences remain open. Ordinary/UTM warm assets match. No complete migration claim; no user approval of this visual state inferred. Evidence [canonical actual acceptance](../research/canonical_client_actual_acceptance_20261204.json). Preserve 23-pack public serving and legacy recovery.
+
+| Workstream | Evidence-backed state | Next action |
+| --- | --- | --- |
+| CI-P0/P2–P3 | Scoped 77 hospital workspaces and first canonical release actual accepted; current 23 packs, 4,313,268 overlapping observations. | Native regulatory additions, exact route/query/export parity, mobile primary navigation refinement; preserve prior assets and root. |
+| CI-P1 hospice | Full trusted native candidate [47229183947](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47229183947) PASS; artifact independently rehashed; 78,509 eligible, 10,532 held, 54 shards; exact manifest and row digest pinned. | Qualify immutable private 24-pack append/readback; source-use/public admission and native UI separate. |
+| CI-P1 HHA | [47229762840](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47229762840) archive and fresh independent readback PASS; both actual artifacts independently rehashed, complete nested receipt equal, 134,770 rows, 86,386 nonmemo, 21,740 memo, 18,764 unresolved, 7,880 no tag. 127,583 qualified IJ values; 100,439 bounded CFR references. | Exact enriched source+association replay and native candidate; no redundant source acquisition. |
+| CI-P4–P5 | OPEN | Remaining historical and category-wide CMS, wider source/field use and client capabilities. |
+
+Evidence: `research/qcor_hospice_native_pack_receipt_20261204.json`, `research/qcor_hha_enriched_archive_receipt_20261204.json`, `docs/QCOR_HOSPICE_PRIVATE_DELIVERY_20261204.md`. Private delivery candidate only; no new public release or permissions. Existing 23 pack hashes, selector and public guard unchanged. Prior checkpoints preserved below.
+
 ## Current reconciled checkpoint — 2026-12-03 22:32+ UTC
 
 **Overall OPEN.** Main at observation `39ec602fc2dd1604e1409299d969f49dda2943fc`; canonical client candidate #525 exact `5581166310403ada8b80a63089cae74afc67fac2` merged after automated and scoped visual review. Guarded exact-main deployment [47218301565](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47218301565) preparing; do not move main during guard or assert live until actual screenshots inspected. Prior known production `f95cca83e5accdef14ef89a713b29f73c4259b9c` and verified 23-pack release retained. Root stays compatibility/recovery, 27-route migration OPEN.
