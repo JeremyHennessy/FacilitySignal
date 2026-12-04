@@ -33,10 +33,20 @@ def require(ok, message):
         raise ValueError(message)
 
 def unpack(archive, root):
+    # Independently measured exact retained artifact, not a generic enlarged bound.
+    require(archive.stat().st_size == 715622400, "exact sealed tar size")
+    h = hashlib.sha256()
+    with archive.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    require(h.hexdigest() == "a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a",
+            "exact sealed tar checksum")
     with tarfile.open(archive) as t:
         members = t.getmembers()
-        require(len(members) < 5000 and sum(m.size for m in members) < 512 * 1024 * 1024,
-                "sealed archive size bound")
+        require(len(members) == 3818 and sum(m.isfile() for m in members) == 3762
+                and sum(m.isdir() for m in members) == 56
+                and sum(m.size for m in members) == 712699976,
+                "exact sealed archive inventory")
         require(all((m.isfile() or m.isdir()) and not m.name.startswith("/") and
                     ".." not in Path(m.name).parts for m in members), "sealed archive paths")
         t.extractall(root, filter="data")

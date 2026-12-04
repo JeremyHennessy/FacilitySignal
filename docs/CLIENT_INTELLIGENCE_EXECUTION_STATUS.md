@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 4 — clinical diagnostic preflight stopped; exact artifact correction staged (overall OPEN)
+
+- #567 exact `3765debdc3b1464c957bf5b7d34cca0fc34c3739` general 47396279894 PASS, diagnostic 47396280287/job 145262527772 FAIL at unpack line 38, before browser startup: generic 512 MiB uncompressed archive limit was below the retained sealed runtime. No clinical observations or causal evidence from that failed run. Independently rehashed actual artifact 15864270106 (65,870,344 bytes, SHA256 `f9a1b118a062ec215c58df6ca6c6be7071aeb9e28c26438a4b0f173707ad55ed`); sole artifact.tar 715,622,400 bytes, SHA256 `a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a`, exact 3,818 members (3,762 regular files, 56 directories), 712,699,976 file-content bytes, no unsafe paths or member types. Correct only preflight to pin exact tar hash, length and inventory, retain path/marker/file checks; one corrected diagnostic execution, not repeated unchanged full gate. Production code, public serving and source data untouched. No new actual acceptance. Preserve prior accepted baseline, #563/#565 gates and all source holds.
+
 ## December 4 — operational reconciliation promoted; sealed runtime parity verified; clinical diagnostic staged (overall OPEN)
 
 - #566 exact `a826bf298c588fd20944afd10df746e6182c6b56` both candidate jobs PASS, expected-head merge `0e020d1dec25ce3a2ad5b55d1081fb40e464e2ac`; zero compared files. AGENTS, guide, master and capability/hospital register current overlays promoted. Other project conversations and latest 17:31 UTC custodian checkpoint reviewed; no additional verified newer production acceptance found. Preserve owner-approved mission and single custodian.
