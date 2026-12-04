@@ -5549,7 +5549,10 @@
     "active_guard": {
       "source_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
       "run": 47377165884,
-      "status": "PENDING"
+      "status": "DEPLOYED_ACTUAL_BROWSER_FAILED",
+        "failure": "390px unplanned-hospital clinical dossier readiness timeout; ordinary provenance passed, legacy checks not reached",
+        "failed_actual_artifact": 15862653707,
+        "failed_actual_artifact_sha256": "19212b50dbe3e943734706e9a32e5967410aaa6f21582f28bc4f2c604d3aa4f7"
     },
     "historical_dataset_status_policy": "Retain existing per-dataset status and evidence_scope as prior legacy-mirror acceptance evidence; the 77 current scopes were subsequently covered by guarded Blob cutover, not 77 individual new browser rerenders. Historical editions and wider field/source restrictions remain open.",
     "next": "Read current client intelligence guide and rolling status; preserve active guard. Historical archive discovered-only (#556/#557/#564), regulatory authority and other facility categories remain open. Do not repeat completed cutover."

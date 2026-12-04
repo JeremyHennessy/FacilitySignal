@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 4 — guarded actual browser failure and candidate verification
+
+See the [latest execution checkpoint](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md). Guard 47377165884 deployed but actual clinical dossier readiness failed at 390px; no new live acceptance. #565 seven-width candidate passed and independently reviewed, further visual reconciliation required. Exact prior acceptance retained. Overall OPEN. No main move.
+
 ## December 4 — current operational queue
 
 Use the [current reconciled execution checkpoint and executable priorities](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [latest rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) before interpreting older dated handoffs below. The historical owner mandates and original acceptance gates remain binding. Existing hourly custodian instructions updated; no competing task. 77 current hospital catalog scopes have prior guarded direct Blob provenance; public 25-pack/4,526,547 observation scope and private 29-pack/4,996,893 scope remain distinct. Four-family archive/readback accepted; native candidate and current HHA guard not yet accepted as new production. No further main promotion during exact-main guard. Overall OPEN.

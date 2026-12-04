@@ -1000,7 +1000,10 @@
       "active_guard": {
         "run": 47377165884,
         "source_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
-        "acceptance": "PENDING"
+        "acceptance": "DEPLOYED_ACTUAL_BROWSER_FAILED",
+        "failure": "390px unplanned-hospital clinical dossier readiness timeout; ordinary provenance passed, legacy checks not reached",
+        "failed_actual_artifact": 15862653707,
+        "failed_actual_artifact_sha256": "19212b50dbe3e943734706e9a32e5967410aaa6f21582f28bc4f2c604d3aa4f7"
       },
       "remaining": [
         "Full regulatory source-use admission, native evidence and historic acquisition",
