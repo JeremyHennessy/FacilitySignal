@@ -1,5 +1,11 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+
+## December 4 — scoped portfolio actual acceptance; current operational queue
+
+Overall OPEN. Read the [current guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) first; earlier operational statements below are historical. Guard 47422175203 all four jobs PASS at accepted deployed source `e99806c785efcf9c8b6a70fa9cdb2f9376635234`; independently reviewed actual evidence is pinned in the rolling status and migration ledger. Portfolio scope accepted, not full migration or universal visual parity. Keep 25 public packs and 33 verified private packs separate; eight family public holds unchanged, 77 current CMS hospital catalog scope unchanged. No active exact-main guard on this source observed in this reconciliation. Requalify and promote existing documentation/evidence #571, then reconcile #569 source-use evidence and execute native directory/advanced search and export parity; retain legacy compatibility, unresolved legacy capture and historical source gates, all customer groups and CI-P0–P5. No new serving, storage, public-use or infrastructure authorization.
+
+
 ## December 4 — portfolio promotion checkpoint
 
 Follow the [current guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md). Exact qualified portfolio candidate merged to e99806c785efcf9c8b6a70fa9cdb2f9376635234; trusted guard 47422175203 active. Do not move main pending actual acceptance. Preserve 25 public and 33 verified private scopes and all source holds. Overall OPEN.
