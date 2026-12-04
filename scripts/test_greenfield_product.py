@@ -434,6 +434,23 @@ try:
                     d,st,*_=rec["directory_candidates"][0]
                     certdirs.setdefault(d,(registry,key,st,shard,rec))
         assert set(certfixtures)=={"qies","iqies","clia"} and set(certdirs)==set(certmanifest["directories"])
+        # New hospice pack is delivered directly from the admitted immutable Blob release.
+        # Standalone checkout has no private row mirror; restored and live gates must test it.
+        hospice_present=args.live or (ROOT/"web/cms-qcor-hospice/manifest.json").is_file()
+        def hospice_bytes(path):
+            if args.live:
+                with urlopen(BASE+"../web/cms-qcor-hospice/"+path,timeout=45) as r:return r.read()
+            return (ROOT/"web/cms-qcor-hospice"/path).read_bytes()
+        if hospice_present:
+            raw=hospice_bytes("manifest.json")
+            assert hashlib.sha256(raw).hexdigest()=="2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3"
+            hm=json.loads(raw);hfields=hm["source"]["fields"]
+            assert len(hm["shards"])==54 and hm["summary"]["source_observations"]==78509 and len(hfields)==31
+            hs="AL";raw=hospice_bytes("shards/"+hs+".json")
+            assert hashlib.sha256(raw).hexdigest()==hm["shards"][hs]["sha256"]
+            hrows=json.loads(raw)["rows"]
+            hlinked=next(x for x in hrows if x[28] and x[4] and x[23]=="nonmemo_tag")
+            hccn=hlinked[4]
         certification_checks=[]
         for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
@@ -474,9 +491,52 @@ try:
             page.locator("#client-home").get_by_role("button",name="Find facilities").click();ready("directory")
             assert page.locator("tbody tr").count()>=1
             page.goto(BASE+"#inspections");ready("inspections")
-            assert page.locator(".client-task-grid a").count()==12
+            assert page.locator(".client-task-grid a").count()==13
+            assert page.locator("a[href='#hospice-regulatory']").count()==1
             assert page.locator("a[href='#clia-regulatory']").count()==1
             capture("client-inspections")
+            if hospice_present:
+                page.goto(BASE+"#hospice-regulatory?state="+hs);ready("hospice-regulatory")
+                history=page.locator("#hospice-regulatory-history")
+                assert history.get_attribute("data-ready")=="true"
+                result=history.locator("#hospice-results")
+                assert result.get_attribute("data-rows")==str(len(hrows))
+                capture("hospice-research")
+                result.get_by_role("button",name=str(hrows[0][0]),exact=True).click()
+                record=history.locator("#hospice-row-detail")
+                assert record.get_attribute("data-ordinal")==str(hrows[0][0])
+                assert record.locator("tbody tr").count()==31
+                capture("hospice-finding")
+                with page.expect_download() as dl:result.get_by_role("button",name="Export matching hospice observations",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                    reader=csv.reader(f);assert next(reader)==["source_id","source_sha256","source_period",*hfields];export=list(reader)
+                def hospice_csv(v):
+                    if v is None:return ""
+                    if isinstance(v,bool):return str(v).lower()
+                    s=str(v)
+                    return "'"+s if s.lstrip().startswith(("=","+","@","-")) else s
+                assert export==[[hm["source"]["source_id"],hm["source"]["source_sha256"],hm["source"]["report_period"],*[hospice_csv(v) for v in x]] for x in hrows]
+                page.goto(BASE+"#hospice-regulatory?state="+hs+"&q="+hccn);ready("hospice-regulatory")
+                assert page.locator("#hospice-results").get_attribute("data-rows")==str(sum(hccn.upper() in [str(x[i]).upper() for i in (0,4,10,17) if x[i] is not None] for x in hrows))
+                page.goto(BASE+"#facility?source=hospice&state="+hs+"&ccn="+hccn);ready("facility")
+                history=page.locator("#hospice-regulatory-history")
+                assert history.get_attribute("data-ready")=="true"
+                assert history.locator("#hospice-results").get_attribute("data-rows")==str(sum(x[28] and x[4]==hccn and x[1]==hs for x in hrows))
+                history.scroll_into_view_if_needed();capture("hospice-dossier")
+                if width==1440:
+                    page.goto(BASE+"#hospice-regulatory?state="+hs+"&q=NO_MATCH_TEST");ready("hospice-regulatory")
+                    assert page.locator("#hospice-results").get_attribute("data-rows")=="0"
+                    assert page.get_by_role("button",name="Export matching hospice observations",exact=True).is_disabled()
+                    page.route("**/web/cms-qcor-hospice/shards/"+hs+".json?*",lambda route:route.fulfill(status=200,body="{}"))
+                    page.goto(BASE+"#hospice-regulatory?state="+hs);page.reload();ready("hospice-regulatory")
+                    assert page.locator("#hospice-regulatory-history").get_attribute("data-ready")=="error"
+                    page.unroute("**/web/cms-qcor-hospice/shards/"+hs+".json?*")
+                    page.goto(BASE+"#hospice-regulatory?state=all");ready("hospice-regulatory")
+                    assert page.locator("#hospice-results").get_attribute("data-rows")=="78509"
+                    capture("hospice-national")
+            else:
+                page.goto(BASE+"#hospice-regulatory?state=AL");ready("hospice-regulatory")
+                assert page.locator("#hospice-regulatory-history").get_attribute("data-ready")=="error"
             page.goto(BASE+"#markets");ready("markets")
             assert page.locator("a[href='#capacity']").count()==1
             capture("client-markets")
