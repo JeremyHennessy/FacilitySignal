@@ -127,7 +127,7 @@ def enriched_kind(tag, tag_type, status):
     return "nonmemo_tag" if typ in {"standard", "condition", "requirement", "element"} else "unresolved_tag_kind"
 
 
-def qualify(key, path):
+def qualify(key, path, consume=None):
     sid, _, _, _, _, _, _, _, _, _, max_rows = SPECS[key]
     book = openpyxl.load_workbook(path, read_only=True, data_only=True, keep_links=False)
     try:
@@ -182,6 +182,8 @@ def qualify(key, path):
                 presence[field]["null" if value is None else "retained"] += 1
             project_digest.update(encoded(factual) + b"\n")
             reduced_digest.update(encoded([ordinal, ccn, event, day, kind]) + b"\n")
+            if consume is not None:
+                consume(tuple(factual))
             n += 1
         require(n > 0 and all(sum(x.values()) == n for x in [kinds, enriched, *statuses.values(), *presence.values()]),
                 "full source field populations")
