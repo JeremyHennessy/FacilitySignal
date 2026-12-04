@@ -462,12 +462,16 @@ try:
             assert hashlib.sha256(hha_raw).hexdigest()=="5f9b09fa60bec68d849215a0a2fd01cb89893220a4664b1e483079fa03cb2243"
             hha_m=json.loads(hha_raw);hha_fields=hha_m["source"]["fields"]
             assert len(hha_m["shards"])==55 and hha_m["summary"]["source_observations"]==134770 and len(hha_fields)==30
-            hha_state="AL";hha_raw=hha_bytes("shards/"+hha_state+".json")
-            assert hashlib.sha256(hha_raw).hexdigest()==hha_m["shards"][hha_state]["sha256"]
-            hha_rows=json.loads(hha_raw)["rows"]
-            hha_linked=next(x for x in hha_rows if x[27] and x[4] and x[24]=="nonmemo_tag")
+            for hha_state in sorted(hha_m["shards"],key=lambda k:(k!="AL",hha_m["shards"][k]["rows"])):
+                hha_raw=hha_bytes("shards/"+hha_state+".json")
+                assert hashlib.sha256(hha_raw).hexdigest()==hha_m["shards"][hha_state]["sha256"]
+                hha_rows=json.loads(hha_raw)["rows"]
+                hha_linked=next((x for x in hha_rows if x[27] and x[4] and x[24]=="nonmemo_tag"),None)
+                hha_unresolved=next((x for x in hha_rows if x[24]=="unresolved_tag_kind"),None)
+                hha_unlinked=next((x for x in hha_rows if x[4] is None and not x[27]),None)
+                if hha_linked and hha_unresolved and hha_unlinked:break
+            else:raise AssertionError("No HHA state fixture with all expected row types")
             hha_ccn=hha_linked[4]
-            hha_unresolved=next(x for x in hha_rows if x[24]=="unresolved_tag_kind")
         def hha_csv(v):
             if v is None:return ""
             if isinstance(v,bool):return str(v).lower()
@@ -571,6 +575,9 @@ try:
                 hha_detail=hha_history.locator("#hha-row-detail")
                 assert hha_detail.get_attribute("data-ordinal")==str(hha_rows[0][0])
                 assert hha_detail.locator("tbody tr").count()==30
+                for i,v in enumerate(hha_rows[0]):
+                    expected="Not reported" if v is None or v=="" else str(v).lower() if isinstance(v,bool) else str(v)
+                    assert hha_detail.locator("tbody tr").nth(i).locator("td").nth(1).inner_text().split()==expected.split()
                 capture("hha-finding")
                 with page.expect_download() as hha_dl:hha_result.get_by_role("button",name="Export matching home health observations",exact=True).click()
                 with open(hha_dl.value.path(),newline="",encoding="utf-8") as f:
@@ -579,11 +586,21 @@ try:
                 page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q="+hha_ccn);ready("hha-regulatory")
                 assert page.locator("#hha-results").get_attribute("data-rows")==str(sum(hha_ccn.upper() in [str(x[i]).upper() for i in (0,4,10,12) if x[i] is not None] for x in hha_rows))
                 page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q="+str(hha_unresolved[0]));ready("hha-regulatory")
-                assert page.locator("#hha-results").get_by_text("Finding type unresolved",exact=True).count()>=1
+                assert page.locator("#hha-results tbody").get_by_text("Finding type unresolved",exact=True).count()>=1
+                page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q="+str(hha_unlinked[0]));ready("hha-regulatory")
+                assert page.locator("#hha-results tbody a[href^='#facility']").count()==0
                 page.goto(BASE+"#facility?source=home-health&state="+hha_state+"&ccn="+hha_ccn);ready("facility")
                 hha_history=page.locator("#hha-regulatory-history")
                 assert hha_history.get_attribute("data-ready")=="true"
-                assert hha_history.locator("#hha-results").get_attribute("data-rows")==str(sum(x[27] and x[4]==hha_ccn and x[1]==hha_state for x in hha_rows))
+                hha_expected=[x for x in hha_rows if x[27] and x[4]==hha_ccn and x[1]==hha_state]
+                assert hha_history.locator("#hha-results").get_attribute("data-rows")==str(len(hha_expected))
+                hha_summary=page.locator("#client-facility-summary[data-ready=true]")
+                assert hha_summary.locator("[data-metric=hha-tag-rows] strong").inner_text()==f"{sum(x[24]=='nonmemo_tag' for x in hha_expected):,}"
+                assert hha_summary.locator("[data-metric=hha-unresolved-rows] strong").inner_text()==f"{sum(x[24]=='unresolved_tag_kind' for x in hha_expected):,}"
+                with page.expect_download() as hha_dl:hha_history.get_by_role("button",name="Export matching home health observations",exact=True).click()
+                with open(hha_dl.value.path(),newline="",encoding="utf-8") as f:
+                    hha_reader=csv.reader(f);assert next(hha_reader)==["source_id","source_sha256","source_period",*hha_fields];hha_export=list(hha_reader)
+                assert hha_export==[[hha_m["source"]["source_id"],hha_m["source"]["source_sha256"],hha_m["source"]["report_period"],*[hha_csv(v) for v in x]] for x in hha_expected]
                 hha_history.scroll_into_view_if_needed();capture("hha-dossier")
                 if width==1440:
                     page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q=NO_MATCH_TEST");ready("hha-regulatory")
@@ -593,7 +610,8 @@ try:
                     page.goto(BASE+"#hha-regulatory?state="+hha_state);page.reload();ready("hha-regulatory")
                     assert page.locator("#hha-regulatory-history").get_attribute("data-ready")=="error"
                     page.unroute("**/web/cms-qcor-hha-factual/shards/"+hha_state+".json?*")
-                    page.goto(BASE+"#hha-regulatory?state=all");ready("hha-regulatory")
+                    page.goto(BASE+"#hha-regulatory?state=all")
+                    page.locator('main[data-ready="hha-regulatory"]').wait_for(timeout=120000);ready("hha-regulatory")
                     assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
                     capture("hha-national")
             else:

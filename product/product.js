@@ -1208,7 +1208,7 @@ async function hhaSurveyRows(m,st,signal){
  for(let i=0;i<states.length;i+=6){if(signal.aborted)throw Error("Home health request cancelled");for(const a of await Promise.all(states.slice(i,i+6).map(k=>hhaSurveyShard(m,k,signal))))rows.push(...a)}
  rows.sort((a,b)=>a[0]-b[0]);const kinds={},authorities={};let last=0;
  for(const x of rows){need(x[0]===last+1||last===0&&x[0]===2,"HHA national source ordinal mismatch");last=x[0];kinds[x[24]]=(kinds[x[24]]||0)+1;authorities[x[25]]=(authorities[x[25]]||0)+1}
- const s=m.summary;need(rows.length===134770&&exactObjectKeys(kinds,Object.keys(s.row_kinds))&&Object.keys(kinds).every(k=>kinds[k]===s.row_kinds[k])&&exactObjectKeys(authorities,Object.keys(s.disclosure_review_states))&&Object.keys(authorities).every(k=>authorities[k]===s.disclosure_review_states[k]),"Home health national row parity");
+ const s=m.summary;need(rows.length===134770&&rows.at(-1)[0]===134771&&exactObjectKeys(kinds,Object.keys(s.row_kinds))&&Object.keys(kinds).every(k=>kinds[k]===s.row_kinds[k])&&exactObjectKeys(authorities,Object.keys(s.disclosure_review_states))&&Object.keys(authorities).every(k=>authorities[k]===s.disclosure_review_states[k]),"Home health national row parity");
  return rows
 }
 function hhaSurveyControls(m,p){
@@ -1221,12 +1221,12 @@ function renderHhaSurveyRows(sec,m,rows,{dossier=false}={}){
  const stats=facts([["Matching historical observations",n(rows.length)],["Non-memo tag rows",n(rows.filter(x=>x[24]==="nonmemo_tag").length)],["Memo rows",n(rows.filter(x=>x[24]==="memo").length)],["No reported tag",n(rows.filter(x=>x[24]==="no_tag_reported").length)],["Finding type unresolved",n(rows.filter(x=>x[24]==="unresolved_tag_kind").length)],["Directory candidate observations",n(rows.filter(x=>x[27]).length)]]);
  const out=button("Export matching home health observations",()=>csv("facilitysignal-home-health-surveys.csv",[["source_id","source_sha256","source_period",...hhaSurveyFields],...rows.map(x=>[m.source.source_id,hhaSurveySource,m.source.report_period,...x])]),"secondary");out.disabled=!rows.length;
  const record=panel("Source observation detail",node("p","small","Select a source row to inspect all retained factual fields and qualification states."));record.id="hha-row-detail";
- function inspect(x){record.replaceChildren(node("h3",null,"Source observation "+x[0]),hhaSurveyLimit(),table(["Source field","Retained value"],hhaSurveyFields.map((k,i)=>[k.replaceAll("_"," "),x[i]])));record.dataset.ordinal=String(x[0]);record.scrollIntoView({block:"nearest"})}
+ function inspect(x){record.replaceChildren(node("h3",null,"Source observation "+x[0]),hhaSurveyLimit(),table(["Source field","Retained value"],hhaSurveyFields.map((k,i)=>[k.replaceAll("_"," "),x[i]])));if(x[29]!==null)record.append(link("Inspect historical iQIES registry candidate",route("certification-registry",{registry:"iqies",key:x[4]}),"button secondary"));record.dataset.ordinal=String(x[0]);record.scrollIntoView({block:"nearest"})}
  let index=1;const max=Math.max(1,Math.ceil(rows.length/25));
  function draw(){
   const pager=add(node("div","pager"),node("span","page-count","Page "+index+" of "+max));if(index>1)pager.append(button("Previous",()=>{index--;draw()},"secondary"));if(index<max)pager.append(button("Next",()=>{index++;draw()},"secondary"));
   const entries=rows.slice((index-1)*25,index*25).map(x=>[button(String(x[0]),()=>inspect(x),"secondary compact"),!dossier&&x[27]?link(x[4],route("facility",{source:"home-health",state:x[1],ccn:x[4],return:location.hash})):x[4],x[1],x[9],x[10],x[12],hhaSurveyKinds[x[24]],x[16],hhaSurveyAuthorities[x[25]],x[27]?"Historical directory candidate":"No directory candidate"]);
-  detail.replaceChildren(stats,add(controls(),out),entries.length?table(["Source row","Qualified CCN","Jurisdiction","Survey end date","Survey event","Tag","Record kind","Immediate jeopardy","Authority","Provider association"],entries):node("p","notice","No retained home health observations match this scope; not evidence of compliance."),pager,record)
+  detail.replaceChildren(stats,add(controls(),out),entries.length?table(["Source row","Qualified CCN","Jurisdiction","Survey date","Survey event","Tag","Record kind","Immediate jeopardy","Authority","Provider association"],entries):node("p","notice","No retained home health observations match this scope; not evidence of compliance."),pager,record)
  }
  sec.append(detail);draw()
 }
@@ -1254,8 +1254,8 @@ async function appendHhaSurvey(r,signal,epoch){
   const m=await hhaSurveyManifest(signal),source=Object.hasOwn(m.shards,r.state)?await hhaSurveyShard(m,r.state,signal):[],rows=source.filter(x=>x[27]===true&&x[4]===r.ccn&&x[1]===r.state);
   if(epoch!==serial||signal.aborted)return;
   sec.replaceChildren(node("h2",null,hhaSurveyTitle),hhaSurveyLimit(),node("p","small","Only observations with the qualified directory candidate, exact CCN and reported jurisdiction are included."),link("Search all home health observations",route("hha-regulatory",{state:r.state,q:r.ccn}),"button secondary"));
-  renderHhaSurveyRows(sec,m,rows,{dossier:true});sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true"
- }catch(e){if(epoch===serial&&!signal.aborted)hhaSurveyUnavailable(sec)}
+  renderHhaSurveyRows(sec,m,rows,{dossier:true});sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true";return rows
+ }catch(e){if(epoch===serial&&!signal.aborted)hhaSurveyUnavailable(sec);return null}
 }
 
 /* Historical laboratory survey observations. CLIA identifiers remain separate
@@ -2194,7 +2194,7 @@ function frequentTags(rows,tagIndex,descIndex,href){
  const chosen=[...groups.values()].sort((a,b)=>b.count-a.count||String(a.tag).localeCompare(String(b.tag))||String(a.desc).localeCompare(String(b.desc))).slice(0,5);
  return table(["Frequently reported tag","Published description (not individual narrative)","Historical source rows"],chosen.map(x=>[link(x.tag,href(x.tag)),x.desc,n(x.count)]))
 }
-async function fillFacilitySummary(sec,r,p,signal,epoch){
+async function fillFacilitySummary(sec,r,p,signal,epoch,hhaRows=null){
  const counts=node("div","client-snapshot-grid"),notes=node("div","client-summary-notes"),shortcuts=node("div","client-section-links");
  const tile=(id,label,val,caption)=>{const x=add(node("div","client-snapshot"),node("span",null,label),node("strong",null,val),node("small",null,caption));x.dataset.metric=id;counts.append(x)};
  tile("category","Facility category",sourceLabel(r.source),"Published provider record");
@@ -2217,6 +2217,19 @@ async function fillFacilitySummary(sec,r,p,signal,epoch){
   }else tile("hospital-tag-rows","Hospital finding records","Not linked","No unique exact source association; inspect source-native evidence");
   notes.append(node("p","small","Hospital QCOR records may overlap other sources. No current compliance or correction conclusion."));
  }catch(e){if(signal.aborted||epoch!==serial)return;tile("hospital-tag-rows","Hospital finding records","Unavailable","Verified records could not be loaded")}}
+ else if(r.source==="home-health"){
+  if(hhaRows===null)tile("hha-history","Historical home health findings","Unavailable","Verified records could not be loaded");
+  else{
+   const nonmemo=hhaRows.filter(x=>x[24]==="nonmemo_tag"),unresolved=hhaRows.filter(x=>x[24]==="unresolved_tag_kind"),dates=hhaRows.map(x=>x[9]).sort();
+   tile("hha-tag-rows","Non-memo deficiency-tag observations",n(nonmemo.length),"Retained historical source rows");
+   tile("hha-unresolved-rows","Unresolved finding-type observations",n(unresolved.length),"Not counted as confirmed deficiency tags");
+   tile("hha-ij-rows","Reported immediate jeopardy observations",n(hhaRows.filter(x=>String(x[16]).toLowerCase()==="yes").length),"Reported yes only; not unique surveys");
+   tile("hha-latest-date","Most recent retained survey date",dates.at(-1)||"Not reported","Historical source date, not present compliance");
+   const tags=new Map();for(const row of nonmemo){if(row[12])tags.set(row[12],(tags.get(row[12])||0)+1)}
+   if(tags.size)notes.append(add(node("section","client-summary-detail"),node("h3",null,"Most frequent retained home health deficiency tags"),table(["Reported tag","Historical source observations"],[...tags].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5).map(([tag,count])=>[link(tag,route("hha-regulatory",{state:r.state,q:tag,kind:"nonmemo_tag"})),n(count)]))));
+   notes.append(node("p","small","These historical records may overlap the earlier QCOR edition. No matched observations is not evidence of compliance. Inspect source rows and qualification states below."));
+  }
+ }
  else notes.append(node("p","small","Available services, certification and other source evidence are listed below. An unavailable summary does not establish compliance."));
  if(epoch!==serial||signal.aborted)return;
  const groups=[["Overview & services",["client-facility-overview"]],["Inspection findings & enforcement",["nursing-regulatory-history","hospital-qcor-history","hospital-observation-timeline","emtala-qcor-history","hpt-enforcement-history","cmp-notice-history","cah-history","extension-qcor-history","hospice-regulatory-history","hha-regulatory-history"]],["Quality & outcomes",["hospital-general-information","hospital-clinical","hospital-additional-quality","hospital-catalog-quality","hospital-final-catalog"]],["Patient experience",["hospital-hcahps","hospital-oas"]],["Payment & performance",["hospital-payment"]],["Certification & notices",["certification-history","public-notice-history"]]];
@@ -2263,8 +2276,8 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  await appendPublicNotices(r,signal,epoch);if(epoch!==serial)return;
  await appendHospitalObservationTimeline(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  await appendHospiceSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
- await appendHhaSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
- await fillFacilitySummary(snapshot,r,p,signal,epoch);
+ const hhaRows=await appendHhaSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
+ await fillFacilitySummary(snapshot,r,p,signal,epoch,hhaRows);
  if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById("nursing-regulatory-history")?.scrollIntoView();
 }
 function portfolio(){app.append(pagehead("Portfolio / browser-local research","Your research universe","Save published source records from discovery and organization research. No private accounts, notes or server synchronization."));const rows=saved();const picked=new Set(),go=button("Compare selected",()=>set("compare",{records:Array.from(picked).join("|")}));go.disabled=true;const status=node("small",null,"Select 2–4 saved records to compare.");const data=rows.map(r=>{const check=node("input");check.type="checkbox";check.setAttribute("aria-label","Compare "+r.name);check.addEventListener("change",()=>{if(check.checked&&picked.size===4){check.checked=false;return}if(check.checked)picked.add(key(r));else picked.delete(key(r));go.disabled=picked.size<2;status.textContent=picked.size+" selected"});return [check,providerLink(r),r.state,r.release,button("Remove",()=>{try{localStorage.setItem(storeKey,JSON.stringify(saved().filter(x=>key(x)!==key(r))));render()}catch(e){status.textContent=e.message}},"secondary compact")]});
@@ -2351,6 +2364,8 @@ async function researchCoverage(signal){
   notices:["cms-public-certification-notices/",publicNoticePin],
   opo:["cms-qcor-opo/",opoPin],
   cliaSurvey:[cliaSurveyRoot,cliaSurveyPin],
+  hospiceSurvey:[hospiceSurveyRoot,hospiceSurveyPin],
+  hhaSurvey:[hhaSurveyRoot,hhaSurveyPin],
   cah:["cms-qcor-cah/",cahPin],
   general:[hospitalGeneralRoot,hospitalGeneralPin.manifest],
   hcahps:[hcahpsRoot,hcahpsPin],
@@ -2410,6 +2425,8 @@ async function researchCoverage(signal){
    item("EMTALA survey observations",summary("emtala","source_rows"),"Historical observations may overlap hospital QCOR","emtala-regulatory"),
    item("OPO surveys",summary("opo","source_observations"),"Historical survey observations","opo-regulatory"),
    item("CLIA laboratory surveys",summary("cliaSurvey","source_observations"),"Historical laboratory survey observations","clia-regulatory"),
+   item("Hospice surveys",summary("hospiceSurvey","source_observations"),"Historical factual source observations; held rows excluded","hospice-regulatory"),
+   item("Home health surveys",summary("hhaSurvey","source_observations"),"Historical factual observations; may overlap earlier QCOR","hha-regulatory"),
    item("Hospital price transparency actions",summary("hpt","source_observations"),"Historical action observations, not distinct penalties","hpt-enforcement"),
    item("Civil monetary penalty notice index",summary("cmp","notice_index_rows"),"Notice index entries, not distinct penalties","cmp-notice")
   ]],
