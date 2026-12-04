@@ -536,5 +536,94 @@
       "Other subsequent editions, two previously unclassified objects and older historical projections remain separately unreconciled. No fresh Azure listing or payload download performed in this review.",
       "All eight private native 15-field packs remain held; no new source authority/rights, site identity, current compliance or public admission inferred. No duplicate collection, Azure writes, or runtime changes."
     ]
+  },
+  "remaining_three_program_context_followup": {
+    "as_of": "2026-12-04",
+    "status": "PROGRAM_CONTEXT_RECONCILED_EXACT_SOURCE_ADMISSION_HELD",
+    "manual": {
+      "url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/pim83c10.pdf",
+      "chapter_cover_revision": "13717",
+      "chapter_cover_issued": "2026-07-08",
+      "pages_visually_inspected": [
+        25,
+        36,
+        111
+      ]
+    },
+    "publisher_methodology": {
+      "url": "https://qcor.cms.gov/documents/scpdq_FAQs.jsp",
+      "findings": [
+        "Public QCOR access; accepted final records from CASPER, QIES and iQIES; weekly update cycle.",
+        "Report-specific methodologies differ. Accepted source record is not necessarily current compliance, approved correction, event-level survey authority or publication clearance."
+      ],
+      "all_three_report_interfaces": "Default deficiency-bearing surveys; All option; event ID, date, survey type and deficiency detail; full XLSX link. No conducting-organization column or selector visible in retrieved report descriptions."
+    },
+    "families": {
+      "fqhc": {
+        "source_observations": 880,
+        "report_url": "https://qcor.cms.gov/FQHC_2567_Reports",
+        "displayed_default_records": 91,
+        "report_observation_kind": "indexed report",
+        "manual_section": "10.2.1.4",
+        "manual_pdf_page": 36,
+        "section_revision": "13415",
+        "effective": "2025-10-20",
+        "enrollment_context": "Initial enrollment does not require a state survey; separate state/local licensing requirements and HRSA attestation process apply.",
+        "authority_conclusion": "Do not infer state survey authority or routine recertification from FQHC designation or complaint label.",
+        "source_sha256": "e96e1bbc5a31dfd0c7f4bb1a01551b29a3fa495738f343329106439cc01b819e",
+        "manifest_sha256": "96c191e187219c95f8e90b31e558f9d5690ea5e9cf6e44503436d4ae3b2e974e",
+        "public_admission": "HOLD",
+        "source_authority_field_present": false,
+        "authority_partition_verified": false,
+        "manual_page_visually_inspected": true
+      },
+      "xray": {
+        "source_observations": 753,
+        "report_url": "https://qcor.cms.gov/X-Ray_Supplier_2567_Reports",
+        "displayed_default_records": 123,
+        "report_observation_kind": "indexed report",
+        "manual_section": "10.2.2.8",
+        "manual_pdf_page": 111,
+        "section_revision": "12717",
+        "effective": "2024-08-19",
+        "enrollment_context": "Portable X-ray supplier requires a state survey; mobile IDTF does not require that survey (site visit separate).",
+        "authority_conclusion": "State survey program requirement is not historical event-level conducting authority or equipment/site identity. Preserve long X identifiers.",
+        "related_report_context": {
+          "url": "https://qcor.cms.gov/X-raySuppliers",
+          "migration_notice": "Provider/survey/deficiency report series on that page limited to February 23, 2026; do not silently extend or apply this date to the separate 2567 extract.",
+          "source_system": "CASPER survey-record subset per report landing; certification demographics separate iQIES POS."
+        },
+        "source_sha256": "061f46e09d55302c6b292333e2c77ccbfa64fb5dad9d3d2f964b5999e2aa0bef",
+        "manifest_sha256": "73fb480b9b57ca2931149d1c18542089e26208fc7c855b2d9e7a4ed7b9402f8b",
+        "public_admission": "HOLD",
+        "source_authority_field_present": false,
+        "authority_partition_verified": false,
+        "manual_page_visually_inspected": true
+      },
+      "corf": {
+        "source_observations": 1104,
+        "report_url": "https://qcor.cms.gov/CORF_2567_Reports",
+        "displayed_default_records": 83,
+        "report_observation_kind": "opened report",
+        "manual_section": "10.2.1.2",
+        "manual_pdf_page": 25,
+        "section_revision": "11574",
+        "effective": "2022-06-24",
+        "enrollment_context": "CORFs must be surveyed by the state agency and sign a provider agreement; shared space may be allowed under specific conditions.",
+        "authority_conclusion": "Keep CORF distinct from OPT/OSP, reported provider address distinct from verified real property; no event authority implied by enrollment context.",
+        "source_sha256": "40f1330f31b378b5e2b170678cc333a4f4f609ac8a73412076cbc73024afd254",
+        "manifest_sha256": "3742a479dec3b7e7f24995f7101a99ee4342dcb781bcd11693bf0a00e2b514a2",
+        "public_admission": "HOLD",
+        "source_authority_field_present": false,
+        "authority_partition_verified": false,
+        "manual_page_visually_inspected": true
+      }
+    },
+    "source_observations_reviewed": 2737,
+    "public_admitted_observations": 0,
+    "publisher_workbook_downloads": 0,
+    "azure_writes": 0,
+    "public_promotion": false,
+    "next_evidence": "Official extract-specific inclusion and authority semantics or qualified event-level mapping; retain all private holds. Ask publisher for precise documentation rather than infer from report labels, tag values, enrollment rules or current registry."
   }
 }
