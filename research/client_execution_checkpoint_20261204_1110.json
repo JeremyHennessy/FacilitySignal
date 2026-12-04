@@ -85,7 +85,37 @@
       "hha_captures_reviewed": 22,
       "ordinary_utm_warm_assets_match_preparation": true,
       "review_scale": "reduced-scale contact sheets",
-      "limitations": "Mobile nav clipping, horizontal table scroll, legacy framing; full national hospital export checked at 1440 only; earlier parallel rehearsal timeout not diagnosed."
+      "limitations": "Mobile nav clipping, horizontal table scroll, legacy framing; full national hospital export checked at 1440 only; earlier parallel rehearsal timeout not diagnosed.",
+      "pages_artifact": {
+        "id": 15835302113,
+        "bytes": 65869581,
+        "sha256": "fc96cb6622001685d8cb1d0a3ae547cb5d32eb6e3177bc52b77d5011c680679a",
+        "independently_rehashed": true
+      },
+      "tar_verification": {
+        "runtime_manifest_files": 3761,
+        "regulatory_files": 3722,
+        "runtime_bytes": 712698808,
+        "marker_bytes": 642,
+        "total_bytes": 712699450,
+        "files_including_marker": 3762,
+        "missing": 0,
+        "mismatched": 0,
+        "unexpected": 0
+      },
+      "reverified_actual_visual_review": true,
+      "parallel_rehearsal": {
+        "run": 47320482711,
+        "job": 144998589051,
+        "status": "FAILED_ORDINARY_PUBLIC_TIMEOUT",
+        "step": "Ordinary public mirror parity only; not Blob-derived deployment",
+        "test_line": 2121,
+        "route": "hospital-final-catalog",
+        "timeout_ms": 30000,
+        "authoritative_live_run": 47320482689,
+        "root_cause": "UNRESOLVED; exact release guard actual provenance passed at 11:22:05 UTC and full live browser passed later. Rehearsal and authoritative actual check overlapped; do not infer stale revision or cause.",
+        "action": "Keep separate failure evidence; do not weaken browser gate or replay publisher requests."
+      }
     }
   },
   "asc": {
@@ -114,7 +144,25 @@
     "all_11_candidate_workflows_pass": true,
     "registry_contract": "iQIES provider type 11 and exact long ASC identifier/state; four observed sample matches, full population unverified",
     "private_archive_verified": false,
-    "public_live_acceptance": false
+    "public_live_acceptance": false,
+    "qualification_merged_main": "420b99369f72ba12751f3b126a8ed4887249c31f",
+    "reconciled_candidate_head": "8cf1748a2e4e11502fca6629f563f17afbe160c7",
+    "reconciled_candidate_workflows_pass": true,
+    "archive_merged_main": "f7cef690b3bdde7482a2eebe7b6937814e9b735c",
+    "main_workflows": [
+      {
+        "id": 47337919251,
+        "name": "FacilitySignal verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47337919108,
+        "name": "ASC exact structured private archive",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
   },
   "icf": {
     "qualification_pr": 538,
@@ -142,15 +190,22 @@
     "archive_candidate_run": 47322721413,
     "targeted_tests": 6,
     "archive_candidate_qualification_pass": true,
-    "private_archive_verified": false,
-    "public_live_acceptance": false
+    "private_archive_verified": true,
+    "public_live_acceptance": false,
+    "archive_merged_main": "1abc9674eb40e5b74c5407a0f88b8555bdf46eeb",
+    "actual_archive_receipt": "research/qcor_icf_private_archive_receipt_20261204.json",
+    "actual_archive_run": 47336515320,
+    "receipt_sha256": "3198a23757895ec8f83325a96f06c4a658df3a24bc37a936aad9709b111110bc",
+    "independent_readback": true
   },
-  "next": "Reconcile exact #536/#538 qualification parents and #537/#539 archive candidates; trusted private archive/readback and independent receipt verification, source-use and native delivery. Overall OPEN.",
+  "next": "Exact ICF private archive verified. Qualify ICF historical iQIES association and bounded native pack with zero additional publisher downloads, preserve unresolved identity/type states. Reconcile ASC trusted archive/readback and linkage once complete. Then immutable append(s), separate source-use review and native guarded serving/live acceptance. Continue hospital historical and full legacy migration; keep overall OPEN.",
   "current_scoped_live_acceptance": {
     "commit": "1a9f4f1acde27000ce3229c7a622f77719d303d3",
     "run": 47320482689,
     "packs": 25,
     "source_observations": 4526547,
     "shards": 3697
-  }
+  },
+  "latest_observed_main": "f7cef690b3bdde7482a2eebe7b6937814e9b735c",
+  "latest_observation": "2026-12-04 after 12:47 UTC"
 }

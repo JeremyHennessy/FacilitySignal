@@ -1,0 +1,35 @@
+name: QCOR ASC omitted-field recovery qualification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/qcor-asc-field-recovery.yml'
+      - 'scripts/qualify_qcor_asc_fields.py'
+      - 'tests/test_qcor_asc_fields.py'
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-qcor-asc-field-recovery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.event.pull_request.head.ref == 'regulatory/qcor-asc-field-recovery-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_qcor_asc_fields.py -v
+      - run: python -m scripts.qualify_qcor_asc_fields --audit "$RUNNER_TEMP/qcor-asc-fields.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qcor-asc-field-recovery-aggregate-only
+          path: ${{ runner.temp }}/qcor-asc-fields.json
+          retention-days: 14
+          if-no-files-found: warn
