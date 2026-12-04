@@ -220,6 +220,17 @@ ASC_2567_SPEC = ("fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc
 def twentyseven_private_specs():
     return {**twentyfive_private_specs(), ICF_2567_NAME: ICF_2567_SPEC, ASC_2567_NAME: ASC_2567_SPEC}
 
+# These two native factual families have no public admission.
+TRANSPLANT_2567_NAME = "cms-qcor-transplant-factual"
+TRANSPLANT_2567_SPEC = ("1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da", 6634,
+                        "extend_transplant_rhc_private_delivery", "QCOR_TRANSPLANT_PRIVATE_DELIVERY_RECHECK", 48)
+RHC_2567_NAME = "cms-qcor-rhc-factual"
+RHC_2567_SPEC = ("7fb96fea370508652b49db8296b418b0d99f10b5a40592fcfbf0981940af8638", 16481,
+                 "extend_transplant_rhc_private_delivery", "QCOR_RHC_PRIVATE_DELIVERY_RECHECK", 43)
+
+def twentynine_private_specs():
+    return {**twentyseven_private_specs(), TRANSPLANT_2567_NAME: TRANSPLANT_2567_SPEC, RHC_2567_NAME: RHC_2567_SPEC}
+
 
 MAX_MANIFEST = 1024 * 1024
 MAX_SHARD = 64 * 1024 * 1024
@@ -245,7 +256,7 @@ def decode(data):
 
 
 def safe_name(name, directory=False):
-    names = "|".join(re.escape(p + ".zip") for p in twentyseven_private_specs())
+    names = "|".join(re.escape(p + ".zip") for p in twentynine_private_specs())
     suffix = r"/files" if directory else r"/(?:files/(?:index\.json|" + names + r")|complete\.json)"
     require(isinstance(name, str) and re.fullmatch(re.escape(PREFIX) + "/" + HASH + suffix, name) is not None, "regulatory delivery storage boundary")
     return name
@@ -270,7 +281,7 @@ class RegulatoryAzure(a.Azure):
 
 
 def manifest_members(raw, name):
-    pin, _, _, _, count = twentyseven_private_specs()[name]
+    pin, _, _, _, count = twentynine_private_specs()[name]
     require(0 < len(raw) <= MAX_MANIFEST and digest(raw) == pin, "unapproved manifest")
     manifest = decode(raw)
     shards = manifest["shards"]
@@ -297,8 +308,11 @@ def members_on_disk(root, name):
 
 
 def qualification(root, name):
-    pin, rows, module, label, count = twentyseven_private_specs()[name]
+    pin, rows, module, label, count = twentynine_private_specs()[name]
     members_on_disk(root, name)
+    if name in (TRANSPLANT_2567_NAME, RHC_2567_NAME):
+        from scripts.extend_transplant_rhc_private_delivery import qualify_pack
+        return qualify_pack(root, name)
     if name in (ICF_2567_NAME, ASC_2567_NAME):
         from scripts.extend_icf_asc_private_delivery import qualify_pack
         return qualify_pack(root, name)
@@ -646,7 +660,7 @@ def unpack(archive, name, output):
     with zipfile.ZipFile(archive) as z:
         entries = z.infolist()
         names = [i.filename for i in entries]
-        require(len(names) == len(set(names)) == twentyseven_private_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
+        require(len(names) == len(set(names)) == twentynine_private_specs()[name][4] + 1 and "manifest.json" in names, "archive member inventory")
         mi = z.getinfo("manifest.json")
         require(0 < mi.file_size <= MAX_MANIFEST, "archive manifest bound")
         members = manifest_members(z.read(mi), name)
@@ -666,14 +680,14 @@ def unpack(archive, name, output):
 def validate_index(index):
     require(set(index) == {"format_version", "domain", "scope", "packs", "source_observations", "shards"} and index["format_version"] == 1 and index["domain"] == DOMAIN and index["scope"] == "overlapping source observations; not unique inspections, facilities or current compliance", "release index schema")
     names = set(index["packs"])
-    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs()), set(fourteen_specs()), set(fifteen_specs()), set(seventeen_specs()), set(eighteen_specs()), set(nineteen_specs()), set(twentytwo_specs()), set(twentythree_specs()), set(twentyfour_private_specs()), set(twentyfive_private_specs()), set(twentyseven_private_specs())), "release pack set")
-    specs = {k: twentyseven_private_specs()[k] for k in names}
+    require(names in (set(PACKS), set(five_specs()), set(all_specs()), set(seven_specs()), set(eight_specs()), set(nine_specs()), set(ten_specs()), set(eleven_specs()), set(twelve_specs()), set(thirteen_specs()), set(fourteen_specs()), set(fifteen_specs()), set(seventeen_specs()), set(eighteen_specs()), set(nineteen_specs()), set(twentytwo_specs()), set(twentythree_specs()), set(twentyfour_private_specs()), set(twentyfive_private_specs()), set(twentyseven_private_specs()), set(twentynine_private_specs())), "release pack set")
+    specs = {k: twentynine_private_specs()[k] for k in names}
     for name, item in index["packs"].items():
         pin, rows, _, _, count = specs[name]
         require(set(item) == {"archive", "qualification"} and set(item["qualification"]) == {"manifest_sha256", "source_observations", "shards", "summary"}, "pack index schema")
         q, f = item["qualification"], item["archive"]
         require(q["manifest_sha256"] == pin and q["source_observations"] == rows and q["shards"] == count and type(q["summary"]) is dict, "qualification index pin")
-        if name in (HOSPICE_NAME, HHA_FACTUAL_NAME, ICF_2567_NAME, ASC_2567_NAME):
+        if name in (HOSPICE_NAME, HHA_FACTUAL_NAME, ICF_2567_NAME, ASC_2567_NAME, TRANSPLANT_2567_NAME, RHC_2567_NAME):
             require(q["summary"].get("publication_status") == "CANDIDATE_NOT_APPROVED", "factual private-only scope")
         require(set(f) == {"path", "bytes", "sha256"} and f["path"] == name + ".zip" and type(f["bytes"]) is int and 0 < f["bytes"] <= MAX_ARCHIVE and re.fullmatch(HASH, f["sha256"]), "archive file pin")
     require(index["source_observations"] == sum(p[1] for p in specs.values()) and index["shards"] == sum(p[4] for p in specs.values()), "index totals")

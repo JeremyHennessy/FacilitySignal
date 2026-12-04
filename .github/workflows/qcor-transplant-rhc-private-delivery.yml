@@ -1,0 +1,98 @@
+name: QCOR transplant and RHC immutable private delivery
+on:
+  pull_request:
+    paths:
+      - scripts/extend_transplant_rhc_private_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - tests/test_transplant_rhc_private_delivery.py
+      - research/qcor_transplant_native_pack_receipt_20261204.json
+      - research/qcor_rhc_native_pack_receipt_20261204.json
+      - .github/workflows/qcor-transplant-rhc-private-delivery.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/extend_transplant_rhc_private_delivery.py
+      - tests/test_transplant_rhc_private_delivery.py
+      - research/qcor_transplant_native_pack_receipt_20261204.json
+      - research/qcor_rhc_native_pack_receipt_20261204.json
+      - .github/workflows/qcor-transplant-rhc-private-delivery.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-transplant-rhc-private-delivery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_transplant_rhc_private_delivery.py -v
+      - run: python -m unittest discover -s tests -p 'test_regulatory_pages_*.py' -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Exact private transplant and RHC replay and immutable append, no serving promotion
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.extend_transplant_rhc_private_delivery --publish --output "$RUNNER_TEMP/transplant-rhc-delivery" --receipt "$RUNNER_TEMP/transplant-rhc-delivery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transplant-rhc-private-delivery
+          path: ${{ runner.temp }}/transplant-rhc-delivery.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: transplant-rhc-private-delivery
+          path: ${{ runner.temp }}/transplant-rhc-pin
+      - name: Independent fresh-runner restore and prior 27 pack parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"])/"transplant-rhc-pin/transplant-rhc-delivery.json";x=json.loads(p.read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.extend_transplant_rhc_private_delivery --restore "$RELEASE" --output "$RUNNER_TEMP/transplant-rhc-restored" --receipt "$RUNNER_TEMP/transplant-rhc-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"transplant-rhc-pin/transplant-rhc-delivery.json").read_text());b=json.loads((p/"transplant-rhc-readback.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards","prior_release","prior_twentyseven_zip_hashes_unchanged","new_packs","new_manifest_sha256","new_source_observations","new_shards","publisher_downloads","publication_status","public_promotion","status"));assert b["status"]=="PASS" and b["prior_twentyseven_zip_hashes_unchanged"] and b["source_observations"]==4996893 and b["shards"]==3899 and b["new_source_observations"]==23115 and b["new_shards"]==91 and b["publication_status"]=="CANDIDATE_NOT_APPROVED" and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transplant-rhc-private-readback
+          path: ${{ runner.temp }}/transplant-rhc-readback.json
+          if-no-files-found: error
+          retention-days: 30
