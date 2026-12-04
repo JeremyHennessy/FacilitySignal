@@ -1,0 +1,98 @@
+name: QCOR ICF-IID and ASC immutable private delivery
+on:
+  pull_request:
+    paths:
+      - scripts/extend_icf_asc_private_delivery.py
+      - scripts/regulatory_blob_delivery.py
+      - tests/test_icf_asc_private_delivery.py
+      - research/qcor_icf_native_pack_receipt_20261204.json
+      - research/qcor_asc_native_pack_receipt_20261204.json
+      - .github/workflows/qcor-icf-asc-private-delivery.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/extend_icf_asc_private_delivery.py
+      - tests/test_icf_asc_private_delivery.py
+      - research/qcor_icf_native_pack_receipt_20261204.json
+      - research/qcor_asc_native_pack_receipt_20261204.json
+      - .github/workflows/qcor-icf-asc-private-delivery.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-icf-asc-private-delivery
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_icf_asc_private_delivery.py -v
+      - run: python -m unittest discover -s tests -p 'test_regulatory_pages_*.py' -v
+  archive:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Exact private ICF-IID and ASC replay and immutable append, no serving promotion
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.extend_icf_asc_private_delivery --publish --output "$RUNNER_TEMP/icf-asc-delivery" --receipt "$RUNNER_TEMP/icf-asc-delivery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icf-asc-private-delivery
+          path: ${{ runner.temp }}/icf-asc-delivery.json
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: archive
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: icf-asc-private-delivery
+          path: ${{ runner.temp }}/icf-asc-pin
+      - name: Independent fresh-runner restore and prior 25 pack parity
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          RELEASE=$(python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"])/"icf-asc-pin/icf-asc-delivery.json";x=json.loads(p.read_text());assert x["status"]=="PASS";print(x["release"])')
+          python -m scripts.extend_icf_asc_private_delivery --restore "$RELEASE" --output "$RUNNER_TEMP/icf-asc-restored" --receipt "$RUNNER_TEMP/icf-asc-readback.json"
+          python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"icf-asc-pin/icf-asc-delivery.json").read_text());b=json.loads((p/"icf-asc-readback.json").read_text());assert all(a[k]==b[k] for k in ("release","receipt_sha256","source_observations","shards","prior_release","prior_twentyfive_zip_hashes_unchanged","new_packs","new_manifest_sha256","new_source_observations","new_shards","publisher_downloads","publication_status","public_promotion","status"));assert b["status"]=="PASS" and b["prior_twentyfive_zip_hashes_unchanged"] and b["source_observations"]==4973778 and b["shards"]==3808 and b["new_source_observations"]==447231 and b["new_shards"]==111 and b["publication_status"]=="CANDIDATE_NOT_APPROVED" and b["public_promotion"] is False'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icf-asc-private-readback
+          path: ${{ runner.temp }}/icf-asc-readback.json
+          if-no-files-found: error
+          retention-days: 30
