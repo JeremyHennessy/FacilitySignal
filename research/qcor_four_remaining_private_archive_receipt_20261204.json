@@ -1,0 +1,148 @@
+{
+  "format_version": 1,
+  "status": "INDEPENDENT_ARTIFACT_RECONCILED_PRIVATE_ONLY",
+  "source_commit": "45f1ffe20798cb722097f0a51c02159c35405d0b",
+  "workflow_run": 47373632352,
+  "qualify_job": 145182851499,
+  "all_nine_jobs_pass": true,
+  "all_eight_artifact_byte_hashes_verified": true,
+  "independent_nested_receipt_parity": true,
+  "source_observations": 6204,
+  "prior_reduced_observations": 6188,
+  "prior_only_tuple_occurrences": 0,
+  "new_only_tuple_occurrences": 16,
+  "unqualified_survey_type_occurrences": 412,
+  "private_payload_files": 8,
+  "private_payload_bytes": 955372,
+  "public_promotion": false,
+  "families": {
+    "fqhc": {
+      "archive_job": 145183017542,
+      "readback_job": 145187327671,
+      "archive_artifact": {
+        "id": 15861555132,
+        "bytes": 2394,
+        "sha256": "2b2d36a80c3aee9a9acfdefda10700a3e42550add6287e738f78c821e9c5b5eb",
+        "json_sha256": "c2ef288ef3e2a6e0a968924be610e6d7c4a30bf91a6dd1d12ab1ec1c7b456716"
+      },
+      "readback_artifact": {
+        "id": 15862091507,
+        "bytes": 2396,
+        "sha256": "5e2be8fb0a53b12c8ba64cb9d32758d4c040f9fe26b83b5bec28b9b7d801990e",
+        "json_sha256": "5875ae6f4df1f09cb2e177a1c76d3c88707ff83a12b96836345ddd52fc3ae16d"
+      },
+      "receipt_sha256": "9046ca9a162e590bf4d69533f3f716c080cb7c9213be85cd42bac0af9a8049c8",
+      "source_sha256": "e96e1bbc5a31dfd0c7f4bb1a01551b29a3fa495738f343329106439cc01b819e",
+      "projected_rows_sha256": "703c1abb18aa14581e176244ddfda32b2622c5f5a37bd2ba102be1f3bbfef459",
+      "reduced_rows_sha256": "8365fd0e23ab0889c9431433209069430c78e2675b6cc9e9600e2fcda2458784",
+      "source_observations": 880,
+      "prior_reduced_observations": 875,
+      "exact_reduced_tuple_multiset_overlap": 875,
+      "new_only_tuple_occurrences": 5,
+      "prior_only_tuple_occurrences": 0,
+      "same_ordinal_reduced_tuple_matches": 409,
+      "private_payload_bytes": 132249,
+      "unqualified_survey_type_occurrences": 26,
+      "archive_publisher_downloads": 1,
+      "readback_publisher_downloads": 0,
+      "independent_sqlite_reconciliation": true
+    },
+    "xray": {
+      "archive_job": 145183017413,
+      "readback_job": 145187327631,
+      "archive_artifact": {
+        "id": 15860109916,
+        "bytes": 2480,
+        "sha256": "9830728a903bdcdd25cd145b3600ef33d3c01502a7a371d78938f4e17580e5cb",
+        "json_sha256": "cf756d6ceb4457ec3155ef56fbab2151df23e9afc740dd8079e8554fb3885580"
+      },
+      "readback_artifact": {
+        "id": 15860703097,
+        "bytes": 2481,
+        "sha256": "0843e45dc54a0044034b38f98e28cfb54eaeffb7bf944315d0c96454414499ca",
+        "json_sha256": "27cf937ee62ed9e81d39c3355a616a80e7293dc723731e76b6ce7e63ac828ee4"
+      },
+      "receipt_sha256": "25bc904748a19a525208a585a707b8d3e738201c94cd54310110393e98428432",
+      "source_sha256": "061f46e09d55302c6b292333e2c77ccbfa64fb5dad9d3d2f964b5999e2aa0bef",
+      "projected_rows_sha256": "9f94a6d9c67a7cab741ee5d77fed3d3b2dec06fe57a9b6467f1a03b883695f13",
+      "reduced_rows_sha256": "3148bdedd19b35c77f4f62953827a73b70962350df27eedadb4d312a48fd560f",
+      "source_observations": 753,
+      "prior_reduced_observations": 751,
+      "exact_reduced_tuple_multiset_overlap": 751,
+      "new_only_tuple_occurrences": 2,
+      "prior_only_tuple_occurrences": 0,
+      "same_ordinal_reduced_tuple_matches": 487,
+      "private_payload_bytes": 128426,
+      "unqualified_survey_type_occurrences": 27,
+      "archive_publisher_downloads": 1,
+      "readback_publisher_downloads": 0,
+      "independent_sqlite_reconciliation": true
+    },
+    "prtf": {
+      "archive_job": 145183017533,
+      "readback_job": 145187327556,
+      "archive_artifact": {
+        "id": 15861681641,
+        "bytes": 2449,
+        "sha256": "5ab7111a326f022a689c69773d1b4476a830f841a27971d591e9987f8084780a",
+        "json_sha256": "ca94ced7bf01a431574d28a090622b63ba8fafaa30b2e1036ad27a8d9048d48b"
+      },
+      "readback_artifact": {
+        "id": 15860862723,
+        "bytes": 2451,
+        "sha256": "22fac319fc48a9a63df8be19a635c3939056dc0d1836a72ded9081059f68b221",
+        "json_sha256": "7607e7966324cf02b6330910b2e4821c398763209a2e12038a84abe5e90c927c"
+      },
+      "receipt_sha256": "b375ce8978247ca96b83fa728cb3fece913910ba2931f49958d58f12d01b4d0e",
+      "source_sha256": "b24915e23a743d130b1c0f315e949c8dd2f62b1d6f352e4c43f246505d8a8ba4",
+      "projected_rows_sha256": "ca679b5556298d583f8847812997501f7b99da9a6c163633d7e262e4c858dd4a",
+      "reduced_rows_sha256": "03e3ed9b50cc03775f57c991a409fc434d51a7556eeabc587d301266927bf79b",
+      "source_observations": 3467,
+      "prior_reduced_observations": 3458,
+      "exact_reduced_tuple_multiset_overlap": 3458,
+      "new_only_tuple_occurrences": 9,
+      "prior_only_tuple_occurrences": 0,
+      "same_ordinal_reduced_tuple_matches": 1185,
+      "private_payload_bytes": 513354,
+      "unqualified_survey_type_occurrences": 330,
+      "archive_publisher_downloads": 1,
+      "readback_publisher_downloads": 0,
+      "independent_sqlite_reconciliation": true
+    },
+    "corf": {
+      "archive_job": 145183017625,
+      "readback_job": 145187327699,
+      "archive_artifact": {
+        "id": 15861056247,
+        "bytes": 2325,
+        "sha256": "7107be391573e6a2e746f39406a220645ea3ebecc7c54751e2e2f4039c6ff499",
+        "json_sha256": "a05790d2059a31a1feca8044dcc8c719557c60cbef7de3d95548c425d0e83321"
+      },
+      "readback_artifact": {
+        "id": 15859344812,
+        "bytes": 2327,
+        "sha256": "10ab5b5c43cf874660213427bb73ca43fc1373265bfa702c586b6b190cabdfa7",
+        "json_sha256": "1b2af0b10d5585529b93e4af39720ae29952f594c7ec06cda06f4a68dd957d72"
+      },
+      "receipt_sha256": "ef54103d990fd53633789ff5c5b0acda96e21b10173591f795e37d7ceaf31feb",
+      "source_sha256": "40f1330f31b378b5e2b170678cc333a4f4f609ac8a73412076cbc73024afd254",
+      "projected_rows_sha256": "f1993f9520c69e4d267209afe3a6a79444467c115984bf487f7d12ebe4a95bd9",
+      "reduced_rows_sha256": "880049a5d087881af74bc27f1c45e8e4fa543eb44b9e424efc24c59e15f7dd24",
+      "source_observations": 1104,
+      "prior_reduced_observations": 1104,
+      "exact_reduced_tuple_multiset_overlap": 1104,
+      "new_only_tuple_occurrences": 0,
+      "prior_only_tuple_occurrences": 0,
+      "same_ordinal_reduced_tuple_matches": 1104,
+      "private_payload_bytes": 181343,
+      "unqualified_survey_type_occurrences": 29,
+      "archive_publisher_downloads": 1,
+      "readback_publisher_downloads": 0,
+      "independent_sqlite_reconciliation": true
+    }
+  },
+  "limitations": [
+    "Independently downloaded and rehashed all eight aggregate artifacts; parsed JSON, compared exact nested receipt values and recomputed canonical nested receipt digests. Trusted fresh-runner workflow verified private payload bytes and SQLite reconciliation. No direct private payload download in this session.",
+    "Separate registry association, native pack qualification, delivery and source-use admission remain required. No unique inspection count or public expansion."
+  ]
+}
