@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - scripts/archive_qcor_asc_fields.py
+      - scripts/qualify_qcor_asc_registry_linkage.py
+      - tests/test_qualify_qcor_asc_registry_linkage.py
       - scripts/qualify_qcor_asc_fields.py
       - tests/test_archive_qcor_asc_fields.py
       - research/qcor_asc_field_qualification_20261204.json
@@ -11,6 +13,8 @@ on:
     branches: [main]
     paths:
       - scripts/archive_qcor_asc_fields.py
+      - scripts/qualify_qcor_asc_registry_linkage.py
+      - tests/test_qualify_qcor_asc_registry_linkage.py
       - tests/test_archive_qcor_asc_fields.py
       - .github/workflows/qcor-asc-private-archive.yml
 permissions:
@@ -31,6 +35,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
       - run: python -m unittest discover -s tests -p test_archive_qcor_asc_fields.py -v
+      - run: python -m unittest discover -s tests -p test_qualify_qcor_asc_registry_linkage.py -v
   archive:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
@@ -83,11 +88,17 @@ jobs:
           AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
         run: |
-          python -m scripts.archive_qcor_asc_fields --restore-only --receipt "$RUNNER_TEMP/asc-readback.json"
+          python -m scripts.archive_qcor_asc_fields --restore-only --receipt "$RUNNER_TEMP/asc-readback.json" --linkage-receipt "$RUNNER_TEMP/asc-linkage.json"
           python -c 'import json,os;from pathlib import Path;p=Path(os.environ["RUNNER_TEMP"]);a=json.loads((p/"asc-pin/asc-archive.json").read_text());b=json.loads((p/"asc-readback.json").read_text());assert a["receipt"]==b["receipt"] and b["publisher_downloads"]==0 and b["independent_sqlite_reconciliation"] is True'
       - uses: actions/upload-artifact@v4
         with:
           name: asc-structured-independent-receipt
           path: ${{ runner.temp }}/asc-readback.json
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asc-registry-linkage-aggregate-receipt
+          path: ${{ runner.temp }}/asc-linkage.json
           retention-days: 30
           if-no-files-found: error

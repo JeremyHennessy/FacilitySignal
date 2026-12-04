@@ -178,9 +178,12 @@ def independent(store,national,root,expected,prior):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--receipt",type=Path,required=True)
-    p.add_argument("--restore-only",action="store_true");args=p.parse_args();stage="preflight"
+    p.add_argument("--restore-only",action="store_true");p.add_argument("--linkage-receipt",type=Path);args=p.parse_args();stage="preflight"
     try:
         require(not args.receipt.exists() and not args.receipt.resolve().is_relative_to(ROOT),"fresh isolated receipt")
+        if args.linkage_receipt is not None:
+            require(args.restore_only and args.linkage_receipt!=args.receipt and not args.linkage_receipt.exists()
+                    and not args.linkage_receipt.resolve().is_relative_to(ROOT),"linkage only in isolated independent readback")
         expected=proof();q.validate_prior();a.run_key(os.environ);os.umask(0o077)
         store=storage.SourceAzure(os.environ)
         try:
@@ -201,6 +204,13 @@ def main():
                     audit={"publisher":meta,"summary":s,"projection_sha256":sha(db),"projection_bytes":db.stat().st_size,"reuse_review":"pending"}
                     stage="immutable_archive";storage.publish(store,KEY,meta,db,audit,root,national)
                 stage="independent_restore";rec=independent(store,national,root,expected,prior)
+                if args.linkage_receipt is not None:
+                    stage="independent_registry_linkage"
+                    from scripts import qualify_qcor_asc_registry_linkage as linkage
+                    evidence=linkage.qualify(read(root/"restored.sqlite3"),rec,root/"prior-delivery/web/cms-certification")
+                    ext.unchanged(store,national)
+                    with args.linkage_receipt.open("xb") as f:f.write(a.encode(evidence))
+                    print("FACILITYSIGNAL_ASC_REGISTRY_LINKAGE",json.dumps(evidence,sort_keys=True),flush=True)
             out={"status":"PASS","source_sha256":DIGEST,"receipt":rec,"publisher_downloads":downloads,
                  "independent_sqlite_reconciliation":True,"public_promotion":False}
             with args.receipt.open("xb") as f:f.write(a.encode(out))
