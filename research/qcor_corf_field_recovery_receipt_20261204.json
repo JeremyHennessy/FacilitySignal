@@ -1,0 +1,193 @@
+{
+  "format_version": 1,
+  "status": "INDEPENDENT_ARTIFACT_RECONCILED",
+  "source_commit": "d79b4976c808d2252a04c25e74154e165ba4775f",
+  "workflow_run": 47366979230,
+  "job_id": 145159310073,
+  "artifact": {
+    "id": 15857946797,
+    "bytes": 1635,
+    "sha256": "48e2e2190f8bfc1cbb5ccf73e39429651331fed4c54661dfe4686ef03b9d7415",
+    "json_sha256": "3c270cbbd3f2c590312405a88a58e5ebb03fb7ef8e95e1d7d947c6841d7140bb",
+    "independently_rehashed": true,
+    "log_json_byte_parity": true
+  },
+  "result": {
+    "azure_writes": 0,
+    "blank_rows": 0,
+    "confirmed_property_links": 0,
+    "confirmed_provider_links": 0,
+    "correction_fields_present": false,
+    "distinct_provider_keys": 118,
+    "distinct_reported_ccn_state_contexts": 118,
+    "enriched_row_kinds": {
+      "memo": 259,
+      "nonmemo_tag": 845
+    },
+    "field_presence": {
+      "deficiency_tag": {
+        "retained": 1104
+      },
+      "enriched_row_kind": {
+        "retained": 1104
+      },
+      "reported_ccn": {
+        "retained": 1104
+      },
+      "reported_state": {
+        "retained": 1104
+      },
+      "row_kind": {
+        "retained": 1104
+      },
+      "source_ordinal": {
+        "retained": 1104
+      },
+      "state_status": {
+        "retained": 1104
+      },
+      "survey_date": {
+        "retained": 1104
+      },
+      "survey_event": {
+        "retained": 1104
+      },
+      "survey_type": {
+        "null": 29,
+        "retained": 1075
+      },
+      "survey_type_status": {
+        "retained": 1104
+      },
+      "tag_type": {
+        "retained": 1104
+      },
+      "tag_type_status": {
+        "retained": 1104
+      }
+    },
+    "field_status": {
+      "reported_state": {
+        "qualified_postal_code": 1104
+      },
+      "survey_type": {
+        "recognized_literal": 1075,
+        "unqualified_literal": 29
+      },
+      "tag_type": {
+        "recognized_literal": 1104
+      }
+    },
+    "header": [
+      "CCN",
+      "Facility Name",
+      "Street Address",
+      "City",
+      "State/Territory",
+      "ZIP",
+      "CMS Region",
+      "Survey Event ID",
+      "Survey Date",
+      "Survey Type",
+      "Deficiency Tag",
+      "Deficiency Description",
+      "Deficiency Tag Type",
+      "Statement of Deficiency Text"
+    ],
+    "historical_archive": {
+      "event_keys": 156,
+      "provider_keys": 118,
+      "qualification_run": 45827150713,
+      "sha256": "aa9157fb1c59901ab6a38c41aced4fe79a2093a6b238cb9715f7538904184239",
+      "source_id": "FS-030",
+      "source_observations": 1104
+    },
+    "names_addresses_narratives_retained": 0,
+    "projected_fields": [
+      "source_ordinal",
+      "reported_ccn",
+      "survey_event",
+      "survey_date",
+      "reported_state",
+      "state_status",
+      "survey_type",
+      "survey_type_status",
+      "deficiency_tag",
+      "tag_type",
+      "tag_type_status",
+      "row_kind",
+      "enriched_row_kind"
+    ],
+    "projected_rows_sha256": "f1993f9520c69e4d267209afe3a6a79444467c115984bf487f7d12ebe4a95bd9",
+    "public_promotion": false,
+    "publisher_downloads": 1,
+    "recognized_literals": {
+      "survey_type": {
+        "Complaint": 29,
+        "Initial Certification": 174,
+        "Other-Fed": 33,
+        "Recertification": 839
+      },
+      "tag_type": {
+        "Condition": 91,
+        "Memo": 259,
+        "Standard": 754
+      }
+    },
+    "reduced_rows_sha256": "880049a5d087881af74bc27f1c45e8e4fa543eb44b9e424efc24c59e15f7dd24",
+    "reported_state_counts": {
+      "AR": 4,
+      "AZ": 88,
+      "CA": 94,
+      "CO": 1,
+      "FL": 302,
+      "GA": 7,
+      "IL": 2,
+      "KY": 6,
+      "LA": 6,
+      "MI": 45,
+      "MN": 1,
+      "MO": 9,
+      "NC": 20,
+      "NJ": 97,
+      "NV": 50,
+      "NY": 6,
+      "OH": 2,
+      "OR": 37,
+      "PA": 81,
+      "PR": 32,
+      "TN": 25,
+      "TX": 134,
+      "WA": 47,
+      "WY": 8
+    },
+    "retained_row_level_records": 0,
+    "reuse_review": "pending",
+    "row_kinds": {
+      "memo": 259,
+      "nonmemo_tag": 845
+    },
+    "same_historical_workbook": false,
+    "scope": "Structured source observations, not distinct inspections or current compliance. No authority inference. Unknown literals held. Names, addresses, descriptions and narratives excluded.",
+    "source": {
+      "bytes": 517229,
+      "etag": null,
+      "last_modified": null,
+      "report_sha256": "b15f58c544ff884b85a82fe5fcc0a775b2cf1f7e1f3a8a238e29bfba2eed99f2",
+      "report_url": "https://qcor.cms.gov/CORF_2567_Reports",
+      "retrieved_at": "2026-12-04T15:39:25.715696+00:00",
+      "sha256": "40f1330f31b378b5e2b170678cc333a4f4f609ac8a73412076cbc73024afd254",
+      "url": "https://qcor.cms.gov/downloadCORF2567"
+    },
+    "source_authority_present": false,
+    "source_id": "FS-030",
+    "source_observations": 1104,
+    "source_scoped_event_keys": 156,
+    "status": "FIELD_RECOVERY_QUALIFIED",
+    "survey_date_max": "2026-10-07",
+    "survey_date_min": "2018-01-15",
+    "unqualified_literal_counts": {
+      "survey_type": 29
+    }
+  }
+}
