@@ -19,7 +19,7 @@ BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517c
              "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60"}
 CANDIDATE_ASSETS={"product/index.html":"ced16688d86b0468f2afcda5d7a1524f2e462137eb0cecbd36bd89d8b0d11217",
                   "product/product.js":"32ad18d8d85a1aeeb0e78d6b33914e827658f51c3e7396712e9657498af1174d"}
-TEST_BLOB="0dc57ffe16d2d6be63409043d57d46915a94054a"
+TEST_BLOB="641df6ce33926c53a9a4e154f8eba13be1dc1ed8"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -84,7 +84,7 @@ def main():
                     for pack in ("cms-qcor-hospice","cms-qcor-hha-factual")),"full restored public packs")
         test=(ROOT/"scripts/test_greenfield_product.py").read_bytes()
         require(hashlib.sha1(("blob "+str(len(test))+"\0").encode()+test).hexdigest()==TEST_BLOB,
-                "exact previously qualified candidate test")
+                "exact candidate test including bounded 304 verification repair")
         scripts=root/"scripts"
         scripts.mkdir()
         (scripts/"test_greenfield_product.py").write_bytes(test)

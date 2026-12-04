@@ -8,23 +8,61 @@ parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
 HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+def verified_revalidated_asset(response,url,expected,*,warm,cold_verified,cdp,events,extras):
+    """Verify the actual cached response bytes for an observed local warm HTTP 304.
+
+    Never substitute a new network fetch, on-disk bytes, or an earlier cold digest
+    for the warm response. The cold proof and wire status are additional gates.
+    """
+    import base64
+    assert warm and cold_verified and cdp is not None,"304 without verified cold asset"
+    assert response.status==304 and response.url==url,"unexpected revalidation response"
+    request=response.request
+    assert request.redirected_from is None and request.redirected_to is None,"redirected revalidation"
+    assert request.headers.get("if-modified-since") or request.headers.get("if-none-match"),"missing cache validator"
+    matches=[e for e in events if e["response"]["url"]==url]
+    assert len(matches)==1,"ambiguous or missing browser response"
+    event=matches[0];network=event["response"];rid=event["requestId"]
+    assert network["status"] in (200,304) and not network.get("fromServiceWorker",False),"unexpected browser response source"
+    wire=[status for request_id,status in extras if request_id==rid]
+    assert wire==[304],"wire status does not establish one 304"
+    raw=cdp.send("Network.getResponseBody",{"requestId":rid})
+    body=base64.b64decode(raw["body"],validate=True) if raw["base64Encoded"] else raw["body"].encode("utf-8")
+    actual=hashlib.sha256(body).hexdigest()
+    assert actual==expected,"Stale revalidated browser asset "+url
+    return {"url":url,"wire_status":304,"browser_status":network["status"],"sha256":actual}
 def entry(browser,query):
     for attempt in range(30 if args.live else 1):
         ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
         responses=[];page.on("response",lambda r:responses.append(r))
         try:
+            cdp=None;network_events=[];wire_statuses=[];cold_verified=set();revalidated=[]
+            if not args.live:
+                asset_urls={BASE+p+"?v="+HASHES[p][:16] for p in ("product.css","client.css","product.js")}
+                cdp=ctx.new_cdp_session(page);cdp.send("Network.enable")
+                cdp.on("Network.responseReceived",lambda e:network_events.append(e) if e["response"]["url"] in asset_urls else None)
+                cdp.on("Network.responseReceivedExtraInfo",lambda e:wire_statuses.append((e["requestId"],e["statusCode"])))
             for warm in (False,True):
                 responses.clear()
+                network_events.clear();wire_statuses.clear()
                 response=page.reload(wait_until="load") if warm else page.goto(BASE+query+"#landscape",wait_until="load",timeout=30000)
                 assert response and response.status==200 and hashlib.sha256(response.body()).hexdigest()==HASHES["index.html"],"Stale independent frontend HTML"
                 page.locator('main[data-ready="landscape"]').wait_for(timeout=30000)
                 for path in ("product.css","client.css","product.js"):
                     url=BASE+path+"?v="+HASHES[path][:16]
                     found=[r for r in responses if r.url==url]
-                    assert found and hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
+                    assert found,"Missing browser asset "+path
+                    if not args.live and found[-1].status==304:
+                        revalidated.append(verified_revalidated_asset(found[-1],url,HASHES[path],warm=warm,
+                            cold_verified=path in cold_verified,cdp=cdp,events=network_events,extras=wire_statuses))
+                    else:
+                        assert hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
+                        if not warm:cold_verified.add(path)
                 assert page.get_by_text("Facility intelligence workspace",exact=True).count()==1
                 assert page.locator('a[href="../#overview"]').count()==0
-            return {"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
+            result={"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
+            if revalidated:result["cache_revalidated_assets"]=revalidated
+            return result
         except Exception:
             if not args.live or attempt==29:raise
             time.sleep(5)

@@ -1,0 +1,35 @@
+{
+  "status": "REPRODUCED_LOCAL_WARM_304_AND_ACTUAL_CACHED_BYTES_VERIFIED",
+  "scope": "Exact candidate restored-runtime diagnostic, not production acceptance",
+  "source_commit": "a553076f936a40a6b386b6ad90084cc629e109d4",
+  "workflow_run": 47418004758,
+  "job": 145338759771,
+  "artifact": {
+    "id": 15885610286,
+    "bytes": 2409,
+    "sha256": "8c77043262cf6733a8edbaff18113ea1efa4e92781cf1bc3c07b538c8789dc13",
+    "observation_json_sha256": "65339aba2163be29a52ef42132ff43fc0984e871466d201e935bb90ea00b540e",
+    "restored_receipt_json_sha256": "208041dde4bd77df34e9993a44683754c3acc72b1e09bc7c3a4f0c4699d155e7"
+  },
+  "base_source_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+  "public_runtime_packs": 25,
+  "runtime_files": 3762,
+  "unchanged_runtime_files": 3760,
+  "candidate_asset_sha256": {
+    "product/index.html": "ced16688d86b0468f2afcda5d7a1524f2e462137eb0cecbd36bd89d8b0d11217",
+    "product/product.js": "32ad18d8d85a1aeeb0e78d6b33914e827658f51c3e7396712e9657498af1174d"
+  },
+  "cases": 8,
+  "ordinary_utm_cold_warm": true,
+  "warm_product_js_304_cases": 4,
+  "warm_304_playwright_body_unavailable_cases": 4,
+  "cdp_warm_product_js_exact_body_cases": 2,
+  "cdp_all_exact_body_cases": 16,
+  "actual_redirect_chains": 0,
+  "original_test_blob": "0dc57ffe16d2d6be63409043d57d46915a94054a",
+  "corrected_candidate_test_blob": "641df6ce33926c53a9a4e154f8eba13be1dc1ed8",
+  "full_restored_gate_executed": false,
+  "public_promotion": false,
+  "repair_scope": "Local warm exact URL 304 only; cold body verified, one conditional wire 304, no redirect, actual CDP cached response body exact SHA-256. Ordinary live response checks unchanged.",
+  "remaining": "Exact corrected general and full seven-width restored qualification plus independent screenshot review, then guarded promotion if no conflict."
+}
