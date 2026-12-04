@@ -3,7 +3,17 @@
 .masthead nav{gap:clamp(12px,1.25vw,24px);overflow-x:auto;scrollbar-width:thin;justify-content:flex-start}
 .masthead nav a{flex:none;font-size:.86rem}
 @media(min-width:1380px){.masthead nav{justify-content:center}}
-@media(max-width:1000px){.masthead nav{gap:18px;min-height:44px}}
+/* Keep all seven workspaces visible instead of clipping the horizontal strip.
+   Wide desktop masthead and all content, route and data styles stay unchanged. */
+@media(min-width:1001px) and (max-width:1379px){
+  .masthead{grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding-top:12px}
+  .masthead nav{grid-column:1/-1;grid-row:2}
+  .masthead .edition{grid-column:2;grid-row:1}
+}
+@media(max-width:1379px){
+  .masthead nav{flex-wrap:wrap;overflow:visible;gap:0 clamp(12px,1.5vw,20px);justify-content:flex-start;align-items:center;min-height:44px}
+  .masthead nav a{min-height:44px}
+}
 .client-status{font-size:.78rem}
 .client-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;gap:clamp(22px,4vw,64px);background:var(--dark);color:var(--paper);border-radius:14px;padding:clamp(24px,4vw,64px)}
 .client-hero-intro{display:grid;gap:16px;min-width:0}

@@ -494,7 +494,17 @@ try:
                     const footer=document.querySelector("footer");
                     const a=main.getBoundingClientRect(),b=footer.getBoundingClientRect();
                     const s=getComputedStyle(main);
+                    const nav=document.querySelector("#primary");
+                    const nr=nav.getBoundingClientRect();
+                    const links=[...nav.querySelectorAll("a[href]")];
+                    const bounds=links.map(link=>{
+                        const r=link.getBoundingClientRect();
+                        return {href:link.getAttribute("href"),left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+                    });
                     return {viewport:w,main_width:a.width,main_left:a.left,main_right:a.right,
+                            primary_nav_links:bounds.length,primary_nav_client_width:nav.clientWidth,primary_nav_scroll_width:nav.scrollWidth,
+                            primary_nav_clipped_links:bounds.filter(r=>r.width<=0||r.height<=0||r.left<Math.max(0,nr.left)-1||r.right>Math.min(w,nr.right)+1||r.top<nr.top-1||r.bottom>nr.bottom+1).map(r=>r.href),
+                            primary_nav_min_link_height:Math.min(...bounds.map(r=>r.height)),
                             footer_width:b.width,footer_left:b.left,footer_right:b.right,
                             padding_left:parseFloat(s.paddingLeft),padding_right:parseFloat(s.paddingRight)};
                 }""")
@@ -503,6 +513,11 @@ try:
                 assert abs(geometry["main_left"])<=1 and abs(geometry["footer_left"])<=1,geometry
                 assert abs(geometry["main_right"]-geometry["viewport"])<=1,geometry
                 assert abs(geometry["footer_right"]-geometry["viewport"])<=1,geometry
+                assert geometry["primary_nav_links"]==7,geometry
+                assert geometry["primary_nav_scroll_width"]<=geometry["primary_nav_client_width"]+1,geometry
+                assert not geometry["primary_nav_clipped_links"],geometry
+                if width<=1379:
+                    assert geometry["primary_nav_min_link_height"]>=43.5,geometry
                 if width>=1920:
                     assert geometry["padding_left"]==48 and geometry["padding_right"]==48,geometry
                 layout_checks.append({"width":width,"view":view,**geometry})
