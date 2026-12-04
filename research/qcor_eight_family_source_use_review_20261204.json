@@ -234,5 +234,59 @@
     "Current and historical program scope must be qualified separately. Do not infer state agency from survey type, tag, program, registry match or missing field.",
     "No narratives, correction plans, identifying patient or surveyor information, withheld literal values, inferred current compliance, or property relationships admitted. Preserve all old holds.",
     "No source reacquisition, Azure writes, production change, or new public dataset."
-  ]
+  ],
+  "independent_followup": {
+    "date": "2026-12-04",
+    "reviewed_candidate": "0c22857bdcc06d8c0ea1c9c2122105374ac12491",
+    "reviewed_main": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+    "native_receipt_crosscheck": {
+      "families": 8,
+      "git_blob_matches": 8,
+      "source_sha256_matches": 8,
+      "manifest_sha256_matches": 8,
+      "population_matches": 8,
+      "common_projected_field_count": 15,
+      "source_observations": 476550,
+      "authority_fields": 0,
+      "public_admitted_observations": 0,
+      "scope": "Independent repository receipt reconciliation, not underlying private payload restoration or fresh artifact-byte verification."
+    },
+    "report_scope": {
+      "icf": {
+        "url": "https://qcor.cms.gov/ICF-IID_2567_Reports?page=1",
+        "observed_default_report_records": 61445,
+        "authority_column_or_filter_visible": false
+      },
+      "prtf": {
+        "url": "https://qcor.cms.gov/PRTF_2567_Reports",
+        "observed_default_report_records": 435,
+        "authority_column_or_filter_visible": false
+      },
+      "limitation": "Observed current public report screen default counts exclude deficiency-free surveys; not counts of archived source observations, not exact edition reconciliation. ICF provider-report migration disclaimer is on a separate report page; cannot be applied to 2567 extract without proof. No workbook or narrative downloads."
+    },
+    "iqies_manual": {
+      "url": "https://qtso.cms.gov/system/files/qtso/S%20and%20C%20User%20Manual%20-%20Manage%20a%20Survey%20v2.9%20FINAL%2010.30.26_508.pdf",
+      "version": "2.9",
+      "date": "2026-10-30",
+      "visually_inspected_printed_pages": [
+        23,
+        24,
+        25,
+        26,
+        28,
+        33
+      ],
+      "findings": [
+        "Survey categories and regulation sets distinguish federal and state scope; neither is necessarily survey-performing authority.",
+        "New iQIES H and L survey identifiers encode health/life-safety type; visit suffix is sequence, not correction or survey authority. Do not apply to legacy CASPER identifiers without separate qualification.",
+        "Federal monitoring survey has distinct restricted CMS/state permissions; public manual is not public access to underlying authority records.",
+        "Hospital provider transplant section explicitly distinguishes program type, survey location mode, status and approval date. This does not establish an exact published historical host crosswalk."
+      ],
+      "next_evidence": "Seek publisher-documented public event authority/inclusion scope for exact ICF-IID and PRTF 2567 extracts, not generic program or survey category labels. If a permitted event-level source is established, qualify exact provider namespace, state, event ID, date, edition, authority and conflict/missingness before any admission; no private iQIES access or guessed endpoint."
+    },
+    "public_holds_unchanged": true,
+    "guard_run": 47377165884,
+    "guard_live_status_at_review": "in_progress",
+    "next_register_action": "Consolidate this receipt into rolling status after active guard clears and dependency-ordered #568/#569 reconciliation. Do not alter qualified #568 head to record this independent review."
+  }
 }
