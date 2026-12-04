@@ -1,0 +1,504 @@
+{
+  "format_version": 1,
+  "status": "INDEPENDENT_ARTIFACT_RECONCILED",
+  "source_commit": "66be7f8358713328eb3d4f59051e6f98a0b72404",
+  "workflow_run": 47351166048,
+  "jobs": {
+    "qualify": 145103663931,
+    "archive": 145103910364,
+    "readback": 145106233862
+  },
+  "all_jobs_pass": true,
+  "archive_artifact": {
+    "id": 15850089815,
+    "bytes": 2485,
+    "sha256": "49d4d9207b4151f6a088f62ecc7e0d8d7afa92ff531c61321b8e3eaaed049829",
+    "json_sha256": "d3637f3f92a2ee52b6855d86b75c36866a1260418d8e2fc830805f5d2a93de3c"
+  },
+  "readback_artifact": {
+    "id": 15850404921,
+    "bytes": 2487,
+    "sha256": "165b4a5a7ee1dbc0311072a1102988a74f3d8abaa4100e49dc0cd78782175fc2",
+    "json_sha256": "f05f8791075bc9d1883c69725fbcf6001345126b79b0af641b94a038445c9d0f"
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_parity": true,
+  "independent_log_json_byte_parity": true,
+  "independent_source_qualification_field_parity": true,
+  "receipt_sha256": "7a4ce1439a6e6e99bd4fee20b2809da4c70dfcd13fb9accbcc1070ab7b132866",
+  "archive": {
+    "independent_sqlite_reconciliation": true,
+    "public_promotion": false,
+    "publisher_downloads": 1,
+    "receipt": {
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+      "base_release": "bootstrap-45845760984-1",
+      "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+      "files": [
+        {
+          "bytes": 962560,
+          "path": "projection.sqlite3",
+          "sha256": "2cc3591a0840608a0169702239b0fbd22c9037434f125c8dfd6afccbb6e1046a"
+        },
+        {
+          "bytes": 5666,
+          "path": "audit.json",
+          "sha256": "d462c0a730c41db7918b877649d9bf3550dd30192642019507aa7eacff6a1086"
+        }
+      ],
+      "format_version": 1,
+      "inventory": {
+        "files": 2,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 2
+        }
+      },
+      "key": "cms-qcor-transplant-structured-fields",
+      "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-transplant-structured-fields/v1/b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f/files",
+      "projector_version": 1,
+      "public_promotion": false,
+      "publisher": {
+        "bytes": 4104336,
+        "etag": null,
+        "kind": "cms-qcor-transplant-structured-fields",
+        "last_modified": null,
+        "prior_delivery_release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+        "prior_workbook_sha256": "fd21478cc1952c97846dbb131c71d19385cbbff8d5f8ea2bafb3570674737a43",
+        "projected_rows_sha256": "f49ce42129c40a448a0fa416493f1ed07aa2936e5967b84ca5e3d5178ba286ca",
+        "qualification_job": 145093976081,
+        "qualification_run": 47348376499,
+        "reduced_rows_sha256": "dcffd132d3b6049c34db3b5e90db9dca145762b8cd81a5a4f45ba67ca6e28c32",
+        "report_sha256": "a7d2d8da627059dcf2c7012470c30c326c81ff5feb55cf625e1841af17c28d04",
+        "report_url": "https://qcor.cms.gov/Transplant_2567_Reports",
+        "retrieved_at": "2026-12-04T14:12:55.692883+00:00",
+        "sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+        "source_use_scope": "Minimal private factual projection; public reuse pending",
+        "source_workbook_retained": false,
+        "url": "https://qcor.cms.gov/downloadTransplant2567"
+      },
+      "reuse_review": "pending",
+      "sha256_readback": true,
+      "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+      "status": "COMPLETE",
+      "summary": {
+        "association_status": "separate_registry_crosswalk_required",
+        "confirmed_property_links": 0,
+        "confirmed_provider_links": 0,
+        "correction_fields_present": false,
+        "distinct_provider_keys": 263,
+        "distinct_reported_ccn_state_contexts": 263,
+        "enriched_row_kinds": {
+          "memo": 1023,
+          "nonmemo_tag": 5532,
+          "unresolved_tag_kind": 79
+        },
+        "field_presence": {
+          "deficiency_tag": {
+            "retained": 6634
+          },
+          "enriched_row_kind": {
+            "retained": 6634
+          },
+          "reported_ccn": {
+            "retained": 6634
+          },
+          "reported_state": {
+            "retained": 6634
+          },
+          "row_kind": {
+            "retained": 6634
+          },
+          "source_ordinal": {
+            "retained": 6634
+          },
+          "state_status": {
+            "retained": 6634
+          },
+          "survey_date": {
+            "retained": 6634
+          },
+          "survey_event": {
+            "retained": 6634
+          },
+          "survey_type": {
+            "null": 234,
+            "retained": 6400
+          },
+          "survey_type_status": {
+            "retained": 6634
+          },
+          "tag_type": {
+            "retained": 6634
+          },
+          "tag_type_status": {
+            "retained": 6634
+          }
+        },
+        "field_status": {
+          "reported_state": {
+            "qualified_postal_code": 6634
+          },
+          "survey_type": {
+            "recognized_literal": 6400,
+            "unqualified_literal": 234
+          },
+          "tag_type": {
+            "recognized_literal": 6634
+          }
+        },
+        "historical_reduced_comparison": {
+          "exact_reduced_tuple_multiset_overlap": 6634,
+          "new_observations": 6634,
+          "new_only_tuple_occurrences": 0,
+          "new_reduced_rows_sha256": "dcffd132d3b6049c34db3b5e90db9dca145762b8cd81a5a4f45ba67ca6e28c32",
+          "prior_observations": 6634,
+          "prior_only_tuple_occurrences": 0,
+          "prior_reduced_rows_sha256": "dcffd132d3b6049c34db3b5e90db9dca145762b8cd81a5a4f45ba67ca6e28c32",
+          "same_ordinal_reduced_tuple_matches": 6634,
+          "same_raw_workbook": false,
+          "same_reduced_ordinal_population": true
+        },
+        "limits": "Private exact source observations, not unique inspections, physical properties or current compliance. Preserve distinct source editions, normalized reported keys and explicit unknown states. No inferred survey authority, confirmed provider relationship, names, addresses, descriptions, narratives, correction or public approval.",
+        "names_addresses_narratives_retained": 0,
+        "projected_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "reported_state",
+          "state_status",
+          "survey_type",
+          "survey_type_status",
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "row_kind",
+          "enriched_row_kind"
+        ],
+        "projected_rows_sha256": "f49ce42129c40a448a0fa416493f1ed07aa2936e5967b84ca5e3d5178ba286ca",
+        "public_promotion": false,
+        "recognized_literals": {
+          "survey_type": {
+            "Complaint": 518,
+            "Standard": 5882
+          },
+          "tag_type": {
+            "Condition": 604,
+            "Element": 2939,
+            "Memo": 1023,
+            "N/A": 79,
+            "Standard": 1989
+          }
+        },
+        "reduced_rows_sha256": "dcffd132d3b6049c34db3b5e90db9dca145762b8cd81a5a4f45ba67ca6e28c32",
+        "reported_state_counts": {
+          "AL": 6,
+          "AR": 82,
+          "AZ": 90,
+          "CA": 632,
+          "CO": 92,
+          "CT": 57,
+          "DC": 79,
+          "DE": 20,
+          "FL": 264,
+          "GA": 130,
+          "HI": 10,
+          "IA": 54,
+          "IL": 281,
+          "IN": 79,
+          "KS": 30,
+          "KY": 81,
+          "LA": 119,
+          "MA": 246,
+          "MD": 82,
+          "ME": 56,
+          "MI": 226,
+          "MN": 116,
+          "MO": 218,
+          "MS": 44,
+          "NC": 145,
+          "ND": 60,
+          "NE": 27,
+          "NH": 23,
+          "NJ": 218,
+          "NM": 73,
+          "NV": 18,
+          "NY": 419,
+          "OH": 280,
+          "OK": 161,
+          "OR": 82,
+          "PA": 438,
+          "PR": 24,
+          "RI": 58,
+          "SC": 56,
+          "SD": 22,
+          "TN": 196,
+          "TX": 713,
+          "UT": 22,
+          "VA": 187,
+          "VT": 15,
+          "WA": 138,
+          "WI": 143,
+          "WV": 22
+        },
+        "row_kinds": {
+          "memo": 1023,
+          "nonmemo_tag": 5611
+        },
+        "source_authority_present": false,
+        "source_observations": 6634,
+        "source_scoped_event_keys": 1033,
+        "stored_rows": 6634,
+        "survey_date_max": "2026-09-02",
+        "survey_date_min": "2010-01-12",
+        "unqualified_literal_counts": {
+          "survey_type": 234
+        }
+      },
+      "total_bytes": 968226
+    },
+    "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+    "status": "PASS"
+  },
+  "independent_readback": {
+    "independent_sqlite_reconciliation": true,
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "receipt": {
+      "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+      "base_release": "bootstrap-45845760984-1",
+      "domain": "FACILITYSIGNAL_PRIVATE_SOURCE",
+      "files": [
+        {
+          "bytes": 962560,
+          "path": "projection.sqlite3",
+          "sha256": "2cc3591a0840608a0169702239b0fbd22c9037434f125c8dfd6afccbb6e1046a"
+        },
+        {
+          "bytes": 5666,
+          "path": "audit.json",
+          "sha256": "d462c0a730c41db7918b877649d9bf3550dd30192642019507aa7eacff6a1086"
+        }
+      ],
+      "format_version": 1,
+      "inventory": {
+        "files": 2,
+        "folder_markers": 0,
+        "list_head_etag_relations": {
+          "different": 0,
+          "exact": 0,
+          "quote_only": 2
+        }
+      },
+      "key": "cms-qcor-transplant-structured-fields",
+      "payload_prefix": "CMS Facility Demo/source-releases/cms-qcor-transplant-structured-fields/v1/b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f/files",
+      "projector_version": 1,
+      "public_promotion": false,
+      "publisher": {
+        "bytes": 4104336,
+        "etag": null,
+        "kind": "cms-qcor-transplant-structured-fields",
+        "last_modified": null,
+        "prior_delivery_release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+        "prior_workbook_sha256": "fd21478cc1952c97846dbb131c71d19385cbbff8d5f8ea2bafb3570674737a43",
+        "projected_rows_sha256": "f49ce42129c40a448a0fa416493f1ed07aa2936e5967b84ca5e3d5178ba286ca",
+        "qualification_job": 145093976081,
+        "qualification_run": 47348376499,
+        "reduced_rows_sha256": "dcffd132d3b6049c34db3b5e90db9dca145762b8cd81a5a4f45ba67ca6e28c32",
+        "report_sha256": "a7d2d8da627059dcf2c7012470c30c326c81ff5feb55cf625e1841af17c28d04",
+        "report_url": "https://qcor.cms.gov/Transplant_2567_Reports",
+        "retrieved_at": "2026-12-04T14:12:55.692883+00:00",
+        "sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+        "source_use_scope": "Minimal private factual projection; public reuse pending",
+        "source_workbook_retained": false,
+        "url": "https://qcor.cms.gov/downloadTransplant2567"
+      },
+      "reuse_review": "pending",
+      "sha256_readback": true,
+      "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+      "status": "COMPLETE",
+      "summary": {
+        "association_status": "separate_registry_crosswalk_required",
+        "confirmed_property_links": 0,
+        "confirmed_provider_links": 0,
+        "correction_fields_present": false,
+        "distinct_provider_keys": 263,
+        "distinct_reported_ccn_state_contexts": 263,
+        "enriched_row_kinds": {
+          "memo": 1023,
+          "nonmemo_tag": 5532,
+          "unresolved_tag_kind": 79
+        },
+        "field_presence": {
+          "deficiency_tag": {
+            "retained": 6634
+          },
+          "enriched_row_kind": {
+            "retained": 6634
+          },
+          "reported_ccn": {
+            "retained": 6634
+          },
+          "reported_state": {
+            "retained": 6634
+          },
+          "row_kind": {
+            "retained": 6634
+          },
+          "source_ordinal": {
+            "retained": 6634
+          },
+          "state_status": {
+            "retained": 6634
+          },
+          "survey_date": {
+            "retained": 6634
+          },
+          "survey_event": {
+            "retained": 6634
+          },
+          "survey_type": {
+            "null": 234,
+            "retained": 6400
+          },
+          "survey_type_status": {
+            "retained": 6634
+          },
+          "tag_type": {
+            "retained": 6634
+          },
+          "tag_type_status": {
+            "retained": 6634
+          }
+        },
+        "field_status": {
+          "reported_state": {
+            "qualified_postal_code": 6634
+          },
+          "survey_type": {
+            "recognized_literal": 6400,
+            "unqualified_literal": 234
+          },
+          "tag_type": {
+            "recognized_literal": 6634
+          }
+        },
+        "historical_reduced_comparison": {
+          "exact_reduced_tuple_multiset_overlap": 6634,
+          "new_observations": 6634,
+          "new_only_tuple_occurrences": 0,
+          "new_reduced_rows_sha256": "dcffd132d3b6049c34db3b5e90db9dca145762b8cd81a5a4f45ba67ca6e28c32",
+          "prior_observations": 6634,
+          "prior_only_tuple_occurrences": 0,
+          "prior_reduced_rows_sha256": "dcffd132d3b6049c34db3b5e90db9dca145762b8cd81a5a4f45ba67ca6e28c32",
+          "same_ordinal_reduced_tuple_matches": 6634,
+          "same_raw_workbook": false,
+          "same_reduced_ordinal_population": true
+        },
+        "limits": "Private exact source observations, not unique inspections, physical properties or current compliance. Preserve distinct source editions, normalized reported keys and explicit unknown states. No inferred survey authority, confirmed provider relationship, names, addresses, descriptions, narratives, correction or public approval.",
+        "names_addresses_narratives_retained": 0,
+        "projected_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "reported_state",
+          "state_status",
+          "survey_type",
+          "survey_type_status",
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "row_kind",
+          "enriched_row_kind"
+        ],
+        "projected_rows_sha256": "f49ce42129c40a448a0fa416493f1ed07aa2936e5967b84ca5e3d5178ba286ca",
+        "public_promotion": false,
+        "recognized_literals": {
+          "survey_type": {
+            "Complaint": 518,
+            "Standard": 5882
+          },
+          "tag_type": {
+            "Condition": 604,
+            "Element": 2939,
+            "Memo": 1023,
+            "N/A": 79,
+            "Standard": 1989
+          }
+        },
+        "reduced_rows_sha256": "dcffd132d3b6049c34db3b5e90db9dca145762b8cd81a5a4f45ba67ca6e28c32",
+        "reported_state_counts": {
+          "AL": 6,
+          "AR": 82,
+          "AZ": 90,
+          "CA": 632,
+          "CO": 92,
+          "CT": 57,
+          "DC": 79,
+          "DE": 20,
+          "FL": 264,
+          "GA": 130,
+          "HI": 10,
+          "IA": 54,
+          "IL": 281,
+          "IN": 79,
+          "KS": 30,
+          "KY": 81,
+          "LA": 119,
+          "MA": 246,
+          "MD": 82,
+          "ME": 56,
+          "MI": 226,
+          "MN": 116,
+          "MO": 218,
+          "MS": 44,
+          "NC": 145,
+          "ND": 60,
+          "NE": 27,
+          "NH": 23,
+          "NJ": 218,
+          "NM": 73,
+          "NV": 18,
+          "NY": 419,
+          "OH": 280,
+          "OK": 161,
+          "OR": 82,
+          "PA": 438,
+          "PR": 24,
+          "RI": 58,
+          "SC": 56,
+          "SD": 22,
+          "TN": 196,
+          "TX": 713,
+          "UT": 22,
+          "VA": 187,
+          "VT": 15,
+          "WA": 138,
+          "WI": 143,
+          "WV": 22
+        },
+        "row_kinds": {
+          "memo": 1023,
+          "nonmemo_tag": 5611
+        },
+        "source_authority_present": false,
+        "source_observations": 6634,
+        "source_scoped_event_keys": 1033,
+        "stored_rows": 6634,
+        "survey_date_max": "2026-09-02",
+        "survey_date_min": "2010-01-12",
+        "unqualified_literal_counts": {
+          "survey_type": 234
+        }
+      },
+      "total_bytes": 968226
+    },
+    "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+    "status": "PASS"
+  },
+  "public_promotion": false
+}
