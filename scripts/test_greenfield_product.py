@@ -778,6 +778,51 @@ try:
             page.locator('tbody input[type=checkbox]').nth(0).check()
             page.locator('tbody input[type=checkbox]').nth(1).check()
             page.get_by_role("button",name="Compare selected").click();ready("compare");capture("compare")
+            # Canonical saved-list scope and exact legacy-compatible CSV, without mutating storage.
+            page.goto(BASE+"#portfolio");ready("portfolio")
+            original_storage=page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")
+            original_saved=json.loads(original_storage)
+            portfolio=page.locator("#portfolio-list")
+            portfolio.locator('select[name=source]').select_option("hospital")
+            portfolio.locator('select[name=state]').select_option("AZ")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert page.get_by_text("1 of 41 saved records",exact=True).count()==1
+            assert portfolio.locator("tbody tr").count()==1
+            expected_saved=[r for r in original_saved if r["source"]=="hospital" and r["state"]=="AZ"]
+            with page.expect_download() as dl:portfolio.get_by_role("button",name="Export filtered portfolio CSV",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                reader=csv.DictReader(f);scoped_rows=list(reader)
+                assert reader.fieldnames==["source","source_identifier","reported_name_at_save","reported_state","saved_source_release","current_published_release","evidence_scope"]
+            assert scoped_rows==[{"source":r["source"],"source_identifier":r["ccn"],"reported_name_at_save":r["name"],"reported_state":r["state"],"saved_source_release":r["release"],"current_published_release":"2026-11-12","evidence_scope":"Saved public source record; not a unique property or an inferred ownership relationship"} for r in expected_saved]
+            with page.expect_download() as dl:portfolio.get_by_role("button",name="Export saved list",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:scoped_list=list(csv.DictReader(f))
+            assert scoped_list==[{"source":r["source"],"state":r["state"],"ccn":r["ccn"],"reported_name":r["name"],"saved_release":r["release"]} for r in expected_saved]
+            capture("portfolio-filtered")
+            portfolio.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
+            assert page.get_by_text("1 of 1 exact published source records resolved",exact=False).count()==1
+            page.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
+            assert portfolio.locator('select[name=source]').input_value()=="hospital"
+            assert portfolio.locator('select[name=state]').input_value()=="AZ"
+            assert portfolio.locator("tbody tr").count()==1
+            portfolio.locator('select[name=source]').select_option("nursing")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert portfolio.locator("tbody tr").count()==40
+            portfolio.locator('tbody input[type=checkbox]').nth(0).check()
+            portfolio.locator('tbody input[type=checkbox]').nth(1).check()
+            portfolio.get_by_role("button",name="Compare selected").click();ready("compare")
+            page.get_by_role("link",name="Back to portfolio",exact=True).click();ready("portfolio")
+            assert portfolio.locator('select[name=source]').input_value()=="nursing"
+            assert portfolio.locator('select[name=state]').input_value()=="AZ"
+            portfolio.locator('select[name=state]').select_option("AK")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert portfolio.get_by_text("No saved records match these filters.",exact=True).count()==1
+            assert portfolio.get_by_role("button",name="Compare selected").is_disabled()
+            capture("portfolio-empty-scope")
+            portfolio.get_by_role("link",name="Reset portfolio filters").click();ready("portfolio")
+            assert portfolio.locator("tbody tr").count()==41
+            assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
+            page.goto(BASE+"#portfolio?state=INVALID");ready("error")
+            assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
             page.goto(BASE+"#directory?source=nursing&min=100&reported=known&sort=capacity_desc");ready("directory")
             data=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
             expected=[r for r in data if str(r["capacity"]).strip().isdigit() and int(r["capacity"])>=100]

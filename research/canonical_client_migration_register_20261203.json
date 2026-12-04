@@ -73,7 +73,8 @@
       "legacy": "saved-portfolio",
       "product": "portfolio",
       "status": "PARTIAL",
-      "gap": "Same storage key; legacy filters and historical bookmarks"
+      "gap": "Candidate adds exact category/jurisdiction filters, scoped existing and legacy-schema CSV, and preserves scope across evidence/compare. Candidate and actual production acceptance pending; historical bookmarks, legacy return routes and remaining parity open.",
+      "candidate_scope": "PORTFOLIO_SCOPE_EXPORT_PARITY_CANDIDATE"
     },
     {
       "legacy": "portfolio-evidence",
