@@ -1,0 +1,245 @@
+{
+  "format_version": 1,
+  "source_commit": "b8bf49150aa7d04e96d0d69845197690ff57c5a3",
+  "workflow_run": 47237679171,
+  "job_id": 144721421312,
+  "artifact": {
+    "id": 15789613622,
+    "bytes": 1881,
+    "sha256": "1e9bb2e2f0ef94260770898f6518417d1be0605f5244bab53819bb588810ce47",
+    "independently_rehashed": true
+  },
+  "result": {
+    "azure_writes": 0,
+    "manifest_sha256": "5f9b09fa60bec68d849215a0a2fd01cb89893220a4664b1e483079fa03cb2243",
+    "projected_fields": [
+      "source_ordinal",
+      "state_code",
+      "reported_state",
+      "reported_ccn_status",
+      "qualified_ccn_literal",
+      "source_context",
+      "survey_authority",
+      "survey_type",
+      "survey_type_status",
+      "survey_date",
+      "survey_event",
+      "survey_event_status",
+      "deficiency_tag",
+      "deficiency_tag_status",
+      "reported_tag_level",
+      "reported_tag_level_status",
+      "reported_ij",
+      "reported_ij_status",
+      "reported_certification",
+      "reported_certification_status",
+      "reported_cfr",
+      "reported_cfr_status",
+      "reported_visit",
+      "reported_visit_status",
+      "enriched_row_kind",
+      "disclosure_review_state",
+      "directory_association_state",
+      "directory_candidate",
+      "registry_association_state",
+      "registry_candidate_ordinal"
+    ],
+    "public_promotion": false,
+    "publisher_downloads": 0,
+    "retained_public_rows": 0,
+    "row_artifacts_uploaded": false,
+    "scope": "Posted HHA October 2021–September 2026 source observations; historical structured review only. Preserve every observation including unmatched and unresolved findings. HHA AO eligibility is not a blanket redistribution approval. No patient/provider names, addresses, narratives, generic descriptions, unqualified identifier literals, inferred correction, present compliance or physical property links. State-agency-only visit and certification values retained within source scope.",
+    "shard_bytes": 80735603,
+    "shards": 55,
+    "source_observations": 134770,
+    "source_sha256": "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56",
+    "status": "HHA_NATIVE_FACTUAL_PACK_CANDIDATE_QUALIFIED",
+    "summary": {
+      "directory_association_states": {
+        "hha_directory_candidate": 118557,
+        "no_hha_directory_candidate": 9178,
+        "reported_state_prefix_conflict": 10,
+        "unqualified_ccn_shape_or_prefix": 2414,
+        "unqualified_reported_ccn": 4611
+      },
+      "disclosure_review_states": {
+        "posted_ao_hha_factual_review_candidate": 74969,
+        "posted_sa_factual_review_candidate": 59801
+      },
+      "field_presence": {
+        "deficiency_tag": {
+          "null": 8021,
+          "retained": 126749
+        },
+        "deficiency_tag_status": {
+          "retained": 134770
+        },
+        "directory_association_state": {
+          "retained": 134770
+        },
+        "directory_candidate": {
+          "retained": 134770
+        },
+        "disclosure_review_state": {
+          "retained": 134770
+        },
+        "enriched_row_kind": {
+          "retained": 134770
+        },
+        "qualified_ccn_literal": {
+          "null": 7035,
+          "retained": 127735
+        },
+        "registry_association_state": {
+          "retained": 134770
+        },
+        "registry_candidate_ordinal": {
+          "null": 7109,
+          "retained": 127661
+        },
+        "reported_ccn_status": {
+          "retained": 134770
+        },
+        "reported_certification": {
+          "null": 74969,
+          "retained": 59801
+        },
+        "reported_certification_status": {
+          "retained": 134770
+        },
+        "reported_cfr": {
+          "null": 34331,
+          "retained": 100439
+        },
+        "reported_cfr_status": {
+          "retained": 134770
+        },
+        "reported_ij": {
+          "null": 7187,
+          "retained": 127583
+        },
+        "reported_ij_status": {
+          "retained": 134770
+        },
+        "reported_state": {
+          "retained": 134770
+        },
+        "reported_tag_level": {
+          "null": 26503,
+          "retained": 108267
+        },
+        "reported_tag_level_status": {
+          "retained": 134770
+        },
+        "reported_visit": {
+          "null": 74969,
+          "retained": 59801
+        },
+        "reported_visit_status": {
+          "retained": 134770
+        },
+        "source_context": {
+          "retained": 134770
+        },
+        "source_ordinal": {
+          "retained": 134770
+        },
+        "state_code": {
+          "retained": 134770
+        },
+        "survey_authority": {
+          "retained": 134770
+        },
+        "survey_date": {
+          "retained": 134770
+        },
+        "survey_event": {
+          "retained": 134770
+        },
+        "survey_event_status": {
+          "retained": 134770
+        },
+        "survey_type": {
+          "null": 11451,
+          "retained": 123319
+        },
+        "survey_type_status": {
+          "retained": 134770
+        }
+      },
+      "projected_rows_sha256": "d0e6b615d9e9183f166d95d34730460454ae78192483cd3e04e58aeb1088fbfa",
+      "registry_association_states": {
+        "iqies_hha_registry_candidate": 127661,
+        "no_iqies_candidate": 73,
+        "registry_type_mismatch": 1,
+        "reported_state_prefix_conflict": 10,
+        "unqualified_ccn_shape_or_prefix": 2414,
+        "unqualified_reported_ccn": 4611
+      },
+      "row_kinds": {
+        "memo": 21740,
+        "no_tag_reported": 7880,
+        "nonmemo_tag": 86386,
+        "unresolved_tag_kind": 18764
+      },
+      "source_observations": 134770,
+      "state_observations": {
+        "AK": 162,
+        "AL": 1340,
+        "AR": 629,
+        "AZ": 1577,
+        "CA": 29669,
+        "CO": 2239,
+        "CT": 736,
+        "DC": 284,
+        "DE": 308,
+        "FL": 14989,
+        "GA": 1365,
+        "GU": 11,
+        "HI": 63,
+        "IA": 1830,
+        "ID": 549,
+        "IL": 6804,
+        "IN": 7661,
+        "KS": 938,
+        "KY": 358,
+        "LA": 1572,
+        "MA": 3338,
+        "MD": 550,
+        "ME": 133,
+        "MI": 6356,
+        "MN": 2198,
+        "MO": 2535,
+        "MP": 3,
+        "MS": 345,
+        "MT": 315,
+        "NC": 2131,
+        "ND": 107,
+        "NE": 618,
+        "NH": 202,
+        "NJ": 484,
+        "NM": 819,
+        "NV": 2575,
+        "NY": 2008,
+        "OH": 5867,
+        "OK": 3287,
+        "OR": 544,
+        "PA": 4701,
+        "PR": 508,
+        "RI": 458,
+        "SC": 556,
+        "SD": 173,
+        "TN": 1239,
+        "TX": 13641,
+        "UT": 502,
+        "VA": 2725,
+        "VI": 19,
+        "VT": 70,
+        "WA": 678,
+        "WI": 1175,
+        "WV": 504,
+        "WY": 322
+      }
+    }
+  }
+}

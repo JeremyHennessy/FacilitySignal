@@ -3,12 +3,20 @@ on:
   pull_request:
     paths:
       - scripts/build_regulatory_pages_bundle.py
+      - scripts/hospice_public_admission.py
+      - tests/test_regulatory_pages_hospice_admission.py
+      - research/qcor_hospice_public_admission_20261204.json
+      - research/qcor_hospice_private_delivery_receipt_20261204.json
       - tests/test_regulatory_pages_bundle.py
       - .github/workflows/regulatory-blob-pages-rehearsal.yml
   push:
     branches: [main]
     paths:
       - scripts/build_regulatory_pages_bundle.py
+      - scripts/hospice_public_admission.py
+      - tests/test_regulatory_pages_hospice_admission.py
+      - research/qcor_hospice_public_admission_20261204.json
+      - research/qcor_hospice_private_delivery_receipt_20261204.json
       - tests/test_regulatory_pages_bundle.py
       - .github/workflows/regulatory-blob-pages-rehearsal.yml
       - research/regulatory_blob_delivery_receipt_20261201.json
@@ -68,12 +76,20 @@ jobs:
         run: |
           EDITION=initial
           if test -e web/cms-qcor-clia; then test -d web/cms-qcor-clia && test -d web/cms-hospital-remaining-structured && test -d web/cms-hospital-remaining-vha && test -d web/cms-update-cells && test -d web/cms-held-factual-asc; EDITION=clia; elif test -e web/cms-hospital-remaining-structured || test -e web/cms-hospital-remaining-vha || test -e web/cms-update-cells; then test -d web/cms-hospital-remaining-structured && test -d web/cms-hospital-remaining-vha && test -d web/cms-update-cells && test -d web/cms-held-factual-asc; EDITION=hospital-final-catalog; elif test -e web/cms-held-factual-asc; then test -d web/cms-held-factual-asc && test -d web/cms-hospital-catalog; EDITION=hospital-asc-factual; elif test -e web/cms-hospital-catalog; then test -d web/cms-hospital-catalog; EDITION=hospital-catalog; elif test -e web/cms-hospital-pch || test -e web/cms-hospital-supplemental; then test -d web/cms-hospital-pch && test -d web/cms-hospital-supplemental; EDITION=hospital-additional-quality; elif test -e web/cms-hospital-payment; then EDITION=hospital-payment; elif test -e web/cms-hospital-oas; then EDITION=hospital-oas; elif test -e web/cms-hospital-clinical; then EDITION=hospital-clinical; elif test -e web/cms-hospital-reference-hcahps; then EDITION=hospital-hcahps; elif test -e web/cms-hospital-general; then EDITION=hospital-general; elif test -e web/cms-qcor-cah; then EDITION=cah; elif test -e web/cms-qcor-opo; then EDITION=opo; elif test -e web/cms-public-certification-notices; then EDITION=public-notice; elif test -e web/cms-cmp-notice-index; then EDITION=cmp; elif test -e web/cms-hpt-enforcement; then EDITION=hpt; elif test -e web/cms-qcor-emtala; then EDITION=emtala; fi
+          if test -f research/qcor_hospice_public_admission_20261204.json; then
+            test "$EDITION" = clia
+            EDITION=hospice
+          fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
       - name: Assemble exact runtime from restored regulatory bytes
         run: |
           EDITION=initial
           if test -e web/cms-qcor-clia; then test -d web/cms-qcor-clia && test -d web/cms-hospital-remaining-structured && test -d web/cms-hospital-remaining-vha && test -d web/cms-update-cells && test -d web/cms-held-factual-asc; EDITION=clia; elif test -e web/cms-hospital-remaining-structured || test -e web/cms-hospital-remaining-vha || test -e web/cms-update-cells; then test -d web/cms-hospital-remaining-structured && test -d web/cms-hospital-remaining-vha && test -d web/cms-update-cells && test -d web/cms-held-factual-asc; EDITION=hospital-final-catalog; elif test -e web/cms-held-factual-asc; then test -d web/cms-held-factual-asc && test -d web/cms-hospital-catalog; EDITION=hospital-asc-factual; elif test -e web/cms-hospital-catalog; then test -d web/cms-hospital-catalog; EDITION=hospital-catalog; elif test -e web/cms-hospital-pch || test -e web/cms-hospital-supplemental; then test -d web/cms-hospital-pch && test -d web/cms-hospital-supplemental; EDITION=hospital-additional-quality; elif test -e web/cms-hospital-payment; then EDITION=hospital-payment; elif test -e web/cms-hospital-oas; then EDITION=hospital-oas; elif test -e web/cms-hospital-clinical; then EDITION=hospital-clinical; elif test -e web/cms-hospital-reference-hcahps; then EDITION=hospital-hcahps; elif test -e web/cms-hospital-general; then EDITION=hospital-general; elif test -e web/cms-qcor-cah; then EDITION=cah; elif test -e web/cms-qcor-opo; then EDITION=opo; elif test -e web/cms-public-certification-notices; then EDITION=public-notice; elif test -e web/cms-cmp-notice-index; then EDITION=cmp; elif test -e web/cms-hpt-enforcement; then EDITION=hpt; elif test -e web/cms-qcor-emtala; then EDITION=emtala; fi
+          if test -f research/qcor_hospice_public_admission_20261204.json; then
+            test "$EDITION" = clia
+            EDITION=hospice
+          fi
           python -m scripts.build_regulatory_pages_bundle --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Seven-width product and existing legacy local browser gates

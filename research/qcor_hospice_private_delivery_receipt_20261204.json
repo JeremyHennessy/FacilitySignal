@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "status": "PASS",
+  "source_commit": "1f3434fb2c44f25913f0af9d709e8d0a7b69b277",
+  "workflow_run": 47237095257,
+  "archive_job": 144718986279,
+  "readback_job": 144721604555,
+  "archive_artifact": {
+    "id": 15790395186,
+    "bytes": 2327,
+    "sha256": "daaf4ead4ee6c7d5c6d7a13bc3c3aa0a95de78a3102fa24b274a6861cb1a7084"
+  },
+  "readback_artifact": {
+    "id": 15790230358,
+    "bytes": 695,
+    "sha256": "8803ef6f4cc0d4ae825d52eb92d467b40bffd440d373d74dbb2b4ec6605f7127"
+  },
+  "prior_archive_artifact": {
+    "id": 15764409612,
+    "sha256": "4642a18b18225dabec91ef92f67702e1fecb0fb813bdfd00a84a4d915728576c"
+  },
+  "independent_artifact_byte_rehash": true,
+  "independent_receipt_shared_field_parity": true,
+  "shared_fields_compared": 15,
+  "independent_nested_receipt_hash": true,
+  "independent_inventory_reconciliation": true,
+  "independent_prior_zip_map_equality": true,
+  "prior_twentythree_zip_hashes_unchanged": true,
+  "packs": 24,
+  "hospice_held_rows": 10532,
+  "hospice_manifest_sha256": "2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3",
+  "hospice_shards": 54,
+  "hospice_source_rows": 78509,
+  "hospice_source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+  "payload_bytes": 63117666,
+  "payload_files": 25,
+  "prior_release": "63096e0aa8400afe6356c5cd3725c51b22bce55fc38206ccecc988fbe3c949b2",
+  "public_promotion": false,
+  "publication_status": "CANDIDATE_NOT_APPROVED",
+  "publisher_downloads": 0,
+  "receipt_sha256": "1fe2a2fa9cdf8e1904889a1b45239760cbe1ac096b5b59a0fb28cfab219fbc93",
+  "release": "14e2b857885204124db5e2d0b0ed3ec11be6dee8f7d0fda284031448d9bf33f9",
+  "replayed_existing_release": false,
+  "shards": 3642,
+  "source_observations": 4391777,
+  "hospice_archive": {
+    "path": "cms-qcor-hospice.zip",
+    "bytes": 1308249,
+    "sha256": "a36beff9480661008ba3a6887a39d46963b83e16e3f58b64eb4745baf61f182b"
+  },
+  "independent_restore": {
+    "hospice_held_rows": 10532,
+    "hospice_manifest_sha256": "2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3",
+    "hospice_shards": 54,
+    "hospice_source_rows": 78509,
+    "hospice_source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+    "inventory": {
+      "files": 25,
+      "folder_markers": 0,
+      "list_head_etag_relations": {
+        "different": 0,
+        "exact": 0,
+        "quote_only": 25
+      }
+    },
+    "prior_release": "63096e0aa8400afe6356c5cd3725c51b22bce55fc38206ccecc988fbe3c949b2",
+    "prior_twentythree_zip_hashes_unchanged": true,
+    "public_promotion": false,
+    "publication_status": "CANDIDATE_NOT_APPROVED",
+    "publisher_downloads": 0,
+    "receipt_sha256": "1fe2a2fa9cdf8e1904889a1b45239760cbe1ac096b5b59a0fb28cfab219fbc93",
+    "release": "14e2b857885204124db5e2d0b0ed3ec11be6dee8f7d0fda284031448d9bf33f9",
+    "shards": 3642,
+    "source_observations": 4391777,
+    "status": "PASS"
+  },
+  "live_acceptance": false
+}

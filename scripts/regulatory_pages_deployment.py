@@ -25,6 +25,8 @@ def prepare(root, manifest, commit, run, attempt):
             and re.fullmatch(r"[1-9][0-9]*", run) is not None
             and re.fullmatch(r"[1-9][0-9]*", attempt) is not None, "build lineage")
     m = bundle.verify(root, manifest)
+    if any(r["path"].startswith("web/cms-qcor-hospice/") for r in m["files"]):
+        live_manifest_pins(m)
     require(re.fullmatch(HASH, m["release"]) is not None and re.fullmatch(HASH, m["receipt_sha256"]) is not None, "release pin")
     doc = {"format_version": 1, "scope": "Verified public delivery bundle; regulatory and provider-information source observations may overlap.",
            "release_sha256": m["release"], "receipt_sha256": m["receipt_sha256"],
@@ -70,6 +72,12 @@ def live_manifest_pins(m):
             and r["path"].endswith("/manifest.json")]
     actual = {r["path"]: r["sha256"] for r in pins}
     require(len(actual) == len(pins), "duplicate regulatory manifest")
+    if "web/" + blob.HOSPICE_NAME + "/manifest.json" in actual:
+        from scripts import hospice_public_admission as admission
+        require(m.get("release") == admission.RELEASE and m.get("receipt_sha256") == admission.RECEIPT,
+                "exact public admission release required; private-only pack not served")
+        admission.validate_pin()
+        approved += (blob.twentyfour_private_specs(),)
     for specs in approved:
         expected = {"web/" + name + "/manifest.json": spec[0] for name, spec in specs.items()}
         if actual == expected:
