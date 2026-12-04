@@ -3,16 +3,16 @@
   "as_of": "2026-12-03",
   "canonical": "/FacilitySignal/product/",
   "visual_baseline": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
-  "candidate": "1fde85be74458e8b7c492bffaa049817b9b3775f",
-  "status": "OPEN_CANDIDATE",
+  "candidate": "5581166310403ada8b80a63089cae74afc67fac2",
+  "status": "OPEN_SCOPED_FIRST_SLICE_LIVE_ACCEPTED",
   "legacy_retirement_allowed": false,
   "portfolio_storage_key": "facilitysignal.public.portfolio.v1",
-  "note": "Initial route inventory from actual root router. Equivalents are proposed, not full query, data or capability parity. Preserve original detailed source/field registers, all old paths and bookmarks until verified.",
+  "note": "Initial route inventory from actual root router. Equivalents are proposed, not full query, data or capability parity. Preserve original detailed source/field registers, all old paths and bookmarks until verified. First canonical slice actual acceptance is scoped; route/query/export parity remains open. Preserve legacy viewport discrepancy as open.",
   "routes": [
     {
       "legacy": "overview",
       "product": "home",
-      "status": "CANDIDATE",
+      "status": "LIVE_ACCEPTED_SCOPED",
       "gap": "New client landing; root redirect not enabled"
     },
     {
@@ -48,7 +48,7 @@
     {
       "legacy": "capacity",
       "product": "capacity",
-      "status": "CANDIDATE",
+      "status": "LIVE_ACCEPTED_SCOPED",
       "gap": "Native unit/state/known/filter/CSV; compare legacy bands"
     },
     {
@@ -60,7 +60,7 @@
     {
       "legacy": "industry",
       "product": "markets/commercial",
-      "status": "CANDIDATE",
+      "status": "PARTIAL",
       "gap": "New hub plus existing cohorts; all industry contexts"
     },
     {
@@ -171,5 +171,7 @@
       "status": "PARTIAL",
       "gap": "Every aggregate and delivered source population"
     }
-  ]
+  ],
+  "deployed_commit": "39ec602fc2dd1604e1409299d969f49dda2943fc",
+  "live_acceptance_receipt": "research/canonical_client_actual_acceptance_20261204.json"
 }
