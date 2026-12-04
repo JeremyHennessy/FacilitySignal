@@ -950,6 +950,68 @@
       "All 77 current catalog scopes have legacy native acceptance; post-cutover direct Blob provenance remains pending.",
       "Authorized prefix metadata audit and current matrix verified; two unclassified objects and older per-field utilization remain unresolved.",
       "Restricted fields and source-specific holds remain in effect; no inferred physical identity or full nationwide regulatory completeness."
-    ]
+    ],
+    "latest_reconciliation": {
+      "as_of": "2026-12-04",
+      "observed_main": "197a0e86cb0266516b13f21be273a44f3621375f",
+      "overall_status": "OPEN",
+      "guide": "docs/FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md",
+      "historical_status_policy": "Earlier baseline and transformation descriptions retained as dated history, not current production state.",
+      "hospital_catalog": {
+        "current_edition_scopes": 77,
+        "archived_verified": 77,
+        "prior_scoped_native_live_accepted": 77,
+        "prior_guarded_blob_serving_provenance_verified": true,
+        "cutover_run": 47162838170,
+        "scope": "current catalog editions only, not every row individually rendered or historical completeness"
+      },
+      "regulatory": {
+        "accepted_public": {
+          "packs": 25,
+          "source_observations": 4526547,
+          "shards": 3697,
+          "run": 47360281073,
+          "source_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56"
+        },
+        "verified_private": {
+          "packs": 29,
+          "source_observations": 4996893,
+          "shards": 3899,
+          "run": 47370818349,
+          "receipt": "research/qcor_transplant_rhc_private_delivery_receipt_20261204.json"
+        },
+        "additional_source_archives": {
+          "families": 4,
+          "source_observations": 6204,
+          "run": 47373632352,
+          "native_candidate_pr": 563,
+          "native_candidate_tests_pass": true,
+          "delivery_verified": false
+        }
+      },
+      "canonical_migration": {
+        "legacy_routes": 27,
+        "scoped_accepted": 2,
+        "partial": 25,
+        "legacy_retirement_allowed": false,
+        "portfolio_scope_candidate_pr": 565,
+        "candidate_live_accepted": false
+      },
+      "active_guard": {
+        "run": 47377165884,
+        "source_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+        "acceptance": "DEPLOYED_ACTUAL_BROWSER_FAILED",
+        "failure": "390px unplanned-hospital clinical dossier readiness timeout; ordinary provenance passed, legacy checks not reached",
+        "failed_actual_artifact": 15862653707,
+        "failed_actual_artifact_sha256": "19212b50dbe3e943734706e9a32e5967410aaa6f21582f28bc4f2c604d3aa4f7"
+      },
+      "remaining": [
+        "Full regulatory source-use admission, native evidence and historic acquisition",
+        "All permitted archive source/field utilization and association dispositions",
+        "Canonical route/query/export/bookmark parity",
+        "Customer task acceptance across approved segments",
+        "Source freshness, independent actual release acceptance and operations"
+      ]
+    }
   }
 }
