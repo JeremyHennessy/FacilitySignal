@@ -1,0 +1,59 @@
+name: QCOR ICF-IID native factual pack qualification
+on:
+  pull_request:
+    paths:
+      - scripts/build_qcor_icf_native_candidate.py
+      - tests/test_build_qcor_icf_native_candidate.py
+      - .github/workflows/qcor-icf-native-candidate.yml
+      - research/qcor_icf_private_archive_receipt_20261204.json
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_qcor_icf_native_candidate.py
+      - tests/test_build_qcor_icf_native_candidate.py
+      - .github/workflows/qcor-icf-native-candidate.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-icf-native-candidate
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_build_qcor_icf_native_candidate.py -v
+  build:
+    needs: qualify
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Restore exact source and registry, qualify private native pack
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.build_qcor_icf_native_candidate --receipt "$RUNNER_TEMP/icf-native-candidate.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icf-native-factual-aggregate-receipt
+          path: ${{ runner.temp }}/icf-native-candidate.json
+          if-no-files-found: error
+          retention-days: 30
