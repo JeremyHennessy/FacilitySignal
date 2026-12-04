@@ -44,17 +44,49 @@
     "qualify": "PASS",
     "prepare_job": 144998555090,
     "restore_step": "PASS",
-    "prepare": "in_progress",
-    "prepare_active_step": [
-      "Browser qualification of the actual restored runtime"
-    ],
+    "prepare": "PASS",
+    "prepare_active_step": [],
     "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
     "source_observations": 134770,
     "projected_fields": 30,
     "target_packs": 25,
     "target_source_observations": 4526547,
     "target_shards": 3697,
-    "public_live_acceptance": false
+    "public_live_acceptance": true,
+    "actual_acceptance": {
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "run": 47320482689,
+      "live_job": 145012107594,
+      "all_four_jobs_pass": true,
+      "actual_artifact": {
+        "id": 15837920741,
+        "bytes": 238977052,
+        "sha256": "3ac4928b96e40767e3295d2c3cc21f62d01b460a0fb1798e20b50525dfcebeff",
+        "independently_rehashed": true
+      },
+      "prepare_artifact": {
+        "id": 15836277263,
+        "bytes": 239241737,
+        "sha256": "3c2cd736d7b9c9f3690466b67a3712072c49e1d7df61ffcede4cac9ea33b2d9d",
+        "independently_rehashed": true
+      },
+      "product_report_sha256": "600a5e4cd6ea88b1294d0955a0f91aa32e24ce174f562143a391f8063527e905",
+      "legacy_report_sha256": "38c9ff32725108b863c44b71458df4ab78888114e3575fc623e2e5e8cef049f6",
+      "manifest_sha256": "db75133868d3a72361421b1e2e202dc930c4940a73d62475505a3bf8565f3d30",
+      "marker_sha256": "e72b82465512cc33491ccdbf7d62d635f0e75c01810e538e688ec78321256856",
+      "runtime_files_including_marker": 3762,
+      "product_layout_checks": 2152,
+      "legacy_screens": 264,
+      "product_captures": 1489,
+      "product_crc_size_equal": 1468,
+      "legacy_captures": 728,
+      "legacy_crc_size_equal": 706,
+      "changed_pairs_reviewed": 43,
+      "hha_captures_reviewed": 22,
+      "ordinary_utm_warm_assets_match_preparation": true,
+      "review_scale": "reduced-scale contact sheets",
+      "limitations": "Mobile nav clipping, horizontal table scroll, legacy framing; full national hospital export checked at 1440 only; earlier parallel rehearsal timeout not diagnosed."
+    }
   },
   "asc": {
     "qualification_pr": 536,
@@ -113,5 +145,12 @@
     "private_archive_verified": false,
     "public_live_acceptance": false
   },
-  "next": "Hold main at HHA exact guarded release until final deploy/live and independent artifact/screenshots. If failure diagnose first failing step and preserve/recover prior exact accepted runtime. Then merge exact #536 and #538 qualification parents, reconcile/retarget #537/#539, verify exact branches and trusted private archive/readback; pin receipts and continue distinct source-use, registry association, native delivery. Preserve all historical/source holds; no full mandate claim."
+  "next": "Reconcile exact #536/#538 qualification parents and #537/#539 archive candidates; trusted private archive/readback and independent receipt verification, source-use and native delivery. Overall OPEN.",
+  "current_scoped_live_acceptance": {
+    "commit": "1a9f4f1acde27000ce3229c7a622f77719d303d3",
+    "run": 47320482689,
+    "packs": 25,
+    "source_observations": 4526547,
+    "shards": 3697
+  }
 }
