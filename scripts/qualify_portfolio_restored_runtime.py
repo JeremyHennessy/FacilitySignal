@@ -63,6 +63,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sealed",type=Path,required=True)
     p.add_argument("--receipt",type=Path,required=True)
+    p.add_argument("--observe-entry",action="store_true",help="Diagnostic only; do not execute or claim full gate")
     args=p.parse_args()
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
@@ -93,6 +94,21 @@ def main():
                  "test_git_blob":TEST_BLOB,"test_sha256":digest(test),"public_runtime_packs":25,
                  "hha_hospice_present":True,"public_promotion":False}
         args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
+        if args.observe_entry:
+            diagnostic=args.receipt.with_name("portfolio-entry-observation.json")
+            receipt.update(status="ENTRY_DIAGNOSTIC_ONLY",full_gate_executed=False)
+            try:
+                subprocess.run([sys.executable,str(ROOT/"scripts/observe_portfolio_entry.py"),
+                                "--runtime",str(root),"--output",str(diagnostic)],cwd=root,check=True)
+                raw=diagnostic.read_bytes()
+                require(json.loads(raw)["status"]=="ENTRY_OBSERVED_FULL_GATE_NOT_RUN","entry observation status")
+                receipt.update(status="ENTRY_OBSERVED_FULL_GATE_NOT_RUN",entry_observation_sha256=digest(raw))
+            except Exception:
+                receipt["status"]="ENTRY_DIAGNOSTIC_FAILED"
+                raise
+            finally:
+                args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
+            return
         try:
             subprocess.run([sys.executable,str(scripts/"test_greenfield_product.py")],cwd=root,check=True)
             report=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"greenfield-product-evidence/report.json"
