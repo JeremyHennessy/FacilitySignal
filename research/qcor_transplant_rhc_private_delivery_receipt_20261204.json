@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "status": "BLOB_DELIVERY_VERIFIED_PRIVATE_ONLY",
+  "as_of": "2026-12-04",
+  "source_commit": "9dae84c473acde092cc6947bcfe5e7efd1b87350",
+  "workflow_run": 47370818349,
+  "jobs": {
+    "qualify": 145172919683,
+    "archive": 145173182374,
+    "readback": 145177065875
+  },
+  "all_jobs_pass": true,
+  "archive_artifact": {
+    "id": 15859955910,
+    "bytes": 2660,
+    "sha256": "fbd2e81feb8d23ec098e6988473e0ceca1a0f18e758a66e401c10dccc5a26bcd"
+  },
+  "readback_artifact": {
+    "id": 15860856515,
+    "bytes": 860,
+    "sha256": "b5b4ce4c190dd9a9955e03976044dbfd9b430ba09647583fb9f1c93ffe81ba3e"
+  },
+  "prior_archive_artifact": {
+    "id": 15850350808,
+    "bytes": 2537,
+    "sha256": "95a5f379741b3f4dda53b9ee73579c281dd0a150d252dcc59d203140455dc1de"
+  },
+  "independent_artifact_byte_rehash": true,
+  "shared_fields_compared": 14,
+  "independent_receipt_shared_field_parity": true,
+  "independent_nested_receipt_hash": true,
+  "independent_prior_zip_map_equality": true,
+  "prior_twentyseven_zip_hashes_unchanged": true,
+  "independent_payload_inventory_reconciliation": true,
+  "release": "6df054e066b63887323e16cc70a823c0831163419a7506f03b4409f4cba38e3c",
+  "receipt_sha256": "705dfdedc9285012c998126e124a007124571ec3280f5008313a666748bb8595",
+  "prior_release": "6ce02585f36301f67c734c3649e5516acb7e54a147097fe02476b72f2e591b24",
+  "packs": 29,
+  "source_observations": 4996893,
+  "shards": 3899,
+  "payload_files": 30,
+  "payload_bytes": 70437754,
+  "new_source_observations": 23115,
+  "new_shards": 91,
+  "new_packs": {
+    "cms-qcor-rhc-factual": {
+      "bytes": 204737,
+      "path": "cms-qcor-rhc-factual.zip",
+      "sha256": "48cc50166ba7db28376ac87e157dd6bead962b2ae5d891797ce240814c368437"
+    },
+    "cms-qcor-transplant-factual": {
+      "bytes": 87076,
+      "path": "cms-qcor-transplant-factual.zip",
+      "sha256": "698171b671409bf335fc25de3ea6e4801b5c63f108f0684224e0ccc997b55eb3"
+    }
+  },
+  "new_manifest_sha256": {
+    "cms-qcor-rhc-factual": "7fb96fea370508652b49db8296b418b0d99f10b5a40592fcfbf0981940af8638",
+    "cms-qcor-transplant-factual": "1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da"
+  },
+  "readback_inventory": {
+    "files": 30,
+    "folder_markers": 0,
+    "list_head_etag_relations": {
+      "different": 0,
+      "exact": 0,
+      "quote_only": 30
+    }
+  },
+  "publisher_downloads": 0,
+  "publication_status": "CANDIDATE_NOT_APPROVED",
+  "public_promotion": false,
+  "live_acceptance": false,
+  "limitations": [
+    "Independent review rehashed three receipt ZIPs, verified both nested archive receipt hashes and all 14 shared archive/readback fields; private payload byte verification by trusted fresh-runner workflow, not local payload download.",
+    "Source-use admission, exact registry association limits and transplant host crosswalk remain separate; no public expansion or live acceptance."
+  ]
+}
