@@ -446,8 +446,8 @@ try:
             assert hashlib.sha256(raw).hexdigest()=="2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3"
             hm=json.loads(raw);hfields=hm["source"]["fields"]
             assert len(hm["shards"])==54 and hm["summary"]["source_observations"]==78509 and len(hfields)==31
-            hs="AL";raw=hospice_bytes("shards/"+hs+".json")
-            assert hashlib.sha256(raw).hexdigest()==hm["shards"][hs]["sha256"]
+            hospice_state="AL";raw=hospice_bytes("shards/"+hospice_state+".json")
+            assert hashlib.sha256(raw).hexdigest()==hm["shards"][hospice_state]["sha256"]
             hrows=json.loads(raw)["rows"]
             hlinked=next(x for x in hrows if x[28] and x[4] and x[23]=="nonmemo_tag")
             hccn=hlinked[4]
@@ -496,7 +496,7 @@ try:
             assert page.locator("a[href='#clia-regulatory']").count()==1
             capture("client-inspections")
             if hospice_present:
-                page.goto(BASE+"#hospice-regulatory?state="+hs);ready("hospice-regulatory")
+                page.goto(BASE+"#hospice-regulatory?state="+hospice_state);ready("hospice-regulatory")
                 history=page.locator("#hospice-regulatory-history")
                 assert history.get_attribute("data-ready")=="true"
                 result=history.locator("#hospice-results")
@@ -516,21 +516,21 @@ try:
                     s=str(v)
                     return "'"+s if s.lstrip().startswith(("=","+","@","-")) else s
                 assert export==[[hm["source"]["source_id"],hm["source"]["source_sha256"],hm["source"]["report_period"],*[hospice_csv(v) for v in x]] for x in hrows]
-                page.goto(BASE+"#hospice-regulatory?state="+hs+"&q="+hccn);ready("hospice-regulatory")
+                page.goto(BASE+"#hospice-regulatory?state="+hospice_state+"&q="+hccn);ready("hospice-regulatory")
                 assert page.locator("#hospice-results").get_attribute("data-rows")==str(sum(hccn.upper() in [str(x[i]).upper() for i in (0,4,10,17) if x[i] is not None] for x in hrows))
-                page.goto(BASE+"#facility?source=hospice&state="+hs+"&ccn="+hccn);ready("facility")
+                page.goto(BASE+"#facility?source=hospice&state="+hospice_state+"&ccn="+hccn);ready("facility")
                 history=page.locator("#hospice-regulatory-history")
                 assert history.get_attribute("data-ready")=="true"
-                assert history.locator("#hospice-results").get_attribute("data-rows")==str(sum(x[28] and x[4]==hccn and x[1]==hs for x in hrows))
+                assert history.locator("#hospice-results").get_attribute("data-rows")==str(sum(x[28] and x[4]==hccn and x[1]==hospice_state for x in hrows))
                 history.scroll_into_view_if_needed();capture("hospice-dossier")
                 if width==1440:
-                    page.goto(BASE+"#hospice-regulatory?state="+hs+"&q=NO_MATCH_TEST");ready("hospice-regulatory")
+                    page.goto(BASE+"#hospice-regulatory?state="+hospice_state+"&q=NO_MATCH_TEST");ready("hospice-regulatory")
                     assert page.locator("#hospice-results").get_attribute("data-rows")=="0"
                     assert page.get_by_role("button",name="Export matching hospice observations",exact=True).is_disabled()
-                    page.route("**/web/cms-qcor-hospice/shards/"+hs+".json?*",lambda route:route.fulfill(status=200,body="{}"))
-                    page.goto(BASE+"#hospice-regulatory?state="+hs);page.reload();ready("hospice-regulatory")
+                    page.route("**/web/cms-qcor-hospice/shards/"+hospice_state+".json?*",lambda route:route.fulfill(status=200,body="{}"))
+                    page.goto(BASE+"#hospice-regulatory?state="+hospice_state);page.reload();ready("hospice-regulatory")
                     assert page.locator("#hospice-regulatory-history").get_attribute("data-ready")=="error"
-                    page.unroute("**/web/cms-qcor-hospice/shards/"+hs+".json?*")
+                    page.unroute("**/web/cms-qcor-hospice/shards/"+hospice_state+".json?*")
                     page.goto(BASE+"#hospice-regulatory?state=all");ready("hospice-regulatory")
                     assert page.locator("#hospice-results").get_attribute("data-rows")=="78509"
                     capture("hospice-national")
