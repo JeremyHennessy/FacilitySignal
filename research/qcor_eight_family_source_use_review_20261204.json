@@ -916,5 +916,88 @@
     },
     "interpretation": "Zero observations in the transition band means none in this retained edition, not zero surveys. Historical program responsibility does not establish individual conducting authority. Public report filters do not establish exact extract inclusion policy or field reuse permission.",
     "next": "Qualify publisher extract inclusion and field-level permission for a minimal factual projection; preserve program/host identity hold, narrative hold and all eight family publication holds."
+  },
+  "transplant_report_methodology_followup": {
+    "as_of": "2026-12-05",
+    "status": "REPORT_METHODOLOGY_AND_TAG_SEMANTICS_QUALIFIED_PRIVATE_HOLD_RETAINED",
+    "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+    "manifest_sha256": "1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da",
+    "source_observations": 6634,
+    "source_scoped_event_keys": 1033,
+    "official_faq": {
+      "url": "https://qcor.cms.gov/documents/scpdq_FAQs.jsp",
+      "scope": "General QCOR report methodology, not exact workbook inclusion contract",
+      "accepted_final_records_only": true,
+      "systems": [
+        "CASPER",
+        "QIES",
+        "iQIES"
+      ],
+      "weekly_refresh": true,
+      "active_interval_not_current_status": true,
+      "organ_prefix_reference": {
+        "XA": "adult kidney",
+        "XB": "adult pancreas",
+        "XC": "adult heart",
+        "XD": "adult heart/lung",
+        "XE": "adult lung",
+        "XF": "adult liver",
+        "XG": "adult intestine/multivisceral",
+        "XH": "pediatric kidney",
+        "XI": "pediatric pancreas",
+        "XJ": "pediatric heart",
+        "XK": "pediatric heart/lung",
+        "XL": "pediatric lung",
+        "XM": "pediatric liver",
+        "XN": "pediatric intestine/multivisceral"
+      }
+    },
+    "official_report": {
+      "url": "https://qcor.cms.gov/Transplant_2567_Reports",
+      "default_deficiency_only": true,
+      "all_option_includes_deficiency_free_surveys": true,
+      "default_display_records": 702,
+      "scope": "Public report display count, not archived source row or event total; exact workbook population/filter relationship not established",
+      "generic_x_numeric_tags_visible": true
+    },
+    "failed_probe": {
+      "url": "https://qcor.cms.gov/Transplant_2567_Reports?beginYear=2010&deficiencyFilter=all&endYear=2026",
+      "result": "Web reader inaccessible; no all-filter total established; no retry or publisher download"
+    },
+    "field_to_workflow_candidates": [
+      {
+        "fields": [
+          "reported_ccn",
+          "reported_state",
+          "survey_date",
+          "survey_event"
+        ],
+        "workflow": "Exact reported program-context historical event grouping; not host hospital or property identity",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "enriched_row_kind"
+        ],
+        "workflow": "Source literal findings and source-specific organ-prefix classification only when exact documented prefix exists; generic X-number tags, memo and unknown stay separate; no inferred organ program participation",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "survey_type",
+          "survey_type_status"
+        ],
+        "workflow": "Historical survey type with unqualified values distinct; not conducting authority",
+        "status": "PRIVATE_ONLY_HOLD"
+      }
+    ],
+    "next_evidence": "Use exact retained projection and existing private aggregate machinery for bounded prefix distribution and memo/nonmemo/event presence only if needed; preserve generic X-number and unknown tags; locate report-specific Help/extract inclusion contract and qualify factual publication independently of narratives/host linkage. Do not subtract 702 from 1033 or infer deficiency-free events. General final-record methodology does not establish current compliance or publication permission.",
+    "public_admission": "HOLD",
+    "public_admitted_observations": 0,
+    "publisher_downloads": 0,
+    "azure_writes": 0
   }
 }

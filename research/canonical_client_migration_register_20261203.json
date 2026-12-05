@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "canonical": "/FacilitySignal/product/",
   "visual_baseline": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
   "candidate": "5581166310403ada8b80a63089cae74afc67fac2",
@@ -19,7 +19,7 @@
       "legacy": "advanced",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN.",
       "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
       "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
       "live_acceptance": {
@@ -41,16 +41,41 @@
         "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
       },
       "pending_selection_candidate": {
-        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "status": "LIVE_ACCEPTED_SCOPED",
         "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
         "branch": "ui/canonical-directory-selection-20261205"
+      },
+      "directory_selection_live_acceptance": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory page selection, clear, save and compare (two-record browser fixture), canonical return to filtered page; 25-record page fixture. Legacy query/order/bookmark and full comparison parity remain open.",
+        "deployed_commit": "1e4c4aa2607a49aac32063de32c1b0cf63c28299",
+        "tested_head": "62d1f37aeb646e4f36ed6a818cc3678c370d3eb0",
+        "run_id": 47489964936,
+        "live_job": 145585463732,
+        "artifact_id": 15920878236,
+        "artifact_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+        "product_report_sha256": "a0635ddf626f0b2d7766127b0f936932dedabc0352e8af1810950606b583a01c",
+        "legacy_report_sha256": "fdb2008391b317320be97976c5f6cc9cca469782e3eaf381018bcc5ae0323cea",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2264,
+        "legacy_screens": 264,
+        "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
       }
     },
     {
       "legacy": "search",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Query translation and exact match semantics; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "gap": "Query translation and exact match semantics; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN.",
       "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
       "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
       "live_acceptance": {
@@ -72,16 +97,41 @@
         "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
       },
       "pending_selection_candidate": {
-        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "status": "LIVE_ACCEPTED_SCOPED",
         "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
         "branch": "ui/canonical-directory-selection-20261205"
+      },
+      "directory_selection_live_acceptance": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory page selection, clear, save and compare (two-record browser fixture), canonical return to filtered page; 25-record page fixture. Legacy query/order/bookmark and full comparison parity remain open.",
+        "deployed_commit": "1e4c4aa2607a49aac32063de32c1b0cf63c28299",
+        "tested_head": "62d1f37aeb646e4f36ed6a818cc3678c370d3eb0",
+        "run_id": 47489964936,
+        "live_job": 145585463732,
+        "artifact_id": 15920878236,
+        "artifact_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+        "product_report_sha256": "a0635ddf626f0b2d7766127b0f936932dedabc0352e8af1810950606b583a01c",
+        "legacy_report_sha256": "fdb2008391b317320be97976c5f6cc9cca469782e3eaf381018bcc5ae0323cea",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2264,
+        "legacy_screens": 264,
+        "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
       }
     },
     {
       "legacy": "facilities",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Source/field/page query translation; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "gap": "Source/field/page query translation; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN.",
       "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
       "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
       "live_acceptance": {
@@ -103,9 +153,34 @@
         "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
       },
       "pending_selection_candidate": {
-        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "status": "LIVE_ACCEPTED_SCOPED",
         "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
         "branch": "ui/canonical-directory-selection-20261205"
+      },
+      "directory_selection_live_acceptance": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory page selection, clear, save and compare (two-record browser fixture), canonical return to filtered page; 25-record page fixture. Legacy query/order/bookmark and full comparison parity remain open.",
+        "deployed_commit": "1e4c4aa2607a49aac32063de32c1b0cf63c28299",
+        "tested_head": "62d1f37aeb646e4f36ed6a818cc3678c370d3eb0",
+        "run_id": 47489964936,
+        "live_job": 145585463732,
+        "artifact_id": 15920878236,
+        "artifact_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+        "product_report_sha256": "a0635ddf626f0b2d7766127b0f936932dedabc0352e8af1810950606b583a01c",
+        "legacy_report_sha256": "fdb2008391b317320be97976c5f6cc9cca469782e3eaf381018bcc5ae0323cea",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2264,
+        "legacy_screens": 264,
+        "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
       }
     },
     {
@@ -179,7 +254,32 @@
       "legacy": "compare",
       "product": "compare",
       "status": "PARTIAL",
-      "gap": "Selection query and all comparison fields"
+      "gap": "Selection query and all comparison fields Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN.",
+      "directory_selection_live_acceptance": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory page selection, clear, save and compare (two-record browser fixture), canonical return to filtered page; 25-record page fixture. Legacy query/order/bookmark and full comparison parity remain open.",
+        "deployed_commit": "1e4c4aa2607a49aac32063de32c1b0cf63c28299",
+        "tested_head": "62d1f37aeb646e4f36ed6a818cc3678c370d3eb0",
+        "run_id": 47489964936,
+        "live_job": 145585463732,
+        "artifact_id": 15920878236,
+        "artifact_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+        "product_report_sha256": "a0635ddf626f0b2d7766127b0f936932dedabc0352e8af1810950606b583a01c",
+        "legacy_report_sha256": "fdb2008391b317320be97976c5f6cc9cca469782e3eaf381018bcc5ae0323cea",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2264,
+        "legacy_screens": 264,
+        "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
+      }
     },
     {
       "legacy": "citations",
