@@ -2043,4 +2043,500 @@
     },
     "next": "Trace exact row-level citation dossier utilization without inferring use from aggregate count; preserve source holds and original field dispositions."
   }
+,
+  "nursing_citation_dossier_original_fields_20261205": {
+    "status": "RECONCILED_BOUNDED_EXISTING_NATIVE_DOSSIER_FIELD_TRACE",
+    "as_of": "2026-12-05",
+    "scope": "Static exact repository and manifest reconciliation with previously accepted actual browser evidence; no new browser or full source raw-literal audit. Original 24-column dispositions are not overwritten.",
+    "source_commit": "ee3b0f36356b970f27b70bc26dad7664fe301f9e",
+    "accepted_serving_commit": "9e52e0005db97791d52edb328bd019b4a1988563",
+    "existing_receipt": "research/nursing_actual_release_acceptance_20261203.json",
+    "existing_guard_run": 47560717125,
+    "actual_artifact": 15951451308,
+    "actual_artifact_sha256": "3d6a803a7377b2d54ac899edbfe9eb3c92098c39bbdafdde214e4450c58e1a9b",
+    "manifest": "web/cms-nursing-regulatory/manifest.json",
+    "manifest_git_blob": "a216f6232d930bd6f0c1f11aee9696e2a68fd245",
+    "manifest_sha256_pin": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "manifest_shards": 415,
+    "manifest_provider_sum": 14686,
+    "manifest_all_family_row_sum": 826963,
+    "original_field_ledger": "research/field_utilization_20261126.json",
+    "builder": "scripts/build_cms_nursing_regulatory.py",
+    "client": "product/product.js",
+    "browser_tests": "scripts/test_greenfield_product.py",
+    "routes": [
+      "facility",
+      "nursing-finding"
+    ],
+    "families": {
+      "health_citations": {
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_rows": 418682,
+        "manifest_shard_row_sum": 418682,
+        "original_columns": 24,
+        "admitted_row_fields": [
+          "survey_date",
+          "survey_type",
+          "tag",
+          "category",
+          "tag_description",
+          "scope_severity",
+          "reported_correction_wording",
+          "correction_evidence",
+          "reported_correction_date",
+          "correction_date_evidence"
+        ],
+        "disposition_counts": {
+          "EXACT_ASSOCIATION_KEY": 2,
+          "DIRECTORY_CONTEXT_NOT_SOURCE_LITERAL": 1,
+          "NOT_IN_ADMITTED_ROW_PROJECTION": 12,
+          "NORMALIZED_NATIVE": 6,
+          "COMBINED_NORMALIZED_TAG": 2,
+          "BOUNDED_NATIVE": 1
+        },
+        "fields": [
+          {
+            "ordinal": 1,
+            "original_field": "CMS Certification Number (CCN)",
+            "original_disposition": "prior_mapping_retained",
+            "status": "EXACT_ASSOCIATION_KEY",
+            "native": "directory_ccn",
+            "note": "Exact CCN/state join; not an original row column in the shard."
+          },
+          {
+            "ordinal": 2,
+            "original_field": "Provider Name",
+            "original_disposition": "prior_mapping_retained",
+            "status": "DIRECTORY_CONTEXT_NOT_SOURCE_LITERAL",
+            "native": "directory.name",
+            "note": "Dossier heading uses separate directory record; original citation-source provider-name literal not retained in the public row projection."
+          },
+          {
+            "ordinal": 3,
+            "original_field": "Provider Address",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 4,
+            "original_field": "City/Town",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 5,
+            "original_field": "State",
+            "original_disposition": "prior_mapping_retained",
+            "status": "EXACT_ASSOCIATION_KEY",
+            "native": "directory_state",
+            "note": "Exact CCN/state join; not a property identity."
+          },
+          {
+            "ordinal": 6,
+            "original_field": "ZIP Code",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 7,
+            "original_field": "Survey Date",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "survey_date",
+            "note": "Validated ISO date; native table, finding detail and exports."
+          },
+          {
+            "ordinal": 8,
+            "original_field": "Survey Footnote",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 9,
+            "original_field": "Survey Type",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "survey_type",
+            "note": "Structured publisher value; table, finding and exports."
+          },
+          {
+            "ordinal": 10,
+            "original_field": "Deficiency Prefix",
+            "original_disposition": "prior_mapping_retained",
+            "status": "COMBINED_NORMALIZED_TAG",
+            "native": "tag",
+            "note": "Prior mapping aliases prefix and number to one tag; no independently retained original prefix literal established."
+          },
+          {
+            "ordinal": 11,
+            "original_field": "Deficiency Category",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "category",
+            "note": "Structured publisher category."
+          },
+          {
+            "ordinal": 12,
+            "original_field": "Deficiency Tag Number",
+            "original_disposition": "prior_mapping_retained",
+            "status": "COMBINED_NORMALIZED_TAG",
+            "native": "tag",
+            "note": "Prior mapping aliases prefix and number to one tag; no independently retained original number literal established."
+          },
+          {
+            "ordinal": 13,
+            "original_field": "Deficiency Description",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "tag_description",
+            "note": "Generic publisher tag wording; not an individualized inspection narrative."
+          },
+          {
+            "ordinal": 14,
+            "original_field": "Scope Severity Code",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "scope_severity",
+            "note": "Validated B-L code; no inferred risk."
+          },
+          {
+            "ordinal": 15,
+            "original_field": "Deficiency Corrected",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "reported_correction_wording",
+            "note": "Structured source wording; correction_evidence derived separately; no verified correction."
+          },
+          {
+            "ordinal": 16,
+            "original_field": "Correction Date",
+            "original_disposition": "prior_mapping_retained",
+            "status": "BOUNDED_NATIVE",
+            "native": "reported_correction_date",
+            "note": "Only qualified ISO date literals retained; derived date state distinguishes after release/on-or-before release and unqualified values; excluded raw literals are not restored by the UI."
+          },
+          {
+            "ordinal": 17,
+            "original_field": "Inspection Cycle",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 18,
+            "original_field": "Standard Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 19,
+            "original_field": "Complaint Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 20,
+            "original_field": "Infection Control Inspection Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 21,
+            "original_field": "Citation under IDR",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 22,
+            "original_field": "Citation under IIDR",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 23,
+            "original_field": "Location",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 24,
+            "original_field": "Processing Date",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          }
+        ]
+      },
+      "fire_citations": {
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_rows": 200387,
+        "manifest_shard_row_sum": 200387,
+        "original_columns": 24,
+        "admitted_row_fields": [
+          "survey_date",
+          "survey_type",
+          "tag",
+          "category",
+          "tag_description",
+          "scope_severity",
+          "reported_correction_wording",
+          "correction_evidence",
+          "reported_correction_date",
+          "correction_date_evidence"
+        ],
+        "disposition_counts": {
+          "EXACT_ASSOCIATION_KEY": 2,
+          "DIRECTORY_CONTEXT_NOT_SOURCE_LITERAL": 1,
+          "NOT_IN_ADMITTED_ROW_PROJECTION": 12,
+          "NORMALIZED_NATIVE": 6,
+          "COMBINED_NORMALIZED_TAG": 2,
+          "BOUNDED_NATIVE": 1
+        },
+        "fields": [
+          {
+            "ordinal": 1,
+            "original_field": "CMS Certification Number (CCN)",
+            "original_disposition": "prior_mapping_retained",
+            "status": "EXACT_ASSOCIATION_KEY",
+            "native": "directory_ccn",
+            "note": "Exact CCN/state join; not an original row column in the shard."
+          },
+          {
+            "ordinal": 2,
+            "original_field": "Provider Name",
+            "original_disposition": "prior_mapping_retained",
+            "status": "DIRECTORY_CONTEXT_NOT_SOURCE_LITERAL",
+            "native": "directory.name",
+            "note": "Dossier heading uses separate directory record; original citation-source provider-name literal not retained in the public row projection."
+          },
+          {
+            "ordinal": 3,
+            "original_field": "Provider Address",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 4,
+            "original_field": "City/Town",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 5,
+            "original_field": "State",
+            "original_disposition": "prior_mapping_retained",
+            "status": "EXACT_ASSOCIATION_KEY",
+            "native": "directory_state",
+            "note": "Exact CCN/state join; not a property identity."
+          },
+          {
+            "ordinal": 6,
+            "original_field": "ZIP Code",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 7,
+            "original_field": "Survey Date",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "survey_date",
+            "note": "Validated ISO date; native table, finding detail and exports."
+          },
+          {
+            "ordinal": 8,
+            "original_field": "Survey Type",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "survey_type",
+            "note": "Structured publisher value; table, finding and exports."
+          },
+          {
+            "ordinal": 9,
+            "original_field": "Deficiency Prefix",
+            "original_disposition": "prior_mapping_retained",
+            "status": "COMBINED_NORMALIZED_TAG",
+            "native": "tag",
+            "note": "Prior mapping aliases prefix and number to one tag; no independently retained original prefix literal established."
+          },
+          {
+            "ordinal": 10,
+            "original_field": "Deficiency Category",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "category",
+            "note": "Structured publisher category."
+          },
+          {
+            "ordinal": 11,
+            "original_field": "Deficiency Tag Number",
+            "original_disposition": "prior_mapping_retained",
+            "status": "COMBINED_NORMALIZED_TAG",
+            "native": "tag",
+            "note": "Prior mapping aliases prefix and number to one tag; no independently retained original number literal established."
+          },
+          {
+            "ordinal": 12,
+            "original_field": "Tag Version",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 13,
+            "original_field": "Deficiency Description",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "tag_description",
+            "note": "Generic publisher tag wording; not an individualized inspection narrative."
+          },
+          {
+            "ordinal": 14,
+            "original_field": "Scope Severity Code",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "scope_severity",
+            "note": "Validated B-L code; no inferred risk."
+          },
+          {
+            "ordinal": 15,
+            "original_field": "Deficiency Corrected",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "reported_correction_wording",
+            "note": "Structured source wording; correction_evidence derived separately; no verified correction."
+          },
+          {
+            "ordinal": 16,
+            "original_field": "Correction Date",
+            "original_disposition": "prior_mapping_retained",
+            "status": "BOUNDED_NATIVE",
+            "native": "reported_correction_date",
+            "note": "Only qualified ISO date literals retained; derived date state distinguishes after release/on-or-before release and unqualified values; excluded raw literals are not restored by the UI."
+          },
+          {
+            "ordinal": 17,
+            "original_field": "Inspection Cycle",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 18,
+            "original_field": "Standard Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 19,
+            "original_field": "Complaint Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 20,
+            "original_field": "Infection Control Inspection Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 21,
+            "original_field": "Citation under IDR",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 22,
+            "original_field": "Citation under IIDR",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 23,
+            "original_field": "Location",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 24,
+            "original_field": "Processing Date",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          }
+        ]
+      }
+    },
+    "derived_fields": [
+      {
+        "field": "correction_evidence",
+        "basis": "correction_state from reported wording"
+      },
+      {
+        "field": "correction_date_evidence",
+        "basis": "date_state relative to source edition; not verification"
+      },
+      {
+        "field": "retained_pack_position",
+        "basis": "one-based position in provider/family immutable array, not source-file ordinal or CMS ID"
+      }
+    ],
+    "existing_browser_scope": "Seven-width matching cohort CSV equality to retained arrays across five regulatory families; first finding in both citation families exact selected CSV and return family; corrupted shard rejected, stale edition and out-of-range position rejected. Existing tests are not a new proof of every raw field or every provider.",
+    "unresolved": [
+      "Original raw citation field recovery remains subject to existing CMS HTTP 403 and source-use hold; do not bypass or repeat unchanged probe.",
+      "No proof of original source provider-name, independent prefix/number literals, raw invalid date literal, or fields outside admitted row schema.",
+      "Native UI currently uses free-text filtering with page/selected finding workflow; structured date, severity and correction-evidence research is an independent client enhancement, not a source acquisition.",
+      "First-finding test does not establish filtered later-page return and selected identity parity for all cases."
+    ],
+    "next": "Stage bounded native structured citation filtering using existing qualified arrays and immutable row-position links; first qualify exact filtered later-page/selected CSV/return state and unknown correction-date semantics at seven widths. Preserve existing free-text, page, export and approved layout; no new source admission. Recheck any active candidate before implementation."
+  }
 }
