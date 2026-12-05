@@ -821,6 +821,64 @@ try:
             assert page.get_by_role("button",name="Export matching directory evidence",exact=True).is_disabled()
             assert page.get_by_role("button",name="Export current page evidence",exact=True).is_disabled()
             capture("directory-export-empty")
+            # Existing admitted hospice ZIP source, used natively in the directory.
+            hospice_zip_path=ROOT/"web/hospice-service-zip-counts.json"
+            hospice_zip_doc=json.loads(hospice_zip_path.read_text())
+            hospice_zip_expected={ccn:count for ccn,count in hospice_zip_doc["records"].items() if count>=96}
+            assert len(hospice_zip_expected)==578
+            page.goto(BASE+"#directory?source=hospice&min_hospice_zip_count=96");ready("directory")
+            assert page.get_by_role("heading",name="578 matching source records",exact=True).count()==1
+            assert page.locator('input[name=min_hospice_zip_count]').input_value()=="96"
+            # Preserve the original accessible-column assertion, but retain concrete DOM
+            # and viewport evidence on failure to distinguish role resolution from rendering.
+            zip_header_label="Matched historical ZIP count"
+            zip_role_count=page.get_by_role("columnheader",name=zip_header_label,exact=True).count()
+            zip_table_diagnostic=page.locator("main .table-scroll table").evaluate_all("""tables => tables.map(t => ({
+                headers:[...t.querySelectorAll('thead th')].map(h=>({text:h.textContent,scope:h.getAttribute('scope'),role:h.getAttribute('role'),display:getComputedStyle(h).display,visibility:getComputedStyle(h).visibility,rect:h.getBoundingClientRect().toJSON()})),
+                bodyRows:t.querySelectorAll('tbody tr').length,
+                firstRow:[...t.querySelectorAll('tbody tr:first-child td')].map(c=>c.textContent)
+            }))""")
+            zip_matching_tables=[t for t in zip_table_diagnostic if any(h["text"]==zip_header_label for h in t["headers"])]
+            if zip_role_count!=1 or len(zip_matching_tables)!=1:
+                capture("directory-hospice-zip-header-failure")
+                if len(zip_matching_tables)==1:
+                    page.locator("main .table-scroll table thead th").filter(has_text=zip_header_label).scroll_into_view_if_needed()
+                    capture("directory-hospice-zip-header-failure-in-view")
+                print("HOSPICE_ZIP_HEADER_DIAGNOSTIC",json.dumps({"width":width,"hash":page.evaluate("location.hash"),"role_count":zip_role_count,"tables":zip_table_diagnostic},sort_keys=True),flush=True)
+            assert len(zip_matching_tables)==1,zip_table_diagnostic
+            assert zip_role_count==1,{"width":width,"role_count":zip_role_count,"tables":zip_table_diagnostic}
+            zip_table=page.locator("main .table-scroll table").filter(has=page.get_by_role("columnheader",name=zip_header_label,exact=True))
+            zip_headers=[h["text"] for h in zip_matching_tables[0]["headers"]]
+            assert zip_headers==["Select","Provider","Reported location","Capacity",zip_header_label,"Source edition"],zip_headers
+            assert zip_matching_tables[0]["bodyRows"]==25
+            zip_cells=zip_table.locator("tbody tr").evaluate_all("(rows)=>rows.map(r=>({ccn:new URLSearchParams(r.querySelector('a').hash.split('?')[1]).get('ccn'),count:r.cells[4].textContent}))")
+            assert len(zip_cells)==25 and all(int(r["count"].replace(",",""))==hospice_zip_expected[r["ccn"]] for r in zip_cells),zip_cells
+            zip_export=directory_download("Export matching directory evidence")
+            assert len(zip_export)==578 and {r["ccn"]:int(r["hospice_historical_distinct_zip_count"]) for r in zip_export}==hospice_zip_expected
+            assert all(r["hospice_zip_source_release"]==hospice_zip_doc["publisher_release"] and r["hospice_zip_dataset_id"]==hospice_zip_doc["dataset"] and r["hospice_zip_source_sha256"]==hospice_zip_doc["source_sha256"] and r["hospice_zip_payload_sha256"]==hashlib.sha256(hospice_zip_path.read_bytes()).hexdigest() for r in zip_export)
+            zip_page=directory_download("Export current page evidence")
+            assert zip_page==zip_export[:25] and [r["ccn"] for r in zip_page]==displayed_directory_ccns()
+            capture("directory-hospice-zip")
+            page.get_by_role("columnheader",name=zip_header_label,exact=True).scroll_into_view_if_needed()
+            capture("directory-hospice-zip-results")
+            page.locator("main .table-scroll").evaluate("(e)=>e.scrollLeft=0")
+            page.evaluate("window.scrollTo(0,0)")
+            page.get_by_role("button",name="Search",exact=True).click();ready("directory")
+            assert page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('min_hospice_zip_count')")=="96"
+            assert directory_download("Export matching directory evidence")==zip_export
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            assert directory_download("Export current page evidence")==zip_export[25:50]
+            if width==1440:
+                page.goto(BASE+"#directory?source=hospital&min_hospice_zip_count=96")
+                page.locator('main[data-ready="error"]').wait_for(timeout=30000)
+                assert page.get_by_text("Historical hospice ZIP filtering requires hospice and a positive source-count minimum",exact=True).count()==1
+                page.route("**/web/hospice-service-zip-counts.json?*",lambda route:route.fulfill(status=200,body="{}"))
+                page.goto(BASE+"#directory?source=hospice&min_hospice_zip_count=96")
+                page.reload()  # Clear the in-document verified source cache before the corruption probe.
+                page.locator('main[data-ready="error"]').wait_for(timeout=30000)
+                assert page.get_by_text("Source edition changed; requalification required",exact=True).count()==1
+                page.unroute("**/web/hospice-service-zip-counts.json?*")
+                page.reload();ready("directory")
             page.goto(BASE+"#directory?source=hospital&institutional_field=emergency_services&institutional_value=reported_yes")
             ready("directory")
             assert page.get_by_text("4,501 matching source records",exact=True).count()==1

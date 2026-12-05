@@ -1013,5 +1013,40 @@
         "Source freshness, independent actual release acceptance and operations"
       ]
     }
+  },
+  "canonical_hospice_zip_directory_20261205": {
+    "status": "HEADER_SEMANTICS_CORRECTIVE_CANDIDATE_UNQUALIFIED",
+    "capability": "C01",
+    "branch": "ui/canonical-directory-hospice-zip-20261205",
+    "dataset": "95rg-2usp",
+    "publication": "Previously public-admitted exact historical community ZIP projection; no new source admission",
+    "source_fields": [
+      {
+        "field": "records[reported_CCN]",
+        "workflow": "Pinned unique hospice-directory CCN match; no property linkage"
+      },
+      {
+        "field": "matched distinct historical ZIP count",
+        "workflow": "Native threshold, filtered table, matching and current-page evidence CSV"
+      },
+      {
+        "field": "publisher_release, dataset, source_sha256, payload_sha256",
+        "workflow": "Conditional source-qualified CSV lineage"
+      }
+    ],
+    "source_observations": 278274,
+    "matched_provider_records": 5790,
+    "unmatched_provider_records": 680,
+    "qualified_distinct_provider_zip_rows": 258138,
+    "qualification_fixture": {
+      "threshold": 96,
+      "expected_matching_records": 578
+    },
+    "next": "Diagnostic 8b7b6abf4a8ed2c51e444f457870e397ea4d5a96 failed runs 47505277643/47505277749; candidate explicit header semantics only. Preserve source/field mapping as candidate, role gate, exact row/CSV parity and visual review before qualification.",
+    "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+    "failed_runs": [
+      47500323759,
+      47500323729
+    ]
   }
 }
