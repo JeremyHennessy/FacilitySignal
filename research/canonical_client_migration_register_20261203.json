@@ -19,7 +19,7 @@
       "legacy": "advanced",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN.",
+      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN. Historical hospice ZIP threshold and scoped conditional CSV now live accepted; full legacy parity remains open.",
       "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
       "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
       "live_acceptance": {
@@ -71,7 +71,7 @@
         "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
       },
       "hospice_zip_directory_candidate": {
-        "status": "HEADER_SEMANTICS_CORRECTIVE_CANDIDATE_UNQUALIFIED",
+        "status": "LIVE_ACCEPTED_SCOPED",
         "branch": "ui/canonical-directory-hospice-zip-20261205",
         "source_dataset": "95rg-2usp",
         "source_sha256": "0e53dd46581968b23d11bd2e2a04ea8a62c33d5cd4396b0424ddc3aff0c54598",
@@ -82,7 +82,38 @@
           47500323759,
           47500323729
         ],
-        "next": "Diagnostic 8b7b6abf4a8ed2c51e444f457870e397ea4d5a96 failed runs 47505277643/47505277749; DOM header exists but implicit role lookup zero. Explicit new-header semantics candidate; unchanged role gate, row/CSV evidence and seven-width visual review required."
+        "next": "Diagnostic 8b7b6abf4a8ed2c51e444f457870e397ea4d5a96 failed runs 47505277643/47505277749; DOM header exists but implicit role lookup zero. Explicit new-header semantics candidate; unchanged role gate, row/CSV evidence and seven-width visual review required.",
+        "historical_status": "HEADER_SEMANTICS_CORRECTIVE_CANDIDATE_UNQUALIFIED",
+        "live_acceptance": {
+          "status": "LIVE_ACCEPTED_SCOPED",
+          "deployed_commit": "b7a14a9ea2ac5bb6d68817598a3a383a940bca51",
+          "tested_head": "32ec07459dec47f04041f23c4b013070ec449121",
+          "run_id": 47515119423,
+          "live_job": 145665507371,
+          "artifact_id": 15931863192,
+          "artifact_sha256": "5a51573c4e32d83b486ae00da5bf4c9c018491751deb0b906fc8d4fc2c53a905",
+          "preparation_artifact_id": 15931418107,
+          "preparation_sha256": "10b642523558701b11d13fb911120fb66428dc691b2625ae9d137326981bf796",
+          "baseline_artifact_id": 15920878236,
+          "baseline_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+          "product_report_sha256": "ad50a8ca553953952089c7aa867359ccabe4744c044dcaed8de1fedb2c0c1ae8",
+          "legacy_report_sha256": "8ded2fc95249acf7a612648f462e8376ab2690479a4d62258e1b66f904a9db88",
+          "marker_sha256": "0b0ec5e0c41b4d3ec7734f245ab4b2ba1c69f784f5a82d98d484f83f054c3b4f",
+          "widths": [
+            390,
+            768,
+            1024,
+            1440,
+            1920,
+            2560,
+            3440
+          ],
+          "ordinary_utm_warm_asset_parity": true,
+          "layout_checks": 2286,
+          "legacy_screens": 264,
+          "visual_review": "All 43 preparation and 48 previous-live differing screenshot-region pairs and 14 dedicated actual hospice results captures inspected at reduced scale. 2230/2273 and 2211/2259 common PNGs match CRC/size respectively; 14 new, none missing vs baseline. No material unintended canonical regression apparent; 390px horizontal table scrolling, filter input not in dedicated captures. Legacy 390 HHA blank table paint, 1440 dialysis card and 390/768 portfolio footer capture differences remain open. Sealed Pages tar not independently rehashed.",
+          "scope": "Previously public-admitted historical hospice ZIP threshold, exact matching source records, conditional rich CSV, canonical query/pagination; not current service territory, complete legacy parity or new publication."
+        }
       }
     },
     {
