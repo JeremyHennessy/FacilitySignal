@@ -183,7 +183,9 @@ function renderRows(rows,view,p,exportContext=null){const limit=25,page=Math.max
   result.querySelector(".toolbar").append(matched,current,compareSelected,selectPage,clear);
  }
  if(!rows.length)return add(result,node("p","notice","No source records match these filters."));
- result.append(table(["Select","Provider","Reported location","Capacity",...(exportContext?.hospiceZip?["Matched historical ZIP count"]:[]),"Source edition"],tr));
+ const resultsTable=table(["Select","Provider","Reported location","Capacity",...(exportContext?.hospiceZip?["Matched historical ZIP count"]:[]),"Source edition"],tr);
+ if(exportContext?.hospiceZip){const header=resultsTable.querySelector("thead th:nth-child(5)");header.scope="col";header.setAttribute("role","columnheader")}
+ result.append(resultsTable);
  const pager=add(node("div","pager"),node("span","page-count","Showing "+n((page-1)*limit+1)+"–"+n(Math.min(page*limit,rows.length))+" of "+n(rows.length)));if(page>1)pager.append(link("Previous",route(view,{...p,page:page-1}),"button secondary"));if(page*limit<rows.length)pager.append(link("Next",route(view,{...p,page:page+1}),"button secondary"));result.append(pager);return result}
 async function discover(p,signal,epoch){
  const args=parameters(p);app.append(pagehead("Discover / exact provider records","Find facilities","Combine reported location, exact source identity, source-specific capacity and qualified historical evidence."));

@@ -841,6 +841,9 @@ try:
             zip_matching_tables=[t for t in zip_table_diagnostic if any(h["text"]==zip_header_label for h in t["headers"])]
             if zip_role_count!=1 or len(zip_matching_tables)!=1:
                 capture("directory-hospice-zip-header-failure")
+                if len(zip_matching_tables)==1:
+                    page.locator("main .table-scroll table thead th").filter(has_text=zip_header_label).scroll_into_view_if_needed()
+                    capture("directory-hospice-zip-header-failure-in-view")
                 print("HOSPICE_ZIP_HEADER_DIAGNOSTIC",json.dumps({"width":width,"hash":page.evaluate("location.hash"),"role_count":zip_role_count,"tables":zip_table_diagnostic},sort_keys=True),flush=True)
             assert len(zip_matching_tables)==1,zip_table_diagnostic
             assert zip_role_count==1,{"width":width,"role_count":zip_role_count,"tables":zip_table_diagnostic}
@@ -849,13 +852,17 @@ try:
             assert zip_headers==["Select","Provider","Reported location","Capacity",zip_header_label,"Source edition"],zip_headers
             assert zip_matching_tables[0]["bodyRows"]==25
             zip_cells=zip_table.locator("tbody tr").evaluate_all("(rows)=>rows.map(r=>({ccn:new URLSearchParams(r.querySelector('a').hash.split('?')[1]).get('ccn'),count:r.cells[4].textContent}))")
-            assert all(int(r["count"].replace(",",""))==hospice_zip_expected[r["ccn"]] for r in zip_cells),zip_cells
+            assert len(zip_cells)==25 and all(int(r["count"].replace(",",""))==hospice_zip_expected[r["ccn"]] for r in zip_cells),zip_cells
             zip_export=directory_download("Export matching directory evidence")
             assert len(zip_export)==578 and {r["ccn"]:int(r["hospice_historical_distinct_zip_count"]) for r in zip_export}==hospice_zip_expected
             assert all(r["hospice_zip_source_release"]==hospice_zip_doc["publisher_release"] and r["hospice_zip_dataset_id"]==hospice_zip_doc["dataset"] and r["hospice_zip_source_sha256"]==hospice_zip_doc["source_sha256"] and r["hospice_zip_payload_sha256"]==hashlib.sha256(hospice_zip_path.read_bytes()).hexdigest() for r in zip_export)
             zip_page=directory_download("Export current page evidence")
             assert zip_page==zip_export[:25] and [r["ccn"] for r in zip_page]==displayed_directory_ccns()
             capture("directory-hospice-zip")
+            page.get_by_role("columnheader",name=zip_header_label,exact=True).scroll_into_view_if_needed()
+            capture("directory-hospice-zip-results")
+            page.locator("main .table-scroll").evaluate("(e)=>e.scrollLeft=0")
+            page.evaluate("window.scrollTo(0,0)")
             page.get_by_role("button",name="Search",exact=True).click();ready("directory")
             assert page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('min_hospice_zip_count')")=="96"
             assert directory_download("Export matching directory evidence")==zip_export
