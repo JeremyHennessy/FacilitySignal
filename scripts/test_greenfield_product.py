@@ -847,6 +847,7 @@ try:
                 assert page.get_by_text("Historical hospice ZIP filtering requires hospice and a positive source-count minimum",exact=True).count()==1
                 page.route("**/web/hospice-service-zip-counts.json?*",lambda route:route.fulfill(status=200,body="{}"))
                 page.goto(BASE+"#directory?source=hospice&min_hospice_zip_count=96")
+                page.reload()  # Clear the in-document verified source cache before the corruption probe.
                 page.locator('main[data-ready="error"]').wait_for(timeout=30000)
                 assert page.get_by_text("Source edition changed; requalification required",exact=True).count()==1
                 page.unroute("**/web/hospice-service-zip-counts.json?*")
