@@ -223,6 +223,32 @@
           "visual_review": "All 43 preparation and 48 previous-live differing screenshot-region pairs and 14 dedicated actual hospice results captures inspected at reduced scale. 2230/2273 and 2211/2259 common PNGs match CRC/size respectively; 14 new, none missing vs baseline. No material unintended canonical regression apparent; 390px horizontal table scrolling, filter input not in dedicated captures. Legacy 390 HHA blank table paint, 1440 dialysis card and 390/768 portfolio footer capture differences remain open. Sealed Pages tar not independently rehashed.",
           "scope": "Previously public-admitted historical hospice ZIP threshold, exact matching source records, conditional rich CSV, canonical query/pagination; not current service territory, complete legacy parity or new publication."
         }
+      },
+      "legacy_bookmark_import_candidate_20261205": {
+        "status": "CANDIDATE_NOT_QUALIFIED",
+        "branch": "ui/canonical-legacy-bookmark-20261205",
+        "base": "4658454740a2cf11d19d4726b27770ae5dec417a",
+        "scope": [
+          "long-term-hospital",
+          "rehabilitation"
+        ],
+        "fields": [
+          "source",
+          "state",
+          "field",
+          "q",
+          "page",
+          "run",
+          "reported=all"
+        ],
+        "source_field_default": "name",
+        "unsupported": "Original legacy bookmark stays on canonical error route; existing root unaffected; no global redirect.",
+        "asset_sha256": {
+          "html": "fff6cb2c00fc0a00e5b1d445305d49f85c42ce526647b144bf71db6fd22e4fd9",
+          "js": "f6b7e2d695ff674debd56c0f0e9a3cef546501c5bf04e9d29aab014fb5d02b7d"
+        },
+        "test_git_blob": "a6a9469dda1ad1fec7739ba030efa126a6e95293",
+        "next": "Exact head general, seven-width and full restored 25-pack browser qualification; independent visual inspection and guarded actual acceptance. Legacy CSV schema, other filters/categories and root retirement remain open."
       }
     },
     {

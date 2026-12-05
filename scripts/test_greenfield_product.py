@@ -821,6 +821,38 @@ try:
             assert page.get_by_role("button",name="Export matching directory evidence",exact=True).is_disabled()
             assert page.get_by_role("button",name="Export current page evidence",exact=True).is_disabled()
             capture("directory-export-empty")
+            # Bounded legacy advanced bookmark import; canonical defaults and root remain unchanged.
+            page.goto(BASE+"#advanced?source=long-term-hospital&q=022001")
+            page.wait_for_function("location.hash.startsWith('#directory?')")
+            ready("directory")
+            assert page.locator('select[name=field]').input_value()=="name"
+            assert page.get_by_role("heading",name="0 matching source records",exact=True).count()==1
+            page.goto(BASE+"#advanced?source=long-term-hospital&field=id&q=022001&run=1")
+            page.wait_for_function("location.hash.startsWith('#directory?')")
+            ready("directory")
+            assert displayed_directory_ccns()==["022001"]
+            assert [r["ccn"] for r in directory_download("Export current page evidence")]==["022001"]
+            page.goto(BASE+"#advanced?source=rehabilitation&page=2")
+            page.wait_for_function("location.hash.startsWith('#directory?')")
+            ready("directory")
+            assert page.get_by_role("heading",name="1,222 matching source records",exact=True).count()==1
+            assert page.locator(".page-count").inner_text()=="Showing 26–50 of 1,222"
+            imported=page.evaluate("location.hash")
+            imported_ccns=displayed_directory_ccns()
+            assert len(imported_ccns)==25
+            assert [r["ccn"] for r in directory_download("Export current page evidence")]==imported_ccns
+            page.locator(".table-scroll").first.scroll_into_view_if_needed();capture("directory-legacy-bookmark")
+            page.reload();ready("directory")
+            assert page.evaluate("location.hash")==imported and displayed_directory_ccns()==imported_ccns
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            assert page.locator(".page-count").inner_text()=="Showing 51–75 of 1,222"
+            page.goto(BASE+"#directory?source=long-term-hospital&q=022001");ready("directory")
+            assert displayed_directory_ccns()==["022001"]
+            if width==1440:
+                for fragment in ("source=all", "source=long-term-hospital&page=14", "source=rehabilitation&min=1", "source=rehabilitation&field=any", "source=rehabilitation&source=long-term-hospital", "source=nursing&min_fire_rows=1", "source=hospice&min_hospice_zip_count=96"):
+                    page.goto(BASE+"#advanced?"+fragment);ready("error")
+                    assert page.evaluate("location.hash")=="#advanced?"+fragment
+                    assert page.get_by_text("This legacy bookmark is outside the qualified import scope; use the existing legacy application.").count()==1
             # Existing admitted hospice ZIP source, used natively in the directory.
             hospice_zip_path=ROOT/"web/hospice-service-zip-counts.json"
             hospice_zip_doc=json.loads(hospice_zip_path.read_text())
