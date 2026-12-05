@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "canonical": "/FacilitySignal/product/",
   "visual_baseline": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
   "candidate": "5581166310403ada8b80a63089cae74afc67fac2",
@@ -19,19 +19,79 @@
       "legacy": "advanced",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Exact legacy filter and export parity"
+      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      }
     },
     {
       "legacy": "search",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Query translation and exact match semantics"
+      "gap": "Query translation and exact match semantics; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      }
     },
     {
       "legacy": "facilities",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Source/field/page query translation"
+      "gap": "Source/field/page query translation; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      }
     },
     {
       "legacy": "detail",
@@ -72,8 +132,27 @@
     {
       "legacy": "saved-portfolio",
       "product": "portfolio",
-      "status": "PARTIAL",
-      "gap": "Same storage key; legacy filters and historical bookmarks"
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "gap": "Category/jurisdiction scope, existing scoped CSV, legacy-schema CSV and evidence/compare return scope verified actual. Historical bookmarks, legacy return routes, cross-route query translation and remaining parity still open.",
+      "candidate_scope": "PORTFOLIO_SCOPE_EXPORT_PARITY_LIVE_ACCEPTED_SCOPED",
+      "live_acceptance": {
+        "deployed_commit": "e99806c785efcf9c8b6a70fa9cdb2f9376635234",
+        "tested_head": "abdb5c54c60426e3b170dcbcd07a0f22bed28a45",
+        "run_id": 47422175203,
+        "artifact_id": 15893560509,
+        "artifact_sha256": "4c35ef0a36d03b15fc0d60f9e1ed0bf03dcbb3af66febbd0775881a0cea64c92",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "Reduced-scale portfolio captures and all changed-region pairs; full-width baseline/actual portfolio overview inspected at all seven widths. Legacy visual discrepancies remain open."
+      }
     },
     {
       "legacy": "portfolio-evidence",

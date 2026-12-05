@@ -1,0 +1,51 @@
+name: FacilitySignal canonical directory full restored runtime candidate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/qualify_portfolio_restored_runtime.py
+      - scripts/observe_portfolio_entry.py
+      - scripts/test_greenfield_product.py
+      - tests/test_greenfield_asset_revalidation.py
+      - .github/workflows/portfolio-restored-runtime-qualification.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facilitysignal-portfolio-restored-runtime
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.event.pull_request.head.ref == 'ui/canonical-directory-evidence-export-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/stamp_greenfield_assets.py
+      - run: python -m py_compile scripts/qualify_portfolio_restored_runtime.py scripts/observe_portfolio_entry.py scripts/test_greenfield_product.py
+      - run: python -m unittest discover -s tests -p test_greenfield_asset_revalidation.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 47377165884
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/portfolio-sealed
+      - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
+      - run: python -m playwright install --with-deps chromium
+      - name: Full restored-runtime qualification with exact browser byte checks
+        run: python scripts/qualify_portfolio_restored_runtime.py --sealed "$RUNNER_TEMP/portfolio-sealed/artifact.tar" --receipt "$RUNNER_TEMP/portfolio-restored-receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: directory-full-restored-runtime-evidence
+          path: |
+            ${{ runner.temp }}/portfolio-restored-receipt.json
+            ${{ runner.temp }}/portfolio-entry-observation.json
+            ${{ runner.temp }}/greenfield-product-evidence/
+          if-no-files-found: warn
+          retention-days: 30

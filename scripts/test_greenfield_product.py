@@ -8,23 +8,61 @@ parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
 HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+def verified_revalidated_asset(response,url,expected,*,warm,cold_verified,cdp,events,extras):
+    """Verify the actual cached response bytes for an observed local warm HTTP 304.
+
+    Never substitute a new network fetch, on-disk bytes, or an earlier cold digest
+    for the warm response. The cold proof and wire status are additional gates.
+    """
+    import base64
+    assert warm and cold_verified and cdp is not None,"304 without verified cold asset"
+    assert response.status==304 and response.url==url,"unexpected revalidation response"
+    request=response.request
+    assert request.redirected_from is None and request.redirected_to is None,"redirected revalidation"
+    assert request.headers.get("if-modified-since") or request.headers.get("if-none-match"),"missing cache validator"
+    matches=[e for e in events if e["response"]["url"]==url]
+    assert len(matches)==1,"ambiguous or missing browser response"
+    event=matches[0];network=event["response"];rid=event["requestId"]
+    assert network["status"] in (200,304) and not network.get("fromServiceWorker",False),"unexpected browser response source"
+    wire=[status for request_id,status in extras if request_id==rid]
+    assert wire==[304],"wire status does not establish one 304"
+    raw=cdp.send("Network.getResponseBody",{"requestId":rid})
+    body=base64.b64decode(raw["body"],validate=True) if raw["base64Encoded"] else raw["body"].encode("utf-8")
+    actual=hashlib.sha256(body).hexdigest()
+    assert actual==expected,"Stale revalidated browser asset "+url
+    return {"url":url,"wire_status":304,"browser_status":network["status"],"sha256":actual}
 def entry(browser,query):
     for attempt in range(30 if args.live else 1):
         ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
         responses=[];page.on("response",lambda r:responses.append(r))
         try:
+            cdp=None;network_events=[];wire_statuses=[];cold_verified=set();revalidated=[]
+            if not args.live:
+                asset_urls={BASE+p+"?v="+HASHES[p][:16] for p in ("product.css","client.css","product.js")}
+                cdp=ctx.new_cdp_session(page);cdp.send("Network.enable")
+                cdp.on("Network.responseReceived",lambda e:network_events.append(e) if e["response"]["url"] in asset_urls else None)
+                cdp.on("Network.responseReceivedExtraInfo",lambda e:wire_statuses.append((e["requestId"],e["statusCode"])))
             for warm in (False,True):
                 responses.clear()
+                network_events.clear();wire_statuses.clear()
                 response=page.reload(wait_until="load") if warm else page.goto(BASE+query+"#landscape",wait_until="load",timeout=30000)
                 assert response and response.status==200 and hashlib.sha256(response.body()).hexdigest()==HASHES["index.html"],"Stale independent frontend HTML"
                 page.locator('main[data-ready="landscape"]').wait_for(timeout=30000)
                 for path in ("product.css","client.css","product.js"):
                     url=BASE+path+"?v="+HASHES[path][:16]
                     found=[r for r in responses if r.url==url]
-                    assert found and hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
+                    assert found,"Missing browser asset "+path
+                    if not args.live and found[-1].status==304:
+                        revalidated.append(verified_revalidated_asset(found[-1],url,HASHES[path],warm=warm,
+                            cold_verified=path in cold_verified,cdp=cdp,events=network_events,extras=wire_statuses))
+                    else:
+                        assert hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
+                        if not warm:cold_verified.add(path)
                 assert page.get_by_text("Facility intelligence workspace",exact=True).count()==1
                 assert page.locator('a[href="../#overview"]').count()==0
-            return {"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
+            result={"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
+            if revalidated:result["cache_revalidated_assets"]=revalidated
+            return result
         except Exception:
             if not args.live or attempt==29:raise
             time.sleep(5)
@@ -714,14 +752,62 @@ try:
             page.get_by_role("button",name="Search",exact=True).click();ready("directory")
             assert page.get_by_text("108 matching source records").count()==1
             capture("directory")
+            # Exact rich directory exports preserve existing selected CSV and page/filter scopes.
+            directory_source=json.loads((ROOT/"web/public-directory/hospital.json").read_text())
+            directory_digest=hashlib.sha256((ROOT/"web/public-directory/hospital.json").read_bytes()).hexdigest()
+            az_rows={r["ccn"]:r for r in directory_source["records"] if r["state"]=="AZ"}
+            def directory_download(label):
+                with page.expect_download() as directory_dl:
+                    page.get_by_role("button",name=label,exact=True).click()
+                with open(directory_dl.value.path(),newline="",encoding="utf-8") as f:
+                    return list(csv.DictReader(f))
+            def directory_safe(v):
+                s="" if v is None else str(v)
+                return "'"+s if s.lstrip().startswith(("=","+","@","-")) else s
+            def displayed_directory_ccns():
+                return page.locator("tbody a").evaluate_all("(links)=>links.map(a=>new URLSearchParams(a.hash.split('?')[1]).get('ccn'))")
+            rich=directory_download("Export matching directory evidence")
+            assert len(rich)==108 and {r["ccn"] for r in rich}==set(az_rows)
+            assert set(rich[0])==set("source release ccn state name address city zip capacity_source_literal reported_capacity capacity_unit capacity_evidence dataset_id directory_sha256 institutional_filter_field institutional_filter_value institutional_evidence institutional_source_sha256 historical_fire_rows fire_source_release fire_payload_sha256 historical_health_rows health_source_release health_payload_sha256".split())
+            for r in rich:
+                original=az_rows[r["ccn"]]
+                assert all(r[k]==directory_safe(original.get(k)) for k in ("ccn","state","name","address","city","zip"))
+                assert [r[k] for k in ("source","release","dataset_id","directory_sha256","capacity_evidence","institutional_evidence")]==["hospital",directory_source["release"],"xubh-q36u",directory_digest,"not_applicable","not_evaluated"]
+                assert all(r[k]=="" for k in ("capacity_source_literal","reported_capacity","capacity_unit","institutional_filter_field","institutional_filter_value","institutional_source_sha256","historical_fire_rows","fire_source_release","fire_payload_sha256","historical_health_rows","health_source_release","health_payload_sha256"))
+            first_page=directory_download("Export current page evidence")
+            assert [r["ccn"] for r in first_page]==displayed_directory_ccns()
+            assert first_page==rich[:25]
+            page.locator("tbody input[type=checkbox]").first.check()
+            original_selected=directory_download("Export selected")
+            assert len(original_selected)==1 and list(original_selected[0])==["source","release","ccn","state","name","city","zip","reported_capacity","capacity_unit"]
+            assert original_selected[0]["ccn"]==first_page[0]["ccn"]
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            second_page=directory_download("Export current page evidence")
+            assert second_page==rich[25:50] and [r["ccn"] for r in second_page]==displayed_directory_ccns()
+            capture("directory-export-page-two")
+            page.goto(BASE+"#directory?source=hospital&q=NO_MATCH_TEST_987654321");ready("directory")
+            assert page.get_by_role("button",name="Export matching directory evidence",exact=True).is_disabled()
+            assert page.get_by_role("button",name="Export current page evidence",exact=True).is_disabled()
+            capture("directory-export-empty")
             page.goto(BASE+"#directory?source=hospital&institutional_field=emergency_services&institutional_value=reported_yes")
             ready("directory")
             assert page.get_by_text("4,501 matching source records",exact=True).count()==1
             capture("advanced-evidence")
+            filtered=directory_download("Export matching directory evidence")
+            inst=json.loads((ROOT/"web/institutional-evidence.json").read_text())["sources"]["hospital"]
+            expected_flags={(x[1],x[0]) for x in inst["records"] if x[2]=="reported_yes"}
+            assert len(filtered)==4501 and {(r["state"],r["ccn"]) for r in filtered}==expected_flags
+            assert all([r["institutional_filter_field"],r["institutional_filter_value"],r["institutional_evidence"],r["institutional_source_sha256"]]==["emergency_services","reported_yes","qualified_filter_evidence",inst["source_sha256"]] for r in filtered)
+
             page.goto(BASE+"#directory?source=nursing&fire=1")
             ready("directory")
             assert page.get_by_text("13,909 matching source records",exact=True).count()==1
             fire=json.loads((ROOT/"web/public-directory/nursing-fire.json").read_text())["records"]
+            fire_export=directory_download("Export matching directory evidence")
+            fire_counts={(r["state"],r["ccn"]):str(r["citation_rows"]) for r in fire}
+            assert len(fire_export)==13909 and {(r["state"],r["ccn"]):r["historical_fire_rows"] for r in fire_export}==fire_counts
+            fire_digest=hashlib.sha256((ROOT/"web/public-directory/nursing-fire.json").read_bytes()).hexdigest()
+            assert all(r["fire_source_release"]=="2026-10-28" and r["fire_payload_sha256"]==fire_digest and r["historical_health_rows"]=="" for r in fire_export)
             fire_record=fire[0]
             page.goto(BASE+"#facility?source=nursing&state="+fire_record["state"]+"&ccn="+fire_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical fire citation evidence",exact=True))
@@ -729,6 +815,11 @@ try:
             page.goto(BASE+"#directory?source=nursing&health=1");ready("directory")
             assert page.get_by_text("14,624 matching source records",exact=True).count()==1
             health=json.loads((ROOT/"web/public-directory/nursing-health.json").read_text())["records"]
+            health_export=directory_download("Export matching directory evidence")
+            health_counts={(r["state"],r["ccn"]):str(r["citation_rows"]) for r in health}
+            health_digest=hashlib.sha256((ROOT/"web/public-directory/nursing-health.json").read_bytes()).hexdigest()
+            assert len(health_export)==14624 and {(r["state"],r["ccn"]):r["historical_health_rows"] for r in health_export}==health_counts
+            assert all(r["health_source_release"]=="2026-10-28" and r["health_payload_sha256"]==health_digest and r["historical_fire_rows"]=="" for r in health_export)
             health_record=health[0]
             page.goto(BASE+"#facility?source=nursing&state="+health_record["state"]+"&ccn="+health_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical health citation evidence",exact=True))
@@ -778,10 +869,72 @@ try:
             page.locator('tbody input[type=checkbox]').nth(0).check()
             page.locator('tbody input[type=checkbox]').nth(1).check()
             page.get_by_role("button",name="Compare selected").click();ready("compare");capture("compare")
+            # Canonical saved-list scope and exact legacy-compatible CSV, without mutating storage.
+            page.goto(BASE+"#portfolio");ready("portfolio")
+            original_storage=page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")
+            original_saved=json.loads(original_storage)
+            portfolio=page.locator("#portfolio-list")
+            portfolio.locator('select[name=source]').select_option("hospital")
+            portfolio.locator('select[name=state]').select_option("AZ")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert page.get_by_text("1 of 41 saved records",exact=True).count()==1
+            assert portfolio.locator("tbody tr").count()==1
+            expected_saved=[r for r in original_saved if r["source"]=="hospital" and r["state"]=="AZ"]
+            with page.expect_download() as dl:portfolio.get_by_role("button",name="Export filtered portfolio CSV",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                reader=csv.DictReader(f);scoped_rows=list(reader)
+                assert reader.fieldnames==["source","source_identifier","reported_name_at_save","reported_state","saved_source_release","current_published_release","evidence_scope"]
+            assert scoped_rows==[{"source":r["source"],"source_identifier":r["ccn"],"reported_name_at_save":r["name"],"reported_state":r["state"],"saved_source_release":r["release"],"current_published_release":"2026-11-12","evidence_scope":"Saved public source record; not a unique property or an inferred ownership relationship"} for r in expected_saved]
+            with page.expect_download() as dl:portfolio.get_by_role("button",name="Export saved list",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:scoped_list=list(csv.DictReader(f))
+            assert scoped_list==[{"source":r["source"],"state":r["state"],"ccn":r["ccn"],"reported_name":r["name"],"saved_release":r["release"]} for r in expected_saved]
+            capture("portfolio-filtered")
+            portfolio.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
+            assert page.get_by_text("1 of 1 exact published source records resolved",exact=False).count()==1
+            page.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
+            assert portfolio.locator('select[name=source]').input_value()=="hospital"
+            assert portfolio.locator('select[name=state]').input_value()=="AZ"
+            assert portfolio.locator("tbody tr").count()==1
+            portfolio.locator('select[name=source]').select_option("nursing")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert portfolio.locator("tbody tr").count()==40
+            portfolio.locator('tbody input[type=checkbox]').nth(0).check()
+            portfolio.locator('tbody input[type=checkbox]').nth(1).check()
+            portfolio.get_by_role("button",name="Compare selected").click();ready("compare")
+            page.get_by_role("link",name="Back to portfolio",exact=True).click();ready("portfolio")
+            assert portfolio.locator('select[name=source]').input_value()=="nursing"
+            assert portfolio.locator('select[name=state]').input_value()=="AZ"
+            portfolio.locator('select[name=state]').select_option("AK")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert portfolio.get_by_text("No saved records match these filters.",exact=True).count()==1
+            assert portfolio.get_by_role("button",name="Compare selected").is_disabled()
+            capture("portfolio-empty-scope")
+            portfolio.get_by_role("link",name="Reset portfolio filters").click();ready("portfolio")
+            assert portfolio.locator("tbody tr").count()==41
+            assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
+            page.goto(BASE+"#portfolio?state=INVALID");ready("error")
+            assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
             page.goto(BASE+"#directory?source=nursing&min=100&reported=known&sort=capacity_desc");ready("directory")
+            capacity_export=directory_download("Export matching directory evidence")
+            nursing_source=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
+            capacity_expected={(r["state"],r["ccn"]):r for r in nursing_source if str(r.get("capacity","")).strip().isdigit() and int(r["capacity"])>=100}
+            assert len(capacity_export)==len(capacity_expected) and {(r["state"],r["ccn"]) for r in capacity_export}==set(capacity_expected)
+            assert all(r["capacity_source_literal"]==directory_safe(capacity_expected[(r["state"],r["ccn"])]["capacity"]) and int(r["reported_capacity"])==int(capacity_expected[(r["state"],r["ccn"])]["capacity"]) and r["capacity_evidence"]=="reported_numeric" and r["capacity_unit"]=="Certified beds" for r in capacity_export)
             data=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
             expected=[r for r in data if str(r["capacity"]).strip().isdigit() and int(r["capacity"])>=100]
             assert page.get_by_text(f"{len(expected):,} matching source records",exact=True).count()==1
+            page.goto(BASE+"#directory?source=nursing&reported=unknown");ready("directory")
+            unknown_export=directory_download("Export matching directory evidence")
+            unknown_expected={(r["state"],r["ccn"]):r for r in nursing_source if not str(r.get("capacity","")).strip().isdigit()}
+            assert len(unknown_export)==len(unknown_expected)==11
+            assert {(r["state"],r["ccn"]) for r in unknown_export}==set(unknown_expected)
+            assert all(r["reported_capacity"]=="" and r["capacity_evidence"]=="missing_or_nonnumeric" and r["capacity_source_literal"]==directory_safe(unknown_expected[(r["state"],r["ccn"])].get("capacity")) for r in unknown_export)
+            page.goto(BASE+"#directory?source=dialysis&min=0&max=0");ready("directory")
+            zero_export=directory_download("Export matching directory evidence")
+            dialysis_source=json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"]
+            zero_expected={(r["state"],r["ccn"]) for r in dialysis_source if str(r.get("capacity","")).strip()=="0"}
+            assert len(zero_export)==len(zero_expected)==147 and {(r["state"],r["ccn"]) for r in zero_export}==zero_expected
+            assert all(r["reported_capacity"]=="0" and r["capacity_evidence"]=="reported_numeric" and r["capacity_unit"]=="Dialysis stations" for r in zero_export)
             page.goto(BASE+"#directory?source=hospital&min=1");ready("error")
             assert page.get_by_text("Choose one capacity-qualified category",exact=False).count()==1
             page.goto(BASE+"#directory?source=home-health&state=AK");ready("directory")

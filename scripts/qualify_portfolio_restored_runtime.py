@@ -1,0 +1,125 @@
+"""Qualify the canonical directory candidate against the exact retained 25-pack public runtime.
+No Azure credentials, publisher request, public deployment or prior artifact mutation.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+ROOT=Path(__file__).resolve().parents[1]
+MARKER="1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae"
+DEPLOYED="197a0e86cb0266516b13f21be273a44f3621375f"
+BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
+             "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60"}
+CANDIDATE_ASSETS={"product/index.html":"eac82cf8be59645ec86d1f18fb5a4c213a1c676e65efce9b3c64c7b54260831f",
+                  "product/product.js":"8b2841c8e15f1dd6b741534722d10fb99c12dc59c730a29741b1976641ab0d69"}
+TEST_BLOB="12127d03caa041d9b44d339468bd820aacd31bd4"
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def unpack(archive, root):
+    # Independently measured exact retained artifact, not a generic enlarged bound.
+    require(archive.stat().st_size == 715622400, "exact sealed tar size")
+    h = hashlib.sha256()
+    with archive.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    require(h.hexdigest() == "a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a",
+            "exact sealed tar checksum")
+    with tarfile.open(archive) as t:
+        members = t.getmembers()
+        require(len(members) == 3818 and sum(m.isfile() for m in members) == 3762
+                and sum(m.isdir() for m in members) == 56
+                and sum(m.size for m in members) == 712699976,
+                "exact sealed archive inventory")
+        require(all((m.isfile() or m.isdir()) and not m.name.startswith("/") and
+                    ".." not in Path(m.name).parts for m in members), "sealed archive paths")
+        t.extractall(root, filter="data")
+    marker = (root/"regulatory-delivery.json").read_bytes()
+    require(digest(marker) == MARKER, "exact deployed marker")
+    d = json.loads(marker)
+    require(d["source_commit"] == DEPLOYED and d["workflow_run"] == "47377165884"
+            and d["source_observations"] == 4526547, "exact deployed scope")
+    require(sum(p.is_file() for p in root.rglob("*")) == 3762, "sealed file population")
+
+
+
+def inventory(root):
+    return {str(p.relative_to(root)):{"bytes":p.stat().st_size,"sha256":digest(p.read_bytes())}
+            for p in sorted(root.rglob("*")) if p.is_file()}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sealed",type=Path,required=True)
+    p.add_argument("--receipt",type=Path,required=True)
+    p.add_argument("--observe-entry",action="store_true",help="Diagnostic only; do not execute or claim full gate")
+    args=p.parse_args()
+    with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
+        root=Path(td)
+        unpack(args.sealed,root)
+        before=inventory(root)
+        require(len(before)==3762,"exact sealed inventory")
+        require(all(before[k]["sha256"]==v for k,v in BASE_ASSETS.items()),"exact deployed base assets")
+        for name in ("product/product.css","product/client.css"):
+            require(digest((ROOT/name).read_bytes())==before[name]["sha256"],"unchanged CSS")
+        for name,pin in CANDIDATE_ASSETS.items():
+            raw=(ROOT/name).read_bytes()
+            require(digest(raw)==pin,"exact qualified candidate asset")
+            (root/name).write_bytes(raw)
+        after=inventory(root)
+        require(set(before)==set(after) and {k for k in before if before[k]!=after[k]}==set(CANDIDATE_ASSETS),
+                "only two intended runtime changes")
+        require(all((root/"web"/pack/"manifest.json").is_file()
+                    for pack in ("cms-qcor-hospice","cms-qcor-hha-factual")),"full restored public packs")
+        test=(ROOT/"scripts/test_greenfield_product.py").read_bytes()
+        require(hashlib.sha1(("blob "+str(len(test))+"\0").encode()+test).hexdigest()==TEST_BLOB,
+                "exact directory candidate test including retained 304 verification")
+        scripts=root/"scripts"
+        scripts.mkdir()
+        (scripts/"test_greenfield_product.py").write_bytes(test)
+        receipt={"status":"PREPARED","deployed_base_commit":DEPLOYED,"base_marker_sha256":MARKER,
+                 "runtime_files":len(before),"unchanged_runtime_files":len(before)-2,
+                 "changed_runtime_paths":sorted(CANDIDATE_ASSETS),"candidate_asset_sha256":CANDIDATE_ASSETS,
+                 "test_git_blob":TEST_BLOB,"test_sha256":digest(test),"public_runtime_packs":25,
+                 "hha_hospice_present":True,"public_promotion":False}
+        args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
+        if args.observe_entry:
+            diagnostic=args.receipt.with_name("portfolio-entry-observation.json")
+            receipt.update(status="ENTRY_DIAGNOSTIC_ONLY",full_gate_executed=False)
+            try:
+                subprocess.run([sys.executable,str(ROOT/"scripts/observe_portfolio_entry.py"),
+                                "--runtime",str(root),"--output",str(diagnostic)],cwd=root,check=True)
+                raw=diagnostic.read_bytes()
+                require(json.loads(raw)["status"]=="ENTRY_OBSERVED_FULL_GATE_NOT_RUN","entry observation status")
+                receipt.update(status="ENTRY_OBSERVED_FULL_GATE_NOT_RUN",entry_observation_sha256=digest(raw))
+            except Exception:
+                receipt["status"]="ENTRY_DIAGNOSTIC_FAILED"
+                raise
+            finally:
+                args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
+            return
+        try:
+            subprocess.run([sys.executable,str(scripts/"test_greenfield_product.py")],cwd=root,check=True)
+            report=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"greenfield-product-evidence/report.json"
+            raw=report.read_bytes();result=json.loads(raw)
+            require(result["status"]=="PASS" and result["mode"]=="candidate" and
+                    result["widths"]==[390,768,1024,1440,1920,2560,3440],"full local candidate browser gate")
+            receipt.update(status="PASS",report_sha256=digest(raw),layout_checks=len(result["layout_checks"]))
+        except Exception:
+            receipt["status"]="FAIL"
+            raise
+        finally:
+            args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
+if __name__=="__main__":
+    main()

@@ -1,0 +1,65 @@
+{
+  "format_version": 1,
+  "status": "WARM_FULL_PAGE_CAPTURE_OMISSION_REPRODUCED_DOM_INTACT",
+  "as_of": "2026-12-04",
+  "source_commit": "6635412aff9a5f1b16d9fa28df034c16fb3164bf",
+  "deployed_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+  "workflow_run": 47420539933,
+  "job": 145347578494,
+  "artifact": {
+    "id": 15886387334,
+    "bytes": 5779663,
+    "sha256": "2121639794531389e09d7495b798713dae63b56b00bffedc24abd488f43b0a7f",
+    "report_sha256": "9f60459ccdbef1ba0da4c01abfd1830c15f328d4b8f58f8d685de0d59b5f7a4d"
+  },
+  "marker_sha256": "1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae",
+  "cases": 8,
+  "exact_asset_checks": 24,
+  "successful_cases": 8,
+  "screenshot_hashes_verified": 52,
+  "stable_dom_before_after_all_captures": true,
+  "full_page_table_regions_visually_reviewed": 16,
+  "direct_table_and_scrolled_viewport_images_visually_reviewed": 16,
+  "original_warm_omissions": 4,
+  "original_fresh_omissions": 0,
+  "complete_table_after_scroll": 8,
+  "fixtures": [
+    {
+      "name": "federal-lake-city",
+      "width": 390,
+      "rows": 9,
+      "dom_sha256": "cd0a4f4297d390b188f8648c553141c0122d7e4991e04c42945f3e54451b4a96",
+      "direct_table_png_sha256": "0d14c83d10cb3aee98f40445e056333434183272d6f49b76d0dab7ff33b57271",
+      "post_scroll_table_region_rgb_sha256": "4277a1f23e8dfe8dd9e69175bf1d71c0636305b2ab83714dc249e2ed6853209c",
+      "original_to_post_scroll_changed_pixels": {
+        "ordinary_fresh": 0,
+        "ordinary_warm": 4033,
+        "utm_fresh": 0,
+        "utm_warm": 14159
+      }
+    },
+    {
+      "name": "irf-one-letter",
+      "width": 768,
+      "rows": 8,
+      "dom_sha256": "576b3042d55d74b855c8fd2f7d5ce9d063e6b71970f29989b4940f6722231a58",
+      "direct_table_png_sha256": "bd826ee5ca8cf06296419467fedb06c41bfa9b3a6d5ad9111d0299c525ce4954",
+      "post_scroll_table_region_rgb_sha256": "58d2a8701ce0024a87e77585f56fe915870c5fce5082e8a4e1296ecccefd6b42",
+      "original_to_post_scroll_changed_pixels": {
+        "ordinary_fresh": 0,
+        "ordinary_warm": 45369,
+        "utm_fresh": 0,
+        "utm_warm": 45369
+      }
+    }
+  ],
+  "browser_errors": 0,
+  "failed_requests": 0,
+  "root_cause": "Observed off-screen warm screenshot omission despite stable DOM; underlying browser paint/compositor mechanism not established.",
+  "public_promotion": false,
+  "application_change": false,
+  "limits": [
+    "Exact two fixtures and observed widths only; supplemental candidate must pass all four legacy widths. Original screenshots retained rather than silently replacing them.",
+    "Portfolio framing and other legacy variations remain separate; no universal screenshot or full product acceptance claim."
+  ]
+}
