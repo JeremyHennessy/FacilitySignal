@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.event.pull_request.head.ref == 'ui/canonical-directory-selection-20261205'
+    if: github.event.pull_request.head.ref == 'ui/canonical-directory-hospice-zip-20261205'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
