@@ -225,7 +225,7 @@
         }
       },
       "legacy_bookmark_import_candidate_20261205": {
-        "status": "CANDIDATE_NOT_QUALIFIED",
+        "status": "QUALIFIED_MERGED_GUARDED_ACTUAL_PENDING",
         "branch": "ui/canonical-legacy-bookmark-20261205",
         "base": "4658454740a2cf11d19d4726b27770ae5dec417a",
         "scope": [
@@ -248,7 +248,130 @@
           "js": "f6b7e2d695ff674debd56c0f0e9a3cef546501c5bf04e9d29aab014fb5d02b7d"
         },
         "test_git_blob": "a6a9469dda1ad1fec7739ba030efa126a6e95293",
-        "next": "Exact head general, seven-width and full restored 25-pack browser qualification; independent visual inspection and guarded actual acceptance. Legacy CSV schema, other filters/categories and root retirement remain open."
+        "next": "Inspect guard actual artifacts, ordinary/UTM warm loaded assets, seven-width screenshots and prior acceptance; no main movement while active. Exact legacy CSV, all other categories and root retirement remain open.",
+        "historical_status": "CANDIDATE_NOT_QUALIFIED",
+        "qualification": {
+          "tested_head": "0bc7d1bd4e158a3101b3f977d599771074cd9abf",
+          "merged_main": "a96311ac9147ad634a822c08c5bf98e5904506d3",
+          "compared_changed_files": 0,
+          "runs": [
+            47531631630,
+            47531631645,
+            47531631598
+          ],
+          "all_pass": true,
+          "restored_artifact_id": 15937493195,
+          "restored_artifact_sha256": "478879b59e842e00c0817992ecad17aeb3e351d9179476380ead587ae935a499",
+          "prior_actual_artifact_id": 15931863192,
+          "prior_actual_artifact_sha256": "5a51573c4e32d83b486ae00da5bf4c9c018491751deb0b906fc8d4fc2c53a905",
+          "report_sha256": "d1b2c78b9348a4c989f7e35d2c8d57c979fa9c8b091a41593419d3fc7e193e09",
+          "widths": [
+            390,
+            768,
+            1024,
+            1440,
+            1920,
+            2560,
+            3440
+          ],
+          "layout_checks": 2335,
+          "prior_layout_records_missing": 0,
+          "common_screenshots": 1545,
+          "matching_crc_size": 1522,
+          "changed_regions_reviewed": 23,
+          "new_screenshots_reviewed": 7,
+          "review": "Reduced scale, no material unintended canonical regression apparent; new captures show IRF results only.",
+          "ordinary_utm_local_warm_asset_parity": true,
+          "source_family_checks_unchanged": true,
+          "guard_run": 47537339635,
+          "actual_live_accepted": false
+        }
+      },
+      "nursing_fire_bookmark_diagnostic_20261205": {
+        "status": "OFFLINE_DIAGNOSTIC_ORDER_MISMATCH_NOT_NATIVE_BOOKMARK_ACCEPTANCE",
+        "reviewed_main": "a96311ac9147ad634a822c08c5bf98e5904506d3",
+        "source": "ifjz-ge4w",
+        "directory_source": "4pq5-n9py",
+        "edition": "2026-10-28",
+        "fire_payload_sha256": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+        "fire_git_blob": "1f7aa6760a7ccc2986d4712b08b7f260f188b506",
+        "directory_git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+        "directory_unique_keys": 14686,
+        "fire_unique_groups": 13909,
+        "fire_source_rows": 200387,
+        "unmatched_groups": 0,
+        "directory_keys_without_group": 777,
+        "maximum_group_count": 97,
+        "thresholds": [
+          1,
+          10,
+          25,
+          50,
+          98
+        ],
+        "cohorts": [
+          {
+            "jurisdiction": "all",
+            "matching_counts": [
+              13909,
+              8471,
+              2235,
+              131,
+              0
+            ],
+            "positional_identity_differences": [
+              103,
+              40,
+              6,
+              0,
+              0
+            ]
+          },
+          {
+            "jurisdiction": "NY",
+            "matching_counts": [
+              585,
+              426,
+              101,
+              6,
+              0
+            ],
+            "positional_identity_differences": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "jurisdiction": "PA",
+            "matching_counts": [
+              584,
+              343,
+              69,
+              3,
+              0
+            ],
+            "positional_identity_differences": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "field_workflow": {
+          "citation_rows": "Positive historical grouped source observation count, no match unknown; not current compliance or cycle-1 survey-summary count.",
+          "identity": "Exact source category + state + CCN; no property inference.",
+          "legacy_parameter": "min_fire_rows",
+          "canonical_parameter": "fire",
+          "native_directory": "Existing admitted source filter; rich CSV includes historical_fire_rows, fire_source_release, fire_payload_sha256.",
+          "legacy_export": "11 base columns; fire threshold does not append fire count; capacity evidence literals differ from canonical 24-column export."
+        },
+        "method": "Offline mirrored matching and sort comparators over complete retained nursing directory and fire group projections; not real browser comparison.",
+        "next": "Preserve canonical ordering and exports; qualify bounded legacy fire bookmark translation only for proven identical order or explicit compatibility order. Exact legacy page CSV schema, identity order, return/storage and invalid/corrupt-source fixtures at seven widths before promotion."
       }
     },
     {
