@@ -19,7 +19,7 @@
       "legacy": "advanced",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN. Historical hospice ZIP threshold and scoped conditional CSV now live accepted; full legacy parity remains open.",
+      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN. Historical hospice ZIP threshold and scoped conditional CSV now live accepted; full legacy parity remains open. Explicit LTCH/IRF advanced bookmark imports now scoped live accepted; full legacy parity remains OPEN.",
       "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
       "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
       "live_acceptance": {
@@ -225,7 +225,7 @@
         }
       },
       "legacy_bookmark_import_candidate_20261205": {
-        "status": "QUALIFIED_MERGED_GUARDED_ACTUAL_PENDING",
+        "status": "LIVE_ACCEPTED_SCOPED",
         "branch": "ui/canonical-legacy-bookmark-20261205",
         "base": "4658454740a2cf11d19d4726b27770ae5dec417a",
         "scope": [
@@ -248,7 +248,7 @@
           "js": "f6b7e2d695ff674debd56c0f0e9a3cef546501c5bf04e9d29aab014fb5d02b7d"
         },
         "test_git_blob": "a6a9469dda1ad1fec7739ba030efa126a6e95293",
-        "next": "Inspect guard actual artifacts, ordinary/UTM warm loaded assets, seven-width screenshots and prior acceptance; no main movement while active. Exact legacy CSV, all other categories and root retirement remain open.",
+        "next": "Consolidate exact evidence then qualify bounded nursing fire bookmark adapter only where ordering and membership are preserved. Preserve canonical defaults and legacy root; full CSV, other categories and source estate remain OPEN.",
         "historical_status": "CANDIDATE_NOT_QUALIFIED",
         "qualification": {
           "tested_head": "0bc7d1bd4e158a3101b3f977d599771074cd9abf",
@@ -285,6 +285,41 @@
           "source_family_checks_unchanged": true,
           "guard_run": 47537339635,
           "actual_live_accepted": false
+        },
+        "previous_guard_status": "QUALIFIED_MERGED_GUARDED_ACTUAL_PENDING",
+        "live_acceptance": {
+          "status": "LIVE_ACCEPTED_SCOPED",
+          "deployed_commit": "a96311ac9147ad634a822c08c5bf98e5904506d3",
+          "tested_head": "0bc7d1bd4e158a3101b3f977d599771074cd9abf",
+          "run_id": 47537339635,
+          "live_job": 145732554312,
+          "artifact_id": 15941337472,
+          "artifact_sha256": "fc304250fbb56e1555662312f4202be40840f9c391713a5b7a37e3e3e21d1a55",
+          "preparation_artifact_id": 15940771005,
+          "preparation_sha256": "0a7cdef8c928cb6b27a3fba72b1e24f6efc9bb779aa9241a38beec5fc91ea7c6",
+          "baseline_artifact_id": 15931863192,
+          "baseline_sha256": "5a51573c4e32d83b486ae00da5bf4c9c018491751deb0b906fc8d4fc2c53a905",
+          "product_report_sha256": "7434505481ced17bc665018cf033a154da89cb8267540c33e483d2470df7b080",
+          "legacy_report_sha256": "6b6b3f0319c68511d0856d6f366a89645c44adcfd403d8fca2cfcf9c12420b46",
+          "marker_sha256": "ae1a7064fc7d50f6849cd7544ff945a58c01058bb33e34b389792502a07b53c9",
+          "widths": [
+            390,
+            768,
+            1024,
+            1440,
+            1920,
+            2560,
+            3440
+          ],
+          "ordinary_utm_warm_asset_parity": true,
+          "layout_checks": 2335,
+          "prior_layout_records_missing": 0,
+          "legacy_screens": 264,
+          "source_family_checks_unchanged": true,
+          "visual_review": "Rehashed all three evidence ZIPs, compared 2280 common actual/preparation PNGs (2222 CRC/size matched), 2273 actual/prior PNGs (2234 matched); all 97 differing-region pairs and seven new actual IRF results captures reviewed at reduced scale. No material unintended canonical regression apparent. Legacy capture differences remain OPEN: 390 HHA table (now painted), federal Lake City lower table absent in actual vs prep, portfolio framing and footers; do not infer a data loss or universal parity. New captures show results only. Preparation and actual legacy screen objects differ, prior actual records identical. Sealed Pages ZIP not rehashed.",
+          "scope": "Explicit LTCH/IRF legacy advanced bookmark import in canonical app; tested identity filters, page, query roundtrip, current-page CSV, default name vs canonical any and fail-closed unsupported inputs. Root remains compatibility; exact legacy CSV and other categories/filters OPEN.",
+          "public_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+          "manifest_count": 25
         }
       },
       "nursing_fire_bookmark_diagnostic_20261205": {
