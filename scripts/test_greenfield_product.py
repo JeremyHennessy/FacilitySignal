@@ -869,7 +869,7 @@ try:
                 legacy_fire_page=list(csv.DictReader(f))
             assert len(legacy_fire_page)==25
             page.goto(BASE+"#advanced?"+fire_fragment)
-            page.wait_for_function("location.hash.startsWith('#directory?')")
+            page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"))
             ready("directory")
             assert page.get_by_role("heading",name="426 matching source records",exact=True).count()==1
             assert page.locator('input[name=fire]').input_value()=="10"
@@ -890,10 +890,10 @@ try:
             assert directory_download("Export current page evidence")==fire_all[50:75]
             if width==1440:
                 page.goto(BASE+"#advanced?source=nursing&state=PA&min_fire_rows=25")
-                page.wait_for_function("location.hash.startsWith('#directory?')");ready("directory")
+                page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
                 assert page.get_by_role("heading",name="69 matching source records",exact=True).count()==1
                 page.goto(BASE+"#advanced?source=nursing&state=NY&min_fire_rows=98")
-                page.wait_for_function("location.hash.startsWith('#directory?')");ready("directory")
+                page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
                 assert page.get_by_role("heading",name="0 matching source records",exact=True).count()==1
                 for fragment in ("source=nursing&state=NY&min_fire_rows=0","source=nursing&state=AZ&min_fire_rows=10","source=nursing&state=NY&min_fire_rows=10&page=19","source=rehabilitation&min_fire_rows=10","source=nursing&state=NY&min_fire_rows=10&min_fire_rows=25"):
                     page.goto(BASE+"#advanced?"+fragment);ready("error")
@@ -905,7 +905,7 @@ try:
                 assert page.get_by_text("Source edition changed; requalification required",exact=True).count()==1
                 assert page.evaluate("location.hash")=="#advanced?"+fire_fragment
                 page.unroute("**/web/public-directory/nursing-fire.json?*")
-                page.reload();page.wait_for_function("location.hash.startsWith('#directory?')");ready("directory")
+                page.reload();page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
             # Existing admitted hospice ZIP source, used natively in the directory.
             hospice_zip_path=ROOT/"web/hospice-service-zip-counts.json"
             hospice_zip_doc=json.loads(hospice_zip_path.read_text())

@@ -433,7 +433,18 @@
           "html": "957fc3ce169c4d78f84ae2fbf45036fc71199872caf09ca85a94a9575ed5eaeb"
         },
         "test_git_blob": "d332397fa2c4ca5cde82c902e468a342045511e9",
-        "next": "Exact candidate general, seven-width actual legacy/current canonical page identity and export checks, full restored 25-pack runtime, independent screenshot review and guarded actual acceptance. Root remains compatibility."
+        "next": "Exact candidate general, seven-width actual legacy/current canonical page identity and export checks, full restored 25-pack runtime, independent screenshot review and guarded actual acceptance. Root remains compatibility.",
+        "qualification_failure": {
+          "head": "e61f88db3876692341fdeb8058d525c16fb96db4",
+          "run_ids": [
+            47548311350,
+            47548311450
+          ],
+          "failure": "CSP EvalError in browser test string wait at line 872; not application failure",
+          "correction": "Four nursing-only URL predicates; original assertions preserved",
+          "test_git_blob": "20d78c067c6322cb4de91a8fa5f827e80857b458",
+          "status": "CORRECTIVE_QUALIFICATION_PENDING"
+        }
       }
     },
     {
