@@ -923,6 +923,18 @@ try:
             data=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
             expected=[r for r in data if str(r["capacity"]).strip().isdigit() and int(r["capacity"])>=100]
             assert page.get_by_text(f"{len(expected):,} matching source records",exact=True).count()==1
+            page.goto(BASE+"#directory?source=nursing&reported=unknown");ready("directory")
+            unknown_export=directory_download("Export matching directory evidence")
+            unknown_expected={(r["state"],r["ccn"]):r for r in nursing_source if not str(r.get("capacity","")).strip().isdigit()}
+            assert len(unknown_export)==len(unknown_expected)==11
+            assert {(r["state"],r["ccn"]) for r in unknown_export}==set(unknown_expected)
+            assert all(r["reported_capacity"]=="" and r["capacity_evidence"]=="missing_or_nonnumeric" and r["capacity_source_literal"]==directory_safe(unknown_expected[(r["state"],r["ccn"])].get("capacity")) for r in unknown_export)
+            page.goto(BASE+"#directory?source=dialysis&min=0&max=0");ready("directory")
+            zero_export=directory_download("Export matching directory evidence")
+            dialysis_source=json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"]
+            zero_expected={(r["state"],r["ccn"]) for r in dialysis_source if str(r.get("capacity","")).strip()=="0"}
+            assert len(zero_export)==len(zero_expected)==147 and {(r["state"],r["ccn"]) for r in zero_export}==zero_expected
+            assert all(r["reported_capacity"]=="0" and r["capacity_evidence"]=="reported_numeric" and r["capacity_unit"]=="Dialysis stations" for r in zero_export)
             page.goto(BASE+"#directory?source=hospital&min=1");ready("error")
             assert page.get_by_text("Choose one capacity-qualified category",exact=False).count()==1
             page.goto(BASE+"#directory?source=home-health&state=AK");ready("directory")
