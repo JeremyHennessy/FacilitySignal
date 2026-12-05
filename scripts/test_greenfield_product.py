@@ -1465,6 +1465,59 @@ try:
             invalid.update(position=1,pack="0"*64)
             page.goto(BASE+"#nursing-finding?"+urlencode(invalid));ready("error")
             assert page.get_by_text("Nursing finding edition is unavailable",exact=False).count()==1
+            # Exact filtered second-page citation selection: independently read pinned
+            # provider rows, not the displayed order or a synthetic citation identity.
+            trace_shard=(regroot/"shards/DC-3.json").read_bytes()
+            assert hashlib.sha256(trace_shard).hexdigest()==regmanifest["shards"]["DC-3"]["sha256"]
+            trace_rows=json.loads(trace_shard)["records"]["095014"]["health_citations"]
+            trace_query="source_reports_date_of_correction"
+            trace_matches=[(i+1,row) for i,row in enumerate(trace_rows) if row[7]==trace_query]
+            assert len(trace_rows)==51 and len(trace_matches)==43 and trace_matches[25][0]==32
+            assert regdirectory["095014"]=="DC"
+            trace_url=BASE+"#facility?"+urlencode({"source":"nursing","state":"DC","ccn":"095014","regulatory_source":"health_citations"})
+            page.goto(trace_url);ready("facility");regsec.wait_for(timeout=30000)
+            regsec.locator('input[name=regulatory_q]').fill(trace_query)
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_text("43 matching regulatory source records of 51 for this provider.",exact=True).count()==1
+            with page.expect_download() as dl:
+                regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:trace_export=list(csv.DictReader(f))
+            trace_fields=regmanifest["sources"]["health_citations"]["fields"]
+            assert len(trace_export)==43
+            for exported_row,(_,source_row) in zip(trace_export,trace_matches):
+                assert exported_row["directory_ccn"]=="095014" and exported_row["directory_state"]=="DC"
+                assert exported_row["source"]=="health_citations" and exported_row["dataset_id"]=="r5ix-sfxw"
+                assert exported_row["release"]=="2026-10-28" and exported_row["association"]=="exact_ccn_state"
+                assert [exported_row[k] for k in trace_fields]==[csv_value(v) for v in source_row]
+            regdetail.get_by_role("button",name="Next",exact=True).click()
+            assert regdetail.get_by_text("Page 2 of 2",exact=True).count()==1
+            assert regdetail.locator("tbody tr").count()==18
+            trace_position,trace_row=trace_matches[25]
+            trace_link=regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link")
+            assert trace_link.inner_text()==trace_row[2]
+            regdetail.scroll_into_view_if_needed();capture("nursing-filtered-page-two")
+            trace_link.click();ready("nursing-finding")
+            assert page.locator("#nursing-finding-provenance").get_by_text(str(trace_position),exact=True).count()==1
+            with page.expect_download() as dl:
+                page.get_by_role("button",name="Export exact finding",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:trace_selected=list(csv.DictReader(f))
+            assert len(trace_selected)==1 and trace_selected[0]["retained_pack_position"]=="32"
+            assert trace_selected[0]["directory_ccn"]=="095014" and trace_selected[0]["directory_state"]=="DC"
+            assert trace_selected[0]["source"]=="health_citations" and trace_selected[0]["dataset_id"]=="r5ix-sfxw"
+            assert trace_selected[0]["pack_manifest_sha256"]=="509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948"
+            assert [trace_selected[0][k] for k in trace_fields]==[csv_value(v) for v in trace_row]
+            page.get_by_role("link",name="Back to facility regulatory history").click();ready("facility");regsec.wait_for(timeout=30000)
+            assert regsec.locator('select[name=regulatory_source]').input_value()=="health_citations"
+            assert regsec.locator('input[name=regulatory_q]').input_value()==trace_query
+            assert regdetail.get_by_text("Page 2 of 2",exact=True).count()==1
+            assert regdetail.locator("tbody tr").count()==18
+            assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==trace_row[2]
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert regsec.locator('input[name=regulatory_q]').input_value()==trace_query
+            assert regdetail.get_by_text("Page 2 of 2",exact=True).count()==1
+            assert regdetail.locator("tbody tr").count()==18
+            assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==trace_row[2]
+            regulatory_checks.append({"width":width,"source":"health_citations","fixture":"DC:095014","filtered_rows":43,"page":2,"retained_pack_position":32,"csv_parity":True,"return_reload":True})
             # Reconcile the hospital dossier with real source-native rows and all CSV fields.
             qs,qc,qsh,qr=qcorfixture
             source=qr["directory_sources"][0]
