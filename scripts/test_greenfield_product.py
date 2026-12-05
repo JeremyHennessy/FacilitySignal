@@ -1518,6 +1518,44 @@ try:
             assert regdetail.locator("tbody tr").count()==18
             assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==trace_row[2]
             regulatory_checks.append({"width":width,"source":"health_citations","fixture":"DC:095014","filtered_rows":43,"page":2,"retained_pack_position":32,"csv_parity":True,"return_reload":True})
+            # Structured exact correction-evidence filter; no inferred correction.
+            page.goto(trace_url);ready("facility");regsec.wait_for(timeout=30000)
+            correction_filter=regsec.locator('select[name=regulatory_correction]')
+            correction_filter.select_option(trace_query)
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_text("43 matching regulatory source records of 51 for this provider.",exact=True).count()==1
+            with page.expect_download() as dl:
+                regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:structured_export=list(csv.DictReader(f))
+            assert structured_export==trace_export
+            regdetail.get_by_role("button",name="Next",exact=True).click()
+            regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").click();ready("nursing-finding")
+            assert page.locator("#nursing-finding-provenance").get_by_text("32",exact=True).count()==1
+            page.get_by_role("link",name="Back to facility regulatory history").click();ready("facility");regsec.wait_for(timeout=30000)
+            assert correction_filter.input_value()==trace_query
+            assert regdetail.get_by_text("Page 2 of 2",exact=True).count()==1
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert correction_filter.input_value()==trace_query
+            assert regdetail.locator("tbody tr").count()==18
+            for evidence,expected_count in [("source_reports_plan",6),("source_reports_past_noncompliance",2),("not_reported",0),("invalid",0)]:
+                assert sum(row[7]==evidence for row in trace_rows)==expected_count if evidence not in ("not_reported","invalid") else not any(row[7] in (None,"") for row in trace_rows)
+                correction_filter.select_option(evidence)
+                regsec.get_by_role("button",name="Apply filters",exact=True).click()
+                assert regdetail.get_by_text(f"{expected_count} matching regulatory source records of 51 for this provider.",exact=True).count()==1
+                assert regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).is_disabled()==(expected_count==0)
+            correction_filter.select_option(trace_query)
+            regsec.locator('input[name=regulatory_q]').fill("no-match-structured-fixture")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_text("0 matching regulatory source records of 51 for this provider.",exact=True).count()==1
+            regsec.locator('input[name=regulatory_q]').fill("")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            correction_filter.scroll_into_view_if_needed();capture("nursing-structured-correction-controls")
+            regsec.locator('select[name=regulatory_source]').select_option("survey_dates")
+            assert correction_filter.count()==0
+            regsec.locator('select[name=regulatory_source]').select_option("health_citations")
+            assert correction_filter.input_value()==""
+            assert regdetail.get_by_text("51 matching regulatory source records of 51 for this provider.",exact=True).count()==1
+            regulatory_checks.append({"width":width,"source":"health_citations","fixture":"DC:095014","structured_correction":True,"csv_parity":True,"return_reload":True})
             # Reconcile the hospital dossier with real source-native rows and all CSV fields.
             qs,qc,qsh,qr=qcorfixture
             source=qr["directory_sources"][0]
