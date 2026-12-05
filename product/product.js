@@ -57,12 +57,13 @@ function csv(name,rows){const safe=v=>{let s=String(v??"");if(/^[\s]*[=+@-]/.tes
 function exportRows(rows){csv("facilitysignal-provider-records.csv",[["source","release","ccn","state","name","city","zip","reported_capacity","capacity_unit"],...rows.map(r=>[r.source,r.release,r.ccn,r.state,r.name,r.city,r.zip,cap(r),sourcePins[r.source][5]||"not applicable"] )])}
 // Rich directory export is separate from the established selected-record CSV.
 function exportDirectoryEvidence(rows,context,scope){
- const {args,flags,fire,health}=context;
+ const {args,flags,fire,health,hospiceZip}=context;
  const headers=["source","release","ccn","state","name","address","city","zip","capacity_source_literal","reported_capacity","capacity_unit","capacity_evidence","dataset_id","directory_sha256","institutional_filter_field","institutional_filter_value","institutional_evidence","institutional_source_sha256","historical_fire_rows","fire_source_release","fire_payload_sha256","historical_health_rows","health_source_release","health_payload_sha256"];
+ if(hospiceZip)headers.push("hospice_historical_distinct_zip_count","hospice_zip_source_release","hospice_zip_dataset_id","hospice_zip_payload_sha256","hospice_zip_source_sha256");
  const values=rows.map(r=>{
   const pin=sourcePins[r.source],unit=pin[5],c=unit?cap(r):null,flag=args.institutionalField||"",flagValue=flag?flags?.get(evidenceKey(r))?.[flag]:"";
   if(flag)need(flagValue===args.institutionalValue,"Exact institutional export evidence mismatch");
-  return [r.source,r.release,r.ccn,r.state,r.name,r.address,r.city,r.zip,unit?r.capacity:"",c,unit||"",!unit?"not_applicable":c===null?"missing_or_nonnumeric":"reported_numeric",pin[4],pin[3],flag,flagValue,flag?"qualified_filter_evidence":institution[r.source]?"not_evaluated":"not_applicable",flag?institution[r.source][0]:"",fire?fire.get(evidenceKey(r)):"",fire?firePin.release:"",fire?firePin.payload:"",health?health.get(evidenceKey(r)):"",health?healthPin.release:"",health?healthPin.payload:""];
+  return [r.source,r.release,r.ccn,r.state,r.name,r.address,r.city,r.zip,unit?r.capacity:"",c,unit||"",!unit?"not_applicable":c===null?"missing_or_nonnumeric":"reported_numeric",pin[4],pin[3],flag,flagValue,flag?"qualified_filter_evidence":institution[r.source]?"not_evaluated":"not_applicable",flag?institution[r.source][0]:"",fire?fire.get(evidenceKey(r)):"",fire?firePin.release:"",fire?firePin.payload:"",health?health.get(evidenceKey(r)):"",health?healthPin.release:"",health?healthPin.payload:"",...(hospiceZip?[hospiceZip.counts.get(r.ccn),hospiceZip.release,communityZipPins.hospice.catalog,communityZipPins.hospice.hash,communityZipPins.hospice.source]:[])];
  });
  csv("facilitysignal-directory-"+scope+"-evidence.csv",[headers,...values]);
 }
@@ -123,18 +124,19 @@ function parameters(p){
  const field=p.field||"any",reported=p.reported||"all",sort=p.sort||"name";
  need(!p.source||keys.includes(p.source),"Invalid provider category");need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid jurisdiction");
  need(["any","name","id","city","zip","address"].includes(field)&&["all","known","unknown"].includes(reported)&&["name","capacity_desc","capacity_asc"].includes(sort),"Invalid search option");
- need(!p.q||p.q.length<=100,"Search too long");let min=null,max=null,fire=null,health=null;
+ need(!p.q||p.q.length<=100,"Search too long");let min=null,max=null,fire=null,health=null,hospiceZip=null;
  for(const k of ["min","max"]){if(!p[k]&&p[k]!=="0")continue;need(/^\d{1,7}$/.test(p[k])&&Number(p[k])<=1000000,"Capacity bounds must be integers from 0 to 1,000,000");if(k==="min")min=Number(p[k]);else max=Number(p[k])}
  const capacityFilter=reported!=="all"||min!==null||max!==null||sort!=="name";
  need(!capacityFilter||sourcePins[p.source]?.[5],"Choose one capacity-qualified category before filtering or sorting capacity.");
  need(min===null||max===null||min<=max,"Minimum capacity exceeds maximum");need(reported!=="unknown"||min===null&&max===null,"Missing capacity cannot be combined with bounds");
  if(p.fire){need(p.source==="nursing"&&/^[1-9]\d{0,5}$/.test(p.fire)&&Number(p.fire)<=firePin.rows,"Fire history requires nursing and a positive source-row minimum");fire=Number(p.fire)}
  if(p.health){need(p.source==="nursing"&&/^[1-9]\d{0,5}$/.test(p.health)&&Number(p.health)<=healthPin.rows,"Health history requires nursing and a positive source-row minimum");health=Number(p.health)}
+ if(p.min_hospice_zip_count){need(p.source==="hospice"&&/^[1-9]\d{0,5}$/.test(p.min_hospice_zip_count)&&Number(p.min_hospice_zip_count)<=communityZipPins.hospice.observations,"Historical hospice ZIP filtering requires hospice and a positive source-count minimum");hospiceZip=Number(p.min_hospice_zip_count)}
  const institutionalField=p.institutional_field||"",institutionalValue=p.institutional_value||"";
  need(!institutionalField&&!institutionalValue||institution[p.source]?.[1].includes(institutionalField)&&["reported_yes","reported_no"].includes(institutionalValue),"Choose an applicable institutional characteristic and reported yes/no value");
- return {...p,field,reported,sort,min,max,fire,health,institutionalField,institutionalValue}
+ return {...p,field,reported,sort,min,max,fire,health,hospiceZip,institutionalField,institutionalValue}
 }
-function filteredRows(rows,p,flags=null,fire=null,health=null){
+function filteredRows(rows,p,flags=null,fire=null,health=null,hospiceZip=null){
  const q=String(p.q||"").trim().toLowerCase(),alpha=(a,b)=>a.name.localeCompare(b.name)||key(a).localeCompare(key(b));
  const selected=rows.filter(r=>{if(p.state&&r.state!==p.state)return false;const value=k=>String(r[k]||"").toLowerCase();
  if(q){const found=p.field==="any"?["name","ccn","city","zip","address"].some(k=>value(k).includes(q)):["id","city","zip"].includes(p.field)?value(p.field==="id"?"ccn":p.field)===q:value(p.field).includes(q);if(!found)return false}
@@ -142,15 +144,17 @@ function filteredRows(rows,p,flags=null,fire=null,health=null){
  if(flags&&flags.get(evidenceKey(r))?.[p.institutionalField]!==p.institutionalValue)return false;
  if(fire&&(!fire.has(evidenceKey(r))||fire.get(evidenceKey(r))<p.fire))return false;
  if(health&&(!health.has(evidenceKey(r))||health.get(evidenceKey(r))<p.health))return false;
+ if(hospiceZip&&(!hospiceZip.counts.has(r.ccn)||hospiceZip.counts.get(r.ccn)<p.hospiceZip))return false;
  return true});
  return selected.sort((a,b)=>{if(p.sort==="name")return alpha(a,b);const x=cap(a),y=cap(b);if(x===null||y===null)return x===y?alpha(a,b):x===null?1:-1;return (p.sort==="capacity_desc"?y-x:x-y)||alpha(a,b)})
 }
 function advancedControls(form,p){
- const details=node("details","advanced-options");details.open=Boolean(p.field!=="any"||p.reported!=="all"||p.min!==null||p.max!==null||p.fire!==null||p.health!==null||p.institutionalField||p.sort!=="name");
+ const details=node("details","advanced-options");details.open=Boolean(p.field!=="any"||p.reported!=="all"||p.min!==null||p.max!==null||p.fire!==null||p.health!==null||p.hospiceZip!==null||p.institutionalField||p.sort!=="name");
  const grid=node("div","advanced-grid");const fieldSelect=field("Search field","field",p.field,[["any","All public identity fields"],["name","Provider name contains"],["id","Exact CCN"],["city","Exact city"],["zip","Exact ZIP"],["address","Address contains"]]);
  const reported=field("Capacity evidence","reported",p.reported,[["all","Any evidence"],["known","Numeric value reported"],["unknown","Missing / nonnumeric"]]);
  const min=field("Minimum capacity","min",p.min??""),max=field("Maximum capacity","max",p.max??""),fire=field("Minimum historical fire citation rows","fire",p.fire??""),health=field("Minimum historical health citation rows","health",p.health??"");
  for(const wrap of [min,max,fire,health]){const input=wrap.querySelector("input");input.type="number";input.min=wrap===fire||wrap===health?"1":"0";input.max=wrap===fire?String(firePin.rows):wrap===health?String(healthPin.rows):"1000000";input.step="1"}
+ const hospiceZip=field("Minimum historical hospice ZIP count","min_hospice_zip_count",p.hospiceZip??""),hospiceZipInput=hospiceZip.querySelector("input");hospiceZipInput.type="number";hospiceZipInput.min="1";hospiceZipInput.max=String(communityZipPins.hospice.observations);hospiceZipInput.step="1";
  const sort=field("Sort records","sort",p.sort,[["name","Name A–Z"],["capacity_desc","Capacity high to low"],["capacity_asc","Capacity low to high"]]);
  const flag=field("Institutional characteristic","institutional_field",p.institutionalField,[["","Any characteristic"],...(institution[p.source]?.[1]||[]).map(f=>[f,fieldLabels[f]])]);
  const flagValue=field("Reported value","institutional_value",p.institutionalValue,[["","Choose value"],["reported_yes","Reported yes"],["reported_no","Reported no"]]);
@@ -160,14 +164,15 @@ function advancedControls(form,p){
  for(const el of [reported,min,max,sort]){const c=el.querySelector("input,select");c.disabled=!capacity;if(!capacity)c.value=c.name==="reported"?"all":c.name==="sort"?"name":""}
  for(const wrap of [fire,health]){const ff=wrap.querySelector("input");ff.disabled=source!=="nursing";if(ff.disabled)ff.value=""}
  f.disabled=!institution[source];v.disabled=!f.value;if(v.disabled)v.value="";
- };category.addEventListener("change",reset);flag.querySelector("select").addEventListener("change",reset);reset();
+ hospiceZipInput.disabled=source!=="hospice";if(hospiceZipInput.disabled){hospiceZipInput.value="";hospiceZip.remove()}else if(!grid.contains(hospiceZip))grid.append(hospiceZip);
+ };category.addEventListener("change",reset);flag.querySelector("select").addEventListener("change",reset);
  details.append(node("summary",null,"Advanced evidence filters"),grid,node("p","small","Capacity units remain separate. Historical health and fire rows are not current violations; missing evidence is not zero. Reported characteristics are not current service availability."));
- grid.append(fieldSelect,reported,min,max,sort,flag,flagValue,fire,health);return details
+ grid.append(fieldSelect,reported,min,max,sort,flag,flagValue,fire,health);reset();return details
 }
 function renderRows(rows,view,p,exportContext=null){const limit=25,page=Math.max(1,Math.min(Math.ceil(rows.length/limit)||1,/^\d{1,5}$/.test(p.page||"")?Number(p.page):1)),subset=rows.slice((page-1)*limit,page*limit),selected=new Set(),status=node("p","small","Select exact records from the current page."),save=button("Save selected",()=>{try{const chosen=subset.filter(r=>selected.has(key(r)));const count=saveRows(chosen);status.textContent=n(count)+" new records saved; "+n(chosen.length-count)+" already saved."}catch(e){status.textContent=e.message}}),exportBtn=button("Export selected",()=>exportRows(subset.filter(r=>selected.has(key(r)))),"secondary");save.disabled=exportBtn.disabled=true;
  const checks=[];let compareSelected=null;
  const refreshSelection=()=>{save.disabled=exportBtn.disabled=!selected.size;if(compareSelected)compareSelected.disabled=selected.size<2||selected.size>4;status.textContent=n(selected.size)+" selected"};
- const tr=subset.map(r=>{const c=node("input");c.type="checkbox";c.setAttribute("aria-label","Select "+r.name+" "+r.ccn);c.addEventListener("change",()=>{if(c.checked)selected.add(key(r));else selected.delete(key(r));refreshSelection()});checks.push([r,c]);return [c,providerLink(r),[r.city,r.state].filter(Boolean).join(", "),sourcePins[r.source][5]?(cap(r)===null?"Not reported":n(cap(r))+" "+sourcePins[r.source][5].toLowerCase()):"Not applicable",r.release]});
+ const tr=subset.map(r=>{const c=node("input");c.type="checkbox";c.setAttribute("aria-label","Select "+r.name+" "+r.ccn);c.addEventListener("change",()=>{if(c.checked)selected.add(key(r));else selected.delete(key(r));refreshSelection()});checks.push([r,c]);return [c,providerLink(r),[r.city,r.state].filter(Boolean).join(", "),sourcePins[r.source][5]?(cap(r)===null?"Not reported":n(cap(r))+" "+sourcePins[r.source][5].toLowerCase()):"Not applicable",...(exportContext?.hospiceZip?[n(exportContext.hospiceZip.counts.get(r.ccn))]:[]),r.release]});
  const result=add(node("section","panel"),add(node("div","sectionhead"),node("h2",null,n(rows.length)+" matching source records"),node("small",null,"Exact source records, not property matches")),add(controls(),save,exportBtn,link("Open portfolio",route("portfolio"),"button secondary")),status);
  if(exportContext){
   const matched=button("Export matching directory evidence",()=>exportDirectoryEvidence(rows,exportContext,"matching"),"secondary"),current=button("Export current page evidence",()=>exportDirectoryEvidence(subset,exportContext,"page"),"secondary");
@@ -178,7 +183,7 @@ function renderRows(rows,view,p,exportContext=null){const limit=25,page=Math.max
   result.querySelector(".toolbar").append(matched,current,compareSelected,selectPage,clear);
  }
  if(!rows.length)return add(result,node("p","notice","No source records match these filters."));
- result.append(table(["Select","Provider","Reported location","Capacity","Source edition"],tr));
+ result.append(table(["Select","Provider","Reported location","Capacity",...(exportContext?.hospiceZip?["Matched historical ZIP count"]:[]),"Source edition"],tr));
  const pager=add(node("div","pager"),node("span","page-count","Showing "+n((page-1)*limit+1)+"–"+n(Math.min(page*limit,rows.length))+" of "+n(rows.length)));if(page>1)pager.append(link("Previous",route(view,{...p,page:page-1}),"button secondary"));if(page*limit<rows.length)pager.append(link("Next",route(view,{...p,page:page+1}),"button secondary"));result.append(pager);return result}
 async function discover(p,signal,epoch){
  const args=parameters(p);app.append(pagehead("Discover / exact provider records","Find facilities","Combine reported location, exact source identity, source-specific capacity and qualified historical evidence."));
@@ -193,9 +198,9 @@ async function discover(p,signal,epoch){
  if(!p.source)app.append(panel("Market and geographic research",add(controls(),link("Research commercial markets",route("commercial",{state:p.state||""}),"button secondary"),link("Explore county hazard evidence",route("counties",{state:p.state||""}),"button secondary"),link("Research nursing regulatory evidence",route("regulatory",{state:p.state||""}),"button secondary"))));
  app.append(panel("Historical legal notice and survey research",link("Research CMS legal notices",route("public-notices"),"button secondary"),link("Research OPO surveys",route("opo-regulatory"),"button secondary"),link("Research CLIA laboratory surveys",route("clia-regulatory"),"button secondary"),link("Research CAH surveys",route("cah-regulatory"),"button secondary")));
  const load=node("p","loading","Checking pinned directory editions…");app.append(load);
- const [packs,flags,fire,health]=await Promise.all([Promise.all((p.source?[p.source]:keys).map(k=>directory(k,signal))),args.institutionalField?institutionalIndex(p.source,signal):null,args.fire!==null?fireGroups(signal):null,args.health!==null?healthGroups(signal):null]);
- if(epoch!==serial)return;const result=filteredRows(packs.flat(),args,flags,fire,health);load.replaceWith(renderRows(result,"directory",p,{args,flags,fire,health}));
- const conditions=[];if(args.institutionalField)conditions.push(fieldLabels[args.institutionalField]+" · "+args.institutionalValue.replaceAll("_"," ")+" · "+sourcePins[p.source][1]);if(args.fire!==null)conditions.push("Minimum historical fire rows "+args.fire+" · "+firePin.release);if(args.health!==null)conditions.push("Minimum historical health rows "+args.health+" · "+healthPin.release);if(conditions.length)app.append(node("p","notice",conditions.join(" | ")));
+ const [packs,flags,fire,health,hospiceZip]=await Promise.all([Promise.all((p.source?[p.source]:keys).map(k=>directory(k,signal))),args.institutionalField?institutionalIndex(p.source,signal):null,args.fire!==null?fireGroups(signal):null,args.health!==null?healthGroups(signal):null,args.hospiceZip!==null?communityZipEvidence("hospice",signal):null]);
+ if(epoch!==serial)return;const result=filteredRows(packs.flat(),args,flags,fire,health,hospiceZip);load.replaceWith(renderRows(result,"directory",p,{args,flags,fire,health,hospiceZip}));
+ const conditions=[];if(args.institutionalField)conditions.push(fieldLabels[args.institutionalField]+" · "+args.institutionalValue.replaceAll("_"," ")+" · "+sourcePins[p.source][1]);if(args.fire!==null)conditions.push("Minimum historical fire rows "+args.fire+" · "+firePin.release);if(args.health!==null)conditions.push("Minimum historical health rows "+args.health+" · "+healthPin.release);if(hospiceZip)conditions.push("Minimum historical hospice ZIP count "+args.hospiceZip+" · "+hospiceZip.release+". Unmatched agencies excluded as unknown, not zero. Reported office state is not service geography; historical counts do not establish current service coverage.");if(conditions.length)app.append(node("p","notice",conditions.join(" | ")));
 }
 async function chains(signal){const [rows,pack]=await Promise.all([directory("nursing",signal),exact("nursing-chain-evidence.json",pins["nursing-chain-evidence.json"],signal)]);need(pack.format_version===1&&pack.source==="nursing"&&pack.release===sourcePins.nursing[1]&&pack.directory_sha256===sourcePins.nursing[3]&&pack.source_sha256===institution.nursing[0]&&pack.groups.length===612&&pack.members.length===rows.length,"Chain scope mismatch");const groups=new Map(pack.groups.map(([id,name,size])=>[id,{id,name,size,members:[]} ])),by=new Map(rows.map(r=>[r.state+":"+r.ccn,r])),membership=new Map();need(groups.size===612,"Duplicate group IDs");let assigned=0;for(const [ccn,state,id] of pack.members){const k=state+":"+ccn;need(by.has(k)&&!membership.has(k)&&(id===null||groups.has(id)),"Chain identity mismatch");membership.set(k,id);if(id!==null){groups.get(id).members.push(by.get(k));assigned++}}need(assigned===10227&&membership.size===rows.length&&Array.from(groups.values()).every(g=>g.size===g.members.length),"Chain count mismatch");return {groups,membership}}
 async function organizations(p,signal,epoch){need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid jurisdiction");app.append(pagehead("Organizations / reported affiliations","Research healthcare groups","CMS nursing-chain membership is a reported publisher relationship, not proof of legal or property ownership."));const load=node("p","loading","Checking chain membership edition…");app.append(load);const c=await chains(signal);if(epoch!==serial)return;load.remove();
