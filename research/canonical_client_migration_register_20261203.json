@@ -39,6 +39,11 @@
         ],
         "ordinary_utm_warm_asset_parity": true,
         "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      },
+      "pending_selection_candidate": {
+        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
+        "branch": "ui/canonical-directory-selection-20261205"
       }
     },
     {
@@ -65,6 +70,11 @@
         ],
         "ordinary_utm_warm_asset_parity": true,
         "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      },
+      "pending_selection_candidate": {
+        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
+        "branch": "ui/canonical-directory-selection-20261205"
       }
     },
     {
@@ -91,6 +101,11 @@
         ],
         "ordinary_utm_warm_asset_parity": true,
         "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      },
+      "pending_selection_candidate": {
+        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
+        "branch": "ui/canonical-directory-selection-20261205"
       }
     },
     {

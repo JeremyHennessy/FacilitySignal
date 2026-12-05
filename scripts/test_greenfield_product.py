@@ -785,6 +785,38 @@ try:
             second_page=directory_download("Export current page evidence")
             assert second_page==rich[25:50] and [r["ccn"] for r in second_page]==displayed_directory_ccns()
             capture("directory-export-page-two")
+            # Directory selection is page-scoped; comparison uses existing exact v1 storage.
+            selection_store="facilitysignal.public.portfolio.v1"
+            prior_storage=page.evaluate("(k)=>localStorage.getItem(k)",selection_store)
+            prior_hash=page.evaluate("location.hash")
+            compare_button=page.get_by_role("button",name="Save & compare",exact=True)
+            checks=page.locator("tbody input[type=checkbox]")
+            assert compare_button.is_disabled()
+            page.get_by_role("button",name="Select page",exact=True).click()
+            assert page.locator("tbody input[type=checkbox]:checked").count()==25 and compare_button.is_disabled()
+            page.get_by_role("button",name="Clear selection",exact=True).click()
+            assert page.locator("tbody input[type=checkbox]:checked").count()==0 and compare_button.is_disabled()
+            checks.nth(0).check()
+            assert compare_button.is_disabled()
+            checks.nth(1).check()
+            assert compare_button.is_enabled()
+            capture("directory-selection-two")
+            compare_button.click();ready("compare")
+            expected_keys=["hospital:AZ:"+r["ccn"] for r in second_page[:2]]
+            assert page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('records')")== "|".join(expected_keys)
+            stored=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",selection_store)
+            previous=json.loads(prior_storage) if prior_storage else []
+            previous_keys={":".join([r["source"],r["state"],r["ccn"]]) for r in previous}
+            assert {":".join([r["source"],r["state"],r["ccn"]]) for r in stored}==previous_keys|set(expected_keys)
+            assert all(set(r)=={"source","state","ccn","name","release"} for r in stored)
+            back=page.get_by_role("link",name="Back to directory results",exact=True)
+            assert back.get_attribute("href")==prior_hash
+            capture("directory-selection-comparison")
+            back.click();ready("directory")
+            assert page.evaluate("location.hash")==prior_hash
+            assert displayed_directory_ccns()==[r["ccn"] for r in second_page]
+            assert page.locator("tbody input[type=checkbox]:checked").count()==0
+            page.evaluate("([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v)",[selection_store,prior_storage])
             page.goto(BASE+"#directory?source=hospital&q=NO_MATCH_TEST_987654321");ready("directory")
             assert page.get_by_role("button",name="Export matching directory evidence",exact=True).is_disabled()
             assert page.get_by_role("button",name="Export current page evidence",exact=True).is_disabled()
