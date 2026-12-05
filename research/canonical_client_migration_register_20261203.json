@@ -19,25 +19,79 @@
       "legacy": "advanced",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Exact legacy filter and export parity; candidate adds separate source-qualified matching/page CSV, retains old selected CSV; full restored and actual public qualification pending.",
-      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_CANDIDATE",
-      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292"
+      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      }
     },
     {
       "legacy": "search",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Query translation and exact match semantics; candidate adds separate source-qualified matching/page CSV, retains old selected CSV; full restored and actual public qualification pending.",
-      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_CANDIDATE",
-      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292"
+      "gap": "Query translation and exact match semantics; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      }
     },
     {
       "legacy": "facilities",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Source/field/page query translation; candidate adds separate source-qualified matching/page CSV, retains old selected CSV; full restored and actual public qualification pending.",
-      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_CANDIDATE",
-      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292"
+      "gap": "Source/field/page query translation; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      }
     },
     {
       "legacy": "detail",
