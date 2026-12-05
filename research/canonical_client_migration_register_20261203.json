@@ -70,6 +70,115 @@
         "legacy_screens": 264,
         "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
       },
+      "bookmark_parity_diagnostic_20261205": {
+        "status": "OFFLINE_DIAGNOSTIC_PARTIAL_NOT_NATIVE_OR_LIVE_ACCEPTANCE",
+        "as_of": "2026-12-05",
+        "reviewed_main": "d269b16c170d636f0c9ebc57c6e80b5d4507aea9",
+        "last_scoped_live": "b7a14a9ea2ac5bb6d68817598a3a383a940bca51",
+        "legacy_script_blob": "4b1fcf94999d409d39cf149aa71eef0aa2e9c784",
+        "canonical_script_blob": "36ac23cba1cbc8c3a582c03c736644b84f179eee",
+        "method": "Offline JavaScript mirrors matching and order expressions from exact repository scripts; no browser or full estate parity.",
+        "sources": [
+          {
+            "source": "long-term-hospital",
+            "dataset": "azum-44iv",
+            "edition": "2026-09-23",
+            "directory_git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+            "source_records": 311,
+            "explicit_field_queries": {
+              "name": 311,
+              "id": 311,
+              "city": 265,
+              "zip": 307,
+              "address": 311
+            },
+            "population_mismatches": 0,
+            "single_category_pages_compared": 13,
+            "order_mismatches": 0,
+            "capacity": {
+              "numeric": 305,
+              "missing": 6,
+              "reported_zero": 0,
+              "reported_total_beds": 21765
+            },
+            "out_of_range": {
+              "page": 14,
+              "legacy_rows": 0,
+              "canonical_rows": 11
+            }
+          },
+          {
+            "source": "rehabilitation",
+            "dataset": "7t8x-u3ir",
+            "edition": "2026-09-23",
+            "directory_git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+            "source_records": 1222,
+            "explicit_field_queries": {
+              "name": 1207,
+              "id": 1222,
+              "city": 830,
+              "zip": 1126,
+              "address": 1220
+            },
+            "population_mismatches": 0,
+            "single_category_pages_compared": 49,
+            "order_mismatches": 0,
+            "out_of_range": {
+              "page": 50,
+              "legacy_rows": 0,
+              "canonical_rows": 22
+            }
+          }
+        ],
+        "field_workflow_scope": {
+          "name": "contains",
+          "id": "exact source CCN",
+          "city": "exact",
+          "zip": "exact",
+          "address": "contains",
+          "reported_capacity": "LTCH numeric/missing only",
+          "source_and_state": "exact scoped source and jurisdiction; no inferred property match"
+        },
+        "unresolved": [
+          {
+            "parameter": "field",
+            "legacy": "name default",
+            "canonical": "any default",
+            "fixture": "source=long-term-hospital&q=022001",
+            "legacy_matches": 0,
+            "canonical_matches": 1
+          },
+          {
+            "parameter": "source",
+            "legacy": "all",
+            "canonical": "empty"
+          },
+          {
+            "parameter": "min_fire_rows",
+            "legacy": "min_fire_rows",
+            "canonical": "fire",
+            "status": "same fire projection pin; actual route and CSV parity unverified"
+          },
+          {
+            "parameter": "page",
+            "status": "legacy empty out-of-range vs canonical clamped last page"
+          },
+          {
+            "parameter": "run / empty",
+            "status": "legacy waits for explicit run or filters; canonical loads results"
+          },
+          {
+            "parameter": "sort",
+            "status": "legacy category-block order; canonical global-name order; two-category first page contains 18 rehabilitation and seven LTCH"
+          },
+          {
+            "parameter": "CSV / selection / return",
+            "status": "exact legacy schema, order and context not yet qualified"
+          }
+        ],
+        "next": "Isolated explicit legacy advanced bookmark adapter for proven compatible scopes; preserve canonical default and legacy root. Exact restored 25-pack browser fixture for identities, ordering, pagination, query roundtrip, CSV, storage and return; invalid/missing evidence, seven widths and guarded ordinary/UTM actual acceptance. No root retirement.",
+        "publication": "Existing public projections only; no new acquisition, admission, data or UI changes."
+      },
       "hospice_zip_directory_candidate": {
         "status": "LIVE_ACCEPTED_SCOPED",
         "branch": "ui/canonical-directory-hospice-zip-20261205",
