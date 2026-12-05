@@ -158,12 +158,13 @@
       "next_evidence": "Qualify source-specific federal/state certification and report inclusion scope; absence from current list alone cannot establish historical authority.",
       "public_admission": "HOLD",
       "public_promotion": false,
-      "immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+      "immutable_delivery_status": "VERIFIED_PRIVATE_33_PACK",
       "native_receipt": {
         "ref": "74e61066f86b291db47da14162cce8c23dcfb46a",
         "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
         "git_blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c"
-      }
+      },
+      "historical_immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING"
     },
     "xray": {
       "label": "Portable X-ray suppliers",
@@ -179,12 +180,13 @@
       "next_evidence": "Qualify portable X-ray survey source scope, not advanced diagnostic imaging accreditation; retain long identifier namespace.",
       "public_admission": "HOLD",
       "public_promotion": false,
-      "immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+      "immutable_delivery_status": "VERIFIED_PRIVATE_33_PACK",
       "native_receipt": {
         "ref": "74e61066f86b291db47da14162cce8c23dcfb46a",
         "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
         "git_blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c"
-      }
+      },
+      "historical_immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING"
     },
     "prtf": {
       "label": "PRTF",
@@ -200,12 +202,13 @@
       "next_evidence": "Qualify exact CMS-2567 source scope versus separate Medicaid accreditation/attestation requirements; no youth/patient details.",
       "public_admission": "HOLD",
       "public_promotion": false,
-      "immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+      "immutable_delivery_status": "VERIFIED_PRIVATE_33_PACK",
       "native_receipt": {
         "ref": "74e61066f86b291db47da14162cce8c23dcfb46a",
         "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
         "git_blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c"
-      }
+      },
+      "historical_immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING"
     },
     "corf": {
       "label": "CORF",
@@ -221,12 +224,13 @@
       "next_evidence": "Qualify exact CORF certification/report scope; distinguish OPT and other accreditation pathways.",
       "public_admission": "HOLD",
       "public_promotion": false,
-      "immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+      "immutable_delivery_status": "VERIFIED_PRIVATE_33_PACK",
       "native_receipt": {
         "ref": "74e61066f86b291db47da14162cce8c23dcfb46a",
         "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
         "git_blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c"
-      }
+      },
+      "historical_immutable_delivery_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING"
     }
   },
   "limitations": [
@@ -999,5 +1003,54 @@
     "public_admitted_observations": 0,
     "publisher_downloads": 0,
     "azure_writes": 0
+  },
+  "private_delivery_stage_reconciliation": {
+    "as_of": "2026-12-05",
+    "status": "FOUR_STALE_FAMILY_STAGE_LABELS_RECONCILED_PRIVATE_ONLY",
+    "receipt_path": "research/qcor_four_remaining_private_delivery_receipt_20261204.json",
+    "receipt_git_blob": "fac9c45828551216b8b383de6b99bcc827d3ad7a",
+    "workflow_run": 47409199250,
+    "release": "594a06b12594dc38ce4e916511e59ad410b69860d61d98c0aab36fd2335df3cc",
+    "receipt_sha256": "3ac8789ceeeb9db8934ea007d0ab96b190c813fbbe2183477c36333921d279ec",
+    "verified_private_packs": 33,
+    "accepted_public_packs": 25,
+    "source_observations": 6204,
+    "changed_families": [
+      {
+        "family": "fqhc",
+        "observations": 880,
+        "prior_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+        "manifest_sha256": "96c191e187219c95f8e90b31e558f9d5690ea5e9cf6e44503436d4ae3b2e974e",
+        "pack": "cms-qcor-fqhc-factual",
+        "zip_sha256": "fe6f66425561ab9eed0d05d45e36280da5dc57959f136f77a4a636a1c8dd7bfb"
+      },
+      {
+        "family": "xray",
+        "observations": 753,
+        "prior_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+        "manifest_sha256": "73fb480b9b57ca2931149d1c18542089e26208fc7c855b2d9e7a4ed7b9402f8b",
+        "pack": "cms-qcor-xray-factual",
+        "zip_sha256": "763ed694615df5a872aa897fd8cce88977bf2012892d20eba918498bad455794"
+      },
+      {
+        "family": "prtf",
+        "observations": 3467,
+        "prior_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+        "manifest_sha256": "bbaaaae1737ea266c1b91d5470429f717267133609abd715b97431a9ec199b5b",
+        "pack": "cms-qcor-prtf-factual",
+        "zip_sha256": "708a9c479a6dad3dca7bae897dc5ee9449454e285561077aabe9be459961cabf"
+      },
+      {
+        "family": "corf",
+        "observations": 1104,
+        "prior_status": "NATIVE_CANDIDATE_QUALIFIED_PRIVATE_DELIVERY_PENDING",
+        "manifest_sha256": "3742a479dec3b7e7f24995f7101a99ee4342dcb781bcd11693bf0a00e2b514a2",
+        "pack": "cms-qcor-corf-factual",
+        "zip_sha256": "be6edec2bdf95d8bb0b1261a2bfb56cb66dcfa44cde8bcc0b504eb51cc6ec2fc"
+      }
+    ],
+    "scope": "Existing independent archive/readback receipt and native manifest/overlay pins compared; no new acquisition or private restore. Original stage labels preserved as historical; public holds, authority, association and field permissions unchanged.",
+    "public_admitted_observations": 0,
+    "public_promotion": false
   }
 }
