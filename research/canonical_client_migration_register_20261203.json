@@ -19,7 +19,7 @@
       "legacy": "advanced",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN. Historical hospice ZIP threshold and scoped conditional CSV now live accepted; full legacy parity remains open. Explicit LTCH/IRF advanced bookmark imports now scoped live accepted; full legacy parity remains OPEN.",
+      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN. Historical hospice ZIP threshold and scoped conditional CSV now live accepted; full legacy parity remains open. Explicit LTCH/IRF advanced bookmark imports now scoped live accepted; full legacy parity remains OPEN. Explicit NY/PA nursing fire bookmark imports scoped live accepted; national order and full legacy parity OPEN.",
       "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
       "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
       "live_acceptance": {
@@ -409,7 +409,7 @@
         "next": "Preserve canonical ordering and exports; qualify bounded legacy fire bookmark translation only for proven identical order or explicit compatibility order. Exact legacy page CSV schema, identity order, return/storage and invalid/corrupt-source fixtures at seven widths before promotion."
       },
       "nursing_fire_bookmark_candidate_20261205": {
-        "status": "CANDIDATE_NOT_QUALIFIED",
+        "status": "LIVE_ACCEPTED_SCOPED",
         "branch": "ui/canonical-nursing-fire-bookmark-20261205",
         "base": "7a2e77af6b06204f3177bda464576f114588486b",
         "scope": "Explicit NY/PA nursing legacy advanced bookmark min_fire_rows to canonical fire; fail closed unless full matching order and valid page agree; no legacy schema or national parity claim.",
@@ -433,7 +433,7 @@
           "html": "957fc3ce169c4d78f84ae2fbf45036fc71199872caf09ca85a94a9575ed5eaeb"
         },
         "test_git_blob": "d332397fa2c4ca5cde82c902e468a342045511e9",
-        "next": "Exact candidate general, seven-width actual legacy/current canonical page identity and export checks, full restored 25-pack runtime, independent screenshot review and guarded actual acceptance. Root remains compatibility.",
+        "next": "Retain bounded acceptance; national ordering, exact legacy CSV schema and storage parity OPEN. Reconcile adaptive native regulatory dossiers.",
         "qualification_failure": {
           "head": "e61f88db3876692341fdeb8058d525c16fb96db4",
           "run_ids": [
@@ -444,6 +444,62 @@
           "correction": "Four nursing-only URL predicates; original assertions preserved",
           "test_git_blob": "20d78c067c6322cb4de91a8fa5f827e80857b458",
           "status": "CORRECTIVE_QUALIFICATION_PENDING"
+        },
+        "qualification": {
+          "head": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+          "merged": "9e52e0005db97791d52edb328bd019b4a1988563",
+          "runs": [
+            47554846459,
+            47554846461,
+            47554846426
+          ],
+          "restored_artifact": 15948131031,
+          "prior_actual_artifact": 15941337472,
+          "layout_checks": 2365,
+          "prior_layout_missing": 0,
+          "common_png": 1552,
+          "matching_png": 1528,
+          "inspected_differences": 24,
+          "new_inspected_png": 7,
+          "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/582#issuecomment-7444143873",
+          "guard_run": 47560717125,
+          "actual_live_accepted": true
+        },
+        "live_acceptance": {
+          "deployed_commit": "9e52e0005db97791d52edb328bd019b4a1988563",
+          "tested_head": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+          "run_id": 47560717125,
+          "live_job": 145806856572,
+          "artifact_id": 15951451308,
+          "artifact_sha256": "3d6a803a7377b2d54ac899edbfe9eb3c92098c39bbdafdde214e4450c58e1a9b",
+          "preparation_artifact": 15950241486,
+          "preparation_sha256": "c79ea9d258e44820e9a4dd309d6f32daae0d16da07b4161d10316a64399c0a66",
+          "prior_actual_artifact": 15941337472,
+          "prior_actual_sha256": "fc304250fbb56e1555662312f4202be40840f9c391713a5b7a37e3e3e21d1a55",
+          "product_report_sha256": "eb27b521b6bf614c5c7a735a79010728886eee05470b18aed2ecdf6516e95e59",
+          "legacy_report_sha256": "c00021d45ad58b93a73bbd9d8143b6afa5da8eef8ba76f25dcf4458f68ee8c56",
+          "prepared_marker_sha256": "0a1029bc34c85b09695bfc668b154058f72c0c0cdcece37b43f891f0a11c7edc",
+          "widths": [
+            390,
+            768,
+            1024,
+            1440,
+            1920,
+            2560,
+            3440
+          ],
+          "ordinary_utm_warm_asset_parity": true,
+          "layout_checks": 2365,
+          "legacy_screens": 264,
+          "actual_vs_preparation": {
+            "common": 2287,
+            "matching_crc_size": 2245
+          },
+          "actual_vs_prior": {
+            "common": 2280,
+            "matching_crc_size": 2235
+          },
+          "visual_review": "All 87 differing region pairs and seven new actual results screenshots inspected at reduced scale. Canonical differences mostly edges/framing, no material unintended regression apparent. Legacy 768 portfolio footer and 1440 portfolio framing remain open. Dedicated captures show results, not input. Sealed ZIP metadata only."
         }
       }
     },

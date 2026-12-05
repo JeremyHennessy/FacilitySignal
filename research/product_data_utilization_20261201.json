@@ -1928,5 +1928,119 @@
       "no_observed_values": 291,
       "laboratory_quantity_context": 8
     }
+  },
+  "nursing_fire_bookmark_utilization_20261205": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "scope": "Existing admitted historical aggregate projection; not full raw-field or legacy parity",
+    "source_dataset": "ifjz-ge4w",
+    "directory_dataset": "4pq5-n9py",
+    "edition": "2026-10-28",
+    "original_field_ledger": {
+      "path": "research/field_utilization_20261126.json",
+      "source": "nursing-fire",
+      "columns": 24,
+      "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+      "note": "Keep original dispositions; derived grouped projection does not establish use of each original field."
+    },
+    "projection": {
+      "sha256": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+      "observations": 200387,
+      "groups": 13909,
+      "directory_keys": 14686,
+      "unmatched_unknown": 777
+    },
+    "field_workflow": [
+      {
+        "fields": [
+          "CMS Certification Number (CCN)",
+          "State"
+        ],
+        "derived": [
+          "ccn",
+          "state"
+        ],
+        "workflow": "exact state:CCN join, supported legacy bookmark import, directory row identity and CSV",
+        "qualification": "NY page 2 identity/release parity with actual legacy CSV at seven widths; not property identity"
+      },
+      {
+        "fields": [
+          "citation_rows (derived grouped observation count)"
+        ],
+        "derived": [
+          "historical_fire_rows"
+        ],
+        "workflow": "canonical fire threshold, matching cohort and page evidence CSV",
+        "qualification": "NY threshold 10 exact 426 cohort counts; PA threshold 25 count 69, NY threshold 98 count 0; no match unknown; no current compliance or cycle-one equivalence"
+      },
+      {
+        "fields": [
+          "projection edition",
+          "projection payload digest"
+        ],
+        "derived": [
+          "fire_source_release",
+          "fire_payload_sha256"
+        ],
+        "workflow": "matching cohort provenance export",
+        "qualification": "all 426 NY rows exact source release and payload digest; corrupted source rejected"
+      },
+      {
+        "fields": [
+          "Survey Date",
+          "Deficiency Tag Number",
+          "Scope Severity Code",
+          "Deficiency Corrected",
+          "Correction Date"
+        ],
+        "workflow": "native regulatory dossier/row-level citation research",
+        "qualification": "not established by bookmark qualification; reconcile existing row-level implementation and exact source fields separately, no new publication authorization"
+      }
+    ],
+    "evidence": {
+      "candidate": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+      "merged": "9e52e0005db97791d52edb328bd019b4a1988563",
+      "restored_run": 47554846426,
+      "restored_artifact": 15948131031,
+      "report_sha256": "40a0eb3eba3dab7490410d29314293ab8fd9d2432248f60f5b66ec0cc04c5caa",
+      "guard_run": 47560717125,
+      "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/582#issuecomment-7444143873",
+      "actual_live": {
+        "deployed_commit": "9e52e0005db97791d52edb328bd019b4a1988563",
+        "tested_head": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+        "run_id": 47560717125,
+        "live_job": 145806856572,
+        "artifact_id": 15951451308,
+        "artifact_sha256": "3d6a803a7377b2d54ac899edbfe9eb3c92098c39bbdafdde214e4450c58e1a9b",
+        "preparation_artifact": 15950241486,
+        "preparation_sha256": "c79ea9d258e44820e9a4dd309d6f32daae0d16da07b4161d10316a64399c0a66",
+        "prior_actual_artifact": 15941337472,
+        "prior_actual_sha256": "fc304250fbb56e1555662312f4202be40840f9c391713a5b7a37e3e3e21d1a55",
+        "product_report_sha256": "eb27b521b6bf614c5c7a735a79010728886eee05470b18aed2ecdf6516e95e59",
+        "legacy_report_sha256": "c00021d45ad58b93a73bbd9d8143b6afa5da8eef8ba76f25dcf4458f68ee8c56",
+        "prepared_marker_sha256": "0a1029bc34c85b09695bfc668b154058f72c0c0cdcece37b43f891f0a11c7edc",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2365,
+        "legacy_screens": 264,
+        "actual_vs_preparation": {
+          "common": 2287,
+          "matching_crc_size": 2245
+        },
+        "actual_vs_prior": {
+          "common": 2280,
+          "matching_crc_size": 2235
+        },
+        "visual_review": "All 87 differing region pairs and seven new actual results screenshots inspected at reduced scale. Canonical differences mostly edges/framing, no material unintended regression apparent. Legacy 768 portfolio footer and 1440 portfolio framing remain open. Dedicated captures show results, not input. Sealed ZIP metadata only."
+      }
+    },
+    "next": "Trace exact row-level citation dossier utilization without inferring use from aggregate count; preserve source holds and original field dispositions."
   }
 }
