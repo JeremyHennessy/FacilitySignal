@@ -821,6 +821,36 @@ try:
             assert page.get_by_role("button",name="Export matching directory evidence",exact=True).is_disabled()
             assert page.get_by_role("button",name="Export current page evidence",exact=True).is_disabled()
             capture("directory-export-empty")
+            # Existing admitted hospice ZIP source, used natively in the directory.
+            hospice_zip_path=ROOT/"web/hospice-service-zip-counts.json"
+            hospice_zip_doc=json.loads(hospice_zip_path.read_text())
+            hospice_zip_expected={ccn:count for ccn,count in hospice_zip_doc["records"].items() if count>=96}
+            assert len(hospice_zip_expected)==578
+            page.goto(BASE+"#directory?source=hospice&min_hospice_zip_count=96");ready("directory")
+            assert page.get_by_role("heading",name="578 matching source records",exact=True).count()==1
+            assert page.locator('input[name=min_hospice_zip_count]').input_value()=="96"
+            assert page.get_by_role("columnheader",name="Matched historical ZIP count",exact=True).count()==1
+            zip_export=directory_download("Export matching directory evidence")
+            assert len(zip_export)==578 and {r["ccn"]:int(r["hospice_historical_distinct_zip_count"]) for r in zip_export}==hospice_zip_expected
+            assert all(r["hospice_zip_source_release"]==hospice_zip_doc["publisher_release"] and r["hospice_zip_dataset_id"]==hospice_zip_doc["dataset"] and r["hospice_zip_source_sha256"]==hospice_zip_doc["source_sha256"] and r["hospice_zip_payload_sha256"]==hashlib.sha256(hospice_zip_path.read_bytes()).hexdigest() for r in zip_export)
+            zip_page=directory_download("Export current page evidence")
+            assert zip_page==zip_export[:25] and [r["ccn"] for r in zip_page]==displayed_directory_ccns()
+            capture("directory-hospice-zip")
+            page.get_by_role("button",name="Search",exact=True).click();ready("directory")
+            assert page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('min_hospice_zip_count')")=="96"
+            assert directory_download("Export matching directory evidence")==zip_export
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            assert directory_download("Export current page evidence")==zip_export[25:50]
+            if width==1440:
+                page.goto(BASE+"#directory?source=hospital&min_hospice_zip_count=96")
+                page.locator('main[data-ready="error"]').wait_for(timeout=30000)
+                assert page.get_by_text("Historical hospice ZIP filtering requires hospice and a positive source-count minimum",exact=True).count()==1
+                page.route("**/web/hospice-service-zip-counts.json?*",lambda route:route.fulfill(status=200,body="{}"))
+                page.goto(BASE+"#directory?source=hospice&min_hospice_zip_count=96")
+                page.locator('main[data-ready="error"]').wait_for(timeout=30000)
+                assert page.get_by_text("Source edition changed; requalification required",exact=True).count()==1
+                page.unroute("**/web/hospice-service-zip-counts.json?*")
+                page.reload();ready("directory")
             page.goto(BASE+"#directory?source=hospital&institutional_field=emergency_services&institutional_value=reported_yes")
             ready("directory")
             assert page.get_by_text("4,501 matching source records",exact=True).count()==1
