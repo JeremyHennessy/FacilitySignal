@@ -1,0 +1,103 @@
+{
+  "format_version": 1,
+  "status": "LIVE_ACCEPTED_SCOPED_INSTRUMENTED",
+  "as_of": "2026-12-04",
+  "deployed_source_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+  "prior_scoped_accepted_commit": "22df22c2d2be62ec14e380dee13993042e5f6d56",
+  "deployed_guard_run": 47377165884,
+  "original_guard_attempts": "failed actual browser readiness at different scopes; retained as historical evidence",
+  "independent_read_only_observer_run": 47411183946,
+  "observer_job": 145314806351,
+  "observer_pr_head": "6d0ff09b92fd10f8697091bea387bf9c804b8fd6",
+  "legacy_report_checkout_revision": "0e77ca197f4f91fa4f84a8925b32b13f0c71d713",
+  "marker_sha256": "1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae",
+  "runtime_manifest_sha256": "ce59f7483ad5fa9f36f4ea8aa7bd95cc823df6e858fb0871a4545f0249f14ef0",
+  "public_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+  "public_receipt": "9fbde702fbd4a42f311eaccc30b02e82b8e652cba50f7e45ed81f43c2ed4ad73",
+  "public_packs": 25,
+  "source_observations": 4526547,
+  "shards": 3697,
+  "public_manifest_checks": 25,
+  "artifacts": {
+    "actual": {
+      "id": 15884195162,
+      "bytes": 238812436,
+      "sha256": "1a4f8fe3faba2f581f4a8571b04382aa699431e954a16e0f3d0661c1d2316d3c"
+    },
+    "preparation": {
+      "id": 15864155255,
+      "bytes": 239081369,
+      "sha256": "e17412fb642acbe64014c4f1a948a2b0af7dce16a88e0e32617e58a94870f4d7"
+    },
+    "prior_actual": {
+      "id": 15857692161,
+      "bytes": 238814548,
+      "sha256": "e3d5bf6d892812eebfe6938735d3e26a6eb6bde9177e5e909eea1293cbdafb84"
+    }
+  },
+  "independent_artifact_byte_rehash": true,
+  "report_sha256": {
+    "observer": "bd1b31dfe8242f29650aa03be8fbf21059236c2e945734c19fba89caaae06ba2",
+    "product": "d1db8f8d0395efd3a6cd839d1680ac99e02b856fb5cdce7039cb76c00231c37a",
+    "legacy": "706d6000d1a75a61a88a2ede7044ff7f85a169638d46e3087bb792dfaf2a6da8"
+  },
+  "product_test_blob": "fdda4150b07062c45b96a0188ff35d091037097d",
+  "product_test_sha256": "2b1a106f0682b796124eac45ffbb69096e15cc55023dec7ed38ee9856d89491a",
+  "legacy_test_blob": "3464cacdbf1a39463296e65cb91072a1f08a3b3a",
+  "legacy_test_sha256": "1eacf1914f966ff1a4de941e1377828f213168475b7414100395335f0a4f65ed",
+  "product_pass": true,
+  "legacy_pass": true,
+  "product_widths": [
+    390,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3440
+  ],
+  "product_layout_checks": 2152,
+  "legacy_screen_checks": 264,
+  "ordinary_utm_warm_assets_equal_preparation": true,
+  "product_all_non_entry_check_lists_equal_preparation": true,
+  "legacy_screen_records_equal_after_base_url_normalization": true,
+  "clipped_primary_nav_checks": 0,
+  "primary_nav_links": 7,
+  "observed_product_requests": 12363,
+  "observed_http200": 12363,
+  "observed_finished": 12363,
+  "pending_requests": 0,
+  "observer_errors": 0,
+  "page_errors": 0,
+  "screenshot_comparison": {
+    "actual_total": 2217,
+    "product_total": 1489,
+    "legacy_total": 728,
+    "preparation_common": 2217,
+    "preparation_equal_crc_size": 2182,
+    "preparation_different": 35,
+    "prior_common": 2217,
+    "prior_equal_crc_size": 2175,
+    "prior_different": 42,
+    "added": 0,
+    "missing": 0,
+    "all_77_differing_pairs_inspected_at_reduced_scale": true,
+    "home_actual_seven_inspected": true,
+    "home_sha256_equal_preparation_and_prior": true,
+    "hha_four_viewports_and_four_evidence_panels_inspected": true,
+    "hha_viewport_all_four_equal_preparation": true,
+    "hha_viewport_1024_1440_differ_prior": true,
+    "hha_evidence_all_four_sha256_equal_preparation_and_prior": true
+  },
+  "root_cause_established": false,
+  "public_scope_expanded": false,
+  "private_scope_expanded": false,
+  "limitations": [
+    "Successful actual read-only observer is separate from the two failed original guard attempts; neither original failure reproduced or causally explained. No runtime change was needed for observed PASS.",
+    "Actual deployed marker and all 25 manifest checks pass. Legacy report revision refers to observer PR checkout, not deployed source; use public marker and asset digests as deployment identity.",
+    "Full screenshot comparison by ZIP CRC and uncompressed size; differing regions and representative home/HHA captures visually inspected at reduced scale. No material unintended product regression apparent at that scale. Legacy portfolio scroll/sidebar framing differences remain open; no universal pixel parity.",
+    "Certain full-population exports deliberately exercised at 1440 only in original suite; PASS does not mean exhaustive per-width full population tests, all-source admission, canonical route migration, or completed mandate.",
+    "No new public data admission or deployment initiated."
+  ],
+  "next_action": "Finish exact candidate verification (dependency-free diagnostic test import), reconcile duplicate active read-only run, then prioritize eight-family source-specific admission and existing portfolio restored-runtime response handling; no unchanged guard retries."
+}
