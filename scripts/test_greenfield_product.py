@@ -853,6 +853,59 @@ try:
                     page.goto(BASE+"#advanced?"+fragment);ready("error")
                     assert page.evaluate("location.hash")=="#advanced?"+fragment
                     assert page.get_by_text("This legacy bookmark is outside the qualified import scope; use the existing legacy application.").count()==1
+            # Bounded nursing fire import: compare actual legacy page CSV with canonical exact ordered identities.
+            fire_path=ROOT/"web/public-directory/nursing-fire.json"
+            fire_doc=json.loads(fire_path.read_text())
+            fire_digest=hashlib.sha256(fire_path.read_bytes()).hexdigest()
+            assert fire_digest=="60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0"
+            fire_expected={(r["state"],r["ccn"]):r["citation_rows"] for r in fire_doc["records"] if r["state"]=="NY" and r["citation_rows"]>=10}
+            assert len(fire_expected)==426
+            fire_fragment="source=nursing&state=NY&min_fire_rows=10&page=2"
+            page.goto(BASE.replace("/product/","/")+"#advanced?"+fire_fragment)
+            page.locator('.advanced-status[data-total="426"][data-complete="true"]').wait_for(timeout=30000)
+            with page.expect_download() as legacy_fire_dl:
+                page.get_by_role("button",name="Export current page (CSV)",exact=True).click()
+            with open(legacy_fire_dl.value.path(),newline="",encoding="utf-8") as f:
+                legacy_fire_page=list(csv.DictReader(f))
+            assert len(legacy_fire_page)==25
+            page.goto(BASE+"#advanced?"+fire_fragment)
+            page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"))
+            ready("directory")
+            assert page.get_by_role("heading",name="426 matching source records",exact=True).count()==1
+            assert page.locator('input[name=fire]').input_value()=="10"
+            assert page.locator(".page-count").inner_text()=="Showing 26–50 of 426"
+            fire_hash=page.evaluate("location.hash")
+            fire_page=directory_download("Export current page evidence")
+            assert [(r["source"],r["state"],r["ccn"],r["release"]) for r in fire_page]==[(r["source"],r["state"],r["ccn"],r["release"]) for r in legacy_fire_page]
+            assert [r["ccn"] for r in fire_page]==displayed_directory_ccns()
+            fire_all=directory_download("Export matching directory evidence")
+            assert len(fire_all)==426 and {(r["state"],r["ccn"]):int(r["historical_fire_rows"]) for r in fire_all}==fire_expected
+            assert all(r["fire_source_release"]==fire_doc["release"] and r["fire_payload_sha256"]==fire_digest for r in fire_all)
+            assert fire_page==fire_all[25:50]
+            assert page.locator("tbody a").first.evaluate("(a)=>new URLSearchParams(a.hash.split('?')[1]).get('return')")==fire_hash
+            page.locator(".table-scroll").first.scroll_into_view_if_needed();capture("directory-legacy-nursing-fire-bookmark")
+            page.reload();ready("directory")
+            assert page.evaluate("location.hash")==fire_hash and directory_download("Export current page evidence")==fire_page
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            assert directory_download("Export current page evidence")==fire_all[50:75]
+            if width==1440:
+                page.goto(BASE+"#advanced?source=nursing&state=PA&min_fire_rows=25")
+                page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
+                assert page.get_by_role("heading",name="69 matching source records",exact=True).count()==1
+                page.goto(BASE+"#advanced?source=nursing&state=NY&min_fire_rows=98")
+                page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
+                assert page.get_by_role("heading",name="0 matching source records",exact=True).count()==1
+                for fragment in ("source=nursing&state=NY&min_fire_rows=0","source=nursing&state=AZ&min_fire_rows=10","source=nursing&state=NY&min_fire_rows=10&page=19","source=rehabilitation&min_fire_rows=10","source=nursing&state=NY&min_fire_rows=10&min_fire_rows=25"):
+                    page.goto(BASE+"#advanced?"+fragment);ready("error")
+                    assert page.evaluate("location.hash")=="#advanced?"+fragment
+                page.route("**/web/public-directory/nursing-fire.json?*",lambda route:route.fulfill(status=200,body="{}"))
+                page.goto(BASE+"#advanced?"+fire_fragment)
+                page.reload()
+                ready("error")
+                assert page.get_by_text("Source edition changed; requalification required",exact=True).count()==1
+                assert page.evaluate("location.hash")=="#advanced?"+fire_fragment
+                page.unroute("**/web/public-directory/nursing-fire.json?*")
+                page.reload();page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
             # Existing admitted hospice ZIP source, used natively in the directory.
             hospice_zip_path=ROOT/"web/hospice-service-zip-counts.json"
             hospice_zip_doc=json.loads(hospice_zip_path.read_text())

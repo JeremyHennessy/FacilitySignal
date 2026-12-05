@@ -190,15 +190,16 @@ function renderRows(rows,view,p,exportContext=null){const limit=25,page=Math.max
 // Explicit, bounded import of legacy advanced bookmarks; the legacy root remains intact.
 async function legacyAdvancedBookmark(p,signal,epoch){
  const unsupported="This legacy bookmark is outside the qualified import scope; use the existing legacy application.";
- const query=location.hash.slice("#advanced?".length),pairs=new URLSearchParams(query),allowed=new Set(["source","state","field","q","page","run","reported"]);
+ const query=location.hash.slice("#advanced?".length),pairs=new URLSearchParams(query),allowed=new Set(["source","state","field","q","page","run","reported","min_fire_rows"]);
  need(location.hash.startsWith("#advanced?")&&!query.includes("?")&&Array.from(pairs.keys()).every(k=>allowed.has(k))&&new Set(pairs.keys()).size===Array.from(pairs.keys()).length,unsupported);
- need(["long-term-hospital","rehabilitation"].includes(p.source)&&(!p.run||p.run==="1")&&(!p.reported||p.reported==="all"),unsupported);
+ const nursingFire=p.source==="nursing";
+ need((nursingFire?["NY","PA"].includes(p.state)&&/^[1-9]\d{0,5}$/.test(p.min_fire_rows||"")&&Number(p.min_fire_rows)<=firePin.rows:["long-term-hospital","rehabilitation"].includes(p.source)&&!pairs.has("min_fire_rows"))&&(!p.run||p.run==="1")&&(!p.reported||p.reported==="all"),unsupported);
  need(!p.field||["name","id","city","zip","address"].includes(p.field),unsupported);
  need(!p.page||/^[1-9]\d{0,4}$/.test(p.page),unsupported);
- const translated={source:p.source,state:p.state||"",field:p.field||"name",q:p.q||"",page:p.page||"1"};
- const args=parameters(translated),rows=await directory(p.source,signal);
+ const translated={source:p.source,state:p.state||"",field:p.field||"name",q:p.q||"",page:p.page||"1",...(nursingFire?{fire:p.min_fire_rows}:{})};
+ const args=parameters(translated),[rows,fire]=await Promise.all([directory(p.source,signal),nursingFire?fireGroups(signal):null]);
  if(epoch!==serial||signal.aborted)return;
- const matches=filteredRows(rows,args);
+ const matches=filteredRows(rows,args,null,fire);
  const legacyOrder=matches.slice().sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"en",{sensitivity:"base"})||String(a.state).localeCompare(String(b.state))||String(a.ccn).localeCompare(String(b.ccn)));
  need(matches.every((r,i)=>key(r)===key(legacyOrder[i])),unsupported);
  need(Number(translated.page)<=Math.max(1,Math.ceil(matches.length/25)),unsupported);

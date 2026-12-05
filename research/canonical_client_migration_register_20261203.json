@@ -407,6 +407,44 @@
         },
         "method": "Offline mirrored matching and sort comparators over complete retained nursing directory and fire group projections; not real browser comparison.",
         "next": "Preserve canonical ordering and exports; qualify bounded legacy fire bookmark translation only for proven identical order or explicit compatibility order. Exact legacy page CSV schema, identity order, return/storage and invalid/corrupt-source fixtures at seven widths before promotion."
+      },
+      "nursing_fire_bookmark_candidate_20261205": {
+        "status": "CANDIDATE_NOT_QUALIFIED",
+        "branch": "ui/canonical-nursing-fire-bookmark-20261205",
+        "base": "7a2e77af6b06204f3177bda464576f114588486b",
+        "scope": "Explicit NY/PA nursing legacy advanced bookmark min_fire_rows to canonical fire; fail closed unless full matching order and valid page agree; no legacy schema or national parity claim.",
+        "source": {
+          "dataset": "ifjz-ge4w",
+          "release": "2026-10-28",
+          "payload_sha256": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+          "rows": 200387,
+          "groups": 13909,
+          "directory_keys": 14686,
+          "unmatched_unknown": 777,
+          "identity": "state:CCN",
+          "source_field": "citation_rows"
+        },
+        "expected": {
+          "NY_min_10": 426,
+          "PA_min_25": 69
+        },
+        "candidate_asset_sha256": {
+          "js": "cb1a526ebf4112a08569310259344315ae6391fb9b65e7b79e292b4236325bae",
+          "html": "957fc3ce169c4d78f84ae2fbf45036fc71199872caf09ca85a94a9575ed5eaeb"
+        },
+        "test_git_blob": "d332397fa2c4ca5cde82c902e468a342045511e9",
+        "next": "Exact candidate general, seven-width actual legacy/current canonical page identity and export checks, full restored 25-pack runtime, independent screenshot review and guarded actual acceptance. Root remains compatibility.",
+        "qualification_failure": {
+          "head": "e61f88db3876692341fdeb8058d525c16fb96db4",
+          "run_ids": [
+            47548311350,
+            47548311450
+          ],
+          "failure": "CSP EvalError in browser test string wait at line 872; not application failure",
+          "correction": "Four nursing-only URL predicates; original assertions preserved",
+          "test_git_blob": "20d78c067c6322cb4de91a8fa5f827e80857b458",
+          "status": "CORRECTIVE_QUALIFICATION_PENDING"
+        }
       }
     },
     {
