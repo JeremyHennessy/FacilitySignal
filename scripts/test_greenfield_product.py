@@ -829,7 +829,27 @@ try:
             page.goto(BASE+"#directory?source=hospice&min_hospice_zip_count=96");ready("directory")
             assert page.get_by_role("heading",name="578 matching source records",exact=True).count()==1
             assert page.locator('input[name=min_hospice_zip_count]').input_value()=="96"
-            assert page.get_by_role("columnheader",name="Matched historical ZIP count",exact=True).count()==1
+            # Preserve the original accessible-column assertion, but retain concrete DOM
+            # and viewport evidence on failure to distinguish role resolution from rendering.
+            zip_header_label="Matched historical ZIP count"
+            zip_role_count=page.get_by_role("columnheader",name=zip_header_label,exact=True).count()
+            zip_table_diagnostic=page.locator("main .table-scroll table").evaluate_all("""tables => tables.map(t => ({
+                headers:[...t.querySelectorAll('thead th')].map(h=>({text:h.textContent,scope:h.getAttribute('scope'),role:h.getAttribute('role'),display:getComputedStyle(h).display,visibility:getComputedStyle(h).visibility,rect:h.getBoundingClientRect().toJSON()})),
+                bodyRows:t.querySelectorAll('tbody tr').length,
+                firstRow:[...t.querySelectorAll('tbody tr:first-child td')].map(c=>c.textContent)
+            }))""")
+            zip_matching_tables=[t for t in zip_table_diagnostic if any(h["text"]==zip_header_label for h in t["headers"])]
+            if zip_role_count!=1 or len(zip_matching_tables)!=1:
+                capture("directory-hospice-zip-header-failure")
+                print("HOSPICE_ZIP_HEADER_DIAGNOSTIC",json.dumps({"width":width,"hash":page.evaluate("location.hash"),"role_count":zip_role_count,"tables":zip_table_diagnostic},sort_keys=True),flush=True)
+            assert len(zip_matching_tables)==1,zip_table_diagnostic
+            assert zip_role_count==1,{"width":width,"role_count":zip_role_count,"tables":zip_table_diagnostic}
+            zip_table=page.locator("main .table-scroll table").filter(has=page.get_by_role("columnheader",name=zip_header_label,exact=True))
+            zip_headers=[h["text"] for h in zip_matching_tables[0]["headers"]]
+            assert zip_headers==["Select","Provider","Reported location","Capacity",zip_header_label,"Source edition"],zip_headers
+            assert zip_matching_tables[0]["bodyRows"]==25
+            zip_cells=zip_table.locator("tbody tr").evaluate_all("(rows)=>rows.map(r=>({ccn:new URLSearchParams(r.querySelector('a').hash.split('?')[1]).get('ccn'),count:r.cells[4].textContent}))")
+            assert all(int(r["count"].replace(",",""))==hospice_zip_expected[r["ccn"]] for r in zip_cells),zip_cells
             zip_export=directory_download("Export matching directory evidence")
             assert len(zip_export)==578 and {r["ccn"]:int(r["hospice_historical_distinct_zip_count"]) for r in zip_export}==hospice_zip_expected
             assert all(r["hospice_zip_source_release"]==hospice_zip_doc["publisher_release"] and r["hospice_zip_dataset_id"]==hospice_zip_doc["dataset"] and r["hospice_zip_source_sha256"]==hospice_zip_doc["source_sha256"] and r["hospice_zip_payload_sha256"]==hashlib.sha256(hospice_zip_path.read_bytes()).hexdigest() for r in zip_export)

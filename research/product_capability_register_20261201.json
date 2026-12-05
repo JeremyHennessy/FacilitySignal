@@ -1015,7 +1015,7 @@
     }
   },
   "canonical_hospice_zip_directory_20261205": {
-    "status": "IMPLEMENTED_NOT_QUALIFIED",
+    "status": "BLOCKED_BROWSER_HEADER_ASSERTION_DIAGNOSTIC_STAGED",
     "capability": "C01",
     "branch": "ui/canonical-directory-hospice-zip-20261205",
     "dataset": "95rg-2usp",
@@ -1042,6 +1042,11 @@
       "threshold": 96,
       "expected_matching_records": 578
     },
-    "next": "Exact PR tests and full restored 25-pack seven-width qualification, independent screenshot review, then guarded actual acceptance. Full legacy ordering/queries/CSV parity remains OPEN."
+    "next": "Preserve source/field mapping as candidate; inspect diagnostic header/role and exact row/CSV parity before qualification.",
+    "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+    "failed_runs": [
+      47500323759,
+      47500323729
+    ]
   }
 }

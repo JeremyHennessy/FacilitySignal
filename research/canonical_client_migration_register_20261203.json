@@ -71,12 +71,18 @@
         "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
       },
       "hospice_zip_directory_candidate": {
-        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "status": "BLOCKED_BROWSER_HEADER_ASSERTION_DIAGNOSTIC_STAGED",
         "branch": "ui/canonical-directory-hospice-zip-20261205",
         "source_dataset": "95rg-2usp",
         "source_sha256": "0e53dd46581968b23d11bd2e2a04ea8a62c33d5cd4396b0424ddc3aff0c54598",
         "payload_sha256": "f3edf9398732d0a1b983fe51663c13a50f7e0d3e31b2ab491d63e6b747531e1d",
-        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity."
+        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity.",
+        "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+        "failed_runs": [
+          47500323759,
+          47500323729
+        ],
+        "next": "Inspect actual table header diagnostic and seven-width exact source row/CSV evidence; no promotion until qualified."
       }
     },
     {
@@ -135,12 +141,18 @@
         "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
       },
       "hospice_zip_directory_candidate": {
-        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "status": "BLOCKED_BROWSER_HEADER_ASSERTION_DIAGNOSTIC_STAGED",
         "branch": "ui/canonical-directory-hospice-zip-20261205",
         "source_dataset": "95rg-2usp",
         "source_sha256": "0e53dd46581968b23d11bd2e2a04ea8a62c33d5cd4396b0424ddc3aff0c54598",
         "payload_sha256": "f3edf9398732d0a1b983fe51663c13a50f7e0d3e31b2ab491d63e6b747531e1d",
-        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity."
+        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity.",
+        "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+        "failed_runs": [
+          47500323759,
+          47500323729
+        ],
+        "next": "Inspect actual table header diagnostic and seven-width exact source row/CSV evidence; no promotion until qualified."
       }
     },
     {
@@ -199,12 +211,18 @@
         "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
       },
       "hospice_zip_directory_candidate": {
-        "status": "IMPLEMENTED_NOT_QUALIFIED",
+        "status": "BLOCKED_BROWSER_HEADER_ASSERTION_DIAGNOSTIC_STAGED",
         "branch": "ui/canonical-directory-hospice-zip-20261205",
         "source_dataset": "95rg-2usp",
         "source_sha256": "0e53dd46581968b23d11bd2e2a04ea8a62c33d5cd4396b0424ddc3aff0c54598",
         "payload_sha256": "f3edf9398732d0a1b983fe51663c13a50f7e0d3e31b2ab491d63e6b747531e1d",
-        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity."
+        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity.",
+        "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+        "failed_runs": [
+          47500323759,
+          47500323729
+        ],
+        "next": "Inspect actual table header diagnostic and seven-width exact source row/CSV evidence; no promotion until qualified."
       }
     },
     {
