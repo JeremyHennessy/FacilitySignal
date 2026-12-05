@@ -692,5 +692,126 @@
     "azure_writes": 0,
     "public_promotion": false,
     "next_evidence": "Prioritize a bounded transplant program-specific factual admission review against exact archived event date ranges and report inclusion policy, plus authoritative program-to-host mapping separately. For ASC/RHC, require explicit survey authority partition or qualified enforcement exception. Preserve all eight holds pending evidence; no inferred authority from provider type, tag, identifier or current registry."
+  },
+  "transplant_historical_authority_followup": {
+    "as_of": "2026-12-04",
+    "reviewed_main": "38622265e811e238cef4a515f788227ebbc06fee",
+    "status": "HISTORICAL_AUTHORITY_PERIODS_DOCUMENTED_PRIVATE_HOLD_RETAINED",
+    "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+    "manifest_sha256": "1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da",
+    "archive_receipt_git_blob": "9f70f1b088217820710021878d51c0af550f3f9c",
+    "native_receipt_git_blob": "622c0d0e628bd794d82296f583ac1396755bb52e",
+    "archive_readback_nested_receipt_exact_equality": true,
+    "source_observations": 6634,
+    "source_scoped_event_keys": 1033,
+    "reported_ccn_state_contexts": 263,
+    "survey_date_min": "2010-01-12",
+    "survey_date_max": "2026-09-02",
+    "field_presence": {
+      "deficiency_tag": {
+        "retained": 6634
+      },
+      "enriched_row_kind": {
+        "retained": 6634
+      },
+      "registry_association_state": {
+        "retained": 6634
+      },
+      "registry_candidate_ordinal": {
+        "null": 6634
+      },
+      "reported_ccn": {
+        "retained": 6634
+      },
+      "reported_state": {
+        "retained": 6634
+      },
+      "row_kind": {
+        "retained": 6634
+      },
+      "source_ordinal": {
+        "retained": 6634
+      },
+      "state_status": {
+        "retained": 6634
+      },
+      "survey_date": {
+        "retained": 6634
+      },
+      "survey_event": {
+        "retained": 6634
+      },
+      "survey_type": {
+        "null": 234,
+        "retained": 6400
+      },
+      "survey_type_status": {
+        "retained": 6634
+      },
+      "tag_type": {
+        "retained": 6634
+      },
+      "tag_type_status": {
+        "retained": 6634
+      }
+    },
+    "recognized_survey_types": {
+      "Complaint": 518,
+      "Standard": 5882
+    },
+    "unknown_survey_type": 234,
+    "enriched_row_kinds": {
+      "memo": 1023,
+      "nonmemo_tag": 5532,
+      "unresolved_tag_kind": 79
+    },
+    "official_evidence": [
+      {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2007-03-30/html/07-1435.htm",
+        "date": "2007-03-30",
+        "effective": "2007-06-28",
+        "context": "Original final rule permits potential approved accreditation pathways for non-kidney transplant centers, while kidney centers are excluded from deeming. Rule is not proof of approved AO participation in the extract."
+      },
+      {
+        "url": "https://www.gao.gov/assets/a274897.html",
+        "date": "2008",
+        "context": "GAO describes initial 2007 implementation using state agencies in most states and a national contractor in others; no event-level identities."
+      },
+      {
+        "url": "https://www.cms.gov/Medicare/Provider-Enrollment-and-Certification/SurveyCertificationGenInfo/Downloads/QSO-19-11-Transplant.pdf",
+        "date": "2019-03-29",
+        "pdf_page_visually_inspected_one_based": 1,
+        "context": "Approval and reapproval survey responsibility transferred to state survey agencies effective 2019-01-01; CMS identifies federal contractor activity from 2013 through September 2018."
+      }
+    ],
+    "period_buckets_for_future_private_aggregate": [
+      {
+        "start": "2010-01-12",
+        "end": "2012-12-31",
+        "context": "historical pre-transition period; exact event authority unestablished"
+      },
+      {
+        "start": "2013-01-01",
+        "end": "2018-09-30",
+        "context": "federal contractor program context; year/month boundaries used solely for aggregate classification, not authority inference"
+      },
+      {
+        "start": "2018-10-01",
+        "end": "2018-12-31",
+        "context": "transition gap; conducting authority unresolved"
+      },
+      {
+        "start": "2019-01-01",
+        "end": "2026-09-02",
+        "context": "state survey agency program responsibility; event-level authority still unverified"
+      }
+    ],
+    "period_counts": "NOT_COMPUTED_FROM_AGGREGATE_RECEIPT",
+    "public_admission": "HOLD",
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "publisher_workbook_downloads": 0,
+    "azure_writes": 0,
+    "next_evidence": "Restore exact private projection using existing trusted archive readback; compute closed date-bucket by survey-type/status and source event-key counts with full 6634-row reconciliation and no row artifacts. Use date bands as historical context only, not authority assignment. Resolve exact extract inclusion rules and factual field reuse separately; host crosswalk remains required, no new publisher acquisition."
   }
 }
