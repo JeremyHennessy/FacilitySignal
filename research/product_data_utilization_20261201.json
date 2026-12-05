@@ -1928,5 +1928,83 @@
       "no_observed_values": 291,
       "laboratory_quantity_context": 8
     }
+  },
+  "nursing_fire_bookmark_utilization_20261205": {
+    "status": "CANDIDATE_QUALIFIED_MERGED_GUARDED_ACTUAL_PENDING",
+    "scope": "Existing admitted historical aggregate projection; not full raw-field or legacy parity",
+    "source_dataset": "ifjz-ge4w",
+    "directory_dataset": "4pq5-n9py",
+    "edition": "2026-10-28",
+    "original_field_ledger": {
+      "path": "research/field_utilization_20261126.json",
+      "source": "nursing-fire",
+      "columns": 24,
+      "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+      "note": "Keep original dispositions; derived grouped projection does not establish use of each original field."
+    },
+    "projection": {
+      "sha256": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+      "observations": 200387,
+      "groups": 13909,
+      "directory_keys": 14686,
+      "unmatched_unknown": 777
+    },
+    "field_workflow": [
+      {
+        "fields": [
+          "CMS Certification Number (CCN)",
+          "State"
+        ],
+        "derived": [
+          "ccn",
+          "state"
+        ],
+        "workflow": "exact state:CCN join, supported legacy bookmark import, directory row identity and CSV",
+        "qualification": "NY page 2 identity/release parity with actual legacy CSV at seven widths; not property identity"
+      },
+      {
+        "fields": [
+          "citation_rows (derived grouped observation count)"
+        ],
+        "derived": [
+          "historical_fire_rows"
+        ],
+        "workflow": "canonical fire threshold, matching cohort and page evidence CSV",
+        "qualification": "NY threshold 10 exact 426 cohort counts; PA threshold 25 count 69, NY threshold 98 count 0; no match unknown; no current compliance or cycle-one equivalence"
+      },
+      {
+        "fields": [
+          "projection edition",
+          "projection payload digest"
+        ],
+        "derived": [
+          "fire_source_release",
+          "fire_payload_sha256"
+        ],
+        "workflow": "matching cohort provenance export",
+        "qualification": "all 426 NY rows exact source release and payload digest; corrupted source rejected"
+      },
+      {
+        "fields": [
+          "Survey Date",
+          "Deficiency Tag Number",
+          "Scope Severity Code",
+          "Deficiency Corrected",
+          "Correction Date"
+        ],
+        "workflow": "native regulatory dossier/row-level citation research",
+        "qualification": "not established by bookmark qualification; reconcile existing row-level implementation and exact source fields separately, no new publication authorization"
+      }
+    ],
+    "evidence": {
+      "candidate": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+      "merged": "9e52e0005db97791d52edb328bd019b4a1988563",
+      "restored_run": 47554846426,
+      "restored_artifact": 15948131031,
+      "report_sha256": "40a0eb3eba3dab7490410d29314293ab8fd9d2432248f60f5b66ec0cc04c5caa",
+      "guard_run": 47560717125,
+      "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/582#issuecomment-7444143873"
+    },
+    "next": "Complete actual guard before marking scoped live accepted; trace exact row-level citation dossier utilization without inferring use from aggregate count, preserve source holds."
   }
 }
