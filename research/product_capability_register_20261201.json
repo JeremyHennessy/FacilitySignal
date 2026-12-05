@@ -1013,5 +1013,35 @@
         "Source freshness, independent actual release acceptance and operations"
       ]
     }
+  },
+  "canonical_hospice_zip_directory_20261205": {
+    "status": "IMPLEMENTED_NOT_QUALIFIED",
+    "capability": "C01",
+    "branch": "ui/canonical-directory-hospice-zip-20261205",
+    "dataset": "95rg-2usp",
+    "publication": "Previously public-admitted exact historical community ZIP projection; no new source admission",
+    "source_fields": [
+      {
+        "field": "records[reported_CCN]",
+        "workflow": "Pinned unique hospice-directory CCN match; no property linkage"
+      },
+      {
+        "field": "matched distinct historical ZIP count",
+        "workflow": "Native threshold, filtered table, matching and current-page evidence CSV"
+      },
+      {
+        "field": "publisher_release, dataset, source_sha256, payload_sha256",
+        "workflow": "Conditional source-qualified CSV lineage"
+      }
+    ],
+    "source_observations": 278274,
+    "matched_provider_records": 5790,
+    "unmatched_provider_records": 680,
+    "qualified_distinct_provider_zip_rows": 258138,
+    "qualification_fixture": {
+      "threshold": 96,
+      "expected_matching_records": 578
+    },
+    "next": "Exact PR tests and full restored 25-pack seven-width qualification, independent screenshot review, then guarded actual acceptance. Full legacy ordering/queries/CSV parity remains OPEN."
   }
 }
