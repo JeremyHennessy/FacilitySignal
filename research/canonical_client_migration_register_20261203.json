@@ -19,19 +19,25 @@
       "legacy": "advanced",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Exact legacy filter and export parity"
+      "gap": "Exact legacy filter and export parity; candidate adds separate source-qualified matching/page CSV, retains old selected CSV; full restored and actual public qualification pending.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_CANDIDATE",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292"
     },
     {
       "legacy": "search",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Query translation and exact match semantics"
+      "gap": "Query translation and exact match semantics; candidate adds separate source-qualified matching/page CSV, retains old selected CSV; full restored and actual public qualification pending.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_CANDIDATE",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292"
     },
     {
       "legacy": "facilities",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Source/field/page query translation"
+      "gap": "Source/field/page query translation; candidate adds separate source-qualified matching/page CSV, retains old selected CSV; full restored and actual public qualification pending.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_CANDIDATE",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292"
     },
     {
       "legacy": "detail",
