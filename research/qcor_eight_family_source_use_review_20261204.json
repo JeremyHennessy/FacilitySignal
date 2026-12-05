@@ -813,5 +813,108 @@
     "publisher_workbook_downloads": 0,
     "azure_writes": 0,
     "next_evidence": "Restore exact private projection using existing trusted archive readback; compute closed date-bucket by survey-type/status and source event-key counts with full 6634-row reconciliation and no row artifacts. Use date bands as historical context only, not authority assignment. Resolve exact extract inclusion rules and factual field reuse separately; host crosswalk remains required, no new publisher acquisition."
+  },
+  "transplant_historical_period_receipt": {
+    "as_of": "2026-12-05",
+    "trusted_main": "9ef4808ece1498503e0bac65ded5739b515b0591",
+    "run_id": 47474456099,
+    "job_id": 145530554533,
+    "artifact_id": 15912867695,
+    "artifact_bytes": 1044,
+    "artifact_sha256": "4f0a3e9e335e8872bf4413343acca52f68ee8eff725a76857ff1a27db35e122a",
+    "json_sha256": "d762488097ecf7a648bc1d0839bd2151ec16149f666458ade360102990b42d8f",
+    "independent_review": "Downloaded ZIP independently rehashed; sole JSON parsed; all three per-band category sums and overall observations, event keys and 234 unqualified survey type literals reconcile. Aggregate only; no independent raw SQLite restoration.",
+    "aggregate": {
+      "authority_assignment": false,
+      "azure_writes": 0,
+      "periods": [
+        {
+          "end": "2012-12-31",
+          "enriched_row_kind": {
+            "memo": 109,
+            "nonmemo_tag": 2318,
+            "unresolved_tag_kind": 79
+          },
+          "period": "pre_2013",
+          "source_observations": 2506,
+          "source_scoped_event_keys": 284,
+          "start": "2010-01-12",
+          "survey_type": {
+            "Complaint": 158,
+            "Standard": 2267,
+            "not_retained": 81
+          },
+          "survey_type_status": {
+            "recognized_literal": 2425,
+            "unqualified_literal": 81
+          }
+        },
+        {
+          "end": "2018-09-30",
+          "enriched_row_kind": {
+            "memo": 356,
+            "nonmemo_tag": 2891
+          },
+          "period": "2013_to_sep_2018",
+          "source_observations": 3247,
+          "source_scoped_event_keys": 368,
+          "start": "2013-01-01",
+          "survey_type": {
+            "Complaint": 216,
+            "Standard": 2912,
+            "not_retained": 119
+          },
+          "survey_type_status": {
+            "recognized_literal": 3128,
+            "unqualified_literal": 119
+          }
+        },
+        {
+          "end": "2018-12-31",
+          "enriched_row_kind": {},
+          "period": "oct_to_dec_2018",
+          "source_observations": 0,
+          "source_scoped_event_keys": 0,
+          "start": "2018-10-01",
+          "survey_type": {},
+          "survey_type_status": {}
+        },
+        {
+          "end": "2026-09-02",
+          "enriched_row_kind": {
+            "memo": 558,
+            "nonmemo_tag": 323
+          },
+          "period": "2019_onward",
+          "source_observations": 881,
+          "source_scoped_event_keys": 381,
+          "start": "2019-01-01",
+          "survey_type": {
+            "Complaint": 144,
+            "Standard": 703,
+            "not_retained": 34
+          },
+          "survey_type_status": {
+            "recognized_literal": 847,
+            "unqualified_literal": 34
+          }
+        }
+      ],
+      "private_archive_receipt_sha256": "7a4ce1439a6e6e99bd4fee20b2809da4c70dfcd13fb9accbcc1070ab7b132866",
+      "public_admission": "HOLD",
+      "public_admitted_observations": 0,
+      "public_promotion": false,
+      "publisher_downloads": 0,
+      "row_artifacts_uploaded": false,
+      "scope": "Date bands are historical program context, not individual survey authority. Source observations and scoped event keys are not unique facilities or confirmed inspections.",
+      "source_authority_present": false,
+      "source_observations": 6634,
+      "source_projection_sha256": "f49ce42129c40a448a0fa416493f1ed07aa2936e5967b84ca5e3d5178ba286ca",
+      "source_scoped_event_keys": 1033,
+      "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+      "status": "HISTORICAL_PERIOD_AGGREGATE_RECONCILED"
+    },
+    "interpretation": "Zero observations in the transition band means none in this retained edition, not zero surveys. Historical program responsibility does not establish individual conducting authority. Public report filters do not establish exact extract inclusion policy or field reuse permission.",
+    "next": "Qualify publisher extract inclusion and field-level permission for a minimal factual projection; preserve program/host identity hold, narrative hold and all eight family publication holds."
   }
 }
