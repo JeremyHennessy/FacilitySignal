@@ -1,4 +1,4 @@
-name: FacilitySignal canonical portfolio full restored runtime candidate
+name: FacilitySignal canonical directory full restored runtime candidate
 on:
   pull_request:
     branches: [main]
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.event.pull_request.head.ref == 'ui/canonical-portfolio-scope-parity-20261204'
+    if: github.event.pull_request.head.ref == 'ui/canonical-directory-evidence-export-20261204'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: portfolio-full-restored-runtime-evidence
+          name: directory-full-restored-runtime-evidence
           path: |
             ${{ runner.temp }}/portfolio-restored-receipt.json
             ${{ runner.temp }}/portfolio-entry-observation.json
