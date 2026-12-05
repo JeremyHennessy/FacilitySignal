@@ -409,7 +409,7 @@
         "next": "Preserve canonical ordering and exports; qualify bounded legacy fire bookmark translation only for proven identical order or explicit compatibility order. Exact legacy page CSV schema, identity order, return/storage and invalid/corrupt-source fixtures at seven widths before promotion."
       },
       "nursing_fire_bookmark_candidate_20261205": {
-        "status": "CANDIDATE_NOT_QUALIFIED",
+        "status": "QUALIFIED_MERGED_GUARDED_ACTUAL_PENDING",
         "branch": "ui/canonical-nursing-fire-bookmark-20261205",
         "base": "7a2e77af6b06204f3177bda464576f114588486b",
         "scope": "Explicit NY/PA nursing legacy advanced bookmark min_fire_rows to canonical fire; fail closed unless full matching order and valid page agree; no legacy schema or national parity claim.",
@@ -433,7 +433,7 @@
           "html": "957fc3ce169c4d78f84ae2fbf45036fc71199872caf09ca85a94a9575ed5eaeb"
         },
         "test_git_blob": "d332397fa2c4ca5cde82c902e468a342045511e9",
-        "next": "Exact candidate general, seven-width actual legacy/current canonical page identity and export checks, full restored 25-pack runtime, independent screenshot review and guarded actual acceptance. Root remains compatibility.",
+        "next": "Inspect exact guard actual ordinary/UTM warm assets and seven-width actual/preparation/prior screenshots; preserve bounded scope and root compatibility.",
         "qualification_failure": {
           "head": "e61f88db3876692341fdeb8058d525c16fb96db4",
           "run_ids": [
@@ -444,6 +444,26 @@
           "correction": "Four nursing-only URL predicates; original assertions preserved",
           "test_git_blob": "20d78c067c6322cb4de91a8fa5f827e80857b458",
           "status": "CORRECTIVE_QUALIFICATION_PENDING"
+        },
+        "qualification": {
+          "head": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+          "merged": "9e52e0005db97791d52edb328bd019b4a1988563",
+          "runs": [
+            47554846459,
+            47554846461,
+            47554846426
+          ],
+          "restored_artifact": 15948131031,
+          "prior_actual_artifact": 15941337472,
+          "layout_checks": 2365,
+          "prior_layout_missing": 0,
+          "common_png": 1552,
+          "matching_png": 1528,
+          "inspected_differences": 24,
+          "new_inspected_png": 7,
+          "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/582#issuecomment-7444143873",
+          "guard_run": 47560717125,
+          "actual_live_accepted": false
         }
       }
     },
