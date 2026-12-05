@@ -752,14 +752,62 @@ try:
             page.get_by_role("button",name="Search",exact=True).click();ready("directory")
             assert page.get_by_text("108 matching source records").count()==1
             capture("directory")
+            # Exact rich directory exports preserve existing selected CSV and page/filter scopes.
+            directory_source=json.loads((ROOT/"web/public-directory/hospital.json").read_text())
+            directory_digest=hashlib.sha256((ROOT/"web/public-directory/hospital.json").read_bytes()).hexdigest()
+            az_rows={r["ccn"]:r for r in directory_source["records"] if r["state"]=="AZ"}
+            def directory_download(label):
+                with page.expect_download() as directory_dl:
+                    page.get_by_role("button",name=label,exact=True).click()
+                with open(directory_dl.value.path(),newline="",encoding="utf-8") as f:
+                    return list(csv.DictReader(f))
+            def directory_safe(v):
+                s="" if v is None else str(v)
+                return "'"+s if s.lstrip().startswith(("=","+","@","-")) else s
+            def displayed_directory_ccns():
+                return page.locator("tbody a").evaluate_all("(links)=>links.map(a=>new URLSearchParams(a.hash.split('?')[1]).get('ccn'))")
+            rich=directory_download("Export matching directory evidence")
+            assert len(rich)==108 and {r["ccn"] for r in rich}==set(az_rows)
+            assert set(rich[0])==set("source release ccn state name address city zip capacity_source_literal reported_capacity capacity_unit capacity_evidence dataset_id directory_sha256 institutional_filter_field institutional_filter_value institutional_evidence institutional_source_sha256 historical_fire_rows fire_source_release fire_payload_sha256 historical_health_rows health_source_release health_payload_sha256".split())
+            for r in rich:
+                original=az_rows[r["ccn"]]
+                assert all(r[k]==directory_safe(original.get(k)) for k in ("ccn","state","name","address","city","zip"))
+                assert [r[k] for k in ("source","release","dataset_id","directory_sha256","capacity_evidence","institutional_evidence")]==["hospital",directory_source["release"],"xubh-q36u",directory_digest,"not_applicable","not_evaluated"]
+                assert all(r[k]=="" for k in ("capacity_source_literal","reported_capacity","capacity_unit","institutional_filter_field","institutional_filter_value","institutional_source_sha256","historical_fire_rows","fire_source_release","fire_payload_sha256","historical_health_rows","health_source_release","health_payload_sha256"))
+            first_page=directory_download("Export current page evidence")
+            assert [r["ccn"] for r in first_page]==displayed_directory_ccns()
+            assert first_page==rich[:25]
+            page.locator("tbody input[type=checkbox]").first.check()
+            original_selected=directory_download("Export selected")
+            assert len(original_selected)==1 and list(original_selected[0])==["source","release","ccn","state","name","city","zip","reported_capacity","capacity_unit"]
+            assert original_selected[0]["ccn"]==first_page[0]["ccn"]
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            second_page=directory_download("Export current page evidence")
+            assert second_page==rich[25:50] and [r["ccn"] for r in second_page]==displayed_directory_ccns()
+            capture("directory-export-page-two")
+            page.goto(BASE+"#directory?source=hospital&q=NO_MATCH_TEST_987654321");ready("directory")
+            assert page.get_by_role("button",name="Export matching directory evidence",exact=True).is_disabled()
+            assert page.get_by_role("button",name="Export current page evidence",exact=True).is_disabled()
+            capture("directory-export-empty")
             page.goto(BASE+"#directory?source=hospital&institutional_field=emergency_services&institutional_value=reported_yes")
             ready("directory")
             assert page.get_by_text("4,501 matching source records",exact=True).count()==1
             capture("advanced-evidence")
+            filtered=directory_download("Export matching directory evidence")
+            inst=json.loads((ROOT/"web/institutional-evidence.json").read_text())["sources"]["hospital"]
+            expected_flags={(x[1],x[0]) for x in inst["records"] if x[2]=="reported_yes"}
+            assert len(filtered)==4501 and {(r["state"],r["ccn"]) for r in filtered}==expected_flags
+            assert all([r["institutional_filter_field"],r["institutional_filter_value"],r["institutional_evidence"],r["institutional_source_sha256"]]==["emergency_services","reported_yes","qualified_filter_evidence",inst["source_sha256"]] for r in filtered)
+
             page.goto(BASE+"#directory?source=nursing&fire=1")
             ready("directory")
             assert page.get_by_text("13,909 matching source records",exact=True).count()==1
             fire=json.loads((ROOT/"web/public-directory/nursing-fire.json").read_text())["records"]
+            fire_export=directory_download("Export matching directory evidence")
+            fire_counts={(r["state"],r["ccn"]):str(r["citation_rows"]) for r in fire}
+            assert len(fire_export)==13909 and {(r["state"],r["ccn"]):r["historical_fire_rows"] for r in fire_export}==fire_counts
+            fire_digest=hashlib.sha256((ROOT/"web/public-directory/nursing-fire.json").read_bytes()).hexdigest()
+            assert all(r["fire_source_release"]=="2026-10-28" and r["fire_payload_sha256"]==fire_digest and r["historical_health_rows"]=="" for r in fire_export)
             fire_record=fire[0]
             page.goto(BASE+"#facility?source=nursing&state="+fire_record["state"]+"&ccn="+fire_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical fire citation evidence",exact=True))
@@ -767,6 +815,11 @@ try:
             page.goto(BASE+"#directory?source=nursing&health=1");ready("directory")
             assert page.get_by_text("14,624 matching source records",exact=True).count()==1
             health=json.loads((ROOT/"web/public-directory/nursing-health.json").read_text())["records"]
+            health_export=directory_download("Export matching directory evidence")
+            health_counts={(r["state"],r["ccn"]):str(r["citation_rows"]) for r in health}
+            health_digest=hashlib.sha256((ROOT/"web/public-directory/nursing-health.json").read_bytes()).hexdigest()
+            assert len(health_export)==14624 and {(r["state"],r["ccn"]):r["historical_health_rows"] for r in health_export}==health_counts
+            assert all(r["health_source_release"]=="2026-10-28" and r["health_payload_sha256"]==health_digest and r["historical_fire_rows"]=="" for r in health_export)
             health_record=health[0]
             page.goto(BASE+"#facility?source=nursing&state="+health_record["state"]+"&ccn="+health_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical health citation evidence",exact=True))
@@ -862,9 +915,26 @@ try:
             page.goto(BASE+"#portfolio?state=INVALID");ready("error")
             assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
             page.goto(BASE+"#directory?source=nursing&min=100&reported=known&sort=capacity_desc");ready("directory")
+            capacity_export=directory_download("Export matching directory evidence")
+            nursing_source=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
+            capacity_expected={(r["state"],r["ccn"]):r for r in nursing_source if str(r.get("capacity","")).strip().isdigit() and int(r["capacity"])>=100}
+            assert len(capacity_export)==len(capacity_expected) and {(r["state"],r["ccn"]) for r in capacity_export}==set(capacity_expected)
+            assert all(r["capacity_source_literal"]==directory_safe(capacity_expected[(r["state"],r["ccn"])]["capacity"]) and int(r["reported_capacity"])==int(capacity_expected[(r["state"],r["ccn"])]["capacity"]) and r["capacity_evidence"]=="reported_numeric" and r["capacity_unit"]=="Certified beds" for r in capacity_export)
             data=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
             expected=[r for r in data if str(r["capacity"]).strip().isdigit() and int(r["capacity"])>=100]
             assert page.get_by_text(f"{len(expected):,} matching source records",exact=True).count()==1
+            page.goto(BASE+"#directory?source=nursing&reported=unknown");ready("directory")
+            unknown_export=directory_download("Export matching directory evidence")
+            unknown_expected={(r["state"],r["ccn"]):r for r in nursing_source if not str(r.get("capacity","")).strip().isdigit()}
+            assert len(unknown_export)==len(unknown_expected)==11
+            assert {(r["state"],r["ccn"]) for r in unknown_export}==set(unknown_expected)
+            assert all(r["reported_capacity"]=="" and r["capacity_evidence"]=="missing_or_nonnumeric" and r["capacity_source_literal"]==directory_safe(unknown_expected[(r["state"],r["ccn"])].get("capacity")) for r in unknown_export)
+            page.goto(BASE+"#directory?source=dialysis&min=0&max=0");ready("directory")
+            zero_export=directory_download("Export matching directory evidence")
+            dialysis_source=json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"]
+            zero_expected={(r["state"],r["ccn"]) for r in dialysis_source if str(r.get("capacity","")).strip()=="0"}
+            assert len(zero_export)==len(zero_expected)==147 and {(r["state"],r["ccn"]) for r in zero_export}==zero_expected
+            assert all(r["reported_capacity"]=="0" and r["capacity_evidence"]=="reported_numeric" and r["capacity_unit"]=="Dialysis stations" for r in zero_export)
             page.goto(BASE+"#directory?source=hospital&min=1");ready("error")
             assert page.get_by_text("Choose one capacity-qualified category",exact=False).count()==1
             page.goto(BASE+"#directory?source=home-health&state=AK");ready("directory")

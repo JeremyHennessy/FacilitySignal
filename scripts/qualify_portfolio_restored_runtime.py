@@ -1,4 +1,4 @@
-"""Qualify only the portfolio candidate against the full retained public runtime.
+"""Qualify the canonical directory candidate against the exact retained 25-pack public runtime.
 No Azure credentials, publisher request, public deployment or prior artifact mutation.
 """
 import argparse
@@ -17,9 +17,9 @@ MARKER="1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae"
 DEPLOYED="197a0e86cb0266516b13f21be273a44f3621375f"
 BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
              "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60"}
-CANDIDATE_ASSETS={"product/index.html":"ced16688d86b0468f2afcda5d7a1524f2e462137eb0cecbd36bd89d8b0d11217",
-                  "product/product.js":"32ad18d8d85a1aeeb0e78d6b33914e827658f51c3e7396712e9657498af1174d"}
-TEST_BLOB="641df6ce33926c53a9a4e154f8eba13be1dc1ed8"
+CANDIDATE_ASSETS={"product/index.html":"eac82cf8be59645ec86d1f18fb5a4c213a1c676e65efce9b3c64c7b54260831f",
+                  "product/product.js":"8b2841c8e15f1dd6b741534722d10fb99c12dc59c730a29741b1976641ab0d69"}
+TEST_BLOB="12127d03caa041d9b44d339468bd820aacd31bd4"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -84,7 +84,7 @@ def main():
                     for pack in ("cms-qcor-hospice","cms-qcor-hha-factual")),"full restored public packs")
         test=(ROOT/"scripts/test_greenfield_product.py").read_bytes()
         require(hashlib.sha1(("blob "+str(len(test))+"\0").encode()+test).hexdigest()==TEST_BLOB,
-                "exact candidate test including bounded 304 verification repair")
+                "exact directory candidate test including retained 304 verification")
         scripts=root/"scripts"
         scripts.mkdir()
         (scripts/"test_greenfield_product.py").write_bytes(test)
