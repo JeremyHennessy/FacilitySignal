@@ -16,7 +16,8 @@ ROOT=Path(__file__).resolve().parents[1]
 MARKER="1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae"
 DEPLOYED="197a0e86cb0266516b13f21be273a44f3621375f"
 BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
-             "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60"}
+             "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60",
+             "product/client.css":"2d3ebb13e18628ef8964f132b8d0d1e5d833170729024ee64b7c0de37714bbcf"}
 CANDIDATE_ASSETS={"product/index.html":"25dd3af368fbf9ab6598ac701fb9986d2c99c00336edede228be0930f1c67dde",
                   "product/product.js":"2573efae33be49b4334aa0c0b9ba71fa44d5346fae29025345f0a98e9ab4841b",
                   "product/client.css":"e553c9814e3c71ff2e932a246d700144f9019636a0415e3abae6defbd08eafee"}
