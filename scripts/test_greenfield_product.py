@@ -1702,8 +1702,11 @@ try:
                     region.scroll_into_view_if_needed()
                     region.evaluate("el=>el.scrollLeft=0");region.focus()
                     assert region.evaluate("el=>document.activeElement===el")
+                    assert region.evaluate("el=>el.scrollLeft===0")
                     page.keyboard.press("ArrowRight")
-                    page.wait_for_function("document.querySelector('#nursing-regulatory-results .nursing-regulatory-scroll-region').scrollLeft>0")
+                    # Locator property assertions respect the existing CSP (no string eval).
+                    expect(region).not_to_have_js_property("scrollLeft",0,timeout=30000)
+                    assert region.evaluate("el=>el.scrollLeft>0"),(width,family,"ArrowRight did not scroll")
                     region.evaluate("el=>el.scrollLeft=el.scrollWidth")
                     assert region.evaluate("el=>{const r=el.getBoundingClientRect(),last=el.querySelector('thead th:last-child').getBoundingClientRect();return Math.abs(el.scrollWidth-el.clientWidth-el.scrollLeft)<=2&&last.right<=r.right+1}")
                     capture("nursing-regulatory-table-end-"+family)
