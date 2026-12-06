@@ -3330,5 +3330,61 @@
     "new_public_admission": 0,
     "limitations": "Original failure artifacts identified from job logs, not freshly byte-rehashed or visually inspected. Revised keyboard behavior and seven-width actual candidate remain unverified.",
     "next": "Require exact revised-head general, seven-width and full restored-runtime PASS; diagnose any new distinct failure; independent changed/baseline screenshot inspection before expected-head promotion, then actual guarded ordinary/UTM warm acceptance."
+  },
+  "nursing_regulatory_table_ergonomics_qualified_20261206": {
+    "status": "INDEPENDENT_CANDIDATE_ACCEPTED_MERGED_GUARDED_LIVE_PENDING",
+    "candidate": "97dae0f5d6e801013277fc1869d565f54d1c4305",
+    "merge": "a148aab703ab589519581b50d57c54a28052b70b",
+    "runs": [
+      47650444830,
+      47650444854,
+      47650444827
+    ],
+    "actual_guard": 47656233940,
+    "last_scoped_live": "2015a7c8773949f40faab81315324d4c1d268c83",
+    "restored_artifact": {
+      "id": 15989256733,
+      "bytes": 167914659,
+      "sha256": "cd9de61469e56e8516a85e9e6dc7eb45da6a9087fb374d07ae986a47299ab9d2"
+    },
+    "previous_actual_artifact": {
+      "id": 15982871790,
+      "bytes": 250124320,
+      "sha256": "4bb10562420edd89ffa54b56290153a54b745e5fd400c106403618399b8b60cb"
+    },
+    "report_sha256": "9f744e7ebee21eb0daab33c082502cd0d86fc38a1883de759cc3dace9bdfebdb",
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "previous_check_records_lost": 0,
+    "columns_per_health_fire_fixture": 10,
+    "overflow_keyboard_pass_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "no_overflow_widths": [
+      1920,
+      2560,
+      3440
+    ],
+    "fixture": "DC:095014",
+    "csv_parity_cases": 14,
+    "visual": {
+      "previous_common": 1594,
+      "crc_size_equal": 1548,
+      "differing_pairs_inspected": 46,
+      "new_inspected": 22,
+      "missing": 0,
+      "scope": "reduced-scale inspection across seven widths, no material unintended canonical regression apparent"
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "scope": "Scoped nursing result table ergonomics; no source fields added or removed. Original records, CSV, bookmarks and all eight publication holds preserved.",
+    "limitations": "Static overflow guidance still says right when scrolled to far end; no universal accessibility claim or actual acceptance yet.",
+    "next": "Actual guard and independent live review; nonoverlapping #595 supplemental legacy capture verifier qualification."
   }
 }
