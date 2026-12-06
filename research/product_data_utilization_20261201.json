@@ -3706,5 +3706,121 @@
     "public_admission_change": false,
     "overall": "OPEN",
     "next": "Qualify exact head in existing workflows, inspect diagnostic geometry and screenshots against previous artifacts; guarded live acceptance if promoted; continue original field and archive utilization."
+  },
+  "legacy_viewport_geometry_qualified_20261206": {
+    "status": "INDEPENDENT_LOCAL_DIAGNOSTIC_QUALIFIED_MERGED_GUARD_ACTIVE",
+    "candidate": "e283997fbc13f25b0b0d0f7cae71ecc4b4a67f11",
+    "main": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "previous_accepted_serving": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "pr": 599,
+    "independent_review_comment": 7465399693,
+    "general_run": 47698493367,
+    "legacy_run": 47698493439,
+    "guard_run": 47704993705,
+    "artifact": {
+      "id": 16007114728,
+      "bytes": 88695122,
+      "sha256": "9fc35a7f9c6b2fda9cb790c99c6c8f68df091d3cfd6e48de2219581c84fd6116",
+      "report_sha256": "4ee5fb979c5dec6774195ad288aef08675c4b53fa6110debeb93252bab7de9db",
+      "checkout_merge_test": "b6ffd81ee5ff320b48964ef6064ad8aef18d5892"
+    },
+    "baseline": {
+      "id": 16005040957,
+      "bytes": 256176455,
+      "sha256": "6dedbdb09b8ebfb325cf97f2e822ebcb10ce461234a91116913b552518672210"
+    },
+    "screens": {
+      "prior": 752,
+      "crc_size_equal": 729,
+      "differing_pairs_inspected": 23,
+      "new_top_captures_inspected": 4,
+      "missing": 0,
+      "normalized_screen_records_equal": 264,
+      "normalized_entry_checks_equal": true,
+      "diagnostic_sha256_verified": 16,
+      "original_state_equal": 8,
+      "portfolio_restore_state_equal": 4
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "portfolio_y": [
+      158,
+      0,
+      0,
+      0
+    ],
+    "portfolio_768_document_height": 1169,
+    "viewport_height": 900,
+    "dialysis_original_y": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dialysis_panel_top": [
+      1081.25,
+      833.5,
+      654.5,
+      588.5
+    ],
+    "dialysis_panel_height": [
+      849,
+      615,
+      486,
+      429
+    ],
+    "dialysis_direct_y": [
+      1055,
+      548,
+      240,
+      117
+    ],
+    "dialysis_direct_images_equal_prior": 4,
+    "merged_blobs_equal": 5,
+    "scope": "Local candidate only; geometry explains viewport omissions in this fixture; previous release precise scroll origin and underlying paint cause remain open. No app fix or actual acceptance.",
+    "public_admission_change": false,
+    "next": "Inspect exact guard actual ordinary/UTM warm, seven widths and new legacy geometry, compare prior and candidate. Do not move main while guard active."
+  },
+  "icf_asc_life_safety_source_use_20261206": {
+    "status": "LIFE_SAFETY_FORM_AUTHORITY_AND_MIGRATION_SCOPE_REVIEWED_PRIVATE_HOLD",
+    "source_review": "research/qcor_eight_family_source_use_review_20261204.json#icf_asc_life_safety_scope_followup_20261206",
+    "observations": 447231,
+    "public_admitted": 0,
+    "field_workflow": [
+      {
+        "fields": [
+          "reported_ccn",
+          "reported_state",
+          "survey_date",
+          "survey_event"
+        ],
+        "workflow": "source-scoped timeline, preserve simultaneous or separately timed health and safety events; no date-only merge",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "enriched_row_kind"
+        ],
+        "workflow": "dated finding and fire-protection research; no inference of exact survey form, building, equipment or inspecting authority",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "source_authority",
+          "building_or_form_scope",
+          "waiver_disposition"
+        ],
+        "workflow": "future distinct conducting agency, accountable agency, form/physical scope and waiver evidence; not present as qualified fields in retained projection",
+        "status": "NOT_QUALIFIED_NO_INFERENCE"
+      }
+    ],
+    "next": "Obtain explicit 2567 extract scope and event authority/agency metadata (distinguish state fire contractor, accountable SA, federal and AO); qualify any form/waiver/correction metadata separately. Do not retry failed 2567 direct probe, infer March cutoff, collapse events by date, or infer a unique property from form type. No access to private agency systems or personnel records."
   }
 }
