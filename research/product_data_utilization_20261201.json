@@ -2653,5 +2653,61 @@
       }
     },
     "next": "Qualify inclusive survey date range and exact severity selection/intersection for both families; preserve raw position, free text, correction, matching export, return/reload and missing/invalid semantics. Find separate missing/unknown fixture; this provider does not establish those cases. Standalone applied bookmark persistence and all publication holds remain open."
+  },
+  "nursing_citation_structured_filter_live_acceptance_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED_HEALTH_FIXTURE",
+    "as_of": "2026-12-06",
+    "source_commit": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+    "scope": "Native exact structured correction interpretation, matching CSV, finding identity and return/reload for health citation fixture DC:095014, all seven widths. Fire-specific structured qualification remains OPEN.",
+    "fields": [
+      "reported_correction_wording",
+      "correction_evidence",
+      "retained_pack_position",
+      "directory_ccn",
+      "directory_state",
+      "edition",
+      "pack_manifest_sha256"
+    ],
+    "workflow_run": 47588151227,
+    "live_job": 145892910833,
+    "artifacts": {
+      "live": {
+        "id": 15963320377,
+        "sha256": "f23b869c9fdef1dc993e3ae369027baa3400a23e2e0d0592b983cf1e22c31b82"
+      },
+      "prep": {
+        "id": 15962266278,
+        "sha256": "2a1e79bc874b49e3b34bbb6237e3b9683cdbbed8a97cec850beb578465621c1d"
+      },
+      "sealed": {
+        "id": 15961652843,
+        "sha256": "402ceb440a7cb67de69427a0bf965f7d56d55e4f577a570605dad9f1f2c95bef"
+      },
+      "prior_live": {
+        "id": 15960297879,
+        "sha256": "3b51547ee602d816b0e91abed4e5f6ffb2fa403413bbb738300a8174b7385b6d"
+      }
+    },
+    "sealed_file_count": 3762,
+    "sealed_mismatches": 0,
+    "layout_checks": 2421,
+    "prior_layout_lost": 0,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "ordinary_utm_warm_asset_parity": true,
+    "visual_review": "92 differing region pairs plus seven new controls inspected at reduced scale; legacy table paint and portfolio framing unresolved; narrow selected label truncation and horizontal table scroll.",
+    "public_source_observations": 4526547,
+    "public_packs": 25,
+    "private_packs_previously_verified": 33,
+    "new_public_admission": false,
+    "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/587#issuecomment-7449234351",
+    "next": "Existing next_fixture in nursing_citation_structured_filter_20261205 governs bounded date/severity implementation; separate missing/invalid fixture, fire-specific structured tests and bookmark state outstanding. Prior overlay preserved as historical candidate evidence."
   }
 }
