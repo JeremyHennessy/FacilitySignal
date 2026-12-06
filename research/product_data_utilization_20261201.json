@@ -2984,5 +2984,57 @@
     "fixture": "DC:095014; 43 matches, 18 page two, immutable position 32; fire date 2024-07-16 severity E position 1",
     "qualification": "General, seven-width, restored runtime, independent visual and guarded actual acceptance pending",
     "next": "Verify standalone apply/reload/back-forward/exact CSV and identity; then mobile readability"
+  },
+  "nursing_citation_bookmark_qualification_20261206": {
+    "status": "CANDIDATE_QUALIFIED_MERGED_LIVE_PENDING",
+    "tested_head": "50a4a01240c12b76953605bc0df58d14f21301ad",
+    "merged_main": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "last_scoped_live": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "qualification_runs": [
+      47613664476,
+      47613664544,
+      47613664450
+    ],
+    "guarded_production_run": 47618790786,
+    "artifact": {
+      "id": 15972953217,
+      "bytes": 164428637,
+      "sha256": "1e29feb8ac85a276cae0353fb67afd2dc0bef3138951558da86973e2520b3f57",
+      "report_sha256": "5765764c546a82f84539826723c5cd715271609907fa38e5f3c6fbf91924bef1"
+    },
+    "prior_actual_artifact": {
+      "id": 15969303916,
+      "bytes": 249333080,
+      "sha256": "d8611e64a0b7d7f16764a27794b09a36967a0c3937efc6c573928b5a055d1f40"
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2512,
+    "regulatory_checks": 70,
+    "prior_checks_lost": 0,
+    "common_pngs": 1587,
+    "crc_size_matches": 1558,
+    "differing_pairs_reviewed": 29,
+    "scope": "Direct applied filter reload, page-two navigation/history, exact CSV and position, fire date/severity and correction, invalid bounds fail closed, family reset. No new admission or full migration parity.",
+    "mobile_readability": {
+      "status": "OBSERVED_REPRODUCIBLE_IN_CAPTURE_NOT_FIXED",
+      "source_blob": "2b0ce0775c313c6a98d5c1bc4d62a398726d2fd1",
+      "css_blob": "a66aa907fb61879b46769350b55fd5d06f5cda3a",
+      "observed_widths": [
+        390,
+        768,
+        1024
+      ],
+      "captures": "{390,768,1024}-nursing-date-severity-fire_citations.png in rehashed restored candidate artifact; full-resolution inspection",
+      "visible_problem": "Native family and correction selects truncate long selected labels, including the not independently verified caveat; source literals/values are intact. Generic grid uses four columns above 1000px, two up to 1000px, one up to 650px. Even single column cannot fit long labels. Existing table-scroll contains wide tables; not evidence of missing data.",
+      "next": "Scoped selected-option full-text wrapping helper for only the nursing family and correction controls at <=1024px, update on initial render/change/reset/direct reload/back-forward; preserve native options/values, semantics, keyboard and approved desktop. Verify full visible label and caveat, no page horizontal overflow, exact bookmark and matching CSV/position, no hidden duplicate controls. Separate responsive table ergonomics; no global CSS redesign."
+    }
   }
 }
