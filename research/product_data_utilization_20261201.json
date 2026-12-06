@@ -3114,5 +3114,39 @@
     "scope": "Standalone applied-filter and pagination bookmark/reload, history, exact CSV and selected finding identity, invalid bounds and source resets, tested nursing fixture only; no full migration parity.",
     "limitations": "No material unintended canonical visual regression apparent at reviewed scale. Legacy Lubbock/Lake City table paint and portfolio framing differences persist. Long selected correction wording still clips even at 1440 and 1920 in actual screenshots; family clipping at narrow widths. No new source authority, full archive or original field acceptance.",
     "next": "Consolidate this evidence after exact-head general verification; then implement scoped complete selected wording for family and correction, preserving native controls, values, keyboard, bookmark/CSV and desktop appearance. Assess 1440/1920 residual clipping rather than assume <=1024 solves all. Separate table usability and legacy diagnostics."
+  },
+  "nursing_regulatory_selected_option_readability_candidate_20261206": {
+    "status": "IMPLEMENTED_ISOLATED_CANDIDATE_UNQUALIFIED",
+    "base_commit": "31210161b09bfdd75975103fdde95ae5a30765f0",
+    "prior_scoped_live": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "branch": "ui/nursing-regulatory-readable-options-20261206",
+    "fields": [
+      "regulatory_source",
+      "regulatory_correction"
+    ],
+    "route": "canonical nursing facility regulatory dossier",
+    "source_observation_change": 0,
+    "public_admission_change": 0,
+    "observed_truncation_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "helper_max_width": 2200,
+    "wide_desktop_helper_hidden": [
+      2560,
+      3440
+    ],
+    "candidate_assets": {
+      "product/product.js": "2573efae33be49b4334aa0c0b9ba71fa44d5346fae29025345f0a98e9ab4841b",
+      "product/client.css": "e553c9814e3c71ff2e932a246d700144f9019636a0415e3abae6defbd08eafee",
+      "product/index.html": "25dd3af368fbf9ab6598ac701fb9986d2c99c00336edede228be0930f1c67dde"
+    },
+    "test_git_blob": "b654bf19b22ca4b1d91dd693e6b49bd84077966f",
+    "semantics": "Exact native labels/options, duplicate aria-hidden selected text, no change to regulatory interpretations or matching/export/identity logic. Programmatic reset and direct bookmark re-render synchronize.",
+    "next": "General, seven-width and full restored-runtime candidate qualification; inspect exact actual baseline and candidate screenshots at all seven widths; verify no clipping and no unintended wide desktop differences; expected-head promotion then guarded actual acceptance.",
+    "limitations": "Not yet qualified, deployed or live accepted. No new source data or complete migration, responsive tables or source hold closure."
   }
 }
