@@ -1606,6 +1606,57 @@ try:
                 regsec.locator('select[name=regulatory_source]').select_option("survey_dates")
                 assert date_from.count()==date_to.count()==severity_filter.count()==0
                 regulatory_checks.append({"width":width,"source":family,"fixture":"DC:095014","structured_date_severity":True,"positions":expected_positions,"csv_parity":True,"return_reload":True})
+            # Standalone applied bookmark and history before opening a finding.
+            from urllib.parse import parse_qs, urlsplit
+            def regulatory_bookmark():
+                return {k:v[0] for k,v in parse_qs(urlsplit(page.url).fragment.partition("?")[2]).items()}
+            page.goto(trace_url);ready("facility");regsec.wait_for(timeout=30000)
+            correction_filter.select_option(trace_query)
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            first_bookmark=page.url
+            assert regulatory_bookmark()["regulatory_correction"]==trace_query
+            assert regulatory_bookmark()["regulatory_page"]=="1"
+            regdetail.get_by_role("button",name="Next",exact=True).click()
+            second_bookmark=page.url
+            assert regulatory_bookmark()["regulatory_page"]=="2" and first_bookmark!=second_bookmark
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert correction_filter.input_value()==trace_query and regdetail.locator("tbody tr").count()==18
+            with page.expect_download() as dl:
+                regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:bookmark_export=list(csv.DictReader(f))
+            assert bookmark_export==trace_export
+            assert "position=32" in regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").get_attribute("href")
+            page.go_back();expect(regdetail.get_by_text("Page 1 of 2",exact=True)).to_be_visible(timeout=30000)
+            assert page.url==first_bookmark and regdetail.locator("tbody tr").count()==25
+            page.go_forward();expect(regdetail.get_by_text("Page 2 of 2",exact=True)).to_be_visible(timeout=30000)
+            assert page.url==second_bookmark and regdetail.locator("tbody tr").count()==18
+            page.goto(trace_url);ready("facility");regsec.wait_for(timeout=30000)
+            regsec.locator('select[name=regulatory_source]').select_option("fire_citations")
+            regsec.locator('input[name=regulatory_from]').fill("2024-07-16")
+            regsec.locator('input[name=regulatory_to]').fill("2024-07-16")
+            regsec.locator('select[name=regulatory_severity]').select_option("E")
+            correction_filter.select_option(trace_query)
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            fire_bookmark=page.url
+            assert regulatory_bookmark()["regulatory_from"]=="2024-07-16" and regulatory_bookmark()["regulatory_to"]=="2024-07-16"
+            assert regulatory_bookmark()["regulatory_severity"]=="E" and regulatory_bookmark()["regulatory_correction"]==trace_query
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert regdetail.locator("tbody tr").count()==1 and regsec.locator('select[name=regulatory_severity]').input_value()=="E"
+            assert "position=1&" in regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").get_attribute("href")
+            regsec.locator('input[name=regulatory_from]').fill("2025-02-30")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regulatory_bookmark()["regulatory_from"]=="2025-02-30"
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert regdetail.get_by_text("Invalid survey date range. Use valid YYYY-MM-DD dates in ascending order.",exact=True).count()==1
+            assert regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).is_disabled()
+            regsec.locator('select[name=regulatory_source]').select_option("survey_dates")
+            assert regulatory_bookmark()["regulatory_source"]=="survey_dates"
+            assert not any(k in regulatory_bookmark() for k in ("regulatory_q","regulatory_correction","regulatory_from","regulatory_to","regulatory_severity"))
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert correction_filter.count()==0
+            page.goto(fire_bookmark);ready("facility");regsec.wait_for(timeout=30000)
+            assert regdetail.locator("tbody tr").count()==1
+            regulatory_checks.append({"width":width,"source":"health_citations/fire_citations","fixture":"DC:095014","standalone_bookmark":True,"history":True,"csv_parity":True,"invalid_reset":True})
             # Synthetic values exercise the actual predicate without changing source records.
             assert page.evaluate("""() => {
                 const row=(d,s)=>[d,null,null,null,null,s];
