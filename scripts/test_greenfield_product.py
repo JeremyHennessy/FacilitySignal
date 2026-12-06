@@ -1698,6 +1698,7 @@ try:
                 if width==390:assert overflow
                 if overflow:
                     expect(hint).to_be_visible()
+                    expect(hint).to_have_text("Scroll horizontally to view all columns, or focus the table and use the left and right arrow keys.")
                     assert region.get_attribute("aria-describedby")=="nursing-regulatory-scroll-hint"
                     region.scroll_into_view_if_needed()
                     region.evaluate("el=>el.scrollLeft=0");region.focus()
@@ -1709,6 +1710,7 @@ try:
                     assert region.evaluate("el=>el.scrollLeft>0"),(width,family,"ArrowRight did not scroll")
                     region.evaluate("el=>el.scrollLeft=el.scrollWidth")
                     assert region.evaluate("el=>{const r=el.getBoundingClientRect(),last=el.querySelector('thead th:last-child').getBoundingClientRect();return Math.abs(el.scrollWidth-el.clientWidth-el.scrollLeft)<=2&&last.right<=r.right+1}")
+                    expect(hint).to_have_text("Scroll horizontally to view all columns, or focus the table and use the left and right arrow keys.")
                     capture("nursing-regulatory-table-end-"+family)
                     region.evaluate("el=>el.scrollLeft=0")
                 else:
