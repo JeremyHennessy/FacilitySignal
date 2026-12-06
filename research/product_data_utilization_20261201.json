@@ -3245,5 +3245,54 @@
       "scope": "No measured table dimensions or keyboard behavior claimed"
     },
     "next": "Qualify and consolidate this exact evidence branch. Then stage an isolated nursing regulatory result-table ergonomics slice: only the result table, not global table renderer; accessible named keyboard-focusable scroll region and visible overflow guidance when needed, retain all headers/columns, selected finding links, filtered CSV, page/bookmark semantics and wide baseline. Measure actual overflow, focus/keyboard scrolling and full-column access across seven widths in existing trusted candidate/restored browser gate. Local browser navigation was blocked by ERR_BLOCKED_BY_ADMINISTRATOR before runtime loaded; do not repeat or bypass that environment restriction. Use existing authorized CI. Legacy paint/framing remains independent."
+  },
+  "nursing_regulatory_table_ergonomics_candidate_20261206": {
+    "status": "IMPLEMENTED_CANDIDATE_UNQUALIFIED",
+    "scope": "Nursing facility result tables only; no change to shared renderer or source fields",
+    "base": "fde9ebda94fdf08e82d90cf3b6f352a4ec234d2b",
+    "prior_scoped_live": "2015a7c8773949f40faab81315324d4c1d268c83",
+    "branch": "ui/nursing-regulatory-table-ergonomics-20261206",
+    "implementation_test_checkpoint": "552d9ce9e5851e76afd7fbc3763b19fba466bc4a",
+    "asset_sha256": {
+      "product/product.js": "c562050a64ff4ccc94b579bcb3cebe02acb52c4c20f8e6a04493781804208024",
+      "product/client.css": "c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582",
+      "product/index.html": "aefcc67ac2c73166173f504754caec8396ddc150527543470d3ba1aac225e6b4"
+    },
+    "test_git_blob": "94997c6d19c44c7667f5f14093c02c0103a21a42",
+    "source_families": [
+      "health_citations",
+      "fire_citations"
+    ],
+    "fixture": "DC:095014",
+    "expected_counts": [
+      18,
+      1
+    ],
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "candidate_assertions": [
+      "exact header order and retained rows",
+      "accessible named region",
+      "actual overflow guidance",
+      "keyboard horizontal scroll when overflowing",
+      "last header access",
+      "exact matching CSV",
+      "no page overflow",
+      "empty result",
+      "direct bookmark context"
+    ],
+    "prior_accepted_source_fields_unchanged": true,
+    "new_public_admission": 0,
+    "public_packs": 25,
+    "previous_verified_private_packs": 33,
+    "limitations": "No actual browser qualification, fresh screenshot review, or desktop parity claimed; administrator-blocked local browser not retried.",
+    "next": "Exact-head general, seven-width, full restored 25-pack qualification; independent screenshot inspection, expected-head promotion and guarded actual ordinary/UTM warm acceptance."
   }
 }
