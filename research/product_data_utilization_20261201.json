@@ -2042,8 +2042,7 @@
       }
     },
     "next": "Trace exact row-level citation dossier utilization without inferring use from aggregate count; preserve source holds and original field dispositions."
-  }
-,
+  },
   "nursing_citation_dossier_original_fields_20261205": {
     "status": "RECONCILED_BOUNDED_EXISTING_NATIVE_DOSSIER_FIELD_TRACE",
     "as_of": "2026-12-05",
@@ -2538,8 +2537,7 @@
       "First-finding test does not establish filtered later-page return and selected identity parity for all cases."
     ],
     "next": "Stage bounded native structured citation filtering using existing qualified arrays and immutable row-position links; first qualify exact filtered later-page/selected CSV/return state and unknown correction-date semantics at seven widths. Preserve existing free-text, page, export and approved layout; no new source admission. Recheck any active candidate before implementation."
-  }
-,
+  },
   "nursing_citation_structured_filter_20261205": {
     "status": "CANDIDATE_QUALIFIED_PROMOTED_NOT_LIVE_ACCEPTED",
     "as_of": "2026-12-05",
@@ -3330,5 +3328,151 @@
     "new_public_admission": 0,
     "limitations": "Original failure artifacts identified from job logs, not freshly byte-rehashed or visually inspected. Revised keyboard behavior and seven-width actual candidate remain unverified.",
     "next": "Require exact revised-head general, seven-width and full restored-runtime PASS; diagnose any new distinct failure; independent changed/baseline screenshot inspection before expected-head promotion, then actual guarded ordinary/UTM warm acceptance."
+  },
+  "nursing_regulatory_table_ergonomics_qualified_20261206": {
+    "status": "INDEPENDENT_CANDIDATE_ACCEPTED_MERGED_GUARDED_LIVE_PENDING",
+    "candidate": "97dae0f5d6e801013277fc1869d565f54d1c4305",
+    "merge": "a148aab703ab589519581b50d57c54a28052b70b",
+    "runs": [
+      47650444830,
+      47650444854,
+      47650444827
+    ],
+    "actual_guard": 47656233940,
+    "last_scoped_live": "2015a7c8773949f40faab81315324d4c1d268c83",
+    "restored_artifact": {
+      "id": 15989256733,
+      "bytes": 167914659,
+      "sha256": "cd9de61469e56e8516a85e9e6dc7eb45da6a9087fb374d07ae986a47299ab9d2"
+    },
+    "previous_actual_artifact": {
+      "id": 15982871790,
+      "bytes": 250124320,
+      "sha256": "4bb10562420edd89ffa54b56290153a54b745e5fd400c106403618399b8b60cb"
+    },
+    "report_sha256": "9f744e7ebee21eb0daab33c082502cd0d86fc38a1883de759cc3dace9bdfebdb",
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "previous_check_records_lost": 0,
+    "columns_per_health_fire_fixture": 10,
+    "overflow_keyboard_pass_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "no_overflow_widths": [
+      1920,
+      2560,
+      3440
+    ],
+    "fixture": "DC:095014",
+    "csv_parity_cases": 14,
+    "visual": {
+      "previous_common": 1594,
+      "crc_size_equal": 1548,
+      "differing_pairs_inspected": 46,
+      "new_inspected": 22,
+      "missing": 0,
+      "scope": "reduced-scale inspection across seven widths, no material unintended canonical regression apparent"
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "scope": "Scoped nursing result table ergonomics; no source fields added or removed. Original records, CSV, bookmarks and all eight publication holds preserved.",
+    "limitations": "Static overflow guidance still says right when scrolled to far end; no universal accessibility claim or actual acceptance yet.",
+    "next": "Actual guard and independent live review; nonoverlapping #595 supplemental legacy capture verifier qualification."
+  },
+  "nursing_regulatory_table_ergonomics_live_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "deployed_commit": "a148aab703ab589519581b50d57c54a28052b70b",
+    "run": 47656233940,
+    "live_job": 146109788407,
+    "artifacts": [
+      {
+        "id": 15991692862,
+        "bytes": 252819253,
+        "sha256": "54925d5b26ce92906bd58a837d1691ead47af9a3ddda88742cde49085d2548dc"
+      },
+      {
+        "id": 15991596252,
+        "bytes": 253092076,
+        "sha256": "a54fbf9b2e90a1b0be86da9a10c3c083b932a55be35f055941804becaafc915c"
+      },
+      {
+        "id": 15991695550,
+        "bytes": 65875250,
+        "sha256": "d25c630ef9b8ea3f88f0577c0a1e1837ee5fdd700439463637f8328388814bbd"
+      },
+      {
+        "id": 15982871790,
+        "bytes": 250124320,
+        "sha256": "4bb10562420edd89ffa54b56290153a54b745e5fd400c106403618399b8b60cb"
+      }
+    ],
+    "sealed_files": 3762,
+    "missing": 0,
+    "extra": 0,
+    "duplicate": 0,
+    "mismatch": 0,
+    "manifest_sha256": "40a410095895cbc62d4dea875e942dd2d1e126a8407d0133d5ff52cbc3b2d82b",
+    "marker_sha256": "8f8360fc812d557d293ccbfb4f0f21854558de577c0f7218ef2435f8f6f5e90a",
+    "ordinary_utm_warm_asset_parity": true,
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "previous_layout_records_lost": 0,
+    "fixture": "DC:095014",
+    "columns": 10,
+    "csv_parity_cases": 14,
+    "overflow_keyboard_pass_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "no_overflow_widths": [
+      1920,
+      2560,
+      3440
+    ],
+    "visual": {
+      "prep_common": 2344,
+      "prep_equal": 2307,
+      "prior_common": 2322,
+      "prior_equal": 2258,
+      "changed_pairs_reviewed": 101,
+      "new_reviewed": 22,
+      "missing": 0,
+      "scope": "Reduced-scale changed regions and new captures; no material unintended canonical regression apparent"
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "limitations": "Static right guidance at end; legacy framing and paint, other browsers and universal accessibility open."
+  },
+  "legacy_supplemental_capture_candidate_20261206": {
+    "status": "CANDIDATE_SUPPLEMENTAL_CAPTURE_REVIEWED_BASELINE_REVIEW_PENDING",
+    "pr": 595,
+    "head": "1d1e9cdd37751e1b85b94cb5c0c2cf28871988ac",
+    "run": 47656677505,
+    "general": 47656677432,
+    "artifact": 15990618147,
+    "bytes": 88244677,
+    "sha256": "164b398430eeb4f8d844fd9f456637aea6addf4b151df7dab1c6ef67d72a317f",
+    "report_sha256": "a887903b58131f35fd962d1194bdd2365ce801bbaa58a3cf24ab55ec613cfadb",
+    "checkout_revision": "22919720642e51137c5bac5601f5bb73c906cb51",
+    "cases": 8,
+    "supplemental_hashes_verified": 24,
+    "supplemental_screens_inspected": 24,
+    "original_common": 728,
+    "original_crc_size_match": 701,
+    "original_changed": 27,
+    "original_missing": 0,
+    "scope": "Local candidate only; not app paint fix or actual live acceptance",
+    "next": "Review 27 changed original captures; qualify updated evidence head; guarded actual review after exact-head promotion."
   }
 }
