@@ -21,7 +21,7 @@ BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517c
 CANDIDATE_ASSETS={"product/index.html":"aefcc67ac2c73166173f504754caec8396ddc150527543470d3ba1aac225e6b4",
                   "product/product.js":"c562050a64ff4ccc94b579bcb3cebe02acb52c4c20f8e6a04493781804208024",
                   "product/client.css":"c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582"}
-TEST_BLOB="94997c6d19c44c7667f5f14093c02c0103a21a42"
+TEST_BLOB="05782eec726ca839af76914a456d916ac74c2722"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
