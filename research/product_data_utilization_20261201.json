@@ -2759,5 +2759,106 @@
       }
     },
     "next": "No natural missing/invalid date/severity fixture exists in this exact admitted projection. Use controlled synthetic invalid/missing records in unit/browser harness only; do not inject into live source data. Test real DC:095014 range/severity counts and selected-row/CSV parity separately. Do not interpret absence of missing in this projection as original CMS completeness."
+  },
+  "nursing_citation_date_severity_candidate_20261206": {
+    "status": "CANDIDATE_VERIFIED_MERGED_NOT_LIVE_ACCEPTED",
+    "as_of": "2026-12-06",
+    "candidate": "30f3764d690adb6d0b7c0c532d86a3bb77fc02e1",
+    "merged": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "qualification_runs": [
+      47599320721,
+      47599320713,
+      47599320741
+    ],
+    "candidate_artifact": {
+      "id": 15966942543,
+      "bytes": 164428730,
+      "sha256": "29fa0710e608636c8d06bce8727b19460cec05d94ececc3739fd828fc131331b"
+    },
+    "baseline_artifact": {
+      "id": 15963320377,
+      "bytes": 247736822,
+      "sha256": "f23b869c9fdef1dc993e3ae369027baa3400a23e2e0d0592b983cf1e22c31b82"
+    },
+    "candidate_layout_checks": 2463,
+    "prior_layout_checks_lost": 0,
+    "visual": {
+      "common": 1573,
+      "crc_size_equal": 1524,
+      "differing_inspected": 49,
+      "new_inspected": 14,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "scope": "Reduced-scale paired and new captures; narrow correction text truncation and horizontal scrolling persist."
+    },
+    "fields": [
+      {
+        "retained_array_index": 0,
+        "semantic": "survey date",
+        "workflow": "inclusive structured date bounds, exact matching CSV and selected finding"
+      },
+      {
+        "retained_array_index": 5,
+        "semantic": "published scope/severity code",
+        "workflow": "exact code filtering including missing and other synthetic cases"
+      },
+      {
+        "retained_array_index": 7,
+        "semantic": "reported correction interpretation",
+        "workflow": "intersection with date/severity and exact finding"
+      }
+    ],
+    "fixtures": [
+      {
+        "provider": "DC:095014",
+        "family": "health_citations",
+        "date": "2025-08-29",
+        "code": "D",
+        "positions": [
+          1,
+          2
+        ]
+      },
+      {
+        "provider": "DC:095014",
+        "family": "fire_citations",
+        "date": "2024-07-16",
+        "code": "E",
+        "positions": [
+          1
+        ]
+      }
+    ],
+    "source_population_unchanged": true,
+    "publication_holds_unchanged": true,
+    "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/588#issuecomment-7450770756",
+    "guard": 47603719941,
+    "bookmark_trace": {
+      "status": "SOURCE_CODE_TRACE_ONLY_NOT_BROWSER_QUALIFIED",
+      "route": "facility",
+      "parameters": [
+        "source",
+        "state",
+        "ccn",
+        "return",
+        "regulatory_source",
+        "regulatory_q",
+        "regulatory_correction",
+        "regulatory_from",
+        "regulatory_to",
+        "regulatory_severity",
+        "regulatory_page",
+        "regulatory_focus"
+      ],
+      "confirmed_behavior": "Initial dossier reads these regulatory filter values; form submit, source change and pager mutate local state and renderDetail without writing location.hash. Finding link includes normalized local filter state and finding back route writes those parameters. Therefore directly applied filter state is not independently persisted to a shareable URL by these handlers.",
+      "next_test": "After actual guard closes, qualify direct URL opened in a fresh page with exact health/fire populations and all CSV fields; apply filters without entering finding, assert URL contains normalized context and reload retains it, test page 2 of 43 correction-date rows and browser back/forward, source switch clears inapplicable criteria, malformed dates/invalid severity fail closed, preserve directory return and exact record identity; no localStorage or legacy change. Require seven widths and restored runtime."
+    }
   }
 }
