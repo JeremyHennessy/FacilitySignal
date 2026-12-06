@@ -3148,5 +3148,102 @@
     "semantics": "Exact native labels/options, duplicate aria-hidden selected text, no change to regulatory interpretations or matching/export/identity logic. Programmatic reset and direct bookmark re-render synchronize.",
     "next": "General, seven-width and full restored-runtime candidate qualification; inspect exact actual baseline and candidate screenshots at all seven widths; verify no clipping and no unintended wide desktop differences; expected-head promotion then guarded actual acceptance.",
     "limitations": "Not yet qualified, deployed or live accepted. No new source data or complete migration, responsive tables or source hold closure."
+  },
+  "nursing_regulatory_selected_option_readability_live_20261206": {
+    "status": "SCOPED_LIVE_ACCEPTED",
+    "source_commit": "2015a7c8773949f40faab81315324d4c1d268c83",
+    "previous_scoped_live": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "guarded_run": 47633691641,
+    "live_job": 146039300321,
+    "guard_jobs_success": 4,
+    "artifacts": [
+      {
+        "id": 15982871790,
+        "bytes": 250124320,
+        "sha256": "4bb10562420edd89ffa54b56290153a54b745e5fd400c106403618399b8b60cb"
+      },
+      {
+        "id": 15981409477,
+        "bytes": 250449923,
+        "sha256": "e8affa95d0e0f94063e57bb12c6e22d1d65557488d7831e2e78e5f0bd26617f1"
+      },
+      {
+        "id": 15982265609,
+        "bytes": 65876326,
+        "sha256": "aef59a67dce61361b8e348857df7f67d8e894e1b8d1ac9e35e6d933214d3a3ea"
+      },
+      {
+        "id": 15976023333,
+        "bytes": 249339068,
+        "sha256": "b222b662ed06f639358e9d4c58868d8ed554114ecfedae1b08a2e9ebe73f4013"
+      }
+    ],
+    "independent_rehash_bytes": 815789637,
+    "manifest_sha256": "965c54423615a451a79d88e8cfae7c62dd006089175964f30b43bd69e60e13a8",
+    "marker_sha256": "e45cd2a775584ea0ad26d405e925c12c0686d6ca68c72f1bd1f64e88f5ac9aff",
+    "sealed_files": 3762,
+    "missing_extra_mismatch": [
+      0,
+      0,
+      0
+    ],
+    "live_product_report_sha256": "66a616b2e320edb71e934b183773aba7f3e7b77f0d637f03269c0c83080ddb23",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2512,
+    "regulatory_checks": 77,
+    "selected_wording_checks": 7,
+    "previous_layout_records_lost": 0,
+    "all_nonentry_report_lists_equal_preparation": true,
+    "ordinary_utm_warm_asset_hashes_equal_preparation": true,
+    "comparison": {
+      "preparation": {
+        "common_pngs": 2322,
+        "crc_size_matches": 2281
+      },
+      "previous_actual": {
+        "common_pngs": 2315,
+        "crc_size_matches": 2230
+      },
+      "missing": 0,
+      "new": 7,
+      "differing_pairs_reviewed": 126,
+      "new_screens_reviewed": 7,
+      "scale": "reduced scale"
+    },
+    "helper_visible_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "helper_hidden_widths": [
+      2560,
+      3440
+    ],
+    "public_packs": 25,
+    "public_source_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "scope": "Selected regulatory source and reported correction wording, native semantics/history for tested nursing fixture; no data changes.",
+    "limitations": "Native select can still truncate; helper supplies complete wording in tested scope. No universal accessibility or full route parity. Legacy framing and historical capture discrepancies remain open.",
+    "table_trace": {
+      "status": "STATIC_TRACE_ONLY_BROWSER_DIAGNOSTIC_BLOCKED",
+      "source": "Exact sealed product/product.js and product/product.css",
+      "wrapper": "div.table-scroll, no explicit tabindex or accessible region name",
+      "css": "overflow:auto; max-width:100%; table min-width:560px; headers nowrap",
+      "local_browser_failure": "net::ERR_BLOCKED_BY_ADMINISTRATOR at initial navigation",
+      "scope": "No measured table dimensions or keyboard behavior claimed"
+    },
+    "next": "Qualify and consolidate this exact evidence branch. Then stage an isolated nursing regulatory result-table ergonomics slice: only the result table, not global table renderer; accessible named keyboard-focusable scroll region and visible overflow guidance when needed, retain all headers/columns, selected finding links, filtered CSV, page/bookmark semantics and wide baseline. Measure actual overflow, focus/keyboard scrolling and full-column access across seven widths in existing trusted candidate/restored browser gate. Local browser navigation was blocked by ERR_BLOCKED_BY_ADMINISTRATOR before runtime loaded; do not repeat or bypass that environment restriction. Use existing authorized CI. Legacy paint/framing remains independent."
   }
 }
