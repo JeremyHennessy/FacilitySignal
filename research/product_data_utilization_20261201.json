@@ -2984,5 +2984,135 @@
     "fixture": "DC:095014; 43 matches, 18 page two, immutable position 32; fire date 2024-07-16 severity E position 1",
     "qualification": "General, seven-width, restored runtime, independent visual and guarded actual acceptance pending",
     "next": "Verify standalone apply/reload/back-forward/exact CSV and identity; then mobile readability"
+  },
+  "nursing_citation_bookmark_qualification_20261206": {
+    "status": "CANDIDATE_QUALIFIED_MERGED_LIVE_PENDING",
+    "tested_head": "50a4a01240c12b76953605bc0df58d14f21301ad",
+    "merged_main": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "last_scoped_live": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "qualification_runs": [
+      47613664476,
+      47613664544,
+      47613664450
+    ],
+    "guarded_production_run": 47618790786,
+    "artifact": {
+      "id": 15972953217,
+      "bytes": 164428637,
+      "sha256": "1e29feb8ac85a276cae0353fb67afd2dc0bef3138951558da86973e2520b3f57",
+      "report_sha256": "5765764c546a82f84539826723c5cd715271609907fa38e5f3c6fbf91924bef1"
+    },
+    "prior_actual_artifact": {
+      "id": 15969303916,
+      "bytes": 249333080,
+      "sha256": "d8611e64a0b7d7f16764a27794b09a36967a0c3937efc6c573928b5a055d1f40"
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2512,
+    "regulatory_checks": 70,
+    "prior_checks_lost": 0,
+    "common_pngs": 1587,
+    "crc_size_matches": 1558,
+    "differing_pairs_reviewed": 29,
+    "scope": "Direct applied filter reload, page-two navigation/history, exact CSV and position, fire date/severity and correction, invalid bounds fail closed, family reset. No new admission or full migration parity.",
+    "mobile_readability": {
+      "status": "OBSERVED_REPRODUCIBLE_IN_CAPTURE_NOT_FIXED",
+      "source_blob": "2b0ce0775c313c6a98d5c1bc4d62a398726d2fd1",
+      "css_blob": "a66aa907fb61879b46769350b55fd5d06f5cda3a",
+      "observed_widths": [
+        390,
+        768,
+        1024
+      ],
+      "captures": "{390,768,1024}-nursing-date-severity-fire_citations.png in rehashed restored candidate artifact; full-resolution inspection",
+      "visible_problem": "Native family and correction selects truncate long selected labels, including the not independently verified caveat; source literals/values are intact. Generic grid uses four columns above 1000px, two up to 1000px, one up to 650px. Even single column cannot fit long labels. Existing table-scroll contains wide tables; not evidence of missing data.",
+      "next": "Scoped selected-option full-text wrapping helper for only the nursing family and correction controls at <=1024px, update on initial render/change/reset/direct reload/back-forward; preserve native options/values, semantics, keyboard and approved desktop. Verify full visible label and caveat, no page horizontal overflow, exact bookmark and matching CSV/position, no hidden duplicate controls. Separate responsive table ergonomics; no global CSS redesign."
+    }
+  },
+  "nursing_citation_bookmark_live_acceptance_20261206": {
+    "status": "SCOPED_LIVE_ACCEPTED",
+    "source_commit": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "previous_scoped_live": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "guarded_run": 47618790786,
+    "live_job": 145990710297,
+    "guard_jobs_success": 4,
+    "artifacts": [
+      {
+        "id": 15976023333,
+        "bytes": 249339068,
+        "sha256": "b222b662ed06f639358e9d4c58868d8ed554114ecfedae1b08a2e9ebe73f4013"
+      },
+      {
+        "id": 15975680765,
+        "bytes": 249584274,
+        "sha256": "3396a3dd322a843977aaa1c01853551fe53f1e3f5b1f000eea0c0de28818f59d"
+      },
+      {
+        "id": 15975253036,
+        "bytes": 65876421,
+        "sha256": "dc1e1d1e3cec984d37d53642fe2e0ac246605f5155140885d06ca43380c7202a"
+      },
+      {
+        "id": 15969303916,
+        "bytes": 249333080,
+        "sha256": "d8611e64a0b7d7f16764a27794b09a36967a0c3937efc6c573928b5a055d1f40"
+      }
+    ],
+    "independent_rehash_bytes": 814132843,
+    "manifest_sha256": "53bf7ef94df998f983edbb2a4aa2960a12439e73d40f31a931d6127053a79662",
+    "marker_sha256": "ca23696cf11061b66ba2e5767e839e5ecf01a612149f4b83e8a8967fab0cd7aa",
+    "sealed_files": 3762,
+    "missing_extra_mismatch": [
+      0,
+      0,
+      0
+    ],
+    "live_product_report_sha256": "e1a66e09298ab7cd1fd4bba053e8b45514eb595980950a55064614cba4ca3d48",
+    "prep_product_report_sha256": "0b731d371547e175277fa210df87a59adce28e289a9eeded451096036c4607f8",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2512,
+    "regulatory_checks": 70,
+    "standalone_bookmark_checks": 7,
+    "all_nonentry_report_lists_equal_preparation": true,
+    "ordinary_utm_warm_asset_hashes_equal_preparation": true,
+    "previous_layout_records_lost": 0,
+    "comparison": {
+      "preparation": {
+        "common_pngs": 2315,
+        "crc_size_matches": 2268
+      },
+      "previous_actual": {
+        "common_pngs": 2315,
+        "crc_size_matches": 2268
+      },
+      "missing_new": 0,
+      "differing_pairs_reviewed": 94,
+      "paired_health_fire_control_views_reviewed": 14,
+      "scale": "reduced-scale region sheets and paired viewport captures"
+    },
+    "public_packs": 25,
+    "public_source_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "scope": "Standalone applied-filter and pagination bookmark/reload, history, exact CSV and selected finding identity, invalid bounds and source resets, tested nursing fixture only; no full migration parity.",
+    "limitations": "No material unintended canonical visual regression apparent at reviewed scale. Legacy Lubbock/Lake City table paint and portfolio framing differences persist. Long selected correction wording still clips even at 1440 and 1920 in actual screenshots; family clipping at narrow widths. No new source authority, full archive or original field acceptance.",
+    "next": "Consolidate this evidence after exact-head general verification; then implement scoped complete selected wording for family and correction, preserving native controls, values, keyboard, bookmark/CSV and desktop appearance. Assess 1440/1920 residual clipping rather than assume <=1024 solves all. Separate table usability and legacy diagnostics."
   }
 }
