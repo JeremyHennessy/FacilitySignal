@@ -1117,5 +1117,72 @@
     "publisher_workbook_downloads": 0,
     "azure_writes": 0,
     "public_promotion": false
+  },
+  "icf_asc_life_safety_scope_followup_20261206": {
+    "as_of": "2026-12-06",
+    "reviewed_main": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "status": "LIFE_SAFETY_FORM_AUTHORITY_AND_MIGRATION_SCOPE_REVIEWED_PRIVATE_HOLD",
+    "affected_families": {
+      "icf": {
+        "observations": 385707,
+        "source_sha256": "95c23b4b2657386d28225e43cea70c49151bb7121ce9620e9c70d8b46a1265e2",
+        "manifest_sha256": "edd2c7ba60a4d62c9f0ad00cdf09810bdbfd15c7a9be42753813d4cd0afd2303"
+      },
+      "asc": {
+        "observations": 61524,
+        "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+        "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54"
+      }
+    },
+    "official_sources": [
+      {
+        "url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/life-safety-code-health-care-facilities-code-requirements",
+        "page_modified": "2024-12-30",
+        "observed": "2026-12-06",
+        "scope": "CMS program guidance; state agency may contract with designated state fire authority, which performs surveys, completes CMS-2786, prepares CMS-2567 and makes recommendations; health/LSC timing can differ. Distinct ICF-IID form variants W/V/X/Y/M and ASC/ESRD U listed; CMS Location waiver grant distinct from SA/AO recommendation."
+      },
+      {
+        "url": "https://qcor.cms.gov/ICF-IIDs",
+        "observed": "2026-12-06",
+        "scope": "ICF-IID Provider/Survey/Deficiency Report series migration notice through 2026-03-19; separate 2567 link under Statement of Deficiency Text Reports; CASPER label 2026-11-29. No inference that cutoff applies to separate 2567 extract, or that registry supplies historical event authority."
+      }
+    ],
+    "field_workflow": [
+      {
+        "fields": [
+          "reported_ccn",
+          "reported_state",
+          "survey_date",
+          "survey_event"
+        ],
+        "workflow": "source-scoped timeline, preserve simultaneous or separately timed health and safety events; no date-only merge",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "enriched_row_kind"
+        ],
+        "workflow": "dated finding and fire-protection research; no inference of exact survey form, building, equipment or inspecting authority",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "source_authority",
+          "building_or_form_scope",
+          "waiver_disposition"
+        ],
+        "workflow": "future distinct conducting agency, accountable agency, form/physical scope and waiver evidence; not present as qualified fields in retained projection",
+        "status": "NOT_QUALIFIED_NO_INFERENCE"
+      }
+    ],
+    "next": "Obtain explicit 2567 extract scope and event authority/agency metadata (distinguish state fire contractor, accountable SA, federal and AO); qualify any form/waiver/correction metadata separately. Do not retry failed 2567 direct probe, infer March cutoff, collapse events by date, or infer a unique property from form type. No access to private agency systems or personnel records.",
+    "public_admission": "HOLD",
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "publisher_workbook_downloads": 0,
+    "azure_writes": 0
   }
 }
