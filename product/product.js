@@ -612,7 +612,7 @@ async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
   let resultTableObserver=null;
   signal.addEventListener("abort",()=>resultTableObserver?.disconnect(),{once:true});
   function regulatoryResultTable(headers,rows){
-   const region=table(headers,rows),hint=node("p","small nursing-regulatory-scroll-hint","More columns are available to the right. Scroll horizontally, or focus the table and use the left and right arrow keys.");
+   const region=table(headers,rows),hint=node("p","small nursing-regulatory-scroll-hint","Scroll horizontally to view all columns, or focus the table and use the left and right arrow keys.");
    hint.id="nursing-regulatory-scroll-hint";hint.hidden=true;
    region.classList.add("nursing-regulatory-scroll-region");region.setAttribute("role","region");region.setAttribute("aria-label","Regulatory result table");region.tabIndex=0;
    const sync=()=>{const overflow=region.scrollWidth>region.clientWidth+1;hint.hidden=!overflow;if(overflow)region.setAttribute("aria-describedby",hint.id);else region.removeAttribute("aria-describedby")};
