@@ -2709,5 +2709,55 @@
     "new_public_admission": false,
     "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/587#issuecomment-7449234351",
     "next": "Existing next_fixture in nursing_citation_structured_filter_20261205 governs bounded date/severity implementation; separate missing/invalid fixture, fire-specific structured tests and bookmark state outstanding. Prior overlay preserved as historical candidate evidence."
+  },
+  "nursing_citation_date_severity_projection_audit_20261206": {
+    "status": "SEALED_PUBLIC_PROJECTION_FULL_POPULATION_AUDITED_NOT_NEW_NATIVE_FILTER_QUALIFICATION",
+    "as_of": "2026-12-06",
+    "source_commit": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+    "sealed_artifact": 15961652843,
+    "sha256": "402ceb440a7cb67de69427a0bf965f7d56d55e4f577a570605dad9f1f2c95bef",
+    "shards": 415,
+    "method": "Parse all verified sealed nursing regulatory shard JSON; inspect exact citation array positions 0 (date) and 5 (severity); ISO calendar date parse plus roundtrip, exact A-L uppercase code membership. Counts are retained observations, not publisher raw population or current compliance.",
+    "health_citations": {
+      "rows": 418682,
+      "date_missing": 0,
+      "date_invalid_nonblank": 0,
+      "severity_missing": 0,
+      "severity_outside_A_L": 0,
+      "severity_counts": {
+        "D": 265134,
+        "E": 93079,
+        "F": 28995,
+        "G": 12748,
+        "J": 6524,
+        "B": 4811,
+        "C": 4414,
+        "K": 1934,
+        "L": 588,
+        "H": 437,
+        "I": 18
+      }
+    },
+    "fire_citations": {
+      "rows": 200387,
+      "date_missing": 0,
+      "date_invalid_nonblank": 0,
+      "severity_missing": 0,
+      "severity_outside_A_L": 0,
+      "severity_counts": {
+        "F": 80377,
+        "E": 57584,
+        "D": 52873,
+        "C": 8792,
+        "B": 547,
+        "L": 130,
+        "K": 48,
+        "J": 27,
+        "G": 7,
+        "H": 1,
+        "I": 1
+      }
+    },
+    "next": "No natural missing/invalid date/severity fixture exists in this exact admitted projection. Use controlled synthetic invalid/missing records in unit/browser harness only; do not inject into live source data. Test real DC:095014 range/severity counts and selected-row/CSV parity separately. Do not interpret absence of missing in this projection as original CMS completeness."
   }
 }
