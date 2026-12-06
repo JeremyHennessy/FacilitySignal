@@ -3823,4 +3823,31 @@
     ],
     "next": "Obtain explicit 2567 extract scope and event authority/agency metadata (distinguish state fire contractor, accountable SA, federal and AO); qualify any form/waiver/correction metadata separately. Do not retry failed 2567 direct probe, infer March cutoff, collapse events by date, or infer a unique property from form type. No access to private agency systems or personnel records."
   }
+,
+  "legacy_viewport_geometry_actual_acceptance_20261206": {
+    "status": "SCOPED_ACTUAL_ACCEPTED_VERIFIER_ONLY",
+    "source_commit": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "prior_accepted_source": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "guard_run": 47704993705,
+    "actual_live_job": 146264315338,
+    "artifact_ids": [
+      16010654444,
+      16010993922,
+      16012538099,
+      16005040957
+    ],
+    "evidence_bytes": 835588543,
+    "manifest_sha256": "d47ea24d2f6b66586a88c95b08b2fd6fcebfe540316113f22875a9cff7a96511",
+    "marker_sha256": "7b3f72a35b2db5d10ee04fd77948c79ebf15f80c0f5608aa8f7501469b76acb6",
+    "actual_product_report_sha256": "920163711569948911f422ed2bf153a45f0f93b3d9279e7533eaac054b3645f4",
+    "actual_legacy_report_sha256": "1708830edb1212eeae43c532c0f49d7180490ed7244113100b5149a90d4b38f6",
+    "runtime_files_verified": 3762,
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "private_packs_previously_verified": 33,
+    "private_observations_previously_verified": 5003097,
+    "public_admission_change": false,
+    "overall": "OPEN",
+    "evidence": "Guard 47704993705 at dd9b20a1dbedc10fc20267efa002cd1d70f71be3: four jobs SUCCESS; independently rehashed preparation 16010654444 (256900563 bytes, 8e0cfb082efeb1ca6cea4d756aad0d4e1fcd94d053fe0ae26148e38e6e73de91), Pages 16010993922 (65875370 bytes, 42a65a7415320fb4adb53e4266dab1bd7ee516e603a6f7dad4db72c94d718a79), actual 16012538099 (256636155 bytes, 6e04c66d70b4f571ae25d52258821cba007e524b2ea0e51118071cd5dc38f707), prior actual 16005040957 (256176455 bytes, 6dedbdb09b8ebfb325cf97f2e822ebcb10ce461234a91116913b552518672210). All 3762 regular tar files match manifest plus marker, zero missing/unexpected/duplicate/mismatch. Live job 146264315338 provenance PASS (25 manifests); ordinary/UTM warm canonical and legacy assets equal preparation and prior. All non-entry canonical arrays equal prep/prior, 2533 layout and 91 regulatory checks. 2335/2372 prep and 2328/2368 prior common PNGs CRC/size equal; inspected all 77 differing pairs, four new top captures and explicit baseline/actual seven-width regulatory table pairs at reduced scale. No material new canonical regression apparent. Actual legacy 16 diagnostic image digests present in archive, 8/8 before/after original states and 4/4 restoration states exact. Portfolio original Y 158/0/158/0 at 390/768/1024/1440; 1024 max 158, prior/local top at 1024 differs from actual bottom; 768 actual top, prep bottom. Dialysis Y=0 then direct Y=1055/548/240/117; unchanged text. Prior missing paint at 1024/1440 has changed in actual original capture; do not infer universal paint fix or scroll trigger. Scoped verifier release accepted, not a legacy app repair. Existing 25 public packs/4,526,547 observations, 33 previously verified private packs/5,003,097 observations, eight holds, historical 77 scope preserved. #600 original head general 47705322886 SUCCESS; successor evidence changes require exact requalification. Next after consolidation: prioritize existing historical/archive and adaptive dossier candidates (#564/#567/#446) by exact dependencies and admitted source/field availability; only investigate legacy further if concrete customer-facing defect evidence exists."
+  }
 }
