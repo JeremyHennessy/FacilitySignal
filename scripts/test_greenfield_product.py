@@ -1556,6 +1556,15 @@ try:
             assert correction_filter.input_value()==""
             assert regdetail.get_by_text("51 matching regulatory source records of 51 for this provider.",exact=True).count()==1
             regulatory_checks.append({"width":width,"source":"health_citations","fixture":"DC:095014","structured_correction":True,"csv_parity":True,"return_reload":True})
+            # Visible selected wording mirrors native option text without changing accessible names.
+            def selected_wording(control):
+                helper=control.locator("xpath=..").locator(".nursing-selected-option")
+                assert helper.count()==1 and helper.get_attribute("aria-hidden")=="true"
+                assert helper.text_content()==control.locator("option:checked").text_content()
+                assert helper.is_visible()==(width<=2200)
+                if width<=2200:
+                    assert helper.evaluate("""el => {const b=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();const range=document.createRange();range.selectNodeContents(el);return b.width>0&&b.height>0&&b.left>=p.left-1&&b.right<=p.right+1&&el.scrollWidth<=el.clientWidth+1&&[...range.getClientRects()].every(r=>r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1)}""")
+                assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1")
             # Structured citation dates and exact source severity; both families.
             for family,date,code,total,expected_positions in [
                 ("health_citations","2025-08-29","D",51,[1,2]),
@@ -1582,6 +1591,9 @@ try:
                     assert exported["dataset_id"]==regmanifest["sources"][family]["dataset"]
                     assert exported["release"]==regmanifest["release"] and exported["association"]=="exact_ccn_state"
                     assert [exported[k] for k in fields]==[csv_value(v) for v in row]
+                family_control=regsec.get_by_role("combobox",name="Regulatory record type",exact=True)
+                assert regsec.get_by_role("combobox",name="Reported correction evidence",exact=True).count()==1
+                selected_wording(family_control);selected_wording(correction_filter)
                 severity_filter.scroll_into_view_if_needed();capture("nursing-date-severity-"+family)
                 regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").click();ready("nursing-finding")
                 with page.expect_download() as dl:
@@ -1594,6 +1606,7 @@ try:
                     if reload:page.reload();ready("facility");regsec.wait_for(timeout=30000)
                     assert date_from.input_value()==date and date_to.input_value()==date
                     assert severity_filter.input_value()==code and correction_filter.input_value()==trace_query
+                    selected_wording(family_control);selected_wording(correction_filter)
                     assert regdetail.locator("tbody tr").count()==len(expected)
                 for bad_from,bad_to in [("2025-02-30",date),("2099-01-01",date)]:
                     date_from.fill(bad_from);date_to.fill(bad_to)
@@ -1657,6 +1670,18 @@ try:
             page.goto(fire_bookmark);ready("facility");regsec.wait_for(timeout=30000)
             assert regdetail.locator("tbody tr").count()==1
             regulatory_checks.append({"width":width,"source":"health_citations/fire_citations","fixture":"DC:095014","standalone_bookmark":True,"history":True,"csv_parity":True,"invalid_reset":True})
+            family_control=regsec.get_by_role("combobox",name="Regulatory record type",exact=True)
+            selected_wording(family_control);selected_wording(correction_filter)
+            for evidence in ("source_reports_plan","source_reports_past_noncompliance","not_reported","invalid",trace_query):
+                correction_filter.select_option(evidence);selected_wording(correction_filter)
+            # Keyboard interaction remains with the native control; selection text follows it.
+            correction_filter.focus();correction_filter.press("Home");selected_wording(correction_filter)
+            correction_filter.select_option(trace_query);selected_wording(correction_filter)
+            correction_filter.scroll_into_view_if_needed();capture("nursing-readable-selected-options")
+            family_control.select_option("survey_dates");selected_wording(family_control);assert correction_filter.count()==0
+            page.go_back();expect(correction_filter).to_be_visible(timeout=30000);selected_wording(family_control);selected_wording(correction_filter)
+            assert correction_filter.input_value()==trace_query and regdetail.locator("tbody tr").count()==1
+            regulatory_checks.append({"width":width,"source":"health_citations/fire_citations","fixture":"DC:095014","selected_option_wording":True,"native_semantics":True,"visible_helper":width<=2200,"history":True})
             # Synthetic values exercise the actual predicate without changing source records.
             assert page.evaluate("""() => {
                 const row=(d,s)=>[d,null,null,null,null,s];
