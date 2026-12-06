@@ -1556,6 +1556,67 @@ try:
             assert correction_filter.input_value()==""
             assert regdetail.get_by_text("51 matching regulatory source records of 51 for this provider.",exact=True).count()==1
             regulatory_checks.append({"width":width,"source":"health_citations","fixture":"DC:095014","structured_correction":True,"csv_parity":True,"return_reload":True})
+            # Structured citation dates and exact source severity; both families.
+            for family,date,code,total,expected_positions in [
+                ("health_citations","2025-08-29","D",51,[1,2]),
+                ("fire_citations","2024-07-16","E",7,[1]),
+            ]:
+                source_rows=json.loads(trace_shard)["records"]["095014"][family]
+                expected=[(i+1,row) for i,row in enumerate(source_rows) if row[0]==date and row[5]==code and row[7]==trace_query]
+                assert len(source_rows)==total and [i for i,_ in expected]==expected_positions
+                regsec.locator('select[name=regulatory_source]').select_option(family)
+                date_from=regsec.locator('input[name=regulatory_from]')
+                date_to=regsec.locator('input[name=regulatory_to]')
+                severity_filter=regsec.locator('select[name=regulatory_severity]')
+                date_from.fill(date);date_to.fill(date);severity_filter.select_option(code)
+                correction_filter.select_option(trace_query)
+                regsec.get_by_role("button",name="Apply filters",exact=True).click()
+                assert regdetail.get_by_text(f"{len(expected)} matching regulatory source records of {total} for this provider.",exact=True).count()==1
+                with page.expect_download() as dl:
+                    regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:date_export=list(csv.DictReader(f))
+                fields=regmanifest["sources"][family]["fields"]
+                assert len(date_export)==len(expected)
+                for exported,(_,row) in zip(date_export,expected):
+                    assert exported["source"]==family and exported["directory_ccn"]=="095014" and exported["directory_state"]=="DC"
+                    assert exported["dataset_id"]==regmanifest["sources"][family]["dataset"]
+                    assert exported["release"]==regmanifest["release"] and exported["association"]=="exact_ccn_state"
+                    assert [exported[k] for k in fields]==[csv_value(v) for v in row]
+                severity_filter.scroll_into_view_if_needed();capture("nursing-date-severity-"+family)
+                regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").click();ready("nursing-finding")
+                with page.expect_download() as dl:
+                    page.get_by_role("button",name="Export exact finding",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:selected=list(csv.DictReader(f))
+                assert len(selected)==1 and selected[0]["retained_pack_position"]==str(expected[0][0])
+                assert [selected[0][k] for k in fields]==[csv_value(v) for v in expected[0][1]]
+                page.get_by_role("link",name="Back to facility regulatory history").click();ready("facility");regsec.wait_for(timeout=30000)
+                for reload in (False,True):
+                    if reload:page.reload();ready("facility");regsec.wait_for(timeout=30000)
+                    assert date_from.input_value()==date and date_to.input_value()==date
+                    assert severity_filter.input_value()==code and correction_filter.input_value()==trace_query
+                    assert regdetail.locator("tbody tr").count()==len(expected)
+                for bad_from,bad_to in [("2025-02-30",date),("2099-01-01",date)]:
+                    date_from.fill(bad_from);date_to.fill(bad_to)
+                    regsec.get_by_role("button",name="Apply filters",exact=True).click()
+                    assert regdetail.get_by_text("Invalid survey date range. Use valid YYYY-MM-DD dates in ascending order.",exact=True).count()==1
+                    assert regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).is_disabled()
+                date_from.fill("");date_to.fill("");severity_filter.select_option("not_reported")
+                regsec.get_by_role("button",name="Apply filters",exact=True).click()
+                assert regdetail.get_by_text(f"0 matching regulatory source records of {total} for this provider.",exact=True).count()==1
+                regsec.locator('select[name=regulatory_source]').select_option("survey_dates")
+                assert date_from.count()==date_to.count()==severity_filter.count()==0
+                regulatory_checks.append({"width":width,"source":family,"fixture":"DC:095014","structured_date_severity":True,"positions":expected_positions,"csv_parity":True,"return_reload":True})
+            # Synthetic values exercise the actual predicate without changing source records.
+            assert page.evaluate("""() => {
+                const row=(d,s)=>[d,null,null,null,null,s];
+                const m=nursingCitationDateSeverityMatches;
+                return m(row(null,null),"","","not_reported") &&
+                    !m(row(null,"D"),"2024-01-01","","D") &&
+                    !m(row("2024-02-30","D"),"2024-01-01","","D") &&
+                    m(row("2024-02-29","Z"),"2024-02-29","2024-02-29","other") &&
+                    !m(row("2024-02-29","D"),"","","invalid") &&
+                    !m(row("2024-02-29","D"),"2024-03-01","2024-02-01","D");
+            }""")
             # Reconcile the hospital dossier with real source-native rows and all CSV fields.
             qs,qc,qsh,qr=qcorfixture
             source=qr["directory_sources"][0]
