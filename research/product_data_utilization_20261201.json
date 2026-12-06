@@ -3678,5 +3678,33 @@
     "public_admission_change": false,
     "overall": "OPEN",
     "next": "Qualify updated #598 evidence head; exact-head promotion only when qualified and no active guard. Then targeted legacy diagnostic measuring scroll position and bounding rectangles before/after original portfolio and dialysis captures with direct panel evidence, retaining original screenshots; no CSS/data change absent demonstrated defect. Continue regulatory original-field/source-use and adaptive dossier/archive utilization."
+  },
+  "legacy_viewport_geometry_diagnostic_candidate_20261206": {
+    "status": "ISOLATED_TEST_ONLY_CANDIDATE_NOT_QUALIFIED",
+    "main_checkpoint": "9fd673776e4e337e6271c6f09bdb31422b6a38d5",
+    "prior_accepted_serving_source": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "merged_evidence_pr": 598,
+    "qualified_evidence_head": "f3ab30554d3449b6d05c5860ed019d9d90a756e7",
+    "evidence_run": 47692698628,
+    "guard_run": 47685801410,
+    "guard_metadata_rechecked": true,
+    "candidate_branch": "qa/legacy-viewport-geometry-20261206",
+    "verifier_blob": "1dd43d7e0026b2668a681002feabfb86d55d951b",
+    "workflow_blob": "70813dba94368e885b3106cd544f11f1699a77d0",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "fixtures": [
+      "saved-portfolio-populated",
+      "dialysis-linked"
+    ],
+    "expected_cases": 8,
+    "scope": "Read geometry, scroll, focus and text digest around original captures; supplemental portfolio top capture with scroll restoration. No underlying app change; not production defect resolution.",
+    "public_admission_change": false,
+    "overall": "OPEN",
+    "next": "Qualify exact head in existing workflows, inspect diagnostic geometry and screenshots against previous artifacts; guarded live acceptance if promoted; continue original field and archive utilization."
   }
 }
