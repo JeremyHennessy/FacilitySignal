@@ -3615,5 +3615,68 @@
     "public_admission_change": false,
     "overall": "OPEN",
     "next": "Actual guard, independent live visual and asset verification, legacy capture diagnostic and regulatory original-field/source-use work."
+  },
+  "nursing_regulatory_neutral_scroll_guidance_live_20261206": {
+    "status": "SCOPED_LIVE_ACCEPTED_NEUTRAL_NURSING_SCROLL_GUIDANCE",
+    "source_commit": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "prior_accepted_serving_source": "ef98a0209a907eb344abcfd5bccee31fb83a545d",
+    "guard_run": 47685801410,
+    "live_job": 146204309096,
+    "all_four_jobs_success": true,
+    "artifact_sha256": {
+      "16005040957": "6dedbdb09b8ebfb325cf97f2e822ebcb10ce461234a91116913b552518672210",
+      "16003342941": "6be3e7afb25dc00102e1fa65db7499cd903bfc4749f39fe0e484da4a7352ef88",
+      "16003847854": "8b5c57da9f4d4230bf31ce48f0069eb080ccccc995d24eb443909456a336ffee",
+      "15997537199": "dac260cb7758a4d0396ccbfc4ef2191a97d4706274929d0b8d988b34baa7681a"
+    },
+    "artifact_bytes": 834668323,
+    "independent_sealed_files_verified": 3762,
+    "missing": 0,
+    "unexpected": 0,
+    "mismatched": 0,
+    "duplicate": 0,
+    "manifest_sha256": "d47ea24d2f6b66586a88c95b08b2fd6fcebfe540316113f22875a9cff7a96511",
+    "marker_sha256": "493ce5f1b83a880d33348f2e53b5c9ccf2abbdf3ca25eadb83fe6ab3b49dd1b2",
+    "ordinary_utm_warm_assets_match_preparation": true,
+    "non_entry_product_arrays_match_preparation_and_prior": true,
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "actual_vs_preparation": {
+      "common": 2368,
+      "matching_crc_size": 2322,
+      "differing_inspected": 46
+    },
+    "actual_vs_prior": {
+      "common": 2368,
+      "matching_crc_size": 2289,
+      "differing_inspected": 79
+    },
+    "new_screenshots": 0,
+    "missing_screenshots": 0,
+    "visual_review_scope": "All 125 differing-region pairs and explicit prior/actual fire result table captures at all seven widths inspected at reduced scale; expected hint text/wrapping; no material unintended canonical change apparent. Legacy findings remain open.",
+    "legacy_profile_supplemental_hashes_verified": 24,
+    "legacy_profile_text_parity_cases": 8,
+    "legacy_diagnostic": {
+      "portfolio_768": "Current actual equals prep CRC; prior main-content five distinctive 70px patches at y 100,180,260,350,450 match actual at y+269 with normalized correlation 1.0 (rounded to five decimals). Supports viewport framing displacement, not missing saved records; scroll state cause not directly measured.",
+      "dialysis_linked": "At 1024/1440 actual viewport omits/clips continued home PD card relative to prep/prior; direct linked-evidence captures at all four legacy widths have matching CRC vs prep and prior. No missing underlying value established; paint/capture cause unresolved.",
+      "hha_390": "Full Medicare handoff now matches prep CRC; prior full capture omitted table paint; direct card CRC unchanged across all three."
+    },
+    "public_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+    "public_packs": 25,
+    "public_source_observations": 4526547,
+    "prior_private_packs": 33,
+    "prior_private_source_observations": 5003097,
+    "public_admission_change": false,
+    "overall": "OPEN",
+    "next": "Qualify updated #598 evidence head; exact-head promotion only when qualified and no active guard. Then targeted legacy diagnostic measuring scroll position and bounding rectangles before/after original portfolio and dialysis captures with direct panel evidence, retaining original screenshots; no CSS/data change absent demonstrated defect. Continue regulatory original-field/source-use and adaptive dossier/archive utilization."
   }
 }
