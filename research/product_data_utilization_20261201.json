@@ -2539,4 +2539,225 @@
     ],
     "next": "Stage bounded native structured citation filtering using existing qualified arrays and immutable row-position links; first qualify exact filtered later-page/selected CSV/return state and unknown correction-date semantics at seven widths. Preserve existing free-text, page, export and approved layout; no new source admission. Recheck any active candidate before implementation."
   }
+,
+  "nursing_citation_structured_filter_20261205": {
+    "status": "CANDIDATE_QUALIFIED_PROMOTED_NOT_LIVE_ACCEPTED",
+    "as_of": "2026-12-05",
+    "edition": "2026-10-28",
+    "families": {
+      "health_citations": {
+        "dataset": "r5ix-sfxw",
+        "source_rows": 418682,
+        "structured_filter_browser_fixture": "DC:095014 at seven widths; 43 correction-date, 6 plan, 2 past noncompliance; exact CSV and later-page position 32; return/reload"
+      },
+      "fire_citations": {
+        "dataset": "ifjz-ge4w",
+        "source_rows": 200387,
+        "structured_filter_browser_fixture": "Shared implementation; structured fire-specific selection/export not separately proven by health fixture; targeted qualification remains open"
+      }
+    },
+    "original_field_dispositions": "Preserve nursing_citation_dossier_original_fields_20261205 and original 24-column source ledgers; no new fields or public admission.",
+    "field_workflow": [
+      {
+        "fields": [
+          "reported_correction_wording",
+          "correction_evidence"
+        ],
+        "workflow": "Native citation-only exact derived interpretation selection intersecting free-text and matching export",
+        "status": "CANDIDATE_QUALIFIED",
+        "limitations": "Derived state is not raw correction date or independently verified correction/current compliance"
+      },
+      {
+        "fields": [
+          "survey_date",
+          "scope_severity"
+        ],
+        "workflow": "Native table/finding/export previously admitted; structured range and severity research",
+        "status": "NEXT_FIXTURE_RECONCILED_NOT_IMPLEMENTED"
+      },
+      {
+        "fields": [
+          "retained_pack_position",
+          "directory_ccn",
+          "directory_state",
+          "edition",
+          "pack_manifest_sha256"
+        ],
+        "workflow": "Exact finding and export; filtered later-page return/reload",
+        "status": "PRIOR_SCOPED_LIVE_ACCEPTED",
+        "live_run": 47583163311,
+        "live_commit": "e634e4122104afb3984d01d3a8e68c3c23bb38bd"
+      }
+    ],
+    "evidence": {
+      "candidate": "8f653831424f1e5250121fd408869fe1ac7a8081",
+      "merged": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+      "restored_run": 47583409755,
+      "restored_artifact": 15959942537,
+      "restored_sha256": "589cdc06981c6458bfba237a0d34959f2dad69aa40fd4730e01e16b372f2cb6d",
+      "report_sha256": "e971e60584e85b5fb82a1acda86b27b2238611f9302d0ee35b8f19ce0436069f",
+      "prior_live_artifact": 15960297879,
+      "prior_live_sha256": "3b51547ee602d816b0e91abed4e5f6ffb2fa403413bbb738300a8174b7385b6d",
+      "prior_live_report_sha256": "5f48d02359c074c76109100bcdc43dd24bbf6caf91193276c43777e5d232ad51",
+      "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/586#issuecomment-7448424397",
+      "new_guard": 47588151227,
+      "actual_new_filter_acceptance": false
+    },
+    "next_fixture": {
+      "scope": "Exact retained provider arrays, static source trace not browser qualification; no independently rehashed shard bytes this run",
+      "provider": "DC:095014",
+      "shard": "web/cms-nursing-regulatory/shards/DC-3.json",
+      "git_blob": "5de5b7fdaeb9c854ba5c24cdbaa81a8cd5b006d7",
+      "manifest_sha256_pin": "15caccbe8741a1b0c59faae8ec8bc0982370838a2541f258cfe37189c3b98e6b",
+      "health": {
+        "rows": 51,
+        "date_counts": {
+          "2025-08-29": 2,
+          "2025-07-11": 6,
+          "2024-07-16": 21,
+          "2023-09-14": 9,
+          "2021-06-22": 13
+        },
+        "severity_counts": {
+          "D": 39,
+          "J": 3,
+          "E": 8,
+          "C": 1
+        },
+        "latest_date": "2025-08-29",
+        "latest_severity": "D",
+        "latest_positions": [
+          1,
+          2
+        ],
+        "latest_correction_evidence": "source_reports_date_of_correction"
+      },
+      "fire": {
+        "rows": 7,
+        "date_counts": {
+          "2024-07-16": 1,
+          "2023-09-14": 3,
+          "2021-06-22": 3
+        },
+        "severity_counts": {
+          "E": 3,
+          "D": 3,
+          "F": 1
+        },
+        "latest_date": "2024-07-16",
+        "latest_severity": "E",
+        "latest_positions": [
+          1
+        ],
+        "latest_correction_evidence": "source_reports_date_of_correction"
+      }
+    },
+    "next": "Qualify inclusive survey date range and exact severity selection/intersection for both families; preserve raw position, free text, correction, matching export, return/reload and missing/invalid semantics. Find separate missing/unknown fixture; this provider does not establish those cases. Standalone applied bookmark persistence and all publication holds remain open."
+  },
+  "nursing_citation_structured_filter_live_acceptance_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED_HEALTH_FIXTURE",
+    "as_of": "2026-12-06",
+    "source_commit": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+    "scope": "Native exact structured correction interpretation, matching CSV, finding identity and return/reload for health citation fixture DC:095014, all seven widths. Fire-specific structured qualification remains OPEN.",
+    "fields": [
+      "reported_correction_wording",
+      "correction_evidence",
+      "retained_pack_position",
+      "directory_ccn",
+      "directory_state",
+      "edition",
+      "pack_manifest_sha256"
+    ],
+    "workflow_run": 47588151227,
+    "live_job": 145892910833,
+    "artifacts": {
+      "live": {
+        "id": 15963320377,
+        "sha256": "f23b869c9fdef1dc993e3ae369027baa3400a23e2e0d0592b983cf1e22c31b82"
+      },
+      "prep": {
+        "id": 15962266278,
+        "sha256": "2a1e79bc874b49e3b34bbb6237e3b9683cdbbed8a97cec850beb578465621c1d"
+      },
+      "sealed": {
+        "id": 15961652843,
+        "sha256": "402ceb440a7cb67de69427a0bf965f7d56d55e4f577a570605dad9f1f2c95bef"
+      },
+      "prior_live": {
+        "id": 15960297879,
+        "sha256": "3b51547ee602d816b0e91abed4e5f6ffb2fa403413bbb738300a8174b7385b6d"
+      }
+    },
+    "sealed_file_count": 3762,
+    "sealed_mismatches": 0,
+    "layout_checks": 2421,
+    "prior_layout_lost": 0,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "ordinary_utm_warm_asset_parity": true,
+    "visual_review": "92 differing region pairs plus seven new controls inspected at reduced scale; legacy table paint and portfolio framing unresolved; narrow selected label truncation and horizontal table scroll.",
+    "public_source_observations": 4526547,
+    "public_packs": 25,
+    "private_packs_previously_verified": 33,
+    "new_public_admission": false,
+    "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/587#issuecomment-7449234351",
+    "next": "Existing next_fixture in nursing_citation_structured_filter_20261205 governs bounded date/severity implementation; separate missing/invalid fixture, fire-specific structured tests and bookmark state outstanding. Prior overlay preserved as historical candidate evidence."
+  },
+  "nursing_citation_date_severity_projection_audit_20261206": {
+    "status": "SEALED_PUBLIC_PROJECTION_FULL_POPULATION_AUDITED_NOT_NEW_NATIVE_FILTER_QUALIFICATION",
+    "as_of": "2026-12-06",
+    "source_commit": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+    "sealed_artifact": 15961652843,
+    "sha256": "402ceb440a7cb67de69427a0bf965f7d56d55e4f577a570605dad9f1f2c95bef",
+    "shards": 415,
+    "method": "Parse all verified sealed nursing regulatory shard JSON; inspect exact citation array positions 0 (date) and 5 (severity); ISO calendar date parse plus roundtrip, exact A-L uppercase code membership. Counts are retained observations, not publisher raw population or current compliance.",
+    "health_citations": {
+      "rows": 418682,
+      "date_missing": 0,
+      "date_invalid_nonblank": 0,
+      "severity_missing": 0,
+      "severity_outside_A_L": 0,
+      "severity_counts": {
+        "D": 265134,
+        "E": 93079,
+        "F": 28995,
+        "G": 12748,
+        "J": 6524,
+        "B": 4811,
+        "C": 4414,
+        "K": 1934,
+        "L": 588,
+        "H": 437,
+        "I": 18
+      }
+    },
+    "fire_citations": {
+      "rows": 200387,
+      "date_missing": 0,
+      "date_invalid_nonblank": 0,
+      "severity_missing": 0,
+      "severity_outside_A_L": 0,
+      "severity_counts": {
+        "F": 80377,
+        "E": 57584,
+        "D": 52873,
+        "C": 8792,
+        "B": 547,
+        "L": 130,
+        "K": 48,
+        "J": 27,
+        "G": 7,
+        "H": 1,
+        "I": 1
+      }
+    },
+    "next": "No natural missing/invalid date/severity fixture exists in this exact admitted projection. Use controlled synthetic invalid/missing records in unit/browser harness only; do not inject into live source data. Test real DC:095014 range/severity counts and selected-row/CSV parity separately. Do not interpret absence of missing in this projection as original CMS completeness."
+  }
 }
