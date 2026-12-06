@@ -18,10 +18,10 @@ DEPLOYED="197a0e86cb0266516b13f21be273a44f3621375f"
 BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
              "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60",
              "product/client.css":"2d3ebb13e18628ef8964f132b8d0d1e5d833170729024ee64b7c0de37714bbcf"}
-CANDIDATE_ASSETS={"product/index.html":"aefcc67ac2c73166173f504754caec8396ddc150527543470d3ba1aac225e6b4",
-                  "product/product.js":"c562050a64ff4ccc94b579bcb3cebe02acb52c4c20f8e6a04493781804208024",
+CANDIDATE_ASSETS={"product/index.html":"324d2cbd8c6414fd7c23df0539986862b5b648f57f33215071526bf0f14d61cd",
+                  "product/product.js":"2b4a5eda8b2f10b0c86b2b43938eff2b44f2b4bd505fb7dac8392c1c3c0d42d3",
                   "product/client.css":"c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582"}
-TEST_BLOB="05782eec726ca839af76914a456d916ac74c2722"
+TEST_BLOB="d80e73420e39973f534bb4f50081f7921a42546e"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()

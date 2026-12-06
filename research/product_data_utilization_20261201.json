@@ -3555,5 +3555,24 @@
     "new_public_admission": 0,
     "release_sha256": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
     "next": "Qualify this evidence consolidation. Then isolated neutral nursing table horizontal-scroll wording; exact seven-width and restored runtime tests, independent actual acceptance. Separate legacy capture framing/paint investigation without changing application absent causal evidence; return to regulatory original-field/source authority and historical archive utilization."
+  },
+  "nursing_regulatory_neutral_scroll_guidance_candidate_20261206": {
+    "status": "CANDIDATE_NOT_LIVE_ACCEPTED",
+    "branch": "ui/nursing-regulatory-scroll-guidance-20261206",
+    "main_checkpoint": "a423927f8d523ba4814741d7f069b625f707d0d0",
+    "prior_accepted_serving_source": "ef98a0209a907eb344abcfd5bccee31fb83a545d",
+    "prior_guard": 47668330544,
+    "evidence_pr": 596,
+    "evidence_general_run": 47674357757,
+    "scope": "Only overflow guidance wording in existing nursing health/fire regulatory tables; no source/field/delivery changes.",
+    "candidate_assets_sha256": {
+      "product/product.js": "2b4a5eda8b2f10b0c86b2b43938eff2b44f2b4bd505fb7dac8392c1c3c0d42d3",
+      "product/index.html": "324d2cbd8c6414fd7c23df0539986862b5b648f57f33215071526bf0f14d61cd"
+    },
+    "test_git_blob": "d80e73420e39973f534bb4f50081f7921a42546e",
+    "assertions": "Exact guidance at start and far-right edge; retain keyboard, header, CSV, bookmarks, empty and nonoverflow checks.",
+    "next": "Exact general, seven-width and restored qualification; independently inspect candidate/baseline and actual ordinary/UTM warm screenshots; expected-head promotion only after gates.",
+    "public_admission_change": false,
+    "overall": "OPEN"
   }
 }
