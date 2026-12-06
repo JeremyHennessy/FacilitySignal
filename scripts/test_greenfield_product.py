@@ -1682,6 +1682,53 @@ try:
             page.go_back();expect(correction_filter).to_be_visible(timeout=30000);selected_wording(family_control);selected_wording(correction_filter)
             assert correction_filter.input_value()==trace_query and regdetail.locator("tbody tr").count()==1
             regulatory_checks.append({"width":width,"source":"health_citations/fire_citations","fixture":"DC:095014","selected_option_wording":True,"native_semantics":True,"visible_helper":width<=2200,"history":True})
+            # Scoped nursing result-table overflow, full-column access and keyboard navigation.
+            for family,bookmark,expected_count in (("health_citations",second_bookmark,18),("fire_citations",fire_bookmark,1)):
+                page.goto(bookmark);ready("facility");regsec.wait_for(timeout=30000)
+                region=regdetail.get_by_role("region",name="Regulatory result table",exact=True)
+                expect(region).to_be_visible(timeout=30000)
+                assert region.get_attribute("tabindex")=="0"
+                assert regsec.locator(".table-scroll").first.get_attribute("role") is None
+                assert region.locator("tbody tr").count()==expected_count
+                fields=regmanifest["sources"][family]["fields"]
+                expected_headers=page.evaluate("(fields)=>fields.map(k=>nursingRegulatoryFields[k]||k)",fields)
+                assert region.locator("thead th").all_text_contents()==expected_headers
+                hint=regdetail.locator("#nursing-regulatory-scroll-hint")
+                overflow=region.evaluate("el=>el.scrollWidth>el.clientWidth+1")
+                if width==390:assert overflow
+                if overflow:
+                    expect(hint).to_be_visible()
+                    assert region.get_attribute("aria-describedby")=="nursing-regulatory-scroll-hint"
+                    region.scroll_into_view_if_needed()
+                    region.evaluate("el=>el.scrollLeft=0");region.focus()
+                    assert region.evaluate("el=>document.activeElement===el")
+                    assert region.evaluate("el=>el.scrollLeft===0")
+                    page.keyboard.press("ArrowRight")
+                    # Locator property assertions respect the existing CSP (no string eval).
+                    expect(region).not_to_have_js_property("scrollLeft",0,timeout=30000)
+                    assert region.evaluate("el=>el.scrollLeft>0"),(width,family,"ArrowRight did not scroll")
+                    region.evaluate("el=>el.scrollLeft=el.scrollWidth")
+                    assert region.evaluate("el=>{const r=el.getBoundingClientRect(),last=el.querySelector('thead th:last-child').getBoundingClientRect();return Math.abs(el.scrollWidth-el.clientWidth-el.scrollLeft)<=2&&last.right<=r.right+1}")
+                    capture("nursing-regulatory-table-end-"+family)
+                    region.evaluate("el=>el.scrollLeft=0")
+                else:
+                    expect(hint).to_be_hidden()
+                    assert region.get_attribute("aria-describedby") is None
+                assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1")
+                assert region.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").get_attribute("href")
+                with page.expect_download() as dl:
+                    regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:table_export=list(csv.DictReader(f))
+                if family=="health_citations":assert table_export==trace_export
+                else:
+                    assert len(table_export)==1 and [table_export[0][k] for k in fields]==[csv_value(v) for v in json.loads(trace_shard)["records"]["095014"][family][0]]
+                region.scroll_into_view_if_needed();capture("nursing-regulatory-table-start-"+family)
+                regulatory_checks.append({"width":width,"source":family,"fixture":"DC:095014","table_region":True,"overflow":overflow,"keyboard_scroll":overflow,"columns":len(fields),"csv_parity":True})
+            regsec.locator('select[name=regulatory_severity]').select_option("not_reported")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_role("region",name="Regulatory result table",exact=True).count()==0
+            assert regdetail.locator("#nursing-regulatory-scroll-hint").count()==0
+            page.goto(fire_bookmark);ready("facility");regsec.wait_for(timeout=30000)
             # Synthetic values exercise the actual predicate without changing source records.
             assert page.evaluate("""() => {
                 const row=(d,s)=>[d,null,null,null,null,s];

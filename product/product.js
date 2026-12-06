@@ -609,7 +609,18 @@ async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
   selectedWording(choose);const syncCorrectionWording=selectedWording(correctionControl);
   const citationControls=[correctionControl,fromControl,toControl,severityControl];
   function syncCorrectionControl(){if(nursingCitationFamilies.includes(currentSource)){for(const c of citationControls)form.insertBefore(c,form.lastElementChild);correctionControl.querySelector("select").value=correction;syncCorrectionWording();fromControl.querySelector("input").value=from;toControl.querySelector("input").value=to;severityControl.querySelector("select").value=severity}else for(const c of citationControls)c.remove()}
+  let resultTableObserver=null;
+  signal.addEventListener("abort",()=>resultTableObserver?.disconnect(),{once:true});
+  function regulatoryResultTable(headers,rows){
+   const region=table(headers,rows),hint=node("p","small nursing-regulatory-scroll-hint","More columns are available to the right. Scroll horizontally, or focus the table and use the left and right arrow keys.");
+   hint.id="nursing-regulatory-scroll-hint";hint.hidden=true;
+   region.classList.add("nursing-regulatory-scroll-region");region.setAttribute("role","region");region.setAttribute("aria-label","Regulatory result table");region.tabIndex=0;
+   const sync=()=>{const overflow=region.scrollWidth>region.clientWidth+1;hint.hidden=!overflow;if(overflow)region.setAttribute("aria-describedby",hint.id);else region.removeAttribute("aria-describedby")};
+   resultTableObserver=new ResizeObserver(sync);resultTableObserver.observe(region);resultTableObserver.observe(region.firstElementChild);
+   return add(node("div","nursing-regulatory-table-group"),hint,region);
+  }
   function renderDetail(){
+   resultTableObserver?.disconnect();resultTableObserver=null;
    const s=currentSource,fields=nursingRegulatorySources[s][4],raw=records[s],matched=raw.filter(row=>(!nursingCitationFamilies.includes(s)||(nursingCorrectionMatches(row[7],correction)&&nursingCitationDateSeverityMatches(row,from,to,severity)))&&(!query||row.some((value,i)=>value!==null&&[String(value),regulatoryCell(fields[i],value)].some(v=>v.toLocaleLowerCase("en-US").includes(query)))));
    const pages=Math.max(1,Math.ceil(matched.length/25));page=Math.min(Math.max(1,page),pages);
    const rows=matched.slice((page-1)*25,page*25);
@@ -620,7 +631,7 @@ async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
    if(page<pages)pager.append(button("Next",()=>{page++;applyRegulatoryState()},"secondary"));
    detail.replaceChildren(node("h3",null,nursingRegulatoryLabels[s]),node("p","small","CMS dataset "+nursingRegulatorySources[s][0]+" · "+manifest.release+" · "+nursingRegulatoryLinks[nursingRegulatorySources[s][2]]),
     node("p","notice",n(matched.length)+" matching regulatory source records of "+n(raw.length)+" for this provider."),...((nursingCitationFamilies.includes(s)&&((from&&!fiscalDate(from))||(to&&!fiscalDate(to))||(from&&to&&from>to)))?[node("p","notice","Invalid survey date range. Use valid YYYY-MM-DD dates in ascending order.")]:[]),add(controls(),exportButton),
-    rows.length?table(fields.map(k=>nursingRegulatoryFields[k]||k),rows.map(row=>row.map((value,i)=>i===2&&["health_citations","fire_citations"].includes(s)?link(regulatoryCell(fields[i],value),route("nursing-finding",{ccn:r.ccn,state:r.state,family:s,position:raw.indexOf(row)+1,edition:manifest.release,pack:nursingRegulatoryPin,q:query,correction,from,to,severity,page,return:initial.return})):regulatoryCell(fields[i],value)))):node("p","notice",raw.length?"No records match the current filter.":"No matching source observations in this retained edition; this is not evidence of compliance."),pager);
+    rows.length?regulatoryResultTable(fields.map(k=>nursingRegulatoryFields[k]||k),rows.map(row=>row.map((value,i)=>i===2&&["health_citations","fire_citations"].includes(s)?link(regulatoryCell(fields[i],value),route("nursing-finding",{ccn:r.ccn,state:r.state,family:s,position:raw.indexOf(row)+1,edition:manifest.release,pack:nursingRegulatoryPin,q:query,correction,from,to,severity,page,return:initial.return})):regulatoryCell(fields[i],value)))):node("p","notice",raw.length?"No records match the current filter.":"No matching source observations in this retained edition; this is not evidence of compliance."),pager);
   }
   // Persist applied state without replacing the current dossier or losing focus.
   // Traversal between distinct fragment entries uses the existing hashchange renderer.
