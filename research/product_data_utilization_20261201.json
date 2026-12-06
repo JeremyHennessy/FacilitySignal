@@ -2860,5 +2860,109 @@
       "confirmed_behavior": "Initial dossier reads these regulatory filter values; form submit, source change and pager mutate local state and renderDetail without writing location.hash. Finding link includes normalized local filter state and finding back route writes those parameters. Therefore directly applied filter state is not independently persisted to a shareable URL by these handlers.",
       "next_test": "After actual guard closes, qualify direct URL opened in a fresh page with exact health/fire populations and all CSV fields; apply filters without entering finding, assert URL contains normalized context and reload retains it, test page 2 of 43 correction-date rows and browser back/forward, source switch clears inapplicable criteria, malformed dates/invalid severity fail closed, preserve directory return and exact record identity; no localStorage or legacy change. Require seven widths and restored runtime."
     }
+  },
+  "nursing_citation_date_severity_live_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "deployed_commit": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "guard": 47603719941,
+    "live_job": 145942888995,
+    "artifacts": [
+      {
+        "id": 15969303916,
+        "bytes": 249333080,
+        "sha256": "d8611e64a0b7d7f16764a27794b09a36967a0c3937efc6c573928b5a055d1f40"
+      },
+      {
+        "id": 15969590027,
+        "bytes": 249604072,
+        "sha256": "c3022e6f6e77858b6726c1bebf051f36f2ad1e84d728270f27ca5eb0a68787c1"
+      },
+      {
+        "id": 15969096305,
+        "bytes": 65871655,
+        "sha256": "f93259ccacd7e8ca3db52bc77baf30aaf090709a176e47de924f67c07b058fdd"
+      },
+      {
+        "id": 15963320377,
+        "bytes": 247736822,
+        "sha256": "f23b869c9fdef1dc993e3ae369027baa3400a23e2e0d0592b983cf1e22c31b82"
+      }
+    ],
+    "sealed_files": 3762,
+    "sealed_missing_extra_mismatched": [
+      0,
+      0,
+      0
+    ],
+    "manifest_count": 25,
+    "marker_sha256": "e6bba8f5ba32641074c20d7756e955ab692467faf78f31fcc549e9b43d52adbe",
+    "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+    "public_observations": 4526547,
+    "ordinary_utm_warm_asset_parity": true,
+    "layout_checks": 2463,
+    "regulatory_checks": 63,
+    "source_check_arrays_equal_preparation": true,
+    "visual": {
+      "actual_vs_preparation": {
+        "common": 2315,
+        "crc_size_equal": 2263
+      },
+      "actual_vs_prior": {
+        "common": 2301,
+        "crc_size_equal": 2234
+      },
+      "differing_pairs_reviewed": 119,
+      "new_reviewed": 14,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "scope": "Reduced-scale paired crops and new seven-width health/fire controls; no material unintended canonical change apparent at reviewed scale. Legacy Lake City 390 full capture shows table paint difference; portfolio framing and narrow correction/family selector truncation and table scrolling remain open."
+    },
+    "fields": [
+      {
+        "retained_array_index": 0,
+        "semantic": "survey date",
+        "workflow": "inclusive structured date bounds, exact matching CSV and selected finding"
+      },
+      {
+        "retained_array_index": 5,
+        "semantic": "published scope/severity code",
+        "workflow": "exact code filtering including missing and other synthetic cases"
+      },
+      {
+        "retained_array_index": 7,
+        "semantic": "reported correction interpretation",
+        "workflow": "intersection with date/severity and exact finding"
+      }
+    ],
+    "fixtures": [
+      {
+        "provider": "DC:095014",
+        "family": "health_citations",
+        "date": "2025-08-29",
+        "code": "D",
+        "positions": [
+          1,
+          2
+        ]
+      },
+      {
+        "provider": "DC:095014",
+        "family": "fire_citations",
+        "date": "2024-07-16",
+        "code": "E",
+        "positions": [
+          1
+        ]
+      }
+    ],
+    "scope": "Health/fire combined date, severity, correction and exact matching CSV/position/return reload scoped acceptance. Not standalone applied bookmark persistence, full original-field coverage, or current compliance.",
+    "next": "Consolidate exact qualified #589; implement and qualify standalone applied-filter URL and pagination state on isolated branch, including back/forward, direct reload, source resets and exact CSV/record parity."
   }
 }
