@@ -599,8 +599,16 @@ async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
   const correctionControl=field("Reported correction evidence","regulatory_correction",correction,[...nursingCorrectionOptions,["invalid","Invalid filter — no matches"]]);
   let from=nursingCitationFamilies.includes(source)?nursingCitationDateBound(initial.regulatory_from):"",to=nursingCitationFamilies.includes(source)?nursingCitationDateBound(initial.regulatory_to):"",severity=nursingCitationFamilies.includes(source)?nursingSeverityFilter(initial.regulatory_severity||""):"";
   const fromControl=field("Survey date from (YYYY-MM-DD)","regulatory_from",from),toControl=field("Survey date through (YYYY-MM-DD)","regulatory_to",to),severityControl=field("Published scope / severity code","regulatory_severity",severity,nursingSeverityOptions);
+  // Duplicate only the selected visible wording; native labels/options and interaction stay intact.
+  function selectedWording(label){
+   const select=label.querySelector("select"),wording=node("span","nursing-selected-option");
+   wording.setAttribute("aria-hidden","true");label.append(wording);
+   const sync=()=>{wording.textContent=select.selectedOptions[0]?.textContent||""};
+   select.addEventListener("change",sync);sync();return sync;
+  }
+  selectedWording(choose);const syncCorrectionWording=selectedWording(correctionControl);
   const citationControls=[correctionControl,fromControl,toControl,severityControl];
-  function syncCorrectionControl(){if(nursingCitationFamilies.includes(currentSource)){for(const c of citationControls)form.insertBefore(c,form.lastElementChild);correctionControl.querySelector("select").value=correction;fromControl.querySelector("input").value=from;toControl.querySelector("input").value=to;severityControl.querySelector("select").value=severity}else for(const c of citationControls)c.remove()}
+  function syncCorrectionControl(){if(nursingCitationFamilies.includes(currentSource)){for(const c of citationControls)form.insertBefore(c,form.lastElementChild);correctionControl.querySelector("select").value=correction;syncCorrectionWording();fromControl.querySelector("input").value=from;toControl.querySelector("input").value=to;severityControl.querySelector("select").value=severity}else for(const c of citationControls)c.remove()}
   function renderDetail(){
    const s=currentSource,fields=nursingRegulatorySources[s][4],raw=records[s],matched=raw.filter(row=>(!nursingCitationFamilies.includes(s)||(nursingCorrectionMatches(row[7],correction)&&nursingCitationDateSeverityMatches(row,from,to,severity)))&&(!query||row.some((value,i)=>value!==null&&[String(value),regulatoryCell(fields[i],value)].some(v=>v.toLocaleLowerCase("en-US").includes(query)))));
    const pages=Math.max(1,Math.ceil(matched.length/25));page=Math.min(Math.max(1,page),pages);
