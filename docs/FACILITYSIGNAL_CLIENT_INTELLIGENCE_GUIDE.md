@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## Current executable queue — December 6 UTC (overall OPEN)
+
+Latest rolling status and exact active PR/run evidence govern; older dated operational checkpoints below are historical, not parallel queues. Scoped health/fire date/severity/correction research accepted at 1193f3787e13067d01ad2e169512ff93827149a1 (guard 47603719941, independent evidence consolidated via #589 at ab7d45bb760e873c0d95ea3b2bfd81d16602805e). Owner approves bounded routine corrective engineering under existing safeguards. Prioritize ui/nursing-dossier-bookmark-persistence-20261206 standalone applied bookmark candidate: exact seven-width and restored-runtime qualification, independent screenshot review, expected-head promotion and guarded actual ordinary/UTM warm acceptance. Then bounded mobile filter readability and table usability, legacy paint/framing diagnostics with original evidence retained; continue regulatory source-use, historical editions, original-field coverage, adaptive dossiers, organization/operator and wider CI-P0–P5. Preserve all eight publication holds, 77 historical catalog scope, 25 public/33 private packs, exact recovery refs and root compatibility. No unsupported public release or global completion percentage.
+
 
 ## December 4 — current executable queue after scoped portfolio actual acceptance (overall OPEN)
 

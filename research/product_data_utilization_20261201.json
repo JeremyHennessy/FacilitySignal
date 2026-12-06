@@ -2964,5 +2964,25 @@
     ],
     "scope": "Health/fire combined date, severity, correction and exact matching CSV/position/return reload scoped acceptance. Not standalone applied bookmark persistence, full original-field coverage, or current compliance.",
     "next": "Consolidate exact qualified #589; implement and qualify standalone applied-filter URL and pagination state on isolated branch, including back/forward, direct reload, source resets and exact CSV/record parity."
+  },
+  "nursing_citation_standalone_bookmark_candidate_20261206": {
+    "status": "IMPLEMENTED_CANDIDATE_UNQUALIFIED",
+    "branch": "ui/nursing-dossier-bookmark-persistence-20261206",
+    "base": "ab7d45bb760e873c0d95ea3b2bfd81d16602805e",
+    "accepted_runtime": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "scope": "nursing health/fire and regulatory family reset; no new source fields or public admission",
+    "fields": [
+      "regulatory_source",
+      "regulatory_q",
+      "regulatory_correction",
+      "regulatory_from",
+      "regulatory_to",
+      "regulatory_severity",
+      "regulatory_page",
+      "regulatory_focus"
+    ],
+    "fixture": "DC:095014; 43 matches, 18 page two, immutable position 32; fire date 2024-07-16 severity E position 1",
+    "qualification": "General, seven-width, restored runtime, independent visual and guarded actual acceptance pending",
+    "next": "Verify standalone apply/reload/back-forward/exact CSV and identity; then mobile readability"
   }
 }

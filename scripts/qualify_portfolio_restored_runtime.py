@@ -17,9 +17,9 @@ MARKER="1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae"
 DEPLOYED="197a0e86cb0266516b13f21be273a44f3621375f"
 BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
              "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60"}
-CANDIDATE_ASSETS={"product/index.html":"e0576480b29bb72ecdf036d99049744cfd41df0b447b4562a34a63de99387f16",
-                  "product/product.js":"a422afc3573d69907e3c5a87e20f21eeca1a4a25adbaffb71c06de5e82b19399"}
-TEST_BLOB="071cf4d9e1c185ef61aac2078f665598f7de898a"
+CANDIDATE_ASSETS={"product/index.html":"d7e483f38a3e740282eeb4b47ab31e04708d51338626b0f753e5c955c391be0d",
+                  "product/product.js":"963545803ae02c8eba100083a34bfe8d09b7ca704c4be34a3f56e9f828bb95c3"}
+TEST_BLOB="c1baba82d23b7677f8a1044d87d21ec12a54743a"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
