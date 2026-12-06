@@ -17,9 +17,10 @@ MARKER="1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae"
 DEPLOYED="197a0e86cb0266516b13f21be273a44f3621375f"
 BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
              "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60"}
-CANDIDATE_ASSETS={"product/index.html":"d7e483f38a3e740282eeb4b47ab31e04708d51338626b0f753e5c955c391be0d",
-                  "product/product.js":"963545803ae02c8eba100083a34bfe8d09b7ca704c4be34a3f56e9f828bb95c3"}
-TEST_BLOB="c1baba82d23b7677f8a1044d87d21ec12a54743a"
+CANDIDATE_ASSETS={"product/index.html":"25dd3af368fbf9ab6598ac701fb9986d2c99c00336edede228be0930f1c67dde",
+                  "product/product.js":"2573efae33be49b4334aa0c0b9ba71fa44d5346fae29025345f0a98e9ab4841b",
+                  "product/client.css":"e553c9814e3c71ff2e932a246d700144f9019636a0415e3abae6defbd08eafee"}
+TEST_BLOB="b654bf19b22ca4b1d91dd693e6b49bd84077966f"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -71,7 +72,7 @@ def main():
         before=inventory(root)
         require(len(before)==3762,"exact sealed inventory")
         require(all(before[k]["sha256"]==v for k,v in BASE_ASSETS.items()),"exact deployed base assets")
-        for name in ("product/product.css","product/client.css"):
+        for name in ("product/product.css",):
             require(digest((ROOT/name).read_bytes())==before[name]["sha256"],"unchanged CSS")
         for name,pin in CANDIDATE_ASSETS.items():
             raw=(ROOT/name).read_bytes()
@@ -79,7 +80,7 @@ def main():
             (root/name).write_bytes(raw)
         after=inventory(root)
         require(set(before)==set(after) and {k for k in before if before[k]!=after[k]}==set(CANDIDATE_ASSETS),
-                "only two intended runtime changes")
+                "only three intended runtime changes")
         require(all((root/"web"/pack/"manifest.json").is_file()
                     for pack in ("cms-qcor-hospice","cms-qcor-hha-factual")),"full restored public packs")
         test=(ROOT/"scripts/test_greenfield_product.py").read_bytes()
@@ -89,7 +90,7 @@ def main():
         scripts.mkdir()
         (scripts/"test_greenfield_product.py").write_bytes(test)
         receipt={"status":"PREPARED","deployed_base_commit":DEPLOYED,"base_marker_sha256":MARKER,
-                 "runtime_files":len(before),"unchanged_runtime_files":len(before)-2,
+                 "runtime_files":len(before),"unchanged_runtime_files":len(before)-len(CANDIDATE_ASSETS),
                  "changed_runtime_paths":sorted(CANDIDATE_ASSETS),"candidate_asset_sha256":CANDIDATE_ASSETS,
                  "test_git_blob":TEST_BLOB,"test_sha256":digest(test),"public_runtime_packs":25,
                  "hha_hospice_present":True,"public_promotion":False}
