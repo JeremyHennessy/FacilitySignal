@@ -3474,5 +3474,86 @@
     "original_missing": 0,
     "scope": "Local candidate only; not app paint fix or actual live acceptance",
     "next": "Review 27 changed original captures; qualify updated evidence head; guarded actual review after exact-head promotion."
+  },
+  "legacy_supplemental_capture_live_acceptance_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED_VERIFICATION_ONLY",
+    "deployed_commit": "ef98a0209a907eb344abcfd5bccee31fb83a545d",
+    "prior_accepted_commit": "a148aab703ab589519581b50d57c54a28052b70b",
+    "run": 47668330544,
+    "live_job": 146147725931,
+    "review_comment": "https://github.com/JeremyHennessy/FacilitySignal/pull/595#issuecomment-7460901222",
+    "artifacts": [
+      {
+        "id": 15997537199,
+        "bytes": 256161880,
+        "sha256": "dac260cb7758a4d0396ccbfc4ef2191a97d4706274929d0b8d988b34baa7681a"
+      },
+      {
+        "id": 15995754383,
+        "bytes": 256447531,
+        "sha256": "286d65b8cab510cdc5b4f0332fac196e07eb13b686fbebca87e05644e8c8eed7"
+      },
+      {
+        "id": 15996367834,
+        "bytes": 65876912,
+        "sha256": "e2d3c1d1034ddad355109fa145e8057ae3777d69f1206db88644a7cec0440b4b"
+      },
+      {
+        "id": 15991692862,
+        "bytes": 252819253,
+        "sha256": "54925d5b26ce92906bd58a837d1691ead47af9a3ddda88742cde49085d2548dc"
+      }
+    ],
+    "sealed_files": 3762,
+    "missing": 0,
+    "extra": 0,
+    "duplicate": 0,
+    "mismatch": 0,
+    "manifest_sha256": "40a410095895cbc62d4dea875e942dd2d1e126a8407d0133d5ff52cbc3b2d82b",
+    "marker_sha256": "1868a3e76accb8e7cc9dd82297bfa8f942b5139d48fda1f9293115de0b54a6b9",
+    "ordinary_utm_warm_asset_parity": true,
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "all_non_entry_product_arrays_match_prep_and_prior": true,
+    "visual": {
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "prep_common": 2368,
+      "prep_equal": 2320,
+      "prior_common": 2344,
+      "prior_equal": 2315,
+      "changed_pairs_reviewed": 77,
+      "new_reviewed": 24,
+      "missing": 0,
+      "scope": "Reduced-scale changed regions and new supplemental captures; no material unintended canonical regression apparent; legacy paint and framing persist"
+    },
+    "legacy": {
+      "widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "profile_cases": 8,
+      "supplemental_hashes_verified": 24,
+      "irf_rows": 8,
+      "lake_city_rows": 9,
+      "text_digest_parity_with_prep": true,
+      "original_390_lake_city_paint_discrepancy": true
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "release_sha256": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+    "next": "Qualify this evidence consolidation. Then isolated neutral nursing table horizontal-scroll wording; exact seven-width and restored runtime tests, independent actual acceptance. Separate legacy capture framing/paint investigation without changing application absent causal evidence; return to regulatory original-field/source authority and historical archive utilization."
   }
 }
