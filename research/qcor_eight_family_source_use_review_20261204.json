@@ -1052,5 +1052,70 @@
     "scope": "Existing independent archive/readback receipt and native manifest/overlay pins compared; no new acquisition or private restore. Original stage labels preserved as historical; public holds, authority, association and field permissions unchanged.",
     "public_admitted_observations": 0,
     "public_promotion": false
+  },
+  "transplant_form_grain_followup_20261206": {
+    "as_of": "2026-12-06",
+    "reviewed_main": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "status": "FORM_GRAIN_AND_AUTHORITY_EVIDENCE_PATH_QUALIFIED_HOLD_RETAINED",
+    "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+    "manifest_sha256": "1c63b130a12c850c30049e0f7980528ccb129741df1e9eb37c4c5ff8617e13da",
+    "source_observations": 6634,
+    "source_scoped_event_keys": 1033,
+    "official_source": {
+      "url": "https://www.cms.gov/files/document/r240soma.pdf",
+      "document": "CMS SOM transmittal 240, Appendix X",
+      "date": "2026-05-01",
+      "visually_inspected_pdf_pages_one_based": [
+        1,
+        21,
+        24
+      ],
+      "scope": "Technical revision, including restored previously existing alternate protocol; not an extract inclusion contract or retroactive event classification."
+    },
+    "findings": [
+      "Standard protocol post-survey records include CMS-670 workload and CMS-2567, entered in ASPEN. State agency transmits finalized findings, requests correction plan and schedules applicable follow-up; transmitting agency is not necessarily the original performing authority.",
+      "A single CMS-2567 can encompass multiple transplant programs at a hospital. Each cited requirement should identify applicable program, but the retained QCOR projection lacks a verified program-specific relationship. Source event, form, program, host hospital and physical property remain separate grains.",
+      "Alternate pediatric heart approval can involve joint operations across associated hospitals and need not produce a separate CMS-2567. Do not infer a one-to-one hospital/program/form association, or apply this protocol retroactively to all retained events.",
+      "Official CMS-670 is a workload record, not a publication or event-authority grant; any future authorized crosswalk must exclude surveyor identities and workload personnel records. No public event-authority crosswalk discovered here."
+    ],
+    "field_workflow": [
+      {
+        "fields": [
+          "reported_ccn",
+          "reported_state",
+          "survey_date",
+          "survey_event"
+        ],
+        "grain": "source-reported program-context event only",
+        "workflow": "historical event timeline",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "enriched_row_kind"
+        ],
+        "grain": "source observation; potentially multiple program scopes per report",
+        "workflow": "findings drilldown, documented tag-prefix semantics only",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "registry_association_state",
+          "registry_candidate_ordinal"
+        ],
+        "grain": "explicit host/program relationship not yet qualified",
+        "workflow": "organization, facility and program dossier links",
+        "status": "HOLD_NO_HOST_INFERENCE"
+      }
+    ],
+    "next": "Seek explicit QCOR extract inclusion documentation or authorized minimal event-level conducting-authority metadata, and dated program/host mapping. Do not acquire CMS-670 personnel records, query private systems or retry failed approved-transplant workbook. If needed compute a new bounded aggregate of exact retained tag prefixes and row-kind/event presence (not repeat the completed date aggregate), using trusted readback and no row artifacts. Keep current private delivery and all field/source admission holds.",
+    "public_admission": "HOLD",
+    "public_admitted_observations": 0,
+    "publisher_workbook_downloads": 0,
+    "azure_writes": 0,
+    "public_promotion": false
   }
 }
