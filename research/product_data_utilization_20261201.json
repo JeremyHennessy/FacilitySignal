@@ -2539,4 +2539,119 @@
     ],
     "next": "Stage bounded native structured citation filtering using existing qualified arrays and immutable row-position links; first qualify exact filtered later-page/selected CSV/return state and unknown correction-date semantics at seven widths. Preserve existing free-text, page, export and approved layout; no new source admission. Recheck any active candidate before implementation."
   }
+,
+  "nursing_citation_structured_filter_20261205": {
+    "status": "CANDIDATE_QUALIFIED_PROMOTED_NOT_LIVE_ACCEPTED",
+    "as_of": "2026-12-05",
+    "edition": "2026-10-28",
+    "families": {
+      "health_citations": {
+        "dataset": "r5ix-sfxw",
+        "source_rows": 418682,
+        "structured_filter_browser_fixture": "DC:095014 at seven widths; 43 correction-date, 6 plan, 2 past noncompliance; exact CSV and later-page position 32; return/reload"
+      },
+      "fire_citations": {
+        "dataset": "ifjz-ge4w",
+        "source_rows": 200387,
+        "structured_filter_browser_fixture": "Shared implementation; structured fire-specific selection/export not separately proven by health fixture; targeted qualification remains open"
+      }
+    },
+    "original_field_dispositions": "Preserve nursing_citation_dossier_original_fields_20261205 and original 24-column source ledgers; no new fields or public admission.",
+    "field_workflow": [
+      {
+        "fields": [
+          "reported_correction_wording",
+          "correction_evidence"
+        ],
+        "workflow": "Native citation-only exact derived interpretation selection intersecting free-text and matching export",
+        "status": "CANDIDATE_QUALIFIED",
+        "limitations": "Derived state is not raw correction date or independently verified correction/current compliance"
+      },
+      {
+        "fields": [
+          "survey_date",
+          "scope_severity"
+        ],
+        "workflow": "Native table/finding/export previously admitted; structured range and severity research",
+        "status": "NEXT_FIXTURE_RECONCILED_NOT_IMPLEMENTED"
+      },
+      {
+        "fields": [
+          "retained_pack_position",
+          "directory_ccn",
+          "directory_state",
+          "edition",
+          "pack_manifest_sha256"
+        ],
+        "workflow": "Exact finding and export; filtered later-page return/reload",
+        "status": "PRIOR_SCOPED_LIVE_ACCEPTED",
+        "live_run": 47583163311,
+        "live_commit": "e634e4122104afb3984d01d3a8e68c3c23bb38bd"
+      }
+    ],
+    "evidence": {
+      "candidate": "8f653831424f1e5250121fd408869fe1ac7a8081",
+      "merged": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+      "restored_run": 47583409755,
+      "restored_artifact": 15959942537,
+      "restored_sha256": "589cdc06981c6458bfba237a0d34959f2dad69aa40fd4730e01e16b372f2cb6d",
+      "report_sha256": "e971e60584e85b5fb82a1acda86b27b2238611f9302d0ee35b8f19ce0436069f",
+      "prior_live_artifact": 15960297879,
+      "prior_live_sha256": "3b51547ee602d816b0e91abed4e5f6ffb2fa403413bbb738300a8174b7385b6d",
+      "prior_live_report_sha256": "5f48d02359c074c76109100bcdc43dd24bbf6caf91193276c43777e5d232ad51",
+      "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/586#issuecomment-7448424397",
+      "new_guard": 47588151227,
+      "actual_new_filter_acceptance": false
+    },
+    "next_fixture": {
+      "scope": "Exact retained provider arrays, static source trace not browser qualification; no independently rehashed shard bytes this run",
+      "provider": "DC:095014",
+      "shard": "web/cms-nursing-regulatory/shards/DC-3.json",
+      "git_blob": "5de5b7fdaeb9c854ba5c24cdbaa81a8cd5b006d7",
+      "manifest_sha256_pin": "15caccbe8741a1b0c59faae8ec8bc0982370838a2541f258cfe37189c3b98e6b",
+      "health": {
+        "rows": 51,
+        "date_counts": {
+          "2025-08-29": 2,
+          "2025-07-11": 6,
+          "2024-07-16": 21,
+          "2023-09-14": 9,
+          "2021-06-22": 13
+        },
+        "severity_counts": {
+          "D": 39,
+          "J": 3,
+          "E": 8,
+          "C": 1
+        },
+        "latest_date": "2025-08-29",
+        "latest_severity": "D",
+        "latest_positions": [
+          1,
+          2
+        ],
+        "latest_correction_evidence": "source_reports_date_of_correction"
+      },
+      "fire": {
+        "rows": 7,
+        "date_counts": {
+          "2024-07-16": 1,
+          "2023-09-14": 3,
+          "2021-06-22": 3
+        },
+        "severity_counts": {
+          "E": 3,
+          "D": 3,
+          "F": 1
+        },
+        "latest_date": "2024-07-16",
+        "latest_severity": "E",
+        "latest_positions": [
+          1
+        ],
+        "latest_correction_evidence": "source_reports_date_of_correction"
+      }
+    },
+    "next": "Qualify inclusive survey date range and exact severity selection/intersection for both families; preserve raw position, free text, correction, matching export, return/reload and missing/invalid semantics. Find separate missing/unknown fixture; this provider does not establish those cases. Standalone applied bookmark persistence and all publication holds remain open."
+  }
 }
