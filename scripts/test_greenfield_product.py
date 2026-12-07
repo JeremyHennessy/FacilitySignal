@@ -2479,6 +2479,11 @@ try:
                     cells=fields.nth(i).locator("td")
                     assert cells.nth(0).inner_text()==clfields[kind][i]
                     assert cells.nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+                meta=result.locator(".clinical-row-details > section > .facts")
+                assert meta.evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")== (1 if width<=650 else 2)
+                if width<=650:
+                    assert result.locator(".clinical-row-details > section").evaluate("(e) => getComputedStyle(e).paddingLeft")=="10px"
+                assert meta.locator("dd").count()==4
                 result.locator(".clinical-row-details").scroll_into_view_if_needed();capture("clinical-detail-"+kind)
                 detail.locator("input[name=clinical_q]").fill("no-match-clinical-fixture")
                 detail.get_by_role("button",name="Apply clinical filters").click()
