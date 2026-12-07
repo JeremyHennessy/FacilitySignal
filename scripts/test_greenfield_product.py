@@ -1633,6 +1633,55 @@ try:
                 regdetail.scroll_into_view_if_needed()
                 capture("cms-regulatory-"+source)
                 regulatory_checks.append({"width":width,"source":source,"rows":len(expected),"csv_parity":True})
+            # Source-date context: independent field positions, no inferred survey event joins.
+            assert page.locator("#nursing-date-context").count()==0
+            regsec.get_by_role("button",name="Explore regulatory date context",exact=True).click();ready("facility")
+            ndc=page.locator("#nursing-date-context[data-ready=true]")
+            assert ndc.count()==1
+            nd_axes=(("survey_dates","survey_date"),("health_citations","survey_date"),("fire_citations","survey_date"),("survey_summary","health_survey_date"),("survey_summary","fire_survey_date"),("penalties","penalty_date"))
+            nd_date=regobs["health_citations"][0][regmanifest["sources"]["health_citations"]["fields"].index("survey_date")]
+            nd_axis="health_citations:survey_date"
+            ndc.locator('select[name=nursing_context_date]').select_option(nd_date)
+            ndc.locator('select[name=nursing_context_axis]').select_option(nd_axis)
+            ndc.get_by_role("button",name="Apply date context",exact=True).click();ready("facility")
+            def check_date_context(family,field,date):
+                nd_current=page.locator("#nursing-date-context[data-ready=true]")
+                nd_counts=nd_current.locator("#nursing-date-context-counts tbody tr")
+                assert nd_counts.count()==6
+                for nd_i,(nd_f,nd_k) in enumerate(nd_axes):
+                    nd_idx=regmanifest["sources"][nd_f]["fields"].index(nd_k)
+                    assert nd_counts.nth(nd_i).locator("td").nth(1).inner_text()==f"{sum(r[nd_idx]==date for r in regobs[nd_f]):,}"
+                nd_fields=regmanifest["sources"][family]["fields"];nd_index=nd_fields.index(field)
+                nd_expected=[(i,r) for i,r in enumerate(regobs[family],1) if r[nd_index]==date]
+                assert nd_current.locator("#nursing-date-context-records tbody tr").count()==min(25,len(nd_expected))
+                nd_button=nd_current.get_by_role("button",name="Export selected date-context records",exact=True)
+                if not nd_expected:
+                    assert nd_button.is_disabled()
+                    return
+                assert nd_current.locator("#nursing-date-context-records").get_attribute("role")=="region"
+                assert nd_current.locator("#nursing-date-context-records").get_attribute("tabindex")=="0"
+                assert nd_current.locator("#nursing-date-context-records tbody tr").first.locator("td").first.inner_text()==str(nd_expected[0][0])
+                with page.expect_download() as nd_dl:nd_button.click()
+                assert nd_dl.value.suggested_filename=="facilitysignal-nursing-date-context.csv"
+                with open(nd_dl.value.path(),newline="",encoding="utf-8") as nd_file:nd_export=list(csv.DictReader(nd_file))
+                assert len(nd_export)==len(nd_expected)
+                for nd_out,(nd_pos,nd_original) in zip(nd_export,nd_expected):
+                    assert nd_out["source"]==family and nd_out["dataset_id"]==regmanifest["sources"][family]["dataset"]
+                    assert nd_out["association"]==regmanifest["sources"][family]["linkage"] and nd_out["release"]==regmanifest["release"]
+                    assert nd_out["directory_ccn"]==regccn and nd_out["directory_state"]==regstate
+                    assert nd_out["pack_manifest_sha256"]==hashlib.sha256(regraw).hexdigest()
+                    assert nd_out["date_reference_field"]==field and nd_out["date_context"]==date and nd_out["retained_pack_position"]==str(nd_pos)
+                    assert [nd_out[k] for k in nd_fields]==[csv_value(v) for v in nd_original]
+            check_date_context("health_citations","survey_date",nd_date)
+            ndc.scroll_into_view_if_needed();capture("nursing-regulatory-date-context")
+            if width==1440:
+                for nd_f,nd_k in nd_axes:
+                    page.goto(regurl+"&nursing_date_context=1&nursing_context_date="+nd_date+"&nursing_context_axis="+nd_f+":"+nd_k);ready("facility")
+                    check_date_context(nd_f,nd_k,nd_date)
+                page.goto(regurl+"&nursing_date_context=1&nursing_context_date=1900-01-01");ready("facility")
+                assert page.locator("#nursing-date-context[data-ready=unavailable]").count()==1
+                assert page.get_by_role("button",name="Export selected date-context records",exact=True).count()==0
+            page.goto(regurl);ready("facility")
             regsec.locator('select[name=regulatory_source]').select_option("health_citations")
             regdetail.get_by_role("button",name="Next",exact=True).click()
             assert regdetail.locator("tbody tr").first.locator("td").first.inner_text()==regobs["health_citations"][25][0]
