@@ -20,10 +20,10 @@ BASE_ASSETS={"product/product.css":"4eb383e632f01c5db16987379b1d65b72569d827ce6a
              "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60",
              "product/client.css":"2d3ebb13e18628ef8964f132b8d0d1e5d833170729024ee64b7c0de37714bbcf"}
 CANDIDATE_ASSETS={"product/product.css":"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
-                  "product/index.html":"2f66c3c3558728494e8b71be923a3b6f86f3b8e20409c1707df953e0bb8491e5",
-                  "product/product.js":"58455ddf2a92c3c6f9f6ff6b99f49a8a93b622dd14f1b3ee1179f492849eeac0",
+                  "product/index.html":"c656a0641f0faa941061b31fd17f830df1ad28acde13ca27c6749d573b45d570",
+                  "product/product.js":"90ca9e597054cfdad74408d4a8d381669a9920eb49eb6965f59fcef8a9fa7fca",
                   "product/client.css":"c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582"}
-TEST_BLOB="a95a81e293df22e77a1b65ef7939ed0e57867120"
+TEST_BLOB="cadcd89333a6edd8826bad2623c413e45273ef94"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()

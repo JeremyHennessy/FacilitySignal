@@ -67,6 +67,29 @@ def entry(browser,query):
             if not args.live or attempt==29:raise
             time.sleep(5)
         finally:ctx.close()
+def clinical_original_field_keyboard(page,region,width):
+    """Verify actual native focus/scroll without replacing source field or CSV checks."""
+    expect(region).to_have_count(1)
+    expect(region).to_have_attribute("role","region")
+    expect(region).to_have_attribute("aria-label","Clinical original source fields")
+    expect(region).to_have_attribute("tabindex","0")
+    region.scroll_into_view_if_needed()
+    region.evaluate("el=>el.scrollLeft=0")
+    region.focus()
+    assert region.evaluate("el=>document.activeElement===el"),(width,"clinical field focus")
+    overflow=region.evaluate("el=>el.scrollWidth>el.clientWidth+1")
+    if width==390:assert overflow,"narrow clinical original fields must remain horizontally accessible"
+    if overflow:
+        page.keyboard.press("ArrowRight")
+        expect(region).not_to_have_js_property("scrollLeft",0,timeout=30000)
+        assert region.evaluate("el=>el.scrollLeft>0"),(width,"clinical field keyboard scroll")
+        region.evaluate("el=>el.scrollLeft=el.scrollWidth")
+        assert region.evaluate("el=>{const r=el.getBoundingClientRect(),last=el.querySelector('thead th:last-child').getBoundingClientRect();return Math.abs(el.scrollWidth-el.clientWidth-el.scrollLeft)<=2&&last.right<=r.right+1}")
+    return overflow
+
+def clinical_original_field_restore(region):
+    region.evaluate("el=>{el.blur();el.scrollLeft=0}")
+    expect(region).to_have_js_property("scrollLeft",0)
 server=None
 try:
     if not args.live:
@@ -2484,6 +2507,10 @@ try:
                 if width<=650:
                     assert result.locator(".clinical-row-details > section").evaluate("(e) => getComputedStyle(e).paddingLeft")=="10px"
                 assert meta.locator("dd").count()==4
+                field_region=result.locator(".clinical-row-details > section > .table-scroll")
+                clinical_original_field_keyboard(page,field_region,width)
+                if kind=="complications-hospital":capture("clinical-dossier-fields-keyboard")
+                clinical_original_field_restore(field_region)
                 result.locator(".clinical-row-details").scroll_into_view_if_needed();capture("clinical-detail-"+kind)
                 detail.locator("input[name=clinical_q]").fill("no-match-clinical-fixture")
                 detail.get_by_role("button",name="Apply clinical filters").click()
@@ -2500,13 +2527,24 @@ try:
                     with open(dl.value.path(),newline="",encoding="utf-8") as file:ex=list(csv.DictReader(file))
                     assert [(int(x["Source ordinal"]),[x[k] for k in clfields[kind]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals in expected]
                 result.scroll_into_view_if_needed();capture("clinical-research-"+kind)
+                if kind=="complications-hospital":
+                    first=expected[0];result.get_by_role("button",name="View clinical source row "+str(first[0]),exact=True).click()
+                    region=result.locator(".clinical-row-details > section > .table-scroll")
+                    fields=region.locator("tbody tr");assert fields.count()==len(clfields[kind])
+                    for i,v in enumerate(first[1]):
+                        cells=fields.nth(i).locator("td")
+                        assert cells.nth(0).inner_text()==clfields[kind][i]
+                        assert cells.nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+                    clinical_original_field_keyboard(page,region,width)
+                    capture("clinical-research-fields-keyboard")
+                    clinical_original_field_restore(region)
             page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":clstate,"ccn":clccn}));ready("facility")
             bad="**/web/cms-hospital-clinical/shards/complications-hospital-"+clstate+".json?*"
             page.route(bad,lambda route:route.fulfill(status=200,body="{}"));page.reload();ready("facility")
             assert page.locator("#hospital-clinical[data-ready=error]").count()==1
             assert page.locator("#hospital-hcahps[data-ready=true]").count()==1
             page.unroute(bad)
-            clchecks.append({"width":width,"five_dossier_categories_exact_fields_and_exports":True,"fifteen_research_datasets":True,"ten_benchmark_exports":True,"five_full_state_hospital_exports":width==1440,"missing_provider":True,"corrupt_shard_rejected":True})
+            clchecks.append({"width":width,"five_dossier_categories_exact_fields_and_exports":True,"five_dossier_original_field_keyboard_regions":True,"research_original_field_keyboard_region":True,"fifteen_research_datasets":True,"ten_benchmark_exports":True,"five_full_state_hospital_exports":width==1440,"missing_provider":True,"corrupt_shard_rejected":True})
             # OAS: every source field, distinct hospital/ASC grains, six native scopes.
             page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":oasstate,"ccn":oasccn}));ready("facility")
             sec=page.locator("#hospital-oas[data-ready=true]");result=sec.locator("#oas-dossier-results")

@@ -1812,7 +1812,9 @@ async function clinicalRefs(m,kind,state,signal){
 async function clinicalFootnotes(signal){return footnoteIndex(await hcahpsRows(await hcahpsManifest(signal),"footnote","all",signal))}
 function clinicalDetails(m,kind,row,refs){
  const [o,v]=row,s=clinicalSpecs[kind],source=m.sources[kind],sec=add(node("section","panel"),node("h3",null,"Clinical source record "+o),facts([["Source edition",source.edition],["Dataset ID",s.id],["Source SHA-256",s.sha],["Reporting grain",source.grain]]));
- sec.append(table(["Original source field","Published value","Source field unit / semantics","Footnote definition"],source.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit,f.field==="Footnote"?footnoteMeaning(v[i],refs.footnotes):""])));
+ const fields=table(["Original source field","Published value","Source field unit / semantics","Footnote definition"],source.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit,f.field==="Footnote"?footnoteMeaning(v[i],refs.footnotes):""]));
+ // Preserve native table semantics and layout; expose its existing scroll container to keyboard users.
+ fields.tabIndex=0;fields.setAttribute("role","region");fields.setAttribute("aria-label","Clinical original source fields");sec.append(fields);
  if(clinicalIsHospital(kind)){
   const keys=["Measure ID","Start Date","End Date"];for(const [bk,rows] of refs.benchmarks){const matched=rows.filter(x=>keys.every(f=>clinicalGet(bk,x[1],f)===clinicalGet(kind,v,f))&&(!clinicalSpecs[bk].fields.includes("Condition")||!s.fields.includes("Condition")||clinicalGet(bk,x[1],"Condition")===clinicalGet(kind,v,"Condition")));
    sec.append(panel(clinicalLabel(bk),node("p","small",matched.length?matched.length+" exact measure/period reference row(s). Values retain the publisher's benchmark grain and are not treated as directly comparable hospital scores.":"No exact measure/period reference row in this edition."),...(matched.length?[table(["Source row",...clinicalSpecs[bk].fields],matched.map(([id,vals])=>[id,...vals.map(generalValue)])),button("Export exact reference records",()=>clinicalExport(bk,matched),"secondary")]:[])))

@@ -3822,8 +3822,7 @@
       }
     ],
     "next": "Obtain explicit 2567 extract scope and event authority/agency metadata (distinguish state fire contractor, accountable SA, federal and AO); qualify any form/waiver/correction metadata separately. Do not retry failed 2567 direct probe, infer March cutoff, collapse events by date, or infer a unique property from form type. No access to private agency systems or personnel records."
-  }
-,
+  },
   "legacy_viewport_geometry_actual_acceptance_20261206": {
     "status": "SCOPED_ACTUAL_ACCEPTED_VERIFIER_ONLY",
     "source_commit": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
@@ -4732,5 +4731,30 @@
     "next": "Exact original 14 outstanding independent entry cases, 1440 ordinary last five and UTM nine excluding fire; no unchanged full repeat, full legacy report remains missing.",
     "new_public_admission": 0,
     "overall": "OPEN"
+  },
+  "spending_recovery_composite_live_20261207": {
+    "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE_NOT_CONTINUOUS_GUARD",
+    "receipt": "research/spending_recovery_composite_live_receipt_20261207.json",
+    "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "canonical_run": 47791774369,
+    "legacy_fire_run": 47800901040,
+    "legacy_remaining_run": 47811972891,
+    "legacy_png_union": 756,
+    "legacy_targeted_exact_records": 16,
+    "continuous_report_present": false,
+    "public_scope_changed": false
+  },
+  "clinical_original_field_keyboard_candidate_20261207": {
+    "status": "IMPLEMENTED_CANDIDATE_NOT_QUALIFIED",
+    "base": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "branch": "ui/clinical-source-field-keyboard-20261207",
+    "scope": "Original clinical field table in existing dossier and research detail only",
+    "asset_sha256": {
+      "js": "90ca9e597054cfdad74408d4a8d381669a9920eb49eb6965f59fcef8a9fa7fca",
+      "html": "c656a0641f0faa941061b31fd17f830df1ad28acde13ca27c6749d573b45d570"
+    },
+    "test_blob": "cadcd89333a6edd8826bad2623c413e45273ef94",
+    "css_unchanged": true,
+    "source_change": false
   }
 }
