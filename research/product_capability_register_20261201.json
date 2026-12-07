@@ -1120,5 +1120,30 @@
       "No freshly enumerated hospital catalog count; JS shell only from web reader.",
       "Overall OPEN, no completion percentage or source-use grant."
     ]
+  },
+  "historical_capacity_live_and_nursing_date_context_promotion_20261207": {
+    "as_of": "2026-12-07",
+    "scope": "CI-P1/CI-P3",
+    "historical_capacity": {
+      "stage": "LIVE_ACCEPTED_SCOPED",
+      "source": "existing admitted CMS-2540-10 FY2024 selected report projection with current reported chain membership",
+      "route": "organization historical capacity",
+      "main": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+      "guard": 47922034354
+    },
+    "nursing_date_context": {
+      "stage": "QUALIFIED_MERGED_ACTUAL_PENDING",
+      "route": "native nursing facility dossier",
+      "source": "five existing admitted nursing regulatory families; six literal date-reference axes",
+      "main": "8660176252e2f03a2df827c244a39f90d50a6b41",
+      "guard": 47936424634
+    },
+    "limits": [
+      "Lake City lower full-page paint discrepancy retained; nine DOM rows and direct table/viewport/post-scroll captures equal prep, no demonstrated app defect; broader legacy visual parity OPEN",
+      "Candidate browser CSV assertions inspected; CSV files not separately retained",
+      "Mobile keyboard end-column access not accepted",
+      "No fresh Azure inventory, new public admission, original field recovery or exact event identity"
+    ],
+    "overall": "OPEN"
   }
 }

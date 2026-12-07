@@ -7291,5 +7291,78 @@
     },
     "reproduction": "Run research/audit_nursing_date_context_native_20261207.py on exact sealed ZIP artifact 16097544348 with isolated stage directory as second argument. Extract helper.js verbatim from candidate product/product.js starting at // Date context groups literal projected date references, never inspection-event identities. and ending before function nursingDateContextPanel(. Copy research/check_nursing_date_context_native_20261207.mjs to stage/check.mjs; node stage/check.mjs. Verify helper and oracle digests. Stage contains only already public data, no publication or persistent pipeline.",
     "coordination": "Hourly custodian concurrently retained a separate synthetic date-context contract on predecessor 9bfaa68611801af71611b9514507738ba57ebb20. Keep that receipt; #608 is one bounded native literal-date implementation, not a claim of full compatible survey-candidate classification or distinct missing-versus-invalid grouping. All original missing values here are null; exact original row literals retained. No inferred event link."
+  },
+  "historical_capacity_live_and_nursing_date_context_promotion_20261207": {
+    "as_of": "2026-12-07",
+    "status": "HISTORICAL_CAPACITY_LIVE_ACCEPTED_SCOPED; NURSING_DATE_CONTEXT_QUALIFIED_MERGED_GUARD_ACTIVE",
+    "prior_live_accepted": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+    "prior_guard": 47922034354,
+    "prep": {
+      "artifact": 16106348834,
+      "bytes": 260325962,
+      "sha256": "8a51beabe7d2c19a32229e29bbefd705637e20fba445a7813638853aa66e56e3"
+    },
+    "actual": {
+      "artifact": 16109886508,
+      "bytes": 260024633,
+      "sha256": "8873a3dff120ad24aa224da68c350301cbbf22cc1570d23142929ce81131db5e",
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layouts": 2582,
+      "regulatory_checks": 91,
+      "legacy_screens": 264,
+      "ordinary_utm_warm_asset_parity": true,
+      "canonical_pngs": 1651,
+      "canonical_sha_identical": 1628,
+      "legacy_pngs": 756,
+      "legacy_sha_identical": 728,
+      "historical_capacity_pngs_identical": 7,
+      "all_changed_regions_reviewed": 51
+    },
+    "candidate": {
+      "pr": 608,
+      "head": "0115479d36d9a56f762dfa235556a0a91c24c6f1",
+      "runs": [
+        47923779867,
+        47923779889,
+        47923779877
+      ],
+      "artifact": 16108310669,
+      "bytes": 171789186,
+      "sha256": "a1cb8ba2cb31c62aa320c18d69a7761d040ca4d0bcdc83108bef0262a1d9262c",
+      "layouts": 2613,
+      "regulatory_checks": 91,
+      "common_pngs": 1651,
+      "sha_identical": 1580,
+      "changed_regions_reviewed": 71,
+      "new_pngs_reviewed": 7,
+      "ordinary_utm_warm_assets_match": true,
+      "public_packs": 25,
+      "stage": "QUALIFIED_MERGED_NOT_ACTUAL_ACCEPTED",
+      "merged": "8660176252e2f03a2df827c244a39f90d50a6b41",
+      "merged_tree_diff_files": 0,
+      "guard": 47936424634,
+      "source_reference_export_rows": 870894,
+      "provider_date_groups": 97309
+    },
+    "public_scope": {
+      "packs": 25,
+      "observations": 4526547,
+      "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c"
+    },
+    "limits": [
+      "Lake City lower full-page paint discrepancy retained; nine DOM rows and direct table/viewport/post-scroll captures equal prep, no demonstrated app defect; broader legacy visual parity OPEN",
+      "Candidate browser CSV assertions inspected; CSV files not separately retained",
+      "Mobile keyboard end-column access not accepted",
+      "No fresh Azure inventory, new public admission, original field recovery or exact event identity"
+    ],
+    "next": "Hold main until 47936424634 actual verification and independent review, reconcile #605 with latest exact main, continue original nursing source fields and source-use holds; no duplicate candidates."
   }
 }
