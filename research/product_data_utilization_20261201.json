@@ -4670,5 +4670,41 @@
     "next": "Exact read-only instrumented observer with original assertion and failure row/fixture state; no main move.",
     "overall": "OPEN",
     "new_public_admission": 0
+  },
+  "spending_recovery_canonical_actual_20261207": {
+    "status": "CANONICAL_ACTUAL_PASS_LEGACY_GATE_OPEN",
+    "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "observer_head": "572e8dafce9f778625c9154a8f028dfef7d2d84d",
+    "run": 47791774369,
+    "artifact": {
+      "id": 16046844815,
+      "bytes": 250574569,
+      "sha256": "7346d0c808a0c9a8b98a956509c6d598e2a11fefae731410cf21676c6d0e751d"
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "http_200": 14006,
+    "ordinary_utm_asset_parity": true,
+    "product_pngs": 1616,
+    "product_crc_size_equal_prep": 1597,
+    "product_crc_size_equal_prior": 1605,
+    "legacy_pngs": 720,
+    "legacy_missing": 36,
+    "legacy_crc_size_equal_prep": 696,
+    "legacy_crc_size_equal_prior": 697,
+    "differing_pairs_inspected": 77,
+    "legacy_failure": "fire_ordinary_entry line 319 response body unavailable; exact address/status/visit unknown",
+    "next": "Target original legacy fire assertions with failure diagnostics; no full acceptance or main move",
+    "new_public_admission": 0,
+    "overall": "OPEN"
   }
 }

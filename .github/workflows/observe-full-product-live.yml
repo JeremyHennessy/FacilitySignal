@@ -46,7 +46,7 @@ jobs:
           test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = 16336fab9ab163fd59bce2f06aa52cdcb00b0c5c46636ee3fdd2e28faf8c6b90
           python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 6aad6a3e2c714655f8b07c1cd3355a2719cfa5ec3ded82a2d147f1d82a59f438
       - run: python -m playwright install --with-deps chromium
-      - run: python -m scripts.observe_full_product_live --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar"
+      - run: python -m scripts.observe_full_product_live --legacy-fire-only --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

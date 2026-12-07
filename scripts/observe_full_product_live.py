@@ -223,10 +223,66 @@ def unpack(archive, root):
             and d["runtime_manifest_sha256"] == "16336fab9ab163fd59bce2f06aa52cdcb00b0c5c46636ee3fdd2e28faf8c6b90", "exact deployed scope")
     require(sum(p.is_file() for p in root.rglob("*")) == 3762, "sealed file population")
 
+def legacy_fire_diagnostic(legacy):
+    """Target the failed legacy function without replacing any assertion."""
+    require(git_blob(legacy.read_bytes()) == LEGACY_TEST_BLOB, "exact legacy test")
+    from scripts import verify_pages_live_visual as original
+    from playwright.sync_api import sync_playwright
+    result = {"scope": "1440 legacy fire ordinary and UTM fresh/warm only",
+              "deployed_commit": DEPLOYED, "legacy_blob": LEGACY_TEST_BLOB, "cases": []}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            for query in ("", "?utm_source=chatgpt.com"):
+                context = browser.new_context(viewport={"width":1440,"height":900})
+                case = {"query": query}
+                result["cases"].append(case)
+                try:
+                    case["result"] = original.fire_ordinary_entry(context, BASE, 1440, query)
+                    case["status"] = "PASS"
+                except Exception as exc:
+                    case.update(status="FAIL", error_type=type(exc).__name__, error=str(exc)[:1000])
+                    tb = exc.__traceback__
+                    while tb:
+                        if tb.tb_frame.f_code.co_name == "fire_ordinary_entry":
+                            local = tb.tb_frame.f_locals
+                            case.update(line=tb.tb_lineno, visit=local.get("visit"))
+                            if tb.tb_lineno == 319:
+                                case.update(address=local.get("address"), expected_sha256=local.get("expected"), responses=[])
+                                for res in local.get("seen", [])[-12:]:
+                                    item = {"status":res.status, "path":public_path(res.url)}
+                                    case["responses"].append(item)
+                                    try:
+                                        for label in ("redirected_to","redirected_from"):
+                                            other = getattr(res.request,label)
+                                            item[label] = public_path(other.url) if other else None
+                                        if res.status == 200:
+                                            item["sha256"] = digest(res.body())
+                                            item["exact"] = item["sha256"] == case["expected_sha256"]
+                                    except Exception as capture_error:
+                                        item["capture_error"] = type(capture_error).__name__
+                            try:
+                                page = local["page"]
+                                case["visible_rows"] = page.locator(".advanced-results tbody tr").count()
+                                shot = OUT / ("legacy-fire-failure-" + ("utm" if query else "ordinary") + ".png")
+                                page.screenshot(path=str(shot), animations="disabled", timeout=8000)
+                                case["screenshot_sha256"] = digest(shot.read_bytes())
+                            except Exception as capture_error:
+                                case["capture_error"] = type(capture_error).__name__
+                        tb = tb.tb_next
+                finally:
+                    context.close()
+                    (OUT/"legacy-fire-diagnostic.json").write_text(json.dumps(result,indent=2)+"\n")
+        finally:
+            browser.close()
+    require(all(c["status"]=="PASS" for c in result["cases"]), "legacy fire diagnostic failed")
+
+
 def main():
     # Browser-only dependencies belong to executable diagnostics, not pure unit-test imports.
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sealed",type=Path,required=True)
+    p.add_argument("--legacy-fire-only",action="store_true")
     args=p.parse_args()
     product=ROOT/"scripts/test_greenfield_product.py"
     legacy=ROOT/"scripts/verify_pages_live_visual.py"
@@ -247,6 +303,10 @@ def main():
             for name in ("index.html","product/index.html","product/product.js","product/product.css","product/client.css","web/pages.js","web/pages.css"):
                 require(digest((sealed/name).read_bytes())==digest((ROOT/name).read_bytes()),"checkout versus sealed asset parity")
             (OUT/"observer-report.json").write_text(json.dumps(report,indent=2)+"\n")
+            if args.legacy_fire_only:
+                legacy_fire_diagnostic(legacy)
+                report["status"]="DIAGNOSTIC_ONLY_PASS"
+                return
             sys.argv=[str(product),"--live"]
             globals_={"__name__":"__main__","__file__":str(product),
                       "_observer_factory":lambda page,width:FullLiveObserver(page,width,sealed,report)}
