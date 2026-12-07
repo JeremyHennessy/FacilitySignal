@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - scripts/observe_clinical_scroll_exact.py
+      - scripts/observe_full_product_live.py
       - .github/workflows/observe-full-product-live.yml
 permissions:
   contents: read
@@ -31,12 +32,14 @@ jobs:
       - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
       - name: Verify exact original clinical oracle and action extraction
         run: |
-          python -m py_compile scripts/observe_clinical_scroll_exact.py
+          python -m py_compile scripts/observe_clinical_scroll_exact.py scripts/observe_full_product_live.py
           python - <<'PY'
           from pathlib import Path
           from scripts.observe_clinical_scroll_exact import original_code
           raw=Path("exact-release-source/scripts/test_greenfield_product.py").read_bytes()
           original_code(raw)
+          from scripts.observe_full_product_live import synchronized_source, instrument
+          compile(instrument(synchronized_source(raw)), 'exact-full-live-test', 'exec')
           try: original_code(raw+b"\n# drift")
           except ValueError: pass
           else: raise AssertionError("source drift was accepted")
@@ -62,12 +65,15 @@ jobs:
           test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = 8e3da40ca9d69475cc2cfbfbcd62e0589533113d7cc320265c4886a48f14ed19
           python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 385ddc2a1b29ffb5314ed176659f05d9bae07ed5f321e49c13a10dbc74e99315
       - run: python -m playwright install --with-deps chromium
-      - name: Exact original clinical assertions and bounded passive scroll traces
-        run: python -m scripts.observe_clinical_scroll_exact --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar" --source exact-release-source --out "$RUNNER_TEMP/clinical-scroll-exact"
+      - name: All original product and legacy assertions with qualified clinical synchronization
+        run: python -m scripts.observe_full_product_live --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar" --source exact-release-source
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: instrumented-clinical-scroll-exact-evidence
-          path: ${{ runner.temp }}/clinical-scroll-exact/
+          name: instrumented-full-live-evidence
+          path: |
+            ${{ runner.temp }}/full-live-observer/
+            ${{ runner.temp }}/greenfield-product-live/
+            ${{ runner.temp }}/pages-live-visual-evidence/
           if-no-files-found: warn
           retention-days: 30
