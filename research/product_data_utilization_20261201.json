@@ -5596,5 +5596,65 @@
     "capability": "D01",
     "migration_status": "PARTIAL",
     "coverage": "Exact group affiliation CSV with legacy header, name, capacity state and source edition; existing generic member CSV unchanged. Separate button only for nonempty scope."
+  },
+  "nursing_chain_affiliation_export_checkout_qualification_20261207": {
+    "as_of": "2026-12-07",
+    "stage": "CHECKOUT_BROWSER_PASS; FULL_RESTORED_CANDIDATE_RUNNING; NOT_DEPLOYED",
+    "candidate_pr": 606,
+    "exact_checkout_tested_head": "300a3799a3cc1f57e48af7db0de74e07c730bff2",
+    "general_run": 47864187248,
+    "browser_run": 47864188188,
+    "skipped_restored_run": 47864187217,
+    "artifact": {
+      "id": 16081736624,
+      "bytes": 165633773,
+      "sha256": "bfe233128cbad6da9fa8e69927dfdefa1943191b1a34ae0cff103e46c46b222d",
+      "independently_rehashed": true
+    },
+    "reference_preparation": {
+      "id": 16067055213,
+      "bytes": 258061014,
+      "sha256": "05f1d3d8582103ae32c7c0ecda9fd66e72acb799145cbeecad5fa25e98fc849c",
+      "independently_rehashed": true
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2491,
+    "checkout_png": 1593,
+    "prepared_png": 1630,
+    "common_png": 1586,
+    "matching_crc_and_size": 1530,
+    "differing_pairs_inspected": 56,
+    "new_affiliation_png_inspected": 7,
+    "missing_hha_hospice_png": 44,
+    "ordinary_utm_warm_browser_asset_hashes_match_candidate": true,
+    "review": "All seven new organization captures show separate affiliation CSV and existing generic export; reduced-scale comparison of all 56 changed regions against previous restored preparation shows checkout-only missing HHA/hospice manifest and content, framing and highlight/paint differences. Not full restored or actual visual acceptance.",
+    "gate_correction": {
+      "reason": "Existing restored runtime job skipped due to old branch allowlist and old candidate JS/HTML/test pins",
+      "updated_head": "f3e8d0380139b1586ddff11aa31a5c64f9c100f3",
+      "qualification_script_blob": "cf22cba14b46d2ecb307b40a7954b48c73a46889",
+      "workflow_blob": "2069add7d1aecbf35e5992f7130541af11598642",
+      "restored_run": 47868743556,
+      "general_run": 47868743652,
+      "checkout_run": 47868743565,
+      "observed_status": "in_progress",
+      "prior_sealed_25_pack_base_unchanged": true
+    },
+    "migration": "nursing-portfolios -> organizations",
+    "capability": "D01",
+    "migration_status": "PARTIAL",
+    "limits": [
+      "No public promotion or new admission. Main unchanged; original clinical actual gate 47830591352 failed and targeted #570 diagnostic still outstanding.",
+      "No direct previous organization screenshot from preparation; only new candidate captures and common-view comparisons.",
+      "No fresh Azure audit or source recovery."
+    ],
+    "next": "Independently inspect full restored candidate result and compare same-runtime screenshots, retain clinical exact-main acceptance dependency; continue exact organization bookmark/return and regulatory permitted-field work."
   }
 }
