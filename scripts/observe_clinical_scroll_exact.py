@@ -2,7 +2,7 @@
 
 Use the original source-oracle, dossier actions and strict assertions from the
 pinned deployed test. Narrow only the scenario population, not its assertions.
-Passive observation can affect timing. Diagnostic only, never full acceptance.
+Passive observation can affect timing. This control waits for native scrollend and six stable animation frames before the original endpoint assignment; original strict assertions remain. Diagnostic only, never full acceptance.
 """
 import argparse
 import ast
@@ -73,7 +73,16 @@ def original_code(raw):
         matches = [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == name]
         require(len(matches) == 1, "exact original function: "+name)
         node = matches[0]
-        return compile(textwrap.dedent("".join(lines[node.lineno-1:node.end_lineno])), name, "exec")
+        body = textwrap.dedent("".join(lines[node.lineno-1:node.end_lineno]))
+        if name == "clinical_original_field_keyboard":
+            # Add only instrumentation/synchronization to the exact pinned original.
+            # Original keyboard movement, focus, geometry and reset assertions remain.
+            before = '        page.keyboard.press("ArrowRight")'
+            endpoint = '        region.evaluate("el=>el.scrollLeft=el.scrollWidth")'
+            require(body.count(before) == body.count(endpoint) == 1, "exact control insertion points")
+            body = body.replace(before, '        arm_native_scrollend(region)\n'+before)
+            body = body.replace(endpoint, '        await_native_scrollend(region)\n'+endpoint)
+        return compile(body, name, "exec")
     oracle = textwrap.dedent("".join(lines[182:200]))
     actions = textwrap.dedent("".join(lines[2486:2517]))
     require(oracle.startswith('clroot=ROOT/"web/cms-hospital-clinical"')
@@ -88,6 +97,33 @@ def original_code(raw):
     return {name:named(name) for name in ("verified_revalidated_asset", "clinical_original_field_keyboard",
                 "clinical_original_field_restore","ready","capture","csv_value")}, \
         compile(oracle, "original-clinical-oracle", "exec"), compile(actions, "original-clinical-dossier", "exec")
+
+def arm_native_scrollend(region):
+    region.evaluate("""el => {
+        if (!("onscrollend" in el)) throw Error("native scrollend unavailable");
+        el.__fsControlEnded = false;
+        el.addEventListener("scrollend", () => { el.__fsControlEnded = true; }, {once:true});
+    }""")
+
+def await_native_scrollend(region):
+    result = region.evaluate("""el => new Promise(resolve => {
+        const start = performance.now();
+        let previous = el.scrollLeft, stable = 0;
+        function sample() {
+            const x = el.scrollLeft;
+            stable = x === previous ? stable+1 : 0;
+            previous = x;
+            if (el.__fsControlEnded && stable >= 6) {
+                resolve({ended:true, stable, x, elapsed:performance.now()-start});
+            } else if (performance.now()-start > 3000) {
+                resolve({ended:el.__fsControlEnded, stable, x, elapsed:performance.now()-start});
+            } else requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+    })""")
+    require(result["ended"] and result["stable"] >= 6 and result["x"] > 0,
+            "native scroll settlement not established: "+json.dumps(result))
+    return result
 
 # Passive, bounded trace. No scrolling, preventDefault, focus changes or waits.
 # Record geometry on changed animation-frame states and capture scroll/key/focus events.
@@ -137,7 +173,8 @@ def case_run(browser, origin, query, width, root, code, oracle_env, out, report,
             case = {"label":label,"origin":origin,"query":query,"width":width,"warm":warm,"assets":{}}
             report["cases"].append(case)
             env = dict(oracle_env, ROOT=root, BASE=origin+query, width=width, page=page, OUT=folder,
-                       expect=expect, csv=csv, re=re, urlencode=urlencode, layout_checks=[], hashlib=hashlib)
+                       expect=expect, csv=csv, re=re, urlencode=urlencode, layout_checks=[], hashlib=hashlib,
+                       arm_native_scrollend=arm_native_scrollend, await_native_scrollend=await_native_scrollend)
             for item in code.values():
                 exec(item,env)
             try:
@@ -201,7 +238,7 @@ def main():
     require(not args.out.exists(),"new evidence directory")
     args.out.mkdir(parents=True)
     code,oracle,actions=original_code((args.source/"scripts/test_greenfield_product.py").read_bytes())
-    report={"scope":"Original five clinical dossier categories only, 390/768, sealed and public, ordinary/UTM fresh/warm; not full gate",
+    report={"scope":"Native scrollend settlement control, original five clinical dossier categories and assertions, 390/768, sealed and public, ordinary/UTM fresh/warm; not full gate",
             "deployed_commit":DEPLOYED,"test_git_blob":TEST_BLOB,"sealed_tar_sha256":TAR_SHA,"cases":[]}
     with tempfile.TemporaryDirectory(prefix="clinical-exact-runtime-") as td:
         root=Path(td);unpack(args.sealed,root)
