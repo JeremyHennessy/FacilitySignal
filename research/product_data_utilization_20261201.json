@@ -3822,8 +3822,7 @@
       }
     ],
     "next": "Obtain explicit 2567 extract scope and event authority/agency metadata (distinguish state fire contractor, accountable SA, federal and AO); qualify any form/waiver/correction metadata separately. Do not retry failed 2567 direct probe, infer March cutoff, collapse events by date, or infer a unique property from form type. No access to private agency systems or personnel records."
-  }
-,
+  },
   "legacy_viewport_geometry_actual_acceptance_20261206": {
     "status": "SCOPED_ACTUAL_ACCEPTED_VERIFIER_ONLY",
     "source_commit": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
@@ -4621,5 +4620,141 @@
     "overall": "OPEN",
     "new_public_admission": 0,
     "next": "Exact qualification and guarded live acceptance; no unchanged observer rerun."
+  },
+  "spending_recovery_actual_gate_20261207": {
+    "status": "DEPLOYED_NOT_ACCEPTED",
+    "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "run": 47780881084,
+    "live_job": 146510752125,
+    "qualification_prepare_deploy": "success",
+    "provenance_and_manifests": "success",
+    "prior_scoped_acceptance": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "partial": {
+      "screenshots": 325,
+      "crc_size_equal": 322,
+      "differing_pairs_inspected": 3,
+      "widths": [
+        390,
+        768
+      ]
+    },
+    "failure": {
+      "script": "scripts/test_greenfield_product.py",
+      "line": 2064,
+      "width": 768,
+      "likely_source": "FS-029",
+      "likely_source_ccn": "39L576",
+      "likely_shard": "FS-029-26",
+      "expected_rows": 2,
+      "actual_count": null,
+      "root_cause": "unknown"
+    },
+    "artifacts": [
+      {
+        "id": 16045010034,
+        "bytes": 22714937,
+        "sha256": "c037b58e44f464f447537024b01c60ff51224065c88abfb406dc3e4c0bf1f579"
+      },
+      {
+        "id": 16043927972,
+        "bytes": 256915452,
+        "sha256": "c60a13cb5b476241e568c35e530c5c01f4520ca23339d9c1cf0d110fc6221ada"
+      },
+      {
+        "id": 16044375873,
+        "bytes": 65875262,
+        "sha256": "383fb366f1a57262584bfc6770ec807105938a575d2de664340906319dbff0cb"
+      }
+    ],
+    "next": "Exact read-only instrumented observer with original assertion and failure row/fixture state; no main move.",
+    "overall": "OPEN",
+    "new_public_admission": 0
+  },
+  "spending_recovery_canonical_actual_20261207": {
+    "status": "CANONICAL_ACTUAL_PASS_LEGACY_GATE_OPEN",
+    "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "observer_head": "572e8dafce9f778625c9154a8f028dfef7d2d84d",
+    "run": 47791774369,
+    "artifact": {
+      "id": 16046844815,
+      "bytes": 250574569,
+      "sha256": "7346d0c808a0c9a8b98a956509c6d598e2a11fefae731410cf21676c6d0e751d"
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "http_200": 14006,
+    "ordinary_utm_asset_parity": true,
+    "product_pngs": 1616,
+    "product_crc_size_equal_prep": 1597,
+    "product_crc_size_equal_prior": 1605,
+    "legacy_pngs": 720,
+    "legacy_missing": 36,
+    "legacy_crc_size_equal_prep": 696,
+    "legacy_crc_size_equal_prior": 697,
+    "differing_pairs_inspected": 77,
+    "legacy_failure": "fire_ordinary_entry line 319 response body unavailable; exact address/status/visit unknown",
+    "next": "Target original legacy fire assertions with failure diagnostics; no full acceptance or main move",
+    "new_public_admission": 0,
+    "overall": "OPEN"
+  },
+  "legacy_fire_targeted_actual_20261207": {
+    "status": "TARGETED_LEGACY_FIRE_PASS_REMAINING_ENTRIES_OPEN",
+    "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "observer_head": "e2262eef03d9f658c7eba429d9a91aca2e01ca61",
+    "run": 47800901040,
+    "general_run": 47800900921,
+    "artifact": {
+      "id": 16051730430,
+      "bytes": 2352129,
+      "sha256": "a2f908e624e274a59487a81af8606fae84fe0856b90b2c4673df53aeee21dc0d"
+    },
+    "fire_cases": 2,
+    "matched_groups_each": 175,
+    "browser_asset_maps_equal": true,
+    "legacy_pngs_new": 6,
+    "legacy_pngs_new_crc_size_equal_preparation": 6,
+    "legacy_pngs_new_inspected": 6,
+    "legacy_png_union": 726,
+    "legacy_png_expected": 756,
+    "legacy_png_missing": 30,
+    "original_redirect_error_reproduced": false,
+    "root_cause": "unknown",
+    "next": "Exact original 14 outstanding independent entry cases, 1440 ordinary last five and UTM nine excluding fire; no unchanged full repeat, full legacy report remains missing.",
+    "new_public_admission": 0,
+    "overall": "OPEN"
+  },
+  "spending_recovery_composite_live_20261207": {
+    "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE_NOT_CONTINUOUS_GUARD",
+    "receipt": "research/spending_recovery_composite_live_receipt_20261207.json",
+    "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "canonical_run": 47791774369,
+    "legacy_fire_run": 47800901040,
+    "legacy_remaining_run": 47811972891,
+    "legacy_png_union": 756,
+    "legacy_targeted_exact_records": 16,
+    "continuous_report_present": false,
+    "public_scope_changed": false
+  },
+  "clinical_original_field_keyboard_candidate_20261207": {
+    "status": "IMPLEMENTED_CANDIDATE_NOT_QUALIFIED",
+    "base": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "branch": "ui/clinical-source-field-keyboard-20261207",
+    "scope": "Original clinical field table in existing dossier and research detail only",
+    "asset_sha256": {
+      "js": "90ca9e597054cfdad74408d4a8d381669a9920eb49eb6965f59fcef8a9fa7fca",
+      "html": "c656a0641f0faa941061b31fd17f830df1ad28acde13ca27c6749d573b45d570"
+    },
+    "test_blob": "cadcd89333a6edd8826bad2623c413e45273ef94",
+    "css_unchanged": true,
+    "source_change": false
   }
 }

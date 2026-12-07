@@ -1,5 +1,10 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 7 — composite scoped actual acceptance and clinical keyboard candidate
+
+Follow current guide and rolling status. #603 exact deployed source 92153e341e6c2c1fa30af28330fa8487fb20c527 scoped composite actual evidence reconciled; original failed continuous guard and missing original aggregate legacy report remain explicit. Current clinical original-field keyboard candidate is isolated and unqualified. No new publication, data, or infrastructure. Preserve all owner mandates and recovery references; overall OPEN.
+
+
 
 ## December 4 — scoped portfolio actual acceptance; current operational queue
 
