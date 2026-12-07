@@ -79,7 +79,10 @@ def original_code(raw):
     require(oracle.startswith('clroot=ROOT/"web/cms-hospital-clinical"')
             and oracle.rstrip().splitlines()[-1].startswith("clbench="), "original oracle boundaries")
     nodes = ast.parse(actions).body
-    require(len(nodes) == 4 and isinstance(nodes[-1], ast.For)
+    require(len(nodes) == 5 and isinstance(nodes[-1], ast.For)
+            and [type(n) for n in nodes[:-1]] == [ast.Expr, ast.Expr, ast.Assign, ast.Expr]
+            and ast.unparse(nodes[1]) == "ready('facility')"
+            and ast.unparse(nodes[3]) == "clsec.wait_for(timeout=30000)"
             and ast.unparse(nodes[-1].iter) == "clhospital"
             and ast.unparse(nodes[-1].body[-1]).endswith(".is_disabled()"), "original dossier action boundaries")
     return {name:named(name) for name in ("verified_revalidated_asset", "clinical_original_field_keyboard",
@@ -139,7 +142,14 @@ def case_run(browser, origin, query, width, root, code, oracle_env, out, report,
                 exec(item,env)
             try:
                 responses.clear();events.clear();wire.clear();errors.clear()
-                response = page.reload(wait_until="load") if warm else page.goto(origin+query,wait_until="load",timeout=30000)
+                if warm:
+                    # Re-enter the original entry route before a real warm reload;
+                    # the previous diagnostic ended on the dossier route.
+                    page.goto(origin+query+"#landscape",wait_until="load",timeout=30000)
+                    responses.clear();events.clear();wire.clear();errors.clear()
+                    response=page.reload(wait_until="load",timeout=30000)
+                else:
+                    response=page.goto(origin+query+"#landscape",wait_until="load",timeout=30000)
                 require(response is not None and response.status == 200 and digest(response.body()) == hashes["index.html"],"exact entry HTML")
                 case["assets"]["index.html"] = hashes["index.html"]
                 page.locator('main[data-ready]').wait_for(timeout=30000)
