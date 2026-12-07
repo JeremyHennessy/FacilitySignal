@@ -4410,5 +4410,16 @@
     "next": "Requalify exact successor and independently inspect assets/screenshots before promotion; keyboard access open.",
     "new_public_observations": 0,
     "overall": "OPEN"
+  },
+  "clinical_detail_narrow_pin_transcription_20261207": {
+    "status": "CORRECTED_FULL_DIGEST_REQUIRES_EXACT_QUALIFICATION",
+    "failed_head": "ff3de1b0097a3aaca7f5041dd6499a341f231ff6",
+    "failed_run": 47742953760,
+    "failed_checkout_merge": "4a3906f2704f7904212c6b586165adcec413a5ad",
+    "failure": "First corrective pin transcribed at 62 hex characters rather than full independently calculated SHA-256",
+    "corrected_digest": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "source_css_git_blob": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+    "scope": "No public asset, data, private security behavior or test assertion changes; retain exact fail-closed equality",
+    "overall": "OPEN"
   }
 }
