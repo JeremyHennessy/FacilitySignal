@@ -22,7 +22,7 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCT_TEST_BLOB = "648114a1acd3ba6fe93e19b7c3e01e01c0620b6f"
+PRODUCT_TEST_BLOB = "a95a81e293df22e77a1b65ef7939ed0e57867120"
 LEGACY_TEST_BLOB = "1dd43d7e0026b2668a681002feabfb86d55d951b"
 BASE = "https://jeremyhennessy.github.io/FacilitySignal/"
 OUT = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "full-live-observer"
@@ -158,6 +158,7 @@ class FullLiveObserver:
                     terminal:[...document.querySelectorAll('main [data-ready]')].slice(0,100).map(e=>({
                         id:e.id,ready:e.dataset.ready,kind:e.dataset.kind??null})),
                     selects:[...document.querySelectorAll('main select[name]')].slice(0,30).map(e=>({name:e.name,value:e.value})),
+                    extension_qcor: (()=>{const e=document.querySelector('#extension-qcor-history');const d=document.querySelector('#extension-qcor-results');return {section_ready:e?.dataset.ready??null,section_text:e?.innerText?.slice(0,1000)??null,results_present:!!d,rows:d?.querySelectorAll('tbody tr').length??null,first_ordinal:d?.querySelector('tbody tr td')?.innerText??null};})(),
                     width:innerWidth,document_width:document.documentElement.scrollWidth};
                 }""")
             except Exception as e:result["dom_error"]=type(e).__name__
@@ -166,6 +167,15 @@ class FullLiveObserver:
                 self.page.screenshot(path=str(shot),animations="disabled",timeout=8000)
                 result["screenshot"]={"file":shot.name,"sha256":digest(shot.read_bytes())}
             except Exception as e:result["screenshot_error"]=type(e).__name__
+            # Capture the test's bounded public fixture expectation without changing the assertion.
+            tb=exc.__traceback__
+            while tb is not None:
+                frame=tb.tb_frame
+                if Path(frame.f_code.co_filename).name=="test_greenfield_product.py" and tb.tb_lineno==2064:
+                    local=frame.f_locals
+                    rec=local.get("erec",{})
+                    result["extension_fixture"]={"source_id":local.get("sid"),"source_ccn":local.get("ecc"),"shard":local.get("esh"),"expected_rows":min(25,len(rec.get("rows",[])))}
+                tb=tb.tb_next
             result["pending"]=[{k:v for k,v in x.items() if k!="_response"} for x in self.pending.values()]
             result["recent_requests"]=list(self.tail)
             # Rehash only completed public responses from the bounded tail, and
@@ -187,30 +197,30 @@ class FullLiveObserver:
         except Exception as e:
             print("OBSERVER_CAPTURE_SECONDARY_ERROR",type(e).__name__,flush=True)
 
-MARKER = "4c34901a6c34a5f078811b76088ea145a1e0c19506ddd9a3f3cff344c69a861e"
-DEPLOYED = "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330"
+MARKER = "6aad6a3e2c714655f8b07c1cd3355a2719cfa5ec3ded82a2d147f1d82a59f438"
+DEPLOYED = "92153e341e6c2c1fa30af28330fa8487fb20c527"
 
 def unpack(archive, root):
     # Exact independently rehashed public Pages tar; no private data or source acquisition.
     require(archive.stat().st_size == 715642880, "exact sealed tar size")
     with archive.open("rb") as stream:
         require(hashlib.file_digest(stream, "sha256").hexdigest() ==
-                "a34f5fb8e24db6bafb3aa16da9f19227c33337f2c81849ac18faa27ed4e65dd1",
+                "d1b6f89eb05c5044eeade44ccd9efb2edf3f3197fa803a43ccbeeef3749fb2c3",
                 "exact sealed tar digest")
     with tarfile.open(archive) as t:
         members = t.getmembers()
         require(len(members) == 3818 and sum(m.isfile() for m in members) == 3762
                 and sum(m.isdir() for m in members) == 56
-                and sum(m.size for m in members) == 712716719, "exact sealed inventory")
+                and sum(m.size for m in members) == 712717005, "exact sealed inventory")
         require(all((m.isfile() or m.isdir()) and not m.name.startswith("/")
                     and ".." not in Path(m.name).parts for m in members), "sealed paths")
         t.extractall(root, filter="data")
     raw = (root / "regulatory-delivery.json").read_bytes()
     require(digest(raw) == MARKER, "exact deployed marker")
     d = json.loads(raw)
-    require(d["source_commit"] == DEPLOYED and d["workflow_run"] == "47750739857"
+    require(d["source_commit"] == DEPLOYED and d["workflow_run"] == "47780881084"
             and d["source_observations"] == 4526547
-            and d["runtime_manifest_sha256"] == "9c5ee05a32af6edbbc9daae6ed969d78aafbf27192d429e2d4b0ebae846682bf", "exact deployed scope")
+            and d["runtime_manifest_sha256"] == "16336fab9ab163fd59bce2f06aa52cdcb00b0c5c46636ee3fdd2e28faf8c6b90", "exact deployed scope")
     require(sum(p.is_file() for p in root.rglob("*")) == 3762, "sealed file population")
 
 def main():

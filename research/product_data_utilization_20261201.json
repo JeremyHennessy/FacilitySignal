@@ -4583,5 +4583,92 @@
     "root_cause_established": false,
     "overall": "OPEN",
     "next": "Qualify and consolidate observer evidence without re-running a now-passing unchanged gate or claiming original job passed. Advance keyboard access to clinical original-field table using existing qualified nursing table approach after reviewing exact renderer/fixtures. Preserve source holds, prior recovery and original failure; then permitted original regulatory fields and historical archive utilization."
+  },
+  "spending_shard_503_recovery_20261207": {
+    "status": "LIVE_INTERMITTENT_FAILURE_OBSERVED_REMEDIATION_CANDIDATE",
+    "deployed_commit": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "prior_scoped_acceptance": 47757185154,
+    "successor_head": "541fa0677fd3bbac218e8198c824eec1c654fd82",
+    "successor_run": 47765651437,
+    "artifact": {
+      "id": 16037250926,
+      "bytes": 81770904,
+      "sha256": "49ee29d75adb9dbf3d7bd045c42be0667f474e5bde144ee75241391798d4b4d2"
+    },
+    "verified_widths": [
+      390,
+      768,
+      1024
+    ],
+    "failure": {
+      "width": 1440,
+      "route": "hospital-final-catalog?kind=remaining-spending-claim&state=",
+      "dataset_id": "nrth-mfg3",
+      "path": "web/cms-hospital-remaining-structured/shards/remaining-spending-claim-matched-VA.json",
+      "http_503": 1,
+      "http_200": 2125,
+      "pending": 0,
+      "dom_ready": "error",
+      "screenshot_inspected": true
+    },
+    "candidate": {
+      "branch": "fix/spending-shard-503-recovery-20261207",
+      "js_sha256": "58455ddf2a92c3c6f9f6ff6b99f49a8a93b622dd14f1b3ee1179f492849eeac0",
+      "html_sha256": "2f66c3c3558728494e8b71be923a3b6f86f3b8e20409c1707df953e0bb8491e5",
+      "test_blob": "a95a81e293df22e77a1b65ef7939ed0e57867120",
+      "scope": "One same-pin retry on spending shard 503, no data change; persistent 503/404/corrupt controls."
+    },
+    "overall": "OPEN",
+    "new_public_admission": 0,
+    "next": "Exact qualification and guarded live acceptance; no unchanged observer rerun."
+  },
+  "spending_recovery_actual_gate_20261207": {
+    "status": "DEPLOYED_NOT_ACCEPTED",
+    "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "run": 47780881084,
+    "live_job": 146510752125,
+    "qualification_prepare_deploy": "success",
+    "provenance_and_manifests": "success",
+    "prior_scoped_acceptance": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "partial": {
+      "screenshots": 325,
+      "crc_size_equal": 322,
+      "differing_pairs_inspected": 3,
+      "widths": [
+        390,
+        768
+      ]
+    },
+    "failure": {
+      "script": "scripts/test_greenfield_product.py",
+      "line": 2064,
+      "width": 768,
+      "likely_source": "FS-029",
+      "likely_source_ccn": "39L576",
+      "likely_shard": "FS-029-26",
+      "expected_rows": 2,
+      "actual_count": null,
+      "root_cause": "unknown"
+    },
+    "artifacts": [
+      {
+        "id": 16045010034,
+        "bytes": 22714937,
+        "sha256": "c037b58e44f464f447537024b01c60ff51224065c88abfb406dc3e4c0bf1f579"
+      },
+      {
+        "id": 16043927972,
+        "bytes": 256915452,
+        "sha256": "c60a13cb5b476241e568c35e530c5c01f4520ca23339d9c1cf0d110fc6221ada"
+      },
+      {
+        "id": 16044375873,
+        "bytes": 65875262,
+        "sha256": "383fb366f1a57262584bfc6770ec807105938a575d2de664340906319dbff0cb"
+      }
+    ],
+    "next": "Exact read-only instrumented observer with original assertion and failure row/fixture state; no main move.",
+    "overall": "OPEN",
+    "new_public_admission": 0
   }
 }
