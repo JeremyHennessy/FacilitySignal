@@ -4382,5 +4382,33 @@
     "new_public_observations": 0,
     "qualification": "Existing seven-width exact field/CSV tests plus metadata layout and padding assertions; exact restored runtime candidate gate; independent screenshot review before promotion.",
     "open": "Keyboard focus/scroll access, full historical source and migration completeness, actual production acceptance."
+  },
+  "clinical_detail_narrow_pin_correction_20261207": {
+    "status": "ORIGINAL_HEAD_FAILED_SUCCESSOR_REQUIRES_QUALIFICATION",
+    "original_head": "8008c8091ac873e4aebeed1a3b685f82894d99d7",
+    "base_main": "ad36419438fc63aca004618964af916f4ee4962d",
+    "accepted_serving": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "failed_runs": [
+      47737094602,
+      47737094608
+    ],
+    "passing_original_runs": [
+      47737094579,
+      47737094591
+    ],
+    "failure": "Private view style pin requires requalification",
+    "private_style_digest": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d1f25f31a8c30a8802eee512",
+    "restored_artifact": 16024774038,
+    "restored_sha256": "170b228b5c4f050fbba17d60aa5613e4ed2adc57cda6bff4a45cb001a1849c86",
+    "baseline_artifact": 16012538099,
+    "baseline_sha256": "6e04c66d70b4f571ae25d52258821cba007e524b2ea0e51118071cd5dc38f707",
+    "canonical_png_pairs": 1616,
+    "crc_size_matches": 1595,
+    "clinical_pairs_inspected": 35,
+    "other_differing_regions_inspected": 16,
+    "scope": "Original candidate visual review only. No changes to public CSS/JS/data in corrective successor; private style guard retained.",
+    "next": "Requalify exact successor and independently inspect assets/screenshots before promotion; keyboard access open.",
+    "new_public_observations": 0,
+    "overall": "OPEN"
   }
 }
