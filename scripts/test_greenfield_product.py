@@ -1078,6 +1078,64 @@ try:
                 old_output=list(reader)
             assert len(old_output)==40 and {(r["state"],r["ccn"]) for r in old_output}==az_members
             capture("organization-affiliation-export")
+            # Native group regulatory report: independent pinned shard oracle, full scope export and report navigation.
+            page.get_by_role("link",name="Investigate regulatory evidence",exact=True).click();ready("organizations")
+            report=page.locator("#organization-regulatory-report[data-ready=true]")
+            assert report.count()==1
+            families=["survey_dates","health_citations","fire_citations","survey_summary","penalties"]
+            def group_report(scope):
+                selected={k for k in chain_members if not scope or k[0]==scope}
+                source_counts={}
+                for st,ccn in selected:
+                    bucket=st+"-"+str(sum(ord(c) for c in ccn)%8)
+                    pin=regmanifest["shards"][bucket]
+                    raw=(regroot/"shards"/(bucket+".json")).read_bytes()
+                    assert len(raw)==pin["bytes"] and hashlib.sha256(raw).hexdigest()==pin["sha256"]
+                    obs=json.loads(raw)["records"][ccn]
+                    source_counts[(st,ccn)]={s:len(obs[s]) for s in families}
+                expected={s:(sum(v[s]>0 for v in source_counts.values()),sum(v[s]==0 for v in source_counts.values()),sum(v[s] for v in source_counts.values())) for s in families}
+                report=page.locator("#organization-regulatory-report[data-ready=true]")
+                assert report.count()==1
+                summary=report.locator("#organization-regulatory-summary tbody tr")
+                assert summary.count()==5
+                for i,s in enumerate(families):
+                    a,b,c=expected[s];cells=summary.nth(i).locator("td")
+                    assert cells.nth(1).inner_text()==f"{a:,} of {len(selected):,}"
+                    assert cells.nth(2).inner_text()==f"{b:,}" and cells.nth(3).inner_text()==f"{c:,}"
+                for label,filename in [("Export regulatory summary (CSV)","facilitysignal-organization-regulatory-summary-507.csv"),("Export member regulatory evidence (CSV)","facilitysignal-organization-regulatory-members-507.csv")]:
+                    with page.expect_download() as dl:report.get_by_role("button",name=label,exact=True).click()
+                    assert dl.value.suggested_filename==filename
+                    with open(dl.value.path(),newline="",encoding="utf-8") as f:out=list(csv.DictReader(f))
+                    assert len(out)==(5 if "summary" in filename else len(selected)*5)
+                    for r in out:
+                        s=r["regulatory_family"];p=regmanifest["sources"][s]
+                        assert r["cms_chain_id"]=="507" and r["cms_group_label"]==chain_group[1]
+                        assert r["reported_jurisdiction_scope"]==(scope or "All jurisdictions") and r["source_edition"]==regmanifest["release"]
+                        assert r["national_member_records"]=="347" and int(r["scoped_member_records"])==len(selected)
+                        assert r["dataset_id"]==p["dataset"] and r["source_sha256"]==p["source_sha256"] and r["association"]==p["linkage"]
+                    if "summary" in filename:
+                        assert [r["regulatory_family"] for r in out]==families
+                        for r in out:assert tuple(int(r[k]) for k in ("members_with_matching_rows","members_without_matching_rows","historical_source_observations"))==expected[r["regulatory_family"]]
+                    else:
+                        assert {(r["reported_state"],r["ccn"],r["regulatory_family"]) for r in out}=={(st,ccn,s) for st,ccn in selected for s in families}
+                        for r in out:
+                            key=(r["reported_state"],r["ccn"]);count=source_counts[key][r["regulatory_family"]]
+                            assert int(r["historical_source_observations"])==count and r["coverage_status"]==("matching_historical_rows" if count else "no_matching_historical_rows")
+                return expected
+            assert group_report("AZ")=={"survey_dates":(40,0,407),"health_citations":(40,0,676),"fire_citations":(37,3,199),"survey_summary":(40,0,120),"penalties":(11,29,11)}
+            assert report.locator("#organization-regulatory-members tbody tr").count()==25
+            report.scroll_into_view_if_needed();capture("organization-regulatory-report")
+            if width==1440:
+                report.get_by_role("link",name="Next regulatory members",exact=True).click();ready("organizations")
+                assert report.locator("#organization-regulatory-members tbody tr").count()==15
+                report.locator("#organization-regulatory-members tbody a").first.click();ready("facility")
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("organizations")
+                assert report.locator("#organization-regulatory-members tbody tr").count()==15
+                page.goto(BASE+"#organizations?id=507&regulatory=1");ready("organizations");group_report("")
+                page.goto(BASE+"#organizations?id=507&state=AR&regulatory=1");ready("organizations")
+                assert page.locator("#organization-regulatory-report[data-ready=empty]").count()==1
+                assert page.get_by_role("button",name="Export regulatory summary (CSV)",exact=True).count()==0
+            page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             if width==1440:
                 page.goto(BASE+"#organizations?id=507");ready("organizations")
                 assert len(chain_export(""))==347
