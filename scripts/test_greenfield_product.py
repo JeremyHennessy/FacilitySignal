@@ -67,6 +67,33 @@ def entry(browser,query):
             if not args.live or attempt==29:raise
             time.sleep(5)
         finally:ctx.close()
+def arm_native_scrollend(region):
+    region.evaluate("""el => {
+        if (!("onscrollend" in el)) throw Error("native scrollend unavailable");
+        el.__fsControlEnded = false;
+        el.addEventListener("scrollend", () => { el.__fsControlEnded = true; }, {once:true});
+    }""")
+
+def await_native_scrollend(region):
+    result = region.evaluate("""el => new Promise(resolve => {
+        const start = performance.now();
+        let previous = el.scrollLeft, stable = 0;
+        function sample() {
+            const x = el.scrollLeft;
+            stable = x === previous ? stable+1 : 0;
+            previous = x;
+            if (el.__fsControlEnded && stable >= 6) {
+                resolve({ended:true, stable, x, elapsed:performance.now()-start});
+            } else if (performance.now()-start > 3000) {
+                resolve({ended:el.__fsControlEnded, stable, x, elapsed:performance.now()-start});
+            } else requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+    })""")
+    if not (result["ended"] and result["stable"] >= 6 and result["x"] > 0):
+        raise ValueError("native scroll settlement not established: "+json.dumps(result))
+    return result
+
 def clinical_original_field_keyboard(page,region,width):
     """Verify actual native focus/scroll without replacing source field or CSV checks."""
     expect(region).to_have_count(1)
@@ -80,9 +107,11 @@ def clinical_original_field_keyboard(page,region,width):
     overflow=region.evaluate("el=>el.scrollWidth>el.clientWidth+1")
     if width==390:assert overflow,"narrow clinical original fields must remain horizontally accessible"
     if overflow:
+        arm_native_scrollend(region)
         page.keyboard.press("ArrowRight")
         expect(region).not_to_have_js_property("scrollLeft",0,timeout=30000)
         assert region.evaluate("el=>el.scrollLeft>0"),(width,"clinical field keyboard scroll")
+        await_native_scrollend(region)
         region.evaluate("el=>el.scrollLeft=el.scrollWidth")
         assert region.evaluate("el=>{const r=el.getBoundingClientRect(),last=el.querySelector('thead th:last-child').getBoundingClientRect();return Math.abs(el.scrollWidth-el.clientWidth-el.scrollLeft)<=2&&last.right<=r.right+1}")
     return overflow
@@ -1039,6 +1068,110 @@ try:
             capture("portfolio")
             page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             assert page.get_by_text("40 matching source records").count()==1
+            # Separate legacy-compatible group affiliation export. Preserve existing member CSV and saves.
+            chain_raw=(ROOT/"web/nursing-chain-evidence.json").read_bytes()
+            nursing_raw=(ROOT/"web/public-directory/nursing.json").read_bytes()
+            assert hashlib.sha256(chain_raw).hexdigest()=="93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322"
+            assert hashlib.sha256(nursing_raw).hexdigest()=="36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce"
+            chain_pack=json.loads(chain_raw)
+            chain_group=next(g for g in chain_pack["groups"] if g[0]=="507")
+            chain_members={(st,ccn) for ccn,st,gid in chain_pack["members"] if gid=="507"}
+            chain_directory={(r["state"],r["ccn"]):r for r in json.loads(nursing_raw)["records"]}
+            assert chain_group[2]==len(chain_members)==347
+            def chain_export(scope):
+                selected={k for k in chain_members if not scope or k[0]==scope}
+                with page.expect_download() as dl:page.get_by_role("button",name="Export affiliation evidence (CSV)",exact=True).click()
+                assert dl.value.suggested_filename=="facilitysignal-cms-chain-507.csv"
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                    reader=csv.DictReader(f)
+                    assert reader.fieldnames==["source","release","cms_chain_id","cms_group_label","ccn","provider_name","city","state","reported_certified_beds","capacity_evidence"]
+                    output=list(reader)
+                assert len(output)==len(selected) and {(r["state"],r["ccn"]) for r in output}==selected
+                for r in output:
+                    src=chain_directory[(r["state"],r["ccn"])]
+                    literal=str(src.get("capacity") or "").strip()
+                    known=literal.isascii() and literal.isdigit() and int(literal)<=9007199254740991
+                    assert r["source"]=="CMS Care Compare nursing" and r["release"]==chain_pack["release"]
+                    assert r["cms_chain_id"]==chain_group[0] and r["cms_group_label"]==chain_group[1]
+                    assert r["provider_name"]==src["name"] and r["city"]==src["city"]
+                    assert r["reported_certified_beds"]==(str(int(literal)) if known else "")
+                    assert r["capacity_evidence"]==("reported_numeric" if known else "not_reported")
+                return selected
+            az_members=chain_export("AZ")
+            assert len(az_members)==40
+            with page.expect_download() as dl:page.get_by_role("button",name="Export matching members",exact=True).click()
+            assert dl.value.suggested_filename=="facilitysignal-provider-records.csv"
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                reader=csv.DictReader(f)
+                assert reader.fieldnames==["source","release","ccn","state","name","city","zip","reported_capacity","capacity_unit"]
+                old_output=list(reader)
+            assert len(old_output)==40 and {(r["state"],r["ccn"]) for r in old_output}==az_members
+            capture("organization-affiliation-export")
+            # Native group regulatory report: independent pinned shard oracle, full scope export and report navigation.
+            page.get_by_role("link",name="Investigate regulatory evidence",exact=True).click();ready("organizations")
+            organization_report=page.locator("#organization-regulatory-report[data-ready=true]")
+            assert organization_report.count()==1
+            families=["survey_dates","health_citations","fire_citations","survey_summary","penalties"]
+            def group_report(scope):
+                selected={k for k in chain_members if not scope or k[0]==scope}
+                source_counts={}
+                for st,ccn in selected:
+                    bucket=st+"-"+str(sum(ord(c) for c in ccn)%8)
+                    pin=regmanifest["shards"][bucket]
+                    raw=(regroot/"shards"/(bucket+".json")).read_bytes()
+                    assert len(raw)==pin["bytes"] and hashlib.sha256(raw).hexdigest()==pin["sha256"]
+                    obs=json.loads(raw)["records"][ccn]
+                    source_counts[(st,ccn)]={s:len(obs[s]) for s in families}
+                expected={s:(sum(v[s]>0 for v in source_counts.values()),sum(v[s]==0 for v in source_counts.values()),sum(v[s] for v in source_counts.values())) for s in families}
+                organization_report=page.locator("#organization-regulatory-report[data-ready=true]")
+                assert organization_report.count()==1
+                summary=organization_report.locator("#organization-regulatory-summary tbody tr")
+                assert summary.count()==5
+                for i,s in enumerate(families):
+                    a,b,c=expected[s];cells=summary.nth(i).locator("td")
+                    assert cells.nth(1).inner_text()==f"{a:,} of {len(selected):,}"
+                    assert cells.nth(2).inner_text()==f"{b:,}" and cells.nth(3).inner_text()==f"{c:,}"
+                for label,filename in [("Export regulatory summary (CSV)","facilitysignal-organization-regulatory-summary-507.csv"),("Export member regulatory evidence (CSV)","facilitysignal-organization-regulatory-members-507.csv")]:
+                    with page.expect_download() as dl:organization_report.get_by_role("button",name=label,exact=True).click()
+                    assert dl.value.suggested_filename==filename
+                    with open(dl.value.path(),newline="",encoding="utf-8") as f:out=list(csv.DictReader(f))
+                    assert len(out)==(5 if "summary" in filename else len(selected)*5)
+                    for r in out:
+                        s=r["regulatory_family"];p=regmanifest["sources"][s]
+                        assert r["cms_chain_id"]=="507" and r["cms_group_label"]==chain_group[1]
+                        assert r["reported_jurisdiction_scope"]==(scope or "All jurisdictions") and r["source_edition"]==regmanifest["release"]
+                        assert r["national_member_records"]=="347" and int(r["scoped_member_records"])==len(selected)
+                        assert r["dataset_id"]==p["dataset"] and r["source_sha256"]==p["source_sha256"] and r["association"]==p["linkage"]
+                    if "summary" in filename:
+                        assert [r["regulatory_family"] for r in out]==families
+                        for r in out:assert tuple(int(r[k]) for k in ("members_with_matching_rows","members_without_matching_rows","historical_source_observations"))==expected[r["regulatory_family"]]
+                    else:
+                        assert {(r["reported_state"],r["ccn"],r["regulatory_family"]) for r in out}=={(st,ccn,s) for st,ccn in selected for s in families}
+                        for r in out:
+                            key=(r["reported_state"],r["ccn"]);count=source_counts[key][r["regulatory_family"]]
+                            assert int(r["historical_source_observations"])==count and r["coverage_status"]==("matching_historical_rows" if count else "no_matching_historical_rows")
+                return expected
+            assert group_report("AZ")=={"survey_dates":(40,0,407),"health_citations":(40,0,676),"fire_citations":(37,3,199),"survey_summary":(40,0,120),"penalties":(11,29,11)}
+            assert organization_report.locator("#organization-regulatory-members tbody tr").count()==25
+            organization_report.scroll_into_view_if_needed();capture("organization-regulatory-report")
+            if width==1440:
+                organization_report.get_by_role("link",name="Next regulatory members",exact=True).click();ready("organizations")
+                assert organization_report.locator("#organization-regulatory-members tbody tr").count()==15
+                organization_report.locator("#organization-regulatory-members tbody a").first.click();ready("facility")
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("organizations")
+                assert organization_report.locator("#organization-regulatory-members tbody tr").count()==15
+                page.goto(BASE+"#organizations?id=507&regulatory=1");ready("organizations");group_report("")
+                page.goto(BASE+"#organizations?id=507&state=AR&regulatory=1");ready("organizations")
+                assert page.locator("#organization-regulatory-report[data-ready=empty]").count()==1
+                assert page.get_by_role("button",name="Export regulatory summary (CSV)",exact=True).count()==0
+            page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
+            if width==1440:
+                page.goto(BASE+"#organizations?id=507");ready("organizations")
+                assert len(chain_export(""))==347
+                page.goto(BASE+"#organizations?id=507&state=AR");ready("organizations")
+                assert not any(st=="AR" for st,_ in chain_members)
+                assert page.get_by_role("button",name="Export affiliation evidence (CSV)",exact=True).count()==0
+                page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             page.get_by_role("button",name="Save matching members").click()
             page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("41 saved records").count()==1

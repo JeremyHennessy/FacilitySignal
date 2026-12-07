@@ -6966,5 +6966,154 @@
     "next": "Request publisher-confirmed redacted field-level inclusion/authority mapping through official QCOR/CMS support when permitted; independently qualify exact edition crosswalk before any admission; advance admitted native date context meanwhile.",
     "new_public_rows": 0,
     "azure_writes": false
+  },
+  "organization_regulatory_live_and_historical_capacity_qualification_20261207": {
+    "as_of": "2026-12-07",
+    "status": "ORGANIZATION_LIVE_ACCEPTED_SCOPED; HISTORICAL_CANDIDATE_QUALIFIED; LEGACY_VISUAL_DISCREPANCY_OPEN",
+    "main": "ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390",
+    "guard": 47904201512,
+    "guard_jobs": {
+      "qualify": 146924561341,
+      "prepare": 146924814919,
+      "deploy": 146940009367,
+      "live": 146940511254
+    },
+    "all_guard_jobs_success": true,
+    "live": {
+      "artifact": 16101047437,
+      "bytes": 259275348,
+      "sha256": "df851702617e843ee735e4603e13ed5a9354633da16a5125c03cd9bfffc7d0ac",
+      "product_report_sha256": "6074de9035432aec7f749fd229b73c2a0d71a99cf19082448f34c622a12b956d",
+      "legacy_report_sha256": "0d10344faa7e6bde5d5785025297d2ab0cf0731b4061ebbf595129504cb98385",
+      "product_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layouts": 2555,
+      "regulatory_checks": 91,
+      "legacy_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "legacy_screen_checks": 264,
+      "legacy_normalized_screen_records_equal": 264,
+      "legacy_entry_asset_maps_equal": true,
+      "profile_table_checks_equal": 8,
+      "viewport_text_hashes_equal": 8,
+      "canonical_entry_asset_maps_equal": true,
+      "canonical_report_difference": "Only candidate_spending_503_recovery_controls intentionally differs at 1440; local 2558 layout count includes three candidate-only cases.",
+      "canonical_pngs": 1644,
+      "legacy_pngs": 756,
+      "canonical_byte_identical": 1623,
+      "legacy_byte_identical": 730,
+      "canonical_differing_regions_inspected": 21,
+      "legacy_differing_regions_inspected": 26,
+      "organization_affiliation_pngs_identical": 7,
+      "organization_regulatory_report_pngs_identical": 7,
+      "organization_report_screenshots_inspected": 7,
+      "review_scope": "Changed-region contact sheets and all seven organization report captures at reduced scale; no claim full legacy visual parity. Original fixture source/CSV/navigation assertions passed in full guard."
+    },
+    "preparation": {
+      "artifact": 16097783847,
+      "bytes": 259598107,
+      "sha256": "a31258860081bbb26289c9db25d9664bf93e2f04c7d7a864b89fba2a20b535fd",
+      "product_report_sha256": "836d79973d7892b288f33062111a75a1b79b74ea4c8316ff79788318171e8330",
+      "legacy_report_sha256": "cd92fe851acd4b3a699c67ad128e7a8c9ce951f07aebc5a4bb70b16a0db6256b",
+      "marker_sha256": "34ed360c8377cedc22cace6c74ebb972d5c163b778ce384bb7714af0077f2ef6",
+      "runtime_manifest_sha256": "eb9f30b02922c528f759054c22dd929fcd3809a12bbfa4efeab1ad33b5197772",
+      "restored_observations": 4526547,
+      "restored_shards": 3697
+    },
+    "sealed": {
+      "artifact": 16097544348,
+      "bytes": 65877919,
+      "zip_sha256": "7a83a3aebfede2cea3e0055433e9cc93a95522aa082ca9f9ac7031e4a3b60e14",
+      "tar_sha256": "05d6d5e8224716e1250bba792bb73932141b67b65c4d7e07faa10cd85b0e1c79",
+      "tar_bytes": 715642880,
+      "files": 3762,
+      "prior_artifact": 16066700766,
+      "prior_tar_sha256": "1c2cc2b45da3af0bc06aa3f14b943b4dece64b5840329f7f828b3800e674be22",
+      "exact_path_sets": true,
+      "byte_identical_files": 3759,
+      "changed_paths": [
+        "product/product.js",
+        "product/index.html",
+        "regulatory-delivery.json"
+      ],
+      "immutable_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+      "receipt_sha256": "9fbde702fbd4a42f311eaccc30b02e82b8e652cba50f7e45ed81f43c2ed4ad73"
+    },
+    "historical": {
+      "pr": 607,
+      "head": "f4689e86570b649ce94b98ee4e04ce8e119112e0",
+      "general": 47905098643,
+      "checkout": 47905098765,
+      "restored": 47905098975,
+      "all_success": true,
+      "artifact": 16100520445,
+      "bytes": 171301890,
+      "zip_sha256": "715bcebbe9a1ea64bbc16a7c96829e2e274b2137909d88260bec1994909834c1",
+      "report_sha256": "ac104c35591a89efa9ffd06b6e3862edba6517b2f28aefe3ac3559452c686f62",
+      "restored_receipt_sha256": "2267e66d397789a3a730cc07cf0869c9fc2f17cbffd3b18cd78eb07f9d91e354",
+      "restored_packs": 25,
+      "runtime_files": 3762,
+      "test_git_blob": "5228c617dc796ae56410e5c5bfab6977c6811cb4",
+      "test_sha256": "82b12e0cf3dc895b6691c1ffaa932a5c88db20db5fe3c3e5b77472729fcb4c78",
+      "layouts": 2585,
+      "canonical_pngs": 1651,
+      "baseline_common_pngs": 1644,
+      "byte_identical_pngs": 1615,
+      "changed_common_regions_inspected": 29,
+      "new_screenshots_inspected": 7,
+      "narrow_native_capture_reviewed": true,
+      "review": "Changed areas are expected new historical action/wrapping and small paint/scroll/row-shading differences; no material unrelated canonical content regression apparent. Narrow tables overflow within their wrappers; keyboard/end-column access not independently qualified. Exact browser CSV assertions passed; downloaded CSV files not separately retained or rehashed.",
+      "assets": {
+        "js": "9aff414f8af1ada66dc183e0da1aca7b854645f38dacb25a0b1ceb298fb6d6ba",
+        "html": "96596090349da7e0318abd79dca14af8afe5d3d0f4d3587d9a658891064ae815"
+      },
+      "promotion": "HELD_PENDING_TARGETED_NEW_LEGACY_VISUAL_DISCREPANCY"
+    },
+    "legacy_visual": {
+      "previous_preparation": 16067055213,
+      "previous_actual": 16094090389,
+      "previous_preparation_sha256": "05f1d3d8582103ae32c7c0ecda9fd66e72acb799145cbeecad5fa25e98fc849c",
+      "previous_actual_sha256": "75ee43737b3e4e726af9eb59624b9862e5df7bf251e5688d325d5c274e12913d",
+      "previous_and_current_preparation_legacy_equal": 742,
+      "previous_and_current_live_legacy_equal": 727,
+      "federal_lake_city": {
+        "fixture": "390-federal-lake-city-full.png",
+        "earlier_and_current_prep_sha256": "2d8b41153f68020d2be9b0b3fe64d7d3fa3327bbd9268f5ea04a50b420f453ae",
+        "current_actual_sha256": "579687ebfa633f97e3dac75ff0e243f373966dac7c240639c21d3909acab81b4",
+        "finding": "Previous off-screen full-page region already partially blank; actual latest shows more rows but lower blank region remains. Direct table, viewport and post-scroll full captures byte-identical to current preparation, all eight supplemental table checks equal."
+      },
+      "hha": {
+        "fixture": "768-hha-medicare-handoff-full.png",
+        "earlier_and_current_prep_sha256": "71be6742b0c0fe5f62ec1ec768bb204e19a0235e7d36a7062cc81db2d81721ff",
+        "current_actual_sha256": "61bcc291c2b03b373bbd2bb69571c485af8bdb70a2d34272b0b860cb22b7d877",
+        "finding": "New actual full-page capture blank evidence table region, prior actual and both preparations show rows. Renderer/data unchanged; cause not established. Do not claim live DOM missing or dismiss as paint-only until targeted direct proof."
+      },
+      "diagnostic": {
+        "pr": 570,
+        "head": "0e969d4eaabcc644175a7a92807dcf3618f9bf19",
+        "run": 47914514780,
+        "general": 47914514769,
+        "script_blob": "58253e3d3de991563cd164d955f86e5c19d55969",
+        "workflow_blob": "2012c2c0c222d55259282c978a9acc70943cc524",
+        "scope": "Exact original 768px HHA route/reload/CSV-free source assertions and full capture, local/public, ordinary/UTM entry asset checks, supplemental exact eight source-derived rows, direct table/viewport/post-scroll capture and scroll restoration. Narrow read-only diagnostic, not full acceptance."
+      }
+    },
+    "limits": [
+      "No new public release, Azure writes, direct fresh full-container listing or new source admissions in this execution.",
+      "Legacy visual discrepancies remain open; do not advance main until new HHA issue reconciled or qualified correction verified.",
+      "Historical reporting exact candidate not yet deployed; do not equate data coverage with complete commercial platform."
+    ],
+    "next": "Complete targeted HHA diagnostic, independently verify direct viewport/DOM and existing original capture evidence. If supported classify specific screenshot-only difference without masking original failure, otherwise repair first evidenced layer. Then promote exact #607 only after current baseline and gates reconciled; continue independent nursing timeline, authorized raw fields and operator/property/financial integration."
   }
 }

@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 7 — organization regulatory production scoped acceptance; historical capacity candidate qualified
+
+Exact main ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390 all four guard jobs PASS and organization reporting scoped actual accepted; legacy 768 HHA screenshot discrepancy remains open. #607 all three qualification workflows PASS, independently inspected restored candidate evidence; hold promotion until targeted #570 review and exact current baseline reconciliation. Follow the newest [guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md); preserve prior failure/recovery references, all source-use holds, original verification requirements and single custodian. Overall OPEN.
+
 ## December 7 — product completion priority reset
 
 Follow the newest December 7 priority reset in the [client guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md). Close exact active release; regulatory original-field and source-use work, connected native dossiers/organization/discovery, historical and archive utilization, end-to-end customer task acceptance. Preserve all prior owner mandates, source holds and verified release gates. Overall OPEN; no global completion percentage. Use existing custodian only.
