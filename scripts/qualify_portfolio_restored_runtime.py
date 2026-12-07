@@ -15,13 +15,15 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 MARKER="1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae"
 DEPLOYED="197a0e86cb0266516b13f21be273a44f3621375f"
-BASE_ASSETS={"product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
+BASE_ASSETS={"product/product.css":"4eb383e632f01c5db16987379b1d65b72569d827ce6a7a45d0961239a5bbdbbf",
+             "product/index.html":"ec125193c4850b5cef66300c373a2ebbbdd3fa220517ceec79981079a793c0cb",
              "product/product.js":"aa1ecb46d9a1edafd3269ebce9e88568dd75ff2b870addd5ead485affa878a60",
              "product/client.css":"2d3ebb13e18628ef8964f132b8d0d1e5d833170729024ee64b7c0de37714bbcf"}
-CANDIDATE_ASSETS={"product/index.html":"324d2cbd8c6414fd7c23df0539986862b5b648f57f33215071526bf0f14d61cd",
+CANDIDATE_ASSETS={"product/product.css":"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+                  "product/index.html":"481a6ecf0a7a7d30e9c7b373ed3f8efb8bff92589dd2a7f7c21495a357911af4",
                   "product/product.js":"2b4a5eda8b2f10b0c86b2b43938eff2b44f2b4bd505fb7dac8392c1c3c0d42d3",
                   "product/client.css":"c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582"}
-TEST_BLOB="d80e73420e39973f534bb4f50081f7921a42546e"
+TEST_BLOB="648114a1acd3ba6fe93e19b7c3e01e01c0620b6f"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -73,15 +75,13 @@ def main():
         before=inventory(root)
         require(len(before)==3762,"exact sealed inventory")
         require(all(before[k]["sha256"]==v for k,v in BASE_ASSETS.items()),"exact deployed base assets")
-        for name in ("product/product.css",):
-            require(digest((ROOT/name).read_bytes())==before[name]["sha256"],"unchanged CSS")
         for name,pin in CANDIDATE_ASSETS.items():
             raw=(ROOT/name).read_bytes()
             require(digest(raw)==pin,"exact qualified candidate asset")
             (root/name).write_bytes(raw)
         after=inventory(root)
         require(set(before)==set(after) and {k for k in before if before[k]!=after[k]}==set(CANDIDATE_ASSETS),
-                "only three intended runtime changes")
+                "only exact cumulative intended runtime changes")
         require(all((root/"web"/pack/"manifest.json").is_file()
                     for pack in ("cms-qcor-hospice","cms-qcor-hha-factual")),"full restored public packs")
         test=(ROOT/"scripts/test_greenfield_product.py").read_bytes()
