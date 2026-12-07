@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "status": "PASS_OFFLINE_EXACT_SEALED_PUBLIC_EXPORT_BYTES",
+  "as_of": "2026-12-07",
+  "reviewed_main": "cca912cb1a94412969f9fb913b1af05f529c698a",
+  "sealed_pages_artifact": {
+    "run": 47830591352,
+    "id": 16066700766,
+    "sha256": "77e51baa96ac1cdca40a81cbd53b5cbb069bc3d7cf2aa4940d25a402594f9e4d",
+    "independently_rehashed": true
+  },
+  "source_release": "2026-10-28",
+  "chain_sha256": "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+  "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+  "group_count": 612,
+  "assigned_members": 10227,
+  "unassigned_members": 4459,
+  "group_and_jurisdiction_scopes": 1949,
+  "member_rows_compared_with_repetition": 20454,
+  "legacy_csv_byte_parity": true,
+  "generic_export_header_unchanged": true,
+  "fixture": {
+    "group": "507",
+    "national": 347,
+    "AZ": 40,
+    "AR": 0
+  },
+  "candidate_product_js_sha256": "beba448e31af4ace39792ec12ebb0e1828ca4de9573d283dac08b477835b98d1",
+  "candidate_product_html_sha256": "9dd6ef49e0d1ac79454c91fe34ca62aeeabf2d67f87827222c340f1201a6af39",
+  "candidate_git_blobs": {
+    "js": "4c4d8f0d9826ca041f74d7423ea6bf8a60cb1efe",
+    "html": "25328bf35bd7b89e5d792c8afa4b2063b78746d0"
+  },
+  "limits": [
+    "Executed exact candidate CSV functions and legacy serializer against verified sealed public data in Node VM; not a browser or live test.",
+    "Local Chromium navigation to loopback failed ERR_BLOCKED_BY_ADMINISTRATOR. No browser baseline/candidate visual comparison in this session.",
+    "Existing full greenfield browser suite extended, not yet executed at commit creation.",
+    "No new source values, storage, public admission, CSS or generic export changes."
+  ],
+  "next": "Qualify exact candidate via existing general/restored 25-pack/seven-width greenfield workflows; inspect actual candidate captures, preserve existing clinical acceptance blocker, and only promote after current-main gates and independent evidence."
+}

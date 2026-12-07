@@ -1039,6 +1039,52 @@ try:
             capture("portfolio")
             page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             assert page.get_by_text("40 matching source records").count()==1
+            # Separate legacy-compatible group affiliation export. Preserve existing member CSV and saves.
+            chain_raw=(ROOT/"web/nursing-chain-evidence.json").read_bytes()
+            nursing_raw=(ROOT/"web/public-directory/nursing.json").read_bytes()
+            assert hashlib.sha256(chain_raw).hexdigest()=="93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322"
+            assert hashlib.sha256(nursing_raw).hexdigest()=="36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce"
+            chain_pack=json.loads(chain_raw)
+            chain_group=next(g for g in chain_pack["groups"] if g[0]=="507")
+            chain_members={(st,ccn) for ccn,st,gid in chain_pack["members"] if gid=="507"}
+            chain_directory={(r["state"],r["ccn"]):r for r in json.loads(nursing_raw)["records"]}
+            assert chain_group[2]==len(chain_members)==347
+            def chain_export(scope):
+                selected={k for k in chain_members if not scope or k[0]==scope}
+                with page.expect_download() as dl:page.get_by_role("button",name="Export affiliation evidence (CSV)",exact=True).click()
+                assert dl.value.suggested_filename=="facilitysignal-cms-chain-507.csv"
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                    reader=csv.DictReader(f)
+                    assert reader.fieldnames==["source","release","cms_chain_id","cms_group_label","ccn","provider_name","city","state","reported_certified_beds","capacity_evidence"]
+                    output=list(reader)
+                assert len(output)==len(selected) and {(r["state"],r["ccn"]) for r in output}==selected
+                for r in output:
+                    src=chain_directory[(r["state"],r["ccn"])]
+                    literal=str(src.get("capacity") or "").strip()
+                    known=literal.isascii() and literal.isdigit() and int(literal)<=9007199254740991
+                    assert r["source"]=="CMS Care Compare nursing" and r["release"]==chain_pack["release"]
+                    assert r["cms_chain_id"]==chain_group[0] and r["cms_group_label"]==chain_group[1]
+                    assert r["provider_name"]==src["name"] and r["city"]==src["city"]
+                    assert r["reported_certified_beds"]==(str(int(literal)) if known else "")
+                    assert r["capacity_evidence"]==("reported_numeric" if known else "not_reported")
+                return selected
+            az_members=chain_export("AZ")
+            assert len(az_members)==40
+            with page.expect_download() as dl:page.get_by_role("button",name="Export matching members",exact=True).click()
+            assert dl.value.suggested_filename=="facilitysignal-provider-records.csv"
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                reader=csv.DictReader(f)
+                assert reader.fieldnames==["source","release","ccn","state","name","city","zip","reported_capacity","capacity_unit"]
+                old_output=list(reader)
+            assert len(old_output)==40 and {(r["state"],r["ccn"]) for r in old_output}==az_members
+            capture("organization-affiliation-export")
+            if width==1440:
+                page.goto(BASE+"#organizations?id=507");ready("organizations")
+                assert len(chain_export(""))==347
+                page.goto(BASE+"#organizations?id=507&state=AR");ready("organizations")
+                assert not any(st=="AR" for st,_ in chain_members)
+                assert page.get_by_role("button",name="Export affiliation evidence (CSV)",exact=True).count()==0
+                page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             page.get_by_role("button",name="Save matching members").click()
             page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("41 saved records").count()==1
