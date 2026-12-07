@@ -1,0 +1,128 @@
+{
+  "format_version": 1,
+  "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE_NOT_CONTINUOUS_GUARD",
+  "as_of": "2026-12-07",
+  "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+  "prior_continuous_scoped_recovery": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+  "original_guard": {
+    "run": 47780881084,
+    "job": 146510752125,
+    "status": "FAILED_RETAINED",
+    "failure": "row count assertion at 768px, cause unknown"
+  },
+  "observer_pr": 570,
+  "exact_test_blobs": {
+    "product": "a95a81e293df22e77a1b65ef7939ed0e57867120",
+    "legacy": "1dd43d7e0026b2668a681002feabfb86d55d951b"
+  },
+  "marker_sha256": "6aad6a3e2c714655f8b07c1cd3355a2719cfa5ec3ded82a2d147f1d82a59f438",
+  "runtime_manifest_sha256": "16336fab9ab163fd59bce2f06aa52cdcb00b0c5c46636ee3fdd2e28faf8c6b90",
+  "artifacts": [
+    {
+      "id": 16043927972,
+      "bytes": 256915452,
+      "sha256": "c60a13cb5b476241e568c35e530c5c01f4520ca23339d9c1cf0d110fc6221ada"
+    },
+    {
+      "id": 16046844815,
+      "bytes": 250574569,
+      "sha256": "7346d0c808a0c9a8b98a956509c6d598e2a11fefae731410cf21676c6d0e751d"
+    },
+    {
+      "id": 16051730430,
+      "bytes": 2352129,
+      "sha256": "a2f908e624e274a59487a81af8606fae84fe0856b90b2c4673df53aeee21dc0d"
+    },
+    {
+      "id": 16056131623,
+      "bytes": 3706806,
+      "sha256": "3870a69598ead1ec520be0b7bbae12e578f3383f6e6567001ebfc3623fd70ef1"
+    }
+  ],
+  "independent_rehash_bytes": 513548956,
+  "canonical": {
+    "run": 47791774369,
+    "product_pass": true,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "http_200": 14006,
+    "ordinary_utm_warm": true,
+    "report_sha256": "1362cdd0b7d0ddb5b4cb5fac0d07ba3df8b610651f0e16a3f5593feb4a51aa6b",
+    "legacy_failure": "fire_ordinary_entry response body unavailable; original cause unknown"
+  },
+  "legacy": {
+    "preparation_report_sha256": "820c08e7850b93e81035facf4da6d8a46ad4cac1739d15a14e02ec719bec38ce",
+    "prepared_screen_records": 264,
+    "original_run_pngs": 720,
+    "original_run_completed_case_records_not_emitted": true,
+    "fire_run": 47800901040,
+    "fire_cases": 2,
+    "fire_pngs": 6,
+    "remaining_run": 47811972891,
+    "remaining_job": 146604413527,
+    "remaining_head": "f07836a1b135eb95b0185ee40a63d74fe0e584dc",
+    "remaining_general": 47811973014,
+    "remaining_cases": 14,
+    "remaining_pngs": 30,
+    "remaining_json_sha256": "88c8db0a4f48aa077c7979f69ace279c3ae03b4ef6d29c5e127eacf8b0e04449",
+    "all_16_targeted_results_exact_equal_preparation_after_url_normalization": true,
+    "matched_prepared_record_indices": [
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263
+    ],
+    "expected_pngs": 756,
+    "union_pngs": 756,
+    "union_duplicates": 0,
+    "missing": 0,
+    "extra": 0,
+    "byte_identical_pngs": 730,
+    "different_pngs": 26,
+    "new_remaining_byte_identical": 28,
+    "new_remaining_different": 2,
+    "new_remaining_inspected_reduced_scale": 30,
+    "new_remaining_differences": [
+      {
+        "file": "1440-water-pathway-ordinary.png",
+        "changed_rgb_pixels": 14
+      },
+      {
+        "file": "1440-water-pathway-utm.png",
+        "changed_rgb_pixels": 14
+      }
+    ],
+    "continuous_aggregate_report_present": false
+  },
+  "public_packs": 25,
+  "public_observations": 4526547,
+  "verified_private_packs": 33,
+  "private_observations": 5003097,
+  "source_admission_change": false,
+  "limitations": [
+    "This is bounded actual coverage assembled from exact-source independent executions, not a passing original guard or a newly emitted continuous 264-case aggregate report. First 248 legacy cases are evidenced by unchanged sequential control flow reaching the failing fire entry and screenshot inventory, not by recovered per-case results.",
+    "Both original intermittent failures remain unexplained. Legacy framing/paint differences and full canonical migration remain OPEN.",
+    "The earlier e1cf677 scoped instrumented acceptance remains a recovery reference. No new source or field admission."
+  ]
+}
