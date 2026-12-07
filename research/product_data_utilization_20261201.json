@@ -7364,5 +7364,58 @@
       "No fresh Azure inventory, new public admission, original field recovery or exact event identity"
     ],
     "next": "Hold main until 47936424634 actual verification and independent review, reconcile #605 with latest exact main, continue original nursing source fields and source-use holds; no duplicate candidates."
+  },
+  "nursing_correction_context_population_20261207": {
+    "status": "PASS_AGGREGATE_PARTITION_ONLY",
+    "artifact_id": 16113347044,
+    "zip_sha256": "03233adda54938b416dcab3ada91f072a21e59006edac8ac31fbd12fb7848077",
+    "marker_sha256": "72679bb01e9dcde0a15c835b40f638adc16a2b1f018ef481a6ba22c5e776cf34",
+    "manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "source_commit": "8660176252e2f03a2df827c244a39f90d50a6b41",
+    "edition": "2026-10-28",
+    "provider_records": 14686,
+    "shards": 415,
+    "source_rows": {
+      "fire_citations": 200387,
+      "health_citations": 418682,
+      "penalties": 15007,
+      "survey_dates": 148956,
+      "survey_summary": 43931
+    },
+    "results": {
+      "fire_citations": {
+        "correction_vs_survey": {
+          "after_survey": 194191,
+          "before_survey": 3200,
+          "missing_or_invalid_correction_date": 1636,
+          "same_day": 1360
+        },
+        "date_state_mismatch": 0,
+        "after_release": 119,
+        "unmapped_wording_evidence": 3830,
+        "wording_evidence_date_state_combinations": 18
+      },
+      "health_citations": {
+        "correction_vs_survey": {
+          "after_survey": 409391,
+          "before_survey": 5377,
+          "missing_or_invalid_correction_date": 2610,
+          "same_day": 1304
+        },
+        "date_state_mismatch": 0,
+        "after_release": 9,
+        "unmapped_wording_evidence": 2263,
+        "wording_evidence_date_state_combinations": 14
+      }
+    },
+    "scope": "Aggregate transcription of independently executed read-only audit against sealed artifact. No raw recovery, event linkage, verified remediation or current compliance. Preserve original wording and dates, including blank, before-survey and after-release.",
+    "guard": {
+      "run": 47936424634,
+      "qualify": "success",
+      "prepare": "success",
+      "deploy": "success",
+      "live": "in_progress"
+    },
+    "next": "After active guard, qualify separate optional correction-date roles in existing native date context, preserving original survey-date axes and CSV row identities, no automatic event association. Independently inspect live evidence. Continue authorized raw-field recovery and held-family admission."
   }
 }
