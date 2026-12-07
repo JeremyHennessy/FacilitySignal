@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.event.pull_request.head.ref == 'ui/clinical-detail-narrow-20261207'
+    if: github.event.pull_request.head.ref == 'fix/spending-shard-503-recovery-20261207'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
