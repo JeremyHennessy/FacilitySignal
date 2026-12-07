@@ -5656,5 +5656,175 @@
       "No fresh Azure audit or source recovery."
     ],
     "next": "Independently inspect full restored candidate result and compare same-runtime screenshots, retain clinical exact-main acceptance dependency; continue exact organization bookmark/return and regulatory permitted-field work."
+  },
+  "nursing_organization_regulatory_association_20261207": {
+    "aggregate_checks": {
+      "fire_citations": {
+        "exact_provider_count_mismatches": 0,
+        "groups": 13909,
+        "observations": 200387,
+        "unmatched_aggregate_groups": 0
+      },
+      "health_citations": {
+        "exact_provider_count_mismatches": 0,
+        "groups": 14624,
+        "observations": 418682,
+        "unmatched_aggregate_groups": 0
+      }
+    },
+    "assigned": 10227,
+    "assigned_coverage": {
+      "fire_citations": {
+        "members_with_rows": 9728,
+        "members_without_rows": 499,
+        "source_observations": 141524
+      },
+      "health_citations": {
+        "members_with_rows": 10200,
+        "members_without_rows": 27,
+        "source_observations": 311394
+      },
+      "penalties": {
+        "members_with_rows": 4885,
+        "members_without_rows": 5342,
+        "source_observations": 10890
+      },
+      "survey_dates": {
+        "members_with_rows": 10227,
+        "members_without_rows": 0,
+        "source_observations": 108282
+      },
+      "survey_summary": {
+        "members_with_rows": 10227,
+        "members_without_rows": 0,
+        "source_observations": 30628
+      }
+    },
+    "edition": "2026-10-28",
+    "families": [
+      "fire_citations",
+      "health_citations",
+      "penalties",
+      "survey_dates",
+      "survey_summary"
+    ],
+    "group_507_AZ": {
+      "members": 40,
+      "regulatory": {
+        "fire_citations": {
+          "members_with_rows": 37,
+          "members_without_rows": 3,
+          "source_observations": 199
+        },
+        "health_citations": {
+          "members_with_rows": 40,
+          "members_without_rows": 0,
+          "source_observations": 676
+        },
+        "penalties": {
+          "members_with_rows": 11,
+          "members_without_rows": 29,
+          "source_observations": 11
+        },
+        "survey_dates": {
+          "members_with_rows": 40,
+          "members_without_rows": 0,
+          "source_observations": 407
+        },
+        "survey_summary": {
+          "members_with_rows": 40,
+          "members_without_rows": 0,
+          "source_observations": 120
+        }
+      }
+    },
+    "groups": 612,
+    "limits": [
+      "No new data publication or live qualification.",
+      "Members without source rows are missing matching historical evidence, not proven zero violations or no inspections.",
+      "Separate source observations cannot be summed as unique inspections or current risk.",
+      "Reported group membership is not legal or property ownership."
+    ],
+    "national_and_state_scopes": 1949,
+    "providers": 14686,
+    "scope_metrics_sha256": "ea7751bee768b29251b071be4d8f16271a65c02f9bad6fd17d4480cf64d8b4d3",
+    "sealed_tar_sha256": "1c2cc2b45da3af0bc06aa3f14b943b4dece64b5840329f7f828b3800e674be22",
+    "sealed_zip_sha256": "77e51baa96ac1cdca40a81cbd53b5cbb069bc3d7cf2aa4940d25a402594f9e4d",
+    "shards_verified": 415,
+    "source_pins": {
+      "web/cms-nursing-regulatory/manifest.json": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "web/nursing-chain-evidence.json": "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+      "web/public-directory/nursing-fire.json": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+      "web/public-directory/nursing-health.json": "34d86813b4abc6bc6453dbb1cbacec847a0d1d330e0a5de1e622b39f7f4e2707",
+      "web/public-directory/nursing.json": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce"
+    },
+    "source_totals": {
+      "fire_citations": 200387,
+      "health_citations": 418682,
+      "penalties": 15007,
+      "survey_dates": 148956,
+      "survey_summary": 43931
+    },
+    "status": "PASS_OFFLINE_PUBLIC_SOURCE_ASSOCIATION",
+    "unassigned": 4459,
+    "unassigned_coverage": {
+      "fire_citations": {
+        "members_with_rows": 4181,
+        "members_without_rows": 278,
+        "source_observations": 58863
+      },
+      "health_citations": {
+        "members_with_rows": 4424,
+        "members_without_rows": 35,
+        "source_observations": 107288
+      },
+      "penalties": {
+        "members_with_rows": 1840,
+        "members_without_rows": 2619,
+        "source_observations": 4117
+      },
+      "survey_dates": {
+        "members_with_rows": 4459,
+        "members_without_rows": 0,
+        "source_observations": 40674
+      },
+      "survey_summary": {
+        "members_with_rows": 4459,
+        "members_without_rows": 0,
+        "source_observations": 13303
+      }
+    },
+    "reviewed_main": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "workflow_run": 47830591352,
+    "sealed_artifact_id": 16066700766,
+    "script": "research/audit_nursing_organization_regulatory_20261207.py",
+    "script_git_blob": "ddc2b6e6f85c70e95218c9763c466ddf1832329d",
+    "receipt": "research/nursing_organization_regulatory_association_20261207.json",
+    "receipt_git_blob": "31f3c7116ea5adea988a135c80457023e843b6c2",
+    "clinical_actual_failure_preserved": {
+      "run": 47830591352,
+      "observed_scroll_left": 4
+    },
+    "organization_restored_failure": {
+      "pr": 606,
+      "head": "f3e8d0380139b1586ddff11aa31a5c64f9c100f3",
+      "run": 47868743556,
+      "job": 146802077640,
+      "artifact": 16082367503,
+      "zip_bytes": 8611097,
+      "zip_sha256": "e8c336ad180071c667c883389d7603fb929c86877e9a1b84bc8e4fc8b020a9de",
+      "screenshots": 131,
+      "restored_files": 3762,
+      "restored_packs": 25,
+      "observed_scroll_left": 4,
+      "fixture": "imaging-hospital",
+      "status": "FAILED; no full candidate acceptance"
+    },
+    "diagnostic": {
+      "pr": 570,
+      "head": "ea2f8960322f9131309c55d1dda76d3f4b8c27d9",
+      "status": "Corrected extraction AST boundary and warm entry context; remote workflow not observed at checkpoint, not qualified"
+    },
+    "next": "Advance exact diagnostic to execution; no unchanged full rerun. Use qualified membership/regulatory association for additive native organization due-diligence report with per-family coverage, exact regional scope, member drill-down and export. Stage only after checking active candidate and gate dependencies. No new public admission. D01 and nursing-portfolios migration remain partial."
   }
 }
