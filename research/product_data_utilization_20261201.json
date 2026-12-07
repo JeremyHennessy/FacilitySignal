@@ -4813,5 +4813,349 @@
       "No freshly enumerated hospital catalog count; JS shell only from web reader.",
       "Overall OPEN, no completion percentage or source-use grant."
     ]
+  },
+  "nursing_omitted_original_field_archive_trace_20261207": {
+    "status": "STATIC_PINNED_ARCHIVE_SCHEMA_AND_FIELD_PROFILE_TRACE",
+    "as_of": "2026-12-07",
+    "source_commit": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "source_profile": {
+      "path": "research/care_compare_citations_raw_field_profiles_20261126.json",
+      "git_blob": "cd719426e681d6c90173727e6b11766a712960dd",
+      "qualification_run": 45822384234
+    },
+    "source_lock": {
+      "path": "research/snapshot_release_20261125.json",
+      "git_blob": "9162fbdcc3ee591b63429df3279cdf11a8ddf125"
+    },
+    "known_archive": {
+      "release": "bootstrap-45845760984-1",
+      "database_sha256": "138ad57c3719fe63895eeaff702c04b51107fe1cf6dc4daf403a554985a1f033",
+      "schema_git_blob": "5c88493e855e5cfcce1e27d1ba162c5c35e18110",
+      "archive_writer_git_blob": "4e0866be4493ed1b8670db9da0aa38b8e6b56d86",
+      "scope": "Normalized findings table lacks all 12 omitted original columns per family. National writer archives qualified SQLite and tracked JSON, not original CSV. Prior raw lexical profile proves original presence/missingness, not retained literals. No fresh Blob enumeration or readback; cannot rule out another authorized exact-source object."
+    },
+    "families": [
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "edition": "2026-10-28",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "source_bytes": 165372053,
+        "rows": 418682,
+        "fields": [
+          {
+            "ordinal": 3,
+            "field": "Provider Address",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 4,
+            "field": "City/Town",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 6,
+            "field": "ZIP Code",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 8,
+            "field": "Survey Footnote",
+            "profile_states": {
+              "blank": 418488,
+              "other_nonblank": 194
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 17,
+            "field": "Inspection Cycle",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 18,
+            "field": "Standard Deficiency",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 19,
+            "field": "Complaint Deficiency",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 20,
+            "field": "Infection Control Inspection Deficiency",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 21,
+            "field": "Citation under IDR",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 22,
+            "field": "Citation under IIDR",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 23,
+            "field": "Location",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 24,
+            "field": "Processing Date",
+            "profile_states": {
+              "other_nonblank": 418682
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          }
+        ]
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "edition": "2026-10-28",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "source_bytes": 69355711,
+        "rows": 200387,
+        "fields": [
+          {
+            "ordinal": 3,
+            "field": "Provider Address",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 4,
+            "field": "City/Town",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 6,
+            "field": "ZIP Code",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 12,
+            "field": "Tag Version",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 17,
+            "field": "Inspection Cycle",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 18,
+            "field": "Standard Deficiency",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 19,
+            "field": "Complaint Deficiency",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 20,
+            "field": "Infection Control Inspection Deficiency",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 21,
+            "field": "Citation under IDR",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 22,
+            "field": "Citation under IIDR",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 23,
+            "field": "Location",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          },
+          {
+            "ordinal": 24,
+            "field": "Processing Date",
+            "profile_states": {
+              "other_nonblank": 200387
+            },
+            "known_normalized_findings_storage": "NOT_RETAINED_AS_ORIGINAL_COLUMN",
+            "public_projection": "NOT_ADMITTED",
+            "semantic_use": "REVIEW_REQUIRED",
+            "exact_raw_archive_elsewhere": "UNESTABLISHED",
+            "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+          }
+        ]
+      }
+    ],
+    "omitted_field_pairs": 24,
+    "source_rows": 619069,
+    "blank_original_cells": 418488,
+    "nonblank_original_cells": 7010340,
+    "limits": [
+      "No original literal reconstruction from hashes, directory context or other editions.",
+      "Prior CMS 403 hold remains. No publisher call, Azure write or public admission.",
+      "Check exact source edition object list and completion receipts for raw CSV bytes, then independently verify checksum and field reuse; if absent advance permitted regulatory history."
+    ],
+    "next": "Review exact authorized source-edition records for these two SHA256 values against 20261203 prefix audit; do not repeat publisher 403. If no exact raw payload is evidenced, advance existing admitted regulatory history/organization integration."
   }
 }
