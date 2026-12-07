@@ -1,5 +1,10 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 7 — qualified clinical keyboard candidate promotion
+
+Current main cca912cb1a94412969f9fb913b1af05f529c698a; exact candidate qualified and guarded production 47830591352 active. Follow newest guide/status; preserve exact prior composite actual acceptance and recovery refs. Do not move main during gate. Public and private scope unchanged. Overall OPEN.
+
+
 ## December 7 — composite scoped actual acceptance and clinical keyboard candidate
 
 Follow current guide and rolling status. #603 exact deployed source 92153e341e6c2c1fa30af28330fa8487fb20c527 scoped composite actual evidence reconciled; original failed continuous guard and missing original aggregate legacy report remain explicit. Current clinical original-field keyboard candidate is isolated and unqualified. No new publication, data, or infrastructure. Preserve all owner mandates and recovery references; overall OPEN.

@@ -4756,5 +4756,21 @@
     "test_blob": "cadcd89333a6edd8826bad2623c413e45273ef94",
     "css_unchanged": true,
     "source_change": false
+  },
+  "clinical_original_field_keyboard_qualified_20261207": {
+    "status": "EXACT_CANDIDATE_QUALIFIED_MERGED_GUARDED_LIVE_PENDING",
+    "pr": 604,
+    "candidate": "f32a21eed5b489f17c733caad962cb941f0e807a",
+    "merged": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "receipt": "research/clinical_original_field_keyboard_qualified_20261207.json",
+    "runs": {
+      "general": 47825565802,
+      "restored": 47825565668,
+      "greenfield": 47825565980
+    },
+    "guard_run": 47830591352,
+    "actual_acceptance": false,
+    "new_source_fields": 0,
+    "publication_change": false
   }
 }
