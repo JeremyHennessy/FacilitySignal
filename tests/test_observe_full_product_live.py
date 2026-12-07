@@ -46,6 +46,15 @@ class InstrumentationTests(unittest.TestCase):
         self.assertEqual(m.public_path(m.BASE+"web/cms-test/shards/AK.json?v=123"),"web/cms-test/shards/AK.json")
         self.assertIsNone(m.public_path("https://example.org/x"))
         self.assertIsNone(m.public_path(m.BASE+"../private"))
+    def test_exact_remaining_legacy_plan(self):
+        raw=(m.ROOT/"scripts/verify_pages_live_visual.py").read_bytes()
+        plan=m.legacy_remaining_plan(raw)
+        self.assertEqual(len(plan),14)
+        self.assertEqual(len(set(plan)),14)
+        self.assertEqual([n for q,n in plan if not q],list(m.LEGACY_ENTRIES[5:]))
+        self.assertEqual([n for q,n in plan if q],[n for n in m.LEGACY_ENTRIES if n!="fire_ordinary_entry"])
+        with self.assertRaises(ValueError):
+            m.legacy_remaining_plan(raw+b"\n# changed")
     def test_actual_exact_source_instrumentable(self):
         raw=(m.ROOT/"scripts/test_greenfield_product.py").read_bytes()
         self.assertEqual(m.git_blob(raw),m.PRODUCT_TEST_BLOB)

@@ -4706,5 +4706,31 @@
     "next": "Target original legacy fire assertions with failure diagnostics; no full acceptance or main move",
     "new_public_admission": 0,
     "overall": "OPEN"
+  },
+  "legacy_fire_targeted_actual_20261207": {
+    "status": "TARGETED_LEGACY_FIRE_PASS_REMAINING_ENTRIES_OPEN",
+    "deployed_commit": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "observer_head": "e2262eef03d9f658c7eba429d9a91aca2e01ca61",
+    "run": 47800901040,
+    "general_run": 47800900921,
+    "artifact": {
+      "id": 16051730430,
+      "bytes": 2352129,
+      "sha256": "a2f908e624e274a59487a81af8606fae84fe0856b90b2c4673df53aeee21dc0d"
+    },
+    "fire_cases": 2,
+    "matched_groups_each": 175,
+    "browser_asset_maps_equal": true,
+    "legacy_pngs_new": 6,
+    "legacy_pngs_new_crc_size_equal_preparation": 6,
+    "legacy_pngs_new_inspected": 6,
+    "legacy_png_union": 726,
+    "legacy_png_expected": 756,
+    "legacy_png_missing": 30,
+    "original_redirect_error_reproduced": false,
+    "root_cause": "unknown",
+    "next": "Exact original 14 outstanding independent entry cases, 1440 ordinary last five and UTM nine excluding fire; no unchanged full repeat, full legacy report remains missing.",
+    "new_public_admission": 0,
+    "overall": "OPEN"
   }
 }

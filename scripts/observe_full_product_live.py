@@ -278,11 +278,100 @@ def legacy_fire_diagnostic(legacy):
     require(all(c["status"]=="PASS" for c in result["cases"]), "legacy fire diagnostic failed")
 
 
+# The prior partial observer and the fire-only diagnostic collectively captured
+# 726 of the 756 prepared legacy PNGs. Execute only the 14 remaining
+# independent entry functions in the original order, with their original contexts.
+LEGACY_ENTRIES = (
+    "water_benchmark_entry", "county_reference_entry", "minnesota_industry_entry",
+    "irf_ordinary_entry", "fire_ordinary_entry", "hospice_zip_entry",
+    "hha_zip_service_entry", "water_pathway_entry", "sprinkler_policy_entry",
+    "dialysis_combined_entry",
+)
+
+def legacy_remaining_plan(raw):
+    require(git_blob(raw) == LEGACY_TEST_BLOB, "exact legacy test")
+    tree = ast.parse(raw)
+    run = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "run")
+    loops = [n for n in ast.walk(run) if isinstance(n, ast.For) and
+             isinstance(n.target, ast.Name) and n.target.id == "query"]
+    require(len(loops) == 1, "exact original query loop")
+    loop = loops[0]
+    require(ast.literal_eval(loop.iter) == ("", "?utm_source=chatgpt.com"), "exact original query order")
+    require(len(loop.body) == 20, "ten exact context pairs")
+    for i, name in enumerate(LEGACY_ENTRIES):
+        ctx, guard = loop.body[2*i:2*i+2]
+        require(isinstance(ctx, ast.Assign) and len(ctx.targets) == 1 and
+                isinstance(ctx.targets[0], ast.Name), "exact context assignment")
+        var = ctx.targets[0].id
+        require(ast.unparse(ctx.value) == "browser.new_context(viewport={'width': width, 'height': 900})",
+                "exact original context")
+        require(isinstance(guard, ast.Try) and not guard.handlers and not guard.orelse and
+                len(guard.body) == len(guard.finalbody) == 1 and
+                ast.unparse(guard.body[0]) == f"results.append({name}({var}, base, width, query))" and
+                ast.unparse(guard.finalbody[0]) == f"{var}.close()", "exact original entry action")
+    return [("", n) for n in LEGACY_ENTRIES[5:]] + [
+        ("?utm_source=chatgpt.com", n) for n in LEGACY_ENTRIES if n != "fire_ordinary_entry"]
+
+def legacy_remaining_diagnostic(legacy):
+    from scripts import verify_pages_live_visual as original
+    from playwright.sync_api import sync_playwright
+    plan = legacy_remaining_plan(legacy.read_bytes())
+    report = {"scope": "1440 outstanding legacy ordinary/UTM entry assertions only",
+              "deployed_commit": DEPLOYED, "legacy_blob": LEGACY_TEST_BLOB,
+              "prior_partial_run": 47791774369, "fire_only_run": 47800901040,
+              "cases": []}
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+        try:
+            for query, name in plan:
+                context = browser.new_context(viewport={"width":1440,"height":900})
+                case = {"query":query, "function":name}
+                report["cases"].append(case)
+                try:
+                    case["result"] = getattr(original, name)(context, BASE, 1440, query)
+                    case["status"] = "PASS"
+                except Exception as exc:
+                    case.update(status="FAIL", error_type=type(exc).__name__, error=str(exc)[:1000])
+                    tb = exc.__traceback__
+                    while tb is not None:
+                        if tb.tb_frame.f_code.co_name == name:
+                            local = tb.tb_frame.f_locals
+                            case.update(line=tb.tb_lineno, visit=local.get("visit"),
+                                        address=local.get("address"), expected_sha256=local.get("expected"))
+                            responses = local.get("seen", [])
+                            if isinstance(responses, list):
+                                case["responses"] = []
+                                for res in responses[-12:]:
+                                    item = {"status":res.status, "path":public_path(res.url)}
+                                    case["responses"].append(item)
+                                    try:
+                                        if res.status == 200:
+                                            item["sha256"] = digest(res.body())
+                                    except Exception as capture_error:
+                                        item["capture_error"] = type(capture_error).__name__
+                            try:
+                                shot = OUT / ("legacy-remaining-" + name + ("-utm" if query else "-ordinary") + ".png")
+                                local["page"].screenshot(path=str(shot), animations="disabled", timeout=8000)
+                                case["screenshot_sha256"] = digest(shot.read_bytes())
+                            except Exception as capture_error:
+                                case["capture_error"] = type(capture_error).__name__
+                        tb = tb.tb_next
+                finally:
+                    context.close()
+                    (OUT/"legacy-remaining-diagnostic.json").write_text(json.dumps(report,indent=2)+"\n")
+        finally:
+            browser.close()
+    require(len(report["cases"]) == 14 and all(c["status"]=="PASS" for c in report["cases"]),
+            "outstanding legacy entry diagnostic failed")
+
+
 def main():
     # Browser-only dependencies belong to executable diagnostics, not pure unit-test imports.
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sealed",type=Path,required=True)
-    p.add_argument("--legacy-fire-only",action="store_true")
+    modes=p.add_mutually_exclusive_group()
+    modes.add_argument("--legacy-fire-only",action="store_true")
+    modes.add_argument("--legacy-remaining-only",action="store_true")
     args=p.parse_args()
     product=ROOT/"scripts/test_greenfield_product.py"
     legacy=ROOT/"scripts/verify_pages_live_visual.py"
@@ -303,6 +392,10 @@ def main():
             for name in ("index.html","product/index.html","product/product.js","product/product.css","product/client.css","web/pages.js","web/pages.css"):
                 require(digest((sealed/name).read_bytes())==digest((ROOT/name).read_bytes()),"checkout versus sealed asset parity")
             (OUT/"observer-report.json").write_text(json.dumps(report,indent=2)+"\n")
+            if args.legacy_remaining_only:
+                legacy_remaining_diagnostic(legacy)
+                report["status"]="REMAINING_LEGACY_DIAGNOSTIC_PASS"
+                return
             if args.legacy_fire_only:
                 legacy_fire_diagnostic(legacy)
                 report["status"]="DIAGNOSTIC_ONLY_PASS"
