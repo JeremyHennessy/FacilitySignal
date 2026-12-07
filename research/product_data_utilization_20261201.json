@@ -5157,5 +5157,119 @@
       "Check exact source edition object list and completion receipts for raw CSV bytes, then independently verify checksum and field reuse; if absent advance permitted regulatory history."
     ],
     "next": "Review exact authorized source-edition records for these two SHA256 values against 20261203 prefix audit; do not repeat publisher 403. If no exact raw payload is evidenced, advance existing admitted regulatory history/organization integration."
+  },
+  "nursing_original_field_archive_inventory_reconciliation_20261207": {
+    "status": "BOUNDED_ARCHIVE_EVIDENCE_NO_EXACT_STANDALONE_RAW_CSV_EVIDENCED",
+    "as_of": "2026-12-07",
+    "reviewed_main": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "previous_evidence_head": "347feca8360d7b7d145bc1957ea60e216816ed15",
+    "scope": "Historical authorized-prefix audit and bounded later private edition overlay; no fresh Azure access or raw payload audit.",
+    "target_sources": [
+      {
+        "source": "nursing-health",
+        "edition": "2026-10-28",
+        "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "bytes": 165372053,
+        "rows": 418682,
+        "exact_hash_matches_in_historical_190": 0,
+        "exact_hash_matches_in_eight_edition_overlay": 0,
+        "normalized_national_projection": "RETAINED; 12 original fields per source not retained as columns",
+        "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+      },
+      {
+        "source": "nursing-fire",
+        "edition": "2026-10-28",
+        "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "bytes": 69355711,
+        "rows": 200387,
+        "exact_hash_matches_in_historical_190": 0,
+        "exact_hash_matches_in_eight_edition_overlay": 0,
+        "normalized_national_projection": "RETAINED; 12 original fields per source not retained as columns",
+        "raw_recovery": "BLOCKED_PENDING_AUTHORIZED_EXACT_BYTES"
+      }
+    ],
+    "metadata_artifact": {
+      "run": 47142675490,
+      "id": 15744139692,
+      "bytes": 19119,
+      "sha256": "fefe518ff4d91c2780721d221d983de69f6ce1ea66eb9ecca48d75025fefd144",
+      "json_member": "current-prefix-audit.json",
+      "json_bytes": 95058,
+      "json_sha256": "2c139c14972252e216a553b55e4298ee0dc427d584145d1893ccdf7e7b1ed64b",
+      "source_editions": 190,
+      "complete_receipt_metadata_matches": 190
+    },
+    "utilization_artifact": {
+      "run": 47380559141,
+      "id": 15863184514,
+      "bytes": 62921,
+      "sha256": "e77ae898bbed0ed89c4b827efe5d87520b55fda851e01638d128da83807d45b1",
+      "json_member": "current-archive-utilization.json",
+      "json_bytes": 1437553,
+      "json_sha256": "b8a6afdd4579213ef27adee10c1f60b95645be645774d1e848c1a06e8a146be2",
+      "source_editions": 190
+    },
+    "both_artifact_and_json_hashes_recomputed": true,
+    "exact_key_hash_set_equal": true,
+    "overlay": {
+      "path": "research/qcor_eight_family_source_use_review_20261204.json",
+      "git_blob": "c36a536d1929d5058d48c60b4921b78fdf2203f0",
+      "additional_selected_editions": 8,
+      "distinct_bounded_union": 198,
+      "exact_target_hash_matches": 0,
+      "all_eight_public_holds_preserved": true
+    },
+    "historical_storage": {
+      "national": {
+        "release": "bootstrap-45845760984-1",
+        "payload_files": 63,
+        "payload_bytes": 923646425,
+        "database_bytes": 906149888,
+        "non_database_payload_bytes": 17496537,
+        "receipt_run": 45847538263
+      },
+      "extension": {
+        "release": "extension-45847822268-1",
+        "payload_files": 3,
+        "payload_bytes": 107804429,
+        "database_bytes": 107786240,
+        "non_database_payload_bytes": 18189
+      },
+      "unclassified": {
+        "objects": 2,
+        "bytes": 13916
+      },
+      "source_release_member_names": [
+        "projection.sqlite3",
+        "audit.json"
+      ],
+      "national_writer_git_blob": "4e0866be4493ed1b8670db9da0aa38b8e6b56d86",
+      "interpretation": "Neither original standalone uncompressed CSV can fit in national non-database payload, extension non-database payload or the two unclassified objects by aggregate byte bound. Writer restricts national members to normalized database, audit and tracked JSON; recognized source receipts restrict payload to projection and audit. This does not rule out embedded/compressed material, other authorized storage, or later unreviewed objects. Source hashes in projections are provenance, not raw file presence."
+    },
+    "clinical_failed_actual_artifact": {
+      "run": 47830591352,
+      "job": 146682845924,
+      "id": 16066713253,
+      "bytes": 25227550,
+      "sha256": "043387d282b5018e9dc7d20444e55e4f588d123fecac6d3751e5ebbca225da42",
+      "independently_rehashed": true,
+      "pngs": 363,
+      "by_width": {
+        "390": 233,
+        "768": 130
+      },
+      "representative_screenshots_inspected": [
+        "390-clinical-detail-imaging-hospital.png",
+        "768-clinical-detail-complications-hospital.png",
+        "390-clinical-research-imaging-hospital.png"
+      ],
+      "limitation": "Partial screenshots at reduced scale only; 768 imaging detail not captured; no independent prepared comparison or full seven-width live acceptance; failed assertion cause remains unknown."
+    },
+    "limits": [
+      "No original literals recovered; no source download or fresh Azure listing/readback.",
+      "No publication admission or live acceptance; no change to tests or app.",
+      "Previously verified public 25/private 33 scopes remain distinct; no duplicate source acquisition."
+    ],
+    "next": "Do not repeat historical inventory comparison or unchanged CMS 403 request. Seek a new legitimate exact publisher-edition route or authorized private raw artifact/retention evidence; keep 24 omitted field pairs explicitly blocked until exact source hash and field reuse are qualified. In parallel advance admitted regulatory timeline or exact reported nursing chain affiliation, using existing source evidence. Target the existing clinical 768 diagnostic without relaxing assertions."
   }
 }
