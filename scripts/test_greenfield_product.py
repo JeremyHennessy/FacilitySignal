@@ -67,6 +67,33 @@ def entry(browser,query):
             if not args.live or attempt==29:raise
             time.sleep(5)
         finally:ctx.close()
+def arm_native_scrollend(region):
+    region.evaluate("""el => {
+        if (!("onscrollend" in el)) throw Error("native scrollend unavailable");
+        el.__fsControlEnded = false;
+        el.addEventListener("scrollend", () => { el.__fsControlEnded = true; }, {once:true});
+    }""")
+
+def await_native_scrollend(region):
+    result = region.evaluate("""el => new Promise(resolve => {
+        const start = performance.now();
+        let previous = el.scrollLeft, stable = 0;
+        function sample() {
+            const x = el.scrollLeft;
+            stable = x === previous ? stable+1 : 0;
+            previous = x;
+            if (el.__fsControlEnded && stable >= 6) {
+                resolve({ended:true, stable, x, elapsed:performance.now()-start});
+            } else if (performance.now()-start > 3000) {
+                resolve({ended:el.__fsControlEnded, stable, x, elapsed:performance.now()-start});
+            } else requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+    })""")
+    if not (result["ended"] and result["stable"] >= 6 and result["x"] > 0):
+        raise ValueError("native scroll settlement not established: "+json.dumps(result))
+    return result
+
 def clinical_original_field_keyboard(page,region,width):
     """Verify actual native focus/scroll without replacing source field or CSV checks."""
     expect(region).to_have_count(1)
@@ -80,9 +107,11 @@ def clinical_original_field_keyboard(page,region,width):
     overflow=region.evaluate("el=>el.scrollWidth>el.clientWidth+1")
     if width==390:assert overflow,"narrow clinical original fields must remain horizontally accessible"
     if overflow:
+        arm_native_scrollend(region)
         page.keyboard.press("ArrowRight")
         expect(region).not_to_have_js_property("scrollLeft",0,timeout=30000)
         assert region.evaluate("el=>el.scrollLeft>0"),(width,"clinical field keyboard scroll")
+        await_native_scrollend(region)
         region.evaluate("el=>el.scrollLeft=el.scrollWidth")
         assert region.evaluate("el=>{const r=el.getBoundingClientRect(),last=el.querySelector('thead th:last-child').getBoundingClientRect();return Math.abs(el.scrollWidth-el.clientWidth-el.scrollLeft)<=2&&last.right<=r.right+1}")
     return overflow
