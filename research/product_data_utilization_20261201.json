@@ -6039,5 +6039,134 @@
       "capability": "D01 PARTIAL"
     },
     "next": "Reconcile exact controls; no main promotion or public admission before required gates."
+  },
+  "clinical_scroll_settlement_qualification_20261207": {
+    "status": "TARGETED_SCROLL_SETTLEMENT_PASS; FULL_SUCCESSOR_ACCEPTANCE_OUTSTANDING",
+    "as_of": "2026-12-07",
+    "reviewed_main": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "clinical": {
+      "control_head": "b233cccd0f79fe6f004dcefecaf7cb01358ca438",
+      "control_run": 47880520434,
+      "artifact": 16086507929,
+      "zip_bytes": 4521665,
+      "zip_sha256": "9bc9f5ab779f8ae2efdc67e0baa4efad3d0e4f248ad1a06a2932743d22b87f62",
+      "report_sha256": "dd35cd671707fe1c3a55eb88f5ec35e8057f5f023139304ba9b9caa45c95390c",
+      "scenarios": 16,
+      "passed": 16,
+      "failed": 0,
+      "clinical_category_interactions": 80,
+      "unexpected_post_focusout_scroll": 0,
+      "page_errors": 0,
+      "exact_asset_maps": 16,
+      "verified_clinical_shards": 290,
+      "pngs": 96,
+      "previous_targeted_artifact": 16082199358,
+      "previous_passed": 12,
+      "previous_failed": 4,
+      "same_named_byte_identical_pngs": 28,
+      "changed_pngs": 57,
+      "new_pngs": 11,
+      "review": "All 68 changed/new control screenshots inspected at reduced scale in three contact sheets; no full seven-width same-runtime or release-level visual parity claim.",
+      "control": "Native scrollend event plus six stable animation frames, bounded at three seconds; retain original focus, positive keyboard scroll, endpoint geometry, strict zero reset, source and CSV assertions.",
+      "scope": "Exact sealed local and public 390/768 ordinary/UTM fresh/warm; all five original dossier clinical categories. Diagnostic only, not full original acceptance.",
+      "successor_head": "9157d93bc3f39b296773ae88351f4056467d4633",
+      "observer_blob": "983878830cccfb11c0bf28ff6807ca8e2bcc0d59",
+      "workflow_blob": "208ce79b69469312efa96de1df4f2a2422b665a9",
+      "original_product_test_blob": "cadcd89333a6edd8826bad2623c413e45273ef94",
+      "original_legacy_test_blob": "1dd43d7e0026b2668a681002feabfb86d55d951b",
+      "successor_run": 47889372169,
+      "original_failed_actual_run": 47830591352
+    },
+    "organization": {
+      "previous_head": "172f9f680f55ea21edf96e4695dcba0ac8c3bc03",
+      "checkout_run": 47880418132,
+      "checkout_artifact": 16087904988,
+      "checkout_zip_bytes": 166400998,
+      "checkout_zip_sha256": "340ad51b0211679e6e2298f8afcc580c00e78a2b67438a62cc30a9f8868cd97e",
+      "report_sha256": "7bca0c8b4ba056d2fd5cc910eeb83d2ea699128445edb671fb6021f8934a007f",
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layout_checks": 2510,
+      "pngs": 1600,
+      "new_report_screenshots_inspected": 7,
+      "review": "All seven new organization report captures inspected at reduced scale. Checkout-only qualification, not same-runtime full restored visual parity.",
+      "failed_restored_run": 47880418122,
+      "failed_restored_artifact": 16087213158,
+      "failed_restored_zip_bytes": 8725833,
+      "failed_restored_zip_sha256": "dc24009cd8aadac9d558d5f7e8bf521184a83ef49605eff011b56d8e2f373875",
+      "failed_restored_pngs": 134,
+      "failed_restored_files": 3762,
+      "failed_restored_public_packs": 25,
+      "failed_restored_fixture": "timely-hospital",
+      "observed_scroll_left": 4,
+      "expected_scroll_left": 0,
+      "successor_head": "bfe1db670464770f82cc04f15d39f4b3a08b8a3e",
+      "original_test_blob": "f5717aa345681ab6468112036554eb53bde455c2",
+      "test_blob": "8621a2a433075cbfa69390ba406fc10a553174f8",
+      "restored_runner_blob": "d9626b5b2e89beddd8dcd25351ed50708c4e343b",
+      "product_js_sha256": "d3c2637cd68508ff99be38019472b741406eaa6c75daa5935dce714c91a706ec",
+      "product_html_sha256": "4e2bd03374d386dc1f2429b795d7ab615db2753ba090c4588940226fd37c6a9d",
+      "successor_restored_run": 47889064211,
+      "successor_checkout_run": 47889064214,
+      "successor_general_run": 47889064234,
+      "change": "Only exact tested clinical synchronization helpers/calls and restored test blob pin; product assets, data and original assertions unchanged. Previous helper recovered byte-for-byte after removing two inserted calls."
+    },
+    "observed_successor_workflows": [
+      {
+        "scope": "deployed_full_live",
+        "head": "9157d93bc3f39b296773ae88351f4056467d4633",
+        "runs": [
+          {
+            "id": 47889372169,
+            "name": "FacilitySignal instrumented full read-only live acceptance",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 47889372030,
+            "name": "FacilitySignal verification",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "scope": "organization",
+        "head": "bfe1db670464770f82cc04f15d39f4b3a08b8a3e",
+        "runs": [
+          {
+            "id": 47889064211,
+            "name": "FacilitySignal canonical directory full restored runtime candidate",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 47889064214,
+            "name": "FacilitySignal greenfield product candidate",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 47889064234,
+            "name": "FacilitySignal verification",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "Original full actual failure and failed restored evidence preserved. Targeted control PASS does not close complete production acceptance.",
+      "No fresh Azure inventory, source acquisition, publication admission, product design change or main promotion in this slice.",
+      "New report offline test script not available in current local mounted files; do not claim it has been preserved."
+    ],
+    "next": "Complete exact #570 full actual and #606 restored/checkout verification, independently reconcile reports and changed/screenshot parity, resolve any first evidenced failure without speculative UI changes, then expected-head guarded promotion only when qualified. Continue independent admitted regulatory/organization/financial/historical work if gates remain blocked. Preserve all eight admission holds and 24 original field pairs awaiting authorized exact bytes."
   }
 }
