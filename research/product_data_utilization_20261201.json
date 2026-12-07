@@ -6893,5 +6893,78 @@
     "node_check_path": "research/check_nursing_organization_historical_capacity_20261207.mjs",
     "node_check_git_blob": "fe512b8bd71020c95e3223517affd9a74a21427f",
     "reproduce": "Run the #607 audit script on exact sealed ZIP artifact 16066700766 in an isolated directory with --stage <directory> and redirect stdout to <directory>/audit.json. Extract helper.js verbatim from candidate product.js beginning at // Historical report evidence for the selected 2026 reported affiliation cohort. through just before async function organizations(. Verify helper SHA256 0baa60c180f5a307b837aba8e53c43b070b1620ffd6987e2b1681c346f1927a6. Copy the exact check_nursing_organization_historical_capacity_20261207.mjs to <directory>/check.mjs and execute node. Expected oracle hash and five negative controls are in the receipt."
+  },
+  "qcor_iqies_authority_event_identity_contract_20261207": {
+    "stage": "PUBLISHER_SYSTEM_SEMANTICS_QUALIFIED_DOCUMENTATION_ONLY_PUBLIC_HOLD",
+    "as_of": "2026-12-07",
+    "main": "ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390",
+    "guard": {
+      "run": 47904201512,
+      "qualify": "success",
+      "prepare": "success",
+      "deploy": "success",
+      "live": "in_progress"
+    },
+    "capacity_candidate": {
+      "pr": 607,
+      "head": "f4689e86570b649ce94b98ee4e04ce8e119112e0",
+      "runs": [
+        47905098643,
+        47905098765,
+        47905098975
+      ],
+      "reported_conclusions": "success",
+      "independent_artifact_review": "pending"
+    },
+    "sources": [
+      {
+        "url": "https://qtso.cms.gov/system/files/qtso/iQIES%20AO%20Survey%20User%20Manual%20v1.0_0.pdf",
+        "version": "1.0 2026-11-05",
+        "visually_checked_printed_pages": [
+          5,
+          8,
+          11,
+          14
+        ],
+        "findings": "AO/CMS role access; source-provided AO Survey ID, category, dates, deficiency level and multiple correction methods including self-attestation or follow-up survey are distinct. No public extract crosswalk."
+      },
+      {
+        "url": "https://qtso.cms.gov/system/files/qtso/S%20and%20C%20User%20Manual%20-%20Manage%20a%20Survey%20v2.9%20FINAL%2010.30.26_508.pdf",
+        "version": "2.9 2026-10-30",
+        "visually_checked_printed_pages": [
+          26,
+          28
+        ],
+        "text_only_printed_pages": [
+          27,
+          29
+        ],
+        "findings": "Generated health and life-safety survey IDs encode type and visit sequence. Linked health/LSC surveys share a prefix; ASC closure requires associated building and completed LSC survey according to current manual. Page 29 screenshot unavailable, text read only. No historical workbook namespace equivalence or authority inference."
+      }
+    ],
+    "held_families": {
+      "icf_iid": 385707,
+      "asc": 61524,
+      "all_eight": 476550
+    },
+    "minimum_requested_crosswalk": [
+      "exact QCOR extract edition/hash and inclusion criteria",
+      "original provider category and provider identifier namespace",
+      "literal source event ID and survey completion date",
+      "publisher-confirmed ASPEN/iQIES/AO ID namespace or explicit mapping",
+      "conducting authority class SA/AO/CMS/other/unknown and documented event-level basis",
+      "explicit linked survey/revisit identifiers when available",
+      "separate source field release eligibility including AO exclusions",
+      "explicit correction method/date and approved status if separately releasable"
+    ],
+    "negative_rules": [
+      "Never parse legacy or AO identifiers as generated iQIES IDs without publisher-confirmed namespace",
+      "same prefix/date or tag does not prove identical event, physical property or conducting authority",
+      "a correction date or method is not current compliance, approved plan or verified revisit",
+      "do not seek restricted HARP access or retain staff/patient/intake identities"
+    ],
+    "next": "Request publisher-confirmed redacted field-level inclusion/authority mapping through official QCOR/CMS support when permitted; independently qualify exact edition crosswalk before any admission; advance admitted native date context meanwhile.",
+    "new_public_rows": 0,
+    "azure_writes": false
   }
 }
