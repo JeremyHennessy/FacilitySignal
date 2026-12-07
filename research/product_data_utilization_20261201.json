@@ -7164,5 +7164,36 @@
       "status": "MERGED_NOT_LIVE_ACCEPTED"
     },
     "next": "Hold exact main until guarded actual acceptance. Advance independent admitted nursing date-context dossier slice with literal date references and source-specific rows, zero inferred inspection-event joins. Preserve earlier release receipts and all eight family holds and missing 24 original-field pairs. No fresh Azure inventory or public admission."
+  },
+  "nursing_date_context_projection_contract_20261207": {
+    "stage": "SYNTHETIC_MODEL_CONTRACT_PASS_NATIVE_OPEN",
+    "source_commit": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+    "product_blob": "4812657eb949597f22eee6d60fc129e3e85cba2a",
+    "receipt": "research/nursing_date_context_projection_contract_20261207.json",
+    "script": "research/check_nursing_date_context_projection_20261207.mjs",
+    "prior_population_audit": "research/nursing_regulatory_date_context_20261207.json",
+    "routes": [
+      "facility:nursing-regulatory-history"
+    ],
+    "families": [
+      "fire_citations",
+      "health_citations",
+      "penalties",
+      "survey_dates",
+      "survey_summary"
+    ],
+    "synthetic_tests": [
+      "date ordering and strict Gregorian validation",
+      "zero one multiple compatible date candidates",
+      "repeated finding rows preserve distinct immutable positions",
+      "summary two date roles remain one source row with two references",
+      "missing and invalid dates are distinct and preserved literally",
+      "penalty and correction dates never become linked survey events",
+      "lossless projection reference partition and no source mutation",
+      "empty facility and malformed inputs fail closed"
+    ],
+    "source_admission_change": false,
+    "limitations": "Synthetic source-row projection only; not a population rerun, native renderer, CSV or production qualification. A summary row may appear under two date roles; each reference retains family, one-based position, date field and literal. Penalties never become surveys; reported correction dates are not verified remediation. Exact provider/edition/pack identity must be added by caller. No event joins, source admission or Azure writes.",
+    "next": "Run model against exact sealed source population, independently reconcile counts and then add optional native dossier date-group view with exact source-specific drill-down and CSV. Preserve existing source-specific filters, bookmarks and exports."
   }
 }
