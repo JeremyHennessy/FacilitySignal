@@ -1013,5 +1013,71 @@
         "Source freshness, independent actual release acceptance and operations"
       ]
     }
+  },
+  "canonical_hospice_zip_directory_20261205": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "capability": "C01",
+    "branch": "ui/canonical-directory-hospice-zip-20261205",
+    "dataset": "95rg-2usp",
+    "publication": "Previously public-admitted exact historical community ZIP projection; no new source admission",
+    "source_fields": [
+      {
+        "field": "records[reported_CCN]",
+        "workflow": "Pinned unique hospice-directory CCN match; no property linkage"
+      },
+      {
+        "field": "matched distinct historical ZIP count",
+        "workflow": "Native threshold, filtered table, matching and current-page evidence CSV"
+      },
+      {
+        "field": "publisher_release, dataset, source_sha256, payload_sha256",
+        "workflow": "Conditional source-qualified CSV lineage"
+      }
+    ],
+    "source_observations": 278274,
+    "matched_provider_records": 5790,
+    "unmatched_provider_records": 680,
+    "qualified_distinct_provider_zip_rows": 258138,
+    "qualification_fixture": {
+      "threshold": 96,
+      "expected_matching_records": 578
+    },
+    "next": "Diagnostic 8b7b6abf4a8ed2c51e444f457870e397ea4d5a96 failed runs 47505277643/47505277749; candidate explicit header semantics only. Preserve source/field mapping as candidate, role gate, exact row/CSV parity and visual review before qualification.",
+    "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+    "failed_runs": [
+      47500323759,
+      47500323729
+    ],
+    "historical_status": "HEADER_SEMANTICS_CORRECTIVE_CANDIDATE_UNQUALIFIED",
+    "live_acceptance": {
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "deployed_commit": "b7a14a9ea2ac5bb6d68817598a3a383a940bca51",
+      "tested_head": "32ec07459dec47f04041f23c4b013070ec449121",
+      "run_id": 47515119423,
+      "live_job": 145665507371,
+      "artifact_id": 15931863192,
+      "artifact_sha256": "5a51573c4e32d83b486ae00da5bf4c9c018491751deb0b906fc8d4fc2c53a905",
+      "preparation_artifact_id": 15931418107,
+      "preparation_sha256": "10b642523558701b11d13fb911120fb66428dc691b2625ae9d137326981bf796",
+      "baseline_artifact_id": 15920878236,
+      "baseline_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+      "product_report_sha256": "ad50a8ca553953952089c7aa867359ccabe4744c044dcaed8de1fedb2c0c1ae8",
+      "legacy_report_sha256": "8ded2fc95249acf7a612648f462e8376ab2690479a4d62258e1b66f904a9db88",
+      "marker_sha256": "0b0ec5e0c41b4d3ec7734f245ab4b2ba1c69f784f5a82d98d484f83f054c3b4f",
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "ordinary_utm_warm_asset_parity": true,
+      "layout_checks": 2286,
+      "legacy_screens": 264,
+      "visual_review": "All 43 preparation and 48 previous-live differing screenshot-region pairs and 14 dedicated actual hospice results captures inspected at reduced scale. 2230/2273 and 2211/2259 common PNGs match CRC/size respectively; 14 new, none missing vs baseline. No material unintended canonical regression apparent; 390px horizontal table scrolling, filter input not in dedicated captures. Legacy 390 HHA blank table paint, 1440 dialysis card and 390/768 portfolio footer capture differences remain open. Sealed Pages tar not independently rehashed.",
+      "scope": "Previously public-admitted historical hospice ZIP threshold, exact matching source records, conditional rich CSV, canonical query/pagination; not current service territory, complete legacy parity or new publication."
+    }
   }
 }

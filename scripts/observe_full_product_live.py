@@ -15,14 +15,15 @@ import re
 import subprocess
 import sys
 import tempfile
+import tarfile
 import time
 import traceback
 from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCT_TEST_BLOB = "fdda4150b07062c45b96a0188ff35d091037097d"
-LEGACY_TEST_BLOB = "3464cacdbf1a39463296e65cb91072a1f08a3b3a"
+PRODUCT_TEST_BLOB = "648114a1acd3ba6fe93e19b7c3e01e01c0620b6f"
+LEGACY_TEST_BLOB = "1dd43d7e0026b2668a681002feabfb86d55d951b"
 BASE = "https://jeremyhennessy.github.io/FacilitySignal/"
 OUT = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "full-live-observer"
 TAIL = 256
@@ -186,9 +187,34 @@ class FullLiveObserver:
         except Exception as e:
             print("OBSERVER_CAPTURE_SECONDARY_ERROR",type(e).__name__,flush=True)
 
+MARKER = "4c34901a6c34a5f078811b76088ea145a1e0c19506ddd9a3f3cff344c69a861e"
+DEPLOYED = "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330"
+
+def unpack(archive, root):
+    # Exact independently rehashed public Pages tar; no private data or source acquisition.
+    require(archive.stat().st_size == 715642880, "exact sealed tar size")
+    with archive.open("rb") as stream:
+        require(hashlib.file_digest(stream, "sha256").hexdigest() ==
+                "a34f5fb8e24db6bafb3aa16da9f19227c33337f2c81849ac18faa27ed4e65dd1",
+                "exact sealed tar digest")
+    with tarfile.open(archive) as t:
+        members = t.getmembers()
+        require(len(members) == 3818 and sum(m.isfile() for m in members) == 3762
+                and sum(m.isdir() for m in members) == 56
+                and sum(m.size for m in members) == 712716719, "exact sealed inventory")
+        require(all((m.isfile() or m.isdir()) and not m.name.startswith("/")
+                    and ".." not in Path(m.name).parts for m in members), "sealed paths")
+        t.extractall(root, filter="data")
+    raw = (root / "regulatory-delivery.json").read_bytes()
+    require(digest(raw) == MARKER, "exact deployed marker")
+    d = json.loads(raw)
+    require(d["source_commit"] == DEPLOYED and d["workflow_run"] == "47750739857"
+            and d["source_observations"] == 4526547
+            and d["runtime_manifest_sha256"] == "9c5ee05a32af6edbbc9daae6ed969d78aafbf27192d429e2d4b0ebae846682bf", "exact deployed scope")
+    require(sum(p.is_file() for p in root.rglob("*")) == 3762, "sealed file population")
+
 def main():
     # Browser-only dependencies belong to executable diagnostics, not pure unit-test imports.
-    from scripts.diagnose_vha_national_catalog_readiness import unpack, MARKER, DEPLOYED
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sealed",type=Path,required=True)
     args=p.parse_args()

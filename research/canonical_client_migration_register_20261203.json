@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-05",
   "canonical": "/FacilitySignal/product/",
   "visual_baseline": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
   "candidate": "5581166310403ada8b80a63089cae74afc67fac2",
@@ -19,19 +19,629 @@
       "legacy": "advanced",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Exact legacy filter and export parity"
+      "gap": "Exact legacy filter and export parity; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN. Historical hospice ZIP threshold and scoped conditional CSV now live accepted; full legacy parity remains open. Explicit LTCH/IRF advanced bookmark imports now scoped live accepted; full legacy parity remains OPEN. Explicit NY/PA nursing fire bookmark imports scoped live accepted; national order and full legacy parity OPEN.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      },
+      "pending_selection_candidate": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
+        "branch": "ui/canonical-directory-selection-20261205"
+      },
+      "directory_selection_live_acceptance": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory page selection, clear, save and compare (two-record browser fixture), canonical return to filtered page; 25-record page fixture. Legacy query/order/bookmark and full comparison parity remain open.",
+        "deployed_commit": "1e4c4aa2607a49aac32063de32c1b0cf63c28299",
+        "tested_head": "62d1f37aeb646e4f36ed6a818cc3678c370d3eb0",
+        "run_id": 47489964936,
+        "live_job": 145585463732,
+        "artifact_id": 15920878236,
+        "artifact_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+        "product_report_sha256": "a0635ddf626f0b2d7766127b0f936932dedabc0352e8af1810950606b583a01c",
+        "legacy_report_sha256": "fdb2008391b317320be97976c5f6cc9cca469782e3eaf381018bcc5ae0323cea",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2264,
+        "legacy_screens": 264,
+        "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
+      },
+      "bookmark_parity_diagnostic_20261205": {
+        "status": "OFFLINE_DIAGNOSTIC_PARTIAL_NOT_NATIVE_OR_LIVE_ACCEPTANCE",
+        "as_of": "2026-12-05",
+        "reviewed_main": "d269b16c170d636f0c9ebc57c6e80b5d4507aea9",
+        "last_scoped_live": "b7a14a9ea2ac5bb6d68817598a3a383a940bca51",
+        "legacy_script_blob": "4b1fcf94999d409d39cf149aa71eef0aa2e9c784",
+        "canonical_script_blob": "36ac23cba1cbc8c3a582c03c736644b84f179eee",
+        "method": "Offline JavaScript mirrors matching and order expressions from exact repository scripts; no browser or full estate parity.",
+        "sources": [
+          {
+            "source": "long-term-hospital",
+            "dataset": "azum-44iv",
+            "edition": "2026-09-23",
+            "directory_git_blob": "4e7e88646adba0076bb6c46e1bd9bfedfa280e48",
+            "source_records": 311,
+            "explicit_field_queries": {
+              "name": 311,
+              "id": 311,
+              "city": 265,
+              "zip": 307,
+              "address": 311
+            },
+            "population_mismatches": 0,
+            "single_category_pages_compared": 13,
+            "order_mismatches": 0,
+            "capacity": {
+              "numeric": 305,
+              "missing": 6,
+              "reported_zero": 0,
+              "reported_total_beds": 21765
+            },
+            "out_of_range": {
+              "page": 14,
+              "legacy_rows": 0,
+              "canonical_rows": 11
+            }
+          },
+          {
+            "source": "rehabilitation",
+            "dataset": "7t8x-u3ir",
+            "edition": "2026-09-23",
+            "directory_git_blob": "009eca9c0400521f8547bc542fa51cadb85be317",
+            "source_records": 1222,
+            "explicit_field_queries": {
+              "name": 1207,
+              "id": 1222,
+              "city": 830,
+              "zip": 1126,
+              "address": 1220
+            },
+            "population_mismatches": 0,
+            "single_category_pages_compared": 49,
+            "order_mismatches": 0,
+            "out_of_range": {
+              "page": 50,
+              "legacy_rows": 0,
+              "canonical_rows": 22
+            }
+          }
+        ],
+        "field_workflow_scope": {
+          "name": "contains",
+          "id": "exact source CCN",
+          "city": "exact",
+          "zip": "exact",
+          "address": "contains",
+          "reported_capacity": "LTCH numeric/missing only",
+          "source_and_state": "exact scoped source and jurisdiction; no inferred property match"
+        },
+        "unresolved": [
+          {
+            "parameter": "field",
+            "legacy": "name default",
+            "canonical": "any default",
+            "fixture": "source=long-term-hospital&q=022001",
+            "legacy_matches": 0,
+            "canonical_matches": 1
+          },
+          {
+            "parameter": "source",
+            "legacy": "all",
+            "canonical": "empty"
+          },
+          {
+            "parameter": "min_fire_rows",
+            "legacy": "min_fire_rows",
+            "canonical": "fire",
+            "status": "same fire projection pin; actual route and CSV parity unverified"
+          },
+          {
+            "parameter": "page",
+            "status": "legacy empty out-of-range vs canonical clamped last page"
+          },
+          {
+            "parameter": "run / empty",
+            "status": "legacy waits for explicit run or filters; canonical loads results"
+          },
+          {
+            "parameter": "sort",
+            "status": "legacy category-block order; canonical global-name order; two-category first page contains 18 rehabilitation and seven LTCH"
+          },
+          {
+            "parameter": "CSV / selection / return",
+            "status": "exact legacy schema, order and context not yet qualified"
+          }
+        ],
+        "next": "Isolated explicit legacy advanced bookmark adapter for proven compatible scopes; preserve canonical default and legacy root. Exact restored 25-pack browser fixture for identities, ordering, pagination, query roundtrip, CSV, storage and return; invalid/missing evidence, seven widths and guarded ordinary/UTM actual acceptance. No root retirement.",
+        "publication": "Existing public projections only; no new acquisition, admission, data or UI changes."
+      },
+      "hospice_zip_directory_candidate": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "branch": "ui/canonical-directory-hospice-zip-20261205",
+        "source_dataset": "95rg-2usp",
+        "source_sha256": "0e53dd46581968b23d11bd2e2a04ea8a62c33d5cd4396b0424ddc3aff0c54598",
+        "payload_sha256": "f3edf9398732d0a1b983fe51663c13a50f7e0d3e31b2ab491d63e6b747531e1d",
+        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity.",
+        "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+        "failed_runs": [
+          47500323759,
+          47500323729
+        ],
+        "next": "Diagnostic 8b7b6abf4a8ed2c51e444f457870e397ea4d5a96 failed runs 47505277643/47505277749; DOM header exists but implicit role lookup zero. Explicit new-header semantics candidate; unchanged role gate, row/CSV evidence and seven-width visual review required.",
+        "historical_status": "HEADER_SEMANTICS_CORRECTIVE_CANDIDATE_UNQUALIFIED",
+        "live_acceptance": {
+          "status": "LIVE_ACCEPTED_SCOPED",
+          "deployed_commit": "b7a14a9ea2ac5bb6d68817598a3a383a940bca51",
+          "tested_head": "32ec07459dec47f04041f23c4b013070ec449121",
+          "run_id": 47515119423,
+          "live_job": 145665507371,
+          "artifact_id": 15931863192,
+          "artifact_sha256": "5a51573c4e32d83b486ae00da5bf4c9c018491751deb0b906fc8d4fc2c53a905",
+          "preparation_artifact_id": 15931418107,
+          "preparation_sha256": "10b642523558701b11d13fb911120fb66428dc691b2625ae9d137326981bf796",
+          "baseline_artifact_id": 15920878236,
+          "baseline_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+          "product_report_sha256": "ad50a8ca553953952089c7aa867359ccabe4744c044dcaed8de1fedb2c0c1ae8",
+          "legacy_report_sha256": "8ded2fc95249acf7a612648f462e8376ab2690479a4d62258e1b66f904a9db88",
+          "marker_sha256": "0b0ec5e0c41b4d3ec7734f245ab4b2ba1c69f784f5a82d98d484f83f054c3b4f",
+          "widths": [
+            390,
+            768,
+            1024,
+            1440,
+            1920,
+            2560,
+            3440
+          ],
+          "ordinary_utm_warm_asset_parity": true,
+          "layout_checks": 2286,
+          "legacy_screens": 264,
+          "visual_review": "All 43 preparation and 48 previous-live differing screenshot-region pairs and 14 dedicated actual hospice results captures inspected at reduced scale. 2230/2273 and 2211/2259 common PNGs match CRC/size respectively; 14 new, none missing vs baseline. No material unintended canonical regression apparent; 390px horizontal table scrolling, filter input not in dedicated captures. Legacy 390 HHA blank table paint, 1440 dialysis card and 390/768 portfolio footer capture differences remain open. Sealed Pages tar not independently rehashed.",
+          "scope": "Previously public-admitted historical hospice ZIP threshold, exact matching source records, conditional rich CSV, canonical query/pagination; not current service territory, complete legacy parity or new publication."
+        }
+      },
+      "legacy_bookmark_import_candidate_20261205": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "branch": "ui/canonical-legacy-bookmark-20261205",
+        "base": "4658454740a2cf11d19d4726b27770ae5dec417a",
+        "scope": [
+          "long-term-hospital",
+          "rehabilitation"
+        ],
+        "fields": [
+          "source",
+          "state",
+          "field",
+          "q",
+          "page",
+          "run",
+          "reported=all"
+        ],
+        "source_field_default": "name",
+        "unsupported": "Original legacy bookmark stays on canonical error route; existing root unaffected; no global redirect.",
+        "asset_sha256": {
+          "html": "fff6cb2c00fc0a00e5b1d445305d49f85c42ce526647b144bf71db6fd22e4fd9",
+          "js": "f6b7e2d695ff674debd56c0f0e9a3cef546501c5bf04e9d29aab014fb5d02b7d"
+        },
+        "test_git_blob": "a6a9469dda1ad1fec7739ba030efa126a6e95293",
+        "next": "Consolidate exact evidence then qualify bounded nursing fire bookmark adapter only where ordering and membership are preserved. Preserve canonical defaults and legacy root; full CSV, other categories and source estate remain OPEN.",
+        "historical_status": "CANDIDATE_NOT_QUALIFIED",
+        "qualification": {
+          "tested_head": "0bc7d1bd4e158a3101b3f977d599771074cd9abf",
+          "merged_main": "a96311ac9147ad634a822c08c5bf98e5904506d3",
+          "compared_changed_files": 0,
+          "runs": [
+            47531631630,
+            47531631645,
+            47531631598
+          ],
+          "all_pass": true,
+          "restored_artifact_id": 15937493195,
+          "restored_artifact_sha256": "478879b59e842e00c0817992ecad17aeb3e351d9179476380ead587ae935a499",
+          "prior_actual_artifact_id": 15931863192,
+          "prior_actual_artifact_sha256": "5a51573c4e32d83b486ae00da5bf4c9c018491751deb0b906fc8d4fc2c53a905",
+          "report_sha256": "d1b2c78b9348a4c989f7e35d2c8d57c979fa9c8b091a41593419d3fc7e193e09",
+          "widths": [
+            390,
+            768,
+            1024,
+            1440,
+            1920,
+            2560,
+            3440
+          ],
+          "layout_checks": 2335,
+          "prior_layout_records_missing": 0,
+          "common_screenshots": 1545,
+          "matching_crc_size": 1522,
+          "changed_regions_reviewed": 23,
+          "new_screenshots_reviewed": 7,
+          "review": "Reduced scale, no material unintended canonical regression apparent; new captures show IRF results only.",
+          "ordinary_utm_local_warm_asset_parity": true,
+          "source_family_checks_unchanged": true,
+          "guard_run": 47537339635,
+          "actual_live_accepted": false
+        },
+        "previous_guard_status": "QUALIFIED_MERGED_GUARDED_ACTUAL_PENDING",
+        "live_acceptance": {
+          "status": "LIVE_ACCEPTED_SCOPED",
+          "deployed_commit": "a96311ac9147ad634a822c08c5bf98e5904506d3",
+          "tested_head": "0bc7d1bd4e158a3101b3f977d599771074cd9abf",
+          "run_id": 47537339635,
+          "live_job": 145732554312,
+          "artifact_id": 15941337472,
+          "artifact_sha256": "fc304250fbb56e1555662312f4202be40840f9c391713a5b7a37e3e3e21d1a55",
+          "preparation_artifact_id": 15940771005,
+          "preparation_sha256": "0a7cdef8c928cb6b27a3fba72b1e24f6efc9bb779aa9241a38beec5fc91ea7c6",
+          "baseline_artifact_id": 15931863192,
+          "baseline_sha256": "5a51573c4e32d83b486ae00da5bf4c9c018491751deb0b906fc8d4fc2c53a905",
+          "product_report_sha256": "7434505481ced17bc665018cf033a154da89cb8267540c33e483d2470df7b080",
+          "legacy_report_sha256": "6b6b3f0319c68511d0856d6f366a89645c44adcfd403d8fca2cfcf9c12420b46",
+          "marker_sha256": "ae1a7064fc7d50f6849cd7544ff945a58c01058bb33e34b389792502a07b53c9",
+          "widths": [
+            390,
+            768,
+            1024,
+            1440,
+            1920,
+            2560,
+            3440
+          ],
+          "ordinary_utm_warm_asset_parity": true,
+          "layout_checks": 2335,
+          "prior_layout_records_missing": 0,
+          "legacy_screens": 264,
+          "source_family_checks_unchanged": true,
+          "visual_review": "Rehashed all three evidence ZIPs, compared 2280 common actual/preparation PNGs (2222 CRC/size matched), 2273 actual/prior PNGs (2234 matched); all 97 differing-region pairs and seven new actual IRF results captures reviewed at reduced scale. No material unintended canonical regression apparent. Legacy capture differences remain OPEN: 390 HHA table (now painted), federal Lake City lower table absent in actual vs prep, portfolio framing and footers; do not infer a data loss or universal parity. New captures show results only. Preparation and actual legacy screen objects differ, prior actual records identical. Sealed Pages ZIP not rehashed.",
+          "scope": "Explicit LTCH/IRF legacy advanced bookmark import in canonical app; tested identity filters, page, query roundtrip, current-page CSV, default name vs canonical any and fail-closed unsupported inputs. Root remains compatibility; exact legacy CSV and other categories/filters OPEN.",
+          "public_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+          "manifest_count": 25
+        }
+      },
+      "nursing_fire_bookmark_diagnostic_20261205": {
+        "status": "OFFLINE_DIAGNOSTIC_ORDER_MISMATCH_NOT_NATIVE_BOOKMARK_ACCEPTANCE",
+        "reviewed_main": "a96311ac9147ad634a822c08c5bf98e5904506d3",
+        "source": "ifjz-ge4w",
+        "directory_source": "4pq5-n9py",
+        "edition": "2026-10-28",
+        "fire_payload_sha256": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+        "fire_git_blob": "1f7aa6760a7ccc2986d4712b08b7f260f188b506",
+        "directory_git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+        "directory_unique_keys": 14686,
+        "fire_unique_groups": 13909,
+        "fire_source_rows": 200387,
+        "unmatched_groups": 0,
+        "directory_keys_without_group": 777,
+        "maximum_group_count": 97,
+        "thresholds": [
+          1,
+          10,
+          25,
+          50,
+          98
+        ],
+        "cohorts": [
+          {
+            "jurisdiction": "all",
+            "matching_counts": [
+              13909,
+              8471,
+              2235,
+              131,
+              0
+            ],
+            "positional_identity_differences": [
+              103,
+              40,
+              6,
+              0,
+              0
+            ]
+          },
+          {
+            "jurisdiction": "NY",
+            "matching_counts": [
+              585,
+              426,
+              101,
+              6,
+              0
+            ],
+            "positional_identity_differences": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "jurisdiction": "PA",
+            "matching_counts": [
+              584,
+              343,
+              69,
+              3,
+              0
+            ],
+            "positional_identity_differences": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "field_workflow": {
+          "citation_rows": "Positive historical grouped source observation count, no match unknown; not current compliance or cycle-1 survey-summary count.",
+          "identity": "Exact source category + state + CCN; no property inference.",
+          "legacy_parameter": "min_fire_rows",
+          "canonical_parameter": "fire",
+          "native_directory": "Existing admitted source filter; rich CSV includes historical_fire_rows, fire_source_release, fire_payload_sha256.",
+          "legacy_export": "11 base columns; fire threshold does not append fire count; capacity evidence literals differ from canonical 24-column export."
+        },
+        "method": "Offline mirrored matching and sort comparators over complete retained nursing directory and fire group projections; not real browser comparison.",
+        "next": "Preserve canonical ordering and exports; qualify bounded legacy fire bookmark translation only for proven identical order or explicit compatibility order. Exact legacy page CSV schema, identity order, return/storage and invalid/corrupt-source fixtures at seven widths before promotion."
+      },
+      "nursing_fire_bookmark_candidate_20261205": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "branch": "ui/canonical-nursing-fire-bookmark-20261205",
+        "base": "7a2e77af6b06204f3177bda464576f114588486b",
+        "scope": "Explicit NY/PA nursing legacy advanced bookmark min_fire_rows to canonical fire; fail closed unless full matching order and valid page agree; no legacy schema or national parity claim.",
+        "source": {
+          "dataset": "ifjz-ge4w",
+          "release": "2026-10-28",
+          "payload_sha256": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+          "rows": 200387,
+          "groups": 13909,
+          "directory_keys": 14686,
+          "unmatched_unknown": 777,
+          "identity": "state:CCN",
+          "source_field": "citation_rows"
+        },
+        "expected": {
+          "NY_min_10": 426,
+          "PA_min_25": 69
+        },
+        "candidate_asset_sha256": {
+          "js": "cb1a526ebf4112a08569310259344315ae6391fb9b65e7b79e292b4236325bae",
+          "html": "957fc3ce169c4d78f84ae2fbf45036fc71199872caf09ca85a94a9575ed5eaeb"
+        },
+        "test_git_blob": "d332397fa2c4ca5cde82c902e468a342045511e9",
+        "next": "Retain bounded acceptance; national ordering, exact legacy CSV schema and storage parity OPEN. Reconcile adaptive native regulatory dossiers.",
+        "qualification_failure": {
+          "head": "e61f88db3876692341fdeb8058d525c16fb96db4",
+          "run_ids": [
+            47548311350,
+            47548311450
+          ],
+          "failure": "CSP EvalError in browser test string wait at line 872; not application failure",
+          "correction": "Four nursing-only URL predicates; original assertions preserved",
+          "test_git_blob": "20d78c067c6322cb4de91a8fa5f827e80857b458",
+          "status": "CORRECTIVE_QUALIFICATION_PENDING"
+        },
+        "qualification": {
+          "head": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+          "merged": "9e52e0005db97791d52edb328bd019b4a1988563",
+          "runs": [
+            47554846459,
+            47554846461,
+            47554846426
+          ],
+          "restored_artifact": 15948131031,
+          "prior_actual_artifact": 15941337472,
+          "layout_checks": 2365,
+          "prior_layout_missing": 0,
+          "common_png": 1552,
+          "matching_png": 1528,
+          "inspected_differences": 24,
+          "new_inspected_png": 7,
+          "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/582#issuecomment-7444143873",
+          "guard_run": 47560717125,
+          "actual_live_accepted": true
+        },
+        "live_acceptance": {
+          "deployed_commit": "9e52e0005db97791d52edb328bd019b4a1988563",
+          "tested_head": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+          "run_id": 47560717125,
+          "live_job": 145806856572,
+          "artifact_id": 15951451308,
+          "artifact_sha256": "3d6a803a7377b2d54ac899edbfe9eb3c92098c39bbdafdde214e4450c58e1a9b",
+          "preparation_artifact": 15950241486,
+          "preparation_sha256": "c79ea9d258e44820e9a4dd309d6f32daae0d16da07b4161d10316a64399c0a66",
+          "prior_actual_artifact": 15941337472,
+          "prior_actual_sha256": "fc304250fbb56e1555662312f4202be40840f9c391713a5b7a37e3e3e21d1a55",
+          "product_report_sha256": "eb27b521b6bf614c5c7a735a79010728886eee05470b18aed2ecdf6516e95e59",
+          "legacy_report_sha256": "c00021d45ad58b93a73bbd9d8143b6afa5da8eef8ba76f25dcf4458f68ee8c56",
+          "prepared_marker_sha256": "0a1029bc34c85b09695bfc668b154058f72c0c0cdcece37b43f891f0a11c7edc",
+          "widths": [
+            390,
+            768,
+            1024,
+            1440,
+            1920,
+            2560,
+            3440
+          ],
+          "ordinary_utm_warm_asset_parity": true,
+          "layout_checks": 2365,
+          "legacy_screens": 264,
+          "actual_vs_preparation": {
+            "common": 2287,
+            "matching_crc_size": 2245
+          },
+          "actual_vs_prior": {
+            "common": 2280,
+            "matching_crc_size": 2235
+          },
+          "visual_review": "All 87 differing region pairs and seven new actual results screenshots inspected at reduced scale. Canonical differences mostly edges/framing, no material unintended regression apparent. Legacy 768 portfolio footer and 1440 portfolio framing remain open. Dedicated captures show results, not input. Sealed ZIP metadata only."
+        }
+      }
     },
     {
       "legacy": "search",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Query translation and exact match semantics"
+      "gap": "Query translation and exact match semantics; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      },
+      "pending_selection_candidate": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
+        "branch": "ui/canonical-directory-selection-20261205"
+      },
+      "directory_selection_live_acceptance": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory page selection, clear, save and compare (two-record browser fixture), canonical return to filtered page; 25-record page fixture. Legacy query/order/bookmark and full comparison parity remain open.",
+        "deployed_commit": "1e4c4aa2607a49aac32063de32c1b0cf63c28299",
+        "tested_head": "62d1f37aeb646e4f36ed6a818cc3678c370d3eb0",
+        "run_id": 47489964936,
+        "live_job": 145585463732,
+        "artifact_id": 15920878236,
+        "artifact_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+        "product_report_sha256": "a0635ddf626f0b2d7766127b0f936932dedabc0352e8af1810950606b583a01c",
+        "legacy_report_sha256": "fdb2008391b317320be97976c5f6cc9cca469782e3eaf381018bcc5ae0323cea",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2264,
+        "legacy_screens": 264,
+        "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
+      },
+      "hospice_zip_directory_candidate": {
+        "status": "HEADER_SEMANTICS_CORRECTIVE_CANDIDATE_UNQUALIFIED",
+        "branch": "ui/canonical-directory-hospice-zip-20261205",
+        "source_dataset": "95rg-2usp",
+        "source_sha256": "0e53dd46581968b23d11bd2e2a04ea8a62c33d5cd4396b0424ddc3aff0c54598",
+        "payload_sha256": "f3edf9398732d0a1b983fe51663c13a50f7e0d3e31b2ab491d63e6b747531e1d",
+        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity.",
+        "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+        "failed_runs": [
+          47500323759,
+          47500323729
+        ],
+        "next": "Diagnostic 8b7b6abf4a8ed2c51e444f457870e397ea4d5a96 failed runs 47505277643/47505277749; DOM header exists but implicit role lookup zero. Explicit new-header semantics candidate; unchanged role gate, row/CSV evidence and seven-width visual review required."
+      }
     },
     {
       "legacy": "facilities",
       "product": "directory",
       "status": "PARTIAL",
-      "gap": "Source/field/page query translation"
+      "gap": "Source/field/page query translation; matching and current-page 24-column evidence CSV scoped live accepted; selected CSV unchanged; exact legacy query, bookmark, selection and full CSV parity remain open. Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN.",
+      "candidate_scope": "DIRECTORY_MATCHING_AND_PAGE_EVIDENCE_CSV_LIVE_ACCEPTED_SCOPED",
+      "candidate_code_checkpoint": "76dbd01aa79fb09a2db45d779c373a22efb86292",
+      "live_acceptance": {
+        "deployed_commit": "38622265e811e238cef4a515f788227ebbc06fee",
+        "tested_head": "cc92b6b404ab40f8d688be1a51a8a62bb36034a2",
+        "run_id": 47461587117,
+        "artifact_id": 15910080796,
+        "artifact_sha256": "6cb7b6f420b05e216890b1e60da817a593295d628a1c913779a9bbb6b6146731",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "All 120 differing-region comparisons and 21 directory views reviewed at reduced scale; empty disabled controls asserted but not captured; full route parity remains open."
+      },
+      "pending_selection_candidate": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory current-page select/clear, save and compare two to four exact records, return to canonical filtered page; legacy query/order/hospice/CSV parity not established",
+        "branch": "ui/canonical-directory-selection-20261205"
+      },
+      "directory_selection_live_acceptance": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory page selection, clear, save and compare (two-record browser fixture), canonical return to filtered page; 25-record page fixture. Legacy query/order/bookmark and full comparison parity remain open.",
+        "deployed_commit": "1e4c4aa2607a49aac32063de32c1b0cf63c28299",
+        "tested_head": "62d1f37aeb646e4f36ed6a818cc3678c370d3eb0",
+        "run_id": 47489964936,
+        "live_job": 145585463732,
+        "artifact_id": 15920878236,
+        "artifact_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+        "product_report_sha256": "a0635ddf626f0b2d7766127b0f936932dedabc0352e8af1810950606b583a01c",
+        "legacy_report_sha256": "fdb2008391b317320be97976c5f6cc9cca469782e3eaf381018bcc5ae0323cea",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2264,
+        "legacy_screens": 264,
+        "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
+      },
+      "hospice_zip_directory_candidate": {
+        "status": "HEADER_SEMANTICS_CORRECTIVE_CANDIDATE_UNQUALIFIED",
+        "branch": "ui/canonical-directory-hospice-zip-20261205",
+        "source_dataset": "95rg-2usp",
+        "source_sha256": "0e53dd46581968b23d11bd2e2a04ea8a62c33d5cd4396b0424ddc3aff0c54598",
+        "payload_sha256": "f3edf9398732d0a1b983fe51663c13a50f7e0d3e31b2ab491d63e6b747531e1d",
+        "scope": "Native minimum historical hospice ZIP count using already admitted exact pinned community coverage. 578 expected records at threshold 96; exclude unmatched as unknown; conditional five-field rich export extension. Existing unfiltered exports and legacy compatibility preserved. Not full route, sort, CSV or bookmark parity.",
+        "failed_revision": "6e0836bfa29e0ddee1e31484deae25ba407471f4",
+        "failed_runs": [
+          47500323759,
+          47500323729
+        ],
+        "next": "Diagnostic 8b7b6abf4a8ed2c51e444f457870e397ea4d5a96 failed runs 47505277643/47505277749; DOM header exists but implicit role lookup zero. Explicit new-header semantics candidate; unchanged role gate, row/CSV evidence and seven-width visual review required."
+      }
     },
     {
       "legacy": "detail",
@@ -72,8 +682,27 @@
     {
       "legacy": "saved-portfolio",
       "product": "portfolio",
-      "status": "PARTIAL",
-      "gap": "Same storage key; legacy filters and historical bookmarks"
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "gap": "Category/jurisdiction scope, existing scoped CSV, legacy-schema CSV and evidence/compare return scope verified actual. Historical bookmarks, legacy return routes, cross-route query translation and remaining parity still open.",
+      "candidate_scope": "PORTFOLIO_SCOPE_EXPORT_PARITY_LIVE_ACCEPTED_SCOPED",
+      "live_acceptance": {
+        "deployed_commit": "e99806c785efcf9c8b6a70fa9cdb2f9376635234",
+        "tested_head": "abdb5c54c60426e3b170dcbcd07a0f22bed28a45",
+        "run_id": 47422175203,
+        "artifact_id": 15893560509,
+        "artifact_sha256": "4c35ef0a36d03b15fc0d60f9e1ed0bf03dcbb3af66febbd0775881a0cea64c92",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "visual_review": "Reduced-scale portfolio captures and all changed-region pairs; full-width baseline/actual portfolio overview inspected at all seven widths. Legacy visual discrepancies remain open."
+      }
     },
     {
       "legacy": "portfolio-evidence",
@@ -85,7 +714,32 @@
       "legacy": "compare",
       "product": "compare",
       "status": "PARTIAL",
-      "gap": "Selection query and all comparison fields"
+      "gap": "Selection query and all comparison fields Canonical page selection and two-record comparison fixture now scoped live accepted; exact legacy route parity remains OPEN.",
+      "directory_selection_live_acceptance": {
+        "status": "LIVE_ACCEPTED_SCOPED",
+        "scope": "Canonical directory page selection, clear, save and compare (two-record browser fixture), canonical return to filtered page; 25-record page fixture. Legacy query/order/bookmark and full comparison parity remain open.",
+        "deployed_commit": "1e4c4aa2607a49aac32063de32c1b0cf63c28299",
+        "tested_head": "62d1f37aeb646e4f36ed6a818cc3678c370d3eb0",
+        "run_id": 47489964936,
+        "live_job": 145585463732,
+        "artifact_id": 15920878236,
+        "artifact_sha256": "dcb15a668fb07ada613dedf3f5d250f41b91382db297c2ab931dc412c67a4879",
+        "product_report_sha256": "a0635ddf626f0b2d7766127b0f936932dedabc0352e8af1810950606b583a01c",
+        "legacy_report_sha256": "fdb2008391b317320be97976c5f6cc9cca469782e3eaf381018bcc5ae0323cea",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2264,
+        "legacy_screens": 264,
+        "visual_review": "All 88 differing-region comparisons and 14 dedicated actual screenshots reviewed at reduced scale. Legacy dialysis paint and portfolio framing remain open; mobile comparison retains horizontal table scroll. Three/four record and full storage combinations not exhaustively tested."
+      }
     },
     {
       "legacy": "citations",

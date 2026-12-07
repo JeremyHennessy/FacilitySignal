@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.event.pull_request.head.ref == 'fix/legacy-hha-capture-readiness-20261204'
+    if: github.event.pull_request.head.ref == 'fix/legacy-hha-capture-readiness-20261204' || github.event.pull_request.head.ref == 'fix/legacy-profile-evidence-capture-20261206' || github.event.pull_request.head.ref == 'qa/legacy-viewport-geometry-20261206'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

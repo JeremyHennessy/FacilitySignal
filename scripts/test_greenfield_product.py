@@ -8,23 +8,61 @@ parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
 HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+def verified_revalidated_asset(response,url,expected,*,warm,cold_verified,cdp,events,extras):
+    """Verify the actual cached response bytes for an observed local warm HTTP 304.
+
+    Never substitute a new network fetch, on-disk bytes, or an earlier cold digest
+    for the warm response. The cold proof and wire status are additional gates.
+    """
+    import base64
+    assert warm and cold_verified and cdp is not None,"304 without verified cold asset"
+    assert response.status==304 and response.url==url,"unexpected revalidation response"
+    request=response.request
+    assert request.redirected_from is None and request.redirected_to is None,"redirected revalidation"
+    assert request.headers.get("if-modified-since") or request.headers.get("if-none-match"),"missing cache validator"
+    matches=[e for e in events if e["response"]["url"]==url]
+    assert len(matches)==1,"ambiguous or missing browser response"
+    event=matches[0];network=event["response"];rid=event["requestId"]
+    assert network["status"] in (200,304) and not network.get("fromServiceWorker",False),"unexpected browser response source"
+    wire=[status for request_id,status in extras if request_id==rid]
+    assert wire==[304],"wire status does not establish one 304"
+    raw=cdp.send("Network.getResponseBody",{"requestId":rid})
+    body=base64.b64decode(raw["body"],validate=True) if raw["base64Encoded"] else raw["body"].encode("utf-8")
+    actual=hashlib.sha256(body).hexdigest()
+    assert actual==expected,"Stale revalidated browser asset "+url
+    return {"url":url,"wire_status":304,"browser_status":network["status"],"sha256":actual}
 def entry(browser,query):
     for attempt in range(30 if args.live else 1):
         ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
         responses=[];page.on("response",lambda r:responses.append(r))
         try:
+            cdp=None;network_events=[];wire_statuses=[];cold_verified=set();revalidated=[]
+            if not args.live:
+                asset_urls={BASE+p+"?v="+HASHES[p][:16] for p in ("product.css","client.css","product.js")}
+                cdp=ctx.new_cdp_session(page);cdp.send("Network.enable")
+                cdp.on("Network.responseReceived",lambda e:network_events.append(e) if e["response"]["url"] in asset_urls else None)
+                cdp.on("Network.responseReceivedExtraInfo",lambda e:wire_statuses.append((e["requestId"],e["statusCode"])))
             for warm in (False,True):
                 responses.clear()
+                network_events.clear();wire_statuses.clear()
                 response=page.reload(wait_until="load") if warm else page.goto(BASE+query+"#landscape",wait_until="load",timeout=30000)
                 assert response and response.status==200 and hashlib.sha256(response.body()).hexdigest()==HASHES["index.html"],"Stale independent frontend HTML"
                 page.locator('main[data-ready="landscape"]').wait_for(timeout=30000)
                 for path in ("product.css","client.css","product.js"):
                     url=BASE+path+"?v="+HASHES[path][:16]
                     found=[r for r in responses if r.url==url]
-                    assert found and hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
+                    assert found,"Missing browser asset "+path
+                    if not args.live and found[-1].status==304:
+                        revalidated.append(verified_revalidated_asset(found[-1],url,HASHES[path],warm=warm,
+                            cold_verified=path in cold_verified,cdp=cdp,events=network_events,extras=wire_statuses))
+                    else:
+                        assert hashlib.sha256(found[-1].body()).hexdigest()==HASHES[path],"Stale browser asset "+path
+                        if not warm:cold_verified.add(path)
                 assert page.get_by_text("Facility intelligence workspace",exact=True).count()==1
                 assert page.locator('a[href="../#overview"]').count()==0
-            return {"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
+            result={"url":BASE+query,"warm_reload":True,"browser_asset_sha256":HASHES}
+            if revalidated:result["cache_revalidated_assets"]=revalidated
+            return result
         except Exception:
             if not args.live or attempt==29:raise
             time.sleep(5)
@@ -714,14 +752,237 @@ try:
             page.get_by_role("button",name="Search",exact=True).click();ready("directory")
             assert page.get_by_text("108 matching source records").count()==1
             capture("directory")
+            # Exact rich directory exports preserve existing selected CSV and page/filter scopes.
+            directory_source=json.loads((ROOT/"web/public-directory/hospital.json").read_text())
+            directory_digest=hashlib.sha256((ROOT/"web/public-directory/hospital.json").read_bytes()).hexdigest()
+            az_rows={r["ccn"]:r for r in directory_source["records"] if r["state"]=="AZ"}
+            def directory_download(label):
+                with page.expect_download() as directory_dl:
+                    page.get_by_role("button",name=label,exact=True).click()
+                with open(directory_dl.value.path(),newline="",encoding="utf-8") as f:
+                    return list(csv.DictReader(f))
+            def directory_safe(v):
+                s="" if v is None else str(v)
+                return "'"+s if s.lstrip().startswith(("=","+","@","-")) else s
+            def displayed_directory_ccns():
+                return page.locator("tbody a").evaluate_all("(links)=>links.map(a=>new URLSearchParams(a.hash.split('?')[1]).get('ccn'))")
+            rich=directory_download("Export matching directory evidence")
+            assert len(rich)==108 and {r["ccn"] for r in rich}==set(az_rows)
+            assert set(rich[0])==set("source release ccn state name address city zip capacity_source_literal reported_capacity capacity_unit capacity_evidence dataset_id directory_sha256 institutional_filter_field institutional_filter_value institutional_evidence institutional_source_sha256 historical_fire_rows fire_source_release fire_payload_sha256 historical_health_rows health_source_release health_payload_sha256".split())
+            for r in rich:
+                original=az_rows[r["ccn"]]
+                assert all(r[k]==directory_safe(original.get(k)) for k in ("ccn","state","name","address","city","zip"))
+                assert [r[k] for k in ("source","release","dataset_id","directory_sha256","capacity_evidence","institutional_evidence")]==["hospital",directory_source["release"],"xubh-q36u",directory_digest,"not_applicable","not_evaluated"]
+                assert all(r[k]=="" for k in ("capacity_source_literal","reported_capacity","capacity_unit","institutional_filter_field","institutional_filter_value","institutional_source_sha256","historical_fire_rows","fire_source_release","fire_payload_sha256","historical_health_rows","health_source_release","health_payload_sha256"))
+            first_page=directory_download("Export current page evidence")
+            assert [r["ccn"] for r in first_page]==displayed_directory_ccns()
+            assert first_page==rich[:25]
+            page.locator("tbody input[type=checkbox]").first.check()
+            original_selected=directory_download("Export selected")
+            assert len(original_selected)==1 and list(original_selected[0])==["source","release","ccn","state","name","city","zip","reported_capacity","capacity_unit"]
+            assert original_selected[0]["ccn"]==first_page[0]["ccn"]
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            second_page=directory_download("Export current page evidence")
+            assert second_page==rich[25:50] and [r["ccn"] for r in second_page]==displayed_directory_ccns()
+            capture("directory-export-page-two")
+            # Directory selection is page-scoped; comparison uses existing exact v1 storage.
+            selection_store="facilitysignal.public.portfolio.v1"
+            prior_storage=page.evaluate("(k)=>localStorage.getItem(k)",selection_store)
+            prior_hash=page.evaluate("location.hash")
+            compare_button=page.get_by_role("button",name="Save & compare",exact=True)
+            checks=page.locator("tbody input[type=checkbox]")
+            assert compare_button.is_disabled()
+            page.get_by_role("button",name="Select page",exact=True).click()
+            assert page.locator("tbody input[type=checkbox]:checked").count()==25 and compare_button.is_disabled()
+            page.get_by_role("button",name="Clear selection",exact=True).click()
+            assert page.locator("tbody input[type=checkbox]:checked").count()==0 and compare_button.is_disabled()
+            checks.nth(0).check()
+            assert compare_button.is_disabled()
+            checks.nth(1).check()
+            assert compare_button.is_enabled()
+            capture("directory-selection-two")
+            compare_button.click();ready("compare")
+            expected_keys=["hospital:AZ:"+r["ccn"] for r in second_page[:2]]
+            assert page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('records')")== "|".join(expected_keys)
+            stored=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",selection_store)
+            previous=json.loads(prior_storage) if prior_storage else []
+            previous_keys={":".join([r["source"],r["state"],r["ccn"]]) for r in previous}
+            assert {":".join([r["source"],r["state"],r["ccn"]]) for r in stored}==previous_keys|set(expected_keys)
+            assert all(set(r)=={"source","state","ccn","name","release"} for r in stored)
+            back=page.get_by_role("link",name="Back to directory results",exact=True)
+            assert back.get_attribute("href")==prior_hash
+            capture("directory-selection-comparison")
+            back.click();ready("directory")
+            assert page.evaluate("location.hash")==prior_hash
+            assert displayed_directory_ccns()==[r["ccn"] for r in second_page]
+            assert page.locator("tbody input[type=checkbox]:checked").count()==0
+            page.evaluate("([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v)",[selection_store,prior_storage])
+            page.goto(BASE+"#directory?source=hospital&q=NO_MATCH_TEST_987654321");ready("directory")
+            assert page.get_by_role("button",name="Export matching directory evidence",exact=True).is_disabled()
+            assert page.get_by_role("button",name="Export current page evidence",exact=True).is_disabled()
+            capture("directory-export-empty")
+            # Bounded legacy advanced bookmark import; canonical defaults and root remain unchanged.
+            page.goto(BASE+"#advanced?source=long-term-hospital&q=022001")
+            page.wait_for_function("location.hash.startsWith('#directory?')")
+            ready("directory")
+            assert page.locator('select[name=field]').input_value()=="name"
+            assert page.get_by_role("heading",name="0 matching source records",exact=True).count()==1
+            page.goto(BASE+"#advanced?source=long-term-hospital&field=id&q=022001&run=1")
+            page.wait_for_function("location.hash.startsWith('#directory?')")
+            ready("directory")
+            assert displayed_directory_ccns()==["022001"]
+            assert [r["ccn"] for r in directory_download("Export current page evidence")]==["022001"]
+            page.goto(BASE+"#advanced?source=rehabilitation&page=2")
+            page.wait_for_function("location.hash.startsWith('#directory?')")
+            ready("directory")
+            assert page.get_by_role("heading",name="1,222 matching source records",exact=True).count()==1
+            assert page.locator(".page-count").inner_text()=="Showing 26–50 of 1,222"
+            imported=page.evaluate("location.hash")
+            imported_ccns=displayed_directory_ccns()
+            assert len(imported_ccns)==25
+            assert [r["ccn"] for r in directory_download("Export current page evidence")]==imported_ccns
+            page.locator(".table-scroll").first.scroll_into_view_if_needed();capture("directory-legacy-bookmark")
+            page.reload();ready("directory")
+            assert page.evaluate("location.hash")==imported and displayed_directory_ccns()==imported_ccns
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            assert page.locator(".page-count").inner_text()=="Showing 51–75 of 1,222"
+            page.goto(BASE+"#directory?source=long-term-hospital&q=022001");ready("directory")
+            assert displayed_directory_ccns()==["022001"]
+            if width==1440:
+                for fragment in ("source=all", "source=long-term-hospital&page=14", "source=rehabilitation&min=1", "source=rehabilitation&field=any", "source=rehabilitation&source=long-term-hospital", "source=nursing&min_fire_rows=1", "source=hospice&min_hospice_zip_count=96"):
+                    page.goto(BASE+"#advanced?"+fragment);ready("error")
+                    assert page.evaluate("location.hash")=="#advanced?"+fragment
+                    assert page.get_by_text("This legacy bookmark is outside the qualified import scope; use the existing legacy application.").count()==1
+            # Bounded nursing fire import: compare actual legacy page CSV with canonical exact ordered identities.
+            fire_path=ROOT/"web/public-directory/nursing-fire.json"
+            fire_doc=json.loads(fire_path.read_text())
+            fire_digest=hashlib.sha256(fire_path.read_bytes()).hexdigest()
+            assert fire_digest=="60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0"
+            fire_expected={(r["state"],r["ccn"]):r["citation_rows"] for r in fire_doc["records"] if r["state"]=="NY" and r["citation_rows"]>=10}
+            assert len(fire_expected)==426
+            fire_fragment="source=nursing&state=NY&min_fire_rows=10&page=2"
+            page.goto(BASE.replace("/product/","/")+"#advanced?"+fire_fragment)
+            page.locator('.advanced-status[data-total="426"][data-complete="true"]').wait_for(timeout=30000)
+            with page.expect_download() as legacy_fire_dl:
+                page.get_by_role("button",name="Export current page (CSV)",exact=True).click()
+            with open(legacy_fire_dl.value.path(),newline="",encoding="utf-8") as f:
+                legacy_fire_page=list(csv.DictReader(f))
+            assert len(legacy_fire_page)==25
+            page.goto(BASE+"#advanced?"+fire_fragment)
+            page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"))
+            ready("directory")
+            assert page.get_by_role("heading",name="426 matching source records",exact=True).count()==1
+            assert page.locator('input[name=fire]').input_value()=="10"
+            assert page.locator(".page-count").inner_text()=="Showing 26–50 of 426"
+            fire_hash=page.evaluate("location.hash")
+            fire_page=directory_download("Export current page evidence")
+            assert [(r["source"],r["state"],r["ccn"],r["release"]) for r in fire_page]==[(r["source"],r["state"],r["ccn"],r["release"]) for r in legacy_fire_page]
+            assert [r["ccn"] for r in fire_page]==displayed_directory_ccns()
+            fire_all=directory_download("Export matching directory evidence")
+            assert len(fire_all)==426 and {(r["state"],r["ccn"]):int(r["historical_fire_rows"]) for r in fire_all}==fire_expected
+            assert all(r["fire_source_release"]==fire_doc["release"] and r["fire_payload_sha256"]==fire_digest for r in fire_all)
+            assert fire_page==fire_all[25:50]
+            assert page.locator("tbody a").first.evaluate("(a)=>new URLSearchParams(a.hash.split('?')[1]).get('return')")==fire_hash
+            page.locator(".table-scroll").first.scroll_into_view_if_needed();capture("directory-legacy-nursing-fire-bookmark")
+            page.reload();ready("directory")
+            assert page.evaluate("location.hash")==fire_hash and directory_download("Export current page evidence")==fire_page
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            assert directory_download("Export current page evidence")==fire_all[50:75]
+            if width==1440:
+                page.goto(BASE+"#advanced?source=nursing&state=PA&min_fire_rows=25")
+                page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
+                assert page.get_by_role("heading",name="69 matching source records",exact=True).count()==1
+                page.goto(BASE+"#advanced?source=nursing&state=NY&min_fire_rows=98")
+                page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
+                assert page.get_by_role("heading",name="0 matching source records",exact=True).count()==1
+                for fragment in ("source=nursing&state=NY&min_fire_rows=0","source=nursing&state=AZ&min_fire_rows=10","source=nursing&state=NY&min_fire_rows=10&page=19","source=rehabilitation&min_fire_rows=10","source=nursing&state=NY&min_fire_rows=10&min_fire_rows=25"):
+                    page.goto(BASE+"#advanced?"+fragment);ready("error")
+                    assert page.evaluate("location.hash")=="#advanced?"+fragment
+                page.route("**/web/public-directory/nursing-fire.json?*",lambda route:route.fulfill(status=200,body="{}"))
+                page.goto(BASE+"#advanced?"+fire_fragment)
+                page.reload()
+                ready("error")
+                assert page.get_by_text("Source edition changed; requalification required",exact=True).count()==1
+                assert page.evaluate("location.hash")=="#advanced?"+fire_fragment
+                page.unroute("**/web/public-directory/nursing-fire.json?*")
+                page.reload();page.wait_for_url(lambda url: url.partition("#")[2].startswith("directory?"));ready("directory")
+            # Existing admitted hospice ZIP source, used natively in the directory.
+            hospice_zip_path=ROOT/"web/hospice-service-zip-counts.json"
+            hospice_zip_doc=json.loads(hospice_zip_path.read_text())
+            hospice_zip_expected={ccn:count for ccn,count in hospice_zip_doc["records"].items() if count>=96}
+            assert len(hospice_zip_expected)==578
+            page.goto(BASE+"#directory?source=hospice&min_hospice_zip_count=96");ready("directory")
+            assert page.get_by_role("heading",name="578 matching source records",exact=True).count()==1
+            assert page.locator('input[name=min_hospice_zip_count]').input_value()=="96"
+            # Preserve the original accessible-column assertion, but retain concrete DOM
+            # and viewport evidence on failure to distinguish role resolution from rendering.
+            zip_header_label="Matched historical ZIP count"
+            zip_role_count=page.get_by_role("columnheader",name=zip_header_label,exact=True).count()
+            zip_table_diagnostic=page.locator("main .table-scroll table").evaluate_all("""tables => tables.map(t => ({
+                headers:[...t.querySelectorAll('thead th')].map(h=>({text:h.textContent,scope:h.getAttribute('scope'),role:h.getAttribute('role'),display:getComputedStyle(h).display,visibility:getComputedStyle(h).visibility,rect:h.getBoundingClientRect().toJSON()})),
+                bodyRows:t.querySelectorAll('tbody tr').length,
+                firstRow:[...t.querySelectorAll('tbody tr:first-child td')].map(c=>c.textContent)
+            }))""")
+            zip_matching_tables=[t for t in zip_table_diagnostic if any(h["text"]==zip_header_label for h in t["headers"])]
+            if zip_role_count!=1 or len(zip_matching_tables)!=1:
+                capture("directory-hospice-zip-header-failure")
+                if len(zip_matching_tables)==1:
+                    page.locator("main .table-scroll table thead th").filter(has_text=zip_header_label).scroll_into_view_if_needed()
+                    capture("directory-hospice-zip-header-failure-in-view")
+                print("HOSPICE_ZIP_HEADER_DIAGNOSTIC",json.dumps({"width":width,"hash":page.evaluate("location.hash"),"role_count":zip_role_count,"tables":zip_table_diagnostic},sort_keys=True),flush=True)
+            assert len(zip_matching_tables)==1,zip_table_diagnostic
+            assert zip_role_count==1,{"width":width,"role_count":zip_role_count,"tables":zip_table_diagnostic}
+            zip_table=page.locator("main .table-scroll table").filter(has=page.get_by_role("columnheader",name=zip_header_label,exact=True))
+            zip_headers=[h["text"] for h in zip_matching_tables[0]["headers"]]
+            assert zip_headers==["Select","Provider","Reported location","Capacity",zip_header_label,"Source edition"],zip_headers
+            assert zip_matching_tables[0]["bodyRows"]==25
+            zip_cells=zip_table.locator("tbody tr").evaluate_all("(rows)=>rows.map(r=>({ccn:new URLSearchParams(r.querySelector('a').hash.split('?')[1]).get('ccn'),count:r.cells[4].textContent}))")
+            assert len(zip_cells)==25 and all(int(r["count"].replace(",",""))==hospice_zip_expected[r["ccn"]] for r in zip_cells),zip_cells
+            zip_export=directory_download("Export matching directory evidence")
+            assert len(zip_export)==578 and {r["ccn"]:int(r["hospice_historical_distinct_zip_count"]) for r in zip_export}==hospice_zip_expected
+            assert all(r["hospice_zip_source_release"]==hospice_zip_doc["publisher_release"] and r["hospice_zip_dataset_id"]==hospice_zip_doc["dataset"] and r["hospice_zip_source_sha256"]==hospice_zip_doc["source_sha256"] and r["hospice_zip_payload_sha256"]==hashlib.sha256(hospice_zip_path.read_bytes()).hexdigest() for r in zip_export)
+            zip_page=directory_download("Export current page evidence")
+            assert zip_page==zip_export[:25] and [r["ccn"] for r in zip_page]==displayed_directory_ccns()
+            capture("directory-hospice-zip")
+            page.get_by_role("columnheader",name=zip_header_label,exact=True).scroll_into_view_if_needed()
+            capture("directory-hospice-zip-results")
+            page.locator("main .table-scroll").evaluate("(e)=>e.scrollLeft=0")
+            page.evaluate("window.scrollTo(0,0)")
+            page.get_by_role("button",name="Search",exact=True).click();ready("directory")
+            assert page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('min_hospice_zip_count')")=="96"
+            assert directory_download("Export matching directory evidence")==zip_export
+            page.get_by_role("link",name="Next",exact=True).click();ready("directory")
+            assert directory_download("Export current page evidence")==zip_export[25:50]
+            if width==1440:
+                page.goto(BASE+"#directory?source=hospital&min_hospice_zip_count=96")
+                page.locator('main[data-ready="error"]').wait_for(timeout=30000)
+                assert page.get_by_text("Historical hospice ZIP filtering requires hospice and a positive source-count minimum",exact=True).count()==1
+                page.route("**/web/hospice-service-zip-counts.json?*",lambda route:route.fulfill(status=200,body="{}"))
+                page.goto(BASE+"#directory?source=hospice&min_hospice_zip_count=96")
+                page.reload()  # Clear the in-document verified source cache before the corruption probe.
+                page.locator('main[data-ready="error"]').wait_for(timeout=30000)
+                assert page.get_by_text("Source edition changed; requalification required",exact=True).count()==1
+                page.unroute("**/web/hospice-service-zip-counts.json?*")
+                page.reload();ready("directory")
             page.goto(BASE+"#directory?source=hospital&institutional_field=emergency_services&institutional_value=reported_yes")
             ready("directory")
             assert page.get_by_text("4,501 matching source records",exact=True).count()==1
             capture("advanced-evidence")
+            filtered=directory_download("Export matching directory evidence")
+            inst=json.loads((ROOT/"web/institutional-evidence.json").read_text())["sources"]["hospital"]
+            expected_flags={(x[1],x[0]) for x in inst["records"] if x[2]=="reported_yes"}
+            assert len(filtered)==4501 and {(r["state"],r["ccn"]) for r in filtered}==expected_flags
+            assert all([r["institutional_filter_field"],r["institutional_filter_value"],r["institutional_evidence"],r["institutional_source_sha256"]]==["emergency_services","reported_yes","qualified_filter_evidence",inst["source_sha256"]] for r in filtered)
+
             page.goto(BASE+"#directory?source=nursing&fire=1")
             ready("directory")
             assert page.get_by_text("13,909 matching source records",exact=True).count()==1
             fire=json.loads((ROOT/"web/public-directory/nursing-fire.json").read_text())["records"]
+            fire_export=directory_download("Export matching directory evidence")
+            fire_counts={(r["state"],r["ccn"]):str(r["citation_rows"]) for r in fire}
+            assert len(fire_export)==13909 and {(r["state"],r["ccn"]):r["historical_fire_rows"] for r in fire_export}==fire_counts
+            fire_digest=hashlib.sha256((ROOT/"web/public-directory/nursing-fire.json").read_bytes()).hexdigest()
+            assert all(r["fire_source_release"]=="2026-10-28" and r["fire_payload_sha256"]==fire_digest and r["historical_health_rows"]=="" for r in fire_export)
             fire_record=fire[0]
             page.goto(BASE+"#facility?source=nursing&state="+fire_record["state"]+"&ccn="+fire_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical fire citation evidence",exact=True))
@@ -729,6 +990,11 @@ try:
             page.goto(BASE+"#directory?source=nursing&health=1");ready("directory")
             assert page.get_by_text("14,624 matching source records",exact=True).count()==1
             health=json.loads((ROOT/"web/public-directory/nursing-health.json").read_text())["records"]
+            health_export=directory_download("Export matching directory evidence")
+            health_counts={(r["state"],r["ccn"]):str(r["citation_rows"]) for r in health}
+            health_digest=hashlib.sha256((ROOT/"web/public-directory/nursing-health.json").read_bytes()).hexdigest()
+            assert len(health_export)==14624 and {(r["state"],r["ccn"]):r["historical_health_rows"] for r in health_export}==health_counts
+            assert all(r["health_source_release"]=="2026-10-28" and r["health_payload_sha256"]==health_digest and r["historical_fire_rows"]=="" for r in health_export)
             health_record=health[0]
             page.goto(BASE+"#facility?source=nursing&state="+health_record["state"]+"&ccn="+health_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical health citation evidence",exact=True))
@@ -778,10 +1044,72 @@ try:
             page.locator('tbody input[type=checkbox]').nth(0).check()
             page.locator('tbody input[type=checkbox]').nth(1).check()
             page.get_by_role("button",name="Compare selected").click();ready("compare");capture("compare")
+            # Canonical saved-list scope and exact legacy-compatible CSV, without mutating storage.
+            page.goto(BASE+"#portfolio");ready("portfolio")
+            original_storage=page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")
+            original_saved=json.loads(original_storage)
+            portfolio=page.locator("#portfolio-list")
+            portfolio.locator('select[name=source]').select_option("hospital")
+            portfolio.locator('select[name=state]').select_option("AZ")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert page.get_by_text("1 of 41 saved records",exact=True).count()==1
+            assert portfolio.locator("tbody tr").count()==1
+            expected_saved=[r for r in original_saved if r["source"]=="hospital" and r["state"]=="AZ"]
+            with page.expect_download() as dl:portfolio.get_by_role("button",name="Export filtered portfolio CSV",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                reader=csv.DictReader(f);scoped_rows=list(reader)
+                assert reader.fieldnames==["source","source_identifier","reported_name_at_save","reported_state","saved_source_release","current_published_release","evidence_scope"]
+            assert scoped_rows==[{"source":r["source"],"source_identifier":r["ccn"],"reported_name_at_save":r["name"],"reported_state":r["state"],"saved_source_release":r["release"],"current_published_release":"2026-11-12","evidence_scope":"Saved public source record; not a unique property or an inferred ownership relationship"} for r in expected_saved]
+            with page.expect_download() as dl:portfolio.get_by_role("button",name="Export saved list",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:scoped_list=list(csv.DictReader(f))
+            assert scoped_list==[{"source":r["source"],"state":r["state"],"ccn":r["ccn"],"reported_name":r["name"],"saved_release":r["release"]} for r in expected_saved]
+            capture("portfolio-filtered")
+            portfolio.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
+            assert page.get_by_text("1 of 1 exact published source records resolved",exact=False).count()==1
+            page.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
+            assert portfolio.locator('select[name=source]').input_value()=="hospital"
+            assert portfolio.locator('select[name=state]').input_value()=="AZ"
+            assert portfolio.locator("tbody tr").count()==1
+            portfolio.locator('select[name=source]').select_option("nursing")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert portfolio.locator("tbody tr").count()==40
+            portfolio.locator('tbody input[type=checkbox]').nth(0).check()
+            portfolio.locator('tbody input[type=checkbox]').nth(1).check()
+            portfolio.get_by_role("button",name="Compare selected").click();ready("compare")
+            page.get_by_role("link",name="Back to portfolio",exact=True).click();ready("portfolio")
+            assert portfolio.locator('select[name=source]').input_value()=="nursing"
+            assert portfolio.locator('select[name=state]').input_value()=="AZ"
+            portfolio.locator('select[name=state]').select_option("AK")
+            portfolio.get_by_role("button",name="Filter portfolio").click();ready("portfolio")
+            assert portfolio.get_by_text("No saved records match these filters.",exact=True).count()==1
+            assert portfolio.get_by_role("button",name="Compare selected").is_disabled()
+            capture("portfolio-empty-scope")
+            portfolio.get_by_role("link",name="Reset portfolio filters").click();ready("portfolio")
+            assert portfolio.locator("tbody tr").count()==41
+            assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
+            page.goto(BASE+"#portfolio?state=INVALID");ready("error")
+            assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
             page.goto(BASE+"#directory?source=nursing&min=100&reported=known&sort=capacity_desc");ready("directory")
+            capacity_export=directory_download("Export matching directory evidence")
+            nursing_source=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
+            capacity_expected={(r["state"],r["ccn"]):r for r in nursing_source if str(r.get("capacity","")).strip().isdigit() and int(r["capacity"])>=100}
+            assert len(capacity_export)==len(capacity_expected) and {(r["state"],r["ccn"]) for r in capacity_export}==set(capacity_expected)
+            assert all(r["capacity_source_literal"]==directory_safe(capacity_expected[(r["state"],r["ccn"])]["capacity"]) and int(r["reported_capacity"])==int(capacity_expected[(r["state"],r["ccn"])]["capacity"]) and r["capacity_evidence"]=="reported_numeric" and r["capacity_unit"]=="Certified beds" for r in capacity_export)
             data=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
             expected=[r for r in data if str(r["capacity"]).strip().isdigit() and int(r["capacity"])>=100]
             assert page.get_by_text(f"{len(expected):,} matching source records",exact=True).count()==1
+            page.goto(BASE+"#directory?source=nursing&reported=unknown");ready("directory")
+            unknown_export=directory_download("Export matching directory evidence")
+            unknown_expected={(r["state"],r["ccn"]):r for r in nursing_source if not str(r.get("capacity","")).strip().isdigit()}
+            assert len(unknown_export)==len(unknown_expected)==11
+            assert {(r["state"],r["ccn"]) for r in unknown_export}==set(unknown_expected)
+            assert all(r["reported_capacity"]=="" and r["capacity_evidence"]=="missing_or_nonnumeric" and r["capacity_source_literal"]==directory_safe(unknown_expected[(r["state"],r["ccn"])].get("capacity")) for r in unknown_export)
+            page.goto(BASE+"#directory?source=dialysis&min=0&max=0");ready("directory")
+            zero_export=directory_download("Export matching directory evidence")
+            dialysis_source=json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"]
+            zero_expected={(r["state"],r["ccn"]) for r in dialysis_source if str(r.get("capacity","")).strip()=="0"}
+            assert len(zero_export)==len(zero_expected)==147 and {(r["state"],r["ccn"]) for r in zero_export}==zero_expected
+            assert all(r["reported_capacity"]=="0" and r["capacity_evidence"]=="reported_numeric" and r["capacity_unit"]=="Dialysis stations" for r in zero_export)
             page.goto(BASE+"#directory?source=hospital&min=1");ready("error")
             assert page.get_by_text("Choose one capacity-qualified category",exact=False).count()==1
             page.goto(BASE+"#directory?source=home-health&state=AK");ready("directory")
@@ -1137,6 +1465,283 @@ try:
             invalid.update(position=1,pack="0"*64)
             page.goto(BASE+"#nursing-finding?"+urlencode(invalid));ready("error")
             assert page.get_by_text("Nursing finding edition is unavailable",exact=False).count()==1
+            # Exact filtered second-page citation selection: independently read pinned
+            # provider rows, not the displayed order or a synthetic citation identity.
+            trace_shard=(regroot/"shards/DC-3.json").read_bytes()
+            assert hashlib.sha256(trace_shard).hexdigest()==regmanifest["shards"]["DC-3"]["sha256"]
+            trace_rows=json.loads(trace_shard)["records"]["095014"]["health_citations"]
+            trace_query="source_reports_date_of_correction"
+            trace_matches=[(i+1,row) for i,row in enumerate(trace_rows) if row[7]==trace_query]
+            assert len(trace_rows)==51 and len(trace_matches)==43 and trace_matches[25][0]==32
+            assert regdirectory["095014"]=="DC"
+            trace_url=BASE+"#facility?"+urlencode({"source":"nursing","state":"DC","ccn":"095014","regulatory_source":"health_citations"})
+            page.goto(trace_url);ready("facility");regsec.wait_for(timeout=30000)
+            regsec.locator('input[name=regulatory_q]').fill(trace_query)
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_text("43 matching regulatory source records of 51 for this provider.",exact=True).count()==1
+            with page.expect_download() as dl:
+                regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:trace_export=list(csv.DictReader(f))
+            trace_fields=regmanifest["sources"]["health_citations"]["fields"]
+            assert len(trace_export)==43
+            for exported_row,(_,source_row) in zip(trace_export,trace_matches):
+                assert exported_row["directory_ccn"]=="095014" and exported_row["directory_state"]=="DC"
+                assert exported_row["source"]=="health_citations" and exported_row["dataset_id"]=="r5ix-sfxw"
+                assert exported_row["release"]=="2026-10-28" and exported_row["association"]=="exact_ccn_state"
+                assert [exported_row[k] for k in trace_fields]==[csv_value(v) for v in source_row]
+            regdetail.get_by_role("button",name="Next",exact=True).click()
+            assert regdetail.get_by_text("Page 2 of 2",exact=True).count()==1
+            assert regdetail.locator("tbody tr").count()==18
+            trace_position,trace_row=trace_matches[25]
+            trace_link=regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link")
+            assert trace_link.inner_text()==trace_row[2]
+            regdetail.scroll_into_view_if_needed();capture("nursing-filtered-page-two")
+            trace_link.click();ready("nursing-finding")
+            assert page.locator("#nursing-finding-provenance").get_by_text(str(trace_position),exact=True).count()==1
+            with page.expect_download() as dl:
+                page.get_by_role("button",name="Export exact finding",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:trace_selected=list(csv.DictReader(f))
+            assert len(trace_selected)==1 and trace_selected[0]["retained_pack_position"]=="32"
+            assert trace_selected[0]["directory_ccn"]=="095014" and trace_selected[0]["directory_state"]=="DC"
+            assert trace_selected[0]["source"]=="health_citations" and trace_selected[0]["dataset_id"]=="r5ix-sfxw"
+            assert trace_selected[0]["pack_manifest_sha256"]=="509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948"
+            assert [trace_selected[0][k] for k in trace_fields]==[csv_value(v) for v in trace_row]
+            page.get_by_role("link",name="Back to facility regulatory history").click();ready("facility");regsec.wait_for(timeout=30000)
+            assert regsec.locator('select[name=regulatory_source]').input_value()=="health_citations"
+            assert regsec.locator('input[name=regulatory_q]').input_value()==trace_query
+            assert regdetail.get_by_text("Page 2 of 2",exact=True).count()==1
+            assert regdetail.locator("tbody tr").count()==18
+            assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==trace_row[2]
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert regsec.locator('input[name=regulatory_q]').input_value()==trace_query
+            assert regdetail.get_by_text("Page 2 of 2",exact=True).count()==1
+            assert regdetail.locator("tbody tr").count()==18
+            assert regdetail.locator("tbody tr").first.locator("td").nth(2).inner_text()==trace_row[2]
+            regulatory_checks.append({"width":width,"source":"health_citations","fixture":"DC:095014","filtered_rows":43,"page":2,"retained_pack_position":32,"csv_parity":True,"return_reload":True})
+            # Structured exact correction-evidence filter; no inferred correction.
+            page.goto(trace_url);ready("facility");regsec.wait_for(timeout=30000)
+            correction_filter=regsec.locator('select[name=regulatory_correction]')
+            correction_filter.select_option(trace_query)
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_text("43 matching regulatory source records of 51 for this provider.",exact=True).count()==1
+            with page.expect_download() as dl:
+                regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:structured_export=list(csv.DictReader(f))
+            assert structured_export==trace_export
+            regdetail.get_by_role("button",name="Next",exact=True).click()
+            regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").click();ready("nursing-finding")
+            assert page.locator("#nursing-finding-provenance").get_by_text("32",exact=True).count()==1
+            page.get_by_role("link",name="Back to facility regulatory history").click();ready("facility");regsec.wait_for(timeout=30000)
+            assert correction_filter.input_value()==trace_query
+            assert regdetail.get_by_text("Page 2 of 2",exact=True).count()==1
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert correction_filter.input_value()==trace_query
+            assert regdetail.locator("tbody tr").count()==18
+            for evidence,expected_count in [("source_reports_plan",6),("source_reports_past_noncompliance",2),("not_reported",0),("invalid",0)]:
+                assert sum(row[7]==evidence for row in trace_rows)==expected_count if evidence not in ("not_reported","invalid") else not any(row[7] in (None,"") for row in trace_rows)
+                correction_filter.select_option(evidence)
+                regsec.get_by_role("button",name="Apply filters",exact=True).click()
+                assert regdetail.get_by_text(f"{expected_count} matching regulatory source records of 51 for this provider.",exact=True).count()==1
+                assert regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).is_disabled()==(expected_count==0)
+            correction_filter.select_option(trace_query)
+            regsec.locator('input[name=regulatory_q]').fill("no-match-structured-fixture")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_text("0 matching regulatory source records of 51 for this provider.",exact=True).count()==1
+            regsec.locator('input[name=regulatory_q]').fill("")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            correction_filter.scroll_into_view_if_needed();capture("nursing-structured-correction-controls")
+            regsec.locator('select[name=regulatory_source]').select_option("survey_dates")
+            assert correction_filter.count()==0
+            regsec.locator('select[name=regulatory_source]').select_option("health_citations")
+            assert correction_filter.input_value()==""
+            assert regdetail.get_by_text("51 matching regulatory source records of 51 for this provider.",exact=True).count()==1
+            regulatory_checks.append({"width":width,"source":"health_citations","fixture":"DC:095014","structured_correction":True,"csv_parity":True,"return_reload":True})
+            # Visible selected wording mirrors native option text without changing accessible names.
+            def selected_wording(control):
+                helper=control.locator("xpath=..").locator(".nursing-selected-option")
+                assert helper.count()==1 and helper.get_attribute("aria-hidden")=="true"
+                assert helper.text_content()==control.locator("option:checked").text_content()
+                assert helper.is_visible()==(width<=2200)
+                if width<=2200:
+                    assert helper.evaluate("""el => {const b=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();const range=document.createRange();range.selectNodeContents(el);return b.width>0&&b.height>0&&b.left>=p.left-1&&b.right<=p.right+1&&el.scrollWidth<=el.clientWidth+1&&[...range.getClientRects()].every(r=>r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1)}""")
+                assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1")
+            # Structured citation dates and exact source severity; both families.
+            for family,date,code,total,expected_positions in [
+                ("health_citations","2025-08-29","D",51,[1,2]),
+                ("fire_citations","2024-07-16","E",7,[1]),
+            ]:
+                source_rows=json.loads(trace_shard)["records"]["095014"][family]
+                expected=[(i+1,row) for i,row in enumerate(source_rows) if row[0]==date and row[5]==code and row[7]==trace_query]
+                assert len(source_rows)==total and [i for i,_ in expected]==expected_positions
+                regsec.locator('select[name=regulatory_source]').select_option(family)
+                date_from=regsec.locator('input[name=regulatory_from]')
+                date_to=regsec.locator('input[name=regulatory_to]')
+                severity_filter=regsec.locator('select[name=regulatory_severity]')
+                date_from.fill(date);date_to.fill(date);severity_filter.select_option(code)
+                correction_filter.select_option(trace_query)
+                regsec.get_by_role("button",name="Apply filters",exact=True).click()
+                assert regdetail.get_by_text(f"{len(expected)} matching regulatory source records of {total} for this provider.",exact=True).count()==1
+                with page.expect_download() as dl:
+                    regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:date_export=list(csv.DictReader(f))
+                fields=regmanifest["sources"][family]["fields"]
+                assert len(date_export)==len(expected)
+                for exported,(_,row) in zip(date_export,expected):
+                    assert exported["source"]==family and exported["directory_ccn"]=="095014" and exported["directory_state"]=="DC"
+                    assert exported["dataset_id"]==regmanifest["sources"][family]["dataset"]
+                    assert exported["release"]==regmanifest["release"] and exported["association"]=="exact_ccn_state"
+                    assert [exported[k] for k in fields]==[csv_value(v) for v in row]
+                family_control=regsec.get_by_role("combobox",name="Regulatory record type",exact=True)
+                assert regsec.get_by_role("combobox",name="Reported correction evidence",exact=True).count()==1
+                selected_wording(family_control);selected_wording(correction_filter)
+                severity_filter.scroll_into_view_if_needed();capture("nursing-date-severity-"+family)
+                regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").click();ready("nursing-finding")
+                with page.expect_download() as dl:
+                    page.get_by_role("button",name="Export exact finding",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:selected=list(csv.DictReader(f))
+                assert len(selected)==1 and selected[0]["retained_pack_position"]==str(expected[0][0])
+                assert [selected[0][k] for k in fields]==[csv_value(v) for v in expected[0][1]]
+                page.get_by_role("link",name="Back to facility regulatory history").click();ready("facility");regsec.wait_for(timeout=30000)
+                for reload in (False,True):
+                    if reload:page.reload();ready("facility");regsec.wait_for(timeout=30000)
+                    assert date_from.input_value()==date and date_to.input_value()==date
+                    assert severity_filter.input_value()==code and correction_filter.input_value()==trace_query
+                    selected_wording(family_control);selected_wording(correction_filter)
+                    assert regdetail.locator("tbody tr").count()==len(expected)
+                for bad_from,bad_to in [("2025-02-30",date),("2099-01-01",date)]:
+                    date_from.fill(bad_from);date_to.fill(bad_to)
+                    regsec.get_by_role("button",name="Apply filters",exact=True).click()
+                    assert regdetail.get_by_text("Invalid survey date range. Use valid YYYY-MM-DD dates in ascending order.",exact=True).count()==1
+                    assert regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).is_disabled()
+                date_from.fill("");date_to.fill("");severity_filter.select_option("not_reported")
+                regsec.get_by_role("button",name="Apply filters",exact=True).click()
+                assert regdetail.get_by_text(f"0 matching regulatory source records of {total} for this provider.",exact=True).count()==1
+                regsec.locator('select[name=regulatory_source]').select_option("survey_dates")
+                assert date_from.count()==date_to.count()==severity_filter.count()==0
+                regulatory_checks.append({"width":width,"source":family,"fixture":"DC:095014","structured_date_severity":True,"positions":expected_positions,"csv_parity":True,"return_reload":True})
+            # Standalone applied bookmark and history before opening a finding.
+            from urllib.parse import parse_qs, urlsplit
+            def regulatory_bookmark():
+                return {k:v[0] for k,v in parse_qs(urlsplit(page.url).fragment.partition("?")[2]).items()}
+            page.goto(trace_url);ready("facility");regsec.wait_for(timeout=30000)
+            correction_filter.select_option(trace_query)
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            first_bookmark=page.url
+            assert regulatory_bookmark()["regulatory_correction"]==trace_query
+            assert regulatory_bookmark()["regulatory_page"]=="1"
+            regdetail.get_by_role("button",name="Next",exact=True).click()
+            second_bookmark=page.url
+            assert regulatory_bookmark()["regulatory_page"]=="2" and first_bookmark!=second_bookmark
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert correction_filter.input_value()==trace_query and regdetail.locator("tbody tr").count()==18
+            with page.expect_download() as dl:
+                regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:bookmark_export=list(csv.DictReader(f))
+            assert bookmark_export==trace_export
+            assert "position=32" in regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").get_attribute("href")
+            page.go_back();expect(regdetail.get_by_text("Page 1 of 2",exact=True)).to_be_visible(timeout=30000)
+            assert page.url==first_bookmark and regdetail.locator("tbody tr").count()==25
+            page.go_forward();expect(regdetail.get_by_text("Page 2 of 2",exact=True)).to_be_visible(timeout=30000)
+            assert page.url==second_bookmark and regdetail.locator("tbody tr").count()==18
+            page.goto(trace_url);ready("facility");regsec.wait_for(timeout=30000)
+            regsec.locator('select[name=regulatory_source]').select_option("fire_citations")
+            regsec.locator('input[name=regulatory_from]').fill("2024-07-16")
+            regsec.locator('input[name=regulatory_to]').fill("2024-07-16")
+            regsec.locator('select[name=regulatory_severity]').select_option("E")
+            correction_filter.select_option(trace_query)
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            fire_bookmark=page.url
+            assert regulatory_bookmark()["regulatory_from"]=="2024-07-16" and regulatory_bookmark()["regulatory_to"]=="2024-07-16"
+            assert regulatory_bookmark()["regulatory_severity"]=="E" and regulatory_bookmark()["regulatory_correction"]==trace_query
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert regdetail.locator("tbody tr").count()==1 and regsec.locator('select[name=regulatory_severity]').input_value()=="E"
+            assert "position=1&" in regdetail.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").get_attribute("href")
+            regsec.locator('input[name=regulatory_from]').fill("2025-02-30")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regulatory_bookmark()["regulatory_from"]=="2025-02-30"
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert regdetail.get_by_text("Invalid survey date range. Use valid YYYY-MM-DD dates in ascending order.",exact=True).count()==1
+            assert regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).is_disabled()
+            regsec.locator('select[name=regulatory_source]').select_option("survey_dates")
+            assert regulatory_bookmark()["regulatory_source"]=="survey_dates"
+            assert not any(k in regulatory_bookmark() for k in ("regulatory_q","regulatory_correction","regulatory_from","regulatory_to","regulatory_severity"))
+            page.reload();ready("facility");regsec.wait_for(timeout=30000)
+            assert correction_filter.count()==0
+            page.goto(fire_bookmark);ready("facility");regsec.wait_for(timeout=30000)
+            assert regdetail.locator("tbody tr").count()==1
+            regulatory_checks.append({"width":width,"source":"health_citations/fire_citations","fixture":"DC:095014","standalone_bookmark":True,"history":True,"csv_parity":True,"invalid_reset":True})
+            family_control=regsec.get_by_role("combobox",name="Regulatory record type",exact=True)
+            selected_wording(family_control);selected_wording(correction_filter)
+            for evidence in ("source_reports_plan","source_reports_past_noncompliance","not_reported","invalid",trace_query):
+                correction_filter.select_option(evidence);selected_wording(correction_filter)
+            # Keyboard interaction remains with the native control; selection text follows it.
+            correction_filter.focus();correction_filter.press("Home");selected_wording(correction_filter)
+            correction_filter.select_option(trace_query);selected_wording(correction_filter)
+            correction_filter.scroll_into_view_if_needed();capture("nursing-readable-selected-options")
+            family_control.select_option("survey_dates");selected_wording(family_control);assert correction_filter.count()==0
+            page.go_back();expect(correction_filter).to_be_visible(timeout=30000);selected_wording(family_control);selected_wording(correction_filter)
+            assert correction_filter.input_value()==trace_query and regdetail.locator("tbody tr").count()==1
+            regulatory_checks.append({"width":width,"source":"health_citations/fire_citations","fixture":"DC:095014","selected_option_wording":True,"native_semantics":True,"visible_helper":width<=2200,"history":True})
+            # Scoped nursing result-table overflow, full-column access and keyboard navigation.
+            for family,bookmark,expected_count in (("health_citations",second_bookmark,18),("fire_citations",fire_bookmark,1)):
+                page.goto(bookmark);ready("facility");regsec.wait_for(timeout=30000)
+                region=regdetail.get_by_role("region",name="Regulatory result table",exact=True)
+                expect(region).to_be_visible(timeout=30000)
+                assert region.get_attribute("tabindex")=="0"
+                assert regsec.locator(".table-scroll").first.get_attribute("role") is None
+                assert region.locator("tbody tr").count()==expected_count
+                fields=regmanifest["sources"][family]["fields"]
+                expected_headers=page.evaluate("(fields)=>fields.map(k=>nursingRegulatoryFields[k]||k)",fields)
+                assert region.locator("thead th").all_text_contents()==expected_headers
+                hint=regdetail.locator("#nursing-regulatory-scroll-hint")
+                overflow=region.evaluate("el=>el.scrollWidth>el.clientWidth+1")
+                if width==390:assert overflow
+                if overflow:
+                    expect(hint).to_be_visible()
+                    expect(hint).to_have_text("Scroll horizontally to view all columns, or focus the table and use the left and right arrow keys.")
+                    assert region.get_attribute("aria-describedby")=="nursing-regulatory-scroll-hint"
+                    region.scroll_into_view_if_needed()
+                    region.evaluate("el=>el.scrollLeft=0");region.focus()
+                    assert region.evaluate("el=>document.activeElement===el")
+                    assert region.evaluate("el=>el.scrollLeft===0")
+                    page.keyboard.press("ArrowRight")
+                    # Locator property assertions respect the existing CSP (no string eval).
+                    expect(region).not_to_have_js_property("scrollLeft",0,timeout=30000)
+                    assert region.evaluate("el=>el.scrollLeft>0"),(width,family,"ArrowRight did not scroll")
+                    region.evaluate("el=>el.scrollLeft=el.scrollWidth")
+                    assert region.evaluate("el=>{const r=el.getBoundingClientRect(),last=el.querySelector('thead th:last-child').getBoundingClientRect();return Math.abs(el.scrollWidth-el.clientWidth-el.scrollLeft)<=2&&last.right<=r.right+1}")
+                    expect(hint).to_have_text("Scroll horizontally to view all columns, or focus the table and use the left and right arrow keys.")
+                    capture("nursing-regulatory-table-end-"+family)
+                    region.evaluate("el=>el.scrollLeft=0")
+                else:
+                    expect(hint).to_be_hidden()
+                    assert region.get_attribute("aria-describedby") is None
+                assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1")
+                assert region.locator("tbody tr").first.locator("td").nth(2).get_by_role("link").get_attribute("href")
+                with page.expect_download() as dl:
+                    regdetail.get_by_role("button",name="Export matching regulatory records",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:table_export=list(csv.DictReader(f))
+                if family=="health_citations":assert table_export==trace_export
+                else:
+                    assert len(table_export)==1 and [table_export[0][k] for k in fields]==[csv_value(v) for v in json.loads(trace_shard)["records"]["095014"][family][0]]
+                region.scroll_into_view_if_needed();capture("nursing-regulatory-table-start-"+family)
+                regulatory_checks.append({"width":width,"source":family,"fixture":"DC:095014","table_region":True,"overflow":overflow,"keyboard_scroll":overflow,"columns":len(fields),"csv_parity":True})
+            regsec.locator('select[name=regulatory_severity]').select_option("not_reported")
+            regsec.get_by_role("button",name="Apply filters",exact=True).click()
+            assert regdetail.get_by_role("region",name="Regulatory result table",exact=True).count()==0
+            assert regdetail.locator("#nursing-regulatory-scroll-hint").count()==0
+            page.goto(fire_bookmark);ready("facility");regsec.wait_for(timeout=30000)
+            # Synthetic values exercise the actual predicate without changing source records.
+            assert page.evaluate("""() => {
+                const row=(d,s)=>[d,null,null,null,null,s];
+                const m=nursingCitationDateSeverityMatches;
+                return m(row(null,null),"","","not_reported") &&
+                    !m(row(null,"D"),"2024-01-01","","D") &&
+                    !m(row("2024-02-30","D"),"2024-01-01","","D") &&
+                    m(row("2024-02-29","Z"),"2024-02-29","2024-02-29","other") &&
+                    !m(row("2024-02-29","D"),"","","invalid") &&
+                    !m(row("2024-02-29","D"),"2024-03-01","2024-02-01","D");
+            }""")
             # Reconcile the hospital dossier with real source-native rows and all CSV fields.
             qs,qc,qsh,qr=qcorfixture
             source=qr["directory_sources"][0]
@@ -1874,6 +2479,11 @@ try:
                     cells=fields.nth(i).locator("td")
                     assert cells.nth(0).inner_text()==clfields[kind][i]
                     assert cells.nth(1).inner_text().split()==(v or "Not reported (blank)").split()
+                meta=result.locator(".clinical-row-details > section > .facts")
+                assert meta.evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")== (1 if width<=650 else 2)
+                if width<=650:
+                    assert result.locator(".clinical-row-details > section").evaluate("(e) => getComputedStyle(e).paddingLeft")=="10px"
+                assert meta.locator("dd").count()==4
                 result.locator(".clinical-row-details").scroll_into_view_if_needed();capture("clinical-detail-"+kind)
                 detail.locator("input[name=clinical_q]").fill("no-match-clinical-fixture")
                 detail.get_by_role("button",name="Apply clinical filters").click()

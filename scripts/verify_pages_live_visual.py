@@ -613,8 +613,75 @@ def county_reference_entry(ctx,base,width,query):
     assert not errors,errors
     return {"width":width,"route":"county-reference","entry":label,"warm_reload":True,"payload_sha256":COUNTY_HASH,"screenshot":f"{width}-county-reference-{label}-filtered.png"}
 
+def capture_profile_evidence_table(page,width,name):
+    """Supplement the original full-page capture with visible evidence-table proof.
+    
+    Warm off-screen captures can omit painted rows despite a complete DOM.
+    Keep the original screenshot, prove the table is complete, and capture the
+    actual table and post-scroll full page without mutating production styles.
+    """
+    expected={"federal-lake-city":9,"irf-one-letter":8}[name]
+    table=page.locator(".profile-evidence-table")
+    expect(page.get_by_role("heading",name="Evidence availability for this record",exact=True)).to_have_count(1)
+    expect(table).to_have_count(1)
+    expect(table.locator("tbody tr")).to_have_count(expected)
+    original_scroll=page.evaluate("()=>[window.scrollX,window.scrollY]")
+    original_horizontal=table.evaluate("(e)=>e.scrollLeft")
+    def state():
+        rows=table.locator("tbody tr").count()
+        text=table.inner_text()
+        assert rows==expected and text.strip(),(width,name,"incomplete evidence table")
+        return {"rows":rows,"text_sha256":sha(text.encode("utf-8"))}
+    before=state()
+    paths={}
+    def snap(label,locator=None,full=False):
+        dest=OUT/f"{width}-{name}-evidence-{label}.png"
+        if locator is not None:locator.screenshot(path=str(dest),animations="disabled")
+        else:page.screenshot(path=str(dest),animations="disabled",full_page=full)
+        assert state()==before,(width,name,label,"evidence changed during capture")
+        paths[label]={"file":dest.name,"sha256":sha(dest.read_bytes())}
+    try:
+        table.scroll_into_view_if_needed(timeout=8000)
+        expect(table).to_be_visible()
+        snap("table",locator=table)
+        snap("viewport")
+        page.evaluate("window.scrollTo(0,0)")
+        snap("post-scroll-full",full=True)
+    finally:
+        table.evaluate("(e,x)=>e.scrollLeft=x",original_horizontal)
+        page.evaluate("([x,y])=>window.scrollTo(x,y)",original_scroll)
+    assert state()==before,(width,name,"evidence changed after restoring scroll")
+    assert page.evaluate("()=>[window.scrollX,window.scrollY]")==original_scroll,(width,name,"scroll restoration")
+    return {"width":width,"fixture":name,**before,"screenshots":paths}
+
+def capture_viewport_state(page,selector):
+    """Read geometry without modifying the page; retain only text digests."""
+    panel=page.locator(selector)
+    expect(panel).to_have_count(1)
+    state=panel.evaluate("""(e)=>{
+        const rect=n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
+        const ancestors=[];
+        for(let n=e;n;n=n.parentElement){
+            const cs=getComputedStyle(n);
+            ancestors.push({tag:n.tagName,id:n.id,rect:rect(n),
+              scroll:[n.scrollLeft,n.scrollTop],client:[n.clientWidth,n.clientHeight],
+              extent:[n.scrollWidth,n.scrollHeight],
+              overflow:[cs.overflowX,cs.overflowY],position:cs.position});
+        }
+        const v=window.visualViewport, a=document.activeElement;
+        return {window_scroll:[scrollX,scrollY],viewport:[innerWidth,innerHeight],
+          visual_viewport:v?[v.offsetLeft,v.offsetTop,v.pageLeft,v.pageTop,v.width,v.height,v.scale]:null,
+          document:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],
+          scroll_restoration:history.scrollRestoration,
+          focus:a?{tag:a.tagName,id:a.id,rect:rect(a)}:null,
+          panel_children:Array.from(e.children).map(n=>({tag:n.tagName,rect:rect(n)})),
+          ancestors, text:e.innerText};
+    }""")
+    state["text_sha256"]=sha(state.pop("text").encode("utf-8"))
+    return state
+
 def run(base,local):
-    results=[]
+    results=[];profile_table_checks=[];viewport_diagnostics=[]
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
         entries=[ordinary_entry(browser,base,q,1 if local else 36) for q in ("","?utm_source=chatgpt.com")]
@@ -639,7 +706,12 @@ def run(base,local):
                 assert not errors,(name,errors)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,name)
                 page.evaluate("window.scrollTo(0,0)")
+                if name=="dialysis-linked":
+                    viewport_case={"width":width,"fixture":name,"before_original":capture_viewport_state(page,".dialysis-profile")}
                 page.screenshot(path=str(OUT/f"{width}-{name}.png"),animations="disabled")
+                if name=="dialysis-linked":
+                    viewport_case["after_original"]=capture_viewport_state(page,".dialysis-profile")
+                    viewport_case["original_sha256"]=sha((OUT/f"{width}-{name}.png").read_bytes())
                 if name in NURSING_WATER_REPORTS:
                     _,_,href=NURSING_WATER_REPORTS[name]
                     card=page.locator(".nursing-water-report")
@@ -690,6 +762,8 @@ def run(base,local):
                         assert evidence.count()==0
                     card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
                     page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
+                    if name=="federal-lake-city":
+                        profile_table_checks.append(capture_profile_evidence_table(page,width,name))
                 if name=="hospital-care-compare":
                     card=page.locator(".hospital-care-compare")
                     link=card.get_by_role("link",name="Open this hospital on Medicare.gov")
@@ -706,6 +780,8 @@ def run(base,local):
                     card,_=irf_source_card(page,base,responses,ccn,state)
                     card.screenshot(path=str(OUT/f"{width}-{name}-card.png"),animations="disabled")
                     page.screenshot(path=str(OUT/f"{width}-{name}-full.png"),full_page=True,animations="disabled")
+                    if name=="irf-one-letter":
+                        profile_table_checks.append(capture_profile_evidence_table(page,width,name))
                 if name=="ltch-quality-publisher":
                     link=page.locator(".ltch-quality-source a")
                     assert link.get_attribute("href")=="https://www.medicare.gov/care-compare/details/long-term-care/012006/view-all"
@@ -870,7 +946,13 @@ def run(base,local):
                     page.locator(".dialysis-service-form").screenshot(path=str(OUT/f"{width}-dialysis-filters.png"))
                     page.locator(".dialysis-results").screenshot(path=str(OUT/f"{width}-dialysis-results.png"))
                 if name in ("dialysis-linked","dialysis-unlinked"):
+                    if name=="dialysis-linked":
+                        viewport_case["before_direct"]=capture_viewport_state(page,".dialysis-profile")
                     page.locator(".dialysis-profile").screenshot(path=str(OUT/f"{width}-{name}-evidence.png"))
+                    if name=="dialysis-linked":
+                        viewport_case["after_direct"]=capture_viewport_state(page,".dialysis-profile")
+                        viewport_case["direct_sha256"]=sha((OUT/f"{width}-{name}-evidence.png").read_bytes())
+                        viewport_diagnostics.append(viewport_case)
                 if name=="ltch-capacity":
                     assert page.locator(".metrics .metric strong").all_inner_texts()==["311","21,765","305","6"]
                     seen=[r for r in responses if r.url==base+"web/public-directory/long-term-hospital.json?v="+LTCH_META["projection_sha256"][:16]]
@@ -951,7 +1033,24 @@ def run(base,local):
                     assert "1 saved source records" in page.locator(".portfolio-count").inner_text()
                     page.reload();page.locator(".portfolio-count").wait_for()
                     assert "1 saved source records" in page.locator(".portfolio-count").inner_text()
+                    viewport_case={"width":width,"fixture":"saved-portfolio-populated",
+                        "before_original":capture_viewport_state(page,"#app")}
                     page.screenshot(path=str(OUT/f"{width}-saved-portfolio-populated.png"))
+                    viewport_case["after_original"]=capture_viewport_state(page,"#app")
+                    viewport_case["original_sha256"]=sha((OUT/f"{width}-saved-portfolio-populated.png").read_bytes())
+                    original_scroll=viewport_case["after_original"]["window_scroll"]
+                    try:
+                        page.evaluate("()=>window.scrollTo({left:0,top:0,behavior:'instant'})")
+                        viewport_case["before_top"]=capture_viewport_state(page,"#app")
+                        page.screenshot(path=str(OUT/f"{width}-saved-portfolio-populated-top-diagnostic.png"))
+                        viewport_case["after_top"]=capture_viewport_state(page,"#app")
+                        viewport_case["top_sha256"]=sha((OUT/f"{width}-saved-portfolio-populated-top-diagnostic.png").read_bytes())
+                    finally:
+                        page.evaluate("([x,y])=>window.scrollTo({left:x,top:y,behavior:'instant'})",original_scroll)
+                    viewport_case["restored"]=capture_viewport_state(page,"#app")
+                    assert viewport_case["restored"]["window_scroll"]==original_scroll,(width,"portfolio diagnostic scroll restoration")
+                    assert "1 saved source records" in page.locator(".portfolio-count").inner_text()
+                    viewport_diagnostics.append(viewport_case)
                     second=DIALYSIS_ROWS[0]
                     page.goto(base+"#detail?"+urlencode({"source":"dialysis","id":second["ccn"],"state":second["state"]}))
                     page.get_by_role("button",name="Save to research portfolio").click()
@@ -1112,7 +1211,9 @@ def run(base,local):
                 try:results.append(dialysis_combined_entry(dialysis_ctx,base,width,query))
                 finally:dialysis_ctx.close()
         browser.close()
-    report={"scope":"local candidate" if local else "ordinary public URL","revision":os.environ.get("GITHUB_SHA","local"),"entry_checks":entries,"screens":results,"visual_review_required":True}
+    assert len(profile_table_checks)==8,"eight exact profile/width supplemental table checks required"
+    assert {(x["width"],x["fixture"]) for x in viewport_diagnostics}=={(w,n) for w in (390,768,1024,1440) for n in ("dialysis-linked","saved-portfolio-populated")} and len(viewport_diagnostics)==8
+    report={"scope":"local candidate" if local else "ordinary public URL","revision":os.environ.get("GITHUB_SHA","local"),"entry_checks":entries,"screens":results,"profile_table_checks":profile_table_checks,"viewport_diagnostics":viewport_diagnostics,"visual_review_required":True}
     (OUT/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     print("PAGES_VISUAL_CAPTURE_PASS",json.dumps({"scope":report["scope"],"screens":len(results),"entry_checks":entries}),flush=True)
 def main():

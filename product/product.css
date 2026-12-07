@@ -34,3 +34,9 @@ main{max-width:none;margin:auto;padding:clamp(20px,3.6vw,48px);min-height:70vh;d
 
 /* ASC/IPF record detail only: use the full available narrow metadata width. */
 @media(max-width:650px){.catalog-row-details>section>.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* Clinical source record only: retain complete provenance at narrow widths. */
+@media(max-width:650px){
+  .clinical-row-details,.clinical-row-details>section{padding:10px}
+  .clinical-row-details>section>.facts{grid-template-columns:minmax(0,1fr)}
+}

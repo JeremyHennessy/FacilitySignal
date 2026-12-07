@@ -1928,5 +1928,2560 @@
       "no_observed_values": 291,
       "laboratory_quantity_context": 8
     }
+  },
+  "nursing_fire_bookmark_utilization_20261205": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "scope": "Existing admitted historical aggregate projection; not full raw-field or legacy parity",
+    "source_dataset": "ifjz-ge4w",
+    "directory_dataset": "4pq5-n9py",
+    "edition": "2026-10-28",
+    "original_field_ledger": {
+      "path": "research/field_utilization_20261126.json",
+      "source": "nursing-fire",
+      "columns": 24,
+      "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+      "note": "Keep original dispositions; derived grouped projection does not establish use of each original field."
+    },
+    "projection": {
+      "sha256": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+      "observations": 200387,
+      "groups": 13909,
+      "directory_keys": 14686,
+      "unmatched_unknown": 777
+    },
+    "field_workflow": [
+      {
+        "fields": [
+          "CMS Certification Number (CCN)",
+          "State"
+        ],
+        "derived": [
+          "ccn",
+          "state"
+        ],
+        "workflow": "exact state:CCN join, supported legacy bookmark import, directory row identity and CSV",
+        "qualification": "NY page 2 identity/release parity with actual legacy CSV at seven widths; not property identity"
+      },
+      {
+        "fields": [
+          "citation_rows (derived grouped observation count)"
+        ],
+        "derived": [
+          "historical_fire_rows"
+        ],
+        "workflow": "canonical fire threshold, matching cohort and page evidence CSV",
+        "qualification": "NY threshold 10 exact 426 cohort counts; PA threshold 25 count 69, NY threshold 98 count 0; no match unknown; no current compliance or cycle-one equivalence"
+      },
+      {
+        "fields": [
+          "projection edition",
+          "projection payload digest"
+        ],
+        "derived": [
+          "fire_source_release",
+          "fire_payload_sha256"
+        ],
+        "workflow": "matching cohort provenance export",
+        "qualification": "all 426 NY rows exact source release and payload digest; corrupted source rejected"
+      },
+      {
+        "fields": [
+          "Survey Date",
+          "Deficiency Tag Number",
+          "Scope Severity Code",
+          "Deficiency Corrected",
+          "Correction Date"
+        ],
+        "workflow": "native regulatory dossier/row-level citation research",
+        "qualification": "not established by bookmark qualification; reconcile existing row-level implementation and exact source fields separately, no new publication authorization"
+      }
+    ],
+    "evidence": {
+      "candidate": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+      "merged": "9e52e0005db97791d52edb328bd019b4a1988563",
+      "restored_run": 47554846426,
+      "restored_artifact": 15948131031,
+      "report_sha256": "40a0eb3eba3dab7490410d29314293ab8fd9d2432248f60f5b66ec0cc04c5caa",
+      "guard_run": 47560717125,
+      "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/582#issuecomment-7444143873",
+      "actual_live": {
+        "deployed_commit": "9e52e0005db97791d52edb328bd019b4a1988563",
+        "tested_head": "4ed2d3a0bbd13862ba33904d1560e04dfea461ed",
+        "run_id": 47560717125,
+        "live_job": 145806856572,
+        "artifact_id": 15951451308,
+        "artifact_sha256": "3d6a803a7377b2d54ac899edbfe9eb3c92098c39bbdafdde214e4450c58e1a9b",
+        "preparation_artifact": 15950241486,
+        "preparation_sha256": "c79ea9d258e44820e9a4dd309d6f32daae0d16da07b4161d10316a64399c0a66",
+        "prior_actual_artifact": 15941337472,
+        "prior_actual_sha256": "fc304250fbb56e1555662312f4202be40840f9c391713a5b7a37e3e3e21d1a55",
+        "product_report_sha256": "eb27b521b6bf614c5c7a735a79010728886eee05470b18aed2ecdf6516e95e59",
+        "legacy_report_sha256": "c00021d45ad58b93a73bbd9d8143b6afa5da8eef8ba76f25dcf4458f68ee8c56",
+        "prepared_marker_sha256": "0a1029bc34c85b09695bfc668b154058f72c0c0cdcece37b43f891f0a11c7edc",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "ordinary_utm_warm_asset_parity": true,
+        "layout_checks": 2365,
+        "legacy_screens": 264,
+        "actual_vs_preparation": {
+          "common": 2287,
+          "matching_crc_size": 2245
+        },
+        "actual_vs_prior": {
+          "common": 2280,
+          "matching_crc_size": 2235
+        },
+        "visual_review": "All 87 differing region pairs and seven new actual results screenshots inspected at reduced scale. Canonical differences mostly edges/framing, no material unintended regression apparent. Legacy 768 portfolio footer and 1440 portfolio framing remain open. Dedicated captures show results, not input. Sealed ZIP metadata only."
+      }
+    },
+    "next": "Trace exact row-level citation dossier utilization without inferring use from aggregate count; preserve source holds and original field dispositions."
+  },
+  "nursing_citation_dossier_original_fields_20261205": {
+    "status": "RECONCILED_BOUNDED_EXISTING_NATIVE_DOSSIER_FIELD_TRACE",
+    "as_of": "2026-12-05",
+    "scope": "Static exact repository and manifest reconciliation with previously accepted actual browser evidence; no new browser or full source raw-literal audit. Original 24-column dispositions are not overwritten.",
+    "source_commit": "ee3b0f36356b970f27b70bc26dad7664fe301f9e",
+    "accepted_serving_commit": "9e52e0005db97791d52edb328bd019b4a1988563",
+    "existing_receipt": "research/nursing_actual_release_acceptance_20261203.json",
+    "existing_guard_run": 47560717125,
+    "actual_artifact": 15951451308,
+    "actual_artifact_sha256": "3d6a803a7377b2d54ac899edbfe9eb3c92098c39bbdafdde214e4450c58e1a9b",
+    "manifest": "web/cms-nursing-regulatory/manifest.json",
+    "manifest_git_blob": "a216f6232d930bd6f0c1f11aee9696e2a68fd245",
+    "manifest_sha256_pin": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "manifest_shards": 415,
+    "manifest_provider_sum": 14686,
+    "manifest_all_family_row_sum": 826963,
+    "original_field_ledger": "research/field_utilization_20261126.json",
+    "builder": "scripts/build_cms_nursing_regulatory.py",
+    "client": "product/product.js",
+    "browser_tests": "scripts/test_greenfield_product.py",
+    "routes": [
+      "facility",
+      "nursing-finding"
+    ],
+    "families": {
+      "health_citations": {
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_rows": 418682,
+        "manifest_shard_row_sum": 418682,
+        "original_columns": 24,
+        "admitted_row_fields": [
+          "survey_date",
+          "survey_type",
+          "tag",
+          "category",
+          "tag_description",
+          "scope_severity",
+          "reported_correction_wording",
+          "correction_evidence",
+          "reported_correction_date",
+          "correction_date_evidence"
+        ],
+        "disposition_counts": {
+          "EXACT_ASSOCIATION_KEY": 2,
+          "DIRECTORY_CONTEXT_NOT_SOURCE_LITERAL": 1,
+          "NOT_IN_ADMITTED_ROW_PROJECTION": 12,
+          "NORMALIZED_NATIVE": 6,
+          "COMBINED_NORMALIZED_TAG": 2,
+          "BOUNDED_NATIVE": 1
+        },
+        "fields": [
+          {
+            "ordinal": 1,
+            "original_field": "CMS Certification Number (CCN)",
+            "original_disposition": "prior_mapping_retained",
+            "status": "EXACT_ASSOCIATION_KEY",
+            "native": "directory_ccn",
+            "note": "Exact CCN/state join; not an original row column in the shard."
+          },
+          {
+            "ordinal": 2,
+            "original_field": "Provider Name",
+            "original_disposition": "prior_mapping_retained",
+            "status": "DIRECTORY_CONTEXT_NOT_SOURCE_LITERAL",
+            "native": "directory.name",
+            "note": "Dossier heading uses separate directory record; original citation-source provider-name literal not retained in the public row projection."
+          },
+          {
+            "ordinal": 3,
+            "original_field": "Provider Address",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 4,
+            "original_field": "City/Town",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 5,
+            "original_field": "State",
+            "original_disposition": "prior_mapping_retained",
+            "status": "EXACT_ASSOCIATION_KEY",
+            "native": "directory_state",
+            "note": "Exact CCN/state join; not a property identity."
+          },
+          {
+            "ordinal": 6,
+            "original_field": "ZIP Code",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 7,
+            "original_field": "Survey Date",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "survey_date",
+            "note": "Validated ISO date; native table, finding detail and exports."
+          },
+          {
+            "ordinal": 8,
+            "original_field": "Survey Footnote",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 9,
+            "original_field": "Survey Type",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "survey_type",
+            "note": "Structured publisher value; table, finding and exports."
+          },
+          {
+            "ordinal": 10,
+            "original_field": "Deficiency Prefix",
+            "original_disposition": "prior_mapping_retained",
+            "status": "COMBINED_NORMALIZED_TAG",
+            "native": "tag",
+            "note": "Prior mapping aliases prefix and number to one tag; no independently retained original prefix literal established."
+          },
+          {
+            "ordinal": 11,
+            "original_field": "Deficiency Category",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "category",
+            "note": "Structured publisher category."
+          },
+          {
+            "ordinal": 12,
+            "original_field": "Deficiency Tag Number",
+            "original_disposition": "prior_mapping_retained",
+            "status": "COMBINED_NORMALIZED_TAG",
+            "native": "tag",
+            "note": "Prior mapping aliases prefix and number to one tag; no independently retained original number literal established."
+          },
+          {
+            "ordinal": 13,
+            "original_field": "Deficiency Description",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "tag_description",
+            "note": "Generic publisher tag wording; not an individualized inspection narrative."
+          },
+          {
+            "ordinal": 14,
+            "original_field": "Scope Severity Code",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "scope_severity",
+            "note": "Validated B-L code; no inferred risk."
+          },
+          {
+            "ordinal": 15,
+            "original_field": "Deficiency Corrected",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "reported_correction_wording",
+            "note": "Structured source wording; correction_evidence derived separately; no verified correction."
+          },
+          {
+            "ordinal": 16,
+            "original_field": "Correction Date",
+            "original_disposition": "prior_mapping_retained",
+            "status": "BOUNDED_NATIVE",
+            "native": "reported_correction_date",
+            "note": "Only qualified ISO date literals retained; derived date state distinguishes after release/on-or-before release and unqualified values; excluded raw literals are not restored by the UI."
+          },
+          {
+            "ordinal": 17,
+            "original_field": "Inspection Cycle",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 18,
+            "original_field": "Standard Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 19,
+            "original_field": "Complaint Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 20,
+            "original_field": "Infection Control Inspection Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 21,
+            "original_field": "Citation under IDR",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 22,
+            "original_field": "Citation under IIDR",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 23,
+            "original_field": "Location",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 24,
+            "original_field": "Processing Date",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          }
+        ]
+      },
+      "fire_citations": {
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_rows": 200387,
+        "manifest_shard_row_sum": 200387,
+        "original_columns": 24,
+        "admitted_row_fields": [
+          "survey_date",
+          "survey_type",
+          "tag",
+          "category",
+          "tag_description",
+          "scope_severity",
+          "reported_correction_wording",
+          "correction_evidence",
+          "reported_correction_date",
+          "correction_date_evidence"
+        ],
+        "disposition_counts": {
+          "EXACT_ASSOCIATION_KEY": 2,
+          "DIRECTORY_CONTEXT_NOT_SOURCE_LITERAL": 1,
+          "NOT_IN_ADMITTED_ROW_PROJECTION": 12,
+          "NORMALIZED_NATIVE": 6,
+          "COMBINED_NORMALIZED_TAG": 2,
+          "BOUNDED_NATIVE": 1
+        },
+        "fields": [
+          {
+            "ordinal": 1,
+            "original_field": "CMS Certification Number (CCN)",
+            "original_disposition": "prior_mapping_retained",
+            "status": "EXACT_ASSOCIATION_KEY",
+            "native": "directory_ccn",
+            "note": "Exact CCN/state join; not an original row column in the shard."
+          },
+          {
+            "ordinal": 2,
+            "original_field": "Provider Name",
+            "original_disposition": "prior_mapping_retained",
+            "status": "DIRECTORY_CONTEXT_NOT_SOURCE_LITERAL",
+            "native": "directory.name",
+            "note": "Dossier heading uses separate directory record; original citation-source provider-name literal not retained in the public row projection."
+          },
+          {
+            "ordinal": 3,
+            "original_field": "Provider Address",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 4,
+            "original_field": "City/Town",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 5,
+            "original_field": "State",
+            "original_disposition": "prior_mapping_retained",
+            "status": "EXACT_ASSOCIATION_KEY",
+            "native": "directory_state",
+            "note": "Exact CCN/state join; not a property identity."
+          },
+          {
+            "ordinal": 6,
+            "original_field": "ZIP Code",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 7,
+            "original_field": "Survey Date",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "survey_date",
+            "note": "Validated ISO date; native table, finding detail and exports."
+          },
+          {
+            "ordinal": 8,
+            "original_field": "Survey Type",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "survey_type",
+            "note": "Structured publisher value; table, finding and exports."
+          },
+          {
+            "ordinal": 9,
+            "original_field": "Deficiency Prefix",
+            "original_disposition": "prior_mapping_retained",
+            "status": "COMBINED_NORMALIZED_TAG",
+            "native": "tag",
+            "note": "Prior mapping aliases prefix and number to one tag; no independently retained original prefix literal established."
+          },
+          {
+            "ordinal": 10,
+            "original_field": "Deficiency Category",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "category",
+            "note": "Structured publisher category."
+          },
+          {
+            "ordinal": 11,
+            "original_field": "Deficiency Tag Number",
+            "original_disposition": "prior_mapping_retained",
+            "status": "COMBINED_NORMALIZED_TAG",
+            "native": "tag",
+            "note": "Prior mapping aliases prefix and number to one tag; no independently retained original number literal established."
+          },
+          {
+            "ordinal": 12,
+            "original_field": "Tag Version",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 13,
+            "original_field": "Deficiency Description",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "tag_description",
+            "note": "Generic publisher tag wording; not an individualized inspection narrative."
+          },
+          {
+            "ordinal": 14,
+            "original_field": "Scope Severity Code",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "scope_severity",
+            "note": "Validated B-L code; no inferred risk."
+          },
+          {
+            "ordinal": 15,
+            "original_field": "Deficiency Corrected",
+            "original_disposition": "prior_mapping_retained",
+            "status": "NORMALIZED_NATIVE",
+            "native": "reported_correction_wording",
+            "note": "Structured source wording; correction_evidence derived separately; no verified correction."
+          },
+          {
+            "ordinal": 16,
+            "original_field": "Correction Date",
+            "original_disposition": "prior_mapping_retained",
+            "status": "BOUNDED_NATIVE",
+            "native": "reported_correction_date",
+            "note": "Only qualified ISO date literals retained; derived date state distinguishes after release/on-or-before release and unqualified values; excluded raw literals are not restored by the UI."
+          },
+          {
+            "ordinal": 17,
+            "original_field": "Inspection Cycle",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 18,
+            "original_field": "Standard Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 19,
+            "original_field": "Complaint Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 20,
+            "original_field": "Infection Control Inspection Deficiency",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 21,
+            "original_field": "Citation under IDR",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 22,
+            "original_field": "Citation under IIDR",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 23,
+            "original_field": "Location",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          },
+          {
+            "ordinal": 24,
+            "original_field": "Processing Date",
+            "original_disposition": "semantic_or_use_review_required",
+            "status": "NOT_IN_ADMITTED_ROW_PROJECTION",
+            "native": null,
+            "note": "Not represented by this exact row schema; original disposition retained; no inference of absence in publisher or private archive."
+          }
+        ]
+      }
+    },
+    "derived_fields": [
+      {
+        "field": "correction_evidence",
+        "basis": "correction_state from reported wording"
+      },
+      {
+        "field": "correction_date_evidence",
+        "basis": "date_state relative to source edition; not verification"
+      },
+      {
+        "field": "retained_pack_position",
+        "basis": "one-based position in provider/family immutable array, not source-file ordinal or CMS ID"
+      }
+    ],
+    "existing_browser_scope": "Seven-width matching cohort CSV equality to retained arrays across five regulatory families; first finding in both citation families exact selected CSV and return family; corrupted shard rejected, stale edition and out-of-range position rejected. Existing tests are not a new proof of every raw field or every provider.",
+    "unresolved": [
+      "Original raw citation field recovery remains subject to existing CMS HTTP 403 and source-use hold; do not bypass or repeat unchanged probe.",
+      "No proof of original source provider-name, independent prefix/number literals, raw invalid date literal, or fields outside admitted row schema.",
+      "Native UI currently uses free-text filtering with page/selected finding workflow; structured date, severity and correction-evidence research is an independent client enhancement, not a source acquisition.",
+      "First-finding test does not establish filtered later-page return and selected identity parity for all cases."
+    ],
+    "next": "Stage bounded native structured citation filtering using existing qualified arrays and immutable row-position links; first qualify exact filtered later-page/selected CSV/return state and unknown correction-date semantics at seven widths. Preserve existing free-text, page, export and approved layout; no new source admission. Recheck any active candidate before implementation."
+  },
+  "nursing_citation_structured_filter_20261205": {
+    "status": "CANDIDATE_QUALIFIED_PROMOTED_NOT_LIVE_ACCEPTED",
+    "as_of": "2026-12-05",
+    "edition": "2026-10-28",
+    "families": {
+      "health_citations": {
+        "dataset": "r5ix-sfxw",
+        "source_rows": 418682,
+        "structured_filter_browser_fixture": "DC:095014 at seven widths; 43 correction-date, 6 plan, 2 past noncompliance; exact CSV and later-page position 32; return/reload"
+      },
+      "fire_citations": {
+        "dataset": "ifjz-ge4w",
+        "source_rows": 200387,
+        "structured_filter_browser_fixture": "Shared implementation; structured fire-specific selection/export not separately proven by health fixture; targeted qualification remains open"
+      }
+    },
+    "original_field_dispositions": "Preserve nursing_citation_dossier_original_fields_20261205 and original 24-column source ledgers; no new fields or public admission.",
+    "field_workflow": [
+      {
+        "fields": [
+          "reported_correction_wording",
+          "correction_evidence"
+        ],
+        "workflow": "Native citation-only exact derived interpretation selection intersecting free-text and matching export",
+        "status": "CANDIDATE_QUALIFIED",
+        "limitations": "Derived state is not raw correction date or independently verified correction/current compliance"
+      },
+      {
+        "fields": [
+          "survey_date",
+          "scope_severity"
+        ],
+        "workflow": "Native table/finding/export previously admitted; structured range and severity research",
+        "status": "NEXT_FIXTURE_RECONCILED_NOT_IMPLEMENTED"
+      },
+      {
+        "fields": [
+          "retained_pack_position",
+          "directory_ccn",
+          "directory_state",
+          "edition",
+          "pack_manifest_sha256"
+        ],
+        "workflow": "Exact finding and export; filtered later-page return/reload",
+        "status": "PRIOR_SCOPED_LIVE_ACCEPTED",
+        "live_run": 47583163311,
+        "live_commit": "e634e4122104afb3984d01d3a8e68c3c23bb38bd"
+      }
+    ],
+    "evidence": {
+      "candidate": "8f653831424f1e5250121fd408869fe1ac7a8081",
+      "merged": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+      "restored_run": 47583409755,
+      "restored_artifact": 15959942537,
+      "restored_sha256": "589cdc06981c6458bfba237a0d34959f2dad69aa40fd4730e01e16b372f2cb6d",
+      "report_sha256": "e971e60584e85b5fb82a1acda86b27b2238611f9302d0ee35b8f19ce0436069f",
+      "prior_live_artifact": 15960297879,
+      "prior_live_sha256": "3b51547ee602d816b0e91abed4e5f6ffb2fa403413bbb738300a8174b7385b6d",
+      "prior_live_report_sha256": "5f48d02359c074c76109100bcdc43dd24bbf6caf91193276c43777e5d232ad51",
+      "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/586#issuecomment-7448424397",
+      "new_guard": 47588151227,
+      "actual_new_filter_acceptance": false
+    },
+    "next_fixture": {
+      "scope": "Exact retained provider arrays, static source trace not browser qualification; no independently rehashed shard bytes this run",
+      "provider": "DC:095014",
+      "shard": "web/cms-nursing-regulatory/shards/DC-3.json",
+      "git_blob": "5de5b7fdaeb9c854ba5c24cdbaa81a8cd5b006d7",
+      "manifest_sha256_pin": "15caccbe8741a1b0c59faae8ec8bc0982370838a2541f258cfe37189c3b98e6b",
+      "health": {
+        "rows": 51,
+        "date_counts": {
+          "2025-08-29": 2,
+          "2025-07-11": 6,
+          "2024-07-16": 21,
+          "2023-09-14": 9,
+          "2021-06-22": 13
+        },
+        "severity_counts": {
+          "D": 39,
+          "J": 3,
+          "E": 8,
+          "C": 1
+        },
+        "latest_date": "2025-08-29",
+        "latest_severity": "D",
+        "latest_positions": [
+          1,
+          2
+        ],
+        "latest_correction_evidence": "source_reports_date_of_correction"
+      },
+      "fire": {
+        "rows": 7,
+        "date_counts": {
+          "2024-07-16": 1,
+          "2023-09-14": 3,
+          "2021-06-22": 3
+        },
+        "severity_counts": {
+          "E": 3,
+          "D": 3,
+          "F": 1
+        },
+        "latest_date": "2024-07-16",
+        "latest_severity": "E",
+        "latest_positions": [
+          1
+        ],
+        "latest_correction_evidence": "source_reports_date_of_correction"
+      }
+    },
+    "next": "Qualify inclusive survey date range and exact severity selection/intersection for both families; preserve raw position, free text, correction, matching export, return/reload and missing/invalid semantics. Find separate missing/unknown fixture; this provider does not establish those cases. Standalone applied bookmark persistence and all publication holds remain open."
+  },
+  "nursing_citation_structured_filter_live_acceptance_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED_HEALTH_FIXTURE",
+    "as_of": "2026-12-06",
+    "source_commit": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+    "scope": "Native exact structured correction interpretation, matching CSV, finding identity and return/reload for health citation fixture DC:095014, all seven widths. Fire-specific structured qualification remains OPEN.",
+    "fields": [
+      "reported_correction_wording",
+      "correction_evidence",
+      "retained_pack_position",
+      "directory_ccn",
+      "directory_state",
+      "edition",
+      "pack_manifest_sha256"
+    ],
+    "workflow_run": 47588151227,
+    "live_job": 145892910833,
+    "artifacts": {
+      "live": {
+        "id": 15963320377,
+        "sha256": "f23b869c9fdef1dc993e3ae369027baa3400a23e2e0d0592b983cf1e22c31b82"
+      },
+      "prep": {
+        "id": 15962266278,
+        "sha256": "2a1e79bc874b49e3b34bbb6237e3b9683cdbbed8a97cec850beb578465621c1d"
+      },
+      "sealed": {
+        "id": 15961652843,
+        "sha256": "402ceb440a7cb67de69427a0bf965f7d56d55e4f577a570605dad9f1f2c95bef"
+      },
+      "prior_live": {
+        "id": 15960297879,
+        "sha256": "3b51547ee602d816b0e91abed4e5f6ffb2fa403413bbb738300a8174b7385b6d"
+      }
+    },
+    "sealed_file_count": 3762,
+    "sealed_mismatches": 0,
+    "layout_checks": 2421,
+    "prior_layout_lost": 0,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "ordinary_utm_warm_asset_parity": true,
+    "visual_review": "92 differing region pairs plus seven new controls inspected at reduced scale; legacy table paint and portfolio framing unresolved; narrow selected label truncation and horizontal table scroll.",
+    "public_source_observations": 4526547,
+    "public_packs": 25,
+    "private_packs_previously_verified": 33,
+    "new_public_admission": false,
+    "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/587#issuecomment-7449234351",
+    "next": "Existing next_fixture in nursing_citation_structured_filter_20261205 governs bounded date/severity implementation; separate missing/invalid fixture, fire-specific structured tests and bookmark state outstanding. Prior overlay preserved as historical candidate evidence."
+  },
+  "nursing_citation_date_severity_projection_audit_20261206": {
+    "status": "SEALED_PUBLIC_PROJECTION_FULL_POPULATION_AUDITED_NOT_NEW_NATIVE_FILTER_QUALIFICATION",
+    "as_of": "2026-12-06",
+    "source_commit": "c49471f9287d1c9b3539f5cf5ad3902fdc1291a0",
+    "sealed_artifact": 15961652843,
+    "sha256": "402ceb440a7cb67de69427a0bf965f7d56d55e4f577a570605dad9f1f2c95bef",
+    "shards": 415,
+    "method": "Parse all verified sealed nursing regulatory shard JSON; inspect exact citation array positions 0 (date) and 5 (severity); ISO calendar date parse plus roundtrip, exact A-L uppercase code membership. Counts are retained observations, not publisher raw population or current compliance.",
+    "health_citations": {
+      "rows": 418682,
+      "date_missing": 0,
+      "date_invalid_nonblank": 0,
+      "severity_missing": 0,
+      "severity_outside_A_L": 0,
+      "severity_counts": {
+        "D": 265134,
+        "E": 93079,
+        "F": 28995,
+        "G": 12748,
+        "J": 6524,
+        "B": 4811,
+        "C": 4414,
+        "K": 1934,
+        "L": 588,
+        "H": 437,
+        "I": 18
+      }
+    },
+    "fire_citations": {
+      "rows": 200387,
+      "date_missing": 0,
+      "date_invalid_nonblank": 0,
+      "severity_missing": 0,
+      "severity_outside_A_L": 0,
+      "severity_counts": {
+        "F": 80377,
+        "E": 57584,
+        "D": 52873,
+        "C": 8792,
+        "B": 547,
+        "L": 130,
+        "K": 48,
+        "J": 27,
+        "G": 7,
+        "H": 1,
+        "I": 1
+      }
+    },
+    "next": "No natural missing/invalid date/severity fixture exists in this exact admitted projection. Use controlled synthetic invalid/missing records in unit/browser harness only; do not inject into live source data. Test real DC:095014 range/severity counts and selected-row/CSV parity separately. Do not interpret absence of missing in this projection as original CMS completeness."
+  },
+  "nursing_citation_date_severity_candidate_20261206": {
+    "status": "CANDIDATE_VERIFIED_MERGED_NOT_LIVE_ACCEPTED",
+    "as_of": "2026-12-06",
+    "candidate": "30f3764d690adb6d0b7c0c532d86a3bb77fc02e1",
+    "merged": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "qualification_runs": [
+      47599320721,
+      47599320713,
+      47599320741
+    ],
+    "candidate_artifact": {
+      "id": 15966942543,
+      "bytes": 164428730,
+      "sha256": "29fa0710e608636c8d06bce8727b19460cec05d94ececc3739fd828fc131331b"
+    },
+    "baseline_artifact": {
+      "id": 15963320377,
+      "bytes": 247736822,
+      "sha256": "f23b869c9fdef1dc993e3ae369027baa3400a23e2e0d0592b983cf1e22c31b82"
+    },
+    "candidate_layout_checks": 2463,
+    "prior_layout_checks_lost": 0,
+    "visual": {
+      "common": 1573,
+      "crc_size_equal": 1524,
+      "differing_inspected": 49,
+      "new_inspected": 14,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "scope": "Reduced-scale paired and new captures; narrow correction text truncation and horizontal scrolling persist."
+    },
+    "fields": [
+      {
+        "retained_array_index": 0,
+        "semantic": "survey date",
+        "workflow": "inclusive structured date bounds, exact matching CSV and selected finding"
+      },
+      {
+        "retained_array_index": 5,
+        "semantic": "published scope/severity code",
+        "workflow": "exact code filtering including missing and other synthetic cases"
+      },
+      {
+        "retained_array_index": 7,
+        "semantic": "reported correction interpretation",
+        "workflow": "intersection with date/severity and exact finding"
+      }
+    ],
+    "fixtures": [
+      {
+        "provider": "DC:095014",
+        "family": "health_citations",
+        "date": "2025-08-29",
+        "code": "D",
+        "positions": [
+          1,
+          2
+        ]
+      },
+      {
+        "provider": "DC:095014",
+        "family": "fire_citations",
+        "date": "2024-07-16",
+        "code": "E",
+        "positions": [
+          1
+        ]
+      }
+    ],
+    "source_population_unchanged": true,
+    "publication_holds_unchanged": true,
+    "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/588#issuecomment-7450770756",
+    "guard": 47603719941,
+    "bookmark_trace": {
+      "status": "SOURCE_CODE_TRACE_ONLY_NOT_BROWSER_QUALIFIED",
+      "route": "facility",
+      "parameters": [
+        "source",
+        "state",
+        "ccn",
+        "return",
+        "regulatory_source",
+        "regulatory_q",
+        "regulatory_correction",
+        "regulatory_from",
+        "regulatory_to",
+        "regulatory_severity",
+        "regulatory_page",
+        "regulatory_focus"
+      ],
+      "confirmed_behavior": "Initial dossier reads these regulatory filter values; form submit, source change and pager mutate local state and renderDetail without writing location.hash. Finding link includes normalized local filter state and finding back route writes those parameters. Therefore directly applied filter state is not independently persisted to a shareable URL by these handlers.",
+      "next_test": "After actual guard closes, qualify direct URL opened in a fresh page with exact health/fire populations and all CSV fields; apply filters without entering finding, assert URL contains normalized context and reload retains it, test page 2 of 43 correction-date rows and browser back/forward, source switch clears inapplicable criteria, malformed dates/invalid severity fail closed, preserve directory return and exact record identity; no localStorage or legacy change. Require seven widths and restored runtime."
+    }
+  },
+  "nursing_citation_date_severity_live_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "deployed_commit": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "guard": 47603719941,
+    "live_job": 145942888995,
+    "artifacts": [
+      {
+        "id": 15969303916,
+        "bytes": 249333080,
+        "sha256": "d8611e64a0b7d7f16764a27794b09a36967a0c3937efc6c573928b5a055d1f40"
+      },
+      {
+        "id": 15969590027,
+        "bytes": 249604072,
+        "sha256": "c3022e6f6e77858b6726c1bebf051f36f2ad1e84d728270f27ca5eb0a68787c1"
+      },
+      {
+        "id": 15969096305,
+        "bytes": 65871655,
+        "sha256": "f93259ccacd7e8ca3db52bc77baf30aaf090709a176e47de924f67c07b058fdd"
+      },
+      {
+        "id": 15963320377,
+        "bytes": 247736822,
+        "sha256": "f23b869c9fdef1dc993e3ae369027baa3400a23e2e0d0592b983cf1e22c31b82"
+      }
+    ],
+    "sealed_files": 3762,
+    "sealed_missing_extra_mismatched": [
+      0,
+      0,
+      0
+    ],
+    "manifest_count": 25,
+    "marker_sha256": "e6bba8f5ba32641074c20d7756e955ab692467faf78f31fcc549e9b43d52adbe",
+    "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+    "public_observations": 4526547,
+    "ordinary_utm_warm_asset_parity": true,
+    "layout_checks": 2463,
+    "regulatory_checks": 63,
+    "source_check_arrays_equal_preparation": true,
+    "visual": {
+      "actual_vs_preparation": {
+        "common": 2315,
+        "crc_size_equal": 2263
+      },
+      "actual_vs_prior": {
+        "common": 2301,
+        "crc_size_equal": 2234
+      },
+      "differing_pairs_reviewed": 119,
+      "new_reviewed": 14,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "scope": "Reduced-scale paired crops and new seven-width health/fire controls; no material unintended canonical change apparent at reviewed scale. Legacy Lake City 390 full capture shows table paint difference; portfolio framing and narrow correction/family selector truncation and table scrolling remain open."
+    },
+    "fields": [
+      {
+        "retained_array_index": 0,
+        "semantic": "survey date",
+        "workflow": "inclusive structured date bounds, exact matching CSV and selected finding"
+      },
+      {
+        "retained_array_index": 5,
+        "semantic": "published scope/severity code",
+        "workflow": "exact code filtering including missing and other synthetic cases"
+      },
+      {
+        "retained_array_index": 7,
+        "semantic": "reported correction interpretation",
+        "workflow": "intersection with date/severity and exact finding"
+      }
+    ],
+    "fixtures": [
+      {
+        "provider": "DC:095014",
+        "family": "health_citations",
+        "date": "2025-08-29",
+        "code": "D",
+        "positions": [
+          1,
+          2
+        ]
+      },
+      {
+        "provider": "DC:095014",
+        "family": "fire_citations",
+        "date": "2024-07-16",
+        "code": "E",
+        "positions": [
+          1
+        ]
+      }
+    ],
+    "scope": "Health/fire combined date, severity, correction and exact matching CSV/position/return reload scoped acceptance. Not standalone applied bookmark persistence, full original-field coverage, or current compliance.",
+    "next": "Consolidate exact qualified #589; implement and qualify standalone applied-filter URL and pagination state on isolated branch, including back/forward, direct reload, source resets and exact CSV/record parity."
+  },
+  "nursing_citation_standalone_bookmark_candidate_20261206": {
+    "status": "IMPLEMENTED_CANDIDATE_UNQUALIFIED",
+    "branch": "ui/nursing-dossier-bookmark-persistence-20261206",
+    "base": "ab7d45bb760e873c0d95ea3b2bfd81d16602805e",
+    "accepted_runtime": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "scope": "nursing health/fire and regulatory family reset; no new source fields or public admission",
+    "fields": [
+      "regulatory_source",
+      "regulatory_q",
+      "regulatory_correction",
+      "regulatory_from",
+      "regulatory_to",
+      "regulatory_severity",
+      "regulatory_page",
+      "regulatory_focus"
+    ],
+    "fixture": "DC:095014; 43 matches, 18 page two, immutable position 32; fire date 2024-07-16 severity E position 1",
+    "qualification": "General, seven-width, restored runtime, independent visual and guarded actual acceptance pending",
+    "next": "Verify standalone apply/reload/back-forward/exact CSV and identity; then mobile readability"
+  },
+  "nursing_citation_bookmark_qualification_20261206": {
+    "status": "CANDIDATE_QUALIFIED_MERGED_LIVE_PENDING",
+    "tested_head": "50a4a01240c12b76953605bc0df58d14f21301ad",
+    "merged_main": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "last_scoped_live": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "qualification_runs": [
+      47613664476,
+      47613664544,
+      47613664450
+    ],
+    "guarded_production_run": 47618790786,
+    "artifact": {
+      "id": 15972953217,
+      "bytes": 164428637,
+      "sha256": "1e29feb8ac85a276cae0353fb67afd2dc0bef3138951558da86973e2520b3f57",
+      "report_sha256": "5765764c546a82f84539826723c5cd715271609907fa38e5f3c6fbf91924bef1"
+    },
+    "prior_actual_artifact": {
+      "id": 15969303916,
+      "bytes": 249333080,
+      "sha256": "d8611e64a0b7d7f16764a27794b09a36967a0c3937efc6c573928b5a055d1f40"
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2512,
+    "regulatory_checks": 70,
+    "prior_checks_lost": 0,
+    "common_pngs": 1587,
+    "crc_size_matches": 1558,
+    "differing_pairs_reviewed": 29,
+    "scope": "Direct applied filter reload, page-two navigation/history, exact CSV and position, fire date/severity and correction, invalid bounds fail closed, family reset. No new admission or full migration parity.",
+    "mobile_readability": {
+      "status": "OBSERVED_REPRODUCIBLE_IN_CAPTURE_NOT_FIXED",
+      "source_blob": "2b0ce0775c313c6a98d5c1bc4d62a398726d2fd1",
+      "css_blob": "a66aa907fb61879b46769350b55fd5d06f5cda3a",
+      "observed_widths": [
+        390,
+        768,
+        1024
+      ],
+      "captures": "{390,768,1024}-nursing-date-severity-fire_citations.png in rehashed restored candidate artifact; full-resolution inspection",
+      "visible_problem": "Native family and correction selects truncate long selected labels, including the not independently verified caveat; source literals/values are intact. Generic grid uses four columns above 1000px, two up to 1000px, one up to 650px. Even single column cannot fit long labels. Existing table-scroll contains wide tables; not evidence of missing data.",
+      "next": "Scoped selected-option full-text wrapping helper for only the nursing family and correction controls at <=1024px, update on initial render/change/reset/direct reload/back-forward; preserve native options/values, semantics, keyboard and approved desktop. Verify full visible label and caveat, no page horizontal overflow, exact bookmark and matching CSV/position, no hidden duplicate controls. Separate responsive table ergonomics; no global CSS redesign."
+    }
+  },
+  "nursing_citation_bookmark_live_acceptance_20261206": {
+    "status": "SCOPED_LIVE_ACCEPTED",
+    "source_commit": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "previous_scoped_live": "1193f3787e13067d01ad2e169512ff93827149a1",
+    "guarded_run": 47618790786,
+    "live_job": 145990710297,
+    "guard_jobs_success": 4,
+    "artifacts": [
+      {
+        "id": 15976023333,
+        "bytes": 249339068,
+        "sha256": "b222b662ed06f639358e9d4c58868d8ed554114ecfedae1b08a2e9ebe73f4013"
+      },
+      {
+        "id": 15975680765,
+        "bytes": 249584274,
+        "sha256": "3396a3dd322a843977aaa1c01853551fe53f1e3f5b1f000eea0c0de28818f59d"
+      },
+      {
+        "id": 15975253036,
+        "bytes": 65876421,
+        "sha256": "dc1e1d1e3cec984d37d53642fe2e0ac246605f5155140885d06ca43380c7202a"
+      },
+      {
+        "id": 15969303916,
+        "bytes": 249333080,
+        "sha256": "d8611e64a0b7d7f16764a27794b09a36967a0c3937efc6c573928b5a055d1f40"
+      }
+    ],
+    "independent_rehash_bytes": 814132843,
+    "manifest_sha256": "53bf7ef94df998f983edbb2a4aa2960a12439e73d40f31a931d6127053a79662",
+    "marker_sha256": "ca23696cf11061b66ba2e5767e839e5ecf01a612149f4b83e8a8967fab0cd7aa",
+    "sealed_files": 3762,
+    "missing_extra_mismatch": [
+      0,
+      0,
+      0
+    ],
+    "live_product_report_sha256": "e1a66e09298ab7cd1fd4bba053e8b45514eb595980950a55064614cba4ca3d48",
+    "prep_product_report_sha256": "0b731d371547e175277fa210df87a59adce28e289a9eeded451096036c4607f8",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2512,
+    "regulatory_checks": 70,
+    "standalone_bookmark_checks": 7,
+    "all_nonentry_report_lists_equal_preparation": true,
+    "ordinary_utm_warm_asset_hashes_equal_preparation": true,
+    "previous_layout_records_lost": 0,
+    "comparison": {
+      "preparation": {
+        "common_pngs": 2315,
+        "crc_size_matches": 2268
+      },
+      "previous_actual": {
+        "common_pngs": 2315,
+        "crc_size_matches": 2268
+      },
+      "missing_new": 0,
+      "differing_pairs_reviewed": 94,
+      "paired_health_fire_control_views_reviewed": 14,
+      "scale": "reduced-scale region sheets and paired viewport captures"
+    },
+    "public_packs": 25,
+    "public_source_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "scope": "Standalone applied-filter and pagination bookmark/reload, history, exact CSV and selected finding identity, invalid bounds and source resets, tested nursing fixture only; no full migration parity.",
+    "limitations": "No material unintended canonical visual regression apparent at reviewed scale. Legacy Lubbock/Lake City table paint and portfolio framing differences persist. Long selected correction wording still clips even at 1440 and 1920 in actual screenshots; family clipping at narrow widths. No new source authority, full archive or original field acceptance.",
+    "next": "Consolidate this evidence after exact-head general verification; then implement scoped complete selected wording for family and correction, preserving native controls, values, keyboard, bookmark/CSV and desktop appearance. Assess 1440/1920 residual clipping rather than assume <=1024 solves all. Separate table usability and legacy diagnostics."
+  },
+  "nursing_regulatory_selected_option_readability_candidate_20261206": {
+    "status": "IMPLEMENTED_ISOLATED_CANDIDATE_UNQUALIFIED",
+    "base_commit": "31210161b09bfdd75975103fdde95ae5a30765f0",
+    "prior_scoped_live": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "branch": "ui/nursing-regulatory-readable-options-20261206",
+    "fields": [
+      "regulatory_source",
+      "regulatory_correction"
+    ],
+    "route": "canonical nursing facility regulatory dossier",
+    "source_observation_change": 0,
+    "public_admission_change": 0,
+    "observed_truncation_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "helper_max_width": 2200,
+    "wide_desktop_helper_hidden": [
+      2560,
+      3440
+    ],
+    "candidate_assets": {
+      "product/product.js": "2573efae33be49b4334aa0c0b9ba71fa44d5346fae29025345f0a98e9ab4841b",
+      "product/client.css": "e553c9814e3c71ff2e932a246d700144f9019636a0415e3abae6defbd08eafee",
+      "product/index.html": "25dd3af368fbf9ab6598ac701fb9986d2c99c00336edede228be0930f1c67dde"
+    },
+    "test_git_blob": "b654bf19b22ca4b1d91dd693e6b49bd84077966f",
+    "semantics": "Exact native labels/options, duplicate aria-hidden selected text, no change to regulatory interpretations or matching/export/identity logic. Programmatic reset and direct bookmark re-render synchronize.",
+    "next": "General, seven-width and full restored-runtime candidate qualification; inspect exact actual baseline and candidate screenshots at all seven widths; verify no clipping and no unintended wide desktop differences; expected-head promotion then guarded actual acceptance.",
+    "limitations": "Not yet qualified, deployed or live accepted. No new source data or complete migration, responsive tables or source hold closure."
+  },
+  "nursing_regulatory_selected_option_readability_live_20261206": {
+    "status": "SCOPED_LIVE_ACCEPTED",
+    "source_commit": "2015a7c8773949f40faab81315324d4c1d268c83",
+    "previous_scoped_live": "fbda6a2260fe2187f1eaea8d3c1ec13b20365420",
+    "guarded_run": 47633691641,
+    "live_job": 146039300321,
+    "guard_jobs_success": 4,
+    "artifacts": [
+      {
+        "id": 15982871790,
+        "bytes": 250124320,
+        "sha256": "4bb10562420edd89ffa54b56290153a54b745e5fd400c106403618399b8b60cb"
+      },
+      {
+        "id": 15981409477,
+        "bytes": 250449923,
+        "sha256": "e8affa95d0e0f94063e57bb12c6e22d1d65557488d7831e2e78e5f0bd26617f1"
+      },
+      {
+        "id": 15982265609,
+        "bytes": 65876326,
+        "sha256": "aef59a67dce61361b8e348857df7f67d8e894e1b8d1ac9e35e6d933214d3a3ea"
+      },
+      {
+        "id": 15976023333,
+        "bytes": 249339068,
+        "sha256": "b222b662ed06f639358e9d4c58868d8ed554114ecfedae1b08a2e9ebe73f4013"
+      }
+    ],
+    "independent_rehash_bytes": 815789637,
+    "manifest_sha256": "965c54423615a451a79d88e8cfae7c62dd006089175964f30b43bd69e60e13a8",
+    "marker_sha256": "e45cd2a775584ea0ad26d405e925c12c0686d6ca68c72f1bd1f64e88f5ac9aff",
+    "sealed_files": 3762,
+    "missing_extra_mismatch": [
+      0,
+      0,
+      0
+    ],
+    "live_product_report_sha256": "66a616b2e320edb71e934b183773aba7f3e7b77f0d637f03269c0c83080ddb23",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2512,
+    "regulatory_checks": 77,
+    "selected_wording_checks": 7,
+    "previous_layout_records_lost": 0,
+    "all_nonentry_report_lists_equal_preparation": true,
+    "ordinary_utm_warm_asset_hashes_equal_preparation": true,
+    "comparison": {
+      "preparation": {
+        "common_pngs": 2322,
+        "crc_size_matches": 2281
+      },
+      "previous_actual": {
+        "common_pngs": 2315,
+        "crc_size_matches": 2230
+      },
+      "missing": 0,
+      "new": 7,
+      "differing_pairs_reviewed": 126,
+      "new_screens_reviewed": 7,
+      "scale": "reduced scale"
+    },
+    "helper_visible_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "helper_hidden_widths": [
+      2560,
+      3440
+    ],
+    "public_packs": 25,
+    "public_source_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "scope": "Selected regulatory source and reported correction wording, native semantics/history for tested nursing fixture; no data changes.",
+    "limitations": "Native select can still truncate; helper supplies complete wording in tested scope. No universal accessibility or full route parity. Legacy framing and historical capture discrepancies remain open.",
+    "table_trace": {
+      "status": "STATIC_TRACE_ONLY_BROWSER_DIAGNOSTIC_BLOCKED",
+      "source": "Exact sealed product/product.js and product/product.css",
+      "wrapper": "div.table-scroll, no explicit tabindex or accessible region name",
+      "css": "overflow:auto; max-width:100%; table min-width:560px; headers nowrap",
+      "local_browser_failure": "net::ERR_BLOCKED_BY_ADMINISTRATOR at initial navigation",
+      "scope": "No measured table dimensions or keyboard behavior claimed"
+    },
+    "next": "Qualify and consolidate this exact evidence branch. Then stage an isolated nursing regulatory result-table ergonomics slice: only the result table, not global table renderer; accessible named keyboard-focusable scroll region and visible overflow guidance when needed, retain all headers/columns, selected finding links, filtered CSV, page/bookmark semantics and wide baseline. Measure actual overflow, focus/keyboard scrolling and full-column access across seven widths in existing trusted candidate/restored browser gate. Local browser navigation was blocked by ERR_BLOCKED_BY_ADMINISTRATOR before runtime loaded; do not repeat or bypass that environment restriction. Use existing authorized CI. Legacy paint/framing remains independent."
+  },
+  "nursing_regulatory_table_ergonomics_candidate_20261206": {
+    "status": "IMPLEMENTED_CANDIDATE_UNQUALIFIED",
+    "scope": "Nursing facility result tables only; no change to shared renderer or source fields",
+    "base": "fde9ebda94fdf08e82d90cf3b6f352a4ec234d2b",
+    "prior_scoped_live": "2015a7c8773949f40faab81315324d4c1d268c83",
+    "branch": "ui/nursing-regulatory-table-ergonomics-20261206",
+    "implementation_test_checkpoint": "552d9ce9e5851e76afd7fbc3763b19fba466bc4a",
+    "asset_sha256": {
+      "product/product.js": "c562050a64ff4ccc94b579bcb3cebe02acb52c4c20f8e6a04493781804208024",
+      "product/client.css": "c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582",
+      "product/index.html": "aefcc67ac2c73166173f504754caec8396ddc150527543470d3ba1aac225e6b4"
+    },
+    "test_git_blob": "94997c6d19c44c7667f5f14093c02c0103a21a42",
+    "source_families": [
+      "health_citations",
+      "fire_citations"
+    ],
+    "fixture": "DC:095014",
+    "expected_counts": [
+      18,
+      1
+    ],
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "candidate_assertions": [
+      "exact header order and retained rows",
+      "accessible named region",
+      "actual overflow guidance",
+      "keyboard horizontal scroll when overflowing",
+      "last header access",
+      "exact matching CSV",
+      "no page overflow",
+      "empty result",
+      "direct bookmark context"
+    ],
+    "prior_accepted_source_fields_unchanged": true,
+    "new_public_admission": 0,
+    "public_packs": 25,
+    "previous_verified_private_packs": 33,
+    "limitations": "No actual browser qualification, fresh screenshot review, or desktop parity claimed; administrator-blocked local browser not retried.",
+    "next": "Exact-head general, seven-width, full restored 25-pack qualification; independent screenshot inspection, expected-head promotion and guarded actual ordinary/UTM warm acceptance."
+  },
+  "nursing_regulatory_table_keyboard_test_correction_20261206": {
+    "status": "QUALIFICATION_FAILED_TEST_HARNESS_CORRECTED_PENDING_REQUALIFICATION",
+    "failed_head": "8e567fd312fa0383208d3b42aded3d814a3baa0a",
+    "general_run": 47644289349,
+    "general_result": "SUCCESS",
+    "failed_browser_runs": [
+      {
+        "run": 47644289418,
+        "job": 146065527415,
+        "artifact": 15985347218,
+        "bytes": 5481055,
+        "reported_sha256": "8eae08c8308ba813e3395af8b1129675148cf1f878bf1f2e932ee02ee9bed8b6"
+      },
+      {
+        "run": 47644289360,
+        "job": 146065527412,
+        "artifact": 15985118677,
+        "bytes": 5829788,
+        "reported_sha256": "09fece647287d29b4ebdd5470b59dfadd7ff4f558c55161506ca65f22dd64789"
+      }
+    ],
+    "first_failure": "scripts/test_greenfield_product.py:1706 Page.wait_for_function string evaluation refused by existing script-src 'self' CSP; no conclusion on actual ArrowRight movement",
+    "correction_commit": "3684849267cadc8b865aa1158707648c8301f765",
+    "corrected_test_blob": "05782eec726ca839af76914a456d916ac74c2722",
+    "restored_pin_commit": "54db4e619fec944d7bdb3721e92b1908b26a9d43",
+    "assertions": "Assert scrollLeft initially zero after focus, press actual ArrowRight, wait for nonzero using locator JS property assertion and require positive scrollLeft; all prior geometry/export/bookmark tests retained.",
+    "scope": "Test-only correction; no app, CSS, data, CSP or source admission changes from failed head.",
+    "last_scoped_live": "2015a7c8773949f40faab81315324d4c1d268c83",
+    "public_packs": 25,
+    "previous_verified_private_packs": 33,
+    "public_observations": 4526547,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "limitations": "Original failure artifacts identified from job logs, not freshly byte-rehashed or visually inspected. Revised keyboard behavior and seven-width actual candidate remain unverified.",
+    "next": "Require exact revised-head general, seven-width and full restored-runtime PASS; diagnose any new distinct failure; independent changed/baseline screenshot inspection before expected-head promotion, then actual guarded ordinary/UTM warm acceptance."
+  },
+  "nursing_regulatory_table_ergonomics_qualified_20261206": {
+    "status": "INDEPENDENT_CANDIDATE_ACCEPTED_MERGED_GUARDED_LIVE_PENDING",
+    "candidate": "97dae0f5d6e801013277fc1869d565f54d1c4305",
+    "merge": "a148aab703ab589519581b50d57c54a28052b70b",
+    "runs": [
+      47650444830,
+      47650444854,
+      47650444827
+    ],
+    "actual_guard": 47656233940,
+    "last_scoped_live": "2015a7c8773949f40faab81315324d4c1d268c83",
+    "restored_artifact": {
+      "id": 15989256733,
+      "bytes": 167914659,
+      "sha256": "cd9de61469e56e8516a85e9e6dc7eb45da6a9087fb374d07ae986a47299ab9d2"
+    },
+    "previous_actual_artifact": {
+      "id": 15982871790,
+      "bytes": 250124320,
+      "sha256": "4bb10562420edd89ffa54b56290153a54b745e5fd400c106403618399b8b60cb"
+    },
+    "report_sha256": "9f744e7ebee21eb0daab33c082502cd0d86fc38a1883de759cc3dace9bdfebdb",
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "previous_check_records_lost": 0,
+    "columns_per_health_fire_fixture": 10,
+    "overflow_keyboard_pass_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "no_overflow_widths": [
+      1920,
+      2560,
+      3440
+    ],
+    "fixture": "DC:095014",
+    "csv_parity_cases": 14,
+    "visual": {
+      "previous_common": 1594,
+      "crc_size_equal": 1548,
+      "differing_pairs_inspected": 46,
+      "new_inspected": 22,
+      "missing": 0,
+      "scope": "reduced-scale inspection across seven widths, no material unintended canonical regression apparent"
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "scope": "Scoped nursing result table ergonomics; no source fields added or removed. Original records, CSV, bookmarks and all eight publication holds preserved.",
+    "limitations": "Static overflow guidance still says right when scrolled to far end; no universal accessibility claim or actual acceptance yet.",
+    "next": "Actual guard and independent live review; nonoverlapping #595 supplemental legacy capture verifier qualification."
+  },
+  "nursing_regulatory_table_ergonomics_live_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "deployed_commit": "a148aab703ab589519581b50d57c54a28052b70b",
+    "run": 47656233940,
+    "live_job": 146109788407,
+    "artifacts": [
+      {
+        "id": 15991692862,
+        "bytes": 252819253,
+        "sha256": "54925d5b26ce92906bd58a837d1691ead47af9a3ddda88742cde49085d2548dc"
+      },
+      {
+        "id": 15991596252,
+        "bytes": 253092076,
+        "sha256": "a54fbf9b2e90a1b0be86da9a10c3c083b932a55be35f055941804becaafc915c"
+      },
+      {
+        "id": 15991695550,
+        "bytes": 65875250,
+        "sha256": "d25c630ef9b8ea3f88f0577c0a1e1837ee5fdd700439463637f8328388814bbd"
+      },
+      {
+        "id": 15982871790,
+        "bytes": 250124320,
+        "sha256": "4bb10562420edd89ffa54b56290153a54b745e5fd400c106403618399b8b60cb"
+      }
+    ],
+    "sealed_files": 3762,
+    "missing": 0,
+    "extra": 0,
+    "duplicate": 0,
+    "mismatch": 0,
+    "manifest_sha256": "40a410095895cbc62d4dea875e942dd2d1e126a8407d0133d5ff52cbc3b2d82b",
+    "marker_sha256": "8f8360fc812d557d293ccbfb4f0f21854558de577c0f7218ef2435f8f6f5e90a",
+    "ordinary_utm_warm_asset_parity": true,
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "previous_layout_records_lost": 0,
+    "fixture": "DC:095014",
+    "columns": 10,
+    "csv_parity_cases": 14,
+    "overflow_keyboard_pass_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "no_overflow_widths": [
+      1920,
+      2560,
+      3440
+    ],
+    "visual": {
+      "prep_common": 2344,
+      "prep_equal": 2307,
+      "prior_common": 2322,
+      "prior_equal": 2258,
+      "changed_pairs_reviewed": 101,
+      "new_reviewed": 22,
+      "missing": 0,
+      "scope": "Reduced-scale changed regions and new captures; no material unintended canonical regression apparent"
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "limitations": "Static right guidance at end; legacy framing and paint, other browsers and universal accessibility open."
+  },
+  "legacy_supplemental_capture_candidate_20261206": {
+    "status": "CANDIDATE_SUPPLEMENTAL_CAPTURE_REVIEWED_BASELINE_REVIEW_PENDING",
+    "pr": 595,
+    "head": "1d1e9cdd37751e1b85b94cb5c0c2cf28871988ac",
+    "run": 47656677505,
+    "general": 47656677432,
+    "artifact": 15990618147,
+    "bytes": 88244677,
+    "sha256": "164b398430eeb4f8d844fd9f456637aea6addf4b151df7dab1c6ef67d72a317f",
+    "report_sha256": "a887903b58131f35fd962d1194bdd2365ce801bbaa58a3cf24ab55ec613cfadb",
+    "checkout_revision": "22919720642e51137c5bac5601f5bb73c906cb51",
+    "cases": 8,
+    "supplemental_hashes_verified": 24,
+    "supplemental_screens_inspected": 24,
+    "original_common": 728,
+    "original_crc_size_match": 701,
+    "original_changed": 27,
+    "original_missing": 0,
+    "scope": "Local candidate only; not app paint fix or actual live acceptance",
+    "next": "Review 27 changed original captures; qualify updated evidence head; guarded actual review after exact-head promotion."
+  },
+  "legacy_supplemental_capture_live_acceptance_20261206": {
+    "status": "LIVE_ACCEPTED_SCOPED_VERIFICATION_ONLY",
+    "deployed_commit": "ef98a0209a907eb344abcfd5bccee31fb83a545d",
+    "prior_accepted_commit": "a148aab703ab589519581b50d57c54a28052b70b",
+    "run": 47668330544,
+    "live_job": 146147725931,
+    "review_comment": "https://github.com/JeremyHennessy/FacilitySignal/pull/595#issuecomment-7460901222",
+    "artifacts": [
+      {
+        "id": 15997537199,
+        "bytes": 256161880,
+        "sha256": "dac260cb7758a4d0396ccbfc4ef2191a97d4706274929d0b8d988b34baa7681a"
+      },
+      {
+        "id": 15995754383,
+        "bytes": 256447531,
+        "sha256": "286d65b8cab510cdc5b4f0332fac196e07eb13b686fbebca87e05644e8c8eed7"
+      },
+      {
+        "id": 15996367834,
+        "bytes": 65876912,
+        "sha256": "e2d3c1d1034ddad355109fa145e8057ae3777d69f1206db88644a7cec0440b4b"
+      },
+      {
+        "id": 15991692862,
+        "bytes": 252819253,
+        "sha256": "54925d5b26ce92906bd58a837d1691ead47af9a3ddda88742cde49085d2548dc"
+      }
+    ],
+    "sealed_files": 3762,
+    "missing": 0,
+    "extra": 0,
+    "duplicate": 0,
+    "mismatch": 0,
+    "manifest_sha256": "40a410095895cbc62d4dea875e942dd2d1e126a8407d0133d5ff52cbc3b2d82b",
+    "marker_sha256": "1868a3e76accb8e7cc9dd82297bfa8f942b5139d48fda1f9293115de0b54a6b9",
+    "ordinary_utm_warm_asset_parity": true,
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "all_non_entry_product_arrays_match_prep_and_prior": true,
+    "visual": {
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "prep_common": 2368,
+      "prep_equal": 2320,
+      "prior_common": 2344,
+      "prior_equal": 2315,
+      "changed_pairs_reviewed": 77,
+      "new_reviewed": 24,
+      "missing": 0,
+      "scope": "Reduced-scale changed regions and new supplemental captures; no material unintended canonical regression apparent; legacy paint and framing persist"
+    },
+    "legacy": {
+      "widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "profile_cases": 8,
+      "supplemental_hashes_verified": 24,
+      "irf_rows": 8,
+      "lake_city_rows": 9,
+      "text_digest_parity_with_prep": true,
+      "original_390_lake_city_paint_discrepancy": true
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previous_verified_private_packs": 33,
+    "previous_verified_private_observations": 5003097,
+    "new_public_admission": 0,
+    "release_sha256": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+    "next": "Qualify this evidence consolidation. Then isolated neutral nursing table horizontal-scroll wording; exact seven-width and restored runtime tests, independent actual acceptance. Separate legacy capture framing/paint investigation without changing application absent causal evidence; return to regulatory original-field/source authority and historical archive utilization."
+  },
+  "nursing_regulatory_neutral_scroll_guidance_candidate_20261206": {
+    "status": "CANDIDATE_NOT_LIVE_ACCEPTED",
+    "branch": "ui/nursing-regulatory-scroll-guidance-20261206",
+    "main_checkpoint": "a423927f8d523ba4814741d7f069b625f707d0d0",
+    "prior_accepted_serving_source": "ef98a0209a907eb344abcfd5bccee31fb83a545d",
+    "prior_guard": 47668330544,
+    "evidence_pr": 596,
+    "evidence_general_run": 47674357757,
+    "scope": "Only overflow guidance wording in existing nursing health/fire regulatory tables; no source/field/delivery changes.",
+    "candidate_assets_sha256": {
+      "product/product.js": "2b4a5eda8b2f10b0c86b2b43938eff2b44f2b4bd505fb7dac8392c1c3c0d42d3",
+      "product/index.html": "324d2cbd8c6414fd7c23df0539986862b5b648f57f33215071526bf0f14d61cd"
+    },
+    "test_git_blob": "d80e73420e39973f534bb4f50081f7921a42546e",
+    "assertions": "Exact guidance at start and far-right edge; retain keyboard, header, CSV, bookmarks, empty and nonoverflow checks.",
+    "next": "Exact general, seven-width and restored qualification; independently inspect candidate/baseline and actual ordinary/UTM warm screenshots; expected-head promotion only after gates.",
+    "public_admission_change": false,
+    "overall": "OPEN"
+  },
+  "nursing_regulatory_guidance_promoted_transplant_form_grain_20261206": {
+    "status": "CANDIDATE_QUALIFIED_PROMOTED_NOT_LIVE_ACCEPTED",
+    "main_checkpoint": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "qualified_head": "b2257b5ef5faf59a438e0cab04886a3063b69a17",
+    "guard_run": 47685801410,
+    "prior_accepted_serving_source": "ef98a0209a907eb344abcfd5bccee31fb83a545d",
+    "candidate_runs": [
+      47679550424,
+      47679550417,
+      47679550410
+    ],
+    "artifact_sha256": {
+      "16001011390": "72fbcbbab7d274be43a9844e21cada024b7b6841afe3460aa021ac1927dff77b",
+      "16000064088": "d57ecf6dcc36103b52ff712d44c831dff0b69bfe4e295591abb33c6686d5fed1",
+      "15997537199": "dac260cb7758a4d0396ccbfc4ef2191a97d4706274929d0b8d988b34baa7681a"
+    },
+    "restored_layout_checks": 2533,
+    "regulatory_checks": 91,
+    "product_comparison": {
+      "common": 1616,
+      "matching": 1550,
+      "differing_inspected": 66,
+      "missing": 0,
+      "new": 0,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "review_scope": "Reduced-scale differing regions and explicit baseline/candidate table views"
+    },
+    "merged_blob_matches": 8,
+    "source_use_overlay": "research/qcor_eight_family_source_use_review_20261204.json#transplant_form_grain_followup_20261206",
+    "public_admission_change": false,
+    "overall": "OPEN",
+    "next": "Actual guard, independent live visual and asset verification, legacy capture diagnostic and regulatory original-field/source-use work."
+  },
+  "nursing_regulatory_neutral_scroll_guidance_live_20261206": {
+    "status": "SCOPED_LIVE_ACCEPTED_NEUTRAL_NURSING_SCROLL_GUIDANCE",
+    "source_commit": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "prior_accepted_serving_source": "ef98a0209a907eb344abcfd5bccee31fb83a545d",
+    "guard_run": 47685801410,
+    "live_job": 146204309096,
+    "all_four_jobs_success": true,
+    "artifact_sha256": {
+      "16005040957": "6dedbdb09b8ebfb325cf97f2e822ebcb10ce461234a91116913b552518672210",
+      "16003342941": "6be3e7afb25dc00102e1fa65db7499cd903bfc4749f39fe0e484da4a7352ef88",
+      "16003847854": "8b5c57da9f4d4230bf31ce48f0069eb080ccccc995d24eb443909456a336ffee",
+      "15997537199": "dac260cb7758a4d0396ccbfc4ef2191a97d4706274929d0b8d988b34baa7681a"
+    },
+    "artifact_bytes": 834668323,
+    "independent_sealed_files_verified": 3762,
+    "missing": 0,
+    "unexpected": 0,
+    "mismatched": 0,
+    "duplicate": 0,
+    "manifest_sha256": "d47ea24d2f6b66586a88c95b08b2fd6fcebfe540316113f22875a9cff7a96511",
+    "marker_sha256": "493ce5f1b83a880d33348f2e53b5c9ccf2abbdf3ca25eadb83fe6ab3b49dd1b2",
+    "ordinary_utm_warm_assets_match_preparation": true,
+    "non_entry_product_arrays_match_preparation_and_prior": true,
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "actual_vs_preparation": {
+      "common": 2368,
+      "matching_crc_size": 2322,
+      "differing_inspected": 46
+    },
+    "actual_vs_prior": {
+      "common": 2368,
+      "matching_crc_size": 2289,
+      "differing_inspected": 79
+    },
+    "new_screenshots": 0,
+    "missing_screenshots": 0,
+    "visual_review_scope": "All 125 differing-region pairs and explicit prior/actual fire result table captures at all seven widths inspected at reduced scale; expected hint text/wrapping; no material unintended canonical change apparent. Legacy findings remain open.",
+    "legacy_profile_supplemental_hashes_verified": 24,
+    "legacy_profile_text_parity_cases": 8,
+    "legacy_diagnostic": {
+      "portfolio_768": "Current actual equals prep CRC; prior main-content five distinctive 70px patches at y 100,180,260,350,450 match actual at y+269 with normalized correlation 1.0 (rounded to five decimals). Supports viewport framing displacement, not missing saved records; scroll state cause not directly measured.",
+      "dialysis_linked": "At 1024/1440 actual viewport omits/clips continued home PD card relative to prep/prior; direct linked-evidence captures at all four legacy widths have matching CRC vs prep and prior. No missing underlying value established; paint/capture cause unresolved.",
+      "hha_390": "Full Medicare handoff now matches prep CRC; prior full capture omitted table paint; direct card CRC unchanged across all three."
+    },
+    "public_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+    "public_packs": 25,
+    "public_source_observations": 4526547,
+    "prior_private_packs": 33,
+    "prior_private_source_observations": 5003097,
+    "public_admission_change": false,
+    "overall": "OPEN",
+    "next": "Qualify updated #598 evidence head; exact-head promotion only when qualified and no active guard. Then targeted legacy diagnostic measuring scroll position and bounding rectangles before/after original portfolio and dialysis captures with direct panel evidence, retaining original screenshots; no CSS/data change absent demonstrated defect. Continue regulatory original-field/source-use and adaptive dossier/archive utilization."
+  },
+  "legacy_viewport_geometry_diagnostic_candidate_20261206": {
+    "status": "ISOLATED_TEST_ONLY_CANDIDATE_NOT_QUALIFIED",
+    "main_checkpoint": "9fd673776e4e337e6271c6f09bdb31422b6a38d5",
+    "prior_accepted_serving_source": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "merged_evidence_pr": 598,
+    "qualified_evidence_head": "f3ab30554d3449b6d05c5860ed019d9d90a756e7",
+    "evidence_run": 47692698628,
+    "guard_run": 47685801410,
+    "guard_metadata_rechecked": true,
+    "candidate_branch": "qa/legacy-viewport-geometry-20261206",
+    "verifier_blob": "1dd43d7e0026b2668a681002feabfb86d55d951b",
+    "workflow_blob": "70813dba94368e885b3106cd544f11f1699a77d0",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "fixtures": [
+      "saved-portfolio-populated",
+      "dialysis-linked"
+    ],
+    "expected_cases": 8,
+    "scope": "Read geometry, scroll, focus and text digest around original captures; supplemental portfolio top capture with scroll restoration. No underlying app change; not production defect resolution.",
+    "public_admission_change": false,
+    "overall": "OPEN",
+    "next": "Qualify exact head in existing workflows, inspect diagnostic geometry and screenshots against previous artifacts; guarded live acceptance if promoted; continue original field and archive utilization."
+  },
+  "legacy_viewport_geometry_qualified_20261206": {
+    "status": "INDEPENDENT_LOCAL_DIAGNOSTIC_QUALIFIED_MERGED_GUARD_ACTIVE",
+    "candidate": "e283997fbc13f25b0b0d0f7cae71ecc4b4a67f11",
+    "main": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "previous_accepted_serving": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "pr": 599,
+    "independent_review_comment": 7465399693,
+    "general_run": 47698493367,
+    "legacy_run": 47698493439,
+    "guard_run": 47704993705,
+    "artifact": {
+      "id": 16007114728,
+      "bytes": 88695122,
+      "sha256": "9fc35a7f9c6b2fda9cb790c99c6c8f68df091d3cfd6e48de2219581c84fd6116",
+      "report_sha256": "4ee5fb979c5dec6774195ad288aef08675c4b53fa6110debeb93252bab7de9db",
+      "checkout_merge_test": "b6ffd81ee5ff320b48964ef6064ad8aef18d5892"
+    },
+    "baseline": {
+      "id": 16005040957,
+      "bytes": 256176455,
+      "sha256": "6dedbdb09b8ebfb325cf97f2e822ebcb10ce461234a91116913b552518672210"
+    },
+    "screens": {
+      "prior": 752,
+      "crc_size_equal": 729,
+      "differing_pairs_inspected": 23,
+      "new_top_captures_inspected": 4,
+      "missing": 0,
+      "normalized_screen_records_equal": 264,
+      "normalized_entry_checks_equal": true,
+      "diagnostic_sha256_verified": 16,
+      "original_state_equal": 8,
+      "portfolio_restore_state_equal": 4
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "portfolio_y": [
+      158,
+      0,
+      0,
+      0
+    ],
+    "portfolio_768_document_height": 1169,
+    "viewport_height": 900,
+    "dialysis_original_y": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dialysis_panel_top": [
+      1081.25,
+      833.5,
+      654.5,
+      588.5
+    ],
+    "dialysis_panel_height": [
+      849,
+      615,
+      486,
+      429
+    ],
+    "dialysis_direct_y": [
+      1055,
+      548,
+      240,
+      117
+    ],
+    "dialysis_direct_images_equal_prior": 4,
+    "merged_blobs_equal": 5,
+    "scope": "Local candidate only; geometry explains viewport omissions in this fixture; previous release precise scroll origin and underlying paint cause remain open. No app fix or actual acceptance.",
+    "public_admission_change": false,
+    "next": "Inspect exact guard actual ordinary/UTM warm, seven widths and new legacy geometry, compare prior and candidate. Do not move main while guard active."
+  },
+  "icf_asc_life_safety_source_use_20261206": {
+    "status": "LIFE_SAFETY_FORM_AUTHORITY_AND_MIGRATION_SCOPE_REVIEWED_PRIVATE_HOLD",
+    "source_review": "research/qcor_eight_family_source_use_review_20261204.json#icf_asc_life_safety_scope_followup_20261206",
+    "observations": 447231,
+    "public_admitted": 0,
+    "field_workflow": [
+      {
+        "fields": [
+          "reported_ccn",
+          "reported_state",
+          "survey_date",
+          "survey_event"
+        ],
+        "workflow": "source-scoped timeline, preserve simultaneous or separately timed health and safety events; no date-only merge",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "enriched_row_kind"
+        ],
+        "workflow": "dated finding and fire-protection research; no inference of exact survey form, building, equipment or inspecting authority",
+        "status": "PRIVATE_ONLY_HOLD"
+      },
+      {
+        "fields": [
+          "source_authority",
+          "building_or_form_scope",
+          "waiver_disposition"
+        ],
+        "workflow": "future distinct conducting agency, accountable agency, form/physical scope and waiver evidence; not present as qualified fields in retained projection",
+        "status": "NOT_QUALIFIED_NO_INFERENCE"
+      }
+    ],
+    "next": "Obtain explicit 2567 extract scope and event authority/agency metadata (distinguish state fire contractor, accountable SA, federal and AO); qualify any form/waiver/correction metadata separately. Do not retry failed 2567 direct probe, infer March cutoff, collapse events by date, or infer a unique property from form type. No access to private agency systems or personnel records."
+  }
+,
+  "legacy_viewport_geometry_actual_acceptance_20261206": {
+    "status": "SCOPED_ACTUAL_ACCEPTED_VERIFIER_ONLY",
+    "source_commit": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "prior_accepted_source": "07a0e6a3ab790bff9f7f9be35a6f92c445f94733",
+    "guard_run": 47704993705,
+    "actual_live_job": 146264315338,
+    "artifact_ids": [
+      16010654444,
+      16010993922,
+      16012538099,
+      16005040957
+    ],
+    "evidence_bytes": 835588543,
+    "manifest_sha256": "d47ea24d2f6b66586a88c95b08b2fd6fcebfe540316113f22875a9cff7a96511",
+    "marker_sha256": "7b3f72a35b2db5d10ee04fd77948c79ebf15f80c0f5608aa8f7501469b76acb6",
+    "actual_product_report_sha256": "920163711569948911f422ed2bf153a45f0f93b3d9279e7533eaac054b3645f4",
+    "actual_legacy_report_sha256": "1708830edb1212eeae43c532c0f49d7180490ed7244113100b5149a90d4b38f6",
+    "runtime_files_verified": 3762,
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "private_packs_previously_verified": 33,
+    "private_observations_previously_verified": 5003097,
+    "public_admission_change": false,
+    "overall": "OPEN",
+    "evidence": "Guard 47704993705 at dd9b20a1dbedc10fc20267efa002cd1d70f71be3: four jobs SUCCESS; independently rehashed preparation 16010654444 (256900563 bytes, 8e0cfb082efeb1ca6cea4d756aad0d4e1fcd94d053fe0ae26148e38e6e73de91), Pages 16010993922 (65875370 bytes, 42a65a7415320fb4adb53e4266dab1bd7ee516e603a6f7dad4db72c94d718a79), actual 16012538099 (256636155 bytes, 6e04c66d70b4f571ae25d52258821cba007e524b2ea0e51118071cd5dc38f707), prior actual 16005040957 (256176455 bytes, 6dedbdb09b8ebfb325cf97f2e822ebcb10ce461234a91116913b552518672210). All 3762 regular tar files match manifest plus marker, zero missing/unexpected/duplicate/mismatch. Live job 146264315338 provenance PASS (25 manifests); ordinary/UTM warm canonical and legacy assets equal preparation and prior. All non-entry canonical arrays equal prep/prior, 2533 layout and 91 regulatory checks. 2335/2372 prep and 2328/2368 prior common PNGs CRC/size equal; inspected all 77 differing pairs, four new top captures and explicit baseline/actual seven-width regulatory table pairs at reduced scale. No material new canonical regression apparent. Actual legacy 16 diagnostic image digests present in archive, 8/8 before/after original states and 4/4 restoration states exact. Portfolio original Y 158/0/158/0 at 390/768/1024/1440; 1024 max 158, prior/local top at 1024 differs from actual bottom; 768 actual top, prep bottom. Dialysis Y=0 then direct Y=1055/548/240/117; unchanged text. Prior missing paint at 1024/1440 has changed in actual original capture; do not infer universal paint fix or scroll trigger. Scoped verifier release accepted, not a legacy app repair. Existing 25 public packs/4,526,547 observations, 33 previously verified private packs/5,003,097 observations, eight holds, historical 77 scope preserved. #600 original head general 47705322886 SUCCESS; successor evidence changes require exact requalification. Next after consolidation: prioritize existing historical/archive and adaptive dossier candidates (#564/#567/#446) by exact dependencies and admitted source/field availability; only investigate legacy further if concrete customer-facing defect evidence exists."
+  },
+  "clinical_existing_delivery_reconciliation_20261207": {
+    "status": "EXISTING_CLINICAL_DELIVERY_RECONCILED_SCOPED_LIVE_ACCEPTANCE_NO_NEW_RELEASE",
+    "as_of": "2026-12-07 UTC",
+    "reviewed_main": "de36332226f4f35e7f7b5942d179c15a3e4d2091",
+    "accepted_production": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "guard_run": 47704993705,
+    "clinical_manifest_git_blob": "016e83344f6d263aec041b4b336728982d9a0308",
+    "clinical_manifest_sha256": "d391abe9c2b7a98e6d9b6f1cc0feb711885ec1437e13db40ace36ba9bc035c97",
+    "private_receipt": "research/cms_hospital_clinical_blob_delivery_receipt_20261202.json",
+    "artifacts": [
+      {
+        "id": 16010993922,
+        "bytes": 65875370,
+        "sha256": "42a65a7415320fb4adb53e4266dab1bd7ee516e603a6f7dad4db72c94d718a79"
+      },
+      {
+        "id": 16012538099,
+        "bytes": 256636155,
+        "sha256": "6e04c66d70b4f571ae25d52258821cba007e524b2ea0e51118071cd5dc38f707",
+        "report_sha256": "920163711569948911f422ed2bf153a45f0f93b3d9279e7533eaac054b3645f4"
+      },
+      {
+        "id": 15877225578,
+        "bytes": 1877083,
+        "sha256": "7229931c3f5fbdf6531f8cb4d84e69bfe4954fa78eafd241722bf7e3e126c582",
+        "report_sha256": "4860056074b40ba0dde6f7eb72d3f9cf46df3f88c33dfd907e1e6e22d7a81f00"
+      }
+    ],
+    "shards": 290,
+    "source_rows": 511180,
+    "provider_grain_rows": 505649,
+    "state_benchmark_rows": 5432,
+    "national_benchmark_rows": 99,
+    "public_dataset_field_pairs": 168,
+    "decoded_field_cells": 7903643,
+    "field_state_count_mismatches": 0,
+    "duplicate_or_missing_source_ordinals": 0,
+    "withheld_dataset_field_pairs": 5,
+    "clinical_checks": {
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "five_dossier_categories_exact_fields_and_exports_each_width": true,
+      "fifteen_research_datasets_each_width": true,
+      "ten_benchmark_exports_each_width": true,
+      "five_full_state_hospital_exports_width": 1440,
+      "missing_provider_corrupt_shard_checks_each_width": true,
+      "ordinary_utm_warm_asset_parity": true,
+      "actual_detail_screens_inspected": 14
+    },
+    "historical_readiness": {
+      "pr": 567,
+      "head": "6053bdbe1e4cb9f64438ee058ec516807d2848b0",
+      "cases": 8,
+      "terminal_and_exact_csv": 40,
+      "screenshot_hashes_checked": 40,
+      "distinct_screens_inspected": 12,
+      "cause": "unresolved; later full guard passed, no repair claim"
+    },
+    "historical_candidate": {
+      "pr": 446,
+      "head": "e041417b311f501712f7985da2a96306d33a26f4",
+      "incorporated_through": "6f5a5ea041e2fa141e83dfa070beced6014ea388",
+      "incorporating_pr": 450,
+      "qualified_head": "91c2649966b886de05312a11066b873f0f4cab27",
+      "merged": "1add379034c85a9c7f500fe052b00b4577431f76",
+      "comparison_changed_files": 0,
+      "old_head_change": "one workflow allowlist line",
+      "disposition": "superseded implementation; retain exact branch/PR evidence; close after reconciliation qualified and merged"
+    },
+    "historical_archive": {
+      "pr": 564,
+      "head": "a62a75779f003adef13cd76bf5704358784b355f",
+      "run": 47378629555,
+      "status": "DISCOVERED_ONLY",
+      "blocker": "Official listing HTML HTTPError before metadata receipt, status unknown. No identical retry or guessed URL."
+    },
+    "sources": [
+      {
+        "key": "complications-hospital",
+        "dataset_id": "ynj2-r877",
+        "edition": "2026-11-12",
+        "grain": "hospital complications and mortality measure observation",
+        "source_sha256": "3cacd2a3b81226b70c72274259a907526588ba558eec5e14fb411553babc735a",
+        "rows": 95740,
+        "shards": 56,
+        "public_fields": [
+          "Facility ID",
+          "Facility Name",
+          "Address",
+          "City/Town",
+          "State",
+          "ZIP Code",
+          "County/Parish",
+          "Measure ID",
+          "Measure Name",
+          "Compared to National",
+          "Denominator",
+          "Score",
+          "Lower Estimate",
+          "Higher Estimate",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [
+          "Telephone Number"
+        ],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=complications-hospital",
+        "dossier": "facility clinical section",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "complications-national",
+        "dataset_id": "qqw3-t4ie",
+        "edition": "2026-11-12",
+        "grain": "publisher national rate and comparison counts by measure",
+        "source_sha256": "f9529529ca139f58126cafa66e21550ae323d70ecbd3dc64b0f066a7c2450cc7",
+        "rows": 20,
+        "shards": 1,
+        "public_fields": [
+          "Measure ID",
+          "Measure Name",
+          "National Rate",
+          "Number of Hospitals Worse",
+          "Number of Hospitals Same",
+          "Number of Hospitals Better",
+          "Number of Hospitals Too Few",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=complications-national",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "complications-state",
+        "dataset_id": "bs2r-24vh",
+        "edition": "2026-11-12",
+        "grain": "publisher state comparison count by measure",
+        "source_sha256": "235fafddd67c68b7fd077dcf4857ea9edbe427f078a6dbd579e7ed34ccd141aa",
+        "rows": 1120,
+        "shards": 1,
+        "public_fields": [
+          "State",
+          "Measure ID",
+          "Measure Name",
+          "Number of Hospitals Worse",
+          "Number of Hospitals Same",
+          "Number of Hospitals Better",
+          "Number of Hospitals Too Few",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=complications-state",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "imaging-hospital",
+        "dataset_id": "wkfw-kthe",
+        "edition": "2026-11-12",
+        "grain": "hospital outpatient imaging efficiency measure observation",
+        "source_sha256": "00fb2c4d94aa793b3a7ab3f3ad86c3e6f8397df32c8816d4aa2366f185c95b7f",
+        "rows": 9246,
+        "shards": 56,
+        "public_fields": [
+          "Facility ID",
+          "Facility Name",
+          "Address",
+          "City/Town",
+          "State",
+          "ZIP Code",
+          "County/Parish",
+          "Measure ID",
+          "Measure Name",
+          "Score",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [
+          "Telephone Number"
+        ],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=imaging-hospital",
+        "dossier": "facility clinical section",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "imaging-national",
+        "dataset_id": "di9i-zzrc",
+        "edition": "2026-11-12",
+        "grain": "publisher national outpatient imaging efficiency measure",
+        "source_sha256": "a9bed905bca0e1eeee859ec1449e6eb5acbb6e3c98d395eecedfe05817c9bc15",
+        "rows": 2,
+        "shards": 1,
+        "public_fields": [
+          "Measure ID",
+          "Measure Name",
+          "Score",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=imaging-national",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "imaging-state",
+        "dataset_id": "if5v-4x48",
+        "edition": "2026-11-12",
+        "grain": "publisher state outpatient imaging efficiency measure",
+        "source_sha256": "1b7a1320642315f1f666c559fca0d4a7109d807df29dcfa0e4e9bd46413d516e",
+        "rows": 112,
+        "shards": 1,
+        "public_fields": [
+          "State",
+          "Measure ID",
+          "Measure Name",
+          "Score",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=imaging-state",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "infections-hospital",
+        "dataset_id": "77hc-ibv8",
+        "edition": "2026-11-12",
+        "grain": "hospital healthcare-associated infection measure observation",
+        "source_sha256": "586b831541f567106c438c7f72cb312786282a55fe8a98559e8d990fa8144001",
+        "rows": 172332,
+        "shards": 56,
+        "public_fields": [
+          "Facility ID",
+          "Facility Name",
+          "Address",
+          "City/Town",
+          "State",
+          "ZIP Code",
+          "County/Parish",
+          "Measure ID",
+          "Measure Name",
+          "Compared to National",
+          "Score",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [
+          "Telephone Number"
+        ],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=infections-hospital",
+        "dossier": "facility clinical section",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "infections-national",
+        "dataset_id": "yd3s-jyhd",
+        "edition": "2026-11-12",
+        "grain": "publisher national healthcare-associated infection measure",
+        "source_sha256": "f9c710762693648a5eddc0047a9e0f39d057e826142057b61ec6637cb8d384b4",
+        "rows": 6,
+        "shards": 1,
+        "public_fields": [
+          "Measure ID",
+          "Measure Name",
+          "Score",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=infections-national",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "infections-state",
+        "dataset_id": "k2ze-bqvw",
+        "edition": "2026-11-12",
+        "grain": "publisher state healthcare-associated infection measure",
+        "source_sha256": "97433a18652a22e2b7390880b8f732f5e9c1ba8fcfb9fb2259bf69bced017cd2",
+        "rows": 1008,
+        "shards": 1,
+        "public_fields": [
+          "State",
+          "Measure ID",
+          "Measure Name",
+          "Score",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=infections-state",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "timely-hospital",
+        "dataset_id": "yv7e-xc69",
+        "edition": "2026-11-12",
+        "grain": "hospital timely and effective care measure observation",
+        "source_sha256": "473241c09b40010baa4b734d0b8bed540d2c275491368da5d08be4f19a019b92",
+        "rows": 161313,
+        "shards": 56,
+        "public_fields": [
+          "Facility ID",
+          "Facility Name",
+          "Address",
+          "City/Town",
+          "State",
+          "ZIP Code",
+          "County/Parish",
+          "Condition",
+          "Measure ID",
+          "Measure Name",
+          "Score",
+          "Sample",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [
+          "Telephone Number"
+        ],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=timely-hospital",
+        "dossier": "facility clinical section",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "timely-national",
+        "dataset_id": "isrn-hqyy",
+        "edition": "2026-11-12",
+        "grain": "publisher national timely and effective care measure",
+        "source_sha256": "3ff3550e2c367fa89f97fe126148a9f5d4eae066173aff426ae8f9cc225947ea",
+        "rows": 57,
+        "shards": 1,
+        "public_fields": [
+          "Measure ID",
+          "Measure Name",
+          "Condition",
+          "Category",
+          "Score",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=timely-national",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "timely-state",
+        "dataset_id": "apyc-v239",
+        "edition": "2026-11-12",
+        "grain": "publisher state timely and effective care measure",
+        "source_sha256": "07e6b3399ad5e53c5ee77b074a8ae49df76a917a46a636ec1aafa98c2ea8872c",
+        "rows": 2408,
+        "shards": 1,
+        "public_fields": [
+          "State",
+          "Condition",
+          "Measure ID",
+          "Measure Name",
+          "Score",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=timely-state",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "unplanned-hospital",
+        "dataset_id": "632h-zaca",
+        "edition": "2026-11-12",
+        "grain": "hospital unplanned visit/readmission/return-days measure observation",
+        "source_sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+        "rows": 67018,
+        "shards": 56,
+        "public_fields": [
+          "Facility ID",
+          "Facility Name",
+          "Address",
+          "City/Town",
+          "State",
+          "ZIP Code",
+          "County/Parish",
+          "Measure ID",
+          "Measure Name",
+          "Compared to National",
+          "Denominator",
+          "Score",
+          "Lower Estimate",
+          "Higher Estimate",
+          "Number of Patients",
+          "Number of Patients Returned",
+          "Footnote",
+          "Start Date",
+          "End Date"
+        ],
+        "withheld_fields": [
+          "Telephone Number"
+        ],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=unplanned-hospital",
+        "dossier": "facility clinical section",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "unplanned-national",
+        "dataset_id": "cvcs-xecj",
+        "edition": "2026-11-12",
+        "grain": "publisher national rate, comparison and return-days counts by measure",
+        "source_sha256": "fcf5beb1973e80bcb40b329694c1fcb31fb22a42aa758e2219f005268beb85c0",
+        "rows": 14,
+        "shards": 1,
+        "public_fields": [
+          "Measure ID",
+          "Measure Name",
+          "National Rate",
+          "Number of Hospitals Worse",
+          "Number of Hospitals Same",
+          "Number of Hospitals Better",
+          "Number of Hospitals Too Few",
+          "Footnote",
+          "Start Date",
+          "End Date",
+          "Number of Hospitals Fewer",
+          "Number of Hospitals Average",
+          "Number of Hospitals More",
+          "Number of Hospitals Too Small"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=unplanned-national",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      },
+      {
+        "key": "unplanned-state",
+        "dataset_id": "4gkm-5ypv",
+        "edition": "2026-11-12",
+        "grain": "publisher state comparison and return-days count by measure",
+        "source_sha256": "509be240641f843a859ff60d7ddd25b30ecf61e3356bff8634c91b95fabec82e",
+        "rows": 784,
+        "shards": 1,
+        "public_fields": [
+          "State",
+          "Measure ID",
+          "Measure Name",
+          "Number of Hospitals Worse",
+          "Number of Hospitals Same",
+          "Number of Hospitals Better",
+          "Number of Hospitals Too Few",
+          "Footnote",
+          "Start Date",
+          "End Date",
+          "Number of Hospitals Fewer",
+          "Number of Hospitals Average",
+          "Number of Hospitals More",
+          "Number of Hospitals Too Small"
+        ],
+        "withheld_fields": [],
+        "field_states_reconstructed_exact": true,
+        "route": "#hospital-clinical?kind=unplanned-state",
+        "dossier": "not provider grain",
+        "acceptance": "prior private receipt, exact sealed public shard and field-state parity; scoped browser route/CSV evidence; not every row rendered"
+      }
+    ],
+    "limitations": [
+      "No new publisher download, Azure write or admission. Measure-specific unit and dictionary qualification remains separate.",
+      "390px clinical source-detail hash and reporting grain wrap extensively, initial viewport shows first table column. Investigate narrowly scoped usability; not data loss or accessibility certification.",
+      "No new deployment or app change; previous broad actual acceptance remains scoped."
+    ],
+    "overall": "OPEN"
+  },
+  "clinical_detail_narrow_candidate_20261207": {
+    "status": "CANDIDATE_NOT_QUALIFIED",
+    "base_main": "ad36419438fc63aca004618964af916f4ee4962d",
+    "accepted_serving": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "accepted_guard": 47704993705,
+    "branch": "ui/clinical-detail-narrow-20261207",
+    "prior_clinical_pr": {
+      "number": 446,
+      "state": "closed_superseded_not_merged",
+      "retained_head": "e041417b311f501712f7985da2a96306d33a26f4",
+      "closure_comment": 7469977711
+    },
+    "scope": "Clinical source record details only at <=650px: one-column metadata, reduced nested panel padding; existing fields, CSV, source identities and JS unchanged.",
+    "routes": [
+      "facility",
+      "hospital-clinical"
+    ],
+    "source_observations": 511180,
+    "published_datasets": 15,
+    "new_public_observations": 0,
+    "qualification": "Existing seven-width exact field/CSV tests plus metadata layout and padding assertions; exact restored runtime candidate gate; independent screenshot review before promotion.",
+    "open": "Keyboard focus/scroll access, full historical source and migration completeness, actual production acceptance."
+  },
+  "clinical_detail_narrow_pin_correction_20261207": {
+    "status": "ORIGINAL_HEAD_FAILED_SUCCESSOR_REQUIRES_QUALIFICATION",
+    "original_head": "8008c8091ac873e4aebeed1a3b685f82894d99d7",
+    "base_main": "ad36419438fc63aca004618964af916f4ee4962d",
+    "accepted_serving": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "failed_runs": [
+      47737094602,
+      47737094608
+    ],
+    "passing_original_runs": [
+      47737094579,
+      47737094591
+    ],
+    "failure": "Private view style pin requires requalification",
+    "private_style_digest": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d1f25f31a8c30a8802eee512",
+    "restored_artifact": 16024774038,
+    "restored_sha256": "170b228b5c4f050fbba17d60aa5613e4ed2adc57cda6bff4a45cb001a1849c86",
+    "baseline_artifact": 16012538099,
+    "baseline_sha256": "6e04c66d70b4f571ae25d52258821cba007e524b2ea0e51118071cd5dc38f707",
+    "canonical_png_pairs": 1616,
+    "crc_size_matches": 1595,
+    "clinical_pairs_inspected": 35,
+    "other_differing_regions_inspected": 16,
+    "scope": "Original candidate visual review only. No changes to public CSS/JS/data in corrective successor; private style guard retained.",
+    "next": "Requalify exact successor and independently inspect assets/screenshots before promotion; keyboard access open.",
+    "new_public_observations": 0,
+    "overall": "OPEN"
+  },
+  "clinical_detail_narrow_pin_transcription_20261207": {
+    "status": "CORRECTED_FULL_DIGEST_REQUIRES_EXACT_QUALIFICATION",
+    "failed_head": "ff3de1b0097a3aaca7f5041dd6499a341f231ff6",
+    "failed_run": 47742953760,
+    "failed_checkout_merge": "4a3906f2704f7904212c6b586165adcec413a5ad",
+    "failure": "First corrective pin transcribed at 62 hex characters rather than full independently calculated SHA-256",
+    "corrected_digest": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "source_css_git_blob": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+    "scope": "No public asset, data, private security behavior or test assertion changes; retain exact fail-closed equality",
+    "overall": "OPEN"
+  },
+  "clinical_detail_narrow_partial_actual_20261207": {
+    "status": "DEPLOYED_NOT_ACCEPTED",
+    "as_of": "2026-12-07",
+    "source_commit": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "last_scoped_accepted_source": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "guard_run": 47750739857,
+    "live_job": 146410593125,
+    "failed_at": "scripts/test_greenfield_product.py:2746 -> ready:523, 30s at 1440",
+    "suspected_next_fixture": {
+      "dataset": "nrth-mfg3",
+      "kind": "remaining-spending-claim",
+      "source_observations": 63646,
+      "shards": 66,
+      "basis": "exact sealed manifest order and partial screenshot inventory; failure route not logged"
+    },
+    "artifacts": [
+      {
+        "id": 16031038532,
+        "bytes": 81695255,
+        "sha256": "b6d4c4d955f3c1a097fb48692988611d7b880a001d7ba671a0e0adc64f9b2429"
+      },
+      {
+        "id": 16030751722,
+        "bytes": 256915983,
+        "sha256": "c54d8dd9f3ff2df9dec418990d1b55e98cce67f8631fd9b14942d96a3af36025"
+      },
+      {
+        "id": 16012538099,
+        "bytes": 256636155,
+        "sha256": "6e04c66d70b4f571ae25d52258821cba007e524b2ea0e51118071cd5dc38f707"
+      },
+      {
+        "id": 16031225681,
+        "bytes": 65875003,
+        "sha256": "ee6eefa0a669f6e596361d133e1418366c1b96e89b6fdedec972cb85652d59d3"
+      }
+    ],
+    "sealed": {
+      "files": 3762,
+      "manifest_files": 3761,
+      "mismatches": 0,
+      "marker_sha256": "4c34901a6c34a5f078811b76088ea145a1e0c19506ddd9a3f3cff344c69a861e",
+      "manifest_sha256": "9c5ee05a32af6edbbc9daae6ed969d78aafbf27192d429e2d4b0ebae846682bf",
+      "tar_sha256": "a34f5fb8e24db6bafb3aa16da9f19227c33337f2c81849ac18faa27ed4e65dd1"
+    },
+    "partial_visual": {
+      "images": 920,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "matching_preparation": 911,
+      "matching_prior": 910,
+      "inspected_differing_pairs": 19,
+      "clinical_390_matches_preparation": 5,
+      "scope": "reduced scale, no full actual report; later widths and legacy not reached"
+    },
+    "new_public_admission": 0,
+    "next": "Existing #570 exact refreshed instrumented read-only observer; no main move, preserve original assertions and gates"
   }
 }

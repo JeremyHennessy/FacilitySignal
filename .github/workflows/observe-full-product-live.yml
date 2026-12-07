@@ -29,13 +29,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: github-pages
-          run-id: 47377165884
+          run-id: 47750739857
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/full-live-sealed-artifact
       - uses: actions/download-artifact@v4
         with:
           name: regulatory-pages-preparation-evidence
-          run-id: 47377165884
+          run-id: 47750739857
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/full-live-prepared
       - name: Exact deployed provenance and all 25 manifest bytes
@@ -43,8 +43,8 @@ jobs:
           set -euo pipefail
           MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
           test -n "$MANIFEST"
-          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = ce59f7483ad5fa9f36f4ea8aa7bd95cc823df6e858fb0871a4545f0249f14ef0
-          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = 9c5ee05a32af6edbbc9daae6ed969d78aafbf27192d429e2d4b0ebae846682bf
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 4c34901a6c34a5f078811b76088ea145a1e0c19506ddd9a3f3cff344c69a861e
       - run: python -m playwright install --with-deps chromium
       - run: python -m scripts.observe_full_product_live --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar"
       - uses: actions/upload-artifact@v4

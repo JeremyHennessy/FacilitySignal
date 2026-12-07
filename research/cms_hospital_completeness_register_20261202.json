@@ -5556,5 +5556,23 @@
     },
     "historical_dataset_status_policy": "Retain existing per-dataset status and evidence_scope as prior legacy-mirror acceptance evidence; the 77 current scopes were subsequently covered by guarded Blob cutover, not 77 individual new browser rerenders. Historical editions and wider field/source restrictions remain open.",
     "next": "Read current client intelligence guide and rolling status; preserve active guard. Historical archive discovered-only (#556/#557/#564), regulatory authority and other facility categories remain open. Do not repeat completed cutover."
+  },
+  "current_serving_reconciliation_20261207": {
+    "status": "SCOPED_CURRENT_SERVING_RECONCILIATION_20261207",
+    "reviewed_main": "de36332226f4f35e7f7b5942d179c15a3e4d2091",
+    "source_commit": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "guard_run": 47704993705,
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previously_verified_private_packs": 33,
+    "previously_verified_private_observations": 5003097,
+    "historical_current_catalog_scopes": 77,
+    "clinical_rows": 511180,
+    "clinical_shards": 290,
+    "clinical_field_cells": 7903643,
+    "field_state_mismatches": 0,
+    "evidence": "research/product_data_utilization_20261201.json#clinical_existing_delivery_reconciliation_20261207",
+    "historical_previous_reconciliation_retained": true,
+    "overall": "OPEN"
   }
 }

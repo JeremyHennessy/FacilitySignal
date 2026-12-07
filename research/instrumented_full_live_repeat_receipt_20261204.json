@@ -1,0 +1,93 @@
+{
+  "format_version": 1,
+  "status": "REPEATED_SCOPED_LIVE_ACCEPTANCE_WITH_LEGACY_CAPTURE_GAPS",
+  "as_of": "2026-12-04",
+  "deployed_commit": "197a0e86cb0266516b13f21be273a44f3621375f",
+  "marker_sha256": "1693a7b36999e74749741e028fa1f6f7c07ce1b00a8fe1269b410985f7ca84ae",
+  "workflow_run": 47413735221,
+  "job": 145326805170,
+  "observer_pr_head": "18af3c39fa71a62f09278caf36bc2efae541b5cd",
+  "repeat_artifact": {
+    "id": 15884513478,
+    "bytes": 238781150,
+    "sha256": "8c4dc0234e83ae4cbe3380a3f54738a13451b94409f3d56ce20615ec06392d41"
+  },
+  "previous_artifact": {
+    "id": 15884195162,
+    "bytes": 238812436,
+    "sha256": "1a4f8fe3faba2f581f4a8571b04382aa699431e954a16e0f3d0661c1d2316d3c"
+  },
+  "report_sha256": {
+    "observer": "b6121126010cb397af775bf6c4832541512b68f5bf3154e544169e0b8ea0518c",
+    "product": "d1db8f8d0395efd3a6cd839d1680ac99e02b856fb5cdce7039cb76c00231c37a",
+    "legacy": "ce7d578ca95cf16a416aa0e19fc516bfc1d7623566a33f9aa2fc6f240c897abc"
+  },
+  "product_report_byte_identical": true,
+  "legacy_report_equal_except_checkout_revision": true,
+  "legacy_checkout_revision": "450be7e66ca06796ef572234f19027725486a1f0",
+  "completed_widths": [
+    390,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3440
+  ],
+  "product_layout_checks": 2152,
+  "legacy_screens": 264,
+  "observed_http_200": 12363,
+  "pending_requests": 0,
+  "page_errors": 0,
+  "observer_errors": 0,
+  "artifact_byte_hashes_recomputed": true,
+  "screenshot_sha256_compared_all": 2217,
+  "screenshot_sha256_equal": 2168,
+  "screenshot_sha256_different": 49,
+  "product": {
+    "equal": 1477,
+    "different": 12
+  },
+  "legacy": {
+    "equal": 691,
+    "different": 37
+  },
+  "added": 0,
+  "missing": 0,
+  "all_differing_regions_inspected_reduced_scale": true,
+  "larger_legacy_differences": [
+    {
+      "file": "390-federal-lake-city-full.png",
+      "prior_sha256": "2d8b41153f68020d2be9b0b3fe64d7d3fa3327bbd9268f5ea04a50b420f453ae",
+      "repeat_sha256": "f3c6d64746713d56a10854141ca77799e75c885bfdbc8fe9dc9f12c60f6ae874",
+      "observation": "Earlier full-page image lower evidence table blank; repeat image renders table."
+    },
+    {
+      "file": "768-irf-one-letter-full.png",
+      "prior_sha256": "acc29e50d1634885f92084452e5691d8f73c35fee8057023de2692f3ddc3612e",
+      "repeat_sha256": "f932680a46c4139b57d18210a4500693a391812e9ef6f5b48c746ccf10c86d23",
+      "observation": "Earlier image table visible; repeat image lower evidence table blank."
+    },
+    {
+      "file": "1440-saved-portfolio-populated.png",
+      "prior_sha256": "8d44779dafd08b84af05c2e99edb4ab341c78698bf31b497367b4d3e3a15485b",
+      "repeat_sha256": "bdec572017cbfad9a50be4af65dad86dd46ffba29ac3fd5753be3589e1013a1b",
+      "observation": "Different scrolled framing; exact same test report."
+    }
+  ],
+  "source_inspection": {
+    "profile_table": "web/pages.js profileSources builds .profile-evidence-table synchronously; this does not prove paint/compositing or runtime cause.",
+    "capture": "scripts/verify_pages_live_visual.py performs card screenshot followed by full_page screenshot.",
+    "hypothesis": "Distinguish DOM absence, scroll/framing, and screenshot paint behavior with exact fixture observation; no runtime change."
+  },
+  "public_scope": {
+    "packs": 25,
+    "source_observations": 4526547,
+    "shards": 3697
+  },
+  "public_promotion": false,
+  "limits": [
+    "Original two guarded live failures still unexplained; repeat observer success is scoped.",
+    "No universal visual parity, no canonical route completion, no new deployment or private admission."
+  ]
+}

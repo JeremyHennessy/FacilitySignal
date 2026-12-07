@@ -40,3 +40,14 @@
 @media(max-width:1100px){.client-task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.client-hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.client-task-grid{grid-template-columns:1fr}.client-task{min-height:auto;padding:16px}.client-hero{padding:23px 18px}.client-hero h1{font-size:2.25rem}.client-search-panel{padding:14px}.client-section-links{grid-template-columns:1fr}}
+
+/* Scoped nursing regulatory selected labels: native option values and keyboard interaction stay intact. */
+#nursing-regulatory-history .nursing-selected-option{display:none}
+@media(max-width:2200px){
+  #nursing-regulatory-history .nursing-selected-option{display:block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;color:var(--ink);font-size:.78rem;font-weight:500;line-height:1.4}
+}
+
+/* Only nursing dossier result tables: retain the original table and horizontal overflow. */
+#nursing-regulatory-results .nursing-regulatory-table-group{display:grid;gap:8px;min-width:0}
+#nursing-regulatory-results .nursing-regulatory-scroll-hint{margin:0;overflow-wrap:anywhere}
+#nursing-regulatory-results .nursing-regulatory-scroll-region:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

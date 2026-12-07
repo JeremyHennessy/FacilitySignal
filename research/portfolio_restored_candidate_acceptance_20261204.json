@@ -1,0 +1,64 @@
+{
+  "format_version": 1,
+  "status": "RESTORED_CANDIDATE_INDEPENDENTLY_REVIEWED_MERGED_ACTUAL_GATE_ACTIVE",
+  "as_of": "2026-12-04",
+  "candidate_commit": "abdb5c54c60426e3b170dcbcd07a0f22bed28a45",
+  "previous_main": "f95e91ba65c500fe7b8e6c39d27508c4f25e5954",
+  "merged_commit": "e99806c785efcf9c8b6a70fa9cdb2f9376635234",
+  "exact_tree_sha": "678a237da184a93a348b29a583630b3dc0cfd8",
+  "candidate_merged_tree_equal": true,
+  "previous_accepted_deployed": "197a0e86cb0266516b13f21be273a44f3621375f",
+  "qualification_runs": {
+    "general": 47419030232,
+    "greenfield": 47419030255,
+    "restored": 47419030251
+  },
+  "all_three_candidate_workflows_pass": true,
+  "restored_artifact": {
+    "id": 15886143876,
+    "bytes": 155314536,
+    "sha256": "67944ff2deb272de390a0de85b4663e4d1859452b74d2c61df76c0de1af46c58",
+    "receipt_sha256": "2c6cc9a1eb365d58cd3a3028d7215d859d84b5dc1134ba386fb51281517940b3",
+    "report_sha256": "0351acbac982f44c688b6be2a85beb7fedadf353165e7ae18440243a15f7dc4c"
+  },
+  "independently_rehashed": true,
+  "runtime_files": 3762,
+  "unchanged_runtime_files": 3760,
+  "changed_runtime_paths": [
+    "product/index.html",
+    "product/product.js"
+  ],
+  "public_packs": 25,
+  "hha_hospice_present": true,
+  "layout_checks": 2222,
+  "prior_layout_checks_preserved": 2152,
+  "added_layout_checks": 70,
+  "missing_prior_layout_checks": 0,
+  "non_layout_source_check_lists_exact_equal": true,
+  "clipped_primary_nav_checks": 0,
+  "local_warm_304_actual_digest_verified": true,
+  "screenshots": {
+    "candidate": 1503,
+    "prior_actual": 1489,
+    "common": 1489,
+    "sha256_equal": 1446,
+    "different": 43,
+    "portfolio_compare_changed": 14,
+    "other_changed": 29,
+    "added": 14,
+    "missing": 0,
+    "all_changed_and_new_inspected_reduced_scale": true
+  },
+  "guard": {
+    "run": 47422175203,
+    "qualify": "PASS",
+    "prepare": "in_progress_at_observation",
+    "actual_live_acceptance": false
+  },
+  "publication_scope_changed": false,
+  "limitations": [
+    "No material unintended regression apparent in inspected regions at reduced scale; not universal pixel parity.",
+    "Exact merged tree matches candidate; does not prove production deployment or actual user acceptance. Require sealed runtime, ordinary/UTM warm-cache all seven widths and actual screenshots after guard.",
+    "Prior approved live baseline retained. Legacy profile capture supplement separately qualified locally, pending independent artifact review; other source-use and migration holds remain."
+  ]
+}

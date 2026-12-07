@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "status": "LIKE_FOR_LIKE_CANDIDATE_VISUAL_RECONCILED_RESTORED_RUNTIME_PENDING",
+  "source_commit": "f126f75ed50056e5a15f4941dc9e3c938c94a541",
+  "prior_candidate": {
+    "run": 47360281062,
+    "artifact": 15855942005,
+    "bytes": 149715438,
+    "sha256": "14f4094887c46ce617f0f2c2f1962afcbf28415e77cd24d31d262bb17d45b9b3",
+    "report_sha256": "cd84f9d27848f32568c4dc60184ab4ca43cf20b6dbc158fb50a01d5e63ef25a1",
+    "screenshots": 1445,
+    "layout_checks": 2104
+  },
+  "portfolio_candidate": {
+    "run": 47379661017,
+    "artifact": 15863174029,
+    "bytes": 151124021,
+    "sha256": "d7d0676dba43c4fb2c644664da3f2cb5d1ef8935f152603c49ef8143830c48ad",
+    "report_sha256": "743d21c9ec0bb38325a7cdf24bcfa2f628be341a6e389c7dc0f993efaa6c1bf1",
+    "screenshots": 1459,
+    "layout_checks": 2174
+  },
+  "all_artifact_byte_hashes_verified": true,
+  "common_screenshots": 1445,
+  "byte_identical": 1416,
+  "differing": 29,
+  "differing_pairs_inspected": 29,
+  "portfolio_compare_differences": 14,
+  "other_differences": 15,
+  "new_filtered_empty_screenshots": 14,
+  "missing_same_scope_screenshots": 0,
+  "prior_actual_only_screenshots": 44,
+  "prior_actual_only_scope": "All 44 absent local captures are HHA/hospice. Their source packs are absent from the Git-mirror candidate, present in full sealed runtime. Do not equate missing candidate captures with missing live functionality.",
+  "css_unchanged": true,
+  "limitations": [
+    "All 29 differing crops inspected; portfolio intended controls, comparison row shading/border and remaining small capture differences observed, no demonstrated source values changed by those differences. No universal pixel parity or explanation of every capture difference.",
+    "Qualify same exact candidate JS/index/test on all 25 public packs before any promotion. No new live acceptance."
+  ]
+}
