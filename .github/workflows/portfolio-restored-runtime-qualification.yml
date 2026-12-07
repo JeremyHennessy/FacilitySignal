@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.event.pull_request.head.ref == 'ui/nursing-regulatory-scroll-guidance-20261206'
+    if: github.event.pull_request.head.ref == 'ui/clinical-detail-narrow-20261207'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
