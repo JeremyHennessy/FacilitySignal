@@ -23,7 +23,7 @@ CANDIDATE_ASSETS={"product/product.css":"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d
                   "product/index.html":"4e2bd03374d386dc1f2429b795d7ab615db2753ba090c4588940226fd37c6a9d",
                   "product/product.js":"d3c2637cd68508ff99be38019472b741406eaa6c75daa5935dce714c91a706ec",
                   "product/client.css":"c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582"}
-TEST_BLOB="f2a00f2a99e4ba86d0720830efc897c102fe01bf"
+TEST_BLOB="f5717aa345681ab6468112036554eb53bde455c2"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()

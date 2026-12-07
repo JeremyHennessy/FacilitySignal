@@ -1080,8 +1080,8 @@ try:
             capture("organization-affiliation-export")
             # Native group regulatory report: independent pinned shard oracle, full scope export and report navigation.
             page.get_by_role("link",name="Investigate regulatory evidence",exact=True).click();ready("organizations")
-            report=page.locator("#organization-regulatory-report[data-ready=true]")
-            assert report.count()==1
+            organization_report=page.locator("#organization-regulatory-report[data-ready=true]")
+            assert organization_report.count()==1
             families=["survey_dates","health_citations","fire_citations","survey_summary","penalties"]
             def group_report(scope):
                 selected={k for k in chain_members if not scope or k[0]==scope}
@@ -1094,16 +1094,16 @@ try:
                     obs=json.loads(raw)["records"][ccn]
                     source_counts[(st,ccn)]={s:len(obs[s]) for s in families}
                 expected={s:(sum(v[s]>0 for v in source_counts.values()),sum(v[s]==0 for v in source_counts.values()),sum(v[s] for v in source_counts.values())) for s in families}
-                report=page.locator("#organization-regulatory-report[data-ready=true]")
-                assert report.count()==1
-                summary=report.locator("#organization-regulatory-summary tbody tr")
+                organization_report=page.locator("#organization-regulatory-report[data-ready=true]")
+                assert organization_report.count()==1
+                summary=organization_report.locator("#organization-regulatory-summary tbody tr")
                 assert summary.count()==5
                 for i,s in enumerate(families):
                     a,b,c=expected[s];cells=summary.nth(i).locator("td")
                     assert cells.nth(1).inner_text()==f"{a:,} of {len(selected):,}"
                     assert cells.nth(2).inner_text()==f"{b:,}" and cells.nth(3).inner_text()==f"{c:,}"
                 for label,filename in [("Export regulatory summary (CSV)","facilitysignal-organization-regulatory-summary-507.csv"),("Export member regulatory evidence (CSV)","facilitysignal-organization-regulatory-members-507.csv")]:
-                    with page.expect_download() as dl:report.get_by_role("button",name=label,exact=True).click()
+                    with page.expect_download() as dl:organization_report.get_by_role("button",name=label,exact=True).click()
                     assert dl.value.suggested_filename==filename
                     with open(dl.value.path(),newline="",encoding="utf-8") as f:out=list(csv.DictReader(f))
                     assert len(out)==(5 if "summary" in filename else len(selected)*5)
@@ -1123,14 +1123,14 @@ try:
                             assert int(r["historical_source_observations"])==count and r["coverage_status"]==("matching_historical_rows" if count else "no_matching_historical_rows")
                 return expected
             assert group_report("AZ")=={"survey_dates":(40,0,407),"health_citations":(40,0,676),"fire_citations":(37,3,199),"survey_summary":(40,0,120),"penalties":(11,29,11)}
-            assert report.locator("#organization-regulatory-members tbody tr").count()==25
-            report.scroll_into_view_if_needed();capture("organization-regulatory-report")
+            assert organization_report.locator("#organization-regulatory-members tbody tr").count()==25
+            organization_report.scroll_into_view_if_needed();capture("organization-regulatory-report")
             if width==1440:
-                report.get_by_role("link",name="Next regulatory members",exact=True).click();ready("organizations")
-                assert report.locator("#organization-regulatory-members tbody tr").count()==15
-                report.locator("#organization-regulatory-members tbody a").first.click();ready("facility")
+                organization_report.get_by_role("link",name="Next regulatory members",exact=True).click();ready("organizations")
+                assert organization_report.locator("#organization-regulatory-members tbody tr").count()==15
+                organization_report.locator("#organization-regulatory-members tbody a").first.click();ready("facility")
                 page.get_by_role("link",name="Back to research",exact=True).click();ready("organizations")
-                assert report.locator("#organization-regulatory-members tbody tr").count()==15
+                assert organization_report.locator("#organization-regulatory-members tbody tr").count()==15
                 page.goto(BASE+"#organizations?id=507&regulatory=1");ready("organizations");group_report("")
                 page.goto(BASE+"#organizations?id=507&state=AR&regulatory=1");ready("organizations")
                 assert page.locator("#organization-regulatory-report[data-ready=empty]").count()==1
