@@ -6801,5 +6801,97 @@
     "initial_audit_failure": "Receipt construction dictionary iteration, corrected and complete audit rerun",
     "next": "Exact merged guarded production verification; separate source date context in native timeline without event identity claims; authorized original nursing archive recovery",
     "overall": "OPEN"
+  },
+  "nursing_organization_historical_capacity_candidate_20261207": {
+    "status": "PASS_OFFLINE_REPORT_EVIDENCE_AND_EXPORT_ORACLE_PARITY",
+    "as_of": "2026-12-07",
+    "base": "ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390",
+    "source_artifact": {
+      "id": 16066700766,
+      "zip_sha256": "77e51baa96ac1cdca40a81cbd53b5cbb069bc3d7cf2aa4940d25a402594f9e4d",
+      "tar_sha256": "1c2cc2b45da3af0bc06aa3f14b943b4dece64b5840329f7f828b3800e674be22"
+    },
+    "source_pins": {
+      "web/public-directory/nursing.json": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+      "web/nursing-chain-evidence.json": "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+      "web/hcris-capacity/snf.json": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f"
+    },
+    "historical_reports": 13408,
+    "matched_providers": 12894,
+    "providers": 14686,
+    "groups": 612,
+    "assigned_members": 10227,
+    "assigned_members_with_reports": 9454,
+    "assigned_reports": 9892,
+    "unassigned_members": 4459,
+    "unassigned_members_with_reports": 3440,
+    "unassigned_reports": 3516,
+    "distinct_fiscal_periods": 260,
+    "assigned_fiscal_periods": 219,
+    "overlap_provider_count": 0,
+    "cases": {
+      "all_period_scopes": 1949,
+      "exact_period_scopes": 3375,
+      "export_rows": 96281,
+      "member_scope_comparisons": 95405
+    },
+    "oracle_sha256": "f4eeb083b9c6addd8106f5f27987a2a355c9a537dcc76fecc3952faafca91969",
+    "helper_sha256": "0baa60c180f5a307b837aba8e53c43b070b1620ffd6987e2b1681c346f1927a6",
+    "helper_git_blob": "6c7eee8d4fc5fb09f60f84e492946090c97d6a71",
+    "audit_git_blob": "368028510bbf999e47cd63175b4abee77b4d51ba",
+    "local_node_check_sha256": "9aa4ad57bca628db7f5d33955a6305225af982b52182bdfbf03894e85e4687cd",
+    "negative_controls": [
+      "unavailable period",
+      "duplicate member",
+      "wrong category",
+      "overlapping reports",
+      "empty scope"
+    ],
+    "fixture_507": {
+      "AZ_all": {
+        "members": 40,
+        "matched": 39,
+        "reports": 41
+      },
+      "AZ_calendar_2024": {
+        "members": 40,
+        "matched": 37,
+        "reports": 37,
+        "beds_sum": 4867,
+        "bed_days_sum": 1781322
+      },
+      "national_all": {
+        "members": 347,
+        "matched": 335,
+        "reports": 363
+      },
+      "national_calendar_2024": {
+        "members": 347,
+        "matched": 232,
+        "reports": 232,
+        "beds_sum": 24180,
+        "bed_days_sum": 8839200
+      }
+    },
+    "candidate_js_sha256": "9aff414f8af1ada66dc183e0da1aca7b854645f38dacb25a0b1ceb298fb6d6ba",
+    "candidate_html_sha256": "96596090349da7e0318abd79dca14af8afe5d3d0f4d3587d9a658891064ae815",
+    "limits": [
+      "The local Node VM exercised exact new evidence/export helpers and original historical report logic against pinned public bytes, not the full browser renderer or CSV download. Ordered export cell rows, not serialized browser CSV bytes, were compared to an independent Python oracle.",
+      "2026 reported group affiliations are used to scope FY2024 selected historical provider reports; this is not evidence of historical membership or legal ownership.",
+      "No sums across different fiscal periods. Missing reports and measures distinct. No current capacity, occupancy or financial totals inferred.",
+      "Full checkout, restored 25-pack, seven-width visual and actual production gates remain outstanding. Main not changed by this candidate."
+    ],
+    "next": "Preserve #606 active guarded release. Qualify #607 exact candidate and inspect restored/actual screenshots before promotion; continue original regulatory field recovery and remaining operator/property/financial workflows. No main move or new data admission.",
+    "candidate_pr": 607,
+    "candidate_commit": "f4689e86570b649ce94b98ee4e04ce8e119112e0",
+    "receipt_git_blob": "ccc43274de2153c3a3b17f6175d9315d36b165c0",
+    "stage": "OFFLINE_EXACT_HELPER_PASS; FULL_CANDIDATE_AND_PRODUCTION_ACCEPTANCE_PENDING",
+    "current_main": "ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390",
+    "active_main_guard": 47904201512,
+    "prior_clinical_acceptance_run": 47889372169,
+    "source_audit_path": "research/audit_nursing_organization_historical_capacity_20261207.py",
+    "node_check_path": "research/check_nursing_organization_historical_capacity_20261207.mjs",
+    "node_check_git_blob": "fe512b8bd71020c95e3223517affd9a74a21427f",
+    "reproduce": "Run the #607 audit script on exact sealed ZIP artifact 16066700766 in an isolated directory with --stage <directory> and redirect stdout to <directory>/audit.json. Extract helper.js verbatim from candidate product.js beginning at // Historical report evidence for the selected 2026 reported affiliation cohort. through just before async function organizations(. Verify helper SHA256 0baa60c180f5a307b837aba8e53c43b070b1620ffd6987e2b1681c346f1927a6. Copy the exact check_nursing_organization_historical_capacity_20261207.mjs to <directory>/check.mjs and execute node. Expected oracle hash and five negative controls are in the receipt."
   }
 }
