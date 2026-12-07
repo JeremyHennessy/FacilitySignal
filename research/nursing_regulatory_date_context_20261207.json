@@ -1,0 +1,93 @@
+{
+  "azure_writes": false,
+  "deployed_commit": "cca912cb1a94412969f9fb913b1af05f529c698a",
+  "finding_context": {
+    "fire_citations": {
+      "finding_rows_invalid_or_missing_date": 0,
+      "finding_rows_valid_date": 200387,
+      "other_survey_type_same_date_groups": 12,
+      "provider_date_groups": 37162,
+      "summary_date_candidate_none_finding_rows": 1500,
+      "summary_date_candidate_none_groups": 763,
+      "summary_date_candidate_one_finding_rows": 198887,
+      "summary_date_candidate_one_groups": 36399,
+      "survey_date_candidate_multiple_finding_rows": 424,
+      "survey_date_candidate_multiple_groups": 47,
+      "survey_date_candidate_none_finding_rows": 20,
+      "survey_date_candidate_none_groups": 12,
+      "survey_date_candidate_one_finding_rows": 199943,
+      "survey_date_candidate_one_groups": 37103
+    },
+    "health_citations": {
+      "finding_rows_invalid_or_missing_date": 0,
+      "finding_rows_valid_date": 418682,
+      "provider_date_groups": 90792,
+      "summary_date_candidate_none_finding_rows": 98272,
+      "summary_date_candidate_none_groups": 49528,
+      "summary_date_candidate_one_finding_rows": 320410,
+      "summary_date_candidate_one_groups": 41264,
+      "survey_date_candidate_multiple_finding_rows": 100382,
+      "survey_date_candidate_multiple_groups": 9969,
+      "survey_date_candidate_one_finding_rows": 318300,
+      "survey_date_candidate_one_groups": 80823
+    }
+  },
+  "manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "marker_sha256": "385ddc2a1b29ffb5314ed176659f05d9bae07ed5f321e49c13a10dbc74e99315",
+  "provider_records": 14686,
+  "public_admission_change": false,
+  "release": "2026-10-28",
+  "scope": "literal projected provider/date context only; survey dates CCN-only directory candidate, summary prior same-state check with raw state not retained; zero asserted cross-source event links; no claim of unique inspection, compliance, correction or missing raw field recovery",
+  "sealed_artifact_id": 16066700766,
+  "sealed_zip_sha256": "77e51baa96ac1cdca40a81cbd53b5cbb069bc3d7cf2aa4940d25a402594f9e4d",
+  "source_linkage": {
+    "fire_citations": "exact_ccn_state",
+    "health_citations": "exact_ccn_state",
+    "penalties": "exact_ccn_state",
+    "survey_dates": "ccn_only_directory_candidate",
+    "survey_summary": "prior_same_state_check_raw_state_not_retained"
+  },
+  "source_rows": {
+    "fire_citations": 200387,
+    "health_citations": 418682,
+    "penalties": 15007,
+    "survey_dates": 148956,
+    "survey_summary": 43931
+  },
+  "status": "PASS_DATE_CONTEXT_ONLY",
+  "summary_context": {
+    "fire_citations": {
+      "has_same_date_finding_rows": 36399,
+      "invalid_or_missing_date": 19,
+      "same_literal_date_cycle_standard_one": 43912,
+      "summary_rows": 43931,
+      "valid_date": 43912
+    },
+    "health_citations": {
+      "has_same_date_finding_rows": 41264,
+      "invalid_or_missing_date": 12,
+      "same_literal_date_cycle_standard_one": 43919,
+      "summary_rows": 43931,
+      "valid_date": 43919
+    }
+  },
+  "survey_date_source_types": {
+    "Fire Safety Complaint": 798,
+    "Fire Safety Standard": 43912,
+    "Health Complaint": 59088,
+    "Health Standard": 43919,
+    "Infection Control": 1239
+  },
+  "types_for_context": {
+    "fire_citations": [
+      "Fire Safety Complaint",
+      "Fire Safety Standard"
+    ],
+    "health_citations": [
+      "Health Complaint",
+      "Health Standard",
+      "Infection Control"
+    ]
+  },
+  "verified_shards": 415
+}
