@@ -4359,5 +4359,28 @@
       "No new deployment or app change; previous broad actual acceptance remains scoped."
     ],
     "overall": "OPEN"
+  },
+  "clinical_detail_narrow_candidate_20261207": {
+    "status": "CANDIDATE_NOT_QUALIFIED",
+    "base_main": "ad36419438fc63aca004618964af916f4ee4962d",
+    "accepted_serving": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "accepted_guard": 47704993705,
+    "branch": "ui/clinical-detail-narrow-20261207",
+    "prior_clinical_pr": {
+      "number": 446,
+      "state": "closed_superseded_not_merged",
+      "retained_head": "e041417b311f501712f7985da2a96306d33a26f4",
+      "closure_comment": 7469977711
+    },
+    "scope": "Clinical source record details only at <=650px: one-column metadata, reduced nested panel padding; existing fields, CSV, source identities and JS unchanged.",
+    "routes": [
+      "facility",
+      "hospital-clinical"
+    ],
+    "source_observations": 511180,
+    "published_datasets": 15,
+    "new_public_observations": 0,
+    "qualification": "Existing seven-width exact field/CSV tests plus metadata layout and padding assertions; exact restored runtime candidate gate; independent screenshot review before promotion.",
+    "open": "Keyboard focus/scroll access, full historical source and migration completeness, actual production acceptance."
   }
 }
