@@ -5826,5 +5826,182 @@
       "status": "Corrected extraction AST boundary and warm entry context; remote workflow not observed at checkpoint, not qualified"
     },
     "next": "Advance exact diagnostic to execution; no unchanged full rerun. Use qualified membership/regulatory association for additive native organization due-diligence report with per-family coverage, exact regional scope, member drill-down and export. Stage only after checking active candidate and gate dependencies. No new public admission. D01 and nursing-portfolios migration remain partial."
+  },
+  "organization_regulatory_report_candidate_and_clinical_trace_20261207": {
+    "status": "OFFLINE_REPORT_PASS_AND_EXACT_CLINICAL_DIAGNOSTIC_REPRODUCED",
+    "reviewed_main": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "as_of": "2026-12-07",
+    "organization": {
+      "pr": 606,
+      "previous_head": "f3e8d0380139b1586ddff11aa31a5c64f9c100f3",
+      "head": "3b37c5fdf49159dd76b45df5b31b943608877855",
+      "receipt_git_blob": "0b8dd1583e68c112365e28c1dbd65b98ca44a47d",
+      "receipt": {
+        "status": "PASS_OFFLINE_EXACT_RUNTIME_ORGANIZATION_REGULATORY_REPORT",
+        "source_edition": "2026-10-28",
+        "shards": 415,
+        "provider_records": 14686,
+        "families": 5,
+        "groups": 612,
+        "scopes": 1949,
+        "member_scope_comparisons": 20454,
+        "summary_export_rows_verified": 9745,
+        "member_export_rows_verified": 102270,
+        "independent_scope_metrics_sha256": "ea7751bee768b29251b071be4d8f16271a65c02f9bad6fd17d4480cf64d8b4d3",
+        "fixture_507_AZ": {
+          "members": 40,
+          "summary": [
+            {
+              "source": "survey_dates",
+              "matched": 40,
+              "missing": 0,
+              "total": 407
+            },
+            {
+              "source": "health_citations",
+              "matched": 40,
+              "missing": 0,
+              "total": 676
+            },
+            {
+              "source": "fire_citations",
+              "matched": 37,
+              "missing": 3,
+              "total": 199
+            },
+            {
+              "source": "survey_summary",
+              "matched": 40,
+              "missing": 0,
+              "total": 120
+            },
+            {
+              "source": "penalties",
+              "matched": 11,
+              "missing": 29,
+              "total": 11
+            }
+          ]
+        },
+        "fail_closed": [
+          "unavailable shard",
+          "corrupt shard",
+          "duplicate member",
+          "aborted load"
+        ],
+        "product_js_sha256": "d3c2637cd68508ff99be38019472b741406eaa6c75daa5935dce714c91a706ec",
+        "product_html_sha256": "4e2bd03374d386dc1f2429b795d7ab615db2753ba090c4588940226fd37c6a9d",
+        "scope": "Exact candidate functions, real sealed source data via file-backed fetch in Node VM. No actual browser, DOM visual or production acceptance."
+      },
+      "candidate_js_git_blob": "979e7b784079a4695d8ba1d733e9784f61968482",
+      "candidate_html_git_blob": "953544777cdad2fd7921ad503e75bff8b45cec73",
+      "browser_test_git_blob": "f2a00f2a99e4ba86d0720830efc897c102fe01bf",
+      "restored_runner_git_blob": "4336070e23630433acb3630eaa7fbb542b850128",
+      "browser_qualification": "OUTSTANDING_AT_COMMIT; new report checks added, original clinical assertions unchanged",
+      "reproduction": "Copy the locally executed test-report.mjs into the candidate restored public runtime root, containing product/ and web/; use Node. Script SHA256 8a7339b3856512244ce4d721a82995722d89d77afbd53d0430eafff34d6b11ff. Offline script not yet stored in repository; existing independent association audit retained."
+    },
+    "clinical": {
+      "pr": 570,
+      "previous_head": "ea2f8960322f9131309c55d1dda76d3f4b8c27d9",
+      "head": "3472e75b21985919135b646ecd0be2d39ae7fd0c",
+      "base": "cca912cb1a94412969f9fb913b1af05f529c698a",
+      "mergeable": true,
+      "tree_delta": [
+        ".github/workflows/observe-full-product-live.yml",
+        "scripts/observe_clinical_scroll_exact.py"
+      ],
+      "general_run": 47872060306,
+      "general_status": "PASS",
+      "targeted_run": 47872060311,
+      "targeted_status": "FAIL_DIAGNOSTIC",
+      "job": 146813880708,
+      "artifact": 16082199358,
+      "zip_bytes": 4320858,
+      "zip_sha256": "8ae84b94c8188d40385705206d3f507b85ef96f161d7b3cb9a936f87dce9d214",
+      "report_sha256": "1c6d0ff7b83abb3187d4241c520a53cdc7c2ecf4bd849f1f5d1753ffef8c323f",
+      "screenshots": 89,
+      "failure_screenshots_rehashed_and_reviewed": 4,
+      "chromium": "134.0.6998.35",
+      "fixture": {
+        "state": "AK",
+        "ccn": "020001"
+      },
+      "verified_clinical_shards": 290,
+      "cases": 16,
+      "passed": 12,
+      "failed": 4,
+      "public_passed": 8,
+      "local_fresh_passed": 4,
+      "local_warm_failed": 4,
+      "failures": [
+        {
+          "case": "local-ordinary-390-warm",
+          "kind": "infections-hospital",
+          "scroll_max": 525,
+          "focusout": 2010,
+          "post_focusout": [
+            {
+              "t": 2013,
+              "x": 3
+            },
+            {
+              "t": 2028,
+              "x": 4
+            }
+          ]
+        },
+        {
+          "case": "local-utm-390-warm",
+          "kind": "imaging-hospital",
+          "scroll_max": 525,
+          "focusout": 1257,
+          "post_focusout": [
+            {
+              "t": 1260,
+              "x": 3
+            },
+            {
+              "t": 1276,
+              "x": 4
+            }
+          ]
+        },
+        {
+          "case": "local-ordinary-768-warm",
+          "kind": "unplanned-hospital",
+          "scroll_max": 194,
+          "focusout": 3019,
+          "post_focusout": [
+            {
+              "t": 3020,
+              "x": 3
+            },
+            {
+              "t": 3036,
+              "x": 4
+            }
+          ]
+        },
+        {
+          "case": "local-utm-768-warm",
+          "kind": "infections-hospital",
+          "scroll_max": 194,
+          "focusout": 1807,
+          "post_focusout": [
+            {
+              "t": 1810,
+              "x": 3
+            },
+            {
+              "t": 1826,
+              "x": 4
+            }
+          ]
+        }
+      ],
+      "interpretation": "All four failures show an ongoing ArrowRight movement reaching x=36 before the programmed end/reset; focusout at max, then x=3 and x=4 within ~20 ms with focus absent. Supports browser keyboard scroll animation overlapping harness endpoint/reset, not an established production renderer defect. All public targeted cases passed; previous full actual failure remains. Instrumentation may alter timing.",
+      "next": "On isolated diagnostic successor, compare original sequence against bounded native scroll-settlement control BEFORE end-position assignment and strict blur/reset zero assertion; retain all original focus, positive scroll, end geometry, zero reset, source and CSV assertions. Test repeated exact local/public fresh/warm scenarios; only after evidence adjust test synchronization, not product CSS or behavior. Preserve failed diagnostic."
+    },
+    "next": "Finish exact clinical synchronization qualification and organization report seven-width/restored gate; actual guarded promotion only after candidate and visual review. No main move, no new source admission/Azure writes, eight holds and missing original fields preserved."
   }
 }
