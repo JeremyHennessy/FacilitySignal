@@ -4772,5 +4772,46 @@
     "actual_acceptance": false,
     "new_source_fields": 0,
     "publication_change": false
+  },
+  "product_completion_priority_review_20261207": {
+    "as_of": "2026-12-07",
+    "reviewed_main": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "active_guard": 47830591352,
+    "actual_latest_release_accepted": false,
+    "previous_composite_accepted": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "previous_continuous_scoped_recovery": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "migration": {
+      "routes": 27,
+      "scoped_live": 3,
+      "partial": 24
+    },
+    "capabilities": {
+      "PARTIAL": 12,
+      "IN DEVELOPMENT": 1,
+      "BLOCKED": 1
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "private_verified_packs": 33,
+    "private_observations": 5003097,
+    "additional_private_held_observations": 476550,
+    "prior_current_hospital_catalog_scopes": 77,
+    "source_register_entries": 176,
+    "historical_audit_exact_edition_pairs": 190,
+    "bounded_evidence_union": 198,
+    "priority_order": [
+      "exact_release_acceptance",
+      "regulatory_original_field_trace_and_native_dossier",
+      "eight_family_admission_and_other_cms",
+      "connected_dossier_organization_discovery",
+      "archive_utilization_historical_freshness",
+      "customer_workflow_acceptance"
+    ],
+    "first_substantive_action": "Trace exact retained nursing health/fire original fields omitted from current projection through authorized archive and receipts; qualify missing fields from existing evidence, no unchanged 403 retry. If unavailable, choose another already qualified regulatory field slice.",
+    "scope_limits": [
+      "Prior receipts and current repository evidence only, not a fresh Azure prefix inventory or live visual acceptance.",
+      "No freshly enumerated hospital catalog count; JS shell only from web reader.",
+      "Overall OPEN, no completion percentage or source-use grant."
+    ]
   }
 }

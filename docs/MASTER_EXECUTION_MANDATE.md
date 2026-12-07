@@ -1,5 +1,10 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 7 — product completion priority reset
+
+Follow the newest December 7 priority reset in the [client guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md). Close exact active release; regulatory original-field and source-use work, connected native dossiers/organization/discovery, historical and archive utilization, end-to-end customer task acceptance. Preserve all prior owner mandates, source holds and verified release gates. Overall OPEN; no global completion percentage. Use existing custodian only.
+
+
 ## December 7 — qualified clinical keyboard candidate promotion
 
 Current main cca912cb1a94412969f9fb913b1af05f529c698a; exact candidate qualified and guarded production 47830591352 active. Follow newest guide/status; preserve exact prior composite actual acceptance and recovery refs. Do not move main during gate. Public and private scope unchanged. Overall OPEN.
