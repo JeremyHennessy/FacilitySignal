@@ -4421,5 +4421,205 @@
     "source_css_git_blob": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
     "scope": "No public asset, data, private security behavior or test assertion changes; retain exact fail-closed equality",
     "overall": "OPEN"
+  },
+  "clinical_detail_narrow_partial_actual_20261207": {
+    "status": "DEPLOYED_NOT_ACCEPTED",
+    "as_of": "2026-12-07",
+    "source_commit": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "last_scoped_accepted_source": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "guard_run": 47750739857,
+    "live_job": 146410593125,
+    "failed_at": "scripts/test_greenfield_product.py:2746 -> ready:523, 30s at 1440",
+    "suspected_next_fixture": {
+      "dataset": "nrth-mfg3",
+      "kind": "remaining-spending-claim",
+      "source_observations": 63646,
+      "shards": 66,
+      "basis": "exact sealed manifest order and partial screenshot inventory; failure route not logged"
+    },
+    "artifacts": [
+      {
+        "id": 16031038532,
+        "bytes": 81695255,
+        "sha256": "b6d4c4d955f3c1a097fb48692988611d7b880a001d7ba671a0e0adc64f9b2429"
+      },
+      {
+        "id": 16030751722,
+        "bytes": 256915983,
+        "sha256": "c54d8dd9f3ff2df9dec418990d1b55e98cce67f8631fd9b14942d96a3af36025"
+      },
+      {
+        "id": 16012538099,
+        "bytes": 256636155,
+        "sha256": "6e04c66d70b4f571ae25d52258821cba007e524b2ea0e51118071cd5dc38f707"
+      },
+      {
+        "id": 16031225681,
+        "bytes": 65875003,
+        "sha256": "ee6eefa0a669f6e596361d133e1418366c1b96e89b6fdedec972cb85652d59d3"
+      }
+    ],
+    "sealed": {
+      "files": 3762,
+      "manifest_files": 3761,
+      "mismatches": 0,
+      "marker_sha256": "4c34901a6c34a5f078811b76088ea145a1e0c19506ddd9a3f3cff344c69a861e",
+      "manifest_sha256": "9c5ee05a32af6edbbc9daae6ed969d78aafbf27192d429e2d4b0ebae846682bf",
+      "tar_sha256": "a34f5fb8e24db6bafb3aa16da9f19227c33337f2c81849ac18faa27ed4e65dd1"
+    },
+    "partial_visual": {
+      "images": 920,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "matching_preparation": 911,
+      "matching_prior": 910,
+      "inspected_differing_pairs": 19,
+      "clinical_390_matches_preparation": 5,
+      "scope": "reduced scale, no full actual report; later widths and legacy not reached"
+    },
+    "new_public_admission": 0,
+    "next": "Existing #570 exact refreshed instrumented read-only observer; no main move, preserve original assertions and gates"
+  },
+  "clinical_detail_narrow_instrumented_live_acceptance_20261207": {
+    "status": "LIVE_ACCEPTED_SCOPED_INSTRUMENTED",
+    "as_of": "2026-12-07",
+    "deployed_commit": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "previous_accepted_commit": "dd9b20a1dbedc10fc20267efa002cd1d70f71be3",
+    "guard_run": 47750739857,
+    "guard_original_live_job": 146410593125,
+    "original_guard_actual_status": "FAILED_RETAINED",
+    "observer_pr": 570,
+    "observer_head": "1a0841b85aa3144a477a85b1c311ee8e6a3136f9",
+    "observer_checkout": "1c25684038acd2e312a26b9a89b8f5d1291f3a25",
+    "observer_run": 47757185154,
+    "observer_job": 146423117338,
+    "general_run": 47757185108,
+    "marker_sha256": "4c34901a6c34a5f078811b76088ea145a1e0c19506ddd9a3f3cff344c69a861e",
+    "manifest_sha256": "9c5ee05a32af6edbbc9daae6ed969d78aafbf27192d429e2d4b0ebae846682bf",
+    "public_release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c",
+    "public_receipt": "9fbde702fbd4a42f311eaccc30b02e82b8e652cba50f7e45ed81f43c2ed4ad73",
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "previously_verified_private_packs": 33,
+    "previously_verified_private_observations": 5003097,
+    "public_manifest_checks": 25,
+    "artifacts": [
+      {
+        "scope": "actual",
+        "id": 16033363965,
+        "bytes": 256641624,
+        "sha256": "3d76d039670b94e0bb2e2c9a0c28b9c75c16b21aed696cb1fc81345b0319491a"
+      },
+      {
+        "scope": "preparation",
+        "id": 16030751722,
+        "bytes": 256915983,
+        "sha256": "c54d8dd9f3ff2df9dec418990d1b55e98cce67f8631fd9b14942d96a3af36025"
+      },
+      {
+        "scope": "previous_actual",
+        "id": 16012538099,
+        "bytes": 256636155,
+        "sha256": "6e04c66d70b4f571ae25d52258821cba007e524b2ea0e51118071cd5dc38f707"
+      }
+    ],
+    "independent_rehash_bytes": 770193762,
+    "report_sha256": {
+      "observer": "e86ff2c4d718a655623c3b131e0a36a2a34afd6e777128e24411e6987368aa73",
+      "product": "37ec124c3426c5630b791958eab3f9d298d9b20fe7d1a88481cb5e59c2b1231b",
+      "legacy": "5e8deb215adb416dd2e8d75766c672cd3f2e3d19de354dc47d93ab6f67253a2e"
+    },
+    "product_test_blob": "648114a1acd3ba6fe93e19b7c3e01e01c0620b6f",
+    "legacy_test_blob": "1dd43d7e0026b2668a681002feabfb86d55d951b",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2533,
+    "regulatory_checks": 91,
+    "legacy_checks": 264,
+    "product_non_entry_reports_equal_preparation_and_prior": true,
+    "legacy_profile_checks_equal_preparation": true,
+    "ordinary_utm_warm_product_and_legacy_entry_asset_parity": true,
+    "product_network": {
+      "started": 14006,
+      "http_200": 14006,
+      "finished": 14006,
+      "pending": 0,
+      "page_errors": 0,
+      "observer_errors": 0
+    },
+    "visual": {
+      "total": 2372,
+      "product": 1616,
+      "legacy": 756,
+      "prep_crc_size_equal": 2334,
+      "prior_crc_size_equal": 2341,
+      "prep_differing_pairs_inspected": 38,
+      "prior_differing_pairs_inspected": 31,
+      "clinical_detail_pairs_inspected": 35,
+      "clinical_mobile_match_preparation": 5,
+      "clinical_larger_match_prior": 30,
+      "portfolio_scroll_y": [
+        657,
+        269,
+        158,
+        44
+      ],
+      "diagnostic_screenshot_sha256_verified": 16,
+      "original_capture_text_stable_cases": 8,
+      "scope": "Reduced-scale changed-region and explicit all-seven-width clinical detail review. Legacy populated portfolio framing differences coincide with measured scrolling; source of scroll changes remains unresolved. No material unrelated canonical regression apparent at reviewed scale."
+    },
+    "new_public_admission": 0,
+    "root_cause_established": false,
+    "overall": "OPEN",
+    "next": "Qualify and consolidate observer evidence without re-running a now-passing unchanged gate or claiming original job passed. Advance keyboard access to clinical original-field table using existing qualified nursing table approach after reviewing exact renderer/fixtures. Preserve source holds, prior recovery and original failure; then permitted original regulatory fields and historical archive utilization."
+  },
+  "spending_shard_503_recovery_20261207": {
+    "status": "LIVE_INTERMITTENT_FAILURE_OBSERVED_REMEDIATION_CANDIDATE",
+    "deployed_commit": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "prior_scoped_acceptance": 47757185154,
+    "successor_head": "541fa0677fd3bbac218e8198c824eec1c654fd82",
+    "successor_run": 47765651437,
+    "artifact": {
+      "id": 16037250926,
+      "bytes": 81770904,
+      "sha256": "49ee29d75adb9dbf3d7bd045c42be0667f474e5bde144ee75241391798d4b4d2"
+    },
+    "verified_widths": [
+      390,
+      768,
+      1024
+    ],
+    "failure": {
+      "width": 1440,
+      "route": "hospital-final-catalog?kind=remaining-spending-claim&state=",
+      "dataset_id": "nrth-mfg3",
+      "path": "web/cms-hospital-remaining-structured/shards/remaining-spending-claim-matched-VA.json",
+      "http_503": 1,
+      "http_200": 2125,
+      "pending": 0,
+      "dom_ready": "error",
+      "screenshot_inspected": true
+    },
+    "candidate": {
+      "branch": "fix/spending-shard-503-recovery-20261207",
+      "js_sha256": "58455ddf2a92c3c6f9f6ff6b99f49a8a93b622dd14f1b3ee1179f492849eeac0",
+      "html_sha256": "2f66c3c3558728494e8b71be923a3b6f86f3b8e20409c1707df953e0bb8491e5",
+      "test_blob": "a95a81e293df22e77a1b65ef7939ed0e57867120",
+      "scope": "One same-pin retry on spending shard 503, no data change; persistent 503/404/corrupt controls."
+    },
+    "overall": "OPEN",
+    "new_public_admission": 0,
+    "next": "Exact qualification and guarded live acceptance; no unchanged observer rerun."
   }
 }

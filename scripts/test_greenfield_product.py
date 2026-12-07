@@ -2743,12 +2743,41 @@ try:
             for k,rows in final_rows.items():
                 state=final_state if k in final_hospital and width!=1440 else ""
                 expected=[r for r in rows if r[2].endswith("-"+state)] if state else rows
+                transient_503=not args.live and width==1440 and k=="remaining-spending-claim"
+                if transient_503:
+                    assert any(row[2]=="matched-VA" for row in rows)
+                    transient_calls=[]
+                    spending_va="**/web/cms-hospital-remaining-structured/shards/remaining-spending-claim-matched-VA.json?*"
+                    def transient_response(route):
+                        transient_calls.append(route.request.url)
+                        if len(transient_calls)==1:route.fulfill(status=503,body="Temporary unavailable")
+                        else:route.continue_()
+                    page.goto("about:blank")
+                    page.route(spending_va,transient_response)
                 page.goto(BASE+"#hospital-final-catalog?"+urlencode({"kind":k,"state":state}));ready("hospital-final-catalog")
+                if transient_503:
+                    page.unroute(spending_va)
+                    assert len(transient_calls)==2 and transient_calls[0]==transient_calls[1],transient_calls
                 result=page.locator("#final-catalog-research-results")
                 assert expected and result.locator("tbody tr").count()==min(25,len(expected))
                 if k not in final_hospital:assert result.locator("a[href^='#facility']").count()==0
                 final_export(result,k,expected);final_detail(result,k,expected[0])
                 result.locator(".final-catalog-row-details").scroll_into_view_if_needed();capture("final-catalog-research-"+k)
+            # Candidate-only injected failure controls. The live suite remains uninjected.
+            if not args.live and width==1440:
+                for code,body,expected_calls,message in ((503,"Temporary unavailable",2,"Source unavailable"),(404,"Missing",1,"Source unavailable"),(200,"{}",1,"Source edition changed")):
+                    failure_calls=[]
+                    def spending_failure(route):
+                        failure_calls.append(route.request.url)
+                        route.fulfill(status=code,body=body)
+                    page.goto("about:blank")
+                    page.route(spending_va,spending_failure)
+                    page.goto(BASE+"#hospital-final-catalog?kind=remaining-spending-claim&state=VA")
+                    ready("error")
+                    assert page.get_by_text(message,exact=False).count()==1
+                    assert len(failure_calls)==expected_calls and len(set(failure_calls))==1,failure_calls
+                    assert page.get_by_role("button",name="Export matching final catalog source records",exact=True).count()==0
+                    page.unroute(spending_va)
             # Explicit guard-withheld cell display: first withheld filename occurs on page 3.
             page.goto(BASE+"#hospital-final-catalog?kind="+update_key);ready("hospital-final-catalog")
             result=page.locator("#final-catalog-research-results")
@@ -2783,7 +2812,7 @@ try:
             assert page.locator("#final-catalog-dossier-"+final_hospital[0]+"[data-ready=true]").count()==1
             assert page.locator("#hospital-payment[data-ready=true]").count()==1
             page.unroute(bad)
-            final_checks.append({"width":width,"twelve_native_research_scopes":True,"full_national_exports":width==1440,"all_source_fields":True,"guard_withheld_cells_distinct_from_publisher_blank":True,"unmatched_not_linked":True,"two_exact_hospital_dossier_exports":True,"corrupt_shard_isolation":True,"no_match_filter":True})
+            final_checks.append({"width":width,"twelve_native_research_scopes":True,"full_national_exports":width==1440,"all_source_fields":True,"guard_withheld_cells_distinct_from_publisher_blank":True,"unmatched_not_linked":True,"two_exact_hospital_dossier_exports":True,"corrupt_shard_isolation":True,"no_match_filter":True,"candidate_spending_503_recovery_controls":not args.live and width==1440})
             page.goto(BASE+"#evidence");ready("evidence")
             page.route("**/web/public-directory/hospital.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("evidence")
