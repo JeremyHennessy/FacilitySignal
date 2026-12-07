@@ -1,0 +1,77 @@
+{
+  "status": "PASS_OFFLINE_EXACT_DATE_CONTEXT_HELPER",
+  "as_of": "2026-12-07",
+  "base": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+  "artifact": {
+    "id": 16097544348,
+    "zip_sha256": "7a83a3aebfede2cea3e0055433e9cc93a95522aa082ca9f9ac7031e4a3b60e14"
+  },
+  "manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+  "shards": 415,
+  "providers": 14686,
+  "source_rows": {
+    "survey_dates": 148956,
+    "health_citations": 418682,
+    "fire_citations": 200387,
+    "survey_summary": 43931,
+    "penalties": 15007
+  },
+  "date_axes": [
+    {
+      "source": "survey_dates",
+      "field": "survey_date",
+      "valid": 148956,
+      "undated": 0
+    },
+    {
+      "source": "health_citations",
+      "field": "survey_date",
+      "valid": 418682,
+      "undated": 0
+    },
+    {
+      "source": "fire_citations",
+      "field": "survey_date",
+      "valid": 200387,
+      "undated": 0
+    },
+    {
+      "source": "survey_summary",
+      "field": "health_survey_date",
+      "valid": 43919,
+      "undated": 12
+    },
+    {
+      "source": "survey_summary",
+      "field": "fire_survey_date",
+      "valid": 43912,
+      "undated": 19
+    },
+    {
+      "source": "penalties",
+      "field": "penalty_date",
+      "valid": 15007,
+      "undated": 0
+    }
+  ],
+  "provider_date_groups": 97309,
+  "export_rows_checked": 870894,
+  "zero_date_axis_selections": 347967,
+  "negative_controls": 4,
+  "empty_control": 1,
+  "position_oracle_sha256": "f443c4cb2c3023879e7ce1bfe37b520fe7139952aad558fb04d38a9242355a16",
+  "helper_sha256": "c0d738175b26a36a513cfda86dffdf155365830d3c891c04b2b8c87a6daa0311",
+  "helper_blob": "8017bc50993729140db773b72da203e439b08f10",
+  "renderer_blob": "60bd639e28456256905393e43b88025c99775966",
+  "audit_blob": "96eacd421fb0a9fd1aa929e36f6515f5fdd8fb31",
+  "node_check_blob": "d3aa3a585ad9ecb7571413976760d193055b4433",
+  "node_result_sha256": "85e73872d8fe50cfd3ec03c554cca3202a3afca15c6311df3958caf8ea5752e1",
+  "candidate_js_sha256": "7a041c10a14fbd555bfb18bbea3924c0392a4d953f9f74e51c832f4a5243abc0",
+  "candidate_html_sha256": "cfec413137b122e248a0d0b88a84e685584ea2b3bf66e4bf4f947bb091e53e4d",
+  "limits": [
+    "Offline exact helper/position/cell parity only. Local syntax checked the helper and renderer inserted into prior sealed JS; all five helper dependencies equal exact candidate base. Full merged candidate syntax, DOM, serialized browser CSV, keyboard and seven-width visual qualification outstanding.",
+    "Date groups are literal context, not unique inspections or joined events. Each summary record contributes two date references; 31 undated values retained separately. No new raw fields, publisher acquisition, public data admission or storage write."
+  ],
+  "next": "Qualify exact isolated candidate with existing general/checkout/restored 25-pack tests; inspect actual visual evidence after current main guard. Do not merge during active historical-capacity release."
+}
