@@ -6598,5 +6598,98 @@
       "No support request sent; public contact route identified only.",
       "Publisher landing observations align with historical row counts, not evidence of current freshness or unique surveys."
     ]
+  },
+  "clinical_actual_and_organization_restored_qualification_20261207": {
+    "status": "CLINICAL_LIVE_ACCEPTED_SCOPED_ORGANIZATION_QUALIFIED_NOT_DEPLOYED_AT_OBSERVATION",
+    "reviewed_main": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "clinical": {
+      "original_failed_guard": 47830591352,
+      "observer_run": 47889372169,
+      "observer_head": "9157d93bc3f39b296773ae88351f4056467d4633",
+      "deployed_marker_sha256": "385ddc2a1b29ffb5314ed176659f05d9bae07ed5f321e49c13a10dbc74e99315",
+      "observer_report_sha256": "ba28bac527b1bff233cb7f37206c1e017b3d99ea2782b04e5d0a4934182973a0",
+      "canonical_report_sha256": "acfcdc70a0594b43f2308b989b09d9224df484f0fd010c5552c10de643fad895",
+      "legacy_report_sha256": "36e50ae59917b5548c66d00be66788eabcec0b7e0199425f24c33991abd0482b",
+      "actual_artifact": {
+        "id": 16094090389,
+        "bytes": 257784922,
+        "sha256": "75ee43737b3e4e726af9eb59624b9862e5df7bf251e5688d325d5c274e12913d"
+      },
+      "preparation_artifact": {
+        "id": 16067055213,
+        "bytes": 258061014,
+        "sha256": "05f1d3d8582103ae32c7c0ecda9fd66e72acb799145cbeecad5fa25e98fc849c"
+      },
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layout_checks": 2533,
+      "regulatory_checks": 91,
+      "legacy_screens": 264,
+      "canonical_pngs": 1630,
+      "canonical_byte_identical": 1601,
+      "legacy_pngs": 756,
+      "legacy_byte_identical": 729,
+      "inspected_differences": 56,
+      "clinical_captures_inspected": 14,
+      "ordinary_utm_warm_assets_match": true,
+      "legacy_framing_paint_open": true
+    },
+    "organization": {
+      "head": "bfe1db670464770f82cc04f15d39f4b3a08b8a3e",
+      "general": 47889064234,
+      "checkout": 47889064214,
+      "restored": 47889064211,
+      "checkout_artifact": {
+        "id": 16092476829,
+        "bytes": 166400871,
+        "sha256": "62494f9939c305b77d31a1e4b3d65fea5471eaf1774062d866c5cdf55b7bc2b8"
+      },
+      "restored_artifact": {
+        "id": 16090694871,
+        "bytes": 170599473,
+        "sha256": "91653da11ed8f1e5258722429b526777ad9a9a8bc01bbcb96532ed0045a67d8e"
+      },
+      "restored_receipt_sha256": "991a975f9fc48e42f3d33f60d2912ede0d27f9bb678423be16f264069fec40f0",
+      "restored_report_sha256": "343eb9e8382a15a4590581a5d3277a7117f0559215248b70e321389ebdf2706a",
+      "checkout_layouts": 2510,
+      "restored_layouts": 2558,
+      "restored_pngs": 1644,
+      "corresponding_byte_identical": 1615,
+      "inspected_different_regions": 15,
+      "new_organization_captures_inspected": 14,
+      "old_sealed": {
+        "id": 15864270106,
+        "sha256": "f9a1b118a062ec215c58df6ca6c6be7071aeb9e28c26438a4b0f173707ad55ed"
+      },
+      "current_sealed": {
+        "id": 16066700766,
+        "sha256": "77e51baa96ac1cdca40a81cbd53b5cbb069bc3d7cf2aa4940d25a402594f9e4d"
+      },
+      "same_paths": 3762,
+      "same_other_runtime_files": 3757,
+      "differing_paths": [
+        "product/client.css",
+        "product/index.html",
+        "product/product.css",
+        "product/product.js",
+        "regulatory-delivery.json"
+      ],
+      "public_packs": 25,
+      "report_table_keyboard_qualification_open": true,
+      "stage": "NATIVE_QUALIFIED_NOT_DEPLOYED",
+      "capability_D01": "PARTIAL"
+    },
+    "total_independently_rehashed_bytes": 984592135,
+    "public_admission_change": false,
+    "azure_writes": false,
+    "overall": "OPEN",
+    "next": "Expected-head guarded organization promotion after exact main/active gate check; reconcile successor release evidence in same queue; recover omitted nursing source literals only from authorized edition-matched archive."
   }
 }
