@@ -1172,6 +1172,76 @@ try:
                 assert not any(st=="AR" for st,_ in chain_members)
                 assert page.get_by_role("button",name="Export affiliation evidence (CSV)",exact=True).count()==0
                 page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
+            # Organization historical capacity: exact same-period report and complete member coverage export.
+            page.get_by_role("link",name="Investigate historical capacity",exact=True).click();ready("organizations")
+            oh_panel=page.locator("#organization-historical-report[data-ready=true]")
+            assert oh_panel.count()==1
+            oh_raw=(ROOT/"web/hcris-capacity/snf.json").read_bytes()
+            assert hashlib.sha256(oh_raw).hexdigest()=="fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f"
+            oh_pack=json.loads(oh_raw)
+            oh_fields=("available_beds_at_period_end","available_bed_days")
+            def check_org_history(scope,period):
+                oh_keys={k for k in chain_members if not scope or k[0]==scope}
+                oh_all=[r for r in oh_pack["records"] if (r["state"],r["ccn"]) in oh_keys]
+                oh_selected=[r for r in oh_all if not period or r["period_begin"]+"/"+r["period_end"]==period]
+                oh_matched={(r["state"],r["ccn"]) for r in oh_selected}
+                oh_all_matched={(r["state"],r["ccn"]) for r in oh_all}
+                oh_current=page.locator("#organization-historical-report[data-ready=true]")
+                assert oh_current.count()==1
+                assert oh_current.locator("#organization-historical-coverage dd").all_inner_texts()==[f"{len(oh_keys):,}",f"{len(oh_matched):,} of {len(oh_keys):,}",f"{len(oh_keys-oh_matched):,}",f"{len(oh_selected):,}"]
+                if period:
+                    oh_totals=oh_current.locator("#organization-historical-totals tbody tr")
+                    assert oh_totals.count()==2
+                    for oh_i,oh_field in enumerate(oh_fields):
+                        oh_values=[r["measures"][oh_field] for r in oh_selected if r["measures"][oh_field] is not None]
+                        assert oh_totals.nth(oh_i).locator("td").all_inner_texts()[1:]==[f"{len(oh_values):,}",f"{len(oh_selected)-len(oh_values):,}",f"{sum(oh_values):,}" if oh_values else "Unavailable"]
+                else:
+                    assert oh_current.locator("#organization-historical-totals").count()==0
+                with page.expect_download() as oh_dl:oh_current.get_by_role("button",name="Export historical member evidence (CSV)",exact=True).click()
+                assert oh_dl.value.suggested_filename=="facilitysignal-organization-historical-507.csv"
+                with open(oh_dl.value.path(),newline="",encoding="utf-8") as oh_file:oh_export=list(csv.DictReader(oh_file))
+                assert len(oh_export)==len(oh_selected)+len(oh_keys-oh_matched)
+                oh_by_report={r["report_key"]:r for r in oh_selected}
+                assert {r["report_key"] for r in oh_export if r["report_key"]}==set(oh_by_report)
+                assert {(r["reported_state"],r["ccn"]) for r in oh_export if not r["report_key"]}==oh_keys-oh_matched
+                for oh_r in oh_export:
+                    oh_key=(oh_r["reported_state"],oh_r["ccn"])
+                    assert oh_r["cms_chain_id"]=="507" and oh_r["cms_group_label"]==chain_group[1] and oh_r["affiliation_edition"]=="2026-10-28"
+                    assert oh_r["reported_jurisdiction_scope"]==(scope or "All jurisdictions") and oh_r["selected_fiscal_period"]==(period or "All individual reports")
+                    assert oh_r["national_member_records"]=="347" and int(oh_r["scoped_member_records"])==len(oh_keys)
+                    assert oh_r["report_form"]=="CMS-2540-10" and oh_r["public_projection_sha256"]=="fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f"
+                    assert oh_r["provider_name"]==chain_directory[oh_key]["name"]
+                    if oh_r["report_key"]:
+                        oh_src=oh_by_report[oh_r["report_key"]]
+                        assert (oh_src["state"],oh_src["ccn"])==oh_key and oh_r["report_coverage"]=="matching_report"
+                        assert oh_r["period_begin"]==oh_src["period_begin"] and oh_r["period_end"]==oh_src["period_end"]
+                        for oh_field in oh_fields:
+                            oh_value=oh_src["measures"][oh_field]
+                            assert oh_r[oh_field]==("" if oh_value is None else str(oh_value))
+                            assert oh_r[oh_field+"_evidence"]==("not_reported" if oh_value is None else "reported_zero" if oh_value==0 else "reported_positive")
+                    else:
+                        assert oh_r["report_coverage"]==("no_report_in_selected_period" if oh_key in oh_all_matched else "no_matching_historical_report")
+                        assert not oh_r["period_begin"] and not oh_r["period_end"]
+                        assert all(not oh_r[f] and oh_r[f+"_evidence"]=="not_applicable_no_report" for f in oh_fields)
+                return len(oh_keys),len(oh_matched),len(oh_selected)
+            assert check_org_history("AZ","")== (40,39,41)
+            oh_panel.locator("select[name=orgperiod]").select_option("2024-01-01/2024-12-31");ready("organizations")
+            assert check_org_history("AZ","2024-01-01/2024-12-31")== (40,37,37)
+            oh_panel.scroll_into_view_if_needed();capture("organization-historical-capacity")
+            if width==1440:
+                oh_panel.get_by_role("link",name="Next historical reports",exact=True).click();ready("organizations")
+                assert oh_panel.locator("#organization-historical-reports tbody tr").count()==12
+                oh_panel.locator("#organization-historical-reports tbody a[href^='#historical-report?']").first.click();ready("historical-report")
+                page.get_by_role("link",name="Back to historical research",exact=True).click();ready("organizations")
+                assert oh_panel.locator("#organization-historical-reports tbody tr").count()==12
+                page.goto(BASE+"#organizations?id=507&historical=1&orgperiod=2024-01-01%2F2024-12-31");ready("organizations")
+                assert check_org_history("","2024-01-01/2024-12-31")== (347,232,232)
+                page.goto(BASE+"#organizations?id=507&state=AZ&historical=1&orgperiod=1900-01-01%2F1900-12-31");ready("organizations")
+                assert page.locator("#organization-historical-report[data-ready=unavailable]").count()==1
+                assert page.get_by_role("button",name="Export historical member evidence (CSV)",exact=True).count()==0
+                page.goto(BASE+"#organizations?id=507&state=AR&historical=1");ready("organizations")
+                assert page.locator("#organization-historical-report[data-ready=empty]").count()==1
+            page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             page.get_by_role("button",name="Save matching members").click()
             page.locator("#primary").get_by_role("link",name="My portfolio",exact=True).click();ready("portfolio")
             assert page.get_by_text("41 saved records").count()==1

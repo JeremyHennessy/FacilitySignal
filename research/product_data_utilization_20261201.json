@@ -7115,5 +7115,54 @@
       "Historical reporting exact candidate not yet deployed; do not equate data coverage with complete commercial platform."
     ],
     "next": "Complete targeted HHA diagnostic, independently verify direct viewport/DOM and existing original capture evidence. If supported classify specific screenshot-only difference without masking original failure, otherwise repair first evidenced layer. Then promote exact #607 only after current baseline and gates reconciled; continue independent nursing timeline, authorized raw fields and operator/property/financial integration."
+  },
+  "historical_capacity_promotion_hha_targeted_reconciliation_20261207": {
+    "status": "HHA_TARGETED_PASS; HISTORICAL_CAPACITY_CANDIDATE_MERGED_GUARDED_ACCEPTANCE_PENDING",
+    "as_of": "2026-12-07",
+    "previous_main": "ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390",
+    "previous_guard": 47904201512,
+    "previous_guard_all_jobs_pass": true,
+    "hha_diagnostic": {
+      "pr": 570,
+      "head": "0e969d4eaabcc644175a7a92807dcf3618f9bf19",
+      "run": 47914514780,
+      "job": 146960629728,
+      "artifact": 16103160090,
+      "bytes": 3140725,
+      "sha256": "4c9241e2db3942a692dd6d3c4ce9d584d66381f54079d4938a24a3adaf324aa5",
+      "report_sha256": "a0da756277f3b7329076403a03e2258ef599193ae1b0b48080901c0ec150deaf",
+      "status": "PASS_DIAGNOSTIC_ONLY",
+      "chromium": "134.0.6998.35",
+      "cases": 4,
+      "passed": 4,
+      "rows_per_case": 8,
+      "table_text_sha256": "1c987d0db0dd84f60af60f3a11f6e1dafc3790473d639f06b6b8bf1df89c0d6b",
+      "pngs": 24,
+      "unique_pngs": 5,
+      "unique_captures_inspected": 5,
+      "original_full_sha256": "71be6742b0c0fe5f62ec1ec768bb204e19a0235e7d36a7062cc81db2d81721ff",
+      "all_original_and_post_scroll_full_equal_preparation": true,
+      "original_blank_capture_sha256": "61bcc291c2b03b373bbd2bb69571c485af8bdb70a2d34272b0b860cb22b7d877",
+      "direct_table_sha256": "f6f7b39b22ceb6723d1d5ae40a8b5ec1318b185b35931c48b8042f9bbdbb4ae3",
+      "viewport_sha256": "26ea5019b67a3fe6546c85090dc37916b1102d8a00a3e21baf753e479feac2",
+      "finding": "All original and supplemental full-page captures agree with prior preparation; exact eight DOM rows, direct table and viewport show populated content across four targeted local/public cases. New blank full-page capture not reproduced. Specific promotion hold reconciled; isolated capture discrepancy supported, precise prior cause unknown. Legacy-wide paint/framing and keyboard access remain open. No app or assertion change."
+    },
+    "historical": {
+      "pr": 607,
+      "head": "f4689e86570b649ce94b98ee4e04ce8e119112e0",
+      "qualification": [
+        47905098643,
+        47905098765,
+        47905098975
+      ],
+      "all_passed": true,
+      "independent_review_comment": 7496516395,
+      "merge": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+      "merged_tree_differences_from_exact_qualified_head": 0,
+      "guard": 47922034354,
+      "guard_status": "IN_PROGRESS_AT_OBSERVATION",
+      "status": "MERGED_NOT_LIVE_ACCEPTED"
+    },
+    "next": "Hold exact main until guarded actual acceptance. Advance independent admitted nursing date-context dossier slice with literal date references and source-specific rows, zero inferred inspection-event joins. Preserve earlier release receipts and all eight family holds and missing 24 original-field pairs. No fresh Azure inventory or public admission."
   }
 }

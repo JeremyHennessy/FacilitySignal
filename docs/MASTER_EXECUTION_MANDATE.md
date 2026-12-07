@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 7 — historical organization capacity qualified and merged; guarded release active
+
+Exact main 9a9c3df828511bd378a07b2721fec4a7e8b747c7, qualified #607 expected-head merge; targeted HHA visual discrepancy reconciled for exact fixture, previous guard all jobs PASS and scoped organization acceptance retained. New guard 47922034354 active. Follow latest [guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md); hold main pending actual acceptance, advance independent nursing date-context, original fields, source-use and commercial workflows. Overall OPEN; preserve prior evidence, source holds and recovery refs.
+
 ## December 7 — organization regulatory production scoped acceptance; historical capacity candidate qualified
 
 Exact main ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390 all four guard jobs PASS and organization reporting scoped actual accepted; legacy 768 HHA screenshot discrepancy remains open. #607 all three qualification workflows PASS, independently inspected restored candidate evidence; hold promotion until targeted #570 review and exact current baseline reconciliation. Follow the newest [guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md); preserve prior failure/recovery references, all source-use holds, original verification requirements and single custodian. Overall OPEN.
