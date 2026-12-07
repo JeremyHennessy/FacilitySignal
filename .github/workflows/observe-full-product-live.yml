@@ -3,8 +3,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - scripts/observe_clinical_scroll_exact.py
-      - scripts/observe_full_product_live.py
+      - scripts/observe_legacy_hha_table_exact.py
       - .github/workflows/observe-full-product-live.yml
 permissions:
   contents: read
@@ -23,37 +22,35 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: cca912cb1a94412969f9fb913b1af05f529c698a
+          ref: ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390
           path: exact-release-source
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
-      - name: Verify exact original clinical oracle and action extraction
+      - name: Verify exact original legacy action extraction
         run: |
-          python -m py_compile scripts/observe_clinical_scroll_exact.py scripts/observe_full_product_live.py
+          python -m py_compile scripts/observe_legacy_hha_table_exact.py
           python - <<'PY'
           from pathlib import Path
-          from scripts.observe_clinical_scroll_exact import original_code
-          raw=Path("exact-release-source/scripts/test_greenfield_product.py").read_bytes()
-          original_code(raw)
-          from scripts.observe_full_product_live import synchronized_source, instrument
-          compile(instrument(synchronized_source(raw)), 'exact-full-live-test', 'exec')
-          try: original_code(raw+b"\n# drift")
+          from scripts.observe_legacy_hha_table_exact import original_actions
+          raw=Path("exact-release-source/scripts/verify_pages_live_visual.py").read_bytes()
+          original_actions(raw)
+          try: original_actions(raw+b"\n# drift")
           except ValueError: pass
           else: raise AssertionError("source drift was accepted")
           PY
       - uses: actions/download-artifact@v4
         with:
           name: github-pages
-          run-id: 47830591352
+          run-id: 47904201512
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/full-live-sealed-artifact
       - uses: actions/download-artifact@v4
         with:
           name: regulatory-pages-preparation-evidence
-          run-id: 47830591352
+          run-id: 47904201512
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/full-live-prepared
       - name: Exact deployed provenance and all 25 manifest bytes
@@ -62,18 +59,15 @@ jobs:
           set -euo pipefail
           MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
           test -n "$MANIFEST"
-          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = 8e3da40ca9d69475cc2cfbfbcd62e0589533113d7cc320265c4886a48f14ed19
-          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 385ddc2a1b29ffb5314ed176659f05d9bae07ed5f321e49c13a10dbc74e99315
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = eb9f30b02922c528f759054c22dd929fcd3809a12bbfa4efeab1ad33b5197772
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 34ed360c8377cedc22cace6c74ebb972d5c163b778ce384bb7714af0077f2ef6
       - run: python -m playwright install --with-deps chromium
-      - name: All original product and legacy assertions with qualified clinical synchronization
-        run: python -m scripts.observe_full_product_live --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar" --source exact-release-source
+      - name: Exact HHA fixture and visible evidence table diagnostics
+        run: python -m scripts.observe_legacy_hha_table_exact --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar" --source exact-release-source --out "$RUNNER_TEMP/legacy-hha-exact"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: instrumented-full-live-evidence
-          path: |
-            ${{ runner.temp }}/full-live-observer/
-            ${{ runner.temp }}/greenfield-product-live/
-            ${{ runner.temp }}/pages-live-visual-evidence/
+          name: instrumented-legacy-hha-evidence
+          path: ${{ runner.temp }}/legacy-hha-exact/
           if-no-files-found: warn
           retention-days: 30

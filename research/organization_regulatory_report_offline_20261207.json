@@ -1,0 +1,57 @@
+{
+  "status": "PASS_OFFLINE_EXACT_RUNTIME_ORGANIZATION_REGULATORY_REPORT",
+  "source_edition": "2026-10-28",
+  "shards": 415,
+  "provider_records": 14686,
+  "families": 5,
+  "groups": 612,
+  "scopes": 1949,
+  "member_scope_comparisons": 20454,
+  "summary_export_rows_verified": 9745,
+  "member_export_rows_verified": 102270,
+  "independent_scope_metrics_sha256": "ea7751bee768b29251b071be4d8f16271a65c02f9bad6fd17d4480cf64d8b4d3",
+  "fixture_507_AZ": {
+    "members": 40,
+    "summary": [
+      {
+        "source": "survey_dates",
+        "matched": 40,
+        "missing": 0,
+        "total": 407
+      },
+      {
+        "source": "health_citations",
+        "matched": 40,
+        "missing": 0,
+        "total": 676
+      },
+      {
+        "source": "fire_citations",
+        "matched": 37,
+        "missing": 3,
+        "total": 199
+      },
+      {
+        "source": "survey_summary",
+        "matched": 40,
+        "missing": 0,
+        "total": 120
+      },
+      {
+        "source": "penalties",
+        "matched": 11,
+        "missing": 29,
+        "total": 11
+      }
+    ]
+  },
+  "fail_closed": [
+    "unavailable shard",
+    "corrupt shard",
+    "duplicate member",
+    "aborted load"
+  ],
+  "product_js_sha256": "d3c2637cd68508ff99be38019472b741406eaa6c75daa5935dce714c91a706ec",
+  "product_html_sha256": "4e2bd03374d386dc1f2429b795d7ab615db2753ba090c4588940226fd37c6a9d",
+  "scope": "Exact candidate functions, real sealed source data via file-backed fetch in Node VM. No actual browser, DOM visual or production acceptance."
+}
