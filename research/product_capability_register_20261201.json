@@ -1238,5 +1238,83 @@
       "No new source admission, original field recovery, fresh Azure inventory or independent CSV file artifacts"
     ],
     "overall": "OPEN"
+  },
+  "nursing_correction_date_context_live_20261208": {
+    "stage": "LIVE_ACCEPTED_SCOPED_COMPOSITE",
+    "source": "4647abd543adf227b190058425ece65683f27876",
+    "previous_scoped_recovery": "909d05822e86a510aec62c843008a6fc4527d918",
+    "original_guard": 48011274814,
+    "original_live": "FAILURE: catalog readiness timeout; cause unconfirmed",
+    "observer": {
+      "run": 48021153008,
+      "job": 147322279935,
+      "head": "ffa22f237ed746c154f4f09aad9383fd5c3f87c1",
+      "synthetic_merge": "33b44d0ed82dbe8a6aa59abb40b07ec41da967b6",
+      "status": "SUCCESS",
+      "exact_checkout": "4647abd543adf227b190058425ece65683f27876",
+      "manifest_checks_before_after": 25,
+      "marker_sha256": "492e3a55ae620a79382a38e6957d4a7f910478e12d2454f8b10e1531d9d20089"
+    },
+    "artifacts": [
+      {
+        "id": 16146774254,
+        "bytes": 261540699,
+        "sha256": "2221e6f487fc7b824d2ce4187386435adf0494db3fa6a2bf1a5fb004ddcbe7a7"
+      },
+      {
+        "id": 16149964122,
+        "bytes": 262653768,
+        "sha256": "9f3c4aac3846b98e72c336421baa43673d83cea1075fe68ac3e1c6b4100580ed"
+      }
+    ],
+    "canonical": {
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layout_checks": 2638,
+      "regulatory_checks": 91,
+      "pngs": 1665,
+      "byte_identical": 1643,
+      "changed_reviewed": 22,
+      "new_correction_captures_reviewed": 7,
+      "asset_maps_equal": true,
+      "report_status": "PASS",
+      "candidate_only_exclusions": "Three injected 1440 spending failure layouts and candidate-only 503 recovery flag intentionally excluded by exact test's not args.live condition"
+    },
+    "legacy": {
+      "screens": 264,
+      "pngs": 756,
+      "byte_identical": 734,
+      "changed_reviewed": 22,
+      "profile_checks_equal": 8,
+      "normalized_screen_and_entry_reports_equal": true,
+      "portfolio_scroll_offsets_preparation_actual": {
+        "390": [
+          657,
+          158
+        ],
+        "768": [
+          269,
+          0
+        ],
+        "1024": [
+          158,
+          0
+        ]
+      }
+    },
+    "limits": [
+      "Original timeout preserved; diagnostic observer is read-only, not original uninterrupted guard.",
+      "Reduced-scale screenshot review; full legacy visual parity and dedicated end-column keyboard behavior remain open.",
+      "25 manifests from pinned release, not fresh Azure inventory. 24 omitted pairs and eight family holds unchanged.",
+      "Reported correction dates are not verified remediation, revisits or current compliance."
+    ],
+    "overall": "OPEN"
   }
 }
