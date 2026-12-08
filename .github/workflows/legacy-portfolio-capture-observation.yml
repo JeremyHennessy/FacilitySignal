@@ -1,0 +1,93 @@
+name: FacilitySignal exact tablet portfolio observation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/legacy-portfolio-capture-observation.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facilitysignal-exact-tablet-portfolio-observation
+  cancel-in-progress: false
+jobs:
+  painted-notes:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/legacy-irf-asset-revalidation-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: regulatory-pages-preparation-evidence
+          run-id: 48164274075
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/existing-release
+      - name: Verify existing release before read-only browser check
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "00c05f854dcfb6ef02f795f1838adf859e898116"
+          MANIFEST="$RUNNER_TEMP/existing-release/regulatory-pages-manifest.json"
+          echo "7246f0ad195e951e49b7434e1d7a9b864430468069ed06b0f7c4ffec5c3405e3  $MANIFEST" | sha256sum -c
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 896f13aed6c264fcd11462a5ce659fe5a1adc5c07b3cb1f0bd1dfe21041b3fb1
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify the 768px portfolio notes after horizontal scrolling
+        run: |
+          python - <<'PY'
+          import json
+          from urllib.parse import urlencode
+          from scripts import verify_pages_live_visual as case
+          with case.sync_playwright() as p:
+              browser=p.chromium.launch()
+              ctx=browser.new_context(viewport={"width":768,"height":900},accept_downloads=True)
+              page=ctx.new_page()
+              for source,row in (("nursing",case.PROVIDER),("dialysis",case.DIALYSIS_ROWS[0])):
+                  page.goto(case.PUBLIC_URL+"#detail?"+urlencode({"source":source,"id":row["ccn"],"state":row["state"]}))
+                  page.get_by_role("button",name="Save to research portfolio").click()
+              page.get_by_role("link",name="Open saved portfolio").click()
+              case.expect(page.locator(".portfolio-count")).to_contain_text("2 saved source records")
+              with page.expect_download() as dl:
+                  page.get_by_role("button",name="Export filtered portfolio CSV").click()
+              assert dl.value.path().stat().st_size>0
+              wrap=page.locator(".portfolio-results")
+              assert wrap.evaluate("e=>e.scrollWidth>e.clientWidth")
+              wrap.scroll_into_view_if_needed()
+              bounds=wrap.bounding_box()
+              page.mouse.move(bounds["x"]+bounds["width"]/2,bounds["y"]+bounds["height"]/2)
+              page.mouse.wheel(1400,0)
+              page.wait_for_function("()=>document.querySelector('.portfolio-results').scrollLeft>0")
+              note=page.get_by_text("Source names and dates are saved snapshots.",exact=False)
+              footer=page.get_by_text("Missing records do not establish compliance.",exact=False)
+              footer.scroll_into_view_if_needed()
+              page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+              case.expect(note).to_be_in_viewport(ratio=1)
+              case.expect(footer).to_be_in_viewport(ratio=1)
+              assert wrap.evaluate("e=>e.scrollLeft>0")
+              report={"width":768,"table_scroll":wrap.evaluate("e=>e.scrollLeft"),"page_scroll":page.evaluate("window.scrollY"),
+                      "note":note.inner_text(),"footer":footer.inner_text()}
+              page.screenshot(path=str(case.OUT/"768-portfolio-live-scrolled-notes.png"),animations="disabled")
+              (case.OUT/"768-portfolio-live-scrolled-notes.json").write_text(json.dumps(report,indent=2)+"\n")
+              print("LEGACY_PORTFOLIO_VISIBLE",json.dumps(report))
+              browser.close()
+          PY
+      - name: Verify existing release after read-only browser check
+        if: always()
+        run: |
+          set -euo pipefail
+          MANIFEST="$RUNNER_TEMP/existing-release/regulatory-pages-manifest.json"
+          echo "7246f0ad195e951e49b7434e1d7a9b864430468069ed06b0f7c4ffec5c3405e3  $MANIFEST" | sha256sum -c
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 896f13aed6c264fcd11462a5ce659fe5a1adc5c07b3cb1f0bd1dfe21041b3fb1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-tablet-portfolio-paint
+          path: ${{ runner.temp }}/pages-live-visual-evidence/768-portfolio-live-scrolled-notes.*
+          if-no-files-found: warn
+          retention-days: 14
