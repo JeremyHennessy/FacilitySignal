@@ -7417,5 +7417,38 @@
       "live": "in_progress"
     },
     "next": "After active guard, qualify separate optional correction-date roles in existing native date context, preserving original survey-date axes and CSV row identities, no automatic event association. Independently inspect live evidence. Continue authorized raw-field recovery and held-family admission."
+  },
+  "nursing_date_context_cancelled_legacy_completion_20261208": {
+    "status": "DEPLOYED_CANONICAL_SCOPED_PASS_LEGACY_INCOMPLETE",
+    "source_commit": "8660176252e2f03a2df827c244a39f90d50a6b41",
+    "original_guard": 47936424634,
+    "live_job": 147052839117,
+    "live_conclusion": "cancelled",
+    "timeout_minutes": 25,
+    "runner_started": "2026-12-07T23:04:12Z",
+    "cancel_logged": "2026-12-07T23:29:24Z",
+    "diagnosis": "Strong evidence of job budget exhaustion; cancellation log does not explicitly name timeout; no assertion failure established.",
+    "original_partial_artifact": {
+      "id": 16115232546,
+      "bytes": 226977627,
+      "sha256": "40c78988070b5a2abd887e21837c3ee6ceffb8d139a2a426c4513c2d5ebc6259"
+    },
+    "prep_artifact": 16114430356,
+    "sealed_artifact": 16113347044,
+    "observer": {
+      "pr": 570,
+      "head": "f29b5b394e8d13ea52facac2cb01b095f43824cf",
+      "run": 47955176949,
+      "status": "in_progress",
+      "scope": "Unmodified four-width legacy test only; exact marker/manifest before and after; no canonical repeat or deployment",
+      "original_test_git_blob": "1dd43d7e0026b2668a681002feabfb86d55d951b"
+    },
+    "recovery": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+    "limits": [
+      "Prior independent visual evidence retained; no new download this run",
+      "Legacy compatibility incomplete; broader visual parity OPEN",
+      "No data or source admission changes or fresh Azure inventory"
+    ],
+    "next": "Independently inspect exact observer results and reconcile composite acceptance; qualify measured guard scheduling correction separately; hold main."
   }
 }
