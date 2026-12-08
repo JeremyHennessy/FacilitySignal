@@ -151,6 +151,17 @@ try:
                     regfixture=(ccn,regdirectory[ccn],shard,obs);break
             if regfixture:break
         assert regfixture is not None
+        denial_fixture=None
+        denial_field="reported_payment_denial_start"
+        denial_index=regmanifest["sources"]["penalties"]["fields"].index(denial_field)
+        for denial_shard,denial_pin in sorted(regmanifest["shards"].items(),key=lambda x:x[1]["bytes"]):
+            denial_raw=(regroot/"shards"/(denial_shard+".json")).read_bytes()
+            assert hashlib.sha256(denial_raw).hexdigest()==denial_pin["sha256"]
+            for denial_ccn,denial_obs in json.loads(denial_raw)["records"].items():
+                if any(r[denial_index] is None for r in denial_obs["penalties"]) and any(isinstance(r[denial_index],str) and r[denial_index] for r in denial_obs["penalties"]):
+                    denial_fixture=(denial_ccn,regdirectory[denial_ccn],denial_obs);break
+            if denial_fixture:break
+        assert denial_fixture is not None
         regulatory_checks=[]
         qcorroot=ROOT/"web/cms-qcor-hospital"
         qcorraw=(qcorroot/"manifest.json").read_bytes()
@@ -1644,15 +1655,16 @@ try:
             ndc.locator('select[name=nursing_context_date]').select_option(nd_date)
             ndc.locator('select[name=nursing_context_axis]').select_option(nd_axis)
             ndc.get_by_role("button",name="Apply date context",exact=True).click();ready("facility")
-            def check_date_context(family,field,date,axes=nd_axes):
+            def check_date_context(family,field,date,axes=nd_axes,obs=regobs,ccn=regccn,state=regstate):
+                def matches(value):return (value is None or value=='' or not valid_correction_date(value)) if date=='undated' else value==date
                 nd_current=page.locator("#nursing-date-context[data-ready=true]")
                 nd_counts=nd_current.locator("#nursing-date-context-counts tbody tr")
                 assert nd_counts.count()==len(axes)
                 for nd_i,(nd_f,nd_k) in enumerate(axes):
                     nd_idx=regmanifest["sources"][nd_f]["fields"].index(nd_k)
-                    assert nd_counts.nth(nd_i).locator("td").nth(1).inner_text()==f"{sum(r[nd_idx]==date for r in regobs[nd_f]):,}"
+                    assert nd_counts.nth(nd_i).locator("td").nth(1).inner_text()==f"{sum(matches(r[nd_idx]) for r in obs[nd_f]):,}"
                 nd_fields=regmanifest["sources"][family]["fields"];nd_index=nd_fields.index(field)
-                nd_expected=[(i,r) for i,r in enumerate(regobs[family],1) if r[nd_index]==date]
+                nd_expected=[(i,r) for i,r in enumerate(obs[family],1) if matches(r[nd_index])]
                 assert nd_current.locator("#nursing-date-context-records tbody tr").count()==min(25,len(nd_expected))
                 nd_button=nd_current.get_by_role("button",name="Export selected date-context records",exact=True)
                 if not nd_expected:
@@ -1668,7 +1680,7 @@ try:
                 for nd_out,(nd_pos,nd_original) in zip(nd_export,nd_expected):
                     assert nd_out["source"]==family and nd_out["dataset_id"]==regmanifest["sources"][family]["dataset"]
                     assert nd_out["association"]==regmanifest["sources"][family]["linkage"] and nd_out["release"]==regmanifest["release"]
-                    assert nd_out["directory_ccn"]==regccn and nd_out["directory_state"]==regstate
+                    assert nd_out["directory_ccn"]==ccn and nd_out["directory_state"]==state
                     assert nd_out["pack_manifest_sha256"]==hashlib.sha256(regraw).hexdigest()
                     assert nd_out["date_reference_field"]==field and nd_out["date_context"]==date and nd_out["retained_pack_position"]==str(nd_pos)
                     assert [nd_out[k] for k in nd_fields]==[csv_value(v) for v in nd_original]
@@ -1694,6 +1706,27 @@ try:
             ndc.scroll_into_view_if_needed();capture("nursing-regulatory-correction-date-context")
             ndc.get_by_role("button",name="Show survey and penalty date context",exact=True).click();ready("facility")
             assert page.locator("#nursing-date-context-counts tbody tr").count()==6
+            denial_ccn,denial_state,denial_obs=denial_fixture
+            denial_url=BASE+"#facility?source=nursing&state="+denial_state+"&ccn="+denial_ccn+"&nursing_date_context=1"
+            page.goto(denial_url);ready("facility")
+            ndc=page.locator("#nursing-date-context[data-ready=true]")
+            ndc.get_by_role("button",name="Explore reported payment denial start dates",exact=True).click();ready("facility")
+            denial_axes=(("penalties",denial_field),)
+            denial_date=next(r[denial_index] for r in denial_obs["penalties"] if valid_correction_date(r[denial_index]))
+            for denial_selection in (denial_date,"undated"):
+                ndc.locator('select[name=nursing_context_date]').select_option(denial_selection)
+                ndc.locator('select[name=nursing_context_axis]').select_option("penalties:"+denial_field)
+                ndc.get_by_role("button",name="Apply date context",exact=True).click();ready("facility")
+                check_date_context("penalties",denial_field,denial_selection,denial_axes,denial_obs,denial_ccn,denial_state)
+                assert "nursing_context_denials=1" in page.url
+                ndc.scroll_into_view_if_needed();capture("nursing-regulatory-denial-"+("undated" if denial_selection=="undated" else "dated"))
+            denial_bookmark=page.url
+            page.reload();ready("facility")
+            assert page.url==denial_bookmark
+            check_date_context("penalties",denial_field,"undated",denial_axes,denial_obs,denial_ccn,denial_state)
+            ndc.get_by_role("button",name="Show survey and penalty date context",exact=True).click();ready("facility")
+            assert page.locator("#nursing-date-context-counts tbody tr").count()==6
+            page.goto(regurl+"&nursing_date_context=1");ready("facility")
             if width==1440:
                 for nd_f,nd_k in nd_axes:
                     page.goto(regurl+"&nursing_date_context=1&nursing_context_date="+nd_date+"&nursing_context_axis="+nd_f+":"+nd_k);ready("facility")
