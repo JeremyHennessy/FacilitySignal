@@ -7852,9 +7852,9 @@
       "sha256": "e532b66db9e8eecd1c3f573838dc2de056569e1146901662dcecfbb509034107"
     },
     "test": {
-      "path": "scripts/test_verify_nursing_archive_members.py",
-      "git_blob": "bfba9aeed0e6163a92c9c227925bc211508ed1cb",
-      "sha256": "964b33f75846e781626e2ebee4a290c7994878254a10092990ca532c98ecc569",
+      "path": "tests/test_verify_nursing_archive_members.py",
+      "git_blob": "15f9c550cccce3ae95c2326f10faf40feb61a777",
+      "sha256": "a3559c9442532c508daa0eb4bf8e828eda9999f073ba827f02a11f805fac49d9",
       "local_result": "PASS",
       "positive_cases": 1,
       "rejected_synthetic_cases": 7
