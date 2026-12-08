@@ -7805,5 +7805,86 @@
       "No event identity, current compliance, liability or served interval inferred."
     ],
     "next": "Qualify preservation candidate; pursue exact authorized raw archive path and held-family publisher evidence; use source-native admitted fields only."
+  },
+  "nursing_archive_exact_member_gate_20261208": {
+    "stage": "RAW_RECOVERY_GATE_SYNTHETIC_PASS_CANDIDATE",
+    "reviewed_main": "d9907df654e4922f3982f70144c2d55b058c290d",
+    "accepted_production": "ce311f4d7e0a6578ec6e792d534804cef1762f5a",
+    "prior_audit_preservation": {
+      "pr": 614,
+      "merged": "d9907df654e4922f3982f70144c2d55b058c290d",
+      "post_merge_run": 48083402519,
+      "conclusion": "success"
+    },
+    "priority_reset": {
+      "pr": 605,
+      "merged": "5d1b5f94051bf1296c0504551489b59952fe86ca"
+    },
+    "source_pins": [
+      {
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "edition": "2026-10-28",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "source_bytes": 165372053,
+        "rows": 418682
+      },
+      {
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "edition": "2026-10-28",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "source_bytes": 69355711,
+        "rows": 200387
+      }
+    ],
+    "profile": {
+      "path": "research/care_compare_citations_raw_field_profiles_20261126.json",
+      "git_blob": "cd719426e681d6c90173727e6b11766a712960dd"
+    },
+    "lock": {
+      "path": "research/snapshot_release_20261125.json",
+      "git_blob": "9162fbdcc3ee591b63429df3279cdf11a8ddf125"
+    },
+    "checker": {
+      "path": "scripts/verify_nursing_archive_members.py",
+      "git_blob": "189e6f48f8d705794019bf20e61aa7c067a591c9",
+      "sha256": "e532b66db9e8eecd1c3f573838dc2de056569e1146901662dcecfbb509034107"
+    },
+    "test": {
+      "path": "tests/test_verify_nursing_archive_members.py",
+      "git_blob": "15f9c550cccce3ae95c2326f10faf40feb61a777",
+      "sha256": "a3559c9442532c508daa0eb4bf8e828eda9999f073ba827f02a11f805fac49d9",
+      "local_result": "PASS",
+      "positive_cases": 1,
+      "rejected_synthetic_cases": 7
+    },
+    "source_rows": 619069,
+    "omitted_field_pairs": 24,
+    "recovered_pairs": 0,
+    "held_families": 8,
+    "archive_listing": "https://data.cms.gov/provider-data/archived-data/nursing-homes",
+    "limitations": [
+      "Exact member name/byte/schema/row and blank count gate only. No archive acquired, no publisher manifest verification, no field admission, no new Azure inventory, no application change.",
+      "Different names or different digest fail closed and require separate documented edition review; do not assume archive unavailable from this.",
+      "No row-level output or extraction, network or storage write. Local synthetic fixtures only; trusted CI qualification pending."
+    ],
+    "next": "Obtain authorized October 28 archive and manifest through normal publisher interface or publisher-confirmed path. Run offline checker, verify manifest membership separately, then qualify exact original values and field use; do not repeat prior HTTP403."
+  },
+  "nursing_portfolio_enforcement_candidate_20261208": {
+    "stage": "NATIVE_PORTFOLIO_CANDIDATE",
+    "pr": 616,
+    "scope": "Opt-in enforcement evidence for saved exact nursing source records in the selected portfolio jurisdiction/category; fines, payment denials, other rows, latest usable reported penalty date, scoped dossier links and two dedicated CSV exports.",
+    "source_dataset": "g6vv-u9sr",
+    "edition": "2026-10-28",
+    "association": "exact_ccn_state",
+    "source_sha256": "5b2be235e7cfbba04d3a6fb6441b2634aa43d309f4cb61cd247410211207cd01",
+    "pack_manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "limitations": [
+      "No new publication scope or acquisition. Preserve explicit unavailable and no-match states, source ordinals and original values.",
+      "No distinct event, liability, served denial period or compliance inference. Unchanged existing exports and storage.",
+      "Browser candidate, complete restored runtime, guarded deployment and independent actual acceptance pending."
+    ],
+    "overall": "OPEN"
   }
 }

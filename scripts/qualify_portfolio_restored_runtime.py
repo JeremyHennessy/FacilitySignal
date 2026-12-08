@@ -24,6 +24,13 @@ CANDIDATE_ASSETS={"product/product.css":"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d
                   "product/product.js":"e157e2222b7709a1604b15ab047ab1e79780c78b0cb599af4afa80be85b8aeb0",
                   "product/client.css":"c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582"}
 TEST_BLOB="2f77c4c43ae90861696a8a5de15f12c3845d7f5b"
+# A separate exact candidate profile keeps historical acceptance reproducible.
+PORTFOLIO_ENFORCEMENT_ASSETS={
+    **CANDIDATE_ASSETS,
+    "product/index.html":"9fc7cab5e3e0d130e31116d77e1381cfc0b154cf9c3a4687ecb802e6468ce99b",
+    "product/product.js":"5b1ace7722dd89091a8b74dc4c9dd5009b425064ed52aa7e2fae0c61662988d7",
+}
+PORTFOLIO_ENFORCEMENT_TEST_BLOB="c185d9ed84aa9995eaa22613940d77e447c4a6f0"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -68,32 +75,35 @@ def main():
     p.add_argument("--sealed",type=Path,required=True)
     p.add_argument("--receipt",type=Path,required=True)
     p.add_argument("--observe-entry",action="store_true",help="Diagnostic only; do not execute or claim full gate")
+    p.add_argument("--portfolio-enforcement",action="store_true",help="Use the exact independent portfolio-enforcement candidate pins")
     args=p.parse_args()
+    assets=PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
+    test_blob=PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
         unpack(args.sealed,root)
         before=inventory(root)
         require(len(before)==3762,"exact sealed inventory")
         require(all(before[k]["sha256"]==v for k,v in BASE_ASSETS.items()),"exact deployed base assets")
-        for name,pin in CANDIDATE_ASSETS.items():
+        for name,pin in assets.items():
             raw=(ROOT/name).read_bytes()
             require(digest(raw)==pin,"exact qualified candidate asset")
             (root/name).write_bytes(raw)
         after=inventory(root)
-        require(set(before)==set(after) and {k for k in before if before[k]!=after[k]}==set(CANDIDATE_ASSETS),
+        require(set(before)==set(after) and {k for k in before if before[k]!=after[k]}==set(assets),
                 "only exact cumulative intended runtime changes")
         require(all((root/"web"/pack/"manifest.json").is_file()
                     for pack in ("cms-qcor-hospice","cms-qcor-hha-factual")),"full restored public packs")
         test=(ROOT/"scripts/test_greenfield_product.py").read_bytes()
-        require(hashlib.sha1(("blob "+str(len(test))+"\0").encode()+test).hexdigest()==TEST_BLOB,
+        require(hashlib.sha1(("blob "+str(len(test))+"\0").encode()+test).hexdigest()==test_blob,
                 "exact directory candidate test including retained 304 verification")
         scripts=root/"scripts"
         scripts.mkdir()
         (scripts/"test_greenfield_product.py").write_bytes(test)
         receipt={"status":"PREPARED","deployed_base_commit":DEPLOYED,"base_marker_sha256":MARKER,
-                 "runtime_files":len(before),"unchanged_runtime_files":len(before)-len(CANDIDATE_ASSETS),
-                 "changed_runtime_paths":sorted(CANDIDATE_ASSETS),"candidate_asset_sha256":CANDIDATE_ASSETS,
-                 "test_git_blob":TEST_BLOB,"test_sha256":digest(test),"public_runtime_packs":25,
+                 "runtime_files":len(before),"unchanged_runtime_files":len(before)-len(assets),
+                 "changed_runtime_paths":sorted(assets),"candidate_asset_sha256":assets,
+                 "test_git_blob":test_blob,"test_sha256":digest(test),"public_runtime_packs":25,
                  "hha_hospice_present":True,"public_promotion":False}
         args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
         if args.observe_entry:
