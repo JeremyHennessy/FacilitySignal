@@ -7692,5 +7692,86 @@
       "Historical observations, not served intervals, liability or current compliance",
       "Full candidate, independent screenshot review and actual production acceptance outstanding"
     ]
+  },
+  "nursing_payment_denial_date_context_live_20261208": {
+    "stage": "LIVE_ACCEPTED_SCOPED",
+    "source_commit": "ce311f4d7e0a6578ec6e792d534804cef1762f5a",
+    "previous_scoped_recovery": "4647abd543adf227b190058425ece65683f27876",
+    "run": 48051637771,
+    "live_job": 147439474300,
+    "all_guard_jobs": "SUCCESS",
+    "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/612#issuecomment-7517195966",
+    "source": {
+      "dataset": "g6vv-u9sr",
+      "edition": "2026-10-28",
+      "field": "reported_payment_denial_start",
+      "route": "facility / nursing-date-context",
+      "query": "nursing_context_denials=1",
+      "export": "facilitysignal-nursing-date-context.csv"
+    },
+    "artifacts": [
+      {
+        "id": 16164852702,
+        "bytes": 263055977,
+        "sha256": "ec85a8b389006b5c7d97e11525dab28a97954b7262c413993d37a04561288d4c"
+      },
+      {
+        "id": 16165924386,
+        "bytes": 262777949,
+        "sha256": "b13b8ddc062e7390d773e5d705c87e37d446724409475efde22a841e547e6f82"
+      }
+    ],
+    "runtime_manifest_sha256": "a735befca7cd7907b7ee7058e9311178ffa295775efb23140310e02d0d01ab2e",
+    "marker_sha256": "b3d5ad286ad30b95dc3c3079da969ee46566d2a3613c87b32094cb3e47bc5136",
+    "public_manifest_count": 25,
+    "canonical": {
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layout_checks": 2687,
+      "regulatory_checks": 91,
+      "pngs": 1679,
+      "byte_identical": 1659,
+      "changed_reviewed": 20,
+      "new_denial_captures_reviewed": 14,
+      "new_denial_captures_identical": 14,
+      "entry_records_equal": true,
+      "candidate_only_exclusions": "Three injected 1440 error layouts and candidate-only spending recovery flag"
+    },
+    "legacy": {
+      "screens": 264,
+      "pngs": 756,
+      "byte_identical": 719,
+      "changed_reviewed": 37,
+      "profile_checks_equal": 8,
+      "normalized_screen_and_entry_reports_equal": true,
+      "portfolio_scroll_offsets_preparation_actual": {
+        "768": [
+          269,
+          0
+        ],
+        "1024": [
+          158,
+          0
+        ],
+        "1440": [
+          44,
+          0
+        ]
+      }
+    },
+    "limits": [
+      "Reduced-scale visual review; full legacy parity remains open.",
+      "Reported payment denial start dates are not served intervals, liabilities or current compliance.",
+      "No fresh Azure inventory, new publication admission or recovery of 24 omitted field pairs; eight family holds remain.",
+      "CSV assertions verified through trusted browser suite; standalone CSV artifacts not independently inspected."
+    ],
+    "overall": "OPEN"
   }
 }
