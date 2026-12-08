@@ -7870,5 +7870,108 @@
       "No row-level output or extraction, network or storage write. Local synthetic fixtures only; trusted CI qualification pending."
     ],
     "next": "Obtain authorized October 28 archive and manifest through normal publisher interface or publisher-confirmed path. Run offline checker, verify manifest membership separately, then qualify exact original values and field use; do not repeat prior HTTP403."
+  },
+  "nursing_original_field_publisher_semantics_20261208": {
+    "stage": "EXACT_RECOVERY_RECORDED_OFFLINE_NOT_ADMITTED_PUBLISHER_SEMANTICS_REVIEWED",
+    "reviewed_main": "10392e2f80201a174ec7157460c979ddd679f68b",
+    "guard": {
+      "run": 48113842293,
+      "state_at_observation": "prepare in progress; main held"
+    },
+    "prior_accepted_recovery": "ce311f4d7e0a6578ec6e792d534804cef1762f5a",
+    "candidate": {
+      "pr": 617,
+      "reviewed_head": "15834dcbab292d351eda3a8da146de872a92508c",
+      "verification_run": 48116741246,
+      "verification_result": "success",
+      "receipt_path": "research/nursing_archive_member_readback_20261208.json",
+      "receipt_git_blob": "79d7fe719a91a754a987ecd85bad6e28192b005e",
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "edition": "2026-10-28",
+      "rows": 619069,
+      "omitted_field_pairs_reconciled_offline": 24,
+      "admitted_new_pairs": 0,
+      "verified_shards_offline": 415
+    },
+    "publisher_evidence": {
+      "health": {
+        "url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw?conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B0%5D%5Bvalue%5D=335513",
+        "observed_edition": "2026-10-28",
+        "rows": 418682,
+        "columns": 24,
+        "access": "public"
+      },
+      "fire": {
+        "url": "https://data.cms.gov/provider-data/dataset/ifjz-ge4w",
+        "observed_edition": "2026-10-28",
+        "rows": 200387,
+        "columns": 24,
+        "access": "public"
+      },
+      "dictionary": {
+        "url": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+        "observed_text_editions": [
+          "October 2026",
+          "November 2026"
+        ],
+        "tables": [
+          6,
+          7,
+          15,
+          16
+        ],
+        "footnote_29": "CMS-reported risk-based survey",
+        "effective_change": "202609",
+        "render_limit": "PDF screenshot endpoint rendered older June 2026 footer and lacked new footnote; October and November indexed text independently agree. Do not claim exact dictionary PDF byte pin or current screenshot parity."
+      },
+      "program": {
+        "url": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/policy-memos/policy-memos-states-cms-locations/revised-nursing-home-risk-based-survey-national-implementation",
+        "memo": "QSO-26-14-NH REVISED",
+        "posted": "2026-09-29"
+      },
+      "topic": "https://data.cms.gov/provider-data/topics/nursing-homes/",
+      "reuse": "https://data.cms.gov/about",
+      "reuse_scope": "CMS government public-data reuse and attribution guidance supports public dataset-specific structured fields; no government endorsement; no blanket clearance of eight private families or unreviewed content."
+    },
+    "field_contract": {
+      "inspection_cycle": "Edition-relative reported cycle; standard cycles sequential, complaint cycles annual; coincident standard/complaint assigned standard cycle. Not event ID or inferred rating.",
+      "standard_complaint_infection_flags": "Independent source Y/N on a citation occurrence; overlap allowed; not number of complaints, infections or inspections.",
+      "idr_iidr": "Reported informal/independent informal dispute resolution status at source edition, not current status, appeal result or rating treatment.",
+      "fire_tag_version": "Source version of citation tag; New is version boundary, not new finding; fire safety citations are not used in health inspection rating.",
+      "health_survey_footnote": {
+        "literal": "29",
+        "meaning": "CMS-reported risk-based survey",
+        "rows": 194,
+        "blank_rows": 418488,
+        "blank_meaning": "not supplied; do not infer standard or non-RBS",
+        "limits": "Citation row count, not unique surveys or facilities; not present eligibility, verified lower risk or rating."
+      },
+      "address_zip_location": "Historical publisher location text, preserve leading zero; not physical property ownership or geocoding.",
+      "processing_date": "Source retrieval date, not survey, release or remediation date."
+    },
+    "independent_receipt_arithmetic": {
+      "health": {
+        "rows": 418682,
+        "standard_Y": 317950,
+        "complaint_Y": 129397,
+        "infection_control_Y": 708,
+        "all_five_flag_totals_match": true,
+        "combination_total_matches": true
+      },
+      "fire": {
+        "rows": 200387,
+        "standard_Y": 198884,
+        "complaint_Y": 1579,
+        "infection_control_Y": 0,
+        "all_five_flag_totals_match": true,
+        "combination_total_matches": true
+      }
+    },
+    "limits": [
+      "Reviewed committed aggregate receipt and independently recomputed its arithmetic; did not download or reprocess source archive or private sidecar this run.",
+      "No raw values in this register, no Azure write, no new publication, no runtime change. Eight separate family holds remain. New successor commit requires CI."
+    ],
+    "next": "After exact-main guard closes, reconcile #617 expected head and source reuse/field privacy qualification. Stage bounded immutable companion in existing authorized Azure path with source and full independent readback, then native dossier/filter/CSV exact row identity and actual acceptance. Keep raw footnote literal and explicit blank; any semantic label must preserve edition context. No repeated direct CSV 403.",
+    "overall": "OPEN"
   }
 }
