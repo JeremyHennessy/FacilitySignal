@@ -192,7 +192,7 @@ jobs:
     needs: [prepare, deploy]
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && needs.deploy.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
