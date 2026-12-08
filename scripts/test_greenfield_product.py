@@ -1682,14 +1682,14 @@ try:
                 if not isinstance(v,str):return False
                 try:return datetime.date.fromisoformat(v).isoformat()==v
                 except ValueError:return False
-            for cf,ck in correction_axes:
-                ci=regmanifest["sources"][cf]["fields"].index(ck)
+            for cf,correction_field in correction_axes:
+                ci=regmanifest["sources"][cf]["fields"].index(correction_field)
                 cd=next((r[ci] for r in regobs[cf] if valid_correction_date(r[ci])),None)
                 assert cd is not None,"expected retained correction-date fixture"
                 ndc.locator('select[name=nursing_context_date]').select_option(cd)
-                ndc.locator('select[name=nursing_context_axis]').select_option(cf+":"+ck)
+                ndc.locator('select[name=nursing_context_axis]').select_option(cf+":"+correction_field)
                 ndc.get_by_role("button",name="Apply date context",exact=True).click();ready("facility")
-                check_date_context(cf,ck,cd,correction_axes)
+                check_date_context(cf,correction_field,cd,correction_axes)
                 assert "nursing_context_corrections=1" in page.url
             ndc.scroll_into_view_if_needed();capture("nursing-regulatory-correction-date-context")
             ndc.get_by_role("button",name="Show survey and penalty date context",exact=True).click();ready("facility")
