@@ -31,7 +31,7 @@ jobs:
           run-id: 47986705890
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/full-live-prepared
-      - name: Verify exact source and deployed provenance before response diagnosis
+      - name: Verify exact source and deployed provenance before legacy completion
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 909d05822e86a510aec62c843008a6fc4527d918
@@ -41,41 +41,11 @@ jobs:
           test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = c6e6e105453d1ba37561f05030a5ed8eb058d87b2acfdcaa5d7f53816c3bbc26
           python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 7013580bc6f2560fcce71693ff97a5ea288f9e0a85b47440b8cfabf5006aa74c
       - run: python -m playwright install --with-deps chromium
-      - name: Diagnose sprinkler browser response chain using original assertions
-        run: |
-          python - <<'PY'
-          import json
-          from scripts import verify_pages_live_visual as m
-          from playwright.sync_api import sync_playwright
-          observations=[]
-          with sync_playwright() as p:
-              browser=p.chromium.launch()
-              for width in (390,768,1024,1440):
-                  for query in ("","?utm_source=chatgpt.com"):
-                      context=browser.new_context(viewport={"width":width,"height":900})
-                      entry={"width":width,"query":query,"responses":[]}
-                      observations.append(entry)
-                      def observe(response):
-                          request=response.request
-                          previous=request.redirected_from
-                          following=request.redirected_to
-                          entry["responses"].append({"url":response.url,"status":response.status,"resource_type":request.resource_type,
-                              "redirected_from":previous.url if previous else None,"redirected_to":following.url if following else None,
-                              "location":response.headers.get("location")})
-                      context.on("response",observe)
-                      try:
-                          entry["result"]=m.sprinkler_policy_entry(context,m.PUBLIC_URL,width,query)
-                          entry["status"]="PASS"
-                      except Exception as e:
-                          entry.update(status="FAIL",error_type=type(e).__name__,error=str(e))
-                      finally:
-                          context.close()
-                          (m.OUT/"sprinkler-response-chain.json").write_text(json.dumps(observations,indent=2)+"\n")
-                      print("SPRINKLER_RESPONSE_CHAIN",json.dumps({"width":width,"query":query,"status":entry["status"],"redirects":[r for r in entry["responses"] if 300<=r["status"]<400]}),flush=True)
-              browser.close()
-          assert len(observations)==8 and all(x["status"]=="PASS" for x in observations),"Original sprinkler assertions did not all pass; response chain retained"
-          PY
-      - name: Verify deployed provenance still matches after response diagnosis
+      - name: Complete original legacy suite and recover missing aggregate report
+        env:
+          GITHUB_SHA: 909d05822e86a510aec62c843008a6fc4527d918
+        run: python scripts/verify_pages_live_visual.py
+      - name: Verify deployed provenance still matches after legacy completion
         if: always()
         run: |
           set -euo pipefail
@@ -84,7 +54,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sprinkler-response-chain-evidence
+          name: instrumented-legacy-completion-evidence
           path: ${{ runner.temp }}/pages-live-visual-evidence/
           if-no-files-found: error
           retention-days: 30
