@@ -1166,5 +1166,17 @@
       "Legacy compatibility incomplete; broader visual parity OPEN",
       "No data or source admission changes or fresh Azure inventory"
     ]
+  },
+  "nursing_date_context_legacy_observer_pin_correction_20261208": {
+    "status": "OBSERVER_PIN_CORRECTED_SUCCESSOR_PENDING",
+    "failed_run": 47955176949,
+    "failed_job": 147103198031,
+    "cause": "Nursing pack manifest SHA used instead of full runtime manifest SHA; failed before browser execution",
+    "prepare_job": 147038300876,
+    "runtime_manifest_sha256": "c6e6e105453d1ba37561f05030a5ed8eb058d87b2acfdcaa5d7f53816c3bbc26",
+    "marker_sha256": "72679bb01e9dcde0a15c835b40f638adc16a2b1f018ef481a6ba22c5e776cf34",
+    "corrected_observer_head": "89c5b03f600b3117b395b64ab9392f8f5be1f0c0",
+    "overall": "OPEN",
+    "next": "Verify successor observer and independently inspect exact legacy evidence; no main promotion before acceptance."
   }
 }
