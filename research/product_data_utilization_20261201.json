@@ -7887,6 +7887,45 @@
     ],
     "overall": "OPEN"
   },
+  "legacy_verifier_cache_and_tablet_observation_20261208": {
+    "utc": "2026-12-08",
+    "scope": "Already deployed canonical and named legacy features plus exact 768px portfolio note. No universal route, product, source admission or fresh deployment claim.",
+    "deployed_commit": "00c05f854dcfb6ef02f795f1838adf859e898116",
+    "original_guard": {
+      "id": 48164274075,
+      "status": "failure_preserved"
+    },
+    "canonical": {
+      "run": 48164274075,
+      "artifact": 16222313925,
+      "report_sha256": "ddc55bd130b847ad881042af870dd62295589e373de5307fe3d9013fded76e07",
+      "widths": 7,
+      "layout_checks": 2709,
+      "regulatory_checks": 91
+    },
+    "legacy": {
+      "read_only_run": 48177092146,
+      "artifact": 16226256838,
+      "sha256": "54fb065475b0b412213fe47686468812dce05c07c86692ff33d527becea1da74",
+      "route_captures": 264,
+      "screenshots": 756,
+      "identical": 731,
+      "actual_304_fixture": true,
+      "original_wire_status": "unknown"
+    },
+    "tablet": {
+      "read_only_run": 48180586740,
+      "artifact": 16225338690,
+      "sha256": "f9f1ae07015e77194a08805197a2ed1de8c5aecd05887ee6472f57ca136240a4",
+      "width": 768,
+      "table_horizontal_offset_px": 206,
+      "page_vertical_offset_px": 371,
+      "notes_visually_confirmed": true,
+      "original_capture_cause": "unknown"
+    },
+    "holds_unchanged": true,
+    "next_pr": 621
+  },
   "nursing_original_field_publisher_semantics_20261208": {
     "stage": "EXACT_RECOVERY_RECORDED_OFFLINE_NOT_ADMITTED_PUBLISHER_SEMANTICS_REVIEWED",
     "reviewed_main": "10392e2f80201a174ec7157460c979ddd679f68b",
@@ -8549,6 +8588,26 @@
     },
     "limits": "No new source acquisition, raw-byte reprocessing, Azure writes, publication or native change. No independent full-runtime test here. All eight separate family holds remain.",
     "next": "After exact-head CI and main release acceptance, independently reprocess the exact authorized archive and companion using the pinned gate, confirm field-specific reuse/privacy and stage existing immutable Azure delivery/readback before native admission.",
+    "overall": "OPEN"
+  },
+  "nursing_original_context_sidecar_exact_readback_20261208": {
+    "stage": "PINNED_CONTEXT_SIDECAR_READBACK_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "8733d0967056c923cae5f44a105ba3af3c70e183",
+    "previous_candidate": "c0010b6e6a88e6c1027b687c6f22212c8cb58a0f",
+    "active_guard": 48181333272,
+    "source_receipt": "research/nursing_archive_member_readback_20261208.json",
+    "source_edition": "2026-10-28",
+    "context_sidecar": {
+      "bytes": 2022,
+      "sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+    },
+    "context_field_pairs": 12,
+    "context_cell_occurrences": 3714414,
+    "health_sparse_literal_occurrences": 194,
+    "scope": "Require exact already-qualified context sidecar byte pin and read-only regeneration/readback mode. Exact source archive and directory pins remain mandatory. Reconcile one independently appended main legacy evidence key with four candidate entries.",
+    "tests": "Synthetic exact pin, changed same-length ordinal, re-encoded bytes, and mismatched regenerated source rejection; successor trusted CI required.",
+    "limits": "No raw source or sidecar bytes reprocessed this execution; no Azure write, public admission, native runtime change or deployment. Eight family holds and original failure evidence remain.",
+    "next": "Qualify exact successor and independently exercise --verify-sidecar against retained authorized archive and companion, then source-specific use and existing immutable delivery/readback. No main movement during guard.",
     "overall": "OPEN"
   }
 }

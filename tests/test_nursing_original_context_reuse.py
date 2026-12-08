@@ -1,5 +1,6 @@
 import unittest
-from scripts.qualify_nursing_original_context_reuse import context, exact_flags
+from unittest.mock import patch
+from scripts.qualify_nursing_original_context_reuse import context, exact_flags, digest, verify_context_sidecar, verify_context_readback
 
 
 class OriginalContextTests(unittest.TestCase):
@@ -27,6 +28,19 @@ class OriginalContextTests(unittest.TestCase):
     def test_integer_postal_code_cannot_lose_a_leading_zero(self):
         with self.assertRaisesRegex(ValueError,"location strings"):
             context(dict(self.provider,zip=123),set(),"fire_citations",3)
+
+
+    def test_context_readback_rejects_changed_bytes_and_ordinal(self):
+        raw=b'{"health_survey_footnote_ordinals":[9]}'
+        module="scripts.qualify_nursing_original_context_reuse."
+        with patch(module+"CONTEXT_SIDECAR_PIN",digest(raw)), patch(module+"CONTEXT_SIDECAR_BYTES",len(raw)):
+            self.assertEqual(verify_context_sidecar(raw),{"health_survey_footnote_ordinals":[9]})
+            verify_context_readback(raw,raw)
+            for changed in (raw+b"\n",raw.replace(b"9",b"8")):
+                with self.subTest(changed=changed),self.assertRaisesRegex(ValueError,"context sidecar changed"):
+                    verify_context_readback(changed,raw)
+            with self.assertRaisesRegex(ValueError,"regenerated source literals"):
+                verify_context_readback(raw,raw.replace(b"9",b"8"))
 
 
 if __name__=="__main__":unittest.main()

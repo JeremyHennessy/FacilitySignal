@@ -10,8 +10,20 @@ from scripts.verify_nursing_original_indicator_candidate import ARCHIVE_PIN, MEM
 
 DIRECTORY_PIN="36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce"
 INDICATOR_PIN="6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774"
+CONTEXT_SIDECAR_PIN="6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+CONTEXT_SIDECAR_BYTES=2022
 BASE_FIELDS=("Provider Address","City/Town","ZIP Code","Location","Processing Date")
 SERVING_LIMIT="Reproduces one exact source edition only; labels are source literals, not verified property, interpretation of footnote, or current compliance."
+
+def verify_context_sidecar(raw):
+    """Require exact qualified October context bytes before reading or writing."""
+    demand(len(raw)==CONTEXT_SIDECAR_BYTES and digest(raw)==CONTEXT_SIDECAR_PIN,
+           "context sidecar changed")
+    return json.loads(raw)
+
+def verify_context_readback(raw, expected):
+    verify_context_sidecar(raw)
+    demand(raw==expected,"context sidecar differs from regenerated source literals")
 
 def exact_flags(family,row):
     field="Survey Footnote" if family=="health_citations" else "Tag Version"
@@ -74,13 +86,22 @@ def qualify(path,indicators):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("archive",type=Path);p.add_argument("indicators",type=Path)
-    p.add_argument("--offline-sidecar",type=Path);a=p.parse_args()
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--offline-sidecar",type=Path)
+    mode.add_argument("--verify-sidecar",type=Path,help="Read-only exact sidecar verification against regenerated source literals")
+    a=p.parse_args()
     if a.offline_sidecar:
         demand(not a.offline_sidecar.resolve().is_relative_to(ROOT),"sidecar must stay outside the repository")
     receipt,body=qualify(a.archive,a.indicators)
-    if a.offline_sidecar:
+    if a.offline_sidecar or a.verify_sidecar:
         raw=(json.dumps(body,ensure_ascii=True,separators=(",",":"),sort_keys=True)+"\n").encode()
-        with a.offline_sidecar.open("xb") as out: out.write(raw)
-        demand(a.offline_sidecar.read_bytes()==raw,"sidecar readback")
-        receipt["offline_sidecar"]={"bytes":len(raw),"sha256":digest(raw)}
+        verify_context_sidecar(raw)
+        if a.offline_sidecar:
+            with a.offline_sidecar.open("xb") as out: out.write(raw)
+            verify_context_readback(a.offline_sidecar.read_bytes(),raw)
+            receipt["offline_sidecar"]={"bytes":len(raw),"sha256":digest(raw)}
+        else:
+            observed=a.verify_sidecar.read_bytes()
+            verify_context_readback(observed,raw)
+            receipt["offline_sidecar_readback"]={"bytes":len(observed),"sha256":digest(observed)}
     print(json.dumps(receipt,indent=2,sort_keys=True))

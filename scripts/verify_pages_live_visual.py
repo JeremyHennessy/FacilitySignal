@@ -4,7 +4,7 @@ Local candidate mode uses the identical route checks. The live mode deliberately
 does not append a cache-busting revision to the page or asset requests. Review
 the uploaded screenshots before reporting any public release complete.
 """
-import argparse,csv,hashlib,json,os,subprocess,time
+import argparse,base64,csv,hashlib,json,os,subprocess,time
 from pathlib import Path
 from urllib.parse import urlencode,urlsplit
 from urllib.request import urlopen
@@ -252,6 +252,33 @@ def irf_source_card(page,base,responses,ccn,state):
         actual[address]=IRF_PIN
     return card,actual
 
+def verify_irf_asset(response,url,expected,*,warm,cold_validators,cdp,events,extras):
+    """Require digest of bytes used by Chromium, never just a cache validator."""
+    assert response.url==url and response.request.method=="GET","IRF asset request identity changed"
+    assert not response.request.redirected_from and not response.request.redirected_to,"IRF asset redirect is not eligible"
+    assert not response.from_service_worker,"IRF service-worker response is not eligible"
+    if response.status==200:
+        actual=sha(response.body())
+        assert actual==expected,"Stale IRF browser asset"
+        return {"browser_status":200,"sha256":actual}
+    assert response.status==304 and warm and cold_validators is not None,"IRF asset has no eligible verified warm response"
+    req=response.request.all_headers()
+    if req.get("if-none-match"):
+        assert req["if-none-match"]==cold_validators.get("etag"),"IRF validator differs from cold bytes"
+    else:
+        assert req.get("if-modified-since") and req["if-modified-since"]==cold_validators.get("last-modified"),"IRF validator absent or differs from cold bytes"
+    matches=[e for e in events if e["response"]["url"]==url]
+    assert len(matches)==1,"IRF revalidation response not unique"
+    n=matches[0]
+    assert n["response"]["status"] in (200,304) and not n["response"].get("fromServiceWorker",False),"IRF revalidation provenance changed"
+    rid=n["requestId"]
+    assert [status for k,status in extras if k==rid]==[304],"IRF wire 304 not established"
+    raw=cdp.send("Network.getResponseBody",{"requestId":rid})
+    body=base64.b64decode(raw["body"],validate=True) if raw["base64Encoded"] else raw["body"].encode("utf-8")
+    actual=sha(body)
+    assert actual==expected,"Stale revalidated IRF browser asset"
+    return {"wire_status":304,"sha256":actual}
+
 def irf_ordinary_entry(context,base,width,utm):
     """Use the actual profile deep link with ordinary/UTM navigation, then warm reload."""
     page=context.new_page()
@@ -261,15 +288,28 @@ def irf_ordinary_entry(context,base,width,utm):
     label="utm" if utm else "ordinary"
     ccn,state=IRF_FIXTURES["irf-one-letter"]
     url=base+utm+f"#detail?source=rehabilitation&id={ccn}&state={state}&section=sources"
+    targets={base+address for address in VERSIONS.values()}
+    cdp=context.new_cdp_session(page);cdp.send("Network.enable")
+    events=[];extras=[];validators={};verified=[]
+    cdp.on("Network.responseReceived",lambda e:events.append(e) if e["response"]["url"] in targets else None)
+    cdp.on("Network.responseReceivedExtraInfo",lambda e:extras.append((e["requestId"],e["statusCode"])))
     for visit in ("fresh","warm"):
-        replies.clear()
+        replies.clear();events.clear();extras.clear()
         res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
         assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
         card,actual=irf_source_card(page,base,replies,ccn,state)
         for asset,version in VERSIONS.items():
-            seen=[resp for resp in replies if resp.url==base+version]
-            assert seen and sha(seen[-1].body())==HASHES[asset],(width,label,visit,asset)
-            actual[asset]=HASHES[asset]
+            expected=base+version
+            seen=[resp for resp in replies if resp.url==expected]
+            diagnostic={"width":width,"entry":label,"visit":visit,"asset":asset,"statuses":[r.status for r in seen],
+                        "redirect_chain":[bool(r.request.redirected_from or r.request.redirected_to) for r in seen]}
+            print("IRF_ASSET_OBSERVATION",json.dumps(diagnostic),flush=True)
+            assert len(seen)==1,diagnostic
+            evidence=verify_irf_asset(seen[0],expected,HASHES[asset],warm=visit=="warm",
+                cold_validators=validators.get(asset),cdp=cdp,events=events,extras=extras)
+            if visit=="fresh":validators[asset]=seen[0].all_headers()
+            actual[asset]=evidence["sha256"]
+            if evidence.get("wire_status")==304:verified.append({"asset":asset,**evidence})
         assert not errors,errors
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         if visit=="warm":card.screenshot(path=str(OUT/f"{width}-irf-{label}-warm-card.png"),animations="disabled")
@@ -279,7 +319,9 @@ def irf_ordinary_entry(context,base,width,utm):
         page.locator(".irf-care-compare[data-evidence='unavailable']").wait_for()
         assert page.get_by_role("link",name=IRF_LABEL,exact=True).count()==0
     assert not errors,errors
+    cdp.detach()
     return {"width":width,"route":"irf-"+label,"url":url,"fresh_and_warm":True,
+            **({"body_revalidated_assets":verified} if verified else {}),
             "r_and_two_letter_hold":True,"actual_loaded_assets":{"index.html":HASHES["index.html"],**actual},
             "screenshot":f"{width}-irf-{label}-warm-card.png"}
 

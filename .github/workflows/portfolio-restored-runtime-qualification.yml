@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.head.ref == 'product/nursing-payment-denial-date-context-20261208' || github.event.pull_request.head.ref == 'product/portfolio-nursing-enforcement-20261208' || github.event.pull_request.head.ref == 'fix/asc-catalog-bounded-readiness-20261208')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.head.ref == 'product/nursing-payment-denial-date-context-20261208' || github.event.pull_request.head.ref == 'product/portfolio-nursing-enforcement-20261208' || github.event.pull_request.head.ref == 'fix/asc-catalog-bounded-readiness-20261208' || github.event.pull_request.head.ref == 'fix/hha-pinned-recovery-20261208')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -48,6 +48,8 @@ jobs:
             profile+=(--portfolio-enforcement)
           elif test "$CANDIDATE_BRANCH" = fix/asc-catalog-bounded-readiness-20261208; then
             profile+=(--asc-bounded)
+          elif test "$CANDIDATE_BRANCH" = fix/hha-pinned-recovery-20261208; then
+            profile+=(--hha-pinned-retry)
           fi
           python scripts/qualify_portfolio_restored_runtime.py --sealed "$RUNNER_TEMP/portfolio-sealed/artifact.tar" --receipt "$RUNNER_TEMP/portfolio-restored-receipt.json" "${profile[@]}"
       - uses: actions/upload-artifact@v4
