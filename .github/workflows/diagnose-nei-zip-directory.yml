@@ -1,0 +1,25 @@
+name: FacilitySignal NEI bounded ZIP directory diagnostic
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - scripts/diagnose_nei_zip_directory.py
+      - .github/workflows/diagnose-nei-zip-directory.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-nei-directory-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest scripts.diagnose_nei_zip_directory -v
+      - run: python -m scripts.diagnose_nei_zip_directory
