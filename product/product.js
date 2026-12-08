@@ -649,7 +649,7 @@ async function loadNursingRegulatory(r,signal){
  }
  need(nursingRegulatoryOrder.every(s=>sums[s]===pin.rows[s]),"Regulatory shard totals mismatch");
  need(Object.hasOwn(pack.records,r.ccn)&&directoryRows.some(x=>x.ccn===r.ccn&&x.state===r.state),"No exact nursing source record");
- return {records:pack.records[r.ccn],manifest};
+ return {records:pack.records[r.ccn],manifest,verifiedBucketRecords:pack.records};
 }
 function regulatoryCell(fieldName,value){
  if(value===null||value==="")return "Not reported";
@@ -2544,6 +2544,76 @@ async function resolvePortfolioEvidence(chosen,signal){
  })
 }
 const citationDisplay=x=>x.value===null?x.status:n(x.value);
+// Opt-in, scoped enforcement report. Read only the already-admitted exact nursing buckets.
+function nursingEnforcementCounts(rows){
+ const out={fine:0,denial:0,other:0,latest:null};
+ for(const row of rows){
+  if(row[2]==="Fine")out.fine++;else if(row[2]==="Payment Denial")out.denial++;else out.other++;
+  if(fiscalDate(row[1])&&(!out.latest||row[1]>out.latest))out.latest=row[1];
+ }
+ return out;
+}
+async function loadPortfolioEnforcement(nursing,signal){
+ const entries=nursing.map(x=>({saved:x.saved,record:x.record,scope:x.record?"Source unavailable":x.resolution==="Source unavailable"?"Directory source unavailable":"No matching directory record",rows:null}));
+ const buckets=new Map();
+ for(const e of entries){
+  if(!e.record)continue;
+  const r=e.record,b=nursingRegulatoryBucket(r.ccn,r.state);
+  if(!buckets.has(b))buckets.set(b,[]);
+  buckets.get(b).push(e);
+ }
+ const work=[...buckets.values()];let next=0;
+ async function worker(){
+  while(next<work.length){
+   signal.throwIfAborted();
+   const group=work[next++];
+   let loaded;
+   try{loaded=await loadNursingRegulatory(group[0].record,signal)}catch(e){signal.throwIfAborted();continue}
+   const {verifiedBucketRecords:records}=loaded;
+   for(const item of group){
+    const record=item.record;
+    need(nursingRegulatoryBucket(record.ccn,record.state)===nursingRegulatoryBucket(group[0].record.ccn,group[0].record.state)&&Object.hasOwn(records,record.ccn),"Exact portfolio enforcement association mismatch");
+    item.rows=records[record.ccn].penalties;
+    item.scope=item.rows.length?"Matched historical source rows":"No matching historical rows";
+   }
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(4,work.length)},()=>worker()));
+ signal.throwIfAborted();return entries;
+}
+async function appendPortfolioEnforcement(nursing,p,signal,epoch){
+ const context={source:p.source||"",state:p.state||"",portfolio_source:p.portfolio_source||"",portfolio_state:p.portfolio_state||"",enforcement:1};
+ const title="Historical nursing enforcement";
+ const limits=node("p","small","CMS nursing penalty source edition October 28, 2026. Counts describe source rows, not distinct events, outstanding fines, served denial periods or current compliance. A missing match does not establish that there was no enforcement.");
+ const sec=panel(title,limits);sec.id="portfolio-nursing-enforcement";app.append(sec);
+ if(p.enforcement!=="1"){sec.append(link("Review saved nursing enforcement",route("portfolio-evidence",context),"button secondary"));return}
+ const status=node("p","loading","Verifying enforcement records for the saved nursing facilities…");sec.append(status);
+ let entries;
+ try{entries=await loadPortfolioEnforcement(nursing,signal)}catch(e){
+  if(epoch!==serial||signal.aborted)return;
+  status.replaceWith(node("p","notice","Nursing enforcement evidence could not be verified. No counts were inferred."));sec.dataset.ready="unavailable";return;
+ }
+ if(epoch!==serial||signal.aborted)return;
+ const matched=entries.filter(e=>e.rows?.length),unavailable=entries.filter(e=>e.rows===null),reportBack=route("portfolio-evidence",context);
+ status.replaceWith(node("p","notice",n(matched.length)+" of "+n(entries.length)+" saved nursing records have matching historical penalty rows; "+n(unavailable.length)+" could not be checked."));
+ const source=nursingRegulatorySources.penalties,edition="2026-10-28",grain="exact_ccn_state";
+ const meta=["ccn","reported_state","provider_name","coverage_status","source_edition","dataset_id","source_sha256","pack_manifest_sha256","association"];
+ const base=e=>[e.saved.ccn,e.saved.state,e.record?.name||e.saved.name,e.scope,edition,source[0],source[1],nursingRegulatoryPin,grain];
+ const details=entries.map(e=>({...e,summary:e.rows?.length?nursingEnforcementCounts(e.rows):null}));
+ const summary=[meta.concat(["fine_source_rows","payment_denial_source_rows","other_source_rows","latest_reported_penalty_date"]),...details.map(e=>[...base(e),e.summary?.fine,e.summary?.denial,e.summary?.other,e.summary?.latest])];
+ const raw=[meta.concat(source[4]),...matched.flatMap(e=>e.rows.map(row=>[...base(e),...row]))];
+ const downloads=add(controls(),button("Export nursing enforcement summary",()=>csv("facilitysignal-portfolio-nursing-enforcement.csv",summary),"secondary"));
+ if(matched.length)downloads.append(button("Export matched penalty source rows",()=>csv("facilitysignal-portfolio-nursing-penalty-rows.csv",raw),"secondary"));
+ const t=table(["Provider","Evidence coverage","Fine rows","Payment denial rows","Other rows","Latest reported penalty date"],details.map(e=>{
+  const r=e.record,x=e.summary;
+  const identifier=node("small",null,e.saved.ccn+" · "+e.saved.state);
+  const provider=add(node("div"),r?link(r.name,route("facility",{source:"nursing",state:r.state,ccn:r.ccn,regulatory_source:"penalties",regulatory_focus:1,return:reportBack})):node("span",null,e.saved.name),identifier);
+  return [provider,e.scope,x?n(x.fine):"—",x?n(x.denial):"—",x?n(x.other):"—",x?(x.latest||"Not reported / unparseable"):"—"];
+ }));
+ t.id="portfolio-nursing-enforcement-records";t.setAttribute("role","region");t.setAttribute("aria-label","Historical nursing enforcement records");t.tabIndex=0;
+ sec.append(downloads,t);sec.dataset.ready="true";
+}
+
 async function portfolioEvidence(p,signal,epoch){
  need(!p.source||keys.includes(p.source),"Invalid portfolio category");need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid portfolio jurisdiction");
  const origin=portfolioOrigin(p),list=saved().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
@@ -2566,6 +2636,7 @@ async function portfolioEvidence(p,signal,epoch){
  const values=rows.map(x=>[x.saved.source,x.saved.ccn,x.saved.state,x.saved.name,x.saved.release,sourcePins[x.saved.source][1],x.resolution,x.record?.name||"",x.capacity,x.unit,x.capacityStatus,x.health.value,x.health.status,x.health.release,x.fire.value,x.fire.status,x.fire.release,x.cycle.value,x.cycle.status,x.cycle.release,x.cycle.processing]);
  const evidenceTable=table(["Provider","Saved edition","Current resolution","Reported capacity","Health citation rows","Fire citation rows","Cycle 1 fire deficiencies"],rows.map(x=>[providerLink(x.saved),x.saved.release,x.resolution,x.capacity===null?x.capacityStatus:n(x.capacity)+" "+x.unit,citationDisplay(x.health),citationDisplay(x.fire),x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value)]));evidenceTable.classList.add("portfolio-evidence-records");
  app.append(panel("Exact record evidence",add(controls(),button("Export portfolio evidence",()=>csv("facilitysignal-portfolio-evidence.csv",[headers,...values]))),evidenceTable,node("p","small","CSV includes saved and published names, releases, resolution and missingness. No private data or inferred property identities.")))
+ if(nursing.length)await appendPortfolioEnforcement(nursing,p,signal,epoch);
 }
 async function compare(p,signal,epoch){const selected=String(p.records||"").split("|"),list=saved();need(selected.length>=2&&selected.length<=4&&new Set(selected).size===selected.length&&selected.every(k=>list.some(r=>key(r)===k)),"Select two to four exact saved records");const chosen=selected.map(k=>list.find(r=>key(r)===k)),details=await resolvePortfolioEvidence(chosen,signal);if(epoch!==serial)return;const rows=details.map(x=>x.record);const matrix=[["Provider",...chosen.map(r=>r.name)],["Source category",...chosen.map(r=>sourceLabel(r.source))],["CCN",...chosen.map(r=>r.ccn)],["Published record resolution",...details.map(x=>x.resolution)],["Reported jurisdiction",...chosen.map(r=>r.state)],["Reported capacity",...rows.map(r=>r?sourcePins[r.source][5]?display(cap(r))+" "+sourcePins[r.source][5]:"Not applicable":"Unavailable")],["Edition",...rows.map(r=>r?r.release:"Unavailable")],["Historical health citation rows",...details.map(x=>citationDisplay(x.health))],["Health source edition",...details.map(x=>x.health.release||"Not applicable")],["Historical fire citation rows",...details.map(x=>citationDisplay(x.fire))],["Fire source edition",...details.map(x=>x.fire.release||"Not applicable")],["Cycle 1 fire deficiencies",...details.map(x=>x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value))],["Survey processing date",...details.map(x=>x.cycle.processing||"Not applicable")]];app.append(pagehead("Portfolio / compare","Compare exact source records","Different provider categories may use different units; no combined risk score or cross-category capacity sum."),panel("Comparison",table(["Evidence",...chosen.map(r=>r.ccn)],matrix),add(controls(),button("Export comparison",()=>csv("facilitysignal-comparison.csv",[["Evidence",...chosen.map(r=>r.ccn)],...matrix])),link("Back to portfolio",route("portfolio",portfolioOrigin(p)),"button secondary"),typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?link("Back to directory results",p.directory_return,"button secondary"):null)));await appendHistoricalComparison(p,details,signal,epoch)}
 

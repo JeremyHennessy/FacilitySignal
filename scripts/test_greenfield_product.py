@@ -1277,6 +1277,77 @@ try:
                     found=next((v for v in records if (v["state"],v["ccn"])==(r["State"],r["CCN"])),None)
                     assert r[label+" citation rows"]==(str(found["citation_rows"]) if found else "")
                     assert r[label+" evidence"]==("Matched historical group" if found else "No matching historical group")
+            # New on-demand report. Oracle uses verified exact state/CCN shards, not the renderer's totals.
+            en_panel=page.locator("#portfolio-nursing-enforcement")
+            assert en_panel.get_by_role("button",name="Export nursing enforcement summary",exact=True).count()==0
+            expected_penalties={}
+            for state,ccn in ids:
+                en_bucket=state+"-"+str(sum(map(ord,ccn))%8)
+                en_raw=(regroot/"shards"/(en_bucket+".json")).read_bytes()
+                assert hashlib.sha256(en_raw).hexdigest()==regmanifest["shards"][en_bucket]["sha256"]
+                expected_penalties[state,ccn]=json.loads(en_raw)["records"][ccn]["penalties"]
+            assert any(expected_penalties.values()) and any(not v for v in expected_penalties.values())
+            en_panel.get_by_role("link",name="Review saved nursing enforcement",exact=True).click();ready("portfolio-evidence")
+            en_panel.locator("table").wait_for()
+            assert en_panel.get_attribute("data-ready")=="true"
+            assert en_panel.locator("tbody tr").count()==40
+            with page.expect_download() as dl:
+                en_panel.get_by_role("button",name="Export nursing enforcement summary",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:penalty_summary=list(csv.DictReader(f))
+            en_manifest=hashlib.sha256(regraw).hexdigest()
+            en_source=regmanifest["sources"]["penalties"]
+            assert {(r["reported_state"],r["ccn"]) for r in penalty_summary}==ids
+            for r in penalty_summary:
+                raw=expected_penalties[r["reported_state"],r["ccn"]]
+                assert r["coverage_status"]==("Matched historical source rows" if raw else "No matching historical rows")
+                assert r["source_edition"]==regmanifest["release"] and r["dataset_id"]==en_source["dataset"]
+                assert r["source_sha256"]==en_source["source_sha256"] and r["pack_manifest_sha256"]==en_manifest and r["association"]=="exact_ccn_state"
+                fine=sum(x[2]=="Fine" for x in raw);denial=sum(x[2]=="Payment Denial" for x in raw)
+                assert r["fine_source_rows"]==(str(fine) if raw else "") and r["payment_denial_source_rows"]==(str(denial) if raw else "")
+                assert r["other_source_rows"]==(str(len(raw)-fine-denial) if raw else "")
+                assert r["latest_reported_penalty_date"]==max((x[1] for x in raw if x[1]),default="")
+            with page.expect_download() as dl:
+                en_panel.get_by_role("button",name="Export matched penalty source rows",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:penalty_items=list(csv.DictReader(f))
+            expected_by_ordinal={str(x[0]):(k,x) for k,group in expected_penalties.items() for x in group}
+            assert len(penalty_items)==len(expected_by_ordinal)
+            assert {x["source_ordinal"] for x in penalty_items}==set(expected_by_ordinal)
+            for rec in penalty_items:
+                ident,fields=expected_by_ordinal[rec["source_ordinal"]]
+                assert (rec["reported_state"],rec["ccn"])==ident
+                assert [rec[k] for k in en_source["fields"]]==[hha_csv(x) for x in fields]
+                assert rec["pack_manifest_sha256"]==en_manifest and rec["dataset_id"]==en_source["dataset"]
+            en_panel.scroll_into_view_if_needed();capture("portfolio-nursing-enforcement")
+            sample=next(r for r in penalty_summary if r["coverage_status"]=="Matched historical source rows")
+            en_panel.get_by_role("link",name=sample["provider_name"],exact=True).click();ready("facility")
+            assert page.locator('select[name=regulatory_source]').input_value()=="penalties"
+            page.get_by_role("link",name="Back to research",exact=True).click();ready("portfolio-evidence")
+            assert en_panel.get_attribute("data-ready")=="true"
+            assert "enforcement=1" in page.url and "source=nursing" in page.url
+            assert page.evaluate("JSON.parse(localStorage.getItem('facilitysignal.public.portfolio.v1'))")==stored
+            if width==390 and not args.live:
+                report_path=page.url
+                err_ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
+                try:
+                    err=err_ctx.new_page()
+                    bad_bucket=sample["reported_state"]+"-"+str(sum(map(ord,sample["ccn"]))%8)
+                    err.route("**/web/cms-nursing-regulatory/shards/"+bad_bucket+".json?*",lambda r:r.fulfill(status=200,body="{}"))
+                    err.goto(BASE)
+                    err.locator('main[data-ready="home"]').wait_for()
+                    err.evaluate("(records)=>localStorage.setItem('facilitysignal.public.portfolio.v1',JSON.stringify(records))",stored)
+                    err.goto(report_path)
+                    bad=err.locator("#portfolio-nursing-enforcement[data-ready='true']")
+                    bad.locator("table").wait_for()
+                    broken=bad.locator("tbody tr").filter(has_text=sample["ccn"])
+                    assert broken.get_by_text("Source unavailable",exact=True).count()==1
+                    with err.expect_download() as dl:
+                        bad.get_by_role("button",name="Export nursing enforcement summary",exact=True).click()
+                    with open(dl.value.path(),newline="",encoding="utf-8") as f:partial=list(csv.DictReader(f))
+                    blocked=next(r for r in partial if r["ccn"]==sample["ccn"] and r["reported_state"]==sample["reported_state"])
+                    assert blocked["coverage_status"]=="Source unavailable" and blocked["fine_source_rows"]==blocked["payment_denial_source_rows"]==""
+                    assert any((r["reported_state"]+"-"+str(sum(map(ord,r["ccn"]))%8))!=bad_bucket and r["coverage_status"]!="Source unavailable" for r in partial)
+                finally:
+                    err_ctx.close()
             page.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
             page.locator('tbody input[type=checkbox]').nth(0).check()
             page.locator('tbody input[type=checkbox]').nth(1).check()
