@@ -1828,13 +1828,30 @@ try:
                 page.goto(route);ready("facility")
                 newest=page.locator("#nursing-date-context[data-ready=true]")
                 newest.wait_for()
-                assert newest.locator('select[name=nursing_context_date]').input_value()=="2026-05-19"
-                assert newest.locator('select[name=nursing_context_axis]').input_value()=="penalties:penalty_date"
+                expect(newest.locator('select[name=nursing_context_date]')).to_have_value("2026-05-19")
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("penalties:penalty_date")
                 assert newest.locator("#nursing-date-context-records tbody tr").count()==1
                 capture("nursing-date-context-newest-available-source")
                 page.goto(route+"&nursing_context_date=2026-05-19&nursing_context_axis=survey_dates:survey_date");ready("facility")
                 newest.wait_for()
-                assert newest.locator('select[name=nursing_context_axis]').input_value()=="survey_dates:survey_date"
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("survey_dates:survey_date")
+                assert newest.locator("#nursing-date-context-records").count()==0
+                assert newest.get_by_role("button",name="Export selected date-context records",exact=True).is_disabled()
+                # The most common form is a newer fire correction-date record, independently hash-pinned.
+                ny_date="2026-04-24"
+                ny_bytes=(ROOT/"web/cms-nursing-regulatory/shards/NY-0.json").read_bytes()
+                assert hashlib.sha256(ny_bytes).hexdigest()==regmanifest["shards"]["NY-0"]["sha256"]
+                ny_obs=json.loads(ny_bytes)["records"]["335148"]
+                ny_route=BASE+"#facility?source=nursing&state=NY&ccn=335148&nursing_date_context=1&nursing_context_corrections=1"
+                page.goto(ny_route);ready("facility")
+                newest.wait_for()
+                expect(newest.locator('select[name=nursing_context_date]')).to_have_value(ny_date)
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("fire_citations:reported_correction_date")
+                assert newest.locator("#nursing-date-context-records tbody tr").count()==8
+                check_date_context("fire_citations","reported_correction_date",ny_date,correction_axes,ny_obs,"335148","NY")
+                newest.scroll_into_view_if_needed();capture("nursing-date-context-newest-fire-correction")
+                page.goto(ny_route+"&nursing_context_date="+ny_date+"&nursing_context_axis=health_citations:reported_correction_date");ready("facility")
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("health_citations:reported_correction_date")
                 assert newest.locator("#nursing-date-context-records").count()==0
                 assert newest.get_by_role("button",name="Export selected date-context records",exact=True).is_disabled()
             page.goto(regurl);ready("facility")

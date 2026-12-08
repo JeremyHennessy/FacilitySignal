@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.head.ref == 'product/nursing-payment-denial-date-context-20261208' || github.event.pull_request.head.ref == 'product/portfolio-nursing-enforcement-20261208' || github.event.pull_request.head.ref == 'fix/asc-catalog-bounded-readiness-20261208' || github.event.pull_request.head.ref == 'fix/hha-pinned-recovery-20261208')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.head.ref == 'product/nursing-payment-denial-date-context-20261208' || github.event.pull_request.head.ref == 'product/portfolio-nursing-enforcement-20261208' || github.event.pull_request.head.ref == 'fix/asc-catalog-bounded-readiness-20261208' || github.event.pull_request.head.ref == 'fix/hha-pinned-recovery-20261208' || github.event.pull_request.head.ref == 'fix/nursing-date-context-default-evidence-20261208')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: node research/check_nursing_payment_denial_date_context_20261208.mjs
+      - name: Verify exact populated and explicitly empty nursing date contexts
+        if: github.event.pull_request.head.ref == 'fix/nursing-date-context-default-evidence-20261208'
+        run: node research/check_nursing_date_context_default_20261208.mjs
       - run: python scripts/stamp_greenfield_assets.py
       - run: python -m py_compile scripts/qualify_portfolio_restored_runtime.py scripts/observe_portfolio_entry.py scripts/test_greenfield_product.py
       - run: python -m unittest discover -s tests -p test_greenfield_asset_revalidation.py -v
@@ -50,6 +53,8 @@ jobs:
             profile+=(--asc-bounded)
           elif test "$CANDIDATE_BRANCH" = fix/hha-pinned-recovery-20261208; then
             profile+=(--hha-pinned-retry)
+          elif test "$CANDIDATE_BRANCH" = fix/nursing-date-context-default-evidence-20261208; then
+            profile+=(--nursing-date-default)
           fi
           python scripts/qualify_portfolio_restored_runtime.py --sealed "$RUNNER_TEMP/portfolio-sealed/artifact.tar" --receipt "$RUNNER_TEMP/portfolio-restored-receipt.json" "${profile[@]}"
       - uses: actions/upload-artifact@v4
