@@ -20,7 +20,7 @@
     "Profile covers source observations, not unique facilities, inspection events, complaints, infections, appeals or present status. Field use, independently qualified delivery, exact dossier projection and public admission remain separate. No source row, provider list, archive or current-state inference is included."
   ],
   "new_public_admission": 0,
-  "next": "Review candidate source-use separately; qualify this first 12 source-field pairs in native finding detail with exact independent restore and leave geography/footnote/tag version/processing and all other family holds separate.",
+  "next": "Confirm source-specific intended use and guarded delivery of the exact paired October companion and context. Advance original-field native detail and reports with full exact readback and seven-width actual acceptance before closing any public admission. Treat future editions as independent validations.",
   "previous_gate_main": "1784133a8a567e260ad94246dbca7a53bc66a133",
   "priority_indicator_candidate": {
     "build": {
@@ -85,6 +85,48 @@
   "publication_authorized": false,
   "publisher_manifest_sha256": "36b1a9b3965cfe97b9b990d5d6fff924ac1e7ea1d28f9798e8a5188a40136049",
   "publisher_manifest_verified": true,
+  "remaining_original_context_qualification": {
+    "receipt": {
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "conditions": [
+        "All context cells equal original CSV literal bytes as parsed; no claim that a future edition is identical.",
+        "No geographic point or building inference; comma-assembled Location is only source text.",
+        "No change in public admission, clinical inference, score, Azure inventory or storage."
+      ],
+      "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+      "health_literal_29_rows": 194,
+      "offline_sidecar": {
+        "bytes": 2022,
+        "sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+      },
+      "per_family": {
+        "fire_citations": {
+          "direct_row_stream_sha256": "0c0bfa37fef3acf90866eddf9354b1816ccf3596a9b76d650f478ae2cf848acd",
+          "matched_original_context_cells": 1202322,
+          "rows": 200387,
+          "zip_leading_zero": 14943
+        },
+        "health_citations": {
+          "direct_row_stream_sha256": "67d1b20a658c56590164f4d6b9ab1f7f036be181846e8ae8d226817750869c31",
+          "matched_original_context_cells": 2512092,
+          "rows": 418682,
+          "zip_leading_zero": 31650
+        }
+      },
+      "priority_companion_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "publication_authorized": false,
+      "raw_records_in_receipt": 0,
+      "source_field_pairs": 24,
+      "status": "ORIGINAL_CONTEXT_FULL_RECONCILIATION_OFFLINE_NOT_ADMITTED"
+    },
+    "scope": [
+      "Source address, municipality and postal code exactly match the separately pinned directory for every same-provider row of this source edition.",
+      "Location is exactly the comma-separated four literals without added spaces for all 619069 rows; no geocode, occupancy or building claim.",
+      "All source processing dates are 2026-10-01. All fire tag-version literals are New. The health survey footnote is either blank or literal 29 at 194 source ordinals; no interpretation is published.",
+      "Inline data duplication is unnecessary; the separate offline sidecar is 2022 bytes. No raw ordinals or location payload in this commit."
+    ],
+    "state": "EXACT_SOURCE_LITERAL_RECONCILIATION_OFFLINE_NOT_ADMITTED"
+  },
   "source_observations": 619069,
   "sources": {
     "nursing-fire": {
