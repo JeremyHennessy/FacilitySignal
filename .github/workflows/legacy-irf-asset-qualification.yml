@@ -41,6 +41,79 @@ jobs:
           echo "7246f0ad195e951e49b7434e1d7a9b864430468069ed06b0f7c4ffec5c3405e3  $MANIFEST" | sha256sum -c
           python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 896f13aed6c264fcd11462a5ce659fe5a1adc5c07b3cb1f0bd1dfe21041b3fb1
       - run: python -m playwright install --with-deps chromium
+      - name: Verify the real browser uses the pinned bytes on HTTP 304
+        run: |
+          python - <<'PY'
+          import json, threading
+          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+          from scripts.verify_pages_live_visual import sha, sync_playwright, verify_irf_asset
+          body="window.irfFixture = 'résumé';\n".encode()
+          etag='"legacy-irf-fixture-v1"'
+          history=[]
+          class Fixture(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  if self.path=="/":
+                      data=b'<meta charset="utf-8"><script src="/asset.js"></script>'
+                      self.send_response(200)
+                      self.send_header("Content-Type","text/html; charset=utf-8")
+                      self.send_header("Cache-Control","no-store")
+                  elif self.path=="/asset.js":
+                      validator=self.headers.get("If-None-Match")
+                      status=304 if validator==etag else 200
+                      history.append((status,validator))
+                      self.send_response(status)
+                      self.send_header("ETag",etag)
+                      self.send_header("Cache-Control","no-cache, must-revalidate")
+                      self.send_header("Content-Type","application/javascript; charset=utf-8")
+                      data=body if status==200 else b""
+                  else:
+                      self.send_error(404)
+                      return
+                  if data:self.send_header("Content-Length",str(len(data)))
+                  self.end_headers()
+                  if data:self.wfile.write(data)
+              def log_message(self,*args): pass
+          with ThreadingHTTPServer(("127.0.0.1",0),Fixture) as server:
+              thread=threading.Thread(target=server.serve_forever,daemon=True)
+              thread.start()
+              try:
+                  with sync_playwright() as p:
+                      browser=p.chromium.launch()
+                      ctx=browser.new_context()
+                      page=ctx.new_page()
+                      root=f"http://127.0.0.1:{server.server_port}"
+                      asset=root+"/asset.js"
+                      replies=[];events=[];extras=[]
+                      page.on("response",lambda r:replies.append(r) if r.url==asset else None)
+                      cdp=ctx.new_cdp_session(page)
+                      cdp.send("Network.enable")
+                      cdp.on("Network.responseReceived",lambda e:events.append(e) if e["response"]["url"]==asset else None)
+                      cdp.on("Network.responseReceivedExtraInfo",lambda e:extras.append((e["requestId"],e["statusCode"])))
+                      page.goto(root,wait_until="load")
+                      assert len(replies)==1 and replies[0].status==200 and sha(replies[0].body())==sha(body)
+                      cold=replies[0].all_headers()
+                      assert cold.get("etag")==etag
+                      replies.clear();events.clear();extras.clear()
+                      page.reload(wait_until="load")
+                      assert history==[(200,None),(304,etag)],history
+                      assert len(replies)==1 and len(events)==1,(len(replies),len(events))
+                      rid=events[0]["requestId"]
+                      assert [s for k,s in extras if k==rid]==[304],extras
+                      assert page.evaluate("window.irfFixture")=="résumé"
+                      verified=verify_irf_asset(replies[0],asset,sha(body),warm=True,cold_validators=cold,cdp=cdp,events=events,extras=extras)
+                      assert verified.get("sha256")==sha(body)
+                      print("IRF_BROWSER_304",json.dumps({"observed_http":history,"playwright_status":replies[0].status,"cdp_reported_status":events[0]["response"]["status"],"evidence":verified}))
+                      try:
+                          verify_irf_asset(replies[0],asset,sha(b"wrong"),warm=True,cold_validators=cold,cdp=cdp,events=events,extras=extras)
+                      except AssertionError as exc:
+                          assert "Stale" in str(exc)
+                      else:
+                          raise AssertionError("wrong expected bytes accepted")
+                      browser.close()
+              finally:
+                  server.shutdown()
+                  thread.join(timeout=5)
+          PY
       - name: Exercise legacy IRF ordinary and UTM entries with warm bodies
         run: |
           python - <<'PY'
