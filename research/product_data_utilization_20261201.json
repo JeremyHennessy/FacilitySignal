@@ -7871,6 +7871,22 @@
     ],
     "next": "Obtain authorized October 28 archive and manifest through normal publisher interface or publisher-confirmed path. Run offline checker, verify manifest membership separately, then qualify exact original values and field use; do not repeat prior HTTP403."
   },
+  "nursing_portfolio_enforcement_candidate_20261208": {
+    "stage": "NATIVE_PORTFOLIO_CANDIDATE",
+    "pr": 616,
+    "scope": "Opt-in enforcement evidence for saved exact nursing source records in the selected portfolio jurisdiction/category; fines, payment denials, other rows, latest usable reported penalty date, scoped dossier links and two dedicated CSV exports.",
+    "source_dataset": "g6vv-u9sr",
+    "edition": "2026-10-28",
+    "association": "exact_ccn_state",
+    "source_sha256": "5b2be235e7cfbba04d3a6fb6441b2634aa43d309f4cb61cd247410211207cd01",
+    "pack_manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "limitations": [
+      "No new publication scope or acquisition. Preserve explicit unavailable and no-match states, source ordinals and original values.",
+      "No distinct event, liability, served denial period or compliance inference. Unchanged existing exports and storage.",
+      "Browser candidate, complete restored runtime, guarded deployment and independent actual acceptance pending."
+    ],
+    "overall": "OPEN"
+  },
   "nursing_original_field_publisher_semantics_20261208": {
     "stage": "EXACT_RECOVERY_RECORDED_OFFLINE_NOT_ADMITTED_PUBLISHER_SEMANTICS_REVIEWED",
     "reviewed_main": "10392e2f80201a174ec7157460c979ddd679f68b",
@@ -7972,6 +7988,28 @@
       "No raw values in this register, no Azure write, no new publication, no runtime change. Eight separate family holds remain. New successor commit requires CI."
     ],
     "next": "After exact-main guard closes, reconcile #617 expected head and source reuse/field privacy qualification. Stage bounded immutable companion in existing authorized Azure path with source and full independent readback, then native dossier/filter/CSV exact row identity and actual acceptance. Keep raw footnote literal and explicit blank; any semantic label must preserve edition context. No repeated direct CSV 403.",
+    "overall": "OPEN"
+  },
+  "nursing_archive_candidate_main_reconciliation_20261208": {
+    "stage": "OFFLINE_RECOVERY_CANDIDATE_RECONCILED_NOT_ADMITTED",
+    "previous_head": "4d602bf8de84a530faca037ba7c707c909094efc",
+    "reviewed_main": "a40b4066a1afece374def2199aca4628d2e8f299",
+    "prior_accepted_recovery": "ce311f4d7e0a6578ec6e792d534804cef1762f5a",
+    "active_guard": {
+      "run": 48141104940,
+      "state_at_observation": "qualify success; prepare browser qualification in progress"
+    },
+    "prior_candidate_runs": [
+      48130854836,
+      48130854748,
+      48130854923
+    ],
+    "preserved_register_keys": [
+      "nursing_portfolio_enforcement_candidate_20261208",
+      "nursing_original_field_publisher_semantics_20261208"
+    ],
+    "source_scope": "Original recovery and risk-based survey bridge; no raw data, new admission, Azure write or product change.",
+    "qualification": "Current previous head has no exact-head workflow run observed; successor requires CI and original byte reprocessing before admission.",
     "overall": "OPEN"
   }
 }

@@ -649,7 +649,7 @@ async function loadNursingRegulatory(r,signal){
  }
  need(nursingRegulatoryOrder.every(s=>sums[s]===pin.rows[s]),"Regulatory shard totals mismatch");
  need(Object.hasOwn(pack.records,r.ccn)&&directoryRows.some(x=>x.ccn===r.ccn&&x.state===r.state),"No exact nursing source record");
- return {records:pack.records[r.ccn],manifest};
+ return {records:pack.records[r.ccn],manifest,verifiedBucketRecords:pack.records};
 }
 function regulatoryCell(fieldName,value){
  if(value===null||value==="")return "Not reported";
@@ -2233,13 +2233,24 @@ async function catalogASCManifest(signal){
  need(x.dataset_id==="4jcv-atw7"&&x.edition==="2026-11-12"&&x.source_sha256==="1b3dd72de9e291b7b73845119499b62a8dfb09d8bc4243a6d6c78568a7635b14"&&x.fields.length===46&&x.fields.every((f,i)=>f.ordinal===(i<2?i+1:i+2)&&typeof f.field==="string"&&f.field!=="NPI")&&new Set(x.fields.map(f=>f.field)).size===46&&x.withheld_fields.join("|")==="NPI"&&q.rows===5786&&q.public_fields===46&&q.distinct_reported_provider_keys===5686&&q.association_states.asc_directory_not_qualified===5784&&q.association_states.unqualified_reported_key===2&&q.public_projection_sha256==="78e815f88e123e7fc9a6cc980ae392f5c1b21cbd6502ed40b31dd1d6ecb23cd0","ASC facility source population");
  need(Object.entries(m.shards).every(([name,p])=>p.dataset===k&&name===k+"-"+p.group&&/^unmatched-(?:[A-Z]{2}|unqualified)$/.test(p.group)&&Number.isSafeInteger(p.rows)&&p.rows>0&&/^[a-f0-9]{64}$/.test(p.sha256))&&Object.values(m.shards).reduce((n,p)=>n+p.rows,0)===5786,"ASC facility shard grain");return m
 }
-async function catalogRows(m,k,state,signal,by=new Map(),matchedOnly=false){
+async function catalogRows(m,k,state,signal,by=new Map(),matchedOnly=false,onProgress=null){
  const src=m.sources[k],fields=src.fields.length,pop=m.summary[k].rows,pins=Object.entries(m.shards).filter(([,p])=>p.dataset===k&&(!catalogFacility(k)||((!state||p.group.endsWith("-"+state))&&(!matchedOnly||p.group.startsWith("matched-")))));
- const pieces=await Promise.all(pins.map(async([name,p])=>{
+ const readShard=async([name,p])=>{
  const x=await exact((catalogASC(k)?catalogASCRoot:catalogRoot)+"shards/"+name+".json",p.sha256,signal),d=x.dictionary;
  need(x.format_version===1&&x.dataset===k&&x.group===p.group&&x.source_sha256===src.source_sha256&&Array.isArray(d)&&d.every(v=>typeof v==="string")&&new Set(d).size===d.length&&Array.isArray(x.rows)&&x.rows.length===p.rows,"ASC/IPF shard contract");
  let previous=0;const used=new Set(),rows=x.rows.map(row=>{need(Array.isArray(row)&&row.length===fields+1&&Number.isSafeInteger(row[0])&&row[0]>previous&&row[0]<=pop&&row.slice(1).every(i=>Number.isInteger(i)&&i>=0&&i<d.length),"ASC/IPF source row");previous=row[0];row.slice(1).forEach(i=>used.add(i));const v=row.slice(1).map(i=>d[i]);if(catalogProvider(k))need(catalogValue(m,k,v,"State").trim().toUpperCase()===p.group.slice(-2)&&by.has(catalogKey(m,k,v))===p.group.startsWith("matched-") ,"ASC/IPF association contract");if(catalogASC(k)){const st=catalogValue(m,k,v,"State").trim().toUpperCase();need(p.group==="unmatched-"+(/^[A-Z]{2}$/.test(st)?st:"unqualified"),"ASC source-only jurisdiction contract")}return [row[0],v,p.group]});need(used.size===d.length,"ASC/IPF dictionary parity");return rows
- }));
+ };
+ const pieces=[];
+ // The national ASC projection contains 54 separately pinned assets. Bound
+ // fan-out independently of the browser's connection scheduling; validate all
+ // shards before exposing a complete population, search or export.
+ const width=catalogASC(k)?8:Math.max(1,pins.length);
+ for(let i=0;i<pins.length;i+=width){
+  signal.throwIfAborted();
+  const batch=await Promise.all(pins.slice(i,i+width).map(readShard));
+  signal.throwIfAborted();pieces.push(...batch);
+  if(onProgress)onProgress(pieces.length,pins.length);
+ }
  const all=pieces.flat().sort((a,b)=>a[0]-b[0]);need(new Set(all.map(x=>x[0])).size===all.length,"Duplicate ASC/IPF source ordinal");if(catalogASC(k)&&!state&&!matchedOnly)need(all.length===pop&&all.every((x,i)=>x[0]===i+1),"ASC facility full source ordinal parity");return !catalogFacility(k)&&state&&src.fields.some(f=>f.field==="State")?all.filter(x=>catalogValue(m,k,x[1],"State")===state):all
 }
 function catalogExport(m,k,rows){const s=m.sources[k];csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields.map(f=>f.field)],...rows.map(([o,v])=>[s.edition,s.dataset_id,s.source_sha256,o,...v])])}
@@ -2261,7 +2272,11 @@ async function catalogResearch(p,signal,epoch){
  const k=p.kind||"catalog-ipf-facility",state=p.state||"",q=p.q||"";need(Object.hasOwn(catalogLabels,k)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid ASC/IPF scope");
  app.append(pagehead("Discover / CMS ASC and psychiatric quality","Research ASC and psychiatric quality",catalogScope));
  const form=add(node("form","filterbar"),field("Publisher dataset","kind",k,Object.entries(catalogLabels)),field("Jurisdiction","state",state,stateOpts()),node("button",null,"Open ASC/IPF dataset"));form.addEventListener("submit",e=>{e.preventDefault();set("hospital-catalog-quality",Object.fromEntries(new FormData(form)))});app.append(panel("Choose source dataset",form,node("p","small","National ASC benchmarks are not jurisdiction-filtered; facility and benchmark records remain separate.")));
- const m=await (catalogASC(k)?catalogASCManifest(signal):catalogManifest(signal)),dirs=catalogProvider(k)?await directory("hospital",signal):[],by=new Map(dirs.map(x=>[x.state+":"+x.ccn,x])),rows=await catalogRows(m,k,state,signal,by);if(epoch!==serial||signal.aborted)return;const sec=panel(catalogLabels[k],facts([["Complete source population",n(m.summary[k].rows)],[catalogASC(k)?"Qualified source fields":"Original source fields",m.sources[k].fields.length],...(catalogASC(k)?[["Withheld fields","1 — NPI"],["Directory associations","None — ASC identity not qualified"]]:[]),["Source edition",m.sources[k].edition],["Dataset ID",m.sources[k].dataset_id]]));app.append(sec);catalogTable(sec,m,k,rows,{query:q,by})
+ const progress=catalogASC(k)?node("p","notice","Checking the pinned CMS source edition…"):null;
+ if(progress){progress.id="catalog-asc-loading";progress.setAttribute("role","status");app.append(progress);}
+ const m=await (catalogASC(k)?catalogASCManifest(signal):catalogManifest(signal)),dirs=catalogProvider(k)?await directory("hospital",signal):[],by=new Map(dirs.map(x=>[x.state+":"+x.ccn,x])),rows=await catalogRows(m,k,state,signal,by,false,progress?(done,total)=>{if(epoch===serial&&!signal.aborted)progress.textContent="Verified "+done+" of "+total+" CMS source files."}:null);if(epoch!==serial||signal.aborted)return;
+ if(progress)progress.remove();
+ const sec=panel(catalogLabels[k],facts([["Complete source population",n(m.summary[k].rows)],[catalogASC(k)?"Qualified source fields":"Original source fields",m.sources[k].fields.length],...(catalogASC(k)?[["Withheld fields","1 — NPI"],["Directory associations","None — ASC identity not qualified"]]:[]),["Source edition",m.sources[k].edition],["Dataset ID",m.sources[k].dataset_id]]));app.append(sec);catalogTable(sec,m,k,rows,{query:q,by});sec.dataset.catalogKind=k
 }
 /* Final current CMS hospital catalog — exact independent delivery candidates, separate source grains. */
 const finalCatalogPacks={"structured":["cms-hospital-remaining-structured/","29cc4cce39e7a4f1a10c07d00b58473cf9e208f2ba6b787f927134b3fff93c0c",128],"vha":["cms-hospital-remaining-vha/","000c5443bbf2af551f2eb8b44b09d804b65a89bb46e20827f5287643ef1c85f3",147],"updates":["cms-update-cells/","fffb459ebdd90f0846f2f787e47cf1701dc797b3a8399461cc92fdf2d573ee0d",1]};
@@ -2544,6 +2559,76 @@ async function resolvePortfolioEvidence(chosen,signal){
  })
 }
 const citationDisplay=x=>x.value===null?x.status:n(x.value);
+// Opt-in, scoped enforcement report. Read only the already-admitted exact nursing buckets.
+function nursingEnforcementCounts(rows){
+ const out={fine:0,denial:0,other:0,latest:null};
+ for(const row of rows){
+  if(row[2]==="Fine")out.fine++;else if(row[2]==="Payment Denial")out.denial++;else out.other++;
+  if(fiscalDate(row[1])&&(!out.latest||row[1]>out.latest))out.latest=row[1];
+ }
+ return out;
+}
+async function loadPortfolioEnforcement(nursing,signal){
+ const entries=nursing.map(x=>({saved:x.saved,record:x.record,scope:x.record?"Source unavailable":x.resolution==="Source unavailable"?"Directory source unavailable":"No matching directory record",rows:null}));
+ const buckets=new Map();
+ for(const e of entries){
+  if(!e.record)continue;
+  const r=e.record,b=nursingRegulatoryBucket(r.ccn,r.state);
+  if(!buckets.has(b))buckets.set(b,[]);
+  buckets.get(b).push(e);
+ }
+ const work=[...buckets.values()];let next=0;
+ async function worker(){
+  while(next<work.length){
+   signal.throwIfAborted();
+   const group=work[next++];
+   let loaded;
+   try{loaded=await loadNursingRegulatory(group[0].record,signal)}catch(e){signal.throwIfAborted();continue}
+   const {verifiedBucketRecords:records}=loaded;
+   for(const item of group){
+    const record=item.record;
+    need(nursingRegulatoryBucket(record.ccn,record.state)===nursingRegulatoryBucket(group[0].record.ccn,group[0].record.state)&&Object.hasOwn(records,record.ccn),"Exact portfolio enforcement association mismatch");
+    item.rows=records[record.ccn].penalties;
+    item.scope=item.rows.length?"Matched historical source rows":"No matching historical rows";
+   }
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(4,work.length)},()=>worker()));
+ signal.throwIfAborted();return entries;
+}
+async function appendPortfolioEnforcement(nursing,p,signal,epoch){
+ const context={source:p.source||"",state:p.state||"",portfolio_source:p.portfolio_source||"",portfolio_state:p.portfolio_state||"",enforcement:1};
+ const title="Historical nursing enforcement";
+ const limits=node("p","small","CMS nursing penalty source edition October 28, 2026. Counts describe source rows, not distinct events, outstanding fines, served denial periods or current compliance. A missing match does not establish that there was no enforcement.");
+ const sec=panel(title,limits);sec.id="portfolio-nursing-enforcement";app.append(sec);
+ if(p.enforcement!=="1"){sec.append(link("Review saved nursing enforcement",route("portfolio-evidence",context),"button secondary"));return}
+ const status=node("p","loading","Verifying enforcement records for the saved nursing facilities…");sec.append(status);
+ let entries;
+ try{entries=await loadPortfolioEnforcement(nursing,signal)}catch(e){
+  if(epoch!==serial||signal.aborted)return;
+  status.replaceWith(node("p","notice","Nursing enforcement evidence could not be verified. No counts were inferred."));sec.dataset.ready="unavailable";return;
+ }
+ if(epoch!==serial||signal.aborted)return;
+ const matched=entries.filter(e=>e.rows?.length),unavailable=entries.filter(e=>e.rows===null),reportBack=route("portfolio-evidence",context);
+ status.replaceWith(node("p","notice",n(matched.length)+" of "+n(entries.length)+" saved nursing records have matching historical penalty rows; "+n(unavailable.length)+" could not be checked."));
+ const source=nursingRegulatorySources.penalties,edition="2026-10-28",grain="exact_ccn_state";
+ const meta=["ccn","reported_state","provider_name","coverage_status","source_edition","dataset_id","source_sha256","pack_manifest_sha256","association"];
+ const base=e=>[e.saved.ccn,e.saved.state,e.record?.name||e.saved.name,e.scope,edition,source[0],source[1],nursingRegulatoryPin,grain];
+ const details=entries.map(e=>({...e,summary:e.rows?.length?nursingEnforcementCounts(e.rows):null}));
+ const summary=[meta.concat(["fine_source_rows","payment_denial_source_rows","other_source_rows","latest_reported_penalty_date"]),...details.map(e=>[...base(e),e.summary?.fine,e.summary?.denial,e.summary?.other,e.summary?.latest])];
+ const raw=[meta.concat(source[4]),...matched.flatMap(e=>e.rows.map(row=>[...base(e),...row]))];
+ const downloads=add(controls(),button("Export nursing enforcement summary",()=>csv("facilitysignal-portfolio-nursing-enforcement.csv",summary),"secondary"));
+ if(matched.length)downloads.append(button("Export matched penalty source rows",()=>csv("facilitysignal-portfolio-nursing-penalty-rows.csv",raw),"secondary"));
+ const t=table(["Provider","Evidence coverage","Fine rows","Payment denial rows","Other rows","Latest reported penalty date"],details.map(e=>{
+  const r=e.record,x=e.summary;
+  const identifier=node("small",null,e.saved.ccn+" · "+e.saved.state);
+  const provider=add(node("div"),r?link(r.name,route("facility",{source:"nursing",state:r.state,ccn:r.ccn,regulatory_source:"penalties",regulatory_focus:1,return:reportBack})):node("span",null,e.saved.name),identifier);
+  return [provider,e.scope,x?n(x.fine):"—",x?n(x.denial):"—",x?n(x.other):"—",x?(x.latest||"Not reported / unparseable"):"—"];
+ }));
+ t.id="portfolio-nursing-enforcement-records";t.setAttribute("role","region");t.setAttribute("aria-label","Historical nursing enforcement records");t.tabIndex=0;
+ sec.append(downloads,t);sec.dataset.ready="true";
+}
+
 async function portfolioEvidence(p,signal,epoch){
  need(!p.source||keys.includes(p.source),"Invalid portfolio category");need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid portfolio jurisdiction");
  const origin=portfolioOrigin(p),list=saved().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
@@ -2566,6 +2651,7 @@ async function portfolioEvidence(p,signal,epoch){
  const values=rows.map(x=>[x.saved.source,x.saved.ccn,x.saved.state,x.saved.name,x.saved.release,sourcePins[x.saved.source][1],x.resolution,x.record?.name||"",x.capacity,x.unit,x.capacityStatus,x.health.value,x.health.status,x.health.release,x.fire.value,x.fire.status,x.fire.release,x.cycle.value,x.cycle.status,x.cycle.release,x.cycle.processing]);
  const evidenceTable=table(["Provider","Saved edition","Current resolution","Reported capacity","Health citation rows","Fire citation rows","Cycle 1 fire deficiencies"],rows.map(x=>[providerLink(x.saved),x.saved.release,x.resolution,x.capacity===null?x.capacityStatus:n(x.capacity)+" "+x.unit,citationDisplay(x.health),citationDisplay(x.fire),x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value)]));evidenceTable.classList.add("portfolio-evidence-records");
  app.append(panel("Exact record evidence",add(controls(),button("Export portfolio evidence",()=>csv("facilitysignal-portfolio-evidence.csv",[headers,...values]))),evidenceTable,node("p","small","CSV includes saved and published names, releases, resolution and missingness. No private data or inferred property identities.")))
+ if(nursing.length)await appendPortfolioEnforcement(nursing,p,signal,epoch);
 }
 async function compare(p,signal,epoch){const selected=String(p.records||"").split("|"),list=saved();need(selected.length>=2&&selected.length<=4&&new Set(selected).size===selected.length&&selected.every(k=>list.some(r=>key(r)===k)),"Select two to four exact saved records");const chosen=selected.map(k=>list.find(r=>key(r)===k)),details=await resolvePortfolioEvidence(chosen,signal);if(epoch!==serial)return;const rows=details.map(x=>x.record);const matrix=[["Provider",...chosen.map(r=>r.name)],["Source category",...chosen.map(r=>sourceLabel(r.source))],["CCN",...chosen.map(r=>r.ccn)],["Published record resolution",...details.map(x=>x.resolution)],["Reported jurisdiction",...chosen.map(r=>r.state)],["Reported capacity",...rows.map(r=>r?sourcePins[r.source][5]?display(cap(r))+" "+sourcePins[r.source][5]:"Not applicable":"Unavailable")],["Edition",...rows.map(r=>r?r.release:"Unavailable")],["Historical health citation rows",...details.map(x=>citationDisplay(x.health))],["Health source edition",...details.map(x=>x.health.release||"Not applicable")],["Historical fire citation rows",...details.map(x=>citationDisplay(x.fire))],["Fire source edition",...details.map(x=>x.fire.release||"Not applicable")],["Cycle 1 fire deficiencies",...details.map(x=>x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value))],["Survey processing date",...details.map(x=>x.cycle.processing||"Not applicable")]];app.append(pagehead("Portfolio / compare","Compare exact source records","Different provider categories may use different units; no combined risk score or cross-category capacity sum."),panel("Comparison",table(["Evidence",...chosen.map(r=>r.ccn)],matrix),add(controls(),button("Export comparison",()=>csv("facilitysignal-comparison.csv",[["Evidence",...chosen.map(r=>r.ccn)],...matrix])),link("Back to portfolio",route("portfolio",portfolioOrigin(p)),"button secondary"),typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?link("Back to directory results",p.directory_return,"button secondary"):null)));await appendHistoricalComparison(p,details,signal,epoch)}
 
