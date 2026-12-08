@@ -1,5 +1,23 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 7 — historical organization capacity qualified and merged; guarded release active
+
+Exact main 9a9c3df828511bd378a07b2721fec4a7e8b747c7, qualified #607 expected-head merge; targeted HHA visual discrepancy reconciled for exact fixture, previous guard all jobs PASS and scoped organization acceptance retained. New guard 47922034354 active. Follow latest [guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md); hold main pending actual acceptance, advance independent nursing date-context, original fields, source-use and commercial workflows. Overall OPEN; preserve prior evidence, source holds and recovery refs.
+
+## December 7 — organization regulatory production scoped acceptance; historical capacity candidate qualified
+
+Exact main ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390 all four guard jobs PASS and organization reporting scoped actual accepted; legacy 768 HHA screenshot discrepancy remains open. #607 all three qualification workflows PASS, independently inspected restored candidate evidence; hold promotion until targeted #570 review and exact current baseline reconciliation. Follow the newest [guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md); preserve prior failure/recovery references, all source-use holds, original verification requirements and single custodian. Overall OPEN.
+
+## December 7 — product completion priority reset
+
+Follow the newest December 7 priority reset in the [client guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md). Close exact active release; regulatory original-field and source-use work, connected native dossiers/organization/discovery, historical and archive utilization, end-to-end customer task acceptance. Preserve all prior owner mandates, source holds and verified release gates. Overall OPEN; no global completion percentage. Use existing custodian only.
+
+
+## December 7 — qualified clinical keyboard candidate promotion
+
+Current main cca912cb1a94412969f9fb913b1af05f529c698a; exact candidate qualified and guarded production 47830591352 active. Follow newest guide/status; preserve exact prior composite actual acceptance and recovery refs. Do not move main during gate. Public and private scope unchanged. Overall OPEN.
+
+
 ## December 7 — composite scoped actual acceptance and clinical keyboard candidate
 
 Follow current guide and rolling status. #603 exact deployed source 92153e341e6c2c1fa30af28330fa8487fb20c527 scoped composite actual evidence reconciled; original failed continuous guard and missing original aggregate legacy report remain explicit. Current clinical original-field keyboard candidate is isolated and unqualified. No new publication, data, or infrastructure. Preserve all owner mandates and recovery references; overall OPEN.

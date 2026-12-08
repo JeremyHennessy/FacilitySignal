@@ -1079,5 +1079,164 @@
       "visual_review": "All 43 preparation and 48 previous-live differing screenshot-region pairs and 14 dedicated actual hospice results captures inspected at reduced scale. 2230/2273 and 2211/2259 common PNGs match CRC/size respectively; 14 new, none missing vs baseline. No material unintended canonical regression apparent; 390px horizontal table scrolling, filter input not in dedicated captures. Legacy 390 HHA blank table paint, 1440 dialysis card and 390/768 portfolio footer capture differences remain open. Sealed Pages tar not independently rehashed.",
       "scope": "Previously public-admitted historical hospice ZIP threshold, exact matching source records, conditional rich CSV, canonical query/pagination; not current service territory, complete legacy parity or new publication."
     }
+  },
+  "product_completion_priority_review_20261207": {
+    "as_of": "2026-12-07",
+    "reviewed_main": "cca912cb1a94412969f9fb913b1af05f529c698a",
+    "active_guard": 47830591352,
+    "actual_latest_release_accepted": false,
+    "previous_composite_accepted": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+    "previous_continuous_scoped_recovery": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+    "migration": {
+      "routes": 27,
+      "scoped_live": 3,
+      "partial": 24
+    },
+    "capabilities": {
+      "PARTIAL": 12,
+      "IN DEVELOPMENT": 1,
+      "BLOCKED": 1
+    },
+    "public_packs": 25,
+    "public_observations": 4526547,
+    "private_verified_packs": 33,
+    "private_observations": 5003097,
+    "additional_private_held_observations": 476550,
+    "prior_current_hospital_catalog_scopes": 77,
+    "source_register_entries": 176,
+    "historical_audit_exact_edition_pairs": 190,
+    "bounded_evidence_union": 198,
+    "priority_order": [
+      "exact_release_acceptance",
+      "regulatory_original_field_trace_and_native_dossier",
+      "eight_family_admission_and_other_cms",
+      "connected_dossier_organization_discovery",
+      "archive_utilization_historical_freshness",
+      "customer_workflow_acceptance"
+    ],
+    "first_substantive_action": "Trace exact retained nursing health/fire original fields omitted from current projection through authorized archive and receipts; qualify missing fields from existing evidence, no unchanged 403 retry. If unavailable, choose another already qualified regulatory field slice.",
+    "scope_limits": [
+      "Prior receipts and current repository evidence only, not a fresh Azure prefix inventory or live visual acceptance.",
+      "No freshly enumerated hospital catalog count; JS shell only from web reader.",
+      "Overall OPEN, no completion percentage or source-use grant."
+    ]
+  },
+  "historical_capacity_live_and_nursing_date_context_promotion_20261207": {
+    "as_of": "2026-12-07",
+    "scope": "CI-P1/CI-P3",
+    "historical_capacity": {
+      "stage": "LIVE_ACCEPTED_SCOPED",
+      "source": "existing admitted CMS-2540-10 FY2024 selected report projection with current reported chain membership",
+      "route": "organization historical capacity",
+      "main": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+      "guard": 47922034354
+    },
+    "nursing_date_context": {
+      "stage": "QUALIFIED_MERGED_ACTUAL_PENDING",
+      "route": "native nursing facility dossier",
+      "source": "five existing admitted nursing regulatory families; six literal date-reference axes",
+      "main": "8660176252e2f03a2df827c244a39f90d50a6b41",
+      "guard": 47936424634
+    },
+    "limits": [
+      "Lake City lower full-page paint discrepancy retained; nine DOM rows and direct table/viewport/post-scroll captures equal prep, no demonstrated app defect; broader legacy visual parity OPEN",
+      "Candidate browser CSV assertions inspected; CSV files not separately retained",
+      "Mobile keyboard end-column access not accepted",
+      "No fresh Azure inventory, new public admission, original field recovery or exact event identity"
+    ],
+    "overall": "OPEN"
+  },
+  "nursing_date_context_cancelled_legacy_completion_20261208": {
+    "stage": "DEPLOYED_CANONICAL_SCOPED_PASS_LEGACY_INCOMPLETE",
+    "route": "native nursing facility dossier",
+    "source_commit": "8660176252e2f03a2df827c244a39f90d50a6b41",
+    "original_guard": 47936424634,
+    "observer": {
+      "pr": 570,
+      "head": "f29b5b394e8d13ea52facac2cb01b095f43824cf",
+      "run": 47955176949,
+      "status": "in_progress",
+      "scope": "Unmodified four-width legacy test only; exact marker/manifest before and after; no canonical repeat or deployment",
+      "original_test_git_blob": "1dd43d7e0026b2668a681002feabfb86d55d951b"
+    },
+    "recovery": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+    "overall": "OPEN",
+    "limits": [
+      "Prior independent visual evidence retained; no new download this run",
+      "Legacy compatibility incomplete; broader visual parity OPEN",
+      "No data or source admission changes or fresh Azure inventory"
+    ]
+  },
+  "nursing_date_context_legacy_observer_pin_correction_20261208": {
+    "status": "OBSERVER_PIN_CORRECTED_SUCCESSOR_PENDING",
+    "failed_run": 47955176949,
+    "failed_job": 147103198031,
+    "cause": "Nursing pack manifest SHA used instead of full runtime manifest SHA; failed before browser execution",
+    "prepare_job": 147038300876,
+    "runtime_manifest_sha256": "c6e6e105453d1ba37561f05030a5ed8eb058d87b2acfdcaa5d7f53816c3bbc26",
+    "marker_sha256": "72679bb01e9dcde0a15c835b40f638adc16a2b1f018ef481a6ba22c5e776cf34",
+    "corrected_observer_head": "89c5b03f600b3117b395b64ab9392f8f5be1f0c0",
+    "overall": "OPEN",
+    "next": "Verify successor observer and independently inspect exact legacy evidence; no main promotion before acceptance."
+  },
+  "nursing_date_context_legacy_composite_actual_20261208": {
+    "stage": "LIVE_ACCEPTED_SCOPED_COMPOSITE",
+    "source_commit": "8660176252e2f03a2df827c244a39f90d50a6b41",
+    "original_guard": 47936424634,
+    "original_guard_live": "cancelled",
+    "failed_observer": 47955176949,
+    "observer_run": 47955417287,
+    "observer_job": 147104019374,
+    "observer_report_revision": "ff2135fab9e2ab8ea5188acb86f3029d71b1a39d",
+    "observer_report_revision_kind": "synthetic PR merge, diagnostic files only; exact deployed checkout and pre/post marker verified",
+    "artifacts": [
+      {
+        "id": 16114430356,
+        "bytes": 260784859,
+        "sha256": "4a8eecacdc547223e733c742168d95818b64fcf00eec3ea30a37231f7cd54787"
+      },
+      {
+        "id": 16115232546,
+        "bytes": 226977627,
+        "sha256": "40c78988070b5a2abd887e21837c3ee6ceffb8d139a2a426c4513c2d5ebc6259"
+      },
+      {
+        "id": 16120168623,
+        "bytes": 88696123,
+        "sha256": "1ffd2e83de4fa4e0d8ac4192e37d15fdf0509163f4973542e315abb0ccb44e65"
+      },
+      {
+        "id": 16109886508,
+        "bytes": 260024633,
+        "sha256": "8873a3dff120ad24aa224da68c350301cbbf22cc1570d23142929ce81131db5e"
+      }
+    ],
+    "canonical_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "canonical_layout_checks": 2610,
+    "regulatory_checks": 91,
+    "legacy_screen_records": 264,
+    "legacy_normalized_screen_records_equal": 264,
+    "legacy_normalized_entry_records_equal": 2,
+    "legacy_profile_checks_equal": 8,
+    "legacy_png_inventory": 756,
+    "legacy_png_identical_to_preparation": 726,
+    "legacy_png_identical_to_previous_actual": 732,
+    "legacy_differences_inspected": 54,
+    "prior_recovery": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+    "limits": [
+      "Original uninterrupted guard did not pass; legacy completion separate",
+      "Legacy portfolio framing/paint and full visual parity remain open",
+      "Report revision is diagnostic merge label, not deployed checkout",
+      "No new source admission, original field recovery, fresh Azure inventory or independent CSV file artifacts"
+    ],
+    "overall": "OPEN"
   }
 }

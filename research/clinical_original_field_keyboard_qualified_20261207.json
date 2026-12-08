@@ -1,0 +1,99 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-07",
+  "status": "EXACT_CANDIDATE_QUALIFIED_MERGED_GUARDED_LIVE_PENDING",
+  "pr": 604,
+  "previous_scoped_composite_live": "92153e341e6c2c1fa30af28330fa8487fb20c527",
+  "previous_continuous_scoped_recovery": "e1cf67738ebcb0e7d5e3300c33fa96b15ea16330",
+  "candidate_commit": "f32a21eed5b489f17c733caad962cb941f0e807a",
+  "merged_commit": "cca912cb1a94412969f9fb913b1af05f529c698a",
+  "exact_tree_sha": "6db204c3c9e60a0c20ad54e207f4b762ffc29c7c",
+  "merged_tree_equal_candidate": true,
+  "independent_pr_review_comment": 7483472382,
+  "qualification_runs": {
+    "general": 47825565802,
+    "restored": 47825565668,
+    "greenfield": 47825565980
+  },
+  "all_three_success": true,
+  "artifact": {
+    "id": 16063213812,
+    "bytes": 169061795,
+    "sha256": "6abecae5529913bd5b773015684238cbd9f3fc1ed6063cac9fde255e9094ec0c",
+    "receipt_sha256": "4852651be5405343357dbc512b6d55c81826c40da772c7331a764fac4b8665ae",
+    "report_sha256": "24bd65d12611b56ae7f83ce5c87a954050084e5ffc6a45438de0ff612f075584"
+  },
+  "prior_actual": {
+    "id": 16046844815,
+    "bytes": 250574569,
+    "sha256": "7346d0c808a0c9a8b98a956509c6d598e2a11fefae731410cf21676c6d0e751d",
+    "report_sha256": "1362cdd0b7d0ddb5b4cb5fac0d07ba3df8b610651f0e16a3f5593feb4a51aa6b"
+  },
+  "independent_artifact_rehash": true,
+  "public_packs": 25,
+  "private_verified_packs": 33,
+  "public_source_observations": 4526547,
+  "private_source_observations": 5003097,
+  "source_admission_change": false,
+  "asset_sha256": {
+    "product/index.html": "c656a0641f0faa941061b31fd17f830df1ad28acde13ca27c6749d573b45d570",
+    "product/product.js": "90ca9e597054cfdad74408d4a8d381669a9920eb49eb6965f59fcef8a9fa7fca",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "product/client.css": "c32c4a2179d1bbe520a538b792d6a48321fe43da4c1bffae97be94b52018b582"
+  },
+  "runtime_files": 3762,
+  "unchanged_historical_restored_base_files": 3758,
+  "cumulative_asset_replacements": 4,
+  "new_product_asset_changes": [
+    "product/index.html",
+    "product/product.js"
+  ],
+  "test_blob": "cadcd89333a6edd8826bad2623c413e45273ef94",
+  "widths": [
+    390,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3440
+  ],
+  "layout_checks": 2536,
+  "prior_layout_checks_retained": 2533,
+  "candidate_only_injected_error_layout_checks": 3,
+  "regulatory_checks": 91,
+  "all_other_nonentry_sections_equal": true,
+  "report_exceptions": [
+    "mode",
+    "entry_checks",
+    "clinical_checks new keyboard booleans",
+    "final_catalog_checks existing candidate-only spending recovery flag"
+  ],
+  "clinical_keyboard": {
+    "dossier_categories": 5,
+    "research_fixture_categories": 1,
+    "all_seven_widths_pass": true,
+    "overflow_keyboard_motion_checked_when_present": true,
+    "original_values_csv_preserved": true
+  },
+  "pngs": {
+    "candidate": 1630,
+    "previous": 1616,
+    "common": 1616,
+    "sha256_equal": 1558,
+    "different": 58,
+    "new": 14,
+    "missing": 0,
+    "all_changed_regions_and_new_images_reviewed_reduced_scale": true,
+    "limits": "Clinical captures show vertical framing changes after added focus and scroll actions. Other changes visually minor. No demonstrated material unintended layout or value regression; not universal visual parity or comprehensive accessibility conformance."
+  },
+  "production": {
+    "guard_run": 47830591352,
+    "qualify_job": 146668116327,
+    "qualify": "SUCCESS",
+    "prepare_job": 146668334568,
+    "prepare": "queued_at_observation",
+    "actual_acceptance": false
+  },
+  "next": "Hold exact main until guarded prepare/deploy/live and independently reviewed actual screenshots, or investigate first evidenced failure. Continue existing regulatory field and source-use work only where nonoverlapping. No duplicate observations or unchanged retries."
+}
