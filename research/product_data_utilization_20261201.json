@@ -7886,5 +7886,44 @@
       "Browser candidate, complete restored runtime, guarded deployment and independent actual acceptance pending."
     ],
     "overall": "OPEN"
+  },
+  "legacy_verifier_cache_and_tablet_observation_20261208": {
+    "utc": "2026-12-08",
+    "scope": "Already deployed canonical and named legacy features plus exact 768px portfolio note. No universal route, product, source admission or fresh deployment claim.",
+    "deployed_commit": "00c05f854dcfb6ef02f795f1838adf859e898116",
+    "original_guard": {
+      "id": 48164274075,
+      "status": "failure_preserved"
+    },
+    "canonical": {
+      "run": 48164274075,
+      "artifact": 16222313925,
+      "report_sha256": "ddc55bd130b847ad881042af870dd62295589e373de5307fe3d9013fded76e07",
+      "widths": 7,
+      "layout_checks": 2709,
+      "regulatory_checks": 91
+    },
+    "legacy": {
+      "read_only_run": 48177092146,
+      "artifact": 16226256838,
+      "sha256": "54fb065475b0b412213fe47686468812dce05c07c86692ff33d527becea1da74",
+      "route_captures": 264,
+      "screenshots": 756,
+      "identical": 731,
+      "actual_304_fixture": true,
+      "original_wire_status": "unknown"
+    },
+    "tablet": {
+      "read_only_run": 48180586740,
+      "artifact": 16225338690,
+      "sha256": "f9f1ae07015e77194a08805197a2ed1de8c5aecd05887ee6472f57ca136240a4",
+      "width": 768,
+      "table_horizontal_offset_px": 206,
+      "page_vertical_offset_px": 371,
+      "notes_visually_confirmed": true,
+      "original_capture_cause": "unknown"
+    },
+    "holds_unchanged": true,
+    "next_pr": 621
   }
 }
