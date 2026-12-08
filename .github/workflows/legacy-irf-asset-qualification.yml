@@ -16,7 +16,7 @@ jobs:
   qualification:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/legacy-irf-asset-revalidation-20261208'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -133,6 +133,10 @@ jobs:
               browser.close()
           assert len(report)==8
           PY
+      - name: Run complete legacy live suite without deploying
+        run: |
+          mkdir -p "$RUNNER_TEMP/full-legacy"
+          RUNNER_TEMP="$RUNNER_TEMP/full-legacy" python scripts/verify_pages_live_visual.py
       - name: Verify existing release after read-only browser check
         if: always()
         run: |
@@ -145,5 +149,12 @@ jobs:
         with:
           name: legacy-irf-qualified-browser-cases
           path: ${{ runner.temp }}/pages-live-visual-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-full-read-only-browser-cases
+          path: ${{ runner.temp }}/full-legacy/pages-live-visual-evidence/
           if-no-files-found: warn
           retention-days: 14
