@@ -7773,5 +7773,37 @@
       "CSV assertions verified through trusted browser suite; standalone CSV artifacts not independently inspected."
     ],
     "overall": "OPEN"
+  },
+  "nursing_penalty_identity_audit_preservation_20261208": {
+    "stage": "ADMITTED_PROJECTION_AUDIT_PRESERVED_CANDIDATE",
+    "source_commit": "4647abd543adf227b190058425ece65683f27876",
+    "accepted_native_release": "ce311f4d7e0a6578ec6e792d534804cef1762f5a",
+    "source_dataset": "g6vv-u9sr",
+    "edition": "2026-10-28",
+    "checker": {
+      "path": "scripts/audit_nursing_penalty_identity_20261208.py",
+      "git_blob": "753095b6b02fc5aaa13f134cc2d72a361ff8e567"
+    },
+    "receipt": {
+      "path": "research/nursing_penalty_identity_20261208.json",
+      "git_blob": "fafe157f7bb2c7394e5aaf9dead052bcd6953142"
+    },
+    "artifact": {
+      "id": 16146832101,
+      "run": 48011274814,
+      "bytes": 65881631,
+      "sha256": "e110e152b1e3bea869d4c040b44c95ecc9a1abfb5ce7328da1bf052a2922cfb2",
+      "digest_verified_against_current_trusted_metadata": true
+    },
+    "rows": 15007,
+    "shards": 415,
+    "exact_source_ordinals": true,
+    "mixed_type_provider_date_groups": 1770,
+    "limits": [
+      "Exact byte preservation of earlier aggregate audit, not a fresh full-population execution.",
+      "Python syntax compiled; no original CSV, new admissions, Azure inventory or app changes.",
+      "No event identity, current compliance, liability or served interval inferred."
+    ],
+    "next": "Qualify preservation candidate; pursue exact authorized raw archive path and held-family publisher evidence; use source-native admitted fields only."
   }
 }
