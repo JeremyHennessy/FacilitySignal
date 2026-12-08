@@ -1644,11 +1644,11 @@ try:
             ndc.locator('select[name=nursing_context_date]').select_option(nd_date)
             ndc.locator('select[name=nursing_context_axis]').select_option(nd_axis)
             ndc.get_by_role("button",name="Apply date context",exact=True).click();ready("facility")
-            def check_date_context(family,field,date):
+            def check_date_context(family,field,date,axes=nd_axes):
                 nd_current=page.locator("#nursing-date-context[data-ready=true]")
                 nd_counts=nd_current.locator("#nursing-date-context-counts tbody tr")
-                assert nd_counts.count()==6
-                for nd_i,(nd_f,nd_k) in enumerate(nd_axes):
+                assert nd_counts.count()==len(axes)
+                for nd_i,(nd_f,nd_k) in enumerate(axes):
                     nd_idx=regmanifest["sources"][nd_f]["fields"].index(nd_k)
                     assert nd_counts.nth(nd_i).locator("td").nth(1).inner_text()==f"{sum(r[nd_idx]==date for r in regobs[nd_f]):,}"
                 nd_fields=regmanifest["sources"][family]["fields"];nd_index=nd_fields.index(field)
@@ -1674,6 +1674,26 @@ try:
                     assert [nd_out[k] for k in nd_fields]==[csv_value(v) for v in nd_original]
             check_date_context("health_citations","survey_date",nd_date)
             ndc.scroll_into_view_if_needed();capture("nursing-regulatory-date-context")
+            ndc.get_by_role("button",name="Explore reported correction dates",exact=True).click();ready("facility")
+            ndc=page.locator("#nursing-date-context[data-ready=true]")
+            correction_axes=(("health_citations","reported_correction_date"),("fire_citations","reported_correction_date"))
+            import datetime
+            def valid_correction_date(v):
+                if not isinstance(v,str):return False
+                try:return datetime.date.fromisoformat(v).isoformat()==v
+                except ValueError:return False
+            for cf,ck in correction_axes:
+                ci=regmanifest["sources"][cf]["fields"].index(ck)
+                cd=next((r[ci] for r in regobs[cf] if valid_correction_date(r[ci])),None)
+                assert cd is not None,"expected retained correction-date fixture"
+                ndc.locator('select[name=nursing_context_date]').select_option(cd)
+                ndc.locator('select[name=nursing_context_axis]').select_option(cf+":"+ck)
+                ndc.get_by_role("button",name="Apply date context",exact=True).click();ready("facility")
+                check_date_context(cf,ck,cd,correction_axes)
+                assert "nursing_context_corrections=1" in page.url
+            ndc.scroll_into_view_if_needed();capture("nursing-regulatory-correction-date-context")
+            ndc.get_by_role("button",name="Show survey and penalty date context",exact=True).click();ready("facility")
+            assert page.locator("#nursing-date-context-counts tbody tr").count()==6
             if width==1440:
                 for nd_f,nd_k in nd_axes:
                     page.goto(regurl+"&nursing_date_context=1&nursing_context_date="+nd_date+"&nursing_context_axis="+nd_f+":"+nd_k);ready("facility")

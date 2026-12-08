@@ -1,5 +1,12 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 8 UTC — #609 promoted; isolated reported correction-date candidate (overall OPEN)
+
+Expected-head merge of #609 at 5ba97aa3f3440006bdfd36527dbb0745124ded54 produced main `909d05822e86a510aec62c843008a6fc4527d918`; exact candidate-to-main compare zero differing files. Successor qualification 47980286805 / 47980286734 PASS; guarded preparation/live correctly skipped on PR. Main guard [47986705890](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47986705890) qualify PASS and prepare active at observation. Hold main pending full actual acceptance; last scoped accepted runtime remains 8660176252e2f03a2df827c244a39f90d50a6b41. Original timeout and composite evidence retained.
+
+Separate CI-P1 candidate on product/nursing-correction-date-context-20261208: optional correction-only date-context mode in existing dossier, preserving default six survey/penalty axes and all original retained row/CSV positions. Source data unchanged. Direct execution of exact extracted candidate helper passed ten synthetic assertions (default axes, date order, repeated positions, missing/invalid, before-survey, same-day, empty selection, original export values, cross-mode rejection, empty provider); executable checker included. Candidate product JS SHA256 2678ee25686387899ad87880c83f062f44c4a38ea90e4ff5270463e29ee12532; HTML SHA256 07be40e77ab9ea7224bd8269ff065dc003184560ca8ff567726eb2ee8edb9946. Browser checks extend the existing exact CSV fixture for both correction fields at all seven widths, screenshot capture and switch back to original six axes; restored runtime qualification re-pinned to candidate assets/test blob. All applicable trusted CI, independent screenshots, real data and actual production verification outstanding. No inferred remediation, new source data, storage write, or publication. Keep 24 original-field pairs and eight family holds open.
+
+
 ## December 8 UTC — #605 exact readback complete; permanent live-budget candidate (overall OPEN)
 
 Main `5d1b5f94051bf1296c0504551489b59952fe86ca`, #605 merged; all 16 changed file blob SHAs individually match qualified head `4481a6c252dc90f16657cf5e6d265813cc5e06db`. Post-merge general verification [47972144723](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/47972144723) PASS. Last scoped actual accepted runtime remains `8660176252e2f03a2df827c244a39f90d50a6b41` and composite receipt below. No active exact-main production guard observed.

@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.event.pull_request.head.ref == 'product/nursing-regulatory-date-context-20261207'
+    if: github.event.pull_request.head.ref == 'product/nursing-correction-date-context-20261208'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: node research/check_nursing_correction_date_context_20261208.mjs
       - run: python scripts/stamp_greenfield_assets.py
       - run: python -m py_compile scripts/qualify_portfolio_restored_runtime.py scripts/observe_portfolio_entry.py scripts/test_greenfield_product.py
       - run: python -m unittest discover -s tests -p test_greenfield_asset_revalidation.py -v
