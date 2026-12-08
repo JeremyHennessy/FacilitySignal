@@ -20,8 +20,68 @@
     "Profile covers source observations, not unique facilities, inspection events, complaints, infections, appeals or present status. Field use, independently qualified delivery, exact dossier projection and public admission remain separate. No source row, provider list, archive or current-state inference is included."
   ],
   "new_public_admission": 0,
-  "next": "Review original literal field use and exact single-source ordinal projection. Preserve separately the official attachment and prior direct CSV HTTP 403; do not migrate current serving until sample provenance, independent readback and controlled public admission qualify.",
+  "next": "Review candidate source-use separately; qualify this first 12 source-field pairs in native finding detail with exact independent restore and leave geography/footnote/tag version/processing and all other family holds separate.",
   "previous_gate_main": "1784133a8a567e260ad94246dbca7a53bc66a133",
+  "priority_indicator_candidate": {
+    "build": {
+      "families": {
+        "fire_citations": {
+          "bridge_digest": "17a6df35176a89e0cb74ac20c0adff3d51dbd21610820a39ef5b6f6023a620bf",
+          "rows": {
+            "verified_positional_rows": 200387
+          },
+          "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+        },
+        "health_citations": {
+          "bridge_digest": "445de8b7605f8951173fcadc0f58c30fcf95f42a559091f12671e9088f8ec8d8",
+          "rows": {
+            "verified_positional_rows": 418682
+          },
+          "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
+        }
+      },
+      "mode": "source_ordinal_read_only_no_admission",
+      "offline_candidate": {
+        "manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+        "shards": 415,
+        "total_shard_bytes": 20986772
+      },
+      "pack_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "shards_verified": 415
+    },
+    "literal_fields": [
+      "Inspection Cycle",
+      "Standard Deficiency",
+      "Complaint Deficiency",
+      "Infection Control Inspection Deficiency",
+      "Citation under IDR",
+      "Citation under IIDR"
+    ],
+    "qualification": "Exact original row ordinal and six original field literals. Two independent directions: restore existing archive importer order and directly reconstruct every canonical row from independently selected original ordinal. No selected-identical canonical rows within a provider/family.",
+    "readback": {
+      "azure_writes": 0,
+      "families": {
+        "fire_citations": {
+          "verified_cells_including_ordinal": 1402709,
+          "verified_rows": 200387
+        },
+        "health_citations": {
+          "verified_cells_including_ordinal": 2930774,
+          "verified_rows": 418682
+        }
+      },
+      "manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "new_public_admission": 0,
+      "shards": 415,
+      "status": "INDEPENDENT_READBACK_PASSED_OFFLINE_NOT_ADMITTED"
+    },
+    "rules": [
+      "Both standard and complaint flags can be Y on one source row. Keep the row once and preserve both indicators; neither flag is a number of complaints or distinct surveys.",
+      "The cycle is edition-relative. The IDR and IIDR flags are reported October evidence, not present dispute, review outcome or rating treatment.",
+      "No address, provider name, survey narrative, raw data or private data files are in this commit. No Blob write and no public admission."
+    ],
+    "state": "INDEPENDENT_OFFLINE_READBACK_PASS_NOT_ADMITTED"
+  },
   "publication_authorized": false,
   "publisher_manifest_sha256": "36b1a9b3965cfe97b9b990d5d6fff924ac1e7ea1d28f9798e8a5188a40136049",
   "publisher_manifest_verified": true,
