@@ -7651,5 +7651,46 @@
       "Reported correction dates are not verified remediation, revisits or current compliance."
     ],
     "overall": "OPEN"
+  },
+  "nursing_payment_denial_date_context_candidate_20261208": {
+    "stage": "NATIVE_ISOLATED_CANDIDATE_SYNTHETIC_PASS_NOT_QUALIFIED",
+    "as_of": "2026-12-08",
+    "base": "f813d6cf7011926639967e7a092e05e480a8d013",
+    "source": {
+      "dataset": "g6vv-u9sr",
+      "edition": "2026-10-28",
+      "source_sha256": "5b2be235e7cfbba04d3a6fb6441b2634aa43d309f4cb61cd247410211207cd01",
+      "manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "historical_audit": {
+        "artifact": 16146832101,
+        "artifact_sha256": "e110e152b1e3bea869d4c040b44c95ecc9a1abfb5ce7328da1bf052a2922cfb2",
+        "rows": 15007,
+        "fines": 12638,
+        "payment_denials": 2369,
+        "denial_start_vs_penalty": {
+          "after": 2355,
+          "before": 3,
+          "same": 11
+        },
+        "mixed_type_provider_date_groups": 1770,
+        "artifact_metadata_confirmed": true,
+        "fresh_rerun": false
+      }
+    },
+    "field": "reported_payment_denial_start",
+    "route": "facility / nursing-date-context",
+    "query": "nursing_context_denials=1",
+    "export": "facilitysignal-nursing-date-context.csv",
+    "candidate": {
+      "js_sha256": "e157e2222b7709a1604b15ab047ab1e79780c78b0cb599af4afa80be85b8aeb0",
+      "html_sha256": "f8f307803d6ecb3fe919ef4418d56ccb62a9fbea21d5a2e6355b12a92692308f",
+      "test_git_blob": "2f77c4c43ae90861696a8a5de15f12c3845d7f5b",
+      "synthetic_assertions": 16
+    },
+    "limits": [
+      "No new data admission or fresh Azure inventory",
+      "Historical observations, not served intervals, liability or current compliance",
+      "Full candidate, independent screenshot review and actual production acceptance outstanding"
+    ]
   }
 }
