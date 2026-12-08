@@ -7870,5 +7870,21 @@
       "No row-level output or extraction, network or storage write. Local synthetic fixtures only; trusted CI qualification pending."
     ],
     "next": "Obtain authorized October 28 archive and manifest through normal publisher interface or publisher-confirmed path. Run offline checker, verify manifest membership separately, then qualify exact original values and field use; do not repeat prior HTTP403."
+  },
+  "nursing_portfolio_enforcement_candidate_20261208": {
+    "stage": "NATIVE_PORTFOLIO_CANDIDATE",
+    "pr": 616,
+    "scope": "Opt-in enforcement evidence for saved exact nursing source records in the selected portfolio jurisdiction/category; fines, payment denials, other rows, latest usable reported penalty date, scoped dossier links and two dedicated CSV exports.",
+    "source_dataset": "g6vv-u9sr",
+    "edition": "2026-10-28",
+    "association": "exact_ccn_state",
+    "source_sha256": "5b2be235e7cfbba04d3a6fb6441b2634aa43d309f4cb61cd247410211207cd01",
+    "pack_manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "limitations": [
+      "No new publication scope or acquisition. Preserve explicit unavailable and no-match states, source ordinals and original values.",
+      "No distinct event, liability, served denial period or compliance inference. Unchanged existing exports and storage.",
+      "Browser candidate, complete restored runtime, guarded deployment and independent actual acceptance pending."
+    ],
+    "overall": "OPEN"
   }
 }

@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 8 UTC — saved nursing enforcement report candidate (#616; overall OPEN)
+
+[PR #616](https://github.com/JeremyHennessy/FacilitySignal/pull/616) connects My portfolio → portfolio evidence → historical nursing enforcement → exact penalty dossier → the same scoped report. Reviewed main `1784133a8a567e260ad94246dbca7a53bc66a133`; scoped production baseline remains `ce311f4d7e0a6578ec6e792d534804cef1762f5a`. Source `g6vv-u9sr`, edition 2026-10-28, previously admitted exact CCN and reported state only. Counts distinguish fines, denials and other rows; a separate CSV retains original source ordinals and fields, while a summary CSV preserves explicit coverage and exact source pins. Legacy exports and storage are unchanged. No new source intake or Azure changes.
+
+Local asset/syntax, exact-bucket/missingness and 38 regulatory/deployment and browser-contract unit checks passed. Candidate includes seven-width native route, scoped return and source-row CSV tests, plus a corrupt-shard control. Reuse the existing exact restored-runtime workflow and frozen source pack. Remote candidate, full restored, independent screenshot review, deployed ordinary and UTM/warm-cache and legacy actual acceptance remain pending. Do not promote during another exact-main guard. Do not infer unique events, outstanding liability, served intervals or compliance. Continue #615 original-field recovery and the eight source admission holds separately.
+
 ## December 8 UTC — exact original nursing archive member verification gate (overall OPEN)
 
 Main d9907df654e4922f3982f70144c2d55b058c290d includes merged #614; post-merge verification 48083402519 SUCCESS. #605 already merged at 5d1b5f94051bf1296c0504551489b59952fe86ca; no competing priority plan. Latest scoped accepted production ce311f4d7e0a6578ec6e792d534804cef1762f5a / guard 48051637771 remains recovery. No active exact-main guard observed in main push runs.
