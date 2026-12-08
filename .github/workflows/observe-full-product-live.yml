@@ -38,7 +38,7 @@ jobs:
           test "$(git hash-object scripts/verify_pages_live_visual.py)" = 1dd43d7e0026b2668a681002feabfb86d55d951b
           MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
           test -n "$MANIFEST"
-          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = 509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = c6e6e105453d1ba37561f05030a5ed8eb058d87b2acfdcaa5d7f53816c3bbc26
           python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 72679bb01e9dcde0a15c835b40f638adc16a2b1f018ef481a6ba22c5e776cf34
       - run: python -m playwright install --with-deps chromium
       - name: Complete original four-width legacy checks only
