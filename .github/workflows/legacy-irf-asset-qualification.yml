@@ -1,0 +1,75 @@
+name: FacilitySignal focused legacy IRF browser qualification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/verify_pages_live_visual.py
+      - tests/test_legacy_irf_asset_revalidation.py
+      - .github/workflows/legacy-irf-asset-qualification.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facilitysignal-legacy-irf-asset-qualification
+  cancel-in-progress: false
+jobs:
+  qualification:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/legacy-irf-asset-revalidation-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_legacy_irf_asset_revalidation.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: regulatory-pages-preparation-evidence
+          run-id: 48164274075
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/existing-release
+      - name: Verify existing release before read-only browser check
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "00c05f854dcfb6ef02f795f1838adf859e898116"
+          MANIFEST="$RUNNER_TEMP/existing-release/regulatory-pages-manifest.json"
+          echo "7246f0ad195e951e49b7434e1d7a9b864430468069ed06b0f7c4ffec5c3405e3  $MANIFEST" | sha256sum -c
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 896f13aed6c264fcd11462a5ce659fe5a1adc5c07b3cb1f0bd1dfe21041b3fb1
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Exercise legacy IRF ordinary and UTM entries with warm bodies
+        run: |
+          python - <<'PY'
+          import json,os
+          from scripts import verify_pages_live_visual as case
+          report=[]
+          with case.sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width in (390,768,1024,1440):
+                  for query in ("","?utm_source=chatgpt.com"):
+                      ctx=browser.new_context(viewport={"width":width,"height":900})
+                      try:
+                          report.append(case.irf_ordinary_entry(ctx,case.PUBLIC_URL,width,query))
+                      finally:
+                          ctx.close()
+                          (case.OUT/"focused-irf-report.json").write_text(json.dumps({"scope":"legacy IRF only; not production acceptance","tested_revision":os.environ["GITHUB_SHA"],"cases":report},indent=2)+"\n")
+              browser.close()
+          assert len(report)==8
+          PY
+      - name: Verify existing release after read-only browser check
+        if: always()
+        run: |
+          set -euo pipefail
+          MANIFEST="$RUNNER_TEMP/existing-release/regulatory-pages-manifest.json"
+          echo "7246f0ad195e951e49b7434e1d7a9b864430468069ed06b0f7c4ffec5c3405e3  $MANIFEST" | sha256sum -c
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 896f13aed6c264fcd11462a5ce659fe5a1adc5c07b3cb1f0bd1dfe21041b3fb1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-irf-qualified-browser-cases
+          path: ${{ runner.temp }}/pages-live-visual-evidence/
+          if-no-files-found: warn
+          retention-days: 14
