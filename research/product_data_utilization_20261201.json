@@ -7805,5 +7805,70 @@
       "No event identity, current compliance, liability or served interval inferred."
     ],
     "next": "Qualify preservation candidate; pursue exact authorized raw archive path and held-family publisher evidence; use source-native admitted fields only."
+  },
+  "nursing_archive_exact_member_gate_20261208": {
+    "stage": "RAW_RECOVERY_GATE_SYNTHETIC_PASS_CANDIDATE",
+    "reviewed_main": "d9907df654e4922f3982f70144c2d55b058c290d",
+    "accepted_production": "ce311f4d7e0a6578ec6e792d534804cef1762f5a",
+    "prior_audit_preservation": {
+      "pr": 614,
+      "merged": "d9907df654e4922f3982f70144c2d55b058c290d",
+      "post_merge_run": 48083402519,
+      "conclusion": "success"
+    },
+    "priority_reset": {
+      "pr": 605,
+      "merged": "5d1b5f94051bf1296c0504551489b59952fe86ca"
+    },
+    "source_pins": [
+      {
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "edition": "2026-10-28",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "source_bytes": 165372053,
+        "rows": 418682
+      },
+      {
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "edition": "2026-10-28",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "source_bytes": 69355711,
+        "rows": 200387
+      }
+    ],
+    "profile": {
+      "path": "research/care_compare_citations_raw_field_profiles_20261126.json",
+      "git_blob": "cd719426e681d6c90173727e6b11766a712960dd"
+    },
+    "lock": {
+      "path": "research/snapshot_release_20261125.json",
+      "git_blob": "9162fbdcc3ee591b63429df3279cdf11a8ddf125"
+    },
+    "checker": {
+      "path": "scripts/verify_nursing_archive_members.py",
+      "git_blob": "189e6f48f8d705794019bf20e61aa7c067a591c9",
+      "sha256": "e532b66db9e8eecd1c3f573838dc2de056569e1146901662dcecfbb509034107"
+    },
+    "test": {
+      "path": "scripts/test_verify_nursing_archive_members.py",
+      "git_blob": "bfba9aeed0e6163a92c9c227925bc211508ed1cb",
+      "sha256": "964b33f75846e781626e2ebee4a290c7994878254a10092990ca532c98ecc569",
+      "local_result": "PASS",
+      "positive_cases": 1,
+      "rejected_synthetic_cases": 7
+    },
+    "source_rows": 619069,
+    "omitted_field_pairs": 24,
+    "recovered_pairs": 0,
+    "held_families": 8,
+    "archive_listing": "https://data.cms.gov/provider-data/archived-data/nursing-homes",
+    "limitations": [
+      "Exact member name/byte/schema/row and blank count gate only. No archive acquired, no publisher manifest verification, no field admission, no new Azure inventory, no application change.",
+      "Different names or different digest fail closed and require separate documented edition review; do not assume archive unavailable from this.",
+      "No row-level output or extraction, network or storage write. Local synthetic fixtures only; trusted CI qualification pending."
+    ],
+    "next": "Obtain authorized October 28 archive and manifest through normal publisher interface or publisher-confirmed path. Run offline checker, verify manifest membership separately, then qualify exact original values and field use; do not repeat prior HTTP403."
   }
 }
