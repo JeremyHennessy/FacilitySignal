@@ -15,59 +15,45 @@ jobs:
   observe:
     if: github.event.pull_request.head.ref == 'diagnostic/vha-national-catalog-readiness-20261204'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: ebfb17364fbdf2c8b6bec3c1bcf5ee88d3bf2390
-          path: exact-release-source
+          ref: 8660176252e2f03a2df827c244a39f90d50a6b41
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
-      - name: Verify exact original legacy action extraction
-        run: |
-          python -m py_compile scripts/observe_legacy_hha_table_exact.py
-          python - <<'PY'
-          from pathlib import Path
-          from scripts.observe_legacy_hha_table_exact import original_actions
-          raw=Path("exact-release-source/scripts/verify_pages_live_visual.py").read_bytes()
-          original_actions(raw)
-          try: original_actions(raw+b"\n# drift")
-          except ValueError: pass
-          else: raise AssertionError("source drift was accepted")
-          PY
-      - uses: actions/download-artifact@v4
-        with:
-          name: github-pages
-          run-id: 47904201512
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/full-live-sealed-artifact
       - uses: actions/download-artifact@v4
         with:
           name: regulatory-pages-preparation-evidence
-          run-id: 47904201512
+          run-id: 47936424634
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/full-live-prepared
-      - name: Exact deployed provenance and all 25 manifest bytes
-        working-directory: exact-release-source
+      - name: Verify exact source and deployed provenance before legacy checks
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 8660176252e2f03a2df827c244a39f90d50a6b41
+          test "$(git hash-object scripts/verify_pages_live_visual.py)" = 1dd43d7e0026b2668a681002feabfb86d55d951b
+          MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
+          test -n "$MANIFEST"
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = 509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 72679bb01e9dcde0a15c835b40f638adc16a2b1f018ef481a6ba22c5e776cf34
+      - run: python -m playwright install --with-deps chromium
+      - name: Complete original four-width legacy checks only
+        env:
+          GITHUB_SHA: 8660176252e2f03a2df827c244a39f90d50a6b41
+        run: python scripts/verify_pages_live_visual.py
+      - name: Verify deployed provenance still matches after legacy checks
         run: |
           set -euo pipefail
           MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
-          test -n "$MANIFEST"
-          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = eb9f30b02922c528f759054c22dd929fcd3809a12bbfa4efeab1ad33b5197772
-          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 34ed360c8377cedc22cace6c74ebb972d5c163b778ce384bb7714af0077f2ef6
-      - run: python -m playwright install --with-deps chromium
-      - name: Exact HHA fixture and visible evidence table diagnostics
-        run: python -m scripts.observe_legacy_hha_table_exact --sealed "$RUNNER_TEMP/full-live-sealed-artifact/artifact.tar" --source exact-release-source --out "$RUNNER_TEMP/legacy-hha-exact"
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 72679bb01e9dcde0a15c835b40f638adc16a2b1f018ef481a6ba22c5e776cf34
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: instrumented-legacy-hha-evidence
-          path: ${{ runner.temp }}/legacy-hha-exact/
-          if-no-files-found: warn
+          name: instrumented-legacy-completion-evidence
+          path: ${{ runner.temp }}/pages-live-visual-evidence/
+          if-no-files-found: error
           retention-days: 30
