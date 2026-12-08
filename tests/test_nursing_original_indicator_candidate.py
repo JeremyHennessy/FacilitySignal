@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 from scripts.build_nursing_original_indicator_candidate import checked_literals
-from scripts.verify_nursing_original_indicator_candidate import FIELDS, verify_row
+from scripts.verify_nursing_original_indicator_candidate import FIELDS, verify_row, digest, verify_candidate_manifest
 
 
 class OriginalIndicatorContract(unittest.TestCase):
@@ -14,6 +15,14 @@ class OriginalIndicatorContract(unittest.TestCase):
         self.current=["2026-10-02","Health","F101","Fixture","Generic test wording","G",
                       "Deficient, Provider has plan of correction","source_reports_plan",None,"blank"]
         self.row=[45,"2","Y","Y","N","N","Y"]
+
+    def test_manifest_byte_pin_rejects_semantically_equal_reencoding(self):
+        raw=b'{"published":false}'
+        with patch("scripts.verify_nursing_original_indicator_candidate.CANDIDATE_PIN",digest(raw)):
+            self.assertEqual(verify_candidate_manifest(raw),{"published":False})
+            for changed in (raw+b"\n",b'{"published":true}'):
+                with self.subTest(changed=changed),self.assertRaisesRegex(ValueError,"candidate manifest changed"):
+                    verify_candidate_manifest(changed)
 
     def test_nonexclusive_indicators_and_literal_no_preserved(self):
         self.assertEqual(list(checked_literals(self.original)),self.row[1:])

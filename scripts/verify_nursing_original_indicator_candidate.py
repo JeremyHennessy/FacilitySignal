@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/"web/cms-nursing-regulatory"
 BASE_PIN="509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948"
 ARCHIVE_PIN="b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28"
+CANDIDATE_PIN="6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774"
 CUT=date(2026,10,28)
 MEMBERS={
  "health_citations":("r5ix-sfxw_2026-10-01_NH_HealthCitations_Oct2026.csv","15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",418682),
@@ -27,6 +28,11 @@ def demand(v,message):
     if not v: raise ValueError(message)
 
 def digest(b):return hashlib.sha256(b).hexdigest()
+
+def verify_candidate_manifest(raw):
+    # The October companion is immutable; structural validation alone is not a byte pin.
+    demand(digest(raw)==CANDIDATE_PIN,"candidate manifest changed")
+    return json.loads(raw)
 
 def raw_rows(archive, member, pin, count):
     with archive.open(member) as f:
@@ -71,7 +77,7 @@ def readback(archive_path,candidate):
     old_raw=(BASE/"manifest.json").read_bytes()
     demand(digest(old_raw)==BASE_PIN,"base pack changed")
     old=json.loads(old_raw)
-    mraw=(candidate/"manifest.json").read_bytes(); m=json.loads(mraw)
+    mraw=(candidate/"manifest.json").read_bytes(); m=verify_candidate_manifest(mraw)
     directory=(ROOT/"web/public-directory/nursing.json").read_bytes()
     demand(digest(directory)==m.get("directory_sha256")==old["directory_sha256"],"directory changed")
     states={r["ccn"]:r["state"] for r in json.loads(directory)["records"]}

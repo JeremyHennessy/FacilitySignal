@@ -8523,5 +8523,32 @@
     ],
     "next": "Qualify exact field use, verify immutable authorized source and companion delivery/readback, then native dossier/filter/bookmark/CSV using exact source ordinals. Preserve historical blocked entries as historical evidence.",
     "overall": "OPEN"
+  },
+  "nursing_original_indicator_exact_manifest_gate_20261208": {
+    "stage": "EXACT_COMPANION_MANIFEST_PIN_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "00c05f854dcfb6ef02f795f1838adf859e898116",
+    "reviewed_candidate": "e2600daceae04ef17bf218872eb574eb079c0221",
+    "prior_ci": {
+      "run": 48154240390,
+      "conclusion": "success"
+    },
+    "active_guard": {
+      "run": 48164274075,
+      "stage": "qualify success; prepare restored-runtime browser qualification active"
+    },
+    "companion_manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+    "receipt_path": "research/nursing_archive_member_readback_20261208.json",
+    "scope": "The independent ordinal verifier previously returned its manifest digest without requiring the exact expected companion digest. Non-pinned manifest metadata or re-encoding was not rejected on that basis alone. Require the already recorded immutable October companion manifest before parsing, without changing producer, source rows, scope or existing row/shard checks.",
+    "test": "Synthetic valid pinned manifest plus rejection of semantically identical re-encoding and changed publication flag; successor CI pending.",
+    "publisher_context": {
+      "october_health_url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw?conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B0%5D%5Bvalue%5D=335513",
+      "october_health_rows": 418682,
+      "december_health_url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw?ccn=395430&date=2024-08-27",
+      "december_health_rows": 418221,
+      "comparison": "Newer edition is separate; do not use it to replace the exact October bytes. CMS public-data reuse guidance does not override internal admission gates."
+    },
+    "limits": "No new source acquisition, raw-byte reprocessing, Azure writes, publication or native change. No independent full-runtime test here. All eight separate family holds remain.",
+    "next": "After exact-head CI and main release acceptance, independently reprocess the exact authorized archive and companion using the pinned gate, confirm field-specific reuse/privacy and stage existing immutable Azure delivery/readback before native admission.",
+    "overall": "OPEN"
   }
 }
