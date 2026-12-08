@@ -1,0 +1,20 @@
+name: FacilitySignal Iowa elevator permit publisher qualification
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_iowa_elevator_permits.py
+      - .github/workflows/qualify-iowa-elevator-permits.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m scripts.qualify_iowa_elevator_permits
