@@ -1,0 +1,92 @@
+{
+  "artifact_id": 16146832101,
+  "artifact_sha256": "e110e152b1e3bea869d4c040b44c95ecc9a1abfb5ce7328da1bf052a2922cfb2",
+  "denial_start_relative_to_penalty_date": {
+    "after": 2355,
+    "before": 3,
+    "same": 11
+  },
+  "exact_duplicate_payload_groups_excluding_ordinal": 0,
+  "exact_duplicate_payload_rows_excluding_ordinal": 0,
+  "field_states_by_type": {
+    "Fine": {
+      "fine_id:present": 12638,
+      "penalty_date:present": 12638,
+      "penalty_type:present": 12638,
+      "processing_date:present": 12638,
+      "reported_denial_days:null": 12638,
+      "reported_fine_usd:present": 12638,
+      "reported_payment_denial_start:null": 12638,
+      "source_ordinal:present": 12638
+    },
+    "Payment Denial": {
+      "fine_id:null": 2369,
+      "penalty_date:present": 2369,
+      "penalty_type:present": 2369,
+      "processing_date:present": 2369,
+      "reported_denial_days:present": 2369,
+      "reported_fine_usd:null": 2369,
+      "reported_payment_denial_start:present": 2369,
+      "source_ordinal:present": 2369
+    }
+  },
+  "fine_id_distinct_literals": 12638,
+  "fine_id_present_rows": 12638,
+  "fine_id_repeated_groups": 0,
+  "fine_id_repeated_groups_multiple_amounts": 0,
+  "fine_id_repeated_groups_multiple_dates": 0,
+  "fine_id_repeated_groups_multiple_providers": 0,
+  "fine_id_repeated_rows": 0,
+  "limitations": [
+    "All counts describe one already-admitted historical projection; not original raw CSV or current inventory.",
+    "Preserve all source ordinals and literal fields. Neither shared date nor repeated fine ID proves event identity; do not infer unique penalties, outstanding liability, served denial intervals or current compliance.",
+    "No new acquisition, source admission, Azure writes or UI change."
+  ],
+  "manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "penalty_date_relative_to_processing_by_type": {
+    "Fine": {
+      "before": 12638
+    },
+    "Payment Denial": {
+      "before": 2369
+    }
+  },
+  "provider_directory_records": 14686,
+  "provider_penalty_date_groups": 12416,
+  "provider_penalty_date_groups_mixed_type": 1770,
+  "provider_penalty_date_groups_multiple_rows": 2318,
+  "provider_penalty_date_mixed_type_rows": 3734,
+  "providers_with_penalty_by_type": {
+    "Fine": 6468,
+    "Payment Denial": 1848
+  },
+  "reported_denial_days": {
+    "positive": 2369
+  },
+  "rows_by_type": {
+    "Fine": 12638,
+    "Payment Denial": 2369
+  },
+  "run": 48011274814,
+  "shards_verified": 415,
+  "source": {
+    "dataset": "g6vv-u9sr",
+    "fields": [
+      "source_ordinal",
+      "penalty_date",
+      "penalty_type",
+      "fine_id",
+      "reported_fine_usd",
+      "reported_payment_denial_start",
+      "reported_denial_days",
+      "processing_date"
+    ],
+    "linkage": "exact_ccn_state",
+    "release": "2026-10-28",
+    "source_rows": 15007,
+    "source_sha256": "5b2be235e7cfbba04d3a6fb6441b2634aa43d309f4cb61cd247410211207cd01"
+  },
+  "source_commit": "4647abd543adf227b190058425ece65683f27876",
+  "source_ordinal_complete_unique": true,
+  "status": "ADMITTED_PENALTY_IDENTITY_AND_DATE_CONTEXT_AUDITED_NOT_EVENT_LINKED"
+}
