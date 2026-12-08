@@ -2233,13 +2233,24 @@ async function catalogASCManifest(signal){
  need(x.dataset_id==="4jcv-atw7"&&x.edition==="2026-11-12"&&x.source_sha256==="1b3dd72de9e291b7b73845119499b62a8dfb09d8bc4243a6d6c78568a7635b14"&&x.fields.length===46&&x.fields.every((f,i)=>f.ordinal===(i<2?i+1:i+2)&&typeof f.field==="string"&&f.field!=="NPI")&&new Set(x.fields.map(f=>f.field)).size===46&&x.withheld_fields.join("|")==="NPI"&&q.rows===5786&&q.public_fields===46&&q.distinct_reported_provider_keys===5686&&q.association_states.asc_directory_not_qualified===5784&&q.association_states.unqualified_reported_key===2&&q.public_projection_sha256==="78e815f88e123e7fc9a6cc980ae392f5c1b21cbd6502ed40b31dd1d6ecb23cd0","ASC facility source population");
  need(Object.entries(m.shards).every(([name,p])=>p.dataset===k&&name===k+"-"+p.group&&/^unmatched-(?:[A-Z]{2}|unqualified)$/.test(p.group)&&Number.isSafeInteger(p.rows)&&p.rows>0&&/^[a-f0-9]{64}$/.test(p.sha256))&&Object.values(m.shards).reduce((n,p)=>n+p.rows,0)===5786,"ASC facility shard grain");return m
 }
-async function catalogRows(m,k,state,signal,by=new Map(),matchedOnly=false){
+async function catalogRows(m,k,state,signal,by=new Map(),matchedOnly=false,onProgress=null){
  const src=m.sources[k],fields=src.fields.length,pop=m.summary[k].rows,pins=Object.entries(m.shards).filter(([,p])=>p.dataset===k&&(!catalogFacility(k)||((!state||p.group.endsWith("-"+state))&&(!matchedOnly||p.group.startsWith("matched-")))));
- const pieces=await Promise.all(pins.map(async([name,p])=>{
+ const readShard=async([name,p])=>{
  const x=await exact((catalogASC(k)?catalogASCRoot:catalogRoot)+"shards/"+name+".json",p.sha256,signal),d=x.dictionary;
  need(x.format_version===1&&x.dataset===k&&x.group===p.group&&x.source_sha256===src.source_sha256&&Array.isArray(d)&&d.every(v=>typeof v==="string")&&new Set(d).size===d.length&&Array.isArray(x.rows)&&x.rows.length===p.rows,"ASC/IPF shard contract");
  let previous=0;const used=new Set(),rows=x.rows.map(row=>{need(Array.isArray(row)&&row.length===fields+1&&Number.isSafeInteger(row[0])&&row[0]>previous&&row[0]<=pop&&row.slice(1).every(i=>Number.isInteger(i)&&i>=0&&i<d.length),"ASC/IPF source row");previous=row[0];row.slice(1).forEach(i=>used.add(i));const v=row.slice(1).map(i=>d[i]);if(catalogProvider(k))need(catalogValue(m,k,v,"State").trim().toUpperCase()===p.group.slice(-2)&&by.has(catalogKey(m,k,v))===p.group.startsWith("matched-") ,"ASC/IPF association contract");if(catalogASC(k)){const st=catalogValue(m,k,v,"State").trim().toUpperCase();need(p.group==="unmatched-"+(/^[A-Z]{2}$/.test(st)?st:"unqualified"),"ASC source-only jurisdiction contract")}return [row[0],v,p.group]});need(used.size===d.length,"ASC/IPF dictionary parity");return rows
- }));
+ };
+ const pieces=[];
+ // The national ASC projection contains 54 separately pinned assets. Bound
+ // fan-out independently of the browser's connection scheduling; validate all
+ // shards before exposing a complete population, search or export.
+ const width=catalogASC(k)?8:Math.max(1,pins.length);
+ for(let i=0;i<pins.length;i+=width){
+  signal.throwIfAborted();
+  const batch=await Promise.all(pins.slice(i,i+width).map(readShard));
+  signal.throwIfAborted();pieces.push(...batch);
+  if(onProgress)onProgress(pieces.length,pins.length);
+ }
  const all=pieces.flat().sort((a,b)=>a[0]-b[0]);need(new Set(all.map(x=>x[0])).size===all.length,"Duplicate ASC/IPF source ordinal");if(catalogASC(k)&&!state&&!matchedOnly)need(all.length===pop&&all.every((x,i)=>x[0]===i+1),"ASC facility full source ordinal parity");return !catalogFacility(k)&&state&&src.fields.some(f=>f.field==="State")?all.filter(x=>catalogValue(m,k,x[1],"State")===state):all
 }
 function catalogExport(m,k,rows){const s=m.sources[k];csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields.map(f=>f.field)],...rows.map(([o,v])=>[s.edition,s.dataset_id,s.source_sha256,o,...v])])}
@@ -2261,7 +2272,11 @@ async function catalogResearch(p,signal,epoch){
  const k=p.kind||"catalog-ipf-facility",state=p.state||"",q=p.q||"";need(Object.hasOwn(catalogLabels,k)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid ASC/IPF scope");
  app.append(pagehead("Discover / CMS ASC and psychiatric quality","Research ASC and psychiatric quality",catalogScope));
  const form=add(node("form","filterbar"),field("Publisher dataset","kind",k,Object.entries(catalogLabels)),field("Jurisdiction","state",state,stateOpts()),node("button",null,"Open ASC/IPF dataset"));form.addEventListener("submit",e=>{e.preventDefault();set("hospital-catalog-quality",Object.fromEntries(new FormData(form)))});app.append(panel("Choose source dataset",form,node("p","small","National ASC benchmarks are not jurisdiction-filtered; facility and benchmark records remain separate.")));
- const m=await (catalogASC(k)?catalogASCManifest(signal):catalogManifest(signal)),dirs=catalogProvider(k)?await directory("hospital",signal):[],by=new Map(dirs.map(x=>[x.state+":"+x.ccn,x])),rows=await catalogRows(m,k,state,signal,by);if(epoch!==serial||signal.aborted)return;const sec=panel(catalogLabels[k],facts([["Complete source population",n(m.summary[k].rows)],[catalogASC(k)?"Qualified source fields":"Original source fields",m.sources[k].fields.length],...(catalogASC(k)?[["Withheld fields","1 — NPI"],["Directory associations","None — ASC identity not qualified"]]:[]),["Source edition",m.sources[k].edition],["Dataset ID",m.sources[k].dataset_id]]));app.append(sec);catalogTable(sec,m,k,rows,{query:q,by})
+ const progress=catalogASC(k)?node("p","notice","Checking the pinned CMS source edition…"):null;
+ if(progress){progress.id="catalog-asc-loading";progress.setAttribute("role","status");app.append(progress);}
+ const m=await (catalogASC(k)?catalogASCManifest(signal):catalogManifest(signal)),dirs=catalogProvider(k)?await directory("hospital",signal):[],by=new Map(dirs.map(x=>[x.state+":"+x.ccn,x])),rows=await catalogRows(m,k,state,signal,by,false,progress?(done,total)=>{if(epoch===serial&&!signal.aborted)progress.textContent="Verified "+done+" of "+total+" CMS source files."}:null);if(epoch!==serial||signal.aborted)return;
+ if(progress)progress.remove();
+ const sec=panel(catalogLabels[k],facts([["Complete source population",n(m.summary[k].rows)],[catalogASC(k)?"Qualified source fields":"Original source fields",m.sources[k].fields.length],...(catalogASC(k)?[["Withheld fields","1 — NPI"],["Directory associations","None — ASC identity not qualified"]]:[]),["Source edition",m.sources[k].edition],["Dataset ID",m.sources[k].dataset_id]]));app.append(sec);catalogTable(sec,m,k,rows,{query:q,by});sec.dataset.catalogKind=k
 }
 /* Final current CMS hospital catalog — exact independent delivery candidates, separate source grains. */
 const finalCatalogPacks={"structured":["cms-hospital-remaining-structured/","29cc4cce39e7a4f1a10c07d00b58473cf9e208f2ba6b787f927134b3fff93c0c",128],"vha":["cms-hospital-remaining-vha/","000c5443bbf2af551f2eb8b44b09d804b65a89bb46e20827f5287643ef1c85f3",147],"updates":["cms-update-cells/","fffb459ebdd90f0846f2f787e47cf1701dc797b3a8399461cc92fdf2d573ee0d",1]};

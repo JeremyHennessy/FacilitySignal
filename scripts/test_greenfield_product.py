@@ -3097,7 +3097,32 @@ try:
                     assert cells.nth(i).locator("td").nth(1).inner_text().split()==(v or "Not reported (blank)").split()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             for k,expected in crows.items():
-                page.goto(BASE+"#hospital-catalog-quality?"+urlencode({"kind":k}));ready("hospital-catalog-quality")
+                if k==asck:
+                    delivery=[]
+                    def asc_response(response):
+                        if "/cms-held-factual-asc/" in response.url and response.status>=400:
+                            delivery.append((response.url.rsplit("/",1)[-1].split("?")[0],response.status))
+                    def asc_failure(request):
+                        if "/cms-held-factual-asc/" in request.url:
+                            delivery.append((request.url.rsplit("/",1)[-1].split("?")[0],request.failure))
+                    page.on("response",asc_response)
+                    page.on("requestfailed",asc_failure)
+                    try:
+                        page.goto(BASE+"#hospital-catalog-quality?"+urlencode({"kind":k}))
+                        page.locator(f'main section[data-catalog-kind="{k}"],main[data-ready="error"]').first.wait_for(timeout=30000)
+                        if page.locator('main[data-ready="error"]').count():
+                            raise AssertionError("ASC source view failed closed")
+                        ready("hospital-catalog-quality")
+                    except Exception as exc:
+                        capture("catalog-asc-facility-unready")
+                        state=page.locator("main").get_attribute("data-ready")
+                        visible=page.locator("main .error, #catalog-asc-loading").all_text_contents()
+                        raise AssertionError(f"ASC facility verification at width {width}; ready={state}; detail={visible}; delivery={delivery[-12:]}") from exc
+                    finally:
+                        page.remove_listener("response",asc_response)
+                        page.remove_listener("requestfailed",asc_failure)
+                else:
+                    page.goto(BASE+"#hospital-catalog-quality?"+urlencode({"kind":k}));ready("hospital-catalog-quality")
                 result=page.locator("#catalog-research-results")
                 assert result.locator("tbody tr").count()==min(25,len(expected))
                 if k!=ck:assert result.locator("a[href^='#facility']").count()==0
