@@ -7462,5 +7462,65 @@
     "corrected_observer_head": "89c5b03f600b3117b395b64ab9392f8f5be1f0c0",
     "overall": "OPEN",
     "next": "Verify successor observer and independently inspect exact legacy evidence; no main promotion before acceptance."
+  },
+  "nursing_date_context_legacy_composite_actual_20261208": {
+    "stage": "LIVE_ACCEPTED_SCOPED_COMPOSITE",
+    "source_commit": "8660176252e2f03a2df827c244a39f90d50a6b41",
+    "original_guard": 47936424634,
+    "original_guard_live": "cancelled",
+    "failed_observer": 47955176949,
+    "observer_run": 47955417287,
+    "observer_job": 147104019374,
+    "observer_report_revision": "ff2135fab9e2ab8ea5188acb86f3029d71b1a39d",
+    "observer_report_revision_kind": "synthetic PR merge, diagnostic files only; exact deployed checkout and pre/post marker verified",
+    "artifacts": [
+      {
+        "id": 16114430356,
+        "bytes": 260784859,
+        "sha256": "4a8eecacdc547223e733c742168d95818b64fcf00eec3ea30a37231f7cd54787"
+      },
+      {
+        "id": 16115232546,
+        "bytes": 226977627,
+        "sha256": "40c78988070b5a2abd887e21837c3ee6ceffb8d139a2a426c4513c2d5ebc6259"
+      },
+      {
+        "id": 16120168623,
+        "bytes": 88696123,
+        "sha256": "1ffd2e83de4fa4e0d8ac4192e37d15fdf0509163f4973542e315abb0ccb44e65"
+      },
+      {
+        "id": 16109886508,
+        "bytes": 260024633,
+        "sha256": "8873a3dff120ad24aa224da68c350301cbbf22cc1570d23142929ce81131db5e"
+      }
+    ],
+    "canonical_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "canonical_layout_checks": 2610,
+    "regulatory_checks": 91,
+    "legacy_screen_records": 264,
+    "legacy_normalized_screen_records_equal": 264,
+    "legacy_normalized_entry_records_equal": 2,
+    "legacy_profile_checks_equal": 8,
+    "legacy_png_inventory": 756,
+    "legacy_png_identical_to_preparation": 726,
+    "legacy_png_identical_to_previous_actual": 732,
+    "legacy_differences_inspected": 54,
+    "prior_recovery": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+    "limits": [
+      "Original uninterrupted guard did not pass; legacy completion separate",
+      "Legacy portfolio framing/paint and full visual parity remain open",
+      "Report revision is diagnostic merge label, not deployed checkout",
+      "No new source admission, original field recovery, fresh Azure inventory or independent CSV file artifacts"
+    ],
+    "overall": "OPEN"
   }
 }
