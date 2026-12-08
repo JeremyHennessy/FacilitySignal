@@ -1822,6 +1822,21 @@ try:
                 page.goto(regurl+"&nursing_date_context=1&nursing_context_date=1900-01-01");ready("facility")
                 assert page.locator("#nursing-date-context[data-ready=unavailable]").count()==1
                 assert page.get_by_role("button",name="Export selected date-context records",exact=True).count()==0
+            if width in (390,1440):
+                # Actual newest date is a penalty, not a survey; an explicit survey selection stays empty.
+                route=BASE+"#facility?source=nursing&state=PR&ccn=405034&nursing_date_context=1"
+                page.goto(route);ready("facility")
+                newest=page.locator("#nursing-date-context[data-ready=true]")
+                newest.wait_for()
+                assert newest.locator('select[name=nursing_context_date]').input_value()=="2026-05-19"
+                assert newest.locator('select[name=nursing_context_axis]').input_value()=="penalties:penalty_date"
+                assert newest.locator("#nursing-date-context-records tbody tr").count()==1
+                capture("nursing-date-context-newest-available-source")
+                page.goto(route+"&nursing_context_date=2026-05-19&nursing_context_axis=survey_dates:survey_date");ready("facility")
+                newest.wait_for()
+                assert newest.locator('select[name=nursing_context_axis]').input_value()=="survey_dates:survey_date"
+                assert newest.locator("#nursing-date-context-records").count()==0
+                assert newest.get_by_role("button",name="Export selected date-context records",exact=True).is_disabled()
             page.goto(regurl);ready("facility")
             regsec.locator('select[name=regulatory_source]').select_option("health_citations")
             regdetail.get_by_role("button",name="Next",exact=True).click()
