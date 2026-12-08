@@ -1145,5 +1145,26 @@
       "No fresh Azure inventory, new public admission, original field recovery or exact event identity"
     ],
     "overall": "OPEN"
+  },
+  "nursing_date_context_cancelled_legacy_completion_20261208": {
+    "stage": "DEPLOYED_CANONICAL_SCOPED_PASS_LEGACY_INCOMPLETE",
+    "route": "native nursing facility dossier",
+    "source_commit": "8660176252e2f03a2df827c244a39f90d50a6b41",
+    "original_guard": 47936424634,
+    "observer": {
+      "pr": 570,
+      "head": "f29b5b394e8d13ea52facac2cb01b095f43824cf",
+      "run": 47955176949,
+      "status": "in_progress",
+      "scope": "Unmodified four-width legacy test only; exact marker/manifest before and after; no canonical repeat or deployment",
+      "original_test_git_blob": "1dd43d7e0026b2668a681002feabfb86d55d951b"
+    },
+    "recovery": "9a9c3df828511bd378a07b2721fec4a7e8b747c7",
+    "overall": "OPEN",
+    "limits": [
+      "Prior independent visual evidence retained; no new download this run",
+      "Legacy compatibility incomplete; broader visual parity OPEN",
+      "No data or source admission changes or fresh Azure inventory"
+    ]
   }
 }
