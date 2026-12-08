@@ -42,7 +42,7 @@ HHA_RETRY_ASSETS={**ASC_BOUNDED_ASSETS,
     "product/index.html":"e75e8b29eab15a41506e242b58a14eab41e45c8ac52a813c3fe5b7a360df45bc",
     "product/product.js":"75a342c4f5737d8c4b104360035e94b984d210f4f70debe2811918be010a1042",
 }
-HHA_RETRY_TEST_BLOB="ca92dab76314309ef6542074a03d42b8da5197a9"
+HHA_RETRY_TEST_BLOB="3bba698db2fb23379a8249baafac93aa20ba17f1"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()

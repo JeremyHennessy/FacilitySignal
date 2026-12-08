@@ -722,18 +722,24 @@ try:
                     page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q=NO_MATCH_TEST");ready("hha-regulatory")
                     assert page.locator("#hha-results").get_attribute("data-rows")=="0"
                     assert page.get_by_role("button",name="Export matching home health observations",exact=True).is_disabled()
+                if width in (390,1440):
                     page.route("**/web/cms-qcor-hha-factual/shards/"+hha_state+".json?*",lambda route:route.fulfill(status=200,body="{}"))
                     page.goto(BASE+"#hha-regulatory?state="+hha_state);page.reload();ready("hha-regulatory")
                     assert page.locator("#hha-regulatory-history").get_attribute("data-ready")=="error"
                     assert page.locator("#hha-results").count()==0
+                    retry_action=page.get_by_role("button",name="Retry home health verification",exact=True)
+                    retry_action.scroll_into_view_if_needed();capture("hha-verification-error")
                     page.unroute("**/web/cms-qcor-hha-factual/shards/"+hha_state+".json?*")
                     retry_url=page.url
-                    page.get_by_role("button",name="Retry home health verification",exact=True).click()
+                    retry_action.click()
                     retry_scope=f'#hha-regulatory-history[data-jurisdiction="{hha_state}"]'
                     page.locator(retry_scope+'[data-ready="true"], '+retry_scope+'[data-ready="error"]').wait_for(timeout=30000)
                     assert page.locator(retry_scope).get_attribute("data-ready")=="true","HHA state did not recover after valid pinned bytes were restored"
                     assert page.url==retry_url and page.locator("#hha-results").get_attribute("data-rows")==str(len(hha_rows))
                     assert page.get_by_role("button",name="Retry home health verification",exact=True).count()==0
+                    page.locator("#hha-results").scroll_into_view_if_needed()
+                    capture("hha-verification-recovered")
+                if width==1440:
                     page.goto(BASE+"#hha-regulatory?state=all")
                     national_scope='#hha-regulatory-history[data-jurisdiction="all"]'
                     page.locator(national_scope+'[data-ready="true"], '+national_scope+'[data-ready="error"]').wait_for(timeout=120000)
