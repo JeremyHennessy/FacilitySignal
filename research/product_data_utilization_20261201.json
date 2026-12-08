@@ -7522,5 +7522,56 @@
       "No new source admission, original field recovery, fresh Azure inventory or independent CSV file artifacts"
     ],
     "overall": "OPEN"
+  },
+  "nursing_correction_date_context_successor_qualification_20261208": {
+    "stage": "NATIVE_CANDIDATE_QUALIFIED_NOT_DEPLOYED",
+    "candidate_head": "d1f1810c025f8152dee07e27007816c0b421350d",
+    "qualification_runs": [
+      47995708990,
+      47995708999,
+      47995708991
+    ],
+    "layout_checks": 2641,
+    "regulatory_checks": 91,
+    "source_families": [
+      "health_citations",
+      "fire_citations"
+    ],
+    "historically_audited_findings": 619069,
+    "scope": "Opt-in reported correction-date roles, original retained records and CSV parity; not verified remediation or current compliance.",
+    "restored_artifact": {
+      "id": 16139063619,
+      "bytes": 172548336,
+      "sha256": "e16622d2da58cc333b20b3f38c7de5365b7b1ef02bc07258e7a2db78687161dc"
+    },
+    "visual": {
+      "baseline_shared": 1658,
+      "identical": 1634,
+      "changed_reviewed_at_reduced_scale": 24,
+      "new_captures_reviewed": 7
+    },
+    "production_gate": {
+      "source": "909d05822e86a510aec62c843008a6fc4527d918",
+      "original_run": 47986705890,
+      "original_live": "failure",
+      "canonical_png": 1658,
+      "canonical_identical": 1635,
+      "legacy_png": 751,
+      "legacy_identical": 729,
+      "sprinkler_observer": 47995825947,
+      "sprinkler_pass": 8,
+      "sprinkler_png_identical": 16,
+      "missing_after_observer": "Three 1440 dialysis combined UTM captures and aggregate report",
+      "legacy_completion_run": 48003644582,
+      "legacy_completion_head": "729971b43c7c0a203cabceeb26d312e243fd3ace",
+      "status": "OPEN"
+    },
+    "limits": [
+      "Redirect not reproduced; cause unconfirmed.",
+      "Legacy portfolio capture framing differs; broader visual parity open.",
+      "No fresh Azure inventory, omitted original field recovery or new admission."
+    ],
+    "next": "Complete exact legacy report, inspect actual evidence, then reconcile #610 expected head and qualify successor before promotion.",
+    "overall": "OPEN"
   }
 }
