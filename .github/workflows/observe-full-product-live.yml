@@ -15,11 +15,11 @@ jobs:
   observe:
     if: github.event.pull_request.head.ref == 'diagnostic/vha-national-catalog-readiness-20261204'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 909d05822e86a510aec62c843008a6fc4527d918
+          ref: 4647abd543adf227b190058425ece65683f27876
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -28,33 +28,102 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: regulatory-pages-preparation-evidence
-          run-id: 47986705890
+          run-id: 48011274814
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/full-live-prepared
-      - name: Verify exact source and deployed provenance before legacy completion
+      - name: Verify exact source and deployed provenance before catalog diagnosis
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 909d05822e86a510aec62c843008a6fc4527d918
+          test "$(git rev-parse HEAD)" = 4647abd543adf227b190058425ece65683f27876
           test "$(git hash-object scripts/verify_pages_live_visual.py)" = 1dd43d7e0026b2668a681002feabfb86d55d951b
+          test "$(git hash-object scripts/test_greenfield_product.py)" = 69fa0dd1c833d2d2887385fefcd078097b4f651f
           MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
           test -n "$MANIFEST"
-          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = c6e6e105453d1ba37561f05030a5ed8eb058d87b2acfdcaa5d7f53816c3bbc26
-          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 7013580bc6f2560fcce71693ff97a5ea288f9e0a85b47440b8cfabf5006aa74c
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = 06b4ec0edfe6ce815798fd67c0ce6053c81dc5bb4683b057dc416d8bb8fba981
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 492e3a55ae620a79382a38e6957d4a7f910478e12d2454f8b10e1531d9d20089
       - run: python -m playwright install --with-deps chromium
-      - name: Complete original legacy suite and recover missing aggregate report
+      - name: Isolate ASC/IPF readiness in direct and sequential ordinary/UTM cases
+        run: |
+          python - <<'PY'
+          import csv,hashlib,json,os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          base="https://jeremyhennessy.github.io/FacilitySignal/product/"
+          out=Path(os.environ["RUNNER_TEMP"])/"catalog-readiness"
+          out.mkdir(exist_ok=True)
+          kinds={"catalog-ipf-facility":1411,"catalog-ipf-state":52,"catalog-asc-quality-state":54,"catalog-asc-quality-national":1,"catalog-asc-quality-facility":5786}
+          result=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for query in ("","?utm_source=chatgpt.com"):
+                  context=browser.new_context(viewport={"width":390,"height":900},accept_downloads=True)
+                  page=context.new_page()
+                  requests=[];errors=[];pending=set()
+                  page.on("response",lambda r:requests.append({"url":r.url,"status":r.status,"redirected":r.request.redirected_from is not None}))
+                  page.on("request",lambda r:pending.add(r.url))
+                  page.on("requestfinished",lambda r:pending.discard(r.url))
+                  page.on("requestfailed",lambda r:(pending.discard(r.url),errors.append({"url":r.url,"error":r.failure})))
+                  page.on("pageerror",lambda e:errors.append({"pageerror":str(e)}))
+                  for mode in ("direct","warm","sequence"):
+                      for kind,count in kinds.items():
+                          requests.clear();errors.clear();pending.clear()
+                          url=base+query+"#hospital-catalog-quality?kind="+kind
+                          label=("utm" if query else "ordinary")+"-"+mode+"-"+kind
+                          record={"mode":mode,"kind":kind,"query":query}
+                          try:
+                              if mode=="warm":
+                                  page.goto(url,wait_until="load",timeout=30000)
+                                  page.reload(wait_until="load",timeout=30000)
+                              elif mode=="direct":
+                                  page.goto("about:blank")
+                                  page.goto(url,wait_until="load",timeout=30000)
+                              else:
+                                  page.goto(url,wait_until="load",timeout=30000)
+                              page.locator('main[data-ready="hospital-catalog-quality"]').wait_for(timeout=30000)
+                              table=page.locator("#catalog-research-results")
+                              assert table.locator("tbody tr").count()==min(25,count)
+                              with page.expect_download() as dl:
+                                  table.get_by_role("button",name="Export matching ASC/IPF source records",exact=True).click()
+                              with open(dl.value.path(),encoding="utf-8",newline="") as f:
+                                  rows=list(csv.DictReader(f))
+                              assert sorted(int(r["Source ordinal"]) for r in rows)==list(range(1,count+1))
+                              record["export_rows"]=len(rows)
+                              record["pass"]=True
+                          except Exception as e:
+                              record["pass"]=False;record["failure"]=str(e)
+                          finally:
+                              record["url"]=page.url
+                              record["ready"]=page.locator("main").get_attribute("data-ready") if page.locator("main").count() else None
+                              record["error_text"]=page.locator("main .error").all_inner_texts()
+                              record["requests"]=requests[:];record["errors"]=errors[:];record["pending"]=sorted(pending)
+                              page.screenshot(path=str(out/(label+".png")),animations="disabled")
+                              result.append(record)
+                              (out/"report.json").write_text(json.dumps(result,indent=2))
+                              print("CATALOG_OBSERVATION",json.dumps({k:v for k,v in record.items() if k!="requests"}),flush=True)
+                      if any(not r["pass"] for r in result):break
+                  context.close()
+              browser.close()
+          assert len(result)==30 and all(r["pass"] for r in result)
+          PY
+      - name: Complete original canonical and legacy suites only after diagnostic passes
         env:
-          GITHUB_SHA: 909d05822e86a510aec62c843008a6fc4527d918
-        run: python scripts/verify_pages_live_visual.py
-      - name: Verify deployed provenance still matches after legacy completion
+          GITHUB_SHA: 4647abd543adf227b190058425ece65683f27876
+        run: |
+          python scripts/test_greenfield_product.py --live
+          python scripts/verify_pages_live_visual.py
+      - name: Verify deployed provenance still matches after catalog and browser verification
         if: always()
         run: |
           set -euo pipefail
           MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
-          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 7013580bc6f2560fcce71693ff97a5ea288f9e0a85b47440b8cfabf5006aa74c
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 492e3a55ae620a79382a38e6957d4a7f910478e12d2454f8b10e1531d9d20089
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: instrumented-legacy-completion-evidence
-          path: ${{ runner.temp }}/pages-live-visual-evidence/
+          name: instrumented-catalog-and-live-evidence
+          path: |
+            ${{ runner.temp }}/catalog-readiness/
+            ${{ runner.temp }}/greenfield-product-live/
+            ${{ runner.temp }}/pages-live-visual-evidence/
           if-no-files-found: error
           retention-days: 30
