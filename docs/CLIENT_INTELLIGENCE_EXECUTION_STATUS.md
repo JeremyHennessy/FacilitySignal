@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 8 UTC — exact original nursing archive member verification gate (overall OPEN)
+
+Main d9907df654e4922f3982f70144c2d55b058c290d includes merged #614; post-merge verification 48083402519 SUCCESS. #605 already merged at 5d1b5f94051bf1296c0504551489b59952fe86ca; no competing priority plan. Latest scoped accepted production ce311f4d7e0a6578ec6e792d534804cef1762f5a / guard 48051637771 remains recovery. No active exact-main guard observed in main push runs.
+
+Independent CI-P1: read-only [archive member checker](../scripts/verify_nursing_archive_members.py) and [synthetic test](../scripts/test_verify_nursing_archive_members.py), exact local and Git blob identities 189e6f48f8d705794019bf20e61aa7c067a591c9 / bfba9aeed0e6163a92c9c227925bc211508ed1cb. One valid fixture and seven rejection cases passed (missing/duplicate member, size/hash mismatch, profile pin mismatch, header mismatch, blank counts). The gate checks exact publisher filename from existing snapshot lock, member SHA256/bytes, 24-column exact order, row count, aggregate blank counts; no extraction, network, row output or write. It explicitly does not establish manifest inclusion or publication authority. Existing utilization register entry nursing_archive_exact_member_gate_20261208. Exact archive still needed; no fresh Azure inventory, no source bytes or original fields recovered, all 24 omitted pairs and eight family holds retained. Obtain publisher-confirmed archive and manifest, run checker and independently qualify field use before integration. No application, infrastructure or TowerSignal changes; general candidate qualification pending. Preserve original 403 and earlier profile-only retention evidence.
+
 ## December 8 UTC — #613 accepted evidence promoted; exact penalty audit preservation candidate (overall OPEN)
 
 #613 exact head 9c2969196dc0382760cc0378474f238816239105 general verification 48062010005 SUCCESS; expected-head squash produced main fd2d718df148c97f05576b9fa74d267e3e1cdad5. All three changed files independently matched exact candidate blob SHA and content. Previous scoped live-accepted source ce311f4d7e0a6578ec6e792d534804cef1762f5a and guarded 48051637771 retained; no new app deployment from evidence promotion. Post-merge general 48071815442 in progress at observation.
