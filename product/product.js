@@ -693,6 +693,12 @@ function nursingDateContextExportRows(r,manifest,axis,date,items){
  const [family,field]=axis,source=nursingRegulatorySources[family],fields=source[4];
  return [["source","dataset_id","release","directory_ccn","directory_state","association","pack_manifest_sha256","date_reference_field","date_context","retained_pack_position",...fields],...items.map(x=>[family,source[0],manifest.release,r.ccn,r.state,source[2],nursingRegulatoryPin,field,date,x.position,...x.row])];
 }
+function nursingDateContextDefaultAxis(context,date,requested){
+ if(requested)return requested;
+ const references=date==="undated"?context.undated:context.dates.get(date);
+ const chosen=context.axes.find(axis=>references?.get(nursingDateAxisKey(axis))?.length);
+ return nursingDateAxisKey(chosen??context.axes[0]);
+}
 function nursingDateContextPanel(r,records,manifest,initial){
  const sec=add(node("section","panel"),node("h3",null,"Regulatory date context"),node("p","small","Browse retained source records by their literal dates. A shared date is research context, not a unique inspection, event link, verified correction or current compliance finding. Survey-summary health and fire dates are separate references; the inspection-date source uses a CCN-only association."));sec.id="nursing-date-context";
  const denialMode=initial.nursing_context_denials==="1",correctionMode=!denialMode&&initial.nursing_context_corrections==="1",axes=denialMode?nursingDenialDateAxes:correctionMode?nursingCorrectionDateAxes:nursingDateAxes;
@@ -703,7 +709,7 @@ function nursingDateContextPanel(r,records,manifest,initial){
  if(correctionMode)sec.append(node("p","notice","Reported correction dates and wording are historical source observations, not verified remediation, revisit results or current compliance. Dates before a survey or after the source edition are preserved as reported; missing or uninterpreted dates remain separate."));
  const context=nursingDateContext(records,axes),hasUndated=[...context.undated.values()].some(items=>items.length),options=[...context.order.map(d=>[d,d]),...(hasUndated?[["undated","Missing or uninterpreted date"]]:[])];
  if(!options.length){sec.append(node("p","notice","No retained date references for this provider."));sec.dataset.ready="empty";return sec}
- const selected=String(initial.nursing_context_date||options[0][0]),axisKey=String(initial.nursing_context_axis||nursingDateAxisKey(axes[0])),axis=axes.find(a=>nursingDateAxisKey(a)===axisKey),validDate=options.some(([v])=>v===selected);
+ const selected=String(initial.nursing_context_date||options[0][0]),axisKey=nursingDateContextDefaultAxis(context,selected,String(initial.nursing_context_axis||"")),axis=axes.find(a=>nursingDateAxisKey(a)===axisKey),validDate=options.some(([v])=>v===selected);
  const dateControl=field("Retained date context","nursing_context_date",validDate?selected:"",[["","Choose a retained date"],...options]),axisControl=field("Source date reference","nursing_context_axis",axis?axisKey:"",[["","Choose a source date reference"],...axes.map(a=>[nursingDateAxisKey(a),a[2]])]);
  dateControl.querySelector("select").required=true;axisControl.querySelector("select").required=true;
  const form=add(node("form","filterbar"),dateControl,axisControl,node("button",null,"Apply date context"));form.addEventListener("submit",e=>{e.preventDefault();const values=new FormData(form);set("facility",{...parse().p,nursing_date_context:"1",nursing_context_date:values.get("nursing_context_date"),nursing_context_axis:values.get("nursing_context_axis"),nursing_context_page:1,regulatory_focus:1})});sec.append(form);

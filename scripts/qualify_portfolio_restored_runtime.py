@@ -44,6 +44,13 @@ HHA_RETRY_ASSETS={**ASC_BOUNDED_ASSETS,
 }
 HHA_RETRY_TEST_BLOB="3bba698db2fb23379a8249baafac93aa20ba17f1"
 
+# Exact nursing date-context defaults, preserving the tested HHA and ASC candidate gates.
+NURSING_DATE_DEFAULT_ASSETS={**HHA_RETRY_ASSETS,
+    "product/index.html":"1228aebbc1ff18bf2fd1e3efc7d75d53c1b49f96b7985c9a15dbd54df225731a",
+    "product/product.js":"1fc5cef98a289009f7d9d30a067fe0185f8ff746d5379cf87e775c0f57f95ccf",
+}
+NURSING_DATE_DEFAULT_TEST_BLOB="38a979220d1331cbb557d99fd6f5c01613baa113"
+
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -90,10 +97,11 @@ def main():
     p.add_argument("--portfolio-enforcement",action="store_true",help="Use the exact independent portfolio-enforcement candidate pins")
     p.add_argument("--asc-bounded",action="store_true",help="Use the exact ASC bounded-readiness candidate pins")
     p.add_argument("--hha-pinned-retry",action="store_true",help="Use the exact HHA pinned retry candidate pins")
+    p.add_argument("--nursing-date-default",action="store_true",help="Use exact nursing date-context candidate pins")
     args=p.parse_args()
-    require(sum((args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
-    assets=HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
-    test_blob=HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
+    require(sum((args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
+    assets=NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
+    test_blob=NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
         unpack(args.sealed,root)
@@ -137,10 +145,10 @@ def main():
                 args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
             return
         try:
-            if args.hha_pinned_retry:
+            if args.hha_pinned_retry or args.nursing_date_default:
                 subprocess.run(["node",str(ROOT/"tests/verify_hha_pinned_retry.mjs")],check=True)
                 receipt["hha_pinned_retry_unit_gate"]="PASS"
-            if args.asc_bounded or args.hha_pinned_retry:
+            if args.asc_bounded or args.hha_pinned_retry or args.nursing_date_default:
                 audit=subprocess.run(["node",str(ROOT/"tests/verify_asc_bounded_catalog.mjs"),str(ROOT),str(root/"web")],check=True,capture_output=True,text=True)
                 receipt["asc_bounded_population_check"]=json.loads(audit.stdout)
                 require(receipt["asc_bounded_population_check"]["population"]==5786 and receipt["asc_bounded_population_check"]["maxConcurrent"]==8,"exact bounded ASC readback")
