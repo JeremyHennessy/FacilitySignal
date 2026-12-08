@@ -47,7 +47,7 @@ function table(headers,rows){const t=node("table"),head=node("thead"),body=node(
 function controls(){return node("div","toolbar")}
 function srcOpts(){return [["","All categories"],...keys.map(k=>[k,sourceLabel(k)])]}
 function stateOpts(){return [["","All jurisdictions"],...baseline.manifest.jurisdictions.map(s=>[s,s])]}
-async function exact(path,hash,signal,maxBytes=20_000_000){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);let r=await fetch(url,{signal});if(r.status===503&&/^cms-hospital-remaining-structured\/shards\/remaining-spending-claim-(matched|unmatched)-[A-Z]{2}\.json$/.test(path)&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload"})}need(r.ok,"Source unavailable");const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
+async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);let r=await fetch(url,reload?{signal,cache:"reload"}:{signal});if(r.status===503&&/^cms-hospital-remaining-structured\/shards\/remaining-spending-claim-(matched|unmatched)-[A-Z]{2}\.json$/.test(path)&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload"})}need(r.ok,"Source unavailable");const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
 async function start(signal){const [manifest,market,boundaries]=await Promise.all(["public-directory/manifest.json","market-summary.json","market-boundaries.json"].map(p=>exact(p,pins[p],signal)));need(manifest.provider_rows===48004&&market.provider_rows===manifest.provider_rows&&manifest.citation_source_rows===619069&&manifest.jurisdictions.length===56&&market.public_manifest_sha256===pins["public-directory/manifest.json"],"National source scope mismatch");for(const k of keys){const p=sourcePins[k],m=market.sources[k];need(m.release===p[1]&&m.rows===p[2]&&m.sha256===p[3]&&manifest.sources[k].published_records===p[2]&&Object.values(market.regions).reduce((a,r)=>a+r[k],0)===p[2],"Category source scope mismatch")}need(Object.keys(market.regions).length===56&&boundaries.regions.length===56,"Geographic scope mismatch");return {manifest,market,boundaries}}
 async function directory(k,signal){need(Object.hasOwn(sourcePins,k),"Unknown provider category");const p=sourcePins[k],d=await exact("public-directory/"+k+".json",p[3],signal);need(d.source===k&&d.release===p[1]&&d.row_count===p[2]&&d.records.length===p[2],"Directory edition mismatch");const result=d.records.map(r=>{need(/^[A-Z0-9]{6}$/.test(r.ccn)&&baseline.manifest.jurisdictions.includes(r.state)&&typeof r.name==="string","Invalid source identity");return {...r,source:k,release:p[1]}});need(new Set(result.map(key)).size===result.length,"Duplicate exact source keys");return result}
 function validSaved(r){return r&&Object.keys(r).sort().join("|")==="ccn|name|release|source|state"&&Object.hasOwn(sourcePins,r.source)&&baseline.manifest.jurisdictions.includes(r.state)&&/^[A-Z0-9]{6}$/.test(r.ccn)&&typeof r.name==="string"&&r.name.length>0&&r.name.length<=300&&/^\d{4}-\d{2}-\d{2}$/.test(r.release)}
@@ -1414,17 +1414,17 @@ const hhaSurveyTitle="Historical CMS home health survey evidence";
 const hhaSurveyKinds={memo:"Memo (not a deficiency citation)",no_tag_reported:"No tag reported",nonmemo_tag:"Non-memo deficiency tag",unresolved_tag_kind:"Finding type unresolved"};
 const hhaSurveyAuthorities={posted_ao_hha_factual_review_candidate:"Accrediting organization (AO)",posted_sa_factual_review_candidate:"State agency"};
 function hhaSurveyLimit(){return node("p","small","Historical CMS home health survey observations, October 2021 through September 2026. These are not unique inspections or current violations. Memos and unresolved finding types are not confirmed deficiency citations; no matching record is not proof of compliance. Exact directory and registry candidates do not confirm a physical facility or current certification. Certification and visit values are retained only for state-agency records. Narratives, correction plans and unqualified identifier literals are excluded.")}
-async function hhaSurveyManifest(signal){
- const m=await exact(hhaSurveyRoot+"manifest.json",hhaSurveyPin,signal),s=m.summary,src=m.source;
+async function hhaSurveyManifest(signal,reload=false){
+ const m=await exact(hhaSurveyRoot+"manifest.json",hhaSurveyPin,signal,undefined,reload),s=m.summary,src=m.source;
  need(m.format_version===1&&src.source_id==="FS-032"&&src.source_sha256===hhaSurveySource&&src.report_period==="2021-10-01/2026-09-30"&&src.source_observations===134770&&src.certification_manifest_sha256===certificationPin&&src.certification_period==="2026-07-01/2026-09-30"&&src.publication_status==="CANDIDATE_NOT_APPROVED"&&JSON.stringify(src.fields)===JSON.stringify(hhaSurveyFields),"HHA source edition mismatch");
  const states=Object.keys(m.shards);
  need(states.length===55&&exactObjectKeys(m.shards,Object.keys(s.state_observations))&&states.every(st=>baseline.manifest.jurisdictions.includes(st)&&Number.isSafeInteger(m.shards[st].rows)&&m.shards[st].rows>0&&m.shards[st].rows===s.state_observations[st]&&Number.isSafeInteger(m.shards[st].bytes)&&m.shards[st].bytes>0&&m.shards[st].bytes<32*1024*1024&&/^[a-f0-9]{64}$/.test(m.shards[st].sha256)),"Home health jurisdiction inventory mismatch");
  need(states.reduce((a,st)=>a+m.shards[st].rows,0)===134770&&states.reduce((a,st)=>a+m.shards[st].bytes,0)===80735603&&s.source_observations===134770&&s.projected_rows_sha256==="d0e6b615d9e9183f166d95d34730460454ae78192483cd3e04e58aeb1088fbfa"&&s.row_kinds.memo===21740&&s.row_kinds.no_tag_reported===7880&&s.row_kinds.nonmemo_tag===86386&&s.row_kinds.unresolved_tag_kind===18764&&s.disclosure_review_states.posted_ao_hha_factual_review_candidate===74969&&s.disclosure_review_states.posted_sa_factual_review_candidate===59801&&s.directory_association_states.hha_directory_candidate===118557&&s.registry_association_states.iqies_hha_registry_candidate===127661,"HHA national population mismatch");
  return m
 }
-async function hhaSurveyShard(m,st,signal){
+async function hhaSurveyShard(m,st,signal,reload=false){
  need(Object.hasOwn(m.shards,st),"Invalid home-health jurisdiction");
- const pin=m.shards[st],d=await exact(hhaSurveyRoot+"shards/"+st+".json",pin.sha256,signal,32*1024*1024);
+ const pin=m.shards[st],d=await exact(hhaSurveyRoot+"shards/"+st+".json",pin.sha256,signal,32*1024*1024,reload);
  need(exactObjectKeys(d,["format_version","source_sha256","state","rows"])&&d.format_version===1&&d.source_sha256===hhaSurveySource&&d.state===st&&Array.isArray(d.rows)&&d.rows.length===pin.rows,"Home health shard identity mismatch");
  let last=0;
  for(const x of d.rows){
@@ -1433,10 +1433,10 @@ async function hhaSurveyShard(m,st,signal){
  }
  return d.rows
 }
-async function hhaSurveyRows(m,st,signal){
- if(st!=="all")return hhaSurveyShard(m,st,signal);
+async function hhaSurveyRows(m,st,signal,reload=false){
+ if(st!=="all")return hhaSurveyShard(m,st,signal,reload);
  const states=Object.keys(m.shards).sort(),rows=[];
- for(let i=0;i<states.length;i+=6){if(signal.aborted)throw Error("Home health request cancelled");for(const a of await Promise.all(states.slice(i,i+6).map(k=>hhaSurveyShard(m,k,signal))))rows.push(...a)}
+ for(let i=0;i<states.length;i+=6){if(signal.aborted)throw Error("Home health request cancelled");for(const a of await Promise.all(states.slice(i,i+6).map(k=>hhaSurveyShard(m,k,signal,reload))))rows.push(...a)}
  rows.sort((a,b)=>a[0]-b[0]);const kinds={},authorities={};let last=0;
  for(const x of rows){need(x[0]===last+1||last===0&&x[0]===2,"HHA national source ordinal mismatch");last=x[0];kinds[x[24]]=(kinds[x[24]]||0)+1;authorities[x[25]]=(authorities[x[25]]||0)+1}
  const s=m.summary;need(rows.length===134770&&rows.at(-1)[0]===134771&&exactObjectKeys(kinds,Object.keys(s.row_kinds))&&Object.keys(kinds).every(k=>kinds[k]===s.row_kinds[k])&&exactObjectKeys(authorities,Object.keys(s.disclosure_review_states))&&Object.keys(authorities).every(k=>authorities[k]===s.disclosure_review_states[k]),"Home health national row parity");
@@ -1461,22 +1461,27 @@ function renderHhaSurveyRows(sec,m,rows,{dossier=false}={}){
  }
  sec.append(detail);draw()
 }
-function hhaSurveyUnavailable(sec){sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","notice","Verified historical home health observations unavailable. No certification, compliance or facility association inferred."));sec.dataset.ready="error"}
+function hhaSurveyUnavailable(sec,retry){sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","notice","Verified historical home health observations unavailable. No certification, compliance or facility association inferred."));if(retry)sec.append(button("Retry home health verification",retry,"secondary"));sec.dataset.ready="error"}
 async function hhaSurveyResearch(p,signal,epoch){
  app.append(pagehead("Inspections & risk / home-health","Home health survey research","Search admitted published historical source observations, reported tags and qualified provider associations."),panel("Related research",link("Return to inspections & risk",route("inspections"),"button secondary"),link("Browse home health agencies",route("directory",{source:"home-health"}),"button secondary")));
- const sec=panel(hhaSurveyTitle,node("p","loading","Checking qualified historical home-health records…"));sec.id="hha-regulatory-history";app.append(sec);
+ const sec=panel(hhaSurveyTitle,node("p","loading","Checking qualified historical home-health records…"));sec.id="hha-regulatory-history";sec.dataset.jurisdiction=p.state||"";app.append(sec);
+ async function load(reload){
+  if(epoch!==serial||signal.aborted||!sec.isConnected)return;
+  if(reload){sec.dataset.ready="loading";sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","loading","Checking qualified historical home-health records…"))}
  try{
-  const m=await hhaSurveyManifest(signal),st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",authority=p.authority||"",association=p.association||"",ij=p.ij||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
+  const m=await hhaSurveyManifest(signal,reload),st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",authority=p.authority||"",association=p.association||"",ij=p.ij||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
   need((!st||st==="all"||Object.hasOwn(m.shards,st))&&q.length<=100&&(!kind||Object.hasOwn(hhaSurveyKinds,kind))&&(!authority||Object.hasOwn(hhaSurveyAuthorities,authority))&&["","linked","unlinked"].includes(association)&&["","yes","no","missing"].includes(ij)&&(!lo||fiscalDate(lo))&&(!hi||fiscalDate(hi))&&["source","recent"].includes(sort),"Invalid home-health search scope");
   if(epoch!==serial||signal.aborted)return;
   sec.replaceChildren(node("h2",null,hhaSurveyTitle),hhaSurveyLimit(),facts([["Source report period",m.source.report_period],["Retained national observations",n(m.summary.source_observations)],["Held identifier occurrences",n(m.summary.field_presence.qualified_ccn_literal.null)],["Historical registry period",m.source.certification_period]]),hhaSurveyControls(m,p));
   if(lo&&hi&&lo>hi){sec.append(node("p","notice","Start date must not follow end date."));sec.dataset.ready="true";return}
   if(!st){sec.append(node("p","small","Choose a jurisdiction to load its records, or select all jurisdictions for national research."),table(["Reported jurisdiction","Retained observations"],Object.keys(m.shards).sort().map(k=>[link(k,route("hha-regulatory",{...p,state:k})),n(m.shards[k].rows)])));sec.dataset.ready="true";return}
   const loading=node("p","loading","Loading verified historical home-health records…");sec.append(loading);
-  let rows=await hhaSurveyRows(m,st,signal);if(epoch!==serial||signal.aborted)return;
+  let rows=await hhaSurveyRows(m,st,signal,reload);if(epoch!==serial||signal.aborted)return;
   rows=rows.filter(x=>(!q||[x[0],x[4],x[10],x[12]].some(v=>v!==null&&String(v).toUpperCase()===q))&&(!kind||x[24]===kind)&&(!authority||x[25]===authority)&&(!association||x[27]===(association==="linked"))&&(!ij||(ij==="missing"?x[16]===null:String(x[16]).toLowerCase()===ij))&&(!lo||x[9]>=lo)&&(!hi||x[9]<=hi));if(sort==="recent")rows.sort((a,b)=>b[9].localeCompare(a[9])||a[0]-b[0]);loading.remove();
   renderHhaSurveyRows(sec,m,rows);sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true"
- }catch(e){if(epoch===serial&&!signal.aborted)hhaSurveyUnavailable(sec)}
+ }catch(e){if(epoch===serial&&!signal.aborted)hhaSurveyUnavailable(sec,()=>load(true))}
+ }
+ await load(false)
 }
 async function appendHhaSurvey(r,signal,epoch){
  if(r.source!=="home-health")return;

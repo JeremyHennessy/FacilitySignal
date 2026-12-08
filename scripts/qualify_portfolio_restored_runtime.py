@@ -37,6 +37,12 @@ ASC_BOUNDED_ASSETS={**PORTFOLIO_ENFORCEMENT_ASSETS,
     "product/product.js":"2376586f6ca9d37abd9116ed6dd37fd2ab72c1908e495ee6fa3fce637ca6a34d",
 }
 ASC_BOUNDED_TEST_BLOB="07cfed7da5b8d4f3e8c6f9fe28bcee005020ede3"
+# Exact HHA retry candidate; all existing source and asset pins remain binding.
+HHA_RETRY_ASSETS={**ASC_BOUNDED_ASSETS,
+    "product/index.html":"e75e8b29eab15a41506e242b58a14eab41e45c8ac52a813c3fe5b7a360df45bc",
+    "product/product.js":"75a342c4f5737d8c4b104360035e94b984d210f4f70debe2811918be010a1042",
+}
+HHA_RETRY_TEST_BLOB="ca92dab76314309ef6542074a03d42b8da5197a9"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -83,10 +89,11 @@ def main():
     p.add_argument("--observe-entry",action="store_true",help="Diagnostic only; do not execute or claim full gate")
     p.add_argument("--portfolio-enforcement",action="store_true",help="Use the exact independent portfolio-enforcement candidate pins")
     p.add_argument("--asc-bounded",action="store_true",help="Use the exact ASC bounded-readiness candidate pins")
+    p.add_argument("--hha-pinned-retry",action="store_true",help="Use the exact HHA pinned retry candidate pins")
     args=p.parse_args()
-    require(not (args.asc_bounded and args.portfolio_enforcement), "one exact candidate profile")
-    assets=ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
-    test_blob=ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
+    require(sum((args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
+    assets=HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
+    test_blob=HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
         unpack(args.sealed,root)
@@ -130,7 +137,10 @@ def main():
                 args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
             return
         try:
-            if args.asc_bounded:
+            if args.hha_pinned_retry:
+                subprocess.run(["node",str(ROOT/"tests/verify_hha_pinned_retry.mjs")],check=True)
+                receipt["hha_pinned_retry_unit_gate"]="PASS"
+            if args.asc_bounded or args.hha_pinned_retry:
                 audit=subprocess.run(["node",str(ROOT/"tests/verify_asc_bounded_catalog.mjs"),str(ROOT),str(root/"web")],check=True,capture_output=True,text=True)
                 receipt["asc_bounded_population_check"]=json.loads(audit.stdout)
                 require(receipt["asc_bounded_population_check"]["population"]==5786 and receipt["asc_bounded_population_check"]["maxConcurrent"]==8,"exact bounded ASC readback")
