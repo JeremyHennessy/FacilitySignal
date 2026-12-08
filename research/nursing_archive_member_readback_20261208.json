@@ -1,0 +1,175 @@
+{
+  "archive": {
+    "bytes": 37083011,
+    "cms_archive_url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2026-10-28.zip",
+    "cms_listing_url": "https://data.cms.gov/provider-data/archived-data/nursing-homes",
+    "listing_edition": "2026-10-28",
+    "sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28"
+  },
+  "as_of": "2026-12-08",
+  "azure_writes": 0,
+  "directory": {
+    "records": 14686,
+    "release": "2026-10-28",
+    "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce"
+  },
+  "fields_previously_missing": 24,
+  "format_version": 1,
+  "limits": [
+    "Official publisher archive members matched existing exact October source hashes. Archive modified_date is not listing date, survey date or processing date.",
+    "Profile covers source observations, not unique facilities, inspection events, complaints, infections, appeals or present status. Field use, independently qualified delivery, exact dossier projection and public admission remain separate. No source row, provider list, archive or current-state inference is included."
+  ],
+  "new_public_admission": 0,
+  "next": "Review original literal field use and exact single-source ordinal projection. Preserve separately the official attachment and prior direct CSV HTTP 403; do not migrate current serving until sample provenance, independent readback and controlled public admission qualify.",
+  "previous_gate_main": "1784133a8a567e260ad94246dbca7a53bc66a133",
+  "publication_authorized": false,
+  "publisher_manifest_sha256": "36b1a9b3965cfe97b9b990d5d6fff924ac1e7ea1d28f9798e8a5188a40136049",
+  "publisher_manifest_verified": true,
+  "source_observations": 619069,
+  "sources": {
+    "nursing-fire": {
+      "blank_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1636,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 69355711,
+      "columns": 24,
+      "exact_directory_association": {
+        "matched_exact_ccn_state": 200387
+      },
+      "indicator_literals": {
+        "Citation under IDR": {
+          "N": 200318,
+          "Y": 69
+        },
+        "Citation under IIDR": {
+          "N": 200386,
+          "Y": 1
+        },
+        "Complaint Deficiency": {
+          "N": 198808,
+          "Y": 1579
+        },
+        "Infection Control Inspection Deficiency": {
+          "N": 200387
+        },
+        "Standard Deficiency": {
+          "N": 1503,
+          "Y": 198884
+        }
+      },
+      "publisher_manifest_member": {
+        "dataset_id": "ifjz-ge4w",
+        "member": "ifjz-ge4w_2026-10-01_NH_FireSafetyCitations_Oct2026.csv",
+        "modified_date": "2026-10-01"
+      },
+      "reported_indicator_combinations": {
+        "N/Y/N": 1503,
+        "Y/N/N": 198808,
+        "Y/Y/N": 76
+      },
+      "rows": 200387,
+      "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+      "survey_footnote_or_tag_version_profile": {
+        "other_nonblank": 200387
+      }
+    },
+    "nursing-health": {
+      "blank_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        418488,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2610,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 165372053,
+      "columns": 24,
+      "exact_directory_association": {
+        "matched_exact_ccn_state": 418682
+      },
+      "indicator_literals": {
+        "Citation under IDR": {
+          "N": 418051,
+          "Y": 631
+        },
+        "Citation under IIDR": {
+          "N": 418551,
+          "Y": 131
+        },
+        "Complaint Deficiency": {
+          "N": 289285,
+          "Y": 129397
+        },
+        "Infection Control Inspection Deficiency": {
+          "N": 417974,
+          "Y": 708
+        },
+        "Standard Deficiency": {
+          "N": 100732,
+          "Y": 317950
+        }
+      },
+      "publisher_manifest_member": {
+        "dataset_id": "r5ix-sfxw",
+        "member": "r5ix-sfxw_2026-10-01_NH_HealthCitations_Oct2026.csv",
+        "modified_date": "2026-10-01"
+      },
+      "reported_indicator_combinations": {
+        "N/N/Y": 60,
+        "N/Y/N": 100024,
+        "N/Y/Y": 648,
+        "Y/N/N": 289225,
+        "Y/Y/N": 28725
+      },
+      "rows": 418682,
+      "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+      "survey_footnote_or_tag_version_profile": {
+        "blank": 418488,
+        "literal_29": 194
+      }
+    }
+  },
+  "stage": "EXACT_ORIGINAL_BYTES_AND_LITERAL_PROFILE_VERIFIED_NOT_ADMITTED",
+  "status": "EXACT_MEMBER_BYTES_AND_SCHEMA_MATCH"
+}
