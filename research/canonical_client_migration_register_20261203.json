@@ -921,5 +921,16 @@
     "new_public_admissions": 0,
     "azure_writes": 0,
     "legacy_retirement_allowed": false
+  },
+  "nursing_fire_cycle1_composite_actual_20261209": {
+    "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE",
+    "commit": "2714ef6b2020f49721bff409049e14ce74686826",
+    "original_guard": 48367095716,
+    "original_guard_status": "FAILED_BOTH_ATTEMPTS",
+    "read_only_completion": 48419571972,
+    "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7568534290",
+    "receipt": "research/nursing_fire_cycle1_actual_composite_20261209.json",
+    "legacy_retirement_allowed": false,
+    "overall": "OPEN"
   }
 }
