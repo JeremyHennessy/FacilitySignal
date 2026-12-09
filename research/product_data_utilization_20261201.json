@@ -8154,5 +8154,46 @@
     },
     "new_data_admission": false,
     "azure_write": false
+  },
+  "nursing_same_tag_history_expected_head_promotion_20261209": {
+    "pr": 624,
+    "candidate": "b74f91cd031b11c566ea41bac4b2a024f72021bc",
+    "main": "d3c442ac30c2f5c39839064385db0bdaa05ccb2d",
+    "tree": "b8332dc54e05a2d13e4679006b4f221cc32c9ddb",
+    "previous_accepted_main": "da8068172f9f06d656225e0b8788a876af323e71",
+    "qualification": [
+      48212363442,
+      48212363833,
+      48212364060
+    ],
+    "artifact": {
+      "id": 16243225187,
+      "bytes": 175774191,
+      "sha256": "390f75804d2fdfa2748044bdb95540a3cf30c67264d9c05fd22bf63194908b83",
+      "report_sha256": "d2d3d114c311c12c0e27cff8aeadac5e1e3247c8d91c1cdc19693533473452fe"
+    },
+    "scope": {
+      "screens_retained": 1696,
+      "sha256_identical": 1678,
+      "changed_visual_inspected": 18,
+      "new_visual_inspected": 2,
+      "widths": 7,
+      "layouts": 2741,
+      "regulatory_checks": 91,
+      "runtime_files": 3762,
+      "changed_runtime_files": 2,
+      "public_packs": 25,
+      "azure_writes": 0,
+      "new_source_observations": 0
+    },
+    "production": {
+      "run": 48216402575,
+      "state_at_observation": "QUALIFY_PASS_PREPARE_ACTIVE",
+      "live_acceptance": false
+    },
+    "evidence": [
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/624#issuecomment-7538639413",
+      "research/NURSING_SAME_TAG_COMPARISON_GRAIN_2026-12-09.json"
+    ]
   }
 }
