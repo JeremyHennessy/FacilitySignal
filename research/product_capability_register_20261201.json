@@ -1445,5 +1445,110 @@
     ],
     "production_accepted": false,
     "additional_source_admission": false
+  },
+  "nursing_facility_brief_live_and_cycle1_pending_20261209": {
+    "as_of": "2026-12-09",
+    "overall": "OPEN",
+    "nursing_brief": {
+      "pr": 635,
+      "deployed_commit": "114e8e91b08fd1662d0f3320fe6ab266d54ca98f",
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "guard": 48351767652,
+      "actual_evidence": 16314146354,
+      "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/635#issuecomment-7560634180",
+      "canonical_widths": 7,
+      "layout_checks": 2766,
+      "regulatory_checks": 91,
+      "legacy_checks": 264,
+      "capture_pairs": 2480,
+      "matched_canonical": 1696,
+      "matched_legacy": 731
+    },
+    "cycle1": {
+      "pr": 636,
+      "head": "0ea0105a53f6df0c689c6e5e2120e6b3502d851e",
+      "merged": "2714ef6b2020f49721bff409049e14ce74686826",
+      "guard": 48367095716,
+      "status": "DEPLOYED_FULL_ACTUAL_ACCEPTANCE_OPEN",
+      "qualification_artifact": 16315007947,
+      "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7560634646",
+      "publisher": "CMS Survey Summary",
+      "dataset": "tbry-pc2d",
+      "rows": 14686,
+      "positive": 12177,
+      "reported_zero": 2506,
+      "unreported": 3,
+      "first_guard_live_failure": {
+        "job": 148552299836,
+        "artifact": 16320260422,
+        "artifact_sha256": "22dea635b5f20156eba9e890adf9ebef8b599cbc4a7b3603fdc58a3bdf089113",
+        "stage": "390px home form search 030094, directory readiness timeout",
+        "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7561770492"
+      },
+      "targeted_live_diagnosis": {
+        "run": 48375521740,
+        "job": 148559044609,
+        "status": "PASS_SCOPED",
+        "width": 390,
+        "form_seconds": 1.25,
+        "direct_seconds": 0.31,
+        "rows_each": 1,
+        "marker_sha256": "49ab5350d733ca24ebb86d442edf199dcbf567b23bc70fc379d75b5e3e170421",
+        "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7561789498"
+      },
+      "failed_live_job_rerun_requested": true,
+      "full_actual_acceptance": false
+    },
+    "public_packs": 25,
+    "newly_admitted": 0,
+    "azure_writes": 0,
+    "legacy_retirement_allowed": false,
+    "source_holds_unchanged": true,
+    "original_nursing_archive_access": {
+      "status": "RETAINED_INPUT_OR_SUPPORTED_ACCESS_REQUIRED",
+      "direct_run": 48306989243,
+      "direct_http_status": 403,
+      "browser_run": 48368712339,
+      "browser_result": "OFFICIAL_UI_TIMEOUT",
+      "listing_http_status": 200,
+      "listing_html_bytes": 875,
+      "zip_request_observed": false,
+      "source_unavailability_proven": false,
+      "offline_field_pairs": 24,
+      "private_filter_export_pairs": 12,
+      "new_public_field_pairs": 0,
+      "new_native_field_pairs": 0,
+      "azure_writes": 0,
+      "support_inquiry": "PREPARED_NOT_SENT",
+      "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/617#issuecomment-7561769711"
+    }
+  },
+  "combined_nursing_evidence_candidate_20261209": {
+    "status": "CANDIDATE_UNQUALIFIED",
+    "scope": "Combined nursing evidence report, 2–4 exact saved nursing records, existing admitted individual brief fields, per-provider provenance and missingness, one CSV and comparison return.",
+    "branch": "docs/nursing-brief-release-register-20261209",
+    "main_held": "2714ef6b2020f49721bff409049e14ce74686826",
+    "prior_guard": {
+      "run_id": 48367095716,
+      "live_job_id": 148560151048,
+      "result": "FAILURE",
+      "partial_artifact_id": 16321763508,
+      "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7563180476"
+    },
+    "test_scope": "390/1440 combined vs individual CSV, storage/return, mixed rejection; full mandatory gates remain",
+    "new_public_admissions": 0,
+    "azure_writes": 0,
+    "legacy_retirement_allowed": false
+  },
+  "nursing_fire_cycle1_composite_actual_20261209": {
+    "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE",
+    "commit": "2714ef6b2020f49721bff409049e14ce74686826",
+    "original_guard": 48367095716,
+    "original_guard_status": "FAILED_BOTH_ATTEMPTS",
+    "read_only_completion": 48419571972,
+    "independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7568534290",
+    "receipt": "research/nursing_fire_cycle1_actual_composite_20261209.json",
+    "legacy_retirement_allowed": false,
+    "overall": "OPEN"
   }
 }

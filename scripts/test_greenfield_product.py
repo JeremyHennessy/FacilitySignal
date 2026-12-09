@@ -584,8 +584,19 @@ try:
         for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+            readiness_failures=[]
+            page.on("requestfailed",lambda req:readiness_failures.append({"path":req.url.split("?")[0],"failure":req.failure}))
+            page.on("response",lambda resp:readiness_failures.append({"path":resp.url.split("?")[0],"status":resp.status}) if resp.status>=400 else None)
             def ready(view):
-                page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)
+                try:
+                    page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)
+                except Exception:
+                    try:
+                        print("PRODUCT_READINESS_FAILURE",json.dumps({"width":width,"view":view,"url":page.url,"ready":page.locator("main").get_attribute("data-ready",timeout=1000),"error":page.locator("main .error").all_text_contents(),"page_errors":errors[-10:],"request_failures":readiness_failures[-30:]}),flush=True)
+                        page.screenshot(path=str(OUT/f"{width}-{view}-readiness-failure.png"),animations="disabled",timeout=5000)
+                    except Exception as diagnostic_error:
+                        print("PRODUCT_READINESS_DIAGNOSTIC_UNAVAILABLE",str(diagnostic_error),flush=True)
+                    raise
                 if not page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
                     page.screenshot(path=str(OUT/f"{width}-{view}-overflow.png"),animations="disabled")
                     geometry=page.evaluate("""() => ({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main, main *')].map(e=>({tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',x:e.getBoundingClientRect().left,w:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right,scroll:e.scrollWidth})).filter(e=>e.right>innerWidth+1&&e.w>0).slice(0,30)})""")
@@ -1465,6 +1476,37 @@ try:
             portfolio.locator('tbody input[type=checkbox]').nth(0).check()
             portfolio.locator('tbody input[type=checkbox]').nth(1).check()
             portfolio.get_by_role("button",name="Compare selected").click();ready("compare")
+            if width in (390,1440):
+                compare_url=page.url
+                selected_keys=page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('records').split('|')")
+                assert len(selected_keys)==2 and all(k.startswith("nursing:AZ:") for k in selected_keys)
+                page.get_by_role("link",name="Open combined nursing evidence report",exact=True).click();ready("compare")
+                combined_url=page.url
+                assert page.get_by_role("heading",name="Combined nursing evidence report",exact=True).count()==1
+                with page.expect_download() as dl:page.get_by_role("button",name="Download combined evidence CSV",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:combined=list(csv.DictReader(f))
+                assert {"nursing:"+x["directory_state"]+":"+x["directory_ccn"] for x in combined}==set(selected_keys)
+                assert all(x["provider_resolution"]=="Exact source record" and x["saved_edition"] for x in combined)
+                capture("combined-nursing-evidence-report")
+                for k in selected_keys:
+                    _,st,ccn=k.split(":")
+                    expect(page.get_by_role("region",name="Evidence for "+st+" "+ccn,exact=True)).to_be_visible()
+                    page.goto(BASE+"#facility-brief?"+urlencode({"source":"nursing","state":st,"ccn":ccn}));ready("facility-brief")
+                    with page.expect_download() as dl:page.get_by_role("button",name="Download evidence brief CSV",exact=True).click()
+                    with open(dl.value.path(),newline="",encoding="utf-8") as f:individual=list(csv.DictReader(f))
+                    assert [{a:b for a,b in x.items() if a not in ("saved_name","saved_edition","provider_resolution")} for x in combined if x["directory_state"]==st and x["directory_ccn"]==ccn]==individual
+                    page.goto(combined_url);ready("compare")
+                page.get_by_role("link",name="Open provider dossier",exact=True).first.click();ready("facility")
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("compare")
+                assert page.url==combined_url
+                page.get_by_role("link",name="Back to comparison",exact=True).click();ready("compare")
+                assert page.url==compare_url
+                assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
+                hospital=next(r for r in original_saved if r["source"]=="hospital")
+                mixed=selected_keys[0]+"|"+":".join((hospital["source"],hospital["state"],hospital["ccn"]))
+                page.goto(BASE+"#compare?"+urlencode({"records":mixed,"briefs":"1"}));ready("error")
+                assert page.get_by_text("Combined nursing evidence requires only saved nursing records",exact=True).count()==1
+                page.goto(compare_url);ready("compare")
             page.get_by_role("link",name="Back to portfolio",exact=True).click();ready("portfolio")
             assert portfolio.locator('select[name=source]').input_value()=="nursing"
             assert portfolio.locator('select[name=state]').input_value()=="AZ"
