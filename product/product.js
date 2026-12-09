@@ -1081,6 +1081,10 @@ async function hospitalFindingDetail(p,signal,epoch){
  const association=candidates.length===1?"One exact CCN and reported-state directory candidate ("+sourceLabel(candidates[0])+")":candidates.length>1?"Multiple exact CCN and state directory candidates; unresolved":"No exact directory candidate; source-native record only";
  const isMemo=row[7]==="memo",title=isMemo?"CMS survey memo":"CMS deficiency-tag observation";
  const links=[link("Back to matching QCOR records",route("hospital-regulatory",back),"button secondary")];
+ const timelineSource=candidates.length===1&&candidates[0]===p.source&&p.timeline_focus==="1"?candidates[0]:"";
+ const incomingTimeline=timelineSource?hospitalTimelineState(p,timelineSource):null;
+ const timelineReturn=incomingTimeline&&!incomingTimeline.error?hospitalTimelineRouteState(incomingTimeline):{};
+ if(timelineReturn.timeline_focus)links.unshift(link("Back to filtered facility timeline",route("facility",{source:timelineSource,state,ccn,...timelineReturn}),"button secondary"));
  if(candidates.length===1)links.push(link("Open "+sourceLabel(candidates[0])+" directory candidate",route("facility",{source:candidates[0],ccn,state,return:route("hospital-regulatory",back)}),"button secondary"));
  app.append(pagehead("Regulatory / CMS hospital QCOR",title,"Read one exact historical source record and its related source-scoped survey records. The source does not establish current compliance."),add(controls(),links));
  const finding=panel("Reported finding details",facts([["CMS certification number (CCN)",ccn],["Reported state",state],["Survey date",row[2]],["Survey event ID",row[1]],["Survey type",row[3]],["Reported tag",row[4]],["Reported tag type",row[6]],["Source row",row[0]],["Record kind",isMemo?"Memo — not a deficiency citation":"Deficiency-tag observation"],["Directory association",association]]));
@@ -1096,7 +1100,7 @@ async function hospitalFindingDetail(p,signal,epoch){
   const pages=Math.max(1,Math.ceil(group.length/25));
   page=Math.max(1,Math.min(page,pages));
   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
-  results.replaceChildren(table(["Source row","Reported tag","Generic tag description","Tag type","Record kind"],group.slice((page-1)*25,page*25).map(x=>[x[0]===row[0]?String(x[0]):link(String(x[0]),route("hospital-finding",{...back,ordinal:x[0],source:p.source})),x[4],x[5],x[6],x[7]==="memo"?"Memo":"Deficiency-tag observation"])),pager);
+  results.replaceChildren(table(["Source row","Reported tag","Generic tag description","Tag type","Record kind"],group.slice((page-1)*25,page*25).map(x=>[x[0]===row[0]?String(x[0]):link(String(x[0]),route("hospital-finding",{...back,ordinal:x[0],source:p.source,...timelineReturn})),x[4],x[5],x[6],x[7]==="memo"?"Memo":"Deficiency-tag observation"])),pager);
  }
  event.append(add(controls(),exportGroup),results);draw();app.append(event,panel("Source and coverage",facts([["Publisher","CMS — QCOR Hospital 2567"],["Source register","FS-020"],["Capture",m.source.source_capture],["Publisher release date","Not reported"],["Reported subtype",row[8]],["CMS region",row[9]],["Source workbook SHA-256",hospitalQcorSource]]),node("p","small","Accreditation applicability and missing narrative fields remain separate source qualifications. Source ordinals and original fields are preserved in export.")));
 }
@@ -1885,7 +1889,20 @@ async function appendPublicNotices(r,signal,epoch){
 
 /* R07: bounded hospital timeline. Source observations remain separate, not unique events.
    The existing qualified loaders enforce pins, field domains and candidate relationships. */
-async function appendHospitalObservationTimeline(r,signal,epoch){
+const hospitalTimelineKinds=["Survey memo","Deficiency-tag observation","EMTALA finding observation","Enforcement action"];
+function hospitalTimelineState(p,providerSource){
+ const sources=["all","hospital-qcor","emtala-qcor","hpt-enforcement",...(providerSource==="hospital"?["cah-enriched"]:[])];
+ const choose=(k,opts)=>p[k]===undefined||p[k]===""?"all":opts.includes(p[k])?p[k]:null;
+ const source=choose("timeline_source",sources),kind=choose("timeline_kind",["all",...hospitalTimelineKinds]),dates=choose("timeline_dates",["all","known","unknown"]);
+ const from=p.timeline_from||"",to=p.timeline_to||"",q=String(p.timeline_q||"").trim().slice(0,100);
+ const page=/^[1-9][0-9]{0,7}$/.test(p.timeline_page||"")?Number(p.timeline_page):1;
+ const error=!source||!kind||!dates?"No supported timeline filter matches this link. Apply valid filters to continue.":(from&&!fiscalDate(from))||(to&&!fiscalDate(to))||(from&&to&&from>to)?"Enter a valid observation date range.":"";
+ return {source:source||"all",kind:kind||"all",dates:dates||"all",from,to,q,page,error}
+}
+function hospitalTimelineRouteState(a){
+ return {timeline_source:a.source==="all"?"":a.source,timeline_kind:a.kind==="all"?"":a.kind,timeline_dates:a.dates==="all"?"":a.dates,timeline_from:a.from,timeline_to:a.to,timeline_q:a.q,timeline_page:a.page===1?"":a.page,timeline_focus:1}
+}
+async function appendHospitalObservationTimeline(r,signal,epoch,initial={}){
  if(!hospitalQcorCategories.includes(r.source))return;
  const title="Hospital regulatory observation timeline",sec=panel(title,node("p","loading","Checking qualified source observations…"));sec.id="hospital-observation-timeline";app.append(sec);
  const sourceSpecs=[
@@ -1920,20 +1937,27 @@ async function appendHospitalObservationTimeline(r,signal,epoch){
  }
  // No summed unique-event count. Stable source ordinal preserves repeated source rows.
  observations.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.source.localeCompare(b.source)||a.ordinal-b.ordinal);
- const from=field("Observation date from","timeline_from"),to=field("Observation date through","timeline_to");from.querySelector("input").type="date";to.querySelector("input").type="date";
- const form=add(node("form","filterbar"),field("Timeline source","timeline_source","all",[["all","All supported sources"],...sourceSpecs.map(s=>[s.id,s.label])]),field("Observation type","timeline_kind","all",[["all","All observation types"],...["Survey memo","Deficiency-tag observation","EMTALA finding observation","Enforcement action"].map(k=>[k,k])]),field("Date qualification","timeline_dates","all",[["all","All dates"],["known","Qualified dates"],["unknown","Unnormalized / missing dates"]]),from,to,field("Search source reference, row or detail","timeline_q"),node("button",null,"Apply timeline filters"));
- const results=node("div","panel");results.id="hospital-timeline-results";results.setAttribute("aria-live","polite");let page=1;
+ let state=hospitalTimelineState(initial,r.source);
+ const from=field("Observation date from","timeline_from",state.from),to=field("Observation date through","timeline_to",state.to);from.querySelector("input").type="date";to.querySelector("input").type="date";
+ const form=add(node("form","filterbar"),field("Timeline source","timeline_source",state.source,[["all","All supported sources"],...sourceSpecs.map(s=>[s.id,s.label])]),field("Observation type","timeline_kind",state.kind,[["all","All observation types"],...hospitalTimelineKinds.map(k=>[k,k])]),field("Date qualification","timeline_dates",state.dates,[["all","All dates"],["known","Qualified dates"],["unknown","Unnormalized / missing dates"]]),from,to,field("Search source reference, row or detail","timeline_q",state.q),node("button",null,"Apply timeline filters"));
+ const results=node("div","panel");results.id="hospital-timeline-results";results.setAttribute("aria-live","polite");
  function draw(){
-  const p=Object.fromEntries(new FormData(form)),lo=p.timeline_from,hi=p.timeline_to,q=String(p.timeline_q||"").trim().toLocaleLowerCase("en-US");
-  if((lo&&!fiscalDate(lo))||(hi&&!fiscalDate(hi))||(lo&&hi&&lo>hi)){results.replaceChildren(node("p","notice","Enter a valid observation date range."));return}
-  const matches=observations.filter(x=>(p.timeline_source==="all"||x.source===p.timeline_source)&&(p.timeline_kind==="all"||x.kind===p.timeline_kind)&&(p.timeline_dates==="all"||(p.timeline_dates==="known"?!!x.date:!x.date))&&(!lo||x.date&&x.date>=lo)&&(!hi||x.date&&x.date<=hi)&&(!q||[x.ordinal,x.reference,x.detail,x.raw].some(v=>v!==null&&v!==undefined&&String(v).toLocaleLowerCase("en-US").includes(q))));
-  const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(page,pages);
+  if(state.error){results.replaceChildren(node("p","notice",state.error));return}
+  const {source,kind,dates,from:lo,to:hi}=state,q=state.q.toLocaleLowerCase("en-US");
+  const matches=observations.filter(x=>(source==="all"||x.source===source)&&(kind==="all"||x.kind===kind)&&(dates==="all"||(dates==="known"?!!x.date:!x.date))&&(!lo||x.date&&x.date>=lo)&&(!hi||x.date&&x.date<=hi)&&(!q||[x.ordinal,x.reference,x.detail,x.raw].some(v=>v!==null&&v!==undefined&&String(v).toLocaleLowerCase("en-US").includes(q))));
+  const pages=Math.max(1,Math.ceil(matches.length/25));state.page=Math.min(state.page,pages);const page=state.page;
   const out=button("Export matching timeline observations",()=>csv("facilitysignal-hospital-timeline-"+r.state+"-"+r.ccn+".csv",[["provider_source","reported_state","provider_ccn","source_key","source_sha256","source_ordinal","qualified_date","raw_date","observation_type","source_reference","source_detail","association","overlap_scope"],...matches.map(x=>[r.source,r.state,r.ccn,x.source,x.sha,x.ordinal,x.date,x.raw,x.kind,x.reference,x.detail,x.association,x.overlap])]),"secondary");out.disabled=!matches.length;
-  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
+  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{state.page--;applyState()},"secondary"));if(page<pages)pager.append(button("Next",()=>{state.page++;applyState()},"secondary"));
   const perSource=sourceSpecs.map((s,i)=>[s.label,coverage[i][2]===null?"Unavailable":coverage[i][1].startsWith("Unresolved association")?"Unresolved association":n(matches.filter(x=>x.source===s.id).length)]);
-  results.replaceChildren(node("p","small","Matching source observations by family; overlapping rows are not additive unique events."),facts(perSource),add(controls(),out),matches.length?table(["Qualified date","Raw date","Source","Source row","Observation type","Source reference","Reported detail","Association","Overlap scope"],matches.slice((page-1)*25,page*25).map(x=>[x.date??"Unnormalized / missing",x.raw,link(x.label,x.href),x.source==="hospital-qcor"?link(String(x.ordinal),route("hospital-finding",{ccn:r.ccn,state:r.state,ordinal:x.ordinal,source:r.source})):x.ordinal,x.kind,x.reference,x.detail,x.association,x.overlap])):node("p","notice","No retained observations match these filters. Missing observations are not evidence of compliance."),pager)
+  results.replaceChildren(node("p","small","Matching source observations by family; overlapping rows are not additive unique events."),facts(perSource),add(controls(),out),matches.length?table(["Qualified date","Raw date","Source","Source row","Observation type","Source reference","Reported detail","Association","Overlap scope"],matches.slice((page-1)*25,page*25).map(x=>[x.date??"Unnormalized / missing",x.raw,link(x.label,x.href),x.source==="hospital-qcor"?link(String(x.ordinal),route("hospital-finding",{ccn:r.ccn,state:r.state,ordinal:x.ordinal,source:r.source,...hospitalTimelineRouteState(state)})):x.ordinal,x.kind,x.reference,x.detail,x.association,x.overlap])):node("p","notice","No retained observations match these filters. Missing observations are not evidence of compliance."),pager)
  }
- form.addEventListener("submit",e=>{e.preventDefault();page=1;draw()});
+ function applyState(){
+  draw();const {view,p}=parse();
+  if(state.error||epoch!==serial||signal.aborted||view!=="facility"||p.source!==r.source||p.state!==r.state||p.ccn!==r.ccn)return;
+  const next=route("facility",{...p,...hospitalTimelineRouteState(state)});
+  if(next!==location.hash)history.pushState(null,"",next);
+ }
+ form.addEventListener("submit",e=>{e.preventDefault();state=hospitalTimelineState(Object.fromEntries(new FormData(form)),r.source);applyState()});
  sec.replaceChildren(node("h2",null,title),node("p","small","Bounded historical observation timeline: hospital QCOR, EMTALA, price transparency enforcement and enriched CAH where applicable. These are source observations, not a deduplicated event register or current compliance assessment. No confirmed property identity. Other regulatory and registry sources remain in their separate dossiers; date-range filters exclude unnormalized dates."),table(["Source family","Coverage status","Retained candidate observations","Source limitations"],coverage),form,results);draw();sec.dataset.ready="true";
 }
 
@@ -2718,11 +2742,12 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  if(r.source==="hospital")await appendCah(r,signal,epoch);else await appendExtensionQcor(r,signal,epoch);if(epoch!==serial)return;
  await appendCertification(r,signal,epoch);if(epoch!==serial)return;
  await appendPublicNotices(r,signal,epoch);if(epoch!==serial)return;
- await appendHospitalObservationTimeline(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
+ await appendHospitalObservationTimeline(r,signal,epoch,p);if(epoch!==serial||signal.aborted)return;
  await appendHospiceSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  const hhaRows=await appendHhaSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  await fillFacilitySummary(snapshot,r,p,signal,epoch,hhaRows);
  if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById("nursing-regulatory-history")?.scrollIntoView();
+ if(epoch===serial&&!signal.aborted&&p.timeline_focus==="1")document.getElementById("hospital-observation-timeline")?.scrollIntoView();
 }
 function portfolioScope(p){
  const source=p.source||"",state=p.state||"";

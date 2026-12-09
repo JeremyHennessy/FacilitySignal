@@ -2410,6 +2410,56 @@ try:
             timeline.get_by_role("button",name="Apply timeline filters").click()
             assert sorted((x["source_key"],x["source_ordinal"],x["raw_date"]) for x in timeline_export())==[x for x in timeline_expected if x[0]=="hospital-qcor"]
             timeline_results.scroll_into_view_if_needed();capture("hospital-timeline")
+            if width in (390,1440):
+                hist=page.context.new_page()
+                try:
+                    hist.goto(page.url)
+                    ht=hist.locator("#hospital-observation-timeline[data-ready=true]")
+                    expect(ht.locator('select[name=timeline_source]')).to_have_value("hospital-qcor",timeout=30000)
+                    rr=ht.locator("#hospital-timeline-results")
+                    first=rr.locator("tbody tr").first.locator("td").nth(3).get_by_role("link")
+                    ordinal=first.inner_text()
+                    assert ordinal in [x[1] for x in timeline_expected if x[0]=="hospital-qcor"]
+                    with hist.expect_download() as before:
+                        rr.get_by_role("button",name="Export matching timeline observations").click()
+                    first.click()
+                    expect(hist.locator("#hospital-finding-record")).to_have_count(1,timeout=30000)
+                    assert f"ordinal={ordinal}" in hist.url
+                    hist.go_back()
+                    expect(ht.locator('select[name=timeline_source]')).to_have_value("hospital-qcor",timeout=30000)
+                    hist.reload()
+                    expect(ht.locator('select[name=timeline_source]')).to_have_value("hospital-qcor",timeout=30000)
+                    assert first.inner_text()==ordinal
+                    with hist.expect_download() as after:
+                        rr.get_by_role("button",name="Export matching timeline observations").click()
+                    assert before.value.path().read_bytes()==after.value.path().read_bytes()
+                    first.click()
+                    hist.get_by_role("link",name="Back to filtered facility timeline",exact=True).click()
+                    expect(ht.locator('select[name=timeline_source]')).to_have_value("hospital-qcor",timeout=30000)
+                    assert "timeline_focus=1" in hist.url
+                    rr.get_by_role("button",name="Next",exact=True).click()
+                    expect(rr.get_by_text("Page 2 of",exact=False)).to_be_visible()
+                    second=first.inner_text()
+                    assert second!=ordinal and "timeline_page=2" in hist.url
+                    hist.reload()
+                    expect(rr.get_by_text("Page 2 of",exact=False)).to_be_visible(timeout=30000)
+                    assert first.inner_text()==second
+                    rr.get_by_role("button",name="Previous",exact=True).click()
+                    firstdate=rr.locator("tbody tr").first.locator("td").first.inner_text()
+                    assert len(firstdate)==10
+                    ht.locator('input[name=timeline_from]').fill(firstdate)
+                    ht.locator('input[name=timeline_to]').fill(firstdate)
+                    ht.get_by_role("button",name="Apply timeline filters").click()
+                    assert "timeline_from="+firstdate in hist.url and "timeline_to="+firstdate in hist.url
+                    hist.reload()
+                    expect(ht.locator('input[name=timeline_from]')).to_have_value(firstdate,timeout=30000)
+                    expect(ht.locator('input[name=timeline_to]')).to_have_value(firstdate)
+                    assert first.inner_text()==ordinal
+                    hist.goto(hist.url.replace("timeline_source=hospital-qcor","timeline_source=unsupported"))
+                    expect(rr.get_by_text("No supported timeline filter matches this link.",exact=False)).to_be_visible(timeout=30000)
+                    expect(rr.get_by_role("button",name="Export matching timeline observations")).to_have_count(0)
+                finally:
+                    hist.close()
             timeline.locator('input[name=timeline_q]').fill("no-match-r07-fixture")
             timeline.get_by_role("button",name="Apply timeline filters").click()
             assert timeline_results.get_by_role("button",name="Export matching timeline observations").is_disabled()
