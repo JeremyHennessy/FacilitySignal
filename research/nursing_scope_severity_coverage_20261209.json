@@ -1,0 +1,46 @@
+{
+  "release": "2026-10-28",
+  "public_manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "shards": 415,
+  "exact_provider_state_ccn_records": 14686,
+  "source_identifiers": {
+    "health_citations": "r5ix-sfxw",
+    "fire_citations": "ifjz-ge4w"
+  },
+  "code_coverage": {
+    "health_citations": {
+      "exact_grid_letter": 418682
+    },
+    "fire_citations": {
+      "exact_grid_letter": 200387
+    }
+  },
+  "literal_value_counts": {
+    "health_citations": {
+      "\"D\"": 265134,
+      "\"F\"": 28995,
+      "\"E\"": 93079,
+      "\"C\"": 4414,
+      "\"J\"": 6524,
+      "\"G\"": 12748,
+      "\"I\"": 18,
+      "\"H\"": 437,
+      "\"B\"": 4811,
+      "\"K\"": 1934,
+      "\"L\"": 588
+    },
+    "fire_citations": {
+      "\"F\"": 80377,
+      "\"E\"": 57584,
+      "\"D\"": 52873,
+      "\"K\"": 48,
+      "\"C\"": 8792,
+      "\"B\"": 547,
+      "\"J\"": 27,
+      "\"G\"": 7,
+      "\"L\"": 130,
+      "\"I\"": 1,
+      "\"H\"": 1
+    }
+  }
+}

@@ -8725,5 +8725,83 @@
     "limits": "No actual private inputs available for full reader replay in this session. Previous field semantic evidence retained; current dictionary PDF screenshot unavailable. No new publication or source use authorization.",
     "next": "Complete actual #624 gate via existing #626 evidence; qualify exact #617 candidate and replay actual retained inputs; field-level admission and existing Azure delivery/readback before native filter/export. Do not repeat archive discovery.",
     "overall": "OPEN"
+  },
+  "nursing_reader_replay_input_and_qcor_report_scope_20261209": {
+    "stage": "SOURCE_SCOPE_CONTRACT_AND_PRIVATE_REPLAY_DEPENDENCY",
+    "as_of": "2026-12-09",
+    "main": "11ce970cd608bc8d00b2fe3ebd24ae99575e57ff",
+    "accepted_previous": {
+      "pr": 627,
+      "sha": "2ef37048fcde953c512d8503f6a56dc86c462345",
+      "run": 48239402000,
+      "receipt_comment": 7542991420,
+      "scope": "recorded independently reviewed canonical CMS code explanation and observed legacy scope",
+      "layouts": 2746,
+      "regulatory_checks": 91,
+      "legacy_cases": 264
+    },
+    "active_guard": {
+      "pr": 628,
+      "run": 48247273624,
+      "qualify": "success",
+      "prepare": "success",
+      "deploy": "success",
+      "live": "in_progress",
+      "scope": "browser-local exact nursing evidence bookmarks; no public admission change"
+    },
+    "private_reader": {
+      "pr": 617,
+      "previous_head": "fc8fe80c711403486f0fd394a3caa87bb6588505",
+      "ci": 48237209713,
+      "ci_status": "success",
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "companion_manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "context_sidecar_sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020",
+      "base_pack_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "target_rows": 619069,
+      "target_cells": 7428828,
+      "expected_blank_cells": 418488,
+      "expected_populated_cells": 7010340,
+      "source_pairs_recovered_offline": 24,
+      "newly_admitted": 0,
+      "native_integrated": 0,
+      "retained_inputs_evidenced_in_prior_pr_comment": 7532404651,
+      "retention_location": "not established in this execution; no accessible local copy or confirmed Azure raw ZIP receipt",
+      "next": "Coordinate with existing retained-input holder on #617; execute python -m scripts.audit_nursing_original_field_reader ARCHIVE COMPANION SIDECAR against exact restored nursing base and directory; return aggregate receipt only. If retained files cannot be restored, record exact retention failure and qualify authorized immutable storage from known publisher archive without repeating discovery. No guessed Blob path, workflow secret exposure, duplicate download or public serving."
+    },
+    "qcor_report_scope": {
+      "icf": {
+        "held_observations": 385707,
+        "report": "https://qcor.cms.gov/ICF-IID_2567_Reports?page=1",
+        "observed_report_total": 61581,
+        "observed_later_than_general_migration_cutoff": true,
+        "other_fed_example_source": "https://qcor.cms.gov/ICF-IID_2567_Reports?page=6036"
+      },
+      "asc": {
+        "held_observations": 61524,
+        "report": "https://qcor.cms.gov/ASC_2567_Reports",
+        "observed_report_total": 8743,
+        "observed_later_than_general_migration_cutoff": true
+      },
+      "comparison": "https://qcor.cms.gov/HHA_2567_Reports",
+      "faq": "https://qcor.cms.gov/documents/scpdq_FAQs.jsp",
+      "migration_notice": "https://qcor.cms.gov/",
+      "manual": {
+        "url": "https://qtso.cms.gov/system/files/qtso/S%20and%20C%20User%20Manual%20-%20Manage%20a%20Survey%20v2.9%20FINAL%2010.30.26_508.pdf",
+        "version": "2.9 October 30 2026",
+        "printed_page_23_visually_checked": true,
+        "printed_page_22_text_only": true
+      },
+      "findings": [
+        "Exact ICF and ASC report interfaces separate survey type/tag filtering from deficiency-free selection; default excludes deficiency-free surveys. Displayed report totals are not citation rows, not unique events or facilities, and not archive edition counts.",
+        "Neither report shows conducting-agency selector/column in inspected interface, unlike HHA. Other-Fed is an iQIES federal survey category, not proof of a federal conducting agency. The manual figure separates type, federal/state categories, regulation sets, linked LSC and dates.",
+        "Public report examples include dates after the general migration cutoffs; do not apply the general cutoff to the separate 2567 extract, or infer full later coverage. FAQ final accepted system records do not by themselves resolve extract inclusion, authority, or field reuse."
+      ],
+      "disposition": "Maintain all eight holds; no raw workbook or provider/event rows collected. Request publisher-confirmed exact extract inclusion/authority field and event namespace; do not reclassify by survey category, tag, later date or public display alone."
+    },
+    "limits": [
+      "No Azure writes, private replay, admission, deployment or new independent actual screenshot inspection.",
+      "Existing #627 actual acceptance based on trusted jobs and independent recorded receipt; #628 actual guard remains active. No main move."
+    ]
   }
 }

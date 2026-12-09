@@ -16,7 +16,7 @@ const relate=s.slice(s.indexOf("function nursingRelatedCitationRows("),s.indexOf
 assert.ok(consts.length>0 && helper.length>0 && cell.length>0 && relate.length>0);
 function elem(tag,cls,txt){return {tag,cls,txt,attrs:{},kids:[],append(...x){this.kids.push(...x.flat())},setAttribute(k,v){this.attrs[k]=v},style:{}}}
 const node=elem,add=(e,...k)=>{e.append(...k.filter(x=>x!==null&&x!==undefined));return e};
-function link(label,href){assert.ok(href.startsWith("#nursing-finding?"));return {tag:"a",label,href}}
+function link(label,href){if(label==="View saved nursing evidence")assert.equal(href,"#portfolio?nursing_evidence=1");else assert.ok(href.startsWith("#nursing-finding?"));return {tag:"a",label,href}}
 function route(view,p){return "#"+view+"?"+new URLSearchParams(Object.entries(p).filter(([,v])=>v!==""&&v!=null))}
 function children(root){return [root,...root.kids?.flatMap(children)??[]]}
 function button(label,click){return {tag:"button",label,click}}
@@ -49,6 +49,8 @@ for(const [state,ccn,family,a,b,tag,expected] of ex){
  const tbl=kids.find(i=>i.tag==="table");
  assert.equal(tbl.tabIndex,0);assert.equal(tbl.rows.length,10);
  assert.equal(tbl.attrs["aria-label"],"Side-by-side retained CMS findings");
+ assert.equal(kids.filter(i=>i.label==="Save exact comparison").length,1);
+ assert.equal(kids.filter(i=>i.label==="View saved nursing evidence").length,1);
  const exportBtn=kids.find(i=>i.label==="Export two-row comparison");
  exportBtn.click();assert.equal(download.rows.length,11);assert.equal(download.rows[1][0],sources[family][0]);
  assert.equal(download.rows[1][3],state);assert.equal(download.rows[1][6],regPin);
