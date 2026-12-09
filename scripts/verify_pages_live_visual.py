@@ -386,8 +386,14 @@ def sprinkler_policy_entry(context,base,width,utm):
     label="utm" if utm else "ordinary"
     url=base+utm+"#equipment-environment"
     policy=page.get_by_role("region",name="CMS high-rise sprinkler requirements")
+    addresses={**VERSIONS,"web/public-intelligence.json":"web/public-intelligence.json"}
+    targets={base+address for address in addresses.values()}
+    cdp=context.new_cdp_session(page);cdp.send("Network.enable")
+    events=[];extras=[];validators={};verified=[]
+    cdp.on("Network.responseReceived",lambda e:events.append(e) if e["response"]["url"] in targets else None)
+    cdp.on("Network.responseReceivedExtraInfo",lambda e:extras.append((e["requestId"],e["statusCode"])))
     for visit in ("fresh","warm"):
-        replies.clear();requests.clear()
+        replies.clear();requests.clear();events.clear();extras.clear()
         res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
         assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
         policy.wait_for()
@@ -398,17 +404,28 @@ def sprinkler_policy_entry(context,base,width,utm):
         assert {x.inner_text():x.get_attribute("href") for x in policy.get_by_role("link").all()}==SPRINKLER_SOURCES
         assert all(r.startswith(base) for r in requests),requests
         assets={"index.html":HASHES["index.html"]}
-        for asset,address in {**VERSIONS,"web/public-intelligence.json":"web/public-intelligence.json"}.items():
-            seen=[r for r in replies if r.url==base+address]
-            assert seen and sha(seen[-1].body())==HASHES[asset],(width,label,visit,asset)
-            assets[asset]=HASHES[asset]
+        for asset,address in addresses.items():
+            exact_url=base+address
+            seen=[r for r in replies if r.url==exact_url]
+            diagnostic={"width":width,"entry":label,"visit":visit,"asset":asset,
+                        "statuses":[r.status for r in seen],
+                        "redirect_chain":[bool(r.request.redirected_from or r.request.redirected_to) for r in seen],
+                        "cdp_wire_statuses":[status for e in events if e["response"]["url"]==exact_url
+                                             for rid,status in extras if rid==e["requestId"]]}
+            print("SPRINKLER_ASSET_OBSERVATION",json.dumps(diagnostic),flush=True)
+            assert len(seen)==1,diagnostic
+            evidence=verify_irf_asset(seen[0],exact_url,HASHES[asset],warm=visit=="warm",
+                cold_validators=validators.get(asset),cdp=cdp,events=events,extras=extras)
+            if visit=="fresh":validators[asset]=seen[0].all_headers()
+            assets[asset]=evidence["sha256"]
+            if evidence.get("wire_status")==304:verified.append({"asset":asset,**evidence})
         assert not errors,errors
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         if visit=="warm":
             page.screenshot(path=str(OUT/f"{width}-sprinkler-{label}-warm-full.png"),full_page=True,animations="disabled")
             policy.screenshot(path=str(OUT/f"{width}-sprinkler-{label}-warm-card.png"),animations="disabled")
     return {"width":width,"route":"sprinkler-policy-"+label,"url":url,"fresh_and_warm":True,
-            "actual_loaded_assets":assets,"screenshot":f"{width}-sprinkler-{label}-warm-card.png"}
+            "actual_loaded_assets":assets,"validated_304_assets":verified,"screenshot":f"{width}-sprinkler-{label}-warm-card.png"}
 
 WATER_GUIDANCE={
     "CMS hospital survey guidance (PDF)":"https://www.cms.gov/files/document/qso-25-24-hospitals-original-release-date-2025-09-05.pdf#page=85",
