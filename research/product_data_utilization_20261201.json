@@ -8869,8 +8869,7 @@
     "new_public_rows": 0,
     "azure_writes": 0,
     "overall": "OPEN"
-  }
-,
+  },
   "qcor_icf_florida_independent_survey_authority_evidence_20261209": {
     "as_of": "2026-12-09",
     "stage": "program_host_historical_activity_corroborated_not_event_linked_not_admitted",
@@ -8908,6 +8907,90 @@
       "No private observation admitted or association changed."
     ],
     "next": "Within authorized private runtime select one exact Florida ICF-IID CCN/event/date/tag, independently match the state federal report header and event identity, retain only permitted factual evidence and aggregate receipt; hold unmatched/ambiguous and state-only evidence. No blanket family admission.",
+    "new_public_rows": 0,
+    "azure_writes": 0,
+    "overall": "OPEN"
+  },
+  "qcor_icf_minnesota_event_form_authority_fixture_20261209": {
+    "as_of": "2026-12-09",
+    "stage": "STATE_PUBLISHER_EVENT_AUTHORITY_FIXTURE_TEXT_REVIEWED_PRIVATE_CROSSWALK_PENDING",
+    "reviewed_main": "879b35e319957cc8ea9869b4662d498efb896b7b",
+    "prior_accepted": {
+      "pr": 630,
+      "commit": "3d3aee1507377f134f394b83326de9476835290b",
+      "guard": 48275062850,
+      "receipt": 7548617537,
+      "layout_checks": 2746,
+      "regulatory_checks": 91,
+      "legacy_cases": 264,
+      "limit": "Recorded independent screenshot review; not re-inspected this run."
+    },
+    "active_guard": {
+      "pr": 631,
+      "run": 48290641022,
+      "qualify": "success",
+      "prepare": "in_progress",
+      "deploy": "not_observed",
+      "live": "not_observed"
+    },
+    "original_field_candidate": {
+      "pr": 617,
+      "head": "dee2528dc7659185e1266bf2028e7d60192750f2",
+      "general_run": 48281647585,
+      "result": "success",
+      "recovered_offline_pairs": 24,
+      "admitted_pairs": 0,
+      "native_pairs": 0,
+      "limit": "No retained private input replay or Azure readback."
+    },
+    "source": {
+      "publisher": "Minnesota Department of Health",
+      "url": "https://www.health.state.mn.us/facilities/regulation/directory/ohfcfindings/hg4475482c.pdf",
+      "scope": "Official public packet; indexed text reviewed only. PDF screenshots attempted for zero-based pages 2,3,6,8; all inaccessible. No raw PDF retained, no narrative, patient or staff data copied, no authenticated iQIES route followed.",
+      "public_packet_dates": [
+        "2026-03-11",
+        "2026-04-10"
+      ]
+    },
+    "fixture": {
+      "program": "Medicaid ICF-IID",
+      "reported_ccn": "24G447",
+      "state": "MN",
+      "conducting_agency": "Minnesota Department of Health",
+      "original": {
+        "event_literal": "DLKD11",
+        "completion_date": "2026-02-18",
+        "federal_form": "CMS-2567",
+        "state_form": "STATE FORM",
+        "state_and_federal_share_event_literal": true
+      },
+      "revisit": {
+        "event_literal": "DLKD-H2",
+        "completion_date": "2026-03-31",
+        "federal_form": "CMS-2567",
+        "state_form": "STATE FORM",
+        "state_and_federal_share_event_literal": true,
+        "relationship": "State publisher expressly links revisit to original survey; do not infer from prefix."
+      },
+      "verification": "State letter explicitly reports agency and program; federal form reports CCN, date, event. State form uses distinct provider identifier namespace. This is a bounded source-text fixture, not verified raw bytes, national QCOR inclusion, or admitted evidence."
+    },
+    "qcor": {
+      "url": "https://qcor.cms.gov/ICF-IID_2567_Reports",
+      "exact_match": "NOT_TESTED_IN_RETAINED_PRIVATE_EDITION; public indexed search did not establish the exact tuple",
+      "limit": "No duplicate dataset download or guessed endpoints."
+    },
+    "negative_controls": [
+      "Same literal event ID and date occur on distinct state and federal forms; preserve report class, identifier namespace and source edition.",
+      "Do not merge original and revisit or normalize DLKD11/DLKD-H2 as one event; require explicit relationship.",
+      "Do not infer conducting authority from survey category, form heading or prefix alone; use explicit agency statement.",
+      "No current compliance, enforcement, ownership, or family-wide publication inference."
+    ],
+    "held_historical": {
+      "icf_iid": 385707,
+      "asc": 61524,
+      "all_eight": 476550
+    },
+    "next": "In authorized private runtime test exact Minnesota tuple (CCN/state/event/completion date) against retained ICF-IID edition; verify exact report class and source pin, visual header and field reuse/privacy before any admission; keep all unmatched/ambiguous and state-only observations held. Use fixture as negative control for report-class collapse. In parallel run already prepared nursing reader full-population audit when retained inputs available. No repeat general state authority research.",
     "new_public_rows": 0,
     "azure_writes": 0,
     "overall": "OPEN"
