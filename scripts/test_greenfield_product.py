@@ -1907,6 +1907,15 @@ try:
                 assert cells==["Scope / severity",date_row[5],related_row[5],"Different retained values"]
                 assert compare.locator("tbody tr").count()==10
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                capture("nursing-two-row-comparison")
+                if width==390:
+                    scroller=compare.get_by_role("region",name="Side-by-side retained CMS findings")
+                    assert scroller.evaluate("e=>e.scrollWidth>e.clientWidth")
+                    scroller.focus()
+                    scroller.press("ArrowRight")
+                    expect(scroller).not_to_have_js_property("scrollLeft",0,timeout=30000)
+                    assert scroller.evaluate("e=>e.scrollLeft>0")
+                    capture("nursing-two-row-comparison-scrolled")
                 with page.expect_download() as exported:
                     compare.get_by_role("button",name="Export two-row comparison",exact=True).click()
                 with exported.value.path().open(encoding="utf-8",newline="") as stream:
