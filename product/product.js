@@ -828,6 +828,19 @@ function nursingFindingCarry(p){
  }
  return prior;
 }
+// CMS State Operations Manual, chapter 7, §§7400 and 7410.2; historical code meaning only.
+// The October 2026 publisher dictionary and admitted health/fire records use B–L.
+function nursingScopeSeverityContext(family,code){
+ if((family!=="health_citations"&&family!=="fire_citations")||typeof code!=="string"||!/^[B-L]$/.test(code))return null;
+ const idx=code.charCodeAt(0)-65;
+ const scope=["isolated","pattern","widespread"][idx%3];
+ const severity=["no actual harm; only minimal harm was possible","no actual harm; more than minimal harm was possible, below immediate jeopardy","actual harm; below immediate jeopardy","immediate jeopardy"][Math.floor(idx/3)];
+ return {scope,severity,code};
+}
+function nursingScopeSeverityNote(family,code,prefix="Published CMS code"){
+ const info=nursingScopeSeverityContext(family,code);
+ return info?node("p","small",prefix+" "+info.code+": "+info.scope+"; "+info.severity+"."):null;
+}
 function nursingFindingComparison(raw,anchor,picked){
  if(!/^[1-9][0-9]{0,7}$/.test(String(picked??"")))return null;
  const position=Number(picked),a=raw[anchor-1],b=raw[position-1];
@@ -852,7 +865,9 @@ function nursingFindingComparisonPanel(c,fields,pin){
  const results=table(["Retained field","Selected row "+position,"Compared row "+c.position,"Comparison"],rows);
  results.tabIndex=0;results.setAttribute("role","region");results.setAttribute("aria-label","Side-by-side retained CMS findings");
  const box=panel("Compare two retained findings",node("p","small","These rows match on provider, tag, citation family and CMS edition. Differences in retained values do not prove repeat violations, changes in risk or verified correction."),
-  facts([["CMS dataset",data[0]],["CMS edition",manifest.release],["Provider",ccn+" ("+state+")"],["Exact tag",c.values[2][0]]]),results,
+  facts([["CMS dataset",data[0]],["CMS edition",manifest.release],["Provider",ccn+" ("+state+")"],["Exact tag",c.values[2][0]]]),
+  nursingScopeSeverityNote(family,c.values[5][0],"Selected row CMS code"),nursingScopeSeverityNote(family,c.values[5][1],"Compared row CMS code"),
+  node("p","small","CMS classifications are historical. Scope describes how widely CMS reported a finding at the time, not whether the issue persists."),results,
   add(controls(),link("Back to same-tag history",returnTo,"secondary"),link("Open retained row "+c.position,recordHref,"secondary"),button("Export two-row comparison",report,"secondary")));
  box.id=id;box.style.gridTemplateColumns="minmax(0,1fr)";return box;
 }
@@ -900,7 +915,7 @@ async function nursingFindingDetail(p,signal,epoch){
  const back=route("facility",{source:"nursing",state,ccn,...(dateContext||{}),regulatory_source:family,regulatory_q:String(p.q||"").slice(0,100),regulatory_correction:nursingCorrectionFilter(p.correction||""),regulatory_from:nursingCitationDateBound(p.from),regulatory_to:nursingCitationDateBound(p.to),regulatory_severity:nursingSeverityFilter(p.severity||""),regulatory_page:/^[1-9][0-9]{0,7}$/.test(p.page||"")?p.page:1,regulatory_focus:1,return:p.return});
  const f=i=>regulatoryCell(fields[i],row[i]),label=nursingRegulatoryLabels[family],dataset=nursingRegulatorySources[family][0];
  app.append(link(dateContext?"Back to facility date context":"Back to facility regulatory history",back),pagehead("Nursing / "+label,"Deficiency tag "+f(2),r.name+" · "+state+" · "+ccn+" · "+f(0)));
- const identity=panel("Published finding",facts([["Survey date",f(0)],["Survey type",f(1)],["Deficiency tag",f(2)],["Category",f(3)],["Scope / severity code",f(5)]]),node("p","small","Scope and severity are shown as published. This historical observation is not a current compliance conclusion."),node("h3",null,"Published tag description"),node("p",null,f(4)),node("p","small","The description is the generic CMS tag wording, not the individual inspection narrative."));identity.id="nursing-finding-record";
+ const identity=panel("Published finding",facts([["Survey date",f(0)],["Survey type",f(1)],["Deficiency tag",f(2)],["Category",f(3)],["Scope / severity code",f(5)]]),nursingScopeSeverityNote(family,row[5]),node("p","small","Scope and severity are shown as published. This historical observation is not a current compliance conclusion."),node("h3",null,"Published tag description"),node("p",null,f(4)),node("p","small","The description is the generic CMS tag wording, not the individual inspection narrative."));identity.id="nursing-finding-record";
  const correction=panel("Reported correction evidence",facts([["Reported correction wording",f(6)],["Correction interpretation",f(7)],["Reported correction date",f(8)],["Date evidence",f(9)]]),node("p","small","Reported correction is not independent evidence of a completed correction or revisit. Individual inspection narrative, original citation version, certain complaint/dispute fields and follow-up verification are not retained in this qualified archive."));correction.id="nursing-finding-correction";
  const headers=["source","dataset_id","release","directory_ccn","directory_state","association","retained_pack_position","pack_manifest_sha256",...fields];
  const exportSelected=()=>csv("facilitysignal-nursing-finding.csv",[headers,[family,dataset,manifest.release,ccn,state,nursingRegulatorySources[family][2],position,nursingRegulatoryPin,...row]]);
