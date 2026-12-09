@@ -2007,7 +2007,7 @@ try:
                         assert dated_export and all(r["date_reference_field"]=="survey_date" and r["retained_date_literal"]==date_row[0] and r["directory_ccn"]=="335148" and r["directory_state"]=="NY" and r["date_qualification"]=="calendar_date" for r in dated_export)
                         selected=next(r for r in dated_export if r["retained_pack_position"]==str(date_position))
                         assert (selected["dataset_id"],selected["pack_manifest_sha256"],json.loads(selected["retained_source_row_json"])["tag"])==("ifjz-ge4w",hashlib.sha256(regraw).hexdigest(),date_row[2])
-                        date_cell=t.locator("tbody tr").filter(has=exact).locator("td").nth(0)
+                        date_cell=exact.locator("xpath=ancestor::tr").locator("td").nth(0)
                         expect(date_cell).to_have_text(date_row[0])
                         assert date_cell.evaluate("""cell => {
                             const wrap=cell.closest('[role="region"]');
