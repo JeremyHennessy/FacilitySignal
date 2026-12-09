@@ -1988,7 +1988,7 @@ try:
                         t=pane.get_by_role("region",name="Matching nursing regulatory date references")
                         expect(t).to_be_visible()
                         assert chrono.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-                        latest=t.locator("tbody tr").first.locator("td").nth(1).inner_text()
+                        latest=t.locator("tbody tr").first.locator("td").nth(0).inner_text()
                         assert len(latest)==10
                         chronology_source=pane.locator('select[name=nc_axis]')
                         dm=pane.locator('select[name=nc_mode]')
@@ -2007,6 +2007,17 @@ try:
                         assert dated_export and all(r["date_reference_field"]=="survey_date" and r["retained_date_literal"]==date_row[0] and r["directory_ccn"]=="335148" and r["directory_state"]=="NY" and r["date_qualification"]=="calendar_date" for r in dated_export)
                         selected=next(r for r in dated_export if r["retained_pack_position"]==str(date_position))
                         assert (selected["dataset_id"],selected["pack_manifest_sha256"],json.loads(selected["retained_source_row_json"])["tag"])==("ifjz-ge4w",hashlib.sha256(regraw).hexdigest(),date_row[2])
+                        date_cell=t.locator("tbody tr").filter(has=exact).locator("td").nth(0)
+                        expect(date_cell).to_have_text(date_row[0])
+                        assert date_cell.evaluate("""cell => {
+                            const wrap=cell.closest('[role="region"]');
+                            const box=wrap.getBoundingClientRect(), range=document.createRange();
+                            range.selectNodeContents(cell);
+                            const date=range.getBoundingClientRect(), link=cell.nextElementSibling.querySelector('a').getBoundingClientRect();
+                            return box.width>0 && date.width>0 && link.width>0 &&
+                                date.left>=box.left-1 && date.right<=box.right+1 &&
+                                link.left>=box.left-1 && link.right<=box.right+1;
+                        }"""), f"{width}px initial chronology viewport must show the date and exact evidence link"
                         t.screenshot(path=str(OUT/f"{width}-nursing-chronology-date-range.png"))
                         exact.click()
                         expect(chrono.locator("#nursing-finding-record")).to_be_visible(timeout=30000)

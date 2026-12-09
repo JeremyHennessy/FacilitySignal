@@ -799,7 +799,7 @@ function nursingChronologyPanel(r,records,manifest,initial){
  const exp=button("Export matching date references",()=>csv("facilitysignal-nursing-chronology.csv",nursingChronologyExportRows(r,manifest,rows)),"secondary");exp.disabled=!rows.length;
  sec.append(node("p","notice",n(rows.length)+" matching source date references. "+n(missing)+" missing or uninterpreted references across selected reference types; no dates inferred."),node("p","small","CMS edition "+manifest.release+". Retained position is one-based within this provider and source, not an event ID. Dates outside an edition are shown as reported."),exp);
  if(!rows.length){sec.append(node("p","notice","No retained source references match this selection. This does not establish absence of a regulatory event."));return sec}
- const region=table(["Open retained evidence","Reported date","Date reference","Provider association"],rows.slice((page-1)*25,page*25).map(x=>[orig(x),x.date||"Missing or uninterpreted",x.axis[2],nursingRegulatoryLinks[nursingRegulatorySources[x.axis[0]][2]]]));
+ const region=table(["Reported date","Evidence","Date reference","Provider association"],rows.slice((page-1)*25,page*25).map(x=>[x.date||"Missing or uninterpreted",orig(x),x.axis[2],nursingRegulatoryLinks[nursingRegulatorySources[x.axis[0]][2]]]));
  region.id="nursing-chronology-results";region.setAttribute("role","region");region.setAttribute("aria-label","Matching nursing regulatory date references");region.tabIndex=0;
  const pager=add(node("div","pager"),node("span","page-count","Chronology page "+page+" of "+pages));
  const pageTo=i=>set("facility",{...here(),nc_page:i});
