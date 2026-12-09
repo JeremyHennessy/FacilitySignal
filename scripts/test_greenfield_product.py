@@ -1,6 +1,8 @@
 """Greenfield candidate acceptance: real pinned public data and independent UI."""
 import argparse,csv,hashlib,json,os,subprocess,time
+import re
 from pathlib import Path
+from urllib.parse import urlencode
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
