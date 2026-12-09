@@ -1,4 +1,6 @@
+import csv
 import hashlib
+import io
 import json
 import tempfile
 import unittest
@@ -137,6 +139,32 @@ class ProjectionReaderIntegrationTests(unittest.TestCase):
                                 {"Inspection Cycle": "4"}, None):
                     with self.assertRaises(ValueError):
                         reader.select_indicators("MA-0", "012345", "health_citations", invalid)
+                export = reader.export_indicators_csv("MA-0", "012345", "health_citations",
+                    {"Complaint Deficiency": "Y", "Standard Deficiency": "Y"})
+                self.assertEqual(export["row_count"], 1)
+                self.assertIs(export["publication_authorized"], False)
+                scope = export["scope"]
+                self.assertEqual(scope["dataset"], "r5ix-sfxw")
+                self.assertEqual(scope["source_sha256"], p.MEMBERS["health_citations"][1])
+                self.assertEqual(scope["edition"], edition)
+                self.assertEqual(scope["ccn"], "012345")
+                records = list(csv.reader(io.StringIO(export["csv_bytes"].decode("utf-8"))))
+                self.assertEqual(records[0], [*scope, "canonical_position", "source_ordinal", *p.FIELDS])
+                self.assertEqual(records[1], ["r5ix-sfxw", p.MEMBERS["health_citations"][1],
+                    edition, bm["sha256"], cm["sha256"], "MA-0", "012345", "health_citations",
+                    '{"Standard Deficiency":"Y","Complaint Deficiency":"Y"}',
+                    "1", "17", "2", "Y", "Y", "N", "N", "Y"])
+                self.assertEqual(len(records), 2)
+                self.assertNotIn(b"1 Test Road", export["csv_bytes"])
+                self.assertEqual(export, reader.export_indicators_csv("MA-0", "012345",
+                    "health_citations", {"Standard Deficiency": "Y", "Complaint Deficiency": "Y"}))
+                empty = reader.export_indicators_csv("MA-0", "012346", "fire_citations", {})
+                self.assertEqual(empty["row_count"], 0)
+                self.assertEqual(empty["scope"]["dataset"], "ifjz-ge4w")
+                self.assertEqual(empty["scope"]["ccn"], "012346")
+                self.assertEqual(len(list(csv.reader(io.StringIO(empty["csv_bytes"].decode())))), 1)
+                with self.assertRaises(ValueError):
+                    reader.export_indicators_csv("MA-0", "012345", "health_citations", {"Location": "x"})
                 shard = private / "shards/MA-0.json"
                 raw = shard.read_bytes()
                 shard.write_bytes(raw.replace(b'"MA-0"', b'"MA-1"', 1))

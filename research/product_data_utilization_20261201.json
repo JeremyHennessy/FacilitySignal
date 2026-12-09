@@ -8698,5 +8698,32 @@
     "actual_acceptance": "NOT_ACCEPTED",
     "next": "Qualify exact head; run real reader replay against retained artifacts, separately qualify field publication and existing authorized Azure delivery before using the contract in native search/filter/export.",
     "overall": "OPEN"
+  },
+  "nursing_original_indicator_private_export_contract_20261209": {
+    "stage": "PRIVATE_SCOPED_INDICATOR_EXPORT_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "d3c442ac30c2f5c39839064385db0bdaa05ccb2d",
+    "prior_candidate": "866feae6fe84ce5a4faffd80d4404434e711da32",
+    "prior_candidate_ci": {
+      "run": 48222202922,
+      "conclusion": "success"
+    },
+    "guard": {
+      "run": 48216402575,
+      "live_job": 148015600479,
+      "conclusion": "failure",
+      "first_evidenced_failure": "Legacy ordinary sprinkler route response.body unavailable; wire status and asset not established; separate #626 test-only candidate governs recovery."
+    },
+    "edition": "2026-10-28",
+    "field_pairs": 12,
+    "implementation": "scripts/nursing_original_field_projection.py:OriginalFieldProjection.export_indicators_csv",
+    "scope": "Private in-memory UTF-8 CSV, exact source hash/dataset, edition, base and companion pins, provider/family/bucket, criteria, canonical position and original ordinal, six closed-domain source literals. Header-only empty selection returns separate exact scope metadata. No source addresses, footnotes or raw free text. No output file, network, Azure or public route.",
+    "test_scope": "Synthetic exact CSV parse, leading zero provider text, deterministic criterion ordering, empty scope, unknown field refusal; trusted successor CI pending.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "limits": "No actual private inputs available for full reader replay in this session. Previous field semantic evidence retained; current dictionary PDF screenshot unavailable. No new publication or source use authorization.",
+    "next": "Complete actual #624 gate via existing #626 evidence; qualify exact #617 candidate and replay actual retained inputs; field-level admission and existing Azure delivery/readback before native filter/export. Do not repeat archive discovery.",
+    "overall": "OPEN"
   }
 }

@@ -3,6 +3,8 @@
 No network, public route, file output or publication. Requires the previously
 qualified companion and context sidecar; this is not an admission gate.
 """
+import csv
+import io
 import json
 
 from scripts.verify_nursing_original_indicator_candidate import (
@@ -113,3 +115,37 @@ class OriginalFieldProjection:
             ],
             "publication_authorized": False,
         }
+
+    def export_indicators_csv(self, bucket, ccn, family, criteria):
+        """Private in-memory evidence export, not a public delivery or file writer.
+
+        Return scope even for an empty result. Every emitted row retains the
+        two distinct positions, source member hash and exact edition/pack pins.
+        Only the previously selected closed-domain indicator values are exposed.
+        """
+        selection = self.select_indicators(bucket, ccn, family, criteria)
+        dataset = {"health_citations": "r5ix-sfxw", "fire_citations": "ifjz-ge4w"}[family]
+        scope = {
+            "dataset": dataset,
+            "source_sha256": MEMBERS[family][1],
+            "edition": selection["edition"],
+            "base_pack_sha256": selection["base_pack_sha256"],
+            "companion_manifest_sha256": selection["companion_manifest_sha256"],
+            "bucket": bucket,
+            "ccn": ccn,
+            "family": family,
+            "criteria": selection["criteria"],
+        }
+        columns = list(scope)
+        scope_values = [scope[k] if k != "criteria" else
+                        json.dumps(scope[k], ensure_ascii=False, separators=(",", ":"))
+                        for k in columns]
+        out = io.StringIO(newline="")
+        writer = csv.writer(out, lineterminator="\r\n")
+        writer.writerow([*columns, "canonical_position", "source_ordinal", *FIELDS])
+        for row in selection["rows"]:
+            writer.writerow([*scope_values, row["canonical_position"],
+                             row["source_ordinal"], *row["values"]])
+        return {"scope": scope, "row_count": len(selection["rows"]),
+                "csv_bytes": out.getvalue().encode("utf-8"),
+                "publication_authorized": False}
