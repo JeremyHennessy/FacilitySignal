@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 import vm from "node:vm";
 const src=readFileSync(process.argv[2]||"product/product.js","utf8");
 const end=src.lastIndexOf('window.addEventListener("hashchange"');
 assert(end>0,"Cannot find the product application bootstrap");
-const out=vm.runInNewContext(src.slice(0,end)+";({nursingBriefRows,nursingBriefExportRows,nursingRegulatoryOrder,nursingRegulatorySources})",{document:{getElementById(){return {}}},URL,URLSearchParams});
-const {nursingBriefRows:build,nursingBriefExportRows:exportRows,nursingRegulatoryOrder:families,nursingRegulatorySources:sources}=out;
+const out=vm.runInNewContext(src.slice(0,end)+";({nursingBriefRows,nursingBriefExportRows,nursingRegulatoryOrder,nursingRegulatorySources,cyclePin})",{document:{getElementById(){return {}}},URL,URLSearchParams});
+const {nursingBriefRows:build,nursingBriefExportRows:exportRows,nursingRegulatoryOrder:families,nursingRegulatorySources:sources,cyclePin}=out;
 let checks=0;
 const eq=(a,b)=>{assert.deepEqual(a,b);checks++};
 const ok=(a)=>{assert.ok(a);checks++};
@@ -55,4 +56,31 @@ const csv=exportRows(r,result,"https://example.test/FacilitySignal/product/#faci
 eq(csv.length,result.length+1);
 ok(csv.every(x=>x.length===16));
 ok(csv.slice(1).every(x=>x[2]==="035070"&&x[3]==="AZ"&&x[4]===r.name&&x[15].startsWith("https://example.test/FacilitySignal/product/#")&&/^[a-f0-9]{64}$/.test(x[12])));
+const sample=readFileSync(process.argv[3]||"web/nursing-cycle1-fire-summary.json");
+eq(createHash("sha256").update(sample).digest("hex"),cyclePin.payload);
+const publicPack=JSON.parse(sample);
+eq(publicPack.source_sha256,cyclePin.source);
+eq(publicPack.dataset,cyclePin.dataset);
+eq(publicPack.release,cyclePin.release);
+eq(publicPack.processing_date,cyclePin.processing);
+const census={zero:0,positive:0,blank:0};
+for(const v of Object.values(publicPack.records))census[v===null?"blank":v===0?"zero":"positive"]++;
+eq(census,{zero:2506,positive:12177,blank:3});
+const fixtureStates=[[0,"reported_zero"],[null,"not_reported"],[5,"reported"],[undefined,"source_unavailable"],[-1,"source_unavailable"],["8","source_unavailable"]];
+for(const [v,want] of fixtureStates){
+ const section=build(r,undefined,undefined,undefined,v).filter(x=>x.section==="Cycle 1 fire safety summary");
+ const [count,processing]=section;
+ eq(section.length,2);
+ eq(count.state,want);
+ eq(count.value,want==="source_unavailable"?null:v);
+ eq(count.sha,cyclePin.source);
+ ok(count.association.includes("not a current compliance finding"));
+ eq(processing.value,want==="source_unavailable"?null:"2026-10-01");
+ eq(processing.unit,"processing date, not inspection date");
+ ok(count.href.includes("ccn=035070&cycle1_focus=1"));
+ ok(decodeURIComponent(count.href).includes("return=#facility-brief?source=nursing&state=AZ&ccn=035070"));
+ const out=exportRows(r,section,"https://example.test/FacilitySignal/product/");
+ eq(out[1][9],want);
+ eq(out[2][7],processing.value);
+}
 console.log(JSON.stringify({status:"PASS",assertions:checks,releaseAcceptance:false,scope:"candidate functions with hostile and missingness fixtures; browser fixture separate"}));
