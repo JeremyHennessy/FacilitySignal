@@ -1898,6 +1898,40 @@ try:
                     expect(same_scroll).not_to_have_js_property("scrollLeft",0,timeout=30000)
                     assert same_scroll.evaluate("el=>el.scrollLeft>0"),"ArrowRight did not scroll the finding table"
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                # Compare an exact same-tag pair without unverified trend or compliance inference.
+                same.get_by_role("link",name=f"Compare row {related_position}",exact=True).click();ready("nursing-finding")
+                compare=page.locator("#nursing-finding-comparison")
+                expect(compare.get_by_role("heading",name="Compare two retained findings")).to_be_visible()
+                expect(compare).to_be_focused()
+                cells=compare.locator("tbody tr").filter(has_text="Scope / severity").locator("td").all_inner_texts()
+                assert cells==["Scope / severity",date_row[5],related_row[5],"Different retained values"]
+                assert compare.locator("tbody tr").count()==10
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                capture("nursing-two-row-comparison")
+                if width==390:
+                    scroller=compare.get_by_role("region",name="Side-by-side retained CMS findings")
+                    assert scroller.evaluate("e=>e.scrollWidth>e.clientWidth")
+                    scroller.focus()
+                    scroller.press("ArrowRight")
+                    expect(scroller).not_to_have_js_property("scrollLeft",0,timeout=30000)
+                    assert scroller.evaluate("e=>e.scrollLeft>0")
+                    capture("nursing-two-row-comparison-scrolled")
+                with page.expect_download() as exported:
+                    compare.get_by_role("button",name="Export two-row comparison",exact=True).click()
+                with exported.value.path().open(encoding="utf-8",newline="") as stream:
+                    compared=list(csv.DictReader(stream))
+                assert len(compared)==10
+                code=next(r for r in compared if r["field"]=="scope_severity")
+                assert (code["dataset_id"],code["release"],code["ccn"],code["state"],code["selected_retained_position"],code["compared_retained_position"],code["selected_retained_value"],code["compared_retained_value"],code["pack_manifest_sha256"])==("ifjz-ge4w",regmanifest["release"],"335148","NY",str(date_position),str(related_position),date_row[5],related_row[5],hashlib.sha256(regraw).hexdigest())
+                invalid_compare=page.url.replace(f"compare_position={related_position}",f"compare_position={date_position}")
+                page.goto(invalid_compare);ready("nursing-finding")
+                expect(compare.get_by_role("heading",name="Comparison unavailable")).to_be_visible()
+                expect(compare.get_by_role("button",name="Export two-row comparison")).to_have_count(0)
+                page.go_back();ready("nursing-finding")
+                expect(compare.get_by_role("heading",name="Compare two retained findings")).to_be_visible()
+                compare.get_by_role("link",name="Back to same-tag history",exact=True).click();ready("nursing-finding")
+                expect(compare).to_have_count(0)
+                expect(same.locator("tbody tr")).to_have_count(1)
                 same.get_by_role("link",name=f"Open retained row {related_position}",exact=True).click();ready("nursing-finding")
                 assert page.locator("#nursing-finding-record").get_by_text(related_row[0],exact=True).count()==1
                 assert page.locator("#nursing-finding-provenance").get_by_text(str(related_position),exact=True).count()==1
