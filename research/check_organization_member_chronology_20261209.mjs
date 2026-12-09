@@ -32,4 +32,14 @@ for(const axis of a.nursingChronologyAxes){
 for(const bad of [{od_axis:'unknown'},{od_from:'2025-02-29'},{od_from:'2026-01-01',od_to:'2025-01-01'},{od_mode:'undated',od_to:'2025-01-01'},{od_page:'1.5'}]){
  assert.equal(a.organizationDateScope(bad),null);checks++;
 }
-console.log(JSON.stringify({status:'PASS',checks,axes:a.nursingChronologyAxes.length}));
+let memberCases=0;
+if(process.argv[3]){
+ const x=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
+ for(const [id,p,expected] of x.cases){
+  const r=a.organizationDateCounts(x.records[id],a.organizationDateScope(p));
+  for(const k in expected)assert.equal(r[k],expected[k],JSON.stringify({id,p,k}));
+  memberCases++;
+ }
+ assert.equal(memberCases,1080);
+}
+console.log(JSON.stringify({status:'PASS',checks,axes:a.nursingChronologyAxes.length,memberCases}));
