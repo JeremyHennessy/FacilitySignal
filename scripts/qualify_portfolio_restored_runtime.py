@@ -120,8 +120,8 @@ HOSPITAL_TIMELINE_MARKER="bef782133ce60df829bb6704fe97b673d7ac5f35fadecd09419917
 
 # Exact scoped-composite #631 artifact and this comparison's two overlays.
 SAVED_NURSING_DATES_ASSETS={
-    "product/index.html":"c1d05701305494d782d58a09c00d855c188372c09370e7392d2897ae577b02d8",
-    "product/product.js":"f501d18e29945c67e328a0a44975fed085f52a255ad5837e7cd144321193f165",
+    "product/index.html":"e536603161eb178989c69b708fec870f22d468bc9cbe5481d3b1e3dd7b3e32a3",
+    "product/product.js":"a18fd7852efa2a8515469895d28b5b8d6250c1b2d1cf0160a0c01d1cf5b13976",
 }
 SAVED_NURSING_DATES_TEST_BLOB="8aaef77950ddc72b01f55bdd1e48d5f527df47a4"
 SAVED_NURSING_DATES_BASE="879b35e319957cc8ea9869b4662d498efb896b7b"
@@ -297,6 +297,9 @@ def main():
                 require(receipt["organization_member_chronology_contract"]=={"status":"PASS","checks":77,"axes":9,"memberCases":1080},"exact organization/date reference coverage")
                 oracle.unlink()
             if args.saved_nursing_dates:
+                subprocess.run(["node",str(ROOT/"tests/verify_saved_nursing_comparison_render.mjs"),
+                                str(root/"product/product.js")],check=True)
+                receipt["saved_nursing_comparison_renderer"]="PASS"
                 focused=subprocess.run(["node",str(ROOT/"research/check_saved_comparison_date_coverage_20261209.mjs"),
                                         str(root/"product/product.js")],check=True,capture_output=True,text=True)
                 receipt["saved_nursing_date_comparison_contract"]=json.loads(focused.stdout)

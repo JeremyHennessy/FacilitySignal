@@ -44,6 +44,7 @@ function pagehead(k,title,subtitle){return add(node("div","pagehead"),node("p","
 function panel(title,...children){return add(node("section","panel"),node("h2",null,title),...children)}
 function facts(rows){return add(node("dl","facts"),rows.map(([a,b])=>add(node("div"),node("dt",null,a),node("dd",null,display(b)))))}
 function table(headers,rows){const t=node("table"),head=node("thead"),body=node("tbody");head.append(add(node("tr"),headers.map(h=>node("th",null,h))));for(const r of rows)body.append(add(node("tr"),r.map(c=>add(node("td"),c instanceof Node?c:document.createTextNode(display(c))))));return add(node("div","table-scroll"),add(t,head,body))}
+const namedTable=(id,label,headers,rows)=>{const t=table(headers,rows);t.id=id;t.setAttribute("role","region");t.setAttribute("aria-label",label);t.tabIndex=0;return t};
 function controls(){return node("div","toolbar")}
 function srcOpts(){return [["","All categories"],...keys.map(k=>[k,sourceLabel(k)])]}
 function stateOpts(){return [["","All jurisdictions"],...baseline.manifest.jurisdictions.map(s=>[s,s])]}
@@ -782,7 +783,6 @@ function nursingDateContextPanel(r,records,manifest,initial){
  dateControl.querySelector("select").required=true;axisControl.querySelector("select").required=true;
  const form=add(node("form","filterbar"),dateControl,axisControl,node("button",null,"Apply date context"));form.addEventListener("submit",e=>{e.preventDefault();const values=new FormData(form);set("facility",{...parse().p,nursing_date_context:"1",nursing_context_date:values.get("nursing_context_date"),nursing_context_axis:values.get("nursing_context_axis"),nursing_context_page:1,regulatory_focus:1})});sec.append(form);
  if(!validDate||!axis){sec.append(node("p","notice","Requested date or source reference is unavailable. Choose retained evidence; no substitute values shown."));sec.dataset.ready="unavailable";return sec}
- const namedTable=(id,label,headers,rows)=>{const t=table(headers,rows);t.id=id;t.setAttribute("role","region");t.setAttribute("aria-label",label);t.tabIndex=0;return t};
  const counts=namedTable("nursing-date-context-counts","Source date-reference counts",["Source date reference","Matching source references","Provider association"],axes.map(a=>[a[2],n(nursingDateReferences(context,nursingDateAxisKey(a),selected).length),nursingRegulatoryLinks[nursingRegulatorySources[a[0]][2]]]));sec.append(counts);
  const items=nursingDateReferences(context,axisKey,selected),fields=nursingRegulatorySources[axis[0]][4],page=Math.max(1,Math.min(Math.ceil(items.length/25)||1,/^[1-9][0-9]{0,7}$/.test(initial.nursing_context_page||"")?Number(initial.nursing_context_page):1)),rows=items.slice((page-1)*25,page*25);
  const exp=button("Export selected date-context records",()=>csv("facilitysignal-nursing-date-context.csv",nursingDateContextExportRows(r,manifest,axis,selected,items)),"secondary");exp.disabled=!items.length;
