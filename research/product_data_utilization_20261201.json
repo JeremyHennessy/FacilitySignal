@@ -8188,12 +8188,38 @@
     },
     "production": {
       "run": 48216402575,
-      "state_at_observation": "QUALIFY_PASS_PREPARE_ACTIVE",
-      "live_acceptance": false
+      "state_at_observation": "DEPLOY_PASS_SCOPED_LIVE_NAVIGATION_VERIFIED_FULL_ACTUAL_RUNNING",
+      "live_acceptance": false,
+      "actual_job": 148015600479,
+      "sealed_artifact": 16243084990,
+      "prepared_artifact": 16244267798,
+      "marker_sha256": "6f488163a701d699353e6d5714828a3fd40fa5c310bd58d39a4923bd369747b0",
+      "desktop_fixtures": [
+        "NY335148 K0281 row 1 to row 17 and browser Back/Forward",
+        "AZ035250 F0600 page 2 to row 26 and back"
+      ]
     },
     "evidence": [
       "https://github.com/JeremyHennessy/FacilitySignal/pull/624#issuecomment-7538639413",
       "research/NURSING_SAME_TAG_COMPARISON_GRAIN_2026-12-09.json"
     ]
+  },
+  "nursing_exact_two_record_comparison_candidate_20261209": {
+    "pr": 625,
+    "head": "df8bd1945afb440708ff7357e9f105c4b7c0bcd9",
+    "base": "d3c442ac30c2f5c39839064385db0bdaa05ccb2d",
+    "source_edition": "2026-10-28",
+    "authorized_public_runtime_packs": 25,
+    "azure_writes": 0,
+    "new_source_admissions": 0,
+    "checks": {
+      "public_pairs": 2,
+      "invalid_keys_or_report_withheld": 26,
+      "retained_field_values": 20,
+      "missing_literal_cases": 4,
+      "unchanged_runtime_files": 3760
+    },
+    "state": "LOCAL_RESTORED_PREFLIGHT_PASS_REMOTE_GATES_PENDING",
+    "preceding_release_actual_required": 48216402575
   }
 }
