@@ -8070,5 +8070,64 @@
     "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/623#issuecomment-7536325797",
     "public_admission_change": false,
     "doc_status_scope": "historical promotion checkpoint; not live acceptance"
+  },
+  "nursing_date_context_exact_links_live_acceptance_20261209": {
+    "stage": "LIVE_ACCEPTED_SCOPED",
+    "source_commit": "da8068172f9f06d656225e0b8788a876af323e71",
+    "tree": "d26b33d27e32749d5cf3c011d73110694f4dcdf1",
+    "pr": 623,
+    "guard_run": 48199685162,
+    "all_guard_jobs_complete": true,
+    "actual_artifact": {
+      "id": 16239477028,
+      "bytes": 264321629,
+      "sha256": "ad49f1550819a113da9f836017e7d92f9ffe85b2fb4ad6bee65699b993608b09",
+      "canonical_report_sha256": "2bff76188bdbb38bca2fd8d824bb20d636339d18a5f5bbb6789564b790915cec",
+      "legacy_report_sha256": "b8e90b2a9293b2ce746d8bb77acff3159e47dab6826c63fd4f4a2553da9da58c"
+    },
+    "canonical": {
+      "layout_checks": 2725,
+      "regulatory_checks": 91,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "image_pairs": 1696,
+      "byte_identical_pairs": 1670
+    },
+    "legacy": {
+      "normalized_screens": 264,
+      "portfolio_table_checks": 8,
+      "image_pairs": 756,
+      "byte_identical_pairs": 730,
+      "portfolio_scroll_offset_mismatch_widths": [
+        390,
+        1440
+      ],
+      "live_desktop_source_note_and_footer_visible": true
+    },
+    "newfinding_fixture": {
+      "ccn": "335148",
+      "jurisdiction": "NY",
+      "tag": "K0281",
+      "literal_correction_date": "2026-04-24",
+      "date_context_rows": 8
+    },
+    "reader_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/623#issuecomment-7537556119",
+    "public_admission_change": false,
+    "azure_writes": false,
+    "successor": {
+      "pr": 624,
+      "failed_run": 48204626067,
+      "viewport_width": 390,
+      "original_document_scrollwidth": 906,
+      "replacement": "347cf2efadc29dc3763a67f63582cf1363c260e0",
+      "stage": "CANDIDATE_REQUALIFYING"
+    }
   }
 }
