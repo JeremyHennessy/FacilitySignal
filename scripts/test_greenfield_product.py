@@ -1564,6 +1564,40 @@ try:
             assert exported[0]["Period begin"]==report["period_begin"] and exported[0]["Period end"]==report["period_end"]
             assert exported[0]["Available beds at period end"]==str(report["measures"]["available_beds_at_period_end"])
             capture("historical-reports")
+            if width in (390,1440):
+                brief_id={"source":"nursing","state":report["state"],"ccn":report["ccn"]}
+                facility_path=BASE+"#facility?"+urlencode(brief_id)
+                page.goto(facility_path);ready("facility")
+                prior_saves=page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")
+                page.get_by_role("link",name="Open due diligence brief",exact=True).click();ready("facility-brief")
+                brief_url=page.url
+                assert page.get_by_role("heading",name="Nursing facility evidence brief",exact=True).count()==1
+                expect(page.get_by_role("region",name="Historical regulatory evidence",exact=True)).to_be_visible()
+                capture("nursing-facility-evidence-brief")
+                with page.expect_download() as brief_dl:page.get_by_role("button",name="Download evidence brief CSV",exact=True).click()
+                with open(brief_dl.value.path(),newline="",encoding="utf-8") as f:brief_export=list(csv.DictReader(f))
+                assert all((x["directory_state"],x["directory_ccn"])==(report["state"],report["ccn"]) for x in brief_export)
+                pin_dir=ROOT/"web/cms-nursing-regulatory"
+                bucket=report["state"]+"-"+str(sum(map(ord,report["ccn"]))%8)
+                brief_manifest=json.loads((pin_dir/"manifest.json").read_bytes())
+                raw=(pin_dir/"shards"/(bucket+".json")).read_bytes()
+                assert hashlib.sha256(raw).hexdigest()==brief_manifest["shards"][bucket]["sha256"]
+                source_rows=json.loads(raw)["records"][report["ccn"]]
+                count_records=[x for x in brief_export if x["unit"]=="source rows"]
+                assert {x["source_reference"]:int(x["value"]) for x in count_records}=={k:len(v) for k,v in source_rows.items()}
+                assert all(x["source_or_qualified_pack_sha256"]==brief_manifest["sources"][x["source_reference"]]["source_sha256"] for x in count_records)
+                history=[x for x in brief_export if x["source_reference"]==report["report_key"] and x["source_dataset_or_form"]=="CMS-2540-10"]
+                assert {x["unit"]:x["value"] for x in history}=={unit:"" if report["measures"][key] is None else str(report["measures"][key]) for unit,key in (("beds","available_beds_at_period_end"),("bed days","available_bed_days"))}
+                assert all(x["source_edition_or_fiscal_period"]==report["period_begin"]+" to "+report["period_end"] for x in history)
+                page.get_by_role("link",name="Open "+report["report_key"],exact=True).first.click();ready("historical-report")
+                page.get_by_role("link",name="Back to historical research",exact=True).click();ready("facility-brief")
+                assert page.url==brief_url and page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==prior_saves
+                page.route("**/web/cms-nursing-regulatory/manifest.json?*",lambda route:route.fulfill(status=200,body="{}"))
+                page.reload();ready("facility-brief")
+                assert page.get_by_role("region",name="Historical regulatory evidence",exact=True).get_by_text("Source unavailable or not verified",exact=True).count()==22
+                assert page.get_by_role("region",name="Historical cost-report capacity",exact=True).get_by_role("link",name="Open "+report["report_key"],exact=True).count()>0
+                page.unroute("**/web/cms-nursing-regulatory/manifest.json?*")
+                page.goto(BASE+"#facility-brief?"+urlencode({**brief_id,"source":"hospital"}));ready("error")
             cycle=json.loads((ROOT/"web/nursing-cycle1-fire-summary.json").read_text())["records"]
             nursing_directory=json.loads((ROOT/"web/public-directory/nursing.json").read_text())["records"]
             page.goto(BASE+"#regulatory?cycle=zero");ready("regulatory")
