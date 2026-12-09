@@ -903,11 +903,11 @@ function savedNursingEvidencePanel(scope={}){
    const target=href?link((b.compare_position?"Open comparison ":"Open finding ")+b.tag,href):node("span","small","Saved edition unavailable; no replacement used");
    const remove=button("Remove",()=>{try{removeNursingEvidenceBookmark(localStorage,regions,b);const replacement=savedNursingEvidencePanel(scope);sec.replaceWith(replacement);replacement.querySelector("h2").tabIndex=-1;replacement.querySelector("h2").focus();}catch{status.textContent="The bookmark could not be removed; storage was not cleared."}},"secondary compact");
    remove.setAttribute("aria-label","Remove saved "+(b.compare_position?"comparison ":"finding ")+b.tag+" for "+b.ccn+", "+kind);
-   return [b.ccn+" ("+b.state+")",nursingRegulatoryLabels[b.family],b.tag+" · "+kind,b.edition,target,remove];
+   return [target,b.ccn+" ("+b.state+")",nursingRegulatoryLabels[b.family],b.tag+" · "+kind,b.edition,remove];
   });
-  const tableBox=table(["Provider","Citation family","Retained row","Saved CMS edition","Evidence","Action"],rows);
+  const tableBox=table(["Open evidence","Provider","Citation family","Retained row","Saved CMS edition","Action"],rows);
   tableBox.setAttribute("role","region");tableBox.setAttribute("aria-label","Saved exact nursing findings and comparisons");tableBox.tabIndex=0;
-  sec.append(tableBox,status);
+  sec.append(node("p","small","Open a saved item from the first column. On a narrow screen, scroll the table right to see the edition or Remove."),tableBox,status);
  }catch{sec.append(node("p","notice","Saved nursing evidence could not be verified. No bookmarks were opened or changed."))}
  return sec;
 }

@@ -1954,6 +1954,9 @@ try:
                         if width==390:
                             savedscroll=bpanel.get_by_role("region",name="Saved exact nursing findings and comparisons")
                             assert savedscroll.evaluate("e=>e.scrollWidth>e.clientWidth")
+                            first_link=bpanel.get_by_role("link",name=f"Open finding {date_row[2]}",exact=True)
+                            assert first_link.evaluate("(a)=>{const r=a.getBoundingClientRect(),s=a.closest('.table-scroll').getBoundingClientRect();return r.left>=s.left&&r.right<=s.right}")
+                            bpanel.screenshot(path=str(OUT/f"{width}-nursing-evidence-bookmarks-first-action.png"))
                             savedscroll.focus();savedscroll.press("ArrowRight")
                             expect(savedscroll).not_to_have_js_property("scrollLeft",0,timeout=30000)
                         bpanel.screenshot(path=str(OUT/f"{width}-nursing-evidence-bookmarks.png"))
