@@ -226,18 +226,18 @@ async function chains(signal){const [rows,pack]=await Promise.all([directory("nu
 // Preserve the existing generic member export; this separate export retains the legacy source-specific affiliation contract.
 function exportChainMembers(group,rows){const ordered=rows.slice().sort((a,b)=>a.state.localeCompare(b.state)||a.name.localeCompare(b.name)||a.ccn.localeCompare(b.ccn));csv("facilitysignal-cms-chain-"+group.id+".csv",[["source","release","cms_chain_id","cms_group_label","ccn","provider_name","city","state","reported_certified_beds","capacity_evidence"],...ordered.map(r=>["CMS Care Compare nursing",r.release,group.id,group.name,r.ccn,r.name,r.city,r.state,cap(r),cap(r)===null?"not_reported":"reported_numeric"])]);}
 // On-demand organization report: reuse the existing validated regulatory shards, not a second data pipeline.
-async function loadOrganizationRegulatory(rows,signal){
+async function loadOrganizationRegulatory(rows,signal,dateScope=null){
  need(rows.every(r=>r.source==="nursing"&&r.release===sourcePins.nursing[1])&&new Set(rows.map(key)).size===rows.length,"Invalid organization member scope");
- const buckets=new Map(),counts=new Map();
+ const buckets=new Map(),counts=new Map(),dates=new Map();
  for(const r of rows){const b=nursingRegulatoryBucket(r.ccn,r.state);if(!buckets.has(b))buckets.set(b,[]);buckets.get(b).push(r)}
  const work=[...buckets];let next=0;
  async function worker(){while(next<work.length){signal.throwIfAborted();const [bucket,members]=work[next++],{manifest}=await loadNursingRegulatory(members[0],signal),pin=manifest.shards[bucket];
   const pack=await exact("cms-nursing-regulatory/shards/"+bucket+".json",pin.sha256,signal);
-  for(const r of members){need(Object.hasOwn(pack.records,r.ccn),"Organization member evidence unavailable");const record=pack.records[r.ccn];counts.set(key(r),Object.fromEntries(nursingRegulatoryOrder.map(s=>[s,record[s].length])))}
+  for(const r of members){need(Object.hasOwn(pack.records,r.ccn),"Organization member evidence unavailable");const record=pack.records[r.ccn];counts.set(key(r),Object.fromEntries(nursingRegulatoryOrder.map(s=>[s,record[s].length])));if(dateScope?.axis)dates.set(key(r),organizationDateCounts(record,dateScope))}
  }}
  await Promise.all(Array.from({length:Math.min(4,work.length)},()=>worker()));signal.throwIfAborted();
  need(counts.size===rows.length,"Incomplete organization regulatory scope");
- return rows.map(r=>({provider:r,counts:counts.get(key(r))}));
+ return rows.map(r=>({provider:r,counts:counts.get(key(r)),date:dates.get(key(r))}));
 }
 function organizationRegulatorySummary(records){
  return nursingRegulatoryOrder.map(s=>{let matched=0,total=0;for(const r of records){const count=r.counts[s];need(Number.isSafeInteger(count)&&count>=0,"Invalid regulatory observation count");if(count>0)matched++;total+=count}need(Number.isSafeInteger(total),"Invalid regulatory total");return {source:s,matched,missing:records.length-matched,total}});
@@ -249,18 +249,65 @@ function exportOrganizationRegulatory(group,state,records,summaryOnly){
  const ordered=records.slice().sort((a,b)=>a.provider.state.localeCompare(b.provider.state)||a.provider.name.localeCompare(b.provider.name)||a.provider.ccn.localeCompare(b.provider.ccn));
  csv("facilitysignal-organization-regulatory-members-"+group.id+".csv",[[...common,"ccn","reported_state","provider_name",...sourceFields,"historical_source_observations","coverage_status"],...ordered.flatMap(r=>nursingRegulatoryOrder.map(s=>[...prefix,r.provider.ccn,r.provider.state,r.provider.name,...identity(s),r.counts[s],r.counts[s]>0?"matching_historical_rows":"no_matching_historical_rows"]))]);
 }
+// Aggregate exactly one admitted date axis using original provider/field provenance; no event/ownership inference.
+function organizationDateScope(p){
+ return nursingChronologyFilter({nc_axis:p.od_axis,nc_from:p.od_from,nc_to:p.od_to,nc_mode:p.od_mode,nc_page:p.od_page});
+}
+function organizationDateCounts(record,scope){
+ const [family,field]=nursingChronologyAxes.find(a=>nursingDateAxisKey(a)===scope.axis);
+ const fields=nursingRegulatorySources[family][4],i=fields.indexOf(field),rows=record[family];
+ need(i>=0&&Array.isArray(rows),"Unqualified organization date axis");
+ let matching=0,missing=0;
+ for(const row of rows){
+  need(Array.isArray(row)&&row.length===fields.length,"Unqualified organization date reference");
+  const date=row[i];
+  if(!fiscalDate(date)){missing++;if(scope.mode==="undated")matching++}
+  else if(scope.mode!=="undated"&&(!scope.from||date>=scope.from)&&(!scope.to||date<=scope.to))matching++;
+ }
+ return {matching,missing,retained:rows.length};
+}
+function organizationDateExport(group,p,scope,rows){
+ const a=nursingChronologyAxes.find(x=>nursingDateAxisKey(x)===scope.axis),[family,field]=a, [datasetId,pin,association]=nursingRegulatorySources[family];
+ const headers=["cms_chain_id","cms_group_label","reported_jurisdiction_scope","directory_ccn","directory_state","provider_name","regulatory_family","date_reference_field","source_edition","dataset_id","source_sha256","pack_manifest_sha256","association","date_qualification","inclusive_from","inclusive_through","matching_date_references","missing_or_uninterpreted_references","retained_family_rows"];
+ return [headers,...rows.map(({provider:r,date:d})=>[group.id,group.name,p.state||"All jurisdictions",r.ccn,r.state,r.name,family,field,"2026-10-28",datasetId,pin,nursingRegulatoryPin,association,scope.mode==="undated"?"missing_or_uninterpreted":"calendar_date",scope.from,scope.to,d.matching,d.missing,d.retained])];
+}
+function organizationDatesPanel(group,p,scope,rows){
+ const sec=panel("Dated regulatory evidence across members",node("p","small","Compare exact CMS date references for this reported affiliation group. These are historical source references, not unique inspections, verified corrections or current compliance."));sec.id="organization-regulatory-dates";
+ const here={...p,id:group.id,regulatory:"1",orgdates:"1"};
+ const fields=[["","Choose a reported date type"],...nursingChronologyAxes.map(a=>[nursingDateAxisKey(a),a[2]])];
+ const bounds=[field("Reported date from","od_from",scope?.from||""),field("Reported date through","od_to",scope?.to||"")];
+ for(const el of bounds)el.querySelector("input").type="date";
+ const form=add(node("form","filterbar"),field("Source date reference","od_axis",scope?.axis||"",fields),field("Date qualification","od_mode",scope?.mode||"",[["","Reported calendar dates"],["undated","Missing or uninterpreted dates"]]),bounds,node("button",null,"Apply member chronology filters"));
+ const mode=form.elements.namedItem("od_mode"),sync=()=>{for(const el of bounds){if(mode.value==="undated")el.remove();else form.insertBefore(el,form.lastElementChild)}};
+ sync();mode.addEventListener("change",sync);
+ form.addEventListener("submit",e=>{e.preventDefault();set("organizations",{...here,od_from:"",od_to:"",...Object.fromEntries(new FormData(form)),od_page:""})});sec.append(form);
+ if(!scope){sec.append(node("p","notice","Invalid member chronology filter. Choose a known date type and compatible date bounds."));return sec}
+ if(!scope.axis){sec.append(node("p","notice","Choose one source date type to compare and export member coverage."));return sec}
+ const a=nursingChronologyAxes.find(a=>nursingDateAxisKey(a)===scope.axis),[family]=a;
+ const scores=rows.map(r=>r.date),matching=scores.filter(x=>x.matching>0).length,noref=scores.filter(x=>x.retained===0).length;
+ const total=scores.reduce((s,x)=>s+x.matching,0),uninterpreted=scores.reduce((s,x)=>s+x.missing,0);
+ const pages=Math.max(1,Math.ceil(rows.length/25)),page=Math.min(scope.page,pages);
+ const linkTo=r=>link(r.name,route("facility",{source:"nursing",state:r.state,ccn:r.ccn,regulatory_focus:1,nursing_chronology:1,nc_axis:scope.axis,nc_from:scope.from,nc_to:scope.to,nc_mode:scope.mode,return:route("organizations",here)}));
+ const grid=table(["Member dossier","Matching references","Missing or uninterpreted","Retained source rows"],rows.slice((page-1)*25,page*25).map(({provider:r,date:d})=>[linkTo(r),n(d.matching),n(d.missing),d.retained?n(d.retained):"No matching historical rows"]));grid.id="organization-regulatory-dated-members";grid.setAttribute("role","region");grid.setAttribute("aria-label","Member date-reference coverage");grid.tabIndex=0;
+ const pg=add(node("div","pager"),node("span","page-count","Member chronology page "+page+" of "+pages));
+ if(page>1)pg.append(link("Previous member chronology page",route("organizations",{...here,od_page:page-1}),"button secondary"));
+ if(page<pages)pg.append(link("Next member chronology page",route("organizations",{...here,od_page:page+1}),"button secondary"));
+ return add(sec,node("p","notice",n(total)+" matching date references across "+n(matching)+" of "+n(rows.length)+" members. "+n(uninterpreted)+" dates in this source type are missing or uninterpreted; "+n(noref)+" members have no retained rows in this source family."),node("p","small",a[2]+" · CMS edition 2026-10-28 · "+nursingRegulatoryLinks[nursingRegulatorySources[family][2]]+". No date or affiliation inferred."),button("Export member chronology coverage (CSV)",()=>csv("facilitysignal-organization-member-chronology-"+group.id+".csv",organizationDateExport(group,p,scope,rows)),"secondary"),grid,pg);
+}
 async function appendOrganizationRegulatory(group,rows,p,signal,epoch){
  const sec=panel("Organization regulatory evidence",node("p","loading","Checking the pinned regulatory records for this member scope…"));sec.id="organization-regulatory-report";sec.dataset.ready="loading";app.append(sec);
  const heading=node("h2",null,"Organization regulatory evidence"),notice=node("p","small","Historical CMS source edition October 28, 2026. Reported group affiliations are not legal ownership. Counts are source observations, not unique inspections, outstanding violations or current compliance. No matching historical rows does not establish absence of inspections or deficiencies.");
  if(!rows.length){sec.replaceChildren(heading,notice,node("p","notice","No reported members in this jurisdiction; no regulatory report available."));sec.dataset.ready="empty";return}
  try{
-  const records=await loadOrganizationRegulatory(rows,signal);if(epoch!==serial||signal.aborted)return;
+  const dated=p.orgdates==="1",dateScope=dated?organizationDateScope(p):null;
+  const records=await loadOrganizationRegulatory(rows,signal,dateScope);if(epoch!==serial||signal.aborted)return;
   const summary=organizationRegulatorySummary(records),limit=25,page=Math.max(1,Math.min(Math.ceil(records.length/limit),/^\d{1,5}$/.test(p.regpage||"")?Number(p.regpage):1)),subset=records.slice((page-1)*limit,page*limit);
   const scope=table(["Regulatory evidence","Members with matching rows","Members without matching rows","Historical source observations","Source association"],summary.map(r=>[nursingRegulatoryLabels[r.source],n(r.matched)+" of "+n(records.length),n(r.missing),n(r.total),nursingRegulatoryLinks[nursingRegulatorySources[r.source][2]]]));scope.id="organization-regulatory-summary";
   const members=table(["Member provider",...nursingRegulatoryOrder.map(s=>nursingRegulatoryLabels[s])],subset.map(r=>[providerLink(r.provider),...nursingRegulatoryOrder.map(s=>r.counts[s]===0?"No matching rows":n(r.counts[s]))]));members.id="organization-regulatory-members";
   const pager=add(node("div","pager"),node("span","page-count","Regulatory members "+n((page-1)*limit+1)+"–"+n(Math.min(page*limit,records.length))+" of "+n(records.length)));
   if(page>1)pager.append(link("Previous regulatory members",route("organizations",{...p,regpage:page-1}),"button secondary"));if(page*limit<records.length)pager.append(link("Next regulatory members",route("organizations",{...p,regpage:page+1}),"button secondary"));
-  sec.replaceChildren(heading,node("p","muted",n(records.length)+" of "+n(group.size)+" national reported members · "+(p.state||"All jurisdictions")),notice,add(controls(),button("Export regulatory summary (CSV)",()=>exportOrganizationRegulatory(group,p.state,records,true),"secondary"),button("Export member regulatory evidence (CSV)",()=>exportOrganizationRegulatory(group,p.state,records,false),"secondary")),scope,node("h3",null,"Member evidence — open provider for source records"),members,pager);sec.dataset.ready="true";
+  sec.replaceChildren(heading,node("p","muted",n(records.length)+" of "+n(group.size)+" national reported members · "+(p.state||"All jurisdictions")),notice,add(controls(),button("Export regulatory summary (CSV)",()=>exportOrganizationRegulatory(group,p.state,records,true),"secondary"),button("Export member regulatory evidence (CSV)",()=>exportOrganizationRegulatory(group,p.state,records,false),"secondary"),link(dated?"Hide member chronology":"Compare reported dates across members",route("organizations",{...p,orgdates:dated?"":"1",od_axis:"",od_from:"",od_to:"",od_mode:"",od_page:""}),"button secondary")),scope,dated?organizationDatesPanel(group,p,dateScope,records):null,node("h3",null,"Member evidence — open provider for source records"),members,pager);sec.dataset.ready="true";
+  if(dated)document.getElementById("organization-regulatory-dates")?.scrollIntoView();
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(heading,notice,node("p","notice","Verified regulatory evidence unavailable for this scope. No partial counts or export are presented."));sec.dataset.ready="error"}
 }
 // Historical report evidence for the selected 2026 reported affiliation cohort.
@@ -300,7 +347,7 @@ async function appendOrganizationHistorical(group,rows,p,signal,epoch){
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,heading),note,node("p","notice","Verified historical evidence unavailable or ambiguous. No substitute values or partial export shown."));sec.dataset.ready="error"}
 }
 async function organizations(p,signal,epoch){need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid jurisdiction");app.append(pagehead("Organizations / reported affiliations","Research healthcare groups","CMS nursing-chain membership is a reported publisher relationship, not proof of legal or property ownership."));const load=node("p","loading","Checking chain membership edition…");app.append(load);const c=await chains(signal);if(epoch!==serial)return;load.remove();
- if(p.id){const g=c.groups.get(p.id);need(g,"Group not in pinned release");const rows=g.members.filter(r=>!p.state||r.state===p.state).sort((a,b)=>a.name.localeCompare(b.name));const form=add(node("form","toolbar"),field("Reported jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Filter"));form.addEventListener("submit",e=>{e.preventDefault();set("organizations",{id:g.id,state:new FormData(form).get("state"),regulatory:p.regulatory==="1"?"1":"",historical:p.historical==="1"?"1":""})});const status=node("p","small","All matching members, across pages; maximum 100 total saved records.");const save=button("Save matching members",()=>{try{status.textContent=n(saveRows(rows))+" new records saved."}catch(e){status.textContent=e.message}});app.append(panel(g.name,node("p","muted","CMS group "+g.id+" · "+n(g.size)+" national member records · "+sourcePins.nursing[1]),form,add(controls(),save,button("Export matching members",()=>exportRows(rows),"secondary"),rows.length?button("Export affiliation evidence (CSV)",()=>exportChainMembers(g,rows),"secondary"):null,link(p.regulatory==="1"?"Hide regulatory report":"Investigate regulatory evidence",route("organizations",{id:g.id,state:p.state,page:p.page,regulatory:p.regulatory==="1"?"":"1"}),"button secondary"),link(p.historical==="1"?"Hide historical capacity":"Investigate historical capacity",route("organizations",{id:g.id,state:p.state,page:p.page,historical:p.historical==="1"?"":"1"}),"button secondary"),link("All groups",route("organizations"),"button secondary")),status));if(p.regulatory==="1")await appendOrganizationRegulatory(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;if(p.historical==="1")await appendOrganizationHistorical(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;app.append(renderRows(rows,"organizations",p));return}
+ if(p.id){const g=c.groups.get(p.id);need(g,"Group not in pinned release");const rows=g.members.filter(r=>!p.state||r.state===p.state).sort((a,b)=>a.name.localeCompare(b.name));const form=add(node("form","toolbar"),field("Reported jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Filter"));form.addEventListener("submit",e=>{e.preventDefault();set("organizations",{id:g.id,state:new FormData(form).get("state"),regulatory:p.regulatory==="1"?"1":"",historical:p.historical==="1"?"1":"",orgdates:p.orgdates,od_axis:p.od_axis,od_from:p.od_from,od_to:p.od_to,od_mode:p.od_mode})});const status=node("p","small","All matching members, across pages; maximum 100 total saved records.");const save=button("Save matching members",()=>{try{status.textContent=n(saveRows(rows))+" new records saved."}catch(e){status.textContent=e.message}});app.append(panel(g.name,node("p","muted","CMS group "+g.id+" · "+n(g.size)+" national member records · "+sourcePins.nursing[1]),form,add(controls(),save,button("Export matching members",()=>exportRows(rows),"secondary"),rows.length?button("Export affiliation evidence (CSV)",()=>exportChainMembers(g,rows),"secondary"):null,link(p.regulatory==="1"?"Hide regulatory report":"Investigate regulatory evidence",route("organizations",{id:g.id,state:p.state,page:p.page,regulatory:p.regulatory==="1"?"":"1"}),"button secondary"),link(p.historical==="1"?"Hide historical capacity":"Investigate historical capacity",route("organizations",{id:g.id,state:p.state,page:p.page,historical:p.historical==="1"?"":"1"}),"button secondary"),link("All groups",route("organizations"),"button secondary")),status));if(p.regulatory==="1")await appendOrganizationRegulatory(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;if(p.historical==="1")await appendOrganizationHistorical(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;app.append(renderRows(rows,"organizations",p));return}
  const form=add(node("form","filterbar"),field("Group name or ID","q",p.q||""),field("Jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Find groups"));form.addEventListener("submit",e=>{e.preventDefault();set("organizations",Object.fromEntries(new FormData(form)))});const q=String(p.q||"").toLowerCase();let groups=Array.from(c.groups.values()).filter(g=>!q||g.name.toLowerCase().includes(q)||g.id===q).map(g=>({g,count:p.state?g.members.filter(r=>r.state===p.state).length:g.size})).filter(x=>x.count).sort((a,b)=>b.count-a.count);const page=Math.max(1,Math.min(Math.ceil(groups.length/25)||1,Number(p.page)||1)),show=groups.slice((page-1)*25,page*25);const content=panel(n(groups.length)+" matching groups",form,show.length?table(["Reported CMS group","Matching members","National members","Jurisdictions"],show.map(({g,count})=>[link(g.name,route("organizations",{id:g.id,state:p.state})),n(count),n(g.size),n(new Set(g.members.map(r=>r.state)).size)])):node("p","notice","No matching groups."));const pager=add(node("div","pager"),node("span","page-count","Page "+page));if(page>1)pager.append(link("Previous",route("organizations",{...p,page:page-1}),"button secondary"));if(page*25<groups.length)pager.append(link("Next",route("organizations",{...p,page:page+1}),"button secondary"));content.append(pager);app.append(content)}
 async function institutionalIndex(source,signal){
  const cfg=institution[source];need(cfg,"Institutional evidence not applicable");

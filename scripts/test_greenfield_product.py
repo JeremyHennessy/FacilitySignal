@@ -1182,6 +1182,68 @@ try:
             assert group_report("AZ")=={"survey_dates":(40,0,407),"health_citations":(40,0,676),"fire_citations":(37,3,199),"survey_summary":(40,0,120),"penalties":(11,29,11)}
             assert organization_report.locator("#organization-regulatory-members tbody tr").count()==25
             organization_report.scroll_into_view_if_needed();capture("organization-regulatory-report")
+            if width in (390,1440):
+                orgday=page.context.new_page()
+                try:
+                    orgday.goto(BASE+"#organizations?id=507&state=AZ&regulatory=1&orgdates=1")
+                    date_panel=orgday.locator("#organization-regulatory-dates")
+                    expect(date_panel.get_by_role("heading",name="Dated regulatory evidence across members",exact=True)).to_be_visible(timeout=30000)
+                    source_meta=regmanifest["sources"]["fire_citations"]
+                    field_name="survey_date";date_i=source_meta["fields"].index(field_name)
+                    oracle={}
+                    for state,ccn in sorted(az_members):
+                        bucket=state+"-"+str(sum(ord(c) for c in ccn)%8)
+                        raw=(regroot/"shards"/(bucket+".json")).read_bytes()
+                        assert hashlib.sha256(raw).hexdigest()==regmanifest["shards"][bucket]["sha256"]
+                        oracle[(state,ccn)]=[r[date_i] for r in json.loads(raw)["records"][ccn]["fire_citations"]]
+                    import datetime as exact_calendar
+                    def safe_date(value):
+                        try: return exact_calendar.date.fromisoformat(value).isoformat()==value
+                        except (ValueError,TypeError): return False
+                    day=max(x for values in oracle.values() for x in values if safe_date(x))
+                    assert sum(len(v) for v in oracle.values())==199
+                    axis=date_panel.locator("select[name=od_axis]")
+                    lo=date_panel.locator("input[name=od_from]");hi=date_panel.locator("input[name=od_to]")
+                    mode=date_panel.locator("select[name=od_mode]")
+                    apply_dates=date_panel.get_by_role("button",name="Apply member chronology filters",exact=True)
+                    axis.select_option("fire_citations:survey_date");lo.fill(day);hi.fill(day);apply_dates.click()
+                    expect(lo).to_have_value(day,timeout=30000)
+                    coverage=date_panel.get_by_role("region",name="Member date-reference coverage")
+                    expect(coverage.locator("tbody tr")).to_have_count(25)
+                    with orgday.expect_download() as dates_dl:
+                        date_panel.get_by_role("button",name="Export member chronology coverage (CSV)").click()
+                    with dates_dl.value.path().open(encoding="utf-8",newline="") as f:
+                        result=list(csv.DictReader(f))
+                    assert len(result)==40 and {(r["directory_state"],r["directory_ccn"]) for r in result}==az_members
+                    for r in result:
+                        raw=oracle[(r["directory_state"],r["directory_ccn"])]
+                        assert (int(r["matching_date_references"]),int(r["missing_or_uninterpreted_references"]),int(r["retained_family_rows"]))==(raw.count(day),sum(not safe_date(x) for x in raw),len(raw))
+                        assert r["date_reference_field"]==field_name and r["regulatory_family"]=="fire_citations" and r["date_qualification"]=="calendar_date"
+                        assert r["inclusive_from"]==r["inclusive_through"]==day and r["dataset_id"]==source_meta["dataset"] and r["source_edition"]==regmanifest["release"]
+                        assert r["pack_manifest_sha256"]==hashlib.sha256((regroot/"manifest.json").read_bytes()).hexdigest()
+                    assert int(sum(int(r["matching_date_references"]) for r in result))>0
+                    assert orgday.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    date_panel.screenshot(path=str(OUT/f"{width}-organization-member-chronology.png"))
+                    date_panel.get_by_role("link",name="Next member chronology page",exact=True).click()
+                    expect(coverage.locator("tbody tr")).to_have_count(15,timeout=30000)
+                    member=coverage.locator("tbody a").first
+                    href=member.get_attribute("href")
+                    assert "nursing_chronology=1" in href and f"nc_from={day}" in href and f"nc_to={day}" in href
+                    member.click()
+                    dossier=orgday.locator("#nursing-chronology")
+                    expect(dossier.locator("input[name=nc_from]")).to_have_value(day,timeout=30000)
+                    expect(dossier.locator("select[name=nc_axis]")).to_have_value("fire_citations:survey_date")
+                    orgday.get_by_role("link",name="Back to research",exact=True).click()
+                    expect(coverage.locator("tbody tr")).to_have_count(15,timeout=30000)
+                    expect(hi).to_have_value(day)
+                    mode.select_option("undated")
+                    expect(lo).to_have_count(0);expect(hi).to_have_count(0)
+                    mode.select_option("");expect(lo).to_have_value(day);expect(hi).to_have_value(day)
+                    orgday.goto(BASE+"#organizations?id=507&state=AZ&regulatory=1&orgdates=1&od_axis=unsupported")
+                    expect(date_panel.get_by_text("Invalid member chronology filter.",exact=False)).to_be_visible(timeout=30000)
+                    assert date_panel.get_by_role("button",name="Export member chronology coverage (CSV)").count()==0
+                finally:
+                    orgday.close()
             if width==1440:
                 organization_report.get_by_role("link",name="Next regulatory members",exact=True).click();ready("organizations")
                 assert organization_report.locator("#organization-regulatory-members tbody tr").count()==15
