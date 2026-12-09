@@ -8672,5 +8672,31 @@
     "actual_acceptance": "NOT_ACCEPTED",
     "next": "After exact-head CI, use existing retained authorized artifacts for actual aggregate replay, then separately qualify per-field admission and immutable Azure delivery/readback. Do not reacquire or publish.",
     "overall": "OPEN"
+  },
+  "nursing_original_indicator_private_filter_contract_20261209": {
+    "stage": "PRIVATE_INDICATOR_FILTER_CONSUMER_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "d3c442ac30c2f5c39839064385db0bdaa05ccb2d",
+    "prior_candidate": "10eefbd7d7945428abc353353ba910767a06aa45",
+    "prior_candidate_ci": {
+      "run": 48214613573,
+      "conclusion": "success"
+    },
+    "active_guard": 48216402575,
+    "edition": "2026-10-28",
+    "field_pairs": 12,
+    "implementation": "scripts/nursing_original_field_projection.py:OriginalFieldProjection.select_indicators",
+    "scope": "Provider/family-pinned exact AND filter for reported cycle and five independent flags. Canonical position and original source ordinal retained; only six closed-domain values projected; omitted conditions unconstrained. Reject unknown fields, blanks, booleans and invalid literals; no address, footnote or other context returned by this filter.",
+    "intended_use": "Private proof of native finding filter and scoped evidence selection contract; no public admission or CSV serving.",
+    "source_evidence": [
+      "https://data.cms.gov/provider-data/dataset/r5ix-sfxw?conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B0%5D%5Bvalue%5D=335513",
+      "https://data.cms.gov/provider-data/dataset/ifjz-ge4w"
+    ],
+    "limits": "Exact October catalog populations reobserved; newer December health edition is separate. Synthetic test additions not yet run. Actual private inputs and trusted Azure delivery/readback unavailable this session.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "next": "Qualify exact head; run real reader replay against retained artifacts, separately qualify field publication and existing authorized Azure delivery before using the contract in native search/filter/export.",
+    "overall": "OPEN"
   }
 }

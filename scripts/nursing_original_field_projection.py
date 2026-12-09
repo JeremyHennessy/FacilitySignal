@@ -82,3 +82,34 @@ class OriginalFieldProjection:
             seen.add(ordinal)
             result.append({"canonical_position": position, "source_ordinal": ordinal, "fields": fields})
         return result
+
+    def select_indicators(self, bucket, ccn, family, criteria):
+        """Private, source-exact filter for the six closed-domain priority fields.
+
+        All supplied conditions apply independently (AND). Omitted conditions
+        are unconstrained, not negative. No context field, free text or public
+        admission is implied by this projection.
+        """
+        demand(type(criteria) is dict, "indicator criteria must be a mapping")
+        for key, value in criteria.items():
+            demand(key in FIELDS and type(value) is str and
+                   value in (("1", "2", "3") if key == FIELDS[0] else ("Y", "N")),
+                   "unsupported indicator criterion")
+        rows = self.rows(bucket, ccn, family)
+        return {
+            "edition": self.manifest["edition"],
+            "base_pack_sha256": self.manifest["base_pack_sha256"],
+            "companion_manifest_sha256": self.context["priority_companion_sha256"],
+            "family": family,
+            "ccn": ccn,
+            "fields": list(FIELDS),
+            "criteria": {key: criteria[key] for key in FIELDS if key in criteria},
+            "rows": [
+                {"canonical_position": item["canonical_position"],
+                 "source_ordinal": item["source_ordinal"],
+                 "values": [item["fields"][key] for key in FIELDS]}
+                for item in rows
+                if all(item["fields"][key] == value for key, value in criteria.items())
+            ],
+            "publication_authorized": False,
+        }

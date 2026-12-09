@@ -116,6 +116,27 @@ class ProjectionReaderIntegrationTests(unittest.TestCase):
                                             ("MA-0", "012345", "penalties")]:
                     with self.assertRaises(ValueError):
                         reader.rows(bucket, ccn, family)
+                # Closed-domain indicators are independent, not exclusive categories.
+                selected = reader.select_indicators("MA-0", "012345", "health_citations",
+                    {"Standard Deficiency": "Y", "Complaint Deficiency": "Y"})
+                self.assertEqual(selected["rows"], [{"canonical_position": 1,
+                    "source_ordinal": 17, "values": ["2", "Y", "Y", "N", "N", "Y"]}])
+                self.assertEqual(selected["fields"], list(p.FIELDS))
+                self.assertEqual(selected["base_pack_sha256"], bm["sha256"])
+                self.assertEqual(selected["companion_manifest_sha256"], cm["sha256"])
+                self.assertIs(selected["publication_authorized"], False)
+                self.assertEqual(len(reader.select_indicators("MA-0", "012345",
+                    "health_citations", {"Complaint Deficiency": "Y"})["rows"]), 2)
+                self.assertEqual(reader.select_indicators("MA-0", "012345", "health_citations",
+                    {"Standard Deficiency": "N", "Inspection Cycle": "2"})["rows"], [])
+                self.assertEqual(reader.select_indicators("MA-0", "012346", "fire_citations", {})["rows"], [])
+                self.assertEqual(reader.select_indicators("MA-0", "012345", "fire_citations",
+                    {"Inspection Cycle": "3"})["rows"][0]["source_ordinal"], 17)
+                for invalid in ({"Survey Footnote": "29"}, {"Provider Address": "1 Test Road"},
+                                {"Complaint Deficiency": ""}, {"Complaint Deficiency": True},
+                                {"Inspection Cycle": "4"}, None):
+                    with self.assertRaises(ValueError):
+                        reader.select_indicators("MA-0", "012345", "health_citations", invalid)
                 shard = private / "shards/MA-0.json"
                 raw = shard.read_bytes()
                 shard.write_bytes(raw.replace(b'"MA-0"', b'"MA-1"', 1))
