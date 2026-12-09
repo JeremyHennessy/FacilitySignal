@@ -586,8 +586,16 @@ def dialysis_combined_entry(context,base,width,utm):
     url=base+utm+"#"+DIALYSIS_COMBINED_ROUTE
     scope=page.locator(".dialysis-pd-scope")
     table=page.locator(".dialysis-results")
+    source="web/dialysis-service-evidence.json"
+    directory="web/public-directory/dialysis.json"
+    addresses={**VERSIONS,source:source+"?v="+HASHES[source][:16],directory:directory}
+    targets={base+address for address in addresses.values()}
+    cdp=context.new_cdp_session(page);cdp.send("Network.enable")
+    events=[];extras=[];validators={};verified=[]
+    cdp.on("Network.responseReceived",lambda e:events.append(e) if e["response"]["url"] in targets else None)
+    cdp.on("Network.responseReceivedExtraInfo",lambda e:extras.append((e["requestId"],e["statusCode"])))
     for visit in ("fresh","warm"):
-        replies.clear()
+        replies.clear();events.clear();extras.clear()
         res=page.goto(url,wait_until="load") if visit=="fresh" else page.reload(wait_until="load")
         assert res and res.status==200 and sha(res.body())==HASHES["index.html"],(width,label,visit)
         scope.wait_for()
@@ -597,14 +605,22 @@ def dialysis_combined_entry(context,base,width,utm):
         assert "Both are Q3 2026 iQIES observations; no current availability is inferred." in scope.inner_text()
         assert table.locator("tbody tr td:nth-child(5)").all_inner_texts()==["Reported yes","Reported yes"]
         assert all(int(x.replace(",",""))>=20 for x in table.locator("tbody tr td:nth-child(3)").all_inner_texts())
-        source="web/dialysis-service-evidence.json"
-        directory="web/public-directory/dialysis.json"
-        addresses={**VERSIONS,source:source+"?v="+HASHES[source][:16],directory:directory}
         assets={"index.html":HASHES["index.html"]}
         for asset,address in addresses.items():
-            seen=[r for r in replies if r.url==base+address]
-            assert seen and sha(seen[-1].body())==HASHES[asset],(width,label,visit,asset)
-            assets[asset]=HASHES[asset]
+            exact_url=base+address
+            seen=[r for r in replies if r.url==exact_url]
+            diagnostic={"width":width,"entry":label,"visit":visit,"asset":asset,
+                        "statuses":[r.status for r in seen],
+                        "redirect_chain":[bool(r.request.redirected_from or r.request.redirected_to) for r in seen],
+                        "cdp_wire_statuses":[status for e in events if e["response"]["url"]==exact_url
+                                             for rid,status in extras if rid==e["requestId"]]}
+            print("DIALYSIS_ASSET_OBSERVATION",json.dumps(diagnostic),flush=True)
+            assert len(seen)==1,diagnostic
+            evidence=verify_irf_asset(seen[0],exact_url,HASHES[asset],warm=visit=="warm",
+                cold_validators=validators.get(asset),cdp=cdp,events=events,extras=extras)
+            if visit=="fresh":validators[asset]=seen[0].all_headers()
+            assets[asset]=evidence["sha256"]
+            if evidence.get("wire_status")==304:verified.append({"asset":asset,**evidence})
         assert not errors,errors
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         if visit=="warm":
@@ -613,7 +629,7 @@ def dialysis_combined_entry(context,base,width,utm):
             table.evaluate("(t)=>{t.scrollLeft=t.scrollWidth}")
             table.screenshot(path=str(OUT/f"{width}-dialysis-combined-{label}-warm-results.png"),animations="disabled")
     return {"width":width,"route":"dialysis-combined-"+label,"url":url,"fresh_and_warm":True,
-            "matched_records":2,"actual_loaded_assets":assets,"screenshot":f"{width}-dialysis-combined-{label}-warm-full.png"}
+            "matched_records":2,"actual_loaded_assets":assets,"validated_304_assets":verified,"screenshot":f"{width}-dialysis-combined-{label}-warm-full.png"}
 
 def county_reference_entry(ctx,base,width,query):
     page=ctx.new_page()
