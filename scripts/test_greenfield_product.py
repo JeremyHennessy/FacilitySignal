@@ -1822,6 +1822,66 @@ try:
                 page.goto(regurl+"&nursing_date_context=1&nursing_context_date=1900-01-01");ready("facility")
                 assert page.locator("#nursing-date-context[data-ready=unavailable]").count()==1
                 assert page.get_by_role("button",name="Export selected date-context records",exact=True).count()==0
+            if width in (390,1440):
+                # Actual newest date is a penalty, not a survey; an explicit survey selection stays empty.
+                route=BASE+"#facility?source=nursing&state=PR&ccn=405034&nursing_date_context=1"
+                page.goto(route);ready("facility")
+                newest=page.locator("#nursing-date-context[data-ready=true]")
+                newest.wait_for()
+                expect(newest.locator('select[name=nursing_context_date]')).to_have_value("2026-05-19")
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("penalties:penalty_date")
+                assert newest.locator("#nursing-date-context-records tbody tr").count()==1
+                assert newest.locator("#nursing-date-context-records tbody a").count()==0
+                capture("nursing-date-context-newest-available-source")
+                page.goto(route+"&nursing_context_date=2026-05-19&nursing_context_axis=survey_dates:survey_date");ready("facility")
+                newest.wait_for()
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("survey_dates:survey_date")
+                assert newest.locator("#nursing-date-context-records").count()==0
+                assert newest.get_by_role("button",name="Export selected date-context records",exact=True).is_disabled()
+                # The most common form is a newer fire correction-date record, independently hash-pinned.
+                ny_date="2026-04-24"
+                ny_bytes=(ROOT/"web/cms-nursing-regulatory/shards/NY-0.json").read_bytes()
+                assert hashlib.sha256(ny_bytes).hexdigest()==regmanifest["shards"]["NY-0"]["sha256"]
+                ny_obs=json.loads(ny_bytes)["records"]["335148"]
+                ny_route=BASE+"#facility?source=nursing&state=NY&ccn=335148&nursing_date_context=1&nursing_context_corrections=1"
+                page.goto(ny_route);ready("facility")
+                newest.wait_for()
+                expect(newest.locator('select[name=nursing_context_date]')).to_have_value(ny_date)
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("fire_citations:reported_correction_date")
+                assert newest.locator("#nursing-date-context-records tbody tr").count()==8
+                check_date_context("fire_citations","reported_correction_date",ny_date,correction_axes,ny_obs,"335148","NY")
+                newest.scroll_into_view_if_needed();capture("nursing-date-context-newest-fire-correction")
+                # Open the pinned original row from real date context, then preserve full navigation history.
+                fire_field=regmanifest["sources"]["fire_citations"]["fields"].index("reported_correction_date")
+                date_position,date_row=next((i,row) for i,row in enumerate(ny_obs["fire_citations"],1) if row[fire_field]==ny_date)
+                date_record_link=newest.locator("#nursing-date-context-records tbody tr").first.get_by_role("link",name=f"Open exact retained finding {date_position}")
+                assert date_record_link.count()==1
+                date_bookmark=page.url
+                if width==390:
+                    date_record_link.focus()
+                    date_record_link.press("Enter")
+                else:
+                    date_record_link.click()
+                ready("nursing-finding")
+                assert page.locator("#nursing-finding-record").get_by_text(date_row[2],exact=True).count()>=1
+                assert page.locator("#nursing-finding-provenance").get_by_text(str(date_position),exact=True).count()==1
+                page.locator("#nursing-finding-record").scroll_into_view_if_needed();capture("nursing-date-context-exact-finding")
+                exact_bookmark=page.url
+                page.go_back();ready("facility");newest.wait_for()
+                expect(newest.locator('select[name=nursing_context_date]')).to_have_value(ny_date)
+                assert page.url==date_bookmark
+                page.go_forward();ready("nursing-finding")
+                assert page.url==exact_bookmark
+                page.get_by_role("link",name="Back to facility date context",exact=True).click();ready("facility");newest.wait_for()
+                expect(newest.locator('select[name=nursing_context_date]')).to_have_value(ny_date)
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("fire_citations:reported_correction_date")
+                assert newest.get_by_text("Date-context page 1 of 1",exact=True).count()==1
+                assert newest.locator("#nursing-date-context-records tbody tr").count()==8
+                assert date_record_link.count()==1
+                page.goto(ny_route+"&nursing_context_date="+ny_date+"&nursing_context_axis=health_citations:reported_correction_date");ready("facility")
+                expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("health_citations:reported_correction_date")
+                assert newest.locator("#nursing-date-context-records").count()==0
+                assert newest.get_by_role("button",name="Export selected date-context records",exact=True).is_disabled()
             page.goto(regurl);ready("facility")
             regsec.locator('select[name=regulatory_source]').select_option("health_citations")
             regdetail.get_by_role("button",name="Next",exact=True).click()

@@ -44,6 +44,22 @@ HHA_RETRY_ASSETS={**ASC_BOUNDED_ASSETS,
 }
 HHA_RETRY_TEST_BLOB="3bba698db2fb23379a8249baafac93aa20ba17f1"
 
+# Exact nursing date-context defaults, preserving the tested HHA and ASC candidate gates.
+NURSING_DATE_DEFAULT_ASSETS={**HHA_RETRY_ASSETS,
+    "product/index.html":"1228aebbc1ff18bf2fd1e3efc7d75d53c1b49f96b7985c9a15dbd54df225731a",
+    "product/product.js":"1fc5cef98a289009f7d9d30a067fe0185f8ff746d5379cf87e775c0f57f95ccf",
+}
+NURSING_DATE_DEFAULT_TEST_BLOB="38a979220d1331cbb557d99fd6f5c01613baa113"
+
+# Exact source-link candidate against the already deployed #621 public runtime.
+NURSING_DATE_LINKS_ASSETS={
+    "product/index.html":"a2b996588ee6181a3ac4e91de898eab4cd15c4bb70f162b59053ae303dc90af2",
+    "product/product.js":"889ff427aa56019532a0eacce32f7bbedc5a35af9931750701b75d78ba02a47e",
+}
+NURSING_DATE_LINKS_TEST_BLOB="34a4de24c7df543dd2a9a951778b09dc2d52a003"
+NURSING_DATE_LINKS_BASE="14b84e401602dbe388558c3f6718732722de631b"
+NURSING_DATE_LINKS_BASE_MARKER="f94272125096db69f4f17f344740c397c431c525f7d5df7e404e6d93ed7f4e11"
+
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -51,28 +67,34 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
-def unpack(archive, root):
-    # Independently measured exact retained artifact, not a generic enlarged bound.
-    require(archive.stat().st_size == 715622400, "exact sealed tar size")
+def unpack(archive, root, nursing_date_links=False):
+    # Independently measured exact retained artifact; candidate selects only one named baseline.
+    size=715673600 if nursing_date_links else 715622400
+    payload=712748260 if nursing_date_links else 712699976
+    tar_pin="4aa58c560f86655b122a384a48a39097d9b82a6b336672ed9c127d6a4bcd793d" if nursing_date_links else "a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a"
+    marker_pin=NURSING_DATE_LINKS_BASE_MARKER if nursing_date_links else MARKER
+    deployed=NURSING_DATE_LINKS_BASE if nursing_date_links else DEPLOYED
+    run="48191693349" if nursing_date_links else "47377165884"
+    require(archive.stat().st_size == size, "exact sealed tar size")
     h = hashlib.sha256()
     with archive.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             h.update(chunk)
-    require(h.hexdigest() == "a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a",
+    require(h.hexdigest() == tar_pin,
             "exact sealed tar checksum")
     with tarfile.open(archive) as t:
         members = t.getmembers()
         require(len(members) == 3818 and sum(m.isfile() for m in members) == 3762
                 and sum(m.isdir() for m in members) == 56
-                and sum(m.size for m in members) == 712699976,
+                and sum(m.size for m in members) == payload,
                 "exact sealed archive inventory")
         require(all((m.isfile() or m.isdir()) and not m.name.startswith("/") and
                     ".." not in Path(m.name).parts for m in members), "sealed archive paths")
         t.extractall(root, filter="data")
     marker = (root/"regulatory-delivery.json").read_bytes()
-    require(digest(marker) == MARKER, "exact deployed marker")
+    require(digest(marker) == marker_pin, "exact deployed marker")
     d = json.loads(marker)
-    require(d["source_commit"] == DEPLOYED and d["workflow_run"] == "47377165884"
+    require(d["source_commit"] == deployed and d["workflow_run"] == run
             and d["source_observations"] == 4526547, "exact deployed scope")
     require(sum(p.is_file() for p in root.rglob("*")) == 3762, "sealed file population")
 
@@ -90,16 +112,18 @@ def main():
     p.add_argument("--portfolio-enforcement",action="store_true",help="Use the exact independent portfolio-enforcement candidate pins")
     p.add_argument("--asc-bounded",action="store_true",help="Use the exact ASC bounded-readiness candidate pins")
     p.add_argument("--hha-pinned-retry",action="store_true",help="Use the exact HHA pinned retry candidate pins")
+    p.add_argument("--nursing-date-default",action="store_true",help="Use exact nursing date-context candidate pins")
+    p.add_argument("--nursing-date-links",action="store_true",help="Qualify exact nursing date links over deployed #621")
     args=p.parse_args()
-    require(sum((args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
-    assets=HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
-    test_blob=HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
+    require(sum((args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
+    assets=NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
+    test_blob=NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
-        unpack(args.sealed,root)
+        unpack(args.sealed,root,args.nursing_date_links)
         before=inventory(root)
         require(len(before)==3762,"exact sealed inventory")
-        require(all(before[k]["sha256"]==v for k,v in BASE_ASSETS.items()),"exact deployed base assets")
+        require(all(before[k]["sha256"]==v for k,v in (NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_links else BASE_ASSETS).items()),"exact deployed base assets")
         for name,pin in assets.items():
             raw=(ROOT/name).read_bytes()
             require(digest(raw)==pin,"exact qualified candidate asset")
@@ -115,7 +139,8 @@ def main():
         scripts=root/"scripts"
         scripts.mkdir()
         (scripts/"test_greenfield_product.py").write_bytes(test)
-        receipt={"status":"PREPARED","deployed_base_commit":DEPLOYED,"base_marker_sha256":MARKER,
+        receipt={"status":"PREPARED","deployed_base_commit":NURSING_DATE_LINKS_BASE if args.nursing_date_links else DEPLOYED,
+                 "base_marker_sha256":NURSING_DATE_LINKS_BASE_MARKER if args.nursing_date_links else MARKER,
                  "runtime_files":len(before),"unchanged_runtime_files":len(before)-len(assets),
                  "changed_runtime_paths":sorted(assets),"candidate_asset_sha256":assets,
                  "test_git_blob":test_blob,"test_sha256":digest(test),"public_runtime_packs":25,
@@ -137,10 +162,10 @@ def main():
                 args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
             return
         try:
-            if args.hha_pinned_retry:
+            if args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links:
                 subprocess.run(["node",str(ROOT/"tests/verify_hha_pinned_retry.mjs")],check=True)
                 receipt["hha_pinned_retry_unit_gate"]="PASS"
-            if args.asc_bounded or args.hha_pinned_retry:
+            if args.asc_bounded or args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links:
                 audit=subprocess.run(["node",str(ROOT/"tests/verify_asc_bounded_catalog.mjs"),str(ROOT),str(root/"web")],check=True,capture_output=True,text=True)
                 receipt["asc_bounded_population_check"]=json.loads(audit.stdout)
                 require(receipt["asc_bounded_population_check"]["population"]==5786 and receipt["asc_bounded_population_check"]["maxConcurrent"]==8,"exact bounded ASC readback")

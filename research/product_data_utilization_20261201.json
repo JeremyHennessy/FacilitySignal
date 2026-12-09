@@ -8654,5 +8654,23 @@
     "actual_acceptance": "NOT_ACCEPTED",
     "next": "Qualify successor; replay actual reader against exact retained authorized original archive and compare 12 fields per source ordinal. Reconcile branch ancestry after active guard. Eight separate holds remain.",
     "overall": "OPEN"
+  },
+  "nursing_original_fields_full_population_reader_replay_20261209": {
+    "stage": "PRIVATE_FULL_POPULATION_READER_REPLAY_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "da8068172f9f06d656225e0b8788a876af323e71",
+    "prior_candidate": "b3284df8278eafbe2ffc88497f25e7369bae3702",
+    "prior_candidate_ci": 48205811131,
+    "accepted_guard": 48199685162,
+    "source_edition": "2026-10-28",
+    "scope": "Exercise actual reader against all 415 restored shards and independently check every original ordinal, provider, canonical position, 12 original field literals and existing citation record against pinned CSVs. Aggregate field missingness and canonical stream hashes only. No raw row output.",
+    "implementation": "scripts/audit_nursing_original_field_reader.py",
+    "tests": "tests/test_audit_nursing_original_field_reader.py",
+    "qualification": "Candidate; actual private inputs not available in this execution environment. Synthetic tests and actual replay remain required.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "next": "After exact-head CI, use existing retained authorized artifacts for actual aggregate replay, then separately qualify per-field admission and immutable Azure delivery/readback. Do not reacquire or publish.",
+    "overall": "OPEN"
   }
 }

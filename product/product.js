@@ -693,6 +693,33 @@ function nursingDateContextExportRows(r,manifest,axis,date,items){
  const [family,field]=axis,source=nursingRegulatorySources[family],fields=source[4];
  return [["source","dataset_id","release","directory_ccn","directory_state","association","pack_manifest_sha256","date_reference_field","date_context","retained_pack_position",...fields],...items.map(x=>[family,source[0],manifest.release,r.ccn,r.state,source[2],nursingRegulatoryPin,field,date,x.position,...x.row])];
 }
+function nursingDateContextDefaultAxis(context,date,requested){
+ if(requested)return requested;
+ const references=date==="undated"?context.undated:context.dates.get(date);
+ const chosen=context.axes.find(axis=>references?.get(nursingDateAxisKey(axis))?.length);
+ return nursingDateAxisKey(chosen??context.axes[0]);
+}
+function nursingFindingContextState(family,row,mode,requestedDate,requestedPage){
+ if(!nursingCitationFamilies.includes(family)||!["survey","correction"].includes(mode))return null;
+ const fieldName=mode==="correction"?"reported_correction_date":"survey_date";
+ const idx=nursingRegulatorySources[family][4].indexOf(fieldName),literal=row[idx];
+ const date=fiscalDate(literal)?literal:"undated";
+ if(date!==requestedDate)return null;
+ return {nursing_date_context:"1",nursing_context_corrections:mode==="correction"?"1":"",
+          nursing_context_date:date,nursing_context_axis:family+":"+fieldName,
+          nursing_context_page:/^[1-9][0-9]{0,7}$/.test(String(requestedPage||""))?String(requestedPage):1};
+}
+function nursingDateContextFindingLink(r,manifest,axis,item,date,contextPage,initial){
+ const [family,fieldName]=axis;
+ if(!nursingCitationFamilies.includes(family)||!["survey_date","reported_correction_date"].includes(fieldName))return item.position;
+ const mode=fieldName==="reported_correction_date"?"correction":"survey";
+ if(!nursingFindingContextState(family,item.row,mode,date,contextPage))return item.position;
+ const entry=link(String(item.position),route("nursing-finding",{ccn:r.ccn,state:r.state,family,
+  position:item.position,edition:manifest.release,pack:nursingRegulatoryPin,date_mode:mode,
+  date_ref:date,date_page:contextPage,return:initial.return}));
+ entry.setAttribute("aria-label","Open exact retained finding "+item.position);
+ return entry;
+}
 function nursingDateContextPanel(r,records,manifest,initial){
  const sec=add(node("section","panel"),node("h3",null,"Regulatory date context"),node("p","small","Browse retained source records by their literal dates. A shared date is research context, not a unique inspection, event link, verified correction or current compliance finding. Survey-summary health and fire dates are separate references; the inspection-date source uses a CCN-only association."));sec.id="nursing-date-context";
  const denialMode=initial.nursing_context_denials==="1",correctionMode=!denialMode&&initial.nursing_context_corrections==="1",axes=denialMode?nursingDenialDateAxes:correctionMode?nursingCorrectionDateAxes:nursingDateAxes;
@@ -703,7 +730,7 @@ function nursingDateContextPanel(r,records,manifest,initial){
  if(correctionMode)sec.append(node("p","notice","Reported correction dates and wording are historical source observations, not verified remediation, revisit results or current compliance. Dates before a survey or after the source edition are preserved as reported; missing or uninterpreted dates remain separate."));
  const context=nursingDateContext(records,axes),hasUndated=[...context.undated.values()].some(items=>items.length),options=[...context.order.map(d=>[d,d]),...(hasUndated?[["undated","Missing or uninterpreted date"]]:[])];
  if(!options.length){sec.append(node("p","notice","No retained date references for this provider."));sec.dataset.ready="empty";return sec}
- const selected=String(initial.nursing_context_date||options[0][0]),axisKey=String(initial.nursing_context_axis||nursingDateAxisKey(axes[0])),axis=axes.find(a=>nursingDateAxisKey(a)===axisKey),validDate=options.some(([v])=>v===selected);
+ const selected=String(initial.nursing_context_date||options[0][0]),axisKey=nursingDateContextDefaultAxis(context,selected,String(initial.nursing_context_axis||"")),axis=axes.find(a=>nursingDateAxisKey(a)===axisKey),validDate=options.some(([v])=>v===selected);
  const dateControl=field("Retained date context","nursing_context_date",validDate?selected:"",[["","Choose a retained date"],...options]),axisControl=field("Source date reference","nursing_context_axis",axis?axisKey:"",[["","Choose a source date reference"],...axes.map(a=>[nursingDateAxisKey(a),a[2]])]);
  dateControl.querySelector("select").required=true;axisControl.querySelector("select").required=true;
  const form=add(node("form","filterbar"),dateControl,axisControl,node("button",null,"Apply date context"));form.addEventListener("submit",e=>{e.preventDefault();const values=new FormData(form);set("facility",{...parse().p,nursing_date_context:"1",nursing_context_date:values.get("nursing_context_date"),nursing_context_axis:values.get("nursing_context_axis"),nursing_context_page:1,regulatory_focus:1})});sec.append(form);
@@ -713,7 +740,7 @@ function nursingDateContextPanel(r,records,manifest,initial){
  const items=nursingDateReferences(context,axisKey,selected),fields=nursingRegulatorySources[axis[0]][4],page=Math.max(1,Math.min(Math.ceil(items.length/25)||1,/^[1-9][0-9]{0,7}$/.test(initial.nursing_context_page||"")?Number(initial.nursing_context_page):1)),rows=items.slice((page-1)*25,page*25);
  const exp=button("Export selected date-context records",()=>csv("facilitysignal-nursing-date-context.csv",nursingDateContextExportRows(r,manifest,axis,selected,items)),"secondary");exp.disabled=!items.length;
  sec.append(node("h3",null,axis[2]),node("p","notice",n(items.length)+" matching source references in this selection."),node("p","small","Retained position is one-based in the pinned provider/source array, not a CMS event identifier. Summary fields remain as reported. Missing date values are shown as missing or uninterpreted, not reassigned."),exp);
- if(rows.length)sec.append(namedTable("nursing-date-context-records","Original retained date-context records",["Retained position",...fields.map(f=>nursingRegulatoryFields[f]||f)],rows.map(x=>[x.position,...x.row.map((v,i)=>regulatoryCell(fields[i],v))])));else sec.append(node("p","notice","No matching source references for this date and type; this does not establish absence of an inspection or finding."));
+ if(rows.length)sec.append(namedTable("nursing-date-context-records","Original retained date-context records",["Retained position",...fields.map(f=>nursingRegulatoryFields[f]||f)],rows.map(x=>[nursingDateContextFindingLink(r,manifest,axis,x,selected,page,initial),...x.row.map((v,i)=>regulatoryCell(fields[i],v))])));else sec.append(node("p","notice","No matching source references for this date and type; this does not establish absence of an inspection or finding."));
  const pager=add(node("div","pager"),node("span","page-count","Date-context page "+page+" of "+Math.max(1,Math.ceil(items.length/25))));const pageTo=p=>set("facility",{...parse().p,nursing_date_context:"1",nursing_context_date:selected,nursing_context_axis:axisKey,nursing_context_page:p,regulatory_focus:1});if(page>1)pager.append(button("Previous date-context records",()=>pageTo(page-1),"secondary"));if(page*25<items.length)pager.append(button("Next date-context records",()=>pageTo(page+1),"secondary"));sec.append(pager);sec.dataset.ready="true";return sec;
 }
 async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
@@ -798,9 +825,10 @@ async function nursingFindingDetail(p,signal,epoch){
  const {records,manifest}=await loadNursingRegulatory(r,signal);if(epoch!==serial||signal.aborted)return;
  const raw=records[family],row=raw[position-1],fields=nursingRegulatorySources[family][4];
  need(row,"Exact retained nursing finding not found");
- const back=route("facility",{source:"nursing",state,ccn,regulatory_source:family,regulatory_q:String(p.q||"").slice(0,100),regulatory_correction:nursingCorrectionFilter(p.correction||""),regulatory_from:nursingCitationDateBound(p.from),regulatory_to:nursingCitationDateBound(p.to),regulatory_severity:nursingSeverityFilter(p.severity||""),regulatory_page:/^[1-9][0-9]{0,7}$/.test(p.page||"")?p.page:1,regulatory_focus:1,return:p.return});
+ const dateContext=nursingFindingContextState(family,row,p.date_mode,p.date_ref,p.date_page);
+ const back=route("facility",{source:"nursing",state,ccn,...(dateContext||{}),regulatory_source:family,regulatory_q:String(p.q||"").slice(0,100),regulatory_correction:nursingCorrectionFilter(p.correction||""),regulatory_from:nursingCitationDateBound(p.from),regulatory_to:nursingCitationDateBound(p.to),regulatory_severity:nursingSeverityFilter(p.severity||""),regulatory_page:/^[1-9][0-9]{0,7}$/.test(p.page||"")?p.page:1,regulatory_focus:1,return:p.return});
  const f=i=>regulatoryCell(fields[i],row[i]),label=nursingRegulatoryLabels[family],dataset=nursingRegulatorySources[family][0];
- app.append(link("Back to facility regulatory history",back),pagehead("Nursing / "+label,"Deficiency tag "+f(2),r.name+" · "+state+" · "+ccn+" · "+f(0)));
+ app.append(link(dateContext?"Back to facility date context":"Back to facility regulatory history",back),pagehead("Nursing / "+label,"Deficiency tag "+f(2),r.name+" · "+state+" · "+ccn+" · "+f(0)));
  const identity=panel("Published finding",facts([["Survey date",f(0)],["Survey type",f(1)],["Deficiency tag",f(2)],["Category",f(3)],["Scope / severity code",f(5)]]),node("p","small","Scope and severity are shown as published. This historical observation is not a current compliance conclusion."),node("h3",null,"Published tag description"),node("p",null,f(4)),node("p","small","The description is the generic CMS tag wording, not the individual inspection narrative."));identity.id="nursing-finding-record";
  const correction=panel("Reported correction evidence",facts([["Reported correction wording",f(6)],["Correction interpretation",f(7)],["Reported correction date",f(8)],["Date evidence",f(9)]]),node("p","small","Reported correction is not independent evidence of a completed correction or revisit. Individual inspection narrative, original citation version, certain complaint/dispute fields and follow-up verification are not retained in this qualified archive."));correction.id="nursing-finding-correction";
  const headers=["source","dataset_id","release","directory_ccn","directory_state","association","retained_pack_position","pack_manifest_sha256",...fields];
