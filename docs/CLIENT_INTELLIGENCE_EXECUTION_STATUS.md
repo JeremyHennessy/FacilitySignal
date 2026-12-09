@@ -1,5 +1,19 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 9 UTC — #628 saved nursing evidence read back on production; full compatibility pending
+
+Exact published `11ce970cd608bc8d00b2fe3ebd24ae99575e57ff`, [guard 48247273624](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48247273624) qualify, prepare, deploy passed; actual final compatibility was still running at observation. [Direct live acceptance evidence](https://github.com/JeremyHennessy/FacilitySignal/pull/628#issuecomment-7543588629) covers actual NY335148 row/paired bookmark, reload, Back, re-open/remove and byte-identical comparison CSV. Sealed 16257778176 independently matched ZIP and tar, marker plus all 3,761 manifest-listed files. This is **not** full release acceptance. Keep main fixed through that gate; 25 public packs, archive holds, Azure scope and existing hourly custodian unchanged.
+
+[Hospital timeline continuation #629](https://github.com/JeremyHennessy/FacilitySignal/pull/629) fixes reproducible filter loss after clicking exact source findings. Includes browser-state, unmodified CSV and fail-closed selector tests. A restored qualification profile pins the sealed #628 release and required exact browser photographs; do not call the successor live or complete before independent evidence. Overall OPEN.
+
+## December 9 UTC — #627 actual accepted; #628 guarded release
+
+[Exact CMS code explanations](https://github.com/JeremyHennessy/FacilitySignal/pull/627#issuecomment-7542991420) accepted on `2ef37048fcde953c512d8503f6a56dc86c462345`: guard 48239402000 all four jobs PASS; independently rehashed actual evidence, seven canonical widths and four legacy widths. The 25 public packs, original rows and exact CSV were unchanged. See capture scope and limitations in the linked receipt.
+
+[Exact bookmarks candidate](https://github.com/JeremyHennessy/FacilitySignal/pull/628#issuecomment-7542991663) passed general, preview and sealed restore. Production main `11ce970cd608bc8d00b2fe3ebd24ae99575e57ff` started [guard 48247273624](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48247273624). This is a release-start checkpoint, not actual acceptance. Do not advance main until independent actual verification; original archive/family holds, existing hourly custodian and Azure scope unchanged.
+
+The next distinct product slice preserves hospital regulatory dossier timeline source, dates, search and page across exact finding and return, with the same qualified records and CSV. Do not repeat nursing bookmark polish or blocked acquisitions. Overall OPEN.
+
 ## December 9 UTC — exact nursing comparison live accepted; CMS explanations in guarded release
 
 The latest accepted production checkpoint is `060f47c32ac2f7cc3269f8f2a3de5322fe26a0f8` (comparison #625). [Guard 48231646256](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48231646256) qualify, prepare, deploy and live passed. [Independent actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/625#issuecomment-7541850616) records the exact 25 manifests, 2,746 actual layout and 91 regulatory checks over seven widths, 264 legacy cases over four widths, all 44 changed crops, and browser/CSV evidence. Source/footer paint is visible after horizontal portfolio scroll at 390/768. Original #624 failure remains part of history. No new public data admission or Azure writes.
