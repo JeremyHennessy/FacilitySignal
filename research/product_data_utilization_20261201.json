@@ -8803,5 +8803,71 @@
       "No Azure writes, private replay, admission, deployment or new independent actual screenshot inspection.",
       "Existing #627 actual acceptance based on trusted jobs and independent recorded receipt; #628 actual guard remains active. No main move."
     ]
+  },
+  "qcor_icf_medicaid_disclosure_state_authority_path_20261209": {
+    "stage": "MEDICAID_DISCLOSURE_AND_STATE_CORROBORATION_PATH_DOCUMENTED_HOLD_RETAINED",
+    "as_of": "2026-12-09",
+    "reviewed_main": "eed82a0a202b25287bc69a52657e3a264961a471",
+    "accepted_release": {
+      "pr": 629,
+      "guard": 48255968966,
+      "all_four_jobs": "success",
+      "independent_receipts": [
+        7545686008,
+        7545718559
+      ],
+      "canonical_layouts": 2746,
+      "regulatory_checks": 91,
+      "legacy_cases": 264,
+      "public_packs": 25,
+      "limit": "Existing independent screenshot/readback receipts reviewed; no new artifact inspection in this run. Retain 390px post-scroll legacy capture discrepancy."
+    },
+    "original_field_candidate": {
+      "pr": 617,
+      "head": "104fd55934f7f3f1545882934a0a91828379144e",
+      "general_run": 48261251229,
+      "result": "success",
+      "recovered_offline_pairs": 24,
+      "newly_admitted_pairs": 0,
+      "native_pairs": 0,
+      "retained_input_location": "unresolved; no accessible exact private archive, companion or sidecar identified",
+      "next": "Existing exact pinned private replay and immutable authorized delivery/readback; no repeated discovery or new helpers."
+    },
+    "chronology": {
+      "pr": 630,
+      "head": "bbcaae235a02d3082822645008f780f6534f8e40",
+      "general_run": 48269929830,
+      "preview_run": 48269929818,
+      "restored_run": 48269929778,
+      "stage": "successor qualification pending at observation; predecessor narrow date visibility defect retained"
+    },
+    "held_population_historical": {
+      "icf_iid": 385707,
+      "asc": 61524,
+      "all_eight": 476550
+    },
+    "official_sources": [
+      {
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-C/section-431.115",
+        "scope": "Medicaid state survey agency disclosure obligations, exceptions and timing; formal validation/evaluation and privacy rules distinct."
+      },
+      {
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-442/subpart-C/section-442.109",
+        "scope": "ICF-IID periodic survey state agency obligation; not event-level proof of the conducting agency."
+      },
+      {
+        "url": "https://ahca.myflorida.com/health-quality-assurance/inspection-reports-for-health-care-providers.html",
+        "scope": "Florida official inspection report guidance distinguishes federal CMS-2567 and state licensure form; findings may be contested."
+      },
+      {
+        "url": "https://apps.ahca.myflorida.com/dm_web/default.aspx",
+        "scope": "Official public records portal exposes provider-type and geography search and documents privacy auto-redaction. Interface inspected only; no reports retrieved, no individual rows, no claim of complete redaction."
+      }
+    ],
+    "finding": "Distinct Medicaid state disclosure route supports a narrow publisher-confirmed ICF-IID authority corroboration path rather than relying only on Medicare accreditation rules. It does not resolve QCOR historical extract inclusion, event namespace, completeness, field reuse, or actual conducting agency. Florida state/federal report classes remain distinct; no state records acquired.",
+    "next": "If exact state source use and privacy conditions can be qualified, seek a bounded structured event corroboration fixture with explicit program, source CCN/state, report class, source event ID or publisher mapping, completion date and documented conducting authority. No date/tag-only join, inferred authority or physical site; no narrative or personal data collection. National hold requires exact QCOR inclusion and field reuse separately. Continue already-admitted work independently.",
+    "new_public_rows": 0,
+    "azure_writes": 0,
+    "overall": "OPEN"
   }
 }
