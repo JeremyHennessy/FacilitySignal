@@ -835,20 +835,23 @@ function nursingRelatedCitationPanel(p, raw, fields, position, family, state, cc
  const routePage=(pos,from,rgPage)=>route("nursing-finding",{...prior,ccn,state,family,edition:manifest.release,pack:nursingRegulatoryPin,position:pos,related_from:from||"",related_page:rgPage||""});
  const pane=add(node("details","panel"),node("summary",null,"Other retained findings with this tag ("+n(related.length)+")"));
  pane.id="nursing-finding-same-tag";pane.open=Boolean(p.related_page||origin);
- if(origin)pane.append(link("Back to the finding you started from",routePage(origin,0,1)));
- pane.append(node("p","small","Exact tag, same provider record, citation family and CMS edition. These are retained source rows, not a count of distinct inspections, repeat violations or current compliance."));
+ // Keep the expandable table from contributing its intrinsic width to the dossier.
+ pane.style.display="block";
+ const body=node("div");Object.assign(body.style,{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gap:"12px",marginTop:"12px"});
+ if(origin)body.append(link("Back to the finding you started from",routePage(origin,0,1)));
+ body.append(node("p","small","Exact tag, same provider record, citation family and CMS edition. These are retained source rows, not a count of distinct inspections, repeat violations or current compliance."));
  const results=table(["Reported survey date","Survey type","Published scope / severity","Reported correction date","Exact finding"],related.slice((page-1)*viewSize,page*viewSize).map(item=>[
   ...[0,1,5,8].map(i=>regulatoryCell(fields[i],item.row[i])),
   link("Open retained row "+item.position,routePage(item.position,origin||position,page))]));
  results.setAttribute("role","region");results.setAttribute("aria-label","Other published records with the exact same tag");results.tabIndex=0;
- pane.append(results);
+ body.append(results);
  if(pages>1){
   const controls=add(node("div","pager"),node("span","page-count","Same-tag history page "+page+" of "+pages));
   if(page>1)controls.append(link("Previous same-tag records",routePage(position,origin,page-1)));
   if(page<pages)controls.append(link("Next same-tag records",routePage(position,origin,page+1)));
-  pane.append(controls);
+  body.append(controls);
  }
- return pane;
+ return add(pane,body);
 }
 async function nursingFindingDetail(p,signal,epoch){
  const family=p.family,ccn=p.ccn||"",state=p.state||"";

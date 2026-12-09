@@ -62,9 +62,8 @@ NURSING_DATE_LINKS_BASE_MARKER="f94272125096db69f4f17f344740c397c431c525f7d5df7e
 
 # Exact pinned source for the bounded same-tag investigation candidate.
 NURSING_SAME_TAG_ASSETS={
-    "product/index.html":"a66105821552cc1590e16602e8ce5ded465385cbed6b5f5b7a13a8204c77a3e5",
-    "product/product.css":"3a446013619540858ba2100d3941f7e2508c2888ccf0abe3cbc584fe369b0d12",
-    "product/product.js":"27abf8883aa60645b13345c03ee673dda2579e6145e269310ea5980c78141bdd",
+    "product/index.html":"00fff08997a497c83ed3a1e5d706213d5989187d5709ded1364854bbe06d4b3f",
+    "product/product.js":"ed7ad1b14ee63d34225ffa83d7db5adf97eb6095f0e589274a8aa8eac5016a6b",
 }
 NURSING_SAME_TAG_TEST_BLOB="30e8d4f959598590fbeba9c0dc46b08bb4a72ec1"
 NURSING_SAME_TAG_BASE="da8068172f9f06d656225e0b8788a876af323e71"
