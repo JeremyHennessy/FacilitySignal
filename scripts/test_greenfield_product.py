@@ -1979,6 +1979,78 @@ try:
                     finally:
                         # Every normal path removes both. A failed path stays confined to this test context.
                         bookmark.close()
+                if width in (390,1440):
+                    chrono=page.context.new_page()
+                    try:
+                        chrono.goto(page.url.split("#")[0]+"#facility?source=nursing&state=NY&ccn=335148&nursing_chronology=1&regulatory_focus=1")
+                        pane=chrono.locator("#nursing-chronology")
+                        expect(pane.get_by_role("heading",name="Nursing regulatory chronology",exact=True)).to_be_visible(timeout=30000)
+                        t=pane.get_by_role("region",name="Matching nursing regulatory date references")
+                        expect(t).to_be_visible()
+                        assert chrono.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                        latest=t.locator("tbody tr").first.locator("td").nth(0).inner_text()
+                        assert len(latest)==10
+                        chronology_source=pane.locator('select[name=nc_axis]')
+                        dm=pane.locator('select[name=nc_mode]')
+                        first=pane.locator('input[name=nc_from]');last=pane.locator('input[name=nc_to]')
+                        apply=pane.get_by_role("button",name="Apply chronology filters")
+                        chronology_source.select_option("fire_citations:survey_date")
+                        first.fill(date_row[0]);last.fill(date_row[0]);apply.click()
+                        expect(first).to_have_value(date_row[0],timeout=30000)
+                        expect(last).to_have_value(date_row[0])
+                        exact=t.get_by_role("link",name=f"Open exact retained finding {date_position}",exact=True)
+                        expect(exact).to_be_visible()
+                        with chrono.expect_download() as all_dates:
+                            pane.get_by_role("button",name="Export matching date references",exact=True).click()
+                        with all_dates.value.path().open(encoding="utf-8",newline="") as stream:
+                            dated_export=list(csv.DictReader(stream))
+                        assert dated_export and all(r["date_reference_field"]=="survey_date" and r["retained_date_literal"]==date_row[0] and r["directory_ccn"]=="335148" and r["directory_state"]=="NY" and r["date_qualification"]=="calendar_date" for r in dated_export)
+                        selected=next(r for r in dated_export if r["retained_pack_position"]==str(date_position))
+                        assert (selected["dataset_id"],selected["pack_manifest_sha256"],json.loads(selected["retained_source_row_json"])["tag"])==("ifjz-ge4w",hashlib.sha256(regraw).hexdigest(),date_row[2])
+                        date_cell=exact.locator("xpath=ancestor::tr").locator("td").nth(0)
+                        expect(date_cell).to_have_text(date_row[0])
+                        assert date_cell.evaluate("""cell => {
+                            const wrap=cell.closest('[role="region"]');
+                            const box=wrap.getBoundingClientRect(), range=document.createRange();
+                            range.selectNodeContents(cell);
+                            const date=range.getBoundingClientRect(), link=cell.nextElementSibling.querySelector('a').getBoundingClientRect();
+                            return box.width>0 && date.width>0 && link.width>0 &&
+                                date.left>=box.left-1 && date.right<=box.right+1 &&
+                                link.left>=box.left-1 && link.right<=box.right+1;
+                        }"""), f"{width}px initial chronology viewport must show the date and exact evidence link"
+                        t.screenshot(path=str(OUT/f"{width}-nursing-chronology-date-range.png"))
+                        exact.click()
+                        expect(chrono.locator("#nursing-finding-record")).to_be_visible(timeout=30000)
+                        assert f"position={date_position}" in chrono.url
+                        chrono.go_back()
+                        expect(first).to_have_value(date_row[0],timeout=30000)
+                        expect(exact).to_be_visible()
+                        chrono.reload()
+                        expect(last).to_have_value(date_row[0],timeout=30000)
+                        expect(chronology_source).to_have_value("fire_citations:survey_date")
+                        with chrono.expect_download() as reopened:
+                            pane.get_by_role("button",name="Export matching date references",exact=True).click()
+                        assert all_dates.value.path().read_bytes()==reopened.value.path().read_bytes()
+                        chronology_source.select_option("penalties:reported_payment_denial_start")
+                        dm.select_option("undated")
+                        expect(first).to_have_count(0)
+                        expect(last).to_have_count(0)
+                        dm.select_option("")
+                        expect(first).to_have_value(date_row[0])
+                        expect(last).to_have_value(date_row[0])
+                        dm.select_option("undated")
+                        expect(first).to_have_count(0)
+                        apply.click()
+                        expect(dm).to_have_value("undated",timeout=30000)
+                        assert "nc_from=" not in chrono.url and "nc_to=" not in chrono.url
+                        expect(pane.get_by_text("no dates inferred.",exact=False)).to_be_visible()
+                        expect(pane.locator('input[name=nc_from]')).to_have_count(0)
+                        pane.screenshot(path=str(OUT/f"{width}-nursing-chronology-undated.png"))
+                        chrono.goto(chrono.url.replace("penalties%3Areported_payment_denial_start","unsupported"))
+                        expect(pane.get_by_text("Invalid chronology filter.",exact=False)).to_be_visible(timeout=30000)
+                        expect(pane.get_by_role("button",name="Export matching date references",exact=True)).to_have_count(0)
+                    finally:
+                        chrono.close()
                 invalid_compare=page.url.replace(f"compare_position={related_position}",f"compare_position={date_position}")
                 page.goto(invalid_compare);ready("nursing-finding")
                 expect(compare.get_by_role("heading",name="Comparison unavailable")).to_be_visible()

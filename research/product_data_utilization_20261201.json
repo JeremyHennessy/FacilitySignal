@@ -8870,4 +8870,46 @@
     "azure_writes": 0,
     "overall": "OPEN"
   }
+,
+  "qcor_icf_florida_independent_survey_authority_evidence_20261209": {
+    "as_of": "2026-12-09",
+    "stage": "program_host_historical_activity_corroborated_not_event_linked_not_admitted",
+    "source": {
+      "url": "https://flauditor.gov/pages/pdf_files/2026-155%20report.pdf#page=84",
+      "report": "2026-155",
+      "publication": "March 2026",
+      "finding": "2025-039",
+      "printed_pages": [
+        77,
+        78
+      ],
+      "pdf_zero_based_pages_visually_reviewed": [
+        83,
+        84
+      ],
+      "period_end": "2025-06-30"
+    },
+    "facts": {
+      "florida_ahca_icf_iid_facilities_surveyed": 75,
+      "icf_iid_facilities_in_audit_sample": 4,
+      "sample_statistically_valid": false,
+      "program": "Medicaid",
+      "authority": "Florida Agency for Health Care Administration"
+    },
+    "state_source": {
+      "url": "https://ahca.myflorida.com/health-quality-assurance/inspection-reports-for-health-care-providers.html",
+      "federal_form": "CMS 2567",
+      "state_form": "3020-0001",
+      "rule": "Keep federal and state findings separate."
+    },
+    "limits": [
+      "Independent retrospective state audit confirms actual state survey activity, not merely statutory responsibility. No event IDs, CCNs or tag-level match in this finding.",
+      "Do not assign state agency to every Florida or national retained record; do not extrapolate sample rates or infer facility compliance, current survey status, or publication authority.",
+      "No private observation admitted or association changed."
+    ],
+    "next": "Within authorized private runtime select one exact Florida ICF-IID CCN/event/date/tag, independently match the state federal report header and event identity, retain only permitted factual evidence and aggregate receipt; hold unmatched/ambiguous and state-only evidence. No blanket family admission.",
+    "new_public_rows": 0,
+    "azure_writes": 0,
+    "overall": "OPEN"
+  }
 }

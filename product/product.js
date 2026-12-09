@@ -743,6 +743,70 @@ function nursingDateContextPanel(r,records,manifest,initial){
  if(rows.length)sec.append(namedTable("nursing-date-context-records","Original retained date-context records",["Retained position",...fields.map(f=>nursingRegulatoryFields[f]||f)],rows.map(x=>[nursingDateContextFindingLink(r,manifest,axis,x,selected,page,initial),...x.row.map((v,i)=>regulatoryCell(fields[i],v))])));else sec.append(node("p","notice","No matching source references for this date and type; this does not establish absence of an inspection or finding."));
  const pager=add(node("div","pager"),node("span","page-count","Date-context page "+page+" of "+Math.max(1,Math.ceil(items.length/25))));const pageTo=p=>set("facility",{...parse().p,nursing_date_context:"1",nursing_context_date:selected,nursing_context_axis:axisKey,nursing_context_page:p,regulatory_focus:1});if(page>1)pager.append(button("Previous date-context records",()=>pageTo(page-1),"secondary"));if(page*25<items.length)pager.append(button("Next date-context records",()=>pageTo(page+1),"secondary"));sec.append(pager);sec.dataset.ready="true";return sec;
 }
+// Cross-source chronology indexes literal date fields, not inferred inspection events.
+const nursingChronologyAxes=[...nursingDateAxes,...nursingCorrectionDateAxes,...nursingDenialDateAxes];
+function nursingChronologyFilter({nc_axis:axis="",nc_from:from="",nc_to:to="",nc_mode:mode="",nc_page:page=""}={}){
+ if((axis!==""&&!nursingChronologyAxes.some(a=>nursingDateAxisKey(a)===axis))||
+    (from!==""&&!fiscalDate(from))||(to!==""&&!fiscalDate(to))||(from&&to&&from>to)||
+    (mode!==""&&mode!=="undated")||(mode==="undated"&&(from||to))||
+    (page!==""&&(typeof page!=="string"||!/^[1-9][0-9]{0,7}$/.test(page))))return null;
+ return {axis,from,to,mode,page:page?Number(page):1};
+}
+function nursingChronologySelection(records,{axis,from,to,mode}){
+ const context=nursingDateContext(records,nursingChronologyAxes),rows=[];
+ let missing=0;
+ const axes=context.axes.filter(a=>!axis||nursingDateAxisKey(a)===axis);
+ for(const a of axes)missing+=context.undated.get(nursingDateAxisKey(a)).length;
+ const append=(date,a,items)=>items.forEach((item,i)=>rows.push({date,axis:a,position:item.position,row:item.row,contextPage:Math.floor(i/25)+1}));
+ if(mode==="undated"){
+  for(const a of axes)append(null,a,context.undated.get(nursingDateAxisKey(a)));
+ }else for(const date of context.order){
+  if((from&&date<from)||(to&&date>to))continue;
+  for(const a of axes)append(date,a,context.dates.get(date).get(nursingDateAxisKey(a))||[]);
+ }
+ return {rows,missing};
+}
+function nursingChronologyExportRows(r,manifest,rows){
+ const cols=["source","dataset_id","release","directory_ccn","directory_state","association","pack_manifest_sha256","date_reference_field","retained_pack_position","retained_date_literal","date_qualification","retained_source_row_json"];
+ return [cols,...rows.map(({date,axis:[family,field],position,row})=>{
+  const [dataset,,association,,fields]=nursingRegulatorySources[family];
+  return [family,dataset,manifest.release,r.ccn,r.state,association,nursingRegulatoryPin,field,position,row[fields.indexOf(field)],
+          date?"calendar_date":"missing_or_uninterpreted",JSON.stringify(Object.fromEntries(fields.map((key,i)=>[key,row[i]])))];
+ })];
+}
+function nursingChronologyPanel(r,records,manifest,initial){
+ const sec=add(node("section","panel"),node("h3",null,"Nursing regulatory chronology"),node("p","small","Compare literal CMS dates across five retained sources. Each row is a source date reference, not a distinct inspection. Reported correction or payment denial does not verify remediation, a served interval or current compliance."));
+ sec.id="nursing-chronology";
+ const filter=nursingChronologyFilter(initial);
+ const dateControls=[field("Reported date from","nc_from",filter?.from||""),field("Reported date through","nc_to",filter?.to||"")];
+ for(const el of dateControls)el.querySelector("input").type="date";
+ const modes=[["","Reported calendar dates"],["undated","Missing or uninterpreted dates"]];
+ const axes=[["","All date reference types"],...nursingChronologyAxes.map(a=>[nursingDateAxisKey(a),a[2]])];
+ const form=add(node("form","filterbar"),field("Source date reference","nc_axis",filter?.axis||"",axes),field("Date qualification","nc_mode",filter?.mode||"",modes),dateControls,node("button",null,"Apply chronology filters"));
+ // Shared form display rules can override hidden. Remove inapplicable inputs from layout and FormData.
+ const mode=form.elements.namedItem("nc_mode"),sync=()=>{for(const el of dateControls){if(mode.value==="undated")el.remove();else form.insertBefore(el,form.lastElementChild)}};
+ sync();mode.addEventListener("change",sync);
+ const here=()=>({...parse().p,nursing_chronology:"1",regulatory_focus:1});
+ form.addEventListener("submit",e=>{e.preventDefault();set("facility",{...here(),nc_from:"",nc_to:"",...Object.fromEntries(new FormData(form)),nc_page:""})});sec.append(form);
+ if(!filter){sec.append(node("p","notice","Invalid chronology filter. Choose an available reference type and a valid date range, or show missing dates without a range."));return sec}
+ const {rows,missing}=nursingChronologySelection(records,filter),pages=Math.max(1,Math.ceil(rows.length/25)),page=Math.min(filter.page,pages);
+ const orig=x=>{
+  const [family,key]=x.axis,date=x.date||"undated";
+  const exact=nursingDateContextFindingLink(r,manifest,x.axis,x,date,x.contextPage,initial);
+  if(typeof exact!=="number")return exact;
+  return link("Browse source rows ("+x.position+")",route("facility",{source:"nursing",state:r.state,ccn:r.ccn,regulatory_focus:1,nursing_date_context:"1",nursing_context_date:date,nursing_context_axis:nursingDateAxisKey(x.axis),nursing_context_page:x.contextPage,nursing_context_denials:key==="reported_payment_denial_start"?"1":"",return:initial.return}));
+ };
+ const exp=button("Export matching date references",()=>csv("facilitysignal-nursing-chronology.csv",nursingChronologyExportRows(r,manifest,rows)),"secondary");exp.disabled=!rows.length;
+ sec.append(node("p","notice",n(rows.length)+" matching source date references. "+n(missing)+" missing or uninterpreted references across selected reference types; no dates inferred."),node("p","small","CMS edition "+manifest.release+". Retained position is one-based within this provider and source, not an event ID. Dates outside an edition are shown as reported."),exp);
+ if(!rows.length){sec.append(node("p","notice","No retained source references match this selection. This does not establish absence of a regulatory event."));return sec}
+ const region=table(["Reported date","Evidence","Date reference","Provider association"],rows.slice((page-1)*25,page*25).map(x=>[x.date||"Missing or uninterpreted",orig(x),x.axis[2],nursingRegulatoryLinks[nursingRegulatorySources[x.axis[0]][2]]]));
+ region.id="nursing-chronology-results";region.setAttribute("role","region");region.setAttribute("aria-label","Matching nursing regulatory date references");region.tabIndex=0;
+ const pager=add(node("div","pager"),node("span","page-count","Chronology page "+page+" of "+pages));
+ const pageTo=i=>set("facility",{...here(),nc_page:i});
+ if(page>1)pager.append(button("Previous chronology page",()=>pageTo(page-1),"secondary"));
+ if(page<pages)pager.append(button("Next chronology page",()=>pageTo(page+1),"secondary"));
+ return add(sec,node("p","small","On narrow screens, scroll the table to read all columns."),region,pager);
+}
 async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
  if(r.source!=="nursing")return;
  const sec=panel("CMS inspections & regulatory history",node("p","loading","Checking the verified historical CMS records…"));sec.id="nursing-regulatory-history";app.append(sec);
@@ -806,8 +870,9 @@ async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
   }
   form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);currentSource=v.get("regulatory_source");query=String(v.get("regulatory_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");correction=nursingCitationFamilies.includes(currentSource)?nursingCorrectionFilter(v.get("regulatory_correction")||""):"";from=nursingCitationFamilies.includes(currentSource)?nursingCitationDateBound(v.get("regulatory_from")):"";to=nursingCitationFamilies.includes(currentSource)?nursingCitationDateBound(v.get("regulatory_to")):"";severity=nursingCitationFamilies.includes(currentSource)?nursingSeverityFilter(v.get("regulatory_severity")||""):"";page=1;applyRegulatoryState()});
   choose.querySelector("select").addEventListener("change",()=>{currentSource=choose.querySelector("select").value;query="";correction="";from="";to="";severity="";search.querySelector("input").value="";syncCorrectionControl();page=1;applyRegulatoryState()});
-  const contextOpen=initial.nursing_date_context==="1",contextToggle=button(contextOpen?"Hide regulatory date context":"Explore regulatory date context",()=>set("facility",{...parse().p,nursing_date_context:contextOpen?"":"1",nursing_context_corrections:"",nursing_context_denials:"",nursing_context_date:"",nursing_context_axis:"",nursing_context_page:"",regulatory_focus:1}),"secondary");
-  sec.replaceChildren(heading,disclaimer,scope,contextToggle,...(contextOpen?[nursingDateContextPanel(r,records,manifest,initial)]:[]),form,detail,node("p","small","Tag descriptions are CMS generic descriptions, not individual inspection narratives. Some fields (including original citation version, certain complaint/dispute flags and summary category breakdowns) were not retained in this archive. Source row counts include repeated historical observations."));
+  const chronologyOpen=initial.nursing_chronology==="1",contextOpen=!chronologyOpen&&initial.nursing_date_context==="1",contextToggle=button(contextOpen?"Hide regulatory date context":"Explore regulatory date context",()=>set("facility",{...parse().p,nursing_chronology:"",nursing_date_context:contextOpen?"":"1",nursing_context_corrections:"",nursing_context_denials:"",nursing_context_date:"",nursing_context_axis:"",nursing_context_page:"",regulatory_focus:1}),"secondary");
+  const chronologyToggle=button(chronologyOpen?"Hide regulatory chronology":"Explore regulatory chronology",()=>set("facility",{...parse().p,nursing_chronology:chronologyOpen?"":"1",nursing_date_context:"",nc_axis:"",nc_mode:"",nc_from:"",nc_to:"",nc_page:"",regulatory_focus:1}),"secondary");
+  sec.replaceChildren(heading,disclaimer,scope,contextToggle,chronologyToggle,...(contextOpen?[nursingDateContextPanel(r,records,manifest,initial)]:[]),...(chronologyOpen?[nursingChronologyPanel(r,records,manifest,initial)]:[]),form,detail,node("p","small","Tag descriptions are CMS generic descriptions, not individual inspection narratives. Some fields (including original citation version, certain complaint/dispute flags and summary category breakdowns) were not retained in this archive. Source row counts include repeated historical observations."));
   syncCorrectionControl();renderDetail();sec.dataset.ready="true";
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"CMS inspections & regulatory history"),node("p","notice","Verified individual regulatory records are unavailable. No missing values or compliance status inferred."));sec.dataset.ready="error"}
 }
@@ -2746,7 +2811,7 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  await appendHospiceSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  const hhaRows=await appendHhaSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  await fillFacilitySummary(snapshot,r,p,signal,epoch,hhaRows);
- if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById("nursing-regulatory-history")?.scrollIntoView();
+ if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById(p.nursing_chronology==="1"?"nursing-chronology":"nursing-regulatory-history")?.scrollIntoView();
  if(epoch===serial&&!signal.aborted&&p.timeline_focus==="1")document.getElementById("hospital-observation-timeline")?.scrollIntoView();
 }
 function portfolioScope(p){
