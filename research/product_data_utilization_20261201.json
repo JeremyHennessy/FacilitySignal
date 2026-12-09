@@ -8609,5 +8609,27 @@
     "limits": "No raw source or sidecar bytes reprocessed this execution; no Azure write, public admission, native runtime change or deployment. Eight family holds and original failure evidence remain.",
     "next": "Qualify exact successor and independently exercise --verify-sidecar against retained authorized archive and companion, then source-specific use and existing immutable delivery/readback. No main movement during guard.",
     "overall": "OPEN"
+  },
+  "nursing_original_fields_private_projection_consumer_20261208": {
+    "stage": "PRIVATE_OFFLINE_NATIVE_FIELD_CONSUMER_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "14b84e401602dbe388558c3f6718732722de631b",
+    "prior_candidate": "ebea5551796671e518ee123771014fb2f60cf35b",
+    "prior_candidate_ci": 48188451278,
+    "active_guard": 48191693349,
+    "prior_guard_success": 48181333272,
+    "source_receipt": "research/nursing_archive_member_readback_20261208.json",
+    "source_edition": "2026-10-28",
+    "source_observations": 619069,
+    "field_pairs": 24,
+    "scope": "Read selected provider/family from pinned base, directory, indicator companion and context sidecar. Return 12 omitted original fields in source column order, one-based canonical position and original ordinal; retain blanks, leading zero and overlapping independent flags. No public route, stored row duplication, network or write.",
+    "implementation": "scripts/nursing_original_field_projection.py",
+    "tests": "tests/test_nursing_original_field_projection.py",
+    "qualification": "Candidate; new synthetic tests not executed in this session. Real private restored input and successor trusted CI required.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "next": "Qualify source-specific intended use and authorized immutable delivery/readback; connect exact admitted projection to native finding/detail/filter and CSV only after admission. Preserve all eight unrelated holds.",
+    "overall": "OPEN"
   }
 }
