@@ -1445,5 +1445,44 @@
     ],
     "production_accepted": false,
     "additional_source_admission": false
+  },
+  "nursing_facility_brief_live_and_cycle1_pending_20261209": {
+    "as_of": "2026-12-09",
+    "overall": "OPEN",
+    "nursing_brief": {
+      "pr": 635,
+      "deployed_commit": "114e8e91b08fd1662d0f3320fe6ab266d54ca98f",
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "guard": 48351767652,
+      "actual_evidence": 16314146354,
+      "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/635#issuecomment-7560634180",
+      "canonical_widths": 7,
+      "layout_checks": 2766,
+      "regulatory_checks": 91,
+      "legacy_checks": 264,
+      "capture_pairs": 2480,
+      "matched_canonical": 1696,
+      "matched_legacy": 731
+    },
+    "cycle1": {
+      "pr": 636,
+      "head": "0ea0105a53f6df0c689c6e5e2120e6b3502d851e",
+      "merged": "2714ef6b2020f49721bff409049e14ce74686826",
+      "guard": 48367095716,
+      "status": "CANDIDATE_ACCEPTED_MERGED_LIVE_PENDING",
+      "qualification_artifact": 16315007947,
+      "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7560634646",
+      "publisher": "CMS Survey Summary",
+      "dataset": "tbry-pc2d",
+      "rows": 14686,
+      "positive": 12177,
+      "reported_zero": 2506,
+      "unreported": 3
+    },
+    "public_packs": 25,
+    "newly_admitted": 0,
+    "azure_writes": 0,
+    "legacy_retirement_allowed": false,
+    "source_holds_unchanged": true
   }
 }
