@@ -3038,7 +3038,8 @@ function savedComparisonDateExport(rows,scope){
 async function appendSavedComparisonDateCoverage(details,p,signal,epoch){
  if(details.filter(x=>x.saved.source==="nursing").length<2)return;
  const knownReturn=typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?p.directory_return:"";
- const returnParams={records:details.map(x=>key(x.saved)).join("|"),portfolio_source:p.portfolio_source||"",portfolio_state:p.portfolio_state||"",directory_return:knownReturn};
+ const safePeriod=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}\/\d{4}-\d{2}-\d{2}$/.test(v)?v:"";
+ const returnParams={records:details.map(x=>key(x.saved)).join("|"),portfolio_source:p.portfolio_source||"",portfolio_state:p.portfolio_state||"",directory_return:knownReturn,nursing_period:safePeriod(p.nursing_period),hospital_period:safePeriod(p.hospital_period)};
  const here={...returnParams,cmp_dates:"1"},title="Compare reported nursing dates";
  const sec=panel(title,node("p","small","Compare a single historical CMS date type across the selected saved records. These references are not unique inspections, verified remediations or current compliance."));sec.id="saved-comparison-nursing-dates";app.append(sec);
  if(p.cmp_dates!=="1"){sec.append(link("Compare dates across saved nursing facilities",route("compare",here),"button secondary"));return}

@@ -1747,6 +1747,126 @@ try:
             assert page.get_by_text("Exact historical report not found",exact=False).count()==1
             page.goto(BASE+"#evidence");ready("evidence")
 
+            if width in (390,1440):
+                # Fresh private-to-test browser contexts; no mutation of the shared portfolio test state.
+                from datetime import date as literal_calendar
+                picked=(("AZ","035070","CASAS ADOBES POST ACUTE REHAB CENTER"),
+                        ("NY","335148","THE WILLOWS AT RAMAPO REHAB AND NURSING CENTER"),
+                        ("NY","335023","A Holly Patterson Extended Care Facility"))
+                cstore=[{"source":"nursing","state":st,"ccn":ccn,"name":name,"release":regmanifest["release"]} for st,ccn,name in picked]
+                buckets={ccn:st+"-"+str(sum(map(ord,ccn))%8) for st,ccn,_ in picked}
+                source_rows={}
+                for st,ccn,_ in picked:
+                    raw=(regroot/"shards"/(buckets[ccn]+".json")).read_bytes()
+                    assert hashlib.sha256(raw).hexdigest()==regmanifest["shards"][buckets[ccn]]["sha256"]
+                    source_rows[(st,ccn)]=json.loads(raw)["records"][ccn]
+                def real_calendar(d):
+                    try:return literal_calendar.fromisoformat(d).isoformat()==d
+                    except (TypeError,ValueError):return False
+                start_params={"records":"|".join("nursing:"+st+":"+ccn for st,ccn,_ in picked),
+                              "portfolio_source":"nursing","nursing_period":"1900-01-01/1900-12-31"}
+                start_url=BASE+"#compare?"+urlencode(start_params)
+                day="2026-03-13"
+                date_url=BASE+"#compare?"+urlencode({**start_params,"cmp_dates":"1","cd_axis":"fire_citations:survey_date","cd_from":day,"cd_to":day})
+                mode_url=BASE+"#compare?"+urlencode({**start_params,"cmp_dates":"1","cd_axis":"penalties:reported_payment_denial_start","cd_mode":"undated"})
+                marker=hashlib.sha256((regroot/"manifest.json").read_bytes()).hexdigest()
+                def read_compare_export(tab, panel, label="Export saved chronology comparison (CSV)"):
+                    with tab.expect_download() as info:
+                        panel.get_by_role("button",name=label,exact=True).click()
+                    return info.value.path().read_bytes()
+                def check_coverage(payload, family, field, date=None, bad=""):
+                    data=list(csv.DictReader(payload.decode("utf-8").splitlines()))
+                    want=[(st,ccn) for st,ccn,_ in picked]
+                    assert [(r["directory_state"],r["directory_ccn"]) for r in data]==want
+                    source=regmanifest["sources"][family];idx=source["fields"].index(field)
+                    observed=[]
+                    for row,k0 in zip(data,want):
+                        if buckets[k0[1]]==bad:
+                            assert row["result_status"]=="regulatory_unavailable"
+                            for key0 in ("qualified_dataset_id","qualified_source_edition","qualified_source_sha256","qualified_pack_manifest_sha256","exact_association","matching_date_references","missing_or_uninterpreted_references","retained_family_rows"):
+                                assert row[key0]==""
+                            observed.append(None);continue
+                        rows0=source_rows[k0][family];values=[r[idx] for r in rows0]
+                        missing=sum(not real_calendar(v) for v in values)
+                        matches=missing if date is None else values.count(date)
+                        assert (row["matching_date_references"],row["missing_or_uninterpreted_references"],row["retained_family_rows"])==tuple(map(str,(matches,missing,len(values))))
+                        assert row["result_status"]==("verified_rows" if len(values) else "verified_empty_family")
+                        assert row["qualified_date_field"]==field and row["qualified_dataset_id"]==source["dataset"]
+                        assert row["qualified_source_edition"]==regmanifest["release"] and row["qualified_source_sha256"]==source["source_sha256"]
+                        assert row["qualified_pack_manifest_sha256"]==marker and row["exact_association"]==source["linkage"]
+                        assert row["date_qualification"]==("missing_or_uninterpreted" if date is None else "calendar_date")
+                        assert row["inclusive_from"]==row["inclusive_through"]==(date or "")
+                        observed.append(matches)
+                    return observed
+                cmpctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
+                try:
+                    cmp=cmpctx.new_page()
+                    requests=[]
+                    cmp.on("request",lambda req: requests.append(req.url.split("?")[0]) if "/web/cms-nursing-regulatory/shards/" in req.url else None)
+                    cmp.goto(BASE)
+                    expect(cmp.locator("#content[data-ready=home]")).to_have_count(1,timeout=30000)
+                    cmp.evaluate("(rows)=>localStorage.setItem('facilitysignal.public.portfolio.v1',JSON.stringify(rows))",cstore)
+                    cmp.goto(start_url)
+                    expect(cmp.locator("#content[data-ready=compare]")).to_have_count(1,timeout=30000)
+                    panel=cmp.locator("#saved-comparison-nursing-dates")
+                    unchanged=read_compare_export(cmp,cmp,"Export comparison")
+                    assert not requests
+                    panel.get_by_role("link",name="Compare dates across saved nursing facilities",exact=True).click()
+                    expect(panel.get_by_text("Choose one CMS source date type to compare.",exact=True)).to_be_visible(timeout=30000)
+                    assert not requests
+                    axis=panel.locator("select[name=cd_axis]")
+                    lo=panel.locator("input[name=cd_from]");hi=panel.locator("input[name=cd_to]")
+                    mode=panel.locator("select[name=cd_mode]")
+                    apply_saved=panel.get_by_role("button",name="Apply saved chronology filters",exact=True)
+                    axis.select_option("fire_citations:survey_date");lo.fill(day);hi.fill(day);apply_saved.click()
+                    dated=panel.get_by_role("region",name="Saved nursing date-reference coverage")
+                    expect(dated.locator("tbody tr")).to_have_count(3,timeout=30000)
+                    assert len(requests)==2 and {u.rsplit("/",1)[1] for u in requests}=={p+".json" for p in buckets.values()}
+                    assert "nursing_period=1900-01-01%2F1900-12-31" in cmp.url
+                    original=read_compare_export(cmp,panel)
+                    assert check_coverage(original,"fire_citations","survey_date",day)==[0,8,0]
+                    assert read_compare_export(cmp,cmp,"Export comparison")==unchanged
+                    assert cmp.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    if width==390:
+                        assert dated.evaluate("e=>e.scrollWidth>e.clientWidth")
+                    panel.screenshot(path=str(OUT/f"{width}-saved-nursing-chronology-comparison.png"))
+                    dated.get_by_role("link",name=picked[1][2],exact=True).click()
+                    dsc=cmp.locator("#nursing-chronology")
+                    expect(dsc.locator("select[name=nc_axis]")).to_have_value("fire_citations:survey_date",timeout=30000)
+                    expect(dsc.locator("input[name=nc_from]")).to_have_value(day)
+                    expect(dsc.locator("tbody tr")).to_have_count(8)
+                    cmp.get_by_role("link",name="Back to research",exact=True).click()
+                    expect(dated.locator("tbody tr")).to_have_count(3,timeout=30000)
+                    expect(hi).to_have_value(day)
+                    assert "nursing_period=1900-01-01%2F1900-12-31" in cmp.url
+                    assert read_compare_export(cmp,panel)==original
+                    axis.select_option("penalties:reported_payment_denial_start");mode.select_option("undated")
+                    expect(lo).to_have_count(0);expect(hi).to_have_count(0)
+                    apply_saved.click();expect(panel.get_by_text("4 matching source references",exact=False)).to_be_visible(timeout=30000)
+                    assert check_coverage(read_compare_export(cmp,panel),"penalties","reported_payment_denial_start")==[0,0,4]
+                    assert cmp.evaluate("JSON.parse(localStorage.getItem('facilitysignal.public.portfolio.v1'))")==cstore
+                    seen=len(requests)
+                    cmp.goto(BASE+"#compare?"+urlencode({**start_params,"cmp_dates":"1","cd_axis":"unsupported"}))
+                    expect(panel.get_by_text("Invalid comparison dates.",exact=False)).to_be_visible(timeout=30000)
+                    assert panel.get_by_role("button",name="Export saved chronology comparison (CSV)").count()==0 and len(requests)==seen
+                finally:
+                    cmpctx.close()
+                if width==390 and not args.live:
+                    err_compare=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
+                    try:
+                        badtab=err_compare.new_page();invalid_bucket=buckets[picked[1][1]]
+                        badtab.route("**/web/cms-nursing-regulatory/shards/"+invalid_bucket+".json?*",lambda r:r.fulfill(status=200,body="{}"))
+                        badtab.goto(BASE)
+                        expect(badtab.locator("#content[data-ready=home]")).to_have_count(1,timeout=30000)
+                        badtab.evaluate("(rows)=>localStorage.setItem('facilitysignal.public.portfolio.v1',JSON.stringify(rows))",cstore)
+                        badtab.goto(date_url)
+                        bad_panel=badtab.locator("#saved-comparison-nursing-dates")
+                        expect(bad_panel.get_by_role("row")).to_have_count(4,timeout=30000)
+                        assert check_coverage(read_compare_export(badtab,bad_panel),"fire_citations","survey_date",day,invalid_bucket)==[0,None,None]
+                        expect(bad_panel.get_by_text("Regulatory source unavailable or could not be verified",exact=True)).to_have_count(2)
+                    finally:
+                        err_compare.close()
+
             # Every displayed regulatory grain and complete CSV is reconciled
             # against the exact admitted source pack, at all seven viewports.
             regccn,regstate,regshard,regobs=regfixture
