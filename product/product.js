@@ -2988,7 +2988,85 @@ async function portfolioEvidence(p,signal,epoch){
  app.append(panel("Exact record evidence",add(controls(),button("Export portfolio evidence",()=>csv("facilitysignal-portfolio-evidence.csv",[headers,...values]))),evidenceTable,node("p","small","CSV includes saved and published names, releases, resolution and missingness. No private data or inferred property identities.")))
  if(nursing.length)await appendPortfolioEnforcement(nursing,p,signal,epoch);
 }
-async function compare(p,signal,epoch){const selected=String(p.records||"").split("|"),list=saved();need(selected.length>=2&&selected.length<=4&&new Set(selected).size===selected.length&&selected.every(k=>list.some(r=>key(r)===k)),"Select two to four exact saved records");const chosen=selected.map(k=>list.find(r=>key(r)===k)),details=await resolvePortfolioEvidence(chosen,signal);if(epoch!==serial)return;const rows=details.map(x=>x.record);const matrix=[["Provider",...chosen.map(r=>r.name)],["Source category",...chosen.map(r=>sourceLabel(r.source))],["CCN",...chosen.map(r=>r.ccn)],["Published record resolution",...details.map(x=>x.resolution)],["Reported jurisdiction",...chosen.map(r=>r.state)],["Reported capacity",...rows.map(r=>r?sourcePins[r.source][5]?display(cap(r))+" "+sourcePins[r.source][5]:"Not applicable":"Unavailable")],["Edition",...rows.map(r=>r?r.release:"Unavailable")],["Historical health citation rows",...details.map(x=>citationDisplay(x.health))],["Health source edition",...details.map(x=>x.health.release||"Not applicable")],["Historical fire citation rows",...details.map(x=>citationDisplay(x.fire))],["Fire source edition",...details.map(x=>x.fire.release||"Not applicable")],["Cycle 1 fire deficiencies",...details.map(x=>x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value))],["Survey processing date",...details.map(x=>x.cycle.processing||"Not applicable")]];app.append(pagehead("Portfolio / compare","Compare exact source records","Different provider categories may use different units; no combined risk score or cross-category capacity sum."),panel("Comparison",table(["Evidence",...chosen.map(r=>r.ccn)],matrix),add(controls(),button("Export comparison",()=>csv("facilitysignal-comparison.csv",[["Evidence",...chosen.map(r=>r.ccn)],...matrix])),link("Back to portfolio",route("portfolio",portfolioOrigin(p)),"button secondary"),typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?link("Back to directory results",p.directory_return,"button secondary"):null)));await appendHistoricalComparison(p,details,signal,epoch)}
+// Scoped comparison for arbitrary saved nursing records, not an ownership or group match.
+function savedComparisonDatesScope(p){
+ return nursingChronologyFilter({nc_axis:p.cd_axis,nc_from:p.cd_from,nc_to:p.cd_to,nc_mode:p.cd_mode});
+}
+function savedComparisonDateRows(details){
+ return details.map(({saved,record,resolution})=>({saved,record,date:null,status:saved.source!=="nursing"?"not_applicable":!record?(resolution==="Source unavailable"?"directory_unavailable":"no_directory_match"):"regulatory_unavailable"}));
+}
+async function loadSavedComparisonDates(details,scope,signal){
+ need(details.length>=2&&details.length<=4&&new Set(details.map(x=>key(x.saved))).size===details.length&&!!scope.axis,"Invalid saved chronology scope");
+ const rows=savedComparisonDateRows(details),buckets=new Map();
+ for(const item of rows){
+  if(item.saved.source!=="nursing"||!item.record)continue;
+  const r=item.record;
+  need(key(r)===key(item.saved)&&r.release===sourcePins.nursing[1],"Invalid saved comparison provider association");
+  const b=nursingRegulatoryBucket(r.ccn,r.state);
+  if(!buckets.has(b))buckets.set(b,[]);
+  buckets.get(b).push(item);
+ }
+ // A comparison is at most four records, with one verified read per distinct exact bucket.
+ await Promise.all([...buckets.values()].map(async group=>{
+  signal.throwIfAborted();
+  try{
+   const {verifiedBucketRecords:records}=await loadNursingRegulatory(group[0].record,signal);
+   // Stage the entire bucket before it can emit a count; an unavailable bucket never becomes zero.
+   const counts=group.map(({record:r})=>{
+    need(Object.hasOwn(records,r.ccn),"Missing exact nursing comparison record");
+    return organizationDateCounts(records[r.ccn],scope);
+   });
+   signal.throwIfAborted();
+   group.forEach((item,i)=>{item.date=counts[i];item.status=counts[i].retained?"verified_rows":"verified_empty_family"});
+  }catch(e){signal.throwIfAborted()}
+ }));
+ signal.throwIfAborted();
+ return rows;
+}
+const savedComparisonDateStatus={
+ not_applicable:"Not applicable to this provider category",directory_unavailable:"Directory source unavailable",
+ no_directory_match:"No matching directory record",regulatory_unavailable:"Regulatory source unavailable or could not be verified",
+ verified_rows:"Verified source family",verified_empty_family:"No retained rows in this source family"
+};
+function savedComparisonDateExport(rows,scope){
+ const [family,field]=nursingChronologyAxes.find(a=>nursingDateAxisKey(a)===scope.axis),[dataset,pin,association]=nursingRegulatorySources[family];
+ const header=["directory_source","directory_ccn","directory_state","provider_name","saved_source_edition","result_status","qualified_family","qualified_date_field","qualified_source_edition","qualified_dataset_id","qualified_source_sha256","qualified_pack_manifest_sha256","exact_association","date_qualification","inclusive_from","inclusive_through","matching_date_references","missing_or_uninterpreted_references","retained_family_rows"];
+ return [header,...rows.map(({saved,record,status,date})=>[saved.source,saved.ccn,saved.state,record?.name||saved.name,saved.release,status,
+  ...(date?[family,field,sourcePins.nursing[1],dataset,pin,nursingRegulatoryPin,association]:["","","","","","",""]),
+  scope.mode==="undated"?"missing_or_uninterpreted":"calendar_date",scope.from,scope.to,date?.matching??"",date?.missing??"",date?.retained??""])];
+}
+async function appendSavedComparisonDateCoverage(details,p,signal,epoch){
+ if(details.filter(x=>x.saved.source==="nursing").length<2)return;
+ const knownReturn=typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?p.directory_return:"";
+ const safePeriod=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}\/\d{4}-\d{2}-\d{2}$/.test(v)?v:"";
+ const returnParams={records:details.map(x=>key(x.saved)).join("|"),portfolio_source:p.portfolio_source||"",portfolio_state:p.portfolio_state||"",directory_return:knownReturn,nursing_period:safePeriod(p.nursing_period),hospital_period:safePeriod(p.hospital_period)};
+ const here={...returnParams,cmp_dates:"1"},title="Compare reported nursing dates";
+ const sec=panel(title,node("p","small","Compare a single historical CMS date type across the selected saved records. These references are not unique inspections, verified remediations or current compliance."));sec.id="saved-comparison-nursing-dates";app.append(sec);
+ if(p.cmp_dates!=="1"){sec.append(link("Compare dates across saved nursing facilities",route("compare",here),"button secondary"));return}
+ const scope=savedComparisonDatesScope(p),fields=[["","Choose a reported date type"],...nursingChronologyAxes.map(a=>[nursingDateAxisKey(a),a[2]])];
+ const bounds=[field("Reported date from","cd_from",scope?.from||""),field("Reported date through","cd_to",scope?.to||"")];
+ for(const el of bounds)el.querySelector("input").type="date";
+ const form=add(node("form","filterbar"),field("Source date reference","cd_axis",scope?.axis||"",fields),field("Date qualification","cd_mode",scope?.mode||"",[["","Reported calendar dates"],["undated","Missing or uninterpreted dates"]]),bounds,node("button",null,"Apply saved chronology filters"));
+ const mode=form.elements.namedItem("cd_mode"),sync=()=>{for(const el of bounds){if(mode.value==="undated")el.remove();else form.insertBefore(el,form.lastElementChild)}};
+ sync();mode.addEventListener("change",sync);
+ form.addEventListener("submit",e=>{e.preventDefault();set("compare",{...here,...Object.fromEntries(new FormData(form))})});sec.append(form);
+ if(!scope){sec.append(node("p","notice","Invalid comparison dates. Choose a known date type and compatible date bounds."));return}
+ if(!scope.axis){sec.append(node("p","notice","Choose one CMS source date type to compare."));return}
+ const busy=node("p","loading","Verifying date references for the selected nursing facilities…");sec.append(busy);
+ const rows=await loadSavedComparisonDates(details,scope,signal);if(epoch!==serial||signal.aborted)return;
+ const matched=rows.filter(x=>x.date?.matching>0),verified=rows.filter(x=>x.date),unknown=rows.filter(x=>x.saved.source==="nursing"&&!x.date);
+ const refs=matched.reduce((a,x)=>a+x.date.matching,0);
+ const forReturn={...here,cd_axis:scope.axis,cd_mode:scope.mode,cd_from:scope.from,cd_to:scope.to};
+ let returnHash=route("compare",forReturn);
+ if(returnHash.length>=1000)returnHash=route("compare",{...forReturn,directory_return:""});
+ const cell=({saved,record,date})=>add(node("div"),date?link(record.name,route("facility",{source:"nursing",state:record.state,ccn:record.ccn,nursing_chronology:"1",regulatory_focus:"1",nc_axis:scope.axis,nc_mode:scope.mode,nc_from:scope.from,nc_to:scope.to,return:returnHash})):node("span",null,saved.name),node("small",null,saved.state+" · "+saved.ccn));
+ const grid=namedTable("saved-comparison-date-rows","Saved nursing date-reference coverage",["Saved record","Evidence coverage","Matching references","Missing or uninterpreted","Retained source rows"],rows.map(x=>[cell(x),savedComparisonDateStatus[x.status],x.date?n(x.date.matching):"—",x.date?n(x.date.missing):"—",x.date?n(x.date.retained):"—"]));
+ busy.replaceWith(node("p","notice",n(refs)+" matching source references across "+n(matched.length)+" of "+n(verified.length)+" verified nursing records. "+n(unknown.length)+" nursing records could not be verified; no counts were inferred."));
+ const exportBtn=button("Export saved chronology comparison (CSV)",()=>csv("facilitysignal-saved-nursing-chronology-comparison.csv",savedComparisonDateExport(rows,scope)),"secondary");
+ exportBtn.disabled=!verified.length;
+ sec.append(exportBtn,grid);sec.dataset.ready="true";
+}
+async function compare(p,signal,epoch){const selected=String(p.records||"").split("|"),list=saved();need(selected.length>=2&&selected.length<=4&&new Set(selected).size===selected.length&&selected.every(k=>list.some(r=>key(r)===k)),"Select two to four exact saved records");const chosen=selected.map(k=>list.find(r=>key(r)===k)),details=await resolvePortfolioEvidence(chosen,signal);if(epoch!==serial)return;const rows=details.map(x=>x.record);const matrix=[["Provider",...chosen.map(r=>r.name)],["Source category",...chosen.map(r=>sourceLabel(r.source))],["CCN",...chosen.map(r=>r.ccn)],["Published record resolution",...details.map(x=>x.resolution)],["Reported jurisdiction",...chosen.map(r=>r.state)],["Reported capacity",...rows.map(r=>r?sourcePins[r.source][5]?display(cap(r))+" "+sourcePins[r.source][5]:"Not applicable":"Unavailable")],["Edition",...rows.map(r=>r?r.release:"Unavailable")],["Historical health citation rows",...details.map(x=>citationDisplay(x.health))],["Health source edition",...details.map(x=>x.health.release||"Not applicable")],["Historical fire citation rows",...details.map(x=>citationDisplay(x.fire))],["Fire source edition",...details.map(x=>x.fire.release||"Not applicable")],["Cycle 1 fire deficiencies",...details.map(x=>x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value))],["Survey processing date",...details.map(x=>x.cycle.processing||"Not applicable")]];app.append(pagehead("Portfolio / compare","Compare exact source records","Different provider categories may use different units; no combined risk score or cross-category capacity sum."),panel("Comparison",table(["Evidence",...chosen.map(r=>r.ccn)],matrix),add(controls(),button("Export comparison",()=>csv("facilitysignal-comparison.csv",[["Evidence",...chosen.map(r=>r.ccn)],...matrix])),link("Back to portfolio",route("portfolio",portfolioOrigin(p)),"button secondary"),typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?link("Back to directory results",p.directory_return,"button secondary"):null)));await appendHistoricalComparison(p,details,signal,epoch);if(epoch===serial&&!signal.aborted)await appendSavedComparisonDateCoverage(details,p,signal,epoch)}
 
 // Source register is an immutable metadata projection, never a private row fetch.
 const registerPin="80013fecb65173073613ee6480d42dc07b685e3df1a25e7f395ce14eef0d685e";
