@@ -1,5 +1,7 @@
 # FacilitySignal — organization member chronology candidate
 
+**Evidence update:** [independent candidate review](https://github.com/JeremyHennessy/FacilitySignal/pull/631#issuecomment-7548617885) verifies the first complete product snapshot at 390/1440 and all seven restored widths, and [the base’s full actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/630#issuecomment-7548617537) is now closed. This dated candidate document preserves the initial chronology below. Final-head checks and the new exact guarded release are still required.
+
 December 9, 2026 UTC. Candidate only. This isolated branch is based on the expected-head squash of nursing chronology, `3d3aee1507377f134f394b83326de9476835290b`. Its [official guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48275062850) is not bypassed; do not merge or advertise the organization work until the exact current release has finished and been independently accepted.
 
 ## Customer task
