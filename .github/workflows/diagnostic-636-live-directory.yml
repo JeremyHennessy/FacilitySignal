@@ -1,0 +1,83 @@
+name: One-time exact #636 live directory failure diagnosis
+on:
+  push:
+    branches: [diagnostic/636-live-directory-readiness-20261209]
+    paths: [.github/workflows/diagnostic-636-live-directory.yml]
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Isolate the first failed user journey, no deployment
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib,json,time
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright,TimeoutError
+          base="https://jeremyhennessy.github.io/FacilitySignal/"
+          marker_sha="49ab5350d733ca24ebb86d442edf199dcbf567b23bc70fc379d75b5e3e170421"
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          pins={p:sha(Path("product",p).read_bytes()) for p in ("index.html","product.js","product.css","client.css")}
+          results=[]
+          with sync_playwright() as pw:
+              req=pw.request.new_context()
+              def marker():
+                  resp=req.get(base+"regulatory-delivery.json",timeout=20000,max_redirects=0)
+                  return {"status":resp.status,"sha256":sha(resp.body())}
+              before=marker()
+              assert before=={"status":200,"sha256":marker_sha},("wrong release before observation",before)
+              browser=pw.chromium.launch()
+              for mode in ("form","direct"):
+                  ctx=browser.new_context(viewport={"width":390,"height":900})
+                  page=ctx.new_page()
+                  responses=[]; errors=[]; failures=[]
+                  page.on("response",lambda resp:responses.append(resp))
+                  page.on("pageerror",lambda err:errors.append(str(err)[:300]))
+                  page.on("requestfailed",lambda req:failures.append({"path":urlsplit(req.url).path,"failure":req.failure}))
+                  result={"mode":mode}
+                  started=time.monotonic()
+                  try:
+                      doc=page.goto(base+"product/"+("#directory?q=030094" if mode=="direct" else ""),wait_until="load",timeout=30000)
+                      assert doc and doc.status==200 and sha(doc.body())==pins["index.html"],"index mismatch"
+                      for asset in ("product.js","product.css","client.css"):
+                          url=base+"product/"+asset+"?v="+pins[asset][:16]
+                          matches=[x for x in responses if x.url==url]
+                          assert len(matches)==1 and matches[0].status==200 and sha(matches[0].body())==pins[asset],("asset mismatch",asset)
+                      if mode=="form":
+                          page.locator('main[data-ready="home"]').wait_for(timeout=30000)
+                          page.locator("#client-home input[name=q]").fill("030094")
+                          page.locator("#client-home").get_by_role("button",name="Find facilities").click()
+                      page.locator('main[data-ready="directory"],main[data-ready="error"]').wait_for(timeout=30000)
+                  except Exception as e:
+                      result["exception"]=str(e)[:700]
+                  result["elapsed_seconds"]=round(time.monotonic()-started,2)
+                  result["hash"]=urlsplit(page.url).fragment
+                  main=page.locator("main")
+                  result["ready"]=main.get_attribute("data-ready") if main.count()==1 else None
+                  result["error_text"]=page.locator("main .error").all_text_contents()[:3]
+                  result["loading_text"]=page.locator("main .loading").all_text_contents()[:3]
+                  result["row_count"]=page.locator("main tbody tr").count()
+                  result["page_errors"]=errors
+                  result["failed_requests"]=failures
+                  result["public_responses"]=[{"path":urlsplit(x.url).path,"status":x.status,"content_type":x.headers.get("content-type"),"length":x.headers.get("content-length")} for x in responses if urlsplit(x.url).hostname=="jeremyhennessy.github.io"]
+                  print("DIRECTORY_CASE "+json.dumps(result,sort_keys=True),flush=True)
+                  results.append(result)
+                  ctx.close()
+              after=marker()
+              assert before==after,("release changed",before,after)
+              print("DIRECTORY_DIAGNOSTIC "+json.dumps({"marker":before,"cases":results},sort_keys=True),flush=True)
+              browser.close()
+          assert all(x.get("ready")=="directory" and x.get("row_count",0)>0 and not x.get("exception") and x.get("hash")=="directory?q=030094" for x in results),"directory failure observed; see exact stage above"
+          PY
