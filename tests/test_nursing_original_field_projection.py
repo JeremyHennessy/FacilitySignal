@@ -56,3 +56,72 @@ class OriginalFieldProjectionTests(unittest.TestCase):
                 p.write_bytes(changed)
                 with self.assertRaises(ValueError):
                     pinned_json(p, pin)
+
+
+class ProjectionReaderIntegrationTests(unittest.TestCase):
+    def test_pinned_reader_scope_and_corruption(self):
+        from unittest.mock import patch
+        from scripts import nursing_original_field_projection as p
+        from scripts import verify_nursing_original_indicator_candidate as verifier
+        from scripts import qualify_nursing_original_context_reuse as cv
+
+        def write(path, obj):
+            raw = json.dumps(obj, sort_keys=True).encode()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+            return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            base = root / "web/cms-nursing-regulatory"
+            private = root / "private"
+            edition = "2026-10-28"
+            provider = {"ccn": "012345", "address": "1 Test Road", "city": "Example",
+                        "state": "MA", "zip": "01234"}
+            other = {**provider, "ccn": "012346", "address": "2 Test Road"}
+            d = write(root / "web/public-directory/nursing.json", {"records": [provider, other]})
+            b = {"bucket": "MA-0", "release": edition, "records": {
+                "012345": {"health_citations": [["a"], ["b"]], "fire_citations": [["c"]]},
+                "012346": {"health_citations": [["d"]], "fire_citations": []}}}
+            a = {"bucket": "MA-0", "edition": edition, "records": {
+                "012345": {"health_citations": [[17, "2", "Y", "Y", "N", "N", "Y"],
+                                               [3, "1", "N", "Y", "Y", "N", "N"]],
+                           "fire_citations": [[17, "3", "Y", "N", "N", "N", "N"]]},
+                "012346": {"health_citations": [[21, "1", "Y", "N", "N", "N", "N"]],
+                           "fire_citations": []}}}
+            bp = write(base / "shards/MA-0.json", b)
+            ap = write(private / "shards/MA-0.json", a)
+            bm = write(base / "manifest.json", {"release": edition, "directory_sha256": d["sha256"],
+                       "provider_records": 2, "shards": {"MA-0": bp}})
+            cm = write(private / "manifest.json", {"edition": edition, "directory_sha256": d["sha256"],
+                       "base_pack_sha256": bm["sha256"], "published": False,
+                       "original_fields": ["source_ordinal", *p.FIELDS], "shards": {"MA-0": ap}})
+            sidecar = root / "sidecar.json"
+            sc = write(sidecar, {"release": edition, "directory_sha256": d["sha256"],
+                       "priority_companion_sha256": cm["sha256"], "health_survey_footnote_ordinals": [17]})
+            with patch.multiple(p, ROOT=root, BASE=base, BASE_PIN=bm["sha256"], DIRECTORY_PIN=d["sha256"]), \
+                 patch.object(verifier, "CANDIDATE_PIN", cm["sha256"]), \
+                 patch.multiple(cv, CONTEXT_SIDECAR_PIN=sc["sha256"], CONTEXT_SIDECAR_BYTES=sc["bytes"]):
+                reader = p.OriginalFieldProjection(private, sidecar)
+                health = reader.rows("MA-0", "012345", "health_citations")
+                self.assertEqual([(x["canonical_position"], x["source_ordinal"]) for x in health], [(1, 17), (2, 3)])
+                self.assertEqual([x["fields"]["Survey Footnote"] for x in health], ["29", ""])
+                self.assertEqual(health[0]["fields"]["Citation under IIDR"], "Y")
+                fire = reader.rows("MA-0", "012345", "fire_citations")
+                self.assertEqual((fire[0]["fields"]["Tag Version"], fire[0]["source_ordinal"]), ("New", 17))
+                self.assertEqual(reader.rows("MA-0", "012346", "fire_citations"), [])
+                self.assertEqual(reader.rows("MA-0", "012346", "health_citations")[0]["fields"]["Provider Address"], "2 Test Road")
+                for bucket, ccn, family in [("MA-1", "012345", "health_citations"),
+                                            ("MA-0", "000000", "health_citations"),
+                                            ("MA-0", "012345", "penalties")]:
+                    with self.assertRaises(ValueError):
+                        reader.rows(bucket, ccn, family)
+                shard = private / "shards/MA-0.json"
+                raw = shard.read_bytes()
+                shard.write_bytes(raw.replace(b'"MA-0"', b'"MA-1"', 1))
+                with self.assertRaises(ValueError):
+                    reader.rows("MA-0", "012345", "health_citations")
+                shard.write_bytes(raw)
+                sidecar.write_bytes(sidecar.read_bytes() + b"\n")
+                with self.assertRaises(ValueError):
+                    p.OriginalFieldProjection(private, sidecar)

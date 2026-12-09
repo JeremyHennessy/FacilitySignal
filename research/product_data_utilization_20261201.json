@@ -8631,5 +8631,28 @@
     "actual_acceptance": "NOT_ACCEPTED",
     "next": "Qualify source-specific intended use and authorized immutable delivery/readback; connect exact admitted projection to native finding/detail/filter and CSV only after admission. Preserve all eight unrelated holds.",
     "overall": "OPEN"
+  },
+  "nursing_original_fields_full_reader_contract_20261209": {
+    "stage": "PRIVATE_PROJECTION_FULL_READER_SYNTHETIC_CONTRACT_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "da8068172f9f06d656225e0b8788a876af323e71",
+    "prior_candidate": "c46423d1749825d23295df31d58aa8faadc373e6",
+    "prior_ci": {
+      "run": 48197740616,
+      "job": 147941840695,
+      "tests": 1502,
+      "skipped": 1,
+      "projection_methods_passed": 5,
+      "conclusion": "success"
+    },
+    "active_guard": 48199685162,
+    "source_edition": "2026-10-28",
+    "scope": "Test actual reader constructor and selected provider/family against pinned synthetic base, directory, companion and sidecar; distinct ordinals, empty family, cross-provider isolation, invalid scope and tampering. No runtime or source changes.",
+    "qualification": "New test pending successor CI; no real private bytes replayed.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "next": "Qualify successor; replay actual reader against exact retained authorized original archive and compare 12 fields per source ordinal. Reconcile branch ancestry after active guard. Eight separate holds remain.",
+    "overall": "OPEN"
   }
 }
