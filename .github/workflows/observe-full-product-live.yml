@@ -43,7 +43,7 @@ jobs:
       - name: Observe preceding catalog sequence and national VHA behavioral route
         run: |
           python - <<'PY'
-          import csv, hashlib, json, os, time
+          import csv, hashlib, json, os, re, time
           from pathlib import Path
           from urllib.parse import urlsplit, urlencode
           from playwright.sync_api import sync_playwright
@@ -52,6 +52,11 @@ jobs:
           out.mkdir(exist_ok=True)
           results=[]
           def sha(raw):return hashlib.sha256(raw).hexdigest()
+          # Match the pinned deployed test's CSV formula guard, not raw source strings.
+          # In 48411073047 all 2,242 birthing longitudes needed the protective prefix.
+          def csv_value(v):
+              text="" if v is None else str(v)
+              return "'"+text if re.match(r"^\s*[=+@-]",text) else text
           hospital=("remaining-psi-precision","remaining-spending-claim")
           target="remaining-vha-behavioral"
           order=["remaining-birthing-map","remaining-cjr-provider","remaining-ipf-national","remaining-maternal-national","remaining-maternal-state","remaining-psi-precision","remaining-reh-imaging-national","remaining-spending-claim",target]
@@ -104,19 +109,22 @@ jobs:
                   requests.clear();errors.clear();start=time.monotonic()
                   state=final_state if k in hospital else ""
                   expected=[r for r in rows[k] if r[2].endswith("-"+state)] if state else rows[k]
-                  rec={"kind":k,"state":state,"width":1920,"pass":False}
+                  rec={"kind":k,"state":state,"width":1920,"pass":False,"phase":"navigate_and_wait_for_ready"}
                   try:
                       page.goto(base+"product/#hospital-final-catalog?"+urlencode({"kind":k,"state":state}))
                       page.locator('main[data-ready="hospital-final-catalog"]').wait_for(timeout=30000)
                       rec["ready_ms"]=round((time.monotonic()-start)*1000)
+                      rec["phase"]="visible_rows_and_linkage"
                       table=page.locator("#final-catalog-research-results")
                       assert expected and table.locator("tbody tr").count()==min(25,len(expected))
                       if k not in hospital:assert table.locator("a[href^='#facility']").count()==0
+                      rec["phase"]="csv_download_and_exact_parity"
                       with page.expect_download() as dl:
                           table.get_by_role("button",name="Export matching final catalog source records",exact=True).click()
                       with open(dl.value.path(),encoding="utf-8",newline="") as f:ex=list(csv.DictReader(f))
-                      assert [(int(x["Source ordinal"]),[x[f] for f in fields[k]]) for x in ex]==[(o,[str(v) if v is not None else "" for v in vals]) for o,vals,_ in expected]
+                      assert [(int(x["Source ordinal"]),[x[f] for f in fields[k]]) for x in ex]==[(o,[csv_value(v) for v in vals]) for o,vals,_ in expected]
                       assert all(x["Dataset ID"]==sources[k]["dataset_id"] and x["Source SHA-256"]==sources[k]["source_sha256"] for x in ex)
+                      rec["phase"]="detail_and_layout"
                       table.get_by_role("button",name="View final catalog source row "+str(expected[0][0]),exact=True).click()
                       cells=table.locator(".final-catalog-fields tbody tr")
                       assert cells.count()==len(fields[k])
@@ -127,6 +135,7 @@ jobs:
                       table.locator(".final-catalog-row-details").scroll_into_view_if_needed()
                       rec["export_rows"]=len(ex)
                       rec["pass"]=True
+                      rec["phase"]="complete"
                   except Exception as e:
                       rec["failure"]=repr(e)[:1200]
                   finally:
