@@ -1584,6 +1584,8 @@ try:
                 page.evaluate("(key)=>localStorage.removeItem(key)",portfolio_key)
                 return_scope={"cycle":"positive","state":"AZ","min_cycle":"1","page":"2"}
                 page.goto(BASE+"#regulatory?"+urlencode(return_scope));ready("regulatory")
+                with page.expect_download() as before_download:page.get_by_role("button",name="Export matching evidence",exact=True).click()
+                original_csv=Path(before_download.value.path()).read_bytes()
                 choices=page.get_by_role("checkbox",name=re.compile("^Select "))
                 compare_action=page.get_by_role("button",name="Save & compare selected nursing records",exact=True)
                 assert choices.count()>=5 and compare_action.is_disabled()
@@ -1596,6 +1598,7 @@ try:
                 for i in range(2,5):choices.nth(i).check()
                 assert compare_action.is_disabled()
                 for i in range(2,5):choices.nth(i).uncheck()
+                compare_action.scroll_into_view_if_needed();capture("regulatory-search-comparison-selected")
                 compare_action.click();ready("compare")
                 assert page.get_by_role("heading",name="Compare exact source records",exact=True).count()==1
                 comparable=page.evaluate("(key)=>JSON.parse(localStorage.getItem(key))",portfolio_key)
@@ -1605,9 +1608,12 @@ try:
                 assert page.url!=old_url
                 link_back=page.get_by_role("link",name="Back to nursing regulatory results",exact=True)
                 assert link_back.count()==1
+                link_back.scroll_into_view_if_needed();capture("regulatory-search-comparison-return")
                 link_back.click();ready("regulatory")
                 assert all(k+"="+v in page.url.split("#",1)[1] for k,v in return_scope.items())
                 assert page.get_by_text(re.compile("^Page 2 of ")).count()==1
+                with page.expect_download() as after_download:page.get_by_role("button",name="Export matching evidence",exact=True).click()
+                assert Path(after_download.value.path()).read_bytes()==original_csv
                 page.evaluate("([key,val])=>val===null?localStorage.removeItem(key):localStorage.setItem(key,val)",[portfolio_key,prior_portfolio])
             r=next(r for r in nursing_directory if cycle[r["ccn"]]==0)
             page.goto(BASE+"#facility?source=nursing&state="+r["state"]+"&ccn="+r["ccn"]);ready("facility")
