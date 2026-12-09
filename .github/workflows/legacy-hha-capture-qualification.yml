@@ -33,3 +33,52 @@ jobs:
           path: ${{ runner.temp }}/pages-live-visual-evidence/
           retention-days: 14
           if-no-files-found: error
+  observe-sprinkler-cache:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/legacy-sprinkler-cache-proof-20261209'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify scoped candidate and exact base
+        run: |
+          set -euo pipefail
+          CANDIDATE_SCOPE=$(git diff --name-only d3c442ac30c2f5c39839064385db0bdaa05ccb2d HEAD | LC_ALL=C sort)
+          EXPECTED_SCOPE=$(printf '%s\n' .github/workflows/legacy-hha-capture-qualification.yml scripts/verify_pages_live_visual.py tests/test_legacy_sprinkler_asset_proof.py)
+          test "$CANDIDATE_SCOPE" = "$EXPECTED_SCOPE"
+          echo "READ_ONLY_OBSERVER_TEST_MERGE=$(git rev-parse HEAD)"
+          echo "READ_ONLY_OBSERVER_SCRIPT_BLOB=$(git hash-object scripts/verify_pages_live_visual.py)"
+          python -m py_compile scripts/verify_pages_live_visual.py
+          python -m unittest discover -s tests -p test_legacy_sprinkler_asset_proof.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: regulatory-pages-preparation-evidence
+          run-id: 48216402575
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prepared-evidence
+      - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
+      - run: python -m playwright install --with-deps chromium
+      - name: Run full legacy checks on the unchanged served release
+        run: |
+          set -euo pipefail
+          MANIFEST=$(find "$RUNNER_TEMP/prepared-evidence" -name regulatory-pages-manifest.json -type f)
+          test -n "$MANIFEST"
+          echo '48a30ef6e8941109a9c32bcbd4e7fde241928f3b3dac51d6a541feec72e3ce32  '"$MANIFEST" | sha256sum -c -
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 6f488163a701d699353e6d5714828a3fd40fa5c310bd58d39a4923bd369747b0
+          GITHUB_SHA=d3c442ac30c2f5c39839064385db0bdaa05ccb2d python scripts/verify_pages_live_visual.py
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 6f488163a701d699353e6d5714828a3fd40fa5c310bd58d39a4923bd369747b0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-sprinkler-cache-live-evidence
+          path: ${{ runner.temp }}/pages-live-visual-evidence/
+          retention-days: 14
+          if-no-files-found: error
