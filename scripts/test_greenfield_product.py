@@ -1890,6 +1890,12 @@ try:
                 expect(same.locator("tbody tr")).to_have_count(1)
                 assert same.locator("tbody td").first.inner_text()==related_row[0]
                 same.scroll_into_view_if_needed();capture("nursing-same-tag-history")
+                if width==390:
+                    same_scroll=same.get_by_role("region",name="Other published records with the exact same tag")
+                    assert same_scroll.evaluate("(e)=>e.scrollWidth>e.clientWidth")
+                    same_scroll.focus();same_scroll.press("ArrowRight")
+                    page.wait_for_function("document.querySelector('#nursing-finding-same-tag .table-scroll').scrollLeft > 0")
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                 same.get_by_role("link",name=f"Open retained row {related_position}",exact=True).click();ready("nursing-finding")
                 assert page.locator("#nursing-finding-record").get_by_text(related_row[0],exact=True).count()==1
                 assert page.locator("#nursing-finding-provenance").get_by_text(str(related_position),exact=True).count()==1
@@ -1897,6 +1903,28 @@ try:
                 assert page.locator("#nursing-finding-record").get_by_text(ny_obs["fire_citations"][date_position-1][0],exact=True).count()==1
                 page.get_by_role("link",name="Back to facility date context",exact=True).click();ready("facility")
                 expect(newest.locator('select[name=nursing_context_date]')).to_have_value(ny_date)
+                if width==390:
+                    # Real second page: F0600 has ten retained rows in Arizona provider 035250.
+                    az_bytes=(ROOT/"web/cms-nursing-regulatory/shards/AZ-7.json").read_bytes()
+                    assert hashlib.sha256(az_bytes).hexdigest()==regmanifest["shards"]["AZ-7"]["sha256"]
+                    az_rows=json.loads(az_bytes)["records"]["035250"]["health_citations"]
+                    az_same=[(i,row) for i,row in enumerate(az_rows,1) if row[2]=="F0600"]
+                    assert len(az_same)==10 and az_same[-1][0]==26
+                    az_route=BASE+"#nursing-finding?ccn=035250&state=AZ&family=health_citations&position=1&edition="+regmanifest["release"]+"&pack="+hashlib.sha256(regraw).hexdigest()
+                    page.goto(az_route);ready("nursing-finding")
+                    same.locator("summary").press("Enter")
+                    expect(same.locator("tbody tr")).to_have_count(8)
+                    same.get_by_role("link",name="Next same-tag records",exact=True).click();ready("nursing-finding")
+                    expect(same.get_by_text("Same-tag history page 2 of 2",exact=True)).to_be_visible()
+                    expect(same.locator("tbody tr")).to_have_count(1)
+                    assert same.locator("tbody td").first.inner_text()==az_same[-1][1][0]
+                    second_bookmark=page.url
+                    same.get_by_role("link",name="Open retained row 26",exact=True).click();ready("nursing-finding")
+                    assert page.locator("#nursing-finding-provenance").get_by_text("26",exact=True).count()==1
+                    page.go_back();ready("nursing-finding");assert page.url==second_bookmark
+                    expect(same.get_by_text("Same-tag history page 2 of 2",exact=True)).to_be_visible()
+                    same.get_by_role("link",name="Previous same-tag records",exact=True).click();ready("nursing-finding")
+                    expect(same.locator("tbody tr")).to_have_count(8)
                 page.goto(ny_route+"&nursing_context_date="+ny_date+"&nursing_context_axis=health_citations:reported_correction_date");ready("facility")
                 expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("health_citations:reported_correction_date")
                 assert newest.locator("#nursing-date-context-records").count()==0
