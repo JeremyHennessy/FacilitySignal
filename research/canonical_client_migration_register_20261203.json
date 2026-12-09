@@ -904,5 +904,22 @@
       "support_inquiry": "PREPARED_NOT_SENT",
       "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/617#issuecomment-7561769711"
     }
+  },
+  "combined_nursing_evidence_candidate_20261209": {
+    "status": "CANDIDATE_UNQUALIFIED",
+    "scope": "Combined nursing evidence report, 2–4 exact saved nursing records, existing admitted individual brief fields, per-provider provenance and missingness, one CSV and comparison return.",
+    "branch": "docs/nursing-brief-release-register-20261209",
+    "main_held": "2714ef6b2020f49721bff409049e14ce74686826",
+    "prior_guard": {
+      "run_id": 48367095716,
+      "live_job_id": 148560151048,
+      "result": "FAILURE",
+      "partial_artifact_id": 16321763508,
+      "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7563180476"
+    },
+    "test_scope": "390/1440 combined vs individual CSV, storage/return, mixed rejection; full mandatory gates remain",
+    "new_public_admissions": 0,
+    "azure_writes": 0,
+    "legacy_retirement_allowed": false
   }
 }
