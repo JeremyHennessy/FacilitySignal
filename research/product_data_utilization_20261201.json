@@ -8129,5 +8129,30 @@
       "replacement": "347cf2efadc29dc3763a67f63582cf1363c260e0",
       "stage": "CANDIDATE_REQUALIFYING"
     }
+  },
+  "nursing_same_tag_comparison_grain_20261209": {
+    "status": "VERIFIED_EXISTING_PUBLIC_PROJECTION_NO_NEW_ADMISSION",
+    "edition": "2026-10-28",
+    "manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "source_rows": 619069,
+    "shards": 415,
+    "provider_records": 14686,
+    "groups": 116557,
+    "groups_with_multiple_scope_severity_codes": 53123,
+    "groups_with_some_missing_correction_dates": 2031,
+    "groups_needing_pagination": 106,
+    "artifact_sha256": "0ecc9fab6ed76f90cdb30f827a087b1e04844ec07e488b8a2f9adf784765cb91",
+    "audit_path": "research/check_nursing_same_tag_comparison_grain_20261209.py",
+    "result_path": "research/NURSING_SAME_TAG_COMPARISON_GRAIN_2026-12-09.json",
+    "runtime_relation": "candidate-only 624; no inference of distinct inspections, chronology of compliance, or a cross-family join",
+    "candidate": "b74f91cd031b11c566ea41bac4b2a024f72021bc",
+    "retained_failure": {
+      "run": 48208816875,
+      "artifact": 16240365622,
+      "reason": "CSP blocked test-side string wait after visible no-overflow capture",
+      "artifact_sha256": "2c5e1be0b03f317b1579a63b7239e52bacb53c69e2302d76888572d98bcb8fac"
+    },
+    "new_data_admission": false,
+    "azure_write": false
   }
 }

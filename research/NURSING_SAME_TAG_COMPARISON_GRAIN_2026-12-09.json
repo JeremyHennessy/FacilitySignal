@@ -1,0 +1,129 @@
+{
+  "family_counts": {
+    "fire_citations": {
+      "bad_or_missing_survey_dates_in_groups": 0,
+      "extra_identical_published_tuples_in_groups": 0,
+      "groups_needing_related_pagination": 0,
+      "groups_with_duplicate_published_tuples": 0,
+      "mixed_reported_or_missing_correction_date_groups": 674,
+      "multiple_categories_groups": 0,
+      "multiple_reported_correction_dates_groups": 36373,
+      "multiple_reported_survey_dates_groups": 36902,
+      "multiple_rows_same_survey_date_groups": 0,
+      "multiple_scope_severity_codes_groups": 15529,
+      "multiple_survey_types_groups": 0,
+      "multiple_tag_description_strings_groups": 0,
+      "only_one_reported_survey_date_groups": 0,
+      "retained_rows_in_groups": 81421,
+      "same_survey_date_multiple_retained_correction_dates_groups": 0,
+      "same_survey_date_multiple_scope_severity_codes_groups": 0,
+      "same_survey_date_multiple_survey_types_groups": 0,
+      "same_tag_groups": 36902,
+      "source_rows": 200387
+    },
+    "health_citations": {
+      "bad_or_missing_survey_dates_in_groups": 0,
+      "extra_identical_published_tuples_in_groups": 0,
+      "groups_needing_related_pagination": 106,
+      "groups_with_duplicate_published_tuples": 0,
+      "mixed_reported_or_missing_correction_date_groups": 1357,
+      "multiple_categories_groups": 0,
+      "multiple_reported_correction_dates_groups": 78515,
+      "multiple_reported_survey_dates_groups": 79655,
+      "multiple_rows_same_survey_date_groups": 0,
+      "multiple_scope_severity_codes_groups": 37594,
+      "multiple_survey_types_groups": 0,
+      "multiple_tag_description_strings_groups": 0,
+      "only_one_reported_survey_date_groups": 0,
+      "retained_rows_in_groups": 197811,
+      "same_survey_date_multiple_retained_correction_dates_groups": 0,
+      "same_survey_date_multiple_scope_severity_codes_groups": 0,
+      "same_survey_date_multiple_survey_types_groups": 0,
+      "same_tag_groups": 79655,
+      "source_rows": 418682
+    }
+  },
+  "interpretation": "Exact literal fields only. No time trend, distinct inspection, repeat violation or current compliance inferred.",
+  "provider_source_records": 14686,
+  "public_manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "public_only_fixtures": {
+    "AZ/035250/health_citations/F0600": [
+      {
+        "position": 1,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2026-06-26",
+        "survey_date": "2026-05-22"
+      },
+      {
+        "position": 5,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2026-05-06",
+        "survey_date": "2026-03-20"
+      },
+      {
+        "position": 9,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2025-08-15",
+        "survey_date": "2025-07-15"
+      },
+      {
+        "position": 10,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2025-08-01",
+        "survey_date": "2025-07-03"
+      },
+      {
+        "position": 11,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2025-06-06",
+        "survey_date": "2025-05-27"
+      },
+      {
+        "position": 13,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2025-03-25",
+        "survey_date": "2025-03-20"
+      },
+      {
+        "position": 16,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2025-03-20",
+        "survey_date": "2025-01-31"
+      },
+      {
+        "position": 20,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2024-10-18",
+        "survey_date": "2024-09-05"
+      },
+      {
+        "position": 22,
+        "published_scope_severity": "G",
+        "reported_correction_date": "2024-04-24",
+        "survey_date": "2024-04-19"
+      },
+      {
+        "position": 26,
+        "published_scope_severity": "E",
+        "reported_correction_date": "2023-12-22",
+        "survey_date": "2023-11-03"
+      }
+    ],
+    "NY/335148/fire_citations/K0281": [
+      {
+        "position": 1,
+        "published_scope_severity": "F",
+        "reported_correction_date": "2026-04-24",
+        "survey_date": "2026-03-13"
+      },
+      {
+        "position": 17,
+        "published_scope_severity": "D",
+        "reported_correction_date": "2023-12-28",
+        "survey_date": "2023-11-17"
+      }
+    ]
+  },
+  "source_edition": "2026-10-28",
+  "verified_shards": 415
+}
