@@ -1531,6 +1531,23 @@ try:
                     assert {x["source_reference"]:(x["source_edition_or_fiscal_period"],x["value"]) for x in actual}=={x["report_key"]:(x["period_begin"]+" to "+x["period_end"],"" if x["measures"]["available_beds_at_period_end"] is None else str(x["measures"]["available_beds_at_period_end"])) for x in expected}
                 else:assert len(actual)==1 and actual[0]["evidence_state"]=="no_report_in_published_cohort"
                 assert any("EMTALA (overlaps hospital QCOR)" in x["metric"] for x in hrows)
+                bucket=hospital["state"]+"-"+str(sum(map(ord,hospital["ccn"]))%8)
+                for pack,label in (("cms-qcor-hospital","Hospital QCOR"),("cms-qcor-emtala","EMTALA (overlaps hospital QCOR)")):
+                    row=next(x for x in hrows if x["metric"]==label+" deficiency-tag rows")
+                    manifest=ROOT/"web"/pack/"manifest.json"
+                    shard=ROOT/"web"/pack/"shards"/(bucket+".json")
+                    if manifest.is_file():
+                        pin=json.loads(manifest.read_text())["shards"].get(bucket)
+                        if pin is None:expected_state,expected_value="no_retained_rows","0"
+                        elif shard.is_file():
+                            assert hashlib.sha256(shard.read_bytes()).hexdigest()==pin["sha256"]
+                            record=json.loads(shard.read_text())["records"].get(hospital["ccn"])
+                            if record is None:expected_state,expected_value="no_retained_rows","0"
+                            elif record["directory_sources"]!=["hospital"]:expected_state,expected_value="association_unresolved",""
+                            else:expected_state,expected_value="retained",str(sum(x[7]=="tag" for x in record["rows"]))
+                        else:expected_state,expected_value="source_unavailable",""
+                    else:expected_state,expected_value="source_unavailable",""
+                    assert (row["evidence_state"],row["value"])==(expected_state,expected_value),(pack,row,expected_state,expected_value)
                 capture("combined-mixed-provider-evidence-report")
                 page.get_by_role("link",name="Open provider dossier",exact=True).last.click();ready("facility")
                 page.get_by_role("link",name="Back to research",exact=True).click();ready("compare")
