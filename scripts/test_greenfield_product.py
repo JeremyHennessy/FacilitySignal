@@ -1600,6 +1600,9 @@ try:
                 assert process["value"]==cycle_data["processing_date"] and process["unit"]=="processing date, not inspection date"
                 brief_cycle_region=page.get_by_role("region",name="Cycle 1 fire safety summary",exact=True)
                 expect(brief_cycle_region).to_be_visible()
+                assert page.get_by_text("Opening in Excel?",exact=False).count()==1
+                brief_cycle_region.scroll_into_view_if_needed()
+                capture("nursing-brief-cycle1-fire")
                 brief_cycle_region.get_by_role("link",name="Open Processing date",exact=True).click();ready("facility")
                 assert "cycle1_focus=1" in page.url
                 inspect_cycle=page.locator("#nursing-cycle1-fire-summary")
