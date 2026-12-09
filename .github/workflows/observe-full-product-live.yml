@@ -1,9 +1,8 @@
-name: FacilitySignal instrumented full read-only live acceptance
+name: FacilitySignal targeted exact national VHA catalog diagnostic
 on:
   pull_request:
     branches: [main]
     paths:
-      - scripts/observe_legacy_hha_table_exact.py
       - .github/workflows/observe-full-product-live.yml
 permissions:
   contents: read
@@ -13,13 +12,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   observe:
-    if: github.event.pull_request.head.ref == 'diagnostic/vha-national-catalog-readiness-20261204'
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'diagnostic/vha-national-catalog-readiness-20261204'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4647abd543adf227b190058425ece65683f27876
+          ref: 2714ef6b2020f49721bff409049e14ce74686826
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -28,102 +27,124 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: regulatory-pages-preparation-evidence
-          run-id: 48011274814
+          run-id: 48367095716
           github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/full-live-prepared
-      - name: Verify exact source and deployed provenance before catalog diagnosis
+          path: ${{ runner.temp }}/vha-prepared
+      - name: Verify exact production provenance
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 4647abd543adf227b190058425ece65683f27876
-          test "$(git hash-object scripts/verify_pages_live_visual.py)" = 1dd43d7e0026b2668a681002feabfb86d55d951b
-          test "$(git hash-object scripts/test_greenfield_product.py)" = 69fa0dd1c833d2d2887385fefcd078097b4f651f
-          MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
+          test "$(git rev-parse HEAD)" = 2714ef6b2020f49721bff409049e14ce74686826
+          test "$(git hash-object scripts/test_greenfield_product.py)" = 0c7e884a900c49d9954e22ccf4daf7925d082eb7
+          MANIFEST=$(find "$RUNNER_TEMP/vha-prepared" -name regulatory-pages-manifest.json -type f)
           test -n "$MANIFEST"
-          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = 06b4ec0edfe6ce815798fd67c0ce6053c81dc5bb4683b057dc416d8bb8fba981
-          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 492e3a55ae620a79382a38e6957d4a7f910478e12d2454f8b10e1531d9d20089
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = ad9a0c10d8a945dc1de7ce03eff1ac19590bbd4e8b4b226a870283a52864ea2e
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 49ab5350d733ca24ebb86d442edf199dcbf567b23bc70fc379d75b5e3e170421
       - run: python -m playwright install --with-deps chromium
-      - name: Isolate ASC/IPF readiness in direct and sequential ordinary/UTM cases
+      - name: Observe exact first missing 1920px national VHA behavioral route
         run: |
           python - <<'PY'
-          import csv,hashlib,json,os
+          import csv, hashlib, json, os, time
           from pathlib import Path
+          from urllib.parse import urlsplit
           from playwright.sync_api import sync_playwright
-          base="https://jeremyhennessy.github.io/FacilitySignal/product/"
-          out=Path(os.environ["RUNNER_TEMP"])/"catalog-readiness"
+          base="https://jeremyhennessy.github.io/FacilitySignal/"
+          route="#hospital-final-catalog?kind=remaining-vha-behavioral&state="
+          out=Path(os.environ["RUNNER_TEMP"])/"vha-readiness"
           out.mkdir(exist_ok=True)
-          kinds={"catalog-ipf-facility":1411,"catalog-ipf-state":52,"catalog-asc-quality-state":54,"catalog-asc-quality-national":1,"catalog-asc-quality-facility":5786}
-          result=[]
+          results=[]
+          def sha(raw):return hashlib.sha256(raw).hexdigest()
           with sync_playwright() as p:
               browser=p.chromium.launch()
+              # Separate request context for exact public source oracle, not browser cache.
+              api=p.request.new_context()
+              pack=base+"web/cms-hospital-remaining-vha/"
+              m=api.get(pack+"manifest.json",timeout=30000)
+              assert m.status==200 and sha(m.body())=="000c5443bbf2af551f2eb8b44b09d804b65a89bb46e20827f5287643ef1c85f3"
+              manifest=m.json()
+              key="remaining-vha-behavioral"
+              source=manifest["sources"][key]
+              fields=[f["field"] for f in source["fields"]]
+              expected=[]
+              pins={n:v for n,v in manifest["shards"].items() if v["dataset"]==key}
+              assert len(pins)==49 and len(fields)==15
+              for name,pin in pins.items():
+                  resp=api.get(pack+"shards/"+name+".json",timeout=30000)
+                  assert resp.status==200
+                  raw=resp.body()
+                  assert len(raw)==pin["bytes"] and sha(raw)==pin["sha256"],name
+                  data=json.loads(raw)
+                  assert data["dataset"]==key and data["group"]==pin["group"] and data["source_sha256"]==source["source_sha256"]
+                  assert len(data["rows"])==pin["rows"]
+                  for row in data["rows"]:
+                      expected.append((row[0],[data["dictionary"][i] for i in row[1:]]))
+              expected.sort()
+              assert [o for o,_ in expected]==list(range(1,661))
+              api.dispose()
               for query in ("","?utm_source=chatgpt.com"):
-                  context=browser.new_context(viewport={"width":390,"height":900},accept_downloads=True)
+                  context=browser.new_context(viewport={"width":1920,"height":900},accept_downloads=True)
                   page=context.new_page()
-                  requests=[];errors=[];pending=set()
-                  page.on("response",lambda r:requests.append({"url":r.url,"status":r.status,"redirected":r.request.redirected_from is not None}))
-                  page.on("request",lambda r:pending.add(r.url))
-                  page.on("requestfinished",lambda r:pending.discard(r.url))
-                  page.on("requestfailed",lambda r:(pending.discard(r.url),errors.append({"url":r.url,"error":r.failure})))
-                  page.on("pageerror",lambda e:errors.append({"pageerror":str(e)}))
-                  for mode in ("direct","warm","sequence"):
-                      for kind,count in kinds.items():
-                          requests.clear();errors.clear();pending.clear()
-                          url=base+query+"#hospital-catalog-quality?kind="+kind
-                          label=("utm" if query else "ordinary")+"-"+mode+"-"+kind
-                          record={"mode":mode,"kind":kind,"query":query}
-                          try:
-                              if mode=="warm":
-                                  page.goto(url,wait_until="load",timeout=30000)
-                                  page.reload(wait_until="load",timeout=30000)
-                              elif mode=="direct":
-                                  page.goto("about:blank")
-                                  page.goto(url,wait_until="load",timeout=30000)
-                              else:
-                                  page.goto(url,wait_until="load",timeout=30000)
-                              page.locator('main[data-ready="hospital-catalog-quality"]').wait_for(timeout=30000)
-                              table=page.locator("#catalog-research-results")
-                              assert table.locator("tbody tr").count()==min(25,count)
-                              with page.expect_download() as dl:
-                                  table.get_by_role("button",name="Export matching ASC/IPF source records",exact=True).click()
-                              with open(dl.value.path(),encoding="utf-8",newline="") as f:
-                                  rows=list(csv.DictReader(f))
-                              assert sorted(int(r["Source ordinal"]) for r in rows)==list(range(1,count+1))
-                              record["export_rows"]=len(rows)
-                              record["pass"]=True
-                          except Exception as e:
-                              record["pass"]=False;record["failure"]=str(e)
-                          finally:
-                              record["url"]=page.url
-                              record["ready"]=page.locator("main").get_attribute("data-ready") if page.locator("main").count() else None
-                              record["error_text"]=page.locator("main .error").all_inner_texts()
-                              record["requests"]=requests[:];record["errors"]=errors[:];record["pending"]=sorted(pending)
-                              page.screenshot(path=str(out/(label+".png")),animations="disabled")
-                              result.append(record)
-                              (out/"report.json").write_text(json.dumps(result,indent=2))
-                              print("CATALOG_OBSERVATION",json.dumps({k:v for k,v in record.items() if k!="requests"}),flush=True)
-                      if any(not r["pass"] for r in result):break
+                  requests=[];errors=[];pending=set();start=time.monotonic()
+                  def public_path(url):
+                      u=urlsplit(url)
+                      return u.path if u.hostname=="jeremyhennessy.github.io" else "(non-project URL)"
+                  page.on("response",lambda r:requests.append({"path":public_path(r.url),"status":r.status,"ms":round((time.monotonic()-start)*1000)}))
+                  page.on("request",lambda r:pending.add(public_path(r.url)))
+                  page.on("requestfinished",lambda r:pending.discard(public_path(r.url)))
+                  page.on("requestfailed",lambda r:(pending.discard(public_path(r.url)),errors.append({"path":public_path(r.url),"failure":r.failure})))
+                  page.on("pageerror",lambda e:errors.append({"pageerror":str(e)[:500]}))
+                  for mode in ("fresh","warm"):
+                      requests.clear();errors.clear();pending.clear();start=time.monotonic()
+                      rec={"entry":"utm" if query else "ordinary","mode":mode,"width":1920}
+                      label=rec["entry"]+"-"+mode
+                      try:
+                          if mode=="fresh":page.goto(base+"product/"+query+route)
+                          else:page.reload()
+                          page.locator('main[data-ready="hospital-final-catalog"]').wait_for(timeout=30000)
+                          rec["ready_ms"]=round((time.monotonic()-start)*1000)
+                          table=page.locator("#final-catalog-research-results")
+                          assert table.locator("tbody tr").count()==25
+                          assert table.locator("a[href^='#facility']").count()==0
+                          with page.expect_download() as dl:
+                              table.get_by_role("button",name="Export matching final catalog source records",exact=True).click()
+                          with open(dl.value.path(),encoding="utf-8",newline="") as f:
+                              rows=list(csv.DictReader(f))
+                          assert [(int(x["Source ordinal"]),[x[f] for f in fields]) for x in rows]==[(o,[str(v) if v is not None else "" for v in vals]) for o,vals in expected]
+                          assert all(x["Dataset ID"]==source["dataset_id"] and x["Source SHA-256"]==source["source_sha256"] for x in rows)
+                          table.get_by_role("button",name="View final catalog source row 1",exact=True).click()
+                          cells=table.locator(".final-catalog-fields tbody tr")
+                          assert cells.count()==len(fields)
+                          for i,v in enumerate(expected[0][1]):
+                              assert cells.nth(i).locator("td").nth(0).inner_text()==fields[i]
+                              assert cells.nth(i).locator("td").nth(1).inner_text().split()==("Withheld — publication guard" if v is None else "Not reported (blank)" if v=="" else v).split()
+                          assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                          rec["export_rows"]=len(rows)
+                          rec["pass"]=True
+                      except Exception as e:
+                          rec.update(pass_=False,failure=repr(e)[:1200])
+                          rec["pass"]=False
+                      finally:
+                          rec["ready"]=page.locator("main").get_attribute("data-ready",timeout=2000) if page.locator("main").count() else None
+                          rec["error_text"]=page.locator("main .error").all_inner_texts()
+                          rec["requests"]=requests[:];rec["errors"]=errors[:];rec["pending"]=sorted(pending)
+                          page.screenshot(path=str(out/(label+".png")),animations="disabled",timeout=10000)
+                          results.append(rec)
+                          (out/"report.json").write_text(json.dumps({"scope":"targeted diagnostic only","cases":results},indent=2))
+                          print("VHA_DIAGNOSTIC",json.dumps({k:v for k,v in rec.items() if k!="requests"}),flush=True)
+                      if not rec["pass"]:break
                   context.close()
               browser.close()
-          assert len(result)==30 and all(r["pass"] for r in result)
+          assert len(results)==4 and all(x["pass"] for x in results)
           PY
-      - name: Complete original canonical and legacy suites only after diagnostic passes
-        env:
-          GITHUB_SHA: 4647abd543adf227b190058425ece65683f27876
-        run: |
-          python scripts/test_greenfield_product.py --live
-          python scripts/verify_pages_live_visual.py
-      - name: Verify deployed provenance still matches after catalog and browser verification
+      - name: Verify same production provenance after observation
         if: always()
         run: |
           set -euo pipefail
-          MANIFEST=$(find "$RUNNER_TEMP/full-live-prepared" -name regulatory-pages-manifest.json -type f)
-          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 492e3a55ae620a79382a38e6957d4a7f910478e12d2454f8b10e1531d9d20089
+          MANIFEST=$(find "$RUNNER_TEMP/vha-prepared" -name regulatory-pages-manifest.json -type f)
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 49ab5350d733ca24ebb86d442edf199dcbf567b23bc70fc379d75b5e3e170421
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: instrumented-catalog-and-live-evidence
-          path: |
-            ${{ runner.temp }}/catalog-readiness/
-            ${{ runner.temp }}/greenfield-product-live/
-            ${{ runner.temp }}/pages-live-visual-evidence/
-          if-no-files-found: error
+          name: exact-vha-1920-diagnostic-only
+          path: ${{ runner.temp }}/vha-readiness/
+          if-no-files-found: warn
           retention-days: 30
