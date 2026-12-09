@@ -1,0 +1,59 @@
+{
+  "base": "3610a67342c5f25f353c2f7b266f07b8d6f0d9ca",
+  "stage": "EXACT_PUBLIC_INPUT_AUDIT_PASS; MIXED_REPORT_IMPLEMENTED_UNQUALIFIED",
+  "method": "Fetched four exact Git blobs, SHA-256 matched runtime pins, checked every report against exact CCN/state, unique report key, measure domains, fiscal dates and overlap rules.",
+  "forms": {
+    "hospital": {
+      "report_path": "web/hcris-capacity/hospital.json",
+      "report_sha256": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
+      "directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+      "reports": 3561,
+      "providers": 3508,
+      "directory": 5435,
+      "without_report": 1927,
+      "bad": 0,
+      "overlapping_providers": 0,
+      "distinct_periods": 113,
+      "beds": {
+        "positive": 3527,
+        "zero": 0,
+        "missing": 34
+      }
+    },
+    "nursing": {
+      "report_path": "web/hcris-capacity/snf.json",
+      "report_sha256": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+      "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+      "reports": 13408,
+      "providers": 12894,
+      "directory": 14686,
+      "without_report": 1792,
+      "bad": 0,
+      "overlapping_providers": 0,
+      "distinct_periods": 260,
+      "beds": {
+        "positive": 13405,
+        "zero": 0,
+        "missing": 3
+      },
+      "bed_days": {
+        "positive": 13402,
+        "zero": 0,
+        "missing": 6
+      }
+    }
+  },
+  "cross_form": {
+    "exact_common_periods": 47,
+    "hospital_rows_in_common_periods": 3484,
+    "nursing_rows_in_common_periods": 12577,
+    "calendar_2024_hospital_rows": 1392,
+    "calendar_2024_nursing_rows": 9169,
+    "shared_provider_state_keys": 0,
+    "limitation": "Separate source definitions and cohorts; no cross-form sums or current certified capacity. Not raw HCRIS financial worksheets."
+  },
+  "new_public_fields": 0,
+  "azure_writes": 0,
+  "release_gate": 48430149207,
+  "source_holds_unchanged": true
+}

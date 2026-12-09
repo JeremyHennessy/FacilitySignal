@@ -932,5 +932,17 @@
     "receipt": "research/nursing_fire_cycle1_actual_composite_20261209.json",
     "legacy_retirement_allowed": false,
     "overall": "OPEN"
+  },
+  "mixed_provider_report_candidate_20261209": {
+    "status": "IMPLEMENTED_UNQUALIFIED",
+    "base": "3610a67342c5f25f353c2f7b266f07b8d6f0d9ca",
+    "scope": "Opt-in 2–4 hospital/nursing records; separate source-backed evidence rows and CSV; existing nursing-only route retained; exact HCRIS public input audit",
+    "receipt": "research/mixed_provider_report_input_audit_20261209.json",
+    "prior_release": {
+      "commit": "3610a67342c5f25f353c2f7b266f07b8d6f0d9ca",
+      "run": 48430149207,
+      "status": "GUARD_ACTIVE_ACTUAL_ACCEPTANCE_OPEN"
+    },
+    "remaining": "Exact candidate and restored checks, independent visual review, actual release, wider financial/quality source use and legacy parity"
   }
 }
