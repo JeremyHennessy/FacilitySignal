@@ -1878,6 +1878,25 @@ try:
                 assert newest.get_by_text("Date-context page 1 of 1",exact=True).count()==1
                 assert newest.locator("#nursing-date-context-records tbody tr").count()==8
                 assert date_record_link.count()==1
+                # Same-tag history remains inside this exact provider, family, and edition.
+                date_record_link.click();ready("nursing-finding")
+                same=page.locator("#nursing-finding-same-tag")
+                assert same.count()==1 and same.get_attribute("open") is None
+                same_tag=[(i,row) for i,row in enumerate(ny_obs["fire_citations"],1)
+                          if row[2]==date_row[2] and i!=date_position]
+                assert len(same_tag)==1
+                related_position,related_row=same_tag[0]
+                same.locator("summary").press("Enter") if width==390 else same.locator("summary").click()
+                expect(same.locator("tbody tr")).to_have_count(1)
+                assert same.locator("tbody td").first.inner_text()==related_row[0]
+                same.scroll_into_view_if_needed();capture("nursing-same-tag-history")
+                same.get_by_role("link",name=f"Open retained row {related_position}",exact=True).click();ready("nursing-finding")
+                assert page.locator("#nursing-finding-record").get_by_text(related_row[0],exact=True).count()==1
+                assert page.locator("#nursing-finding-provenance").get_by_text(str(related_position),exact=True).count()==1
+                same.get_by_role("link",name="Back to the finding you started from",exact=True).click();ready("nursing-finding")
+                assert page.locator("#nursing-finding-record").get_by_text(ny_obs["fire_citations"][date_position-1][0],exact=True).count()==1
+                page.get_by_role("link",name="Back to facility date context",exact=True).click();ready("facility")
+                expect(newest.locator('select[name=nursing_context_date]')).to_have_value(ny_date)
                 page.goto(ny_route+"&nursing_context_date="+ny_date+"&nursing_context_axis=health_citations:reported_correction_date");ready("facility")
                 expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("health_citations:reported_correction_date")
                 assert newest.locator("#nursing-date-context-records").count()==0
