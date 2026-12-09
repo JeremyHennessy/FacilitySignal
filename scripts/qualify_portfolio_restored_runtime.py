@@ -102,6 +102,14 @@ NURSING_CHRONOLOGY_TEST_BLOB="700cd922aea5a0286792d800fd5c629b7601b8c9"
 NURSING_CHRONOLOGY_BASE="eed82a0a202b25287bc69a52657e3a264961a471"
 NURSING_CHRONOLOGY_MARKER="747008271450cca0ec3367d6d605f64baceb819bb99782f5fa600eaee66414a6"
 NURSING_CHRONOLOGY_MANIFEST="5f2122945c336fcf38e4ad99bf8ec43cb3a2749f30ce7f5a04a437962823b7cc"
+ORGANIZATION_DATES_ASSETS={
+    "product/index.html":"826058de4e981006534499152e647a11433c52fb2b68e90ea43605c96c82e7c4",
+    "product/product.js":"62771bfe0ec34cf2a4014c27eb77c973eae06045598824bdd7f2dc8280df196e",
+}
+ORGANIZATION_DATES_TEST_BLOB="860e754501d8857c454bf1b496e85bdc1dfd5b46"
+ORGANIZATION_DATES_BASE="3d3aee1507377f134f394b83326de9476835290b"
+ORGANIZATION_DATES_MARKER="73b02df98ec037331edd465327df509da7bf3e19fb342e7b31be9cd10ad89319"
+ORGANIZATION_DATES_MANIFEST="c7e97b8b960b2973f8cb96c1860ade318658c1b5f541765a2e700429a5b19c73"
 HOSPITAL_TIMELINE_ASSETS={
     "product/index.html":"4a2c2d8933bc656beb95d8b372cd3ee29532f8bf9a5c660a1b0950a092a59360",
     "product/product.js":"33efa7aa5d90343c14fcc3e948f3e63ab3137f5be5da2a0a8bb68a02e473f04f",
@@ -117,14 +125,14 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
-def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False):
+def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False):
     # Independently measured exact retained artifact; candidate selects only one named baseline.
-    size=715683840 if nursing_chronology or nursing_bookmarks or hospital_timeline else 715673600 if nursing_date_links or nursing_same_tag or nursing_comparison or nursing_severity else 715622400
-    payload=712767119 if nursing_chronology else 712764806 if hospital_timeline else 712758079 if nursing_bookmarks else 712756806 if nursing_severity else 712753030 if nursing_comparison else 712749962 if nursing_same_tag else 712748260 if nursing_date_links else 712699976
-    tar_pin="815a9f6fda9b2f749251a920de799ec9655f805f145c148c4017190355ff49ab" if nursing_chronology else "ad93e1c4d5492b194174e2fbd55831f46b6946835899c819b9e3bdcf0a9f400a" if hospital_timeline else "bf966763da54d18248c7548a2cc18c836311422a9f65ec07be61f50578c12a47" if nursing_bookmarks else "dbbd20eea420d4f3bdc8409d28fefd9c0bb6c73a07f9b321a2e6db74887249c8" if nursing_severity else "2bfd3307f8796ed5bef9cfb89a190e4b52968ca6c121e7ce032f047d4bb253c1" if nursing_comparison else "88d31648e3f9ea0a0a307ca2356bec844fcc115054fbc3e8387575d5496eb74b" if nursing_same_tag else "4aa58c560f86655b122a384a48a39097d9b82a6b336672ed9c127d6a4bcd793d" if nursing_date_links else "a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a"
-    marker_pin=NURSING_CHRONOLOGY_MARKER if nursing_chronology else HOSPITAL_TIMELINE_MARKER if hospital_timeline else NURSING_BOOKMARKS_MARKER if nursing_bookmarks else NURSING_SEVERITY_MARKER if nursing_severity else NURSING_COMPARISON_MARKER if nursing_comparison else NURSING_SAME_TAG_MARKER if nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if nursing_date_links else MARKER
-    deployed=NURSING_CHRONOLOGY_BASE if nursing_chronology else HOSPITAL_TIMELINE_BASE if hospital_timeline else NURSING_BOOKMARKS_BASE if nursing_bookmarks else NURSING_SEVERITY_BASE if nursing_severity else NURSING_COMPARISON_BASE if nursing_comparison else NURSING_SAME_TAG_BASE if nursing_same_tag else NURSING_DATE_LINKS_BASE if nursing_date_links else DEPLOYED
-    run="48255968966" if nursing_chronology else "48247273624" if hospital_timeline else "48239402000" if nursing_bookmarks else "48231646256" if nursing_severity else "48216402575" if nursing_comparison else "48199685162" if nursing_same_tag else "48191693349" if nursing_date_links else "47377165884"
+    size=715694080 if organization_dates else 715683840 if nursing_chronology or nursing_bookmarks or hospital_timeline else 715673600 if nursing_date_links or nursing_same_tag or nursing_comparison or nursing_severity else 715622400
+    payload=712773992 if organization_dates else 712767119 if nursing_chronology else 712764806 if hospital_timeline else 712758079 if nursing_bookmarks else 712756806 if nursing_severity else 712753030 if nursing_comparison else 712749962 if nursing_same_tag else 712748260 if nursing_date_links else 712699976
+    tar_pin="fd440b063ff994cb03abe9c988a163fa53c094f84bdf3f9876b4bd31cb9dd770" if organization_dates else "815a9f6fda9b2f749251a920de799ec9655f805f145c148c4017190355ff49ab" if nursing_chronology else "ad93e1c4d5492b194174e2fbd55831f46b6946835899c819b9e3bdcf0a9f400a" if hospital_timeline else "bf966763da54d18248c7548a2cc18c836311422a9f65ec07be61f50578c12a47" if nursing_bookmarks else "dbbd20eea420d4f3bdc8409d28fefd9c0bb6c73a07f9b321a2e6db74887249c8" if nursing_severity else "2bfd3307f8796ed5bef9cfb89a190e4b52968ca6c121e7ce032f047d4bb253c1" if nursing_comparison else "88d31648e3f9ea0a0a307ca2356bec844fcc115054fbc3e8387575d5496eb74b" if nursing_same_tag else "4aa58c560f86655b122a384a48a39097d9b82a6b336672ed9c127d6a4bcd793d" if nursing_date_links else "a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a"
+    marker_pin=ORGANIZATION_DATES_MARKER if organization_dates else NURSING_CHRONOLOGY_MARKER if nursing_chronology else HOSPITAL_TIMELINE_MARKER if hospital_timeline else NURSING_BOOKMARKS_MARKER if nursing_bookmarks else NURSING_SEVERITY_MARKER if nursing_severity else NURSING_COMPARISON_MARKER if nursing_comparison else NURSING_SAME_TAG_MARKER if nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if nursing_date_links else MARKER
+    deployed=ORGANIZATION_DATES_BASE if organization_dates else NURSING_CHRONOLOGY_BASE if nursing_chronology else HOSPITAL_TIMELINE_BASE if hospital_timeline else NURSING_BOOKMARKS_BASE if nursing_bookmarks else NURSING_SEVERITY_BASE if nursing_severity else NURSING_COMPARISON_BASE if nursing_comparison else NURSING_SAME_TAG_BASE if nursing_same_tag else NURSING_DATE_LINKS_BASE if nursing_date_links else DEPLOYED
+    run="48275062850" if organization_dates else "48255968966" if nursing_chronology else "48247273624" if hospital_timeline else "48239402000" if nursing_bookmarks else "48231646256" if nursing_severity else "48216402575" if nursing_comparison else "48199685162" if nursing_same_tag else "48191693349" if nursing_date_links else "47377165884"
     require(archive.stat().st_size == size, "exact sealed tar size")
     h = hashlib.sha256()
     with archive.open("rb") as stream:
@@ -146,6 +154,8 @@ def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nurs
     d = json.loads(marker)
     require(d["source_commit"] == deployed and d["workflow_run"] == run
             and d["source_observations"] == 4526547, "exact deployed scope")
+    if organization_dates:
+        require(d["runtime_manifest_sha256"]==ORGANIZATION_DATES_MANIFEST,"exact organization dates base runtime manifest")
     if nursing_chronology:
         require(d["runtime_manifest_sha256"]==NURSING_CHRONOLOGY_MANIFEST,"exact chronology base runtime manifest")
     require(sum(p.is_file() for p in root.rglob("*")) == 3762, "sealed file population")
@@ -172,16 +182,17 @@ def main():
     p.add_argument("--nursing-bookmarks",action="store_true",help="Qualify exact local evidence bookmarks over deployed #627")
     p.add_argument("--hospital-timeline",action="store_true",help="Qualify the exact hospital timeline candidate over deployed #628")
     p.add_argument("--nursing-chronology",action="store_true",help="Qualify exact nursing chronology over deployed #629")
+    p.add_argument("--organization-dates",action="store_true",help="Qualify exact organization member dates over deployed #630")
     args=p.parse_args()
-    require(sum((args.nursing_chronology,args.hospital_timeline,args.nursing_bookmarks,args.nursing_severity,args.nursing_comparison,args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
-    assets=NURSING_CHRONOLOGY_ASSETS if args.nursing_chronology else HOSPITAL_TIMELINE_ASSETS if args.hospital_timeline else NURSING_BOOKMARKS_ASSETS if args.nursing_bookmarks else NURSING_SEVERITY_ASSETS if args.nursing_severity else NURSING_COMPARISON_ASSETS if args.nursing_comparison else NURSING_SAME_TAG_ASSETS if args.nursing_same_tag else NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
-    test_blob=NURSING_CHRONOLOGY_TEST_BLOB if args.nursing_chronology else HOSPITAL_TIMELINE_TEST_BLOB if args.hospital_timeline else NURSING_BOOKMARKS_TEST_BLOB if args.nursing_bookmarks else NURSING_SEVERITY_TEST_BLOB if args.nursing_severity else NURSING_COMPARISON_TEST_BLOB if args.nursing_comparison else NURSING_SAME_TAG_TEST_BLOB if args.nursing_same_tag else NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
+    require(sum((args.organization_dates,args.nursing_chronology,args.hospital_timeline,args.nursing_bookmarks,args.nursing_severity,args.nursing_comparison,args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
+    assets=ORGANIZATION_DATES_ASSETS if args.organization_dates else NURSING_CHRONOLOGY_ASSETS if args.nursing_chronology else HOSPITAL_TIMELINE_ASSETS if args.hospital_timeline else NURSING_BOOKMARKS_ASSETS if args.nursing_bookmarks else NURSING_SEVERITY_ASSETS if args.nursing_severity else NURSING_COMPARISON_ASSETS if args.nursing_comparison else NURSING_SAME_TAG_ASSETS if args.nursing_same_tag else NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
+    test_blob=ORGANIZATION_DATES_TEST_BLOB if args.organization_dates else NURSING_CHRONOLOGY_TEST_BLOB if args.nursing_chronology else HOSPITAL_TIMELINE_TEST_BLOB if args.hospital_timeline else NURSING_BOOKMARKS_TEST_BLOB if args.nursing_bookmarks else NURSING_SEVERITY_TEST_BLOB if args.nursing_severity else NURSING_COMPARISON_TEST_BLOB if args.nursing_comparison else NURSING_SAME_TAG_TEST_BLOB if args.nursing_same_tag else NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
-        unpack(args.sealed,root,args.nursing_date_links,args.nursing_same_tag,args.nursing_comparison,args.nursing_severity,args.nursing_bookmarks,args.hospital_timeline,args.nursing_chronology)
+        unpack(args.sealed,root,args.nursing_date_links,args.nursing_same_tag,args.nursing_comparison,args.nursing_severity,args.nursing_bookmarks,args.hospital_timeline,args.nursing_chronology,args.organization_dates)
         before=inventory(root)
         require(len(before)==3762,"exact sealed inventory")
-        require(all(before[k]["sha256"]==v for k,v in ({**NURSING_DATE_DEFAULT_ASSETS,**HOSPITAL_TIMELINE_ASSETS} if args.nursing_chronology else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_BOOKMARKS_ASSETS} if args.hospital_timeline else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_SEVERITY_ASSETS} if args.nursing_bookmarks else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_COMPARISON_ASSETS} if args.nursing_severity else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS} if args.nursing_same_tag else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS,**NURSING_SAME_TAG_ASSETS} if args.nursing_comparison else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_links else BASE_ASSETS).items()),"exact deployed base assets")
+        require(all(before[k]["sha256"]==v for k,v in ({**NURSING_DATE_DEFAULT_ASSETS,**NURSING_CHRONOLOGY_ASSETS} if args.organization_dates else {**NURSING_DATE_DEFAULT_ASSETS,**HOSPITAL_TIMELINE_ASSETS} if args.nursing_chronology else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_BOOKMARKS_ASSETS} if args.hospital_timeline else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_SEVERITY_ASSETS} if args.nursing_bookmarks else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_COMPARISON_ASSETS} if args.nursing_severity else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS} if args.nursing_same_tag else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS,**NURSING_SAME_TAG_ASSETS} if args.nursing_comparison else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_links else BASE_ASSETS).items()),"exact deployed base assets")
         for name,pin in assets.items():
             raw=(ROOT/name).read_bytes()
             require(digest(raw)==pin,"exact qualified candidate asset")
@@ -197,8 +208,8 @@ def main():
         scripts=root/"scripts"
         scripts.mkdir()
         (scripts/"test_greenfield_product.py").write_bytes(test)
-        receipt={"status":"PREPARED","deployed_base_commit":NURSING_CHRONOLOGY_BASE if args.nursing_chronology else HOSPITAL_TIMELINE_BASE if args.hospital_timeline else NURSING_BOOKMARKS_BASE if args.nursing_bookmarks else NURSING_SEVERITY_BASE if args.nursing_severity else NURSING_COMPARISON_BASE if args.nursing_comparison else NURSING_SAME_TAG_BASE if args.nursing_same_tag else NURSING_DATE_LINKS_BASE if args.nursing_date_links else DEPLOYED,
-                 "base_marker_sha256":NURSING_CHRONOLOGY_MARKER if args.nursing_chronology else HOSPITAL_TIMELINE_MARKER if args.hospital_timeline else NURSING_BOOKMARKS_MARKER if args.nursing_bookmarks else NURSING_SEVERITY_MARKER if args.nursing_severity else NURSING_COMPARISON_MARKER if args.nursing_comparison else NURSING_SAME_TAG_MARKER if args.nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if args.nursing_date_links else MARKER,
+        receipt={"status":"PREPARED","deployed_base_commit":ORGANIZATION_DATES_BASE if args.organization_dates else NURSING_CHRONOLOGY_BASE if args.nursing_chronology else HOSPITAL_TIMELINE_BASE if args.hospital_timeline else NURSING_BOOKMARKS_BASE if args.nursing_bookmarks else NURSING_SEVERITY_BASE if args.nursing_severity else NURSING_COMPARISON_BASE if args.nursing_comparison else NURSING_SAME_TAG_BASE if args.nursing_same_tag else NURSING_DATE_LINKS_BASE if args.nursing_date_links else DEPLOYED,
+                 "base_marker_sha256":ORGANIZATION_DATES_MARKER if args.organization_dates else NURSING_CHRONOLOGY_MARKER if args.nursing_chronology else HOSPITAL_TIMELINE_MARKER if args.hospital_timeline else NURSING_BOOKMARKS_MARKER if args.nursing_bookmarks else NURSING_SEVERITY_MARKER if args.nursing_severity else NURSING_COMPARISON_MARKER if args.nursing_comparison else NURSING_SAME_TAG_MARKER if args.nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if args.nursing_date_links else MARKER,
                  "runtime_files":len(before),"unchanged_runtime_files":len(before)-len(assets),
                  "changed_runtime_paths":sorted(assets),"candidate_asset_sha256":assets,
                  "test_git_blob":test_blob,"test_sha256":digest(test),"public_runtime_packs":25,
@@ -220,26 +231,26 @@ def main():
                 args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
             return
         try:
-            if args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links or args.nursing_same_tag or args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology:
+            if args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links or args.nursing_same_tag or args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology or args.organization_dates:
                 subprocess.run(["node",str(ROOT/"tests/verify_hha_pinned_retry.mjs")],check=True)
                 receipt["hha_pinned_retry_unit_gate"]="PASS"
-            if args.asc_bounded or args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links or args.nursing_same_tag or args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology:
+            if args.asc_bounded or args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links or args.nursing_same_tag or args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology or args.organization_dates:
                 audit=subprocess.run(["node",str(ROOT/"tests/verify_asc_bounded_catalog.mjs"),str(ROOT),str(root/"web")],check=True,capture_output=True,text=True)
                 receipt["asc_bounded_population_check"]=json.loads(audit.stdout)
                 require(receipt["asc_bounded_population_check"]["population"]==5786 and receipt["asc_bounded_population_check"]["maxConcurrent"]==8,"exact bounded ASC readback")
-            if args.nursing_same_tag or args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology:
+            if args.nursing_same_tag or args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology or args.organization_dates:
                 audit=subprocess.run(["node",str(ROOT/"research/check_nursing_same_tag_history_20261209.mjs"),
                                       str(root/"product/product.js"),str(root/"web/cms-nursing-regulatory")],check=True,capture_output=True,text=True)
                 receipt["exact_same_tag_population_check"]=json.loads(audit.stdout)
                 require(receipt["exact_same_tag_population_check"]["exactRows"]==619069,"exact same-tag oracle")
-            if args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology:
+            if args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology or args.organization_dates:
                 audit=subprocess.run(["node",str(ROOT/"research/check_nursing_two_record_comparison_20261209.mjs"),
                                       str(root/"product/product.js"),str(root/"web/cms-nursing-regulatory")],check=True,capture_output=True,text=True)
                 receipt["nursing_comparison_contract"]=json.loads(audit.stdout)
                 require(receipt["nursing_comparison_contract"]["matchedPublicPairs"]==2 and
                         receipt["nursing_comparison_contract"]["exactSourceFieldsCompared"]==20,
                         "exact comparison fixtures and provenance export")
-            if args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology:
+            if args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology or args.organization_dates:
                 expected=ROOT/"research/nursing_scope_severity_coverage_20261209.json"
                 audit=subprocess.run([sys.executable,str(ROOT/"research/check_nursing_scope_severity_source_20261209.py"),
                                       str(root/"web/cms-nursing-regulatory")],check=True,capture_output=True)
@@ -250,27 +261,34 @@ def main():
                 receipt["nursing_severity_contract"]=json.loads(check.stdout)
                 require(receipt["nursing_severity_contract"]=={"exactCategoryCases":22,"rejected":32,"coveredHistoricalObservations":619069},
                         "publication labels and refusal of unsupported codes")
-            if args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology:
+            if args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology or args.organization_dates:
                 check=subprocess.run(["node",str(ROOT/"research/check_nursing_evidence_bookmark_storage_20261209.mjs")],
                                      check=True,capture_output=True,text=True)
                 receipt["nursing_bookmark_storage_contract"]=json.loads(check.stdout)
                 require(receipt["nursing_bookmark_storage_contract"]==
                         {"status":"PASS","invalidPointerCases":21,"corruptCollections":6,"bounded":60,
                          "wholeSourceRowsSaved":False,"legacyKeyUntouched":True},"exact pointer limits and storage isolation")
-            if args.nursing_chronology:
+            if args.nursing_chronology or args.organization_dates:
                 checks=subprocess.run(["node",str(ROOT/"research/check_nursing_chronology_20261209.mjs"),str(root/"product/product.js")],check=True,capture_output=True,text=True)
                 receipt["nursing_chronology_contract"]=json.loads(checks.stdout)
                 require(receipt["nursing_chronology_contract"]=={"status":"PASS","cases":31,"providerFixtures":0},"strict nursing chronology literals")
-            if args.hospital_timeline or args.nursing_chronology:
+            if args.hospital_timeline or args.nursing_chronology or args.organization_dates:
                 check=subprocess.run(["node",str(ROOT/"research/check_hospital_timeline_return_20261209.mjs"),str(root/"product/product.js")],check=True,capture_output=True,text=True)
                 receipt["hospital_timeline_link_contract"]=json.loads(check.stdout)
                 require(receipt["hospital_timeline_link_contract"]=={"status":"PASS","cases":233},"strict hospital timeline and original route state")
+            if args.organization_dates:
+                oracle=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"facilitysignal-org-dates-oracle.json"
+                subprocess.run([sys.executable,str(ROOT/"research/audit_organization_member_chronology_20261209.py"),str(root/"web"),str(oracle)],check=True)
+                checks=subprocess.run(["node",str(ROOT/"research/check_organization_member_chronology_20261209.mjs"),str(root/"product/product.js"),str(oracle)],check=True,capture_output=True,text=True)
+                receipt["organization_member_chronology_contract"]=json.loads(checks.stdout)
+                require(receipt["organization_member_chronology_contract"]=={"status":"PASS","checks":77,"axes":9,"memberCases":1080},"exact organization/date reference coverage")
+                oracle.unlink()
             subprocess.run([sys.executable,str(scripts/"test_greenfield_product.py")],cwd=root,check=True)
             report=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"greenfield-product-evidence/report.json"
             raw=report.read_bytes();result=json.loads(raw)
             require(result["status"]=="PASS" and result["mode"]=="candidate" and
                     result["widths"]==[390,768,1024,1440,1920,2560,3440],"full local candidate browser gate")
-            if args.hospital_timeline or args.nursing_chronology:
+            if args.hospital_timeline or args.nursing_chronology or args.organization_dates:
                 receipts={}
                 for width in (390,1440):
                     for case in ("hospital-finding-timeline-return","hospital-timeline-restored-filters"):
@@ -279,7 +297,7 @@ def main():
                         require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered hospital timeline evidence")
                         receipts[name]=digest(pixels)
                 receipt["hospital_timeline_browser_evidence"]=receipts
-            if args.nursing_chronology:
+            if args.nursing_chronology or args.organization_dates:
                 screenshots={}
                 for width in (390,1440):
                     for case in ("nursing-chronology-date-range","nursing-chronology-undated"):
@@ -288,6 +306,14 @@ def main():
                         require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered nursing chronology evidence")
                         screenshots[name]=digest(pixels)
                 receipt["nursing_chronology_browser_evidence"]=screenshots
+            if args.organization_dates:
+                files={}
+                for width in (390,1440):
+                    name=f"{width}-organization-member-chronology.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered organization member chronology evidence")
+                    files[name]=digest(pixels)
+                receipt["organization_chronology_browser_evidence"]=files
             receipt.update(status="PASS",report_sha256=digest(raw),layout_checks=len(result["layout_checks"]))
         except Exception:
             receipt["status"]="FAIL"

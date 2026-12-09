@@ -1397,5 +1397,53 @@
       "CSV assertions verified through trusted browser suite; standalone CSV artifacts not independently inspected."
     ],
     "overall": "OPEN"
+  },
+  "nursing_regulatory_chronology_live_20261209": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "deployed_commit": "3d3aee1507377f134f394b83326de9476835290b",
+    "guard_run": 48275062850,
+    "live_job": 148217276958,
+    "artifact_id": 16273192549,
+    "artifact_sha256": "932e8869016500d01ce43029d3bae78c3b1c2824507d3686a1c5be8f3b1b8924",
+    "report_sha256": "7165a9201ce4ee72a497876bf7470dc37b6abfb6e54f415a932abb4e185e2043",
+    "legacy_report_sha256": "e5569f01812bd8ded9347d181706f5d2a9cf29d68e1b672121b24767a22af4e7",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 2746,
+    "regulatory_checks": 91,
+    "shards": 415,
+    "providers": 14686,
+    "dated_references": 1488055,
+    "uninterpreted_references": 16915,
+    "reference_semantics": "Literal reported source-date references; not a count of unique events, remediations or current compliance.",
+    "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/630#issuecomment-7548617537",
+    "additional_source_admission": false,
+    "azure_writes": false,
+    "legacy_retirement_allowed": false
+  },
+  "organization_member_chronology_20261209": {
+    "status": "QUALIFIED_PRODUCT_SNAPSHOT_FINAL_HEAD_PENDING",
+    "product_snapshot": "346325c6701152edb628f57f01f48e408d7933c2",
+    "base_deployed_commit": "3d3aee1507377f134f394b83326de9476835290b",
+    "candidate_pr": 631,
+    "general_run": 48280565570,
+    "preview_run": 48280566142,
+    "restored_runtime_run": 48280565525,
+    "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/631#issuecomment-7548617885",
+    "focused_checks": 77,
+    "independent_member_date_cases": 1080,
+    "rendered_candidate_widths": [
+      390,
+      1440
+    ],
+    "production_accepted": false,
+    "additional_source_admission": false
   }
 }
