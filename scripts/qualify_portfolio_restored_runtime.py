@@ -60,6 +60,15 @@ NURSING_DATE_LINKS_TEST_BLOB="34a4de24c7df543dd2a9a951778b09dc2d52a003"
 NURSING_DATE_LINKS_BASE="14b84e401602dbe388558c3f6718732722de631b"
 NURSING_DATE_LINKS_BASE_MARKER="f94272125096db69f4f17f344740c397c431c525f7d5df7e404e6d93ed7f4e11"
 
+# Exact pinned source for the bounded same-tag investigation candidate.
+NURSING_SAME_TAG_ASSETS={
+    "product/index.html":"00fff08997a497c83ed3a1e5d706213d5989187d5709ded1364854bbe06d4b3f",
+    "product/product.js":"ed7ad1b14ee63d34225ffa83d7db5adf97eb6095f0e589274a8aa8eac5016a6b",
+}
+NURSING_SAME_TAG_TEST_BLOB="3f65dbbf7216c4ec513aa156900d6f37b1c6b1fc"
+NURSING_SAME_TAG_BASE="da8068172f9f06d656225e0b8788a876af323e71"
+NURSING_SAME_TAG_MARKER="49ab1a9626ee574cecda9b9a09636415d0eb9283b4fff3aa7f7055f7fe4216b8"
+
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -67,14 +76,14 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
-def unpack(archive, root, nursing_date_links=False):
+def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False):
     # Independently measured exact retained artifact; candidate selects only one named baseline.
-    size=715673600 if nursing_date_links else 715622400
-    payload=712748260 if nursing_date_links else 712699976
-    tar_pin="4aa58c560f86655b122a384a48a39097d9b82a6b336672ed9c127d6a4bcd793d" if nursing_date_links else "a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a"
-    marker_pin=NURSING_DATE_LINKS_BASE_MARKER if nursing_date_links else MARKER
-    deployed=NURSING_DATE_LINKS_BASE if nursing_date_links else DEPLOYED
-    run="48191693349" if nursing_date_links else "47377165884"
+    size=715673600 if nursing_date_links or nursing_same_tag else 715622400
+    payload=712749962 if nursing_same_tag else 712748260 if nursing_date_links else 712699976
+    tar_pin="88d31648e3f9ea0a0a307ca2356bec844fcc115054fbc3e8387575d5496eb74b" if nursing_same_tag else "4aa58c560f86655b122a384a48a39097d9b82a6b336672ed9c127d6a4bcd793d" if nursing_date_links else "a58383b66ca927ef4f87e62680c6c681330782444562862f16a80d34fd0a898a"
+    marker_pin=NURSING_SAME_TAG_MARKER if nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if nursing_date_links else MARKER
+    deployed=NURSING_SAME_TAG_BASE if nursing_same_tag else NURSING_DATE_LINKS_BASE if nursing_date_links else DEPLOYED
+    run="48199685162" if nursing_same_tag else "48191693349" if nursing_date_links else "47377165884"
     require(archive.stat().st_size == size, "exact sealed tar size")
     h = hashlib.sha256()
     with archive.open("rb") as stream:
@@ -114,16 +123,17 @@ def main():
     p.add_argument("--hha-pinned-retry",action="store_true",help="Use the exact HHA pinned retry candidate pins")
     p.add_argument("--nursing-date-default",action="store_true",help="Use exact nursing date-context candidate pins")
     p.add_argument("--nursing-date-links",action="store_true",help="Qualify exact nursing date links over deployed #621")
+    p.add_argument("--nursing-same-tag",action="store_true",help="Use exact #623 production bundle for same-tag history")
     args=p.parse_args()
-    require(sum((args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
-    assets=NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
-    test_blob=NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
+    require(sum((args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
+    assets=NURSING_SAME_TAG_ASSETS if args.nursing_same_tag else NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
+    test_blob=NURSING_SAME_TAG_TEST_BLOB if args.nursing_same_tag else NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
-        unpack(args.sealed,root,args.nursing_date_links)
+        unpack(args.sealed,root,args.nursing_date_links,args.nursing_same_tag)
         before=inventory(root)
         require(len(before)==3762,"exact sealed inventory")
-        require(all(before[k]["sha256"]==v for k,v in (NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_links else BASE_ASSETS).items()),"exact deployed base assets")
+        require(all(before[k]["sha256"]==v for k,v in ({**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS} if args.nursing_same_tag else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_links else BASE_ASSETS).items()),"exact deployed base assets")
         for name,pin in assets.items():
             raw=(ROOT/name).read_bytes()
             require(digest(raw)==pin,"exact qualified candidate asset")
@@ -139,8 +149,8 @@ def main():
         scripts=root/"scripts"
         scripts.mkdir()
         (scripts/"test_greenfield_product.py").write_bytes(test)
-        receipt={"status":"PREPARED","deployed_base_commit":NURSING_DATE_LINKS_BASE if args.nursing_date_links else DEPLOYED,
-                 "base_marker_sha256":NURSING_DATE_LINKS_BASE_MARKER if args.nursing_date_links else MARKER,
+        receipt={"status":"PREPARED","deployed_base_commit":NURSING_SAME_TAG_BASE if args.nursing_same_tag else NURSING_DATE_LINKS_BASE if args.nursing_date_links else DEPLOYED,
+                 "base_marker_sha256":NURSING_SAME_TAG_MARKER if args.nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if args.nursing_date_links else MARKER,
                  "runtime_files":len(before),"unchanged_runtime_files":len(before)-len(assets),
                  "changed_runtime_paths":sorted(assets),"candidate_asset_sha256":assets,
                  "test_git_blob":test_blob,"test_sha256":digest(test),"public_runtime_packs":25,
@@ -162,13 +172,18 @@ def main():
                 args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
             return
         try:
-            if args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links:
+            if args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links or args.nursing_same_tag:
                 subprocess.run(["node",str(ROOT/"tests/verify_hha_pinned_retry.mjs")],check=True)
                 receipt["hha_pinned_retry_unit_gate"]="PASS"
-            if args.asc_bounded or args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links:
+            if args.asc_bounded or args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links or args.nursing_same_tag:
                 audit=subprocess.run(["node",str(ROOT/"tests/verify_asc_bounded_catalog.mjs"),str(ROOT),str(root/"web")],check=True,capture_output=True,text=True)
                 receipt["asc_bounded_population_check"]=json.loads(audit.stdout)
                 require(receipt["asc_bounded_population_check"]["population"]==5786 and receipt["asc_bounded_population_check"]["maxConcurrent"]==8,"exact bounded ASC readback")
+            if args.nursing_same_tag:
+                audit=subprocess.run(["node",str(ROOT/"research/check_nursing_same_tag_history_20261209.mjs"),
+                                      str(root/"product/product.js"),str(root/"web/cms-nursing-regulatory")],check=True,capture_output=True,text=True)
+                receipt["exact_same_tag_population_check"]=json.loads(audit.stdout)
+                require(receipt["exact_same_tag_population_check"]["exactRows"]==619069,"exact same-tag oracle")
             subprocess.run([sys.executable,str(scripts/"test_greenfield_product.py")],cwd=root,check=True)
             report=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"greenfield-product-evidence/report.json"
             raw=report.read_bytes();result=json.loads(raw)

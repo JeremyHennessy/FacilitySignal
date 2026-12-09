@@ -815,6 +815,44 @@ async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
 
 /* A nursing finding is keyed by its retained position within one immutable
  * provider/source array, not a fabricated publisher citation identifier. */
+function nursingRelatedCitationRows(raw,position){
+ const tag=raw[position-1]?.[2];
+ if(typeof tag!=="string"||!/^[A-Z][0-9]{4}$/.test(tag))return [];
+ return raw.flatMap((row,i)=>i+1!==position&&row[2]===tag?[{position:i+1,row,date:fiscalDate(row[0])?row[0]:""}]:[])
+  .sort((a,b)=>(a.date<b.date?1:a.date>b.date?-1:0)||a.position-b.position);
+}
+function nursingRelatedCitationPanel(p, raw, fields, position, family, state, ccn, manifest){
+ const related=nursingRelatedCitationRows(raw,position);
+ if(!related.length)return null;
+ const viewSize=8,pages=Math.ceil(related.length/viewSize);
+ const stablePage=v=>/^[1-9][0-9]{0,7}$/.test(String(v||""))?Number(v):1;
+ const page=Math.min(stablePage(p.related_page),pages);
+ const origin=/^[1-9][0-9]{0,7}$/.test(String(p.related_from||""))&&related.some(item=>item.position===Number(p.related_from))?Number(p.related_from):0;
+ const prior={};
+ for(const key of ["q","correction","from","to","severity","page","date_mode","date_ref","date_page","return"]){
+  if(typeof p[key]==="string"&&p[key].length<= (key==="return"?500:100))prior[key]=p[key];
+ }
+ const routePage=(pos,from,rgPage)=>route("nursing-finding",{...prior,ccn,state,family,edition:manifest.release,pack:nursingRegulatoryPin,position:pos,related_from:from||"",related_page:rgPage||""});
+ const pane=add(node("details","panel"),node("summary",null,"Other retained findings with this tag ("+n(related.length)+")"));
+ pane.id="nursing-finding-same-tag";pane.open=Boolean(p.related_page||origin);
+ // Keep the expandable table from contributing its intrinsic width to the dossier.
+ pane.style.display="block";
+ const body=node("div");Object.assign(body.style,{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gap:"12px",marginTop:"12px"});
+ if(origin)body.append(link("Back to the finding you started from",routePage(origin,0,1)));
+ body.append(node("p","small","Exact tag, same provider record, citation family and CMS edition. These are retained source rows, not a count of distinct inspections, repeat violations or current compliance."));
+ const results=table(["Reported survey date","Survey type","Published scope / severity","Reported correction date","Exact finding"],related.slice((page-1)*viewSize,page*viewSize).map(item=>[
+  ...[0,1,5,8].map(i=>regulatoryCell(fields[i],item.row[i])),
+  link("Open retained row "+item.position,routePage(item.position,origin||position,page))]));
+ results.setAttribute("role","region");results.setAttribute("aria-label","Other published records with the exact same tag");results.tabIndex=0;
+ body.append(results);
+ if(pages>1){
+  const controls=add(node("div","pager"),node("span","page-count","Same-tag history page "+page+" of "+pages));
+  if(page>1)controls.append(link("Previous same-tag records",routePage(position,origin,page-1)));
+  if(page<pages)controls.append(link("Next same-tag records",routePage(position,origin,page+1)));
+  body.append(controls);
+ }
+ return add(pane,body);
+}
 async function nursingFindingDetail(p,signal,epoch){
  const family=p.family,ccn=p.ccn||"",state=p.state||"";
  need(["health_citations","fire_citations"].includes(family)&&/^[A-Z0-9]{6}$/.test(ccn)&&baseline.manifest.jurisdictions.includes(state),"Invalid nursing finding key");
@@ -835,6 +873,8 @@ async function nursingFindingDetail(p,signal,epoch){
  const exportSelected=()=>csv("facilitysignal-nursing-finding.csv",[headers,[family,dataset,manifest.release,ccn,state,nursingRegulatorySources[family][2],position,nursingRegulatoryPin,...row]]);
  const source=panel("Exact source provenance",facts([["Dataset ID",dataset],["Source edition",manifest.release],["Provider association",nursingRegulatoryLinks[nursingRegulatorySources[family][2]]],["Retained pack position",position],["Pack manifest SHA-256",nursingRegulatoryPin]]),node("p","small","Position is one-based within this provider and citation family in the pinned delivery array. It is not a CMS citation ID, source-file ordinal or distinct inspection identifier."),button("Export exact finding",exportSelected,"secondary"));source.id="nursing-finding-provenance";
  app.append(identity,correction,source);
+ const related=nursingRelatedCitationPanel(p,raw,fields,position,family,state,ccn,manifest);
+ if(related)app.append(related);
 }
 
 const hospitalQcorPin="abf49ff108e06e7444fe8184d7137586866ee6e8f75e9a91a8f418a8cdfb149d";
