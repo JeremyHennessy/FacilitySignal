@@ -2425,6 +2425,10 @@ try:
                     first.click()
                     expect(hist.locator("#hospital-finding-record")).to_have_count(1,timeout=30000)
                     assert f"ordinal={ordinal}" in hist.url
+                    ret=hist.get_by_role("link",name="Back to filtered facility timeline",exact=True)
+                    expect(ret).to_be_visible()
+                    ret.scroll_into_view_if_needed()
+                    hist.screenshot(path=str(OUT/f"{width}-hospital-finding-timeline-return.png"))
                     hist.go_back()
                     expect(ht.locator('select[name=timeline_source]')).to_have_value("hospital-qcor",timeout=30000)
                     hist.reload()
@@ -2455,6 +2459,8 @@ try:
                     expect(ht.locator('input[name=timeline_from]')).to_have_value(firstdate,timeout=30000)
                     expect(ht.locator('input[name=timeline_to]')).to_have_value(firstdate)
                     assert first.inner_text()==ordinal
+                    ht.locator("form").scroll_into_view_if_needed()
+                    ht.locator("form").screenshot(path=str(OUT/f"{width}-hospital-timeline-restored-filters.png"))
                     hist.goto(hist.url.replace("timeline_source=hospital-qcor","timeline_source=unsupported"))
                     expect(rr.get_by_text("No supported timeline filter matches this link.",exact=False)).to_be_visible(timeout=30000)
                     expect(rr.get_by_role("button",name="Export matching timeline observations")).to_have_count(0)

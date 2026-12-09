@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 9 UTC — #628 saved nursing evidence read back on production; full compatibility pending
+
+Exact published `11ce970cd608bc8d00b2fe3ebd24ae99575e57ff`, [guard 48247273624](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48247273624) qualify, prepare, deploy passed; actual final compatibility was still running at observation. [Direct live acceptance evidence](https://github.com/JeremyHennessy/FacilitySignal/pull/628#issuecomment-7543588629) covers actual NY335148 row/paired bookmark, reload, Back, re-open/remove and byte-identical comparison CSV. Sealed 16257778176 independently matched ZIP and tar, marker plus all 3,761 manifest-listed files. This is **not** full release acceptance. Keep main fixed through that gate; 25 public packs, archive holds, Azure scope and existing hourly custodian unchanged.
+
+[Hospital timeline continuation #629](https://github.com/JeremyHennessy/FacilitySignal/pull/629) fixes reproducible filter loss after clicking exact source findings. Includes browser-state, unmodified CSV and fail-closed selector tests. A restored qualification profile pins the sealed #628 release and required exact browser photographs; do not call the successor live or complete before independent evidence. Overall OPEN.
+
 ## December 9 UTC — #627 actual accepted; #628 guarded release
 
 [Exact CMS code explanations](https://github.com/JeremyHennessy/FacilitySignal/pull/627#issuecomment-7542991420) accepted on `2ef37048fcde953c512d8503f6a56dc86c462345`: guard 48239402000 all four jobs PASS; independently rehashed actual evidence, seven canonical widths and four legacy widths. The 25 public packs, original rows and exact CSV were unchanged. See capture scope and limitations in the linked receipt.
