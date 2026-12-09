@@ -783,7 +783,8 @@ function nursingChronologyPanel(r,records,manifest,initial){
  const modes=[["","Reported calendar dates"],["undated","Missing or uninterpreted dates"]];
  const axes=[["","All date reference types"],...nursingChronologyAxes.map(a=>[nursingDateAxisKey(a),a[2]])];
  const form=add(node("form","filterbar"),field("Source date reference","nc_axis",filter?.axis||"",axes),field("Date qualification","nc_mode",filter?.mode||"",modes),dateControls,node("button",null,"Apply chronology filters"));
- const mode=form.elements.namedItem("nc_mode"),sync=()=>{for(const el of dateControls){el.hidden=mode.value==="undated";el.querySelector("input").disabled=el.hidden}};
+ // Shared form display rules can override hidden. Remove inapplicable inputs from layout and FormData.
+ const mode=form.elements.namedItem("nc_mode"),sync=()=>{for(const el of dateControls){if(mode.value==="undated")el.remove();else form.insertBefore(el,form.lastElementChild)}};
  sync();mode.addEventListener("change",sync);
  const here=()=>({...parse().p,nursing_chronology:"1",regulatory_focus:1});
  form.addEventListener("submit",e=>{e.preventDefault();set("facility",{...here(),nc_from:"",nc_to:"",...Object.fromEntries(new FormData(form)),nc_page:""})});sec.append(form);
