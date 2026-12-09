@@ -1,5 +1,13 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 9 UTC — exact nursing comparison live accepted; CMS explanations in guarded release
+
+The latest accepted production checkpoint is `060f47c32ac2f7cc3269f8f2a3de5322fe26a0f8` (comparison #625). [Guard 48231646256](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48231646256) qualify, prepare, deploy and live passed. [Independent actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/625#issuecomment-7541850616) records the exact 25 manifests, 2,746 actual layout and 91 regulatory checks over seven widths, 264 legacy cases over four widths, all 44 changed crops, and browser/CSV evidence. Source/footer paint is visible after horizontal portfolio scroll at 390/768. Original #624 failure remains part of history. No new public data admission or Azure writes.
+
+[CMS code explanation #627](https://github.com/JeremyHennessy/FacilitySignal/pull/627#issuecomment-7541850816) merged exact qualified head `46a3fc467b7ed500ff81c275256b6b6aad5b5b3c` at `2ef37048fcde953c512d8503f6a56dc86c462345`; all three candidate checks and independent seven-width restored review pass. [Guard 48239402000](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48239402000) was active at this checkpoint, so this is **not** actual acceptance. Do not advance main while the exact release gate remains active.
+
+Next isolated customer task: [browser-local exact nursing evidence bookmarks](NURSING_EVIDENCE_BOOKMARKS_20261209.md), separate from provider portfolio counts and exports, refusing stale rebinds. Complete hosted browser and independent restored/actual evidence, never treat browser-local selections as current regulatory facts. Preserve all original-field and family restrictions, the existing hourly custodian, and the canonical product URL. Overall OPEN.
+
 ## December 9 UTC — scoped live acceptance for same-tag history; exact comparison in qualification (overall OPEN)
 
 Exact served baseline `d3c442ac30c2f5c39839064385db0bdaa05ccb2d` is **LIVE_ACCEPTED_SCOPED_COMPOSITE** for the canonical same-tag-history slice and the observed legacy scope. The original [48216402575](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48216402575) stays FAILURE at the final legacy step; original failed request status, redirect chain and exact asset remain unknown. Keep the original canonical actual PASS (seven widths, 2,738 layout and 91 regulatory tests), exact served markers and inspected NY335148/AZ035250 browser journeys.
