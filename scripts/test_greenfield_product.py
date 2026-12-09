@@ -1894,7 +1894,9 @@ try:
                     same_scroll=same.get_by_role("region",name="Other published records with the exact same tag")
                     assert same_scroll.evaluate("(e)=>e.scrollWidth>e.clientWidth")
                     same_scroll.focus();same_scroll.press("ArrowRight")
-                    page.wait_for_function("document.querySelector('#nursing-finding-same-tag .table-scroll').scrollLeft > 0")
+                    # Use the existing CSP-compatible native property check.
+                    expect(same_scroll).not_to_have_js_property("scrollLeft",0,timeout=30000)
+                    assert same_scroll.evaluate("el=>el.scrollLeft>0"),"ArrowRight did not scroll the finding table"
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                 same.get_by_role("link",name=f"Open retained row {related_position}",exact=True).click();ready("nursing-finding")
                 assert page.locator("#nursing-finding-record").get_by_text(related_row[0],exact=True).count()==1
