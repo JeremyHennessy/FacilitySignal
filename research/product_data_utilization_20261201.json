@@ -8188,7 +8188,7 @@
     },
     "production": {
       "run": 48216402575,
-      "state_at_observation": "DEPLOY_PASS_SCOPED_LIVE_NAVIGATION_VERIFIED_FULL_ACTUAL_RUNNING",
+      "state_at_observation": "DEPLOY_AND_CANONICAL_LIVE_PASS_LEGACY_RESPONSE_PROOF_FAILED",
       "live_acceptance": false,
       "actual_job": 148015600479,
       "sealed_artifact": 16243084990,
@@ -8197,7 +8197,16 @@
       "desktop_fixtures": [
         "NY335148 K0281 row 1 to row 17 and browser Back/Forward",
         "AZ035250 F0600 page 2 to row 26 and back"
-      ]
+      ],
+      "failed_stage": "legacy sprinkler normal 1440px response.body()",
+      "actual_archive_id": 16246236550,
+      "actual_archive_sha256": "c23ad6c77803c344611a09d32a3761c1a5ecd47f78bbc91a96759c03274a5f6b",
+      "canonical_report_sha256": "e5db42e3d43e17ca6d99f940b21c617e597e90ba9d6368424ac35b14c7364fd0",
+      "canonical_layouts": 2738,
+      "canonical_regulatory_checks": 91,
+      "legacy_repair_pr": 626,
+      "legacy_repair_head": "f1b8dffb3cc0d30015c247cc435c9759695fa1e8",
+      "full_scope_accepted": false
     },
     "evidence": [
       "https://github.com/JeremyHennessy/FacilitySignal/pull/624#issuecomment-7538639413",
@@ -8206,7 +8215,7 @@
   },
   "nursing_exact_two_record_comparison_candidate_20261209": {
     "pr": 625,
-    "head": "df8bd1945afb440708ff7357e9f105c4b7c0bcd9",
+    "head": "bbc8c055ea2897d83e3d95cca563e010901db3a1",
     "base": "d3c442ac30c2f5c39839064385db0bdaa05ccb2d",
     "source_edition": "2026-10-28",
     "authorized_public_runtime_packs": 25,
@@ -8219,7 +8228,14 @@
       "missing_literal_cases": 4,
       "unchanged_runtime_files": 3760
     },
-    "state": "LOCAL_RESTORED_PREFLIGHT_PASS_REMOTE_GATES_PENDING",
-    "preceding_release_actual_required": 48216402575
+    "state": "EXACT_PREVIOUS_RUNTIME_PASS_VISUAL_SUCCESSOR_REQUALIFY_AND_624_LEGACY_HOLD",
+    "preceding_release_actual_required": 48216402575,
+    "previous_qualified_candidate": "df8bd1945afb440708ff7357e9f105c4b7c0bcd9",
+    "previous_candidate_runs": [
+      48220630277,
+      48220630203,
+      48220630336
+    ],
+    "previous_restored_artifact_sha256": "1395cf264534448aa4dd0a743f09df9579bf4af2a4006f51abb9858e15c5bc20"
   }
 }
