@@ -1586,6 +1586,36 @@ try:
                 count_records=[x for x in brief_export if x["unit"]=="source rows"]
                 assert {x["source_reference"]:int(x["value"]) for x in count_records}=={k:len(v) for k,v in source_rows.items()}
                 assert all(x["source_or_qualified_pack_sha256"]==brief_manifest["sources"][x["source_reference"]]["source_sha256"] for x in count_records)
+                cycle_bytes=(ROOT/"web/nursing-cycle1-fire-summary.json").read_bytes()
+                assert hashlib.sha256(cycle_bytes).hexdigest()=="7013f208cc98eee164bb67e52b53289012a8a9b004407fda88c5ced255dca5d8"
+                cycle_data=json.loads(cycle_bytes)
+                expected_cycle=cycle_data["records"][report["ccn"]]
+                brief_cycle={x["metric"]:x for x in brief_export if x["evidence_section"]=="Cycle 1 fire safety summary"}
+                assert len(brief_cycle)==2
+                count=brief_cycle["Reported fire safety deficiencies"]
+                assert count["value"]==("" if expected_cycle is None else str(expected_cycle))
+                assert count["evidence_state"]==("not_reported" if expected_cycle is None else "reported_zero" if expected_cycle==0 else "reported")
+                assert count["source_or_qualified_pack_sha256"]==cycle_data["source_sha256"]
+                process=brief_cycle["Publisher processing date"]
+                assert process["value"]==cycle_data["processing_date"] and process["unit"]=="processing date, not inspection date"
+                brief_cycle_region=page.get_by_role("region",name="Cycle 1 fire safety summary",exact=True)
+                expect(brief_cycle_region).to_be_visible()
+                assert page.get_by_text("Opening in Excel?",exact=False).count()==1
+                brief_cycle_region.scroll_into_view_if_needed()
+                capture("nursing-brief-cycle1-fire")
+                brief_cycle_region.get_by_role("link",name="Open Processing date",exact=True).click();ready("facility")
+                assert "cycle1_focus=1" in page.url
+                inspect_cycle=page.locator("#nursing-cycle1-fire-summary")
+                assert inspect_cycle.get_by_text(cycle_data["processing_date"],exact=True).count()==1
+                assert inspect_cycle.get_by_text("Cycle 1 is the newest cycle",exact=False).count()==1
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("facility-brief")
+                assert page.url==brief_url
+                page.route("**/web/nursing-cycle1-fire-summary.json?*",lambda route:route.fulfill(status=200,body="{}"))
+                page.reload();ready("facility-brief")
+                assert brief_cycle_region.get_by_text("Source unavailable or not verified",exact=True).count()==4
+                expect(page.get_by_role("region",name="Historical regulatory evidence",exact=True)).to_be_visible()
+                page.unroute("**/web/nursing-cycle1-fire-summary.json?*")
+                page.reload();ready("facility-brief")
                 history=[x for x in brief_export if x["source_reference"]==report["report_key"] and x["source_dataset_or_form"]=="CMS-2540-10"]
                 assert {x["unit"]:x["value"] for x in history}=={unit:"" if report["measures"][key] is None else str(report["measures"][key]) for unit,key in (("beds","available_beds_at_period_end"),("bed days","available_bed_days"))}
                 assert all(x["source_edition_or_fiscal_period"]==report["period_begin"]+" to "+report["period_end"] for x in history)

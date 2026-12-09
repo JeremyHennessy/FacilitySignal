@@ -144,6 +144,12 @@ NURSING_BRIEF_ASSETS={
     "product/product.js":"e7d3f22f2407a15dce8247df761530d0494426b33e62e759f8dbedbf36a4deba",
 }
 NURSING_BRIEF_TEST_BLOB="1cfad5a594f32d11f02df654b91692801c6b3d3a"
+# Same sealed #633 inventory; one new exact same-repository candidate.
+NURSING_BRIEF_CYCLE1_ASSETS={
+    "product/index.html":"4776053c24085b4eb2e807a6abd4f212147c2ccffe9d11209bb001919375f8c2",
+    "product/product.js":"8730b7835c07aa1dad979d1a2581232f185cd9c6cae3845aed6d2e794afc6f89",
+}
+NURSING_BRIEF_CYCLE1_TEST_BLOB="0c7e884a900c49d9954e22ccf4daf7925d082eb7"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -217,11 +223,13 @@ def main():
     p.add_argument("--saved-nursing-dates",action="store_true",help="Qualify saved nursing chronology comparison over exact #631 runtime")
     p.add_argument("--regulatory-handoff",action="store_true",help="Qualify regulatory search comparison over exact #633 runtime")
     p.add_argument("--nursing-brief",action="store_true",help="Qualify the exact nursing evidence brief plus #634 over the sealed #633 runtime")
+    p.add_argument("--nursing-brief-cycle1",action="store_true",help="Qualify bounded fire summary and import guidance over the same exact sealed #633 runtime")
     args=p.parse_args()
-    require(sum((args.nursing_brief,args.regulatory_handoff,args.saved_nursing_dates,args.organization_dates,args.nursing_chronology,args.hospital_timeline,args.nursing_bookmarks,args.nursing_severity,args.nursing_comparison,args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
-    handoff_or_brief=args.regulatory_handoff or args.nursing_brief
-    assets=NURSING_BRIEF_ASSETS if args.nursing_brief else REGULATORY_HANDOFF_ASSETS if args.regulatory_handoff else SAVED_NURSING_DATES_ASSETS if args.saved_nursing_dates else ORGANIZATION_DATES_ASSETS if args.organization_dates else NURSING_CHRONOLOGY_ASSETS if args.nursing_chronology else HOSPITAL_TIMELINE_ASSETS if args.hospital_timeline else NURSING_BOOKMARKS_ASSETS if args.nursing_bookmarks else NURSING_SEVERITY_ASSETS if args.nursing_severity else NURSING_COMPARISON_ASSETS if args.nursing_comparison else NURSING_SAME_TAG_ASSETS if args.nursing_same_tag else NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
-    test_blob=NURSING_BRIEF_TEST_BLOB if args.nursing_brief else REGULATORY_HANDOFF_TEST_BLOB if args.regulatory_handoff else SAVED_NURSING_DATES_TEST_BLOB if args.saved_nursing_dates else ORGANIZATION_DATES_TEST_BLOB if args.organization_dates else NURSING_CHRONOLOGY_TEST_BLOB if args.nursing_chronology else HOSPITAL_TIMELINE_TEST_BLOB if args.hospital_timeline else NURSING_BOOKMARKS_TEST_BLOB if args.nursing_bookmarks else NURSING_SEVERITY_TEST_BLOB if args.nursing_severity else NURSING_COMPARISON_TEST_BLOB if args.nursing_comparison else NURSING_SAME_TAG_TEST_BLOB if args.nursing_same_tag else NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
+    require(sum((args.nursing_brief_cycle1,args.nursing_brief,args.regulatory_handoff,args.saved_nursing_dates,args.organization_dates,args.nursing_chronology,args.hospital_timeline,args.nursing_bookmarks,args.nursing_severity,args.nursing_comparison,args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
+    brief_runtime=args.nursing_brief or args.nursing_brief_cycle1
+    handoff_or_brief=args.regulatory_handoff or brief_runtime
+    assets=NURSING_BRIEF_CYCLE1_ASSETS if args.nursing_brief_cycle1 else NURSING_BRIEF_ASSETS if args.nursing_brief else REGULATORY_HANDOFF_ASSETS if args.regulatory_handoff else SAVED_NURSING_DATES_ASSETS if args.saved_nursing_dates else ORGANIZATION_DATES_ASSETS if args.organization_dates else NURSING_CHRONOLOGY_ASSETS if args.nursing_chronology else HOSPITAL_TIMELINE_ASSETS if args.hospital_timeline else NURSING_BOOKMARKS_ASSETS if args.nursing_bookmarks else NURSING_SEVERITY_ASSETS if args.nursing_severity else NURSING_COMPARISON_ASSETS if args.nursing_comparison else NURSING_SAME_TAG_ASSETS if args.nursing_same_tag else NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
+    test_blob=NURSING_BRIEF_CYCLE1_TEST_BLOB if args.nursing_brief_cycle1 else NURSING_BRIEF_TEST_BLOB if args.nursing_brief else REGULATORY_HANDOFF_TEST_BLOB if args.regulatory_handoff else SAVED_NURSING_DATES_TEST_BLOB if args.saved_nursing_dates else ORGANIZATION_DATES_TEST_BLOB if args.organization_dates else NURSING_CHRONOLOGY_TEST_BLOB if args.nursing_chronology else HOSPITAL_TIMELINE_TEST_BLOB if args.hospital_timeline else NURSING_BOOKMARKS_TEST_BLOB if args.nursing_bookmarks else NURSING_SEVERITY_TEST_BLOB if args.nursing_severity else NURSING_COMPARISON_TEST_BLOB if args.nursing_comparison else NURSING_SAME_TAG_TEST_BLOB if args.nursing_same_tag else NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
         unpack(args.sealed,root,args.nursing_date_links,args.nursing_same_tag,args.nursing_comparison,args.nursing_severity,args.nursing_bookmarks,args.hospital_timeline,args.nursing_chronology,args.organization_dates,args.saved_nursing_dates,handoff_or_brief)
@@ -336,8 +344,8 @@ def main():
             if handoff_or_brief:
                 subprocess.run(["node",str(ROOT/"tests/verify_regulatory_compare_handoff.mjs"),str(root/"product/product.js")],check=True)
                 receipt["regulatory_search_handoff_contract"]="PASS"
-            if args.nursing_brief:
-                check=subprocess.run(["node",str(ROOT/"tests/verify_nursing_facility_evidence_brief.mjs"),str(root/"product/product.js")],check=True,capture_output=True,text=True)
+            if brief_runtime:
+                check=subprocess.run(["node",str(ROOT/"tests/verify_nursing_facility_evidence_brief.mjs"),str(root/"product/product.js"),str(root/"web/nursing-cycle1-fire-summary.json")],check=True,capture_output=True,text=True)
                 receipt["nursing_facility_brief_contract"]=json.loads(check.stdout)
                 require(receipt["nursing_facility_brief_contract"]["status"]=="PASS","exact nursing evidence brief logic")
             subprocess.run([sys.executable,str(scripts/"test_greenfield_product.py")],cwd=root,check=True)
@@ -388,7 +396,7 @@ def main():
                         require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered regulatory search handoff evidence")
                         pictures[name]=digest(pixels)
                 receipt["regulatory_search_handoff_browser_evidence"]=pictures
-            if args.nursing_brief:
+            if brief_runtime:
                 covers={}
                 for width in (390,1440):
                     name=f"{width}-nursing-facility-evidence-brief.png"
@@ -396,6 +404,14 @@ def main():
                     require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered nursing evidence brief")
                     covers[name]=digest(pixels)
                 receipt["nursing_facility_brief_browser_evidence"]=covers
+                if args.nursing_brief_cycle1:
+                    evidence={}
+                    for width in (390,1440):
+                        name=f"{width}-nursing-brief-cycle1-fire.png"
+                        pixels=(report.parent/name).read_bytes()
+                        require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered first-cycle fire brief evidence")
+                        evidence[name]=digest(pixels)
+                    receipt["nursing_brief_cycle1_browser_evidence"]=evidence
             receipt.update(status="PASS",report_sha256=digest(raw),layout_checks=len(result["layout_checks"]))
         except Exception:
             receipt["status"]="FAIL"

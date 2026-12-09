@@ -558,7 +558,7 @@ const groupStatus=v=>v===null?"No matching historical group":"Matched historical
 const groupDisplay=v=>v===null?"No matching group":n(v);
 async function appendSurveySummary(grid,r,signal,epoch){
  if(r.source!=="nursing")return;
- const sec=panel("Fire safety survey summary — cycle 1",node("p","loading","Checking the exact dated survey summary…"));grid.append(sec);
+ const sec=panel("Fire safety survey summary — cycle 1",node("p","loading","Checking the exact dated survey summary…"));sec.id="nursing-cycle1-fire-summary";grid.append(sec);
  try{const by=await cycleEvidence(signal);if(epoch!==serial)return;need(by.has(evidenceKey(r)),"Survey source record missing");const v=by.get(evidenceKey(r));
  sec.replaceChildren(node("h2",null,"Fire safety survey summary — cycle 1"),facts([["Reported fire safety deficiencies",cycleDisplay(v)],["Publisher release",cyclePin.release],["Processing date",cyclePin.processing],["Survey cycle",1]]),node("p","small","Cycle 1 is the newest cycle in this retained edition, not a common survey date. Separate from historical multi-cycle citation counts. Neither establishes current compliance."),node("small",null,"CMS Survey Summary · "+cyclePin.dataset+" · "+cyclePin.field),link("Investigate regulatory evidence",route("regulatory",{state:r.state,q:r.ccn})))
  }catch(e){if(epoch!==serial)return;sec.replaceChildren(node("h2",null,"Fire safety survey summary — cycle 1"),node("p","notice","Qualified survey summary unavailable; no count or compliance status inferred."))}
@@ -2838,9 +2838,9 @@ async function fillFacilitySummary(sec,r,p,signal,epoch,hhaRows=null){
 
 
 /* Read-only nursing due diligence brief. Reuses three pinned evidence loaders and one exact provider identity. */
-const nursingBriefStates={reported:"Reported",retained:"Retained source evidence",no_retained_rows:"No rows in the retained edition",date_not_reported:"No usable calendar date",not_reported:"Not reported",no_report_in_published_cohort:"No exact report in the published cohort",not_assigned_in_edition:"No assignment in the published edition",source_unavailable:"Source unavailable or not verified"};
+const nursingBriefStates={reported:"Reported",reported_zero:"Reported zero",retained:"Retained source evidence",no_retained_rows:"No rows in the retained edition",date_not_reported:"No usable calendar date",not_reported:"Not reported",no_report_in_published_cohort:"No exact report in the published cohort",not_assigned_in_edition:"No assignment in the published edition",source_unavailable:"Source unavailable or not verified"};
 function nursingBriefHref(r,view,p={}){return route(view,{source:r.source,state:r.state,ccn:r.ccn,...p})}
-function nursingBriefRows(r,reg,affiliation,reports){
+function nursingBriefRows(r,reg,affiliation,reports,cycle){
  need(r.source==="nursing"&&r.release===sourcePins.nursing[1],"Unqualified nursing brief identity");
  const rows=[],put=(section,metric,value,unit,state,period,source,sha,association,reference,href)=>rows.push({section,metric,value,unit,state,period,source,sha,association,reference,href});
  const dossier=nursingBriefHref(r,"facility"),[,,,_directory,dataset,unit]=sourcePins.nursing,value=cap(r);
@@ -2855,6 +2855,13 @@ function nursingBriefRows(r,reg,affiliation,reports){
    put("Historical regulatory evidence","Most recent retained: "+label.toLowerCase(),latest,"source date",records===null?"source_unavailable":!records.length?"no_retained_rows":latest?"reported":"date_not_reported",reg?.manifest.release??sourcePins.nursing[1],source,sha,nursingRegulatoryLinks[association],field,dateLink);
   }
  }
+ // The cycle loader validates the pinned source and its exact directory association.
+ const cycleOk=cycle===null||Number.isSafeInteger(cycle)&&cycle>=0;
+ const cycleDataset="CMS Survey Summary · "+cyclePin.dataset;
+ const cycleHref=nursingBriefHref(r,"facility",{cycle1_focus:1,return:nursingBriefHref(r,"facility-brief")});
+ const cycleAssociation="Exact source CCN and jurisdiction; newest cycle in this retained edition, not a current compliance finding or a multi-cycle citation count";
+ put("Cycle 1 fire safety summary","Reported fire safety deficiencies",cycleOk?cycle:null,"cycle 1 deficiencies",!cycleOk?"source_unavailable":cycle===null?"not_reported":cycle===0?"reported_zero":"reported",cyclePin.release,cycleDataset,cyclePin.source,cycleAssociation,cyclePin.field,cycleHref);
+ put("Cycle 1 fire safety summary","Publisher processing date",cycleOk?cyclePin.processing:null,"processing date, not inspection date",cycleOk?"reported":"source_unavailable",cyclePin.release,cycleDataset,cyclePin.source,cycleAssociation,"Processing date",cycleHref);
  const affState=affiliation===undefined?"source_unavailable":affiliation===null?"not_assigned_in_edition":"reported";
  put("Reported affiliation","CMS nursing group",affiliation?.name??null,"reported group",affState,r.release,dataset,pins["nursing-chain-evidence.json"],"Reported chain assignment; not legal or property ownership",affiliation?.id??null,affiliation?route("organizations",{id:affiliation.id,state:r.state}):dossier);
  const pin=historicalPins.nursing;
@@ -2877,16 +2884,18 @@ async function nursingFacilityBrief(p,signal,epoch){
  const dir=await directory("nursing",signal),r=dir.find(x=>x.state===p.state&&x.ccn===p.ccn);
  need(r,"Exact nursing provider not in the published directory");if(epoch!==serial||signal.aborted)return;
  app.append(link("Back to provider dossier",nursingBriefHref(r,"facility")),pagehead("Discover / due diligence","Nursing facility evidence brief",r.name+" · "+r.state+" · CMS "+r.ccn));
- const loading=node("p","loading","Checking exact CMS regulatory, affiliation and capacity evidence…");app.append(loading);
- const [reg,affiliation,reports]=await Promise.allSettled([
+ const loading=node("p","loading","Checking exact CMS regulatory, cycle 1, affiliation and capacity evidence…");app.append(loading);
+ const [reg,affiliation,reports,cycle]=await Promise.allSettled([
   loadNursingRegulatory(r,signal),
   chains(signal).then(c=>{const k=evidenceKey(r);need(c.membership.has(k),"Exact affiliation record unavailable");const id=c.membership.get(k);return id===null?null:c.groups.get(id)}),
-  historicalReports("nursing",signal).then(by=>reportRows(by,r))
+  historicalReports("nursing",signal).then(by=>reportRows(by,r)),
+  cycleEvidence(signal).then(by=>{const k=evidenceKey(r);need(by.has(k),"Exact cycle 1 source record unavailable");return by.get(k)})
  ]);
  if(epoch!==serial||signal.aborted)return;
- const rows=nursingBriefRows(r,reg.value,affiliation.value,reports.value);
+ const rows=nursingBriefRows(r,reg.value,affiliation.value,reports.value,cycle.value);
  loading.remove();
- const notice=panel("Evidence and export",node("p","small","Historical CMS rows are not distinct inspections, current violations or verified remediation. A group is a reported affiliation, not ownership. Directory beds and fiscal-period capacity are different measures; do not add them. No score or current compliance is inferred."),add(controls(),button("Download evidence brief CSV",()=>csv("facilitysignal-nursing-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary")));
+ const notice=panel("Evidence and export",node("p","small","Historical CMS rows are not distinct inspections, current violations or verified remediation. Cycle 1 is the newest cycle in the retained edition; its processing date is not the inspection date. Do not combine that count with historical citation rows. A group is a reported affiliation, not ownership. Directory beds and fiscal-period capacity are different measures; do not add them. No score or current compliance is inferred."),add(controls(),button("Download evidence brief CSV",()=>csv("facilitysignal-nursing-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary")));
+ notice.append(node("p","small","Opening in Excel? Import using Data → From Text/CSV and set directory_ccn and source_reference to Text before loading. That keeps IDs like 035070 intact."),provenance("Microsoft Excel import help","https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers"));
  notice.id="nursing-brief-export";app.append(notice);
  for(const section of [...new Set(rows.map(x=>x.section))]){
   const displayRows=rows.filter(x=>x.section===section).map(x=>[x.metric,x.value===null?nursingBriefStates[x.state]:typeof x.value==="number"?n(x.value):x.value,nursingBriefStates[x.state],x.period,x.source,link(x.reference===null?"Open evidence":"Open "+x.reference,x.href)]);
@@ -2936,7 +2945,8 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  await appendHospiceSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  const hhaRows=await appendHhaSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  await fillFacilitySummary(snapshot,r,p,signal,epoch,hhaRows);
- if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById(p.nursing_chronology==="1"?"nursing-chronology":"nursing-regulatory-history")?.scrollIntoView();
+ if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.cycle1_focus==="1")document.getElementById("nursing-cycle1-fire-summary")?.scrollIntoView();
+ else if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById(p.nursing_chronology==="1"?"nursing-chronology":"nursing-regulatory-history")?.scrollIntoView();
  if(epoch===serial&&!signal.aborted&&p.timeline_focus==="1")document.getElementById("hospital-observation-timeline")?.scrollIntoView();
 }
 function portfolioScope(p){
