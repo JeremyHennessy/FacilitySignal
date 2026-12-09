@@ -7925,5 +7925,150 @@
     },
     "holds_unchanged": true,
     "next_pr": 621
+  },
+  "legacy_rehab_and_mobile_actual_acceptance_20261209": {
+    "utc": "2026-12-09",
+    "accepted_commit": "8733d0967056c923cae5f44a105ba3af3c70e183",
+    "guarded_run": 48181333272,
+    "actual_artifact": 16231930885,
+    "actual_artifact_sha256": "d25d8dc757adfd2346ea0cde2247caef76f7931ee21b7c798bde188dd1b5ee02",
+    "canonical_widths": 7,
+    "canonical_layout_checks": 2709,
+    "canonical_regulatory_checks": 91,
+    "canonical_screenshots": 1690,
+    "canonical_screenshots_identical": 1659,
+    "legacy_route_captures": 264,
+    "legacy_screenshots": 756,
+    "legacy_screenshots_identical": 721,
+    "mobile_followup": {
+      "run": 48191187058,
+      "artifact": 16231604590,
+      "sha256": "99025517b3f7ba05c774ba883529d2799a7fc47e1d061d21fedafbbb5c9ce446",
+      "width": 390,
+      "table_horizontal_offset_px": 320,
+      "page_vertical_offset_px": 742,
+      "notes_visually_confirmed": true
+    },
+    "old_failure_and_transient_capture_preserved": true,
+    "new_data_admitted": 0,
+    "stage": "LIVE_ACCEPTED_SCOPED",
+    "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/620#issuecomment-7535232220"
+  },
+  "nursing_date_context_default_actual_acceptance_20261209": {
+    "stage": "LIVE_ACCEPTED_SCOPED",
+    "verified_utc": "2026-12-09T00:25:14.402Z",
+    "pr": 621,
+    "source_commit": "14b84e401602dbe388558c3f6718732722de631b",
+    "guard_run": 48191693349,
+    "live_job": 147933274206,
+    "public_artifact_id": 16234750163,
+    "public_artifact_bytes": 65884886,
+    "public_artifact_sha256": "10e41c3372fa657b63f0745e7067d3e0dd57b309a52e8452007b04449adb0bb2",
+    "public_tar_sha256": "4aa58c560f86655b122a384a48a39097d9b82a6b336672ed9c127d6a4bcd793d",
+    "sealed_marker_sha256": "f94272125096db69f4f17f344740c397c431c525f7d5df7e404e6d93ed7f4e11",
+    "runtime_manifest_sha256": "d8ce08de6231057e52e9c56e0a6e18ee021798e12599d8fdcc2c8363295dde00",
+    "public_packs": 25,
+    "source_observations": 4526547,
+    "private_packs_previously_verified": 33,
+    "live_browser_cases": [
+      {
+        "state": "PR",
+        "ccn": "405034",
+        "axis": "penalties:penalty_date",
+        "date": "2026-05-19",
+        "rows": 1
+      },
+      {
+        "state": "NY",
+        "ccn": "335148",
+        "axis": "fire_citations:reported_correction_date",
+        "date": "2026-04-24",
+        "rows": 8,
+        "interaction": "actual correction-mode control"
+      }
+    ],
+    "provider_records_affected": 3703,
+    "provider_records_audited": 14686,
+    "newly_admitted_fields": 0,
+    "new_public_rows": 0,
+    "latest_candidate": 623,
+    "candidate_head": "af14ac2415383132ee381f3eff5dec4373d60b89",
+    "overall": "OPEN",
+    "guard_all_jobs": "PASS",
+    "guard_fully_verified_utc": "2026-12-09T00:51:47.059Z",
+    "live_artifact": 16235935124,
+    "live_artifact_sha256": "f962e1fa3842552c14da60b51dd24d094421ae694fb09fe241339055d54b78fc",
+    "preparation_artifact": 16233222041,
+    "preparation_artifact_sha256": "e589b095cac9b0c6ee200c700bb4bbd8256faf2a60ee623527f9c019831bb926",
+    "canonical": {
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layout_actual": 2717,
+      "layout_preparation": 2720,
+      "local_only_injected_failure_checks": 3,
+      "regulatory_checks_equal": 91,
+      "paired_images": 1694,
+      "matching_images": 1673,
+      "changed_regions_reviewed": 21
+    },
+    "legacy": {
+      "screen_records": 264,
+      "normalized_equal": true,
+      "entry_records": 2,
+      "portfolio_checks": 8,
+      "paired_images": 756,
+      "matching_images": 734,
+      "changed_regions_reviewed": 22,
+      "mobile_390px_source_notes_visible": true
+    },
+    "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/621#issuecomment-7536326024"
+  },
+  "nursing_date_context_exact_links_promotion_20261209": {
+    "stage": "MERGED_EXACT_CANDIDATE_ACTUAL_ACCEPTANCE_PENDING",
+    "pr": 623,
+    "candidate": "af14ac2415383132ee381f3eff5dec4373d60b89",
+    "merge": "da8068172f9f06d656225e0b8788a876af323e71",
+    "tree": "d26b33d27e32749d5cf3c011d73110694f4dcdf1",
+    "tested_base": "14b84e401602dbe388558c3f6718732722de631b",
+    "runs": [
+      48195784108,
+      48195783995,
+      48195784087
+    ],
+    "full_candidate_pass": true,
+    "restored_artifact": 16234951702,
+    "restored_bytes": 175603681,
+    "restored_sha256": "64a0484a33b5bf82ed733c07f2949fb5778a311e662a66eaec7b6e1f4e401d87",
+    "guard_run": 48199685162,
+    "canonical": {
+      "layout_checks": 2728,
+      "prior_layout_checks_lost": 0,
+      "regulatory_checks": 91,
+      "prior_pairings": 1694,
+      "matching_images": 1664,
+      "changed_regions_reviewed": 30,
+      "new_screens_reviewed": [
+        390,
+        1440
+      ]
+    },
+    "tested_workflow": [
+      "fixed literal date and citation family",
+      "exact source row and published tag",
+      "390px keyboard and 1440px pointer",
+      "browser Back and Forward",
+      "in-app return to date/family/page",
+      "noncitation penalty row unchanged"
+    ],
+    "review": "https://github.com/JeremyHennessy/FacilitySignal/pull/623#issuecomment-7536325797",
+    "public_admission_change": false,
+    "doc_status_scope": "historical promotion checkpoint; not live acceptance"
   }
 }
