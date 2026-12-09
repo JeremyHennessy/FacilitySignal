@@ -849,6 +849,68 @@ function nursingFindingComparison(raw,anchor,picked){
  const evidence=(x,y)=>absent(x)&&absent(y)?"Not reported in either":absent(x)||absent(y)?"Reported in one":x===y?"Same retained value":"Different retained values";
  return {position,values:a.map((v,i)=>[v,b[i],evidence(v,b[i])])};
 }
+// Exact public reading-list pointers. Keep these separate from saved facilities and their CSV.
+const nursingEvidenceStoreKey="facilitysignal.public.nursing-evidence.v1",nursingEvidenceLimit=60;
+function nursingEvidenceBookmarkKey(b){return [b.state,b.ccn,b.family,b.edition,b.pack,b.position,b.compare_position,b.tag].join(":")}
+function validNursingEvidenceBookmark(b,jurisdictions){
+ return !!b&&typeof b==="object"&&!Array.isArray(b)&&Object.keys(b).sort().join("|")==="ccn|compare_position|edition|family|pack|position|state|tag"&&
+ typeof b.ccn==="string"&&/^[A-Z0-9]{6}$/.test(b.ccn)&&jurisdictions.includes(b.state)&&["health_citations","fire_citations"].includes(b.family)&&
+ typeof b.edition==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(b.edition)&&typeof b.pack==="string"&&/^[a-f0-9]{64}$/.test(b.pack)&&
+ Number.isInteger(b.position)&&b.position>=1&&b.position<1e8&&Number.isInteger(b.compare_position)&&b.compare_position>=0&&b.compare_position<1e8&&b.compare_position!==b.position&&
+ typeof b.tag==="string"&&/^[A-Z][0-9]{4}$/.test(b.tag);
+}
+function readNursingEvidenceBookmarks(storage,jurisdictions){
+ const raw=storage.getItem(nursingEvidenceStoreKey);
+ if(raw===null)return [];
+ need(raw.length<=24000,"Saved nursing evidence could not be verified; storage unchanged.");
+ let entries;try{entries=JSON.parse(raw)}catch{throw Error("Saved nursing evidence could not be verified; storage unchanged.")}
+ need(Array.isArray(entries)&&entries.length<=nursingEvidenceLimit&&entries.every(b=>validNursingEvidenceBookmark(b,jurisdictions))&&
+  new Set(entries.map(nursingEvidenceBookmarkKey)).size===entries.length,"Saved nursing evidence could not be verified; storage unchanged.");
+ return entries;
+}
+function writeNursingEvidenceBookmark(storage,jurisdictions,b){
+ need(validNursingEvidenceBookmark(b,jurisdictions),"Invalid nursing evidence pointer.");
+ const entries=readNursingEvidenceBookmarks(storage,jurisdictions),k=nursingEvidenceBookmarkKey(b);
+ if(entries.some(x=>nursingEvidenceBookmarkKey(x)===k))return false;
+ need(entries.length<nursingEvidenceLimit,"Saved nursing evidence limit reached; no changes were made.");
+ storage.setItem(nursingEvidenceStoreKey,JSON.stringify([...entries,b]));return true;
+}
+function removeNursingEvidenceBookmark(storage,jurisdictions,b){
+ const entries=readNursingEvidenceBookmarks(storage,jurisdictions),k=nursingEvidenceBookmarkKey(b),keep=entries.filter(x=>nursingEvidenceBookmarkKey(x)!==k);
+ if(keep.length!==entries.length)storage.setItem(nursingEvidenceStoreKey,JSON.stringify(keep));
+}
+function nursingEvidenceBookmarkLink(b,edition,pack){
+ if(b.edition!==edition||b.pack!==pack)return null;
+ return route("nursing-finding",{ccn:b.ccn,state:b.state,family:b.family,edition:b.edition,pack:b.pack,position:b.position,saved_tag:b.tag,
+  ...(b.compare_position?{related_page:1,compare_position:b.compare_position}:{})});
+}
+function nursingEvidenceSaveActions(label,b){
+ const status=node("small",null);status.setAttribute("role","status");
+ return add(controls(),button(label,()=>{try{
+  status.textContent=writeNursingEvidenceBookmark(localStorage,baseline.manifest.jurisdictions,b)?"Saved in this browser.":"Already saved in this browser.";
+ }catch(e){status.textContent=e instanceof Error&&/storage unchanged|limit reached|Invalid nursing evidence/.test(e.message)?e.message:"Browser storage unavailable; evidence was not saved."}},"secondary"),
+ link("View saved nursing evidence",route("portfolio",{nursing_evidence:1})),status);
+}
+function savedNursingEvidencePanel(scope={}){
+ const sec=panel("Saved nursing evidence",node("p","small","These browser-local bookmarks point to exact published historical rows, not current findings, compliance or saved facility records. No notes or account are stored."),
+  link("Back to saved facilities",route("portfolio",scope)));
+ sec.id="portfolio-nursing-evidence";const status=node("p","small");status.setAttribute("role","status");
+ try{
+  const regions=baseline.manifest.jurisdictions,entries=readNursingEvidenceBookmarks(localStorage,regions);
+  if(!entries.length){sec.append(node("p","notice","No nursing findings saved. Open an exact nursing finding or comparison to save it here."),link("Explore inspections and citations",route("inspections")));return sec}
+  const rows=entries.map(b=>{
+   const href=nursingEvidenceBookmarkLink(b,"2026-10-28",nursingRegulatoryPin),kind=b.compare_position?"Rows "+b.position+" and "+b.compare_position:"Row "+b.position;
+   const target=href?link((b.compare_position?"Open comparison ":"Open finding ")+b.tag,href):node("span","small","Saved edition unavailable; no replacement used");
+   const remove=button("Remove",()=>{try{removeNursingEvidenceBookmark(localStorage,regions,b);const replacement=savedNursingEvidencePanel(scope);sec.replaceWith(replacement);replacement.querySelector("h2").tabIndex=-1;replacement.querySelector("h2").focus();}catch{status.textContent="The bookmark could not be removed; storage was not cleared."}},"secondary compact");
+   remove.setAttribute("aria-label","Remove saved "+(b.compare_position?"comparison ":"finding ")+b.tag+" for "+b.ccn+", "+kind);
+   return [target,b.ccn+" ("+b.state+")",nursingRegulatoryLabels[b.family],b.tag+" · "+kind,b.edition,remove];
+  });
+  const tableBox=table(["Open evidence","Provider","Citation family","Retained row","Saved CMS edition","Action"],rows);
+  tableBox.setAttribute("role","region");tableBox.setAttribute("aria-label","Saved exact nursing findings and comparisons");tableBox.tabIndex=0;
+  sec.append(node("p","small","Open a saved item from the first column. On a narrow screen, scroll the table right to see the edition or Remove."),tableBox,status);
+ }catch{sec.append(node("p","notice","Saved nursing evidence could not be verified. No bookmarks were opened or changed."))}
+ return sec;
+}
 function nursingFindingComparisonPanel(c,fields,pin){
  const {state,ccn,family,manifest,position,returnTo,recordHref}=pin;
  const id="nursing-finding-comparison";
@@ -868,7 +930,8 @@ function nursingFindingComparisonPanel(c,fields,pin){
   facts([["CMS dataset",data[0]],["CMS edition",manifest.release],["Provider",ccn+" ("+state+")"],["Exact tag",c.values[2][0]]]),
   nursingScopeSeverityNote(family,c.values[5][0],"Selected row CMS code"),nursingScopeSeverityNote(family,c.values[5][1],"Compared row CMS code"),
   node("p","small","CMS classifications are historical. Scope describes how widely CMS reported a finding at the time, not whether the issue persists."),results,
-  add(controls(),link("Back to same-tag history",returnTo,"secondary"),link("Open retained row "+c.position,recordHref,"secondary"),button("Export two-row comparison",report,"secondary")));
+  add(controls(),link("Back to same-tag history",returnTo,"secondary"),link("Open retained row "+c.position,recordHref,"secondary"),button("Export two-row comparison",report,"secondary")),
+  nursingEvidenceSaveActions("Save exact comparison",{state,ccn,family,edition:manifest.release,pack:nursingRegulatoryPin,position,compare_position:c.position,tag:c.values[2][0]}));
  box.id=id;box.style.gridTemplateColumns="minmax(0,1fr)";return box;
 }
 function nursingRelatedCitationPanel(p, raw, fields, position, family, state, ccn, manifest){
@@ -911,6 +974,7 @@ async function nursingFindingDetail(p,signal,epoch){
  const {records,manifest}=await loadNursingRegulatory(r,signal);if(epoch!==serial||signal.aborted)return;
  const raw=records[family],row=raw[position-1],fields=nursingRegulatorySources[family][4];
  need(row,"Exact retained nursing finding not found");
+ if(Object.hasOwn(p,"saved_tag"))need(typeof p.saved_tag==="string"&&/^[A-Z][0-9]{4}$/.test(p.saved_tag)&&row[2]===p.saved_tag,"Saved nursing evidence tag no longer matches the exact source row");
  const dateContext=nursingFindingContextState(family,row,p.date_mode,p.date_ref,p.date_page);
  const back=route("facility",{source:"nursing",state,ccn,...(dateContext||{}),regulatory_source:family,regulatory_q:String(p.q||"").slice(0,100),regulatory_correction:nursingCorrectionFilter(p.correction||""),regulatory_from:nursingCitationDateBound(p.from),regulatory_to:nursingCitationDateBound(p.to),regulatory_severity:nursingSeverityFilter(p.severity||""),regulatory_page:/^[1-9][0-9]{0,7}$/.test(p.page||"")?p.page:1,regulatory_focus:1,return:p.return});
  const f=i=>regulatoryCell(fields[i],row[i]),label=nursingRegulatoryLabels[family],dataset=nursingRegulatorySources[family][0];
@@ -919,7 +983,8 @@ async function nursingFindingDetail(p,signal,epoch){
  const correction=panel("Reported correction evidence",facts([["Reported correction wording",f(6)],["Correction interpretation",f(7)],["Reported correction date",f(8)],["Date evidence",f(9)]]),node("p","small","Reported correction is not independent evidence of a completed correction or revisit. Individual inspection narrative, original citation version, certain complaint/dispute fields and follow-up verification are not retained in this qualified archive."));correction.id="nursing-finding-correction";
  const headers=["source","dataset_id","release","directory_ccn","directory_state","association","retained_pack_position","pack_manifest_sha256",...fields];
  const exportSelected=()=>csv("facilitysignal-nursing-finding.csv",[headers,[family,dataset,manifest.release,ccn,state,nursingRegulatorySources[family][2],position,nursingRegulatoryPin,...row]]);
- const source=panel("Exact source provenance",facts([["Dataset ID",dataset],["Source edition",manifest.release],["Provider association",nursingRegulatoryLinks[nursingRegulatorySources[family][2]]],["Retained pack position",position],["Pack manifest SHA-256",nursingRegulatoryPin]]),node("p","small","Position is one-based within this provider and citation family in the pinned delivery array. It is not a CMS citation ID, source-file ordinal or distinct inspection identifier."),button("Export exact finding",exportSelected,"secondary"));source.id="nursing-finding-provenance";
+ const source=panel("Exact source provenance",facts([["Dataset ID",dataset],["Source edition",manifest.release],["Provider association",nursingRegulatoryLinks[nursingRegulatorySources[family][2]]],["Retained pack position",position],["Pack manifest SHA-256",nursingRegulatoryPin]]),node("p","small","Position is one-based within this provider and citation family in the pinned delivery array. It is not a CMS citation ID, source-file ordinal or distinct inspection identifier."),button("Export exact finding",exportSelected,"secondary"),
+  /^[A-Z][0-9]{4}$/.test(row[2]||"")?nursingEvidenceSaveActions("Save exact finding",{state,ccn,family,edition:manifest.release,pack:nursingRegulatoryPin,position,compare_position:0,tag:row[2]}):null);source.id="nursing-finding-provenance";
  app.append(identity,correction,source);
  const related=nursingRelatedCitationPanel(p,raw,fields,position,family,state,ccn,manifest);
  if(related)app.append(related);
@@ -2667,7 +2732,9 @@ function portfolioScope(p){
 }
 function portfolioOrigin(p){return portfolioScope({source:p.portfolio_source,state:p.portfolio_state})}
 function portfolio(p){
- const scope=portfolioScope(p),all=saved(),rows=all.filter(r=>(!scope.source||r.source===scope.source)&&(!scope.state||r.state===scope.state)),scoped=Boolean(scope.source||scope.state);
+ const scope=portfolioScope(p);
+ if(p.nursing_evidence==="1"){app.append(pagehead("Portfolio / browser-local evidence","Nursing evidence bookmarks","Return to the exact saved CMS finding or two-row comparison."),savedNursingEvidencePanel(scope));return}
+ const all=saved(),rows=all.filter(r=>(!scope.source||r.source===scope.source)&&(!scope.state||r.state===scope.state)),scoped=Boolean(scope.source||scope.state);
  const origin={portfolio_source:scope.source,portfolio_state:scope.state};
  app.append(pagehead("Portfolio / browser-local research","Your research universe","Save published source records from discovery and organization research. No private accounts, notes or server synchronization."));
  const form=add(node("form","filterbar"),field("Provider category","source",scope.source,srcOpts()),field("Reported jurisdiction","state",scope.state,stateOpts()),node("button",null,"Filter portfolio"),link("Reset portfolio filters",route("portfolio")));
@@ -2676,7 +2743,7 @@ function portfolio(p){
  const status=node("small",null,"Select 2–4 saved records to compare.");
  const data=rows.map(r=>{const check=node("input");check.type="checkbox";check.setAttribute("aria-label","Compare "+r.name);check.addEventListener("change",()=>{if(check.checked&&picked.size===4){check.checked=false;return}if(check.checked)picked.add(key(r));else picked.delete(key(r));go.disabled=picked.size<2;status.textContent=picked.size+" selected"});return [check,providerLink(r),r.state,r.release,button("Remove",()=>{try{localStorage.setItem(storeKey,JSON.stringify(saved().filter(x=>key(x)!==key(r))));render()}catch(e){status.textContent=e.message}},"secondary compact")]});
  const exportCompat=button("Export filtered portfolio CSV",()=>csv("facilitysignal-saved-portfolio.csv",[["source","source_identifier","reported_name_at_save","reported_state","saved_source_release","current_published_release","evidence_scope"],...rows.map(r=>[r.source,r.ccn,r.name,r.state,r.release,sourcePins[r.source][1],"Saved public source record; not a unique property or an inferred ownership relationship"])]),"secondary");
- const box=panel(scoped?n(rows.length)+" of "+n(all.length)+" saved records":n(all.length)+" saved records",form,add(controls(),go,status,link("Investigate portfolio evidence",route("portfolio-evidence",{...scope,...origin}),"button secondary"),button("Export saved list",()=>csv("facilitysignal-saved-list.csv",[["source","state","ccn","reported_name","saved_release"],...rows.map(r=>[r.source,r.state,r.ccn,r.name,r.release])]),"secondary"),exportCompat,link("Discover facilities",route("directory"),"button secondary")),rows.length?table(["Select","Provider","Reported state","Saved edition","Action"],data):node("p","notice",all.length?"No saved records match these filters.":"No saved provider records. Start in Discover."));
+ const box=panel(scoped?n(rows.length)+" of "+n(all.length)+" saved records":n(all.length)+" saved records",form,add(controls(),go,status,link("Saved nursing evidence",route("portfolio",{...scope,nursing_evidence:1}),"button secondary"),link("Investigate portfolio evidence",route("portfolio-evidence",{...scope,...origin}),"button secondary"),button("Export saved list",()=>csv("facilitysignal-saved-list.csv",[["source","state","ccn","reported_name","saved_release"],...rows.map(r=>[r.source,r.state,r.ccn,r.name,r.release])]),"secondary"),exportCompat,link("Discover facilities",route("directory"),"button secondary")),rows.length?table(["Select","Provider","Reported state","Saved edition","Action"],data):node("p","notice",all.length?"No saved records match these filters.":"No saved provider records. Start in Discover."));
  box.id="portfolio-list";app.append(box)
 }
 async function resolvePortfolioEvidence(chosen,signal){
