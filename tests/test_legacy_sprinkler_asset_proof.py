@@ -58,4 +58,24 @@ class SprinklerAssetProof(unittest.TestCase):
                 if kind=="cdp-worker":q["events"][0]["response"]["fromServiceWorker"]=True
                 with self.assertRaises(AssertionError):verify(**q)
 
+class DialysisAssetProof(unittest.TestCase):
+    """Same strict byte proof for the evidenced dialysis gate failure."""
+    def test_dialysis_route_uses_strict_proof_for_all_pinned_assets(self):
+        route=defs["dialysis_combined_entry"]
+        calls=[n for n in ast.walk(route) if isinstance(n,ast.Call)]
+        proof=[n for n in calls if isinstance(n.func,ast.Name) and n.func.id=="verify_irf_asset"]
+        self.assertEqual(len(proof),1)
+        self.assertEqual({k.arg for k in proof[0].keywords},
+                         {"warm","cold_validators","cdp","events","extras"})
+        self.assertFalse(any(isinstance(n.func,ast.Attribute) and n.func.attr=="body"
+                             and isinstance(n.func.value,ast.Subscript) for n in calls))
+        source=ast.unparse(route)
+        for required in ("web/dialysis-service-evidence.json",
+                         "web/public-directory/dialysis.json",
+                         "VERSIONS","DIALYSIS_ASSET_OBSERVATION",
+                         "validated_304_assets"):
+            self.assertIn(required,source)
+        self.assertTrue(any(isinstance(n,ast.Assert) and ast.unparse(n.test)=="len(seen) == 1"
+                            for n in ast.walk(route)))
+
 if __name__=="__main__":unittest.main()
