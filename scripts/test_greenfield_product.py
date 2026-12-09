@@ -1903,6 +1903,11 @@ try:
                 compare=page.locator("#nursing-finding-comparison")
                 expect(compare.get_by_role("heading",name="Compare two retained findings")).to_be_visible()
                 expect(compare).to_be_focused()
+                expect(page.locator("#nursing-finding-record").get_by_text("Published CMS code F: widespread; no actual harm; more than minimal harm was possible, below immediate jeopardy.",exact=True)).to_be_visible()
+                explained=compare.get_by_text("Selected row CMS code F: widespread; no actual harm; more than minimal harm was possible, below immediate jeopardy.",exact=True)
+                expect(explained).to_be_visible()
+                expect(compare.get_by_text("Compared row CMS code D: isolated; no actual harm; more than minimal harm was possible, below immediate jeopardy.",exact=True)).to_be_visible()
+                explained.scroll_into_view_if_needed();capture("nursing-scope-severity-context")
                 cells=compare.locator("tbody tr").filter(has_text="Scope / severity").locator("td").all_inner_texts()
                 assert cells==["Scope / severity",date_row[5],related_row[5],"Different retained values"]
                 assert compare.locator("tbody tr").count()==10
@@ -1927,6 +1932,7 @@ try:
                 page.goto(invalid_compare);ready("nursing-finding")
                 expect(compare.get_by_role("heading",name="Comparison unavailable")).to_be_visible()
                 expect(compare.get_by_role("button",name="Export two-row comparison")).to_have_count(0)
+                expect(compare.get_by_text("Selected row CMS code",exact=False)).to_have_count(0)
                 page.go_back();ready("nursing-finding")
                 expect(compare.get_by_role("heading",name="Compare two retained findings")).to_be_visible()
                 compare.get_by_role("link",name="Back to same-tag history",exact=True).click();ready("nursing-finding")
