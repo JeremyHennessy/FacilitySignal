@@ -783,6 +783,40 @@ try:
                     hha_reader=csv.reader(f);assert next(hha_reader)==["source_id","source_sha256","source_period",*hha_fields];hha_export=list(hha_reader)
                 assert hha_export==[[hha_m["source"]["source_id"],hha_m["source"]["source_sha256"],hha_m["source"]["report_period"],*[hha_csv(v) for v in x]] for x in hha_expected]
                 hha_history.scroll_into_view_if_needed();capture("hha-dossier")
+                if width in (390,1440):
+                    from urllib.parse import urlencode as hha_encode
+                    hha_latest=max((x for x in hha_expected if x[11]=="qualified" and x[10]),key=lambda x:x[9])
+                    hha_key=dict(state=hha_state,ccn=hha_ccn,event=hha_latest[10],date=hha_latest[9],reporter=hha_latest[6],edition=hha_m["source"]["source_sha256"])
+                    hha_exact_url=BASE+"#hha-regulatory?"+hha_encode(hha_key)
+                    hha_exact_rows=[x for x in hha_expected if x[11]=="qualified" and (x[10],x[9],x[6])==(hha_latest[10],hha_latest[9],hha_latest[6])]
+                    hha_history.get_by_role("link",name="Open a recent home health survey group",exact=True).press("Enter")
+                    ready("hha-regulatory")
+                    assert page.url==hha_exact_url
+                    hha_exact=page.locator("#hha-regulatory-history[data-ready=true]")
+                    assert hha_exact.get_by_role("heading",name="Exact reported home health survey").count()==1
+                    assert hha_exact.locator("#hha-results").get_attribute("data-rows")==str(len(hha_exact_rows))
+                    assert hha_exact.locator("#hha-results tbody td:first-child").all_text_contents()==[str(x[0]) for x in hha_exact_rows[:25]]
+                    with page.expect_download() as hha_exact_dl:
+                        hha_exact.get_by_role("button",name="Export matching home health observations",exact=True).click()
+                    with open(hha_exact_dl.value.path(),newline="",encoding="utf-8") as f:
+                        hha_reader=csv.reader(f)
+                        assert next(hha_reader)==["source_id","source_sha256","source_period",*hha_fields]
+                        assert list(hha_reader)==[[hha_m["source"]["source_id"],hha_m["source"]["source_sha256"],hha_m["source"]["report_period"],*[hha_csv(v) for v in x]] for x in hha_exact_rows]
+                    hha_exact.locator("#hha-results .table-scroll").scroll_into_view_if_needed()
+                    capture("hha-exact-reported-survey")
+                    hha_exact.get_by_role("link",name="Open linked home health dossier",exact=True).press("Enter")
+                    ready("facility")
+                    page.get_by_role("link",name="Back to research",exact=True).press("Enter")
+                    ready("hha-regulatory")
+                    assert page.url==hha_exact_url
+                    page.go_back();ready("facility")
+                    page.go_forward();ready("hha-regulatory")
+                    assert page.url==hha_exact_url
+                    wrong_edition={**hha_key,"edition":"0"*64}
+                    for bad in (hha_exact_url+"&event=duplicate",BASE+"#hha-regulatory?"+hha_encode(wrong_edition)):
+                        page.goto(bad);ready("hha-regulatory")
+                        assert page.locator("#hha-regulatory-history[data-ready=invalid]").count()==1
+                        assert page.locator("#hha-results").count()==0
                 if width==1440:
                     page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q=NO_MATCH_TEST");ready("hha-regulatory")
                     assert page.locator("#hha-results").get_attribute("data-rows")=="0"

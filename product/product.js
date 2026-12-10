@@ -1809,7 +1809,22 @@ function hhaSurveyControls(m,p){
  const f=add(node("form","filterbar"),field("Reported jurisdiction","state",p.state||"",[["","Choose a jurisdiction"],["all","All jurisdictions (load all records)"],...Object.keys(m.shards).sort().map(st=>[st,st])]),field("Exact CCN, event ID, tag or source row","q",p.q||""),field("Record kind","kind",p.kind||"",[["","All observations"],...Object.entries(hhaSurveyKinds)]),field("Survey authority","authority",p.authority||"",[["","All admitted authorities"],...Object.entries(hhaSurveyAuthorities)]),field("Provider association","association",p.association||"",[["","All associations"],["linked","Directory candidate"],["unlinked","No directory candidate"]]),field("Immediate jeopardy","ij",p.ij||"",[["","All values"],["yes","Reported yes"],["no","Reported no"],["missing","Not reported / unavailable"]]),lo,hi,field("Order","sort",p.sort||"source",[["source","Source row"],["recent","Most recent survey date"]]),node("button",null,"Search home health surveys"));
  f.addEventListener("submit",e=>{e.preventDefault();set("hha-regulatory",Object.fromEntries(new FormData(f)))});return f
 }
-function renderHhaSurveyRows(sec,m,rows,{dossier=false}={}){
+const hhaSurveyRefKeys=["state","ccn","event","date","reporter","edition"];
+function hhaSurveyRef(params){
+ const p=Object.fromEntries(params);
+ if(!["ccn","event","date","reporter","edition"].some(k=>params.has(k)))return undefined;
+ if(params.size!==hhaSurveyRefKeys.length||hhaSurveyRefKeys.some(k=>params.getAll(k).length!==1))return null;
+ return /^[A-Z]{2}$/.test(p.state)&&/^[0-9A-E][0-9][0-9]{4}$/.test(p.ccn)&&p.event.length<=64&&/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/.test(p.event)&&fiscalDate(p.date)&&/^(state agency|sa|chap|tjc|achc)$/i.test(p.reporter)&&p.edition===hhaSurveySource?p:null
+}
+function hhaSurveyRowRef(x){
+ if(x[27]!==true||x[11]!=="qualified"||!Object.hasOwn(hhaSurveyAuthorities,x[25]))return null;
+ return hhaSurveyRef(new URLSearchParams({state:x[1],ccn:x[4],event:x[10],date:x[9],reporter:x[6],edition:hhaSurveySource}))
+}
+function hhaSurveyRefMatches(x,p){
+ const k=hhaSurveyRowRef(x);
+ return !!k&&hhaSurveyRefKeys.every(a=>k[a]===p[a])
+}
+function renderHhaSurveyRows(sec,m,rows,{dossier=false,exactSurvey=false}={}){
  const detail=node("div","panel");detail.id="hha-results";detail.dataset.rows=String(rows.length);detail.setAttribute("aria-live","polite");
  const stats=facts([["Matching historical observations",n(rows.length)],["Non-memo tag rows",n(rows.filter(x=>x[24]==="nonmemo_tag").length)],["Memo rows",n(rows.filter(x=>x[24]==="memo").length)],["No reported tag",n(rows.filter(x=>x[24]==="no_tag_reported").length)],["Finding type unresolved",n(rows.filter(x=>x[24]==="unresolved_tag_kind").length)],["Directory candidate observations",n(rows.filter(x=>x[27]).length)]]);
  const out=button("Export matching home health observations",()=>csv("facilitysignal-home-health-surveys.csv",[["source_id","source_sha256","source_period",...hhaSurveyFields],...rows.map(x=>[m.source.source_id,hhaSurveySource,m.source.report_period,...x])]),"secondary");out.disabled=!rows.length;
@@ -1818,7 +1833,11 @@ function renderHhaSurveyRows(sec,m,rows,{dossier=false}={}){
  let index=1;const max=Math.max(1,Math.ceil(rows.length/25));
  function draw(){
   const pager=add(node("div","pager"),node("span","page-count","Page "+index+" of "+max));if(index>1)pager.append(button("Previous",()=>{index--;draw()},"secondary"));if(index<max)pager.append(button("Next",()=>{index++;draw()},"secondary"));
-  const entries=rows.slice((index-1)*25,index*25).map(x=>[button(String(x[0]),()=>inspect(x),"secondary compact"),!dossier&&x[27]?link(x[4],route("facility",{source:"home-health",state:x[1],ccn:x[4],return:location.hash})):x[4],x[1],x[9],x[10],x[12],hhaSurveyKinds[x[24]],x[16],hhaSurveyAuthorities[x[25]],x[27]?"Historical directory candidate":"No directory candidate"]);
+  const entries=rows.slice((index-1)*25,index*25).map(x=>{
+   const key=exactSurvey?null:hhaSurveyRowRef(x),event=key?link(x[10],route("hha-regulatory",key)):x[10];
+   if(key)event.setAttribute("aria-label","Open reported home health survey "+key.event+" dated "+key.date+" by "+key.reporter);
+   return [button(String(x[0]),()=>inspect(x),"secondary compact"),!dossier&&x[27]?link(x[4],route("facility",{source:"home-health",state:x[1],ccn:x[4],return:location.hash})):x[4],x[1],x[9],event,x[12],hhaSurveyKinds[x[24]],x[16],hhaSurveyAuthorities[x[25]],x[27]?"Historical directory candidate":"No directory candidate"]
+  });
   detail.replaceChildren(stats,add(controls(),out),entries.length?table(["Source row","Qualified CCN","Jurisdiction","Survey date","Survey event","Tag","Record kind","Immediate jeopardy","Authority","Provider association"],entries):node("p","notice","No retained home health observations match this scope; not evidence of compliance."),pager,record)
  }
  sec.append(detail);draw()
@@ -1831,7 +1850,21 @@ async function hhaSurveyResearch(p,signal,epoch){
   if(epoch!==serial||signal.aborted||!sec.isConnected)return;
   if(reload){sec.dataset.ready="loading";sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","loading","Checking qualified historical home-health records…"))}
  try{
-  const m=await hhaSurveyManifest(signal,reload),st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",authority=p.authority||"",association=p.association||"",ij=p.ij||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
+   const key=hhaSurveyRef(new URLSearchParams(location.hash.split("?").slice(1).join("?")));
+   const invalidEvent=()=>{sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","notice","This link does not identify a retained home health survey group. No broader results or compliance status are inferred."),link("Search all home health observations",route("hha-regulatory"),"button secondary"));sec.dataset.ready="invalid"};
+   if(key===null){invalidEvent();return}
+   const m=await hhaSurveyManifest(signal,reload);
+   if(key){
+    if(epoch!==serial||signal.aborted)return;
+    if(!Object.hasOwn(m.shards,key.state)){invalidEvent();return}
+    const rows=(await hhaSurveyShard(m,key.state,signal,reload)).filter(x=>hhaSurveyRefMatches(x,key));
+    if(epoch!==serial||signal.aborted)return;
+    if(!rows.length){invalidEvent();return}
+    const summary=facts([["Reported survey event",key.event],["Reported survey date",key.date],["Reported authority",key.reporter],["Qualified CCN",key.ccn],["Reported jurisdiction",key.state],["Source report period",m.source.report_period]]);
+    sec.replaceChildren(node("h2",null,"Exact reported home health survey"),hhaSurveyLimit(),node("p","small","Grouped within this published edition using the exact reported key and authority. The rows may include tags, memos or other observations, not distinct inspections or current compliance."),summary,add(controls(),link("Open linked home health dossier",route("facility",{source:"home-health",state:key.state,ccn:key.ccn,return:route("hha-regulatory",key)}),"button secondary"),link("Search all home health observations",route("hha-regulatory",{state:key.state,q:key.ccn}),"button secondary")));
+    renderHhaSurveyRows(sec,m,rows,{exactSurvey:true});sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true";return
+   }
+   const st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",authority=p.authority||"",association=p.association||"",ij=p.ij||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
   need((!st||st==="all"||Object.hasOwn(m.shards,st))&&q.length<=100&&(!kind||Object.hasOwn(hhaSurveyKinds,kind))&&(!authority||Object.hasOwn(hhaSurveyAuthorities,authority))&&["","linked","unlinked"].includes(association)&&["","yes","no","missing"].includes(ij)&&(!lo||fiscalDate(lo))&&(!hi||fiscalDate(hi))&&["source","recent"].includes(sort),"Invalid home-health search scope");
   if(epoch!==serial||signal.aborted)return;
   sec.replaceChildren(node("h2",null,hhaSurveyTitle),hhaSurveyLimit(),facts([["Source report period",m.source.report_period],["Retained national observations",n(m.summary.source_observations)],["Held identifier occurrences",n(m.summary.field_presence.qualified_ccn_literal.null)],["Historical registry period",m.source.certification_period]]),hhaSurveyControls(m,p));
@@ -1852,6 +1885,9 @@ async function appendHhaSurvey(r,signal,epoch){
   const m=await hhaSurveyManifest(signal),source=Object.hasOwn(m.shards,r.state)?await hhaSurveyShard(m,r.state,signal):[],rows=source.filter(x=>x[27]===true&&x[4]===r.ccn&&x[1]===r.state);
   if(epoch!==serial||signal.aborted)return;
   sec.replaceChildren(node("h2",null,hhaSurveyTitle),hhaSurveyLimit(),node("p","small","Only observations with the qualified directory candidate, exact CCN and reported jurisdiction are included."),link("Search all home health observations",route("hha-regulatory",{state:r.state,q:r.ccn}),"button secondary"));
+  let latest=null;
+  for(const x of rows){const y=hhaSurveyRowRef(x);if(y&&(!latest||y.date>latest.date))latest=y}
+  if(latest)sec.append(link("Open a recent home health survey group",route("hha-regulatory",latest),"button secondary"));
   renderHhaSurveyRows(sec,m,rows,{dossier:true});sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true";return rows
  }catch(e){if(epoch===serial&&!signal.aborted)hhaSurveyUnavailable(sec);return null}
 }

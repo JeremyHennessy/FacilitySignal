@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-12-10",
+  "status": "CANDIDATE_ONLY_NO_DEPLOYMENT_OR_SOURCE_ADMISSION",
+  "app_base": "2dda840562791cd4624728df8faac046c86c2088",
+  "verified_public_artifact": {
+    "commit": "a6c7179c85553ee0afe2ff651859ff9393d2fd5c",
+    "guard_run": 48487005234,
+    "id": 16374187291,
+    "tar_sha256": "70cc2ee096894361bfc62a737422f65b8f31d7ce921190ee7b75e445e635550f",
+    "manifest_sha256": "5f9b09fa60bec68d849215a0a2fd01cb89893220a4664b1e483079fa03cb2243",
+    "known_public_fields_only": true
+  },
+  "exact_route_key": [
+    "reported jurisdiction",
+    "qualified CCN",
+    "reported event literal",
+    "reported date",
+    "reported authority literal",
+    "exact source SHA256"
+  ],
+  "parity": {
+    "source": "FS-032",
+    "shards": 55,
+    "rows": 134770,
+    "directory_candidate_rows_with_exact_key": 118557,
+    "reported_groups": 25398,
+    "multirow_groups": 19067,
+    "rejecting_mutations_per_matched_row": 7,
+    "mi_fixture_row_ordinals": [
+      56276,
+      56277,
+      56278,
+      56279,
+      56280,
+      56281,
+      56282,
+      56283
+    ]
+  },
+  "mixed_fixture": {
+    "state": "MI",
+    "ccn": "239074",
+    "event": "63897-H1",
+    "date": "2024-08-01",
+    "authority": "State Agency",
+    "memos": 2,
+    "unresolved": 5,
+    "non_memo_tag_rows": 1
+  },
+  "untouched": [
+    "public source bytes",
+    "nursing/hospice/notice routes",
+    "legacy",
+    "Azure",
+    "CSS",
+    "source admission"
+  ],
+  "candidate_checks": [
+    "asset stamp and exact Git blob checks",
+    "Node app syntax",
+    "Python test compile",
+    "all unmodified sealed HHA shards rehashed",
+    "production selector vs independent full population over admitted source, fail-closed parameter mutations"
+  ],
+  "remaining": "Guarded prior release 48504461765, exact candidate restored/browser qualification, actual new candidate verification. Counts are source-local groups, not unique inspections, current certification, sanctions or outcomes."
+}
