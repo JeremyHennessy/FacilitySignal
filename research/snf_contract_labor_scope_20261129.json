@@ -139,6 +139,16 @@
     ],
     "limitations": "Institutional historical selected PUF only, exact cohort and reported adjusted specified contract personnel expense in USD. No private-only cells, raw reports, personal data, current spending, procurement intent or property maintenance inference. Preserve blank as null; reject unexpected value states. No global monetary attribution or source hold clearance.",
     "next": "Run deterministic projection from retained exact PUF and capacity bytes; receipt only. After independent receipt and field-specific release review, use existing authorized delivery/readback and native qualification; never publish this rehearsal.",
-    "form_instructions": "https://www.cms.gov/files/document/r11p241i.pdf"
+    "form_instructions": "https://www.cms.gov/files/document/r11p241i.pdf",
+    "rehearsal_execution_20261210": {
+      "status": "CANDIDATE_JOB_PENDING_ACTUAL_RECEIPT",
+      "workflow": ".github/workflows/hcris-capacity-candidate.yml",
+      "branch": "research/snf-contract-labor-admission-20261210",
+      "source": "Exact pinned public PUF via previously successful crosswalk download helper; no private source reread",
+      "outputs": "Aggregate JSON receipt only",
+      "azure_writes": 0,
+      "public_serving": false,
+      "main_at_stage": "2dda840562791cd4624728df8faac046c86c2088"
+    }
   }
 }

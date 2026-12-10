@@ -1,16 +1,20 @@
 name: FacilitySignal historical capacity projection rehearsal
 on:
   push:
-    branches: [build/hcris-provider-period-qualification-20261126]
+    branches: [build/hcris-provider-period-qualification-20261126, research/snf-contract-labor-admission-20261210]
     paths:
       - scripts/qualify_hcris_capacity_candidate.py
       - tests/test_hcris_capacity_candidate.py
+      - scripts/qualify_snf_contract_labor_projection.py
+      - tests/test_snf_contract_labor_projection.py
+      - research/snf_contract_labor_scope_20261129.json
       - .github/workflows/hcris-capacity-candidate.yml
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audit:
+    if: github.ref != 'refs/heads/research/snf-contract-labor-admission-20261210'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -33,5 +37,47 @@ jobs:
         with:
           name: hcris-capacity-${{ matrix.form }}-aggregate
           path: ${{ runner.temp }}/capacity-candidate.json
+          retention-days: 14
+          if-no-files-found: error
+
+  snf-contract-labor:
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/research/snf-contract-labor-admission-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_snf_contract_labor_projection.py -v
+      - name: Rehearse exact public SNF projection in memory
+        run: |
+          umask 077
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from scripts.qualify_snf_contract_labor_projection import ROOT, cross, rehearse, require
+
+          scope = json.loads((ROOT / "research/snf_contract_labor_scope_20261129.json").read_text())
+          admission = scope["field_use_decision_20261210"]
+          audit = json.loads((ROOT / "research/coverage_status.json").read_text())["snf_cost_qualified_baseline"]["audit"]
+          require(admission["projection_rehearsal_allowed"] and not admission["public_serving_allowed"], "rehearsal-only authority")
+          require(audit["publisher"]["url"] == admission["publisher_url"] and audit["publisher"]["version"] == admission["publisher_version"] and audit["bytes"] == admission["publisher_bytes"], "exact publisher input pin")
+          raw = cross.download(admission["publisher_url"], "text/csv", admission["publisher_bytes"])
+          result = rehearse(ROOT, raw)
+          receipt = Path(os.environ["RUNNER_TEMP"]) / "snf-contract-labor-projection.json"
+          with receipt.open("x", encoding="utf-8") as output:
+              json.dump(result, output, sort_keys=True)
+              output.write("\n")
+          print("SNF_CONTRACT_LABOR_PROJECTION_REHEARSAL", json.dumps(result, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snf-contract-labor-projection-aggregate
+          path: ${{ runner.temp }}/snf-contract-labor-projection.json
           retention-days: 14
           if-no-files-found: error

@@ -3441,6 +3441,32 @@ try:
             assert pn.locator("#public-notice-results tbody tr").count()==min(25,len(expected))
             pn.locator("#public-notice-results .table-scroll").scroll_into_view_if_needed();capture("public-notice-dossier-result")
             assert pn.get_by_role("link",name="Search all historical legal notices",exact=True).count()==1
+            retained=expected[0]
+            exact_notice="#public-notices?row="+str(retained[0])
+            pn.get_by_role("link",name="Open CMS notice row "+str(retained[0]),exact=True).press("Enter");ready("public-notices")
+            assert page.url.endswith(exact_notice)
+            pn=page.locator("#public-notice-history[data-ready=true]")
+            pd=pn.locator("#public-notice-results")
+            assert pd.locator("tbody tr").count()==1
+            assert pd.locator("tbody tr td").nth(0).inner_text()==str(retained[0])
+            assert pd.locator("tbody tr td").nth(1).inner_text()==retained[1]
+            assert pn.get_by_role("link",name="View all historical legal notices",exact=True).count()==1
+            with page.expect_download() as dl:pd.get_by_role("button",name="Export matching legal notices",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:one=list(csv.DictReader(file))
+            assert len(one)==1 and one[0]["source_ordinal"]==str(retained[0])
+            assert json.loads(one[0]["directory_candidate"])==retained[8]
+            pd.locator("tbody tr td").nth(7).get_by_role("link").click();ready("facility")
+            page.get_by_role("link",name="Back to research",exact=True).click();ready("public-notices")
+            assert page.url.endswith(exact_notice)
+            capture("exact-cms-public-notice-row")
+            page.go_back();ready("facility")
+            for malformed in ("0","0382","383",str(retained[0])+"&row=1",str(retained[0])+"&state=ZZ"):
+                page.goto(BASE+"#public-notices?row="+malformed);ready("public-notices")
+                assert page.locator("#public-notice-history[data-ready=invalid]").count()==1
+                assert page.locator("#public-notice-results").count()==0
+            unlinked=next(x for x in pnrows if x[8] is None)
+            page.goto(BASE+"#public-notices?row="+str(unlinked[0]));ready("public-notices")
+            assert page.locator("#public-notice-results").get_by_text("No qualified directory candidate",exact=True).count()==1
             page.goto(BASE+"#public-notices");ready("public-notices")
             pattern="**/web/cms-public-certification-notices/shards/notices.json?*"
             page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
