@@ -1,5 +1,11 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 10 UTC — mixed facility report verified live; standalone hospital brief candidate
+
+Exact main `f18d247c6c43509783fc22f2a47c6e696eba4cb4` serves the combined hospital/nursing evidence report from #638. [Scoped live receipt](https://github.com/JeremyHennessy/FacilitySignal/pull/638#issuecomment-7571661219): verified the actual directory-to-comparison-to-report journey, exact dossier and browser Back; independently matched all 28 live exported rows for AZ 035171 and 030094 and rehashed all 3,761 prepared runtime files against the Pages archive. [Guard 48444003631](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48444003631) had completed qualification, preparation and deployment when observed; the remaining ordinary product and legacy browser acceptance still controls the exact-main lock. Do not retire legacy routes or imply the historical legacy viewport question is resolved.
+
+[Draft #639](https://github.com/JeremyHennessy/FacilitySignal/pull/639) adds a standalone hospital evidence brief from the exact dossier and from the mixed report, using the same qualified QCOR, overlapping EMTALA, hospital general fields and period-specific cost-report evidence. No saved record is required. Candidate-only: run the hosted 390/1440 transition and CSV parity assertions and the exact restored-runtime profile before promotion. No data, source-use, Azure, CSS or legacy change. Commercial mandate remains open.
+
 ## December 7 — historical organization capacity qualified and merged; guarded release active
 
 Exact main 9a9c3df828511bd378a07b2721fec4a7e8b747c7, qualified #607 expected-head merge; targeted HHA visual discrepancy reconciled for exact fixture, previous guard all jobs PASS and scoped organization acceptance retained. New guard 47922034354 active. Follow latest [guide](FACILITYSIGNAL_CLIENT_INTELLIGENCE_GUIDE.md) and [status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md); hold main pending actual acceptance, advance independent nursing date-context, original fields, source-use and commercial workflows. Overall OPEN; preserve prior evidence, source holds and recovery refs.

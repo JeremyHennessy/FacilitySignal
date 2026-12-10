@@ -159,6 +159,12 @@ COMBINED_NURSING_REPORT_TEST_BLOB="31d9dee4db113e43c75890e1a878d87c98b42b49"
 # Same independently pinned #633 sealed runtime, exact mixed report successor overlays.
 MIXED_PROVIDER_REPORT_ASSETS={"product/index.html":"1bc8fa65ddae955507e088ffb342c915513f0555dba3d94d94ea7398227e684f","product/product.js":"ec177f69b0170de437887b4fe964f845991f67dc3b7bff57bfbe5bb6b553f4ae"}
 MIXED_PROVIDER_REPORT_TEST_BLOB="74892d551a1b350362c7600587f21b5e2c4c052e"
+# Exact #638 deploy archive 16354043217, independently rehashed.
+HOSPITAL_EVIDENCE_BRIEF_ASSETS={"product/index.html":"6e21875b89caae18c260be622e8f7b6b68c1ffe8b5315c837b211bcc0ffa1ffc","product/product.js":"77b896583e79b9145e0cccc4fe8f7ac1ddc7849217d668e5debea3119575426a"}
+HOSPITAL_EVIDENCE_BRIEF_TEST_BLOB="a1038dd67c815bff47669eaad50637138532073d"
+HOSPITAL_EVIDENCE_BRIEF_BASE="f18d247c6c43509783fc22f2a47c6e696eba4cb4"
+HOSPITAL_EVIDENCE_BRIEF_MARKER="26471c716be3114070f4f741690636fedd953f3168c0d5c83e684d2b481e5be7"
+HOSPITAL_EVIDENCE_BRIEF_MANIFEST="c546c2c8117c28ffe79da4a2a0f8bb84728b16a8a594d6e18514dfcbe924c791"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -167,7 +173,7 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
-def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False):
+def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False):
     # Independently measured exact retained artifact; candidate selects only one named baseline.
     size=715714560 if regulatory_handoff else 715704320 if saved_nursing_dates else 715694080 if organization_dates else 715683840 if nursing_chronology or nursing_bookmarks or hospital_timeline else 715673600 if nursing_date_links or nursing_same_tag or nursing_comparison or nursing_severity else 715622400
     payload=712788058 if regulatory_handoff else 712780291 if saved_nursing_dates else 712773992 if organization_dates else 712767119 if nursing_chronology else 712764806 if hospital_timeline else 712758079 if nursing_bookmarks else 712756806 if nursing_severity else 712753030 if nursing_comparison else 712749962 if nursing_same_tag else 712748260 if nursing_date_links else 712699976
@@ -175,6 +181,11 @@ def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nurs
     marker_pin=REGULATORY_HANDOFF_MARKER if regulatory_handoff else SAVED_NURSING_DATES_MARKER if saved_nursing_dates else ORGANIZATION_DATES_MARKER if organization_dates else NURSING_CHRONOLOGY_MARKER if nursing_chronology else HOSPITAL_TIMELINE_MARKER if hospital_timeline else NURSING_BOOKMARKS_MARKER if nursing_bookmarks else NURSING_SEVERITY_MARKER if nursing_severity else NURSING_COMPARISON_MARKER if nursing_comparison else NURSING_SAME_TAG_MARKER if nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if nursing_date_links else MARKER
     deployed=REGULATORY_HANDOFF_BASE if regulatory_handoff else SAVED_NURSING_DATES_BASE if saved_nursing_dates else ORGANIZATION_DATES_BASE if organization_dates else NURSING_CHRONOLOGY_BASE if nursing_chronology else HOSPITAL_TIMELINE_BASE if hospital_timeline else NURSING_BOOKMARKS_BASE if nursing_bookmarks else NURSING_SEVERITY_BASE if nursing_severity else NURSING_COMPARISON_BASE if nursing_comparison else NURSING_SAME_TAG_BASE if nursing_same_tag else NURSING_DATE_LINKS_BASE if nursing_date_links else DEPLOYED
     run="48318935617" if regulatory_handoff else "48290641022" if saved_nursing_dates else "48275062850" if organization_dates else "48255968966" if nursing_chronology else "48247273624" if hospital_timeline else "48239402000" if nursing_bookmarks else "48231646256" if nursing_severity else "48216402575" if nursing_comparison else "48199685162" if nursing_same_tag else "48191693349" if nursing_date_links else "47377165884"
+    if hospital_evidence_brief:
+        size,payload=715735040,712809601
+        tar_pin="8478428a18c7216525b50d638d5ebe6b85660e7425263e88ed8e4801388ee2e7"
+        marker_pin=HOSPITAL_EVIDENCE_BRIEF_MARKER
+        deployed,run=HOSPITAL_EVIDENCE_BRIEF_BASE,"48444003631"
     require(archive.stat().st_size == size, "exact sealed tar size")
     h = hashlib.sha256()
     with archive.open("rb") as stream:
@@ -196,7 +207,9 @@ def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nurs
     d = json.loads(marker)
     require(d["source_commit"] == deployed and d["workflow_run"] == run
             and d["source_observations"] == 4526547, "exact deployed scope")
-    if regulatory_handoff:
+    if hospital_evidence_brief:
+        require(d["runtime_manifest_sha256"]==HOSPITAL_EVIDENCE_BRIEF_MANIFEST,"exact #638 runtime manifest")
+    elif regulatory_handoff:
         require(d["runtime_manifest_sha256"]==REGULATORY_HANDOFF_MANIFEST,"exact #633 runtime manifest")
     if saved_nursing_dates:
         require(d["runtime_manifest_sha256"]==SAVED_NURSING_DATES_MANIFEST,"exact #631 scoped-composite runtime manifest")
@@ -235,18 +248,19 @@ def main():
     p.add_argument("--nursing-brief-cycle1",action="store_true",help="Qualify bounded fire summary and import guidance over the same exact sealed #633 runtime")
     p.add_argument("--combined-nursing-report",action="store_true",help="Qualify exact combined nursing evidence report over sealed #633 runtime")
     p.add_argument("--mixed-provider-report",action="store_true",help="Qualify exact combined hospital/nursing report over sealed #633 runtime")
+    p.add_argument("--hospital-evidence-brief",action="store_true",help="Qualify the exact standalone hospital evidence brief over #638")
     args=p.parse_args()
-    require(sum((args.mixed_provider_report,args.combined_nursing_report,args.nursing_brief_cycle1,args.nursing_brief,args.regulatory_handoff,args.saved_nursing_dates,args.organization_dates,args.nursing_chronology,args.hospital_timeline,args.nursing_bookmarks,args.nursing_severity,args.nursing_comparison,args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
-    brief_runtime=args.nursing_brief or args.nursing_brief_cycle1 or args.combined_nursing_report or args.mixed_provider_report
+    require(sum((args.hospital_evidence_brief,args.mixed_provider_report,args.combined_nursing_report,args.nursing_brief_cycle1,args.nursing_brief,args.regulatory_handoff,args.saved_nursing_dates,args.organization_dates,args.nursing_chronology,args.hospital_timeline,args.nursing_bookmarks,args.nursing_severity,args.nursing_comparison,args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
+    brief_runtime=args.nursing_brief or args.nursing_brief_cycle1 or args.combined_nursing_report or args.mixed_provider_report or args.hospital_evidence_brief
     handoff_or_brief=args.regulatory_handoff or brief_runtime
-    assets=MIXED_PROVIDER_REPORT_ASSETS if args.mixed_provider_report else COMBINED_NURSING_REPORT_ASSETS if args.combined_nursing_report else NURSING_BRIEF_CYCLE1_ASSETS if args.nursing_brief_cycle1 else NURSING_BRIEF_ASSETS if args.nursing_brief else REGULATORY_HANDOFF_ASSETS if args.regulatory_handoff else SAVED_NURSING_DATES_ASSETS if args.saved_nursing_dates else ORGANIZATION_DATES_ASSETS if args.organization_dates else NURSING_CHRONOLOGY_ASSETS if args.nursing_chronology else HOSPITAL_TIMELINE_ASSETS if args.hospital_timeline else NURSING_BOOKMARKS_ASSETS if args.nursing_bookmarks else NURSING_SEVERITY_ASSETS if args.nursing_severity else NURSING_COMPARISON_ASSETS if args.nursing_comparison else NURSING_SAME_TAG_ASSETS if args.nursing_same_tag else NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
-    test_blob=MIXED_PROVIDER_REPORT_TEST_BLOB if args.mixed_provider_report else COMBINED_NURSING_REPORT_TEST_BLOB if args.combined_nursing_report else NURSING_BRIEF_CYCLE1_TEST_BLOB if args.nursing_brief_cycle1 else NURSING_BRIEF_TEST_BLOB if args.nursing_brief else REGULATORY_HANDOFF_TEST_BLOB if args.regulatory_handoff else SAVED_NURSING_DATES_TEST_BLOB if args.saved_nursing_dates else ORGANIZATION_DATES_TEST_BLOB if args.organization_dates else NURSING_CHRONOLOGY_TEST_BLOB if args.nursing_chronology else HOSPITAL_TIMELINE_TEST_BLOB if args.hospital_timeline else NURSING_BOOKMARKS_TEST_BLOB if args.nursing_bookmarks else NURSING_SEVERITY_TEST_BLOB if args.nursing_severity else NURSING_COMPARISON_TEST_BLOB if args.nursing_comparison else NURSING_SAME_TAG_TEST_BLOB if args.nursing_same_tag else NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
+    assets=HOSPITAL_EVIDENCE_BRIEF_ASSETS if args.hospital_evidence_brief else MIXED_PROVIDER_REPORT_ASSETS if args.mixed_provider_report else COMBINED_NURSING_REPORT_ASSETS if args.combined_nursing_report else NURSING_BRIEF_CYCLE1_ASSETS if args.nursing_brief_cycle1 else NURSING_BRIEF_ASSETS if args.nursing_brief else REGULATORY_HANDOFF_ASSETS if args.regulatory_handoff else SAVED_NURSING_DATES_ASSETS if args.saved_nursing_dates else ORGANIZATION_DATES_ASSETS if args.organization_dates else NURSING_CHRONOLOGY_ASSETS if args.nursing_chronology else HOSPITAL_TIMELINE_ASSETS if args.hospital_timeline else NURSING_BOOKMARKS_ASSETS if args.nursing_bookmarks else NURSING_SEVERITY_ASSETS if args.nursing_severity else NURSING_COMPARISON_ASSETS if args.nursing_comparison else NURSING_SAME_TAG_ASSETS if args.nursing_same_tag else NURSING_DATE_LINKS_ASSETS if args.nursing_date_links else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_default else HHA_RETRY_ASSETS if args.hha_pinned_retry else ASC_BOUNDED_ASSETS if args.asc_bounded else PORTFOLIO_ENFORCEMENT_ASSETS if args.portfolio_enforcement else CANDIDATE_ASSETS
+    test_blob=HOSPITAL_EVIDENCE_BRIEF_TEST_BLOB if args.hospital_evidence_brief else MIXED_PROVIDER_REPORT_TEST_BLOB if args.mixed_provider_report else COMBINED_NURSING_REPORT_TEST_BLOB if args.combined_nursing_report else NURSING_BRIEF_CYCLE1_TEST_BLOB if args.nursing_brief_cycle1 else NURSING_BRIEF_TEST_BLOB if args.nursing_brief else REGULATORY_HANDOFF_TEST_BLOB if args.regulatory_handoff else SAVED_NURSING_DATES_TEST_BLOB if args.saved_nursing_dates else ORGANIZATION_DATES_TEST_BLOB if args.organization_dates else NURSING_CHRONOLOGY_TEST_BLOB if args.nursing_chronology else HOSPITAL_TIMELINE_TEST_BLOB if args.hospital_timeline else NURSING_BOOKMARKS_TEST_BLOB if args.nursing_bookmarks else NURSING_SEVERITY_TEST_BLOB if args.nursing_severity else NURSING_COMPARISON_TEST_BLOB if args.nursing_comparison else NURSING_SAME_TAG_TEST_BLOB if args.nursing_same_tag else NURSING_DATE_LINKS_TEST_BLOB if args.nursing_date_links else NURSING_DATE_DEFAULT_TEST_BLOB if args.nursing_date_default else HHA_RETRY_TEST_BLOB if args.hha_pinned_retry else ASC_BOUNDED_TEST_BLOB if args.asc_bounded else PORTFOLIO_ENFORCEMENT_TEST_BLOB if args.portfolio_enforcement else TEST_BLOB
     with tempfile.TemporaryDirectory(prefix="portfolio-restored-runtime-") as td:
         root=Path(td)
-        unpack(args.sealed,root,args.nursing_date_links,args.nursing_same_tag,args.nursing_comparison,args.nursing_severity,args.nursing_bookmarks,args.hospital_timeline,args.nursing_chronology,args.organization_dates,args.saved_nursing_dates,handoff_or_brief)
+        unpack(args.sealed,root,args.nursing_date_links,args.nursing_same_tag,args.nursing_comparison,args.nursing_severity,args.nursing_bookmarks,args.hospital_timeline,args.nursing_chronology,args.organization_dates,args.saved_nursing_dates,handoff_or_brief,args.hospital_evidence_brief)
         before=inventory(root)
         require(len(before)==3762,"exact sealed inventory")
-        require(all(before[k]["sha256"]==v for k,v in ({**NURSING_DATE_DEFAULT_ASSETS,**SAVED_NURSING_DATES_ASSETS} if handoff_or_brief else {**NURSING_DATE_DEFAULT_ASSETS,**ORGANIZATION_DATES_ASSETS} if args.saved_nursing_dates else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_CHRONOLOGY_ASSETS} if args.organization_dates else {**NURSING_DATE_DEFAULT_ASSETS,**HOSPITAL_TIMELINE_ASSETS} if args.nursing_chronology else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_BOOKMARKS_ASSETS} if args.hospital_timeline else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_SEVERITY_ASSETS} if args.nursing_bookmarks else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_COMPARISON_ASSETS} if args.nursing_severity else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS} if args.nursing_same_tag else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS,**NURSING_SAME_TAG_ASSETS} if args.nursing_comparison else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_links else BASE_ASSETS).items()),"exact deployed base assets")
+        require(all(before[k]["sha256"]==v for k,v in (MIXED_PROVIDER_REPORT_ASSETS if args.hospital_evidence_brief else {**NURSING_DATE_DEFAULT_ASSETS,**SAVED_NURSING_DATES_ASSETS} if handoff_or_brief else {**NURSING_DATE_DEFAULT_ASSETS,**ORGANIZATION_DATES_ASSETS} if args.saved_nursing_dates else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_CHRONOLOGY_ASSETS} if args.organization_dates else {**NURSING_DATE_DEFAULT_ASSETS,**HOSPITAL_TIMELINE_ASSETS} if args.nursing_chronology else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_BOOKMARKS_ASSETS} if args.hospital_timeline else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_SEVERITY_ASSETS} if args.nursing_bookmarks else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_COMPARISON_ASSETS} if args.nursing_severity else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS} if args.nursing_same_tag else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS,**NURSING_SAME_TAG_ASSETS} if args.nursing_comparison else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_links else BASE_ASSETS).items()),"exact deployed base assets")
         for name,pin in assets.items():
             raw=(ROOT/name).read_bytes()
             require(digest(raw)==pin,"exact qualified candidate asset")
@@ -262,8 +276,8 @@ def main():
         scripts=root/"scripts"
         scripts.mkdir()
         (scripts/"test_greenfield_product.py").write_bytes(test)
-        receipt={"status":"PREPARED","deployed_base_commit":REGULATORY_HANDOFF_BASE if handoff_or_brief else SAVED_NURSING_DATES_BASE if args.saved_nursing_dates else ORGANIZATION_DATES_BASE if args.organization_dates else NURSING_CHRONOLOGY_BASE if args.nursing_chronology else HOSPITAL_TIMELINE_BASE if args.hospital_timeline else NURSING_BOOKMARKS_BASE if args.nursing_bookmarks else NURSING_SEVERITY_BASE if args.nursing_severity else NURSING_COMPARISON_BASE if args.nursing_comparison else NURSING_SAME_TAG_BASE if args.nursing_same_tag else NURSING_DATE_LINKS_BASE if args.nursing_date_links else DEPLOYED,
-                 "base_marker_sha256":REGULATORY_HANDOFF_MARKER if handoff_or_brief else SAVED_NURSING_DATES_MARKER if args.saved_nursing_dates else ORGANIZATION_DATES_MARKER if args.organization_dates else NURSING_CHRONOLOGY_MARKER if args.nursing_chronology else HOSPITAL_TIMELINE_MARKER if args.hospital_timeline else NURSING_BOOKMARKS_MARKER if args.nursing_bookmarks else NURSING_SEVERITY_MARKER if args.nursing_severity else NURSING_COMPARISON_MARKER if args.nursing_comparison else NURSING_SAME_TAG_MARKER if args.nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if args.nursing_date_links else MARKER,
+        receipt={"status":"PREPARED","deployed_base_commit":HOSPITAL_EVIDENCE_BRIEF_BASE if args.hospital_evidence_brief else REGULATORY_HANDOFF_BASE if handoff_or_brief else SAVED_NURSING_DATES_BASE if args.saved_nursing_dates else ORGANIZATION_DATES_BASE if args.organization_dates else NURSING_CHRONOLOGY_BASE if args.nursing_chronology else HOSPITAL_TIMELINE_BASE if args.hospital_timeline else NURSING_BOOKMARKS_BASE if args.nursing_bookmarks else NURSING_SEVERITY_BASE if args.nursing_severity else NURSING_COMPARISON_BASE if args.nursing_comparison else NURSING_SAME_TAG_BASE if args.nursing_same_tag else NURSING_DATE_LINKS_BASE if args.nursing_date_links else DEPLOYED,
+                 "base_marker_sha256":HOSPITAL_EVIDENCE_BRIEF_MARKER if args.hospital_evidence_brief else REGULATORY_HANDOFF_MARKER if handoff_or_brief else SAVED_NURSING_DATES_MARKER if args.saved_nursing_dates else ORGANIZATION_DATES_MARKER if args.organization_dates else NURSING_CHRONOLOGY_MARKER if args.nursing_chronology else HOSPITAL_TIMELINE_MARKER if args.hospital_timeline else NURSING_BOOKMARKS_MARKER if args.nursing_bookmarks else NURSING_SEVERITY_MARKER if args.nursing_severity else NURSING_COMPARISON_MARKER if args.nursing_comparison else NURSING_SAME_TAG_MARKER if args.nursing_same_tag else NURSING_DATE_LINKS_BASE_MARKER if args.nursing_date_links else MARKER,
                  "runtime_files":len(before),"unchanged_runtime_files":len(before)-len(assets),
                  "changed_runtime_paths":sorted(assets),"candidate_asset_sha256":assets,
                  "test_git_blob":test_blob,"test_sha256":digest(test),"public_runtime_packs":25,
@@ -415,7 +429,7 @@ def main():
                     require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered nursing evidence brief")
                     covers[name]=digest(pixels)
                 receipt["nursing_facility_brief_browser_evidence"]=covers
-                if args.nursing_brief_cycle1 or args.combined_nursing_report or args.mixed_provider_report:
+                if args.nursing_brief_cycle1 or args.combined_nursing_report or args.mixed_provider_report or args.hospital_evidence_brief:
                     evidence={}
                     for width in (390,1440):
                         name=f"{width}-nursing-brief-cycle1-fire.png"
@@ -423,7 +437,7 @@ def main():
                         require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered first-cycle fire brief evidence")
                         evidence[name]=digest(pixels)
                     receipt["nursing_brief_cycle1_browser_evidence"]=evidence
-            if args.combined_nursing_report or args.mixed_provider_report:
+            if args.combined_nursing_report or args.mixed_provider_report or args.hospital_evidence_brief:
                 combined={}
                 for width in (390,1440):
                     name=f"{width}-combined-nursing-evidence-report.png"
@@ -431,7 +445,7 @@ def main():
                     require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered combined nursing evidence report")
                     combined[name]=digest(pixels)
                 receipt["combined_nursing_report_browser_evidence"]=combined
-            if args.mixed_provider_report:
+            if args.mixed_provider_report or args.hospital_evidence_brief:
                 mixed={}
                 for width in (390,1440):
                     name=f"{width}-combined-mixed-provider-evidence-report.png"
@@ -439,6 +453,14 @@ def main():
                     require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered combined hospital/nursing report")
                     mixed[name]=digest(pixels)
                 receipt["mixed_provider_report_browser_evidence"]=mixed
+            if args.hospital_evidence_brief:
+                standalone={}
+                for width in (390,1440):
+                    name=f"{width}-standalone-hospital-evidence-brief.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")), "rendered standalone hospital evidence brief")
+                    standalone[name]=digest(pixels)
+                receipt["standalone_hospital_evidence_brief_browser_evidence"]=standalone
             receipt.update(status="PASS",report_sha256=digest(raw),layout_checks=len(result["layout_checks"]))
         except Exception:
             receipt["status"]="FAIL"

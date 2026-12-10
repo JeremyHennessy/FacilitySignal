@@ -1549,7 +1549,34 @@ try:
                     else:expected_state,expected_value="source_unavailable",""
                     assert (row["evidence_state"],row["value"])==(expected_state,expected_value),(pack,row,expected_state,expected_value)
                 capture("combined-mixed-provider-evidence-report")
+                if width in (390,1440):
+                    page.get_by_role("link",name="Open individual hospital evidence brief",exact=True).click();ready("hospital-brief")
+                    expect(page.get_by_role("heading",name="Hospital evidence brief",exact=True)).to_be_visible()
+                    expect(page.get_by_text(hospital["name"]+" · "+hospital["state"]+" · CMS "+hospital["ccn"],exact=True)).to_be_visible()
+                    for heading in ("Historical regulatory evidence","CMS hospital general information","Historical cost-report capacity"):
+                        expect(page.get_by_role("region",name=heading,exact=True)).to_be_visible()
+                    with page.expect_download() as dl:page.get_by_role("button",name="Download hospital evidence brief CSV",exact=True).click()
+                    with open(dl.value.path(),newline="",encoding="utf-8") as f:brief=list(csv.DictReader(f))
+                    assert [{a:b for a,b in x.items() if a not in ("saved_name","saved_edition","provider_resolution")} for x in mixed_hospital_rows]==brief
+                    capture("standalone-hospital-evidence-brief")
+                    page.get_by_role("link",name="Back to combined evidence report",exact=True).click();ready("compare")
+                    assert page.url==mixed_report_url
                 page.get_by_role("link",name="Open provider dossier",exact=True).last.click();ready("facility")
+                if width in (390,1440):
+                    dossier_url=page.url
+                    page.get_by_role("link",name="Open hospital evidence brief",exact=True).click();ready("hospital-brief")
+                    page.get_by_role("link",name="Back to provider dossier",exact=True).click();ready("facility")
+                    assert page.url==dossier_url
+                    if width==1440:
+                        direct=page.context.browser.new_context(viewport={"width":1440,"height":900})
+                        try:
+                            standalone=direct.new_page()
+                            standalone.goto(BASE+"#hospital-brief?"+urlencode({"source":"hospital","state":hospital["state"],"ccn":hospital["ccn"],"return":"https://example.invalid/"}))
+                            expect(standalone.get_by_role("heading",name="Hospital evidence brief",exact=True)).to_be_visible()
+                            assert standalone.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')") is None
+                            expect(standalone.get_by_role("button",name="Download hospital evidence brief CSV",exact=True)).to_be_enabled()
+                            expect(standalone.get_by_role("link",name="Back to provider dossier",exact=True)).to_have_attribute("href","#facility?"+urlencode({"source":"hospital","state":hospital["state"],"ccn":hospital["ccn"]}))
+                        finally:direct.close()
                 page.get_by_role("link",name="Back to research",exact=True).click();ready("compare")
                 assert page.url==mixed_report_url
                 page.get_by_role("link",name="Back to comparison",exact=True).click();ready("compare")
