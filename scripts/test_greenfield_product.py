@@ -3573,14 +3573,30 @@ try:
                     else:assert [(r["evidence_status"],r["matched_notice_rows"],r["source_row"],r["evidence_path"]) for r in mapped]==[("no_match","0","","")]
                 review.scroll_into_view_if_needed();capture("saved-historical-notice-review")
                 nrtarget=next(r["evidence_path"] for r in nrexport if r["source_row"]=="204")
-                review.locator(f'a[href="{nrtarget}"]').press("Enter");ready("public-notices")
-                assert page.url==BASE+nrtarget and page.locator("#public-notice-results tbody tr").count()==1
+                assert "notice_return=" not in nrtarget and "edition="+pnmanifest["source"]["source_sha256"] in nrtarget
+                saved_notice_link=review.locator(f'a[href^="{nrtarget}&notice_return="]')
+                nr_context_path=saved_notice_link.get_attribute("href")
+                saved_notice_link.press("Enter");ready("public-notices")
+                assert page.url==BASE+nr_context_path and page.locator("#public-notice-results tbody tr").count()==1
+                back_to_notice=page.get_by_role("link",name="Back to saved notice review",exact=True)
+                assert back_to_notice.get_attribute("href")==nrurl.removeprefix(BASE)
+                back_to_notice.press("Enter");ready("compare");assert page.url==nrurl;review.wait_for()
+                page.go_back();ready("public-notices");assert page.url==BASE+nr_context_path
                 page.go_back();ready("compare");assert page.url==nrurl;review.wait_for()
+                if width==1440:
+                    page.goto(BASE+nrtarget);ready("public-notices")
+                    assert page.locator("#public-notice-results tbody tr").count()==1 and back_to_notice.count()==0
+                    page.goto(BASE+nrtarget.replace(pnmanifest["source"]["source_sha256"],"0"*64));ready("public-notices")
+                    assert page.locator("#public-notice-history[data-ready=invalid]").count()==1
+                    assert page.locator("#public-notice-results").count()==0
+                    page.goto(BASE+nrtarget+"&"+urlencode({"notice_return":"https://example.invalid/"}));ready("public-notices")
+                    assert page.locator("#public-notice-results tbody tr").count()==1 and back_to_notice.count()==0
+                    page.goto(nrurl);ready("compare");review.wait_for()
                 assert page.evaluate("k=>JSON.parse(localStorage.getItem(k))",nrkey)==selected_notices
                 review.get_by_role("link",name="Back to saved-record comparison",exact=True).press("Enter")
                 ready("compare");assert page.url==nrcmp
                 page.evaluate("([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v)",[nrkey,nrprev])
-                saved_notice_checks.append({"width":width,"source_rows":[42,51,64,65,204,210,244],"no_matched_record":"335148","same_day_rows_preserved":True,"rescission_kept_separate":True,"exact_row_return":True})
+                saved_notice_checks.append({"width":width,"source_rows":[42,51,64,65,204,210,244],"no_matched_record":"335148","same_day_rows_preserved":True,"rescission_kept_separate":True,"exact_row_return":True,"portable_edition_bound_csv":True})
             page.goto(BASE+"#opo-regulatory");ready("opo-regulatory")
             op=page.locator("#opo-history[data-ready=true]");od=op.locator("#opo-results")
             assert od.get_by_text("917 matching historical OPO observations.",exact=True).count()==1

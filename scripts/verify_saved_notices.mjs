@@ -26,4 +26,25 @@ assert.equal(g.verifiedSavedNoticeRows(r,[{...one,7:["qies",5,"051331","CA"]}],{
 await assert.rejects(g.loadSavedNoticeReview([r,r],new AbortController().signal),/Invalid saved notice review scope/);
 const c=new AbortController();c.abort();
 await assert.rejects(g.loadSavedNoticeReview([r,s],c.signal),{name:"AbortError"});
-console.log("PASS: retained notices and rescissions stay separate; exact program, state, ordinal, and positive/empty/refused states");
+
+const v0=src.indexOf("function selectPublicNoticeScope("),v1=src.indexOf("function renderPublicNotices(",v0);
+assert.ok(v0>=0&&v1>v0);
+const edition="2".repeat(64),route=(view,p)=>"#"+view+"?"+new URLSearchParams(Object.fromEntries(Object.entries(p).filter(([,v])=>v!==""&&v!==undefined&&v!==null)));
+let bag=[r,s,t];
+const selector=vm.runInNewContext(src.slice(v0,v1)+"\n({selectPublicNoticeScope,noticeEditionPath,verifiedSavedNoticeReturn})",{
+ URLSearchParams,publicNoticeSource:edition,route,saved:()=>bag,key:p=>[p.source,p.state,p.ccn].join(":"),
+ portfolioOrigin:p=>{if(p.portfolio_state&&p.portfolio_state!=="CA")throw Error("scope");return {source:p.portfolio_source,state:p.portfolio_state}}
+});
+const rows=Array(204).fill(null);rows[203]=one;
+const eq=(q)=>selector.selectPublicNoticeScope(rows,Object.fromEntries(new URLSearchParams(q)),new URLSearchParams(q));
+assert.equal(eq("row=204&state=CA")[0],one);
+assert.equal(eq("row=204&state=CA&edition="+edition)[0],one);
+for(const q of ["row=204&state=TX","row=204&edition="+"0".repeat(64),"row=204&edition="+edition+"&edition="+edition,"edition="+edition,"row=204&row=203","row=204&state=CA&state=CA"])assert.equal(eq(q),null);
+const savedOrigin=route("compare",{records:"hospital:CA:051331|hospital:CA:051001",notice_review:1,portfolio_state:"CA"});
+assert.deepEqual([...new URLSearchParams(selector.noticeEditionPath(one,edition).split("?")[1]).keys()],["row","state","edition"]);
+assert.equal(selector.verifiedSavedNoticeReturn(savedOrigin,one),savedOrigin);
+for(const value of ["https://example.invalid/","//evil.invalid/","#compare?notice_review=1",savedOrigin+"&notice_review=1",savedOrigin+"&unknown=1",savedOrigin.replace("051331","051333"),savedOrigin.replace("hospital%3ACA%3A051331","hospital%3ATX%3A051331"),savedOrigin.replace("portfolio_state=CA","portfolio_state=TX")])assert.equal(selector.verifiedSavedNoticeReturn(value,one),null);
+assert.equal(selector.verifiedSavedNoticeReturn(savedOrigin,{...one,8:null}),null);
+bag=[r];assert.equal(selector.verifiedSavedNoticeReturn(savedOrigin,one),null);
+
+console.log("PASS: portable edition-bound evidence, verified saved return; retained notices and rescissions stay separate; exact program, state, ordinal, and positive/empty/refused states");
