@@ -1888,5 +1888,87 @@
     "azure_writes": 0,
     "publisher_downloads": 0,
     "overall": "OPEN"
+  },
+  "financial_real_cohort_preflight_20261210": {
+    "status": "FULL_PUBLIC_CAPACITY_DIRECTORY_JOIN_PREFLIGHT_PASS_PRIVATE_BROWSER_OPEN",
+    "as_of": "2026-12-10",
+    "reviewed_candidate": "2a4df664ccbfe6766bbeedf530e2d27f6ff2c2ff",
+    "reviewed_main": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "inputs": [
+      {
+        "path": "web/public-directory/nursing.json",
+        "git_blob": "35274944fb33e1a617b6e029e8c1a837f3ad97ad",
+        "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+        "bytes": 2221508
+      },
+      {
+        "path": "web/hcris-capacity/snf.json",
+        "git_blob": "a49af124586a979e531102c03d52c5bd1220291a",
+        "sha256": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+        "bytes": 2434448
+      },
+      {
+        "path": "web/public-directory/hospital.json",
+        "git_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+        "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+        "bytes": 806129
+      }
+    ],
+    "method": "Read exact candidate GitHub files, independently SHA-256 hash UTF-8 bytes (SHA-256 abc known-answer check passed); parse records, form unique state+CCN directory keys and group all capacity records by same key, require unique report keys; sort within group by period_begin then period_end and test inclusive period overlap (previous period_end >= next period_begin), count exact matched and absent keys. Hospital AZ:030094 control present. This is a public cohort preflight, not a private projection restoration or browser test.",
+    "counts": {
+      "nursing_directory_keys": 14686,
+      "hospital_directory_keys": 5435,
+      "capacity_reports": 13408,
+      "unique_report_keys": 13408,
+      "capacity_provider_keys": 12894,
+      "matched_provider_keys": 12894,
+      "matched_reports": 13408,
+      "eligible_provider_keys": 12894,
+      "eligible_reports": 13408,
+      "eligible_multiple_period_keys": 489,
+      "overlap_provider_keys": 0,
+      "unmatched_provider_keys": 0,
+      "unmatched_reports": 0,
+      "nursing_directory_no_cohort_keys": 1792
+    },
+    "fixture_precondition": "All 13,408 capacity report keys resolve to exact public nursing directory keys with no overlapping periods. Given the previously trusted 10,003 positive and 3,405 missing counts and only 514 reports beyond one per provider, there must be multiple eligible providers in both value states if the exact private projection satisfies its pinned identity contract. Positive/blank fixture identities and actual values remain unobserved. No-cohort and hospital controls established from public bytes.",
+    "financial_general": {
+      "run": 48652250783,
+      "conclusion": "success"
+    },
+    "release": {
+      "pr": 652,
+      "run": 48640092588,
+      "all_four_jobs": "success",
+      "acceptance": "https://github.com/JeremyHennessy/FacilitySignal/pull/652#issuecomment-7600969110",
+      "scope": "prior independent actual acceptance relied on; no fresh screenshot review"
+    },
+    "active_candidates": [
+      {
+        "pr": 653,
+        "head": "32b948e148b30d02f9092e3f8aa38d360a8e9d1d",
+        "restored_run": 48662323900,
+        "status": "in progress at observation",
+        "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/653#issuecomment-7602531860"
+      },
+      {
+        "pr": 654,
+        "head": "cdd1c7080ad8f5f499962375e284b610ed1b4d14",
+        "general": 48656468325,
+        "greenfield": 48656468276,
+        "restored": 48656468398,
+        "status": "general/greenfield passed; restored skipped intentionally; 119 retained legal notice records/109 typed provider keys independently reconciled by existing receipt",
+        "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/654#issuecomment-7602517935"
+      }
+    ],
+    "private_values_accessed": false,
+    "private_browser_qualified": false,
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "legacy_retirement_allowed": false,
+    "overall": "OPEN",
+    "next": "Use reviewed trusted main-only read-only runtime staging and private browser execution against exact projection; aggregate-only receipt, no private screenshots or logs, no repeat delivery. Separate explicit public admission and guarded production acceptance. Existing 653 release slot and 654 dependency remain; do not promote without exact gates."
   }
 }
