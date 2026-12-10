@@ -298,5 +298,15 @@
     "public_serving_allowed": false,
     "native_accepted": false,
     "next": "Reconcile with #648 actual accepted main, independently qualify exact public runtime admission and native report/dossier/CSV; no repeat private source retrieval."
+  },
+  "candidate_base_reconciliation_20261210": {
+    "status": "EXACT_CA_H_BASE_RECONCILED_PUBLIC_SERVING_OPEN",
+    "prior_candidate": "8d6c8bdaa267d095397973ce20ab5f9456472984",
+    "reconciled_candidate": "864150d8c6072f9f9494602abda28970ba27841b",
+    "base": "34a79696fb09540cbc1e054996d9bddc3baa88c2",
+    "canonical_cah_acceptance": "https://github.com/JeremyHennessy/FacilitySignal/pull/648#issuecomment-7591394251",
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "next": "Separate allowlisted projection runtime and exact native joins; no repeated private delivery or synthetic-only helper changes."
   }
 }
