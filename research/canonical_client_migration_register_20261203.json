@@ -1075,5 +1075,36 @@
       "source_field_admission_changes": 0,
       "azure_writes": 0
     }
+  },
+  "saved_historical_survey_comparison_live_20261210": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "deployed_commit": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "recovery_commit": "193a1d74f9a732b9869611a1e7b3ac5ecee32c8a",
+    "acceptance": "https://github.com/JeremyHennessy/FacilitySignal/pull/652#issuecomment-7600969110",
+    "workflow_run": 48640092588,
+    "pages_artifact": 16455940937,
+    "actual_artifact": 16456923160,
+    "actual_layout_checks": 3008,
+    "actual_regulatory_checks": 91,
+    "legacy_route_cases": 264,
+    "qualified_survey_packs": [
+      "FS-023 CAH",
+      "FS-032 HHA",
+      "FS-021 hospice"
+    ],
+    "restrictions": [
+      "historical exact source groups, not current compliance",
+      "uncovered provider programs not classified as zero",
+      "no new source admission",
+      "remaining parity stays open"
+    ]
+  },
+  "home_survey_registry_candidate_20261210": {
+    "status": "SCOPED_RESTORED_QUALIFICATION_PENDING",
+    "baseline_commit": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "pr": 653,
+    "scope": "Unanimous published HHA/hospice projected registry ordinal with exact iQIES edition, state/type/CCN and typed verified same-edition return.",
+    "public_admission_changed": false,
+    "legacy_retirement_allowed": false
   }
 }
