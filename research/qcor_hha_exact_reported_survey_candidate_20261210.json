@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-10",
   "status": "CANDIDATE_ONLY_NO_DEPLOYMENT_OR_SOURCE_ADMISSION",
-  "app_base": "2dda840562791cd4624728df8faac046c86c2088",
+  "app_base": "25f7c38c43a9dda9d126ac82f09150de868b83f6",
   "verified_public_artifact": {
     "commit": "a6c7179c85553ee0afe2ff651859ff9393d2fd5c",
     "guard_run": 48487005234,
@@ -62,7 +62,7 @@
     "all unmodified sealed HHA shards rehashed",
     "production selector vs independent full population over admitted source, fail-closed parameter mutations"
   ],
-  "remaining": "Guarded prior release 48504461765, exact candidate restored/browser qualification, actual new candidate verification. Counts are source-local groups, not unique inspections, current certification, sanctions or outcomes.",
+  "remaining": "New exact restored and checkout browser evidence and guarded actual deployment; this is not public promotion. Counts are source-local groups, not unique inspections, current certification, sanctions or outcomes.",
   "exact_candidate_browser_preflight": {
     "sealed_runtime": {
       "commit": "2dda840562791cd4624728df8faac046c86c2088",
@@ -84,8 +84,20 @@
       "source_manifest_and_live_notice_shard_unchanged": true,
       "prior_profile_rejected_successor": true,
       "candidate_assets_and_tests_checked_locally": true,
-      "previous_exact_main_release_complete": false,
+      "previous_exact_main_release_complete": true,
       "promote": false
-    }
+    },
+    "prior_runtime_actual_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/643#issuecomment-7581484558",
+    "concurrent_main": "25f7c38c43a9dda9d126ac82f09150de868b83f6"
+  },
+  "restored_gate_failure_and_fix": {
+    "failed_run": 48514040897,
+    "failed_job": 149039337437,
+    "disposition": "FAILED_BEFORE_BROWSER_LEGACY_NODE_HARNESS_MISSING_NEW_ROUTE_CONTEXT",
+    "exact_previous_candidate": "647ec186f37ae257bf3800adb406d94c55b6c6f7",
+    "production_assets_changed": false,
+    "old_fixture_failure_reproduced_on_exact_candidate": true,
+    "legacy_and_candidate_fixture_pass_with_route_context": true,
+    "exact_retry_keeps_reporter_and_rejects_duplicate_keys_without_request": true
   }
 }
