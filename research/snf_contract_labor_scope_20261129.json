@@ -243,5 +243,43 @@
       "independent_readback": false,
       "next": "Qualify exact candidate; reconcile #645 full actual review; expected-head promotion; trusted private delivery and fresh readback; independently verify aggregate receipts; separately qualify public runtime."
     }
+  },
+  "actual_delivery_readback_20261210": {
+    "status": "EXACT_PRIVATE_DELIVERY_AND_FRESH_READBACK_VERIFIED_PUBLIC_SERVING_OPEN",
+    "commit": "f8c0407bbd19c7221c17baebab9884ff6366d49e",
+    "run": 48557718885,
+    "delivery_job": 149191490094,
+    "readback_job": 149191745777,
+    "reports": 13408,
+    "projection_bytes": 1804656,
+    "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+    "counts": {
+      "equal_positive_integer": 10003,
+      "puf_missing_archive_absent": 3405
+    },
+    "delivery_new_objects": 2,
+    "readback_new_objects": 0,
+    "readback_publisher_downloads": 0,
+    "aggregate_artifacts": [
+      {
+        "id": 16410039135,
+        "name": "snf-financial-private-readback-receipt",
+        "bytes": 669,
+        "sha256": "f393d333ad73e7dc170cd1953a76933aac949b1a18e49ced6ee25033614249a3",
+        "independently_rehashed": true,
+        "parsed_equals_trusted_log": true
+      },
+      {
+        "id": 16409979208,
+        "name": "snf-financial-private-delivery-receipt",
+        "bytes": 670,
+        "sha256": "b6b5a56690f1e81dbe97dfa2d3489bd1890526864776ba680df1e838d853eb0b",
+        "independently_rehashed": true,
+        "parsed_equals_trusted_log": true
+      }
+    ],
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "next": "Finish separate exact public runtime admission; until then use only synthetic fixtures. Then connect exact report/dossier/export by the unchanged five-field identity, preserve null and the CMS source definition, and verify browser output without broadening the monetary scope."
   }
 }
