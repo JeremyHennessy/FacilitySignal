@@ -114,5 +114,30 @@
       "candidate_scope": "Only exact public PUF Contract Labor field plus previously admitted report key, CCN/state and fiscal period; no raw archive output, other measures, personal fields, current spending, supplier or procurement inference. Source definition is adjusted historical specified contract personnel expense in dollars; preserve missingness. Field-specific admission decision, exact deterministic projection and authorized readback still required."
     },
     "next": "After current #642 exact guard closes, reconcile current queue and implement one narrow field-specific admission and PUF-derived projection candidate through existing private readback and public delivery gates; do not repeat the aggregate audit or move main during active release."
+  },
+  "field_use_decision_20261210": {
+    "status": "NARROW_PUF_FIELD_USE_SUPPORTED_PROJECTION_REHEARSAL_ONLY",
+    "publisher_version": "16af99d3-49cc-4845-8707-2f94542ddcb2",
+    "publisher_url": "https://data.cms.gov/sites/default/files/2026-10/0f2b9acd-7ed2-4984-b0d7-6ec003493c1c/CostReportsnf_Final_24.csv",
+    "publisher_bytes": 8490747,
+    "publisher_columns": 122,
+    "publisher_rows": 14587,
+    "license": "https://www.usa.gov/government-works",
+    "reuse": "https://data.cms.gov/about",
+    "dictionary": "https://www.cms.gov/files/document/r11p241i.pdf",
+    "dictionary_field": "S3-Part2-Line-14-Column-3",
+    "dictionary_page": 4,
+    "projection_rehearsal_allowed": true,
+    "public_serving_allowed": false,
+    "allowlist": [
+      "report_key",
+      "ccn",
+      "state",
+      "period_begin",
+      "period_end",
+      "contract_labor_usd"
+    ],
+    "limitations": "Institutional historical selected PUF only, exact cohort and reported adjusted specified contract personnel expense in USD. No private-only cells, raw reports, personal data, current spending, procurement intent or property maintenance inference. Preserve blank as null; reject unexpected value states. No global monetary attribution or source hold clearance.",
+    "next": "Run deterministic projection from retained exact PUF and capacity bytes; receipt only. After independent receipt and field-specific release review, use existing authorized delivery/readback and native qualification; never publish this rehearsal."
   }
 }
