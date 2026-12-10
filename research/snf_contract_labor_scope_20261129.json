@@ -183,5 +183,65 @@
       "public_serving": false,
       "next": "Independent exact field release decision, authorized immutable delivery/readback and native dossier/report/export after active release gate; no repeat rehearsal without new evidence objective."
     }
+  },
+  "delivery_scope_decision_20261210": {
+    "status": "SOURCE_USE_ADMITTED_NARROW_PUF_PROJECTION_DELIVERY_CANDIDATE_ONLY",
+    "review_date": "2026-12-10",
+    "publisher": "CMS",
+    "publisher_version": "16af99d3-49cc-4845-8707-2f94542ddcb2",
+    "source_sha256": "adcef64de8d15b772aa37ca03bba162e78f781d22198b8fbb478810685e6c05c",
+    "capacity_sha256": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+    "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+    "projection_bytes": 1804656,
+    "reports": 13408,
+    "counts": {
+      "equal_positive_integer": 10003,
+      "puf_missing_archive_absent": 3405
+    },
+    "allowlist": [
+      "report_key",
+      "ccn",
+      "state",
+      "period_begin",
+      "period_end",
+      "contract_labor_usd"
+    ],
+    "authority": [
+      "https://data.cms.gov/provider-compliance/cost-reports/skilled-nursing-facility-cost-report",
+      "https://data.cms.gov/about",
+      "https://data.cms.gov/sites/default/files/2023-12/Skilled%20Nursing%20Facility%20Cost%20Report%20Data%20Dictionary_508.pdf",
+      "https://www.cms.gov/files/document/r11p241i.pdf"
+    ],
+    "decision": "Field-specific source-use admission candidate: the exact published institutional FY2024 PUF field and five institutional report identity/period fields only. Publisher explicitly designates the dataset free public use and the dictionary names this exact worksheet coordinate. Prior exact private parity and deterministic rehearsal independently verified; no private-only value or raw report is authorized.",
+    "unit": "USD",
+    "grain": "one qualified historical institutional cost report",
+    "missing": "null; never zero or absence of contract labor",
+    "excluded": [
+      "private archive cells",
+      "all other monetary measures",
+      "personal data",
+      "current spending",
+      "property maintenance",
+      "vendor payments",
+      "purchasing intent",
+      "property ownership"
+    ],
+    "delivery_candidate_allowed": true,
+    "azure_delivery_verified": false,
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "next": "Bind this exact candidate to the existing immutable authorized Blob delivery and independent fresh readback, then separately admit the exact runtime and qualify native dossier/report/export. Do not output individual values from candidate CI or repeat aggregate-only rehearsal.",
+    "implementation_candidate": {
+      "status": "PRIVATE_IMMUTABLE_ADAPTER_AND_FRESH_READBACK_IMPLEMENTED_UNTESTED",
+      "workflow": ".github/workflows/hcris-capacity-candidate.yml",
+      "script": "scripts/deliver_snf_contract_labor.py",
+      "prior_candidate_verified": "cc9b42da1860b51e853a9557730839913e2d9cc1",
+      "prior_candidate_run": 48526930963,
+      "storage": "existing regulatory delivery prefix, exact projection digest, private JSON plus completion receipt",
+      "actual_writes": 0,
+      "public_serving": false,
+      "independent_readback": false,
+      "next": "Qualify exact candidate; reconcile #645 full actual review; expected-head promotion; trusted private delivery and fresh readback; independently verify aggregate receipts; separately qualify public runtime."
+    }
   }
 }
