@@ -1829,5 +1829,64 @@
     "publisher_downloads": 0,
     "scope": "Positive/missing/no cohort, wrong report, disabled activation, exact historical period and return, individual and combined/mixed portfolio CSV source parity. Aggregate-only receipt, disposable loopback runtime, no private artifacts. No synthetic substitute for real data.",
     "next": "After #652 actual acceptance, qualify exact candidate and reviewed main-only read-only real-data execution inside existing trusted Azure boundary; explicit public admission, guarded release and full actual checks remain separate."
+  },
+  "saved_survey_live_and_financial_harness_syntax_20261210": {
+    "status": "SAVED_SURVEY_LIVE_ACCEPTED_SCOPED_FINANCIAL_GENERAL_AND_SYNTAX_PASS_ACTUAL_OPEN",
+    "deployed_commit": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "guard": 48640092588,
+    "guard_jobs": [
+      149486966190,
+      149487216732,
+      149504918289,
+      149505253502
+    ],
+    "guard_conclusion": "success",
+    "acceptance_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/652#issuecomment-7600969110",
+    "recovery": "193a1d74f9a732b9869611a1e7b3ac5ecee32c8a",
+    "canonical_layout_checks": 3008,
+    "regulatory_checks": 91,
+    "legacy_screens": 264,
+    "manifest_count": 25,
+    "actual_artifact_id": 16456923160,
+    "actual_artifact_sha256": "b7ae00fe248cd7d1428a58b4deeaac66aa58724fb4219a311e30de67fc113e5b",
+    "evidence_review": "Reconciled all four job conclusions, raw actual live provenance and artifact digest with prior independent screenshot/CSV receipt. Did not independently repeat screenshot or artifact-byte inspection.",
+    "financial": {
+      "pr": 650,
+      "tested_head": "ed1f3926b74acd8bcc140c1a3a7124ca21d4060b",
+      "general_run": 48643167860,
+      "general_job": 149497983893,
+      "general_conclusion": "success",
+      "python_tests": 1498,
+      "harness_git_blob": "ec83bd1aae0151b9334373d7388f45e4964f6339",
+      "harness_sha256": "17dab7664d122c9a76a67a7df6537a8438e5bc155de877a9962cdb65db1a3165",
+      "local_tests": [
+        "exact Git blob hash",
+        "Python 3.13.5 py_compile",
+        "Python 3.12 ast grammar",
+        "CLI --help"
+      ],
+      "actual_private_browser_qualified": false,
+      "public_serving_allowed": false,
+      "native_accepted": false,
+      "blocker": "Existing trusted financial Azure jobs are main-push-only; this interface has no workflow dispatch or authorized private runtime staging access. Do not use public PR runner or rerun delivery as a substitute.",
+      "next": "Separately review/authorize exact read-only staging/browser execution within existing trusted Azure boundary; no public serving until explicit field-specific admission and guarded release."
+    },
+    "active_nonoverlapping_candidates": [
+      {
+        "pr": 653,
+        "head": "77bf915271e0a43c555db2384a1620b1ec962267",
+        "scope": "Exact HHA/hospice survey to registry navigation; hosted and restored qualification outstanding at PR description"
+      },
+      {
+        "pr": 654,
+        "head": "db84499c512f5af60092a393ca2b262b0a07799f",
+        "scope": "Saved-facility exact legal notices; hosted/restored qualification outstanding at PR description"
+      }
+    ],
+    "legacy_retirement_allowed": false,
+    "public_admission_changes": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "overall": "OPEN"
   }
 }
