@@ -124,7 +124,7 @@
     "publisher_rows": 14587,
     "license": "https://www.usa.gov/government-works",
     "reuse": "https://data.cms.gov/about",
-    "dictionary": "https://www.cms.gov/files/document/r11p241i.pdf",
+    "dictionary": "https://data.cms.gov/sites/default/files/2023-12/Skilled%20Nursing%20Facility%20Cost%20Report%20Data%20Dictionary_508.pdf",
     "dictionary_field": "S3-Part2-Line-14-Column-3",
     "dictionary_page": 4,
     "projection_rehearsal_allowed": true,
@@ -138,6 +138,7 @@
       "contract_labor_usd"
     ],
     "limitations": "Institutional historical selected PUF only, exact cohort and reported adjusted specified contract personnel expense in USD. No private-only cells, raw reports, personal data, current spending, procurement intent or property maintenance inference. Preserve blank as null; reject unexpected value states. No global monetary attribution or source hold clearance.",
-    "next": "Run deterministic projection from retained exact PUF and capacity bytes; receipt only. After independent receipt and field-specific release review, use existing authorized delivery/readback and native qualification; never publish this rehearsal."
+    "next": "Run deterministic projection from retained exact PUF and capacity bytes; receipt only. After independent receipt and field-specific release review, use existing authorized delivery/readback and native qualification; never publish this rehearsal.",
+    "form_instructions": "https://www.cms.gov/files/document/r11p241i.pdf"
   }
 }
