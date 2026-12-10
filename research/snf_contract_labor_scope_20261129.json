@@ -149,6 +149,39 @@
       "azure_writes": 0,
       "public_serving": false,
       "main_at_stage": "2dda840562791cd4624728df8faac046c86c2088"
+    },
+    "actual_rehearsal_receipt_20261210": {
+      "status": "EXACT_PUF_PROJECTION_REHEARSAL_VERIFIED",
+      "tested_commit": "0dfc544c3c4cb4528e7f3387b537beb708305260",
+      "run": 48506050583,
+      "job": 149012089065,
+      "artifact": 16383476222,
+      "artifact_bytes": 579,
+      "artifact_zip_sha256": "80a3c3677f9232e3d2634d6647b597b2b6169217ff9112d29c87df13bc81a351",
+      "artifact_independently_rehashed": true,
+      "receipt_parsed_and_log_matched": true,
+      "reports": 13408,
+      "counts": {
+        "equal_positive_integer": 10003,
+        "puf_missing_archive_absent": 3405,
+        "other_classified_states": 0
+      },
+      "projection_bytes": 1804656,
+      "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+      "source_sha256": "adcef64de8d15b772aa37ca03bba162e78f781d22198b8fbb478810685e6c05c",
+      "capacity_sha256": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+      "prior_private_artifact_independent_review": {
+        "run": 48479793559,
+        "artifact": 16370081130,
+        "bytes": 1319,
+        "sha256": "3ba924c2a992de77bddf39bb0ead288e3c0d9105c5b02a7c2c0757eacf33a0f8",
+        "parsed": true,
+        "matched": true
+      },
+      "individual_values_retained": false,
+      "azure_writes": 0,
+      "public_serving": false,
+      "next": "Independent exact field release decision, authorized immutable delivery/readback and native dossier/report/export after active release gate; no repeat rehearsal without new evidence objective."
     }
   }
 }
