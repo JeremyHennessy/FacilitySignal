@@ -3618,10 +3618,46 @@ try:
                 assert page.url==exact_opo_url
                 page.go_back();ready("certification-registry");page.go_forward();ready("opo-regulatory")
                 assert page.url==exact_opo_url
+
+                # Fresh browser-local pointer; exact source membership must be rechecked before opening.
+                sk="facilitysignal.product.qualified-opo-surveys.v1"
+                prior_bookmark=page.evaluate("k=>localStorage.getItem(k)",sk)
+                page.evaluate("k=>localStorage.removeItem(k)",sk)
+                exact_opo=page.locator("#opo-history[data-ready=true]")
+                save_opo=exact_opo.get_by_role("button",name="Save exact OPO survey",exact=True)
+                save_opo.press("Enter")
+                assert exact_opo.get_by_role("status").inner_text()=="Saved in this browser."
+                save_opo.press("Enter")
+                assert exact_opo.get_by_role("status").inner_text()=="Already saved in this browser."
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k))",sk)==[exact_opo_public]
+                exact_opo.get_by_role("link",name="View saved OPO surveys",exact=True).press("Enter")
+                ready("portfolio")
+                saved_opo=page.locator("#portfolio-opo-evidence")
+                saved_opo.get_by_role("link",name="Open exact survey 233731-H1",exact=True).wait_for()
+                assert saved_opo.locator("tbody tr").count()==1
+                bookmark_scroll=saved_opo.get_by_role("region",name="Saved exact OPO surveys",exact=True)
+                assert bookmark_scroll.get_attribute("tabindex")=="0"
+                if width==390:
+                    assert bookmark_scroll.evaluate("(el)=>el.scrollWidth>el.clientWidth && el.getBoundingClientRect().right<=390")
+                capture("saved-exact-opo-survey")
+                page.reload();ready("portfolio")
+                saved_opo.get_by_role("link",name="Open exact survey 233731-H1",exact=True).press("Enter");ready("opo-regulatory")
+                assert page.url==exact_opo_url and page.locator("#opo-results tbody td:first-child").all_text_contents()==["4","5","6"]
+                page.go_back();ready("portfolio")
+                saved_opo.get_by_role("button",name="Remove saved OPO survey 233731-H1 for 12P001",exact=True).press("Enter")
+                saved_opo.get_by_text("No exact OPO surveys saved in this browser.",exact=True).wait_for()
+                assert page.evaluate("k=>localStorage.getItem(k)",sk)=="[]"
+                page.evaluate("([k,v])=>localStorage.setItem(k,v)",[sk,'[{"ccn":"12P001"}]'])
+                page.reload();ready("portfolio")
+                assert saved_opo.get_by_text("Saved OPO surveys could not be verified. Nothing was changed.",exact=True).count()==1
+                assert saved_opo.get_by_role("link",name="Open exact survey 233731-H1",exact=True).count()==0
+                assert page.evaluate("k=>localStorage.getItem(k)",sk)=='[{"ccn":"12P001"}]'
+                page.evaluate("([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v)",[sk,prior_bookmark])
                 for malformed in (exact_opo_url+"&event=OTHER",BASE+"#opo-regulatory?"+urlencode({**exact_opo_public,"edition":"0"*64}),BASE+"#opo-regulatory?"+urlencode({**exact_opo_public,"date":"2026-07-02"})):
                     page.goto(malformed);ready("opo-regulatory")
                     assert page.locator("#opo-history[data-ready=invalid]").count()==1
                     assert page.locator("#opo-results").count()==0
+                    assert page.get_by_role("button",name="Save exact OPO survey",exact=True).count()==0
                 wrong_return=BASE+"#certification-registry?"+urlencode({"registry":"iqies","key":"12P001","return":"#opo-regulatory?"+urlencode({**exact_opo_public,"state":"FL"})})
                 page.goto(wrong_return);ready("certification-registry")
                 assert page.locator("#opo-history[data-ready=true]").get_by_role("link",name="Back to exact OPO survey",exact=True).count()==0

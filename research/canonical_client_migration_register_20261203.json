@@ -1141,5 +1141,19 @@
       "promotion_authorized": false
     },
     "overall": "OPEN"
+  },
+  "candidate_reconciliation_20261210_1935utc": {
+    "main": "193a1d74f9a732b9869611a1e7b3ac5ecee32c8a",
+    "guard": 48622760327,
+    "guard_state": "QUALIFY_PREPARE_DEPLOY_PASS_LIVE_ACTIVE_AT_OBSERVATION",
+    "recovery": "b277ad46936d0243ac1e2c765d5b4bb7f793056b",
+    "financial_prior_head": "498b7465b51d9cf740dbe2ce7f0998166a2a61db",
+    "financial_prior_general": 48616842594,
+    "financial_prior_general_status": "PASS",
+    "merged_product_js_sha256": "7dc5211654c249f7f49b00f9cab49636d6a6ec1cbcd08b5e1f0777e004586e9c",
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "private_runtime_qualified": false,
+    "overall": "OPEN"
   }
 }
