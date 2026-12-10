@@ -2997,6 +2997,28 @@ try:
             capture("hospital-finding-detail")
             event.scroll_into_view_if_needed();capture("hospital-finding-event")
             page.get_by_role("link",name="Back to matching QCOR records",exact=True).click();ready("hospital-regulatory")
+            if width in (390,1440):
+                page.get_by_role("link",name="Group by reported survey key",exact=True).click();ready("hospital-regulatory")
+                assert "qcor_view=survey" in page.url and "kind=tag" in page.url
+                region=page.get_by_role("region",name="Reported QCOR survey-key groups",exact=True)
+                expect(region).to_be_visible()
+                with page.expect_download() as dl:page.get_by_role("button",name="Export matching QCOR survey-key groups (CSV)",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:by_key=list(csv.DictReader(f))
+                assert by_key and len({(r["reported_survey_event_id"],r["reported_survey_date"]) for r in by_key})==len(by_key)
+                assert all(r["reported_ccn"]==qc and r["reported_state"]==qs and int(r["matching_tag_rows"])>0 and int(r["matching_memo_rows"])==0 for r in by_key)
+                expected_keys={}
+                for x in expected:
+                    if x[7]=="tag":
+                        key=(x[1],x[2]);count,least=expected_keys.get(key,(0,x[0]))
+                        expected_keys[key]=(count+1,min(least,x[0]))
+                assert {(r["reported_survey_event_id"],r["reported_survey_date"]):(int(r["matching_tag_rows"]),int(r["representative_matching_source_ordinal"])) for r in by_key}==expected_keys
+                capture("hospital-qcor-reported-survey-keys")
+                region.get_by_role("link").first.click();ready("hospital-finding")
+                expect(page.locator("#hospital-finding-event")).to_contain_text("Exact reported CCN, state, event ID and survey date")
+                page.get_by_role("link",name="Back to matching survey keys",exact=True).click();ready("hospital-regulatory")
+                assert "qcor_view=survey" in page.url and "kind=tag" in page.url
+                page.get_by_role("link",name="Show individual QCOR source rows",exact=True).click();ready("hospital-regulatory")
+
             assert page.locator('select[name=qcor_kind]').input_value()=="tag"
             assert page.locator("#hospital-qcor-results tbody tr").first.locator("td").first.inner_text()==selected_ordinal
             for qstate,qccn,qbucket,qrecord in (unmatched_qcor,ambiguous_qcor):
