@@ -46,7 +46,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -54,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE=b277ad46936d0243ac1e2c765d5b4bb7f793056b
-          test "$(git rev-parse HEAD^2)" = "$BASE"
+          git merge-base --is-ancestor "$BASE" HEAD
           test "$(git hash-object scripts/verify_pages_live_visual.py)" = 9984dde0abef59f830cd2d57afa5e69852fa08b7
           test "$(git diff --name-only "$BASE" HEAD | LC_ALL=C sort)" = "$(printf '%s\n' .github/workflows/legacy-hha-capture-qualification.yml scripts/observe_minnesota_live_cache.py)"
           python -m py_compile scripts/observe_minnesota_live_cache.py

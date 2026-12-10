@@ -49,11 +49,11 @@ def observe(browser, query, label, report):
     context=browser.new_context(viewport={"width":WIDTH,"height":900})
     page=context.new_page()
     seen=[];requested=[];errors=[];responses=[];extras=[];wire_redirects=[]
-    page.on("response",seen.append)
+    page.on("response",lambda response:seen.append(response))
     page.on("request",lambda req:requested.append(req.url))
     page.on("pageerror",lambda exc:errors.append(str(exc)))
     cdp=context.new_cdp_session(page); cdp.send("Network.enable")
-    cdp.on("Network.responseReceived",responses.append)
+    cdp.on("Network.responseReceived",lambda response:responses.append(response))
     cdp.on("Network.responseReceivedExtraInfo",lambda e:extras.append((e["requestId"],e["statusCode"])))
     cdp.on("Network.requestWillBeSent",lambda e:wire_redirects.append(e) if "redirectResponse" in e else None)
     cold={}
