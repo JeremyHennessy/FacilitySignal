@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 10 UTC — exact SNF contract labor cohort parity; #642 active release
+
+[Trusted private reconciliation 48479793559](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48479793559) all jobs PASS; 13,408 exact capacity report keys, 10,003 equal positive integer contract labor values, 3,405 missing/absent. [Receipt and limits](https://github.com/JeremyHennessy/FacilitySignal/pull/641#issuecomment-7577573088); individual values not retained, field admission and authorized delivery still OPEN. Follow the existing client guide/status and financial scope register for the narrow PUF-derived field decision. Preserve main `a6c7179c85553ee0afe2ff651859ff9393d2fd5c` during [#642 guard 48487005234](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48487005234); no actual acceptance claimed. All original regulatory/source and release safeguards unchanged. Overall OPEN.
+
 ## December 10 UTC — hospital survey groups accepted; historical price transparency brief candidate
 
 Exact deployed `5c2ccaaee77c992fe1eb083a5b395d93d5d6c90a` (#640) has passed the four-job [exact-main guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48467745369). [Independent actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/640#issuecomment-7576050127): 2,826 canonical layout and 91 regulatory checks across seven widths, 264 legacy screen records, 2,490 paired screenshots; all 50 differing pairs inspected. The 390/1440 survey-group images matched candidate and preparation, and four live CSVs were source-checked. Preserve the legacy painted-state discrepancy: actual 768 post-scroll source note/footer paint, while actual 390 post-scroll omits them; its unscrolled paired capture includes both. This does not close legacy parity or authorize retirement.
