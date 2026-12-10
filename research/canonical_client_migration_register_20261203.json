@@ -957,5 +957,33 @@
     "data_or_source_admission_change": false,
     "azure_writes": 0,
     "legacy_retirement_allowed": false
+  },
+  "standalone_hospital_live_and_survey_key_candidate_20261210": {
+    "status": "LIVE_ACCEPTED_SCOPED_WITH_NEXT_CANDIDATE",
+    "deployed_commit": "c8a1faa46836885c715331f2a2e6b34b5576a384",
+    "guard_run": 48452523849,
+    "guard_jobs": [
+      148832090921,
+      148832239518,
+      148843767326,
+      148844442556
+    ],
+    "scoped_browser_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/639#issuecomment-7572803294",
+    "independent_visual_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/639#issuecomment-7573334634",
+    "scoped_csv_rows": 11,
+    "actual_artifact_id": 16359898729,
+    "actual_artifact_sha256": "f3b30f6556737393df7f64c408644a4b4f2778fb1efa500559af09a2c5579b2d",
+    "canonical_layout_checks": 2812,
+    "regulatory_checks": 91,
+    "legacy_screen_records": 264,
+    "matched_png_names": 2488,
+    "changed_png_pairs_reviewed": 49,
+    "latest_768_post_scroll_note_and_footer_painted": true,
+    "legacy_historical_intermitttent_capture_retained": true,
+    "next_candidate": "product/hospital-qcor-event-navigation-20261210",
+    "next_candidate_status": "CANDIDATE_ONLY_NOT_DEPLOYED",
+    "source_admission_changes": 0,
+    "azure_writes": 0,
+    "legacy_retirement_allowed": false
   }
 }
