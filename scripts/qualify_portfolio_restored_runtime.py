@@ -259,7 +259,7 @@ HOME_SURVEY_REGISTRY_ASSETS={
     "product/index.html":"34422759c16bd0c5ab7456d7057d83789e69acaa810a426f29f2ab7f65d95d7e",
     "product/product.js":"7fec5e7cc50e1a6982b0bc36e872cdaace65b95623ef71b2967961c5d4a73d05",
 }
-HOME_SURVEY_REGISTRY_TEST_BLOB="d6e23e9d8f3f7e99c621f2e6cb35be4d46c55b0f"
+HOME_SURVEY_REGISTRY_TEST_BLOB="9a47fb38f86eaf0027b00a7f8395ca1e326e71ad"
 HOME_SURVEY_REGISTRY_ORACLE_BLOB="f59ac21b98c536f6f5b21c6edae7d7bf6c2dae78"
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False):
