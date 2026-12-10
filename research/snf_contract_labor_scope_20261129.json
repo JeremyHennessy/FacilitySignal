@@ -230,6 +230,18 @@
     "azure_delivery_verified": false,
     "public_serving_allowed": false,
     "native_accepted": false,
-    "next": "Bind this exact candidate to the existing immutable authorized Blob delivery and independent fresh readback, then separately admit the exact runtime and qualify native dossier/report/export. Do not output individual values from candidate CI or repeat aggregate-only rehearsal."
+    "next": "Bind this exact candidate to the existing immutable authorized Blob delivery and independent fresh readback, then separately admit the exact runtime and qualify native dossier/report/export. Do not output individual values from candidate CI or repeat aggregate-only rehearsal.",
+    "implementation_candidate": {
+      "status": "PRIVATE_IMMUTABLE_ADAPTER_AND_FRESH_READBACK_IMPLEMENTED_UNTESTED",
+      "workflow": ".github/workflows/hcris-capacity-candidate.yml",
+      "script": "scripts/deliver_snf_contract_labor.py",
+      "prior_candidate_verified": "cc9b42da1860b51e853a9557730839913e2d9cc1",
+      "prior_candidate_run": 48526930963,
+      "storage": "existing regulatory delivery prefix, exact projection digest, private JSON plus completion receipt",
+      "actual_writes": 0,
+      "public_serving": false,
+      "independent_readback": false,
+      "next": "Qualify exact candidate; reconcile #645 full actual review; expected-head promotion; trusted private delivery and fresh readback; independently verify aggregate receipts; separately qualify public runtime."
+    }
   }
 }
