@@ -3751,7 +3751,7 @@ try:
             page.get_by_role("link",name="Back to research",exact=True).click();ready("cah-regulatory")
             page.goto(BASE+"#cah-regulatory?"+urlencode({"state":cahunmatched[4],"q":str(cahunmatched[0]),"association":"no_ccn_candidate"}));ready("cah-regulatory")
             detail=page.locator("#cah-results")
-            assert detail.locator("tbody tr").count()==1 and detail.locator("tbody a").count()==0
+            assert detail.locator("tbody tr").count()==1 and detail.locator("tbody a[href^='#facility']").count()==0
             assert detail.get_by_text("No directory CCN candidate",exact=True).count()==1
             page.goto(BASE+"#cah-regulatory?"+urlencode({"state":cahunknown[4],"q":str(cahunknown[0]),"type":"unqualified_literal"}));ready("cah-regulatory")
             detail=page.locator("#cah-results");assert detail.locator("tbody tr").count()==1
@@ -3767,6 +3767,37 @@ try:
                 with open(dl.value.path(),newline="",encoding="utf-8") as f:national=list(csv.DictReader(f))
                 assert [int(x["source_ordinal"]) for x in national]==[x[0] for x in cahsort(cahrows)]
                 capture("cah-national")
+            if width in (390,1440):
+                cahexact=dict(state="AK",ccn="021301",event="PBIS21",date="2021-11-23",edition=cahmanifest["source"]["source_sha256"])
+                exact_url=BASE+"#cah-regulatory?"+urlencode(cahexact)
+                expected_exact=[x for x in cahrows if (x[4],x[1],x[2],x[3])==("AK","021301","PBIS21","2021-11-23")]
+                assert [x[0] for x in expected_exact]==list(range(238,248))
+                page.goto(BASE+"#cah-regulatory?"+urlencode({"state":"AK","q":"PBIS21"}));ready("cah-regulatory")
+                page.locator("#cah-results").get_by_role("link",name="Open reported CAH survey PBIS21 dated 2021-11-23",exact=True).first.press("Enter")
+                ready("cah-regulatory");assert page.url==exact_url
+                exact_cah=page.locator("#cah-history[data-ready=true]")
+                assert exact_cah.get_by_role("heading",name="Exact reported CAH survey",exact=True).count()==1
+                assert exact_cah.locator("#cah-results tbody td:first-child").all_text_contents()==[str(x[0]) for x in expected_exact]
+                assert exact_cah.locator("#cah-results tbody").get_by_text("Memo (not a citation)",exact=True).count()==1
+                with page.expect_download() as dlg:exact_cah.get_by_role("button",name="Export matching CAH observations",exact=True).click()
+                with open(dlg.value.path(),newline="",encoding="utf-8") as f:
+                    reader=csv.reader(f)
+                    assert next(reader)==["source_id","source_sha256","source_capture","prior_reduced_source_sha256",*cahmanifest["source"]["fields"]]
+                    assert list(reader)==[["FS-023",cahexact["edition"],cahmanifest["source"]["source_capture"],cahmanifest["source"]["prior_reduced_source_sha256"],*["" if v is None else str(v) for v in x]] for x in expected_exact]
+                exact_cah.locator("#cah-results .table-scroll").scroll_into_view_if_needed();capture("cah-exact-reported-survey")
+                exact_cah.get_by_role("link",name="Open linked hospital dossier",exact=True).press("Enter");ready("facility")
+                assert page.locator("#cah-history[data-ready=true]").get_by_role("link",name="Open a recent CAH survey group",exact=True).count()==1
+                page.get_by_role("link",name="Back to research",exact=True).press("Enter");ready("cah-regulatory");assert page.url==exact_url
+                page.go_back();ready("facility");page.go_forward();ready("cah-regulatory");assert page.url==exact_url
+                unmatched_exact={**cahexact,"ccn":"021303","event":"XLL011","date":"2018-09-19"}
+                page.goto(BASE+"#cah-regulatory?"+urlencode(unmatched_exact));ready("cah-regulatory")
+                assert page.locator("#cah-history[data-ready=true]").get_by_role("heading",name="Exact reported CAH survey",exact=True).count()==1
+                assert page.locator("#cah-history").get_by_role("link",name="Open linked hospital dossier",exact=True).count()==0
+                assert page.locator("#cah-results tbody a[href^='#facility']").count()==0
+                for bad in (exact_url+"&event=duplicate",BASE+"#cah-regulatory?"+urlencode({**cahexact,"edition":cahmanifest["source"]["prior_reduced_source_sha256"]}),BASE+"#cah-regulatory?"+urlencode({**cahexact,"date":"2021-11-24"})):
+                    page.goto(bad);ready("cah-regulatory")
+                    assert page.locator("#cah-history[data-ready=invalid]").count()==1
+                    assert page.locator("#cah-results").count()==0
             page.goto(BASE+"#cah-regulatory?state="+st);ready("cah-regulatory")
             pattern="**/web/cms-qcor-cah/shards/"+st+".json?*"
             page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
