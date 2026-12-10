@@ -1506,6 +1506,55 @@ try:
                 mixed=selected_keys[0]+"|"+":".join((hospital["source"],hospital["state"],hospital["ccn"]))
                 page.goto(BASE+"#compare?"+urlencode({"records":mixed,"briefs":"1"}));ready("error")
                 assert page.get_by_text("Combined nursing evidence requires only saved nursing records",exact=True).count()==1
+                page.goto(BASE+"#compare?"+urlencode({"records":mixed}));ready("compare")
+                mixed_compare_url=page.url
+                page.get_by_role("link",name="Open combined facility evidence report",exact=True).click();ready("compare")
+                mixed_report_url=page.url
+                assert page.get_by_role("heading",name="Combined facility evidence report",exact=True).count()==1
+                with page.expect_download() as dl:page.get_by_role("button",name="Download combined evidence CSV",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:mixed_rows=list(csv.DictReader(f))
+                assert {x["directory_source"]+":"+x["directory_state"]+":"+x["directory_ccn"] for x in mixed_rows}==set(mixed.split("|"))
+                assert [x for x in mixed_rows if x["directory_source"]=="nursing"]==[x for x in combined if x["directory_source"]+":"+x["directory_state"]+":"+x["directory_ccn"]==selected_keys[0]]
+                mixed_hospital_rows=[x for x in mixed_rows if x["directory_source"]=="hospital"]
+                assert all(x["provider_resolution"]=="Exact source record" and x["saved_edition"] for x in mixed_hospital_rows)
+                rating=next(x for x in mixed_hospital_rows if x["metric"]=="CMS overall hospital quality rating")
+                gen=ROOT/"web/cms-hospital-general/shards"/(hospital["state"]+".json")
+                if gen.is_file():
+                    raw=next(x for x in json.loads(gen.read_text())["rows"] if x[1]==hospital["ccn"])
+                    assert rating["value"]==raw[3][11] and rating["source_reference"].startswith(str(raw[0])+":")
+                    assert rating["evidence_state"]==("not_reported" if raw[3][11] in ("","Not Available") else "reported")
+                else:assert rating["evidence_state"]=="source_unavailable" and rating["value"]==""
+                hist=json.loads((ROOT/"web/hcris-capacity/hospital.json").read_text())["records"]
+                expected=[x for x in hist if x["ccn"]==hospital["ccn"] and x["state"]==hospital["state"]]
+                actual=[x for x in mixed_hospital_rows if x["evidence_section"]=="Historical cost-report capacity"]
+                if expected:
+                    assert {x["source_reference"]:(x["source_edition_or_fiscal_period"],x["value"]) for x in actual}=={x["report_key"]:(x["period_begin"]+" to "+x["period_end"],"" if x["measures"]["available_beds_at_period_end"] is None else str(x["measures"]["available_beds_at_period_end"])) for x in expected}
+                else:assert len(actual)==1 and actual[0]["evidence_state"]=="no_report_in_published_cohort"
+                assert any("EMTALA (overlaps hospital QCOR)" in x["metric"] for x in mixed_hospital_rows)
+                bucket=hospital["state"]+"-"+str(sum(map(ord,hospital["ccn"]))%8)
+                for pack,label in (("cms-qcor-hospital","Hospital QCOR"),("cms-qcor-emtala","EMTALA (overlaps hospital QCOR)")):
+                    row=next(x for x in mixed_hospital_rows if x["metric"]==label+" deficiency-tag rows")
+                    manifest=ROOT/"web"/pack/"manifest.json"
+                    shard=ROOT/"web"/pack/"shards"/(bucket+".json")
+                    if manifest.is_file():
+                        pin=json.loads(manifest.read_text())["shards"].get(bucket)
+                        if pin is None:expected_state,expected_value="no_retained_rows","0"
+                        elif shard.is_file():
+                            assert hashlib.sha256(shard.read_bytes()).hexdigest()==pin["sha256"]
+                            record=json.loads(shard.read_text())["records"].get(hospital["ccn"])
+                            if record is None:expected_state,expected_value="no_retained_rows","0"
+                            elif record["directory_sources"]!=["hospital"]:expected_state,expected_value="association_unresolved",""
+                            else:expected_state,expected_value="retained",str(sum(x[7]=="tag" for x in record["rows"]))
+                        else:expected_state,expected_value="source_unavailable",""
+                    else:expected_state,expected_value="source_unavailable",""
+                    assert (row["evidence_state"],row["value"])==(expected_state,expected_value),(pack,row,expected_state,expected_value)
+                capture("combined-mixed-provider-evidence-report")
+                page.get_by_role("link",name="Open provider dossier",exact=True).last.click();ready("facility")
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("compare")
+                assert page.url==mixed_report_url
+                page.get_by_role("link",name="Back to comparison",exact=True).click();ready("compare")
+                assert page.url==mixed_compare_url
+                assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
                 page.goto(compare_url);ready("compare")
             page.get_by_role("link",name="Back to portfolio",exact=True).click();ready("portfolio")
             assert portfolio.locator('select[name=source]').input_value()=="nursing"
