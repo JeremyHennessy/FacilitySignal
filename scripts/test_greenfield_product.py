@@ -571,6 +571,7 @@ try:
         cahunmatched=next(x for x in cahrows if x[12]=="no_ccn_candidate")
         cahunknown=next(x for x in cahrows if x[7]=="unqualified_literal")
         cah_checks=[]
+        saved_survey_checks=[]
 
 
         certroot=ROOT/"web/cms-certification"
@@ -3893,11 +3894,22 @@ try:
                     assert {(x["survey_event"],x["latest_qualified_reported_date"],x["reported_authority"]) for x in exported}=={x for x in groups if x[1]==date}
                     assert all(x["source_evidence_status"]=="qualified" and x["survey_source"]==sid and x["survey_source_sha256"]==edition and int(x["qualified_source_groups"])==len(groups) for x in exported)
                 sc.scroll_into_view_if_needed();capture("saved-historical-survey-comparison")
-                served=next(x["evidence_path"] for x in sc_export if x["directory_ccn"]=="021301")
-                sc.locator(f'a[href="{served}"]').press("Enter");ready("cah-regulatory")
-                assert page.url==BASE+served and page.get_by_role("heading",name="Exact reported CAH survey").count()==1
-                page.go_back();ready("compare");assert page.url==sc_url
-                sc.wait_for()
+                sc_route_checks=[]
+                sc_routes={"FS-023":("cah-regulatory","Exact reported CAH survey"),
+                           "FS-032":("hha-regulatory","Exact reported home health survey"),
+                           "FS-021":("hospice-regulatory","Exact reported hospice survey")}
+                for cc,(sid,edition,_) in sc_expected.items():
+                    served=next(x["evidence_path"] for x in sc_export if x["directory_ccn"]==cc)
+                    route,heading=sc_routes[sid]
+                    sc.locator(f'a[href="{served}"]').press("Enter");ready(route)
+                    assert page.url==BASE+served and page.get_by_role("heading",name=heading,exact=True).count()==1
+                    sc_route_checks.append({"source":sid,"ccn":cc,"edition":edition,"path":served})
+                    page.go_back();ready("compare");assert page.url==sc_url
+                    sc.wait_for()
+                saved_survey_checks.append({"width":width,"record_count":len(sc_rows),
+                    "qualified_programs":sorted(x[0] for x in sc_expected.values()),"unsupported_preserved":True,
+                    "latest_source_groups_and_csv_parity":True,"no_page_wide_overflow":True,
+                    "exact_keyboard_round_trips":sc_route_checks})
                 sc.get_by_role("link",name="Back to saved-record comparison",exact=True).press("Enter");ready("compare")
                 assert page.url==sc_compare
                 assert page.evaluate("k=>JSON.parse(localStorage.getItem(k))",sc_key)==sc_rows
@@ -4400,6 +4412,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
