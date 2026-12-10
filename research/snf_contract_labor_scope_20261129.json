@@ -428,5 +428,34 @@
     "native_accepted": false,
     "private_runtime_qualified": false,
     "overall": "OPEN"
+  },
+  "private_browser_execution_candidate_20261210_2035utc": {
+    "status": "PRIVATE_REAL_DATA_BROWSER_HARNESS_IMPLEMENTED_NOT_EXECUTED",
+    "prior_candidate": "7db93eced7829d9018071d51ea94f872c7cbb00e",
+    "observed_main": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "prior_recovery": "193a1d74f9a732b9869611a1e7b3ac5ecee32c8a",
+    "prior_guard": 48622760327,
+    "prior_guard_status": "PASS_SCOPED_ACTUAL_ACCEPTED",
+    "guard": 48640092588,
+    "guard_status": "qualify PASS, prepare active at observation; actual OPEN",
+    "candidate_js_sha256": "9bb826078af7436d88fb1c8ffcdf77ea928f27ba80758709794a0b330730e6c4",
+    "browser_script": "scripts/qualify_snf_financial_private_browser.py",
+    "browser_script_git_blob": "ec83bd1aae0151b9334373d7388f45e4964f6339",
+    "prior_general_run": 48630650418,
+    "prior_general_status": "PASS on pre-harness candidate",
+    "financial_hunks_preserved": 8,
+    "survey_comparison_hunks_preserved": 1,
+    "widths": [
+      390,
+      1440
+    ],
+    "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "actual_browser_qualified": false,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "scope": "Positive/missing/no cohort, wrong report, disabled activation, exact historical period and return, individual and combined/mixed portfolio CSV source parity. Aggregate-only receipt, disposable loopback runtime, no private artifacts. No synthetic substitute for real data.",
+    "next": "After #652 actual acceptance, qualify exact candidate and reviewed main-only read-only real-data execution inside existing trusted Azure boundary; explicit public admission, guarded release and full actual checks remain separate."
   }
 }

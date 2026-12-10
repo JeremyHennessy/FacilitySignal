@@ -3582,7 +3582,81 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false){
  notice.append(node("p","small",n(details.length)+(mixed?" selected saved hospital or nursing records; ":" selected saved nursing records; ")+n(sections.filter(s=>s.rows!==null).length)+" exact published records resolved."),button("Download combined evidence CSV",()=>csv(mixed?"facilitysignal-combined-facility-evidence.csv":"facilitysignal-combined-nursing-evidence.csv",exported),"secondary"),node("p","small","Import directory_ccn and source_reference as text in spreadsheets to preserve leading zeros."));
 }
 
-async function compare(p,signal,epoch){const selected=String(p.records||"").split("|"),list=saved();need(selected.length>=2&&selected.length<=4&&new Set(selected).size===selected.length&&selected.every(k=>list.some(r=>key(r)===k)),"Select two to four exact saved records");const chosen=selected.map(k=>list.find(r=>key(r)===k)),details=await resolvePortfolioEvidence(chosen,signal);if(epoch!==serial)return;if(p.briefs==="1"||p.briefs==="providers"){await portfolioNursingBrief(p,details,signal,epoch,p.briefs==="providers");return}const rows=details.map(x=>x.record);const matrix=[["Provider",...chosen.map(r=>r.name)],["Source category",...chosen.map(r=>sourceLabel(r.source))],["CCN",...chosen.map(r=>r.ccn)],["Published record resolution",...details.map(x=>x.resolution)],["Reported jurisdiction",...chosen.map(r=>r.state)],["Reported capacity",...rows.map(r=>r?sourcePins[r.source][5]?display(cap(r))+" "+sourcePins[r.source][5]:"Not applicable":"Unavailable")],["Edition",...rows.map(r=>r?r.release:"Unavailable")],["Historical health citation rows",...details.map(x=>citationDisplay(x.health))],["Health source edition",...details.map(x=>x.health.release||"Not applicable")],["Historical fire citation rows",...details.map(x=>citationDisplay(x.fire))],["Fire source edition",...details.map(x=>x.fire.release||"Not applicable")],["Cycle 1 fire deficiencies",...details.map(x=>x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value))],["Survey processing date",...details.map(x=>x.cycle.processing||"Not applicable")]];app.append(pagehead("Portfolio / compare","Compare exact source records","Different provider categories may use different units; no combined risk score or cross-category capacity sum."),panel("Comparison",table(["Evidence",...chosen.map(r=>r.ccn)],matrix),add(controls(),button("Export comparison",()=>csv("facilitysignal-comparison.csv",[["Evidence",...chosen.map(r=>r.ccn)],...matrix])),link("Back to portfolio",route("portfolio",portfolioOrigin(p)),"button secondary"),chosen.every(r=>r.source==="nursing")?link("Open combined nursing evidence report",route("compare",{...p,briefs:1}),"button secondary"):chosen.every(r=>["hospital","nursing"].includes(r.source))?link("Open combined facility evidence report",route("compare",{...p,briefs:"providers"}),"button secondary"):null,typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?link("Back to directory results",p.directory_return,"button secondary"):null,regulatoryComparisonReturn(p.regulatory_return)?link("Back to nursing regulatory results",regulatoryComparisonReturn(p.regulatory_return),"button secondary"):null)));await appendHistoricalComparison(p,details,signal,epoch);if(epoch===serial&&!signal.aborted)await appendSavedComparisonDateCoverage(details,p,signal,epoch)}
+// Cross-category survey comparison is opt-in and uses the established source-specific admission and exact selectors.
+const savedSurveyKinds=Object.freeze({
+ "home-health":{view:"hha-regulatory",source:"FS-032",label:"CMS home health (FS-032)",edition:hhaSurveySource,match:(x,r)=>x[27]===true&&x[4]===r.ccn&&x[1]===r.state,ref:hhaSurveyRowRef,manifest:hhaSurveyManifest,load:hhaSurveyShard},
+ "hospice":{view:"hospice-regulatory",source:"FS-021",label:"CMS hospice (FS-021)",edition:hospiceSurveySource,match:(x,r)=>x[28]===true&&x[4]===r.ccn&&x[1]===r.state,ref:hospiceSurveyRowRef,manifest:hospiceSurveyManifest,load:hospiceSurveyShard},
+ "hospital":{view:"cah-regulatory",source:"FS-023",label:"CMS critical access hospital (FS-023)",edition:cahSource,match:(x,r)=>x[1]===r.ccn&&x[4]===r.state&&x[12]==="one_exact_ccn_state_candidate"&&x[13]===r.state,ref:cahSurveyRowRef,manifest:cahManifest,load:(m,st,signal)=>cahLoadRows(m,[st],signal)}
+});
+const savedSurveyStatus={
+ not_applicable:"Not covered by these historical source packs",
+ directory_unavailable:"Provider directory unavailable",
+ directory_no_match:"No exact current provider-directory match",
+ source_unavailable:"Historical survey source unavailable",
+ jurisdiction_absent:"Jurisdiction not present in retained survey source",
+ no_record:"No matching retained observations",
+ no_exact_group:"Matching observations, but no qualified exact survey key",
+ qualified:"Exact historical survey groups"
+};
+function savedSurveyResult(record,rows,spec){
+ const matched=rows.filter(x=>spec.match(x,record)),groups=new Map();
+ for(const row of matched){
+  const p=spec.ref(row);
+  if(!p||p.state!==record.state||p.ccn!==record.ccn||p.edition!==spec.edition)continue;
+  const k=JSON.stringify([p.state,p.ccn,p.event,p.date,p.reporter??"",p.edition]);
+  if(!groups.has(k))groups.set(k,p);
+ }
+ const ordered=[...groups.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.event.localeCompare(b.event)||(a.reporter??"").localeCompare(b.reporter??""));
+ return {state:ordered.length?"qualified":matched.length?"no_exact_group":"no_record",
+         count:ordered.length||null,latest:ordered.length?ordered.filter(q=>q.date===ordered[0].date):[]};
+}
+async function loadSavedSurveyComparison(chosen,signal){
+ need(chosen.length>=2&&chosen.length<=4&&new Set(chosen.map(key)).size===chosen.length,"Invalid saved survey comparison scope");
+ const dirs=new Map(),manifests=new Map(),shards=new Map();
+ const once=(cache,k,load)=>{if(!cache.has(k))cache.set(k,Promise.resolve().then(load));return cache.get(k)};
+ return Promise.all(chosen.map(async saved=>{
+  const spec=Object.hasOwn(savedSurveyKinds,saved.source)?savedSurveyKinds[saved.source]:null,empty=(state)=>({saved,spec,state,count:null,latest:[]});
+  if(!spec)return empty("not_applicable");
+  let exactRecord;
+  try{
+   const records=await once(dirs,saved.source,()=>directory(saved.source,signal));
+   signal.throwIfAborted();
+   exactRecord=records.find(r=>key(r)===key(saved)&&r.release===sourcePins[saved.source][1]);
+  }catch{signal.throwIfAborted();return empty("directory_unavailable")}
+  if(!exactRecord)return empty("directory_no_match");
+  try{
+   const m=await once(manifests,spec.source,()=>spec.manifest(signal));
+   signal.throwIfAborted();
+   if(!Object.hasOwn(m.shards,exactRecord.state))return empty("jurisdiction_absent");
+   const rows=await once(shards,JSON.stringify([spec.source,exactRecord.state]),()=>spec.load(m,exactRecord.state,signal));
+   signal.throwIfAborted();
+   return {saved,spec,...savedSurveyResult(exactRecord,rows,spec)};
+  }catch{signal.throwIfAborted();return empty("source_unavailable")}
+ }));
+}
+async function savedSurveyComparisonPage(p,chosen,signal,epoch){
+ const back=Object.fromEntries(Object.entries(p).filter(([k])=>k!=="survey_review"));
+ app.append(pagehead("Portfolio / compare surveys","Compare reported survey evidence","Review exact retained home health, hospice and critical access hospital survey groups for up to four saved records. Historical source coverage is not a current inspection or compliance finding."));
+ const wait=node("p","loading","Checking source editions, jurisdictions and exact survey keys…");app.append(wait);
+ const rows=await loadSavedSurveyComparison(chosen,signal);
+ if(epoch!==serial||signal.aborted)return;
+ const mklink=(x,q)=>link(q.event+(q.reporter?" · "+q.reporter:""),route(x.spec.view,q));
+ const records=table(["Saved provider","Reported state","Source","Evidence status","Exact source groups","Latest qualified reported date","Open every group on that date"],rows.map(x=>[
+  providerLink(x.saved),x.saved.state,x.spec?.label??"Not applicable",savedSurveyStatus[x.state],
+  x.count===null?"Unavailable":n(x.count),x.latest[0]?.date??"Unavailable",
+  x.latest.length?add(controls(),...x.latest.map(q=>mklink(x,q))):"Unavailable"
+ ]));records.setAttribute("role","region");records.setAttribute("aria-label","Historical survey comparison");records.tabIndex=0;
+ const fields=["directory_source","directory_ccn","reported_state","survey_source","survey_source_sha256","source_evidence_status","qualified_source_groups","latest_qualified_reported_date","survey_event","reported_authority","evidence_path"];
+ const values=rows.flatMap(x=>x.latest.length?x.latest.map(q=>[x.saved.source,x.saved.ccn,x.saved.state,x.spec.source,x.spec.edition,x.state,x.count,q.date,q.event,q.reporter||"",route(x.spec.view,q)]):
+  [[x.saved.source,x.saved.ccn,x.saved.state,x.spec?.source||"",x.spec?.edition||"",x.state,null,"","","",""]]);
+ const section=panel("Exact published survey evidence",node("p","small","On a narrow screen, scroll within the table to reach the survey links."),records,add(controls(),
+  button("Export historical survey comparison",()=>csv("facilitysignal-historical-survey-comparison.csv",[fields,...values]),"secondary"),
+  link("Back to saved-record comparison",route("compare",back),"button secondary")),
+  node("p","small","Counts refer to distinct exact keys within each source edition. Do not add them across programs or read missing matches as zero findings. Tied dates retain every qualified group and published authority."));
+ section.id="saved-survey-comparison";section.dataset.ready="true";wait.replaceWith(section)
+}
+
+async function compare(p,signal,epoch){const selected=String(p.records||"").split("|"),list=saved();need(selected.length>=2&&selected.length<=4&&new Set(selected).size===selected.length&&selected.every(k=>list.some(r=>key(r)===k)),"Select two to four exact saved records");const chosen=selected.map(k=>list.find(r=>key(r)===k));if(p.survey_review==="1"){await savedSurveyComparisonPage(p,chosen,signal,epoch);return}const details=await resolvePortfolioEvidence(chosen,signal);if(epoch!==serial)return;if(p.briefs==="1"||p.briefs==="providers"){await portfolioNursingBrief(p,details,signal,epoch,p.briefs==="providers");return}const rows=details.map(x=>x.record);const matrix=[["Provider",...chosen.map(r=>r.name)],["Source category",...chosen.map(r=>sourceLabel(r.source))],["CCN",...chosen.map(r=>r.ccn)],["Published record resolution",...details.map(x=>x.resolution)],["Reported jurisdiction",...chosen.map(r=>r.state)],["Reported capacity",...rows.map(r=>r?sourcePins[r.source][5]?display(cap(r))+" "+sourcePins[r.source][5]:"Not applicable":"Unavailable")],["Edition",...rows.map(r=>r?r.release:"Unavailable")],["Historical health citation rows",...details.map(x=>citationDisplay(x.health))],["Health source edition",...details.map(x=>x.health.release||"Not applicable")],["Historical fire citation rows",...details.map(x=>citationDisplay(x.fire))],["Fire source edition",...details.map(x=>x.fire.release||"Not applicable")],["Cycle 1 fire deficiencies",...details.map(x=>x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value))],["Survey processing date",...details.map(x=>x.cycle.processing||"Not applicable")]];app.append(pagehead("Portfolio / compare","Compare exact source records","Different provider categories may use different units; no combined risk score or cross-category capacity sum."),panel("Comparison",table(["Evidence",...chosen.map(r=>r.ccn)],matrix),add(controls(),button("Export comparison",()=>csv("facilitysignal-comparison.csv",[["Evidence",...chosen.map(r=>r.ccn)],...matrix])),link("Back to portfolio",route("portfolio",portfolioOrigin(p)),"button secondary"),chosen.some(r=>Object.hasOwn(savedSurveyKinds,r.source))?link("Compare historical survey evidence",route("compare",{...p,survey_review:1}),"button secondary"):null,chosen.every(r=>r.source==="nursing")?link("Open combined nursing evidence report",route("compare",{...p,briefs:1}),"button secondary"):chosen.every(r=>["hospital","nursing"].includes(r.source))?link("Open combined facility evidence report",route("compare",{...p,briefs:"providers"}),"button secondary"):null,typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?link("Back to directory results",p.directory_return,"button secondary"):null,regulatoryComparisonReturn(p.regulatory_return)?link("Back to nursing regulatory results",regulatoryComparisonReturn(p.regulatory_return),"button secondary"):null)));await appendHistoricalComparison(p,details,signal,epoch);if(epoch===serial&&!signal.aborted)await appendSavedComparisonDateCoverage(details,p,signal,epoch)}
 
 // Source register is an immutable metadata projection, never a private row fetch.
 const registerPin="80013fecb65173073613ee6480d42dc07b685e3df1a25e7f395ce14eef0d685e";
