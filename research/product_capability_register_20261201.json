@@ -1720,5 +1720,71 @@
     "financial_public_serving": false,
     "financial_native_accepted": false,
     "next": "Target unchanged hosted Minnesota asset proof, preserve gate; trusted financial stage actual data with aggregate-only receipt; coordinate existing drafts."
+  },
+  "opo_composite_actual_and_financial_runner_dependency_20261210": {
+    "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE_ORIGINAL_GUARD_FAILED",
+    "deployed": "b277ad46936d0243ac1e2c765d5b4bb7f793056b",
+    "original_guard": 48592769564,
+    "original_live_job": 149346814719,
+    "original_guard_conclusion": "failure",
+    "original_failed_artifact": 16432388561,
+    "canonical_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "canonical_layout_checks": 2980,
+    "regulatory_checks": 91,
+    "manifest_count": 25,
+    "legacy_replay": 48612446204,
+    "legacy_job": 149388161023,
+    "legacy_replay_conclusion": "success",
+    "legacy_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "legacy_screens": 264,
+    "legacy_artifact": {
+      "id": 16436502157,
+      "bytes": 88805598,
+      "sha256": "174e64c8f9db683f63180b03b6629e9ce5f108f901c8a56e0161c8db7ad9ba85",
+      "paired_pngs": 756,
+      "identical_pngs": 744,
+      "changed_reviewed": 12,
+      "independent_rehash_and_visual_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/649#issuecomment-7596143419"
+    },
+    "independent_this_run": "Reconciled live and replay job conclusions, artifact metadata and raw replay log. Eight Minnesota ordinary/UTM width packets, 32 GET browser responses 200, all PASS, no redirect or service worker, 25 manifests before and after. Relied on recorded independent artifact inspection; did not rehash or view ZIP this run.",
+    "original_cause": "UNKNOWN; no observed 304 in replay; no production defect established",
+    "recovery": "34a79696fb09540cbc1e054996d9bddc3baa88c2",
+    "receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/649#issuecomment-7596143419",
+    "legacy_retirement_allowed": false,
+    "public_admission_changes": 0,
+    "azure_writes": 0,
+    "financial": {
+      "pr": 650,
+      "tested_head": "018cde74c6f7d90cf3021b764ccbc9955380862b",
+      "general_run": 48606460031,
+      "general_conclusion": "success",
+      "public_serving": false,
+      "native_accepted": false,
+      "blocker": "Existing trusted financial jobs are main-push-only; PR restored-runtime workflow is public artifact only, not authorized private Azure staging. No authorized private runner invocation available in this session; do not rerun delivery or pass private data to PR artifacts.",
+      "next": "Use existing authorized main-only Azure execution boundary for separately reviewed read-only staging and native browser validation; no private credentials in PR, no new delivery or publisher acquisition, aggregate-only receipt. Then explicit public-serving decision and guarded release."
+    },
+    "bookmark": {
+      "pr": 651,
+      "head": "220815edce70ee5cefcde42392cf82aa12dbd4c7",
+      "general": 48616045787,
+      "checkout": 48616046285,
+      "restored": 48616045880,
+      "status": "GENERAL_PASS_CHECKOUT_AND_RESTORED_ACTIVE_AT_OBSERVATION",
+      "promotion_authorized": false
+    },
+    "overall": "OPEN"
   }
 }
