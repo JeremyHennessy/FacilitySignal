@@ -1,7 +1,8 @@
 import json
+import hashlib
 import unittest
 from decimal import Decimal
-from scripts.qualify_snf_contract_labor_projection import project
+from scripts.qualify_snf_contract_labor_projection import project, validate_delivery_bytes
 
 class ProjectionTest(unittest.TestCase):
     def setUp(self):
@@ -40,3 +41,26 @@ class ProjectionTest(unittest.TestCase):
         self.expected["counts"]["equal_positive_integer"] = 2
         with self.assertRaises(ValueError):
             project(self.pack, self.identity, self.numeric, self.expected)
+
+    def test_delivery_readback_requires_exact_bytes_and_cohort(self):
+        raw = project(self.pack, self.identity, self.numeric, self.expected)
+        pin = {"projection_bytes": len(raw), "projection_sha256": hashlib.sha256(raw).hexdigest(),
+               "reports": 2, "counts": self.expected["counts"]}
+        self.assertEqual(validate_delivery_bytes(raw, self.pack, pin)["reports"], 2)
+        with self.assertRaises(ValueError):
+            validate_delivery_bytes(raw + b" ", self.pack, pin)
+        self.pack["records"][0]["ccn"] = "099999"
+        with self.assertRaises(ValueError):
+            validate_delivery_bytes(raw, self.pack, pin)
+
+    def test_delivery_rejects_scope_and_value_drift_even_with_new_hash(self):
+        raw = project(self.pack, self.identity, self.numeric, self.expected)
+        for field, value in [("private_extra", 1), ("contract_labor_usd", True),
+                             ("contract_labor_usd", 0), ("contract_labor_usd", 1.5)]:
+            pack = json.loads(raw)
+            pack["records"][0][field] = value
+            changed = (json.dumps(pack, sort_keys=True, separators=(",", ":")) + "\n").encode()
+            pin = {"projection_bytes": len(changed), "projection_sha256": hashlib.sha256(changed).hexdigest(),
+                   "reports": 2, "counts": self.expected["counts"]}
+            with self.assertRaises(ValueError):
+                validate_delivery_bytes(changed, self.pack, pin)
