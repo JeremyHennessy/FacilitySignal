@@ -1548,6 +1548,14 @@ try:
                         else:expected_state,expected_value="source_unavailable",""
                     else:expected_state,expected_value="source_unavailable",""
                     assert (row["evidence_state"],row["value"])==(expected_state,expected_value),(pack,row,expected_state,expected_value)
+                if gen.is_file():
+                    for kind in ("tag","memo"):
+                        link_row=next(x for x in mixed_hospital_rows if x["source_reference"]=="row_kind="+kind and x["metric"].startswith("Hospital QCOR"))
+                        if link_row["evidence_state"]=="retained":
+                            assert "qcor_view=survey" in link_row["facilitysignal_url"] and "kind="+kind in link_row["facilitysignal_url"]
+                    latest_link=next(x for x in mixed_hospital_rows if x["metric"]=="Most recent retained hospital QCOR survey date")
+                    if latest_link["evidence_state"]=="reported":
+                        assert "#hospital-finding?" in latest_link["facilitysignal_url"] and "ordinal=" in latest_link["facilitysignal_url"]
                 capture("combined-mixed-provider-evidence-report")
                 if width in (390,1440):
                     page.get_by_role("link",name="Open individual hospital evidence brief",exact=True).click();ready("hospital-brief")

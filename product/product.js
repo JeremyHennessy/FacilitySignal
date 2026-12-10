@@ -3191,12 +3191,14 @@ function hospitalBriefRows(r,qcor,emtala,general,reports){
   const record=e?.record,raw=record?.directory_sources.length===1&&record.directory_sources[0]===r.source?record.rows:null;
   const state=!e?"source_unavailable":record&&!raw?"association_unresolved":!record?"no_retained_rows":"retained";
   const association=state==="association_unresolved"?"Ambiguous directory association; no facility count inferred":state==="source_unavailable"?"Source unavailable; no association inferred":state==="no_retained_rows"?"No retained exact CCN/state observation; no compliance inference":"Exact reported CCN and state; source-scoped historical evidence, not a compliance determination";
-  const href=route(view,{ccn:r.ccn,state:r.state});
-  put("Historical regulatory evidence",label+" deficiency-tag rows",raw?raw.filter(x=>x[7]==="tag").length:state==="no_retained_rows"?0:null,"source rows",state,capture,source,sha,association,"row_kind=tag",href);
-  if(view==="hospital-regulatory"){
-   put("Historical regulatory evidence",label+" memo rows",raw?raw.filter(x=>x[7]==="memo").length:state==="no_retained_rows"?0:null,"source rows",state,capture,source,sha,association,"row_kind=memo",href);
-   const latest=raw?.reduce((best,x)=>fiscalDate(x[2])&&(!best||x[2]>best)?x[2]:best,null)??null;
-   put("Historical regulatory evidence","Most recent retained hospital QCOR survey date",latest,"source date",raw?(latest?"reported":"date_not_reported"):state,capture,source,sha,association,"survey_date",href);
+  const params={ccn:r.ccn,state:r.state},href=route(view,params),hospital=view==="hospital-regulatory";
+  const groupHref=kind=>route(view,{...params,kind,qcor_view:"survey"});
+  put("Historical regulatory evidence",label+" deficiency-tag rows",raw?raw.filter(x=>x[7]==="tag").length:state==="no_retained_rows"?0:null,"source rows",state,capture,source,sha,association,"row_kind=tag",hospital&&raw?groupHref("tag"):href);
+  if(hospital){
+   put("Historical regulatory evidence",label+" memo rows",raw?raw.filter(x=>x[7]==="memo").length:state==="no_retained_rows"?0:null,"source rows",state,capture,source,sha,association,"row_kind=memo",raw?groupHref("memo"):href);
+   const latest=raw?.reduce((best,x)=>fiscalDate(x[2])&&(!best||x[2]>best[2]||x[2]===best[2]&&x[0]<best[0])?x:best,null)??null;
+   const latestHref=latest?route("hospital-finding",{...params,ordinal:latest[0],qcor_view:"survey"}):href;
+   put("Historical regulatory evidence","Most recent retained hospital QCOR survey date",latest?.[2]??null,"source date",raw?(latest?"reported":"date_not_reported"):state,capture,source,sha,association,"survey_date",latestHref);
   }
  }
  for(const [i,label,unit] of [[7,"Hospital type","reported classification"],[8,"Reported hospital ownership","reported institutional classification"],[9,"Emergency services","reported service"],[10,"Birthing-Friendly designation","reported designation"],[11,"CMS overall hospital quality rating","CMS stars"],[12,"CMS rating footnote","publisher code"]]){
