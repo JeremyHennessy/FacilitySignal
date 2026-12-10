@@ -3020,8 +3020,15 @@ try:
                         key=(x[1],x[2]);count,least=expected_keys.get(key,(0,x[0]))
                         expected_keys[key]=(count+1,min(least,x[0]))
                 assert {(r["reported_survey_event_id"],r["reported_survey_date"]):(int(r["matching_tag_rows"]),int(r["representative_matching_source_ordinal"])) for r in by_key}==expected_keys
+                group_link=region.get_by_role("link").first
+                assert group_link.evaluate("""link => {
+                    const frame=link.closest('.table-scroll');
+                    if(!frame||link.closest('td')?.cellIndex!==0||frame.scrollLeft!==0)return false;
+                    const a=link.getBoundingClientRect(),f=frame.getBoundingClientRect();
+                    return a.left>=f.left&&a.right<=f.right+1;
+                }"""), "primary survey-key link is visible before horizontal scrolling"
                 capture("hospital-qcor-reported-survey-keys")
-                region.get_by_role("link").first.click();ready("hospital-finding")
+                group_link.click();ready("hospital-finding")
                 expect(page.locator("#hospital-finding-event")).to_contain_text("Exact reported CCN, state, event ID and survey date")
                 page.get_by_role("link",name="Back to matching survey keys",exact=True).click();ready("hospital-regulatory")
                 assert "qcor_view=survey" in page.url and "kind=tag" in page.url

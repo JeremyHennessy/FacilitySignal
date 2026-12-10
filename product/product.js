@@ -1200,7 +1200,11 @@ function renderHospitalQcor(sec,ccn,state,record,m,source,initial={}){
     ["reported_ccn","reported_state","source_id","source_sha256","source_capture","directory_association","reported_survey_event_id","reported_survey_date","matching_tag_rows","matching_memo_rows","representative_matching_source_ordinal","facilitysignal_url"],
     ...groups.map(g=>[ccn,state,"FS-020",hospitalQcorSource,m.source.source_capture,association,g.event,g.date,g.tags,g.memos,g.ordinal,new URL(groupHref(g),location.href).href])]),"secondary");
    out.disabled=!groups.length;
-   detail.replaceChildren(node("p","notice",n(groups.length)+" distinct reported survey keys across "+n(matches.length-ungrouped)+" matching QCOR source rows. "+n(ungrouped)+" matching rows lack a qualified key."),node("p","small","A key is the exact reported survey ID and date within this source. It is not a unique inspection. Counts reflect the current row filter; each link opens all retained rows for that key."),add(controls(),out),groups.length?namedTable("hospital-qcor-survey-groups","Reported QCOR survey-key groups",["Reported survey date","Source event ID","Matching tag rows","Matching memo rows","Full source key"],groups.slice((page-1)*25,page*25).map(g=>[g.date,g.event,n(g.tags),n(g.memos),link("Open survey key "+g.event+" · "+g.date,groupHref(g))])):node("p","notice","No qualified survey keys match these filters."),pager);
+   const groupedRows=matches.length-ungrouped;
+   const groupCount=n(groups.length)+" reported survey "+(groups.length===1?"key":"keys");
+   const rowCount=n(groupedRows)+" matching QCOR source "+(groupedRows===1?"row":"rows");
+   const ungroupedNote=ungrouped===1?"1 matching row lacks a qualified key.":n(ungrouped)+" matching rows lack a qualified key.";
+   detail.replaceChildren(node("p","notice",groupCount+" across "+rowCount+". "+ungroupedNote),node("p","small","A key combines the reported survey ID and date. It is not a unique inspection. Counts reflect the current filter; open a key to see all its retained source rows."),add(controls(),out),groups.length?namedTable("hospital-qcor-survey-groups","Reported QCOR survey-key groups",["Reported survey key (ID · date)","Matching tag rows","Matching memo rows"],groups.slice((page-1)*25,page*25).map(g=>[link(g.event+" · "+g.date,groupHref(g)),n(g.tags),n(g.memos)])):node("p","notice","No qualified survey keys match these filters."),pager);
    return
   }
   const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(Math.max(1,page),pages);

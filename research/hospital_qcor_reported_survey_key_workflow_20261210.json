@@ -26,7 +26,7 @@
     "Survey keys are not unique inspections and no overlap with other source families is added or inferred."
   ],
   "qualification_preparation": {
-    "status": "EXACT_OVERLAY_TESTED_BROWSER_NOT_RUN",
+    "status": "EXACT_BASE_RETAINED; MOBILE_CORRECTION_STAMPED; HOSTED_REQUALIFICATION_PENDING",
     "guard_run": "48452523849",
     "pages_artifact": 16357539285,
     "base_commit": "c8a1faa46836885c715331f2a2e6b34b5576a384",
@@ -36,7 +36,14 @@
       "product/index.html",
       "product/product.js"
     ],
-    "isolated_test_git_blob": "6f76e7def8f511f2cc890b2b9c84e128dab7cef6",
-    "admission": "Do not open the qualification PR or change main until preceding exact guard and independent actual visual acceptance are complete."
+    "isolated_test_git_blob": "691a34c99282062fa499587ee80d40a6fd309cb4",
+    "admission": "Parent scoped release independently accepted. Do not merge this correction until the new head passes browser qualification and independent rendered mobile/desktop review."
+  },
+  "candidate_visual_correction": {
+    "prior_reviewed_reject": "8cef58fc9767f3bb379fd3c25ff8620780531698",
+    "mobile_artifact": 16362306536,
+    "mobile_png_sha256": "276ce9473c1f883ac7606471bdcc5a361fef97ea17ab82c4a21ebf187eab2332",
+    "observation": "At 390px the per-key drill-down was entirely beyond the initial horizontal table viewport. The key is now the first linked cell; no data, CSS, route, or CSV schema change.",
+    "acceptance": "The actual 390px and 1440px Playwright tests verify the entire exact source link is inside the initial table viewport before clicking; rerun general and restored profiles."
   }
 }
