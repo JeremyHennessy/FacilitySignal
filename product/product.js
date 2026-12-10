@@ -2022,29 +2022,45 @@ async function publicNoticeIndex(signal){
  need(parity(counts,publicNoticeAssocCounts)&&parity(counts,s.association_states)&&parity(actions,s.action_counts)&&parity(types,s.provider_type_counts)&&parity(states,s.jurisdiction_counts)&&parity(shapes,s.identifier_shape_counts)&&parity(registries,s.registry_candidate_mentions)&&parity(directories,s.directory_candidate_mentions)&&regKeys.size===313&&dirKeys.size===109&&s.distinct_registry_candidate_ordinals===313&&s.distinct_directory_candidates===109&&unknown===1&&s.unresolved_action_rows===1&&s.withheld_identifier_rows===48&&s.source_observations===382&&s.provider_names_retained===0&&s.document_downloads===0&&s.confirmed_property_links===0,"Public notice population mismatch");
  return {m,rows:sh.rows}
 }
+function selectPublicNoticeScope(rows,p,params){
+ if(params.getAll("row").length>1||params.getAll("state").length>1)return null;
+ if(p.row===undefined)return rows;
+ if(typeof p.row!=="string"||!/^[1-9][0-9]{0,2}$/.test(p.row))return null;
+ const row=rows[Number(p.row)-1];
+ return row&&String(row[0])===p.row&&(p.state===undefined||p.state===row[3])?[row]:null;
+}
 function renderPublicNotices(sec,rows,m,r=null,p={}){
  const f=add(node("form","filterbar"),field("Exact source row or qualified registry identifier","pn_q"),field("Notice year","pn_year","all",[["all","All years"],["2025","2025"],["2026","2026"]]),field("Reported jurisdiction","pn_state",p.state||"all",[["all","All jurisdictions"],["missing","Not reported"],...Object.keys(m.summary.jurisdiction_counts).filter(x=>x!=="missing").map(x=>[x,x])]),field("Qualified action","pn_action","all",[["all","All actions"],["unresolved","Unresolved action"],...Object.keys(m.summary.action_counts).map(x=>[x,x])]),field("Candidate association","pn_link","all",[["all","All association states"],...Object.entries(publicNoticeStates)]),node("button",null,"Apply legal notice filters"));
  const detail=node("div","panel");detail.id="public-notice-results";detail.setAttribute("aria-live","polite");let page=1;
  const regLink=x=>x[7]?link(certificationSources[x[7][0]][0]+" · "+x[7][2],route("certification-registry",{registry:x[7][0],key:x[7][2]})):"Identifier withheld / unresolved";
- const dirLink=x=>x[8]?link(sourceLabel(x[8][0])+" · "+x[8][2],route("facility",{source:x[8][0],state:x[8][1],ccn:x[8][2],return:route("public-notices")})):"No qualified directory candidate";
+ const detailLink=x=>{const a=link(String(x[0]),route("public-notices",{row:x[0]}));a.setAttribute("aria-label","Open CMS notice row "+x[0]);return a};
+ const dirLink=x=>x[8]?link(sourceLabel(x[8][0])+" · "+x[8][2],route("facility",{source:x[8][0],state:x[8][1],ccn:x[8][2],return:route("public-notices",{row:x[0]})})):"No qualified directory candidate";
  function draw(){
   const v=new FormData(f),q=String(v.get("pn_q")||"").trim().toUpperCase(),y=v.get("pn_year"),st=v.get("pn_state"),a=v.get("pn_action"),l=v.get("pn_link");
   const matches=rows.filter(x=>(!q||String(x[0])===q||x[7]?.[2]===q)&&(y==="all"||x[1].startsWith(y+"-"))&&(st==="all"||st===(x[3]??"missing"))&&(a==="all"||a===(x[4]??"unresolved"))&&(l==="all"||l===x[6]));
   const out=button("Export matching legal notices",()=>csv("facilitysignal-public-legal-notices.csv",[["source_id","source_sha256",...publicNoticeFields],...matches.map(x=>["FS-181",publicNoticeSource,...x.slice(0,7),JSON.stringify(x[7]),JSON.stringify(x[8])])]),"secondary");out.disabled=!matches.length;
   const max=Math.max(1,Math.ceil(matches.length/25));page=Math.max(1,Math.min(max,page));const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+max));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<max)pager.append(button("Next",()=>{page++;draw()},"secondary"));
-  const show=matches.slice((page-1)*25,page*25).map(x=>[x[0],x[1],x[2],x[3]??"Not reported",x[4]??"Unresolved action",publicNoticeStates[x[6]],regLink(x),dirLink(x)]);
+  const show=matches.slice((page-1)*25,page*25).map(x=>[p.row?x[0]:detailLink(x),x[1],x[2],x[3]??"Not reported",x[4]??"Unresolved action",publicNoticeStates[x[6]],regLink(x),dirLink(x)]);
   detail.replaceChildren(node("p","notice",n(matches.length)+" matching historical notice observations."),add(controls(),out),show.length?table(["Source row","Notice date","Reported provider type","Reported jurisdiction","Qualified action","Association state","Registry candidate","Directory candidate"],show):node("p","notice","No notice observations match this scope; not evidence of compliance."),pager)
  }
  f.addEventListener("submit",e=>{e.preventDefault();page=1;draw()});
  sec.replaceChildren(node("h2",null,publicNoticeTitle),publicNoticeLimit(),facts([["Source capture",m.source.source_capture.slice(0,10)],["Notice observations in scope",n(rows.length)],["Registry and directory candidates",n(rows.filter(x=>x[6]==="registry_and_directory_candidate").length)],["CLIA registry-only candidates",n(rows.filter(x=>x[6]==="clia_registry_candidate").length)],["Other registry-only candidates",n(rows.filter(x=>x[6]==="registry_candidate_without_directory").length)],["Unresolved or unsupported observations",n(rows.filter(x=>x[7]===null).length)]]));
  if(r)sec.append(node("p","small","Only qualified registry-and-directory candidates matching this exact provider are included."),link("Search all historical legal notices",route("public-notices"),"button secondary"));
- sec.append(f,detail,provenance("CMS public certification and termination notices",m.source.source_url));draw();sec.dataset.ready="true"
+ if(p.row)sec.append(node("p","notice","Exact retained CMS notice row "+rows[0][0]+". The edition’s original association status is shown below."),link("View all historical legal notices",route("public-notices"),"button secondary"));
+ if(!p.row)sec.append(f);sec.append(detail,provenance("CMS public certification and termination notices",m.source.source_url));draw();sec.dataset.ready="true"
 }
 function publicNoticeUnavailable(sec){sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice","Verified historical legal notices unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
 async function publicNoticeResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical regulatory notices","CMS legal notice research","Search qualified historical notices separately from the certification registry. Notice dates are not effective termination dates."),panel("Related research",link("CMS certification registry research",route("certification-registry"),"button secondary")));
  const sec=panel(publicNoticeTitle,node("p","loading","Checking qualified historical notices…"));sec.id="public-notice-history";app.append(sec);
- try{const {m,rows}=await publicNoticeIndex(signal);need(!p.state||Object.hasOwn(m.summary.jurisdiction_counts,p.state),"Invalid notice jurisdiction");if(epoch===serial)renderPublicNotices(sec,rows,m,null,p)}catch(e){if(epoch===serial&&!signal.aborted)publicNoticeUnavailable(sec)}
+ try{
+  const {m,rows}=await publicNoticeIndex(signal);if(epoch!==serial||signal.aborted)return;
+  const query=location.hash.slice(1).split("?").slice(1).join("?"),scoped=selectPublicNoticeScope(rows,p,new URLSearchParams(query));
+  if(scoped===null||p.state&&!Object.hasOwn(m.summary.jurisdiction_counts,p.state)){
+   sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice","This link does not identify one retained CMS notice row or a valid jurisdiction."),link("View all historical legal notices",route("public-notices"),"button secondary"));sec.dataset.ready="invalid";return
+  }
+  renderPublicNotices(sec,scoped,m,null,p);
+ }catch(e){if(epoch===serial&&!signal.aborted)publicNoticeUnavailable(sec)}
 }
 async function appendPublicNotices(r,signal,epoch){
  const sec=panel(publicNoticeTitle,node("p","loading","Checking qualified historical notices…"));sec.id="public-notice-history";app.append(sec);

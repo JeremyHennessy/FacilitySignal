@@ -1019,5 +1019,61 @@
     "unresolved_national_multiple_candidate_rows": 3,
     "source_admission_changes": 0,
     "azure_writes": 0
+  },
+  "historical_price_transparency_live_and_exact_legal_notice_candidate_20261210": {
+    "status": "CURRENT_LIVE_HPT_AND_QUALIFIED_IMPLEMENTATION_HEAD_EXACT_NOTICE_CANDIDATE",
+    "current_deployed_commit": "a6c7179c85553ee0afe2ff651859ff9393d2fd5c",
+    "guard_run": 48487005234,
+    "guard_jobs": [
+      148948274443,
+      148948425709,
+      148959451706,
+      148959593104
+    ],
+    "independent_live_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/642#issuecomment-7578543851",
+    "actual_artifact_id": 16376032424,
+    "actual_artifact_sha256": "4ebb313ab32c4c36ab4a84679cf4b4aa3fad9daa49dc1430ed221f1a1db3b588",
+    "actual_layout_checks": 2838,
+    "actual_regulatory_checks": 91,
+    "actual_legacy_screens": 264,
+    "legacy_retirement_allowed": false,
+    "notice_candidate": {
+      "pr": 643,
+      "tested_implementation_head": "f74005b472585fb0d8e53cac555b433c9f7c1542",
+      "status": "CANDIDATE_ONLY_NOT_DEPLOYED",
+      "source_id": "FS-181",
+      "source_rows": 382,
+      "source_rows_with_directory_candidate": 119,
+      "distinct_directory_candidate_keys": 109,
+      "checkout_run": 48493503859,
+      "restored_browser_run": 48493503616,
+      "general_run": 48493503611,
+      "restored_artifact_id": 16376089825,
+      "restored_artifact_sha256": "1e11c3a00b1d4f59070158c902c19c0d00488111e4f9b0cb545758991fb424ed",
+      "checkout_artifact_id": 16376734752,
+      "checkout_artifact_sha256": "aaa71558469e8a9e5968f330835ee5e2aecdbedfacd694bf1ef60dea06035cc5",
+      "restored_layout_checks": 2911,
+      "checkout_layout_checks": 2862,
+      "regulatory_checks": 91,
+      "paired_pngs": 1695,
+      "differing_pngs_reviewed": 63,
+      "source_check_ordinals": [
+        1,
+        2,
+        15
+      ],
+      "browser_linked_ordinal": 2,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "source_field_admission_changes": 0,
+      "azure_writes": 0
+    }
   }
 }
