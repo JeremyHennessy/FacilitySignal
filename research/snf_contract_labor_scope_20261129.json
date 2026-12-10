@@ -338,5 +338,15 @@
     "guard": 48592769564,
     "stage_script": "scripts/stage_snf_financial_runtime_candidate.py",
     "next": "Stage in existing trusted environment against an independently verified unsealed restored bundle on exact eligible candidate. Serve only on loopback and use the exact snf-financial-candidate query pin. Exercise native report, dossier and combined briefs for matching, blank, missing, mismatched and period cases. No upload of candidate bytes, screenshots or CSV with monetary values until separate public serving decision; report aggregate pass/fail only. After #649 live acceptance, qualify public manifest, ordinary/UTM and exact actual delivery."
+  },
+  "native_candidate_qualification_checkpoint_20261210": {
+    "status": "GENERAL_PASS_ACTUAL_PRIVATE_RUNTIME_OPEN",
+    "candidate": "111d1aa88ed15fad997d438c1df54ba664d6cfbf",
+    "run": 48595872399,
+    "base": "b277ad46936d0243ac1e2c765d5b4bb7f793056b",
+    "active_release_failure_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/649#issuecomment-7594797158",
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "next": "Trusted isolated staging and actual browser qualification; no new private delivery or source download; aggregate-only receipt. Public serving and full live acceptance separate."
   }
 }

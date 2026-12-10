@@ -1693,5 +1693,32 @@
       "source_field_admission_changes": 0,
       "azure_writes": 0
     }
+  },
+  "opo_scoped_actual_full_gate_failure_20261210": {
+    "status": "SCOPED_OPO_ACTUAL_FULL_LIVE_GATE_FAILED",
+    "deployed": "b277ad46936d0243ac1e2c765d5b4bb7f793056b",
+    "guard": 48592769564,
+    "live_job": 149346814719,
+    "failed_at_utc": "2026-12-10T17:30:54Z",
+    "provenance_manifest_count": 25,
+    "scoped_actual_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/649#issuecomment-7594445026",
+    "diagnostic_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/649#issuecomment-7594797158",
+    "failure": "verify_pages_live_visual.py:226 minnesota_industry_entry response body unavailable for redirect responses",
+    "target": "1024px UTM Minnesota fresh/warm, source-order inference; exact asset/status unknown",
+    "artifact": {
+      "id": 16432388561,
+      "bytes": 241609724,
+      "reported_sha256": "512b2704b90d7dce31cdc8bdd47a15142af75461a2c0ca0adc0cb05229a3ffef",
+      "independently_rehashed": false
+    },
+    "recovery": "34a79696fb09540cbc1e054996d9bddc3baa88c2",
+    "full_live_accepted": false,
+    "main_locked": true,
+    "financial_candidate": "111d1aa88ed15fad997d438c1df54ba664d6cfbf",
+    "financial_general_run": 48595872399,
+    "financial_general_pass": true,
+    "financial_public_serving": false,
+    "financial_native_accepted": false,
+    "next": "Target unchanged hosted Minnesota asset proof, preserve gate; trusted financial stage actual data with aggregate-only receipt; coordinate existing drafts."
   }
 }
