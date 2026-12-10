@@ -158,7 +158,7 @@ COMBINED_NURSING_REPORT_ASSETS={
 COMBINED_NURSING_REPORT_TEST_BLOB="31d9dee4db113e43c75890e1a878d87c98b42b49"
 # Same independently pinned #633 sealed runtime, exact mixed report successor overlays.
 MIXED_PROVIDER_REPORT_ASSETS={"product/index.html":"1bc8fa65ddae955507e088ffb342c915513f0555dba3d94d94ea7398227e684f","product/product.js":"ec177f69b0170de437887b4fe964f845991f67dc3b7bff57bfbe5bb6b553f4ae"}
-MIXED_PROVIDER_REPORT_TEST_BLOB="80eaf183f2d179b95fc5dae2c68b4f67a049ba8a"
+MIXED_PROVIDER_REPORT_TEST_BLOB="74892d551a1b350362c7600587f21b5e2c4c052e"
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
