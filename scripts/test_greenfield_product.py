@@ -10,6 +10,58 @@ parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
 HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+def check_hospital_hpt_brief(rows,state,ccn):
+    """Parse exact published action rows independently of the browser brief."""
+    folder=ROOT/"web/cms-hpt-enforcement"
+    manifest_path=folder/"manifest.json"
+    records=None
+    if manifest_path.is_file():
+        manifest_bytes=manifest_path.read_bytes()
+        assert hashlib.sha256(manifest_bytes).hexdigest()=="75ca8a0f0a14998a4561424f10b9eb0c4cd24f2926bff39decf450ed9d545c2d"
+        manifest=json.loads(manifest_bytes)
+        pin=manifest["shards"].get(state)
+        if pin is None:
+            records=[]
+        else:
+            shard=folder/"shards"/(state+".json")
+            if shard.is_file():
+                data=shard.read_bytes()
+                assert len(data)==pin["bytes"] and hashlib.sha256(data).hexdigest()==pin["sha256"]
+                records=json.loads(data)["rows"]
+                assert len(records)==pin["rows"]
+    action="Exact candidate historical action rows"
+    penalty="Civil monetary penalty notice rows"
+    undated="Assigned action rows without a normalized date"
+    unresolved_label="Unresolved source rows (not attributed)"
+    latest_label="Most recent qualified historical action date"
+    if records is None:
+        expected=dict.fromkeys([action,penalty,undated,unresolved_label,latest_label],("source_unavailable",""))
+    else:
+        wanted=["hospital",state,ccn]
+        exact=[x for x in records if x[12]=="single_exact_candidate" and x[13]==[wanted]]
+        unresolved=[x for x in records if x[12]=="multiple_exact_candidates" and wanted in x[13]]
+        valid_dates=sorted((x for x in exact if x[10] is not None),key=lambda x:(-int(x[10].replace("-","")),x[0]))
+        s="retained" if exact else "association_unresolved" if unresolved else "no_retained_rows"
+        def count(n):
+            return str(n) if exact or not unresolved else ""
+        expected={
+            action:(s,count(len(exact))),
+            penalty:(s,count(sum(x[9]=="CMP Notice" for x in exact))),
+            undated:(s,count(sum(x[10] is None for x in exact))),
+            unresolved_label:("retained" if unresolved else "no_retained_rows",str(len(unresolved))),
+            latest_label:("reported" if valid_dates else "date_not_reported" if exact else s,valid_dates[0][10] if valid_dates else ""),
+        }
+        assert len(exact)+len(unresolved)==sum(wanted in x[13] for x in records)
+    actual=[x for x in rows if x["evidence_section"]=="Historical price transparency enforcement"]
+    assert len(actual)==5
+    assert {x["metric"]:(x["evidence_state"],x["value"]) for x in actual}==expected,(state,ccn,actual,expected)
+    assert all(x["directory_ccn"]==ccn and x["directory_state"]==state and x["source_or_qualified_pack_sha256"]=="3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9" and x["source_edition_or_fiscal_period"]=="2026-07-01/2026-07-31" for x in actual)
+    if records is not None and valid_dates:
+        latest=next(x for x in actual if x["metric"]==latest_label)
+        assert latest["source_reference"]==f"source_ordinal:{valid_dates[0][0]};case_id:{valid_dates[0][2]}"
+        assert latest["facilitysignal_url"].endswith("#hpt-enforcement?"+urlencode({"state":state,"case":valid_dates[0][2]}))
+    return expected
+
 def verified_revalidated_asset(response,url,expected,*,warm,cold_verified,cdp,events,extras):
     """Verify the actual cached response bytes for an observed local warm HTTP 304.
 
@@ -1531,6 +1583,7 @@ try:
                     assert {x["source_reference"]:(x["source_edition_or_fiscal_period"],x["value"]) for x in actual}=={x["report_key"]:(x["period_begin"]+" to "+x["period_end"],"" if x["measures"]["available_beds_at_period_end"] is None else str(x["measures"]["available_beds_at_period_end"])) for x in expected}
                 else:assert len(actual)==1 and actual[0]["evidence_state"]=="no_report_in_published_cohort"
                 assert any("EMTALA (overlaps hospital QCOR)" in x["metric"] for x in mixed_hospital_rows)
+                check_hospital_hpt_brief(mixed_hospital_rows,hospital["state"],hospital["ccn"])
                 bucket=hospital["state"]+"-"+str(sum(map(ord,hospital["ccn"]))%8)
                 for pack,label in (("cms-qcor-hospital","Hospital QCOR"),("cms-qcor-emtala","EMTALA (overlaps hospital QCOR)")):
                     row=next(x for x in mixed_hospital_rows if x["metric"]==label+" deficiency-tag rows")
@@ -1561,7 +1614,7 @@ try:
                     page.get_by_role("link",name="Open individual hospital evidence brief",exact=True).click();ready("hospital-brief")
                     expect(page.get_by_role("heading",name="Hospital evidence brief",exact=True)).to_be_visible()
                     expect(page.get_by_text(hospital["name"]+" · "+hospital["state"]+" · CMS "+hospital["ccn"],exact=True)).to_be_visible()
-                    for heading in ("Historical regulatory evidence","CMS hospital general information","Historical cost-report capacity"):
+                    for heading in ("Historical regulatory evidence","CMS hospital general information","Historical price transparency enforcement","Historical cost-report capacity"):
                         expect(page.get_by_role("region",name=heading,exact=True)).to_be_visible()
                     with page.expect_download() as dl:page.get_by_role("button",name="Download hospital evidence brief CSV",exact=True).click()
                     with open(dl.value.path(),newline="",encoding="utf-8") as f:brief=list(csv.DictReader(f))
@@ -1569,6 +1622,34 @@ try:
                     capture("standalone-hospital-evidence-brief")
                     page.get_by_role("link",name="Back to combined evidence report",exact=True).click();ready("compare")
                     assert page.url==mixed_report_url
+                    hpt_base=ROOT/"web/cms-hpt-enforcement"
+                    if all((hpt_base/p).is_file() for p in ("manifest.json","shards/AL.json","shards/MS.json")):
+                        for hpt_state,hpt_ccn in (("AL","010138"),("AL","010079"),("MS","250043")):
+                            brief_url=BASE+"#hospital-brief?"+urlencode({"source":"hospital","state":hpt_state,"ccn":hpt_ccn})
+                            page.goto(brief_url);ready("hospital-brief")
+                            hpt_region=page.get_by_role("region",name="Historical price transparency enforcement",exact=True)
+                            expect(hpt_region).to_be_visible()
+                            with page.expect_download() as dl:page.get_by_role("button",name="Download hospital evidence brief CSV",exact=True).click()
+                            with open(dl.value.path(),newline="",encoding="utf-8") as f:hpt_brief=list(csv.DictReader(f))
+                            expected=check_hospital_hpt_brief(hpt_brief,hpt_state,hpt_ccn)
+                            if hpt_ccn=="010138":
+                                assert expected["Exact candidate historical action rows"]==("retained","4")
+                                assert expected["Civil monetary penalty notice rows"]==("retained","1")
+                                assert expected["Assigned action rows without a normalized date"]==("retained","2")
+                                assert expected["Most recent qualified historical action date"]==("reported","2025-05-16")
+                                capture("hospital-price-transparency-evidence-brief")
+                                evidence=hpt_region.get_by_role("link",name="Open source_ordinal:6806;case_id:1388",exact=True)
+                                evidence.focus();page.keyboard.press("Enter");ready("hpt-enforcement")
+                                assert page.url.endswith("#hpt-enforcement?state=AL&case=1388")
+                                page.locator('#hpt-enforcement-history[data-ready="true"]').wait_for()
+                                expect(page.locator("#hpt-enforcement-results").get_by_text("6806",exact=True)).to_be_visible()
+                                page.go_back();ready("hospital-brief");assert page.url==brief_url
+                            elif hpt_ccn=="010079":
+                                assert expected["Most recent qualified historical action date"]==("date_not_reported","")
+                            else:
+                                assert expected["Exact candidate historical action rows"]==("association_unresolved","")
+                                assert expected["Unresolved source rows (not attributed)"]==("retained","3")
+                        page.goto(mixed_report_url);ready("compare")
                 page.get_by_role("link",name="Open provider dossier",exact=True).last.click();ready("facility")
                 if width in (390,1440):
                     dossier_url=page.url
