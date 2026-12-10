@@ -1727,7 +1727,20 @@ function hospiceSurveyControls(m,p){
  const f=add(node("form","filterbar"),field("Reported jurisdiction","state",p.state||"",[["","Choose a jurisdiction"],["all","All jurisdictions (load all records)"],...Object.keys(m.shards).sort().map(st=>[st,st])]),field("Exact CCN, event ID, tag or source row","q",p.q||""),field("Record kind","kind",p.kind||"",[["","All observations"],...Object.entries(hospiceSurveyKinds)]),field("Survey authority","authority",p.authority||"",[["","All admitted authorities"],...Object.entries(hospiceSurveyAuthorities)]),field("Provider association","association",p.association||"",[["","All associations"],["linked","Directory candidate"],["unlinked","No directory candidate"]]),field("Immediate jeopardy","ij",p.ij||"",[["","All values"],["yes","Reported yes"],["no","Reported no"],["missing","Not reported / unavailable"]]),lo,hi,field("Order","sort",p.sort||"source",[["source","Source row"],["recent","Most recent survey date"]]),node("button",null,"Search hospice surveys"));
  f.addEventListener("submit",e=>{e.preventDefault();set("hospice-regulatory",Object.fromEntries(new FormData(f)))});return f
 }
-function renderHospiceSurveyRows(sec,m,rows,{dossier=false}={}){
+const hospiceSurveyRefKeys=["state","ccn","event","date","reporter","edition"];
+const hospiceSurveyGroupReporters={"State Agency":"posted_state_agency_factual_review_candidate",ACHC:"posted_ao_factual_review_candidate",TJC:"posted_ao_factual_review_candidate"};
+function hospiceSurveyRef(params){
+ const p=Object.fromEntries(params);
+ if(!["ccn","event","date","reporter","edition"].some(k=>params.has(k)))return undefined;
+ if(params.size!==hospiceSurveyRefKeys.length||hospiceSurveyRefKeys.some(k=>params.getAll(k).length!==1))return null;
+ return /^[A-Z]{2}$/.test(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn)&&p.event.length<=64&&/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/.test(p.event)&&fiscalDate(p.date)&&p.date>="2021-10-01"&&p.date<="2026-09-30"&&Object.hasOwn(hospiceSurveyGroupReporters,p.reporter)&&(p.reporter==="State Agency"||p.date>="2022-10-01")&&p.edition===hospiceSurveySource?p:null
+}
+function hospiceSurveyRowRef(x){
+ if(x[28]!==true||x[5]!=="documented_same_state"||x[11]!=="qualified"||x[12]!=="prior_qualified"||x[27]!=="hospice_directory_candidate"||!Object.hasOwn(hospiceSurveyGroupReporters,x[6])||x[26]!==hospiceSurveyGroupReporters[x[6]])return null;
+ return hospiceSurveyRef(new URLSearchParams({state:x[1],ccn:x[4],event:x[10],date:x[9],reporter:x[6],edition:hospiceSurveySource}))
+}
+function hospiceSurveyRefMatches(x,p){const key=hospiceSurveyRowRef(x);return !!key&&hospiceSurveyRefKeys.every(k=>key[k]===p[k])}
+function renderHospiceSurveyRows(sec,m,rows,{dossier=false,exactSurvey=false}={}){
  const detail=node("div","panel");detail.id="hospice-results";detail.dataset.rows=String(rows.length);detail.setAttribute("aria-live","polite");
  const stats=facts([["Matching historical observations",n(rows.length)],["Non-memo tag rows",n(rows.filter(x=>x[23]==="nonmemo_tag").length)],["Memo rows",n(rows.filter(x=>x[23]==="memo").length)],["No reported tag",n(rows.filter(x=>x[23]==="no_tag_reported").length)],["Directory candidate observations",n(rows.filter(x=>x[28]).length)]]);
  const out=button("Export matching hospice observations",()=>csv("facilitysignal-hospice-surveys.csv",[["source_id","source_sha256","source_period",...hospiceSurveyFields],...rows.map(x=>[m.source.source_id,hospiceSurveySource,m.source.report_period,...x])]),"secondary");out.disabled=!rows.length;
@@ -1736,7 +1749,11 @@ function renderHospiceSurveyRows(sec,m,rows,{dossier=false}={}){
  let index=1;const max=Math.max(1,Math.ceil(rows.length/25));
  function draw(){
   const pager=add(node("div","pager"),node("span","page-count","Page "+index+" of "+max));if(index>1)pager.append(button("Previous",()=>{index--;draw()},"secondary"));if(index<max)pager.append(button("Next",()=>{index++;draw()},"secondary"));
-  const entries=rows.slice((index-1)*25,index*25).map(x=>[button(String(x[0]),()=>inspect(x),"secondary compact"),!dossier&&x[28]?link(x[4],route("facility",{source:"hospice",state:x[1],ccn:x[4],return:location.hash})):x[4],x[1],x[9],x[10],x[17],hospiceSurveyKinds[x[23]],x[21],hospiceSurveyAuthorities[x[26]],x[28]?"Historical directory candidate":"No directory candidate"]);
+  const entries=rows.slice((index-1)*25,index*25).map(x=>{
+   const key=exactSurvey?null:hospiceSurveyRowRef(x),event=key?link(x[10],route("hospice-regulatory",key)):x[10];
+   if(key)event.setAttribute("aria-label","Open reported hospice survey "+key.event+" dated "+key.date+" by "+key.reporter);
+   return [button(String(x[0]),()=>inspect(x),"secondary compact"),!dossier&&x[28]?link(x[4],route("facility",{source:"hospice",state:x[1],ccn:x[4],return:location.hash})):x[4],x[1],x[9],event,x[17],hospiceSurveyKinds[x[23]],x[21],hospiceSurveyAuthorities[x[26]],x[28]?"Historical directory candidate":"No directory candidate"]
+  });
   detail.replaceChildren(stats,add(controls(),out),entries.length?table(["Source row","Qualified CCN","Jurisdiction","Survey end date","Survey event","Tag","Record kind","Immediate jeopardy","Authority","Provider association"],entries):node("p","notice","No retained hospice observations match this scope; not evidence of compliance."),pager,record)
  }
  sec.append(detail);draw()
@@ -1746,7 +1763,22 @@ async function hospiceSurveyResearch(p,signal,epoch){
  app.append(pagehead("Inspections & risk / hospice","Hospice survey research","Search admitted published historical source observations, reported tags and qualified provider associations."),panel("Related research",link("Return to inspections & risk",route("inspections"),"button secondary"),link("Browse hospice providers",route("directory",{source:"hospice"}),"button secondary")));
  const sec=panel(hospiceSurveyTitle,node("p","loading","Checking qualified historical hospice records…"));sec.id="hospice-regulatory-history";app.append(sec);
  try{
-  const m=await hospiceSurveyManifest(signal),st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",authority=p.authority||"",association=p.association||"",ij=p.ij||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
+  const key=hospiceSurveyRef(new URLSearchParams(location.hash.split("?").slice(1).join("?")));
+  const invalid=()=>{sec.replaceChildren(node("h2",null,hospiceSurveyTitle),node("p","notice","This link does not identify a retained hospice survey group. No broader results or compliance status are inferred."),link("Search all hospice observations",route("hospice-regulatory"),"button secondary"));sec.dataset.ready="invalid"};
+  if(key===null){invalid();return}
+  const m=await hospiceSurveyManifest(signal);
+  if(epoch!==serial||signal.aborted)return;
+  if(key){
+   if(!Object.hasOwn(m.shards,key.state)){invalid();return}
+   const rows=(await hospiceSurveyShard(m,key.state,signal)).filter(x=>hospiceSurveyRefMatches(x,key));
+   if(epoch!==serial||signal.aborted)return;
+   if(!rows.length){invalid();return}
+   const distinct=i=>Array.from(new Set(rows.map(x=>x[i]).filter(x=>x!==null))).join(", ");
+   const details=facts([["Reported survey event",key.event],["Reported survey end date",key.date],["Reported authority",key.reporter],["Qualified CCN",key.ccn],["Reported jurisdiction",key.state],["Reported survey type",distinct(7)],["Reported visit",distinct(13)],["Source report period",m.source.report_period]]);
+   sec.replaceChildren(node("h2",null,"Exact reported hospice survey"),hospiceSurveyLimit(),node("p","small","Rows share the exact published event key and authority within this edition. They are observations, not distinct inspections or a finding of current compliance."),details,add(controls(),link("Open linked hospice dossier",route("facility",{source:"hospice",state:key.state,ccn:key.ccn,return:route("hospice-regulatory",key)}),"button secondary"),link("Search all hospice observations",route("hospice-regulatory",{state:key.state,q:key.ccn}),"button secondary")));
+   renderHospiceSurveyRows(sec,m,rows,{exactSurvey:true});sec.append(provenance("CMS QCOR published hospice structured survey workbook",m.source.report_url));sec.dataset.ready="true";return
+  }
+  const st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",authority=p.authority||"",association=p.association||"",ij=p.ij||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
   need((!st||st==="all"||Object.hasOwn(m.shards,st))&&q.length<=100&&(!kind||Object.hasOwn(hospiceSurveyKinds,kind))&&(!authority||Object.hasOwn(hospiceSurveyAuthorities,authority))&&["","linked","unlinked"].includes(association)&&["","yes","no","missing"].includes(ij)&&(!lo||fiscalDate(lo))&&(!hi||fiscalDate(hi))&&["source","recent"].includes(sort),"Invalid hospice search scope");
   if(epoch!==serial||signal.aborted)return;
   sec.replaceChildren(node("h2",null,hospiceSurveyTitle),hospiceSurveyLimit(),facts([["Source report period",m.source.report_period],["Retained national observations",n(m.summary.source_observations)],["Excluded observations",n(m.source.held_observations)],["Historical registry period",m.source.certification_period]]),hospiceSurveyControls(m,p));
@@ -1765,6 +1797,8 @@ async function appendHospiceSurvey(r,signal,epoch){
   const m=await hospiceSurveyManifest(signal),source=Object.hasOwn(m.shards,r.state)?await hospiceSurveyShard(m,r.state,signal):[],rows=source.filter(x=>x[28]===true&&x[4]===r.ccn&&x[1]===r.state);
   if(epoch!==serial||signal.aborted)return;
   sec.replaceChildren(node("h2",null,hospiceSurveyTitle),hospiceSurveyLimit(),node("p","small","Only observations with the qualified directory candidate, exact CCN and reported jurisdiction are included."),link("Search all hospice observations",route("hospice-regulatory",{state:r.state,q:r.ccn}),"button secondary"));
+  const recent=rows.slice().sort((a,b)=>b[9].localeCompare(a[9])||a[0]-b[0]).map(hospiceSurveyRowRef).find(Boolean);
+  if(recent)sec.append(link("Open a recent hospice survey group",route("hospice-regulatory",recent),"button secondary"));
   renderHospiceSurveyRows(sec,m,rows,{dossier:true});sec.append(provenance("CMS QCOR published hospice structured survey workbook",m.source.report_url));sec.dataset.ready="true"
  }catch(e){if(epoch===serial&&!signal.aborted)hospiceSurveyUnavailable(sec)}
 }
