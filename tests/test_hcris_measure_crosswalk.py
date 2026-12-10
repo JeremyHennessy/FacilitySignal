@@ -1,7 +1,7 @@
 import unittest,hashlib
 from decimal import Decimal
 from collections import defaultdict
-from scripts.qualify_hcris_measure_crosswalk import compare,parse_puf,MAPS
+from scripts.qualify_hcris_measure_crosswalk import compare,parse_puf,MAPS,contract_labor_cohort
 class CrosswalkTest(unittest.TestCase):
     def test_exact_comparison_and_duplicate_exclusion(self):
         m={"Total Costs":("C000001","20200","00300","monetary_source_value")}
@@ -22,3 +22,22 @@ class CrosswalkTest(unittest.TestCase):
         self.assertEqual(MAPS["hospital"]["Total Costs"][:3],("C000001","20200","00300"))
         self.assertEqual(MAPS["hospital"]["Depreciation Cost"][:3],("A700003","00300","00900"))
         self.assertEqual(len(MAPS["hospital"])+len(MAPS["snf"]),17)
+
+    def test_contract_labor_joint_exact_cohort(self):
+        keys=[str(i) for i in range(1,11)]
+        pack={"form":"snf","records":[{"report_key":k,"ccn":"012345","state":"NY","period_begin":"2024-01-01","period_end":"2024-12-31"} for k in keys]}
+        identity={k:("012345","NY","1/1/2024","12/31/2024") for k in keys}
+        parents={k:1 for k in keys if k!="10"}
+        vals=[Decimal(50),Decimal(0),Decimal(-5),None,Decimal("1.5"),Decimal(2),Decimal(2),None,Decimal(3),Decimal(4)]
+        records={k:{"Contract Labor":(v,"blank" if v is None else "numeric")} for k,v in zip(keys,vals)}
+        found={"Contract Labor":{k:[(v,"numeric")] for k,v in zip(keys,vals) if k not in ("4","8")}}
+        found["Contract Labor"]["6"]=[(Decimal(4),"numeric")]
+        found["Contract Labor"]["7"]*=2
+        identity["9"]=("012346","NY","1/1/2024","12/31/2024")
+        result=contract_labor_cohort(pack,identity,parents,records,found)
+        self.assertEqual(result["counts"],{"equal_positive_integer":1,"equal_zero":1,"equal_negative_integer":1,"puf_missing_archive_absent":2,"equal_fractional_review":1,"unequal_decimal":1,"ambiguous_coordinate":1,"identity_or_period_conflict":1,"report_missing_from_pinned_inputs":1})
+        self.assertEqual(result["exact_integer_matches"],3)
+        self.assertFalse(result["publication_cleared"])
+        self.assertFalse(result["row_level_output_retained"])
+        pack["records"].append(pack["records"][0])
+        with self.assertRaises(ValueError):contract_labor_cohort(pack,identity,parents,records,found)

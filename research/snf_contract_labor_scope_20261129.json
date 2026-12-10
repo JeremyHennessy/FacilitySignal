@@ -64,5 +64,14 @@
     "No new report-level source read, date check, dollar amount, private storage transfer or reuse clearance. FY2024 cohort label alone does not prove report-specific dates.",
     "The 585 is a derived count: all archive coordinate keys minus the matched coordinate keys, not individual identified records.",
     "Do not infer positive spending from an equal-decimal match or zero from an absent coordinate."
-  ]
+  ],
+  "subsequent_checkpoint_20261210": {
+    "status": "CANDIDATE_ONLY_PENDING_TRUSTED_EXECUTION",
+    "cohort_pin": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+    "reports": 13408,
+    "period_end_min": "2023-11-27",
+    "period_end_max": "2025-08-31",
+    "period_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/128#issuecomment-7574115863",
+    "next": "Exact cohort join to pinned PUF identity and private numeric shards in existing main-only read-only crosswalk; no row output or admission. Preserve original gates and review actual aggregate receipt before field-specific publication."
+  }
 }
