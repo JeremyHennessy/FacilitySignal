@@ -780,16 +780,19 @@ def main():
                 receipt["saved_survey_comparison_browser_evidence"]={"checks":checks,"screenshots":screenshots}
             if args.home_survey_registry:
                 checks=result["survey_registry_checks"]
-                expected={(w,v,n) for w in (390,1440) for v,n in (("hha-regulatory",40378),("hospice-regulatory",3159))}
-                require(len(checks)==4 and {(q["width"],q["survey_program"],q["source_registry_ordinal"]) for q in checks if q["same_edition_return"]}==expected,
-                        "exact four survey-to-registry keyboard and Back/Forward cases")
+                expected={(w,v,n) for w in (390,768,1024,1440) for v,n in (("hha-regulatory",40378),("hospice-regulatory",3159))}
+                require(len(checks)==8 and {(q["width"],q["survey_program"],q["source_registry_ordinal"]) for q in checks if q["same_edition_return"]}==expected,
+                        "exact two-program survey-to-registry keyboard and Back/Forward cases at four widths")
+                require({(q["width"],q["survey_program"],q["source_registry_ordinal"]) for q in checks if q["stale_return_refused"]}
+                        =={x for x in expected if x[0] in (390,1440)},"stale native return refusal on mobile and desktop")
                 screenshots={}
                 for w,v,_ in sorted(expected):
-                    name=f"{w}-{v}-matched-registry-link.png"
-                    pixels=(report.parent/name).read_bytes()
-                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),
-                            "rendered exact matched registry link")
-                    screenshots[name]=digest(pixels)
+                    for phase in ("matched-registry-link","matched-survey-return"):
+                        name=f"{w}-{v}-{phase}.png"
+                        pixels=(report.parent/name).read_bytes()
+                        require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),
+                                "rendered exact survey and matched registry return")
+                        screenshots[name]=digest(pixels)
                 receipt["home_survey_registry_browser_evidence"]={"checks":checks,"screenshots":screenshots}
             receipt.update(status="PASS",report_sha256=digest(raw),layout_checks=len(result["layout_checks"]))
         except Exception:

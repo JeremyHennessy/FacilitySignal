@@ -850,7 +850,7 @@ try:
                         page.goto(bad);ready("hha-regulatory")
                         assert page.locator("#hha-regulatory-history[data-ready=invalid]").count()==1
                         assert page.locator("#hha-results").count()==0
-                if width in (390,1440) and hospice_present:
+                if width in (390,768,1024,1440) and hospice_present:
                     # Exact published survey-to-registry ordinal checks, not a new name or address join.
                     fixtures=[
                         ("hha-regulatory","MI","239074","63897-H1","2024-08-01","State Agency",hha_m,hha_bytes,28,29,"iqies_hha_registry_candidate",40378),
@@ -875,15 +875,17 @@ try:
                         assert registry.locator("#certification-results tbody").first.get_by_text(str(ordinal),exact=True).count()==1
                         ret=registry.get_by_role("link",name="Return to exact reported survey",exact=True)
                         ret.wait_for();assert ret.get_attribute("href")==origin
+                        ret.scroll_into_view_if_needed();capture(view+"-matched-survey-return")
                         ret.press("Enter");ready(view);assert page.url==BASE+origin
                         page.go_back();ready("certification-registry");ret.wait_for()
                         page.go_forward();ready(view);assert page.url==BASE+origin
-                        if width==1440:
+                        stale_return_checked=width in (390,1440)
+                        if stale_return_checked:
                             stale="#"+view+"?"+urlencode({**args0,"edition":"0"*64})
                             page.goto(BASE+"#certification-registry?"+urlencode({"registry":"iqies","key":cc,"return":stale}))
                             ready("certification-registry")
                             assert registry.locator("#certification-results").count()==1 and ret.count()==0
-                        survey_registry_checks.append({"width":width,"survey_program":view,"source_registry_ordinal":ordinal,"same_edition_return":True})
+                        survey_registry_checks.append({"width":width,"survey_program":view,"source_registry_ordinal":ordinal,"same_edition_return":True,"stale_return_refused":stale_return_checked})
                 if width==1440:
                     page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q=NO_MATCH_TEST");ready("hha-regulatory")
                     assert page.locator("#hha-results").get_attribute("data-rows")=="0"
