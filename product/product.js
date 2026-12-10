@@ -1737,6 +1737,56 @@ async function appendCertification(r,signal,epoch){
  const sec=panel("Historical CMS certification & registry evidence",node("p","loading","Checking retained registry source…"));sec.id="certification-history";app.append(sec);
  try{const {item,source}=await loadCertification(registry,r.ccn,signal);if(epoch===serial)renderCertification(sec,registry,r.ccn,item,source,r)}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),node("p","notice","Verified registry observations unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
 }
+const surveyRegistryScopes=Object.freeze({
+ "hha-regulatory":{source:"home-health",type:"3",stateIndex:28,ordinalIndex:29,association:"iqies_hha_registry_candidate",ref:hhaSurveyRef,manifest:hhaSurveyManifest,shard:hhaSurveyShard,matches:hhaSurveyRefMatches},
+ "hospice-regulatory":{source:"hospice",type:"12",stateIndex:29,ordinalIndex:30,association:"iqies_hospice_registry_candidate",ref:hospiceSurveyRef,manifest:hospiceSurveyManifest,shard:hospiceSurveyShard,matches:hospiceSurveyRefMatches}
+});
+function exactSurveyRegistryOrdinal(scope,source,rows){
+ if(source.certification_manifest_sha256!==certificationPin||source.certification_period!=="2026-07-01/2026-09-30"||!rows.length)return null;
+ const ordinal=rows[0][scope.ordinalIndex];
+ return Number.isSafeInteger(ordinal)&&ordinal>0&&rows.every(x=>x[scope.stateIndex]===scope.association&&x[scope.ordinalIndex]===ordinal)?ordinal:null
+}
+function verifiedSurveyRegistryItem(scope,ref,ordinal,item){
+ const r=item?.record,ds=item?.directory_candidates;
+ return !!r&&!!ds&&r[0]===ordinal&&r[1]===ref.state&&String(Number(r[2]))===scope.type&&ds.length===1&&ds[0][0]===scope.source&&ds[0][1]===ref.state&&ds[0][2]==="same_state"
+}
+function surveyRegistryOrigin(value,registry,key,item){
+ if(registry!=="iqies"||!item||typeof value!=="string"||value.length>512)return null;
+ const cut=value.indexOf("?");if(cut<0||value[0]!=="#")return null;
+ const view=value.slice(1,cut),scope=Object.hasOwn(surveyRegistryScopes,view)?surveyRegistryScopes[view]:null;
+ if(!scope)return null;
+ const ref=scope.ref(new URLSearchParams(value.slice(cut+1)));
+ if(!ref||ref.ccn!==key||!verifiedSurveyRegistryItem(scope,ref,item.record[0],item))return null;
+ return {view,scope,ref}
+}
+async function appendExactSurveyRegistry(sec,view,ref,m,rows,signal,epoch){
+ const scope=surveyRegistryScopes[view],ordinal=exactSurveyRegistryOrdinal(scope,m.source,rows);
+ const box=node("div","panel");box.id="survey-registry-link";
+ const p=node("p","small","A separate historical iQIES registry observation, not the registry status at the survey date or today.");
+ const heading=node("h3",null,"Related historical registry evidence");
+ box.append(heading,p);box.setAttribute("aria-live","polite");
+ const result=sec.querySelector("#hha-results,#hospice-results");if(result)sec.insertBefore(box,result);else sec.append(box);
+ if(ordinal===null){box.append(node("p","small","No single retained registry candidate is qualified for the entire survey group."));box.dataset.ready="unresolved";return}
+ const checking=node("p","loading","Checking the pinned iQIES row…");box.append(checking);
+ try{
+  const {item,source}=await loadCertification("iqies",ref.ccn,signal);if(epoch!==serial||signal.aborted||!box.isConnected)return;
+  checking.remove();
+  if(!verifiedSurveyRegistryItem(scope,ref,ordinal,item)){box.append(node("p","small","The historical registry row or directory identity could not be matched; sources remain separate."));box.dataset.ready="unresolved";return}
+  box.append(facts([["iQIES registry source row",String(ordinal)],["Registry edition",source.period]]),link("Open matched historical iQIES record",route("certification-registry",{registry:"iqies",key:ref.ccn,return:route(view,ref)}),"button secondary"));
+  box.dataset.ready="true"
+ }catch(e){if(epoch!==serial||signal.aborted||!box.isConnected)return;checking.remove();box.append(node("p","small","The pinned registry is unavailable. The exact survey record remains available separately."));box.dataset.ready="error"}
+}
+async function appendSurveyRegistryReturn(sec,registry,key,item,value,signal,epoch){
+ const origin=surveyRegistryOrigin(value,registry,key,item);if(!origin)return;
+ const {view,scope,ref}=origin;
+ try{
+  const m=await scope.manifest(signal);if(epoch!==serial||signal.aborted||!Object.hasOwn(m.shards,ref.state))return;
+  const rows=(await scope.shard(m,ref.state,signal)).filter(x=>scope.matches(x,ref));
+  if(epoch!==serial||signal.aborted||!sec.isConnected)return;
+  const ordinal=exactSurveyRegistryOrdinal(scope,m.source,rows);
+  if(ordinal!==null&&verifiedSurveyRegistryItem(scope,ref,ordinal,item))sec.append(link("Return to exact reported survey",route(view,ref),"button secondary"));
+ }catch(e){/* Failure of the survey return never invalidates the separate registry record. */}
+}
 async function certificationResearch(p,signal,epoch){
  const registry=p.registry||"iqies",key=String(p.key||"").trim().toUpperCase();need(Object.hasOwn(certificationSources,registry)&&(!key||certificationKey(key)),"Invalid exact registry key");
  const m=await certificationManifest(signal);if(epoch!==serial)return;
@@ -1745,7 +1795,7 @@ async function certificationResearch(p,signal,epoch){
  app.append(panel("Source-native lookup",form,link("Back to additional QCOR research",route("additional-regulatory")),link("Research CMS legal notices",route("public-notices"),"button secondary"),link("Research OPO surveys",route("opo-regulatory"),"button secondary"),link("Research CLIA laboratory surveys",route("clia-regulatory"),"button secondary")));
  if(!key){app.append(panel("Retained registry coverage",table(["Source","Retained rows","Period"],Object.entries(m.sources).map(([k,v])=>[certificationSources[k][0],n(v.source_rows),v.period])),node("p","small","Registry namespaces may overlap. "+n(m.suppressed_field_values["iqies:subtype"])+" iQIES subtype values were excluded by the qualified structured-field projection.")));return}
  const sec=panel("Historical CMS certification & registry evidence",node("p","loading","Checking retained registry source…"));sec.id="certification-history";app.append(sec);
- try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial){renderCertification(sec,registry,key,item,source);await appendRegistryOpo(registry,key,item,signal,epoch,p.return);await appendRegistryClia(registry,key,item,signal,epoch)}}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),node("p","notice","Verified registry observations unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
+ try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial){renderCertification(sec,registry,key,item,source);await appendRegistryOpo(registry,key,item,signal,epoch,p.return);await appendRegistryClia(registry,key,item,signal,epoch);await appendSurveyRegistryReturn(sec,registry,key,item,p.return,signal,epoch)}}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),node("p","notice","Verified registry observations unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
 }
 
 
@@ -1840,7 +1890,7 @@ async function hospiceSurveyResearch(p,signal,epoch){
    const distinct=i=>Array.from(new Set(rows.map(x=>x[i]).filter(x=>x!==null))).join(", ");
    const details=facts([["Reported survey event",key.event],["Reported survey end date",key.date],["Reported authority",key.reporter],["Qualified CCN",key.ccn],["Reported jurisdiction",key.state],["Reported survey type",distinct(7)],["Reported visit",distinct(13)],["Source report period",m.source.report_period]]);
    sec.replaceChildren(node("h2",null,"Exact reported hospice survey"),hospiceSurveyLimit(),node("p","small","Rows share the exact published event key and authority within this edition. They are observations, not distinct inspections or a finding of current compliance."),details,add(controls(),link("Open linked hospice dossier",route("facility",{source:"hospice",state:key.state,ccn:key.ccn,return:route("hospice-regulatory",key)}),"button secondary"),link("Search all hospice observations",route("hospice-regulatory",{state:key.state,q:key.ccn}),"button secondary")));
-   renderHospiceSurveyRows(sec,m,rows,{exactSurvey:true});sec.append(provenance("CMS QCOR published hospice structured survey workbook",m.source.report_url));sec.dataset.ready="true";return
+   renderHospiceSurveyRows(sec,m,rows,{exactSurvey:true});sec.append(provenance("CMS QCOR published hospice structured survey workbook",m.source.report_url));sec.dataset.ready="true";await appendExactSurveyRegistry(sec,"hospice-regulatory",key,m,rows,signal,epoch);return
   }
   const st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",authority=p.authority||"",association=p.association||"",ij=p.ij||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
   need((!st||st==="all"||Object.hasOwn(m.shards,st))&&q.length<=100&&(!kind||Object.hasOwn(hospiceSurveyKinds,kind))&&(!authority||Object.hasOwn(hospiceSurveyAuthorities,authority))&&["","linked","unlinked"].includes(association)&&["","yes","no","missing"].includes(ij)&&(!lo||fiscalDate(lo))&&(!hi||fiscalDate(hi))&&["source","recent"].includes(sort),"Invalid hospice search scope");
@@ -1960,7 +2010,7 @@ async function hhaSurveyResearch(p,signal,epoch){
     if(!rows.length){invalidEvent();return}
     const summary=facts([["Reported survey event",key.event],["Reported survey date",key.date],["Reported authority",key.reporter],["Qualified CCN",key.ccn],["Reported jurisdiction",key.state],["Source report period",m.source.report_period]]);
     sec.replaceChildren(node("h2",null,"Exact reported home health survey"),hhaSurveyLimit(),node("p","small","Grouped within this published edition using the exact reported key and authority. The rows may include tags, memos or other observations, not distinct inspections or current compliance."),summary,add(controls(),link("Open linked home health dossier",route("facility",{source:"home-health",state:key.state,ccn:key.ccn,return:route("hha-regulatory",key)}),"button secondary"),link("Search all home health observations",route("hha-regulatory",{state:key.state,q:key.ccn}),"button secondary")));
-    renderHhaSurveyRows(sec,m,rows,{exactSurvey:true});sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true";return
+    renderHhaSurveyRows(sec,m,rows,{exactSurvey:true});sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true";await appendExactSurveyRegistry(sec,"hha-regulatory",key,m,rows,signal,epoch);return
    }
    const st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",authority=p.authority||"",association=p.association||"",ij=p.ij||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
   need((!st||st==="all"||Object.hasOwn(m.shards,st))&&q.length<=100&&(!kind||Object.hasOwn(hhaSurveyKinds,kind))&&(!authority||Object.hasOwn(hhaSurveyAuthorities,authority))&&["","linked","unlinked"].includes(association)&&["","yes","no","missing"].includes(ij)&&(!lo||fiscalDate(lo))&&(!hi||fiscalDate(hi))&&["source","recent"].includes(sort),"Invalid home-health search scope");

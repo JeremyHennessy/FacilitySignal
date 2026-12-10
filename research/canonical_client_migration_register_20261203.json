@@ -1076,6 +1076,37 @@
       "azure_writes": 0
     }
   },
+  "saved_historical_survey_comparison_live_20261210": {
+    "status": "LIVE_ACCEPTED_SCOPED",
+    "deployed_commit": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "recovery_commit": "193a1d74f9a732b9869611a1e7b3ac5ecee32c8a",
+    "acceptance": "https://github.com/JeremyHennessy/FacilitySignal/pull/652#issuecomment-7600969110",
+    "workflow_run": 48640092588,
+    "pages_artifact": 16455940937,
+    "actual_artifact": 16456923160,
+    "actual_layout_checks": 3008,
+    "actual_regulatory_checks": 91,
+    "legacy_route_cases": 264,
+    "qualified_survey_packs": [
+      "FS-023 CAH",
+      "FS-032 HHA",
+      "FS-021 hospice"
+    ],
+    "restrictions": [
+      "historical exact source groups, not current compliance",
+      "uncovered provider programs not classified as zero",
+      "no new source admission",
+      "remaining parity stays open"
+    ]
+  },
+  "home_survey_registry_candidate_20261210": {
+    "status": "SCOPED_RESTORED_QUALIFICATION_PENDING",
+    "baseline_commit": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "pr": 653,
+    "scope": "Unanimous published HHA/hospice projected registry ordinal with exact iQIES edition, state/type/CCN and typed verified same-edition return.",
+    "public_admission_changed": false,
+    "legacy_retirement_allowed": false
+  },
   "opo_composite_actual_and_financial_runner_dependency_20261210": {
     "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE_ORIGINAL_GUARD_FAILED",
     "deployed": "b277ad46936d0243ac1e2c765d5b4bb7f793056b",
@@ -1325,5 +1356,21 @@
     "legacy_retirement_allowed": false,
     "overall": "OPEN",
     "next": "Use reviewed trusted main-only read-only runtime staging and private browser execution against exact projection; aggregate-only receipt, no private screenshots or logs, no repeat delivery. Separate explicit public admission and guarded production acceptance. Existing 653 release slot and 654 dependency remain; do not promote without exact gates."
+  },
+  "financial_registry_reconciliation_20261210": {
+    "status": "FINANCIAL_RECONCILED_WITH_653_CANDIDATE_ONLY",
+    "main": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+    "guard": 48666991082,
+    "guard_state": "qualify/prepare/deploy passed; live active at observation",
+    "recovery": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "financial_prior_head": "448bd399f71331f7678d62536c735e0e36a2efe1",
+    "financial_hunks": 8,
+    "registry_hunks": 4,
+    "merged_product_js_sha256": "fd128d44812bce0af3e0b1a941c55ed98ff16e2ba0cfc0cad24550c34ba9b099",
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "private_runtime_qualified": false,
+    "overall": "OPEN",
+    "next": "Exact candidate qualification; independently complete #653 live gate. Reviewed main-only read-only private staging/browser remains outstanding; no repeat acquisition or delivery."
   }
 }

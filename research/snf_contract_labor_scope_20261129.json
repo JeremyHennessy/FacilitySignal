@@ -598,5 +598,21 @@
     "legacy_retirement_allowed": false,
     "overall": "OPEN",
     "next": "Use reviewed trusted main-only read-only runtime staging and private browser execution against exact projection; aggregate-only receipt, no private screenshots or logs, no repeat delivery. Separate explicit public admission and guarded production acceptance. Existing 653 release slot and 654 dependency remain; do not promote without exact gates."
+  },
+  "financial_registry_reconciliation_20261210": {
+    "status": "FINANCIAL_RECONCILED_WITH_653_CANDIDATE_ONLY",
+    "main": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+    "guard": 48666991082,
+    "guard_state": "qualify/prepare/deploy passed; live active at observation",
+    "recovery": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "financial_prior_head": "448bd399f71331f7678d62536c735e0e36a2efe1",
+    "financial_hunks": 8,
+    "registry_hunks": 4,
+    "merged_product_js_sha256": "fd128d44812bce0af3e0b1a941c55ed98ff16e2ba0cfc0cad24550c34ba9b099",
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "private_runtime_qualified": false,
+    "overall": "OPEN",
+    "next": "Exact candidate qualification; independently complete #653 live gate. Reviewed main-only read-only private staging/browser remains outstanding; no repeat acquisition or delivery."
   }
 }
