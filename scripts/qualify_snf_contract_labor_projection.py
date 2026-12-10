@@ -121,7 +121,8 @@ def delivery_candidate(root, puf):
             "independent rehearsal pin")
     raw, receipt = _rehearse_projection(root, puf)
     require(all(receipt[k] == policy[k] for k in ("source_sha256", "capacity_sha256", "reports",
-                                                  "projection_sha256", "projection_bytes", "counts")),
+                                                  "projection_sha256", "projection_bytes"))
+            and {k: v for k, v in receipt["counts"].items() if v} == policy["counts"],
             "delivery reproduction differs from receipt")
     capacity = (root / "web/hcris-capacity/snf.json").read_bytes()
     require(hashlib.sha256(capacity).hexdigest() == policy["capacity_sha256"], "delivery capacity pin")
