@@ -1515,9 +1515,9 @@ try:
                 with open(dl.value.path(),newline="",encoding="utf-8") as f:mixed_rows=list(csv.DictReader(f))
                 assert {x["directory_source"]+":"+x["directory_state"]+":"+x["directory_ccn"] for x in mixed_rows}==set(mixed.split("|"))
                 assert [x for x in mixed_rows if x["directory_source"]=="nursing"]==[x for x in combined if x["directory_source"]+":"+x["directory_state"]+":"+x["directory_ccn"]==selected_keys[0]]
-                hrows=[x for x in mixed_rows if x["directory_source"]=="hospital"]
-                assert all(x["provider_resolution"]=="Exact source record" and x["saved_edition"] for x in hrows)
-                rating=next(x for x in hrows if x["metric"]=="CMS overall hospital quality rating")
+                mixed_hospital_rows=[x for x in mixed_rows if x["directory_source"]=="hospital"]
+                assert all(x["provider_resolution"]=="Exact source record" and x["saved_edition"] for x in mixed_hospital_rows)
+                rating=next(x for x in mixed_hospital_rows if x["metric"]=="CMS overall hospital quality rating")
                 gen=ROOT/"web/cms-hospital-general/shards"/(hospital["state"]+".json")
                 if gen.is_file():
                     raw=next(x for x in json.loads(gen.read_text())["rows"] if x[1]==hospital["ccn"])
@@ -1526,14 +1526,14 @@ try:
                 else:assert rating["evidence_state"]=="source_unavailable" and rating["value"]==""
                 hist=json.loads((ROOT/"web/hcris-capacity/hospital.json").read_text())["records"]
                 expected=[x for x in hist if x["ccn"]==hospital["ccn"] and x["state"]==hospital["state"]]
-                actual=[x for x in hrows if x["evidence_section"]=="Historical cost-report capacity"]
+                actual=[x for x in mixed_hospital_rows if x["evidence_section"]=="Historical cost-report capacity"]
                 if expected:
                     assert {x["source_reference"]:(x["source_edition_or_fiscal_period"],x["value"]) for x in actual}=={x["report_key"]:(x["period_begin"]+" to "+x["period_end"],"" if x["measures"]["available_beds_at_period_end"] is None else str(x["measures"]["available_beds_at_period_end"])) for x in expected}
                 else:assert len(actual)==1 and actual[0]["evidence_state"]=="no_report_in_published_cohort"
-                assert any("EMTALA (overlaps hospital QCOR)" in x["metric"] for x in hrows)
+                assert any("EMTALA (overlaps hospital QCOR)" in x["metric"] for x in mixed_hospital_rows)
                 bucket=hospital["state"]+"-"+str(sum(map(ord,hospital["ccn"]))%8)
                 for pack,label in (("cms-qcor-hospital","Hospital QCOR"),("cms-qcor-emtala","EMTALA (overlaps hospital QCOR)")):
-                    row=next(x for x in hrows if x["metric"]==label+" deficiency-tag rows")
+                    row=next(x for x in mixed_hospital_rows if x["metric"]==label+" deficiency-tag rows")
                     manifest=ROOT/"web"/pack/"manifest.json"
                     shard=ROOT/"web"/pack/"shards"/(bucket+".json")
                     if manifest.is_file():
