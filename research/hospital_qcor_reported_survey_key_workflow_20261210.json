@@ -24,5 +24,19 @@
     "Do not open or release concurrently with #639. Once it is accepted, replay only these changed files on exact current main and pin its guarded browser/restore scope.",
     "Hosted 390/1440 checks are still required for grouped CSV parity, exact source detail, and Back/reload restoration of an actively applied filter.",
     "Survey keys are not unique inspections and no overlap with other source families is added or inferred."
-  ]
+  ],
+  "qualification_preparation": {
+    "status": "EXACT_OVERLAY_TESTED_BROWSER_NOT_RUN",
+    "guard_run": "48452523849",
+    "pages_artifact": 16357539285,
+    "base_commit": "c8a1faa46836885c715331f2a2e6b34b5576a384",
+    "base_tar_sha256": "6b992df1aaeea19c20756ac28ec2dcf8cad068e497ad2eb44094f10a86a92132",
+    "confirmed_runtime_count": 3762,
+    "changed_runtime_paths": [
+      "product/index.html",
+      "product/product.js"
+    ],
+    "isolated_test_git_blob": "6f76e7def8f511f2cc890b2b9c84e128dab7cef6",
+    "admission": "Do not open the qualification PR or change main until preceding exact guard and independent actual visual acceptance are complete."
+  }
 }
