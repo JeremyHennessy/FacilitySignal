@@ -731,6 +731,37 @@ try:
                 assert history.get_attribute("data-ready")=="true"
                 assert history.locator("#hospice-results").get_attribute("data-rows")==str(sum(x[28] and x[4]==hccn and x[1]==hospice_state for x in hrows))
                 history.scroll_into_view_if_needed();capture("hospice-dossier")
+                if width in (390,1440):
+                    from urllib.parse import urlencode as hospice_encode
+                    key0=dict(state="AK",ccn="021500",event="65912-H1",date="2025-03-13",reporter="State Agency",edition=hm["source"]["source_sha256"])
+                    target=BASE+"#hospice-regulatory?"+hospice_encode(key0)
+                    fixture_bytes=hospice_bytes("shards/AK.json");assert hashlib.sha256(fixture_bytes).hexdigest()==hm["shards"]["AK"]["sha256"]
+                    fixture=json.loads(fixture_bytes)["rows"]
+                    expected=[x for x in fixture if x[28] and x[11]=="qualified" and (x[4],x[10],x[9],x[6])==("021500","65912-H1","2025-03-13","State Agency")]
+                    assert [x[0] for x in expected]==list(range(1785,1791))
+                    page.goto(BASE+"#facility?source=hospice&state=AK&ccn=021500");ready("facility")
+                    selected=page.locator("#hospice-regulatory-history[data-ready=true]")
+                    assert selected.get_by_role("link",name="Open a recent hospice survey group",exact=True).count()==1
+                    selected.get_by_role("link",name="Open reported hospice survey 65912-H1 dated 2025-03-13 by State Agency",exact=True).first.press("Enter");ready("hospice-regulatory")
+                    assert page.url==target
+                    exact=page.locator("#hospice-regulatory-history[data-ready=true]")
+                    assert exact.get_by_role("heading",name="Exact reported hospice survey").count()==1
+                    assert exact.locator("#hospice-results").get_attribute("data-rows")=="6"
+                    assert exact.locator("#hospice-results tbody td:first-child").all_text_contents()==[str(x[0]) for x in expected]
+                    assert exact.locator("#hospice-results tbody").get_by_text("Memo (not a deficiency citation)",exact=True).count()==2
+                    with page.expect_download() as exact_dl:
+                        exact.get_by_role("button",name="Export matching hospice observations",exact=True).click()
+                    with open(exact_dl.value.path(),newline="",encoding="utf-8") as f:
+                        reader=csv.reader(f);assert next(reader)==["source_id","source_sha256","source_period",*hfields]
+                        assert list(reader)==[[hm["source"]["source_id"],hm["source"]["source_sha256"],hm["source"]["report_period"],*[hospice_csv(v) for v in x]] for x in expected]
+                    exact.locator("#hospice-results .table-scroll").scroll_into_view_if_needed();capture("hospice-exact-reported-survey")
+                    exact.get_by_role("link",name="Open linked hospice dossier",exact=True).press("Enter");ready("facility")
+                    page.get_by_role("link",name="Back to research",exact=True).press("Enter");ready("hospice-regulatory");assert page.url==target
+                    page.go_back();ready("facility");page.go_forward();ready("hospice-regulatory");assert page.url==target
+                    for fault in (target+"&event=duplicate",BASE+"#hospice-regulatory?"+hospice_encode({**key0,"reporter":"CHAP"})):
+                        page.goto(fault);ready("hospice-regulatory")
+                        assert page.locator("#hospice-regulatory-history[data-ready=invalid]").count()==1
+                        assert page.locator("#hospice-results").count()==0
                 if width==1440:
                     page.goto(BASE+"#hospice-regulatory?state="+hospice_state+"&q=NO_MATCH_TEST");ready("hospice-regulatory")
                     assert page.locator("#hospice-results").get_attribute("data-rows")=="0"

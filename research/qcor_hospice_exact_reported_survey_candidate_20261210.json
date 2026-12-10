@@ -1,0 +1,43 @@
+{
+  "status": "CANDIDATE_ONLY_NOT_SERVED",
+  "base": "f1b221029404cd539aedb3dcee21f68a71ff77a3",
+  "source": "FS-021",
+  "manifest_sha256": "2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3",
+  "source_sha256": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6",
+  "shards": 54,
+  "admitted_observations": 78509,
+  "eligible_group_observations": 57439,
+  "exact_source_local_groups": 11975,
+  "multirow_groups": 8861,
+  "negative_selector_tests": 402073,
+  "held_opaque_event_field_still_absent": 10576,
+  "precutoff_observations_outside_public_pack": 10532,
+  "mixed_rule": "Only existing exact same-state directory candidates with qualified original event and literal date/authority. Counts are not independent inspections, current certification or compliance.",
+  "fixture": {
+    "state": "AK",
+    "qualified_ccn": "021500",
+    "event": "65912-H1",
+    "date": "2025-03-13",
+    "reporter": "State Agency",
+    "exact_source_ordinals": [
+      1785,
+      1786,
+      1787,
+      1788,
+      1789,
+      1790
+    ],
+    "memos": 2,
+    "no_tag": 1,
+    "nonmemo_tag": 3
+  },
+  "tests": "54 public shards independently rehashed; source selector matches independent oracle on all admitted observations. Browser and guarded public acceptance pending.",
+  "unchanged": [
+    "Source admission",
+    "Azure",
+    "Private archive",
+    "Legacy",
+    "CSS",
+    "Original hospice searches and source CSV fields"
+  ]
+}
