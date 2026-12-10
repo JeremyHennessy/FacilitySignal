@@ -3591,12 +3591,47 @@ try:
             op.locator("input[name=opo_q]").fill("no-such-opo-829")
             op.get_by_role("button",name="Apply OPO filters").click()
             assert od.locator("tbody tr").count()==0 and od.get_by_role("button",name="Export matching OPO observations",exact=True).is_disabled()
+            if width in (390,1440):
+                exact_opo_public={"state":"HI","ccn":"12P001","event":"233731-H1","date":"2026-07-01","edition":opomanifest["source"]["source_sha256"]}
+                exact_opo_url=BASE+"#opo-regulatory?"+urlencode(exact_opo_public)
+                exact_opo_rows=[x for x in oporows if (x[6],x[1],x[2],x[3])==("HI","12P001","233731-H1","2026-07-01")]
+                assert [x[0] for x in exact_opo_rows]==[4,5,6]
+                page.goto(BASE+"#opo-regulatory?"+urlencode({"state":"HI","ccn":"12P001"}));ready("opo-regulatory")
+                page.locator("#opo-results").get_by_role("link",name="Open reported OPO survey 233731-H1 dated 2026-07-01",exact=True).first.press("Enter")
+                ready("opo-regulatory");assert page.url==exact_opo_url
+                exact_opo=page.locator("#opo-history[data-ready=true]")
+                assert exact_opo.get_by_role("heading",name="Exact reported OPO survey",exact=True).count()==1
+                assert exact_opo.locator("#opo-results tbody td:first-child").all_text_contents()==["4","5","6"]
+                assert exact_opo.get_by_text("Memo (not a deficiency citation)",exact=True).count()==2
+                assert exact_opo.get_by_text("Non-memo deficiency tag",exact=True).count()==1
+                assert exact_opo.locator("form").count()==0
+                with page.expect_download() as dl:exact_opo.get_by_role("button",name="Export matching OPO observations",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                    reader=csv.reader(f)
+                    assert next(reader)==["source_id","source_sha256","source_capture",*opomanifest["source"]["fields"]]
+                    assert list(reader)==[["FS-021",exact_opo_public["edition"],opomanifest["source"]["source_capture"],*[csv_value(v) for v in x]] for x in exact_opo_rows]
+                exact_opo.locator("#opo-results .table-scroll").scroll_into_view_if_needed();capture("opo-exact-reported-survey")
+                exact_opo.get_by_role("link",name="Open historical iQIES registry candidate",exact=True).press("Enter");ready("certification-registry")
+                linked=page.locator("#opo-history[data-ready=true]")
+                assert linked.get_by_role("link",name="Open a recent OPO survey group",exact=True).count()==1
+                linked.get_by_role("link",name="Back to exact OPO survey",exact=True).press("Enter");ready("opo-regulatory")
+                assert page.url==exact_opo_url
+                page.go_back();ready("certification-registry");page.go_forward();ready("opo-regulatory")
+                assert page.url==exact_opo_url
+                for malformed in (exact_opo_url+"&event=OTHER",BASE+"#opo-regulatory?"+urlencode({**exact_opo_public,"edition":"0"*64}),BASE+"#opo-regulatory?"+urlencode({**exact_opo_public,"date":"2026-07-02"})):
+                    page.goto(malformed);ready("opo-regulatory")
+                    assert page.locator("#opo-history[data-ready=invalid]").count()==1
+                    assert page.locator("#opo-results").count()==0
+                wrong_return=BASE+"#certification-registry?"+urlencode({"registry":"iqies","key":"12P001","return":"#opo-regulatory?"+urlencode({**exact_opo_public,"state":"FL"})})
+                page.goto(wrong_return);ready("certification-registry")
+                assert page.locator("#opo-history[data-ready=true]").get_by_role("link",name="Back to exact OPO survey",exact=True).count()==0
+                page.goto(BASE+"#opo-regulatory");ready("opo-regulatory")
             pattern="**/web/cms-qcor-opo/shards/observations.json?*"
             page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("opo-regulatory")
             assert page.locator("#opo-history[data-ready=error]").count()==1 and page.locator("#opo-results").count()==0
             page.unroute(pattern)
-            opo_checks.append({"width":width,"all_row_csv_parity":True,"filtered_export":True,"registry_dossier":True,"pagination":True,"state_date_export":True,"invalid_date_rejected":True,"empty_and_corrupt_rejected":True})
+            opo_checks.append({"width":width,"all_row_csv_parity":True,"exact_group_csv_and_registry_return":width in (390,1440),"filtered_export":True,"registry_dossier":True,"pagination":True,"state_date_export":True,"invalid_date_rejected":True,"empty_and_corrupt_rejected":True})
 
 
 
