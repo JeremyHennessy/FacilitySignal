@@ -281,5 +281,22 @@
     "public_serving_allowed": false,
     "native_accepted": false,
     "next": "Finish separate exact public runtime admission; until then use only synthetic fixtures. Then connect exact report/dossier/export by the unchanged five-field identity, preserve null and the CMS source definition, and verify browser output without broadening the monetary scope."
+  },
+  "report_contract_provenance_regression_20261210": {
+    "status": "SYNTHETIC_ONLY_REGRESSION_REPRODUCED_AND_LOCAL_FIX_QUALIFIED",
+    "prior_candidate": "928a1c6920354bd2660bc25afcb4b796301343f8",
+    "prior_adapter_blob": "08082b639feb1172c9a962eeb7120ac1df1b5980",
+    "prior_test_blob": "bab106162f9ef691984cd282630dc82f697b6981",
+    "defect": "Caller mutation of options.projection_sha256 after binding changed report and CSV provenance without changing verified bytes.",
+    "fix": "Snapshot the checked projection SHA at binding and use that immutable value for both report and CSV.",
+    "fixed_adapter_blob": "c1e5026ef392cc5d99de24be48843fcaaa958272",
+    "fixed_test_blob": "056cac5c6b6fccea65fea748d368a24ca7e2b1a3",
+    "local_node": "v22.16.0",
+    "local_tests_passed": 6,
+    "local_tests_failed": 0,
+    "actual_delivery_log_receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "next": "Reconcile with #648 actual accepted main, independently qualify exact public runtime admission and native report/dossier/CSV; no repeat private source retrieval."
   }
 }

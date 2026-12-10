@@ -48,3 +48,13 @@ test("shape, duplicate, numeric states and independent pin mismatch fail closed"
  assert.throws(()=>bind(authority,p,cap,{...opts(),projection_sha256:"0".repeat(64)}),/not verified/);
  const bad={records:[cap.records[0],cap.records[0]]};assert.throws(()=>bind(authority,p,bad,opts(p,bad)),/repeated capacity/);
 });
+test("verified source provenance is immutable after binding",()=>{
+ const options=opts(),expected=options.projection_sha256;
+ const bound=bind(authority,p,cap,options);
+ options.projection_sha256="0".repeat(64);
+ for(const query of [r,missing]){
+  const result=bound.lookup(query);
+  assert.equal(result.evidence.projection_sha256,expected);
+  assert.equal(result.csv[1].at(-1),expected);
+ }
+});

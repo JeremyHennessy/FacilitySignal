@@ -25,9 +25,10 @@ const protectedState = Object.freeze({
 });
 function resolveBound(projectionBytes, capacityBytes, opts) {
   const digest=(b)=>createHash("sha256").update(b).digest("hex");
+  const projectionSha256 = opts.projection_sha256;
   need(projectionBytes instanceof Uint8Array && capacityBytes instanceof Uint8Array &&
-       sha(opts.projection_sha256) && sha(opts.capacity_sha256) &&
-       digest(projectionBytes)===opts.projection_sha256 && digest(capacityBytes)===opts.capacity_sha256,
+       sha(projectionSha256) && sha(opts.capacity_sha256) &&
+       digest(projectionBytes)===projectionSha256 && digest(capacityBytes)===opts.capacity_sha256,
        "exact source bytes not verified");
   const decode=(bytes)=>JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
   const projection=decode(projectionBytes), capacity=decode(capacityBytes);
@@ -63,9 +64,9 @@ function resolveBound(projectionBytes, capacityBytes, opts) {
         limitation: amount===null ? "Not reported. This does not mean zero." :
           "This is not current spending, maintenance work, supplier revenue or a purchasing signal.",
         report_key:hit.report_key, source_form:"CMS-2540-10", worksheet:"S300002 / 01400 / 00300",
-        projection_sha256:opts.projection_sha256,
+        projection_sha256:projectionSha256,
       },
-      csv:[[...HEADERS],[...lookupTuple(hit),amount,status,"USD",opts.projection_sha256]],
+      csv:[[...HEADERS],[...lookupTuple(hit),amount,status,"USD",projectionSha256]],
     };
   }
   return {status:"synthetic_contract_ready",lookup};
