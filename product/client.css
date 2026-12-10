@@ -54,3 +54,7 @@
 
 /* Keep the saved OPO table inside its own keyboard-scrollable region. */
 #portfolio-opo-evidence{grid-template-columns:minmax(0,1fr)}
+
+/* Keep the exact survey report keyboard-scrollable at narrow widths. */
+#saved-survey-comparison{grid-template-columns:minmax(0,1fr)}
+#saved-survey-comparison .table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

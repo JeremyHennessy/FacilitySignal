@@ -571,6 +571,7 @@ try:
         cahunmatched=next(x for x in cahrows if x[12]=="no_ccn_candidate")
         cahunknown=next(x for x in cahrows if x[7]=="unqualified_literal")
         cah_checks=[]
+        saved_survey_checks=[]
 
 
         certroot=ROOT/"web/cms-certification"
@@ -3842,6 +3843,78 @@ try:
             page.unroute(pattern)
             cah_checks.append({"width":width,"state_csv_parity":True,"type_tag_date_export":True,"exact_dossier":True,"unmatched_and_unknown":True,"empty_and_invalid_date":True,"corrupt_shard_rejected":True,"national_export":width==1440})
 
+            if width in (390,1440):
+                # Exercise exact cross-program survey comparison from the existing 2–4 saved records.
+                sc_key="facilitysignal.public.portfolio.v1"
+                sc_prev=page.evaluate("k=>localStorage.getItem(k)",sc_key)
+                sc_rows=[
+                    {"source":"hospital","state":"AK","ccn":"021301","name":"Saved CAH test record","release":"2026-11-12"},
+                    {"source":"nursing","state":"NY","ccn":"335148","name":"Saved nursing test record","release":"2026-10-28"},
+                ]
+                sc_expected={"021301":("FS-023",cahmanifest["source"]["source_sha256"],
+                  {(x[2],x[3],"") for x in cahrows if x[1]=="021301" and x[4]=="AK" and x[5]=="qualified_postal_code" and x[12]=="one_exact_ccn_state_candidate" and x[13]=="AK" and re.fullmatch(r"[A-Z0-9]{6}",x[2])})}
+                if hha_present and hospice_present:
+                    sc_rows += [
+                      {"source":"home-health","state":hha_state,"ccn":hha_ccn,"name":"Saved home health test record","release":"2026-10-21"},
+                      {"source":"hospice","state":"AK","ccn":"021500","name":"Saved hospice test record","release":"2026-11-20"},
+                    ]
+                    sc_expected[hha_ccn]=("FS-032",hha_m["source"]["source_sha256"],
+                        {(x[10],x[9],x[6]) for x in hha_rows if x[1]==hha_state and x[4]==hha_ccn and x[27] and x[11]=="qualified" and re.fullmatch(r"[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*",x[10] or "") and len(x[10])<=64 and isinstance(x[6],str) and x[6].lower() in ("state agency","sa","chap","tjc","achc")})
+                    sc_hospice_raw=hospice_bytes("shards/AK.json")
+                    assert hashlib.sha256(sc_hospice_raw).hexdigest()==hm["shards"]["AK"]["sha256"]
+                    sc_hospice_rows=json.loads(sc_hospice_raw)["rows"]
+                    sc_expected["021500"]=("FS-021",hm["source"]["source_sha256"],{
+                        (x[10],x[9],x[6]) for x in sc_hospice_rows if x[1]=="AK" and x[4]=="021500" and x[28]
+                        and x[5]=="documented_same_state" and x[11]=="qualified" and x[12]=="prior_qualified"
+                        and x[27]=="hospice_directory_candidate" and x[6] in ("State Agency","ACHC","TJC")
+                        and x[26]==("posted_state_agency_factual_review_candidate" if x[6]=="State Agency" else "posted_ao_factual_review_candidate")
+                        and re.fullmatch(r"[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*",x[10] or "") and len(x[10])<=64
+                        and (x[6]=="State Agency" or x[9]>="2022-10-01")})
+                assert all(x[2] for x in sc_expected.values())
+                page.evaluate("([k,rows])=>localStorage.setItem(k,JSON.stringify(rows))",[sc_key,sc_rows])
+                sc_id="|".join(":".join(s[x] for x in ("source","state","ccn")) for s in sc_rows)
+                sc_compare=BASE+"#compare?"+urlencode({"records":sc_id})
+                page.goto(sc_compare);ready("compare")
+                page.get_by_role("link",name="Compare historical survey evidence",exact=True).press("Enter");ready("compare")
+                sc_url=page.url
+                sc=page.locator("#saved-survey-comparison[data-ready=true]");sc.wait_for()
+                sc_region=sc.get_by_role("region",name="Historical survey comparison")
+                assert sc_region.get_attribute("tabindex")=="0"
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                if width==390:
+                    assert sc_region.evaluate("e=>e.scrollWidth>e.clientWidth && e.getBoundingClientRect().right<=390")
+                assert sc.get_by_text("Not covered by these historical source packs",exact=True).count()==1
+                with page.expect_download() as sc_download:
+                    sc.get_by_role("button",name="Export historical survey comparison",exact=True).click()
+                with open(sc_download.value.path(),newline="",encoding="utf-8") as fp:sc_export=list(csv.DictReader(fp))
+                assert set(x["directory_ccn"] for x in sc_export)==set(s["ccn"] for s in sc_rows)
+                assert [(x["source_evidence_status"],x["qualified_source_groups"],x["evidence_path"]) for x in sc_export if x["directory_ccn"]=="335148"]==[("not_applicable","","")]
+                for cc,(sid,edition,groups) in sc_expected.items():
+                    date=max(x[1] for x in groups); exported=[x for x in sc_export if x["directory_ccn"]==cc]
+                    assert {(x["survey_event"],x["latest_qualified_reported_date"],x["reported_authority"]) for x in exported}=={x for x in groups if x[1]==date}
+                    assert all(x["source_evidence_status"]=="qualified" and x["survey_source"]==sid and x["survey_source_sha256"]==edition and int(x["qualified_source_groups"])==len(groups) for x in exported)
+                sc.scroll_into_view_if_needed();capture("saved-historical-survey-comparison")
+                sc_route_checks=[]
+                sc_routes={"FS-023":("cah-regulatory","Exact reported CAH survey"),
+                           "FS-032":("hha-regulatory","Exact reported home health survey"),
+                           "FS-021":("hospice-regulatory","Exact reported hospice survey")}
+                for cc,(sid,edition,_) in sc_expected.items():
+                    served=next(x["evidence_path"] for x in sc_export if x["directory_ccn"]==cc)
+                    route,heading=sc_routes[sid]
+                    sc.locator(f'a[href="{served}"]').press("Enter");ready(route)
+                    assert page.url==BASE+served and page.get_by_role("heading",name=heading,exact=True).count()==1
+                    sc_route_checks.append({"source":sid,"ccn":cc,"edition":edition,"path":served})
+                    page.go_back();ready("compare");assert page.url==sc_url
+                    sc.wait_for()
+                saved_survey_checks.append({"width":width,"record_count":len(sc_rows),
+                    "qualified_programs":sorted(x[0] for x in sc_expected.values()),"unsupported_preserved":True,
+                    "latest_source_groups_and_csv_parity":True,"no_page_wide_overflow":True,
+                    "exact_keyboard_round_trips":sc_route_checks})
+                sc.get_by_role("link",name="Back to saved-record comparison",exact=True).press("Enter");ready("compare")
+                assert page.url==sc_compare
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k))",sc_key)==sc_rows
+                page.evaluate("([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v)",[sc_key,sc_prev])
+
             # Official rating, missingness, all source literals, filtered and national exports.
             for hgrow in hgfixtures:
                 ordinal,ccn,state,values=hgrow
@@ -4339,6 +4412,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
