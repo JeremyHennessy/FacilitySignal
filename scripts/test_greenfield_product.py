@@ -3025,6 +3025,26 @@ try:
                 expect(page.locator("#hospital-finding-event")).to_contain_text("Exact reported CCN, state, event ID and survey date")
                 page.get_by_role("link",name="Back to matching survey keys",exact=True).click();ready("hospital-regulatory")
                 assert "qcor_view=survey" in page.url and "kind=tag" in page.url
+                # Browser Back and reload must preserve a filter applied after the grouped page opened.
+                before_search=page.url
+                qcor_query=page.locator('input[name=qcor_q]')
+                qcor_query.fill(selected[2])
+                page.get_by_role("button",name="Apply hospital filters",exact=True).click()
+                filtered_url=page.url
+                assert filtered_url!=before_search and "q="+selected[2] in filtered_url, filtered_url
+                narrowed=page.get_by_role("region",name="Reported QCOR survey-key groups",exact=True)
+                search_keys={(x[1],x[2]) for x in expected if x[7]=="tag" and any(v is not None and selected[2] in str(v).lower() for v in x)}
+                assert narrowed.locator("tbody tr").count()==min(25,len(search_keys))
+                narrowed.get_by_role("link").first.click();ready("hospital-finding")
+                page.go_back();ready("hospital-regulatory")
+                assert page.url==filtered_url
+                expect(qcor_query).to_have_value(selected[2])
+                page.reload();ready("hospital-regulatory")
+                assert page.url==filtered_url
+                expect(qcor_query).to_have_value(selected[2])
+                qcor_query.fill("")
+                page.get_by_role("button",name="Apply hospital filters",exact=True).click()
+                assert "q=" not in page.url and "kind=tag" in page.url
                 page.get_by_role("link",name="Show individual QCOR source rows",exact=True).click();ready("hospital-regulatory")
 
             assert page.locator('select[name=qcor_kind]').input_value()=="tag"

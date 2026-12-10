@@ -1186,15 +1186,16 @@ function renderHospitalQcor(sec,ccn,state,record,m,source,initial={}){
  const detail=node("div","panel");detail.id="hospital-qcor-results";detail.setAttribute("aria-live","polite");
  let k=selectedKind,q=selectedQuery.toLocaleLowerCase("en-US"),page=selectedPage;
  const modeLink=link(groupMode?"Show individual QCOR source rows":"Group by reported survey key",route("hospital-regulatory",{ccn,state}),"button secondary");
- function draw(){
+ function draw(syncUrl=false){
   const matches=raw.filter(row=>(k==="all"||row[7]===k)&&(!q||row.some(v=>v!==null&&String(v).toLocaleLowerCase("en-US").includes(q))));
   modeLink.href=route("hospital-regulatory",{ccn,state,kind:k==="all"?"":k,q,qcor_view:groupMode?"":"survey"});
   if(groupMode){
    const {groups,ungrouped}=hospitalReportedSurveyGroups(matches),pages=Math.max(1,Math.ceil(groups.length/25));page=Math.min(Math.max(1,page),pages);
+   if(syncUrl)history.replaceState(history.state,"",route("hospital-regulatory",{ccn,state,kind:k==="all"?"":k,q,page:page>1?page:"",qcor_view:"survey"}));
    const groupHref=g=>route("hospital-finding",{ccn,state,ordinal:g.ordinal,kind:k,q,page,qcor_view:"survey"});
    const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));
-   if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));
-   if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
+   if(page>1)pager.append(button("Previous",()=>{page--;draw(true)},"secondary"));
+   if(page<pages)pager.append(button("Next",()=>{page++;draw(true)},"secondary"));
    const out=button("Export matching QCOR survey-key groups (CSV)",()=>csv("facilitysignal-qcor-reported-survey-keys-"+state+"-"+ccn+".csv",[
     ["reported_ccn","reported_state","source_id","source_sha256","source_capture","directory_association","reported_survey_event_id","reported_survey_date","matching_tag_rows","matching_memo_rows","representative_matching_source_ordinal","facilitysignal_url"],
     ...groups.map(g=>[ccn,state,"FS-020",hospitalQcorSource,m.source.source_capture,association,g.event,g.date,g.tags,g.memos,g.ordinal,new URL(groupHref(g),location.href).href])]),"secondary");
@@ -1207,7 +1208,7 @@ function renderHospitalQcor(sec,ccn,state,record,m,source,initial={}){
   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
   detail.replaceChildren(node("p","notice",n(matches.length)+" matching QCOR source rows of "+n(raw.length)+"."),add(controls(),out),matches.length?table(hospitalQcorLabels,matches.slice((page-1)*25,page*25).map(row=>row.map((v,i)=>i===0?link(String(v),route("hospital-finding",{ccn,state,ordinal:v,source,kind:k,q,page})):v===null||v===""?"Not reported":String(v)))):node("p","notice","No records match the current filter."),pager)
  }
- form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);k=v.get("qcor_kind");q=String(v.get("qcor_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
+ form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);k=v.get("qcor_kind");q=String(v.get("qcor_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw(groupMode)});
  sec.replaceChildren(heading,disclaimer,facts([["Reported source CCN",ccn],["Reported source state",state],["Association",association],["Reported survey-key groups",n(events)],["Rows without a qualified survey key",n(summary.ungrouped)],["Deficiency-tag rows",n(raw.filter(r=>r[7]==="tag").length)],["Memo rows",n(raw.filter(r=>r[7]==="memo").length)]]),add(controls(),modeLink),form,detail,node("p","small","Structured published tag descriptions are not inspection narratives. Source ordinal and repeated rows are preserved."));draw();sec.dataset.ready="true";
 }
 async function appendHospitalQcor(r,signal,epoch){

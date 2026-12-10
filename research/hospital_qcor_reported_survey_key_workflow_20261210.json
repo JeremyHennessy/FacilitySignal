@@ -17,11 +17,12 @@
     "All current public QCOR source rows and exact group counts, separate tag/memo counts and representative source row matched independent reconstruction.",
     "Exact AZ/030094 fixture: three tag-matching survey-key groups across 8 tag rows; memo-only groups preserved in all-rows mode and absent in tag-only mode.",
     "Production function exercised on pinned evidence through simulated DOM; correct group/row toggles, source links, grouped CSV and explicit missing-key fallbacks.",
-    "Node syntax and Python fixture compilation."
+    "Node syntax and Python fixture compilation.",
+    "Grouped QCOR filter and pagination are written to the current URL; synthetic state round-trip and input-bound checks verified. Hosted Back/reload checks added but not yet run."
   ],
   "remaining": [
     "Do not open or release concurrently with #639. Once it is accepted, replay only these changed files on exact current main and pin its guarded browser/restore scope.",
-    "Actual new browser tests at 390 and 1440 for group view, CSV equality, exact source detail and filtered return are pending.",
+    "Hosted 390/1440 checks are still required for grouped CSV parity, exact source detail, and Back/reload restoration of an actively applied filter.",
     "Survey keys are not unique inspections and no overlap with other source families is added or inferred."
   ]
 }
