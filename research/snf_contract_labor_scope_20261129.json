@@ -308,5 +308,35 @@
     "public_serving_allowed": false,
     "native_accepted": false,
     "next": "Separate allowlisted projection runtime and exact native joins; no repeated private delivery or synthetic-only helper changes."
+  },
+  "isolated_runtime_candidate_20261210": {
+    "status": "ISOLATED_REAL_RUNTIME_QUALIFICATION_ALLOWED_PUBLIC_SERVING_OPEN",
+    "qualification_only": true,
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "publisher_version": "16af99d3-49cc-4845-8707-2f94542ddcb2",
+    "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+    "receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+    "runtime_path": "web/hcris-financial/snf-contract-labor.json",
+    "allowlist": [
+      "report_key",
+      "ccn",
+      "state",
+      "period_begin",
+      "period_end",
+      "contract_labor_usd"
+    ],
+    "authority": [
+      "https://data.cms.gov/provider-compliance/cost-reports/skilled-nursing-facility-cost-report",
+      "https://data.cms.gov/about",
+      "https://data.cms.gov/sites/default/files/2023-12/Skilled%20Nursing%20Facility%20Cost%20Report%20Data%20Dictionary_508.pdf",
+      "https://www.cms.gov/files/document/r11p241i.pdf"
+    ],
+    "decision": "Exact six-field institutional PUF scope and independent private readback support isolated real-data runtime qualification only. No private-only fields, public serving, Blob changes, publisher refresh or release seal. Public runtime admission and guarded release remain separate.",
+    "base": "b277ad46936d0243ac1e2c765d5b4bb7f793056b",
+    "prior_candidate": "7a151da518e3915ff74ae9e01354f088006c8e3c",
+    "guard": 48592769564,
+    "stage_script": "scripts/stage_snf_financial_runtime_candidate.py",
+    "next": "Stage in existing trusted environment against an independently verified unsealed restored bundle on exact eligible candidate. Serve only on loopback and use the exact snf-financial-candidate query pin. Exercise native report, dossier and combined briefs for matching, blank, missing, mismatched and period cases. No upload of candidate bytes, screenshots or CSV with monetary values until separate public serving decision; report aggregate pass/fail only. After #649 live acceptance, qualify public manifest, ordinary/UTM and exact actual delivery."
   }
 }
