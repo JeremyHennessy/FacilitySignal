@@ -1,0 +1,45 @@
+{
+  "status": "CANDIDATE_ONLY_NOT_SERVED",
+  "base": "9920e0ee36707f3ff57cc44e830154682a2d785a",
+  "source": "FS-023",
+  "manifest_sha256": "ee1bbc91c01ead95af58838a1d6c4733fdbd0aff5e91e5662441618cd8a3dd38",
+  "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+  "shards": 45,
+  "admitted_rows": 56226,
+  "exact_source_groups": 10718,
+  "historical_directory_candidate_groups": 10329,
+  "unlinked_source_groups": 389,
+  "event_literals_with_more_than_one_exact_group": 10,
+  "exact_selector_refusal_checks": 337356,
+  "duplicate_edition_note": "Enriched edition shares all 56,226 source ordinals with the existing prior reduced edition. Do not count both.",
+  "cases": [
+    {
+      "state": "AK",
+      "ccn": "021301",
+      "event": "PBIS21",
+      "date": "2021-11-23",
+      "ordinals": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247
+      ],
+      "directory": "Historical directory candidate, not confirmed identity."
+    },
+    {
+      "state": "AK",
+      "ccn": "021303",
+      "event": "XLL011",
+      "date": "2018-09-19",
+      "directory": "No candidate; this source-only group's rows may be exported without linking a facility."
+    }
+  ],
+  "scope": "Actual previously admitted structured fields only; no narratives, no new source or rights grants, no current compliance or inspections count inference.",
+  "qualification": "Original source-byte scope and selector independently verified on exact pinned 45 shards; restored/production verification not assessed."
+}
