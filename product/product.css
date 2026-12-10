@@ -40,3 +40,5 @@ main{max-width:none;margin:auto;padding:clamp(20px,3.6vw,48px);min-height:70vh;d
   .clinical-row-details,.clinical-row-details>section{padding:10px}
   .clinical-row-details>section>.facts{grid-template-columns:minmax(0,1fr)}
 }
+/* Keep the saved OPO table inside its own keyboard-scrollable region. */
+#portfolio-opo-evidence{grid-template-columns:minmax(0,1fr)}

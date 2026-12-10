@@ -3635,6 +3635,10 @@ try:
                 saved_opo=page.locator("#portfolio-opo-evidence")
                 saved_opo.get_by_role("link",name="Open exact survey 233731-H1",exact=True).wait_for()
                 assert saved_opo.locator("tbody tr").count()==1
+                bookmark_scroll=saved_opo.get_by_role("region",name="Saved exact OPO surveys",exact=True)
+                assert bookmark_scroll.get_attribute("tabindex")=="0"
+                if width==390:
+                    assert bookmark_scroll.evaluate("(el)=>el.scrollWidth>el.clientWidth && el.getBoundingClientRect().right<=390")
                 capture("saved-exact-opo-survey")
                 page.reload();ready("portfolio")
                 saved_opo.get_by_role("link",name="Open exact survey 233731-H1",exact=True).press("Enter");ready("opo-regulatory")
