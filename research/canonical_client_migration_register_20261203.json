@@ -985,5 +985,39 @@
     "source_admission_changes": 0,
     "azure_writes": 0,
     "legacy_retirement_allowed": false
+  },
+  "hospital_survey_keys_live_and_hpt_brief_candidate_20261210": {
+    "status": "CANONICAL_LIVE_ACCEPTED_WITH_LEGACY_PAINT_EXCEPTION_AND_NEXT_CANDIDATE",
+    "deployed_commit": "5c2ccaaee77c992fe1eb083a5b395d93d5d6c90a",
+    "guard_run": 48467745369,
+    "guard_jobs": [
+      148883967613,
+      148884056947,
+      148894627938,
+      148894786896
+    ],
+    "scoped_browser_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/640#issuecomment-7574931304",
+    "independent_visual_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/640#issuecomment-7576050127",
+    "actual_artifact_id": 16366018893,
+    "actual_artifact_sha256": "e7301342c817e3efbcce4bd95984adab949c90f92c3c0c6cf2e241e33b385f67",
+    "runtime_manifest_sha256": "1f968bdc8d324b409b90a27696e64200cf585103609912458311bd447d9c36c7",
+    "canonical_layout_checks": 2826,
+    "regulatory_checks": 91,
+    "legacy_screen_records": 264,
+    "png_names": 2490,
+    "changed_png_pairs_reviewed": 50,
+    "legacy_actual_390_post_scroll_note_and_footer_painted": false,
+    "legacy_actual_768_post_scroll_note_and_footer_painted": true,
+    "legacy_retirement_allowed": false,
+    "next_candidate": "product/hospital-price-transparency-brief-20261210",
+    "next_candidate_status": "CANDIDATE_ONLY_NOT_DEPLOYED",
+    "source_id": "FS-169",
+    "qualified_existing_public_shards": 53,
+    "historical_action_rows": 13355,
+    "unique_directory_candidate_action_rows": 2515,
+    "unique_associated_hospital_keys": 962,
+    "unresolved_national_multiple_candidate_rows": 3,
+    "source_admission_changes": 0,
+    "azure_writes": 0
   }
 }

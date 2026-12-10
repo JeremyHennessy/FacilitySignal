@@ -1374,6 +1374,10 @@ async function hptState(state,m,signal){
  }
  return sh.rows
 }
+async function loadHptForProvider(r,signal){
+ const m=await hptManifest(signal),all=await hptState(r.state,m,signal),candidates=all.filter(x=>hptMatch(x,r));
+ return {manifest:m,assigned:candidates.filter(x=>x[13].length===1),unresolved:candidates.filter(x=>x[13].length>1)};
+}
 function hptNotice(){return node("p","small","Historical CMS investigation actions in the July 2026 publisher edition, captured December 1, 2026. A case can have repeated actions; neither rows nor case IDs establish unique penalties or facilities. Exact reported name, address, city and state directory candidates are not confirmed physical-site relationships. No current compliance, outstanding fine amount or penalty balance inferred. Ambiguous dates remain unnormalized.")}
 function renderHptRows(sec,rows,m,state,source=null,ambiguous=0,initial={}){
  const heading=node("h2",null,hptTitle),cases=new Set(rows.map(x=>x[2]));
@@ -1399,7 +1403,7 @@ function hptUnavailable(sec){sec.replaceChildren(node("h2",null,hptTitle),node("
 async function appendHpt(r,signal,epoch){
  if(!hospitalQcorCategories.includes(r.source))return;
  const sec=panel(hptTitle,node("p","loading","Checking the historical enforcement edition…"));sec.id="hpt-enforcement-history";app.append(sec);
- try{const m=await hptManifest(signal),all=await hptState(r.state,m,signal);if(epoch!==serial)return;const relevant=all.filter(x=>hptMatch(x,r));renderHptRows(sec,relevant.filter(x=>x[13].length===1),m,r.state,r,relevant.filter(x=>x[13].length>1).length)}catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
+ try{const {manifest,assigned,unresolved}=await loadHptForProvider(r,signal);if(epoch!==serial)return;renderHptRows(sec,assigned,manifest,r.state,r,unresolved.length)}catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
 }
 async function hptResearch(p,signal,epoch){
  const state=String(p.state||"").trim().toUpperCase(),caseId=String(p.case||"").trim();
@@ -3188,7 +3192,24 @@ async function appendSavedComparisonDateCoverage(details,p,signal,epoch){
 }
 // Opt-in combined report. Preserve the exact selected provider identities and evidence grain.
 /* Existing admitted hospital sources only; retain form, edition, association and unknowns. */
-function hospitalBriefRows(r,qcor,emtala,general,reports){
+function hospitalBriefHptRows(r,hpt){
+ const section="Historical price transparency enforcement",source="FS-169 · CMS hospital price transparency enforcement";
+ const period=hpt?.manifest.source.period??"2026-07-01/2026-07-31";
+ const href=route("hpt-enforcement",{state:r.state}),timeline=nursingBriefHref(r,"facility",{timeline_source:"hpt-enforcement",timeline_focus:1});
+ const state=!hpt?"source_unavailable":hpt.assigned.length?"retained":hpt.unresolved.length?"association_unresolved":"no_retained_rows";
+ const association=state==="source_unavailable"?"Source unavailable; no action count inferred":state==="association_unresolved"?"Only unresolved multiple directory candidates; no action attributed":state==="no_retained_rows"?"No retained exact directory candidate; no compliance inference":"Exact reported name, address, city and state directory candidate; not a confirmed physical site, unique fine, or current compliance determination";
+ const assigned=hpt?.assigned??[],known=state==="retained"||state==="no_retained_rows";
+ const latest=assigned.reduce((best,x)=>fiscalDate(x[10])&&(!best||x[10]>best[10]||x[10]===best[10]&&x[0]<best[0])?x:best,null);
+ const row=(metric,value,unit,evidence,ref,url,assoc=association)=>({section,metric,value,unit,state:evidence,period,source,sha:hptSource,association:assoc,reference:ref,href:url});
+ return [
+  row("Exact candidate historical action rows",known?assigned.length:null,"source action rows",state,"single_exact_candidate",known?timeline:href),
+  row("Civil monetary penalty notice rows",known?assigned.filter(x=>x[9]==="CMP Notice").length:null,"source action rows",state,"action_category=CMP Notice",known?nursingBriefHref(r,"facility",{timeline_source:"hpt-enforcement",timeline_q:"CMP Notice",timeline_focus:1}):href),
+  row("Assigned action rows without a normalized date",known?assigned.filter(x=>!fiscalDate(x[10])).length:null,"source action rows",state,"date_unavailable",known?nursingBriefHref(r,"facility",{timeline_source:"hpt-enforcement",timeline_dates:"unknown",timeline_focus:1}):href),
+  row("Unresolved source rows (not attributed)",hpt?hpt.unresolved.length:null,"source candidate rows",!hpt?"source_unavailable":hpt.unresolved.length?"retained":"no_retained_rows","multiple_exact_candidates",href,hpt?"Multiple exact directory candidates remain source-native; not included in facility counts":"Source unavailable; no candidate count inferred"),
+  row("Most recent qualified historical action date",latest?.[10]??null,"source date",latest?"reported":state==="retained"?"date_not_reported":state,latest?"source_ordinal:"+latest[0]+";case_id:"+latest[2]:null,latest?route("hpt-enforcement",{state:r.state,case:latest[2]}):href)
+ ];
+}
+function hospitalBriefRows(r,qcor,emtala,general,reports,hpt){
  need(r.source==="hospital"&&r.release===sourcePins.hospital[1],"Unqualified hospital brief identity");
  const rows=[],put=(section,metric,value,unit,state,period,source,sha,association,reference,href)=>rows.push({section,metric,value,unit,state,period,source,sha,association,reference,href});
  const dossier=nursingBriefHref(r,"facility");
@@ -3210,6 +3231,7 @@ function hospitalBriefRows(r,qcor,emtala,general,reports){
   const value=general?.row[3][i]??null;
   put("CMS hospital general information",label,value,unit,!general?"source_unavailable":value===""||value==="Not Available"?"not_reported":"reported",hospitalGeneralPin.release,"CMS Hospital General Information · xubh-q36u",hospitalGeneralPin.source,"Exact hospital CCN/state and original source field; reported ownership is not property ownership; edition is not a measurement period",general?String(general.row[0])+":"+general.manifest.source.fields[i].field:label,dossier);
  }
+ rows.push(...hospitalBriefHptRows(r,hpt));
  const pin=historicalPins.hospital;
  if(!reports?.length)put("Historical cost-report capacity","Selected hospital cost reports",null,"reports",reports===undefined?"source_unavailable":"no_report_in_published_cohort","FY2024 published cohort","CMS hospital cost report",pin.payload,"Exact CCN/state within the published cohort",null,nursingBriefHref(r,"historical-reports"));
  else for(const x of reports){
@@ -3219,11 +3241,11 @@ function hospitalBriefRows(r,qcor,emtala,general,reports){
  return rows;
 }
 async function loadHospitalBrief(r,signal){
- const [qcor,emtala,general,reports]=await Promise.allSettled([hospitalQcor(r.ccn,r.state,signal),loadEmtala(r.ccn,r.state,signal),(async()=>{
+ const [qcor,emtala,general,reports,hpt]=await Promise.allSettled([hospitalQcor(r.ccn,r.state,signal),loadEmtala(r.ccn,r.state,signal),(async()=>{
   const manifest=await hospitalGeneralManifest(signal),dirs=await directory("hospital",signal),rows=await hospitalGeneralState(manifest,r.state,signal,dirs),row=rows.find(x=>x[1]===r.ccn);
   need(row,"Exact hospital general record unavailable");return {manifest,row}
- })(),historicalReports("hospital",signal).then(by=>reportRows(by,r))]);
- signal.throwIfAborted();return hospitalBriefRows(r,qcor.value,emtala.value,general.value,reports.value);
+ })(),historicalReports("hospital",signal).then(by=>reportRows(by,r)),loadHptForProvider(r,signal)]);
+ signal.throwIfAborted();return hospitalBriefRows(r,qcor.value,emtala.value,general.value,reports.value,hpt.value);
 }
 
 
@@ -3244,7 +3266,7 @@ async function hospitalFacilityBrief(p,signal,epoch){
  app.append(link(label,href),pagehead("Discover / due diligence","Hospital evidence brief",r.name+" · "+r.state+" · CMS "+r.ccn),loading);
  const rows=await loadHospitalBrief(r,signal);if(epoch!==serial||signal.aborted)return;
  loading.remove();
- app.append(panel("Evidence and export",node("p","small","QCOR and EMTALA rows may overlap. Tag and memo rows are not distinct inspections or current violations. Reported hospital ownership is not property ownership. Fiscal-period beds are not current certified capacity."),add(controls(),button("Download hospital evidence brief CSV",()=>csv("facilitysignal-hospital-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary"),link("Open provider dossier",nursingBriefHref(r,"facility"),"button secondary")),node("p","small","Import directory_ccn and source_reference as text in spreadsheets to preserve leading zeros.")));
+ app.append(panel("Evidence and export",node("p","small","QCOR and EMTALA rows may overlap. Tag and memo rows are not distinct inspections or current violations. Price transparency rows are historical actions, not distinct fines, dollar amounts or current compliance. Reported hospital ownership is not property ownership. Fiscal-period beds are not current certified capacity."),add(controls(),button("Download hospital evidence brief CSV",()=>csv("facilitysignal-hospital-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary"),link("Open provider dossier",nursingBriefHref(r,"facility"),"button secondary")),node("p","small","Import directory_ccn and source_reference as text in spreadsheets to preserve leading zeros.")));
  for(const section of [...new Set(rows.map(x=>x.section))]){
   const displayRows=rows.filter(x=>x.section===section).map(x=>[x.metric,x.value===null?nursingBriefStates[x.state]:typeof x.value==="number"?n(x.value):x.value,nursingBriefStates[x.state],x.period,x.source,link(x.reference===null?"Open evidence":"Open "+x.reference,x.href)]);
   app.append(panel(section,namedTable("hospital-brief-"+section.toLowerCase().replaceAll(" ","-"),section,["Evidence","Reported value","Evidence status","Edition / period","Source","Drill-down"],displayRows)));
@@ -3256,7 +3278,7 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false){
  const back={...p};delete back.briefs;const href=route("compare",p);
  app.append(link("Back to comparison",route("compare",back)),pagehead("Portfolio / due diligence",mixed?"Combined facility evidence report":"Combined nursing evidence report",mixed?"Selected saved hospital and nursing records, with separate source-backed evidence for each provider.":"Selected saved nursing records, with separate source-backed evidence for each provider."));
  const notice=panel("Evidence scope",node("p","small","Historical source rows are not distinct inspections or current violations. Cycle 1 counts and historical citations are separate. Group membership is reported affiliation, not ownership. Fiscal-period capacity is not current certified capacity. No combined risk score or cross-provider totals."));
- if(mixed)notice.append(node("p","small","Hospital QCOR and EMTALA overlap: do not add their counts. Memo rows are not citations. CMS quality stars and reported ownership classifications are source literals, not property risk or legal title. This is a scoped evidence brief, not a complete regulatory or financial statement."));
+ if(mixed)notice.append(node("p","small","Hospital QCOR and EMTALA overlap: do not add their counts. Memo rows are not citations. Price transparency rows are historical actions, not distinct fines or current compliance. CMS quality stars and reported ownership classifications are source literals, not property risk or legal title. This is a scoped evidence brief, not a complete regulatory or financial statement."));
  const loading=node("p","loading","Checking exact regulatory, affiliation and historical capacity evidence…");app.append(notice,loading);
  const [aff,history,cycles]=details.some(x=>x.saved.source==="nursing")?await Promise.allSettled([chains(signal),historicalReports("nursing",signal),cycleEvidence(signal)]):[];
  const sections=[];
