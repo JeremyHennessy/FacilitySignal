@@ -62,5 +62,30 @@
     "all unmodified sealed HHA shards rehashed",
     "production selector vs independent full population over admitted source, fail-closed parameter mutations"
   ],
-  "remaining": "Guarded prior release 48504461765, exact candidate restored/browser qualification, actual new candidate verification. Counts are source-local groups, not unique inspections, current certification, sanctions or outcomes."
+  "remaining": "Guarded prior release 48504461765, exact candidate restored/browser qualification, actual new candidate verification. Counts are source-local groups, not unique inspections, current certification, sanctions or outcomes.",
+  "exact_candidate_browser_preflight": {
+    "sealed_runtime": {
+      "commit": "2dda840562791cd4624728df8faac046c86c2088",
+      "guard_run": 48504461765,
+      "artifact_id": 16385107596,
+      "tar_sha256": "fa5e9a15ff5efaa752bc160a1327102850603b8ebd5e380cd1fb20ae82ff5479",
+      "marker_sha256": "80e3cbd959738eb00c65a1ff08c3cc8008cada558f607f4f00b82a298a1c40aa",
+      "runtime_manifest_sha256": "6a547b96de98003df9fd84f3546d75360f8acd2cdbce699f424bf8c8ec8f775c"
+    },
+    "scope": "read-only same-repository candidate; exact claimant against already deployed runtime; parent full live review still required before candidate promotion",
+    "expected_public_asset_overlay": [
+      "product/index.html",
+      "product/product.js"
+    ],
+    "test_git_blob": "4e2b35fae83eff78cff37b0b518c8e670a8f71e7",
+    "local_preflight": {
+      "status": "PASS",
+      "files_rehashed": 3762,
+      "source_manifest_and_live_notice_shard_unchanged": true,
+      "prior_profile_rejected_successor": true,
+      "candidate_assets_and_tests_checked_locally": true,
+      "previous_exact_main_release_complete": false,
+      "promote": false
+    }
+  }
 }
