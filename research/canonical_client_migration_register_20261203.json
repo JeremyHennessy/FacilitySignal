@@ -944,5 +944,18 @@
       "status": "GUARD_ACTIVE_ACTUAL_ACCEPTANCE_OPEN"
     },
     "remaining": "Exact candidate and restored checks, independent visual review, actual release, wider financial/quality source use and legacy parity"
+  },
+  "mixed_provider_report_scoped_live_and_hospital_brief_20261210": {
+    "main_commit": "f18d247c6c43509783fc22f2a47c6e696eba4cb4",
+    "observed_utc": "2026-12-10T01:24:00Z",
+    "mixed_report_pr": 638,
+    "actual_verification": "Scoped regular-browser workflow and 28 CSV rows independently matched; entire prepared/Pages archive checked. Full ordinary-product and legacy visual guard outstanding at observation.",
+    "actual_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/638#issuecomment-7571661219",
+    "exact_main_guard": "48444003631",
+    "standalone_candidate_pr": 639,
+    "standalone_status": "DRAFT; RESTORED AND HOSTED BROWSER QUALIFICATION REQUIRED",
+    "data_or_source_admission_change": false,
+    "azure_writes": 0,
+    "legacy_retirement_allowed": false
   }
 }
