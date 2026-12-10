@@ -1,0 +1,122 @@
+{
+  "format_version": 1,
+  "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE",
+  "accepted_scope": "CMS Cycle 1 fire safety summary for the existing nursing evidence brief; exercised canonical and legacy scope only",
+  "deployed_source": "2714ef6b2020f49721bff409049e14ce74686826",
+  "public_workspace": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+  "approval_evidence": "https://github.com/JeremyHennessy/FacilitySignal/pull/636#issuecomment-7568534290",
+  "prior_recovery": "114e8e91b08fd1662d0f3320fe6ab266d54ca98f",
+  "original_guard": {
+    "id": 48367095716,
+    "status": "FAILED_BOTH_ATTEMPTS",
+    "original_uninterrupted_report_available": false,
+    "failure_details": [
+      "148552299836 at 390px home-search directory readiness",
+      "148560151048 at 1920px national VHA behavioral readiness"
+    ],
+    "cause": "UNCONFIRMED",
+    "preparation_deployment_and_manifest_checks": "PASS"
+  },
+  "exact_read_only_observer": {
+    "run_id": 48419571972,
+    "head": "3d0344f2119f1d6b63c122f52cc1fcf064ab9c7d",
+    "canonical_job": 148716833527,
+    "legacy_job": 148716833972,
+    "status": "PASS",
+    "pre_and_post_manifest_checks": 25,
+    "canonical_assertions_preserved": 1148,
+    "wait_calls_preserved": 45,
+    "http_200_per_suffix_width": 1969,
+    "page_request_failures_or_pending_per_suffix_width": 0,
+    "legacy_engine_revision_is_event_merge": true
+  },
+  "deployed_provenance": {
+    "runtime_manifest_sha256": "ad9a0c10d8a945dc1de7ce03eff1ac19590bbd4e8b4b226a870283a52864ea2e",
+    "marker_sha256": "49ab5350d733ca24ebb86d442edf199dcbf567b23bc70fc379d75b5e3e170421",
+    "marker_and_product_js_freshly_rehashed": true,
+    "runtime_files": 3761,
+    "public_pack_count": 25,
+    "public_product_js_sha256": "8730b7835c07aa1dad979d1a2581232f185cd9c6cae3845aed6d2e794afc6f89"
+  },
+  "canonical": {
+    "original_attempt_2_completed_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "completed_widths_evidence": "Exact uncaught width loop entered 1920 after all four prior width bodies and closeouts; log, exact script and complete capture sets used, not a reconstructed JSON report.",
+    "observer_widths": [
+      1920,
+      2560,
+      3440
+    ],
+    "observer_layouts_exact": 1140,
+    "observer_regulatory_cases_exact": 39,
+    "composite_captures": 1726,
+    "exact_preparation_bytes": 1708,
+    "differences_visually_inspected": 18,
+    "overlap_1920_identical": 231,
+    "newly_completed_1920_captures_inspected": 8,
+    "actual_cycle1_widths_visually_inspected": [
+      390,
+      1440
+    ],
+    "actual_report_sha256": "d86232f9f8e910d89bf4aec69ac5bc75ae703e2148b3bc8a4b3338a63433ca04",
+    "ordinary_and_utm_warm_browser_assets_exact": true
+  },
+  "legacy": {
+    "widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "case_records_equal_after_base_substitution": 264,
+    "case_record_differences_after_base_substitution": 0,
+    "profile_table_records_equal": 8,
+    "viewport_diagnostics_equal": 8,
+    "captures": 756,
+    "exact_preparation_bytes": 736,
+    "differences_visually_inspected": 20,
+    "actual_report_sha256": "7ebb563c8764c21e2912b7106827dc26dc8382189c3206307a9af4ba07968c00",
+    "retirement_allowed": false
+  },
+  "artifacts": [
+    {
+      "id": 16316369769,
+      "bytes": 266978073,
+      "sha256": "cb609f95bdaae72149ec498180a42fa689616b66d183a71c9c51ccfa8b239762"
+    },
+    {
+      "id": 16320260422,
+      "bytes": 70149,
+      "sha256": "22dea635b5f20156eba9e890adf9ebef8b599cbc4a7b3603fdc58a3bdf089113"
+    },
+    {
+      "id": 16321763508,
+      "bytes": 116895187,
+      "sha256": "8caaf6365d81d0abb4bdc5e326a0b10cf372df2cb4203c29e4317f4d7b0c7aa5"
+    },
+    {
+      "id": 16342731357,
+      "bytes": 88982219,
+      "sha256": "0f73a7474aee25fce97cff83e62e814f3aa5c8b5d0704d63ef1ec02c65667335"
+    },
+    {
+      "id": 16341709641,
+      "bytes": 88736412,
+      "sha256": "166fb3f9cf423a3e47610494691e5b1edf7a7dc20082bc8eccd0716b1b6c8026"
+    }
+  ],
+  "original_open_items": [
+    "Cause of either original transient timeout is not independently established",
+    "Legacy migration retirement and wider visual parity held",
+    "Retained private archive inputs and eight regulatory public-admission holds unchanged",
+    "#637 candidate requires qualification at final head and its own deployment and actual acceptance"
+  ],
+  "azure_writes": 0,
+  "new_public_source_admissions": 0,
+  "main_changed_by_observer": false,
+  "overall_complete": false
+}

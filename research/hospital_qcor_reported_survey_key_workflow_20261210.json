@@ -1,0 +1,49 @@
+{
+  "scope": "Candidate-only native group navigation for published hospital QCOR records. No additional source runs, public fields, data admission, risk score, deployment, or CSS changes.",
+  "base_candidate": "c119be20ff333f29a53827267fc86abfcc34f0cd",
+  "public_reference": "f18d247c6c43509783fc22f2a47c6e696eba4cb4",
+  "audit": {
+    "public_artifact": 16354043217,
+    "public_artifact_sha256": "6e2d4da767d37807b20587c11fb3f7ddae9c8883c0b8c68e201561f8a41d7bbf",
+    "source_sha256": "0827c681005f3fe61b5e46f6448c3128456b5a7b25b0318738ab764d418c4eec",
+    "verified_shards": 420,
+    "exact_source_provider_keys": 6952,
+    "exactly_associated_to_hospital_directory": 5012,
+    "raw_rows": 284391,
+    "source_local_survey_id_date_groups": 81025,
+    "unqualified_survey_keys_in_examined_rows": 0
+  },
+  "verified": [
+    "All current public QCOR source rows and exact group counts, separate tag/memo counts and representative source row matched independent reconstruction.",
+    "Exact AZ/030094 fixture: three tag-matching survey-key groups across 8 tag rows; memo-only groups preserved in all-rows mode and absent in tag-only mode.",
+    "Production function exercised on pinned evidence through simulated DOM; correct group/row toggles, source links, grouped CSV and explicit missing-key fallbacks.",
+    "Node syntax and Python fixture compilation.",
+    "Grouped QCOR filter and pagination are written to the current URL; synthetic state round-trip and input-bound checks verified. Hosted Back/reload checks added but not yet run."
+  ],
+  "remaining": [
+    "Do not open or release concurrently with #639. Once it is accepted, replay only these changed files on exact current main and pin its guarded browser/restore scope.",
+    "Hosted 390/1440 checks are still required for grouped CSV parity, exact source detail, and Back/reload restoration of an actively applied filter.",
+    "Survey keys are not unique inspections and no overlap with other source families is added or inferred."
+  ],
+  "qualification_preparation": {
+    "status": "EXACT_BASE_RETAINED; MOBILE_CORRECTION_STAMPED; HOSTED_REQUALIFICATION_PENDING",
+    "guard_run": "48452523849",
+    "pages_artifact": 16357539285,
+    "base_commit": "c8a1faa46836885c715331f2a2e6b34b5576a384",
+    "base_tar_sha256": "6b992df1aaeea19c20756ac28ec2dcf8cad068e497ad2eb44094f10a86a92132",
+    "confirmed_runtime_count": 3762,
+    "changed_runtime_paths": [
+      "product/index.html",
+      "product/product.js"
+    ],
+    "isolated_test_git_blob": "691a34c99282062fa499587ee80d40a6fd309cb4",
+    "admission": "Parent scoped release independently accepted. Do not merge this correction until the new head passes browser qualification and independent rendered mobile/desktop review."
+  },
+  "candidate_visual_correction": {
+    "prior_reviewed_reject": "8cef58fc9767f3bb379fd3c25ff8620780531698",
+    "mobile_artifact": 16362306536,
+    "mobile_png_sha256": "276ce9473c1f883ac7606471bdcc5a361fef97ea17ab82c4a21ebf187eab2332",
+    "observation": "At 390px the per-key drill-down was entirely beyond the initial horizontal table viewport. The key is now the first linked cell; no data, CSS, route, or CSV schema change.",
+    "acceptance": "The actual 390px and 1440px Playwright tests verify the entire exact source link is inside the initial table viewport before clicking; rerun general and restored profiles."
+  }
+}
