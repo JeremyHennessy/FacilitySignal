@@ -1,0 +1,27 @@
+name: FacilitySignal EMTALA structured workbook probe
+on:
+  pull_request:
+    paths:
+      - scripts/probe_qcor_emtala.py
+      - .github/workflows/probe-qcor-emtala.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-emtala-probe
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest scripts.probe_qcor_emtala -v
+      - name: One bounded official export diagnostic
+        if: github.event.pull_request.head.repo.full_name == 'JeremyHennessy/FacilitySignal' && github.event.pull_request.head.ref == 'custodian/qcor-emtala-structural-20261201' && github.run_attempt == 1
+        run: python -m scripts.probe_qcor_emtala
