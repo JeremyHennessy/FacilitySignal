@@ -2049,5 +2049,20 @@
     },
     "overall": "OPEN",
     "next": "Reconcile #650 against exact eligible #654 base; review qualification-only workflow trust and YAML, qualify disabled public runtime and reviewed main-only staging without public monetary delivery; dispatch exact reviewed main through authorized GitHub Actions interface, retain only aggregate receipt. No repeated financial acquisition/delivery, no private PR runner, no bypass of release or public admission."
+  },
+  "financial_reconciled_654_20261211": {
+    "status": "RECONCILED_654_ACCEPTED_BASE_CANDIDATE_ONLY",
+    "accepted_main": "f490da14041fab8ef688b68fe08e33220ea01d5a",
+    "prior_candidate": "00da8ce6cc117802e1b948e774269f7a3e5e7a7a",
+    "merge_base": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+    "financial_hunks": 8,
+    "notice_hunks": 4,
+    "merged_js_sha256": "44c125d858161414071eb0716628658b9c47e0f26a9bbc3298c24bc9eacce48e",
+    "workflow_qualified": false,
+    "private_browser_qualified": false,
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "overall": "OPEN",
+    "next": "Exact candidate general and inactive public runtime qualification; trusted workflow security review; guarded qualification-only promotion and authorized exact-main private browser dispatch. No monetary publication before separate explicit admission."
   }
 }

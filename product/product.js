@@ -2319,11 +2319,30 @@ async function publicNoticeIndex(signal){
  return {m,rows:sh.rows}
 }
 function selectPublicNoticeScope(rows,p,params){
- if(params.getAll("row").length>1||params.getAll("state").length>1)return null;
+ if(params.getAll("row").length>1||params.getAll("state").length>1||params.getAll("edition").length>1)return null;
+ if(p.edition!==undefined&&(p.row===undefined||p.edition!==publicNoticeSource))return null;
  if(p.row===undefined)return rows;
  if(typeof p.row!=="string"||!/^[1-9][0-9]{0,2}$/.test(p.row))return null;
  const row=rows[Number(p.row)-1];
  return row&&String(row[0])===p.row&&(p.state===undefined||p.state===row[3])?[row]:null;
+}
+function noticeEditionPath(row,edition,ret){
+ return route("public-notices",{row:row[0],state:row[3],edition,notice_return:ret})
+}
+function savedNoticeRouteOrigin(p){
+ return route("compare",{records:p.records,notice_review:1,portfolio_source:p.portfolio_source,portfolio_state:p.portfolio_state})
+}
+function verifiedSavedNoticeReturn(raw,row){
+ if(typeof raw!=="string"||!/^#compare\?[^#]{1,2048}$/.test(raw)||!Array.isArray(row?.[8]))return null;
+ const q=new URLSearchParams(raw.slice("#compare?".length)),allowed=new Set(["records","notice_review","portfolio_source","portfolio_state"]);
+ if([...q.keys()].some(k=>!allowed.has(k)||q.getAll(k).length!==1)||q.get("notice_review")!=="1")return null;
+ const records=String(q.get("records")||"").split("|");
+ if(records.length<2||records.length>4||new Set(records).size!==records.length||!records.includes(row[8].join(":")))return null;
+ try{
+  const have=new Set(saved().map(key));if(!records.every(k=>have.has(k)))return null;
+  const origin=portfolioOrigin(Object.fromEntries(q));
+  return savedNoticeRouteOrigin({records:records.join("|"),portfolio_source:origin.source,portfolio_state:origin.state})
+ }catch{return null}
 }
 function renderPublicNotices(sec,rows,m,r=null,p={}){
  const f=add(node("form","filterbar"),field("Exact source row or qualified registry identifier","pn_q"),field("Notice year","pn_year","all",[["all","All years"],["2025","2025"],["2026","2026"]]),field("Reported jurisdiction","pn_state",p.state||"all",[["all","All jurisdictions"],["missing","Not reported"],...Object.keys(m.summary.jurisdiction_counts).filter(x=>x!=="missing").map(x=>[x,x])]),field("Qualified action","pn_action","all",[["all","All actions"],["unresolved","Unresolved action"],...Object.keys(m.summary.action_counts).map(x=>[x,x])]),field("Candidate association","pn_link","all",[["all","All association states"],...Object.entries(publicNoticeStates)]),node("button",null,"Apply legal notice filters"));
@@ -2343,6 +2362,7 @@ function renderPublicNotices(sec,rows,m,r=null,p={}){
  sec.replaceChildren(node("h2",null,publicNoticeTitle),publicNoticeLimit(),facts([["Source capture",m.source.source_capture.slice(0,10)],["Notice observations in scope",n(rows.length)],["Registry and directory candidates",n(rows.filter(x=>x[6]==="registry_and_directory_candidate").length)],["CLIA registry-only candidates",n(rows.filter(x=>x[6]==="clia_registry_candidate").length)],["Other registry-only candidates",n(rows.filter(x=>x[6]==="registry_candidate_without_directory").length)],["Unresolved or unsupported observations",n(rows.filter(x=>x[7]===null).length)]]));
  if(r)sec.append(node("p","small","Only qualified registry-and-directory candidates matching this exact provider are included."),link("Search all historical legal notices",route("public-notices"),"button secondary"));
  if(p.row)sec.append(node("p","notice","Exact retained CMS notice row "+rows[0][0]+". The edition’s original association status is shown below."),link("View all historical legal notices",route("public-notices"),"button secondary"));
+ if(p.row&&p.edition===m.source.source_sha256){const back=verifiedSavedNoticeReturn(p.notice_return,rows[0]);if(back)sec.append(link("Back to saved notice review",back,"button secondary"))}
  if(!p.row)sec.append(f);sec.append(detail,provenance("CMS public certification and termination notices",m.source.source_url));draw();sec.dataset.ready="true"
 }
 function publicNoticeUnavailable(sec){sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice","Verified historical legal notices unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
@@ -2351,11 +2371,11 @@ async function publicNoticeResearch(p,signal,epoch){
  const sec=panel(publicNoticeTitle,node("p","loading","Checking qualified historical notices…"));sec.id="public-notice-history";app.append(sec);
  try{
   const {m,rows}=await publicNoticeIndex(signal);if(epoch!==serial||signal.aborted)return;
-  const query=location.hash.slice(1).split("?").slice(1).join("?"),scoped=selectPublicNoticeScope(rows,p,new URLSearchParams(query));
+  const query=new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?")),scoped=selectPublicNoticeScope(rows,p,query);
   if(scoped===null||p.state&&!Object.hasOwn(m.summary.jurisdiction_counts,p.state)){
-   sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice","This link does not identify one retained CMS notice row or a valid jurisdiction."),link("View all historical legal notices",route("public-notices"),"button secondary"));sec.dataset.ready="invalid";return
+   sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice",p.edition!==undefined&&p.edition!==m.source.source_sha256?"This link points to a different CMS notice edition. Row numbers are edition-specific.":"This link does not identify one retained CMS notice row or a valid jurisdiction."),link("View all historical legal notices",route("public-notices"),"button secondary"));sec.dataset.ready="invalid";return
   }
-  renderPublicNotices(sec,scoped,m,null,p);
+  renderPublicNotices(sec,scoped,m,null,query.getAll("notice_return").length>1?{...p,notice_return:undefined}:p);
  }catch(e){if(epoch===serial&&!signal.aborted)publicNoticeUnavailable(sec)}
 }
 async function appendPublicNotices(r,signal,epoch){
@@ -3706,7 +3726,80 @@ async function savedSurveyComparisonPage(p,chosen,signal,epoch){
  section.id="saved-survey-comparison";section.dataset.ready="true";wait.replaceWith(section)
 }
 
-async function compare(p,signal,epoch){const selected=String(p.records||"").split("|"),list=saved();need(selected.length>=2&&selected.length<=4&&new Set(selected).size===selected.length&&selected.every(k=>list.some(r=>key(r)===k)),"Select two to four exact saved records");const chosen=selected.map(k=>list.find(r=>key(r)===k));if(p.survey_review==="1"){await savedSurveyComparisonPage(p,chosen,signal,epoch);return}const details=await resolvePortfolioEvidence(chosen,signal);if(epoch!==serial)return;if(p.briefs==="1"||p.briefs==="providers"){await portfolioNursingBrief(p,details,signal,epoch,p.briefs==="providers");return}const rows=details.map(x=>x.record);const matrix=[["Provider",...chosen.map(r=>r.name)],["Source category",...chosen.map(r=>sourceLabel(r.source))],["CCN",...chosen.map(r=>r.ccn)],["Published record resolution",...details.map(x=>x.resolution)],["Reported jurisdiction",...chosen.map(r=>r.state)],["Reported capacity",...rows.map(r=>r?sourcePins[r.source][5]?display(cap(r))+" "+sourcePins[r.source][5]:"Not applicable":"Unavailable")],["Edition",...rows.map(r=>r?r.release:"Unavailable")],["Historical health citation rows",...details.map(x=>citationDisplay(x.health))],["Health source edition",...details.map(x=>x.health.release||"Not applicable")],["Historical fire citation rows",...details.map(x=>citationDisplay(x.fire))],["Fire source edition",...details.map(x=>x.fire.release||"Not applicable")],["Cycle 1 fire deficiencies",...details.map(x=>x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value))],["Survey processing date",...details.map(x=>x.cycle.processing||"Not applicable")]];app.append(pagehead("Portfolio / compare","Compare exact source records","Different provider categories may use different units; no combined risk score or cross-category capacity sum."),panel("Comparison",table(["Evidence",...chosen.map(r=>r.ccn)],matrix),add(controls(),button("Export comparison",()=>csv("facilitysignal-comparison.csv",[["Evidence",...chosen.map(r=>r.ccn)],...matrix])),link("Back to portfolio",route("portfolio",portfolioOrigin(p)),"button secondary"),chosen.some(r=>Object.hasOwn(savedSurveyKinds,r.source))?link("Compare historical survey evidence",route("compare",{...p,survey_review:1}),"button secondary"):null,chosen.every(r=>r.source==="nursing")?link("Open combined nursing evidence report",route("compare",{...p,briefs:1}),"button secondary"):chosen.every(r=>["hospital","nursing"].includes(r.source))?link("Open combined facility evidence report",route("compare",{...p,briefs:"providers"}),"button secondary"):null,typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?link("Back to directory results",p.directory_return,"button secondary"):null,regulatoryComparisonReturn(p.regulatory_return)?link("Back to nursing regulatory results",regulatoryComparisonReturn(p.regulatory_return),"button secondary"):null)));await appendHistoricalComparison(p,details,signal,epoch);if(epoch===serial&&!signal.aborted)await appendSavedComparisonDateCoverage(details,p,signal,epoch)}
+const savedNoticeStatus=Object.freeze({
+ qualified:"Matched historical source rows",no_match:"No matched row in this retained edition",
+ not_applicable:"No supported registry directory pairing for this category",directory_unavailable:"Provider directory unavailable",
+ directory_no_match:"No exact current provider-directory match",source_unavailable:"Historical legal notice source unavailable",
+ registry_unverified:"Matched notice pointer could not be independently verified"
+});
+function verifiedSavedNoticeRows(record,rows,item){
+ if(!rows.length||!item||item.directory_candidates.length!==1)return false;
+ const [family,state,association]=item.directory_candidates[0],providerType=certificationScopes[record.source]?.[1];
+ return family===record.source&&state===record.state&&association==="same_state"&&item.record[1]===record.state
+  &&String(Number(item.record[2]))===providerType&&rows.every(x=>x[6]==="registry_and_directory_candidate"&&x[7]
+   &&x[7][0]===certificationScopes[record.source]?.[0]&&x[7][1]===item.record[0]&&x[7][2]===record.ccn&&x[7][3]===record.state)
+}
+async function loadSavedNoticeReview(chosen,signal){
+ need(chosen.length>=2&&chosen.length<=4&&new Set(chosen.map(key)).size===chosen.length,"Invalid saved notice review scope");
+ signal.throwIfAborted();
+ const supported=chosen.some(r=>Object.hasOwn(certificationScopes,r.source));
+ let pack;
+ if(supported){try{pack=await publicNoticeIndex(signal)}catch{signal.throwIfAborted()}}
+ const dirs=new Map();
+ const providers=await Promise.all(chosen.map(async saved=>{
+  const miss=(state,record=null)=>({saved,record,state,rows:[]});
+  if(!Object.hasOwn(certificationScopes,saved.source))return miss("not_applicable");
+  let record;
+  try{
+   if(!dirs.has(saved.source))dirs.set(saved.source,directory(saved.source,signal));
+   const records=await dirs.get(saved.source);signal.throwIfAborted();
+   record=records.find(r=>key(r)===key(saved)&&r.release===sourcePins[saved.source][1]);
+  }catch{signal.throwIfAborted();return miss("directory_unavailable")}
+  if(!record)return miss("directory_no_match");
+  if(!pack)return miss("source_unavailable",record);
+  const rows=pack.rows.filter(x=>x[6]==="registry_and_directory_candidate"&&x[8]?.[0]===record.source&&x[8][1]===record.state&&x[8][2]===record.ccn);
+  if(!rows.length)return miss("no_match",record);
+  try{
+   const {item}=await loadCertification(certificationScopes[record.source][0],record.ccn,signal);signal.throwIfAborted();
+   if(!verifiedSavedNoticeRows(record,rows,item))return miss("registry_unverified",record);
+   return {saved,record,state:"qualified",rows:rows.sort((a,b)=>b[1].localeCompare(a[1])||a[0]-b[0])}
+  }catch{signal.throwIfAborted();return miss("registry_unverified",record)}
+ }));
+ return {manifest:pack?.m??null,providers}
+}
+async function savedNoticeReviewPage(p,chosen,signal,epoch){
+ const back=Object.fromEntries(Object.entries(p).filter(([k])=>k!=="notice_review"));
+ app.append(pagehead("Portfolio / legal notices","Review historical CMS legal notices","See exact retained notice rows for two to four saved records. A termination notice is not an effective termination, and a rescission is a separate source observation."));
+ const wait=node("p","loading","Checking the retained notice edition and exact provider associations…");app.append(wait);
+ const {manifest,providers}=await loadSavedNoticeReview(chosen,signal);
+ if(epoch!==serial||signal.aborted)return;
+ const reviewOrigin=savedNoticeRouteOrigin(p),edition=manifest?.source?.source_sha256;
+ const rowPath=x=>noticeEditionPath(x,edition);
+ const fields=["directory_source","directory_ccn","reported_state","source_id","source_sha256","evidence_status","matched_notice_rows","source_row","reported_notice_date","reported_provider_type","reported_action","registry_source_row","evidence_path"];
+ const version=manifest?["FS-181",manifest.source.source_sha256]:["",""];
+ const rows=providers.flatMap(x=>{
+  const meta=[x.saved.source,x.saved.ccn,x.saved.state,...version,x.state,x.state==="qualified"?x.rows.length:x.state==="no_match"?0:""];
+  return x.rows.length?x.rows.map(n=>[...meta,n[0],n[1],n[2],n[4],n[7][1],rowPath(n)]):[[...meta,"","","","","",""]]
+ });
+ const summaries=providers.map(x=>{
+  const identity=x.record?providerLink(x.record):node("span",null,x.saved.name);
+  const card=panel(sourceLabel(x.saved.source)+" · "+x.saved.state+" · "+x.saved.ccn,identity,
+    node("p","notice",savedNoticeStatus[x.state]+(x.rows.length?" · "+n(x.rows.length)+" retained rows":"")));
+  card.classList.add("saved-notice-card");card.dataset.state=x.state;
+  if(x.rows.length){
+   const list=node("ul");
+   for(const row of x.rows){const li=node("li");li.append(link(row[1]+" · "+row[4]+" · source row "+row[0],noticeEditionPath(row,edition,reviewOrigin)));list.append(li)}
+   card.append(list)
+  }
+  return card
+ });
+ const exact=panel("Retained historical notice edition",publicNoticeLimit(),
+  manifest?facts([["Retained notice dates",manifest.summary.notice_date_min+" to "+manifest.summary.notice_date_max],["Edition source rows",n(manifest.summary.source_observations)]]):null,
+  ...summaries,add(controls(),button("Export historical notice review",()=>csv("facilitysignal-historical-notice-review.csv",[fields,...rows]),"secondary"),link("Back to saved-record comparison",route("compare",back),"button secondary")));
+ exact.id="saved-notice-review";exact.dataset.ready="true";wait.replaceWith(exact)
+}
+
+async function compare(p,signal,epoch){const selected=String(p.records||"").split("|"),list=saved();need(selected.length>=2&&selected.length<=4&&new Set(selected).size===selected.length&&selected.every(k=>list.some(r=>key(r)===k)),"Select two to four exact saved records");const chosen=selected.map(k=>list.find(r=>key(r)===k));if(p.notice_review!==undefined){const q=new URLSearchParams(location.hash.split("?").slice(1).join("?"));need(p.notice_review==="1"&&q.getAll("notice_review").length===1&&q.getAll("records").length===1&&p.survey_review===undefined&&p.briefs===undefined,"Invalid saved notice review");await savedNoticeReviewPage(p,chosen,signal,epoch);return}if(p.survey_review==="1"){await savedSurveyComparisonPage(p,chosen,signal,epoch);return}const details=await resolvePortfolioEvidence(chosen,signal);if(epoch!==serial)return;if(p.briefs==="1"||p.briefs==="providers"){await portfolioNursingBrief(p,details,signal,epoch,p.briefs==="providers");return}const rows=details.map(x=>x.record);const matrix=[["Provider",...chosen.map(r=>r.name)],["Source category",...chosen.map(r=>sourceLabel(r.source))],["CCN",...chosen.map(r=>r.ccn)],["Published record resolution",...details.map(x=>x.resolution)],["Reported jurisdiction",...chosen.map(r=>r.state)],["Reported capacity",...rows.map(r=>r?sourcePins[r.source][5]?display(cap(r))+" "+sourcePins[r.source][5]:"Not applicable":"Unavailable")],["Edition",...rows.map(r=>r?r.release:"Unavailable")],["Historical health citation rows",...details.map(x=>citationDisplay(x.health))],["Health source edition",...details.map(x=>x.health.release||"Not applicable")],["Historical fire citation rows",...details.map(x=>citationDisplay(x.fire))],["Fire source edition",...details.map(x=>x.fire.release||"Not applicable")],["Cycle 1 fire deficiencies",...details.map(x=>x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value))],["Survey processing date",...details.map(x=>x.cycle.processing||"Not applicable")]];app.append(pagehead("Portfolio / compare","Compare exact source records","Different provider categories may use different units; no combined risk score or cross-category capacity sum."),panel("Comparison",table(["Evidence",...chosen.map(r=>r.ccn)],matrix),add(controls(),button("Export comparison",()=>csv("facilitysignal-comparison.csv",[["Evidence",...chosen.map(r=>r.ccn)],...matrix])),link("Back to portfolio",route("portfolio",portfolioOrigin(p)),"button secondary"),chosen.some(r=>Object.hasOwn(savedSurveyKinds,r.source))?link("Compare historical survey evidence",route("compare",{...p,survey_review:1}),"button secondary"):null,chosen.some(r=>Object.hasOwn(certificationScopes,r.source))?link("Review historical CMS notices",route("compare",{...p,notice_review:1}),"button secondary"):null,chosen.every(r=>r.source==="nursing")?link("Open combined nursing evidence report",route("compare",{...p,briefs:1}),"button secondary"):chosen.every(r=>["hospital","nursing"].includes(r.source))?link("Open combined facility evidence report",route("compare",{...p,briefs:"providers"}),"button secondary"):null,typeof p.directory_return==="string"&&p.directory_return.length<=2048&&/^#directory(?:\?[^#]*)?$/.test(p.directory_return)?link("Back to directory results",p.directory_return,"button secondary"):null,regulatoryComparisonReturn(p.regulatory_return)?link("Back to nursing regulatory results",regulatoryComparisonReturn(p.regulatory_return),"button secondary"):null)));await appendHistoricalComparison(p,details,signal,epoch);if(epoch===serial&&!signal.aborted)await appendSavedComparisonDateCoverage(details,p,signal,epoch)}
 
 // Source register is an immutable metadata projection, never a private row fetch.
 const registerPin="80013fecb65173073613ee6480d42dc07b685e3df1a25e7f395ce14eef0d685e";

@@ -826,8 +826,8 @@
       "gap": "Every aggregate and delivered source population"
     }
   ],
-  "deployed_commit": "39ec602fc2dd1604e1409299d969f49dda2943fc",
-  "live_acceptance_receipt": "research/canonical_client_actual_acceptance_20261204.json",
+  "deployed_commit": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+  "live_acceptance_receipt": "research/home_survey_registry_actual_acceptance_20261210.json",
   "latest_scoped_nursing_brief_release_20261209": {
     "as_of": "2026-12-09",
     "overall": "OPEN",
@@ -1106,6 +1106,31 @@
     "scope": "Unanimous published HHA/hospice projected registry ordinal with exact iQIES edition, state/type/CCN and typed verified same-edition return.",
     "public_admission_changed": false,
     "legacy_retirement_allowed": false
+  },
+  "home_survey_registry_live_20261210": {
+    "status": "SCOPED_PRODUCTION_ACCEPTED",
+    "deployed_commit": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+    "run": 48666991082,
+    "receipt": "research/home_survey_registry_actual_acceptance_20261210.json",
+    "acceptance": "https://github.com/JeremyHennessy/FacilitySignal/pull/653#issuecomment-7604692695",
+    "recovery_commit": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "source_admission_changed": false,
+    "legacy_retirement_allowed": false
+  },
+  "saved_exact_legal_notice_candidate_20261211": {
+    "status": "SCOPED_RESTORED_QUALIFICATION_PENDING",
+    "pr": 654,
+    "baseline_commit": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+    "exact_rows": 119,
+    "typed_providers": 109,
+    "declared_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "source_admission_changed": false,
+    "private_financial_source_served": false
   },
   "opo_composite_actual_and_financial_runner_dependency_20261210": {
     "status": "LIVE_ACCEPTED_SCOPED_COMPOSITE_ORIGINAL_GUARD_FAILED",
@@ -1435,5 +1460,20 @@
     },
     "overall": "OPEN",
     "next": "Reconcile #650 against exact eligible #654 base; review qualification-only workflow trust and YAML, qualify disabled public runtime and reviewed main-only staging without public monetary delivery; dispatch exact reviewed main through authorized GitHub Actions interface, retain only aggregate receipt. No repeated financial acquisition/delivery, no private PR runner, no bypass of release or public admission."
+  },
+  "financial_reconciled_654_20261211": {
+    "status": "RECONCILED_654_ACCEPTED_BASE_CANDIDATE_ONLY",
+    "accepted_main": "f490da14041fab8ef688b68fe08e33220ea01d5a",
+    "prior_candidate": "00da8ce6cc117802e1b948e774269f7a3e5e7a7a",
+    "merge_base": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+    "financial_hunks": 8,
+    "notice_hunks": 4,
+    "merged_js_sha256": "44c125d858161414071eb0716628658b9c47e0f26a9bbc3298c24bc9eacce48e",
+    "workflow_qualified": false,
+    "private_browser_qualified": false,
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "overall": "OPEN",
+    "next": "Exact candidate general and inactive public runtime qualification; trusted workflow security review; guarded qualification-only promotion and authorized exact-main private browser dispatch. No monetary publication before separate explicit admission."
   }
 }

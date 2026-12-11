@@ -1,5 +1,10 @@
 # FacilitySignal — rolling client intelligence execution status
 
+### Exact #654 base reconciliation — candidate only
+
+Existing #650 reconciled to accepted main `f490da14041fab8ef688b68fe08e33220ea01d5a`. Reconstructed all eight financial and four legal-notice JS hunks against the shared base, independently applied both orders with identical resulting bytes, and verified old asset stamps against actual input digests. Merged JS SHA256 `44c125d858161414071eb0716628658b9c47e0f26a9bbc3298c24bc9eacce48e`; index stamp updated. Qualification-only workflow remains dispatch-only and unexecuted; private serving/admission/native acceptance remain false. Review trust boundaries, syntax and exact candidate public inactive runtime before any guarded qualification-only promotion and real private browser dispatch. No main change, publication, acquisition or Azure write.
+
+
 ## December 11 UTC — saved legal notices accepted; trusted private financial browser workflow draft
 
 **Live scoped:** [#654 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/654#issuecomment-7606439608) at `f490da14041fab8ef688b68fe08e33220ea01d5a`; all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48682307871) independently reconfirmed via job records. Recorded independent acceptance covers 3,761 exact manifest entries, 3,084 layout checks, 91 regulatory and 264 legacy checks, ordinary/UTM warmed assets, 12 target captures byte-identical to prep, and exact saved legal-notice CSV. Recorded visual inspection relied upon, not repeated. Preserve #653 recovery and all separate legacy paint/parity holds.
@@ -15,6 +20,12 @@
 
 Exact main `8ccdf808f8cd33e3f985ccca18af16d0050fc501`, #653 [candidate acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/653#issuecomment-7603253898); [guard 48666991082](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48666991082) qualify/prepare/deploy PASS, live active at observation. Keep main locked; retain #652 recovery `58a0f92cef87ed29b2dcff8baf25ff3cf2033008`. #650 prior head `448bd399f71331f7678d62536c735e0e36a2efe1` reconciled on its existing draft with all eight financial and four registry JS hunks independently reconstructing their exact previous files and applying identically in both orders; merged JS SHA256 `fd128d44812bce0af3e0b1a941c55ed98ff16e2ba0cfc0cad24550c34ba9b099`, asset stamp aligned. No public serving, private real-data execution, Azure write or change to restrictions; exact candidate qualification outstanding. #654 remains separate and requires current accepted baseline after #653 actual acceptance. Prior preflight and financial receipts retained. Next: reviewed trusted main-only private read-only staging/browser, aggregate-only evidence, explicit public admission and guarded release. Do not repeat acquisition or private delivery. Overall OPEN.
 
+
+## December 11 UTC — home-health/hospice registry links live; saved legal notices in guarded qualification
+
+**Live, scoped:** [#653 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/653#issuecomment-7604692695) verifies `8ccdf808f8cd33e3f985ccca18af16d0050fc501`, all four [release jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48666991082), exact warm ordinary/UTM assets, 3,052 hosted layout checks at seven widths, 91 regulatory checks and 264 legacy cases. All 16 target captures match prep exactly. The app opens the exact iQIES row and revalidates the same survey edition on return, without inferring current certification or compliance.
+
+**Candidate only:** [#654](https://github.com/JeremyHennessy/FacilitySignal/pull/654) reconciles to the exact #653 seal and stages a four-width saved-provider review of already admitted historical CMS notice rows. Local candidate readback returned all 119 exact rows across 109 typed providers (37 bounded comparisons), with explicit no-match and no private data. Hosted qualification and live promotion remain OPEN. Preserve #652 recovery, the legacy 390px HHA paint-timing hold, all eight source holds and the separate private #650 admission boundary. No new acquisitions or Azure writes. Overall commercial mandate OPEN.
 
 ## December 10 UTC — cross-program saved survey comparison live; exact home registry navigation candidate
 
