@@ -1,0 +1,20 @@
+name: FacilitySignal NY HFIS exact edition aggregate domains
+on:
+  pull_request:
+    paths:
+      - scripts/qualify_ny_hfis_domains.py
+      - tests/test_ny_hfis_domains.py
+      - .github/workflows/qualify-ny-hfis-domains.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_ny_hfis_domains.py
+      - run: python scripts/qualify_ny_hfis_domains.py
