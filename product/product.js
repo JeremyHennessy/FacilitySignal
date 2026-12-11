@@ -3441,7 +3441,8 @@ async function nursingFacilityBrief(p,signal,epoch){
  need(p.source==="nursing"&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact nursing brief identity");
  const dir=await directory("nursing",signal),r=dir.find(x=>x.state===p.state&&x.ccn===p.ccn);
  need(r,"Exact nursing provider not in the published directory");if(epoch!==serial||signal.aborted)return;
- app.append(link("Back to provider dossier",nursingBriefHref(r,"facility")),pagehead("Discover / due diligence","Nursing facility evidence brief",r.name+" · "+r.state+" · CMS "+r.ccn));
+ const reportBack=publicEvidenceBriefReturn(r,p.return);
+ app.append(reportBack?link("Back to combined evidence report",reportBack):link("Back to provider dossier",nursingBriefHref(r,"facility")),pagehead("Discover / due diligence","Nursing facility evidence brief",r.name+" · "+r.state+" · CMS "+r.ccn));
  const loading=node("p","loading","Checking exact CMS regulatory, cycle 1, affiliation and capacity evidence…");app.append(loading);
  const [reg,affiliation,reports,cycle]=await Promise.allSettled([
   loadNursingRegulatory(r,signal),
@@ -3841,6 +3842,14 @@ function sharedFacilityEvidenceSelection(q){
   return {source,state,ccn}
  });
 }
+function publicEvidenceBriefReturn(r,raw){
+ if(typeof raw!=="string"||raw.length>=1000||!/^#compare\?[^#]+$/.test(raw))return null;
+ try{
+  const q=new URLSearchParams(raw.slice("#compare?".length));
+  if(!sharedFacilityEvidenceSelection(q).some(x=>key(x)===key(r)))return null;
+  return route("compare",{providers:q.get("providers")});
+ }catch{return null}
+}
 function sharedFacilityEvidenceHref(records){
  need(records.length>=2&&records.length<=4&&records.every(r=>facilityEvidenceKinds.includes(r.source)&&r.release===sourcePins[r.source][1]),"The report requires exact public directory records");
  return route("compare",{providers:records.map(r=>[r.source,r.state,r.ccn,sourcePins[r.source][3]].join(":")).join("|")});
@@ -3903,7 +3912,7 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false,shared=f
    app.append(panel(s.name+" · "+s.state+" · "+s.ccn,node("p","notice",x.resolution+"; no facility evidence inferred.")));continue
   }
   exported.push(...nursingBriefExportRows(r,rows,location.href).slice(1).map((row,i)=>[...row,...(shared?[]:[s.name,s.release]),x.resolution,...(includesHomeCare?[rows[i].reported_date??""]:[])]));
-  app.append(panel(r.name+" · "+r.state+" · "+r.ccn,add(controls(),link("Open provider dossier",nursingBriefHref(r,"facility",href.length<1000?{return:href}:{}),"button secondary"),r.source==="nursing"?link("Open individual evidence brief",nursingBriefHref(r,"facility-brief"),"button secondary"):homeCareEvidenceKinds.includes(r.source)?link("Open individual home-care evidence brief",nursingBriefHref(r,"home-care-brief"),"button secondary"):mixed?link("Open individual hospital evidence brief",nursingBriefHref(r,"hospital-brief",{return:href.length<1000?href:""}),"button secondary"):null),namedTable("portfolio-brief-"+(mixed?r.source+"-":"")+r.state+"-"+r.ccn,"Evidence for "+(mixed?sourceLabel(r.source)+" ":"")+r.state+" "+r.ccn,["Evidence section","Metric","Reported value","Evidence status","Edition / period","Source","Drill-down"],rows.map(v=>[v.section,v.metric,v.value===null?nursingBriefStates[v.state]:typeof v.value==="number"?n(v.value):v.value,nursingBriefStates[v.state],v.reported_date?[v.period,"Reported "+v.reported_date].filter(Boolean).join(" · "):v.period,v.source,link(v.reference===null?"Open evidence":"Open "+v.reference,v.href)]))));
+  app.append(panel(r.name+" · "+r.state+" · "+r.ccn,add(controls(),link("Open provider dossier",nursingBriefHref(r,"facility",href.length<1000?{return:href}:{}),"button secondary"),r.source==="nursing"?link("Open individual evidence brief",nursingBriefHref(r,"facility-brief",shared?{return:href}:{}),"button secondary"):homeCareEvidenceKinds.includes(r.source)?link("Open individual home-care evidence brief",nursingBriefHref(r,"home-care-brief",shared?{return:href}:{}),"button secondary"):mixed?link("Open individual hospital evidence brief",nursingBriefHref(r,"hospital-brief",{return:href.length<1000?href:""}),"button secondary"):null),namedTable("portfolio-brief-"+(mixed?r.source+"-":"")+r.state+"-"+r.ccn,"Evidence for "+(mixed?sourceLabel(r.source)+" ":"")+r.state+" "+r.ccn,["Evidence section","Metric","Reported value","Evidence status","Edition / period","Source","Drill-down"],rows.map(v=>[v.section,v.metric,v.value===null?nursingBriefStates[v.state]:typeof v.value==="number"?n(v.value):v.value,nursingBriefStates[v.state],v.reported_date?[v.period,"Reported "+v.reported_date].filter(Boolean).join(" · "):v.period,v.source,link(v.reference===null?"Open evidence":"Open "+v.reference,v.href)]))));
  }
  const summary=includesHomeCare||shared?panel("Report actions"):notice;
  if(includesHomeCare||shared)notice.before(summary);
@@ -4129,14 +4138,17 @@ function homeCareEvidenceRows(record,{survey,notice,registry}){
 }
 async function homeCareBrief(p,signal,epoch){
  const q=new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?"));
- need(q.size===3&&["source","state","ccn"].every(k=>q.getAll(k).length===1),"Ambiguous exact home care provider key");
+ const returnCount=q.getAll("return").length;
+ need(returnCount<=1&&q.size===3+returnCount&&["source","state","ccn"].every(k=>q.getAll(k).length===1),"Ambiguous exact home care provider key");
  need(["home-health","hospice"].includes(p.source)&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),
   "Invalid exact home care provider key");
  const record=(await directory(p.source,signal)).find(r=>r.ccn===p.ccn&&r.state===p.state&&r.release===sourcePins[p.source][1]);
  if(epoch!==serial||signal.aborted)return;
  need(record,"Record not found in pinned provider edition");
+ const reportBack=publicEvidenceBriefReturn(record,p.return);
  app.append(pagehead("Facility / regulatory brief",record.name,sourceLabel(p.source)+" · "+p.state+" · "+p.ccn),
-  link("Back to exact provider dossier",route("facility",{source:p.source,state:p.state,ccn:p.ccn}),"button secondary"));
+  reportBack?link("Back to combined evidence report",reportBack,"button secondary"):
+   link("Back to exact provider dossier",route("facility",{source:p.source,state:p.state,ccn:p.ccn}),"button secondary"));
  const loading=node("p","loading","Checking distinct survey, notice and registry evidence…");app.append(loading);
  const evidence=await homeCareEvidenceInputs(record,signal);
  if(epoch!==serial||signal.aborted)return;

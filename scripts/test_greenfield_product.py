@@ -1812,6 +1812,7 @@ try:
                 mixed_compare_url=page.url
                 page.get_by_role("link",name="Open combined facility evidence report",exact=True).click();ready("compare")
                 mixed_report_url=page.url
+                public_nursing_link=page.get_by_role("link",name="Open shareable public report",exact=True).get_attribute("href")
                 assert page.get_by_role("heading",name="Combined facility evidence report",exact=True).count()==1
                 with page.expect_download() as dl:page.get_by_role("button",name="Download combined evidence CSV",exact=True).click()
                 with open(dl.value.path(),newline="",encoding="utf-8") as f:mixed_rows=list(csv.DictReader(f))
@@ -2011,7 +2012,25 @@ try:
                         shared.get_by_role("link",name="Open individual hospital evidence brief",exact=True).click()
                         shared.get_by_role("link",name="Back to combined evidence report",exact=True).click();shared_ready()
                         assert shared.url==BASE+public_link
-                        shared.reload();shared_ready()
+                        for family_context in ("home-health-MI-239074","hospice-AK-021500"):
+                            care=shared.locator("#portfolio-brief-"+family_context)
+                            # The named table and its provider actions are in the same panel.
+                            care.locator("xpath=..").get_by_role("link",name="Open individual home-care evidence brief",exact=True).click()
+                            shared.locator("#content[data-ready=home-care-brief]").wait_for(timeout=30000)
+                            back=shared.get_by_role("link",name="Back to combined evidence report",exact=True)
+                            assert back.get_attribute("href")==public_link
+                            shared.reload()
+                            shared.locator("#content[data-ready=home-care-brief]").wait_for(timeout=30000)
+                            expect(back).to_be_visible()
+                            back.click();shared_ready()
+                            assert shared.url==BASE+public_link
+                        shared.goto(BASE+public_nursing_link);shared_ready()
+                        shared.get_by_role("link",name="Open individual evidence brief",exact=True).click()
+                        shared.locator("#content[data-ready=facility-brief]").wait_for(timeout=30000)
+                        nursing_back=shared.get_by_role("link",name="Back to combined evidence report",exact=True)
+                        assert nursing_back.get_attribute("href")==public_nursing_link
+                        nursing_back.click();shared_ready()
+                        assert shared.url==BASE+public_nursing_link
                         assert shared.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")=="invalid-portfolio-test-sentinel"
                         stale=shared_keys[0][:-1]+("0" if shared_keys[0][-1]!="0" else "1")
                         shared.goto(BASE+"#compare?"+urlencode({"providers":"|".join([stale,*shared_keys[1:]])}))
