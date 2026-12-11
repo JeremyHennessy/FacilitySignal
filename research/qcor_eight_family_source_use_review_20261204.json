@@ -1357,5 +1357,102 @@
     "azure_writes": 0,
     "publisher_archive_downloads": 0,
     "limitations": "No fresh Azure listing, target ZIP digest, target bytes or new source permission. Historical base layers, unclassified objects and later unrelated editions not fully excluded; absence of title not proof of absence in storage. No changes to app or main; financial dispatch hold preserved."
+  },
+  "cmhc_historical_edition_and_dated_tag_semantics_20261211": {
+    "as_of": "2026-12-11",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "status": "DISCOVERY_HISTORICAL_SOURCE_AND_DATED_TAG_CONTRACT_NO_ADMISSION",
+    "scope": "Separate CMHC discovery follow-up to existing CMHC entry; not a ninth member of the eight-family private hold and not a new data pipeline.",
+    "sources": [
+      {
+        "url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/community-mental-health-centers",
+        "listing": "Community Mental Health Centers – 2567 Full Text Statement of Deficiencies for CY2016-Q12023 (XLSX)",
+        "stage": "DISCOVERED_HISTORICAL_EDITION_LISTING_ONLY",
+        "limit": "Publisher lists an explicitly dated historical workbook distinct from the December 9 QCOR extract. Exact bytes, download identity, schema and overlap not established."
+      },
+      {
+        "url": "https://qcor.cms.gov/CMHC_2567_Reports",
+        "stage": "DISCOVERED_ONLY",
+        "prior_observed_default_filtered_display": 99,
+        "limit": "Report interface supports deficiency-bearing default and all-survey option. Not unique facility count, workbook row count, authority or historical edition completeness."
+      },
+      {
+        "url": "https://www.cms.gov/files/document/appendix-f-community-mental-health-centers-cmhc-interpretive-guidance.pdf",
+        "revision": 196,
+        "issued": "2020-01-10",
+        "visually_inspected_pdf_pages_one_based": [
+          68,
+          72
+        ]
+      },
+      {
+        "url": "https://www.cms.gov/files/document/r218soma.pdf",
+        "revision": 218,
+        "issued": "2024-03-08",
+        "visually_inspected_pdf_pages_one_based": [
+          1,
+          3,
+          4,
+          6
+        ]
+      }
+    ],
+    "dated_tag_contract": {
+      "historical_reference": "2020 SOM Appendix F, revision 196; exact applicability to each survey must be determined, including pre-2020 dates.",
+      "physical_environment": [
+        {
+          "tag": "M0345",
+          "cfr": "485.918(e)",
+          "meaning": "Physical environment standard"
+        },
+        {
+          "tag": "M0346",
+          "cfr": "485.918(e)(1)",
+          "meaning": "Environmental conditions"
+        },
+        {
+          "tag": "M0347",
+          "cfr": "485.918(e)(2)",
+          "meaning": "Building, safety and occupancy; inspection certificate documentation in guidance"
+        },
+        {
+          "tag": "M0348",
+          "cfr": "485.918(e)(3)",
+          "meaning": "Infection control"
+        }
+      ],
+      "reference_change": {
+        "tag": "M0363",
+        "revision_196_cfr": "485.918(g)",
+        "revision_218_cfr": "485.918(h)",
+        "meaning": "Health and safety laws; same tag, changed paragraph reference",
+        "new_revision_218_tags": [
+          "M0364",
+          "M0365",
+          "M0366",
+          "M0367",
+          "M0368"
+        ],
+        "new_scope": "Intensive outpatient services under 485.918(g). Manual revision issued/effective March 8 2024; not proof of exact regulatory effective date for every event."
+      },
+      "workflow": "If separately admitted, preserve source literal tag and CFR, edition and survey date; match only compatible dated dictionary. Never relabel historical 485.918(g) as intensive outpatient or infer actual service provision from a citation. Property-relevant finding is not an actual fire inspection, installed equipment, current compliance, purchasing need or a unique building."
+    },
+    "bounded_inventory": {
+      "reviewed_main_paths": [
+        "research/facilitysignal_source_register_v0.2.json",
+        "research/product_data_utilization_20261201.json",
+        "research/field_utilization_20261126.json",
+        "research/azure_archive_inventory_20261126.json"
+      ],
+      "result": "Case-insensitive CMHC/community mental health search of string-valued fields located HCRIS CMHC 2017 index and numeric receipt family keys only in utilization and archive inventory; no explicit CMHC 2567 entry in those inspected registers. Prior discovery overlay exists in this branch. HCRIS financial receipts are not inspection archives; no proof of absence in later Azure objects or other metadata."
+    },
+    "next": "After higher-priority authority and financial gates, identify exact retained CMHC 2567 editions or publisher-supported metadata, qualify source identity, event-level authority, dated tag/field reuse and private narrative exclusions before any admission. No duplicate ingestion, current-authority inference or new pipeline.",
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "cmhc_new_admitted_observations": 0,
+    "public_promotion": false,
+    "publisher_workbook_downloads": 0,
+    "azure_writes": 0,
+    "limitations": "Source listing and dated official dictionary evidence only; no source rows, exact workbook bytes, new archive qualification, facility link or native deployment. No main movement; existing financial dispatch hold intact."
   }
 }
