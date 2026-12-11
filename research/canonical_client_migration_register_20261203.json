@@ -1475,5 +1475,28 @@
     "native_accepted": false,
     "overall": "OPEN",
     "next": "Exact candidate general and inactive public runtime qualification; trusted workflow security review; guarded qualification-only promotion and authorized exact-main private browser dispatch. No monetary publication before separate explicit admission."
+  },
+  "homecare_655_actual_financial_candidate_20261211": {
+    "status": "LIVE_ACCEPTED_SCOPED_HOME_CARE_FINANCIAL_CANDIDATE_ONLY",
+    "accepted_main": "cf1b3a02163020fe8b6cdba804e96e9eb3e53aaa",
+    "guard_run": 48705410601,
+    "actual_acceptance_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/655#issuecomment-7610013021",
+    "seal_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/655#issuecomment-7610273955",
+    "actual_layout_checks": 3084,
+    "actual_regulatory_checks": 91,
+    "legacy_cases": 264,
+    "paired_screenshots": 2539,
+    "changed_regions_reviewed": 58,
+    "legacy_parity_complete": false,
+    "financial_candidate_parent": "a0c388d26cfc84d51158384859c4b9d751280c0f",
+    "financial_hunks": 8,
+    "home_care_hunks": 4,
+    "combined_js_sha256": "57f022f0313eb524341e232804331b7bb85d07ce0c75afbc34f713f273ddfdac",
+    "private_browser_executed": false,
+    "public_serving_allowed": false,
+    "native_financial_accepted": false,
+    "source_admission_changed": false,
+    "azure_writes": 0,
+    "next": "Qualify reconciled #650, review authorized main-only dispatch path, execute actual private browser tests and separately qualify public serving; keep #656 restored gate separate."
   }
 }
