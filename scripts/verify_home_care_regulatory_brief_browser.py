@@ -78,6 +78,7 @@ class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 s=ThreadingHTTPServer(("127.0.0.1",0),Handler);Thread(target=s.serve_forever,daemon=True).start();base=f"http://127.0.0.1:{s.server_port}/product/"
 ledger=[]
+fault_ledger=[]
 WIDTHS=(390,768,1024,1440,1920,2560,3440)
 def ready(page,view):
  page.locator(f'#content[data-ready="{view}"]').wait_for(timeout=20000)
@@ -102,6 +103,11 @@ try:
     assert brief.get_by_text("These sources are independent historical observations.",exact=False).count()==1
     assert brief.locator("section").count()==3
     rows=export(page,brief)
+    links=brief.locator("section ul a").evaluate_all("""els=>els.map(a=>{
+      const r=a.getBoundingClientRect();return {href:a.getAttribute("href"),text:a.textContent,
+        inside:r.left>=0&&r.right<=innerWidth+1&&r.width>0&&r.height>0}
+    })""")
+    assert [a["href"] for a in links]==[row[11] for row in rows] and all(a["inside"] and a["text"] for a in links),(width,key,links)
     assert all(tuple(a[:3])==key for a in rows) and [tuple(a[3:]) for a in rows]==expected[key],(key,rows,expected[key])
     assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')===null")
     assert all(a[11].startswith("#") and "records=" not in a[11] for a in rows)
@@ -131,26 +137,44 @@ try:
       assert page.locator("#certification-results").count()==0
      page.goto(url);ready(page,"home-care-brief")
     page.get_by_role("link",name="Back to exact provider dossier",exact=True).press("Enter");ready(page,"facility");assert page.url==dossier
-    ledger.append({"width":width,"provider":key,"export_rows":len(rows),"source_parity":True,"registry_exact_return":True,"dossier_return":True})
+    ledger.append({"width":width,"provider":key,"export_rows":len(rows),"source_parity":True,"visible_source_links":True,"registry_exact_return":True,"dossier_return":True})
    if width in (390,1440):
     good=base+ref("home-care-brief",source="home-health",state="MI",ccn="239074")
     page.goto(good+"&ccn=239074");ready(page,"error");assert page.locator("#home-care-regulatory-brief").count()==0
-    pat="**/web/cms-certification/manifest.json?*"
-    page.route(pat,lambda route:route.fulfill(status=200,body="{}"))
-    page.goto(good);ready(page,"home-care-brief")
-    rows=export(page,page.locator("#home-care-regulatory-brief"))
-    assert any(a[4]=="exact_historical_group" for a in rows)
-    assert any(a[3]=="Historical legal notice" and a[4]=="registry_unverified" and a[9]=="" for a in rows)
-    assert any(a[3]=="Historical registry observation" and a[4]=="source_unavailable" for a in rows)
-    page.unroute(pat)
-    pat="**/web/cms-public-certification-notices/manifest.json?*"
-    page.route(pat,lambda route:route.fulfill(status=200,body="{}"))
-    page.reload();ready(page,"home-care-brief")
-    rows=export(page,page.locator("#home-care-regulatory-brief"))
-    assert any(a[4]=="exact_historical_group" for a in rows) and any(a[4]=="exact_historical_registry_observation" for a in rows)
-    assert any(a[3]=="Historical legal notice" and a[4]=="source_unavailable" and a[9]=="" for a in rows)
+    # A hash-only goto retains the application's already-validated in-memory
+    # manifest. Start each injection in a new browser context and prove a hit.
+    for source_file,pin,kind in (
+      ("cms-certification/manifest.json",C,"registry"),
+      ("cms-public-certification-notices/manifest.json",N,"notice"),
+    ):
+     fault=b.new_context(viewport={"width":width,"height":900},accept_downloads=True,service_workers="block")
+     try:
+      probe=fault.new_page()
+      intercepted=[];probe_errors=[]
+      probe.on("pageerror",lambda e:probe_errors.append(str(e)))
+      pattern=re.compile(r"/web/"+re.escape(source_file)+r"\?v="+pin[:16]+r"$")
+      def inject(route):
+       intercepted.append(route.request.url)
+       route.fulfill(status=200,content_type="application/json",body="{}")
+      probe.route(pattern,inject)
+      probe.goto(good,wait_until="domcontentloaded");ready(probe,"home-care-brief")
+      assert intercepted,(width,kind,"no pinned manifest requests were intercepted")
+      rows=export(probe,probe.locator("#home-care-regulatory-brief"))
+      statuses={name:[(r[4],r[9]) for r in rows if r[3]==name]
+                for name in ("Reported survey group","Historical legal notice","Historical registry observation")}
+      assert statuses["Reported survey group"]==[("exact_historical_group",r[9]) for r in rows if r[3]=="Reported survey group"] and len(statuses["Reported survey group"])==3,(width,kind,statuses)
+      if kind=="registry":
+       assert statuses["Historical legal notice"]==[("registry_unverified","")],(width,kind,statuses)
+       assert statuses["Historical registry observation"]==[("source_unavailable","")],(width,kind,statuses)
+      else:
+       assert statuses["Historical legal notice"]==[("source_unavailable","")],(width,kind,statuses)
+       assert statuses["Historical registry observation"]==[("exact_historical_registry_observation","40378")],(width,kind,statuses)
+      assert not probe_errors,probe_errors
+      fault_ledger.append({"width":width,"source":kind,"intercepts":len(intercepted),"statuses":statuses})
+     finally:
+      fault.close()
    assert not errors,errors;ctx.close()
   b.close()
- (out/"report.json").write_text(json.dumps({"status":"PASS","assets":assets,"checks":ledger,"widths":WIDTHS,"fail_closed_widths":[390,1440]},indent=2)+"\n")
+ (out/"report.json").write_text(json.dumps({"status":"PASS","assets":assets,"checks":ledger,"widths":WIDTHS,"fail_closed_widths":[390,1440],"fault_checks":fault_ledger},indent=2)+"\n")
  print(json.dumps({"status":"PASS","views":len(ledger),"assets":assets}))
 finally:s.shutdown();s.server_close()

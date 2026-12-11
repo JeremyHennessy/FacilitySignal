@@ -282,10 +282,10 @@ HOME_CARE_BRIEF_MARKER="ee49035dff20850c6c54bcc865312a794e9839278d9e47553dd02b8c
 HOME_CARE_BRIEF_MANIFEST="90505da51a0429532fd90eb82c66831095a51f988a74516723945d37437d2041"
 HOME_CARE_BRIEF_BASE_ASSETS={**SAVED_NOTICE_REVIEW_BASE_ASSETS,**SAVED_NOTICE_REVIEW_ASSETS}
 HOME_CARE_BRIEF_ASSETS={
-    "product/index.html":"e7744cc854afbd36686317615b7950e89e33182005618864622bce7b990badbd",
-    "product/product.js":"1afd99c29f7f2a2907861258baa1003d16651fc43ce43c69d564814676852e11",
+    "product/index.html":"be18189a686fe357e16329621bb28b62fd4373f4a13e4e73abdb8b0a9c23648e",
+    "product/product.js":"78c36ba0460d11afe8e0b2cb69e9cbcdd74b1b4329a2d9a69c97f8005bd5f1c5",
 }
-HOME_CARE_BRIEF_BROWSER_BLOB="d9e7378d861a4aba34245b0ae2373c5a9675f438"
+HOME_CARE_BRIEF_BROWSER_BLOB="72f539c0546fc5aea9444fd04646af3f857462e0"
 HOME_CARE_BRIEF_ORACLE_BLOB="2cccf8ed602a0f469fc00ccbeb755b8ad52a2188"
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False):
@@ -516,6 +516,47 @@ def main():
                 args.receipt.write_text(json.dumps(receipt,indent=2)+"\n")
             return
         try:
+            if args.home_care_brief:
+                browser=ROOT/"scripts/verify_home_care_regulatory_brief_browser.py"
+                oracle=ROOT/"scripts/verify_home_care_regulatory_brief.mjs"
+                for path,pin in ((browser,HOME_CARE_BRIEF_BROWSER_BLOB),(oracle,HOME_CARE_BRIEF_ORACLE_BLOB)):
+                    body=path.read_bytes()
+                    require(hashlib.sha1(("blob "+str(len(body))+"\0").encode()+body).hexdigest()==pin,
+                            "exact home-care source/browser tests")
+                out=args.receipt.parent/"home-care-brief-evidence"
+                subprocess.run([sys.executable,str(browser),"--runtime",str(root),"--out",str(out),"--source-only"],check=True)
+                unit=subprocess.run(["node",str(oracle),str(root),str(out/"expected-source-rows.json")],
+                                    check=True,capture_output=True,text=True)
+                contract=json.loads(unit.stdout)
+                require(contract["providers"]==3 and contract["exports"]==3
+                        and contract["exactRegistryRefusals"]==18 and contract["noPortfolioState"],
+                        "exact home-care sources, no portfolio dependency and registry refusals")
+                subprocess.run([sys.executable,str(browser),"--runtime",str(root),"--out",str(out)],check=True)
+                observed=(out/"report.json").read_bytes()
+                q=json.loads(observed)
+                fixtures={("home-health","MI","239074"):5,("hospice","CA","051689"):4,("hospice","AK","021500"):6}
+                widths=[390,768,1024,1440,1920,2560,3440]
+                require(q["status"]=="PASS" and q["widths"]==widths and q["fail_closed_widths"]==[390,1440]
+                        and len(q["checks"])==21 and {(r["width"],tuple(r["provider"]),r["export_rows"]) for r in q["checks"]
+                             if r["source_parity"] and r["visible_source_links"] and r["registry_exact_return"] and r["dossier_return"]}
+                        =={(w,k,n) for w in widths for k,n in fixtures.items()},
+                        "exact home-care source rows, browser navigation and registry refusal")
+                faults=q["fault_checks"]
+                require(len(faults)==4 and {(r["width"],r["source"]) for r in faults if r["intercepts"]>=1}
+                        =={(w,source) for w in (390,1440) for source in ("registry","notice")},
+                        "cold exact manifest corruption proved by actual network interceptions")
+                require(all(q["assets"][Path(k).name]==v for k,v in HOME_CARE_BRIEF_ASSETS.items()),
+                        "exact home-care browser overlays")
+                frames={}
+                for width in widths:
+                    for source,state,ccn in list(fixtures)[:2]:
+                        name=f"{width}-{source}-{state}-{ccn}-brief.png"
+                        pixels=(out/name).read_bytes()
+                        require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),
+                                "rendered home-care brief at the declared width")
+                        frames[name]=digest(pixels)
+                receipt["home_care_brief_evidence"]={"source_contract":contract,"browser_report_sha256":digest(observed),
+                    "checks":q["checks"],"fault_checks":faults,"screenshots":frames}
             if args.hha_pinned_retry or args.nursing_date_default or args.nursing_date_links or args.nursing_same_tag or args.nursing_comparison or args.nursing_severity or args.nursing_bookmarks or args.hospital_timeline or args.nursing_chronology or args.organization_dates or args.saved_nursing_dates or handoff_or_brief:
                 subprocess.run(["node",str(ROOT/"tests/verify_hha_pinned_retry.mjs")],check=True)
                 receipt["hha_pinned_retry_unit_gate"]="PASS"
@@ -858,43 +899,6 @@ def main():
                                 "rendered exact saved notice review, evidence and return")
                         screenshots[name]=digest(pixels)
                 receipt["saved_notice_review_browser_evidence"]={"checks":checks,"screenshots":screenshots,"oracle":unit.stdout.strip()}
-            if args.home_care_brief:
-                browser=ROOT/"scripts/verify_home_care_regulatory_brief_browser.py"
-                oracle=ROOT/"scripts/verify_home_care_regulatory_brief.mjs"
-                for path,pin in ((browser,HOME_CARE_BRIEF_BROWSER_BLOB),(oracle,HOME_CARE_BRIEF_ORACLE_BLOB)):
-                    body=path.read_bytes()
-                    require(hashlib.sha1(("blob "+str(len(body))+"\0").encode()+body).hexdigest()==pin,
-                            "exact home-care source/browser tests")
-                out=args.receipt.parent/"home-care-brief-evidence"
-                subprocess.run([sys.executable,str(browser),"--runtime",str(root),"--out",str(out),"--source-only"],check=True)
-                unit=subprocess.run(["node",str(oracle),str(root),str(out/"expected-source-rows.json")],
-                                    check=True,capture_output=True,text=True)
-                contract=json.loads(unit.stdout)
-                require(contract["providers"]==3 and contract["exports"]==3
-                        and contract["exactRegistryRefusals"]==18 and contract["noPortfolioState"],
-                        "exact home-care sources, no portfolio dependency and registry refusals")
-                subprocess.run([sys.executable,str(browser),"--runtime",str(root),"--out",str(out)],check=True)
-                observed=(out/"report.json").read_bytes()
-                q=json.loads(observed)
-                fixtures={("home-health","MI","239074"):5,("hospice","CA","051689"):4,("hospice","AK","021500"):6}
-                widths=[390,768,1024,1440,1920,2560,3440]
-                require(q["status"]=="PASS" and q["widths"]==widths and q["fail_closed_widths"]==[390,1440]
-                        and len(q["checks"])==21 and {(r["width"],tuple(r["provider"]),r["export_rows"]) for r in q["checks"]
-                             if r["source_parity"] and r["registry_exact_return"] and r["dossier_return"]}
-                        =={(w,k,n) for w in widths for k,n in fixtures.items()},
-                        "exact home-care source rows, browser navigation and registry refusal")
-                require(all(q["assets"][Path(k).name]==v for k,v in HOME_CARE_BRIEF_ASSETS.items()),
-                        "exact home-care browser overlays")
-                frames={}
-                for width in widths:
-                    for source,state,ccn in list(fixtures)[:2]:
-                        name=f"{width}-{source}-{state}-{ccn}-brief.png"
-                        pixels=(out/name).read_bytes()
-                        require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),
-                                "rendered home-care brief at the declared width")
-                        frames[name]=digest(pixels)
-                receipt["home_care_brief_evidence"]={"source_contract":contract,"browser_report_sha256":digest(observed),
-                    "checks":q["checks"],"screenshots":frames}
             receipt.update(status="PASS",report_sha256=digest(raw),layout_checks=len(result["layout_checks"]))
         except Exception:
             receipt["status"]="FAIL"

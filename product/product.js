@@ -3870,9 +3870,16 @@ async function homeCareBrief(p,signal,epoch){
  result.id="home-care-regulatory-brief";
  for(const kind of homeCareBriefKinds){
   const data=rows.filter(r=>r[3]===kind);
-  result.append(panel(kind,namedTable("home-care-"+kind.toLowerCase().replaceAll(" ","-"),kind,
-   ["Reported date","Edition / capture","Source evidence","Read original scope"],
-   data.map(r=>[r[8]||"Not used",r[7]||"Unavailable",r[10],link(r[9]?"Open "+r[9]:"Research this source",r[11])]))))
+  const records=node("ul","distribution");
+  records.id="home-care-"+kind.toLowerCase().replaceAll(" ","-");
+  for(const r of data){
+   const label=!r[9]?"Research this source":kind===homeCareBriefKinds[0]?"Open reported survey "+r[9]:
+    kind===homeCareBriefKinds[1]?"Open CMS notice row "+r[9]:"Open iQIES registry row "+r[9];
+   const meta=[r[8]?"Reported "+r[8]:"",r[7]?"Edition / capture "+r[7]:""].filter(Boolean).join(" · ");
+   records.append(add(node("li"),node("p",null,r[10]),meta?node("p","small",meta):null,
+    add(controls(),link(label,r[11],"button secondary"))))
+  }
+  result.append(panel(kind,records))
  }
  result.dataset.ready="true";loading.replaceWith(result)
 }
