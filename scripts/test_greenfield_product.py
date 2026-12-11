@@ -3730,7 +3730,7 @@ try:
                 nc=pnmanifest["source"]["source_sha256"]
                 notice=lambda row,st,ed=nc: "#public-notices?"+urlencode({"row":row,"state":st,"edition":ed})
                 cpath=notice(181,"AK")
-                page.goto(BASE+"#public-notices");ready("public-notices")
+                page.goto(BASE+"#public-notices");page.reload();ready("public-notices")
                 pn=page.locator("#public-notice-history[data-ready=true]")
                 pn.locator('input[name=pn_q]').fill("181")
                 pn.get_by_role("button",name="Apply legal notice filters").click()
