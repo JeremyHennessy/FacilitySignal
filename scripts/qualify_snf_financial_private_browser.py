@@ -116,6 +116,8 @@ def download(page, button):
                  "source_or_qualified_pack_sha256", "association",
                  "source_reference", "facilitysignal_url"]
             )
+            if button == "Download combined evidence CSV":
+                expected += ["saved_name", "saved_edition", "provider_resolution"]
             require(reader.fieldnames == expected)
             rows = list(reader)
             require(all(set(row) == set(expected) and
