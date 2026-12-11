@@ -2,7 +2,7 @@
 import argparse,csv,hashlib,json,os,subprocess,time
 import re
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -1986,6 +1986,41 @@ try:
                     page.reload();ready("compare");assert page.url==care_url
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                     capture("combined-home-care-facility-evidence-report")
+                    public_link=page.get_by_role("link",name="Open shareable public report",exact=True).get_attribute("href")
+                    raw=parse_qs(public_link.split("?",1)[1])
+                    assert list(raw)==["providers"]
+                    shared_keys=raw["providers"][0].split("|")
+                    assert [":".join(x.split(":")[:3]) for x in shared_keys]==mixed_with_care.split("|")
+                    assert all(re.fullmatch(r"[a-f0-9]{64}",x.split(":")[3]) for x in shared_keys)
+                    shared_ctx=page.context.browser.new_context(viewport={"width":width,"height":900},accept_downloads=True,service_workers="block")
+                    try:
+                        shared_ctx.add_init_script("localStorage.setItem('facilitysignal.public.portfolio.v1','invalid-portfolio-test-sentinel');")
+                        shared=shared_ctx.new_page()
+                        def shared_ready():
+                            shared.locator("#content[data-ready=compare]").wait_for(timeout=30000)
+                            expect(shared.get_by_role("button",name="Download combined evidence CSV",exact=True)).to_be_enabled()
+                        shared.goto(BASE+public_link);shared_ready()
+                        expect(shared.get_by_text("No portfolio is needed.",exact=False)).to_be_visible()
+                        with shared.expect_download() as sh:shared.get_by_role("button",name="Download combined evidence CSV",exact=True).click()
+                        with open(sh.value.path(),newline="",encoding="utf-8") as f:
+                            public_reader=csv.DictReader(f)
+                            assert not set(public_reader.fieldnames)&{"saved_name","saved_edition"}
+                            assert list(public_reader)==[{k:v for k,v in row.items() if k not in ("saved_name","saved_edition")} for row in new]
+                        assert shared.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                        shared.screenshot(path=OUT/f"{width}-portable-public-facility-evidence-report.png")
+                        shared.get_by_role("link",name="Open individual hospital evidence brief",exact=True).click()
+                        shared.get_by_role("link",name="Back to combined evidence report",exact=True).click();shared_ready()
+                        assert shared.url==BASE+public_link
+                        shared.reload();shared_ready()
+                        assert shared.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")=="invalid-portfolio-test-sentinel"
+                        stale=shared_keys[0][:-1]+("0" if shared_keys[0][-1]!="0" else "1")
+                        shared.goto(BASE+"#compare?"+urlencode({"providers":"|".join([stale,*shared_keys[1:]])}))
+                        expect(shared.get_by_text("A directory edition in this link is no longer published",exact=False)).to_be_visible()
+                        assert not shared.get_by_role("button",name="Download combined evidence CSV",exact=True).count()
+                        shared.goto(BASE+public_link+"&providers="+raw["providers"][0])
+                        expect(shared.get_by_text("Invalid shareable evidence report link",exact=True)).to_be_visible()
+                    finally:
+                        shared_ctx.close()
                 finally:
                     page.evaluate("v=>localStorage.setItem('facilitysignal.public.portfolio.v1',v)",original_storage)
                 page.goto(compare_url);ready("compare")
