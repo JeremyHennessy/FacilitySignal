@@ -119,7 +119,7 @@ async function historicalReports(source,signal){
 }
 // Isolated actual-runtime qualification only; public financial admission remains separate.
 const snfFinancialPin={path:"hcris-financial/snf-contract-labor.json",sha:"ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",scope:"Historical CMS-2540-10 adjusted specified contract personnel expense, USD; not maintenance spending or current purchasing intent",label:"Adjusted specified contract personnel expense",limit:"Historical CMS FY2024 selected PUF, CMS-2540-10 S3-Part2-Line-14-Column-3. Not total outsourcing, maintenance or property expenses, revenue/profit, current spending or purchasing intent. No totals across periods."};
-const snfFinancialActive=()=>["127.0.0.1","localhost","[::1]"].includes(location.hostname)&&new URLSearchParams(location.search).get("snf-financial-candidate")===snfFinancialPin.sha;
+const snfFinancialActive=()=>typeof location!=="undefined"&&["127.0.0.1","localhost","[::1]"].includes(location.hostname)&&new URLSearchParams(location.search).get("snf-financial-candidate")===snfFinancialPin.sha;
 async function snfFinancialReports(signal){
  if(!snfFinancialActive())return undefined;
  const [pack,capacity]=await Promise.all([exact(snfFinancialPin.path,snfFinancialPin.sha,signal,1804657),historicalReports("nursing",signal)]);
