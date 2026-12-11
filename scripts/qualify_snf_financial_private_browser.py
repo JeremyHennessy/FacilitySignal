@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 import tempfile
 import threading
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 SHA = "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016"
 RECEIPT = "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b"
@@ -98,7 +98,7 @@ def check_panel(page, rows):
     require(seen == set(by_id))
 
 
-def download(page, button):
+def download(page, button, *, public_report=False):
     with page.expect_download(timeout=30000) as info:
         page.get_by_role("button", name=button, exact=True).click()
     try:
@@ -117,7 +117,7 @@ def download(page, button):
                  "source_reference", "facilitysignal_url"]
             )
             if button == "Download combined evidence CSV":
-                expected += ["saved_name", "saved_edition", "provider_resolution"]
+                expected += ["provider_resolution"] if public_report else ["saved_name", "saved_edition", "provider_resolution"]
             require(reader.fieldnames == expected)
             rows = list(reader)
             require(all(set(row) == set(expected) and
@@ -151,6 +151,36 @@ def check_brief(actual, expected):
         require(r["value"] == value(x) and r["evidence_state"] == ("reported" if value(x) else "not_reported"))
         require(r["source_edition_or_fiscal_period"] == x["period_begin"] + " to " + x["period_end"])
         require(r["source_or_qualified_pack_sha256"] == SHA and COORD in r["source_dataset_or_form"])
+
+
+def check_public_combined(page, visit, target, expected):
+    requested = []
+
+    def watch(route):
+        requested.append(True)
+        route.abort()
+
+    private_path = "**/hcris-financial/snf-contract-labor.json"
+    page.route(private_path, watch)
+    try:
+        visit(target, "compare")
+        require(parse_qs(urlsplit(page.url).query) == {"utm_source": ["isolation-test"]})
+        require(page.get_by_role("heading", name="Combined facility evidence report", exact=True).count() == 1)
+        require("No portfolio is needed." in page.locator("#content").inner_text())
+        require(SECTION not in page.locator("#content").inner_text() and
+                page.locator("#snf-financial-evidence").count() == 0)
+        rows = download(page, "Download combined evidence CSV", public_report=True)
+        require({(r["directory_source"], r["directory_state"], r["directory_ccn"]) for r in rows} == expected)
+        require(all(r["provider_resolution"] == "Exact source record" and
+                    r["evidence_section"] != SECTION and
+                    COORD not in r["source_dataset_or_form"] and
+                    r["source_or_qualified_pack_sha256"] != SHA and
+                    "snf-financial-candidate" not in r["facilitysignal_url"] and
+                    "hcris-financial/" not in r["facilitysignal_url"]
+                    for r in rows))
+        require(not requested)
+    finally:
+        page.unroute(private_path, watch)
 
 
 def run(runtime, staging, output):
@@ -243,6 +273,12 @@ def run(runtime, staging, output):
                             records += "|hospital:" + ":".join(hospital)
                             visit(url("compare", records=records, briefs="providers"), "compare")
                             check_brief(download(page, "Download combined evidence CSV"), groups[pos] + groups[blank])
+                            public_identities = [("nursing", *pos), ("nursing", *blank), ("hospital", *hospital)]
+                            providers = "|".join(":".join((kind, state, ccn, DIR_SHA[kind]))
+                                                 for kind, state, ccn in public_identities)
+                            shared_url = url("compare", providers=providers).replace(
+                                "#compare?", "&utm_source=isolation-test#compare?", 1)
+                            check_public_combined(page, visit, shared_url, set(public_identities))
                         finally:
                             context.close()
                 finally:
@@ -254,7 +290,8 @@ def run(runtime, staging, output):
               "staging_receipt_sha256": hashlib.sha256(staging.read_bytes()).hexdigest(),
               "widths": list(WIDTHS), "checks": ["positive", "missing", "no_cohort", "mismatched_report",
               "disabled_without_pin", "exact_historical_period", "exact_return", "individual_brief",
-              "combined_nursing_brief", "mixed_brief", "source_csv_parity"],
+              "combined_nursing_brief", "mixed_brief", "source_csv_parity",
+              "public_share_isolated_with_private_preview_pin"],
               "public_serving_allowed": False, "native_accepted": False,
               "azure_writes": 0, "publisher_downloads": 0}
     with output.open("x", encoding="utf-8") as f:
@@ -277,3 +314,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

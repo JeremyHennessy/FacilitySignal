@@ -78,7 +78,7 @@ jobs:
           assert s["projection_sha256"] == b["projection_sha256"] == "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016"
           assert s["bytes"] == 1804656 and s["reports"] == 13408
           assert b["widths"] == [390,1440]
-          assert b["checks"] == ["positive","missing","no_cohort","mismatched_report","disabled_without_pin","exact_historical_period","exact_return","individual_brief","combined_nursing_brief","mixed_brief","source_csv_parity"]
+          assert b["checks"] == ["positive","missing","no_cohort","mismatched_report","disabled_without_pin","exact_historical_period","exact_return","individual_brief","combined_nursing_brief","mixed_brief","source_csv_parity","public_share_isolated_with_private_preview_pin"]
           for x in (s,b):
               assert x["public_serving_allowed"] is False and x["native_accepted"] is False
               assert x["azure_writes"] == x["publisher_downloads"] == 0
@@ -100,3 +100,4 @@ jobs:
           path: ${{ runner.temp }}/snf-private-browser-aggregate.json
           if-no-files-found: error
           retention-days: 30
+
