@@ -2494,8 +2494,8 @@ async function appendRegistryCliaNotices(registry,key,item,source,signal,epoch){
   const values=matched.map(x=>["FS-181",publicNoticeSource,...x.slice(0,5),x[6],source.source_sha256,source.period,item.record[0],key,noticeEditionPath(x,publicNoticeSource)]);
   attach("true",node("p","small",n(matched.length)+" retained notice observations. Separate source rows are kept even when they describe the same laboratory."),
    add(controls(),button("Export historical laboratory notices",()=>csv("facilitysignal-clia-"+key+"-historical-notices.csv",[fields,...values]),"secondary")),
-   namedTable("clia-registry-notice-chronology","Historical CMS notices for the exact laboratory registry record",["Notice date","Reported provider type","Qualified action","Exact notice"],
-    matched.map(x=>[x[1],x[2],x[4]??"Unresolved action",link("Open CMS notice row "+x[0],noticeEditionPath(x,publicNoticeSource))])),
+   namedTable("clia-registry-notice-chronology","Historical CMS notices for the exact laboratory registry record",["Notice date and type","Qualified action","Exact notice"],
+    matched.map(x=>[add(node("div"),node("time",null,x[1]),node("small",null,x[2])),x[4]??"Unresolved action",link("Open CMS notice row "+x[0],noticeEditionPath(x,publicNoticeSource))])),
    origin)
  }catch(e){attach("error",node("p","notice","Verified historical notices are unavailable. The separate registry record remains available."))}
 }

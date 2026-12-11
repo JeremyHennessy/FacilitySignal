@@ -3818,7 +3818,11 @@ try:
                     for raw,export in zip(expected,nout,strict=True):
                         assert list(export.values())==["FS-181",nc,str(raw[0]),raw[1],raw[2],raw[3],raw[4],raw[6],ed,"2026-07-01/2026-09-30",str(ord_),key,notice(raw[0],st)]
                     if st=="TX":
-                        a.first.scroll_into_view_if_needed();capture("clia-registry-notice-chronology")
+                        dates=notices_panel.locator("tbody time")
+                        assert dates.all_text_contents()==["2025-11-25","2025-11-25"]
+                        if width==390:
+                            assert notices_panel.locator(".table-scroll").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                        dates.first.scroll_into_view_if_needed();capture("clia-registry-notice-chronology")
                         assert [x[0] for x in expected]==[239,240] and expected[0][1]==expected[1][1] and expected[0][4]!=expected[1][4]
                         a.first.press("Enter");ready("public-notices")
                         assert page.url==BASE+notice(239,st) and page.locator("#public-notice-results tbody tr").count()==1
