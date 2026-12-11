@@ -1788,7 +1788,7 @@ function cliaRegistryEvidenceMatches(item,source,ref,ordinal,edition){
 }
 async function appendExactCliaRegistry(sec,ref,m,rows,signal,epoch){
  const ordinal=cliaGroupRegistryOrdinal(rows,ref),edition=m.source.registry_source_sha256;
- const box=panel("Related historical CLIA registry evidence",
+ const box=add(node("div","panel"),node("h3",null,"Related historical CLIA registry evidence"),
   node("p","small","The registry describes a separate historical edition, not certification or compliance at the survey date or today."));
  box.id="clia-exact-registry-link";box.setAttribute("aria-live","polite");
  sec.insertBefore(box,sec.querySelector("#clia-results"));

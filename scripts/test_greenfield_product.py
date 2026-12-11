@@ -3998,6 +3998,7 @@ try:
                 assert page.url==exact_url and page.locator("#clia-results tbody tr").count()==25
                 linked=page.locator("#clia-exact-registry-link[data-ready=true]")
                 linked.wait_for()
+                assert linked.get_by_role("heading",name="Related historical CLIA registry evidence",level=3,exact=True).count()==1
                 linked.get_by_role("link",name="Open matched historical CLIA record",exact=True).click()
                 ready("certification-registry")
                 exact_reg=page.url
