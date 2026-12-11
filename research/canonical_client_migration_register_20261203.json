@@ -1510,5 +1510,24 @@
     "native_accepted": false,
     "next": "renewed exact candidate qualification, trusted main-only private browser dispatch, separate public admission and guarded actual acceptance",
     "source_holds_unchanged": true
+  },
+  "clia_663_actual_financial_reconciliation_20261211": {
+    "accepted_main": "42ff994dfafaf8124bf28b793b9961b78e89c6a9",
+    "guard_run": 48801856724,
+    "acceptance_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/663#issuecomment-7625818217",
+    "predecessor_parity_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/663#issuecomment-7626277798",
+    "actual_layout_checks": 3168,
+    "regulatory_checks": 91,
+    "legacy_checks": 264,
+    "legacy_parity_complete": false,
+    "financial_prior_head": "18bddf2cc63b4d1863294c3faf143dbcc8c047a9",
+    "financial_candidate_js_sha256": "356a1981bffbb7db34f6de19fa88465ca1314e2267bf953cc2de6dde748b66f0",
+    "financial_stage": "reconciled candidate only; exact CI and restored inactive public qualification required",
+    "private_browser_executed": false,
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "source_holds_unchanged": true,
+    "overall": "OPEN",
+    "next": "Reserve #650 release slot; exact checkout, restored inactive public qualification, independently inspect screenshots, guarded qualification-only promotion; owner exact-main manual private dispatch only after accepted installation. Separate public admission and guarded live release. #662 held."
   }
 }

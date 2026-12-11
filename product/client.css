@@ -58,3 +58,11 @@
 /* Keep the exact survey report keyboard-scrollable at narrow widths. */
 #saved-survey-comparison{grid-template-columns:minmax(0,1fr)}
 #saved-survey-comparison .table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Keep notice dates and exact links together on narrow laboratory dossiers. */
+@media(max-width:650px){
+ #clia-registry-notices .table-scroll table{min-width:0;table-layout:fixed}
+ #clia-registry-notices .table-scroll th,#clia-registry-notices .table-scroll td{white-space:normal;overflow-wrap:anywhere;padding:8px;font-size:.8rem}
+ #clia-registry-notices .table-scroll th:first-child{width:31%}
+ #clia-registry-notices .table-scroll th:nth-child(2){width:39%}
+}
