@@ -1,0 +1,16 @@
+# Exact action links for retained CMS hospital price-transparency evidence
+
+**Staged, not deployed.** Base `b03ec1736483eaea2c461ffabc594d0fa2b35d0b`; independently accepted public [Pages run 48865416757](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48865416757). No edits to source data, access controls, workflows, private reports, portfolios, or source holds. No PR promotion.
+
+## Reproduction on the published app
+
+The hospital evidence brief for public directory candidate **AL / 014014** identifies action row **9158**, reported date **2026-06-23**, one historical closure notice in investigation **6938**. The published link contains only `state=AL&case=6938`. A cloud Chrome read verified that following its actual destination returned three different actions, rows **2806**, **5498** and **9158**, including two source dates that remain unnormalized. The brief's exact source pointer could not select just its recorded row. These actions are observations, not three unique penalties, evidence of current status, or verified property relationships.
+
+## Candidate behavior and recorded checks
+
+- The hospital brief and the individual observations on the exact facility timeline now link to a public action by the existing reported jurisdiction, literal publisher investigation ID, source ordinal, and sealed source digest. The source-native table makes the ordinal clickable; its separate case link still shows the full case. No date, name, facility property inference, network dependency or source columns were added.
+- The current edition, exact case and state, ordinal, and absence of extra/duplicate fragment parameters must all be verified. No exact match is an explicit empty state, not a fallback to another action. Raw dates stay raw. A reader can deliberately broaden back to all case actions.
+- The contract fixture used the admitted TAR SHA-256 `5ab00ae66d9b2e857d1524f3745a82c7769bf8ebe49b905ca933fe02e0b5da0c`, no newly downloaded CMS edition. The baseline link selected the three-action case. The candidate's route and export each selected exactly row 9158. All three mismatched locator triplets and nine malformed, duplicate or stale links refused fallback; deliberate broad navigation restored all three actions. HTML asset stamp and JS/Python syntax passed.
+- This cycle did **not** verify the candidate in a real browser. The attached shell's Chromium wrapper lacked its executable, and the separate cloud browser could not connect to the shell's local fixture. Do not count the live **baseline** read or the Node contract against the candidate's seven-width/historical regression acceptance gates. A real Chromium probe is included for an environment that has the browser binary.
+
+Run `python research/test_hpt_exact_action_20261211.py <sealed-public-pages.tar> --contract-only` from the checkout. When a compatible Chromium executable and Playwright are available, drop `--contract-only` and provide `--chromium /path/to/chromium` to exercise the focused seven-width route, search, history, malformed-link and export checks. Full exact checkout, restored runtime, privacy, source parity, and hosted release gates still apply. Reconcile the asset stamp on the eventual exact base after the reserved private qualification and draft #665 path, not during their lock.
