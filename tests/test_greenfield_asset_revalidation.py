@@ -4,6 +4,8 @@ import base64
 import hashlib
 from pathlib import Path
 from types import SimpleNamespace
+import subprocess
+import sys
 import unittest
 
 path=Path(__file__).resolve().parents[1]/"scripts/test_greenfield_product.py"
@@ -74,6 +76,19 @@ class AssetRevalidationTests(unittest.TestCase):
         with self.assertRaises(AssertionError):verify(**x)
         x=self.fixture();x["events"][0]["response"]["fromServiceWorker"]=True
         with self.assertRaises(AssertionError):verify(**x)
+
+
+class RestoredRuntimeCliTests(unittest.TestCase):
+    def test_home_care_profile_is_registered_and_exclusive(self):
+        script=path.with_name("qualify_portfolio_restored_runtime.py")
+        cmd=[sys.executable,str(script)]
+        help_result=subprocess.run([*cmd,"--help"],capture_output=True,text=True,check=True)
+        self.assertIn("--home-care-combined",help_result.stdout)
+        rejected=subprocess.run([*cmd,"--sealed","unused.tar","--receipt","unused.json",
+            "--home-care-combined","--clia-registry-notice-chronology"],capture_output=True,text=True)
+        self.assertNotEqual(rejected.returncode,0)
+        self.assertIn("one exact candidate profile",rejected.stderr)
+        self.assertNotIn("unrecognized arguments",rejected.stderr)
 
 if __name__=="__main__":
     unittest.main()

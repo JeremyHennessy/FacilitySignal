@@ -581,8 +581,8 @@ def main():
     p.add_argument("--clia-registry-round-trip",action="store_true",help="Qualify exact CLIA registry round trip on the sealed #658 public runtime")
     p.add_argument("--clia-notice-bridge",action="store_true",help="Qualify exact CLIA notice-to-survey groups on the sealed #659 runtime")
     p.add_argument("--clia-registry-notice-chronology",action="store_true",help="Qualify exact CLIA notice history on the sealed accepted #660 runtime")
-    args=p.parse_args()
     p.add_argument("--home-care-combined",action="store_true",help="Qualify the exact home-care combined report over hosted #663")
+    args=p.parse_args()
     require(sum((args.home_care_combined,args.clia_registry_notice_chronology,args.clia_notice_bridge,args.clia_registry_round_trip,args.clia_exact_group,args.hospital_notice,args.home_care_brief,args.saved_notice_review,args.home_survey_registry,args.saved_survey_comparison,args.opo_bookmarks,args.opo_exact_survey,args.cah_exact_survey,args.hospice_exact_survey,args.hha_exact_survey,args.public_notice_row,args.hospital_hpt_brief,args.hospital_survey_keys,args.hospital_evidence_brief,args.mixed_provider_report,args.combined_nursing_report,args.nursing_brief_cycle1,args.nursing_brief,args.regulatory_handoff,args.saved_nursing_dates,args.organization_dates,args.nursing_chronology,args.hospital_timeline,args.nursing_bookmarks,args.nursing_severity,args.nursing_comparison,args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
     clia_notice_suite=args.clia_notice_bridge or args.clia_registry_notice_chronology or args.home_care_combined
     clia_round_trip_suite=args.clia_registry_round_trip or clia_notice_suite
