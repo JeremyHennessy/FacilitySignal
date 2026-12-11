@@ -692,5 +692,28 @@
     "native_accepted": false,
     "overall": "OPEN",
     "next": "Exact candidate general and inactive public runtime qualification; trusted workflow security review; guarded qualification-only promotion and authorized exact-main private browser dispatch. No monetary publication before separate explicit admission."
+  },
+  "private_browser_csv_schema_review_20261211": {
+    "status": "STATIC_WORKFLOW_REVIEW_CSV_SCHEMA_GAP_CORRECTED_NOT_EXECUTED",
+    "observed_main": "7fd4d28e7ac1b318e53258c76e012b41ac0527f3",
+    "main_guard": 48697752693,
+    "main_guard_status": "qualify PASS; prepare active at observation; actual OPEN",
+    "prior_accepted_main": "f490da14041fab8ef688b68fe08e33220ea01d5a",
+    "prior_candidate": "ff785b4773c8a0b8675edc6e04f5156848f1bf87",
+    "prior_general_run": 48692221694,
+    "prior_general_status": "PASS",
+    "workflow_blob": "a99a6c5d5494627961e5d363247306dec7209c5b",
+    "browser_test_commit": "baea63b9fbe81efdfe650a4c94db1d855e21aeb0",
+    "browser_test_blob": "ed6f0e905a4ae18e5aff8d169b20fe4c074757b1",
+    "static_review": "Dispatch-only trusted exact-main job; existing environment; pinned restore and financial projection; isolated loopback context, service workers blocked, browser step without storage key, aggregate-only artifact after cleanup. Existing storage credential is write-capable; reviewed paths read only, not an independent permission audit or actual execution.",
+    "csv_schema": "Require exact ordered 11-column financial and 16-column brief headers, no extra or missing cells; retain all value/identity assertions. Local parser probe accepts blank value and rejects five malformed schema/row cases; no private values accessed.",
+    "workflow_execution_qualified": false,
+    "private_browser_qualified": false,
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "overall": "OPEN",
+    "next": "Preserve exact #655 main guard; once actual acceptance is independently reconciled, reconcile #650 with latest eligible base and qualify disabled public runtime and reviewed main-only private dispatch. No repeat delivery or acquisition."
   }
 }
