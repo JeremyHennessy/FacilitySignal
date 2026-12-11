@@ -3952,8 +3952,41 @@ try:
                 page.goto(BASE+"#clia-regulatory?"+urlencode({"state":sample[6],"q":str(sample[0]),"association":sample[8]}));ready("clia-regulatory")
                 cldetail=page.locator("#clia-results")
                 assert cldetail.locator("tbody tr").count()==1
-                assert cldetail.locator("tbody tr a").count()==0
+                assert cldetail.locator("tbody tr a[href^='#certification-registry']").count()==0
+                assert cldetail.locator("tbody tr a[href^='#clia-regulatory?']").count()==1
                 clia_export_matches([sample])
+            exact_group_checked=False
+            if width in (390,1440):
+                # This event label is reused in two states. Exact detail must
+                # retain the LA laboratory/date only, including its memo.
+                group_state,group_clia,group_event,group_date="LA","19D0463291","KUEJ11","2019-01-11"
+                group_rows=[x for x in cliarows[group_state] if (x[1],x[2],x[3])==(group_clia,group_event,group_date)]
+                collisions=[x for x in cliarows["MO"] if x[2]==group_event]
+                assert len(group_rows)==47 and sum(x[5]=="memo" for x in group_rows)==1
+                assert len(collisions)==1 and (collisions[0][1],collisions[0][3])==("26D2124373","2021-05-26")
+                listing=BASE+"#clia-regulatory?"+urlencode({"state":group_state,"q":str(group_rows[0][0])})
+                page.goto(listing);ready("clia-regulatory")
+                event_link=page.get_by_role("link",name="Open reported CLIA survey "+group_event+" dated "+group_date,exact=True)
+                event_link.click();ready("clia-regulatory")
+                exact_url=page.url
+                assert page.get_by_role("heading",name="Exact reported CLIA survey group",exact=True).count()==1
+                assert page.locator("#clia-results tbody tr").count()==25
+                page.locator("#clia-results").get_by_role("button",name="Next",exact=True).click()
+                assert page.locator("#clia-results tbody tr").count()==22
+                assert page.locator("#clia-results tbody tr").last.locator("td").first.inner_text()==str(group_rows[-1][0])
+                clia_export_matches(group_rows)
+                page.locator("#clia-history h2").scroll_into_view_if_needed();capture("clia-exact-reported-group")
+                page.go_back();ready("clia-regulatory")
+                assert page.url==listing and page.locator("#clia-results tbody tr").count()==1
+                page.go_forward();ready("clia-regulatory")
+                assert page.url==exact_url and page.get_by_role("heading",name="Exact reported CLIA survey group",exact=True).count()==1
+                page.reload();ready("clia-regulatory")
+                assert page.url==exact_url and page.locator("#clia-results tbody tr").count()==25
+                for bad in (exact_url+"&date="+group_date,exact_url.replace(cliam["source"]["source_sha256"],"0"*64),exact_url.replace("state=LA","state=MO")):
+                    page.goto(bad);ready("clia-regulatory")
+                    assert page.locator("#clia-history[data-ready=invalid]").count()==1
+                    assert page.locator("#clia-results").count()==0
+                exact_group_checked=True
             page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","q":"no-such-clia-829"}));ready("clia-regulatory")
             assert page.locator("#clia-results tbody tr").count()==0
             assert page.get_by_role("button",name="Export matching CLIA observations").is_disabled()
@@ -3969,7 +4002,7 @@ try:
             assert page.locator("#clia-history[data-ready=error]").count()==1
             assert page.locator("#clia-results").count()==0
             page.unroute(pattern)
-            clia_checks.append({"width":width,"exact_state_csv":True,"pagination":True,"registry_candidate":True,"unmatched_and_mismatch":True,"invalid_date_empty_corrupt":True,"national_search":width==1440})
+            clia_checks.append({"width":width,"exact_state_csv":True,"pagination":True,"registry_candidate":True,"unmatched_and_mismatch":True,"invalid_date_empty_corrupt":True,"national_search":width==1440,"exact_reported_group":exact_group_checked})
 
             # CAH enrichment: source-native state/date/type/tag scopes and historical candidate dossier.
             st=cahknown[4];state_rows=cahsort([x for x in cahrows if x[4]==st])
