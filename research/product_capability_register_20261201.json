@@ -2018,5 +2018,36 @@
     "publisher_downloads": 0,
     "overall": "OPEN",
     "next": "Close exact #654 guard and independent actual comparison; then reconcile existing #650 once against eligible accepted base. Trusted main-only private read-only staging/browser and explicit public admission still required; no repeat private delivery or new source requests."
+  },
+  "saved_notice_actual_and_trusted_financial_workflow_20261211": {
+    "status": "654_LIVE_ACCEPTED_SCOPED_PRIVATE_BROWSER_WORKFLOW_DRAFT",
+    "main": "f490da14041fab8ef688b68fe08e33220ea01d5a",
+    "guard": 48682307871,
+    "guard_jobs_passed": 4,
+    "actual_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/654#issuecomment-7606439608",
+    "ordinary_csv_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/654#issuecomment-7606125228",
+    "actual_layout_checks": 3084,
+    "regulatory_checks": 91,
+    "legacy_checks": 264,
+    "manifest_entries": 3761,
+    "target_screenshots_identical": 12,
+    "visual_acceptance": "Recorded independent review reused; not repeated in this run",
+    "legacy_holds_retained": true,
+    "financial_workflow_commit": "6f7b572e5a9345642668535d7299e65a84dd4b4b",
+    "financial_workflow_path": ".github/workflows/snf-private-browser-qualification.yml",
+    "financial_workflow_blob": "a99a6c5d5494627961e5d363247306dec7209c5b",
+    "financial_workflow_stage": "candidate only; exact readback; not syntax or execution qualified",
+    "private_browser_qualified": false,
+    "public_serving_allowed": false,
+    "native_accepted": false,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "home_care_candidate": {
+      "pr": 655,
+      "head": "0bc4f74ecd885ece3b7f66b2318c0ffda20ae8c3",
+      "stage": "draft; not accepted"
+    },
+    "overall": "OPEN",
+    "next": "Reconcile #650 against exact eligible #654 base; review qualification-only workflow trust and YAML, qualify disabled public runtime and reviewed main-only staging without public monetary delivery; dispatch exact reviewed main through authorized GitHub Actions interface, retain only aggregate receipt. No repeated financial acquisition/delivery, no private PR runner, no bypass of release or public admission."
   }
 }
