@@ -1831,7 +1831,7 @@ async function certificationResearch(p,signal,epoch){
    const {ref,state,ordinal,edition}=exactClia;
    if(!cliaRegistryEvidenceMatches(item,source,{state},ordinal,edition)){invalidExact(sec);return}
    // A standalone exact row carries no claimed survey relationship.
-   if(!ref){renderCertification(sec,registry,key,item,source);return}
+   if(!ref){renderCertification(sec,registry,key,item,source);await appendRegistryCliaNotices(registry,key,item,source,signal,epoch);return}
    const survey=await cliaSurveyManifest(signal);
    if(epoch!==serial||signal.aborted)return;
    if(!Object.hasOwn(survey.shards,ref.state)||survey.source.registry_source_sha256!==edition){invalidExact(sec);return}
@@ -1840,6 +1840,7 @@ async function certificationResearch(p,signal,epoch){
    if(cliaGroupRegistryOrdinal(rows,ref)!==ordinal){invalidExact(sec);return}
    renderCertification(sec,registry,key,item,source);
    sec.append(link("Return to exact reported CLIA survey group",route("clia-regulatory",ref),"button secondary"));
+   await appendRegistryCliaNotices(registry,key,item,source,signal,epoch);
    return
   }
   if(exactHome){
@@ -1848,7 +1849,10 @@ async function certificationResearch(p,signal,epoch){
    sec.append(link("Return to historical regulatory brief",route("home-care-brief",{source:exactHome.source,state:exactHome.state,ccn:exactHome.ccn}),"button secondary"));
    return
   }
-  renderCertification(sec,registry,key,item,source);await appendRegistryOpo(registry,key,item,signal,epoch,p.return);await appendRegistryClia(registry,key,item,signal,epoch);await appendSurveyRegistryReturn(sec,registry,key,item,p.return,signal,epoch)
+  renderCertification(sec,registry,key,item,source);
+  await appendRegistryOpo(registry,key,item,signal,epoch,p.return);await appendRegistryClia(registry,key,item,signal,epoch);
+  await appendSurveyRegistryReturn(sec,registry,key,item,p.return,signal,epoch);
+  await appendRegistryCliaNotices(registry,key,item,source,signal,epoch)
  }}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),node("p","notice","Verified registry observations unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
 }
 
@@ -2460,6 +2464,40 @@ function cliaNoticeKey(row,item){
  const [registry,ordinal,clia,state]=row[7];
  return registry==="clia"&&Number.isSafeInteger(ordinal)&&ordinal>0&&cliaSurveyKey(clia)&&
     typeof state==="string"&&/^[A-Z]{2}$/.test(state)&&row[3]===state&&item.record[0]===ordinal&&item.record[1]===state?{clia,state,ordinal}:null
+}
+function cliaRegistryNoticeRows(rows,key,item,source,noticeSource){
+ if(!cliaSurveyKey(key)||source?.source_sha256!==certificationSources.clia[1]||
+    source.period!==noticeSource?.certification_period||noticeSource?.certification_manifest_sha256!==certificationPin||
+    noticeSource?.source_sha256!==publicNoticeSource)return null;
+ return rows.filter(row=>cliaNoticeKey(row,item)?.clia===key)
+  .sort((a,b)=>b[1].localeCompare(a[1])||a[0]-b[0])
+}
+async function appendRegistryCliaNotices(registry,key,item,source,signal,epoch){
+ if(epoch!==serial||signal.aborted||registry!=="clia"||!item||!cliaSurveyKey(key)||!baseline.manifest.jurisdictions.includes(item.record[1]))return;
+ const title="Historical legal notices for this laboratory registry record";
+ const sec=panel(title,node("p","loading","Checking retained notices against the exact historical registry row…"));
+ sec.id="clia-registry-notices";app.append(sec);
+ const attach=(state,...children)=>{
+  if(epoch!==serial||signal.aborted||!sec.isConnected)return;
+  sec.replaceChildren(node("h2",null,title),
+   node("p","small","Notices share this exact reported laboratory identifier, state and row in a fixed registry edition. Notice dates are not effective dates. A shared registry record does not connect a notice to a particular survey or establish current certification, correction or compliance."),...children);
+  sec.dataset.ready=state
+ };
+ try{
+  const {m,rows}=await publicNoticeIndex(signal),matched=cliaRegistryNoticeRows(rows,key,item,source,m.source);
+  if(matched===null){attach("unverified",node("p","notice","The notice edition does not match this historical registry. The registry record remains available."));return}
+  const origin=provenance("CMS public certification and termination notices",m.source.source_url);
+  if(!matched.length){
+   attach("not_found",node("p","notice","No qualified notices point to this exact record in the retained edition. This does not establish that no notices were issued."),origin);return
+  }
+  const fields=["notice_source_id","notice_source_sha256","notice_source_ordinal","reported_notice_date","reported_provider_type","reported_state","qualified_action","association_state","registry_source_sha256","registry_period","registry_source_ordinal","clia_identifier","evidence_path"];
+  const values=matched.map(x=>["FS-181",publicNoticeSource,...x.slice(0,5),x[6],source.source_sha256,source.period,item.record[0],key,noticeEditionPath(x,publicNoticeSource)]);
+  attach("true",node("p","small",n(matched.length)+" retained notice observations. Separate source rows are kept even when they describe the same laboratory."),
+   add(controls(),button("Export historical laboratory notices",()=>csv("facilitysignal-clia-"+key+"-historical-notices.csv",[fields,...values]),"secondary")),
+   namedTable("clia-registry-notice-chronology","Historical CMS notices for the exact laboratory registry record",["Notice date and type","Qualified action","Exact notice"],
+    matched.map(x=>[add(node("div"),node("time",null,x[1]),node("small",null,x[2])),x[4]??"Unresolved action",link("Open CMS notice row "+x[0],noticeEditionPath(x,publicNoticeSource))])),
+   origin)
+ }catch(e){attach("error",node("p","notice","Verified historical notices are unavailable. The separate registry record remains available."))}
 }
 function cliaNoticeGroups(rows,key){
  const groups=new Map();
