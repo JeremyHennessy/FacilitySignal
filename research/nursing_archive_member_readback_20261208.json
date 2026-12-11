@@ -273,5 +273,49 @@
     }
   },
   "stage": "EXACT_ORIGINAL_BYTES_AND_LITERAL_PROFILE_VERIFIED_NOT_ADMITTED",
-  "status": "EXACT_MEMBER_BYTES_AND_SCHEMA_MATCH"
+  "status": "EXACT_MEMBER_BYTES_AND_SCHEMA_MATCH",
+  "current_catalog_metadata_path_20261211": {
+    "stage": "DOCUMENTED_CURRENT_EDITION_METADATA_PATH_IDENTIFIED_HISTORICAL_REPLAY_STILL_BLOCKED",
+    "reviewed_main": "aab0f854eedb54b3f057d831d7ec05bcc45b3117",
+    "documentation": [
+      "https://data.cms.gov/provider-data/about",
+      "https://data.cms.gov/provider-data/docs"
+    ],
+    "contract": "CMS documents dataset identifiers stable across refreshes and distribution identifiers specific to individual CSV imports. The metadata endpoint /api/1/metastore/schemas/dataset/items/[datasetID]?show-reference-ids exposes the distribution identifier. Current datasets via API; historic archives via ZIP. This supports independent future edition/freshness qualification, not reconstruction of exact historical ZIP bytes.",
+    "metadata_attempts": [
+      {
+        "dataset": "r5ix-sfxw",
+        "url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/r5ix-sfxw?show-reference-ids",
+        "result": "web retrieval inaccessible; no publisher HTTP status established"
+      },
+      {
+        "dataset": "ifjz-ge4w",
+        "url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/ifjz-ge4w?show-reference-ids",
+        "result": "web retrieval inaccessible; no publisher HTTP status established"
+      }
+    ],
+    "indexed_catalog": {
+      "health": {
+        "rows": 418682,
+        "columns": 24,
+        "listed_release": "2026-10-28",
+        "modified": "2026-10-01"
+      },
+      "fire": {
+        "rows": 200387,
+        "columns": 24,
+        "listed_release": "2026-10-28",
+        "modified": "2026-10-01"
+      },
+      "limits": "Indexed counts and dates match the previously recovered archive members; no live distribution identity or actual bytes established. Direct fire catalog page was a JavaScript shell."
+    },
+    "qualification": "For a separately qualified current API edition, pin distribution and metadata before/after, reconcile schema and full literal row multiplicities including blanks and duplicates, reject refresh/drift, do not infer original ordinal from pagination. Historical reader replay still requires the retained authorized archive, companion and sidecar or supported publisher archive assistance. No duplicate raw recovery, guessed endpoint, bypass or unchanged ZIP/browser retry.",
+    "original_replay_failure_receipts": [
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/617#issuecomment-7551787059",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/617#issuecomment-7561769711"
+    ],
+    "new_raw_bytes": 0,
+    "new_public_admission": 0,
+    "azure_writes": 0
+  }
 }
