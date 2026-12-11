@@ -40,11 +40,3 @@ main{max-width:none;margin:auto;padding:clamp(20px,3.6vw,48px);min-height:70vh;d
   .clinical-row-details,.clinical-row-details>section{padding:10px}
   .clinical-row-details>section>.facts{grid-template-columns:minmax(0,1fr)}
 }
-
-/* Keep notice dates and exact links together on narrow laboratory dossiers. */
-@media(max-width:650px){
- #clia-registry-notices .table-scroll table{min-width:0;table-layout:fixed}
- #clia-registry-notices .table-scroll th,#clia-registry-notices .table-scroll td{white-space:normal;overflow-wrap:anywhere;padding:8px;font-size:.8rem}
- #clia-registry-notices .table-scroll th:first-child{width:31%}
- #clia-registry-notices .table-scroll th:nth-child(2){width:39%}
-}
