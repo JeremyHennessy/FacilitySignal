@@ -1292,5 +1292,70 @@
     "azure_writes": 0,
     "public_promotion": false,
     "limitations": "Bounded repository metadata reconciliation only, not a fresh Azure listing, artifact rehash, proof of archive absence, source-use clearance or current compliance."
+  },
+  "asc_alternate_historical_artifact_replay_20261211": {
+    "as_of": "2026-12-11",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "status": "HISTORICAL_190_EDITION_ARTIFACTS_REHASHED_ALTERNATE_ASC_ZIP_NOT_IDENTIFIED",
+    "scope": "Independent byte-level replay of previously pinned metadata and utilization artifacts for the newly requested alternate ASC ZIP titles, not a fresh Azure inventory or raw publisher payload readback.",
+    "metadata_artifact": {
+      "run": 47142675490,
+      "id": 15744139692,
+      "zip_bytes": 19119,
+      "zip_sha256": "fefe518ff4d91c2780721d221d983de69f6ce1ea66eb9ecca48d75025fefd144",
+      "json_sha256": "2c139c14972252e216a553b55e4298ee0dc427d584145d1893ccdf7e7b1ed64b",
+      "source_editions": 190
+    },
+    "utilization_artifact": {
+      "run": 47380559141,
+      "id": 15863184514,
+      "zip_bytes": 62921,
+      "zip_sha256": "e77ae898bbed0ed89c4b827efe5d87520b55fda851e01638d128da83807d45b1",
+      "json_sha256": "b8a6afdd4579213ef27adee10c1f60b95645be945774d1e848c1a06e8a146be2",
+      "source_editions": 190
+    },
+    "exact_key_sha_set_parity": true,
+    "search": {
+      "titles_and_period_regex": "ASC Complaint 2567|Full Text Statements of Deficiencies ASC Surveys|2023Q2|2023-Q2 (case insensitive, serialized each of 190 utilization source entries)",
+      "matching_entries": 0,
+      "related_cms_asc_keys": [
+        "cms-catalog-asc-quality-facility-2026-11-12",
+        "cms-catalog-asc-quality-national-2026-11-12",
+        "cms-catalog-asc-quality-state-2026-11-12",
+        "cms-oas-asc-facility-2026-11-12",
+        "cms-oas-asc-national-2026-11-12",
+        "cms-oas-asc-state-2026-11-12"
+      ],
+      "other_related_key": "il-reportcard-ascs",
+      "qcor_keys_in_historical_inventory": [
+        "cms-qcor-cah-structured-fields",
+        "cms-qcor-opo-2567"
+      ],
+      "interpretation": "Related catalog, experience and Illinois sources are not evidence of either alternate historical CMS ASC inspection ZIP. No title or period match in retained metadata; source hashes of target ZIPs unknown."
+    },
+    "later_asc_archive": {
+      "receipt_path": "research/qcor_asc_private_archive_receipt_20261204.json",
+      "receipt_blob": "32365e088e6e2719950b773ac8de106e520c3b23",
+      "source_workbook_retained": false,
+      "retained_members": [
+        "projection.sqlite3",
+        "audit.json"
+      ],
+      "source_observations": 61524,
+      "prior_reduced_observations": 61443,
+      "exact_reduced_tuple_multiset_overlap": 61443,
+      "new_only_tuple_occurrences": 81,
+      "prior_only_tuple_occurrences": 0,
+      "same_ordinal_reduced_tuple_matches": 19688,
+      "interpretation": "Recorded archive receipt establishes reduced-tuple multiset comparison for two QCOR workbook editions, not the alternate ZIP files or 81 new surveys. No fresh row-level replay performed."
+    },
+    "publisher_listing": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers",
+    "next": "Obtain exact publisher-supported alternate archive link metadata or authorized later retained receipt; no repeat of this historical search without new evidence. Verify member manifest, exact event association, conducting authority/partition and permissible field reuse separately before public serving.",
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "azure_writes": 0,
+    "publisher_archive_downloads": 0,
+    "limitations": "No fresh Azure listing, target ZIP digest, target bytes or new source permission. Historical base layers, unclassified objects and later unrelated editions not fully excluded; absence of title not proof of absence in storage. No changes to app or main; financial dispatch hold preserved."
   }
 }
