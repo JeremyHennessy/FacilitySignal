@@ -3725,6 +3725,7 @@ try:
             assert page.locator("#public-notice-history[data-ready=error]").count()==1
             assert page.locator("#public-notice-results").count()==0
             page.unroute(pattern)
+            clia_notice_bridge=None
             if width in (390,1440):
                 nc=pnmanifest["source"]["source_sha256"]
                 notice=lambda row,st,ed=nc: "#public-notices?"+urlencode({"row":row,"state":st,"edition":ed})
@@ -3748,6 +3749,7 @@ try:
                 assert len(expected)==7 and expected["ZP0S11","2026-10-02"]==2
                 assert review.locator("tbody tr").count()==len(expected)
                 assert review.get_by_text("a particular survey",exact=False).count()==1
+                review.locator(".table-scroll").scroll_into_view_if_needed();capture("clia-notice-bridge")
                 with page.expect_download() as dl:review.get_by_role("button",name="Export historical laboratory survey groups",exact=True).click()
                 with open(dl.value.path(),newline="",encoding="utf-8") as file:rows=list(csv.DictReader(file))
                 assert len(rows)==len(expected)
@@ -3765,6 +3767,7 @@ try:
                 page.goto(BASE+notice(132,"AZ"));ready("public-notices")
                 assert page.locator("#public-notice-results tbody tr").count()==1
                 assert page.locator("#clia-notice-surveys[data-ready=not_found]").count()==1
+                page.locator("#clia-notice-surveys").scroll_into_view_if_needed();capture("clia-notice-no-match")
                 for loc in (notice(181,"LA"),notice(181,"AK","0"*64),cpath+"&row=181"):
                     page.goto(BASE+loc);ready("public-notices")
                     assert page.locator("#public-notice-history[data-ready=invalid]").count()==1
@@ -3775,7 +3778,10 @@ try:
                 assert page.locator("#public-notice-results tbody tr").count()==1
                 assert page.locator("#clia-notice-surveys[data-ready=error]").count()==1
                 page.unroute(pat)
-            public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True})
+                clia_notice_bridge={"notice":181,"registry_ordinal":12189,"groups":7,"group_rows":2,"no_match_notice":132,
+                    "exact_group_csv":True,"history_and_reload":True,"preserves_original_notice_when_source_unavailable":True,
+                    "wrong_scope_refused":True}
+            public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True,"clia_notice_bridge":clia_notice_bridge})
             if width in (390,768,1024,1440):
                 nrkey="facilitysignal.public.portfolio.v1"
                 nrprev=page.evaluate("k=>localStorage.getItem(k)",nrkey)
