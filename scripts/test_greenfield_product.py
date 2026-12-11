@@ -74,7 +74,15 @@ def verify_hospital_notice_journey(browser,width):
         if width in (390,1440):
             timeline.locator("#hospital-timeline-results").scroll_into_view_if_needed()
             pg.screenshot(path=str(OUT/f"{width}-hospital-legal-notice-timeline.png"),animations="disabled")
-        ln.press("Enter");ready("public-notices")
+        if width==390:
+            ln.scroll_into_view_if_needed()
+            expect(ln).to_be_in_viewport(ratio=0.7)
+            assert ln.evaluate("a=>a.closest('.table-scroll').scrollLeft")>0
+            pg.screenshot(path=str(OUT/"390-hospital-legal-notice-timeline-source-visible.png"),animations="disabled")
+            ln.click()
+        else:
+            ln.press("Enter")
+        ready("public-notices")
         assert pg.url==row_link(first) and pg.locator("#public-notice-results tbody tr").count()==1
         pg.go_back();ready("facility");assert pg.url==expected_filter
         pg.go_forward();ready("public-notices");assert pg.url==row_link(first)
@@ -94,16 +102,55 @@ def verify_hospital_notice_journey(browser,width):
         if width in (390,1440):
             region.scroll_into_view_if_needed()
             pg.screenshot(path=str(OUT/f"{width}-hospital-legal-notice-brief.png"),animations="disabled")
-        region.get_by_role("link",name="Open source row 204",exact=True).press("Enter");ready("public-notices")
+        source_action=region.get_by_role("link",name="Open source row 204",exact=True)
+        if width==390:
+            source_action.scroll_into_view_if_needed()
+            expect(source_action).to_be_in_viewport(ratio=0.7)
+            assert region.evaluate("el=>el.scrollLeft")>0
+            pg.screenshot(path=str(OUT/"390-hospital-legal-notice-brief-source-visible.png"),animations="disabled")
+            source_action.click()
+        else:
+            source_action.press("Enter")
+        ready("public-notices")
         assert pg.url==row_link(first)
         pg.go_back();ready("hospital-brief");assert pg.url==back
         pg.goto(route("hospital-brief",{"source":"hospital","state":"AZ","ccn":"030094"}));ready("hospital-brief")
         empty=[x for x in downloaded(pg.get_by_role("button",name="Download hospital evidence brief CSV",exact=True)) if x["evidence_section"]=="Historical CMS legal notices"]
         assert len(empty)==1 and empty[0]["evidence_state"]=="no_retained_rows" and not empty[0]["value"]
+        mixed_exact=False
+        if width in (390,1440):
+            samples=(("hospital","CA","051331"),("hospital","AZ","030094"),("nursing","AZ","035070"))
+            for source,state,ccn in samples:
+                pg.goto(route("facility",{"source":source,"state":state,"ccn":ccn}));ready("facility")
+                pg.get_by_role("button",name="Save to portfolio",exact=True).click()
+                expect(pg.get_by_text("Record saved.",exact=True)).to_be_visible()
+            pg.goto(route("compare",{"records":"|".join(":".join(item) for item in samples)}));ready("compare")
+            pg.get_by_role("link",name="Open combined facility evidence report",exact=True).click();ready("compare")
+            report_url=pg.url
+            rows=downloaded(pg.get_by_role("button",name="Download combined evidence CSV",exact=True))
+            ident=lambda item:tuple(item["directory_"+field] for field in ("source","state","ccn"))
+            assert {ident(item) for item in rows}==set(samples)
+            exact_section=lambda item:item["evidence_section"]=="Historical CMS legal notices"
+            projection=lambda item:{k:v for k,v in item.items() if k not in ("saved_name","saved_edition","provider_resolution")}
+            for i,standalone in enumerate((notice,empty)):
+                compared=[item for item in rows if ident(item)==samples[i] and exact_section(item)]
+                assert [projection(item) for item in compared]==standalone
+                assert all(item["provider_resolution"]=="Exact source record" and item["saved_edition"] for item in compared)
+            nurse=[item for item in rows if ident(item)==samples[2]]
+            assert nurse and not any(exact_section(item) for item in nurse)
+            candidate_table=pg.locator("#portfolio-brief-hospital-CA-051331")
+            evidence=candidate_table.get_by_role("link",name="Open source row 204",exact=True)
+            evidence.scroll_into_view_if_needed()
+            expect(evidence).to_be_in_viewport(ratio=0.7)
+            pg.screenshot(path=str(OUT/f"{width}-hospital-legal-notice-mixed-source-visible.png"),animations="disabled")
+            evidence.click();ready("public-notices");assert pg.url==row_link(first)
+            pg.go_back();ready("compare");assert pg.url==report_url
+            mixed_exact=True
         assert not errs,errs
     finally:ctx.close()
     return {"width":width,"source_rows":[x[0] for x in expected],"exact_brief_csv":True,
-            "exact_timeline_csv":True,"exact_date_filter":True,"browser_history":True,"explicit_no_match":"AZ:030094"}
+            "exact_timeline_csv":True,"exact_date_filter":True,"browser_history":True,"explicit_no_match":"AZ:030094",
+            "narrow_pointer_source_visible":width==390,"mixed_provider_export_checked":mixed_exact}
 
 
 def check_hospital_hpt_brief(rows,state,ccn):
