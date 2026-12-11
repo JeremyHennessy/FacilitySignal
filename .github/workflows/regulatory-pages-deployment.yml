@@ -170,7 +170,8 @@ jobs:
     needs: prepare
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && needs.prepare.outputs.mode == 'workflow'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    # Give Pages time to sync the qualified artifact, then let the action cancel itself.
+    timeout-minutes: 22
     permissions:
       contents: read
       pages: write
@@ -188,6 +189,8 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000
   live:
     needs: [prepare, deploy]
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && needs.deploy.result == 'success'
