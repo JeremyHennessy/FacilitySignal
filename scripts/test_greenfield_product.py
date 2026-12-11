@@ -1939,6 +1939,13 @@ try:
                     care_url=page.url
                     assert page.get_by_role("heading",name="Combined facility evidence report",exact=True).count()==1
                     assert page.get_by_text("Home-health and hospice surveys",exact=False).is_visible()
+                    actions=page.get_by_role("heading",name="Report actions",exact=True)
+                    scope_heading=page.get_by_role("heading",name="Evidence scope",exact=True)
+                    export_button=page.get_by_role("button",name="Download combined evidence CSV",exact=True)
+                    assert actions.bounding_box()["y"]<scope_heading.bounding_box()["y"]
+                    if width==390:
+                        box=export_button.bounding_box()
+                        assert 0<=box["y"] and box["y"]+box["height"]<=page.viewport_size["height"]
                     with page.expect_download() as dl:page.get_by_role("button",name="Download combined evidence CSV",exact=True).click()
                     with open(dl.value.path(),newline="",encoding="utf-8") as f:
                         parsed=csv.DictReader(f);assert parsed.fieldnames[-1]=="reported_event_date";new=list(parsed)
@@ -1955,8 +1962,26 @@ try:
                         for x,y in zip(shown,individual):
                             assert (x["metric"],x["evidence_state"],x["source_dataset_or_form"],x["source_or_qualified_pack_sha256"],x["source_edition_or_fiscal_period"],x["reported_event_date"],x["source_reference"],x["facilitysignal_url"].split("#",1)[1])==(y["evidence_kind"],y["evidence_status"],y["source_id"],y["source_sha256"],y["source_period_or_capture"],y["reported_event_date"],y["source_reference"],y["evidence_path"][1:])
                         if hha_present and hospice_present:
-                            assert any(x["evidence_state"]=="exact_historical_group" for x in shown)
-                            assert any(x["evidence_state"]=="exact_historical_registry_observation" for x in shown)
+                            # Independently checked against the pinned restored FS-032,
+                            # FS-021, FS-181 and iQIES data, not the shared brief renderer.
+                            exact_expected={
+                                "home-health:MI:239074":(
+                                    (("63897-H1","2024-08-01"),("5EBA3-H1","2023-01-18"),("H0GN-H3","2021-10-27")),
+                                    (("2","2026-11-24"),),"40378"),
+                                "hospice:CA:051689":(
+                                    (("1DFAB2-H2","2026-01-22"),("1DFAB2-H1","2025-12-18")),
+                                    (("295","2025-07-25"),),"4572"),
+                                "hospice:AK:021500":(
+                                    (("65912-H2","2025-05-05"),("65912-H1","2025-03-13"),
+                                     ("OZL112","2022-07-12"),("OZL111","2022-05-20")),(),"3159"),
+                            }
+                            surveys,notices,ordinal=exact_expected[qkey]
+                            assert tuple((x["source_reference"],x["reported_event_date"]) for x in shown if x["evidence_state"]=="exact_historical_group")==surveys
+                            assert tuple((x["source_reference"],x["reported_event_date"]) for x in shown if x["evidence_state"]=="exact_historical_row")==notices
+                            assert [x["source_reference"] for x in shown if x["evidence_state"]=="exact_historical_registry_observation"]==[ordinal]
+                            assert len(shown)==len(surveys)+max(1,len(notices))+1
+                            if not notices:
+                                assert [x["evidence_state"] for x in shown if x["source_dataset_or_form"]=="FS-181"]==["no_match"]
                         page.go_back();ready("compare");assert page.url==care_url
                     page.reload();ready("compare");assert page.url==care_url
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
