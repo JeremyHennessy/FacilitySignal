@@ -3996,6 +3996,30 @@ try:
                 assert page.url==exact_url and page.get_by_role("heading",name="Exact reported CLIA survey group",exact=True).count()==1
                 page.reload();ready("clia-regulatory")
                 assert page.url==exact_url and page.locator("#clia-results tbody tr").count()==25
+                linked=page.locator("#clia-exact-registry-link[data-ready=true]")
+                linked.wait_for()
+                linked.get_by_role("link",name="Open matched historical CLIA record",exact=True).click()
+                ready("certification-registry")
+                exact_reg=page.url
+                assert "ordinal=274628" in exact_reg and "state=LA" in exact_reg and certmanifest["sources"]["clia"]["source_sha256"] in exact_reg
+                reg=page.locator("#certification-history[data-ready=true]")
+                with page.expect_download() as dl:
+                    reg.get_by_role("button",name="Export exact registry record",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                    reg_export=list(csv.DictReader(f))
+                assert len(reg_export)==1 and reg_export[0]["source_identifier"]==group_clia and reg_export[0]["source_ordinal"]=="274628" and reg_export[0]["reported_state"]=="LA"
+                page.reload();ready("certification-registry")
+                reg.get_by_role("link",name="Return to exact reported CLIA survey group",exact=True).click()
+                ready("clia-regulatory")
+                assert page.url==exact_url and page.locator("#clia-results tbody tr").count()==25
+                page.go_back();ready("certification-registry");assert page.url==exact_reg
+                for bad in (exact_reg+"&ordinal=274628",exact_reg.replace("ordinal=274628","ordinal=274629"),
+                            exact_reg.replace(certmanifest["sources"]["clia"]["source_sha256"],"0"*64),
+                            exact_reg.replace(group_event,"NOEXACT123")):
+                    page.goto(bad);ready("certification-registry")
+                    assert page.locator("#certification-history[data-ready=invalid]").count()==1
+                    assert page.get_by_role("button",name="Export exact registry record",exact=True).count()==0
+                page.goto(exact_url);ready("clia-regulatory")
                 for bad in (exact_url+"&date="+group_date,exact_url.replace(cliam["source"]["source_sha256"],"0"*64),exact_url.replace("state=LA","state=MO")):
                     page.goto(bad);ready("clia-regulatory")
                     assert page.locator("#clia-history[data-ready=invalid]").count()==1
@@ -4004,7 +4028,8 @@ try:
                 exact_group_contract={"state":group_state,"clia":group_clia,"event":group_event,"reported_date":group_date,
                     "edition":cliam["source"]["source_sha256"],"export_ordinals":[x[0] for x in group_rows],
                     "memo_rows":sum(x[5]=="memo" for x in group_rows),"page_row_counts":[25,22],
-                    "excluded_other_state":"MO","history_and_reload":True,"invalid_key_refusal":True,"visible_rows_and_export":True}
+                    "excluded_other_state":"MO","history_and_reload":True,"invalid_key_refusal":True,"visible_rows_and_export":True,
+                    "exact_registry_round_trip":True,"registry_source_ordinal":274628}
             page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","q":"no-such-clia-829"}));ready("clia-regulatory")
             assert page.locator("#clia-results tbody tr").count()==0
             assert page.get_by_role("button",name="Export matching CLIA observations").is_disabled()
