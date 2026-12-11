@@ -1529,5 +1529,36 @@
     "source_holds_unchanged": true,
     "overall": "OPEN",
     "next": "Reserve #650 release slot; exact checkout, restored inactive public qualification, independently inspect screenshots, guarded qualification-only promotion; owner exact-main manual private dispatch only after accepted installation. Separate public admission and guarded live release. #662 held."
+  },
+  "homecare_662_actual_financial_reconciliation_20261211": {
+    "observed_main": "bab46be821d7afb13548247897b232ced6827d05",
+    "accepted_scoped_pr": 662,
+    "guard_run": 48824542167,
+    "actual_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/662#issuecomment-7628741329",
+    "actual_layout_checks": 3186,
+    "regulatory_checks": 91,
+    "legacy_checks": 264,
+    "home_care_combined_csv_columns": 20,
+    "home_care_source_rows_or_groups": 15,
+    "prior_financial_head": "6fa5abd0b34b60d11f1a561bc96ff77bc6869eba",
+    "financial_original_failure_run": 48821208372,
+    "financial_correction_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/650#issuecomment-7627406003",
+    "financial_candidate_js_sha256": "12ed6afc83570fbe18064a0a422963394f3fdc9baacba72754d3f3682ce7c776",
+    "financial_candidate_html_sha256": "51ae3c7108921ce2e42af3d4139c3256324fe67e9fdfa58fdf0f0b5a955ad970",
+    "restored_seal": {
+      "artifact": 16545488573,
+      "zip_sha256": "ec4c89e1b6430ffea376d21d3a1cc9fbe38d270cc4b2a1fdc71796f4a00e69eb",
+      "tar_sha256": "bff2a78f105408e47839a3fecbb61a14718eb9295c48736497ea06b1a11d008b",
+      "tar_bytes": 715816960,
+      "files": 3762,
+      "payload_bytes": 712891280,
+      "private_financial_paths": 0
+    },
+    "financial_stage": "RECONCILED_CANDIDATE_NOT_QUALIFIED",
+    "public_serving": false,
+    "native_accepted": false,
+    "azure_writes": 0,
+    "new_source_admission": false,
+    "next": "Reserve #650; exact inactive-public CI, independent visual comparison, guarded qualification-only promotion, trusted private dispatch and separate public admission. #664 held in draft; coordination 7629056394."
   }
 }
