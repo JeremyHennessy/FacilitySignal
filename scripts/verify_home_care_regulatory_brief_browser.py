@@ -66,7 +66,7 @@ def source_oracle(source,state,ccn,notice_ordinal):
  if not matched:exp.append(("Historical legal notice","no_match","FS-181",ed,ns["source_capture"][:10],"","","No matched row in this retained edition","#public-notices"))
  src=cm["sources"]["iqies"]
  exp.append(("Historical registry observation","exact_historical_registry_observation","CMS iQIES POS",src["source_sha256"],src["period"],"",str(rr[0]),
-  "Reported registry status code: "+(rr[6] if rr[6] is not None else "unavailable"),ref("certification-registry",registry="iqies",key=ccn)))
+  "Reported registry status code: "+(rr[6] if rr[6] is not None else "unavailable"),ref("certification-registry",registry="iqies",key=ccn,edition=src["source_sha256"],ordinal=rr[0],provider=source,state=state)))
  return exp
 expected={q[:3]:source_oracle(*q) for q in ID}
 if args.source_only:
@@ -78,6 +78,7 @@ class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 s=ThreadingHTTPServer(("127.0.0.1",0),Handler);Thread(target=s.serve_forever,daemon=True).start();base=f"http://127.0.0.1:{s.server_port}/product/"
 ledger=[]
+WIDTHS=(390,768,1024,1440,1920,2560,3440)
 def ready(page,view):
  page.locator(f'#content[data-ready="{view}"]').wait_for(timeout=20000)
 def export(page,brief):
@@ -87,7 +88,7 @@ def export(page,brief):
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=args.chromium,headless=True)
-  for width in (390,768,1024,1440):
+  for width in WIDTHS:
    ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
    page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
    for source,state,ccn,_ in ID:
@@ -114,8 +115,23 @@ try:
      brief.locator(f'a[href="{pth}"]').press("Enter");ready(page,"hha-regulatory")
      assert page.url==base+pth
      page.go_back();ready(page,"home-care-brief");assert page.url==url
+    registry_row=next(a for a in rows if a[4]=="exact_historical_registry_observation")
+    registry_url=base+registry_row[11]
+    brief.locator(f'a[href="{registry_row[11]}"]').press("Enter");ready(page,"certification-registry")
+    assert page.url==registry_url and page.locator("#certification-results").count()==1
+    assert page.locator("#certification-results tbody tr").filter(has_text="Source row").get_by_text(registry_row[9],exact=True).count()==1
+    page.get_by_role("link",name="Return to historical regulatory brief",exact=True).press("Enter");ready(page,"home-care-brief")
+    assert page.url==url
+    if source=="home-health" and width in (390,1440):
+     for bad in (registry_url.replace("edition="+registry_row[6],"edition="+"0"*64),
+                 registry_url.replace("ordinal="+registry_row[9],"ordinal=1"),
+                 registry_url.replace("state="+state,"state=CA"),registry_url+"&ordinal="+registry_row[9]):
+      page.goto(bad);ready(page,"certification-registry")
+      assert page.locator("#certification-history[data-ready=invalid]").count()==1
+      assert page.locator("#certification-results").count()==0
+     page.goto(url);ready(page,"home-care-brief")
     page.get_by_role("link",name="Back to exact provider dossier",exact=True).press("Enter");ready(page,"facility");assert page.url==dossier
-    ledger.append({"width":width,"provider":key,"export_rows":len(rows),"source_parity":True,"dossier_return":True})
+    ledger.append({"width":width,"provider":key,"export_rows":len(rows),"source_parity":True,"registry_exact_return":True,"dossier_return":True})
    if width in (390,1440):
     good=base+ref("home-care-brief",source="home-health",state="MI",ccn="239074")
     page.goto(good+"&ccn=239074");ready(page,"error");assert page.locator("#home-care-regulatory-brief").count()==0
@@ -135,6 +151,6 @@ try:
     assert any(a[3]=="Historical legal notice" and a[4]=="source_unavailable" and a[9]=="" for a in rows)
    assert not errors,errors;ctx.close()
   b.close()
- (out/"report.json").write_text(json.dumps({"status":"PASS","assets":assets,"checks":ledger,"fail_closed_widths":[390,1440]},indent=2)+"\n")
+ (out/"report.json").write_text(json.dumps({"status":"PASS","assets":assets,"checks":ledger,"widths":WIDTHS,"fail_closed_widths":[390,1440]},indent=2)+"\n")
  print(json.dumps({"status":"PASS","views":len(ledger),"assets":assets}))
 finally:s.shutdown();s.server_close()

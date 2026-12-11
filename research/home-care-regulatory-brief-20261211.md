@@ -17,3 +17,9 @@ Reproduction on an intact recovered public runtime after overlay and normal asse
     python scripts/verify_home_care_regulatory_brief_browser.py --runtime ROOT --out evidence --source-only
     node scripts/verify_home_care_regulatory_brief.mjs ROOT evidence/expected-source-rows.json
     python scripts/verify_home_care_regulatory_brief_browser.py --runtime ROOT --out evidence
+
+## Exact registry bookmark and focused release profile
+
+The home-care brief now exports a registry link that pins the source edition, one source ordinal, typed provider and jurisdiction. The receiving registry view independently checks all of them against the retained data, refuses stale or ambiguous links instead of substituting another row, and reconstructs a return to the same provider brief only after a match. An unqualified registry row now links only to the separate research form. Existing unpinned registry lookups and survey return semantics are untouched.
+
+The exact #654 Pages ZIP 16472583627 was rehashed (`fb3087c4f6bdfeef0b3c6dd9135239a64491314eed3bce350f5b88acb4986af6`), its TAR rehashed (`b09ecfbd4eed40b762d290eb89fd603b234867d9f141efd4f76fde5d2810f6b8`), and all 3,761 manifest entries and the delivery marker independently matched. Two local candidate overlays: index `e7744cc854afbd36686317615b7950e89e33182005618864622bce7b990badbd`, JS `1afd99c29f7f2a2907861258baa1003d16651fc43ce43c69d564814676852e11`. Independent source oracle and DOM model produced the same 5/4/6 source rows, 3 CSV downloads, 18 exact bookmark rejections, separate data corruption refusals and no portfolio actions. The same-repo read-only restored-runtime profile adds seven-width candidate browser checks, without touching the existing production guard, publishing data, or asserting candidate browser acceptance before it runs.

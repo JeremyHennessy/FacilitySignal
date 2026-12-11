@@ -1755,15 +1755,41 @@ async function appendSurveyRegistryReturn(sec,registry,key,item,value,signal,epo
   if(ordinal!==null&&verifiedSurveyRegistryItem(scope,ref,ordinal,item))sec.append(link("Return to exact reported survey",route(view,ref),"button secondary"));
  }catch(e){/* Failure of the survey return never invalidates the separate registry record. */}
 }
+function exactHomeRegistryRequest(query,registry,key,manifest){
+ const extra=["edition","ordinal","provider","state"];
+ if(!extra.some(name=>query.has(name)))return null;
+ const fields=["registry","key",...extra];
+ if(query.size!==fields.length||fields.some(name=>query.getAll(name).length!==1)||query.get("registry")!=="iqies"||
+    registry!=="iqies"||query.get("key")!==key||!certificationKey(key)||key.length!==6)return false;
+ const edition=query.get("edition"),provider=query.get("provider"),state=query.get("state"),raw=query.get("ordinal");
+ const spec=provider==="home-health"?surveyRegistryScopes["hha-regulatory"]:provider==="hospice"?surveyRegistryScopes["hospice-regulatory"]:null;
+ if(!spec||!baseline.manifest.jurisdictions.includes(state)||edition!==manifest.sources.iqies.source_sha256||
+    !/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.iqies.source_rows)return false;
+ return {spec,state,source:provider,ccn:key,ordinal:Number(raw)}
+}
 async function certificationResearch(p,signal,epoch){
  const registry=p.registry||"iqies",key=String(p.key||"").trim().toUpperCase();need(Object.hasOwn(certificationSources,registry)&&(!key||certificationKey(key)),"Invalid exact registry key");
  const m=await certificationManifest(signal);if(epoch!==serial)return;
  app.append(pagehead("Discover / registry evidence","CMS certification registry research","Exact source-specific identifiers in the qualified Q3 2026 Provider of Services projections. Source records, not current operational or compliance determinations."));
  const form=add(node("form","filterbar"),field("Registry source","registry",registry,Object.entries(certificationSources).map(([k,v])=>[k,v[0]])),field("Exact source identifier","key",key),node("button",null,"Find registry record"));form.addEventListener("submit",e=>{e.preventDefault();set("certification-registry",Object.fromEntries(new FormData(form)))});
  app.append(panel("Source-native lookup",form,link("Back to additional QCOR research",route("additional-regulatory")),link("Research CMS legal notices",route("public-notices"),"button secondary"),link("Research OPO surveys",route("opo-regulatory"),"button secondary"),link("Research CLIA laboratory surveys",route("clia-regulatory"),"button secondary")));
+ const exactQuery=new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?"));
+ const exactHome=exactHomeRegistryRequest(exactQuery,registry,key,m);
+ const invalidExact=sec=>{sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),
+  node("p","notice","This exact registry bookmark does not match the retained edition, row or provider. No other record has been substituted."),
+  link("Search the historical registry",route("certification-registry",{registry:"iqies"}),"button secondary"));sec.dataset.ready="invalid"};
+ if(exactHome===false){const sec=panel("Historical CMS certification & registry evidence");sec.id="certification-history";invalidExact(sec);app.append(sec);return}
  if(!key){app.append(panel("Retained registry coverage",table(["Source","Retained rows","Period"],Object.entries(m.sources).map(([k,v])=>[certificationSources[k][0],n(v.source_rows),v.period])),node("p","small","Registry namespaces may overlap. "+n(m.suppressed_field_values["iqies:subtype"])+" iQIES subtype values were excluded by the qualified structured-field projection.")));return}
  const sec=panel("Historical CMS certification & registry evidence",node("p","loading","Checking retained registry source…"));sec.id="certification-history";app.append(sec);
- try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial){renderCertification(sec,registry,key,item,source);await appendRegistryOpo(registry,key,item,signal,epoch,p.return);await appendRegistryClia(registry,key,item,signal,epoch);await appendSurveyRegistryReturn(sec,registry,key,item,p.return,signal,epoch)}}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),node("p","notice","Verified registry observations unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
+ try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial&&!signal.aborted){
+  if(exactHome){
+   if(!verifiedSurveyRegistryItem(exactHome.spec,exactHome,exactHome.ordinal,item)){invalidExact(sec);return}
+   renderCertification(sec,registry,key,item,source);
+   sec.append(link("Return to historical regulatory brief",route("home-care-brief",{source:exactHome.source,state:exactHome.state,ccn:exactHome.ccn}),"button secondary"));
+   return
+  }
+  renderCertification(sec,registry,key,item,source);await appendRegistryOpo(registry,key,item,signal,epoch,p.return);await appendRegistryClia(registry,key,item,signal,epoch);await appendSurveyRegistryReturn(sec,registry,key,item,p.return,signal,epoch)
+ }}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),node("p","notice","Verified registry observations unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
 }
 
 
@@ -3816,13 +3842,13 @@ function homeCareEvidenceRows(record,{survey,notice,registry}){
   for(const x of notice.rows)out.push(row(noticeKind,"exact_historical_row","FS-181",s.source_sha256,s.source_capture.slice(0,10),x[1],String(x[0]),x[4],noticeEditionPath(x,s.source_sha256)))
  }else out.push(row(noticeKind,notice.state,"FS-181",notice.manifest?.source?.source_sha256??"",notice.manifest?.source?.source_capture?.slice(0,10)??"","","",
   savedNoticeStatus[notice.state],route("public-notices")));
- const link=route("certification-registry",{registry:"iqies",key:record.ccn});
  if(registry.state==="qualified"){
   const rr=registry.item.record;
+  const href=route("certification-registry",{registry:"iqies",key:record.ccn,edition:registry.source.source_sha256,ordinal:rr[0],provider:record.source,state:record.state});
   out.push(row(registryKind,"exact_historical_registry_observation","CMS iQIES POS",registry.source.source_sha256,registry.source.period,"",String(rr[0]),
-   "Reported registry status code: "+(rr[6]??"unavailable"),link))
+   "Reported registry status code: "+(rr[6]??"unavailable"),href))
  }else out.push(row(registryKind,registry.state,"CMS iQIES POS",registry.source?.source_sha256??"",registry.source?.period??"","","",
-  registry.state==="source_unavailable"?"Historical registry unavailable":"No qualified single same-state registry match",link));
+  registry.state==="source_unavailable"?"Historical registry unavailable":"No qualified single same-state registry match",route("certification-registry",{registry:"iqies"})));
  return out
 }
 async function homeCareBrief(p,signal,epoch){

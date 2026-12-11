@@ -32,8 +32,8 @@ const ctx=vm.createContext({document,location,Node:Element,URL:FixtureUrl,URLSea
  }
 });
 vm.runInContext(source,ctx);
-const api=vm.runInContext('({setup:async signal=>{baseline=await start(signal)},directory,homeCareBrief,homeCareEvidenceInputs,homeCareEvidenceRows,route,parse,reset:()=>cache.clear(),setSerial:v=>serial=v})',ctx);
-const sig=new AbortController().signal;await api.setup(sig);let exports=0;
+const api=vm.runInContext('({setup:async signal=>{baseline=await start(signal)},directory,homeCareBrief,homeCareEvidenceInputs,homeCareEvidenceRows,certificationManifest,exactHomeRegistryRequest,loadCertification,verifiedSurveyRegistryItem,route,parse,reset:()=>cache.clear(),setSerial:v=>serial=v})',ctx);
+const sig=new AbortController().signal;await api.setup(sig);const manifest=await api.certificationManifest(sig);let exports=0,exactRegistryRefusals=0;
 const all=z=>[z,...z.children.flatMap(all)],copy=z=>JSON.parse(JSON.stringify(z));
 for(const {provider:tuple,rows:want} of data){
  const [source,state,ccn]=tuple,args={source,state,ccn};
@@ -50,6 +50,21 @@ for(const {provider:tuple,rows:want} of data){
  const raw=await downloads.get(file.url).text();
  for(const row of got)assert(raw.includes(row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')));
  assert(!raw.includes('records=')&&!raw.includes('notice_return='));
+ const rr=got.find(x=>x[4]==='exact_historical_registry_observation');
+ const query=new URLSearchParams(rr[11].split('?')[1]);
+ const sel=api.exactHomeRegistryRequest(query,'iqies',ccn,manifest);
+ assert(sel&&sel.source===source&&sel.state===state&&String(sel.ordinal)===rr[9]);
+ const {item}=await api.loadCertification('iqies',ccn,sig);
+ assert(api.verifiedSurveyRegistryItem(sel.spec,sel,sel.ordinal,item));
+ for(const change of [q=>q.append('ordinal',rr[9]),q=>q.set('edition','0'.repeat(64)),q=>q.delete('provider'),q=>q.set('provider','hospice-nonexistent')]){
+  const wrong=new URLSearchParams(query);change(wrong);
+  assert.equal(api.exactHomeRegistryRequest(wrong,'iqies',ccn,manifest),false);exactRegistryRefusals++;
+ }
+ for(const [k,v] of [['state',state==='MI'?'CA':'MI'],['ordinal','1']]){
+  const wrong=new URLSearchParams(query);wrong.set(k,v);
+  const a=api.exactHomeRegistryRequest(wrong,'iqies',ccn,manifest);
+  assert(a&&!api.verifiedSurveyRegistryItem(a.spec,a,a.ordinal,item));exactRegistryRefusals++;
+ }
  exports++;
  location.hash += '&ccn='+ccn;
  await assert.rejects(api.homeCareBrief(api.parse().p,sig,1),/Ambiguous exact home care provider key/);
@@ -59,7 +74,10 @@ for(const key of ['cms-certification/manifest.json','cms-public-certification-no
  api.reset();blocked.clear();blocked.add(key);await api.setup(sig);
  const y=api.homeCareEvidenceRows(r,await api.homeCareEvidenceInputs(r,sig));
  assert(y.some(z=>z[4]==='exact_historical_group'));
- if(key.includes('cms-certification'))assert(y.some(z=>z[3]==='Historical legal notice'&&z[4]==='registry_unverified'&&!z[9]));
+ if(key.includes('cms-certification')){
+  assert(y.some(z=>z[3]==='Historical legal notice'&&z[4]==='registry_unverified'&&!z[9]));
+  assert(y.some(z=>z[3]==='Historical registry observation'&&z[11]==='#certification-registry?registry=iqies'));
+ }
  else {
   assert(y.some(z=>z[3]==='Historical legal notice'&&z[4]==='source_unavailable'&&!z[9]));
   assert(y.some(z=>z[4]==='exact_historical_registry_observation'));
@@ -67,4 +85,4 @@ for(const key of ['cms-certification/manifest.json','cms-public-certification-no
 }
 assert.equal(stored,0);
 console.log(JSON.stringify({status:"PASS_DOM_MODEL_AND_SOURCE_ORACLE",providers:data.length,exports,distinctPinnedReads:seen.size,
-corruption:["registry","public notice"],duplicateProviderKeysRejected:true,noPortfolioState:true,browser:false}));
+corruption:["registry","public notice"],duplicateProviderKeysRejected:true,exactRegistryRefusals,noPortfolioState:true,browser:false}));
