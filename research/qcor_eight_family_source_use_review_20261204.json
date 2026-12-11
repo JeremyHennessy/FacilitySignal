@@ -1234,5 +1234,63 @@
     "publisher_archive_downloads": 0,
     "azure_writes": 0,
     "limitations": "Discovery and prior-receipt register reconciliation only; no independent replay of prior report-object requests. No evidence that alternate ASC files supply agency or reuse permission. No new source pipeline, current compliance or property inference."
+  },
+  "asc_alternate_archive_inventory_reconciliation_20261211": {
+    "as_of": "2026-12-11",
+    "reviewed_main": "cd841de3123cfd955908effa0c090ae9d77fb79e",
+    "status": "PINNED_INVENTORY_RECONCILED_ALTERNATE_ARCHIVES_NOT_IDENTIFIED",
+    "inventory_evidence": [
+      {
+        "path": "research/azure_archive_inventory_20261126.json",
+        "blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+        "scope": "Historical completed archive layers and publisher releases, 86 publisher releases and 112 receipt entries, not a fresh container inventory. Neither exact alternate ASC archive title identified."
+      },
+      {
+        "path": "docs/storage_coverage_reconciliation_20261126.json",
+        "blob": "f5d0c3cc1e117c39e5de4635b2809bcf527cff8f",
+        "source_id": "FS-025",
+        "source_key": "qcor-asc",
+        "source_sha256": "87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb",
+        "observations": 61443,
+        "receipt_run": 45848914611,
+        "scope": "Historical qualified private extension projection; raw original retention and public redistribution not established."
+      },
+      {
+        "path": "research/product_data_utilization_20261201.json",
+        "blob": "3daa9b4bc184f99204df4a0fcacb3b1f2001ac4b",
+        "scope": "No exact alternate ASC archive title found in existing utilization ledger. Later audit overlays are bounded, not a current full inventory."
+      },
+      {
+        "path": "research/qcor_icf_asc_private_delivery_receipt_20261204.json",
+        "blob": "23c16c2ddb9c602277f9360a55ff654e99badc21",
+        "run": 47347780417,
+        "release": "6ce02585f36301f67c734c3649e5516acb7e54a147097fe02476b72f2e591b24",
+        "pack": "cms-qcor-asc-2567-factual",
+        "pack_bytes": 699880,
+        "pack_sha256": "ac05084505d75b15d77d1c15f909700dfb46c9b2502c2762fac16b409259fc18",
+        "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+        "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+        "observations": 61524,
+        "scope": "Previously verified private factual pack; receipt is not the original publisher ZIP and does not identify either alternative archive."
+      }
+    ],
+    "edition_delta_limit": "Historical extension and later factual pack have distinct source digests and 81 difference in observation counts. Not evidence of 81 new surveys, facilities, new events or a full row-multiset comparison; do not merge or substitute.",
+    "publisher_sources": [
+      {
+        "url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers",
+        "scope": "Official listing still names ASC Complaint 2567 and Full Text Statements of Deficiencies ASC Surveys - 2023Q2; direct ZIP links not exposed in retrieved text."
+      },
+      {
+        "url": "https://qcor.cms.gov/ASC_2567_Reports",
+        "scope": "Separate live report offers an Excel extract and defaults to deficiency-bearing surveys. Indexed retrievals returned 8731 and 8694 display counts across page variants; neither is a byte-pinned current edition or unique provider denominator. No comparison to prior 8743 display count as actual change."
+      }
+    ],
+    "next": "Search existing authorized retained receipts or publisher-supported exact download metadata for the two named ZIPs; if a match is established, pin identity and provenance before any acquisition and qualify event and conducting authority/partition evidence. Keep the existing 61,524 ASC observations and all eight families private-only. No unchanged probe or guessed URL.",
+    "public_admitted_observations": 0,
+    "held_observations": 476550,
+    "publisher_archive_downloads": 0,
+    "azure_writes": 0,
+    "public_promotion": false,
+    "limitations": "Bounded repository metadata reconciliation only, not a fresh Azure listing, artifact rehash, proof of archive absence, source-use clearance or current compliance."
   }
 }
