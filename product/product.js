@@ -1767,6 +1767,47 @@ function exactHomeRegistryRequest(query,registry,key,manifest){
     !/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.iqies.source_rows)return false;
  return {spec,state,source:provider,ccn:key,ordinal:Number(raw)}
 }
+function cliaRegistryBookmark(query,key,manifest){
+ if(!["edition","ordinal","provider","state","return"].some(k=>query.has(k)))return null;
+ const fields=["registry","key","edition","ordinal","state","return"];
+ if(query.size!==fields.length||fields.some(k=>query.getAll(k).length!==1)||query.get("registry")!=="clia"||
+    query.get("key")!==key||!cliaSurveyKey(key)||query.get("edition")!==manifest.sources.clia.source_sha256)return false;
+ const raw=query.get("ordinal"),origin=query.get("return"),prefix="#clia-regulatory?";
+ if(!/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.clia.source_rows||
+    origin.length>512||!origin.startsWith(prefix))return false;
+ const ref=cliaExactRef(new URLSearchParams(origin.slice(prefix.length)));
+ if(!ref||ref.clia!==key||ref.state!==query.get("state")||!baseline.manifest.jurisdictions.includes(ref.state))return false;
+ return {ref,ordinal:Number(raw),edition:query.get("edition")}
+}
+function cliaGroupRegistryOrdinal(rows,ref){
+ const ordinal=rows[0]?.[9];
+ return Number.isSafeInteger(ordinal)&&ordinal>0&&rows.every(x=>cliaExactMatches(x,ref)&&x[8]==="clia_registry_candidate"&&x[9]===ordinal)?ordinal:null
+}
+function cliaRegistryEvidenceMatches(item,source,ref,ordinal,edition){
+ return !!item&&item.record[0]===ordinal&&item.record[1]===ref.state&&item.directory_candidates.length===0&&source.source_sha256===edition
+}
+async function appendExactCliaRegistry(sec,ref,m,rows,signal,epoch){
+ const ordinal=cliaGroupRegistryOrdinal(rows,ref),edition=m.source.registry_source_sha256;
+ const box=add(node("div","panel"),node("h3",null,"Related historical CLIA registry evidence"),
+  node("p","small","The registry describes a separate historical edition, not certification or compliance at the survey date or today."));
+ box.id="clia-exact-registry-link";box.setAttribute("aria-live","polite");
+ sec.insertBefore(box,sec.querySelector("#clia-results"));
+ const unresolved=()=>{box.append(node("p","small","No single qualified same-state registry row matches this complete survey group."));box.dataset.ready="unresolved"};
+ if(ordinal===null){unresolved();return}
+ const loading=node("p","loading","Checking the pinned CLIA registry row…");box.append(loading);
+ try{
+  const {item,source}=await loadCertification("clia",ref.clia,signal);
+  if(epoch!==serial||signal.aborted||!box.isConnected)return;
+  loading.remove();
+  if(!cliaRegistryEvidenceMatches(item,source,ref,ordinal,edition)){unresolved();return}
+  box.append(facts([["CLIA registry source row",String(ordinal)],["Registry edition",source.period]]),
+   link("Open matched historical CLIA record",route("certification-registry",{registry:"clia",key:ref.clia,edition,ordinal:String(ordinal),state:ref.state,return:route("clia-regulatory",ref)}),"button secondary"));
+  box.dataset.ready="true"
+ }catch(e){
+  if(epoch!==serial||signal.aborted||!box.isConnected)return;
+  loading.remove();box.append(node("p","small","The pinned registry is unavailable. The exact survey group and its export remain available."));box.dataset.ready="error"
+ }
+}
 async function certificationResearch(p,signal,epoch){
  const registry=p.registry||"iqies",key=String(p.key||"").trim().toUpperCase();need(Object.hasOwn(certificationSources,registry)&&(!key||certificationKey(key)),"Invalid exact registry key");
  const m=await certificationManifest(signal);if(epoch!==serial)return;
@@ -1774,14 +1815,28 @@ async function certificationResearch(p,signal,epoch){
  const form=add(node("form","filterbar"),field("Registry source","registry",registry,Object.entries(certificationSources).map(([k,v])=>[k,v[0]])),field("Exact source identifier","key",key),node("button",null,"Find registry record"));form.addEventListener("submit",e=>{e.preventDefault();set("certification-registry",Object.fromEntries(new FormData(form)))});
  app.append(panel("Source-native lookup",form,link("Back to additional QCOR research",route("additional-regulatory")),link("Research CMS legal notices",route("public-notices"),"button secondary"),link("Research OPO surveys",route("opo-regulatory"),"button secondary"),link("Research CLIA laboratory surveys",route("clia-regulatory"),"button secondary")));
  const exactQuery=new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?"));
- const exactHome=exactHomeRegistryRequest(exactQuery,registry,key,m);
+ const exactClia=registry==="clia"?cliaRegistryBookmark(exactQuery,key,m):null;
+ const exactHome=registry==="clia"?null:exactHomeRegistryRequest(exactQuery,registry,key,m);
  const invalidExact=sec=>{sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),
   node("p","notice","This exact registry bookmark does not match the retained edition, row or provider. No other record has been substituted."),
-  link("Search the historical registry",route("certification-registry",{registry:"iqies"}),"button secondary"));sec.dataset.ready="invalid"};
- if(exactHome===false){const sec=panel("Historical CMS certification & registry evidence");sec.id="certification-history";invalidExact(sec);app.append(sec);return}
+  link("Search the historical registry",route("certification-registry",{registry:registry==="clia"?"clia":"iqies"}),"button secondary"));sec.dataset.ready="invalid"};
+ if(exactHome===false||exactClia===false){const sec=panel("Historical CMS certification & registry evidence");sec.id="certification-history";invalidExact(sec);app.append(sec);return}
  if(!key){app.append(panel("Retained registry coverage",table(["Source","Retained rows","Period"],Object.entries(m.sources).map(([k,v])=>[certificationSources[k][0],n(v.source_rows),v.period])),node("p","small","Registry namespaces may overlap. "+n(m.suppressed_field_values["iqies:subtype"])+" iQIES subtype values were excluded by the qualified structured-field projection.")));return}
  const sec=panel("Historical CMS certification & registry evidence",node("p","loading","Checking retained registry source…"));sec.id="certification-history";app.append(sec);
  try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial&&!signal.aborted){
+  if(exactClia){
+   const {ref,ordinal,edition}=exactClia;
+   if(!cliaRegistryEvidenceMatches(item,source,ref,ordinal,edition)){invalidExact(sec);return}
+   const survey=await cliaSurveyManifest(signal);
+   if(epoch!==serial||signal.aborted)return;
+   if(!Object.hasOwn(survey.shards,ref.state)||survey.source.registry_source_sha256!==edition){invalidExact(sec);return}
+   const rows=(await cliaSurveyShard(survey,ref.state,signal)).filter(x=>cliaExactMatches(x,ref));
+   if(epoch!==serial||signal.aborted)return;
+   if(cliaGroupRegistryOrdinal(rows,ref)!==ordinal){invalidExact(sec);return}
+   renderCertification(sec,registry,key,item,source);
+   sec.append(link("Return to exact reported CLIA survey group",route("clia-regulatory",ref),"button secondary"));
+   return
+  }
   if(exactHome){
    if(!verifiedSurveyRegistryItem(exactHome.spec,exactHome,exactHome.ordinal,item)){invalidExact(sec);return}
    renderCertification(sec,registry,key,item,source);
@@ -2127,7 +2182,8 @@ async function cliaSurveyResearch(p,signal,epoch){
    if(epoch!==serial||signal.aborted)return;
    if(!rows.length){cliaExactUnavailable(sec);return}
    sec.replaceChildren(node("h2",null,"Exact reported CLIA survey group"),cliaSurveyLimit(),facts([["Reported CLIA identifier",clia],["Reported jurisdiction",state],["Survey event ID",event],["Reported survey date",date],["Source capture",m.source.source_capture.slice(0,10)],["Historical registry period",m.source.certification_period]]),link("Search this laboratory's historical observations",route("clia-regulatory",{state,q:clia}),"button secondary"));
-   renderCliaSurveyRows(sec,m,rows,{exactGroup:true});sec.append(provenance("CMS QCOR CLIA 2567 structured workbook",m.source.source_url));sec.dataset.ready="true";return
+   renderCliaSurveyRows(sec,m,rows,{exactGroup:true});sec.append(provenance("CMS QCOR CLIA 2567 structured workbook",m.source.source_url));sec.dataset.ready="true";
+   await appendExactCliaRegistry(sec,exactGroup,m,rows,signal,epoch);return
   }
   const m=await cliaSurveyManifest(signal),st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",association=p.association||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
   need((!st||st==="all"||Object.hasOwn(m.shards,st))&&q.length<=100&&(!kind||Object.hasOwn(cliaSurveyKinds,kind))&&(!association||Object.hasOwn(cliaSurveyAssociations,association))&&(!lo||fiscalDate(lo))&&(!hi||fiscalDate(hi))&&["source","recent"].includes(sort),"Invalid CLIA search scope");
