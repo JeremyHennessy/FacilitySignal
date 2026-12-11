@@ -1,0 +1,190 @@
+{
+  "format_version": 1,
+  "as_of": "2026-12-11",
+  "status": "HOLD_PRESERVED_READ_ONLY_METADATA",
+  "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+  "prior_evidence_path": "research/qcor_eight_family_source_use_review_20261204.json",
+  "prior_evidence_blob": "c36a536d1929d5058d48c60b4921b78fdf2203f0",
+  "rule_id": "CMS-3367-FC",
+  "federal_register": "91 FR 36370",
+  "published_on": "2026-06-16",
+  "effective_on": "2027-06-16",
+  "sources": {
+    "rule": "https://www.govinfo.gov/content/pkg/FR-2026-06-16/html/2026-12069.htm",
+    "memo": "https://www.cms.gov/files/document/qso-26-10-all-original-release-2026-06-16.pdf",
+    "current": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-A/section-488.7",
+    "prtf": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/psychiatric-residential-treatment-facility-providers",
+    "icf": "https://qcor.cms.gov/ICF-IIDs"
+  },
+  "affected_pinned_counts": {
+    "asc": 61524,
+    "rhc": 16481,
+    "transplant": 6634,
+    "prtf": 3467,
+    "icf": 385707
+  },
+  "asc_rhc_overlap_count": 78005,
+  "all_eight_overlap_count": 476550,
+  "counts_are_facilities": false,
+  "new_public_observations": 0,
+  "private_rows_read": 0,
+  "workbook_downloads": 0,
+  "dispositions": {
+    "individual_ao_surveys": "routine_all_reports_submission_not_finalized; current 488.7 limits unchanged for this review",
+    "future_public_ao_plan": "planned organization level only; actual published CMS approved evidence first",
+    "transplant": "technical eligibility correction; no historical authority or program/host inference",
+    "prtf": "official historical listing only; no addition or narrative reuse",
+    "icf": "migration notice only for its named report series"
+  },
+  "fixtures": [
+    {
+      "case_label": "rule enacted but before effective date",
+      "input": {
+        "kind": "ao_plan",
+        "date": "2027-06-15",
+        "published": true,
+        "approved": true,
+        "authority": "cms"
+      },
+      "expected": "NOT_YET_EFFECTIVE_SPECIFIC_RULE"
+    },
+    {
+      "case_label": "effective date not equivalent to publication",
+      "input": {
+        "kind": "ao_plan",
+        "date": "2027-06-16"
+      },
+      "expected": "WAIT_FOR_EXACT_APPROVED_PUBLIC_AO_DOCUMENT"
+    },
+    {
+      "case_label": "published approved CMS plan stays organization grain",
+      "input": {
+        "kind": "ao_plan",
+        "date": "2027-06-16",
+        "published": true,
+        "approved": true,
+        "authority": "cms",
+        "facilityRef": true
+      },
+      "expected": "REVIEW_AO_LEVEL_EVIDENCE_ONLY"
+    },
+    {
+      "case_label": "AO self-post is not this CMS source",
+      "input": {
+        "kind": "ao_plan",
+        "date": "2027-06-17",
+        "published": true,
+        "approved": true,
+        "authority": "ao"
+      },
+      "expected": "WAIT_FOR_EXACT_APPROVED_PUBLIC_AO_DOCUMENT"
+    },
+    {
+      "case_label": "approved but not actually published",
+      "input": {
+        "kind": "ao_plan",
+        "date": "2027-06-17",
+        "published": false,
+        "approved": true,
+        "authority": "cms"
+      },
+      "expected": "WAIT_FOR_EXACT_APPROVED_PUBLIC_AO_DOCUMENT"
+    },
+    {
+      "case_label": "ordinary AO ASC survey stays held after effective date",
+      "input": {
+        "kind": "facility_survey",
+        "date": "2027-06-17",
+        "authority": "ao",
+        "family": "asc"
+      },
+      "expected": "HOLD_AO_FACILITY_DISCLOSURE"
+    },
+    {
+      "case_label": "ordinary AO RHC survey not released by having 2567",
+      "input": {
+        "kind": "facility_survey",
+        "date": "2027-06-17",
+        "authority": "ao",
+        "family": "rhc",
+        "form": "CMS-2567"
+      },
+      "expected": "HOLD_AO_FACILITY_DISCLOSURE"
+    },
+    {
+      "case_label": "mixed or absent authority before effect remains held",
+      "input": {
+        "kind": "facility_survey",
+        "date": "2026-12-11",
+        "authority": "unknown",
+        "family": "asc"
+      },
+      "expected": "HOLD_EXACT_SOURCE_AUTHORITY"
+    },
+    {
+      "case_label": "CMS enforcement action must have exact public linkage",
+      "input": {
+        "kind": "facility_survey",
+        "date": "2027-06-17",
+        "authority": "ao",
+        "family": "asc",
+        "enforcementCase": true,
+        "published": false
+      },
+      "expected": "HOLD_AO_FACILITY_DISCLOSURE"
+    },
+    {
+      "case_label": "published exact CMS enforcement link only reopens field review",
+      "input": {
+        "kind": "facility_survey",
+        "date": "2027-06-17",
+        "authority": "ao",
+        "family": "asc",
+        "enforcementCase": true,
+        "published": true,
+        "exactCaseLink": true
+      },
+      "expected": "REVIEW_EXACT_EXCEPTION_AND_FIELD_SCOPE"
+    },
+    {
+      "case_label": "existing HHA/Hospice exceptions are source-specific",
+      "input": {
+        "kind": "facility_survey",
+        "date": "2026-12-11",
+        "authority": "ao",
+        "family": "hospice",
+        "published": true
+      },
+      "expected": "REVIEW_EXACT_EXCEPTION_AND_FIELD_SCOPE"
+    },
+    {
+      "case_label": "current reported state authority needs actual publisher field review",
+      "input": {
+        "kind": "facility_survey",
+        "date": "2027-06-17",
+        "authority": "state",
+        "family": "icf",
+        "published": true
+      },
+      "expected": "REVIEW_EXACT_STATE_SOURCE_AND_FIELD_SCOPE"
+    },
+    {
+      "case_label": "prospective eligibility not transplant provider host association",
+      "input": {
+        "kind": "transplant_rule",
+        "date": "2027-06-17",
+        "approved": false
+      },
+      "expected": "HOLD_NO_ACTUAL_PROGRAM_OR_HOST_EVIDENCE"
+    },
+    {
+      "case_label": "PRTF full-text listing is an alternate source pointer",
+      "input": {
+        "kind": "historic_prtf_listing",
+        "date": "2026-12-11",
+        "published": true
+      },
+      "expected": "METADATA_ONLY_NARRATIVE_AND_AUTHORITY_HOLD"
+    }
+  ]
+}
