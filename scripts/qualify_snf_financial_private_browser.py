@@ -103,7 +103,25 @@ def download(page, button):
         page.get_by_role("button", name=button, exact=True).click()
     try:
         with info.value.path().open(encoding="utf-8", newline="") as f:
-            return list(csv.DictReader(f))
+            reader = csv.DictReader(f)
+            expected = (
+                ["report_key", "ccn", "state", "period_begin", "period_end",
+                 "contract_labor_usd", "evidence_status", "unit", "source_form",
+                 "source_coordinate", "projection_sha256"]
+                if button == "Export exact financial evidence CSV" else
+                ["directory_source", "directory_edition", "directory_ccn",
+                 "directory_state", "published_provider", "evidence_section",
+                 "metric", "value", "unit", "evidence_state",
+                 "source_edition_or_fiscal_period", "source_dataset_or_form",
+                 "source_or_qualified_pack_sha256", "association",
+                 "source_reference", "facilitysignal_url"]
+            )
+            require(reader.fieldnames == expected)
+            rows = list(reader)
+            require(all(set(row) == set(expected) and
+                        all(isinstance(v, str) for v in row.values())
+                        for row in rows))
+            return rows
     finally:
         info.value.delete()
 
