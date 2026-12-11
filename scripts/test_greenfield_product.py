@@ -528,6 +528,7 @@ try:
         assert len(pnrows)==382 and sum(x[8] is not None for x in pnrows)==119 and sum(x[7] is None for x in pnrows)==48
         pncandidate=next(x[8] for x in pnrows if x[8] is not None)
         public_notice_checks=[]
+        saved_notice_checks=[]
         oporoot=ROOT/"web/cms-qcor-opo"
         oporaw=(oporoot/"manifest.json").read_bytes()
         assert hashlib.sha256(oporaw).hexdigest()=="b72d9c8849219baeda87b2afeabc70f1ec2102e87d04e5398c75300844b6ec7a"
@@ -3578,6 +3579,63 @@ try:
             assert page.locator("#public-notice-results").count()==0
             page.unroute(pattern)
             public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True})
+            if width in (390,768,1024,1440):
+                nrkey="facilitysignal.public.portfolio.v1"
+                nrprev=page.evaluate("k=>localStorage.getItem(k)",nrkey)
+                selected_notices=[
+                    {"source":"hospital","state":"CA","ccn":"051331","name":"Saved hospital notice fixture","release":"2026-11-12"},
+                    {"source":"home-health","state":"TX","ccn":"748081","name":"Saved home health notice fixture","release":"2026-10-21"},
+                    {"source":"hospice","state":"CA","ccn":"B31794","name":"Saved hospice notice fixture","release":"2026-11-20"},
+                    {"source":"nursing","state":"NY","ccn":"335148","name":"Saved nursing no-match fixture","release":"2026-10-28"},
+                ]
+                expected_notice={r["ccn"]:[x for x in pnrows if x[8]==[r["source"],r["state"],r["ccn"]]] for r in selected_notices}
+                assert {k:[x[0] for x in a] for k,a in expected_notice.items()}=={"051331":[204,210,244],"748081":[42,51],"B31794":[64,65],"335148":[]}
+                page.evaluate("([k,rows])=>localStorage.setItem(k,JSON.stringify(rows))",[nrkey,selected_notices])
+                scid="|".join(":".join(r[k] for k in ("source","state","ccn")) for r in selected_notices)
+                nrcmp=BASE+"#compare?"+urlencode({"records":scid})
+                page.goto(nrcmp);ready("compare")
+                page.get_by_role("link",name="Review historical CMS notices",exact=True).press("Enter");ready("compare")
+                nrurl=page.url;review=page.locator("#saved-notice-review[data-ready=true]");review.wait_for()
+                assert review.locator(".saved-notice-card[data-state=qualified]").count()==3
+                assert review.locator(".saved-notice-card[data-state=no_match]").count()==1
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                with page.expect_download() as dl:review.get_by_role("button",name="Export historical notice review",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:nrexport=list(csv.DictReader(f))
+                assert len(nrexport)==8 and {r["directory_ccn"] for r in nrexport}==set(expected_notice)
+                for cc,items in expected_notice.items():
+                    mapped=[r for r in nrexport if r["directory_ccn"]==cc]
+                    assert all(r["source_id"]=="FS-181" and r["source_sha256"]==pnmanifest["source"]["source_sha256"] for r in mapped)
+                    if items:
+                        assert [(r["evidence_status"],r["matched_notice_rows"],r["source_row"],r["reported_notice_date"],r["reported_action"],r["registry_source_row"]) for r in mapped]==[("qualified",str(len(items)),str(x[0]),x[1],x[4],str(x[7][1])) for x in items]
+                    else:assert [(r["evidence_status"],r["matched_notice_rows"],r["source_row"],r["evidence_path"]) for r in mapped]==[("no_match","0","","")]
+                review.scroll_into_view_if_needed();capture("saved-historical-notice-review")
+                nrtarget=next(r["evidence_path"] for r in nrexport if r["source_row"]=="204")
+                assert "notice_return=" not in nrtarget and "edition="+pnmanifest["source"]["source_sha256"] in nrtarget
+                saved_notice_link=review.locator(f'a[href^="{nrtarget}&notice_return="]')
+                nr_context_path=saved_notice_link.get_attribute("href")
+                saved_notice_link.press("Enter");ready("public-notices")
+                assert page.url==BASE+nr_context_path and page.locator("#public-notice-results tbody tr").count()==1
+                page.locator("#public-notice-results").scroll_into_view_if_needed();capture("saved-historical-notice-exact-row")
+                back_to_notice=page.get_by_role("link",name="Back to saved notice review",exact=True)
+                assert back_to_notice.get_attribute("href")==nrurl.removeprefix(BASE)
+                back_to_notice.press("Enter");ready("compare");assert page.url==nrurl;review.wait_for()
+                review.scroll_into_view_if_needed();capture("saved-historical-notice-return")
+                page.go_back();ready("public-notices");assert page.url==BASE+nr_context_path
+                page.go_back();ready("compare");assert page.url==nrurl;review.wait_for()
+                if width==1440:
+                    page.goto(BASE+nrtarget);ready("public-notices")
+                    assert page.locator("#public-notice-results tbody tr").count()==1 and back_to_notice.count()==0
+                    page.goto(BASE+nrtarget.replace(pnmanifest["source"]["source_sha256"],"0"*64));ready("public-notices")
+                    assert page.locator("#public-notice-history[data-ready=invalid]").count()==1
+                    assert page.locator("#public-notice-results").count()==0
+                    page.goto(BASE+nrtarget+"&"+urlencode({"notice_return":"https://example.invalid/"}));ready("public-notices")
+                    assert page.locator("#public-notice-results tbody tr").count()==1 and back_to_notice.count()==0
+                    page.goto(nrurl);ready("compare");review.wait_for()
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k))",nrkey)==selected_notices
+                review.get_by_role("link",name="Back to saved-record comparison",exact=True).press("Enter")
+                ready("compare");assert page.url==nrcmp
+                page.evaluate("([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v)",[nrkey,nrprev])
+                saved_notice_checks.append({"width":width,"source_rows":[42,51,64,65,204,210,244],"no_matched_record":"335148","same_day_rows_preserved":True,"rescission_kept_separate":True,"exact_row_return":True,"portable_edition_bound_csv":True})
             page.goto(BASE+"#opo-regulatory");ready("opo-regulatory")
             op=page.locator("#opo-history[data-ready=true]");od=op.locator("#opo-results")
             assert od.get_by_text("917 matching historical OPO observations.",exact=True).count()==1
@@ -4449,6 +4507,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

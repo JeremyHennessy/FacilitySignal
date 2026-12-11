@@ -826,8 +826,8 @@
       "gap": "Every aggregate and delivered source population"
     }
   ],
-  "deployed_commit": "39ec602fc2dd1604e1409299d969f49dda2943fc",
-  "live_acceptance_receipt": "research/canonical_client_actual_acceptance_20261204.json",
+  "deployed_commit": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+  "live_acceptance_receipt": "research/home_survey_registry_actual_acceptance_20261210.json",
   "latest_scoped_nursing_brief_release_20261209": {
     "as_of": "2026-12-09",
     "overall": "OPEN",
@@ -1106,5 +1106,30 @@
     "scope": "Unanimous published HHA/hospice projected registry ordinal with exact iQIES edition, state/type/CCN and typed verified same-edition return.",
     "public_admission_changed": false,
     "legacy_retirement_allowed": false
+  },
+  "home_survey_registry_live_20261210": {
+    "status": "SCOPED_PRODUCTION_ACCEPTED",
+    "deployed_commit": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+    "run": 48666991082,
+    "receipt": "research/home_survey_registry_actual_acceptance_20261210.json",
+    "acceptance": "https://github.com/JeremyHennessy/FacilitySignal/pull/653#issuecomment-7604692695",
+    "recovery_commit": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+    "source_admission_changed": false,
+    "legacy_retirement_allowed": false
+  },
+  "saved_exact_legal_notice_candidate_20261211": {
+    "status": "SCOPED_RESTORED_QUALIFICATION_PENDING",
+    "pr": 654,
+    "baseline_commit": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+    "exact_rows": 119,
+    "typed_providers": 109,
+    "declared_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "source_admission_changed": false,
+    "private_financial_source_served": false
   }
 }
