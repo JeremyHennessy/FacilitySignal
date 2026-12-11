@@ -3956,6 +3956,7 @@ try:
                 assert cldetail.locator("tbody tr a[href^='#clia-regulatory?']").count()==1
                 clia_export_matches([sample])
             exact_group_checked=False
+            exact_group_contract=None
             if width in (390,1440):
                 # This event label is reused in two states. Exact detail must
                 # retain the LA laboratory/date only, including its memo.
@@ -3976,6 +3977,19 @@ try:
                 assert page.locator("#clia-results tbody tr").last.locator("td").first.inner_text()==str(group_rows[-1][0])
                 clia_export_matches(group_rows)
                 page.locator("#clia-history h2").scroll_into_view_if_needed();capture("clia-exact-reported-group")
+                export_button=page.locator("#clia-results").get_by_role("button",name="Export matching CLIA observations",exact=True)
+                export_button.evaluate("(e) => e.scrollIntoView({block:'center'})")
+                painted=page.locator("#clia-results tbody tr").first.locator("td").first
+                assert painted.inner_text()==str(group_rows[25][0])
+                assert painted.evaluate("""e => {
+                    const r=e.getBoundingClientRect(), action=document.querySelector('#clia-results button');
+                    const a=action.getBoundingClientRect();
+                    const hit=document.elementFromPoint(a.left+a.width/2,a.top+a.height/2);
+                    return r.left>=0&&r.top>=0&&r.bottom<=innerHeight&&r.width>0
+                        &&a.left>=0&&a.top>=0&&a.right<=innerWidth&&a.bottom<=innerHeight
+                        &&(hit===action||action.contains(hit));
+                }""")
+                capture("clia-exact-reported-rows")
                 page.go_back();ready("clia-regulatory")
                 assert page.url==listing and page.locator("#clia-results tbody tr").count()==1
                 page.go_forward();ready("clia-regulatory")
@@ -3987,6 +4001,10 @@ try:
                     assert page.locator("#clia-history[data-ready=invalid]").count()==1
                     assert page.locator("#clia-results").count()==0
                 exact_group_checked=True
+                exact_group_contract={"state":group_state,"clia":group_clia,"event":group_event,"reported_date":group_date,
+                    "edition":cliam["source"]["source_sha256"],"export_ordinals":[x[0] for x in group_rows],
+                    "memo_rows":sum(x[5]=="memo" for x in group_rows),"page_row_counts":[25,22],
+                    "excluded_other_state":"MO","history_and_reload":True,"invalid_key_refusal":True,"visible_rows_and_export":True}
             page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","q":"no-such-clia-829"}));ready("clia-regulatory")
             assert page.locator("#clia-results tbody tr").count()==0
             assert page.get_by_role("button",name="Export matching CLIA observations").is_disabled()
@@ -4002,7 +4020,7 @@ try:
             assert page.locator("#clia-history[data-ready=error]").count()==1
             assert page.locator("#clia-results").count()==0
             page.unroute(pattern)
-            clia_checks.append({"width":width,"exact_state_csv":True,"pagination":True,"registry_candidate":True,"unmatched_and_mismatch":True,"invalid_date_empty_corrupt":True,"national_search":width==1440,"exact_reported_group":exact_group_checked})
+            clia_checks.append({"width":width,"exact_state_csv":True,"pagination":True,"registry_candidate":True,"unmatched_and_mismatch":True,"invalid_date_empty_corrupt":True,"national_search":width==1440,"exact_reported_group":exact_group_checked,"exact_group_contract":exact_group_contract})
 
             # CAH enrichment: source-native state/date/type/tag scopes and historical candidate dossier.
             st=cahknown[4];state_rows=cahsort([x for x in cahrows if x[4]==st])
