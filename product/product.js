@@ -1484,6 +1484,36 @@ async function hptResearch(p,signal,epoch){
 const cmpPin="a974759ad71c5e64ea3a448a63a6ea8eda6ad37b40d66acfcbb8e608704ca302",cmpSource="0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6";
 const cmpTitle="CMS historical civil monetary penalty notice index";
 const cmpRefStates={pdf_path_qualified:"Official PDF path qualified; contents not retrieved",unresolved_non_pdf_suffix:"Document reference unresolved"};
+// Exact internal pointers independently rebuilt from the two current admitted public editions.
+const cmpActionPointers=Object.freeze({
+ 5753:["TX","25","2023-04-19"],
+ 5755:["IL","89","2023-07-24"],
+ 5758:["TX","334","2024-12-19"],
+ 5761:["AR","563","2023-07-20"],
+ 5762:["TX","697","2024-12-19"],
+ 5763:["FL","698","2023-08-23"],
+ 5764:["TX","1111","2023-07-20"],
+ 5766:["CA","1384","2023-09-27"],
+ 5767:["AL","1388","2025-02-27"],
+ 5768:["NC","1391","2023-08-23"],
+ 5769:["PR","1462","2023-08-22"],
+ 5771:["NY","1648","2023-08-22"],
+ 5772:["PA","1669","2025-02-27"],
+ 5773:["NJ","2553","2025-02-24"],
+ 5775:["AR","2621","2025-05-13"],
+ 5777:["LA","2692","2025-05-13"],
+ 5778:["LA","2757","2025-03-17"]
+});
+function cmpExactHptHref(ref){
+ if(ref.actions.length!==1||!Number.isSafeInteger(ref.actions[0])||!Object.hasOwn(cmpActionPointers,ref.actions[0]))return "";
+ const ordinal=ref.actions[0],[state,caseId,day]=cmpActionPointers[ordinal];
+ if(ref.day!==day||!baseline.manifest.jurisdictions.includes(state))return "";
+ return route("hpt-enforcement",{state,case:caseId,ordinal,edition:hptSource});
+}
+function cmpActionCell(ref){
+ const href=cmpExactHptHref(ref);
+ return href?link("Action row "+ref.actions[0],href):ref.actions.length?"Action row "+ref.actions[0]+" (link unavailable)":"No exact action candidate";
+}
 function cmpLimit(){return node("p","small","Historical notice-index observations and action-date references, not unique penalties. Exact name/date action candidates are not confirmed case or physical-site identities. No monetary amounts, PDF content, outstanding liability, appeal outcome or current compliance inferred.")}
 async function cmpIndex(signal){
  const m=await exact("cms-cmp-notice-index/manifest.json",cmpPin,signal),s=m.summary,p=m.shards.notices;
@@ -1514,7 +1544,7 @@ function renderCmp(sec,refs,m,r=null){
   const v=new FormData(filters),q=String(v.get("cmp_q")||"").trim().toLocaleLowerCase("en-US"),y=v.get("cmp_year"),st=v.get("cmp_state"),a=v.get("cmp_link");
   const matches=refs.filter(x=>(!q||String(x.ordinal)===q||x.label.toLocaleLowerCase("en-US").includes(q))&&(y==="all"||x.day.startsWith(y+"-"))&&(st==="all"||x.state===st)&&(a==="all"||(a==="single"&&x.actions.length===1)||(a==="none"&&!x.actions.length)||(a==="directory"&&x.candidate)));
   const out=button("Export matching notice references",()=>csv("facilitysignal-cmp-notice-index.csv",[["source_id","source_sha256","source_ordinal","reference_ordinal","reported_hospital_label","effective_date","under_review_marker","action_date","reference_state","hpt_action_candidate_ordinals","indirect_directory_candidate"],...matches.map(x=>["FS-169",cmpSource,x.ordinal,x.reference,x.label,x.effective,x.review,x.day,x.state,JSON.stringify(x.actions),JSON.stringify(x.candidate)])]),"secondary");out.disabled=!matches.length;
-  const rows=matches.map(x=>[x.ordinal,x.reference,x.label,x.effective,x.day,x.review?"Literal under-review marker":"No under-review marker",cmpRefStates[x.state],x.actions.length?x.actions.join(", "):"No exact action candidate",x.candidate?link(sourceLabel(x.candidate[0])+" · "+x.candidate[2],route("facility",{source:x.candidate[0],state:x.candidate[1],ccn:x.candidate[2],return:route("cmp-notice")})):"No unique directory candidate"]);
+  const rows=matches.map(x=>[x.ordinal,x.reference,x.label,x.effective,x.day,x.review?"Literal under-review marker":"No under-review marker",cmpRefStates[x.state],cmpActionCell(x),x.candidate?link(sourceLabel(x.candidate[0])+" · "+x.candidate[2],route("facility",{source:x.candidate[0],state:x.candidate[1],ccn:x.candidate[2],return:route("cmp-notice")})):"No unique directory candidate"]);
   detail.replaceChildren(node("p","notice",n(matches.length)+" matching action-date references; "+n(new Set(matches.map(x=>x.ordinal)).size)+" notice-index observations."),add(controls(),out),rows.length?table(["Source row","Reference","Reported hospital","Effective date","Action date","Publisher review marker","Document reference","Historical action candidate row","Indirect directory candidate"],rows):node("p","notice","No notice references match this scope; not evidence of compliance."))
  }
  filters.addEventListener("submit",e=>{e.preventDefault();draw()});

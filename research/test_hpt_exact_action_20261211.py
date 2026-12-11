@@ -160,6 +160,26 @@ def run(args):
                     go('after', path)
                     expect(page.get_by_text('No broader lookup was substituted.',exact=False)).to_be_visible()
                     expect(rows).to_have_count(0)
+                # Same exact product revision: source notice index -> referenced action.
+                go('before', '#cmp-notice')
+                native_cmp = page.locator('#cmp-notice-results tbody tr')
+                expect(native_cmp).to_have_count(29)
+                expect(page.locator('#cmp-notice-results td:nth-child(8) a')).to_have_count(0)
+                for width in widths:
+                    page.set_viewport_size({'width': width, 'height': 1000})
+                    go('after', '#cmp-notice')
+                    expect(native_cmp).to_have_count(29)
+                    expect(page.locator('#cmp-notice-results td:nth-child(8) a')).to_have_count(17)
+                    expect(page.get_by_text('No exact action candidate', exact=True)).to_have_count(12)
+                    notice_action = page.get_by_role('link', name='Action row 5753', exact=True)
+                    expect(notice_action).to_have_attribute('href', '#hpt-enforcement?state=TX&case=25&ordinal=5753&edition='+EDITION)
+                    notice_action.click()
+                    expect(rows).to_have_count(1)
+                    expect(rows.locator('td').nth(0)).to_have_text('5753')
+                    expect(rows.locator('td').nth(8)).to_have_text('2023-04-19')
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                    page.evaluate('history.back()')
+                    expect(notice_action).to_be_visible()
                 assert not errors, errors
                 chrome.close()
                 print(json.dumps({'7_width_brief_click_reload_and_back': widths, 'negative_links': len(invalid),
