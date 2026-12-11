@@ -1184,5 +1184,55 @@
     "public_promotion": false,
     "publisher_workbook_downloads": 0,
     "azure_writes": 0
+  },
+  "publisher_scope_and_alternate_asc_source_discovery_20261211": {
+    "as_of": "2026-12-11",
+    "reviewed_main": "aab0f854eedb54b3f057d831d7ec05bcc45b3117",
+    "status": "DISCOVERY_AND_PRIOR_EVIDENCE_RECONCILED_ALL_EIGHT_HOLDS_RETAINED",
+    "prior_receipts": [
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/569#issuecomment-7608892038",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/569#issuecomment-7612197174"
+    ],
+    "cmhc": {
+      "stage": "DISCOVERED_ONLY",
+      "publisher": "https://qcor.cms.gov/",
+      "announcement": "2026-12-09",
+      "report": "https://qcor.cms.gov/CMHC_2567_Reports",
+      "prior_default_filtered_survey_count": 99,
+      "limitation": "Prior observed filtered survey display, not workbook count or unique providers. No exact immutable source or event authority established. Not part of the eight held family total."
+    },
+    "icf": {
+      "observations": 385707,
+      "source_sha256": "95c23b4b2657386d28225e43cea70c49151bb7121ce9620e9c70d8b46a1265e2",
+      "manifest_sha256": "edd2c7ba60a4d62c9f0ad00cdf09810bdbfd15c7a9be42753813d4cd0afd2303",
+      "stage": "PRIVATE_ONLY_HOLD",
+      "prior_report_object_evidence": "Two published report objects lacked explicit event ID and conducting organization; report keys do not prove exact event authority. Post legacy cutoff events observed; same-day distinct event identifiers must not be collapsed."
+    },
+    "asc": {
+      "observations": 61524,
+      "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+      "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+      "stage": "PRIVATE_ONLY_HOLD",
+      "prior_default_filtered_survey_count": 8743,
+      "alternate_official_publisher_listing": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers",
+      "listing_modified": "2026-08-17",
+      "listed_archives": [
+        "ASC Complaint 2567 (ZIP)",
+        "Full Text Statements of Deficiencies ASC Surveys - 2023Q2 (ZIP)"
+      ],
+      "archive_stage": "DISCOVERED_METADATA_ONLY",
+      "archive_identity": "Exact archive URLs, schema, contents, authority and relationship to retained projection not established; text listing did not expose direct download links. Default branch exact-title code searches returned no matches, not proof of absence from private archive.",
+      "independent_partition_context": {
+        "url": "https://www.oig.hhs.gov/reports/all/2019/medicares-oversight-of-ambulatory-surgery-centers/",
+        "scope": "OIG 2019 study explicitly distinguished state certification survey data for nondeemed ASCs from complaints involving both deemed and nondeemed ASCs (FY2013–2017). This is a different study population, not the exact ZIP/QCOR inclusion definition or event authority crosswalk."
+      },
+      "next": "Inspect existing authorized inventory for the two listed editions first. If retained and permitted, qualify exact source provenance, event ID/state/CCN/date and explicit conducting agency or publisher partition contract before comparing candidate events. No matching solely by date/CCN, no extrapolation from OIG sample or nondeemed status, no raw narrative retention or new admission."
+    },
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "held_observations": 476550,
+    "publisher_archive_downloads": 0,
+    "azure_writes": 0,
+    "limitations": "Discovery and prior-receipt register reconciliation only; no independent replay of prior report-object requests. No evidence that alternate ASC files supply agency or reuse permission. No new source pipeline, current compliance or property inference."
   }
 }
