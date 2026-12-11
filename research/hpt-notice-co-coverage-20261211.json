@@ -1,0 +1,45 @@
+{
+  "archived_runtime_tar_sha256": "5ab00ae66d9b2e857d1524f3745a82c7769bf8ebe49b905ca933fe02e0b5da0c",
+  "association_rule": "hospital directory category + same reported jurisdiction + exact literal CCN",
+  "current_status_claims": 0,
+  "hospital_directory_keys": 5435,
+  "hospital_directory_release": "2026-11-12",
+  "hpt_distinct_publisher_case_ids": 8038,
+  "hpt_edition": "cms-hpt-enforcement-july-2026",
+  "hpt_excluded_counts": {
+    "multiple_exact_candidates": 3,
+    "no_exact_candidate": 10837
+  },
+  "hpt_observations_at_same_directory_keys": 0,
+  "hpt_single_candidate_hospital_actions": {
+    "Administrative Closure": 7,
+    "CAP Request": 375,
+    "CMP Notice": 4,
+    "Closure Notice": 738,
+    "Met Requirements": 663,
+    "Warning Notice": 728
+  },
+  "hpt_single_candidate_hospital_date_states": {
+    "ambiguous": 894,
+    "both_same": 87,
+    "mdy_only": 1534
+  },
+  "hpt_single_candidate_hospital_keys": 962,
+  "hpt_single_candidate_hospital_observations": 2515,
+  "hpt_single_candidate_hospital_provider_case_pairs": 1506,
+  "hpt_total_public_observations": 13355,
+  "legal_relationships_claimed": 0,
+  "notice_capture": "2026-12-02T00:32:00.707028+00:00",
+  "notice_hospital_actions": {
+    "Rescission of Termination Notice": 1,
+    "Termination Notice": 8
+  },
+  "notice_hospital_keys": 7,
+  "notice_hospital_observations": 9,
+  "notice_keys_without_eligible_hpt_match_in_this_edition": 7,
+  "notice_observations_at_same_directory_keys": 0,
+  "pages_workflow_run": 48865416757,
+  "release_commit": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+  "same_directory_keys_both_sources": 0,
+  "status": "SCOPED_PUBLIC_CANDIDATE_CO_COVERAGE_ONLY"
+}
