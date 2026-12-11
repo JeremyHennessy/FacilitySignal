@@ -621,7 +621,10 @@ def main():
             if args.hospital_timeline or args.nursing_chronology or args.organization_dates or args.saved_nursing_dates or handoff_or_brief:
                 check=subprocess.run(["node",str(ROOT/"research/check_hospital_timeline_return_20261209.mjs"),str(root/"product/product.js")],check=True,capture_output=True,text=True)
                 receipt["hospital_timeline_link_contract"]=json.loads(check.stdout)
-                require(receipt["hospital_timeline_link_contract"]=={"status":"PASS","cases":233},"strict hospital timeline and original route state")
+                expected_timeline={"status":"PASS","cases":233}
+                if args.hospital_notice:
+                    expected_timeline["hospitalNoticeCases"]=15
+                require(receipt["hospital_timeline_link_contract"]==expected_timeline,"strict hospital timeline and original route state")
             if args.organization_dates or args.saved_nursing_dates or handoff_or_brief:
                 oracle=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"facilitysignal-org-dates-oracle.json"
                 subprocess.run([sys.executable,str(ROOT/"research/audit_organization_member_chronology_20261209.py"),str(root/"web"),str(oracle)],check=True)
