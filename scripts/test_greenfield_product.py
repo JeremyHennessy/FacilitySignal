@@ -3764,6 +3764,22 @@ try:
                 page.go_back();ready("public-notices")
                 assert page.url==BASE+cpath and review.locator("tbody tr").count()==7
                 page.reload();ready("public-notices");assert review.locator("tbody tr").count()==7
+                reg=review.get_by_role("link",name="Open exact historical laboratory registry record",exact=True)
+                exact_registry={"registry":"clia","key":"02D1087950","edition":asource["source"]["registry_source_sha256"],"ordinal":"12189","state":"AK"}
+                reg_path="#certification-registry?"+urlencode(exact_registry)
+                assert reg.get_attribute("href")==reg_path
+                reg.press("Enter");ready("certification-registry")
+                registry=page.locator("#certification-history[data-ready=true]")
+                registry.wait_for()
+                assert page.url==BASE+reg_path and registry.count()==1
+                assert registry.get_by_role("link",name="Return to exact reported CLIA survey group",exact=True).count()==0
+                page.reload();ready("certification-registry");registry.wait_for()
+                page.go_back();ready("public-notices");assert page.url==BASE+cpath
+                for altered in (dict(exact_registry,ordinal="12190"),dict(exact_registry,state="LA"),dict(exact_registry,edition="0"*64)):
+                    bad_url=BASE+"#certification-registry?"+urlencode(altered)
+                    page.goto(bad_url);page.reload();ready("certification-registry")
+                    page.locator("#certification-history[data-ready=invalid]").wait_for()
+                    assert page.url==bad_url
                 page.goto(BASE+notice(132,"AZ"));ready("public-notices")
                 assert page.locator("#public-notice-results tbody tr").count()==1
                 assert page.locator("#clia-notice-surveys[data-ready=not_found]").count()==1
@@ -3780,7 +3796,7 @@ try:
                 page.unroute(pat)
                 clia_notice_bridge={"notice":181,"registry_ordinal":12189,"groups":7,"group_rows":2,"no_match_notice":132,
                     "exact_group_csv":True,"history_and_reload":True,"preserves_original_notice_when_source_unavailable":True,
-                    "wrong_scope_refused":True}
+                    "wrong_scope_refused":True,"standalone_registry_pin":True}
             public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True,"clia_notice_bridge":clia_notice_bridge})
             if width in (390,768,1024,1440):
                 nrkey="facilitysignal.public.portfolio.v1"

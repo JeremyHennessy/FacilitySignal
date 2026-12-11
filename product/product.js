@@ -1769,15 +1769,18 @@ function exactHomeRegistryRequest(query,registry,key,manifest){
 }
 function cliaRegistryBookmark(query,key,manifest){
  if(!["edition","ordinal","provider","state","return"].some(k=>query.has(k)))return null;
- const fields=["registry","key","edition","ordinal","state","return"];
+ const fields=["registry","key","edition","ordinal","state"];
+ if(query.has("return"))fields.push("return");
  if(query.size!==fields.length||fields.some(k=>query.getAll(k).length!==1)||query.get("registry")!=="clia"||
     query.get("key")!==key||!cliaSurveyKey(key)||query.get("edition")!==manifest.sources.clia.source_sha256)return false;
- const raw=query.get("ordinal"),origin=query.get("return"),prefix="#clia-regulatory?";
- if(!/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.clia.source_rows||
-    origin.length>512||!origin.startsWith(prefix))return false;
+ const raw=query.get("ordinal"),state=query.get("state"),origin=query.get("return"),prefix="#clia-regulatory?";
+ if(!/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.clia.source_rows||!baseline.manifest.jurisdictions.includes(state))return false;
+ const row={state,ordinal:Number(raw),edition:query.get("edition")};
+ if(origin===null)return {...row,ref:null};
+ if(origin.length>512||!origin.startsWith(prefix))return false;
  const ref=cliaExactRef(new URLSearchParams(origin.slice(prefix.length)));
- if(!ref||ref.clia!==key||ref.state!==query.get("state")||!baseline.manifest.jurisdictions.includes(ref.state))return false;
- return {ref,ordinal:Number(raw),edition:query.get("edition")}
+ if(!ref||ref.clia!==key||ref.state!==state)return false;
+ return {...row,ref}
 }
 function cliaGroupRegistryOrdinal(rows,ref){
  const ordinal=rows[0]?.[9];
@@ -1825,8 +1828,10 @@ async function certificationResearch(p,signal,epoch){
  const sec=panel("Historical CMS certification & registry evidence",node("p","loading","Checking retained registry source…"));sec.id="certification-history";app.append(sec);
  try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial&&!signal.aborted){
   if(exactClia){
-   const {ref,ordinal,edition}=exactClia;
-   if(!cliaRegistryEvidenceMatches(item,source,ref,ordinal,edition)){invalidExact(sec);return}
+   const {ref,state,ordinal,edition}=exactClia;
+   if(!cliaRegistryEvidenceMatches(item,source,{state},ordinal,edition)){invalidExact(sec);return}
+   // A standalone exact row carries no claimed survey relationship.
+   if(!ref){renderCertification(sec,registry,key,item,source);return}
    const survey=await cliaSurveyManifest(signal);
    if(epoch!==serial||signal.aborted)return;
    if(!Object.hasOwn(survey.shards,ref.state)||survey.source.registry_source_sha256!==edition){invalidExact(sec);return}
@@ -2488,7 +2493,7 @@ async function appendCliaNoticeSurveys(app,notice,signal,epoch){
   const m=await cliaSurveyManifest(signal);
   const rows=Object.hasOwn(m.shards,state)?await cliaSurveyShard(m,state,signal):[];
   const groups=cliaNoticeGroups(rows,key);
-  const related=link("Open separate historical laboratory registry record",route("certification-registry",{registry:"clia",key:clia}),"button secondary");
+  const related=link("Open exact historical laboratory registry record",route("certification-registry",{registry:"clia",key:clia,edition:source.source_sha256,ordinal:String(ordinal),state}),"button secondary");
   if(!groups.length){
    attach("not_found",node("p","notice","No qualifying survey groups in the retained survey edition. This is not evidence that no surveys occurred."),related);return
   }
