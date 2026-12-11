@@ -1538,6 +1538,54 @@ async function loadExtensionQcor(sid,ccn,signal){
  }
  return {record,source}
 }
+// A source-only bookmark for the already-admitted, reduced FS-025 edition.
+const extensionAscParams=["sid","ccn","asc_event","asc_date","asc_pin"];
+function extensionAscEventKey(sid,ccn,event,date,pin){
+ if(sid!=="FS-025"||!extensionQcorKey(sid,ccn)||pin!==extensionQcorSources[sid][1]||
+    typeof event!=="string"||!/^[A-Z0-9][A-Z0-9-]{0,23}$/.test(event)||
+    typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
+ const t=new Date(date+"T00:00:00Z");
+ if(!Number.isFinite(+t)||t.toISOString().slice(0,10)!==date)return null;
+ return {sid,ccn,asc_event:event,asc_date:date,asc_pin:pin}
+}
+function extensionAscEventRequest(hash){
+ const i=hash.indexOf("?");if(i<0)return undefined;
+ const q=new URLSearchParams(hash.slice(i+1));
+ if(!["asc_event","asc_date","asc_pin"].some(k=>q.has(k)))return undefined;
+ if(q.size!==extensionAscParams.length||extensionAscParams.some(k=>q.getAll(k).length!==1))return null;
+ return extensionAscEventKey(...extensionAscParams.map(k=>q.get(k)))
+}
+function extensionAscEventRows(record,ref){
+ return (record?.rows||[]).filter(row=>row[1]===ref.asc_event&&row[2]===ref.asc_date)
+}
+function extensionAscEventUnavailable(sec,ccn){
+ const back=route("additional-regulatory",{sid:"FS-025",ccn:extensionQcorKey("FS-025",ccn)?ccn:""});
+ sec.replaceChildren(node("h2",null,"Exact ASC survey event unavailable"),node("p","notice","No verified event for this complete reported identifier, date and source edition. Broader records were not substituted."),link("Return to ASC source lookup",back,"button secondary"));
+ sec.dataset.ready="invalid"
+}
+function extensionAscEventView(sec,ref,record,source){
+ const rows=extensionAscEventRows(record,ref);
+ if(!rows.length){extensionAscEventUnavailable(sec,ref.ccn);return}
+ const columns=["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],
+       scope="No applicable directory family; source-native only",
+       back=route("additional-regulatory",{sid:ref.sid,ccn:ref.ccn});
+ const save=button("Export this exact ASC survey event",()=>csv(
+  "facilitysignal-asc-survey-"+ref.ccn+"-"+ref.asc_event+"-"+ref.asc_date+".csv",
+  [columns,...rows.map(row=>[ref.sid,source.source_sha256,source.source_capture,ref.ccn,"",scope,...row])]
+ ),"secondary");
+ sec.replaceChildren(node("h2",null,"Exact ASC survey event"),
+  node("p","small","Historical CMS QCOR source observations at the reported event and date. Memo rows are not citations; the source does not identify a current violation, physical site, correction or directory match."),
+  facts([["Reported source identifier",ref.ccn],["Reported survey event ID",ref.asc_event],["Reported survey date",ref.asc_date],
+   ["Retained observations",n(rows.length)],["Memo rows",n(rows.filter(row=>row[3]==="memo").length)],
+   ["Non-memo tag rows",n(rows.filter(row=>row[3]==="nonmemo_tag").length)],["Source state","Not reported"],
+   ["Association",scope],["Publisher release","Not reported"],["Archive capture (UTC)",source.source_capture],
+   ["Source family",ref.sid+" · "+source.name],["Source SHA-256",source.source_sha256]]),
+  add(controls(),link("Return to ASC source records",back,"button secondary"),save),
+  namedTable("asc-survey-event-rows","Exact ASC survey event observations",["Source row","Survey event ID","Survey date","Retained row kind"],
+   rows.map(row=>[String(row[0]),row[1],row[2],extensionQcorKinds[row[3]]])),
+  node("p","small","Individual tag codes, descriptions, survey types and narratives are not retained in this edition."));
+ sec.dataset.ready="true"
+}
 function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
  const heading=node("h2",null,r?"Additional CMS QCOR historical source candidates":"Additional CMS QCOR source records");
  const note=node("p","small",source.name+" · "+sid+" · archive capture "+source.source_capture.slice(0,10)+". Publisher release date and source state are not reported. Individual tag codes, descriptions, survey types, corrections and narratives were not retained. Non-memo tag rows are not verified current violations; no current compliance or property conclusion.");
@@ -1555,7 +1603,7 @@ function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
   const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(Math.max(1,page),pages);
   const out=button("Export matching additional QCOR records",()=>csv("facilitysignal-"+sid+"-"+ccn+".csv",[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],...matches.map(row=>[sid,source.source_sha256,source.source_capture,ccn,"",association,...row])]),"secondary");out.disabled=!matches.length;
   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
-  detail.replaceChildren(node("p","notice",n(matches.length)+" matching additional QCOR source rows of "+n(raw.length)+"."),add(controls(),out),matches.length?table(["Source row","Survey event ID","Survey date","Retained row kind"],matches.slice((page-1)*25,page*25).map(row=>[String(row[0]),row[1],row[2],extensionQcorKinds[row[3]]])):node("p","notice","No records match the current filter."),pager)
+  detail.replaceChildren(node("p","notice",n(matches.length)+" matching additional QCOR source rows of "+n(raw.length)+"."),add(controls(),out),matches.length?table(["Source row","Survey event ID","Survey date","Retained row kind"],matches.slice((page-1)*25,page*25).map(row=>{const ref=extensionAscEventKey(sid,ccn,row[1],row[2],source.source_sha256);return [String(row[0]),ref?link(row[1],route("additional-regulatory",ref)):row[1],row[2],extensionQcorKinds[row[3]]]})):node("p","notice","No records match the current filter."),pager)
  }
  form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);k=v.get("ext_kind");q=String(v.get("ext_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
  sec.replaceChildren(heading,note,facts([["Source identifier",ccn],["Source state","Not reported"],["Association",association],["Survey-event groups",n(events)],["Non-memo tag rows",n(raw.filter(v=>v[3]==="nonmemo_tag").length)],["Memo rows",n(raw.filter(v=>v[3]==="memo").length)]]),form,detail);
@@ -1568,6 +1616,17 @@ async function appendExtensionQcor(r,signal,epoch){
  try{const {record,source}=await loadExtensionQcor(sid,r.ccn,signal);if(epoch===serial)renderExtensionQcor(sec,sid,r.ccn,record,source,r)}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Additional CMS QCOR historical source candidates"),node("p","notice","Verified additional QCOR records unavailable. No compliance status inferred."));sec.dataset.ready="error"}
 }
 async function additionalRegulatoryResearch(p,signal,epoch){
+ const ref=extensionAscEventRequest(location.hash);
+ if(ref!==undefined){
+  app.append(pagehead("Discover / additional regulatory evidence","ASC survey-event evidence","Exact source-native grouping from one retained CMS QCOR edition."));
+  const sec=panel("Exact ASC survey event",node("p","loading","Checking the retained source…"));sec.id="asc-survey-event";app.append(sec);
+  if(!ref){extensionAscEventUnavailable(sec,p.ccn);return}
+  try{const {record,source}=await loadExtensionQcor(ref.sid,ref.ccn,signal);if(epoch===serial&&!signal.aborted)extensionAscEventView(sec,ref,record,source)}
+  catch(e){if(epoch!==serial||signal.aborted)return;
+   sec.replaceChildren(node("h2",null,"Exact ASC survey event unavailable"),node("p","notice","The retained source could not be verified. No broader records were substituted."),link("Return to ASC source records",route("additional-regulatory",{sid:ref.sid,ccn:ref.ccn}),"button secondary"));
+   sec.dataset.ready="error"}
+  return
+ }
  const sid=p.sid||"FS-023",ccn=String(p.ccn||"").trim().toUpperCase();need(Object.hasOwn(extensionQcorSources,sid)&&(!ccn||extensionQcorKey(sid,ccn)),"Invalid additional QCOR source key");
  const m=await extensionQcorManifest(signal);if(epoch!==serial)return;
  app.append(pagehead("Discover / additional regulatory evidence","Additional QCOR regulatory research","Ten retained source families. Exact source-specific identifier lookup; no inferred source state, tag details or facility identity."));
