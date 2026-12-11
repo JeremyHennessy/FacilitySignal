@@ -1799,6 +1799,50 @@ function exactHomeRegistryRequest(query,registry,key,manifest){
     !/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.iqies.source_rows)return false;
  return {spec,state,source:provider,ccn:key,ordinal:Number(raw)}
 }
+function cliaRegistryBookmark(query,key,manifest){
+ if(!["edition","ordinal","provider","state","return"].some(k=>query.has(k)))return null;
+ const fields=["registry","key","edition","ordinal","state"];
+ if(query.has("return"))fields.push("return");
+ if(query.size!==fields.length||fields.some(k=>query.getAll(k).length!==1)||query.get("registry")!=="clia"||
+    query.get("key")!==key||!cliaSurveyKey(key)||query.get("edition")!==manifest.sources.clia.source_sha256)return false;
+ const raw=query.get("ordinal"),state=query.get("state"),origin=query.get("return"),prefix="#clia-regulatory?";
+ if(!/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.clia.source_rows||!baseline.manifest.jurisdictions.includes(state))return false;
+ const row={state,ordinal:Number(raw),edition:query.get("edition")};
+ if(origin===null)return {...row,ref:null};
+ if(origin.length>512||!origin.startsWith(prefix))return false;
+ const ref=cliaExactRef(new URLSearchParams(origin.slice(prefix.length)));
+ if(!ref||ref.clia!==key||ref.state!==state)return false;
+ return {...row,ref}
+}
+function cliaGroupRegistryOrdinal(rows,ref){
+ const ordinal=rows[0]?.[9];
+ return Number.isSafeInteger(ordinal)&&ordinal>0&&rows.every(x=>cliaExactMatches(x,ref)&&x[8]==="clia_registry_candidate"&&x[9]===ordinal)?ordinal:null
+}
+function cliaRegistryEvidenceMatches(item,source,ref,ordinal,edition){
+ return !!item&&item.record[0]===ordinal&&item.record[1]===ref.state&&item.directory_candidates.length===0&&source.source_sha256===edition
+}
+async function appendExactCliaRegistry(sec,ref,m,rows,signal,epoch){
+ const ordinal=cliaGroupRegistryOrdinal(rows,ref),edition=m.source.registry_source_sha256;
+ const box=add(node("div","panel"),node("h3",null,"Related historical CLIA registry evidence"),
+  node("p","small","The registry describes a separate historical edition, not certification or compliance at the survey date or today."));
+ box.id="clia-exact-registry-link";box.setAttribute("aria-live","polite");
+ sec.insertBefore(box,sec.querySelector("#clia-results"));
+ const unresolved=()=>{box.append(node("p","small","No single qualified same-state registry row matches this complete survey group."));box.dataset.ready="unresolved"};
+ if(ordinal===null){unresolved();return}
+ const loading=node("p","loading","Checking the pinned CLIA registry row…");box.append(loading);
+ try{
+  const {item,source}=await loadCertification("clia",ref.clia,signal);
+  if(epoch!==serial||signal.aborted||!box.isConnected)return;
+  loading.remove();
+  if(!cliaRegistryEvidenceMatches(item,source,ref,ordinal,edition)){unresolved();return}
+  box.append(facts([["CLIA registry source row",String(ordinal)],["Registry edition",source.period]]),
+   link("Open matched historical CLIA record",route("certification-registry",{registry:"clia",key:ref.clia,edition,ordinal:String(ordinal),state:ref.state,return:route("clia-regulatory",ref)}),"button secondary"));
+  box.dataset.ready="true"
+ }catch(e){
+  if(epoch!==serial||signal.aborted||!box.isConnected)return;
+  loading.remove();box.append(node("p","small","The pinned registry is unavailable. The exact survey group and its export remain available."));box.dataset.ready="error"
+ }
+}
 async function certificationResearch(p,signal,epoch){
  const registry=p.registry||"iqies",key=String(p.key||"").trim().toUpperCase();need(Object.hasOwn(certificationSources,registry)&&(!key||certificationKey(key)),"Invalid exact registry key");
  const m=await certificationManifest(signal);if(epoch!==serial)return;
@@ -1806,14 +1850,30 @@ async function certificationResearch(p,signal,epoch){
  const form=add(node("form","filterbar"),field("Registry source","registry",registry,Object.entries(certificationSources).map(([k,v])=>[k,v[0]])),field("Exact source identifier","key",key),node("button",null,"Find registry record"));form.addEventListener("submit",e=>{e.preventDefault();set("certification-registry",Object.fromEntries(new FormData(form)))});
  app.append(panel("Source-native lookup",form,link("Back to additional QCOR research",route("additional-regulatory")),link("Research CMS legal notices",route("public-notices"),"button secondary"),link("Research OPO surveys",route("opo-regulatory"),"button secondary"),link("Research CLIA laboratory surveys",route("clia-regulatory"),"button secondary")));
  const exactQuery=new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?"));
- const exactHome=exactHomeRegistryRequest(exactQuery,registry,key,m);
+ const exactClia=registry==="clia"?cliaRegistryBookmark(exactQuery,key,m):null;
+ const exactHome=registry==="clia"?null:exactHomeRegistryRequest(exactQuery,registry,key,m);
  const invalidExact=sec=>{sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),
   node("p","notice","This exact registry bookmark does not match the retained edition, row or provider. No other record has been substituted."),
-  link("Search the historical registry",route("certification-registry",{registry:"iqies"}),"button secondary"));sec.dataset.ready="invalid"};
- if(exactHome===false){const sec=panel("Historical CMS certification & registry evidence");sec.id="certification-history";invalidExact(sec);app.append(sec);return}
+  link("Search the historical registry",route("certification-registry",{registry:registry==="clia"?"clia":"iqies"}),"button secondary"));sec.dataset.ready="invalid"};
+ if(exactHome===false||exactClia===false){const sec=panel("Historical CMS certification & registry evidence");sec.id="certification-history";invalidExact(sec);app.append(sec);return}
  if(!key){app.append(panel("Retained registry coverage",table(["Source","Retained rows","Period"],Object.entries(m.sources).map(([k,v])=>[certificationSources[k][0],n(v.source_rows),v.period])),node("p","small","Registry namespaces may overlap. "+n(m.suppressed_field_values["iqies:subtype"])+" iQIES subtype values were excluded by the qualified structured-field projection.")));return}
  const sec=panel("Historical CMS certification & registry evidence",node("p","loading","Checking retained registry source…"));sec.id="certification-history";app.append(sec);
  try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial&&!signal.aborted){
+  if(exactClia){
+   const {ref,state,ordinal,edition}=exactClia;
+   if(!cliaRegistryEvidenceMatches(item,source,{state},ordinal,edition)){invalidExact(sec);return}
+   // A standalone exact row carries no claimed survey relationship.
+   if(!ref){renderCertification(sec,registry,key,item,source);return}
+   const survey=await cliaSurveyManifest(signal);
+   if(epoch!==serial||signal.aborted)return;
+   if(!Object.hasOwn(survey.shards,ref.state)||survey.source.registry_source_sha256!==edition){invalidExact(sec);return}
+   const rows=(await cliaSurveyShard(survey,ref.state,signal)).filter(x=>cliaExactMatches(x,ref));
+   if(epoch!==serial||signal.aborted)return;
+   if(cliaGroupRegistryOrdinal(rows,ref)!==ordinal){invalidExact(sec);return}
+   renderCertification(sec,registry,key,item,source);
+   sec.append(link("Return to exact reported CLIA survey group",route("clia-regulatory",ref),"button secondary"));
+   return
+  }
   if(exactHome){
    if(!verifiedSurveyRegistryItem(exactHome.spec,exactHome,exactHome.ordinal,item)){invalidExact(sec);return}
    renderCertification(sec,registry,key,item,source);
@@ -2075,6 +2135,20 @@ const cliaSurveyKinds={memo:"Memo (not a deficiency citation)",nonmemo_tag:"Non-
 const cliaSurveyAssociations={clia_registry_candidate:"Exact same-state CLIA registry candidate",no_clia_registry_candidate:"No CLIA registry candidate",registry_state_mismatch:"Registry state mismatch"};
 const cliaSurveyKey=k=>typeof k==="string"&&/^[0-9]{2}D[0-9]{7}$/.test(k);
 const cliaSurveyEvent=x=>JSON.stringify([x[1],x[2],x[3]]);
+const cliaExactKeys=["state","clia","event","date","edition"];
+function cliaExactRef(params){
+ if(!["clia","event","date","edition"].some(k=>params.has(k)))return undefined;
+ if(params.size!==cliaExactKeys.length||cliaExactKeys.some(k=>params.getAll(k).length!==1))return null;
+ const p=Object.fromEntries(params);
+ return /^[A-Z]{2}$/.test(p.state)&&cliaSurveyKey(p.clia)&&typeof p.event==="string"&&p.event.length<=32&&/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(p.event)&&fiscalDate(p.date)&&p.edition===cliaSurveySource?p:null
+}
+function cliaExactRowRef(x){
+ if(x[7]!=="qualified_postal_code")return null;
+ return cliaExactRef(new URLSearchParams({state:x[6],clia:x[1],event:x[2],date:x[3],edition:cliaSurveySource}))
+}
+function cliaExactMatches(x,p){
+ return x[7]==="qualified_postal_code"&&x[6]===p.state&&x[1]===p.clia&&x[2]===p.event&&x[3]===p.date&&p.edition===cliaSurveySource
+}
 function cliaSurveyLimit(){return node("p","small","Historical laboratory survey observations; source-scoped event keys are not unique nationwide inspections. Memos are not citations; survey dates are not correction dates. Exact CLIA identifier/state matches to the Q3 2026 registry are historical registry candidates, not CCNs or confirmed facilities, properties, current certification or compliance. Names, addresses, inspection narratives and correction plans were not retained. Unmatched and mismatched observations remain independently researchable.")}
 async function cliaSurveyManifest(signal){
  const m=await exact(cliaSurveyRoot+"manifest.json",cliaSurveyPin,signal),s=m.summary,source=m.source;
@@ -2109,7 +2183,7 @@ function cliaSurveyControls(m,p){
  const f=add(node("form","filterbar"),field("Reported jurisdiction","state",p.state||"",[["","Choose a jurisdiction"],["all","All jurisdictions (load all records)"],...Object.keys(m.shards).sort().map(st=>[st,st])]),field("Exact CLIA ID, event ID, tag or source row","q",p.q||""),field("Record kind","kind",p.kind||"",[["","All observations"],...Object.entries(cliaSurveyKinds)]),field("Registry association","association",p.association||"",[["","All associations"],...Object.entries(cliaSurveyAssociations)]),lo,hi,field("Order","sort",p.sort||"source",[["source","Source row"],["recent","Most recent survey date"]]),node("button",null,"Search CLIA surveys"));
  f.addEventListener("submit",e=>{e.preventDefault();set("clia-regulatory",Object.fromEntries(new FormData(f)))});return f
 }
-function renderCliaSurveyRows(sec,m,rows,{registry=false,page=1}={}){
+function renderCliaSurveyRows(sec,m,rows,{registry=false,page=1,exactGroup=false}={}){
  const detail=node("div","panel");detail.id="clia-results";detail.setAttribute("aria-live","polite");
  const ev=new Set(rows.map(cliaSurveyEvent)),tagged=new Set(rows.filter(x=>x[5]==="nonmemo_tag").map(cliaSurveyEvent));
  const stats=facts([["Matching historical source observations",n(rows.length)],["Distinct reported CLIA identifiers",n(new Set(rows.map(x=>x[1])).size)],["Source-scoped event keys in filtered rows",n(ev.size)],["Event keys with non-memo tags in filtered rows",n(tagged.size)],["Memo rows",n(rows.filter(x=>x[5]==="memo").length)],["Non-memo tag rows",n(rows.filter(x=>x[5]==="nonmemo_tag").length)]]);
@@ -2117,16 +2191,37 @@ function renderCliaSurveyRows(sec,m,rows,{registry=false,page=1}={}){
  const max=Math.max(1,Math.ceil(rows.length/25));let index=Math.max(1,Math.min(max,page));
  function draw(){
   const pager=add(node("div","pager"),node("span","page-count","Page "+index+" of "+max));if(index>1)pager.append(button("Previous",()=>{index--;draw()},"secondary"));if(index<max)pager.append(button("Next",()=>{index++;draw()},"secondary"));
-  const records=rows.slice((index-1)*25,index*25).map(x=>[x[0],!registry&&x[8]==="clia_registry_candidate"?link(x[1],route("certification-registry",{registry:"clia",key:x[1]})):x[1],x[6],x[2],x[3],x[4],cliaSurveyKinds[x[5]],cliaSurveyAssociations[x[8]],x[9]]);
+  const records=rows.slice((index-1)*25,index*25).map(x=>{
+   const ref=exactGroup?null:cliaExactRowRef(x),event=ref?link(x[2],route("clia-regulatory",ref)):x[2];
+   if(ref)event.setAttribute("aria-label","Open reported CLIA survey "+ref.event+" dated "+ref.date);
+   return [x[0],!registry&&x[8]==="clia_registry_candidate"?link(x[1],route("certification-registry",{registry:"clia",key:x[1]})):x[1],x[6],event,x[3],x[4],cliaSurveyKinds[x[5]],cliaSurveyAssociations[x[8]],x[9]]
+  });
   detail.replaceChildren(stats,add(controls(),out),records.length?table(["Source row","Reported CLIA identifier","Reported state","Survey event ID","Survey date","Reported tag","Record kind","Historical registry association","Registry source row"],records):node("p","notice","No retained CLIA observations match this scope; not evidence of compliance."),pager)
  }
  sec.append(detail);draw()
 }
 function cliaSurveyUnavailable(sec){sec.replaceChildren(node("h2",null,cliaSurveyTitle),node("p","notice","Verified historical CLIA observations unavailable. No certification, compliance or facility association inferred."));sec.dataset.ready="error"}
+function cliaExactUnavailable(sec){
+ sec.replaceChildren(node("h2",null,"Exact reported CLIA survey unavailable"),node("p","notice","No retained observations were verified for the complete survey key and edition. No broader lookup was substituted."),link("Search historical CLIA observations",route("clia-regulatory"),"button secondary"));
+ sec.dataset.ready="invalid"
+}
 async function cliaSurveyResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical regulatory evidence","CLIA laboratory survey research","Inspect qualified source-native laboratory surveys, reported tags and separately qualified registry associations."),panel("Related research",link("CMS certification registry research",route("certification-registry",{registry:"clia"}),"button secondary"),link("Additional QCOR research",route("additional-regulatory"),"button secondary")));
  const sec=panel(cliaSurveyTitle,node("p","loading","Checking qualified historical CLIA records…"));sec.id="clia-history";app.append(sec);
+ const exactGroup=cliaExactRef(new URLSearchParams(location.hash.slice(location.hash.indexOf("?")+1)));
+ if(exactGroup===null){cliaExactUnavailable(sec);return}
  try{
+  if(exactGroup){
+   const m=await cliaSurveyManifest(signal),{state,clia,event,date}=exactGroup;
+   if(epoch!==serial||signal.aborted)return;
+   if(!Object.hasOwn(m.shards,state)||date<m.summary.survey_date_min||date>m.summary.survey_date_max){cliaExactUnavailable(sec);return}
+   const rows=(await cliaSurveyShard(m,state,signal)).filter(x=>cliaExactMatches(x,exactGroup));
+   if(epoch!==serial||signal.aborted)return;
+   if(!rows.length){cliaExactUnavailable(sec);return}
+   sec.replaceChildren(node("h2",null,"Exact reported CLIA survey group"),cliaSurveyLimit(),facts([["Reported CLIA identifier",clia],["Reported jurisdiction",state],["Survey event ID",event],["Reported survey date",date],["Source capture",m.source.source_capture.slice(0,10)],["Historical registry period",m.source.certification_period]]),link("Search this laboratory's historical observations",route("clia-regulatory",{state,q:clia}),"button secondary"));
+   renderCliaSurveyRows(sec,m,rows,{exactGroup:true});sec.append(provenance("CMS QCOR CLIA 2567 structured workbook",m.source.source_url));sec.dataset.ready="true";
+   await appendExactCliaRegistry(sec,exactGroup,m,rows,signal,epoch);return
+  }
   const m=await cliaSurveyManifest(signal),st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",association=p.association||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";
   need((!st||st==="all"||Object.hasOwn(m.shards,st))&&q.length<=100&&(!kind||Object.hasOwn(cliaSurveyKinds,kind))&&(!association||Object.hasOwn(cliaSurveyAssociations,association))&&(!lo||fiscalDate(lo))&&(!hi||fiscalDate(hi))&&["source","recent"].includes(sort),"Invalid CLIA search scope");
   if(epoch!==serial||signal.aborted)return;
@@ -2374,7 +2469,7 @@ function renderPublicNotices(sec,rows,m,r=null,p={}){
  const f=add(node("form","filterbar"),field("Exact source row or qualified registry identifier","pn_q"),field("Notice year","pn_year","all",[["all","All years"],["2025","2025"],["2026","2026"]]),field("Reported jurisdiction","pn_state",p.state||"all",[["all","All jurisdictions"],["missing","Not reported"],...Object.keys(m.summary.jurisdiction_counts).filter(x=>x!=="missing").map(x=>[x,x])]),field("Qualified action","pn_action","all",[["all","All actions"],["unresolved","Unresolved action"],...Object.keys(m.summary.action_counts).map(x=>[x,x])]),field("Candidate association","pn_link","all",[["all","All association states"],...Object.entries(publicNoticeStates)]),node("button",null,"Apply legal notice filters"));
  const detail=node("div","panel");detail.id="public-notice-results";detail.setAttribute("aria-live","polite");let page=1;
  const regLink=x=>x[7]?link(certificationSources[x[7][0]][0]+" · "+x[7][2],route("certification-registry",{registry:x[7][0],key:x[7][2]})):"Identifier withheld / unresolved";
- const detailLink=x=>{const a=link(String(x[0]),route("public-notices",{row:x[0]}));a.setAttribute("aria-label","Open CMS notice row "+x[0]);return a};
+ const detailLink=x=>{const href=x[6]==="clia_registry_candidate"?noticeEditionPath(x,publicNoticeSource):route("public-notices",{row:x[0]});const a=link(String(x[0]),href);a.setAttribute("aria-label","Open CMS notice row "+x[0]);return a};
  const dirLink=x=>x[8]?link(sourceLabel(x[8][0])+" · "+x[8][2],route("facility",{source:x[8][0],state:x[8][1],ccn:x[8][2],return:route("public-notices",{row:x[0]})})):"No qualified directory candidate";
  function draw(){
   const v=new FormData(f),q=String(v.get("pn_q")||"").trim().toUpperCase(),y=v.get("pn_year"),st=v.get("pn_state"),a=v.get("pn_action"),l=v.get("pn_link");
@@ -2391,6 +2486,57 @@ function renderPublicNotices(sec,rows,m,r=null,p={}){
  if(p.row&&p.edition===m.source.source_sha256){const back=verifiedSavedNoticeReturn(p.notice_return,rows[0]);if(back)sec.append(link("Back to saved notice review",back,"button secondary"))}
  if(!p.row)sec.append(f);sec.append(detail,provenance("CMS public certification and termination notices",m.source.source_url));draw();sec.dataset.ready="true"
 }
+function cliaNoticeKey(row,item){
+ if(!row||row[6]!=="clia_registry_candidate"||row[8]!==null||!Array.isArray(row[7])||
+    !item||!Array.isArray(item.record)||!Array.isArray(item.directory_candidates)||item.directory_candidates.length!==0)return null;
+ const [registry,ordinal,clia,state]=row[7];
+ return registry==="clia"&&Number.isSafeInteger(ordinal)&&ordinal>0&&cliaSurveyKey(clia)&&
+    typeof state==="string"&&/^[A-Z]{2}$/.test(state)&&row[3]===state&&item.record[0]===ordinal&&item.record[1]===state?{clia,state,ordinal}:null
+}
+function cliaNoticeGroups(rows,key){
+ const groups=new Map();
+ for(const row of rows){
+  if(row[1]!==key.clia||row[6]!==key.state)continue;
+  const ref=cliaExactRowRef(row);
+  if(!ref)continue;
+  const id=JSON.stringify([ref.event,ref.date]);if(!groups.has(id))groups.set(id,{ref,rows:[]});
+  groups.get(id).rows.push(row)
+ }
+ return [...groups.values()].filter(g=>g.rows.every(x=>cliaExactMatches(x,g.ref)&&x[8]==="clia_registry_candidate"&&x[9]===key.ordinal))
+   .sort((a,b)=>b.ref.date.localeCompare(a.ref.date)||a.ref.event.localeCompare(b.ref.event))
+}
+async function appendCliaNoticeSurveys(app,notice,signal,epoch){
+ const sec=panel("Historical surveys for this laboratory registry record",node("p","loading","Checking the exact historical registry record and retained survey groups…"));
+ sec.id="clia-notice-surveys";app.append(sec);
+ const attach=(status,...children)=>{
+  if(epoch!==serial||signal.aborted)return;
+  sec.replaceChildren(node("h2",null,"Historical surveys for this laboratory registry record"),
+    node("p","small","Both sources point to the same record in a fixed historical registry edition. This does not link a notice to a particular survey or establish current certification, correction, compliance, or a facility or property match."),...children);
+  sec.dataset.ready=status
+ };
+ try{
+  const [,ordinal,clia,state]=notice[7];
+  const {item,source}=await loadCertification("clia",clia,signal);
+  const key=cliaNoticeKey(notice,item);
+  if(epoch!==serial||signal.aborted)return;
+  if(!key||source.source_sha256!==certificationSources.clia[1]||source.period!=="2026-07-01/2026-09-30"){
+   attach("unverified",node("p","notice","The notice’s historical registry pointer could not be verified. The original notice remains available above."));return
+  }
+  const m=await cliaSurveyManifest(signal);
+  const rows=Object.hasOwn(m.shards,state)?await cliaSurveyShard(m,state,signal):[];
+  const groups=cliaNoticeGroups(rows,key);
+  const related=link("Open exact historical laboratory registry record",route("certification-registry",{registry:"clia",key:clia,edition:source.source_sha256,ordinal:String(ordinal),state}),"button secondary");
+  if(!groups.length){
+   attach("not_found",node("p","notice","No qualifying survey groups in the retained survey edition. This is not evidence that no surveys occurred."),related);return
+  }
+  const fields=["notice_source_id","notice_source_sha256","notice_source_ordinal","registry_period","registry_source_sha256","registry_source_ordinal","reported_state","clia_identifier","survey_source_id","survey_source_key","survey_source_sha256","reported_survey_date","survey_event","retained_group_observations","evidence_path"];
+  const values=groups.map(({ref,rows})=>["FS-181",publicNoticeSource,notice[0],source.period,source.source_sha256,ordinal,state,clia,m.source.source_id,m.source.source_key,ref.edition,ref.date,ref.event,rows.length,route("clia-regulatory",ref)]);
+  const actions=add(controls(),related,button("Export historical laboratory survey groups",()=>csv("facilitysignal-clia-notice-"+notice[0]+"-surveys.csv",[fields,...values]),"secondary"));
+  attach("true",node("p","small",n(groups.length)+" exact survey keys share this registry record; these are not distinct inspection counts."),actions,
+    namedTable("clia-notice-survey-groups","Retained survey groups for the exact historical laboratory registry record",["Reported survey date","Source-scoped event","Retained observations","Exact evidence"],groups.map(({ref,rows})=>[ref.date,ref.event,n(rows.length),link("Open "+ref.event+" · "+ref.date,route("clia-regulatory",ref))])),
+    provenance("CMS historical CLIA survey source",m.source.source_url))
+ }catch(e){attach("error",node("p","notice","Verified historical survey evidence is unavailable. The original notice remains available above."))}
+}
 function publicNoticeUnavailable(sec){sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice","Verified historical legal notices unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
 async function publicNoticeResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical regulatory notices","CMS legal notice research","Search qualified historical notices separately from the certification registry. Notice dates are not effective termination dates."),panel("Related research",link("CMS certification registry research",route("certification-registry"),"button secondary")));
@@ -2402,6 +2548,7 @@ async function publicNoticeResearch(p,signal,epoch){
    sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice",p.edition!==undefined&&p.edition!==m.source.source_sha256?"This link points to a different CMS notice edition. Row numbers are edition-specific.":"This link does not identify one retained CMS notice row or a valid jurisdiction."),link("View all historical legal notices",route("public-notices"),"button secondary"));sec.dataset.ready="invalid";return
   }
   renderPublicNotices(sec,scoped,m,null,query.getAll("notice_return").length>1?{...p,notice_return:undefined}:p);
+  if(p.row&&p.edition===publicNoticeSource&&p.state===scoped[0]?.[3]&&scoped[0]?.[6]==="clia_registry_candidate")await appendCliaNoticeSurveys(app,scoped[0],signal,epoch);
  }catch(e){if(epoch===serial&&!signal.aborted)publicNoticeUnavailable(sec)}
 }
 async function appendPublicNotices(r,signal,epoch){
@@ -2414,11 +2561,14 @@ async function appendPublicNotices(r,signal,epoch){
 
 /* R07: bounded hospital timeline. Source observations remain separate, not unique events.
    The existing qualified loaders enforce pins, field domains and candidate relationships. */
+const hospitalNoticeTimelineKind="Historical legal notice";
+const hospitalNoticeTimelineSource="cms-legal-notice";
+const hospitalNoticeTimelineLabel="CMS historical legal notices";
 const hospitalTimelineKinds=["Survey memo","Deficiency-tag observation","EMTALA finding observation","Enforcement action"];
 function hospitalTimelineState(p,providerSource){
- const sources=["all","hospital-qcor","emtala-qcor","hpt-enforcement",...(providerSource==="hospital"?["cah-enriched"]:[])];
+ const sources=["all","hospital-qcor","emtala-qcor","hpt-enforcement",...(providerSource==="hospital"?["cah-enriched",hospitalNoticeTimelineSource]:[])];
  const choose=(k,opts)=>p[k]===undefined||p[k]===""?"all":opts.includes(p[k])?p[k]:null;
- const source=choose("timeline_source",sources),kind=choose("timeline_kind",["all",...hospitalTimelineKinds]),dates=choose("timeline_dates",["all","known","unknown"]);
+ const source=choose("timeline_source",sources),kind=choose("timeline_kind",["all",...hospitalTimelineKinds,...(providerSource==="hospital"?[hospitalNoticeTimelineKind]:[])]),dates=choose("timeline_dates",["all","known","unknown"]);
  const from=p.timeline_from||"",to=p.timeline_to||"",q=String(p.timeline_q||"").trim().slice(0,100);
  const page=/^[1-9][0-9]{0,7}$/.test(p.timeline_page||"")?Number(p.timeline_page):1;
  const error=!source||!kind||!dates?"No supported timeline filter matches this link. Apply valid filters to continue.":(from&&!fiscalDate(from))||(to&&!fiscalDate(to))||(from&&to&&from>to)?"Enter a valid observation date range.":"";
@@ -2450,6 +2600,14 @@ async function appendHospitalObservationTimeline(r,signal,epoch,initial={}){
   ...(r.source==="hospital"?[{id:"cah-enriched",label:"CAH enriched QCOR",sha:cahSource,link:route("cah-regulatory",{state:r.state,ccn:r.ccn}),note:"Enriched CAH edition only; the exactly overlapping reduced edition is not added.",async load(){
    const m=await cahManifest(signal),all=Object.hasOwn(m.shards,r.state)?await cahLoadRows(m,[r.state],signal):[],matched=all.filter(x=>x[1]===r.ccn&&x[4]===r.state&&x[12]==="one_exact_ccn_state_candidate"&&x[13]===r.state);
    return {rows:matched.map(x=>({ordinal:x[0],date:x[3],raw:x[3],kind:x[11]==="memo"?"Survey memo":"Deficiency-tag observation",reference:x[2],detail:x[8],association:"Exact historical CCN/state candidate",overlap:"Prior reduced CAH edition excluded; cross-source uniqueness not established"})),status:matched.length?"Qualified historical candidate":"No matching qualified candidate"}
+  }},{id:hospitalNoticeTimelineSource,label:hospitalNoticeTimelineLabel,sha:publicNoticeSource,link:route("public-notices",{state:r.state}),note:"Historical notice dates are not effective terminations; rescissions remain distinct.",async load(){
+   const scope=await loadHospitalNoticeEvidence(r,signal);
+   if(scope.state==="source_unavailable")throw Error("Historical legal notice source unavailable");
+   if(scope.state==="registry_unverified")return {rows:[],status:"Unresolved association; source-native only"};
+   const rows=scope.rows.map(x=>({ordinal:x[0],date:x[1],raw:x[1],kind:hospitalNoticeTimelineKind,
+    reference:String(x[0]),detail:x[4],association:"One verified historical registry and exact typed directory candidate",
+    overlap:"Separate notice source; no link to a QCOR survey or effective termination",href:noticeEditionPath(x,scope.manifest.source.source_sha256)}));
+   return {rows,status:rows.length?"Qualified historical candidate":"No matching qualified candidate"}
   }}]:[])
  ];
  const resolved=await Promise.allSettled(sourceSpecs.map(s=>s.load()));if(epoch!==serial||signal.aborted)return;
@@ -2458,13 +2616,13 @@ async function appendHospitalObservationTimeline(r,signal,epoch,initial={}){
   const spec=sourceSpecs[i],result=resolved[i];
   if(result.status==="rejected"){coverage.push([spec.label,"Unavailable",null,spec.note]);continue}
   const {rows,status}=result.value;coverage.push([spec.label,status,rows.length,spec.note]);
-  for(const x of rows)observations.push({...x,source:spec.id,label:spec.label,sha:spec.sha,href:spec.id==="hpt-enforcement"?route("hpt-enforcement",{state:r.state,case:x.reference}):spec.link})
+  for(const x of rows)observations.push({...x,source:spec.id,label:spec.label,sha:spec.sha,href:x.href??(spec.id==="hpt-enforcement"?route("hpt-enforcement",{state:r.state,case:x.reference}):spec.link)})
  }
  // No summed unique-event count. Stable source ordinal preserves repeated source rows.
  observations.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.source.localeCompare(b.source)||a.ordinal-b.ordinal);
  let state=hospitalTimelineState(initial,r.source);
  const from=field("Observation date from","timeline_from",state.from),to=field("Observation date through","timeline_to",state.to);from.querySelector("input").type="date";to.querySelector("input").type="date";
- const form=add(node("form","filterbar"),field("Timeline source","timeline_source",state.source,[["all","All supported sources"],...sourceSpecs.map(s=>[s.id,s.label])]),field("Observation type","timeline_kind",state.kind,[["all","All observation types"],...hospitalTimelineKinds.map(k=>[k,k])]),field("Date qualification","timeline_dates",state.dates,[["all","All dates"],["known","Qualified dates"],["unknown","Unnormalized / missing dates"]]),from,to,field("Search source reference, row or detail","timeline_q",state.q),node("button",null,"Apply timeline filters"));
+ const form=add(node("form","filterbar"),field("Timeline source","timeline_source",state.source,[["all","All supported sources"],...sourceSpecs.map(s=>[s.id,s.label])]),field("Observation type","timeline_kind",state.kind,[["all","All observation types"],...hospitalTimelineKinds.map(k=>[k,k]),...(r.source==="hospital"?[[hospitalNoticeTimelineKind,hospitalNoticeTimelineKind]]:[])]),field("Date qualification","timeline_dates",state.dates,[["all","All dates"],["known","Qualified dates"],["unknown","Unnormalized / missing dates"]]),from,to,field("Search source reference, row or detail","timeline_q",state.q),node("button",null,"Apply timeline filters"));
  const results=node("div","panel");results.id="hospital-timeline-results";results.setAttribute("aria-live","polite");
  function draw(){
   if(state.error){results.replaceChildren(node("p","notice",state.error));return}
@@ -2474,7 +2632,7 @@ async function appendHospitalObservationTimeline(r,signal,epoch,initial={}){
   const out=button("Export matching timeline observations",()=>csv("facilitysignal-hospital-timeline-"+r.state+"-"+r.ccn+".csv",[["provider_source","reported_state","provider_ccn","source_key","source_sha256","source_ordinal","qualified_date","raw_date","observation_type","source_reference","source_detail","association","overlap_scope"],...matches.map(x=>[r.source,r.state,r.ccn,x.source,x.sha,x.ordinal,x.date,x.raw,x.kind,x.reference,x.detail,x.association,x.overlap])]),"secondary");out.disabled=!matches.length;
   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{state.page--;applyState()},"secondary"));if(page<pages)pager.append(button("Next",()=>{state.page++;applyState()},"secondary"));
   const perSource=sourceSpecs.map((s,i)=>[s.label,coverage[i][2]===null?"Unavailable":coverage[i][1].startsWith("Unresolved association")?"Unresolved association":n(matches.filter(x=>x.source===s.id).length)]);
-  results.replaceChildren(node("p","small","Matching source observations by family; overlapping rows are not additive unique events."),facts(perSource),add(controls(),out),matches.length?table(["Qualified date","Raw date","Source","Source row","Observation type","Source reference","Reported detail","Association","Overlap scope"],matches.slice((page-1)*25,page*25).map(x=>[x.date??"Unnormalized / missing",x.raw,link(x.label,x.href),x.source==="hospital-qcor"?link(String(x.ordinal),route("hospital-finding",{ccn:r.ccn,state:r.state,ordinal:x.ordinal,source:r.source,...hospitalTimelineRouteState(state)})):x.ordinal,x.kind,x.reference,x.detail,x.association,x.overlap])):node("p","notice","No retained observations match these filters. Missing observations are not evidence of compliance."),pager)
+  results.replaceChildren(node("p","small","Matching source observations by family; overlapping rows are not additive unique events."),facts(perSource),add(controls(),out),matches.length?table(["Qualified date","Raw date","Source","Source row","Observation type","Source reference","Reported detail","Association","Overlap scope"],matches.slice((page-1)*25,page*25).map(x=>[x.date??"Unnormalized / missing",x.raw,link(x.label,x.href),x.source==="hospital-qcor"?link(String(x.ordinal),route("hospital-finding",{ccn:r.ccn,state:r.state,ordinal:x.ordinal,source:r.source,...hospitalTimelineRouteState(state)})):x.source===hospitalNoticeTimelineSource?link(String(x.ordinal),x.href):x.ordinal,x.kind,x.reference,x.detail,x.association,x.overlap])):node("p","notice","No retained observations match these filters. Missing observations are not evidence of compliance."),pager)
  }
  function applyState(){
   draw();const {view,p}=parse();
@@ -2483,7 +2641,7 @@ async function appendHospitalObservationTimeline(r,signal,epoch,initial={}){
   if(next!==location.hash)history.pushState(null,"",next);
  }
  form.addEventListener("submit",e=>{e.preventDefault();state=hospitalTimelineState(Object.fromEntries(new FormData(form)),r.source);applyState()});
- sec.replaceChildren(node("h2",null,title),node("p","small","Bounded historical observation timeline: hospital QCOR, EMTALA, price transparency enforcement and enriched CAH where applicable. These are source observations, not a deduplicated event register or current compliance assessment. No confirmed property identity. Other regulatory and registry sources remain in their separate dossiers; date-range filters exclude unnormalized dates."),table(["Source family","Coverage status","Retained candidate observations","Source limitations"],coverage),form,results);draw();sec.dataset.ready="true";
+ sec.replaceChildren(node("h2",null,title),node("p","small","Bounded historical observation timeline: hospital QCOR, EMTALA, price transparency enforcement, enriched CAH and CMS legal notices where applicable. These are source observations, not a deduplicated event register or current compliance assessment. No confirmed property identity. Other regulatory and registry sources remain in their separate dossiers; date-range filters exclude unnormalized dates."),table(["Source family","Coverage status","Retained candidate observations","Source limitations"],coverage),form,results);draw();sec.dataset.ready="true";
 }
 
 
@@ -3578,7 +3736,35 @@ function hospitalBriefHptRows(r,hpt){
   row("Most recent qualified historical action date",latest?.[10]??null,"source date",latest?"reported":state==="retained"?"date_not_reported":state,latest?"source_ordinal:"+latest[0]+";case_id:"+latest[2]:null,latest?route("hpt-enforcement",{state:r.state,case:latest[2]}):href)
  ];
 }
-function hospitalBriefRows(r,qcor,emtala,general,reports,hpt){
+async function loadHospitalNoticeEvidence(r,signal){
+ need(r.source==="hospital"&&r.release===sourcePins.hospital[1],"Unqualified hospital notice identity");
+ let pack;
+ try{pack=await publicNoticeIndex(signal)}catch(e){signal.throwIfAborted();return {state:"source_unavailable",rows:[]}}
+ signal.throwIfAborted();
+ const rows=pack.rows.filter(x=>x[6]==="registry_and_directory_candidate"&&x[8]?.[0]===r.source&&x[8][1]===r.state&&x[8][2]===r.ccn);
+ const manifest=pack.m;
+ if(!rows.length)return {manifest,state:"no_match",rows:[]};
+ try{
+  const {item}=await loadCertification(certificationScopes.hospital[0],r.ccn,signal);
+  signal.throwIfAborted();
+  if(verifiedSavedNoticeRows(r,rows,item))return {manifest,state:"qualified",rows:rows.sort((a,b)=>b[1].localeCompare(a[1])||a[0]-b[0])};
+ }catch(e){signal.throwIfAborted()}
+ return {manifest,state:"registry_unverified",rows:[]};
+}
+function hospitalBriefNoticeRows(r,scope){
+ const section="Historical CMS legal notices",source="FS-181 · CMS historical legal notices";
+ const period=scope?.manifest?.source?.source_capture??"";
+ const href=route("public-notices",{state:r.state});
+ const association="One verified historical registry and exact typed directory candidate; no effective termination, current certification or compliance inference";
+ const make=(metric,value,unit,state,reference,path,note)=>({section,metric,value,unit,state,period,source,sha:publicNoticeSource,association:note,reference,href:path});
+ if(scope?.state==="qualified")return scope.rows.map(row=>make(row[4],row[1],"reported notice date","reported",
+  "source row "+row[0],noticeEditionPath(row,scope.manifest.source.source_sha256),association));
+ const state=scope?.state==="registry_unverified"?"association_unresolved":scope?.state==="no_match"?"no_retained_rows":"source_unavailable";
+ const note=state==="association_unresolved"?"Matched pointer failed independent registry verification; no notice attributed":
+  state==="no_retained_rows"?"No matching row in the pinned notice edition; not a compliance determination":"Notice edition could not be verified; no count inferred";
+ return [make("Historical notice observations",null,"source rows",state,null,href,note)];
+}
+function hospitalBriefRows(r,qcor,emtala,general,reports,hpt,notices){
  need(r.source==="hospital"&&r.release===sourcePins.hospital[1],"Unqualified hospital brief identity");
  const rows=[],put=(section,metric,value,unit,state,period,source,sha,association,reference,href)=>rows.push({section,metric,value,unit,state,period,source,sha,association,reference,href});
  const dossier=nursingBriefHref(r,"facility");
@@ -3600,7 +3786,7 @@ function hospitalBriefRows(r,qcor,emtala,general,reports,hpt){
   const value=general?.row[3][i]??null;
   put("CMS hospital general information",label,value,unit,!general?"source_unavailable":value===""||value==="Not Available"?"not_reported":"reported",hospitalGeneralPin.release,"CMS Hospital General Information · xubh-q36u",hospitalGeneralPin.source,"Exact hospital CCN/state and original source field; reported ownership is not property ownership; edition is not a measurement period",general?String(general.row[0])+":"+general.manifest.source.fields[i].field:label,dossier);
  }
- rows.push(...hospitalBriefHptRows(r,hpt));
+ rows.push(...hospitalBriefHptRows(r,hpt),...hospitalBriefNoticeRows(r,notices));
  const pin=historicalPins.hospital;
  if(!reports?.length)put("Historical cost-report capacity","Selected hospital cost reports",null,"reports",reports===undefined?"source_unavailable":"no_report_in_published_cohort","FY2024 published cohort","CMS hospital cost report",pin.payload,"Exact CCN/state within the published cohort",null,nursingBriefHref(r,"historical-reports"));
  else for(const x of reports){
@@ -3610,11 +3796,11 @@ function hospitalBriefRows(r,qcor,emtala,general,reports,hpt){
  return rows;
 }
 async function loadHospitalBrief(r,signal){
- const [qcor,emtala,general,reports,hpt]=await Promise.allSettled([hospitalQcor(r.ccn,r.state,signal),loadEmtala(r.ccn,r.state,signal),(async()=>{
+ const [qcor,emtala,general,reports,hpt,notices]=await Promise.allSettled([hospitalQcor(r.ccn,r.state,signal),loadEmtala(r.ccn,r.state,signal),(async()=>{
   const manifest=await hospitalGeneralManifest(signal),dirs=await directory("hospital",signal),rows=await hospitalGeneralState(manifest,r.state,signal,dirs),row=rows.find(x=>x[1]===r.ccn);
   need(row,"Exact hospital general record unavailable");return {manifest,row}
- })(),historicalReports("hospital",signal).then(by=>reportRows(by,r)),loadHptForProvider(r,signal)]);
- signal.throwIfAborted();return hospitalBriefRows(r,qcor.value,emtala.value,general.value,reports.value,hpt.value);
+ })(),historicalReports("hospital",signal).then(by=>reportRows(by,r)),loadHptForProvider(r,signal),loadHospitalNoticeEvidence(r,signal)]);
+ signal.throwIfAborted();return hospitalBriefRows(r,qcor.value,emtala.value,general.value,reports.value,hpt.value,notices.value);
 }
 
 
@@ -3635,7 +3821,7 @@ async function hospitalFacilityBrief(p,signal,epoch){
  app.append(link(label,href),pagehead("Discover / due diligence","Hospital evidence brief",r.name+" · "+r.state+" · CMS "+r.ccn),loading);
  const rows=await loadHospitalBrief(r,signal);if(epoch!==serial||signal.aborted)return;
  loading.remove();
- app.append(panel("Evidence and export",node("p","small","QCOR and EMTALA rows may overlap. Tag and memo rows are not distinct inspections or current violations. Price transparency rows are historical actions, not distinct fines, dollar amounts or current compliance. Reported hospital ownership is not property ownership. Fiscal-period beds are not current certified capacity."),add(controls(),button("Download hospital evidence brief CSV",()=>csv("facilitysignal-hospital-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary"),link("Open provider dossier",nursingBriefHref(r,"facility"),"button secondary")),node("p","small","Import directory_ccn and source_reference as text in spreadsheets to preserve leading zeros.")));
+ app.append(panel("Evidence and export",node("p","small","QCOR and EMTALA rows may overlap. Tag and memo rows are not distinct inspections or current violations. Price transparency rows are historical actions, not distinct fines, dollar amounts or current compliance. Legal notices and rescissions are separate dated observations, not proof of an effective termination. Reported hospital ownership is not property ownership. Fiscal-period beds are not current certified capacity."),add(controls(),button("Download hospital evidence brief CSV",()=>csv("facilitysignal-hospital-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary"),link("Open provider dossier",nursingBriefHref(r,"facility"),"button secondary")),node("p","small","Import directory_ccn and source_reference as text in spreadsheets to preserve leading zeros.")));
  for(const section of [...new Set(rows.map(x=>x.section))]){
   const displayRows=rows.filter(x=>x.section===section).map(x=>[x.metric,x.value===null?nursingBriefStates[x.state]:typeof x.value==="number"?n(x.value):x.value,nursingBriefStates[x.state],x.period,x.source,link(x.reference===null?"Open evidence":"Open "+x.reference,x.href)]);
   app.append(panel(section,namedTable("hospital-brief-"+section.toLowerCase().replaceAll(" ","-"),section,["Evidence","Reported value","Evidence status","Edition / period","Source","Drill-down"],displayRows)));
@@ -3647,7 +3833,7 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false){
  const back={...p};delete back.briefs;const href=route("compare",p);
  app.append(link("Back to comparison",route("compare",back)),pagehead("Portfolio / due diligence",mixed?"Combined facility evidence report":"Combined nursing evidence report",mixed?"Selected saved hospital and nursing records, with separate source-backed evidence for each provider.":"Selected saved nursing records, with separate source-backed evidence for each provider."));
  const notice=panel("Evidence scope",node("p","small","Historical source rows are not distinct inspections or current violations. Cycle 1 counts and historical citations are separate. Group membership is reported affiliation, not ownership. Fiscal-period capacity is not current certified capacity. No combined risk score or cross-provider totals."));
- if(mixed)notice.append(node("p","small","Hospital QCOR and EMTALA overlap: do not add their counts. Memo rows are not citations. Price transparency rows are historical actions, not distinct fines or current compliance. CMS quality stars and reported ownership classifications are source literals, not property risk or legal title. This is a scoped evidence brief, not a complete regulatory or financial statement."));
+ if(mixed)notice.append(node("p","small","Hospital QCOR and EMTALA overlap: do not add their counts. Memo rows are not citations. Price transparency rows are historical actions, not distinct fines or current compliance. Legal notices and rescissions do not establish effective termination or current certification. CMS quality stars and reported ownership classifications are source literals, not property risk or legal title. This is a scoped evidence brief, not a complete regulatory or financial statement."));
  const loading=node("p","loading","Checking exact regulatory, affiliation and historical capacity evidence…");app.append(notice,loading);
  const [aff,history,cycles,financial]=details.some(x=>x.saved.source==="nursing")?await Promise.allSettled([chains(signal),historicalReports("nursing",signal),cycleEvidence(signal),snfFinancialReports(signal)]):[];
  const sections=[];

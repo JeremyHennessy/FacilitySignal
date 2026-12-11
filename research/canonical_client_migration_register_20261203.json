@@ -1498,5 +1498,17 @@
     "source_admission_changed": false,
     "azure_writes": 0,
     "next": "Qualify reconciled #650, review authorized main-only dispatch path, execute actual private browser tests and separately qualify public serving; keep #656 restored gate separate."
+  },
+  "clia_660_actual_financial_reconciliation_20261211": {
+    "accepted_main": "581e1d14a7d61e241e856afd175877c33e4afe79",
+    "guard_run": 48772782178,
+    "acceptance_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/660#issuecomment-7620428300",
+    "financial_prior_head": "23970e5d4eb41a0cc51312b5ccbb8eb94732125c",
+    "financial_candidate_js_sha256": "3f4d4269fa0100e356bfd02d697cb051d2e23ba9ee9424f5d2b9ac168dd7f13a",
+    "financial_stage": "reconciled candidate only",
+    "public_serving": false,
+    "native_accepted": false,
+    "next": "renewed exact candidate qualification, trusted main-only private browser dispatch, separate public admission and guarded actual acceptance",
+    "source_holds_unchanged": true
   }
 }
