@@ -1921,6 +1921,48 @@ try:
                 page.get_by_role("link",name="Back to comparison",exact=True).click();ready("compare")
                 assert page.url==mixed_compare_url
                 assert page.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")==original_storage
+
+                # The report accepts the same exact home-care identities as their separate briefs.
+                # Private payloads may be absent in checkout; restored/live must exercise all source families.
+                home_keys=("home-health:MI:239074","hospice:CA:051689","hospice:AK:021500")
+                home_saved=[]
+                for qkey in home_keys:
+                    family,st,ccn=qkey.split(":")
+                    src=json.loads((ROOT/"web/public-directory"/(family+".json")).read_text())
+                    r=next(x for x in src["records"] if x["state"]==st and x["ccn"]==ccn)
+                    home_saved.append({"source":family,"state":st,"ccn":ccn,"name":r["name"],"release":{"home-health":"2026-10-21","hospice":"2026-11-20"}[family]})
+                mixed_with_care="|".join([":".join((hospital["source"],hospital["state"],hospital["ccn"])),*home_keys])
+                page.evaluate("v=>localStorage.setItem('facilitysignal.public.portfolio.v1',v)",json.dumps([hospital,*home_saved]))
+                try:
+                    page.goto(BASE+"#compare?"+urlencode({"records":mixed_with_care}));ready("compare")
+                    page.get_by_role("link",name="Open combined facility evidence report",exact=True).click();ready("compare")
+                    care_url=page.url
+                    assert page.get_by_role("heading",name="Combined facility evidence report",exact=True).count()==1
+                    assert page.get_by_text("Home-health and hospice surveys",exact=False).is_visible()
+                    with page.expect_download() as dl:page.get_by_role("button",name="Download combined evidence CSV",exact=True).click()
+                    with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                        parsed=csv.DictReader(f);assert parsed.fieldnames[-1]=="reported_event_date";new=list(parsed)
+                    assert {x["directory_source"]+":"+x["directory_state"]+":"+x["directory_ccn"] for x in new}==set(mixed_with_care.split("|"))
+                    assert [{k:v for k,v in x.items() if k!="reported_event_date"} for x in new if x["directory_source"]=="hospital"]==mixed_hospital_rows
+                    for pos,qkey in enumerate(home_keys):
+                        family,st,ccn=qkey.split(":")
+                        shown=[x for x in new if (x["directory_source"],x["directory_state"],x["directory_ccn"])==(family,st,ccn)]
+                        assert shown and all(x["provider_resolution"]=="Exact source record" for x in shown)
+                        page.get_by_role("link",name="Open individual home-care evidence brief",exact=True).nth(pos).click();ready("home-care-brief")
+                        with page.expect_download() as dl:page.get_by_role("button",name="Download source-linked regulatory brief",exact=True).click()
+                        with open(dl.value.path(),newline="",encoding="utf-8") as f:individual=list(csv.DictReader(f))
+                        assert len(shown)==len(individual)
+                        for x,y in zip(shown,individual):
+                            assert (x["metric"],x["evidence_state"],x["source_dataset_or_form"],x["source_or_qualified_pack_sha256"],x["source_edition_or_fiscal_period"],x["reported_event_date"],x["source_reference"],x["facilitysignal_url"].split("#",1)[1])==(y["evidence_kind"],y["evidence_status"],y["source_id"],y["source_sha256"],y["source_period_or_capture"],y["reported_event_date"],y["source_reference"],y["evidence_path"][1:])
+                        if hha_present and hospice_present:
+                            assert any(x["evidence_state"]=="exact_historical_group" for x in shown)
+                            assert any(x["evidence_state"]=="exact_historical_registry_observation" for x in shown)
+                        page.go_back();ready("compare");assert page.url==care_url
+                    page.reload();ready("compare");assert page.url==care_url
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    capture("combined-home-care-facility-evidence-report")
+                finally:
+                    page.evaluate("v=>localStorage.setItem('facilitysignal.public.portfolio.v1',v)",original_storage)
                 page.goto(compare_url);ready("compare")
             page.get_by_role("link",name="Back to portfolio",exact=True).click();ready("portfolio")
             assert portfolio.locator('select[name=source]').input_value()=="nursing"
