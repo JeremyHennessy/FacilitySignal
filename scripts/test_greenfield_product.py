@@ -3797,7 +3797,53 @@ try:
                 clia_notice_bridge={"notice":181,"registry_ordinal":12189,"groups":7,"group_rows":2,"no_match_notice":132,
                     "exact_group_csv":True,"history_and_reload":True,"preserves_original_notice_when_source_unavailable":True,
                     "wrong_scope_refused":True,"standalone_registry_pin":True}
-            public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True,"clia_notice_bridge":clia_notice_bridge})
+            clia_registry_chronology=None
+            if width in (390,1440):
+                ed=asource["source"]["registry_source_sha256"]
+                registry_route=lambda key,st,ordinal: "#certification-registry?"+urlencode({"registry":"clia","key":key,"edition":ed,"ordinal":ordinal,"state":st})
+                notices_panel=page.locator("#clia-registry-notices")
+                for key,st,ord_ in (("45D2105383","TX",606952),("33D2042099","NY",422016),("03D2303585","AZ",28021)):
+                    full=registry_route(key,st,ord_)
+                    page.goto(BASE+full);ready("certification-registry")
+                    page.locator("#clia-registry-notices[data-ready=true]").wait_for()
+                    expected=sorted([x for x in pnrows if x[7]==["clia",ord_,key,st] and x[8] is None and x[6]=="clia_registry_candidate"],key=lambda x:x[0])
+                    expected.sort(key=lambda x:x[1],reverse=True)
+                    assert len(expected)==(1 if st=="AZ" else 2)
+                    a=notices_panel.locator("tbody a")
+                    assert a.all_text_contents()==["Open CMS notice row "+str(x[0]) for x in expected]
+                    assert page.locator("#certification-history").get_by_role("link",name="Return to exact reported CLIA survey group",exact=True).count()==0
+                    with page.expect_download() as dl:notices_panel.get_by_role("button",name="Export historical laboratory notices",exact=True).click()
+                    with open(dl.value.path(),newline="",encoding="utf-8") as file:nout=list(csv.DictReader(file))
+                    assert len(nout)==len(expected)
+                    for raw,export in zip(expected,nout,strict=True):
+                        assert list(export.values())==["FS-181",nc,str(raw[0]),raw[1],raw[2],raw[3],raw[4],raw[6],ed,"2026-07-01/2026-09-30",str(ord_),key,notice(raw[0],st)]
+                    if st=="TX":
+                        a.first.scroll_into_view_if_needed();capture("clia-registry-notice-chronology")
+                        assert [x[0] for x in expected]==[239,240] and expected[0][1]==expected[1][1] and expected[0][4]!=expected[1][4]
+                        a.first.press("Enter");ready("public-notices")
+                        assert page.url==BASE+notice(239,st) and page.locator("#public-notice-results tbody tr").count()==1
+                        page.go_back();ready("certification-registry")
+                        page.locator("#clia-registry-notices[data-ready=true]").wait_for()
+                        page.reload();ready("certification-registry")
+                        page.locator("#clia-registry-notices[data-ready=true]").wait_for()
+                        assert notices_panel.locator("tbody tr").count()==2
+                empty=registry_route("02D1002124","AK",11988)
+                page.goto(BASE+empty);ready("certification-registry")
+                page.locator("#clia-registry-notices[data-ready=not_found]").wait_for()
+                assert notices_panel.get_by_role("button").count()==0
+                notices_panel.scroll_into_view_if_needed();capture("clia-registry-no-notice")
+                bad=registry_route("45D2105383","TX",606953)
+                page.goto(BASE+bad);ready("certification-registry")
+                page.locator("#certification-history[data-ready=invalid]").wait_for();assert notices_panel.count()==0
+                nroute="**/web/cms-public-certification-notices/shards/notices.json?*"
+                page.route(nroute,lambda r:r.fulfill(status=200,body="{}"))
+                page.goto(BASE+registry_route("45D2105383","TX",606952));page.reload();ready("certification-registry")
+                page.locator("#clia-registry-notices[data-ready=error]").wait_for()
+                assert page.locator("#certification-history[data-ready=true]").count()==1 and notices_panel.get_by_role("button").count()==0
+                page.unroute(nroute)
+                clia_registry_chronology={"same_date_rows":[239,240],"different_date_rows":[22,128],"no_survey_notice":132,"no_notice_registry_ordinal":11988,
+                    "exact_csv_all_fields":True,"wrong_ordinal_refused":True,"independent_notice_failure":True,"history_and_reload":True}
+            public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True,"clia_notice_bridge":clia_notice_bridge,"clia_registry_chronology":clia_registry_chronology})
             if width in (390,768,1024,1440):
                 nrkey="facilitysignal.public.portfolio.v1"
                 nrprev=page.evaluate("k=>localStorage.getItem(k)",nrkey)
