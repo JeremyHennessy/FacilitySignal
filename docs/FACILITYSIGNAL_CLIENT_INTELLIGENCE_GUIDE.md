@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 11 UTC — home-care release cancelled before sealing; guarded recovery
+
+[#655 candidate evidence](https://github.com/JeremyHennessy/FacilitySignal/pull/655#issuecomment-7607565266) passed the restored data and targeted seven-width journeys. The [exact main guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48697752693) restored and staged the pinned runtime, but its 35-minute prepare budget elapsed during the legacy 1024px browser checks. The seal and Pages artifact steps did not run; deploy and live were skipped. The retained preparation capture is partial, not release evidence. [#654](https://github.com/JeremyHennessy/FacilitySignal/pull/654#issuecomment-7606439608) remains the last accepted production release.
+
+Recovery changes only the bounded prepare allowance to 45 minutes. Keep the identical gates, read-only restore, source pins, browser cases, artifact seal, exact-main check, deploy and ordinary live verification. Reconcile the current main and active workers, then run one corrected guard and inspect all actual results before calling #655 live. [#656](https://github.com/JeremyHennessy/FacilitySignal/pull/656) remains independent draft hospital notice work; checkout CI is not restored or production acceptance. No new acquisition or Azure write; preserve all source holds and the historical 390px HHA paint caveat.
+
 ## December 11 UTC — saved legal notices accepted; standalone home-care brief in qualification
 
 **Live, scoped:** [#654 exact ordinary production acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/654#issuecomment-7606439608) verifies `f490da14041fab8ef688b68fe08e33220ea01d5a` and all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48682307871). Saved-provider notice review preserves the exact already-admitted historical notice rows, distinct same-day notices and rescissions, source-edition links, explicit no-match and portable CSV. Two warm canonical URL forms matched the four pinned assets; 3,084 actual layout checks across seven widths, 91 regulatory checks and 264 legacy cases passed. All 12 target captures match prep; exact live source-row and CSV readback separately completed. Historical notices do not establish current compliance or certification.
