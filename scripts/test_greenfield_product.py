@@ -635,6 +635,7 @@ try:
             s=str(v)
             return "'"+s if s.lstrip().startswith(("=","+","@","-")) else s
         certification_checks=[]
+        survey_registry_checks=[]
         for width in widths:
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -850,6 +851,42 @@ try:
                         page.goto(bad);ready("hha-regulatory")
                         assert page.locator("#hha-regulatory-history[data-ready=invalid]").count()==1
                         assert page.locator("#hha-results").count()==0
+                if width in (390,768,1024,1440) and hospice_present:
+                    # Exact published survey-to-registry ordinal checks, not a new name or address join.
+                    fixtures=[
+                        ("hha-regulatory","MI","239074","63897-H1","2024-08-01","State Agency",hha_m,hha_bytes,28,29,"iqies_hha_registry_candidate",40378),
+                        ("hospice-regulatory","AK","021500","65912-H1","2025-03-13","State Agency",hm,hospice_bytes,29,30,"iqies_hospice_registry_candidate",3159),
+                    ]
+                    for view,st,cc,event,date,authority,manifest,member,aidx,oidx,assoc,ordinal in fixtures:
+                        raw=member("shards/"+st+".json")
+                        assert hashlib.sha256(raw).hexdigest()==manifest["shards"][st]["sha256"]
+                        rows=[r for r in json.loads(raw)["rows"] if (r[1],r[4],r[9],r[10],r[6])==(st,cc,date,event,authority)]
+                        assert rows and all(r[aidx]==assoc and r[oidx]==ordinal for r in rows)
+                        args0=dict(state=st,ccn=cc,event=event,date=date,reporter=authority,edition=manifest["source"]["source_sha256"])
+                        origin="#"+view+"?"+urlencode(args0)
+                        page.goto(BASE+origin);ready(view)
+                        sr=page.locator("#survey-registry-link[data-ready=true]");sr.wait_for()
+                        assert sr.get_by_text(str(ordinal),exact=True).count()==1
+                        assert sr.get_by_text("2026-07-01/2026-09-30",exact=True).count()==1
+                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                        sr.scroll_into_view_if_needed();capture(view+"-matched-registry-link")
+                        sr.get_by_role("link",name="Open matched historical iQIES record",exact=True).press("Enter")
+                        ready("certification-registry")
+                        registry=page.locator("#certification-history[data-ready=true]")
+                        assert registry.locator("#certification-results tbody").first.get_by_text(str(ordinal),exact=True).count()==1
+                        ret=registry.get_by_role("link",name="Return to exact reported survey",exact=True)
+                        ret.wait_for();assert ret.get_attribute("href")==origin
+                        ret.scroll_into_view_if_needed();capture(view+"-matched-survey-return")
+                        ret.press("Enter");ready(view);assert page.url==BASE+origin
+                        page.go_back();ready("certification-registry");ret.wait_for()
+                        page.go_forward();ready(view);assert page.url==BASE+origin
+                        stale_return_checked=width in (390,1440)
+                        if stale_return_checked:
+                            stale="#"+view+"?"+urlencode({**args0,"edition":"0"*64})
+                            page.goto(BASE+"#certification-registry?"+urlencode({"registry":"iqies","key":cc,"return":stale}))
+                            ready("certification-registry")
+                            assert registry.locator("#certification-results").count()==1 and ret.count()==0
+                        survey_registry_checks.append({"width":width,"survey_program":view,"source_registry_ordinal":ordinal,"same_edition_return":True,"stale_return_refused":stale_return_checked})
                 if width==1440:
                     page.goto(BASE+"#hha-regulatory?state="+hha_state+"&q=NO_MATCH_TEST");ready("hha-regulatory")
                     assert page.locator("#hha-results").get_attribute("data-rows")=="0"
@@ -3542,7 +3579,7 @@ try:
             assert page.locator("#public-notice-results").count()==0
             page.unroute(pattern)
             public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True})
-            if width in (390,1440):
+            if width in (390,768,1024,1440):
                 nrkey="facilitysignal.public.portfolio.v1"
                 nrprev=page.evaluate("k=>localStorage.getItem(k)",nrkey)
                 selected_notices=[
@@ -3578,9 +3615,11 @@ try:
                 nr_context_path=saved_notice_link.get_attribute("href")
                 saved_notice_link.press("Enter");ready("public-notices")
                 assert page.url==BASE+nr_context_path and page.locator("#public-notice-results tbody tr").count()==1
+                page.locator("#public-notice-results").scroll_into_view_if_needed();capture("saved-historical-notice-exact-row")
                 back_to_notice=page.get_by_role("link",name="Back to saved notice review",exact=True)
                 assert back_to_notice.get_attribute("href")==nrurl.removeprefix(BASE)
                 back_to_notice.press("Enter");ready("compare");assert page.url==nrurl;review.wait_for()
+                review.scroll_into_view_if_needed();capture("saved-historical-notice-return")
                 page.go_back();ready("public-notices");assert page.url==BASE+nr_context_path
                 page.go_back();ready("compare");assert page.url==nrurl;review.wait_for()
                 if width==1440:
@@ -4468,6 +4507,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
