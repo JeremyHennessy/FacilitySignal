@@ -10,6 +10,102 @@ parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
 HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+# Original source comparison is independent of renderer helpers and exact IDs in the UI.
+HOSPITAL_NOTICE_MANIFEST="ba5a4841dd413564b90a82e3d41377dd16b889e58a75dfcb7430803a47ee5b9a"
+HOSPITAL_NOTICE_REGISTRY="08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d"
+HOSPITAL_NOTICE_EDITION="2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825"
+
+def exact_hospital_notice_rows(state,ccn):
+    base=ROOT/"web"
+    def check(path,digest,size=None):
+        p=(base/path).read_bytes()
+        assert hashlib.sha256(p).hexdigest()==digest and (size is None or len(p)==size),path
+        return json.loads(p)
+    name="cms-public-certification-notices";cert="cms-certification"
+    if not all((base/p/"manifest.json").is_file() for p in (name,cert)):return None
+    n=check(name+"/manifest.json",HOSPITAL_NOTICE_MANIFEST)
+    pin=n["shards"]["notices"];data=check(name+"/shards/notices.json",pin["sha256"],pin["bytes"])
+    assert n["source"]["source_id"]=="FS-181" and n["source"]["source_sha256"]==HOSPITAL_NOTICE_EDITION
+    assert n["source"]["certification_manifest_sha256"]==HOSPITAL_NOTICE_REGISTRY and len(data["rows"])==382
+    assert data["source_sha256"]==HOSPITAL_NOTICE_EDITION
+    cert_manifest=check(cert+"/manifest.json",HOSPITAL_NOTICE_REGISTRY)
+    rows=[x for x in data["rows"] if x[6]=="registry_and_directory_candidate" and x[8]==["hospital",state,ccn]]
+    if rows:
+        bucket="qies-"+str(sum(ccn.encode("ascii"))%128).zfill(3)
+        p=cert_manifest["shards"][bucket]
+        shard=check(cert+"/shards/"+bucket+".json",p["sha256"],p["bytes"])
+        assert len(shard["records"])==p["records"] and shard["registry"]=="qies" and shard["bucket"]==bucket
+        assert shard["source_sha256"]==cert_manifest["sources"]["qies"]["source_sha256"]
+        item=shard["records"][ccn]
+        assert len(item["directory_candidates"])==1 and item["directory_candidates"][0][:3]==["hospital",state,"same_state"]
+        assert item["record"][1]==state and int(item["record"][2])==1
+        assert all(x[3]==state and x[7]==["qies",item["record"][0],ccn,state] for x in rows)
+    return sorted(rows,key=lambda x:(-int(x[1].replace("-","")),x[0]))
+
+def verify_hospital_notice_journey(browser,width):
+    expected=exact_hospital_notice_rows("CA","051331")
+    if expected is None:return None
+    assert sorted(x[0] for x in expected)==[204,210,244]
+    assert exact_hospital_notice_rows("AZ","030094")==[]
+    key={"source":"hospital","state":"CA","ccn":"051331"}
+    ctx=browser.new_context(viewport={"width":width,"height":900},accept_downloads=True,service_workers="block")
+    try:
+        pg=ctx.new_page();errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
+        def ready(view):pg.locator("#content[data-ready="+view+"]").wait_for(timeout=30000)
+        def route(view,params):return BASE+"#"+view+"?"+urlencode(params)
+        def row_link(x):return route("public-notices",{"row":x[0],"state":"CA","edition":HOSPITAL_NOTICE_EDITION})
+        def downloaded(button):
+            with pg.expect_download() as dl:button.click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as f:return list(csv.DictReader(f))
+        pg.goto(route("facility",key),wait_until="domcontentloaded");ready("facility")
+        timeline=pg.locator("#hospital-observation-timeline[data-ready=true]")
+        timeline.locator('select[name="timeline_source"]').select_option("cms-legal-notice")
+        timeline.locator('select[name="timeline_kind"]').select_option("Historical legal notice")
+        timeline.get_by_role("button",name="Apply timeline filters").click()
+        expected_filter=pg.url
+        assert "timeline_source=cms-legal-notice" in expected_filter and "timeline_kind=Historical+legal+notice" in expected_filter
+        assert pg.locator("#hospital-timeline-results tbody tr").count()==3
+        exports=downloaded(timeline.get_by_role("button",name="Export matching timeline observations"))
+        assert [(int(x["source_ordinal"]),x["raw_date"],x["qualified_date"],x["source_detail"]) for x in exports]==[(x[0],x[1],x[1],x[4]) for x in expected]
+        assert all(x["source_key"]=="cms-legal-notice" and x["source_sha256"]==HOSPITAL_NOTICE_EDITION and x["provider_ccn"]=="051331" and x["reported_state"]=="CA" for x in exports)
+        first=next(x for x in expected if x[0]==204)
+        ln=timeline.locator("#hospital-timeline-results").get_by_role("link",name=str(first[0]),exact=True)
+        assert ln.get_attribute("href")==row_link(first).removeprefix(BASE)
+        if width in (390,1440):
+            timeline.locator("#hospital-timeline-results").scroll_into_view_if_needed()
+            pg.screenshot(path=str(OUT/f"{width}-hospital-legal-notice-timeline.png"),animations="disabled")
+        ln.press("Enter");ready("public-notices")
+        assert pg.url==row_link(first) and pg.locator("#public-notice-results tbody tr").count()==1
+        pg.go_back();ready("facility");assert pg.url==expected_filter
+        pg.go_forward();ready("public-notices");assert pg.url==row_link(first)
+        pg.go_back();ready("facility")
+        timeline.locator('input[name="timeline_from"]').fill(first[1])
+        timeline.locator('input[name="timeline_to"]').fill(first[1])
+        timeline.get_by_role("button",name="Apply timeline filters").click()
+        assert [int(x["source_ordinal"]) for x in downloaded(timeline.get_by_role("button",name="Export matching timeline observations"))]==[x[0] for x in expected if x[1]==first[1]]
+        pg.get_by_role("link",name="Open hospital evidence brief",exact=True).press("Enter");ready("hospital-brief")
+        back=pg.url
+        region=pg.get_by_role("region",name="Historical CMS legal notices",exact=True)
+        region.wait_for()
+        brief=downloaded(pg.get_by_role("button",name="Download hospital evidence brief CSV",exact=True))
+        notice=[x for x in brief if x["evidence_section"]=="Historical CMS legal notices"]
+        assert [(x["metric"],x["value"],x["source_reference"],x["facilitysignal_url"]) for x in notice]==[(x[4],x[1],"source row "+str(x[0]),row_link(x)) for x in expected]
+        assert all(x["evidence_state"]=="reported" and x["directory_ccn"]=="051331" and x["source_or_qualified_pack_sha256"]==HOSPITAL_NOTICE_EDITION for x in notice)
+        if width in (390,1440):
+            region.scroll_into_view_if_needed()
+            pg.screenshot(path=str(OUT/f"{width}-hospital-legal-notice-brief.png"),animations="disabled")
+        region.get_by_role("link",name="Open source row 204",exact=True).press("Enter");ready("public-notices")
+        assert pg.url==row_link(first)
+        pg.go_back();ready("hospital-brief");assert pg.url==back
+        pg.goto(route("hospital-brief",{"source":"hospital","state":"AZ","ccn":"030094"}));ready("hospital-brief")
+        empty=[x for x in downloaded(pg.get_by_role("button",name="Download hospital evidence brief CSV",exact=True)) if x["evidence_section"]=="Historical CMS legal notices"]
+        assert len(empty)==1 and empty[0]["evidence_state"]=="no_retained_rows" and not empty[0]["value"]
+        assert not errs,errs
+    finally:ctx.close()
+    return {"width":width,"source_rows":[x[0] for x in expected],"exact_brief_csv":True,
+            "exact_timeline_csv":True,"exact_date_filter":True,"browser_history":True,"explicit_no_match":"AZ:030094"}
+
+
 def check_hospital_hpt_brief(rows,state,ccn):
     """Parse exact published action rows independently of the browser brief."""
     folder=ROOT/"web/cms-hpt-enforcement"
@@ -217,6 +313,7 @@ try:
             if denial_fixture:break
         assert denial_fixture is not None
         regulatory_checks=[]
+        hospital_notice_timeline_checks=[]
         qcorroot=ROOT/"web/cms-qcor-hospital"
         qcorraw=(qcorroot/"manifest.json").read_bytes()
         assert hashlib.sha256(qcorraw).hexdigest()=="abf49ff108e06e7444fe8184d7137586866ee6e8f75e9a91a8f418a8cdfb149d"
@@ -637,6 +734,8 @@ try:
         certification_checks=[]
         survey_registry_checks=[]
         for width in widths:
+            qualified_notices=verify_hospital_notice_journey(b,width)
+            if qualified_notices is not None:hospital_notice_timeline_checks.append(qualified_notices)
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
             page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
             readiness_failures=[]
@@ -3063,6 +3162,7 @@ try:
                 pairs.extend(("hpt-enforcement",str(x[0]),csv_value(x[8])) for x in hptstates.get(state,[]) if x[13]==[[source,state,ccn]])
                 if source=="hospital":
                     pairs.extend(("cah-enriched",str(x[0]),csv_value(x[3])) for x in cahrows if x[1]==ccn and x[4]==state and x[12]=="one_exact_ccn_state_candidate" and x[13]==state)
+                    pairs.extend(("cms-legal-notice",str(x[0]),x[1]) for x in (exact_hospital_notice_rows(state,ccn) or []))
                 return sorted(pairs)
             def timeline_export():
                 with page.expect_download() as dl:timeline_results.get_by_role("button",name="Export matching timeline observations").click()
@@ -4507,6 +4607,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
