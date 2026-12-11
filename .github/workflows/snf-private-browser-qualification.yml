@@ -1,0 +1,102 @@
+name: FacilitySignal isolated SNF financial browser qualification
+# Qualification only; deliberately independent of the public Pages job and
+# of the existing financial delivery workflow. No push/PR trigger.
+on:
+  workflow_dispatch:
+    inputs:
+      expected_main:
+        description: "Exact reviewed main SHA containing the qualification-only code"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-regulatory-pages-deployment
+  cancel-in-progress: false
+jobs:
+  private_browser:
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.sha == inputs.expected_main
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: azure-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require exact trusted main and clean checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_MAIN: ${{ inputs.expected_main }}
+        run: |
+          set -euo pipefail
+          test "$EXPECTED_MAIN" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_MAIN"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$EXPECTED_MAIN"
+          test -z "$(git status --porcelain)"
+          umask 077
+          mkdir "$RUNNER_TEMP/snf-private-qualification"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1 playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Restore existing admitted runtime and stage exact private projection (read only)
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$RUNNER_TEMP/snf-private-qualification"
+          test -d "$work"
+          test -f research/qcor_hha_public_admission_20261204.json
+          release=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;print(load(edition_pin("hha-factual"))["release"])')
+          python -m scripts.regulatory_blob_delivery restore --release "$release" --output "$work/restored" --receipt "$work/restore.json"
+          python -m scripts.build_regulatory_pages_bundle --edition hha-factual --restored "$work/restored" --restore-receipt "$work/restore.json" --out "$work/runtime" --manifest "$work/manifest.json"
+          python -m scripts.stage_snf_financial_runtime_candidate --runtime "$work/runtime" --manifest "$work/manifest.json" --receipt "$work/staging.json"
+      - name: Execute exact private browser and CSV checks without Azure credentials
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$RUNNER_TEMP/snf-private-qualification"
+          test -z "${AZURE_STORAGE_KEY:-}"
+          python -m scripts.qualify_snf_financial_private_browser --runtime "$work/runtime" --staging-receipt "$work/staging.json" --receipt "$work/browser.json"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          work = Path(os.environ["RUNNER_TEMP"]) / "snf-private-qualification"
+          s = json.loads((work / "staging.json").read_bytes())
+          b = json.loads((work / "browser.json").read_bytes())
+          assert set(s) == {"status","receipt_sha256","projection_sha256","bytes","reports","counts","azure_writes","publisher_downloads","public_serving_allowed","native_accepted"}
+          assert set(b) == {"status","projection_sha256","staging_receipt_sha256","widths","checks","public_serving_allowed","native_accepted","azure_writes","publisher_downloads"}
+          assert s["status"] == "PRIVATE_ACTUAL_RUNTIME_CANDIDATE_STAGED"
+          assert b["status"] == "PASS_PRIVATE_SCOPED_BROWSER"
+          assert s["receipt_sha256"] == "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b"
+          assert s["projection_sha256"] == b["projection_sha256"] == "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016"
+          assert s["bytes"] == 1804656 and s["reports"] == 13408
+          assert b["widths"] == [390,1440]
+          assert b["checks"] == ["positive","missing","no_cohort","mismatched_report","disabled_without_pin","exact_historical_period","exact_return","individual_brief","combined_nursing_brief","mixed_brief","source_csv_parity"]
+          for x in (s,b):
+              assert x["public_serving_allowed"] is False and x["native_accepted"] is False
+              assert x["azure_writes"] == x["publisher_downloads"] == 0
+          assert b["staging_receipt_sha256"] == hashlib.sha256((work / "staging.json").read_bytes()).hexdigest()
+          # Reconstruct the artifact from pinned aggregate fields only.
+          out = {"status": b["status"], "commit": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "projection_sha256": b["projection_sha256"], "staging_receipt_sha256": b["staging_receipt_sha256"], "trusted_delivery_receipt_sha256": s["receipt_sha256"], "reports": 13408, "widths": b["widths"], "checks": b["checks"], "azure_writes": 0, "publisher_downloads": 0, "public_serving_allowed": False, "native_accepted": False}
+          with (Path(os.environ["RUNNER_TEMP"]) / "snf-private-browser-aggregate.json").open("x") as f:
+              json.dump(out, f, sort_keys=True)
+          PY
+      - name: Remove isolated runtime and downloaded evidence before artifact handling
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/snf-private-qualification"
+          test ! -e "$RUNNER_TEMP/snf-private-qualification"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snf-private-browser-aggregate-only
+          path: ${{ runner.temp }}/snf-private-browser-aggregate.json
+          if-no-files-found: error
+          retention-days: 30
