@@ -1769,15 +1769,18 @@ function exactHomeRegistryRequest(query,registry,key,manifest){
 }
 function cliaRegistryBookmark(query,key,manifest){
  if(!["edition","ordinal","provider","state","return"].some(k=>query.has(k)))return null;
- const fields=["registry","key","edition","ordinal","state","return"];
+ const fields=["registry","key","edition","ordinal","state"];
+ if(query.has("return"))fields.push("return");
  if(query.size!==fields.length||fields.some(k=>query.getAll(k).length!==1)||query.get("registry")!=="clia"||
     query.get("key")!==key||!cliaSurveyKey(key)||query.get("edition")!==manifest.sources.clia.source_sha256)return false;
- const raw=query.get("ordinal"),origin=query.get("return"),prefix="#clia-regulatory?";
- if(!/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.clia.source_rows||
-    origin.length>512||!origin.startsWith(prefix))return false;
+ const raw=query.get("ordinal"),state=query.get("state"),origin=query.get("return"),prefix="#clia-regulatory?";
+ if(!/^[1-9]\d{0,8}$/.test(raw)||Number(raw)>manifest.sources.clia.source_rows||!baseline.manifest.jurisdictions.includes(state))return false;
+ const row={state,ordinal:Number(raw),edition:query.get("edition")};
+ if(origin===null)return {...row,ref:null};
+ if(origin.length>512||!origin.startsWith(prefix))return false;
  const ref=cliaExactRef(new URLSearchParams(origin.slice(prefix.length)));
- if(!ref||ref.clia!==key||ref.state!==query.get("state")||!baseline.manifest.jurisdictions.includes(ref.state))return false;
- return {ref,ordinal:Number(raw),edition:query.get("edition")}
+ if(!ref||ref.clia!==key||ref.state!==state)return false;
+ return {...row,ref}
 }
 function cliaGroupRegistryOrdinal(rows,ref){
  const ordinal=rows[0]?.[9];
@@ -1825,8 +1828,10 @@ async function certificationResearch(p,signal,epoch){
  const sec=panel("Historical CMS certification & registry evidence",node("p","loading","Checking retained registry source…"));sec.id="certification-history";app.append(sec);
  try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial&&!signal.aborted){
   if(exactClia){
-   const {ref,ordinal,edition}=exactClia;
-   if(!cliaRegistryEvidenceMatches(item,source,ref,ordinal,edition)){invalidExact(sec);return}
+   const {ref,state,ordinal,edition}=exactClia;
+   if(!cliaRegistryEvidenceMatches(item,source,{state},ordinal,edition)){invalidExact(sec);return}
+   // A standalone exact row carries no claimed survey relationship.
+   if(!ref){renderCertification(sec,registry,key,item,source);return}
    const survey=await cliaSurveyManifest(signal);
    if(epoch!==serial||signal.aborted)return;
    if(!Object.hasOwn(survey.shards,ref.state)||survey.source.registry_source_sha256!==edition){invalidExact(sec);return}
@@ -2432,7 +2437,7 @@ function renderPublicNotices(sec,rows,m,r=null,p={}){
  const f=add(node("form","filterbar"),field("Exact source row or qualified registry identifier","pn_q"),field("Notice year","pn_year","all",[["all","All years"],["2025","2025"],["2026","2026"]]),field("Reported jurisdiction","pn_state",p.state||"all",[["all","All jurisdictions"],["missing","Not reported"],...Object.keys(m.summary.jurisdiction_counts).filter(x=>x!=="missing").map(x=>[x,x])]),field("Qualified action","pn_action","all",[["all","All actions"],["unresolved","Unresolved action"],...Object.keys(m.summary.action_counts).map(x=>[x,x])]),field("Candidate association","pn_link","all",[["all","All association states"],...Object.entries(publicNoticeStates)]),node("button",null,"Apply legal notice filters"));
  const detail=node("div","panel");detail.id="public-notice-results";detail.setAttribute("aria-live","polite");let page=1;
  const regLink=x=>x[7]?link(certificationSources[x[7][0]][0]+" · "+x[7][2],route("certification-registry",{registry:x[7][0],key:x[7][2]})):"Identifier withheld / unresolved";
- const detailLink=x=>{const a=link(String(x[0]),route("public-notices",{row:x[0]}));a.setAttribute("aria-label","Open CMS notice row "+x[0]);return a};
+ const detailLink=x=>{const href=x[6]==="clia_registry_candidate"?noticeEditionPath(x,publicNoticeSource):route("public-notices",{row:x[0]});const a=link(String(x[0]),href);a.setAttribute("aria-label","Open CMS notice row "+x[0]);return a};
  const dirLink=x=>x[8]?link(sourceLabel(x[8][0])+" · "+x[8][2],route("facility",{source:x[8][0],state:x[8][1],ccn:x[8][2],return:route("public-notices",{row:x[0]})})):"No qualified directory candidate";
  function draw(){
   const v=new FormData(f),q=String(v.get("pn_q")||"").trim().toUpperCase(),y=v.get("pn_year"),st=v.get("pn_state"),a=v.get("pn_action"),l=v.get("pn_link");
@@ -2449,6 +2454,57 @@ function renderPublicNotices(sec,rows,m,r=null,p={}){
  if(p.row&&p.edition===m.source.source_sha256){const back=verifiedSavedNoticeReturn(p.notice_return,rows[0]);if(back)sec.append(link("Back to saved notice review",back,"button secondary"))}
  if(!p.row)sec.append(f);sec.append(detail,provenance("CMS public certification and termination notices",m.source.source_url));draw();sec.dataset.ready="true"
 }
+function cliaNoticeKey(row,item){
+ if(!row||row[6]!=="clia_registry_candidate"||row[8]!==null||!Array.isArray(row[7])||
+    !item||!Array.isArray(item.record)||!Array.isArray(item.directory_candidates)||item.directory_candidates.length!==0)return null;
+ const [registry,ordinal,clia,state]=row[7];
+ return registry==="clia"&&Number.isSafeInteger(ordinal)&&ordinal>0&&cliaSurveyKey(clia)&&
+    typeof state==="string"&&/^[A-Z]{2}$/.test(state)&&row[3]===state&&item.record[0]===ordinal&&item.record[1]===state?{clia,state,ordinal}:null
+}
+function cliaNoticeGroups(rows,key){
+ const groups=new Map();
+ for(const row of rows){
+  if(row[1]!==key.clia||row[6]!==key.state)continue;
+  const ref=cliaExactRowRef(row);
+  if(!ref)continue;
+  const id=JSON.stringify([ref.event,ref.date]);if(!groups.has(id))groups.set(id,{ref,rows:[]});
+  groups.get(id).rows.push(row)
+ }
+ return [...groups.values()].filter(g=>g.rows.every(x=>cliaExactMatches(x,g.ref)&&x[8]==="clia_registry_candidate"&&x[9]===key.ordinal))
+   .sort((a,b)=>b.ref.date.localeCompare(a.ref.date)||a.ref.event.localeCompare(b.ref.event))
+}
+async function appendCliaNoticeSurveys(app,notice,signal,epoch){
+ const sec=panel("Historical surveys for this laboratory registry record",node("p","loading","Checking the exact historical registry record and retained survey groups…"));
+ sec.id="clia-notice-surveys";app.append(sec);
+ const attach=(status,...children)=>{
+  if(epoch!==serial||signal.aborted)return;
+  sec.replaceChildren(node("h2",null,"Historical surveys for this laboratory registry record"),
+    node("p","small","Both sources point to the same record in a fixed historical registry edition. This does not link a notice to a particular survey or establish current certification, correction, compliance, or a facility or property match."),...children);
+  sec.dataset.ready=status
+ };
+ try{
+  const [,ordinal,clia,state]=notice[7];
+  const {item,source}=await loadCertification("clia",clia,signal);
+  const key=cliaNoticeKey(notice,item);
+  if(epoch!==serial||signal.aborted)return;
+  if(!key||source.source_sha256!==certificationSources.clia[1]||source.period!=="2026-07-01/2026-09-30"){
+   attach("unverified",node("p","notice","The notice’s historical registry pointer could not be verified. The original notice remains available above."));return
+  }
+  const m=await cliaSurveyManifest(signal);
+  const rows=Object.hasOwn(m.shards,state)?await cliaSurveyShard(m,state,signal):[];
+  const groups=cliaNoticeGroups(rows,key);
+  const related=link("Open exact historical laboratory registry record",route("certification-registry",{registry:"clia",key:clia,edition:source.source_sha256,ordinal:String(ordinal),state}),"button secondary");
+  if(!groups.length){
+   attach("not_found",node("p","notice","No qualifying survey groups in the retained survey edition. This is not evidence that no surveys occurred."),related);return
+  }
+  const fields=["notice_source_id","notice_source_sha256","notice_source_ordinal","registry_period","registry_source_sha256","registry_source_ordinal","reported_state","clia_identifier","survey_source_id","survey_source_key","survey_source_sha256","reported_survey_date","survey_event","retained_group_observations","evidence_path"];
+  const values=groups.map(({ref,rows})=>["FS-181",publicNoticeSource,notice[0],source.period,source.source_sha256,ordinal,state,clia,m.source.source_id,m.source.source_key,ref.edition,ref.date,ref.event,rows.length,route("clia-regulatory",ref)]);
+  const actions=add(controls(),related,button("Export historical laboratory survey groups",()=>csv("facilitysignal-clia-notice-"+notice[0]+"-surveys.csv",[fields,...values]),"secondary"));
+  attach("true",node("p","small",n(groups.length)+" exact survey keys share this registry record; these are not distinct inspection counts."),actions,
+    namedTable("clia-notice-survey-groups","Retained survey groups for the exact historical laboratory registry record",["Reported survey date","Source-scoped event","Retained observations","Exact evidence"],groups.map(({ref,rows})=>[ref.date,ref.event,n(rows.length),link("Open "+ref.event+" · "+ref.date,route("clia-regulatory",ref))])),
+    provenance("CMS historical CLIA survey source",m.source.source_url))
+ }catch(e){attach("error",node("p","notice","Verified historical survey evidence is unavailable. The original notice remains available above."))}
+}
 function publicNoticeUnavailable(sec){sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice","Verified historical legal notices unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
 async function publicNoticeResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical regulatory notices","CMS legal notice research","Search qualified historical notices separately from the certification registry. Notice dates are not effective termination dates."),panel("Related research",link("CMS certification registry research",route("certification-registry"),"button secondary")));
@@ -2460,6 +2516,7 @@ async function publicNoticeResearch(p,signal,epoch){
    sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice",p.edition!==undefined&&p.edition!==m.source.source_sha256?"This link points to a different CMS notice edition. Row numbers are edition-specific.":"This link does not identify one retained CMS notice row or a valid jurisdiction."),link("View all historical legal notices",route("public-notices"),"button secondary"));sec.dataset.ready="invalid";return
   }
   renderPublicNotices(sec,scoped,m,null,query.getAll("notice_return").length>1?{...p,notice_return:undefined}:p);
+  if(p.row&&p.edition===publicNoticeSource&&p.state===scoped[0]?.[3]&&scoped[0]?.[6]==="clia_registry_candidate")await appendCliaNoticeSurveys(app,scoped[0],signal,epoch);
  }catch(e){if(epoch===serial&&!signal.aborted)publicNoticeUnavailable(sec)}
 }
 async function appendPublicNotices(r,signal,epoch){

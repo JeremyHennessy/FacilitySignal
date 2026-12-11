@@ -3725,7 +3725,79 @@ try:
             assert page.locator("#public-notice-history[data-ready=error]").count()==1
             assert page.locator("#public-notice-results").count()==0
             page.unroute(pattern)
-            public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True})
+            clia_notice_bridge=None
+            if width in (390,1440):
+                nc=pnmanifest["source"]["source_sha256"]
+                notice=lambda row,st,ed=nc: "#public-notices?"+urlencode({"row":row,"state":st,"edition":ed})
+                cpath=notice(181,"AK")
+                page.goto(BASE+"#public-notices");page.reload();ready("public-notices")
+                pn=page.locator("#public-notice-history[data-ready=true]")
+                pn.locator('input[name=pn_q]').fill("181")
+                pn.get_by_role("button",name="Apply legal notice filters").click()
+                a=pn.get_by_role("link",name="Open CMS notice row 181",exact=True)
+                assert a.get_attribute("href")==cpath
+                a.press("Enter");ready("public-notices")
+                assert page.url==BASE+cpath
+                assert page.locator("#public-notice-results tbody tr").count()==1
+                review=page.locator("#clia-notice-surveys[data-ready=true]")
+                asource=json.loads((ROOT/"web/cms-qcor-clia/manifest.json").read_text())
+                raw=json.loads((ROOT/"web/cms-qcor-clia/shards/AK.json").read_text())["rows"]
+                expected={}
+                for x in raw:
+                    if x[1]=="02D1087950" and x[6]=="AK" and x[8:10]==["clia_registry_candidate",12189]:
+                        expected[x[2],x[3]]=expected.get((x[2],x[3]),0)+1
+                assert len(expected)==7 and expected["ZP0S11","2026-10-02"]==2
+                assert review.locator("tbody tr").count()==len(expected)
+                assert review.get_by_text("a particular survey",exact=False).count()==1
+                review.locator(".table-scroll").scroll_into_view_if_needed();capture("clia-notice-bridge")
+                with page.expect_download() as dl:review.get_by_role("button",name="Export historical laboratory survey groups",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:rows=list(csv.DictReader(file))
+                assert len(rows)==len(expected)
+                assert {(x["survey_event"],x["reported_survey_date"]):int(x["retained_group_observations"]) for x in rows}==expected
+                for x in rows:
+                    assert (x["notice_source_id"],x["notice_source_sha256"],x["notice_source_ordinal"],x["registry_source_ordinal"],x["reported_state"],x["clia_identifier"],x["survey_source_key"])==("FS-181",nc,"181","12189","AK","02D1087950","cms-qcor-clia-2567")
+                    assert x["registry_source_sha256"]==asource["source"]["registry_source_sha256"] and x["survey_source_sha256"]==asource["source"]["source_sha256"]
+                event=review.get_by_role("link",name="Open ZP0S11 · 2026-10-02",exact=True)
+                assert event.get_attribute("href")==next(x["evidence_path"] for x in rows if x["survey_event"]=="ZP0S11")
+                event.press("Enter");ready("clia-regulatory")
+                assert page.locator("#clia-results tbody tr").count()==2
+                page.go_back();ready("public-notices")
+                assert page.url==BASE+cpath and review.locator("tbody tr").count()==7
+                page.reload();ready("public-notices");assert review.locator("tbody tr").count()==7
+                reg=review.get_by_role("link",name="Open exact historical laboratory registry record",exact=True)
+                exact_registry={"registry":"clia","key":"02D1087950","edition":asource["source"]["registry_source_sha256"],"ordinal":"12189","state":"AK"}
+                reg_path="#certification-registry?"+urlencode(exact_registry)
+                assert reg.get_attribute("href")==reg_path
+                reg.press("Enter");ready("certification-registry")
+                registry=page.locator("#certification-history[data-ready=true]")
+                registry.wait_for()
+                assert page.url==BASE+reg_path and registry.count()==1
+                assert registry.get_by_role("link",name="Return to exact reported CLIA survey group",exact=True).count()==0
+                page.reload();ready("certification-registry");registry.wait_for()
+                page.go_back();ready("public-notices");assert page.url==BASE+cpath
+                for altered in (dict(exact_registry,ordinal="12190"),dict(exact_registry,state="LA"),dict(exact_registry,edition="0"*64)):
+                    bad_url=BASE+"#certification-registry?"+urlencode(altered)
+                    page.goto(bad_url);page.reload();ready("certification-registry")
+                    page.locator("#certification-history[data-ready=invalid]").wait_for()
+                    assert page.url==bad_url
+                page.goto(BASE+notice(132,"AZ"));ready("public-notices")
+                assert page.locator("#public-notice-results tbody tr").count()==1
+                assert page.locator("#clia-notice-surveys[data-ready=not_found]").count()==1
+                page.locator("#clia-notice-surveys").scroll_into_view_if_needed();capture("clia-notice-no-match")
+                for loc in (notice(181,"LA"),notice(181,"AK","0"*64),cpath+"&row=181"):
+                    page.goto(BASE+loc);ready("public-notices")
+                    assert page.locator("#public-notice-history[data-ready=invalid]").count()==1
+                    assert page.locator("#clia-notice-surveys").count()==0
+                pat="**/web/cms-qcor-clia/shards/AK.json?*"
+                page.route(pat,lambda route:route.fulfill(status=200,body="{}"))
+                page.goto(BASE+cpath);page.reload();ready("public-notices")
+                assert page.locator("#public-notice-results tbody tr").count()==1
+                assert page.locator("#clia-notice-surveys[data-ready=error]").count()==1
+                page.unroute(pat)
+                clia_notice_bridge={"notice":181,"registry_ordinal":12189,"groups":7,"group_rows":2,"no_match_notice":132,
+                    "exact_group_csv":True,"history_and_reload":True,"preserves_original_notice_when_source_unavailable":True,
+                    "wrong_scope_refused":True,"standalone_registry_pin":True}
+            public_notice_checks.append({"width":width,"csv_parity":True,"candidate_dossier":True,"clia_separate":True,"pagination":True,"empty_and_corrupt_rejected":True,"clia_notice_bridge":clia_notice_bridge})
             if width in (390,768,1024,1440):
                 nrkey="facilitysignal.public.portfolio.v1"
                 nrprev=page.evaluate("k=>localStorage.getItem(k)",nrkey)
