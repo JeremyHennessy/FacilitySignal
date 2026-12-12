@@ -1,0 +1,139 @@
+name: FacilitySignal targeted release completion observer
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/observe-full-product-live.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facilitysignal-instrumented-full-live
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'diagnostic/vha-national-catalog-readiness-20261204'
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [canonical-suffix, legacy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2714ef6b2020f49721bff409049e14ce74686826
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: regulatory-pages-preparation-evidence
+          run-id: 48367095716
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/suffix-prepared
+      - run: python -m pip install openpyxl==3.1.5 playwright==1.51.0
+      - name: Verify original deployment, test blobs and regulatory manifests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 2714ef6b2020f49721bff409049e14ce74686826
+          test "$(git hash-object scripts/test_greenfield_product.py)" = 0c7e884a900c49d9954e22ccf4daf7925d082eb7
+          test "$(git hash-object scripts/verify_pages_live_visual.py)" = 9984dde0abef59f830cd2d57afa5e69852fa08b7
+          MANIFEST=$(find "$RUNNER_TEMP/suffix-prepared" -name regulatory-pages-manifest.json -type f)
+          test -n "$MANIFEST"
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = ad9a0c10d8a945dc1de7ce03eff1ac19590bbd4e8b4b226a870283a52864ea2e
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 49ab5350d733ca24ebb86d442edf199dcbf567b23bc70fc379d75b5e3e170421
+      - run: python -m playwright install --with-deps chromium
+      - name: Observe the interrupted and unvisited canonical widths only
+        if: matrix.lane == 'canonical-suffix'
+        run: |
+          python - <<'PY'
+          import ast, hashlib, sys
+          from pathlib import Path
+          path=Path("scripts/test_greenfield_product.py").resolve()
+          raw=path.read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="0c7e884a900c49d9954e22ccf4daf7925d082eb7"
+          src=raw.decode()
+          original=ast.parse(src)
+          def one(before,after):
+              global src
+              assert src.count(before)==1,before
+              src=src.replace(before,after)
+          one("        widths=(390,768,1024,1440,1920,2560,3440)","        widths=(1920,2560,3440)")
+          setup='            page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))'
+          one(setup,setup+'''
+                      from collections import Counter, deque
+                      from urllib.parse import urlsplit
+                      status_counts=Counter()
+                      recent_failures=deque(maxlen=48)
+                      pending={}
+                      def urlpath(url):
+                          u=urlsplit(url)
+                          return u.path if u.hostname=="jeremyhennessy.github.io" else "[non-project]"
+                      def catalog_request(request):
+                          pending[request]=urlpath(request.url)
+                      def catalog_finish(request):
+                          pending.pop(request,None)
+                      def catalog_failed(request):
+                          recent_failures.append({"path":urlpath(request.url),"failure":request.failure})
+                          pending.pop(request,None)
+                      def catalog_response(response):
+                          status_counts[response.status]+=1
+                          if response.status>=400:
+                              recent_failures.append({"path":urlpath(response.url),"status":response.status})
+                      page.on("request",catalog_request)
+                      page.on("requestfinished",catalog_finish)
+                      page.on("requestfailed",catalog_failed)
+                      page.on("response",catalog_response)''')
+          waiting="""                page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)"""
+          one(waiting,"                try:\n"+"    "+waiting+'''
+                          except Exception:
+                              fragment=urlsplit(page.url).fragment
+                              if not re.fullmatch(r"[A-Za-z0-9_?&=%-]{1,200}",fragment):
+                                  fragment="[redacted]"
+                              receipt={"width":width,"expected_ready":view,"route":fragment,
+                                       "statuses":dict(status_counts),
+                                       "pending":list(pending.values())[:48],"failures":list(recent_failures),
+                                       "browser_error_count":len(errors)}
+                              try:
+                                  receipt["main"]=page.locator("main").evaluate_all("els=>els.map(e=>({ready:e.dataset.ready||null,hasError:!!e.querySelector('.error')}))")
+                              except Exception:
+                                  receipt["main"]=None
+                              (OUT/f"suffix-timeout-{width}.json").write_text(json.dumps(receipt,indent=2))
+                              print("SUFFIX_TIMEOUT",json.dumps(receipt),flush=True)
+                              raise''')
+          close='            assert not errors,errors\n            ctx.close()'
+          one(close,'''            assert not errors,errors
+                      (OUT/f"suffix-width-{width}.json").write_text(json.dumps({"width":width,"status":"PASS","statuses":dict(status_counts),"observed_failures":list(recent_failures),"pending_count":len(pending)},indent=2))
+                      ctx.close()''')
+          parsed=ast.parse(src)
+          def assertions(tree):
+              return [ast.dump(n,include_attributes=False) for n in ast.walk(tree) if isinstance(n,ast.Assert)]
+          assert assertions(parsed)==assertions(original),"an original assertion changed"
+          def waits(tree):
+              return sorted(ast.dump(n,include_attributes=False) for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=="wait_for")
+          assert waits(parsed)==waits(original),"an original wait changed"
+          sys.argv=[str(path),"--live"]
+          exec(compile(src,str(path),"exec"),{"__name__":"__main__","__file__":str(path)})
+          PY
+      - name: Observe the original unvisited legacy browser suite without edits
+        if: matrix.lane == 'legacy'
+        run: python scripts/verify_pages_live_visual.py
+      - name: Reverify the same deployment marker and regulatory manifest pins
+        if: always()
+        run: |
+          set -euo pipefail
+          MANIFEST=$(find "$RUNNER_TEMP/suffix-prepared" -name regulatory-pages-manifest.json -type f)
+          test -n "$MANIFEST"
+          test "$(sha256sum "$MANIFEST" | cut -d' ' -f1)" = ad9a0c10d8a945dc1de7ce03eff1ac19590bbd4e8b4b226a870283a52864ea2e
+          python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 49ab5350d733ca24ebb86d442edf199dcbf567b23bc70fc379d75b5e3e170421
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-release-observer-${{ matrix.lane }}
+          path: |
+            ${{ runner.temp }}/greenfield-product-live/
+            ${{ runner.temp }}/pages-live-visual-evidence/
+          retention-days: 14
+          if-no-files-found: error
