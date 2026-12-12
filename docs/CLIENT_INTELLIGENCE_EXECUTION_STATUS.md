@@ -6,6 +6,8 @@ A separate public-evidence candidate makes the existing exact OPO dossier useful
 
 Full-population checks used the unchanged FS-021 manifest and shard: 917 observations, 263 exact groups across 58 reported OPO keys, every key with more than one group, no more than ten groups per key. HI `12P001` is a four-group browser oracle independently reconstructed from source bytes. This is staged, not production. Require the exact seven-width candidate and restored tests, ordinary/UTM warm parity, inspection of the actual captures and remaining release gates. Accepted public baseline: `b03ec1736483eaea2c461ffabc594d0fa2b35d0b`, guard `48865416757`; #650's owner-only inactive-public qualification stays reserved. No dispatch, main change or hourly schedule change.
 
+**Candidate review, December 12:** The first restored Chromium suite passed its original contracts at all seven widths, but direct inspection of the 390px image showed that the event identifiers and evidence counts were clipped until horizontal scrolling. The revised draft restricts wrapping and compact sizing to this exact OPO timeline below 800px; it validates all three previous-event link bounds and zero overflow in the timeline, as well as the unchanged original source, CSV, history and refusal checks. Require exact new checkout/restored screenshots and actual visual review. The earlier candidate evidence remains historical, not a pass for the revised commit. No production or reserved financial changes.
+
 
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 

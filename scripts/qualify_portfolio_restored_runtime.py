@@ -402,10 +402,11 @@ OPO_TIMELINE_BASE_ASSETS={
     "product/client.css":"be6f9d69d30b2964eeec32eab18b8c7d682ab0f323e60596331d1ac22a0414e1",
 }
 OPO_TIMELINE_ASSETS={
-    "product/index.html":"44a6551b367c2b2fa7f3f9997e0af66b1e3cd3d7dc9f86ae5922cdcdc529c5de",
+    "product/index.html":"45807292eca74c90bd30ec92422e7c0f39a23b2faaeb3651eacf9d6fdb180586",
     "product/product.js":"e7e5f9de2e058c7cae81910ffb119bcc9cd468d94e8037680dc3be657311014b",
+    "product/client.css":"aed8451959d9f2d93030437eab2c7af56efbe99e46772e4c8c7ecb4d5104f1ce",
 }
-OPO_TIMELINE_TEST_BLOB="bc2f1d479416876452f79b5207073d854b09189c"
+OPO_TIMELINE_TEST_BLOB="c786e801f33f1bcf7bd4543149afb5e8c01b789b"
 
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False, hospital_notice=False, clia_exact_group=False, clia_registry_round_trip=False, clia_notice_bridge=False, clia_registry_notice_chronology=False, home_care_combined=False, portable=False, snf_financial_inactive=False, opo_survey_timeline=False):
@@ -1199,8 +1200,9 @@ def main():
                     require(check["rows"]==917 and check["groups"]==4
                             and check["csv_parity"] is True
                             and check["exact_back_forward_reload"] is True
-                            and check["closure_refusals"]==3,
-                            "exact OPO timeline records, original source CSV and keyboard history")
+                            and check["closure_refusals"]==3
+                            and check["narrow_timeline_fits"] is (True if width<=800 else None),
+                            "exact OPO timeline records, source CSV, visible links and keyboard history")
                     # Exact same-width inspection is still required before release.
                     name=f"{width}-opo-exact-timeline.png"
                     pixels=(report.parent/name).read_bytes()

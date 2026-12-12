@@ -66,3 +66,13 @@
  #clia-registry-notices .table-scroll th:first-child{width:31%}
  #clia-registry-notices .table-scroll th:nth-child(2){width:39%}
 }
+
+/* Keep exact OPO event links and evidence counts visible without horizontal scrolling. */
+@media(max-width:800px){
+ #opo-exact-timeline .table-scroll table{min-width:0;table-layout:fixed}
+ #opo-exact-timeline .table-scroll th,#opo-exact-timeline .table-scroll td{white-space:normal;overflow-wrap:anywhere;padding:8px 5px;font-size:.8rem}
+ #opo-exact-timeline .table-scroll th:first-child{width:27%}
+ #opo-exact-timeline .table-scroll th:nth-child(2){width:33%}
+ #opo-exact-timeline .table-scroll th:nth-child(3){width:15%}
+ #opo-exact-timeline .table-scroll th:nth-child(4){width:11%}
+}

@@ -62,6 +62,14 @@ def verify_opo_timeline(browser, width, base, root, output):
             ]
         assert timeline.get_by_role("region", name="Exact OPO survey timeline", exact=True).get_attribute("tabindex") == "0"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+        narrow_fit = None
+        if width <= 800:
+            narrow_fit = timeline.get_by_role("region", name="Exact OPO survey timeline").evaluate("""el => {
+              const b = el.getBoundingClientRect(), links = [...el.querySelectorAll("tbody a")];
+              return el.scrollWidth <= el.clientWidth + 1 && links.length === 3 && links.every(a =>
+                [...a.getClientRects()].every(r => r.width > 0 && r.left >= b.left - 1 && r.right <= b.right + 1));
+            }""")
+            assert narrow_fit, "Exact survey links or counts clipped at narrow width"
         assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == ["4", "5", "6"]
         timeline.scroll_into_view_if_needed()
         page.screenshot(path=str(Path(output)/f"{width}-opo-exact-timeline.png"), animations="disabled")
@@ -94,7 +102,7 @@ def verify_opo_timeline(browser, width, base, root, output):
             assert page.locator("#opo-exact-timeline").count() == 0
         assert not errors, errors
         return {"width": width, "rows": len(rows), "groups": len(order), "csv_parity": True,
-                "exact_back_forward_reload": True, "closure_refusals": 3}
+                "exact_back_forward_reload": True, "closure_refusals": 3, "narrow_timeline_fits": narrow_fit}
     finally:
         ctx.close()
 
