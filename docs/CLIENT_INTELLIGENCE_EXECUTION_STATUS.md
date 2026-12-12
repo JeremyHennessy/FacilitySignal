@@ -1,5 +1,12 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 12 UTC — exact OPO survey chronology candidate only
+
+A separate public-evidence candidate makes the existing exact OPO dossier useful for historical sequence review. On an already verified exact state/CCN/event/date/edition, it groups only the same qualified historical registry ordinal and shows each retained exact survey date, observation count, memo count and non-memo tag-row count. Older groups open their own exact source views; the 12-column group summary CSV preserves the source edition, capture and original row ordinals. The existing observation-level CSV, registry return and browser-local bookmarks are unchanged. Neither summary counts nor historical associations establish current compliance, corrections, physical identity or a nationwide history. No source re-admission, provider request, Azure write or private payload.
+
+Full-population checks used the unchanged FS-021 manifest and shard: 917 observations, 263 exact groups across 58 reported OPO keys, every key with more than one group, no more than ten groups per key. HI `12P001` is a four-group browser oracle independently reconstructed from source bytes. This is staged, not production. Require the exact seven-width candidate and restored tests, ordinary/UTM warm parity, inspection of the actual captures and remaining release gates. Accepted public baseline: `b03ec1736483eaea2c461ffabc594d0fa2b35d0b`, guard `48865416757`; #650's owner-only inactive-public qualification stays reserved. No dispatch, main change or hourly schedule change.
+
+
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 
 **Live, scoped:** [#664 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/664#issuecomment-7632063706) for exact main `b9e1fc1e1ce61801f17653338aaf8c2e77ea3878`; all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48843373315) passed. Anonymous read-only report and 18-column public export, no saved portfolio data, exact directory-epoch and stale-link refusal, Back and reload all checked. Ordinary/tracked warm assets, 3,186 layouts at seven widths, 91 regulatory, 264 legacy and eight profiles, and the two exact reviewed captures passed. All 3,722 existing regulatory files are byte-identical to #662. No private data in the public package.
