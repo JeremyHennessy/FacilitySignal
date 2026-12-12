@@ -2388,7 +2388,48 @@ function renderOpo(sec,m,rows,p={}){
   }
   sec.append(f)
  }
- sec.append(detail,provenance("CMS OPO 2567 structured workbook",m.source.source_url));draw();sec.dataset.ready="true"
+ sec.append(detail);if(survey)sec.append(opoTimelinePanel(p.editionRows,survey,m.source.source_capture));
+ sec.append(provenance("CMS OPO 2567 structured workbook",m.source.source_url));draw();sec.dataset.ready="true"
+}
+function opoTimelineGroups(allRows,survey){
+ const anchor=allRows.find(x=>opoSurveyMatches(x,survey));
+ if(!anchor)return [];
+ const groups=new Map();
+ for(const x of allRows){
+  if(x[6]!==survey.state||x[1]!==survey.ccn||x[8]!==anchor[8])continue;
+  const ref=opoSurveyRowRef(x);if(!ref||ref.edition!==survey.edition)continue;
+  const key=opoBookmarkKey(ref);
+  if(!groups.has(key))groups.set(key,{ref,ordinals:[],memoRows:0,nonMemoRows:0});
+  const g=groups.get(key);g.ordinals.push(x[0]);if(x[5]==="memo")g.memoRows++;else if(x[5]==="nonmemo_tag")g.nonMemoRows++
+ }
+ return [...groups.values()].sort((a,b)=>b.ref.date.localeCompare(a.ref.date)||a.ref.event.localeCompare(b.ref.event))
+}
+const opoTimelineCsvFields=["source_id","source_sha256","source_capture","reported_state","reported_ccn","reported_event_id","reported_survey_date","source_observation_count","memo_row_count","nonmemo_tag_row_count","source_ordinals","selected_exact_survey"];
+function opoTimelineRows(groups,survey,capture){
+ const active=opoBookmarkKey(survey);
+ return groups.map(g=>["FS-021",g.ref.edition,capture,g.ref.state,g.ref.ccn,g.ref.event,g.ref.date,g.ordinals.length,g.memoRows,g.nonMemoRows,g.ordinals.join(";"),opoBookmarkKey(g.ref)===active?"yes":"no"])
+}
+function opoTimelinePanel(allRows,survey,capture){
+ const groups=opoTimelineGroups(allRows,survey),active=opoBookmarkKey(survey);
+ const sec=node("section","panel");sec.id="opo-exact-timeline";sec.setAttribute("aria-labelledby","opo-timeline-heading");
+ const heading=node("h3",null,"Survey timeline for this reported OPO");heading.id="opo-timeline-heading";sec.append(heading);
+ if(!groups.length){sec.append(node("p","notice","No exact survey history could be verified. No broader history was substituted."));return sec}
+ sec.append(node("p","small",n(groups.length)+" retained survey groups for this reported OPO CCN and jurisdiction in the same CMS edition. Counts refer to source rows, not distinct deficiencies, corrections or current compliance."));
+ const out=button("Export this OPO survey timeline",()=>csv("facilitysignal-opo-survey-timeline.csv",[opoTimelineCsvFields,...opoTimelineRows(groups,survey,capture)]),"secondary");
+ const count=(label,value)=>{
+  const caption=node("span","opo-timeline-count-label",label);caption.setAttribute("aria-hidden","true");
+  return add(node("span"),caption,node("span","opo-timeline-count-value",n(value)))
+ };
+ const grid=table(["Reported survey date","Exact reported survey","Source observations","Memo rows","Non-memo tag rows"],groups.map(g=>[
+  g.ref.date,opoBookmarkKey(g.ref)===active?node("span",null,g.ref.event+" (current survey)"):link("Open survey "+g.ref.event,route("opo-regulatory",g.ref)),
+  count("Source rows",g.ordinals.length),count("Memo rows",g.memoRows),count("Non-memo tag rows",g.nonMemoRows)
+ ]));grid.setAttribute("role","region");grid.setAttribute("aria-label","Exact OPO survey timeline");grid.tabIndex=0;
+ // Explicit table roles preserve structure when phone styles lay the same cells out as a grid.
+ for(const [selector,role] of [["table","table"],["thead,tbody","rowgroup"],["tr","row"],["th","columnheader"],["td","cell"]]){
+  for(const item of grid.querySelectorAll(selector))item.setAttribute("role",role)
+ }
+ for(const header of grid.querySelectorAll("th"))header.scope="col";
+ sec.append(add(controls(),out),grid);return sec
 }
 function opoUnavailable(sec){sec.replaceChildren(node("h2",null,opoTitle),node("p","notice","Verified historical OPO observations unavailable. No compliance or property association inferred."));sec.dataset.ready="error"}
 function opoSurveyInvalid(sec){sec.replaceChildren(node("h2",null,"Exact OPO survey unavailable"),node("p","notice","No retained OPO observations match this complete reported survey key and edition. No broader lookup was substituted."),link("Search all historical OPO observations",route("opo-regulatory"),"button secondary"));sec.dataset.ready="invalid"}
@@ -2402,7 +2443,7 @@ async function opoResearch(p,signal,epoch){
   if(exactSurvey){
    const group=rows.filter(x=>opoSurveyMatches(x,exactSurvey));
    if(!group.length){opoSurveyInvalid(sec);return}
-   renderOpo(sec,m,group,{exactSurvey});return
+   renderOpo(sec,m,group,{exactSurvey,editionRows:rows});return
   }
   need(!p.state||Object.hasOwn(m.summary.reported_state_counts,p.state),"Invalid OPO jurisdiction");need(!p.ccn||opoProvider(p.ccn),"Invalid OPO source CCN");renderOpo(sec,m,rows,p)
  }catch(e){if(epoch===serial&&!signal.aborted)opoUnavailable(sec)}

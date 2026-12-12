@@ -10,6 +10,117 @@ parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
 HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+OPO_TIMELINE_HEADERS = [
+    "source_id", "source_sha256", "source_capture", "reported_state", "reported_ccn",
+    "reported_event_id", "reported_survey_date", "source_observation_count",
+    "memo_row_count", "nonmemo_tag_row_count", "source_ordinals", "selected_exact_survey",
+]
+
+
+def verify_opo_timeline(browser, width, base, root, output):
+    """Check a sealed exact group, complete local timeline, source export and refusals."""
+    folder = Path(root) / "web" / "cms-qcor-opo"
+    manifest_bytes = (folder / "manifest.json").read_bytes()
+    assert hashlib.sha256(manifest_bytes).hexdigest() == "b72d9c8849219baeda87b2afeabc70f1ec2102e87d04e5398c75300844b6ec7a"
+    manifest = json.loads(manifest_bytes)
+    payload = (folder / "shards" / "observations.json").read_bytes()
+    pin = manifest["shards"]["observations"]
+    assert len(payload) == pin["bytes"] and hashlib.sha256(payload).hexdigest() == pin["sha256"]
+    rows = json.loads(payload)["rows"]
+    version = manifest["source"]["source_sha256"]
+    capture = manifest["source"]["source_capture"]
+    assert len(rows) == 917 and json.loads(payload)["source_sha256"] == version
+    matches = {}
+    for x in rows:
+        if [x[6], x[1], x[7], x[8]] == ["HI", "12P001", "qualified_postal_code", 8505]:
+            matches.setdefault((x[2], x[3]), []).append(x)
+    order = sorted(matches, key=lambda k: (-int(k[1].replace("-", "")), k[0]))
+    assert order == [("233731-H1", "2026-07-01"), ("7UXV11", "2018-05-25"), ("560I11", "2014-04-23"), ("YQV011", "2010-06-23")]
+
+    def url(event, date, **override):
+        fields = dict(state="HI", ccn="12P001", event=event, date=date, edition=version)
+        return base + "#opo-regulatory?" + urlencode({**fields, **override})
+
+    first, second = order[:2]
+    ctx = browser.new_context(viewport={"width": width, "height": 900}, accept_downloads=True)
+    try:
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        normal = page.locator("#opo-history[data-ready=true]")
+        timeline = normal.locator("#opo-exact-timeline")
+        page.goto(url(*first), wait_until="domcontentloaded")
+        expect(timeline).to_be_visible(timeout=30000)
+        rows_dom = timeline.locator("tbody tr")
+        assert rows_dom.count() == 4
+        for i, (event, date) in enumerate(order):
+            expected_rows = matches[(event, date)]
+            label = event + " (current survey)" if i == 0 else "Open survey " + event
+            row = rows_dom.nth(i)
+            assert row.locator("td").all_text_contents()[:2] == [date, label]
+            assert row.locator(".opo-timeline-count-value").all_text_contents() == [
+                str(len(expected_rows)), str(sum(x[5] == "memo" for x in expected_rows)),
+                str(sum(x[5] == "nonmemo_tag" for x in expected_rows)),
+            ]
+        assert timeline.get_by_role("region", name="Exact OPO survey timeline", exact=True).get_attribute("tabindex") == "0"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+        narrow_fit = None
+        if width <= 800:
+            narrow_fit = timeline.get_by_role("region", name="Exact OPO survey timeline").evaluate("""el => {
+              const b = el.getBoundingClientRect(), links = [...el.querySelectorAll("tbody a")];
+              return el.scrollWidth <= el.clientWidth + 1 && links.length === 3 && links.every(a =>
+                [...a.getClientRects()].every(r => r.width > 0 && r.left >= b.left - 1 && r.right <= b.right + 1));
+            }""")
+            assert narrow_fit, "Exact survey links or counts clipped at narrow width"
+        phone_counts = None
+        semantic = timeline.get_by_role("table")
+        assert semantic.get_by_role("columnheader").count() == 5
+        if width <= 540:
+            for row in rows_dom.all():
+                captions = row.locator(".opo-timeline-count-label")
+                assert captions.all_text_contents() == ["Source rows", "Memo rows", "Non-memo tag rows"]
+                assert all(caption.is_visible() for caption in captions.all())
+            phone_counts = True
+        else:
+            assert timeline.locator(".opo-timeline-count-label:visible").count() == 0
+        assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == ["4", "5", "6"]
+        timeline.scroll_into_view_if_needed()
+        page.screenshot(path=str(Path(output)/f"{width}-opo-exact-timeline.png"), animations="disabled")
+        with page.expect_download() as dl:
+            timeline.get_by_role("button", name="Export this OPO survey timeline", exact=True).click()
+        assert dl.value.suggested_filename == "facilitysignal-opo-survey-timeline.csv"
+        with open(dl.value.path(), newline="", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            assert next(reader) == OPO_TIMELINE_HEADERS
+            expected = []
+            for event, date in order:
+                group = matches[(event, date)]
+                expected.append(["FS-021", version, capture, "HI", "12P001", event, date, str(len(group)),
+                    str(sum(x[5] == "memo" for x in group)), str(sum(x[5] == "nonmemo_tag" for x in group)),
+                    ";".join(str(x[0]) for x in group), "yes" if (event, date) == first else "no"])
+            assert list(reader) == expected
+        timeline.get_by_role("link", name="Open survey " + second[0], exact=True).press("Enter")
+        expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
+        assert page.url == url(*second)
+        assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == [str(x[0]) for x in matches[second]]
+        page.go_back()
+        expect(timeline.get_by_text(first[0] + " (current survey)", exact=True)).to_be_visible()
+        page.go_forward()
+        expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
+        page.reload()
+        expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
+        for refused in [url(*first, state="FL"), url(*first, edition="0"*64), url(*first)+"&event=OTHER"]:
+            page.goto(refused)
+            expect(page.locator("#opo-history[data-ready=invalid]")).to_be_visible()
+            assert page.locator("#opo-exact-timeline").count() == 0
+        assert not errors, errors
+        return {"width": width, "rows": len(rows), "groups": len(order), "csv_parity": True,
+                "exact_back_forward_reload": True, "closure_refusals": 3, "narrow_timeline_fits": narrow_fit,
+                "phone_count_labels_visible": phone_counts}
+    finally:
+        ctx.close()
+
+
 # Original source comparison is independent of renderer helpers and exact IDs in the UI.
 HOSPITAL_NOTICE_MANIFEST="ba5a4841dd413564b90a82e3d41377dd16b889e58a75dfcb7430803a47ee5b9a"
 HOSPITAL_NOTICE_REGISTRY="08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d"
@@ -684,6 +795,7 @@ try:
         opokey=oporows[0][1]
         opoexpected=[x for x in oporows if x[1]==opokey]
         opo_checks=[]
+        opo_timeline_checks=[]
         # Verify the CLIA candidate directly from all exact pinned state files.
         cliaroot=ROOT/"web/cms-qcor-clia"
         cliaraw=(cliaroot/"manifest.json").read_bytes()
@@ -781,6 +893,8 @@ try:
         certification_checks=[]
         survey_registry_checks=[]
         for width in widths:
+            if (ROOT/'web/cms-qcor-opo/manifest.json').is_file():
+                opo_timeline_checks.append(verify_opo_timeline(b,width,BASE,ROOT,OUT))
             qualified_notices=verify_hospital_notice_journey(b,width)
             if qualified_notices is not None:hospital_notice_timeline_checks.append(qualified_notices)
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
@@ -4955,6 +5069,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"opo_timeline_checks":opo_timeline_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
