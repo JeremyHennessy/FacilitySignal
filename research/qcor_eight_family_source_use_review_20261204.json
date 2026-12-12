@@ -2081,5 +2081,281 @@
     "new_public_admitted_observations": 0,
     "azure_writes": 0,
     "publisher_downloads": 0
+  },
+  "corf_reduced_event_grain_and_four_edition_receipt_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "526385bd23901d18a1e40ad6b0306cceb7ca68bb",
+    "stage": "EXISTING_ADMITTED_REDUCED_CORF_FULL_POPULATION_REPLAY_AND_FOUR_PRIVATE_EDITION_RECEIPT_JOIN",
+    "corf": {
+      "source_id": "FS-030",
+      "manifest_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+      "source_sha256": "aa9157fb1c59901ab6a38c41aced4fe79a2093a6b238cb9715f7538904184239",
+      "shards_verified": 26,
+      "totals": {
+        "rows": 1104,
+        "providers": 118,
+        "groups": 156,
+        "days": 154,
+        "multi_event_days": 2,
+        "memo_only": 73,
+        "nonmemo_only": 3,
+        "mixed": 80,
+        "memo": 259,
+        "nonmemo": 845,
+        "bytes": 54228
+      },
+      "date_range": [
+        "2018-01-15",
+        "2026-10-07"
+      ],
+      "unique_ordinals": 1104,
+      "ordinal_range": [
+        2,
+        1105
+      ],
+      "batch_results": [
+        {
+          "shards": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "07",
+            "08"
+          ],
+          "rows": 260,
+          "providers": 24,
+          "groups": 31,
+          "days": 31,
+          "multi_event_days": 0,
+          "memo_only": 10,
+          "nonmemo_only": 0,
+          "mixed": 21,
+          "memo": 56,
+          "nonmemo": 204,
+          "bytes": 12836
+        },
+        {
+          "shards": [
+            "10",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "rows": 292,
+          "providers": 27,
+          "groups": 41,
+          "days": 40,
+          "multi_event_days": 1,
+          "memo_only": 22,
+          "nonmemo_only": 2,
+          "mixed": 17,
+          "memo": 65,
+          "nonmemo": 227,
+          "bytes": 14116
+        },
+        {
+          "shards": [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          "rows": 376,
+          "providers": 42,
+          "groups": 54,
+          "days": 54,
+          "multi_event_days": 0,
+          "memo_only": 26,
+          "nonmemo_only": 1,
+          "mixed": 27,
+          "memo": 88,
+          "nonmemo": 288,
+          "bytes": 18272
+        },
+        {
+          "shards": [
+            "27",
+            "28",
+            "29",
+            "30",
+            "31"
+          ],
+          "rows": 176,
+          "providers": 25,
+          "groups": 30,
+          "days": 29,
+          "multi_event_days": 1,
+          "memo_only": 15,
+          "nonmemo_only": 0,
+          "mixed": 15,
+          "memo": 50,
+          "nonmemo": 126,
+          "bytes": 9004
+        }
+      ],
+      "ordinal_ranges_by_batch": [
+        "189-236,612-665,677-692,783-791,809-834,839-848,870-883,1013-1025,1027-1096",
+        "10-70,90-93,132-187,237-242,301-302,304-309,324-332,345-351,381-389,473-498,505-541,693-724,902-938",
+        "2-9,71-89,94-104,188,243-300,303,310-320,333,337-338,352-380,390-397,400-410,450-472,499-504,542-611,725-744,750-773,792,808,884-901,939-947,953-954,960-965,986-1012,1097-1105",
+        "105-131,321-323,334-336,339-344,398-399,411-449,666-676,745-749,774-782,793-807,835-838,849-869,948-952,955-959,966-985,1026"
+      ],
+      "method": "Read all 26 populated exact-main shards and validate byte lengths, ASCII, source and format metadata, row counts, provider counts, provider bucket sum of character codes modulo 32, no directory candidates, positive integer source ordinals, event and ISO date, row-kind values. Group by provider/event/date. Independently replay exact ordinal range unions; every integer 2 through 1105 occurs exactly once. Initial oversized call exceeded tool limit; copied hexadecimal mask produced false overlaps and was discarded after direct lookup; decimal range replay passed. Initial register update script used wrong delivery property and stopped before write; corrected. No fresh SHA256 recomputation."
+    },
+    "four_family_receipt_join": {
+      "receipts": [
+        {
+          "path": "research/qcor_four_remaining_private_archive_receipt_20261204.json",
+          "blob": "525963b55f16c0329698ef1f12c141a746dec12e",
+          "workflow": 47373632352
+        },
+        {
+          "path": "research/qcor_four_remaining_native_pack_receipt_20261204.json",
+          "blob": "bd708a885b1446fd928222dd8d74bde9e7c4c14c",
+          "workflow": 47399100914
+        },
+        {
+          "path": "research/qcor_four_remaining_private_delivery_receipt_20261204.json",
+          "blob": "fac9c45828551216b8b383de6b99bcc827d3ad7a",
+          "workflow": 47409199250
+        }
+      ],
+      "private_delivery_release": "594a06b12594dc38ce4e916511e59ad410b69860d61d98c0aab36fd2335df3cc",
+      "results": {
+        "fqhc": {
+          "source_id": "FS-027",
+          "public_reduced_rows": 875,
+          "private_rows": 880,
+          "prior_multiset_overlap": 875,
+          "additional_private_occurrences": 5,
+          "same_ordinal_tuple_matches": 409,
+          "prior_occurrences_not_matched_at_same_ordinal": 466,
+          "unknown_survey_type": 26,
+          "registry_partition": {
+            "iqies_registry_candidate": 879,
+            "no_iqies_candidate": 1
+          },
+          "private_manifest_sha256": "96c191e187219c95f8e90b31e558f9d5690ea5e9cf6e44503436d4ae3b2e974e",
+          "private_zip_sha256": "fe6f66425561ab9eed0d05d45e36280da5dc57959f136f77a4a636a1c8dd7bfb",
+          "checks": {
+            "prior_population_matches_current_manifest": true,
+            "all_prior_occurrences_overlap": true,
+            "new_population_arithmetic": true,
+            "archive_native_source_hash": true,
+            "archive_native_projection_hash": true,
+            "archive_native_population": true,
+            "archive_native_unknown_type": true,
+            "native_delivery_manifest": true,
+            "registry_partition": true
+          },
+          "stage": "VERIFIED_PRIVATE_33_PACK_HELD"
+        },
+        "xray": {
+          "source_id": "FS-028",
+          "public_reduced_rows": 751,
+          "private_rows": 753,
+          "prior_multiset_overlap": 751,
+          "additional_private_occurrences": 2,
+          "same_ordinal_tuple_matches": 487,
+          "prior_occurrences_not_matched_at_same_ordinal": 264,
+          "unknown_survey_type": 27,
+          "registry_partition": {
+            "iqies_registry_candidate": 743,
+            "no_iqies_candidate": 10
+          },
+          "private_manifest_sha256": "73fb480b9b57ca2931149d1c18542089e26208fc7c855b2d9e7a4ed7b9402f8b",
+          "private_zip_sha256": "763ed694615df5a872aa897fd8cce88977bf2012892d20eba918498bad455794",
+          "checks": {
+            "prior_population_matches_current_manifest": true,
+            "all_prior_occurrences_overlap": true,
+            "new_population_arithmetic": true,
+            "archive_native_source_hash": true,
+            "archive_native_projection_hash": true,
+            "archive_native_population": true,
+            "archive_native_unknown_type": true,
+            "native_delivery_manifest": true,
+            "registry_partition": true
+          },
+          "stage": "VERIFIED_PRIVATE_33_PACK_HELD"
+        },
+        "prtf": {
+          "source_id": "FS-029",
+          "public_reduced_rows": 3458,
+          "private_rows": 3467,
+          "prior_multiset_overlap": 3458,
+          "additional_private_occurrences": 9,
+          "same_ordinal_tuple_matches": 1185,
+          "prior_occurrences_not_matched_at_same_ordinal": 2273,
+          "unknown_survey_type": 330,
+          "registry_partition": {
+            "iqies_registry_candidate": 3467
+          },
+          "private_manifest_sha256": "bbaaaae1737ea266c1b91d5470429f717267133609abd715b97431a9ec199b5b",
+          "private_zip_sha256": "708a9c479a6dad3dca7bae897dc5ee9449454e285561077aabe9be459961cabf",
+          "checks": {
+            "prior_population_matches_current_manifest": true,
+            "all_prior_occurrences_overlap": true,
+            "new_population_arithmetic": true,
+            "archive_native_source_hash": true,
+            "archive_native_projection_hash": true,
+            "archive_native_population": true,
+            "archive_native_unknown_type": true,
+            "native_delivery_manifest": true,
+            "registry_partition": true
+          },
+          "stage": "VERIFIED_PRIVATE_33_PACK_HELD"
+        },
+        "corf": {
+          "source_id": "FS-030",
+          "public_reduced_rows": 1104,
+          "private_rows": 1104,
+          "prior_multiset_overlap": 1104,
+          "additional_private_occurrences": 0,
+          "same_ordinal_tuple_matches": 1104,
+          "prior_occurrences_not_matched_at_same_ordinal": 0,
+          "unknown_survey_type": 29,
+          "registry_partition": {
+            "iqies_registry_candidate": 1104
+          },
+          "private_manifest_sha256": "3742a479dec3b7e7f24995f7101a99ee4342dcb781bcd11693bf0a00e2b514a2",
+          "private_zip_sha256": "be6edec2bdf95d8bb0b1261a2bfb56cb66dcfa44cde8bcc0b504eb51cc6ec2fc",
+          "checks": {
+            "prior_population_matches_current_manifest": true,
+            "all_prior_occurrences_overlap": true,
+            "new_population_arithmetic": true,
+            "archive_native_source_hash": true,
+            "archive_native_projection_hash": true,
+            "archive_native_population": true,
+            "archive_native_unknown_type": true,
+            "native_delivery_manifest": true,
+            "registry_partition": true
+          },
+          "stage": "VERIFIED_PRIVATE_33_PACK_HELD"
+        }
+      },
+      "total_public_reduced_rows": 6188,
+      "total_private_rows": 6204,
+      "additional_private_occurrences": 16,
+      "prior_occurrences_not_matched_at_same_ordinal": 3003,
+      "interpretation": "Recorded earlier independent multiset comparisons and matching receipt pins, not fresh private payload inspection. Never migrate ordinal-only bookmarks between editions. Preserve source hash and ordinal and qualify relationships separately. All four private admissions remain HOLD."
+    },
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "next": "After reserved finance, reuse exact-event navigation for CORF without facility association inference; qualify source-specific authority for all four richer editions; no automatic ordinal migration."
   }
 }
