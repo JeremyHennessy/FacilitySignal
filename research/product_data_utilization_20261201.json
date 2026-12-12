@@ -7925,5 +7925,1988 @@
     },
     "holds_unchanged": true,
     "next_pr": 621
+  },
+  "nursing_original_field_publisher_semantics_20261208": {
+    "stage": "EXACT_RECOVERY_RECORDED_OFFLINE_NOT_ADMITTED_PUBLISHER_SEMANTICS_REVIEWED",
+    "reviewed_main": "10392e2f80201a174ec7157460c979ddd679f68b",
+    "guard": {
+      "run": 48113842293,
+      "state_at_observation": "prepare in progress; main held"
+    },
+    "prior_accepted_recovery": "ce311f4d7e0a6578ec6e792d534804cef1762f5a",
+    "candidate": {
+      "pr": 617,
+      "reviewed_head": "15834dcbab292d351eda3a8da146de872a92508c",
+      "verification_run": 48116741246,
+      "verification_result": "success",
+      "receipt_path": "research/nursing_archive_member_readback_20261208.json",
+      "receipt_git_blob": "79d7fe719a91a754a987ecd85bad6e28192b005e",
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "edition": "2026-10-28",
+      "rows": 619069,
+      "omitted_field_pairs_reconciled_offline": 24,
+      "admitted_new_pairs": 0,
+      "verified_shards_offline": 415
+    },
+    "publisher_evidence": {
+      "health": {
+        "url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw?conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B0%5D%5Bvalue%5D=335513",
+        "observed_edition": "2026-10-28",
+        "rows": 418682,
+        "columns": 24,
+        "access": "public"
+      },
+      "fire": {
+        "url": "https://data.cms.gov/provider-data/dataset/ifjz-ge4w",
+        "observed_edition": "2026-10-28",
+        "rows": 200387,
+        "columns": 24,
+        "access": "public"
+      },
+      "dictionary": {
+        "url": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+        "observed_text_editions": [
+          "October 2026",
+          "November 2026"
+        ],
+        "tables": [
+          6,
+          7,
+          15,
+          16
+        ],
+        "footnote_29": "CMS-reported risk-based survey",
+        "effective_change": "202609",
+        "render_limit": "PDF screenshot endpoint rendered older June 2026 footer and lacked new footnote; October and November indexed text independently agree. Do not claim exact dictionary PDF byte pin or current screenshot parity."
+      },
+      "program": {
+        "url": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/policy-memos/policy-memos-states-cms-locations/revised-nursing-home-risk-based-survey-national-implementation",
+        "memo": "QSO-26-14-NH REVISED",
+        "posted": "2026-09-29"
+      },
+      "topic": "https://data.cms.gov/provider-data/topics/nursing-homes/",
+      "reuse": "https://data.cms.gov/about",
+      "reuse_scope": "CMS government public-data reuse and attribution guidance supports public dataset-specific structured fields; no government endorsement; no blanket clearance of eight private families or unreviewed content."
+    },
+    "field_contract": {
+      "inspection_cycle": "Edition-relative reported cycle; standard cycles sequential, complaint cycles annual; coincident standard/complaint assigned standard cycle. Not event ID or inferred rating.",
+      "standard_complaint_infection_flags": "Independent source Y/N on a citation occurrence; overlap allowed; not number of complaints, infections or inspections.",
+      "idr_iidr": "Reported informal/independent informal dispute resolution status at source edition, not current status, appeal result or rating treatment.",
+      "fire_tag_version": "Source version of citation tag; New is version boundary, not new finding; fire safety citations are not used in health inspection rating.",
+      "health_survey_footnote": {
+        "literal": "29",
+        "meaning": "CMS-reported risk-based survey",
+        "rows": 194,
+        "blank_rows": 418488,
+        "blank_meaning": "not supplied; do not infer standard or non-RBS",
+        "limits": "Citation row count, not unique surveys or facilities; not present eligibility, verified lower risk or rating."
+      },
+      "address_zip_location": "Historical publisher location text, preserve leading zero; not physical property ownership or geocoding.",
+      "processing_date": "Source retrieval date, not survey, release or remediation date."
+    },
+    "independent_receipt_arithmetic": {
+      "health": {
+        "rows": 418682,
+        "standard_Y": 317950,
+        "complaint_Y": 129397,
+        "infection_control_Y": 708,
+        "all_five_flag_totals_match": true,
+        "combination_total_matches": true
+      },
+      "fire": {
+        "rows": 200387,
+        "standard_Y": 198884,
+        "complaint_Y": 1579,
+        "infection_control_Y": 0,
+        "all_five_flag_totals_match": true,
+        "combination_total_matches": true
+      }
+    },
+    "limits": [
+      "Reviewed committed aggregate receipt and independently recomputed its arithmetic; did not download or reprocess source archive or private sidecar this run.",
+      "No raw values in this register, no Azure write, no new publication, no runtime change. Eight separate family holds remain. New successor commit requires CI."
+    ],
+    "next": "After exact-main guard closes, reconcile #617 expected head and source reuse/field privacy qualification. Stage bounded immutable companion in existing authorized Azure path with source and full independent readback, then native dossier/filter/CSV exact row identity and actual acceptance. Keep raw footnote literal and explicit blank; any semantic label must preserve edition context. No repeated direct CSV 403.",
+    "overall": "OPEN"
+  },
+  "nursing_archive_candidate_main_reconciliation_20261208": {
+    "stage": "OFFLINE_RECOVERY_CANDIDATE_RECONCILED_NOT_ADMITTED",
+    "previous_head": "4d602bf8de84a530faca037ba7c707c909094efc",
+    "reviewed_main": "a40b4066a1afece374def2199aca4628d2e8f299",
+    "prior_accepted_recovery": "ce311f4d7e0a6578ec6e792d534804cef1762f5a",
+    "active_guard": {
+      "run": 48141104940,
+      "state_at_observation": "qualify success; prepare browser qualification in progress"
+    },
+    "prior_candidate_runs": [
+      48130854836,
+      48130854748,
+      48130854923
+    ],
+    "preserved_register_keys": [
+      "nursing_portfolio_enforcement_candidate_20261208",
+      "nursing_original_field_publisher_semantics_20261208"
+    ],
+    "source_scope": "Original recovery and risk-based survey bridge; no raw data, new admission, Azure write or product change.",
+    "qualification": "Current previous head has no exact-head workflow run observed; successor requires CI and original byte reprocessing before admission.",
+    "overall": "OPEN"
+  },
+  "nursing_original_field_stage_overlay_20261208": {
+    "stage": "FIELD_LEVEL_OFFLINE_RECOVERY_RECEIPT_RECONCILED_NOT_ADMITTED",
+    "reviewed_candidate": "18d9491254aa2fe4678186432c2aa9df58c0205f",
+    "exact_candidate_ci": {
+      "run": 48143952740,
+      "job": 147752729472,
+      "conclusion": "success"
+    },
+    "receipt": {
+      "path": "research/nursing_archive_member_readback_20261208.json",
+      "git_blob": "79d7fe719a91a754a987ecd85bad6e28192b005e",
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "indicator_manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "context_sidecar_sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+    },
+    "field_pairs": 24,
+    "indicator_pairs": 12,
+    "context_pairs": 12,
+    "source_observations": 619069,
+    "original_field_cells": 7428828,
+    "blank_cells": 418488,
+    "nonblank_cells": 7010340,
+    "fields": [
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 3,
+        "field": "Provider Address",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_directory_literal",
+        "native_target": "dossier source address and exact export",
+        "prohibition": "not a verified physical site or historical occupancy",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 4,
+        "field": "City/Town",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_directory_literal",
+        "native_target": "dossier source geography and exact export",
+        "prohibition": "no geocoding or municipal-boundary inference",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 6,
+        "field": "ZIP Code",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_directory_literal",
+        "native_target": "dossier source geography and exact export",
+        "prohibition": "no coordinate or property inference",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 8,
+        "field": "Survey Footnote",
+        "source_observations": 418682,
+        "blank_observations": 418488,
+        "nonblank_observations": 194,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "sparse_original_ordinals_and_explicit_blank",
+        "native_target": "dated health finding detail and exact export",
+        "prohibition": "blank is not proof of non-RBS; verify exact dictionary bytes before code interpretation",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 17,
+        "field": "Inspection Cycle",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "finding filter, timeline context and exact export",
+        "prohibition": "not a stable event ID or comparable elapsed-time interval",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 18,
+        "field": "Standard Deficiency",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "independent finding filter and exact export",
+        "prohibition": "not exclusive of other inspection indicators",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 19,
+        "field": "Complaint Deficiency",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "independent finding filter and exact export",
+        "prohibition": "not unique complaint count",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 20,
+        "field": "Infection Control Inspection Deficiency",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "independent finding filter and exact export",
+        "prohibition": "not an infection count or current condition",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 21,
+        "field": "Citation under IDR",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "dated finding dispute context and exact export",
+        "prohibition": "not final adjudication, correction or present status",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 22,
+        "field": "Citation under IIDR",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "dated finding dispute context and exact export",
+        "prohibition": "not final adjudication, correction or present status",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 23,
+        "field": "Location",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_directory_text_composition",
+        "native_target": "source context and exact export",
+        "prohibition": "do not reconstruct from current directory or infer a building",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "health_citations",
+        "source": "nursing-health",
+        "dataset": "r5ix-sfxw",
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "edition": "2026-10-28",
+        "source_column_1_based": 24,
+        "field": "Processing Date",
+        "source_observations": 418682,
+        "blank_observations": 0,
+        "nonblank_observations": 418682,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_constant",
+        "native_target": "source edition provenance and exact export",
+        "prohibition": "not inspection, correction or application retrieval date",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 3,
+        "field": "Provider Address",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_directory_literal",
+        "native_target": "dossier source address and exact export",
+        "prohibition": "not a verified physical site or historical occupancy",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 4,
+        "field": "City/Town",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_directory_literal",
+        "native_target": "dossier source geography and exact export",
+        "prohibition": "no geocoding or municipal-boundary inference",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 6,
+        "field": "ZIP Code",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_directory_literal",
+        "native_target": "dossier source geography and exact export",
+        "prohibition": "no coordinate or property inference",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 12,
+        "field": "Tag Version",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_constant",
+        "native_target": "fire finding version context and exact export",
+        "prohibition": "do not map old and new tag text by tag number alone",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 17,
+        "field": "Inspection Cycle",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "finding filter, timeline context and exact export",
+        "prohibition": "not a stable event ID or comparable elapsed-time interval",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 18,
+        "field": "Standard Deficiency",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "independent finding filter and exact export",
+        "prohibition": "not exclusive of other inspection indicators",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 19,
+        "field": "Complaint Deficiency",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "independent finding filter and exact export",
+        "prohibition": "not unique complaint count",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 20,
+        "field": "Infection Control Inspection Deficiency",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "independent finding filter and exact export",
+        "prohibition": "not an infection count or current condition",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 21,
+        "field": "Citation under IDR",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "dated finding dispute context and exact export",
+        "prohibition": "not final adjudication, correction or present status",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 22,
+        "field": "Citation under IIDR",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "ordinal_plus_literal_companion",
+        "native_target": "dated finding dispute context and exact export",
+        "prohibition": "not final adjudication, correction or present status",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 23,
+        "field": "Location",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_directory_text_composition",
+        "native_target": "source context and exact export",
+        "prohibition": "do not reconstruct from current directory or infer a building",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      },
+      {
+        "family": "fire_citations",
+        "source": "nursing-fire",
+        "dataset": "ifjz-ge4w",
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "edition": "2026-10-28",
+        "source_column_1_based": 24,
+        "field": "Processing Date",
+        "source_observations": 200387,
+        "blank_observations": 0,
+        "nonblank_observations": 200387,
+        "recovery_stage": "RECORDED_EXACT_OFFLINE_READBACK_NOT_ADMITTED",
+        "offline_representation": "edition_pinned_exact_constant",
+        "native_target": "source edition provenance and exact export",
+        "prohibition": "not inspection, correction or application retrieval date",
+        "azure_delivery": "NOT_VERIFIED",
+        "public_admission": "NOT_ADMITTED",
+        "native": "NOT_INTEGRATED",
+        "actual_acceptance": "NOT_ACCEPTED"
+      }
+    ],
+    "limits": [
+      "Receipt-level reconciliation of exact source pins, column ordinals, populations and missingness; not independent reprocessing of raw source bytes in this run.",
+      "Do not promote offline field values to published data before explicit field-use and immutable authorized delivery/readback gates. All eight unrelated private-family holds remain.",
+      "Field counts are occurrences, not unique inspections, providers, complaints or risks."
+    ],
+    "next": "Qualify exact field use, verify immutable authorized source and companion delivery/readback, then native dossier/filter/bookmark/CSV using exact source ordinals. Preserve historical blocked entries as historical evidence.",
+    "overall": "OPEN"
+  },
+  "nursing_original_indicator_exact_manifest_gate_20261208": {
+    "stage": "EXACT_COMPANION_MANIFEST_PIN_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "00c05f854dcfb6ef02f795f1838adf859e898116",
+    "reviewed_candidate": "e2600daceae04ef17bf218872eb574eb079c0221",
+    "prior_ci": {
+      "run": 48154240390,
+      "conclusion": "success"
+    },
+    "active_guard": {
+      "run": 48164274075,
+      "stage": "qualify success; prepare restored-runtime browser qualification active"
+    },
+    "companion_manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+    "receipt_path": "research/nursing_archive_member_readback_20261208.json",
+    "scope": "The independent ordinal verifier previously returned its manifest digest without requiring the exact expected companion digest. Non-pinned manifest metadata or re-encoding was not rejected on that basis alone. Require the already recorded immutable October companion manifest before parsing, without changing producer, source rows, scope or existing row/shard checks.",
+    "test": "Synthetic valid pinned manifest plus rejection of semantically identical re-encoding and changed publication flag; successor CI pending.",
+    "publisher_context": {
+      "october_health_url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw?conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B0%5D%5Bvalue%5D=335513",
+      "october_health_rows": 418682,
+      "december_health_url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw?ccn=395430&date=2024-08-27",
+      "december_health_rows": 418221,
+      "comparison": "Newer edition is separate; do not use it to replace the exact October bytes. CMS public-data reuse guidance does not override internal admission gates."
+    },
+    "limits": "No new source acquisition, raw-byte reprocessing, Azure writes, publication or native change. No independent full-runtime test here. All eight separate family holds remain.",
+    "next": "After exact-head CI and main release acceptance, independently reprocess the exact authorized archive and companion using the pinned gate, confirm field-specific reuse/privacy and stage existing immutable Azure delivery/readback before native admission.",
+    "overall": "OPEN"
+  },
+  "nursing_original_context_sidecar_exact_readback_20261208": {
+    "stage": "PINNED_CONTEXT_SIDECAR_READBACK_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "8733d0967056c923cae5f44a105ba3af3c70e183",
+    "previous_candidate": "c0010b6e6a88e6c1027b687c6f22212c8cb58a0f",
+    "active_guard": 48181333272,
+    "source_receipt": "research/nursing_archive_member_readback_20261208.json",
+    "source_edition": "2026-10-28",
+    "context_sidecar": {
+      "bytes": 2022,
+      "sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+    },
+    "context_field_pairs": 12,
+    "context_cell_occurrences": 3714414,
+    "health_sparse_literal_occurrences": 194,
+    "scope": "Require exact already-qualified context sidecar byte pin and read-only regeneration/readback mode. Exact source archive and directory pins remain mandatory. Reconcile one independently appended main legacy evidence key with four candidate entries.",
+    "tests": "Synthetic exact pin, changed same-length ordinal, re-encoded bytes, and mismatched regenerated source rejection; successor trusted CI required.",
+    "limits": "No raw source or sidecar bytes reprocessed this execution; no Azure write, public admission, native runtime change or deployment. Eight family holds and original failure evidence remain.",
+    "next": "Qualify exact successor and independently exercise --verify-sidecar against retained authorized archive and companion, then source-specific use and existing immutable delivery/readback. No main movement during guard.",
+    "overall": "OPEN"
+  },
+  "nursing_original_fields_private_projection_consumer_20261208": {
+    "stage": "PRIVATE_OFFLINE_NATIVE_FIELD_CONSUMER_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "14b84e401602dbe388558c3f6718732722de631b",
+    "prior_candidate": "ebea5551796671e518ee123771014fb2f60cf35b",
+    "prior_candidate_ci": 48188451278,
+    "active_guard": 48191693349,
+    "prior_guard_success": 48181333272,
+    "source_receipt": "research/nursing_archive_member_readback_20261208.json",
+    "source_edition": "2026-10-28",
+    "source_observations": 619069,
+    "field_pairs": 24,
+    "scope": "Read selected provider/family from pinned base, directory, indicator companion and context sidecar. Return 12 omitted original fields in source column order, one-based canonical position and original ordinal; retain blanks, leading zero and overlapping independent flags. No public route, stored row duplication, network or write.",
+    "implementation": "scripts/nursing_original_field_projection.py",
+    "tests": "tests/test_nursing_original_field_projection.py",
+    "qualification": "Candidate; new synthetic tests not executed in this session. Real private restored input and successor trusted CI required.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "next": "Qualify source-specific intended use and authorized immutable delivery/readback; connect exact admitted projection to native finding/detail/filter and CSV only after admission. Preserve all eight unrelated holds.",
+    "overall": "OPEN"
+  },
+  "nursing_original_fields_full_reader_contract_20261209": {
+    "stage": "PRIVATE_PROJECTION_FULL_READER_SYNTHETIC_CONTRACT_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "da8068172f9f06d656225e0b8788a876af323e71",
+    "prior_candidate": "c46423d1749825d23295df31d58aa8faadc373e6",
+    "prior_ci": {
+      "run": 48197740616,
+      "job": 147941840695,
+      "tests": 1502,
+      "skipped": 1,
+      "projection_methods_passed": 5,
+      "conclusion": "success"
+    },
+    "active_guard": 48199685162,
+    "source_edition": "2026-10-28",
+    "scope": "Test actual reader constructor and selected provider/family against pinned synthetic base, directory, companion and sidecar; distinct ordinals, empty family, cross-provider isolation, invalid scope and tampering. No runtime or source changes.",
+    "qualification": "New test pending successor CI; no real private bytes replayed.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "next": "Qualify successor; replay actual reader against exact retained authorized original archive and compare 12 fields per source ordinal. Reconcile branch ancestry after active guard. Eight separate holds remain.",
+    "overall": "OPEN"
+  },
+  "nursing_original_fields_full_population_reader_replay_20261209": {
+    "stage": "PRIVATE_FULL_POPULATION_READER_REPLAY_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "da8068172f9f06d656225e0b8788a876af323e71",
+    "prior_candidate": "b3284df8278eafbe2ffc88497f25e7369bae3702",
+    "prior_candidate_ci": 48205811131,
+    "accepted_guard": 48199685162,
+    "source_edition": "2026-10-28",
+    "scope": "Exercise actual reader against all 415 restored shards and independently check every original ordinal, provider, canonical position, 12 original field literals and existing citation record against pinned CSVs. Aggregate field missingness and canonical stream hashes only. No raw row output.",
+    "implementation": "scripts/audit_nursing_original_field_reader.py",
+    "tests": "tests/test_audit_nursing_original_field_reader.py",
+    "qualification": "Candidate; actual private inputs not available in this execution environment. Synthetic tests and actual replay remain required.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "next": "After exact-head CI, use existing retained authorized artifacts for actual aggregate replay, then separately qualify per-field admission and immutable Azure delivery/readback. Do not reacquire or publish.",
+    "overall": "OPEN"
+  },
+  "nursing_original_indicator_private_filter_contract_20261209": {
+    "stage": "PRIVATE_INDICATOR_FILTER_CONSUMER_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "d3c442ac30c2f5c39839064385db0bdaa05ccb2d",
+    "prior_candidate": "10eefbd7d7945428abc353353ba910767a06aa45",
+    "prior_candidate_ci": {
+      "run": 48214613573,
+      "conclusion": "success"
+    },
+    "active_guard": 48216402575,
+    "edition": "2026-10-28",
+    "field_pairs": 12,
+    "implementation": "scripts/nursing_original_field_projection.py:OriginalFieldProjection.select_indicators",
+    "scope": "Provider/family-pinned exact AND filter for reported cycle and five independent flags. Canonical position and original source ordinal retained; only six closed-domain values projected; omitted conditions unconstrained. Reject unknown fields, blanks, booleans and invalid literals; no address, footnote or other context returned by this filter.",
+    "intended_use": "Private proof of native finding filter and scoped evidence selection contract; no public admission or CSV serving.",
+    "source_evidence": [
+      "https://data.cms.gov/provider-data/dataset/r5ix-sfxw?conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B0%5D%5Bvalue%5D=335513",
+      "https://data.cms.gov/provider-data/dataset/ifjz-ge4w"
+    ],
+    "limits": "Exact October catalog populations reobserved; newer December health edition is separate. Synthetic test additions not yet run. Actual private inputs and trusted Azure delivery/readback unavailable this session.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "next": "Qualify exact head; run real reader replay against retained artifacts, separately qualify field publication and existing authorized Azure delivery before using the contract in native search/filter/export.",
+    "overall": "OPEN"
+  },
+  "nursing_original_indicator_private_export_contract_20261209": {
+    "stage": "PRIVATE_SCOPED_INDICATOR_EXPORT_CANDIDATE_NOT_ADMITTED",
+    "reviewed_main": "d3c442ac30c2f5c39839064385db0bdaa05ccb2d",
+    "prior_candidate": "866feae6fe84ce5a4faffd80d4404434e711da32",
+    "prior_candidate_ci": {
+      "run": 48222202922,
+      "conclusion": "success"
+    },
+    "guard": {
+      "run": 48216402575,
+      "live_job": 148015600479,
+      "conclusion": "failure",
+      "first_evidenced_failure": "Legacy ordinary sprinkler route response.body unavailable; wire status and asset not established; separate #626 test-only candidate governs recovery."
+    },
+    "edition": "2026-10-28",
+    "field_pairs": 12,
+    "implementation": "scripts/nursing_original_field_projection.py:OriginalFieldProjection.export_indicators_csv",
+    "scope": "Private in-memory UTF-8 CSV, exact source hash/dataset, edition, base and companion pins, provider/family/bucket, criteria, canonical position and original ordinal, six closed-domain source literals. Header-only empty selection returns separate exact scope metadata. No source addresses, footnotes or raw free text. No output file, network, Azure or public route.",
+    "test_scope": "Synthetic exact CSV parse, leading zero provider text, deterministic criterion ordering, empty scope, unknown field refusal; trusted successor CI pending.",
+    "azure_delivery": "NOT_VERIFIED",
+    "public_admission": "NOT_ADMITTED",
+    "native": "NOT_INTEGRATED",
+    "actual_acceptance": "NOT_ACCEPTED",
+    "limits": "No actual private inputs available for full reader replay in this session. Previous field semantic evidence retained; current dictionary PDF screenshot unavailable. No new publication or source use authorization.",
+    "next": "Complete actual #624 gate via existing #626 evidence; qualify exact #617 candidate and replay actual retained inputs; field-level admission and existing Azure delivery/readback before native filter/export. Do not repeat archive discovery.",
+    "overall": "OPEN"
+  },
+  "nursing_reader_replay_input_and_qcor_report_scope_20261209": {
+    "stage": "SOURCE_SCOPE_CONTRACT_AND_PRIVATE_REPLAY_DEPENDENCY",
+    "as_of": "2026-12-09",
+    "main": "11ce970cd608bc8d00b2fe3ebd24ae99575e57ff",
+    "accepted_previous": {
+      "pr": 627,
+      "sha": "2ef37048fcde953c512d8503f6a56dc86c462345",
+      "run": 48239402000,
+      "receipt_comment": 7542991420,
+      "scope": "recorded independently reviewed canonical CMS code explanation and observed legacy scope",
+      "layouts": 2746,
+      "regulatory_checks": 91,
+      "legacy_cases": 264
+    },
+    "active_guard": {
+      "pr": 628,
+      "run": 48247273624,
+      "qualify": "success",
+      "prepare": "success",
+      "deploy": "success",
+      "live": "in_progress",
+      "scope": "browser-local exact nursing evidence bookmarks; no public admission change"
+    },
+    "private_reader": {
+      "pr": 617,
+      "previous_head": "fc8fe80c711403486f0fd394a3caa87bb6588505",
+      "ci": 48237209713,
+      "ci_status": "success",
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "companion_manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "context_sidecar_sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020",
+      "base_pack_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "target_rows": 619069,
+      "target_cells": 7428828,
+      "expected_blank_cells": 418488,
+      "expected_populated_cells": 7010340,
+      "source_pairs_recovered_offline": 24,
+      "newly_admitted": 0,
+      "native_integrated": 0,
+      "retained_inputs_evidenced_in_prior_pr_comment": 7532404651,
+      "retention_location": "not established in this execution; no accessible local copy or confirmed Azure raw ZIP receipt",
+      "next": "Coordinate with existing retained-input holder on #617; execute python -m scripts.audit_nursing_original_field_reader ARCHIVE COMPANION SIDECAR against exact restored nursing base and directory; return aggregate receipt only. If retained files cannot be restored, record exact retention failure and qualify authorized immutable storage from known publisher archive without repeating discovery. No guessed Blob path, workflow secret exposure, duplicate download or public serving."
+    },
+    "qcor_report_scope": {
+      "icf": {
+        "held_observations": 385707,
+        "report": "https://qcor.cms.gov/ICF-IID_2567_Reports?page=1",
+        "observed_report_total": 61581,
+        "observed_later_than_general_migration_cutoff": true,
+        "other_fed_example_source": "https://qcor.cms.gov/ICF-IID_2567_Reports?page=6036"
+      },
+      "asc": {
+        "held_observations": 61524,
+        "report": "https://qcor.cms.gov/ASC_2567_Reports",
+        "observed_report_total": 8743,
+        "observed_later_than_general_migration_cutoff": true
+      },
+      "comparison": "https://qcor.cms.gov/HHA_2567_Reports",
+      "faq": "https://qcor.cms.gov/documents/scpdq_FAQs.jsp",
+      "migration_notice": "https://qcor.cms.gov/",
+      "manual": {
+        "url": "https://qtso.cms.gov/system/files/qtso/S%20and%20C%20User%20Manual%20-%20Manage%20a%20Survey%20v2.9%20FINAL%2010.30.26_508.pdf",
+        "version": "2.9 October 30 2026",
+        "printed_page_23_visually_checked": true,
+        "printed_page_22_text_only": true
+      },
+      "findings": [
+        "Exact ICF and ASC report interfaces separate survey type/tag filtering from deficiency-free selection; default excludes deficiency-free surveys. Displayed report totals are not citation rows, not unique events or facilities, and not archive edition counts.",
+        "Neither report shows conducting-agency selector/column in inspected interface, unlike HHA. Other-Fed is an iQIES federal survey category, not proof of a federal conducting agency. The manual figure separates type, federal/state categories, regulation sets, linked LSC and dates.",
+        "Public report examples include dates after the general migration cutoffs; do not apply the general cutoff to the separate 2567 extract, or infer full later coverage. FAQ final accepted system records do not by themselves resolve extract inclusion, authority, or field reuse."
+      ],
+      "disposition": "Maintain all eight holds; no raw workbook or provider/event rows collected. Request publisher-confirmed exact extract inclusion/authority field and event namespace; do not reclassify by survey category, tag, later date or public display alone."
+    },
+    "limits": [
+      "No Azure writes, private replay, admission, deployment or new independent actual screenshot inspection.",
+      "Existing #627 actual acceptance based on trusted jobs and independent recorded receipt; #628 actual guard remains active. No main move."
+    ]
+  },
+  "qcor_icf_medicaid_disclosure_state_authority_path_20261209": {
+    "stage": "MEDICAID_DISCLOSURE_AND_STATE_CORROBORATION_PATH_DOCUMENTED_HOLD_RETAINED",
+    "as_of": "2026-12-09",
+    "reviewed_main": "eed82a0a202b25287bc69a52657e3a264961a471",
+    "accepted_release": {
+      "pr": 629,
+      "guard": 48255968966,
+      "all_four_jobs": "success",
+      "independent_receipts": [
+        7545686008,
+        7545718559
+      ],
+      "canonical_layouts": 2746,
+      "regulatory_checks": 91,
+      "legacy_cases": 264,
+      "public_packs": 25,
+      "limit": "Existing independent screenshot/readback receipts reviewed; no new artifact inspection in this run. Retain 390px post-scroll legacy capture discrepancy."
+    },
+    "original_field_candidate": {
+      "pr": 617,
+      "head": "104fd55934f7f3f1545882934a0a91828379144e",
+      "general_run": 48261251229,
+      "result": "success",
+      "recovered_offline_pairs": 24,
+      "newly_admitted_pairs": 0,
+      "native_pairs": 0,
+      "retained_input_location": "unresolved; no accessible exact private archive, companion or sidecar identified",
+      "next": "Existing exact pinned private replay and immutable authorized delivery/readback; no repeated discovery or new helpers."
+    },
+    "chronology": {
+      "pr": 630,
+      "head": "bbcaae235a02d3082822645008f780f6534f8e40",
+      "general_run": 48269929830,
+      "preview_run": 48269929818,
+      "restored_run": 48269929778,
+      "stage": "successor qualification pending at observation; predecessor narrow date visibility defect retained"
+    },
+    "held_population_historical": {
+      "icf_iid": 385707,
+      "asc": 61524,
+      "all_eight": 476550
+    },
+    "official_sources": [
+      {
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-C/section-431.115",
+        "scope": "Medicaid state survey agency disclosure obligations, exceptions and timing; formal validation/evaluation and privacy rules distinct."
+      },
+      {
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-442/subpart-C/section-442.109",
+        "scope": "ICF-IID periodic survey state agency obligation; not event-level proof of the conducting agency."
+      },
+      {
+        "url": "https://ahca.myflorida.com/health-quality-assurance/inspection-reports-for-health-care-providers.html",
+        "scope": "Florida official inspection report guidance distinguishes federal CMS-2567 and state licensure form; findings may be contested."
+      },
+      {
+        "url": "https://apps.ahca.myflorida.com/dm_web/default.aspx",
+        "scope": "Official public records portal exposes provider-type and geography search and documents privacy auto-redaction. Interface inspected only; no reports retrieved, no individual rows, no claim of complete redaction."
+      }
+    ],
+    "finding": "Distinct Medicaid state disclosure route supports a narrow publisher-confirmed ICF-IID authority corroboration path rather than relying only on Medicare accreditation rules. It does not resolve QCOR historical extract inclusion, event namespace, completeness, field reuse, or actual conducting agency. Florida state/federal report classes remain distinct; no state records acquired.",
+    "next": "If exact state source use and privacy conditions can be qualified, seek a bounded structured event corroboration fixture with explicit program, source CCN/state, report class, source event ID or publisher mapping, completion date and documented conducting authority. No date/tag-only join, inferred authority or physical site; no narrative or personal data collection. National hold requires exact QCOR inclusion and field reuse separately. Continue already-admitted work independently.",
+    "new_public_rows": 0,
+    "azure_writes": 0,
+    "overall": "OPEN"
+  },
+  "qcor_icf_florida_independent_survey_authority_evidence_20261209": {
+    "as_of": "2026-12-09",
+    "stage": "program_host_historical_activity_corroborated_not_event_linked_not_admitted",
+    "source": {
+      "url": "https://flauditor.gov/pages/pdf_files/2026-155%20report.pdf#page=84",
+      "report": "2026-155",
+      "publication": "March 2026",
+      "finding": "2025-039",
+      "printed_pages": [
+        77,
+        78
+      ],
+      "pdf_zero_based_pages_visually_reviewed": [
+        83,
+        84
+      ],
+      "period_end": "2025-06-30"
+    },
+    "facts": {
+      "florida_ahca_icf_iid_facilities_surveyed": 75,
+      "icf_iid_facilities_in_audit_sample": 4,
+      "sample_statistically_valid": false,
+      "program": "Medicaid",
+      "authority": "Florida Agency for Health Care Administration"
+    },
+    "state_source": {
+      "url": "https://ahca.myflorida.com/health-quality-assurance/inspection-reports-for-health-care-providers.html",
+      "federal_form": "CMS 2567",
+      "state_form": "3020-0001",
+      "rule": "Keep federal and state findings separate."
+    },
+    "limits": [
+      "Independent retrospective state audit confirms actual state survey activity, not merely statutory responsibility. No event IDs, CCNs or tag-level match in this finding.",
+      "Do not assign state agency to every Florida or national retained record; do not extrapolate sample rates or infer facility compliance, current survey status, or publication authority.",
+      "No private observation admitted or association changed."
+    ],
+    "next": "Within authorized private runtime select one exact Florida ICF-IID CCN/event/date/tag, independently match the state federal report header and event identity, retain only permitted factual evidence and aggregate receipt; hold unmatched/ambiguous and state-only evidence. No blanket family admission.",
+    "new_public_rows": 0,
+    "azure_writes": 0,
+    "overall": "OPEN"
+  },
+  "qcor_icf_minnesota_event_form_authority_fixture_20261209": {
+    "as_of": "2026-12-09",
+    "stage": "STATE_PUBLISHER_EVENT_AUTHORITY_FIXTURE_TEXT_REVIEWED_PRIVATE_CROSSWALK_PENDING",
+    "reviewed_main": "879b35e319957cc8ea9869b4662d498efb896b7b",
+    "prior_accepted": {
+      "pr": 630,
+      "commit": "3d3aee1507377f134f394b83326de9476835290b",
+      "guard": 48275062850,
+      "receipt": 7548617537,
+      "layout_checks": 2746,
+      "regulatory_checks": 91,
+      "legacy_cases": 264,
+      "limit": "Recorded independent screenshot review; not re-inspected this run."
+    },
+    "active_guard": {
+      "pr": 631,
+      "run": 48290641022,
+      "qualify": "success",
+      "prepare": "in_progress",
+      "deploy": "not_observed",
+      "live": "not_observed"
+    },
+    "original_field_candidate": {
+      "pr": 617,
+      "head": "dee2528dc7659185e1266bf2028e7d60192750f2",
+      "general_run": 48281647585,
+      "result": "success",
+      "recovered_offline_pairs": 24,
+      "admitted_pairs": 0,
+      "native_pairs": 0,
+      "limit": "No retained private input replay or Azure readback."
+    },
+    "source": {
+      "publisher": "Minnesota Department of Health",
+      "url": "https://www.health.state.mn.us/facilities/regulation/directory/ohfcfindings/hg4475482c.pdf",
+      "scope": "Official public packet; indexed text reviewed only. PDF screenshots attempted for zero-based pages 2,3,6,8; all inaccessible. No raw PDF retained, no narrative, patient or staff data copied, no authenticated iQIES route followed.",
+      "public_packet_dates": [
+        "2026-03-11",
+        "2026-04-10"
+      ]
+    },
+    "fixture": {
+      "program": "Medicaid ICF-IID",
+      "reported_ccn": "24G447",
+      "state": "MN",
+      "conducting_agency": "Minnesota Department of Health",
+      "original": {
+        "event_literal": "DLKD11",
+        "completion_date": "2026-02-18",
+        "federal_form": "CMS-2567",
+        "state_form": "STATE FORM",
+        "state_and_federal_share_event_literal": true
+      },
+      "revisit": {
+        "event_literal": "DLKD-H2",
+        "completion_date": "2026-03-31",
+        "federal_form": "CMS-2567",
+        "state_form": "STATE FORM",
+        "state_and_federal_share_event_literal": true,
+        "relationship": "State publisher expressly links revisit to original survey; do not infer from prefix."
+      },
+      "verification": "State letter explicitly reports agency and program; federal form reports CCN, date, event. State form uses distinct provider identifier namespace. This is a bounded source-text fixture, not verified raw bytes, national QCOR inclusion, or admitted evidence."
+    },
+    "qcor": {
+      "url": "https://qcor.cms.gov/ICF-IID_2567_Reports",
+      "exact_match": "NOT_TESTED_IN_RETAINED_PRIVATE_EDITION; public indexed search did not establish the exact tuple",
+      "limit": "No duplicate dataset download or guessed endpoints."
+    },
+    "negative_controls": [
+      "Same literal event ID and date occur on distinct state and federal forms; preserve report class, identifier namespace and source edition.",
+      "Do not merge original and revisit or normalize DLKD11/DLKD-H2 as one event; require explicit relationship.",
+      "Do not infer conducting authority from survey category, form heading or prefix alone; use explicit agency statement.",
+      "No current compliance, enforcement, ownership, or family-wide publication inference."
+    ],
+    "held_historical": {
+      "icf_iid": 385707,
+      "asc": 61524,
+      "all_eight": 476550
+    },
+    "next": "In authorized private runtime test exact Minnesota tuple (CCN/state/event/completion date) against retained ICF-IID edition; verify exact report class and source pin, visual header and field reuse/privacy before any admission; keep all unmatched/ambiguous and state-only observations held. Use fixture as negative control for report-class collapse. In parallel run already prepared nursing reader full-population audit when retained inputs available. No repeat general state authority research.",
+    "new_public_rows": 0,
+    "azure_writes": 0,
+    "overall": "OPEN"
+  },
+  "nursing_original_indicator_population_filter_oracle_20261212": {
+    "stage": "AGGREGATE_DERIVED_FILTER_ORACLE_VERIFIED_ACTUAL_PRIVATE_FILTER_REPLAY_PENDING_NOT_ADMITTED",
+    "as_of": "2026-12-12",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_candidate": "1c7cc29c1ed23dc6c84615bc2da442aee5712ceb",
+    "source_receipt": {
+      "path": "research/nursing_archive_member_readback_20261208.json",
+      "git_blob": "9f8fab06f349fda70af18adfc9621b3a4b5c4cd8",
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "edition": "2026-10-28",
+      "scope": "Previously verified offline aggregate original literal combinations; raw ZIP and companion not accessed in this run."
+    },
+    "fields_order": [
+      "Standard Deficiency",
+      "Complaint Deficiency",
+      "Infection Control Inspection Deficiency"
+    ],
+    "method": "For each family and each of 27 triples over */N/Y, sum exact published-in-receipt combination counts matching every non-wildcard position. * means omitted criterion, not negative or missing. Verify full population, all six N/Y marginals per family, and every wildcard parent equals its disjoint N and Y children. Compare aggregate result to sum of per-provider private select_indicators results (canonical position/original ordinal), once authorized exact inputs are available. Never use aggregate cardinality as a substitute for row-level identity, independent exact CSV or actual native browser acceptance.",
+    "families": {
+      "nursing-fire": {
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "rows": 200387,
+        "expected_and_selection_rows": {
+          "*/*/*": 200387,
+          "*/*/N": 200387,
+          "*/*/Y": 0,
+          "*/N/*": 198808,
+          "*/N/N": 198808,
+          "*/N/Y": 0,
+          "*/Y/*": 1579,
+          "*/Y/N": 1579,
+          "*/Y/Y": 0,
+          "N/*/*": 1503,
+          "N/*/N": 1503,
+          "N/*/Y": 0,
+          "N/N/*": 0,
+          "N/N/N": 0,
+          "N/N/Y": 0,
+          "N/Y/*": 1503,
+          "N/Y/N": 1503,
+          "N/Y/Y": 0,
+          "Y/*/*": 198884,
+          "Y/*/N": 198884,
+          "Y/*/Y": 0,
+          "Y/N/*": 198808,
+          "Y/N/N": 198808,
+          "Y/N/Y": 0,
+          "Y/Y/*": 76,
+          "Y/Y/N": 76,
+          "Y/Y/Y": 0
+        },
+        "standard_or_complaint": 200387,
+        "standard_plus_complaint_overcount": 76,
+        "idr_iidr_both_Y_bounds": [
+          0,
+          1
+        ],
+        "idr_or_iidr_Y_bounds": [
+          69,
+          70
+        ]
+      },
+      "nursing-health": {
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "rows": 418682,
+        "expected_and_selection_rows": {
+          "*/*/*": 418682,
+          "*/*/N": 417974,
+          "*/*/Y": 708,
+          "*/N/*": 289285,
+          "*/N/N": 289225,
+          "*/N/Y": 60,
+          "*/Y/*": 129397,
+          "*/Y/N": 128749,
+          "*/Y/Y": 648,
+          "N/*/*": 100732,
+          "N/*/N": 100024,
+          "N/*/Y": 708,
+          "N/N/*": 60,
+          "N/N/N": 0,
+          "N/N/Y": 60,
+          "N/Y/*": 100672,
+          "N/Y/N": 100024,
+          "N/Y/Y": 648,
+          "Y/*/*": 317950,
+          "Y/*/N": 317950,
+          "Y/*/Y": 0,
+          "Y/N/*": 289225,
+          "Y/N/N": 289225,
+          "Y/N/Y": 0,
+          "Y/Y/*": 28725,
+          "Y/Y/N": 28725,
+          "Y/Y/Y": 0
+        },
+        "standard_or_complaint": 418622,
+        "standard_plus_complaint_overcount": 28725,
+        "idr_iidr_both_Y_bounds": [
+          0,
+          131
+        ],
+        "idr_or_iidr_Y_bounds": [
+          631,
+          762
+        ]
+      }
+    },
+    "limits": [
+      "27 exact AND query counts per family, 54 total. This is a reproducible aggregate expectation oracle, not execution of the private reader or native search.",
+      "IDR and IIDR marginal counts alone permit only Frechet bounds for their intersection and union. Do not assume exclusivity, independence, or derive joint counts with the other flags or cycle. Actual raw replay is required.",
+      "Counts are citation occurrences, not unique events, complaints, infections, providers, or current status. No raw row, new field admission, Azure write or public serving."
+    ],
+    "next": "Use existing #617 exact private retained-input replay. Compare the summed per-provider private selection results for all 27 conditions in each family against this oracle; check CSV membership/ordinal independently, and qualify the remaining cycle/IDR/IIDR joint filters from exact source rows, not marginal assumptions. Keep main fixed for #650 and all public admission gates.",
+    "new_public_pairs": 0,
+    "native_pairs": 0,
+    "azure_writes": 0,
+    "overall": "OPEN"
+  },
+  "archive_inventory_exact_pair_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+    "main_utilization_blob": "3daa9b4bc184f99204df4a0fcacb3b1f2001ac4b",
+    "method": "Exact join of receipt key and source_sha256, with distinct receipt-pair counts; no aggregation of observations across source grains. Read back original workflow jobs; no fresh Azure read or publisher retrieval.",
+    "inventory_receipt_pairs": 112,
+    "classified_pairs_in_pinned_base": 105,
+    "unclassified_pairs_in_pinned_base": 7,
+    "classification_pairs_without_inventory": 0,
+    "scope": "Seven original inventory receipt pairs missing from the base archive_receipt_families list, also absent in that list on #617 before this overlay. Not a live Azure inventory, not seven missing datasets, and not proof of omitted native functionality. Preserve the historical base list and earlier overlays.",
+    "receipts": [
+      {
+        "key": "epa-nei-2023-native-healthcare",
+        "source_sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2",
+        "kind": "publisher",
+        "observations": 48157,
+        "run": 46690642967,
+        "job": 142796917715,
+        "files": [
+          {
+            "bytes": 3796992,
+            "path": "projection.sqlite3",
+            "sha256": "0424e84c39e7b140b0136e58b2be1d405d6c937d8975c48aef542c17cda28251"
+          },
+          {
+            "bytes": 3475,
+            "path": "audit.json",
+            "sha256": "87fb15c9c51e9492959d1211365adf27f6d13173a3566f974fa39002efb541dc"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": null,
+        "independent_readback_job_conclusion": "not_present_in_original_run",
+        "related_scoped_native_receipt": null,
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-hpt-enforcement-july-2026",
+        "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+        "kind": "publisher",
+        "observations": 13355,
+        "run": 46739198035,
+        "job": 142971466672,
+        "files": [
+          {
+            "bytes": 3190784,
+            "path": "projection.sqlite3",
+            "sha256": "0b32836a8a4ac28d28472edbadf2ab2e0ea6d5b89f01235087ef86b3899d70f9"
+          },
+          {
+            "bytes": 3236,
+            "path": "audit.json",
+            "sha256": "7418111cca3b7a42fced8d2c7d9b8215b657fae2b4151a71c7a12a0012c2768a"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 142971873720,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": null,
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-hpt-cmp-notice-index",
+        "source_sha256": "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6",
+        "kind": "publisher",
+        "observations": 28,
+        "run": 46761853097,
+        "job": 143052455869,
+        "files": [
+          {
+            "bytes": 24576,
+            "path": "projection.sqlite3",
+            "sha256": "fd99d2ce045fbdd3e7217eb53af03c6519b857e074213a5d630d18817a44b661"
+          },
+          {
+            "bytes": 2436,
+            "path": "audit.json",
+            "sha256": "af1e478b1a0cebbe4c70f21d263d87dd8dd91335d33d9b79d32fa635b2e7219a"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143052786943,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": null,
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-public-certification-notices",
+        "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+        "kind": "publisher",
+        "observations": 382,
+        "run": 46779601739,
+        "job": 143114174046,
+        "files": [
+          {
+            "bytes": 159744,
+            "path": "projection.sqlite3",
+            "sha256": "7c133d829e6fd38e1a90813a6e5795efbff646c37966ddf7534ec559775f0230"
+          },
+          {
+            "bytes": 3954,
+            "path": "audit.json",
+            "sha256": "7a1e208166accba5c3db068ec2e1b85505d6f50dbb69eb88d1948e4c064e41ef"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143114310986,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/656#issuecomment-7612760311",
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-qcor-opo-2567",
+        "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+        "kind": "publisher",
+        "observations": 917,
+        "run": 46798177518,
+        "job": 143177498023,
+        "files": [
+          {
+            "bytes": 77824,
+            "path": "projection.sqlite3",
+            "sha256": "0197dd36fc140d2a2202f8f2725867e196d2784aa739a095f78bca938baf112c"
+          },
+          {
+            "bytes": 2742,
+            "path": "audit.json",
+            "sha256": "8196d6a066f75f5eaa7e60abfdf48c07adeabbb05a514a3558cc606d2db0312d"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143177679380,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/649#issuecomment-7596143419",
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "wa-dshs-nursing-institutional-identity",
+        "source_sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+        "kind": "publisher",
+        "observations": 198,
+        "run": 46826418043,
+        "job": 143272576606,
+        "files": [
+          {
+            "bytes": 28672,
+            "path": "projection.sqlite3",
+            "sha256": "d2b09b1bd31c19e905249d1d891846f8379d9b8d0f68b39d4a2448b6d09b924f"
+          },
+          {
+            "bytes": 3103,
+            "path": "audit.json",
+            "sha256": "03d73b55de32a54f204239974c36e431c5f90a1095d28d8d52d83070e954e540"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143272839161,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": null,
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-qcor-cah-structured-fields",
+        "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+        "kind": "publisher",
+        "observations": 56226,
+        "run": 46861324934,
+        "job": 143391211858,
+        "files": [
+          {
+            "bytes": 9723904,
+            "path": "projection.sqlite3",
+            "sha256": "f7cb258b562778c8d03c9f6df0f3e05f3cb71445f8a32c7437cd50fa78f9069a"
+          },
+          {
+            "bytes": 4483,
+            "path": "audit.json",
+            "sha256": "c5a48957163fb6324bde93b1cf8047f54d1100e580e766d88341bd727bde302d"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143392274546,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/648#issuecomment-7592648524",
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      }
+    ],
+    "next": "Trace exact source SHA through existing admission/delivery manifests and field-to-route registers, beginning with OPO, CAH and public notices. Separate existing scoped native acceptance from original archive grain. For NEI locate independent readback if available; do not reacquire or assume archive failure. Keep financial exact-main reservation, original OPO failed guard and all admission holds.",
+    "main_changes": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
+  },
+  "archive_to_native_manifest_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "stage": "EXACT_ARCHIVE_SOURCE_TO_ADMITTED_MANIFEST_JOIN_HISTORICAL_DELIVERY_AND_SCOPED_NATIVE_RECEIPTS_RECONCILED",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "484a448553349fe84a23462de85015d4823d202e",
+    "method": "Match source key and SHA across original inventory overlay, archive receipt and current-main manifest. Verify archive readback flag, manifest sums, complete repository shard listing and byte lengths. Parse all OPO and notice rows, verify widths, ordinal uniqueness, independent aggregate counts and exact OPO event groups. CAH manifest state counts equal archive totals; preserve earlier reduced-edition overlap. Compare delivery ZIP pins across independently restored releases.",
+    "families": [
+      {
+        "key": "cms-qcor-opo-2567",
+        "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+        "archive_receipt": "research/qcor_opo_archive_receipt_20261202.json",
+        "archive_receipt_git_blob": "e68b7052b3326bb25f4dc0192b9b05b8bef4aca4",
+        "manifest": "web/cms-qcor-opo/manifest.json",
+        "manifest_git_blob": "ffb0c0fc06865a8e5096d3fa92eba46c76a8d5fc",
+        "archive_rows": 917,
+        "projection_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "deficiency_tag",
+          "row_kind",
+          "reported_state",
+          "state_status",
+          "registry_candidate_ordinal"
+        ],
+        "source_use_scope": "Official public CMS QCOR OPO 2567 structured workbook fields only. Exact corroborated public CCN, event ID, survey date, tag code, derived row class, state and source ordinal. No third-party documents, narratives, personal names, unpublished findings or CMS endorsement.",
+        "delivery_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+        "delivery_zip": {
+          "bytes": 12221,
+          "path": "cms-qcor-opo.zip",
+          "sha256": "5ba796192155f11a4ec3ba32057fdc98c10d53a86c3c24f7c0300d18ca6d13d4"
+        },
+        "prior_delivery_zip_identical": true,
+        "recorded_native_acceptance_comment": 7596143419,
+        "qualification": {
+          "mode": "full repository shard parsed",
+          "blob": "3fe67fb9eb26a9a55b9038b00e0006aedbc152bb",
+          "rows": 917,
+          "unique_ordinals": 917,
+          "exact_groups": 263,
+          "row_kinds": {
+            "memo": 342,
+            "nonmemo_tag": 575
+          },
+          "registry_candidate_ordinals": 58
+        }
+      },
+      {
+        "key": "cms-qcor-cah-structured-fields",
+        "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+        "archive_receipt": "research/qcor_cah_structured_archive_receipt_20261202.json",
+        "archive_receipt_git_blob": "ed4b3a7de6e91d53f9e75d0f0e2973e2bab80fe6",
+        "manifest": "web/cms-qcor-cah/manifest.json",
+        "manifest_git_blob": "8b714140e8325d07b90b91fa8ed229e9d799915e",
+        "archive_rows": 56226,
+        "projection_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "reported_state",
+          "state_status",
+          "survey_type",
+          "survey_type_status",
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "row_kind",
+          "directory_association",
+          "candidate_directory_state"
+        ],
+        "source_use_scope": "Official published CAH 2567 structured factual fields only: CCN, state, event, date, recognized survey type, tag code/type and derived dispositions. Unknown survey-type values withheld. No narratives, descriptions, names, addresses, third-party documents or government endorsement.",
+        "delivery_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+        "delivery_zip": {
+          "bytes": 559532,
+          "path": "cms-qcor-cah.zip",
+          "sha256": "fe099a899cd5d28575a15526825032cd38b7c1b90d33442c22eab5212f56db91"
+        },
+        "prior_delivery_zip_identical": false,
+        "recorded_native_acceptance_comment": 7592648524,
+        "qualification": {
+          "mode": "45 repository shard sizes and manifest state counts verified; no CAH row replay",
+          "shards": 45,
+          "rows": 56226,
+          "prior_reduced_ordinal_matches": 56226,
+          "unqualified_survey_type_rows": 2349
+        }
+      },
+      {
+        "key": "cms-public-certification-notices",
+        "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+        "archive_receipt": "research/cms_public_notices_archive_receipt_20261202.json",
+        "archive_receipt_git_blob": "2290dc903d4ea22faa463c566ed5347a5220ff35",
+        "manifest": "web/cms-public-certification-notices/manifest.json",
+        "manifest_git_blob": "19e9d0f75ce1801397d9310c64d35b076671ead9",
+        "archive_rows": 382,
+        "projection_fields": [
+          "source_ordinal",
+          "notice_date",
+          "reported_provider_type",
+          "reported_state",
+          "qualified_action",
+          "reported_identifier_shape",
+          "association_state",
+          "registry_candidate",
+          "directory_candidate"
+        ],
+        "source_use_scope": "Public factual notice dates, provider categories, jurisdictions and qualified action labels only; already-public exact registry identifiers in matched scope. No practitioner labels or third-party documents. CMS public source attribution; no endorsement. Historical capture, not a claim of current publication, completeness or effective sanctions.",
+        "delivery_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+        "delivery_zip": {
+          "bytes": 11483,
+          "path": "cms-public-certification-notices.zip",
+          "sha256": "d5871c5026e6b1bdd48522c6e49db1d7930ec2318fc496d526c84824ce47d2d4"
+        },
+        "prior_delivery_zip_identical": true,
+        "recorded_native_acceptance_comment": 7612760311,
+        "qualification": {
+          "mode": "full repository shard parsed",
+          "blob": "b01a3936f4d84645d1f295debc9fc0568a1e66e0",
+          "rows": 382,
+          "unique_ordinals": 382,
+          "association_states": {
+            "clia_registry_candidate": 145,
+            "registry_and_directory_candidate": 119,
+            "registry_type_mismatch": 4,
+            "unsupported_provider_type": 18,
+            "missing_reported_state": 1,
+            "registry_candidate_without_directory": 70,
+            "registry_state_mismatch": 4,
+            "conflicting_notice_context": 11,
+            "unresolved_identifier": 2,
+            "no_registry_candidate": 7,
+            "unresolved_action": 1
+          },
+          "withheld_identifier_rows": 48
+        }
+      }
+    ],
+    "delivery_receipts": [
+      {
+        "path": "research/regulatory_blob_delivery_opo_receipt_20261202.json",
+        "git_blob": "d7bf7a26ecc4c6f4bc424d95601ac671b4c38fd8",
+        "release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+        "run": 46802877192,
+        "readback": "PASS"
+      },
+      {
+        "path": "research/regulatory_blob_delivery_cah_receipt_20261202.json",
+        "git_blob": "59021f0ab43fd802e37603eadbc45a21038c42cd",
+        "release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+        "run": 46869960416,
+        "readback": "PASS"
+      }
+    ],
+    "limits": [
+      "No fresh Azure payload restore, SHA256 rehash or actual current hosted screenshot replay; not private-row equality proof or full current seal hash chain.",
+      "CAH raw rows not replayed; earlier archive receipt confirms same reduced ordinal population despite distinct source hashes. Do not double count.",
+      "OPO original guard 48592769564 live FAIL preserved; scoped composite acceptance only. Notice hospital #656 and CLIA #663 scoped, not all 382 mapped to a facility.",
+      "No additional public rights, current compliance, physical property or inferred missing association."
+    ],
+    "next": "Trace other four archive pairs (price transparency, CMP, WA identity, NEI) and exact current seal delivery mapping. Hold exact main for private financial run.",
+    "new_public_admissions": 0,
+    "main_changes": 0,
+    "azure_writes": 0
+  },
+  "archive_remaining_four_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "9d9df4bf98a5afd582cc7bcefcf38bd7a7891592",
+    "stage": "FOUR_REMAINING_ARCHIVE_PAIRS_RECONCILED_WITH_ADMISSION_BOUNDARIES",
+    "method": "Exact key/source hash/file pin match against prior inventory overlay; receipt and independent readback comparison; HPT admitted manifest aggregates and complete Git tree byte lengths, seven state shard row replay, historical delivery and scoped native receipt. NEI original archive job log parsed and matched to persisted receipt; same-runner recovery distinguished from independent job.",
+    "families": [
+      {
+        "key": "cms-hpt-enforcement-july-2026",
+        "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+        "archive_receipt": "research/cms_hpt_enforcement_receipt_20261201.json",
+        "archive_blob": "e13972ac75c4d26ceb2607f09c1d1881339e39a5",
+        "stage": "ADMITTED_HISTORICAL_DELIVERY_AND_RECORDED_SCOPED_NATIVE_ACCEPTANCE",
+        "manifest": "web/cms-hpt-enforcement/manifest.json",
+        "manifest_blob": "70d4c35cff49ce63f1a613580b94c666b1aca3e6",
+        "rows": 13355,
+        "fields": [
+          "source_ordinal",
+          "source_row_sha256",
+          "case_id",
+          "reported_hospital_name",
+          "reported_address",
+          "reported_city",
+          "reported_state",
+          "action",
+          "action_date_raw",
+          "action_category",
+          "action_date_iso",
+          "action_date_state",
+          "directory_association",
+          "directory_candidates"
+        ],
+        "shards": 53,
+        "checked_shard_sizes": 53,
+        "checked_rows": 3921,
+        "tested_shards": [
+          {
+            "state": "AK",
+            "rows": 53,
+            "git_blob": "71221bd54cf814f21e7c345232c34fad2cc05b47"
+          },
+          {
+            "state": "CA",
+            "rows": 1127,
+            "git_blob": "df94d5f843a45d3797e789b8842845e48e335b24"
+          },
+          {
+            "state": "FL",
+            "rows": 765,
+            "git_blob": "89cbbcf9226c13f9f97f0c63582bd9d1cfea0db4"
+          },
+          {
+            "state": "NY",
+            "rows": 427,
+            "git_blob": "cb4bf40dba5a1493a73d00064c8f20cb539486bc"
+          },
+          {
+            "state": "TX",
+            "rows": 1350,
+            "git_blob": "b8787f80b791d77e72602319cad751609dbe79d4"
+          },
+          {
+            "state": "VI",
+            "rows": 3,
+            "git_blob": "456d42d8ad1c2076a5e3425c34bcfc052d1a54c3"
+          },
+          {
+            "state": "WA",
+            "rows": 196,
+            "git_blob": "306d363c93a7fdd27b4441c78f6f8664b2ae23c9"
+          }
+        ],
+        "checked_categories": {
+          "Warning Notice": 1064,
+          "CAP Request": 543,
+          "Closure Notice": 1098,
+          "Administrative Closure": 28,
+          "Met Requirements": 1179,
+          "CMP Notice": 9
+        },
+        "checked_date_states": {
+          "mdy_only": 2384,
+          "ambiguous": 1396,
+          "both_same": 141
+        },
+        "checked_association_states": {
+          "single_exact_candidate": 745,
+          "no_exact_candidate": 3176
+        },
+        "full_manifest_summary": {
+          "action_categories": {
+            "Administrative Closure": 84,
+            "CAP Request": 2107,
+            "CMP Notice": 29,
+            "Closure Notice": 3869,
+            "Met Requirements": 3620,
+            "Warning Notice": 3646
+          },
+          "action_date_literal_shapes": {
+            "slash_numeric": 13355
+          },
+          "action_date_states": {
+            "ambiguous": 4733,
+            "both_same": 425,
+            "mdy_only": 8197
+          },
+          "blank_fields": {},
+          "candidate_relationships": 2521,
+          "canonical_properties_confirmed": 0,
+          "case_id_shapes": {
+            "digits": 13355
+          },
+          "case_ids_with_multiple_reported_location_tuples": 0,
+          "directory_association_rows": {
+            "multiple_exact_candidates": 3,
+            "no_exact_candidate": 10837,
+            "single_exact_candidate": 2515
+          },
+          "distinct_nonblank_case_ids": 8038,
+          "exact_duplicate_row_excess": 0,
+          "hospital_name_exception_reasons": {},
+          "hospital_name_layout_control_rows": 3,
+          "jurisdiction_groups": 53,
+          "maximum_field_lengths": {
+            "Action": 22,
+            "Case_ID": 4,
+            "City": 25,
+            "Date_of_Action": 10,
+            "Hosp_Address": 47,
+            "Hosp_Name": 86,
+            "State": 2
+          },
+          "public_field_domain_exceptions": {},
+          "source_observations": 13355,
+          "stored_rows": 13355
+        },
+        "delivery": {
+          "first_release": "344128d28abc185b5ad42d6a959a3e04790723fcbfc478d3aa6e1aece0ceee06",
+          "later_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+          "identical_zip": {
+            "bytes": 1040734,
+            "path": "cms-hpt-enforcement.zip",
+            "sha256": "03b15d4b44fe4b04afc7a012e18e760d328b759f234e559422ca4c786f25a40e"
+          },
+          "first_receipt_blob": "49f4d031e36d6acb2181ac7a0f1d284812d69a3f",
+          "later_receipt_blob": "59021f0ab43fd802e37603eadbc45a21038c42cd"
+        },
+        "recorded_native_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/642#issuecomment-7578543851",
+        "scope": "historical action observations, not unique penalties or sites. No penalty amounts. Ambiguous dates remain unnormalized."
+      },
+      {
+        "key": "cms-hpt-cmp-notice-index",
+        "source_sha256": "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6",
+        "archive_receipt": "research/cms_hpt_cmp_notice_index_receipt_20261201.json",
+        "archive_blob": "e17f4500160d9a1a5a67993cad078d9989f16852",
+        "stage": "PRIVATE_ARCHIVED_SEPARATE_READBACK_PASS_REUSE_PENDING",
+        "summary": {
+          "action_date_mentions": 29,
+          "action_date_mentions_by_year": {
+            "2022": 2,
+            "2023": 12,
+            "2024": 3,
+            "2025": 10,
+            "2026": 2
+          },
+          "confirmed_property_links": 0,
+          "distinct_document_reference_mentions": 29,
+          "effective_date_rows_by_year": {
+            "2021": 2,
+            "2022": 5,
+            "2023": 7,
+            "2024": 11,
+            "2025": 3
+          },
+          "limits": "Official historical notice-index rows and associated action-date references only; index review marker is not appeal adjudication or current compliance. 27 references satisfy the original PDF-path guard; two non-PDF-suffix references retain only a source-reference digest and explicit unresolved state. No document content, monetary amounts or facility links inferred.",
+          "monetary_amounts_retained": 0,
+          "multi_action_date_rows": 1,
+          "notice_index_rows": 28,
+          "pdf_path_qualified_references": 27,
+          "pdfs_retrieved": 0,
+          "public_promotion": false,
+          "source_observations": 28,
+          "stored_rows": 28,
+          "under_review_marker_rows": 1,
+          "unresolved_document_references": 2
+        },
+        "source_use": "Distinct index grain; not the 29 CMP action observations in HPT. No PDFs or monetary values retrieved; no facility joins or new public admission."
+      },
+      {
+        "key": "wa-dshs-nursing-institutional-identity",
+        "source_sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+        "archive_receipt": "research/wa_dshs_nursing_identity_archive_receipt_20261202.json",
+        "archive_blob": "7fee535beef316b205ff6300fd3d3d662d1f66b3",
+        "stage": "PRIVATE_ARCHIVED_SEPARATE_READBACK_PASS_REUSE_PENDING",
+        "summary": {
+          "confirmed_property_links": 0,
+          "confirmed_provider_links": 0,
+          "counts": {
+            "IM_rows": 3,
+            "NF_rows": 195,
+            "missing": 2,
+            "other_format": 4,
+            "other_provider_type": 3,
+            "rows": 198,
+            "single_directory_candidate": 189
+          },
+          "distinct_six_digit_literals": 189,
+          "federal_states": {
+            "null": 2,
+            "other_format_omitted": 7,
+            "six_digit_literal": 189
+          },
+          "limits": "Current edition state institutional source identity observations only; source object IDs are edition scoped. Federal matches are historical directory candidates, not confirmed provider, site, parcel or ownership relationships. Null inspection availability markers are not absence of inspections. No names, addresses, geometry or raw responses retained; public reuse pending.",
+          "null_report_markers": 198,
+          "personal_or_address_fields_retained": 0,
+          "projected_rows_sha256": "4e3977d9e9f23193d6f4a179c1411c5aec59a0788fea14348754762eaa649070",
+          "public_promotion": false,
+          "retained_columns": [
+            "source_oid",
+            "provider_type",
+            "license_literal",
+            "federal_literal",
+            "federal_state",
+            "report_marker",
+            "directory_candidate"
+          ],
+          "stored_rows": 198,
+          "unique_state_license_literals": 198
+        },
+        "source_use": "189 single federal-directory candidates not confirmed identities or properties; all 198 null report markers are not inspection absence; public commercial reuse pending."
+      },
+      {
+        "key": "epa-nei-2023-native-healthcare",
+        "source_sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2",
+        "archive_receipt": "research/nei_native_healthcare_archive_20261201.json",
+        "archive_blob": "7b7126b8c94c7630743e4fcce1d4299c0a84c4ea",
+        "stage": "PRIVATE_ARCHIVED_SAME_JOB_FRESH_PAYLOAD_RECOVERY_PASS_REUSE_PENDING",
+        "original_run": 46690642967,
+        "original_job": 142796917715,
+        "verified_original_log_matches_receipt": true,
+        "recovery": {
+          "checksum_files": 2,
+          "public_promotion": false,
+          "restored_rows": 48157,
+          "sqlite_integrity": "passed",
+          "status": "PASS"
+        },
+        "summary": {
+          "confirmed_facility_links": 0,
+          "confirmed_property_links": 0,
+          "confirmed_risk_or_exposure": 0,
+          "dispositions": {
+            "outside_sector_62": 2502129,
+            "retained": 48157,
+            "sensitive_location_text_excluded": 304,
+            "social_assistance_excluded": 2072
+          },
+          "distinct_native_eis_literals": 1451,
+          "native_unit_counts": {
+            "LB": 27856,
+            "TON": 20301
+          },
+          "numeric_states": {
+            "positive": 47703,
+            "zero": 454
+          },
+          "period_states": {
+            "unqualified_literal": 48157
+          },
+          "public_promotion": false,
+          "retained_sector_counts": {
+            "621": 7107,
+            "622": 35475,
+            "623": 5575
+          },
+          "scope": "2023 NEI public facility-pollutant source observations, NAICS 621–623 screen. Native EIS ID is not a CMS/FRS or property identity. Native amount/unit preserved without conversion or aggregation; native reporting period unqualified, no interpreted dates or current emissions. No names, addresses, coordinates, agency IDs, or installation claims.",
+          "selected_stream_sha256": "06f3e964481fc4f9daab7bd08c60dd645633c1feef81955f528a03fe97eaf24b",
+          "source_rows_screened": 2552662,
+          "source_sector_62_counts": {
+            "621": 7119,
+            "622": 35677,
+            "623": 5665,
+            "624": 2072
+          },
+          "stored_rows": 48157
+        },
+        "source_use": "No separate independent job or fresh runner established. Native units and unqualified reporting period retained; no confirmed CMS/property links or risk, current emissions or installed equipment. No public admission."
+      }
+    ],
+    "limits": [
+      "No fresh Azure reads, ZIP rehashes, private SQL row replay, full HPT row replay or new browser acceptance. Git blob identity and byte lengths checked; SHA256 shard hashes not recomputed.",
+      "Three private families remain held; no evidence of qualified public projection for these exact receipts. No publisher reacquisition. Earlier scoped acceptance receipts relied upon, not global parity."
+    ],
+    "next": "Qualify exact current-seal mapping and approved field-to-workflow usage; independently resolve held reuse and association conditions, no acquisition repeat. Keep main reserved for private financial dispatch.",
+    "new_public_admissions": 0,
+    "main_changes": 0,
+    "azure_writes": 0
+  },
+  "environmental_existing_archive_join_contract_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "c96a7fd55bd71201e91f6ace642d9992b8bf62be",
+    "stage": "EXISTING_PRIVATE_ENVIRONMENTAL_ARCHIVE_JOIN_CONTRACT_QUALIFIED_AT_RECEIPT_AND_SCHEMA_LEVEL_ONLY",
+    "publisher_definitions": [
+      {
+        "url": "https://echo.epa.gov/tools/data-downloads/air-emissions-download-summary",
+        "finding": "ECHO registry ID is the FRS identifier; PGM_SYS_ID is program-specific; EIS emissions displayed in pounds, GHG displayed in metric tonnes CO2-equivalent per year; reporting year is calendar year. This is the ECHO schema, not the native NEI schema."
+      },
+      {
+        "url": "https://echo.epa.gov/tools/data-downloads/frs-download-summary",
+        "finding": "FRS links program records by registry ID and program identifier; program acronym alone is not a crosswalk."
+      },
+      {
+        "url": "https://www.epa.gov/air-emissions-inventories/2023-nei-supporting-data-and-summaries",
+        "finding": "Facility-level by pollutant is a distinct 2023 NEI data product; inventory edition does not qualify every archived native period literal."
+      }
+    ],
+    "evidence": [
+      {
+        "path": "research/epa_frs_institutional_archive_20261130.json",
+        "blob": "e0659e279edfa15bf26857ba0595e61d8588aadf",
+        "run": 46447136897,
+        "archive_job": 141947684108,
+        "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e"
+      },
+      {
+        "path": "research/echo_air_emissions_private_archive_20261201.json",
+        "blob": "3b8f386eaf0adcc77761a37f26f8ee12b942e4c9",
+        "run": 46600197105,
+        "archive_job": 142479309670,
+        "source_sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae"
+      },
+      {
+        "path": "research/echo_nc_native_semantic_evidence_20261201.json",
+        "blob": "e3ec12af316be36f4ad9e8e90ce0da4e9c7db59e",
+        "run": 46617155698,
+        "private_readback_job": 142537290724
+      },
+      {
+        "path": "research/nei_native_healthcare_archive_20261201.json",
+        "blob": "7b7126b8c94c7630743e4fcce1d4299c0a84c4ea",
+        "run": 46690642967,
+        "archive_job": 142796917715
+      }
+    ],
+    "schema_pins": [
+      {
+        "path": "scripts/archive_epa_frs_institutional.py",
+        "blob": "ad594c660fe3d50f16ae79a3df9175c7e40ed222",
+        "retains": "registry_id, typed provider candidates, reported NAICS and program acronym counts; no program IDs"
+      },
+      {
+        "path": "scripts/archive_echo_air_emissions_institutional.py",
+        "blob": "676ce15e050e449eab7f27833067f74c952353ef",
+        "retains": "source ordinal, registry ID, year, program, pollutant, native value and unit/state; no PGM_SYS_ID"
+      },
+      {
+        "path": "scripts/archive_nei_healthcare_native.py",
+        "blob": "8004ab12135626d653d582e44709b73fb887c42c",
+        "retains": "source ordinal, EIS facility ID, NAICS, state, pollutant code, amount, unit, period literal/state; no FRS ID"
+      }
+    ],
+    "receipt_contract_checks": {
+      "passed": 10,
+      "total": 10,
+      "reproduce": [
+        "ECHO publisher.identity.parent_source_sha256 equals FRS source_sha256",
+        "ECHO summary.parent_registry_keys equals FRS summary.stored_rows",
+        "ECHO semantic readback source_sha256 equals ECHO archive source_sha256",
+        "ECHO semantic selected_stream_sha256 equals ECHO archive selected_stream_sha256",
+        "sum ECHO program counts equals stored_rows",
+        "ECHO projected grain groups plus multiple groups equals rows (max group size 2)",
+        "FRS one-to-one plus ambiguous pairs equals candidate_pair_rows",
+        "sum NEI native_unit_counts equals stored_rows",
+        "NEI unqualified period count equals stored_rows",
+        "all three receipts public_promotion=false and reuse_review=pending"
+      ]
+    },
+    "existing_candidate_path": {
+      "frs_registry_rows": 420,
+      "frs_provider_candidate_pairs": 421,
+      "frs_one_to_one_pairs": 400,
+      "frs_ambiguous_pairs": 21,
+      "frs_distinct_provider_keys": 411,
+      "echo_rows": 14073,
+      "echo_matched_registry_keys": 94,
+      "echo_eis_rows": 14046,
+      "echo_eis_registry_keys": 93,
+      "echo_e_ggrt_rows": 27,
+      "echo_e_ggrt_registry_keys": 1,
+      "echo_projected_groups": 13513,
+      "echo_multiple_groups": 560,
+      "echo_rows_in_multiple_groups": 1120,
+      "echo_year_range": [
+        2008,
+        2023
+      ],
+      "contract": "Private ECHO-to-FRS exact registry_id candidate relation already evidenced; use typed dataset/state/CCN candidates on the exact pinned directory edition. No confirmed site/property relation. Do not assume the 94 matched registry keys have 94 unique provider identities or are all one-to-one. Retain source ordinal for all rows; no group summation or deduplication. EIS pounds documented; 27 E-GGRT rows retain unqualified unit pending exact literal check; no conversion."
+    },
+    "native_nei_path": {
+      "rows": 48157,
+      "eis_literals": 1451,
+      "lb": 27856,
+      "ton": 20301,
+      "unqualified_periods": 48157,
+      "disposition": "Direct NEI-to-FRS/ECHO EIS identifier join not possible from these retained schemas: both FRS and ECHO omit program IDs. Do not match EIS ID to registry ID or join by state, NAICS, pollutant or numeric equality. Current ECHO native unit documentation does not establish NEI TON definition or period. No inferred overlap or sum across archives."
+    },
+    "next": "Prefer existing private FRS/ECHO candidate workflow: exact restored read-only SQL with pinned sources, preserve registry-to-provider multiplicity and unmatched/ambiguous buckets; count ECHO records per candidate state without monetary or emissions-value disclosure. Qualify publisher reuse and current typed directory pins separately. For native NEI, obtain permitted exact archived program-ID crosswalk only if retained; otherwise qualify a separately authorized source projection and retain the existing hold. No reacquisition or workflow merge to bypass financial reservation.",
+    "limits": [
+      "Aggregate receipt and exact current script schema checks only; no fresh private SQLite reads, rehashes, literal joins, source reuse authorization or browser acceptance.",
+      "Historical FRS/ECHO archive job success and separate ECHO private-readback success checked. EPA documentation current page is not a byte-pinned historical source edition.",
+      "No current compliance, exposure, installed equipment, physical ownership, vendor demand, or combined emission totals."
+    ],
+    "new_public_admissions": 0,
+    "main_changes": 0,
+    "azure_writes": 0
   }
 }

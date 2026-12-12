@@ -1184,5 +1184,653 @@
     "public_promotion": false,
     "publisher_workbook_downloads": 0,
     "azure_writes": 0
+  },
+  "publisher_scope_and_alternate_asc_source_discovery_20261211": {
+    "as_of": "2026-12-11",
+    "reviewed_main": "aab0f854eedb54b3f057d831d7ec05bcc45b3117",
+    "status": "DISCOVERY_AND_PRIOR_EVIDENCE_RECONCILED_ALL_EIGHT_HOLDS_RETAINED",
+    "prior_receipts": [
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/569#issuecomment-7608892038",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/569#issuecomment-7612197174"
+    ],
+    "cmhc": {
+      "stage": "DISCOVERED_ONLY",
+      "publisher": "https://qcor.cms.gov/",
+      "announcement": "2026-12-09",
+      "report": "https://qcor.cms.gov/CMHC_2567_Reports",
+      "prior_default_filtered_survey_count": 99,
+      "limitation": "Prior observed filtered survey display, not workbook count or unique providers. No exact immutable source or event authority established. Not part of the eight held family total."
+    },
+    "icf": {
+      "observations": 385707,
+      "source_sha256": "95c23b4b2657386d28225e43cea70c49151bb7121ce9620e9c70d8b46a1265e2",
+      "manifest_sha256": "edd2c7ba60a4d62c9f0ad00cdf09810bdbfd15c7a9be42753813d4cd0afd2303",
+      "stage": "PRIVATE_ONLY_HOLD",
+      "prior_report_object_evidence": "Two published report objects lacked explicit event ID and conducting organization; report keys do not prove exact event authority. Post legacy cutoff events observed; same-day distinct event identifiers must not be collapsed."
+    },
+    "asc": {
+      "observations": 61524,
+      "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+      "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+      "stage": "PRIVATE_ONLY_HOLD",
+      "prior_default_filtered_survey_count": 8743,
+      "alternate_official_publisher_listing": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers",
+      "listing_modified": "2026-08-17",
+      "listed_archives": [
+        "ASC Complaint 2567 (ZIP)",
+        "Full Text Statements of Deficiencies ASC Surveys - 2023Q2 (ZIP)"
+      ],
+      "archive_stage": "DISCOVERED_METADATA_ONLY",
+      "archive_identity": "Exact archive URLs, schema, contents, authority and relationship to retained projection not established; text listing did not expose direct download links. Default branch exact-title code searches returned no matches, not proof of absence from private archive.",
+      "independent_partition_context": {
+        "url": "https://www.oig.hhs.gov/reports/all/2019/medicares-oversight-of-ambulatory-surgery-centers/",
+        "scope": "OIG 2019 study explicitly distinguished state certification survey data for nondeemed ASCs from complaints involving both deemed and nondeemed ASCs (FY2013–2017). This is a different study population, not the exact ZIP/QCOR inclusion definition or event authority crosswalk."
+      },
+      "next": "Inspect existing authorized inventory for the two listed editions first. If retained and permitted, qualify exact source provenance, event ID/state/CCN/date and explicit conducting agency or publisher partition contract before comparing candidate events. No matching solely by date/CCN, no extrapolation from OIG sample or nondeemed status, no raw narrative retention or new admission."
+    },
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "held_observations": 476550,
+    "publisher_archive_downloads": 0,
+    "azure_writes": 0,
+    "limitations": "Discovery and prior-receipt register reconciliation only; no independent replay of prior report-object requests. No evidence that alternate ASC files supply agency or reuse permission. No new source pipeline, current compliance or property inference."
+  },
+  "asc_alternate_archive_inventory_reconciliation_20261211": {
+    "as_of": "2026-12-11",
+    "reviewed_main": "cd841de3123cfd955908effa0c090ae9d77fb79e",
+    "status": "PINNED_INVENTORY_RECONCILED_ALTERNATE_ARCHIVES_NOT_IDENTIFIED",
+    "inventory_evidence": [
+      {
+        "path": "research/azure_archive_inventory_20261126.json",
+        "blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+        "scope": "Historical completed archive layers and publisher releases, 86 publisher releases and 112 receipt entries, not a fresh container inventory. Neither exact alternate ASC archive title identified."
+      },
+      {
+        "path": "docs/storage_coverage_reconciliation_20261126.json",
+        "blob": "f5d0c3cc1e117c39e5de4635b2809bcf527cff8f",
+        "source_id": "FS-025",
+        "source_key": "qcor-asc",
+        "source_sha256": "87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb",
+        "observations": 61443,
+        "receipt_run": 45848914611,
+        "scope": "Historical qualified private extension projection; raw original retention and public redistribution not established."
+      },
+      {
+        "path": "research/product_data_utilization_20261201.json",
+        "blob": "3daa9b4bc184f99204df4a0fcacb3b1f2001ac4b",
+        "scope": "No exact alternate ASC archive title found in existing utilization ledger. Later audit overlays are bounded, not a current full inventory."
+      },
+      {
+        "path": "research/qcor_icf_asc_private_delivery_receipt_20261204.json",
+        "blob": "23c16c2ddb9c602277f9360a55ff654e99badc21",
+        "run": 47347780417,
+        "release": "6ce02585f36301f67c734c3649e5516acb7e54a147097fe02476b72f2e591b24",
+        "pack": "cms-qcor-asc-2567-factual",
+        "pack_bytes": 699880,
+        "pack_sha256": "ac05084505d75b15d77d1c15f909700dfb46c9b2502c2762fac16b409259fc18",
+        "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+        "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+        "observations": 61524,
+        "scope": "Previously verified private factual pack; receipt is not the original publisher ZIP and does not identify either alternative archive."
+      }
+    ],
+    "edition_delta_limit": "Historical extension and later factual pack have distinct source digests and 81 difference in observation counts. Not evidence of 81 new surveys, facilities, new events or a full row-multiset comparison; do not merge or substitute.",
+    "publisher_sources": [
+      {
+        "url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers",
+        "scope": "Official listing still names ASC Complaint 2567 and Full Text Statements of Deficiencies ASC Surveys - 2023Q2; direct ZIP links not exposed in retrieved text."
+      },
+      {
+        "url": "https://qcor.cms.gov/ASC_2567_Reports",
+        "scope": "Separate live report offers an Excel extract and defaults to deficiency-bearing surveys. Indexed retrievals returned 8731 and 8694 display counts across page variants; neither is a byte-pinned current edition or unique provider denominator. No comparison to prior 8743 display count as actual change."
+      }
+    ],
+    "next": "Search existing authorized retained receipts or publisher-supported exact download metadata for the two named ZIPs; if a match is established, pin identity and provenance before any acquisition and qualify event and conducting authority/partition evidence. Keep the existing 61,524 ASC observations and all eight families private-only. No unchanged probe or guessed URL.",
+    "public_admitted_observations": 0,
+    "held_observations": 476550,
+    "publisher_archive_downloads": 0,
+    "azure_writes": 0,
+    "public_promotion": false,
+    "limitations": "Bounded repository metadata reconciliation only, not a fresh Azure listing, artifact rehash, proof of archive absence, source-use clearance or current compliance."
+  },
+  "asc_alternate_historical_artifact_replay_20261211": {
+    "as_of": "2026-12-11",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "status": "HISTORICAL_190_EDITION_ARTIFACTS_REHASHED_ALTERNATE_ASC_ZIP_NOT_IDENTIFIED",
+    "scope": "Independent byte-level replay of previously pinned metadata and utilization artifacts for the newly requested alternate ASC ZIP titles, not a fresh Azure inventory or raw publisher payload readback.",
+    "metadata_artifact": {
+      "run": 47142675490,
+      "id": 15744139692,
+      "zip_bytes": 19119,
+      "zip_sha256": "fefe518ff4d91c2780721d221d983de69f6ce1ea66eb9ecca48d75025fefd144",
+      "json_sha256": "2c139c14972252e216a553b55e4298ee0dc427d584145d1893ccdf7e7b1ed64b",
+      "source_editions": 190
+    },
+    "utilization_artifact": {
+      "run": 47380559141,
+      "id": 15863184514,
+      "zip_bytes": 62921,
+      "zip_sha256": "e77ae898bbed0ed89c4b827efe5d87520b55fda851e01638d128da83807d45b1",
+      "json_sha256": "b8a6afdd4579213ef27adee10c1f60b95645be945774d1e848c1a06e8a146be2",
+      "source_editions": 190
+    },
+    "exact_key_sha_set_parity": true,
+    "search": {
+      "titles_and_period_regex": "ASC Complaint 2567|Full Text Statements of Deficiencies ASC Surveys|2023Q2|2023-Q2 (case insensitive, serialized each of 190 utilization source entries)",
+      "matching_entries": 0,
+      "related_cms_asc_keys": [
+        "cms-catalog-asc-quality-facility-2026-11-12",
+        "cms-catalog-asc-quality-national-2026-11-12",
+        "cms-catalog-asc-quality-state-2026-11-12",
+        "cms-oas-asc-facility-2026-11-12",
+        "cms-oas-asc-national-2026-11-12",
+        "cms-oas-asc-state-2026-11-12"
+      ],
+      "other_related_key": "il-reportcard-ascs",
+      "qcor_keys_in_historical_inventory": [
+        "cms-qcor-cah-structured-fields",
+        "cms-qcor-opo-2567"
+      ],
+      "interpretation": "Related catalog, experience and Illinois sources are not evidence of either alternate historical CMS ASC inspection ZIP. No title or period match in retained metadata; source hashes of target ZIPs unknown."
+    },
+    "later_asc_archive": {
+      "receipt_path": "research/qcor_asc_private_archive_receipt_20261204.json",
+      "receipt_blob": "32365e088e6e2719950b773ac8de106e520c3b23",
+      "source_workbook_retained": false,
+      "retained_members": [
+        "projection.sqlite3",
+        "audit.json"
+      ],
+      "source_observations": 61524,
+      "prior_reduced_observations": 61443,
+      "exact_reduced_tuple_multiset_overlap": 61443,
+      "new_only_tuple_occurrences": 81,
+      "prior_only_tuple_occurrences": 0,
+      "same_ordinal_reduced_tuple_matches": 19688,
+      "interpretation": "Recorded archive receipt establishes reduced-tuple multiset comparison for two QCOR workbook editions, not the alternate ZIP files or 81 new surveys. No fresh row-level replay performed."
+    },
+    "publisher_listing": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers",
+    "next": "Obtain exact publisher-supported alternate archive link metadata or authorized later retained receipt; no repeat of this historical search without new evidence. Verify member manifest, exact event association, conducting authority/partition and permissible field reuse separately before public serving.",
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "azure_writes": 0,
+    "publisher_archive_downloads": 0,
+    "limitations": "No fresh Azure listing, target ZIP digest, target bytes or new source permission. Historical base layers, unclassified objects and later unrelated editions not fully excluded; absence of title not proof of absence in storage. No changes to app or main; financial dispatch hold preserved."
+  },
+  "cmhc_historical_edition_and_dated_tag_semantics_20261211": {
+    "as_of": "2026-12-11",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "status": "DISCOVERY_HISTORICAL_SOURCE_AND_DATED_TAG_CONTRACT_NO_ADMISSION",
+    "scope": "Separate CMHC discovery follow-up to existing CMHC entry; not a ninth member of the eight-family private hold and not a new data pipeline.",
+    "sources": [
+      {
+        "url": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/community-mental-health-centers",
+        "listing": "Community Mental Health Centers – 2567 Full Text Statement of Deficiencies for CY2016-Q12023 (XLSX)",
+        "stage": "DISCOVERED_HISTORICAL_EDITION_LISTING_ONLY",
+        "limit": "Publisher lists an explicitly dated historical workbook distinct from the December 9 QCOR extract. Exact bytes, download identity, schema and overlap not established."
+      },
+      {
+        "url": "https://qcor.cms.gov/CMHC_2567_Reports",
+        "stage": "DISCOVERED_ONLY",
+        "prior_observed_default_filtered_display": 99,
+        "limit": "Report interface supports deficiency-bearing default and all-survey option. Not unique facility count, workbook row count, authority or historical edition completeness."
+      },
+      {
+        "url": "https://www.cms.gov/files/document/appendix-f-community-mental-health-centers-cmhc-interpretive-guidance.pdf",
+        "revision": 196,
+        "issued": "2020-01-10",
+        "visually_inspected_pdf_pages_one_based": [
+          68,
+          72
+        ]
+      },
+      {
+        "url": "https://www.cms.gov/files/document/r218soma.pdf",
+        "revision": 218,
+        "issued": "2024-03-08",
+        "visually_inspected_pdf_pages_one_based": [
+          1,
+          3,
+          4,
+          6
+        ]
+      }
+    ],
+    "dated_tag_contract": {
+      "historical_reference": "2020 SOM Appendix F, revision 196; exact applicability to each survey must be determined, including pre-2020 dates.",
+      "physical_environment": [
+        {
+          "tag": "M0345",
+          "cfr": "485.918(e)",
+          "meaning": "Physical environment standard"
+        },
+        {
+          "tag": "M0346",
+          "cfr": "485.918(e)(1)",
+          "meaning": "Environmental conditions"
+        },
+        {
+          "tag": "M0347",
+          "cfr": "485.918(e)(2)",
+          "meaning": "Building, safety and occupancy; inspection certificate documentation in guidance"
+        },
+        {
+          "tag": "M0348",
+          "cfr": "485.918(e)(3)",
+          "meaning": "Infection control"
+        }
+      ],
+      "reference_change": {
+        "tag": "M0363",
+        "revision_196_cfr": "485.918(g)",
+        "revision_218_cfr": "485.918(h)",
+        "meaning": "Health and safety laws; same tag, changed paragraph reference",
+        "new_revision_218_tags": [
+          "M0364",
+          "M0365",
+          "M0366",
+          "M0367",
+          "M0368"
+        ],
+        "new_scope": "Intensive outpatient services under 485.918(g). Manual revision issued/effective March 8 2024; not proof of exact regulatory effective date for every event."
+      },
+      "workflow": "If separately admitted, preserve source literal tag and CFR, edition and survey date; match only compatible dated dictionary. Never relabel historical 485.918(g) as intensive outpatient or infer actual service provision from a citation. Property-relevant finding is not an actual fire inspection, installed equipment, current compliance, purchasing need or a unique building."
+    },
+    "bounded_inventory": {
+      "reviewed_main_paths": [
+        "research/facilitysignal_source_register_v0.2.json",
+        "research/product_data_utilization_20261201.json",
+        "research/field_utilization_20261126.json",
+        "research/azure_archive_inventory_20261126.json"
+      ],
+      "result": "Case-insensitive CMHC/community mental health search of string-valued fields located HCRIS CMHC 2017 index and numeric receipt family keys only in utilization and archive inventory; no explicit CMHC 2567 entry in those inspected registers. Prior discovery overlay exists in this branch. HCRIS financial receipts are not inspection archives; no proof of absence in later Azure objects or other metadata."
+    },
+    "next": "After higher-priority authority and financial gates, identify exact retained CMHC 2567 editions or publisher-supported metadata, qualify source identity, event-level authority, dated tag/field reuse and private narrative exclusions before any admission. No duplicate ingestion, current-authority inference or new pipeline.",
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "cmhc_new_admitted_observations": 0,
+    "public_promotion": false,
+    "publisher_workbook_downloads": 0,
+    "azure_writes": 0,
+    "limitations": "Source listing and dated official dictionary evidence only; no source rows, exact workbook bytes, new archive qualification, facility link or native deployment. No main movement; existing financial dispatch hold intact."
+  },
+  "icf_federal_validation_disclosure_and_supported_request_20261212": {
+    "as_of": "2026-12-12 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "status": "DOCUMENTED_AUTHORITY_DISCRIMINATOR_AND_SUPPORTED_REQUEST_PATH_PRIVATE_HOLD",
+    "scope": "ICF-IID exact retained 385707 source observations; all eight held 476550. No individual event classification established.",
+    "sources": [
+      {
+        "url": "https://uscode.house.gov/us/usc/119-120/t42/s1396i/",
+        "section": "42 USC 1396i(b)(1)-(2)",
+        "edition": "through Public Law 119-120, October 7 2026",
+        "finding": "Federal Secretary determination and termination authority, notification and hearing/reinstatement provisions are separate from state certification."
+      },
+      {
+        "url": "https://www.cms.gov/regulations-and-guidance/guidance/transmittals/downloads/r93soma.pdf",
+        "revision": 93,
+        "date": "2013-11-29",
+        "visually_inspected_pdf_page_one_based": 3,
+        "section": "1008E and 1012A",
+        "finding": "Federal validation surveys, complaints and review of state findings can underlie a federal determination; a source finding is not itself a termination decision. Historical manual context only."
+      },
+      {
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol4/xhtml/CFR-2024-title42-vol4-sec431-115.html",
+        "section": "42 CFR 431.115(d)-(h)",
+        "finding": "State participation survey disclosure and federally transmitted evaluation/validation report disclosure have different predicates. Paragraph (h) requires opportunity for provider/contractor comment, incorporation of comments and exclusion of individual identities. Do not apply a state survey release predicate to unclassified federal validation/evaluation records."
+      },
+      {
+        "url": "https://qcor.cms.gov/",
+        "finding": "Official migration notice explicitly identifies FOIA as a request route for specific survey evaluations and enforcement. It does not guarantee a full extract or release of an authority field."
+      },
+      {
+        "url": "https://www.cms.gov/medicare/regulations-guidance/legislation/freedom-information-act-foia-service-center/how-file-privacy-act-request",
+        "finding": "Non-beneficiary agency records use FOIA.gov or one alternative official method; no duplicate submissions."
+      },
+      {
+        "url": "https://foia-request.cms.gov/",
+        "finding": "CMS beneficiary portal directs provider/survey/certification records to FOIA.gov; do not use beneficiary intake."
+      }
+    ],
+    "minimum_request": {
+      "status": "UNSENT_NO_FEES_AUTHORIZED",
+      "route": "QCOR help desk first for existing public documentation of inclusion/authority and exact editions; if unavailable and separately authorized, one FOIA.gov request to CMS for existing releasable records only.",
+      "scope": "Existing documentation or releasable structured metadata defining ICF-IID 2567 extract inclusion and historical edition, including whether state surveys, federally conducted validation/complaint events, joint or contracted survey events and federal reviews are represented; source-native event identity namespace, publisher event-level conducting/accountable authority when present, and release scope for structured non-narrative fields. Ask whether existing release-status markers distinguish evaluation/validation records subject to 431.115(h). Request existing field definitions/partition rules first; not creation of new records. No patient, staff, intake or surveyor identifiers; no raw narratives, credentials, private archive uploads or fee commitment.",
+      "acceptance": "Exact pinned edition and event-key mapping; separate conducting authority, accountable authority, event class, release status and enforcement disposition. Unknown/missing/contradictory metadata remains held. No agency class inferred from Medicaid program, survey type, date, current provider identity, or published UI availability."
+    },
+    "release_coordination": {
+      "main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+      "guard": 48865416757,
+      "jobs": "qualify/prepare/deploy/live success",
+      "manual_dispatch_runs_observed": 0,
+      "competing_drafts": [
+        665,
+        666
+      ],
+      "note": "New #666 is already-admitted reduced FS-025 only; do not conflate its 61443 observations with held ASC 61524 or promote ahead of financial delivery."
+    },
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "azure_writes": 0,
+    "publisher_workbook_downloads": 0,
+    "limitations": "Documentary discriminator, not exact historical event-level authority or reuse qualification. No support or FOIA submission. No new source rows. Main remains held."
+  },
+  "asc_alternate_publisher_exact_link_resolution_20261212": {
+    "as_of": "2026-12-12 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "status": "DISCOVERED_EXACT_PUBLISHER_LINKS_ARCHIVE_BYTES_UNVERIFIED_PRIVATE_HOLD",
+    "publisher_listing": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers",
+    "method": "Opened official Downloads listing and followed each numbered publisher link directly; no guessed endpoints. The web retriever disclosed each exact target URL but returned inaccessible without HTTP status; separate ordinary HEAD requests from local environment stopped at DNS resolution, with no HTTP response or payload. Do not interpret these as publisher denial, archive withdrawal, or another nursing PDC 403.",
+    "targets": [
+      {
+        "title": "ASC Complaint 2567 (ZIP)",
+        "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/certificationandcomplianc/downloads/asc-complaint-2567.zip",
+        "stage": "DISCOVERED_LINK_ONLY",
+        "period": null
+      },
+      {
+        "title": "Full Text Statements of Deficiencies ASC Surveys - 2023Q2 (ZIP)",
+        "url": "https://www.cms.gov/files/zip/full-text-statements-deficiencies-asc-surveys-2023q2.zip",
+        "stage": "DISCOVERED_LINK_ONLY",
+        "period_label": "2023Q2 (publisher title; not verified row coverage)"
+      }
+    ],
+    "exact_basename_search": {
+      "method": "Case-insensitive exact filename search over complete text of three pinned repository JSON inventories; parse all three as JSON; no match to either basename in any inventory.",
+      "inventories": [
+        {
+          "path": "research/azure_archive_inventory_20261126.json",
+          "blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+          "matches": [
+            0,
+            0
+          ]
+        },
+        {
+          "path": "docs/storage_coverage_reconciliation_20261126.json",
+          "blob": "f5d0c3cc1e117c39e5de4635b2809bcf527cff8f",
+          "matches": [
+            0,
+            0
+          ]
+        },
+        {
+          "path": "research/product_data_utilization_20261201.json",
+          "blob": "3daa9b4bc184f99204df4a0fcacb3b1f2001ac4b",
+          "matches": [
+            0,
+            0
+          ]
+        }
+      ],
+      "limitation": "Historical repository metadata only; not live Azure enumeration or proof of absence under alternate names."
+    },
+    "next_evidence": "Search the authorized immutable archive index by exact URL and basename first; if not retained, one publisher-supported bounded download on an authorized ordinary network, inspect archive identity/schema and inclusion/authority metadata privately, retain only permitted structured fields and aggregate receipts. No raw narrative retention, no automatic publication, no retry of failed nursing endpoints. Compare source event/CCN/state/date namespace and multiplicity to prior reduced FS-025 and held later ASC projection only after exact edition identification. Keep complaint and survey archives separate.",
+    "coordination": {
+      "main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+      "guard": 48865416757,
+      "jobs": "qualify/prepare/deploy/live success",
+      "manual_dispatch_runs_observed": 0,
+      "competing_drafts": [
+        665,
+        666,
+        667
+      ]
+    },
+    "held_asc_observations": 61524,
+    "held_eight_family_observations": 476550,
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "azure_writes": 0,
+    "publisher_archive_bytes_downloaded": 0
+  },
+  "asc_reduced_native_checkout_and_richer_hold_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "EXISTING_REDUCED_ASC_NATIVE_EXACT_EVENT_CHECKOUT_BROWSER_PASS_RESTORED_LIVE_PENDING_RICHER_HOLD_UNCHANGED",
+    "source_register": {
+      "path": "research/facilitysignal_source_register_v0.2.json",
+      "blob": "8c76068a0030cf713e03a77f07504ef4993544db",
+      "source": "FS-025",
+      "base_ingestion_status": "not_tested",
+      "base_reuse_review": "pending",
+      "disposition": "Historical discovery fields are stale for the independently admitted reduced projection only; do not replace richer source-use hold or infer global family admission."
+    },
+    "reduced": {
+      "rows": 61443,
+      "reported_identifiers": 4482,
+      "reported_event_groups": 13755,
+      "memo": 19082,
+      "nonmemo_tag": 42361,
+      "source_state_fields": 0,
+      "source_grain": "Source-native ordinal, literal identifier, reported event and date, row kind; no ASC directory association.",
+      "existing_native_acceptance": "docs/CMS_QCOR_EXTENSION_REGULATORY_NATIVE_20261201.md",
+      "admitted_extension_manifest_sha256": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5"
+    },
+    "richer": {
+      "rows": 61524,
+      "reported_identifiers": 4483,
+      "memo": 19111,
+      "nonmemo_tag": 42413,
+      "registry_candidate_occurrences": 61498,
+      "unmatched": 26,
+      "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+      "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+      "prior_exact_multiset_overlap": 61443,
+      "prior_new_only": 81,
+      "prior_old_only": 0,
+      "prior_equal_ordinal_tuples": 19688,
+      "aggregate_memo_difference": 29,
+      "aggregate_nonmemo_difference": 52,
+      "prior_linkage_document": "docs/QCOR_ASC_NATIVE_FACTUAL_CANDIDATE_20261204.md",
+      "trusted_run": 47337919108,
+      "verified_jobs": [
+        145057951461,
+        145058084705,
+        145058975340
+      ],
+      "source_authority_present": false,
+      "admission": "HOLD",
+      "limitation": "The multiset overlap is the recorded prior exact receipt, not independently replayed here. Aggregate count differences are not an ordinal or row-level join, do not establish survey authority or prove any finding current."
+    },
+    "candidate": {
+      "pr": 666,
+      "head": "05ba80570402e286c36bca0834330b7dbbb55448",
+      "draft": true,
+      "actual_checkout_merge_ref": "ca4876466938fc8b76f3b7f8bf7a1c45d028da23",
+      "exact_matching_blobs": {
+        "scripts/test_greenfield_product.py": "89bf70c1fb54943be58b8a69dbe6d9816a66ee13",
+        "product/product.js": "4f605a87da439e67a45c396e741411873896a9bc",
+        "product/index.html": "c1fed007f6c9f1600cd994c360f424384b4b7391"
+      },
+      "general_run": 48905088084,
+      "checkout_run": 48905088133,
+      "checkout_job": 150405805238,
+      "checkout_browser_step": "success",
+      "tested_contract": "Real Playwright Chromium checkout runner contains mandatory per-width exact 5-row CSV, same-date 7-row sibling, broad 16-row return, history/reload and four refusal controls. Source-only; no facility link. Standard configured seven widths. Verified runner source and successful step; report JSON and screenshots not independently inspected.",
+      "artifact": {
+        "id": 16586954353,
+        "bytes": 179530140,
+        "reported_sha256": "589b7c8030e0afa84b32dc24903f65d3530ef194e07eccfcc5c761fba68271af",
+        "independently_rehashed": false
+      },
+      "restored_run": 48905088026,
+      "restored_status": "skipped",
+      "live_status": "not_run_for_candidate"
+    },
+    "alternate_zip_status": "Prior exact publisher URLs and three-inventory basename review already recorded; no repeat retrieval or new assertion of absence.",
+    "release_reservation": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move_authorized_this_run": false
+    },
+    "next": "Preserve #666 draft; after financial sequence, qualify exact restored runtime and independently inspect changed/baseline captures before guarded actual acceptance. Richer ASC remains held until event-level authority and explicit field-use evidence. No additional source acquisition is implied by reduced checkout pass.",
+    "new_public_admitted_observations": 0,
+    "held_eight_family_observations": 476550,
+    "azure_writes": 0,
+    "publisher_downloads": 0
+  },
+  "icf_reduced_event_grain_population_replay_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "EXISTING_ADMITTED_REDUCED_ICF_POPULATION_REPLAY_SOURCE_NATIVE_BROAD_ROUTE_EXACT_EVENT_WORKFLOW_PENDING",
+    "source_id": "FS-031",
+    "source_sha256": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda",
+    "projection_ref": "c644f53b13dd031f4b7698c47ed5f31c5d122f4f",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "shards_verified": 32,
+    "totals": {
+      "rows": 385312,
+      "bytes": 16563436,
+      "provider_keys": 6239,
+      "provider_event_date_groups": 113034,
+      "provider_date_groups": 106990,
+      "multiple_event_provider_days": 5933,
+      "groups_on_multiple_event_days": 11977,
+      "max_events_per_day": 8,
+      "memo_rows": 143667,
+      "nonmemo_rows": 241645,
+      "memo_only_groups": 52228,
+      "nonmemo_only_groups": 2997,
+      "mixed_groups": 57809
+    },
+    "day_only_group_loss_within_batches": 6044,
+    "source_date_range": [
+      "2018-01-02",
+      "2026-11-23"
+    ],
+    "batch_results": [
+      {
+        "shards": "00–07",
+        "rows": 110170,
+        "bytes": 4722385,
+        "provider_keys": 1668,
+        "provider_event_date_groups": 32221,
+        "provider_date_groups": 30570,
+        "multiple_event_provider_days": 1599,
+        "groups_on_multiple_event_days": 3250,
+        "max_events_per_day": 8,
+        "memo_rows": 40003,
+        "nonmemo_rows": 70167,
+        "memo_only_groups": 15053,
+        "nonmemo_only_groups": 1274,
+        "mixed_groups": 15894,
+        "blobs": [
+          "f560a187900240a5079e714028d7319af54c5fdc",
+          "1ac6dba136abc6551e81ad56fd0b2d7db97f4c4c",
+          "bb195f6342ae761953f15dfe8eda855cbd916269",
+          "91ad4cd73a0b7a70ce0de5d0ebdd98c3b1795d82",
+          "2dde68d34d1d53dd2b7d78ac7fa86b88b01d24ef",
+          "d914b134f3e3113319a508370290eeab9a6658aa",
+          "bb8d917447009b3e9e67b675f49b201ea99f7bf5",
+          "a471737d566d5c9766bd795f91d123de627f2c5b"
+        ]
+      },
+      {
+        "shards": "08–15",
+        "rows": 199468,
+        "bytes": 8586532,
+        "provider_keys": 3291,
+        "provider_event_date_groups": 58373,
+        "provider_date_groups": 55331,
+        "multiple_event_provider_days": 3002,
+        "groups_on_multiple_event_days": 6044,
+        "max_events_per_day": 4,
+        "memo_rows": 74166,
+        "nonmemo_rows": 125302,
+        "memo_only_groups": 26562,
+        "nonmemo_only_groups": 1613,
+        "mixed_groups": 30198,
+        "blobs": [
+          "b965a0d78d8103a71fb990be6de19bc838fb17c7",
+          "6928bf5f27f22b3647f2c7437f2a6c05c6c5a57e",
+          "869db3d185d0ba154b35a0f79df8823115747a25",
+          "e3ad679a3e577d40496eb52ab230b7f9486040d2",
+          "8f2603a8d956a749e032454c186ecc407db37ec1",
+          "a07ac4e0bbf34465c69362e5dca6caefe0c13efe",
+          "d24d5fc2ec01ca2de3b59a2e08fa501748c52635",
+          "9065b145fbfcd05d12cd37a25461786956c821f3"
+        ]
+      },
+      {
+        "shards": "16–23",
+        "rows": 65171,
+        "bytes": 2811621,
+        "provider_keys": 1108,
+        "provider_event_date_groups": 19109,
+        "provider_date_groups": 18002,
+        "multiple_event_provider_days": 1094,
+        "groups_on_multiple_event_days": 2201,
+        "max_events_per_day": 4,
+        "memo_rows": 25013,
+        "nonmemo_rows": 40158,
+        "memo_only_groups": 8861,
+        "nonmemo_only_groups": 95,
+        "mixed_groups": 10153,
+        "blobs": [
+          "b0c4422601bda38d250dc94bf98095273f8710ee",
+          "e7a87ccd5e31d603d7e1c5cfbf78ab74282ef94a",
+          "dc0a18a0a0c3741594b6e1715512bef6911fdf23",
+          "25c47b335e79e9ad12748b26148f5e3ab59e6358",
+          "15f44ee56676ba3bc4117544e60e5f6c4931a47f",
+          "1b5b511980b1783a40c134b118d897cc53f6fe22",
+          "afc39594fbee3ee001c1b32b7fda1e57d4f7e1a5",
+          "ba779a84e2ec994713759a016672223a7d18f2b7"
+        ]
+      },
+      {
+        "shards": "24–31",
+        "rows": 10503,
+        "bytes": 442898,
+        "provider_keys": 172,
+        "provider_event_date_groups": 3331,
+        "provider_date_groups": 3087,
+        "multiple_event_provider_days": 238,
+        "groups_on_multiple_event_days": 482,
+        "max_events_per_day": 3,
+        "memo_rows": 4485,
+        "nonmemo_rows": 6018,
+        "memo_only_groups": 1752,
+        "nonmemo_only_groups": 15,
+        "mixed_groups": 1564,
+        "blobs": [
+          "f8e5f28ed8d86829cf93e1247481c06db6ead52c",
+          "0efab290ff73bdc1180667abee1f46079180985d",
+          "0f246e025490359565dbda91cc966b655915d2f5",
+          "e081aed9adb724a0daced8f593757a2bd875aac5",
+          "b08a3cb9c08fe193cab8bde4db27fda7d30cab1b",
+          "26706043af3e5de13c1ed150736bd6b3f07272b6",
+          "d7b9af264600e94023364be9224063c9a9979b23",
+          "27771efd6c45c3b39f0886921848e7ee3239a4d3"
+        ]
+      }
+    ],
+    "method": "Fetch each exact Git blob web/cms-qcor-extension/shards/FS-031-NN.json in four batches of eight. Parse ASCII JSON, compare byte length, bucket, source ID/hash, version, provider-key count and row count to manifest, check four-element rows and count row kinds, blank event/date and date shape. Per batch use Sets of provider keys and source ordinals, group by JSON tuple [provider,event,date], compare [provider,date] and [provider,event], classify groups by retained memo/nonmemo presence. All 32 shard metadata/row counts match, no duplicate provider keys or ordinals within batches, no blank event/date, date shape anomalies, multiple dates per provider/event within batches or directory candidates. Sum batch results; row, provider-key, event-group and kind counts equal original manifest. No independently recomputed SHA-256; cross-batch uniqueness and hash-bucket membership not independently tested, date shape is not full calendar validation. First oversized tool call failed before usable results; subsequent four batches completed.",
+    "native": {
+      "route": "/product/#additional-regulatory",
+      "current_product_blob": "629586ec149839af0c14ba8ed372c0dd4343c7a6",
+      "current_contract": "Exact source ID/identifier and record-kind/event-text filter, existing broad source native table/CSV; exact event-specific bookmark/return/export for ICF not verified. No facility association. Do not group by provider/date alone; preserve event ID and original ordinal. Memo/nonmemo row kind is not verified deficiency status."
+    },
+    "richer": {
+      "rows": 385707,
+      "public_admission": "HOLD",
+      "private_receipt_ref": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+      "private_receipt_blob": "fc2e4df2a70cd6562ebedf2654cf0b6218f6854a",
+      "limitation": "395 aggregate row count difference is not an edition join or proof of new events; no private rows accessed. All eight richer holds unchanged."
+    },
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "next": "After financial slot, reuse exact-event native component with full event-ID/date/ordinal contract and same-day sibling, memo-only and mixed fixtures; qualify restored and actual browsers. Do not add competing candidate while release reserved. Continue publisher event-level authority and field-use qualification independently.",
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }

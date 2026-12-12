@@ -1,0 +1,321 @@
+{
+  "archive": {
+    "bytes": 37083011,
+    "cms_archive_url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2026-10-28.zip",
+    "cms_listing_url": "https://data.cms.gov/provider-data/archived-data/nursing-homes",
+    "listing_edition": "2026-10-28",
+    "sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28"
+  },
+  "as_of": "2026-12-08",
+  "azure_writes": 0,
+  "directory": {
+    "records": 14686,
+    "release": "2026-10-28",
+    "sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce"
+  },
+  "fields_previously_missing": 24,
+  "format_version": 1,
+  "limits": [
+    "Official publisher archive members matched existing exact October source hashes. Archive modified_date is not listing date, survey date or processing date.",
+    "Profile covers source observations, not unique facilities, inspection events, complaints, infections, appeals or present status. Field use, independently qualified delivery, exact dossier projection and public admission remain separate. No source row, provider list, archive or current-state inference is included."
+  ],
+  "new_public_admission": 0,
+  "next": "Confirm source-specific intended use and guarded delivery of the exact paired October companion and context. Advance original-field native detail and reports with full exact readback and seven-width actual acceptance before closing any public admission. Treat future editions as independent validations.",
+  "previous_gate_main": "1784133a8a567e260ad94246dbca7a53bc66a133",
+  "priority_indicator_candidate": {
+    "build": {
+      "families": {
+        "fire_citations": {
+          "bridge_digest": "17a6df35176a89e0cb74ac20c0adff3d51dbd21610820a39ef5b6f6023a620bf",
+          "rows": {
+            "verified_positional_rows": 200387
+          },
+          "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+        },
+        "health_citations": {
+          "bridge_digest": "445de8b7605f8951173fcadc0f58c30fcf95f42a559091f12671e9088f8ec8d8",
+          "rows": {
+            "verified_positional_rows": 418682
+          },
+          "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
+        }
+      },
+      "mode": "source_ordinal_read_only_no_admission",
+      "offline_candidate": {
+        "manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+        "shards": 415,
+        "total_shard_bytes": 20986772
+      },
+      "pack_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "shards_verified": 415
+    },
+    "literal_fields": [
+      "Inspection Cycle",
+      "Standard Deficiency",
+      "Complaint Deficiency",
+      "Infection Control Inspection Deficiency",
+      "Citation under IDR",
+      "Citation under IIDR"
+    ],
+    "qualification": "Exact original row ordinal and six original field literals. Two independent directions: restore existing archive importer order and directly reconstruct every canonical row from independently selected original ordinal. No selected-identical canonical rows within a provider/family.",
+    "readback": {
+      "azure_writes": 0,
+      "families": {
+        "fire_citations": {
+          "verified_cells_including_ordinal": 1402709,
+          "verified_rows": 200387
+        },
+        "health_citations": {
+          "verified_cells_including_ordinal": 2930774,
+          "verified_rows": 418682
+        }
+      },
+      "manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "new_public_admission": 0,
+      "shards": 415,
+      "status": "INDEPENDENT_READBACK_PASSED_OFFLINE_NOT_ADMITTED"
+    },
+    "rules": [
+      "Both standard and complaint flags can be Y on one source row. Keep the row once and preserve both indicators; neither flag is a number of complaints or distinct surveys.",
+      "The cycle is edition-relative. The IDR and IIDR flags are reported October evidence, not present dispute, review outcome or rating treatment.",
+      "No address, provider name, survey narrative, raw data or private data files are in this commit. No Blob write and no public admission."
+    ],
+    "state": "INDEPENDENT_OFFLINE_READBACK_PASS_NOT_ADMITTED"
+  },
+  "publication_authorized": false,
+  "publisher_manifest_sha256": "36b1a9b3965cfe97b9b990d5d6fff924ac1e7ea1d28f9798e8a5188a40136049",
+  "publisher_manifest_verified": true,
+  "remaining_original_context_qualification": {
+    "receipt": {
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "conditions": [
+        "All context cells equal original CSV literal bytes as parsed; no claim that a future edition is identical.",
+        "No geographic point or building inference; comma-assembled Location is only source text.",
+        "No change in public admission, clinical inference, score, Azure inventory or storage."
+      ],
+      "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+      "health_literal_29_rows": 194,
+      "offline_sidecar": {
+        "bytes": 2022,
+        "sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+      },
+      "per_family": {
+        "fire_citations": {
+          "direct_row_stream_sha256": "0c0bfa37fef3acf90866eddf9354b1816ccf3596a9b76d650f478ae2cf848acd",
+          "matched_original_context_cells": 1202322,
+          "rows": 200387,
+          "zip_leading_zero": 14943
+        },
+        "health_citations": {
+          "direct_row_stream_sha256": "67d1b20a658c56590164f4d6b9ab1f7f036be181846e8ae8d226817750869c31",
+          "matched_original_context_cells": 2512092,
+          "rows": 418682,
+          "zip_leading_zero": 31650
+        }
+      },
+      "priority_companion_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "publication_authorized": false,
+      "raw_records_in_receipt": 0,
+      "source_field_pairs": 24,
+      "status": "ORIGINAL_CONTEXT_FULL_RECONCILIATION_OFFLINE_NOT_ADMITTED"
+    },
+    "scope": [
+      "Source address, municipality and postal code exactly match the separately pinned directory for every same-provider row of this source edition.",
+      "Location is exactly the comma-separated four literals without added spaces for all 619069 rows; no geocode, occupancy or building claim.",
+      "All source processing dates are 2026-10-01. All fire tag-version literals are New. The health survey footnote is either blank or literal 29 at 194 source ordinals; no interpretation is published.",
+      "Inline data duplication is unnecessary; the separate offline sidecar is 2022 bytes. No raw ordinals or location payload in this commit."
+    ],
+    "state": "EXACT_SOURCE_LITERAL_RECONCILIATION_OFFLINE_NOT_ADMITTED"
+  },
+  "source_observations": 619069,
+  "sources": {
+    "nursing-fire": {
+      "blank_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1636,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 69355711,
+      "columns": 24,
+      "exact_directory_association": {
+        "matched_exact_ccn_state": 200387
+      },
+      "indicator_literals": {
+        "Citation under IDR": {
+          "N": 200318,
+          "Y": 69
+        },
+        "Citation under IIDR": {
+          "N": 200386,
+          "Y": 1
+        },
+        "Complaint Deficiency": {
+          "N": 198808,
+          "Y": 1579
+        },
+        "Infection Control Inspection Deficiency": {
+          "N": 200387
+        },
+        "Standard Deficiency": {
+          "N": 1503,
+          "Y": 198884
+        }
+      },
+      "publisher_manifest_member": {
+        "dataset_id": "ifjz-ge4w",
+        "member": "ifjz-ge4w_2026-10-01_NH_FireSafetyCitations_Oct2026.csv",
+        "modified_date": "2026-10-01"
+      },
+      "reported_indicator_combinations": {
+        "N/Y/N": 1503,
+        "Y/N/N": 198808,
+        "Y/Y/N": 76
+      },
+      "rows": 200387,
+      "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+      "survey_footnote_or_tag_version_profile": {
+        "other_nonblank": 200387
+      }
+    },
+    "nursing-health": {
+      "blank_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        418488,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2610,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 165372053,
+      "columns": 24,
+      "exact_directory_association": {
+        "matched_exact_ccn_state": 418682
+      },
+      "indicator_literals": {
+        "Citation under IDR": {
+          "N": 418051,
+          "Y": 631
+        },
+        "Citation under IIDR": {
+          "N": 418551,
+          "Y": 131
+        },
+        "Complaint Deficiency": {
+          "N": 289285,
+          "Y": 129397
+        },
+        "Infection Control Inspection Deficiency": {
+          "N": 417974,
+          "Y": 708
+        },
+        "Standard Deficiency": {
+          "N": 100732,
+          "Y": 317950
+        }
+      },
+      "publisher_manifest_member": {
+        "dataset_id": "r5ix-sfxw",
+        "member": "r5ix-sfxw_2026-10-01_NH_HealthCitations_Oct2026.csv",
+        "modified_date": "2026-10-01"
+      },
+      "reported_indicator_combinations": {
+        "N/N/Y": 60,
+        "N/Y/N": 100024,
+        "N/Y/Y": 648,
+        "Y/N/N": 289225,
+        "Y/Y/N": 28725
+      },
+      "rows": 418682,
+      "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+      "survey_footnote_or_tag_version_profile": {
+        "blank": 418488,
+        "literal_29": 194
+      }
+    }
+  },
+  "stage": "EXACT_ORIGINAL_BYTES_AND_LITERAL_PROFILE_VERIFIED_NOT_ADMITTED",
+  "status": "EXACT_MEMBER_BYTES_AND_SCHEMA_MATCH",
+  "current_catalog_metadata_path_20261211": {
+    "stage": "DOCUMENTED_CURRENT_EDITION_METADATA_PATH_IDENTIFIED_HISTORICAL_REPLAY_STILL_BLOCKED",
+    "reviewed_main": "aab0f854eedb54b3f057d831d7ec05bcc45b3117",
+    "documentation": [
+      "https://data.cms.gov/provider-data/about",
+      "https://data.cms.gov/provider-data/docs"
+    ],
+    "contract": "CMS documents dataset identifiers stable across refreshes and distribution identifiers specific to individual CSV imports. The metadata endpoint /api/1/metastore/schemas/dataset/items/[datasetID]?show-reference-ids exposes the distribution identifier. Current datasets via API; historic archives via ZIP. This supports independent future edition/freshness qualification, not reconstruction of exact historical ZIP bytes.",
+    "metadata_attempts": [
+      {
+        "dataset": "r5ix-sfxw",
+        "url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/r5ix-sfxw?show-reference-ids",
+        "result": "web retrieval inaccessible; no publisher HTTP status established"
+      },
+      {
+        "dataset": "ifjz-ge4w",
+        "url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/ifjz-ge4w?show-reference-ids",
+        "result": "web retrieval inaccessible; no publisher HTTP status established"
+      }
+    ],
+    "indexed_catalog": {
+      "health": {
+        "rows": 418682,
+        "columns": 24,
+        "listed_release": "2026-10-28",
+        "modified": "2026-10-01"
+      },
+      "fire": {
+        "rows": 200387,
+        "columns": 24,
+        "listed_release": "2026-10-28",
+        "modified": "2026-10-01"
+      },
+      "limits": "Indexed counts and dates match the previously recovered archive members; no live distribution identity or actual bytes established. Direct fire catalog page was a JavaScript shell."
+    },
+    "qualification": "For a separately qualified current API edition, pin distribution and metadata before/after, reconcile schema and full literal row multiplicities including blanks and duplicates, reject refresh/drift, do not infer original ordinal from pagination. Historical reader replay still requires the retained authorized archive, companion and sidecar or supported publisher archive assistance. No duplicate raw recovery, guessed endpoint, bypass or unchanged ZIP/browser retry.",
+    "original_replay_failure_receipts": [
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/617#issuecomment-7551787059",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/617#issuecomment-7561769711"
+    ],
+    "new_raw_bytes": 0,
+    "new_public_admission": 0,
+    "azure_writes": 0
+  }
+}

@@ -1,0 +1,170 @@
+name: FacilitySignal official CMS archive UI access diagnostic
+on:
+  push:
+    branches: [data/cms-nursing-archive-readback-20261208]
+    paths: [.github/workflows/nursing-archive-official-ui-diagnostic-20261209.yml]
+permissions:
+  contents: read
+concurrency:
+  group: nursing-archive-official-ui-diagnostic
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/data/cms-nursing-archive-readback-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: One documented archive-page visit and download control observation
+        run: |
+          set -euo pipefail
+          umask 077
+          python - <<'PY'
+          import hashlib, json, re, tempfile
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright, TimeoutError as BrowserTimeout
+
+          listing = "https://data.cms.gov/provider-data/archived-data/nursing-homes"
+          expected_path = "/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2026-10-28.zip"
+          expected_sha = "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28"
+          date_text = re.compile(r"^\s*10\s*/\s*28\s*/\s*2026\s*$")
+          records = []
+          downloads = []
+          receipt = {"method": "normal Chromium public archive page and publisher download confirmation",
+                     "environment": "standard GitHub-hosted ubuntu-24.04 runner",
+                     "network_override": False, "user_agent_override": False,
+                     "direct_archive_retry": False, "raw_rows_emitted": 0,
+                     "azure_writes": 0, "publication_authorized": False}
+
+          def relevant(url, resource_type):
+              u = urlsplit(url)
+              return u.hostname == "data.cms.gov" and (
+                  u.path.rstrip("/") == urlsplit(listing).path or
+                  u.path == expected_path or
+                  ("dataset-archives" in u.path and "2026-10-28" in u.path) or
+                  resource_type == "document")
+
+          def response_seen(response):
+              try:
+                  request = response.request
+                  if not relevant(response.url, request.resource_type):
+                      return
+                  u = urlsplit(response.url)
+                  event = {"host": u.hostname, "path": u.path, "status": response.status,
+                           "method": request.method, "resource_type": request.resource_type,
+                           "redirected_from": request.redirected_from is not None}
+                  for field in ("content-type", "content-length", "server", "via", "retry-after"):
+                      value = response.header_value(field)
+                      if value is not None:
+                          event[field] = value[:200]
+                  records.append(event)
+                  print("CMS_UI_HTTP " + json.dumps(event, sort_keys=True), flush=True)
+              except Exception:
+                  print("CMS_UI_RESPONSE_METADATA_UNAVAILABLE", flush=True)
+
+          def refused(page):
+              # No solving challenges, changing IPs, overriding headers or forcing controls.
+              if any(r["status"] in (401, 403, 429) for r in records):
+                  return True
+              text = page.locator("body").inner_text(timeout=3000)[:16000].lower()
+              return any(s in text for s in ("access denied", "verify you are human",
+                                             "request blocked", "captcha", "forbidden"))
+
+          def visible(locator):
+              return [locator.nth(i) for i in range(locator.count()) if locator.nth(i).is_visible()]
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              context = browser.new_context(accept_downloads=True)
+              page = context.new_page()
+              page.on("response", response_seen)
+              page.on("download", lambda d: downloads.append(d))
+              try:
+                  resp = page.goto(listing, wait_until="domcontentloaded", timeout=30000)
+                  receipt["listing_status"] = resp.status if resp else None
+                  if refused(page):
+                      receipt["status"] = "OFFICIAL_LISTING_ACCESS_DENIED_OR_CHALLENGED"
+                  else:
+                      page.get_by_role("heading", name=re.compile(r"Nursing homes including rehab services data archives", re.I)).wait_for(state="visible", timeout=20000)
+                      if refused(page):
+                          receipt["status"] = "OFFICIAL_LISTING_ACCESS_DENIED_OR_CHALLENGED"
+                      else:
+                          receipt["listing_rendered"] = True
+                          controls = visible(page.get_by_role("button", name=date_text)) + visible(page.get_by_role("link", name=date_text))
+                          if not controls:
+                              labels = visible(page.get_by_text(date_text))
+                              if len(labels) == 1:
+                                  controls = visible(labels[0].locator("xpath=ancestor-or-self::*[self::button or self::a or @role='button' or @role='link'][1]"))
+                          receipt["exact_visible_date_controls"] = len(controls)
+                          if len(controls) != 1:
+                              receipt["status"] = "OFFICIAL_DATE_CONTROL_NOT_UNAMBIGUOUS"
+                          else:
+                              # Do not click if the control resolves to a different explicit archive.
+                              href = controls[0].get_attribute("href")
+                              if href and "dataset-archives" in href and "2026-10-28" not in href:
+                                  receipt["status"] = "OFFICIAL_DATE_CONTROL_TARGET_MISMATCH"
+                              else:
+                                  controls[0].click(timeout=10000)
+                                  receipt["archive_control_clicked"] = True
+                                  # The catalog normally displays an Excel notice before downloading.
+                                  yes = page.get_by_role("button", name=re.compile(r"^Yes,\s*download$", re.I))
+                                  try:
+                                      yes.first.wait_for(state="visible", timeout=6000)
+                                  except BrowserTimeout:
+                                      pass
+                                  if refused(page):
+                                      receipt["status"] = "OFFICIAL_DOWNLOAD_ACCESS_DENIED_OR_CHALLENGED"
+                                  else:
+                                      choices = visible(yes)
+                                      receipt["visible_confirmations"] = len(choices)
+                                      if not downloads and len(choices) == 1:
+                                          choices[0].click(timeout=10000)
+                                          receipt["publisher_confirmation_clicked"] = True
+                                      elif not downloads and len(choices) > 1:
+                                          receipt["status"] = "AMBIGUOUS_DOWNLOAD_CONFIRMATION"
+                                      if "status" not in receipt:
+                                          # Observe the one initiated action. No second download request.
+                                          for _ in range(30):
+                                              if downloads or refused(page):
+                                                  break
+                                              page.wait_for_timeout(1000)
+                                          if not downloads:
+                                              receipt["status"] = ("OFFICIAL_DOWNLOAD_ACCESS_DENIED_OR_CHALLENGED"
+                                                                   if refused(page) else "NO_DOWNLOAD_EVENT")
+                                          elif len(downloads) != 1:
+                                              receipt["status"] = "UNEXPECTED_MULTIPLE_DOWNLOADS"
+                                          else:
+                                              d = downloads[0]
+                                              u = urlsplit(d.url)
+                                              receipt["download_host"] = u.hostname
+                                              receipt["download_path"] = u.path
+                                              if u.scheme != "https" or u.hostname != "data.cms.gov" or u.path != expected_path:
+                                                  d.cancel()
+                                                  receipt["status"] = "PUBLISHER_DOWNLOAD_TARGET_CHANGED_NEEDS_REVIEW"
+                                              else:
+                                                  # Inspect bytes privately; never upload source data.
+                                                  with tempfile.TemporaryDirectory() as tmp:
+                                                      dest = Path(tmp) / "archive.zip"
+                                                      d.save_as(str(dest))
+                                                      receipt["bytes"] = dest.stat().st_size
+                                                      with dest.open("rb") as f:
+                                                          receipt["sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
+                                                  receipt["status"] = ("OFFICIAL_BROWSER_EXACT_ARCHIVE_RECOVERED"
+                                                                       if receipt["bytes"] == 37083011 and receipt["sha256"] == expected_sha
+                                                                       else "OFFICIAL_BROWSER_ARCHIVE_PIN_MISMATCH")
+              except BrowserTimeout:
+                  receipt["status"] = "OFFICIAL_UI_TIMEOUT"
+              except Exception as error:
+                  receipt["status"] = "OFFICIAL_UI_EXECUTION_ERROR"
+                  receipt["error_type"] = type(error).__name__
+              finally:
+                  receipt["http_observations"] = records
+                  print("CMS_UI_DIAGNOSTIC " + json.dumps(receipt, sort_keys=True), flush=True)
+                  context.close()
+                  browser.close()
+          PY

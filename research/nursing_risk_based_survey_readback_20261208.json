@@ -1,0 +1,32 @@
+{
+  "admitted_delivery_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+  "citation_link_keys": 79,
+  "code": "29",
+  "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf#page=25",
+  "dictionary_table": "October 2026 CMS consolidated nursing-home dictionary, table 15",
+  "edition": "2026-10-28",
+  "has_marked_citation_in_this_edition": 79,
+  "limits": [
+    "The keys are publisher CCN and source survey date, not an inferred inspection identifier.",
+    "Blank footnotes or unlinked citations are not evidence of absence.",
+    "No present eligibility, risk, score, or compliance inference.",
+    "Raw archive and record keys remain private; no new serving or admission."
+  ],
+  "marked_citation_rows": 194,
+  "marked_survey_keys_in_both_original_anchors_and_admitted_dates": 138,
+  "meaning": "CMS marked the visit as a Risk-Based Survey",
+  "provider_or_citation_records_in_receipt": 0,
+  "publication_authorized": false,
+  "source_sha256": {
+    "citations": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+    "inspection_dates": "f4997d4adbbc155e3e6472a3d12fc1f278766f9f815c300d48f35ea35a813d20",
+    "survey_summary": "2aefb25a631161fc060af82bd3fa10923356e08b93d8521f4061051e8271f687"
+  },
+  "status": "RECONCILED_OFFLINE_NOT_ADMITTED",
+  "survey_cycles": {
+    "1": 129,
+    "2": 4,
+    "3": 5
+  }
+}
