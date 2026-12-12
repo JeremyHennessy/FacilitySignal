@@ -9789,5 +9789,124 @@
     "new_public_admissions": 0,
     "main_changes": 0,
     "azure_writes": 0
+  },
+  "environmental_existing_archive_join_contract_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "c96a7fd55bd71201e91f6ace642d9992b8bf62be",
+    "stage": "EXISTING_PRIVATE_ENVIRONMENTAL_ARCHIVE_JOIN_CONTRACT_QUALIFIED_AT_RECEIPT_AND_SCHEMA_LEVEL_ONLY",
+    "publisher_definitions": [
+      {
+        "url": "https://echo.epa.gov/tools/data-downloads/air-emissions-download-summary",
+        "finding": "ECHO registry ID is the FRS identifier; PGM_SYS_ID is program-specific; EIS emissions displayed in pounds, GHG displayed in metric tonnes CO2-equivalent per year; reporting year is calendar year. This is the ECHO schema, not the native NEI schema."
+      },
+      {
+        "url": "https://echo.epa.gov/tools/data-downloads/frs-download-summary",
+        "finding": "FRS links program records by registry ID and program identifier; program acronym alone is not a crosswalk."
+      },
+      {
+        "url": "https://www.epa.gov/air-emissions-inventories/2023-nei-supporting-data-and-summaries",
+        "finding": "Facility-level by pollutant is a distinct 2023 NEI data product; inventory edition does not qualify every archived native period literal."
+      }
+    ],
+    "evidence": [
+      {
+        "path": "research/epa_frs_institutional_archive_20261130.json",
+        "blob": "e0659e279edfa15bf26857ba0595e61d8588aadf",
+        "run": 46447136897,
+        "archive_job": 141947684108,
+        "source_sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e"
+      },
+      {
+        "path": "research/echo_air_emissions_private_archive_20261201.json",
+        "blob": "3b8f386eaf0adcc77761a37f26f8ee12b942e4c9",
+        "run": 46600197105,
+        "archive_job": 142479309670,
+        "source_sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae"
+      },
+      {
+        "path": "research/echo_nc_native_semantic_evidence_20261201.json",
+        "blob": "e3ec12af316be36f4ad9e8e90ce0da4e9c7db59e",
+        "run": 46617155698,
+        "private_readback_job": 142537290724
+      },
+      {
+        "path": "research/nei_native_healthcare_archive_20261201.json",
+        "blob": "7b7126b8c94c7630743e4fcce1d4299c0a84c4ea",
+        "run": 46690642967,
+        "archive_job": 142796917715
+      }
+    ],
+    "schema_pins": [
+      {
+        "path": "scripts/archive_epa_frs_institutional.py",
+        "blob": "ad594c660fe3d50f16ae79a3df9175c7e40ed222",
+        "retains": "registry_id, typed provider candidates, reported NAICS and program acronym counts; no program IDs"
+      },
+      {
+        "path": "scripts/archive_echo_air_emissions_institutional.py",
+        "blob": "676ce15e050e449eab7f27833067f74c952353ef",
+        "retains": "source ordinal, registry ID, year, program, pollutant, native value and unit/state; no PGM_SYS_ID"
+      },
+      {
+        "path": "scripts/archive_nei_healthcare_native.py",
+        "blob": "8004ab12135626d653d582e44709b73fb887c42c",
+        "retains": "source ordinal, EIS facility ID, NAICS, state, pollutant code, amount, unit, period literal/state; no FRS ID"
+      }
+    ],
+    "receipt_contract_checks": {
+      "passed": 10,
+      "total": 10,
+      "reproduce": [
+        "ECHO publisher.identity.parent_source_sha256 equals FRS source_sha256",
+        "ECHO summary.parent_registry_keys equals FRS summary.stored_rows",
+        "ECHO semantic readback source_sha256 equals ECHO archive source_sha256",
+        "ECHO semantic selected_stream_sha256 equals ECHO archive selected_stream_sha256",
+        "sum ECHO program counts equals stored_rows",
+        "ECHO projected grain groups plus multiple groups equals rows (max group size 2)",
+        "FRS one-to-one plus ambiguous pairs equals candidate_pair_rows",
+        "sum NEI native_unit_counts equals stored_rows",
+        "NEI unqualified period count equals stored_rows",
+        "all three receipts public_promotion=false and reuse_review=pending"
+      ]
+    },
+    "existing_candidate_path": {
+      "frs_registry_rows": 420,
+      "frs_provider_candidate_pairs": 421,
+      "frs_one_to_one_pairs": 400,
+      "frs_ambiguous_pairs": 21,
+      "frs_distinct_provider_keys": 411,
+      "echo_rows": 14073,
+      "echo_matched_registry_keys": 94,
+      "echo_eis_rows": 14046,
+      "echo_eis_registry_keys": 93,
+      "echo_e_ggrt_rows": 27,
+      "echo_e_ggrt_registry_keys": 1,
+      "echo_projected_groups": 13513,
+      "echo_multiple_groups": 560,
+      "echo_rows_in_multiple_groups": 1120,
+      "echo_year_range": [
+        2008,
+        2023
+      ],
+      "contract": "Private ECHO-to-FRS exact registry_id candidate relation already evidenced; use typed dataset/state/CCN candidates on the exact pinned directory edition. No confirmed site/property relation. Do not assume the 94 matched registry keys have 94 unique provider identities or are all one-to-one. Retain source ordinal for all rows; no group summation or deduplication. EIS pounds documented; 27 E-GGRT rows retain unqualified unit pending exact literal check; no conversion."
+    },
+    "native_nei_path": {
+      "rows": 48157,
+      "eis_literals": 1451,
+      "lb": 27856,
+      "ton": 20301,
+      "unqualified_periods": 48157,
+      "disposition": "Direct NEI-to-FRS/ECHO EIS identifier join not possible from these retained schemas: both FRS and ECHO omit program IDs. Do not match EIS ID to registry ID or join by state, NAICS, pollutant or numeric equality. Current ECHO native unit documentation does not establish NEI TON definition or period. No inferred overlap or sum across archives."
+    },
+    "next": "Prefer existing private FRS/ECHO candidate workflow: exact restored read-only SQL with pinned sources, preserve registry-to-provider multiplicity and unmatched/ambiguous buckets; count ECHO records per candidate state without monetary or emissions-value disclosure. Qualify publisher reuse and current typed directory pins separately. For native NEI, obtain permitted exact archived program-ID crosswalk only if retained; otherwise qualify a separately authorized source projection and retain the existing hold. No reacquisition or workflow merge to bypass financial reservation.",
+    "limits": [
+      "Aggregate receipt and exact current script schema checks only; no fresh private SQLite reads, rehashes, literal joins, source reuse authorization or browser acceptance.",
+      "Historical FRS/ECHO archive job success and separate ECHO private-readback success checked. EPA documentation current page is not a byte-pinned historical source edition.",
+      "No current compliance, exposure, installed equipment, physical ownership, vendor demand, or combined emission totals."
+    ],
+    "new_public_admissions": 0,
+    "main_changes": 0,
+    "azure_writes": 0
   }
 }
