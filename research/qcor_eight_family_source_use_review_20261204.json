@@ -1585,5 +1585,92 @@
     "public_promotion": false,
     "azure_writes": 0,
     "publisher_archive_bytes_downloaded": 0
+  },
+  "asc_reduced_native_checkout_and_richer_hold_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "EXISTING_REDUCED_ASC_NATIVE_EXACT_EVENT_CHECKOUT_BROWSER_PASS_RESTORED_LIVE_PENDING_RICHER_HOLD_UNCHANGED",
+    "source_register": {
+      "path": "research/facilitysignal_source_register_v0.2.json",
+      "blob": "8c76068a0030cf713e03a77f07504ef4993544db",
+      "source": "FS-025",
+      "base_ingestion_status": "not_tested",
+      "base_reuse_review": "pending",
+      "disposition": "Historical discovery fields are stale for the independently admitted reduced projection only; do not replace richer source-use hold or infer global family admission."
+    },
+    "reduced": {
+      "rows": 61443,
+      "reported_identifiers": 4482,
+      "reported_event_groups": 13755,
+      "memo": 19082,
+      "nonmemo_tag": 42361,
+      "source_state_fields": 0,
+      "source_grain": "Source-native ordinal, literal identifier, reported event and date, row kind; no ASC directory association.",
+      "existing_native_acceptance": "docs/CMS_QCOR_EXTENSION_REGULATORY_NATIVE_20261201.md",
+      "admitted_extension_manifest_sha256": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5"
+    },
+    "richer": {
+      "rows": 61524,
+      "reported_identifiers": 4483,
+      "memo": 19111,
+      "nonmemo_tag": 42413,
+      "registry_candidate_occurrences": 61498,
+      "unmatched": 26,
+      "source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+      "manifest_sha256": "fa74ff02dfba863306267b3abc1f52354c0d821f6a16ccf3710f232afae6bc54",
+      "prior_exact_multiset_overlap": 61443,
+      "prior_new_only": 81,
+      "prior_old_only": 0,
+      "prior_equal_ordinal_tuples": 19688,
+      "aggregate_memo_difference": 29,
+      "aggregate_nonmemo_difference": 52,
+      "prior_linkage_document": "docs/QCOR_ASC_NATIVE_FACTUAL_CANDIDATE_20261204.md",
+      "trusted_run": 47337919108,
+      "verified_jobs": [
+        145057951461,
+        145058084705,
+        145058975340
+      ],
+      "source_authority_present": false,
+      "admission": "HOLD",
+      "limitation": "The multiset overlap is the recorded prior exact receipt, not independently replayed here. Aggregate count differences are not an ordinal or row-level join, do not establish survey authority or prove any finding current."
+    },
+    "candidate": {
+      "pr": 666,
+      "head": "05ba80570402e286c36bca0834330b7dbbb55448",
+      "draft": true,
+      "actual_checkout_merge_ref": "ca4876466938fc8b76f3b7f8bf7a1c45d028da23",
+      "exact_matching_blobs": {
+        "scripts/test_greenfield_product.py": "89bf70c1fb54943be58b8a69dbe6d9816a66ee13",
+        "product/product.js": "4f605a87da439e67a45c396e741411873896a9bc",
+        "product/index.html": "c1fed007f6c9f1600cd994c360f424384b4b7391"
+      },
+      "general_run": 48905088084,
+      "checkout_run": 48905088133,
+      "checkout_job": 150405805238,
+      "checkout_browser_step": "success",
+      "tested_contract": "Real Playwright Chromium checkout runner contains mandatory per-width exact 5-row CSV, same-date 7-row sibling, broad 16-row return, history/reload and four refusal controls. Source-only; no facility link. Standard configured seven widths. Verified runner source and successful step; report JSON and screenshots not independently inspected.",
+      "artifact": {
+        "id": 16586954353,
+        "bytes": 179530140,
+        "reported_sha256": "589b7c8030e0afa84b32dc24903f65d3530ef194e07eccfcc5c761fba68271af",
+        "independently_rehashed": false
+      },
+      "restored_run": 48905088026,
+      "restored_status": "skipped",
+      "live_status": "not_run_for_candidate"
+    },
+    "alternate_zip_status": "Prior exact publisher URLs and three-inventory basename review already recorded; no repeat retrieval or new assertion of absence.",
+    "release_reservation": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move_authorized_this_run": false
+    },
+    "next": "Preserve #666 draft; after financial sequence, qualify exact restored runtime and independently inspect changed/baseline captures before guarded actual acceptance. Richer ASC remains held until event-level authority and explicit field-use evidence. No additional source acquisition is implied by reduced checkout pass.",
+    "new_public_admitted_observations": 0,
+    "held_eight_family_observations": 476550,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }
