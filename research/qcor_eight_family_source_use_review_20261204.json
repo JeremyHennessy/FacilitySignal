@@ -1454,5 +1454,67 @@
     "publisher_workbook_downloads": 0,
     "azure_writes": 0,
     "limitations": "Source listing and dated official dictionary evidence only; no source rows, exact workbook bytes, new archive qualification, facility link or native deployment. No main movement; existing financial dispatch hold intact."
+  },
+  "icf_federal_validation_disclosure_and_supported_request_20261212": {
+    "as_of": "2026-12-12 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "status": "DOCUMENTED_AUTHORITY_DISCRIMINATOR_AND_SUPPORTED_REQUEST_PATH_PRIVATE_HOLD",
+    "scope": "ICF-IID exact retained 385707 source observations; all eight held 476550. No individual event classification established.",
+    "sources": [
+      {
+        "url": "https://uscode.house.gov/us/usc/119-120/t42/s1396i/",
+        "section": "42 USC 1396i(b)(1)-(2)",
+        "edition": "through Public Law 119-120, October 7 2026",
+        "finding": "Federal Secretary determination and termination authority, notification and hearing/reinstatement provisions are separate from state certification."
+      },
+      {
+        "url": "https://www.cms.gov/regulations-and-guidance/guidance/transmittals/downloads/r93soma.pdf",
+        "revision": 93,
+        "date": "2013-11-29",
+        "visually_inspected_pdf_page_one_based": 3,
+        "section": "1008E and 1012A",
+        "finding": "Federal validation surveys, complaints and review of state findings can underlie a federal determination; a source finding is not itself a termination decision. Historical manual context only."
+      },
+      {
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol4/xhtml/CFR-2024-title42-vol4-sec431-115.html",
+        "section": "42 CFR 431.115(d)-(h)",
+        "finding": "State participation survey disclosure and federally transmitted evaluation/validation report disclosure have different predicates. Paragraph (h) requires opportunity for provider/contractor comment, incorporation of comments and exclusion of individual identities. Do not apply a state survey release predicate to unclassified federal validation/evaluation records."
+      },
+      {
+        "url": "https://qcor.cms.gov/",
+        "finding": "Official migration notice explicitly identifies FOIA as a request route for specific survey evaluations and enforcement. It does not guarantee a full extract or release of an authority field."
+      },
+      {
+        "url": "https://www.cms.gov/medicare/regulations-guidance/legislation/freedom-information-act-foia-service-center/how-file-privacy-act-request",
+        "finding": "Non-beneficiary agency records use FOIA.gov or one alternative official method; no duplicate submissions."
+      },
+      {
+        "url": "https://foia-request.cms.gov/",
+        "finding": "CMS beneficiary portal directs provider/survey/certification records to FOIA.gov; do not use beneficiary intake."
+      }
+    ],
+    "minimum_request": {
+      "status": "UNSENT_NO_FEES_AUTHORIZED",
+      "route": "QCOR help desk first for existing public documentation of inclusion/authority and exact editions; if unavailable and separately authorized, one FOIA.gov request to CMS for existing releasable records only.",
+      "scope": "Existing documentation or releasable structured metadata defining ICF-IID 2567 extract inclusion and historical edition, including whether state surveys, federally conducted validation/complaint events, joint or contracted survey events and federal reviews are represented; source-native event identity namespace, publisher event-level conducting/accountable authority when present, and release scope for structured non-narrative fields. Ask whether existing release-status markers distinguish evaluation/validation records subject to 431.115(h). Request existing field definitions/partition rules first; not creation of new records. No patient, staff, intake or surveyor identifiers; no raw narratives, credentials, private archive uploads or fee commitment.",
+      "acceptance": "Exact pinned edition and event-key mapping; separate conducting authority, accountable authority, event class, release status and enforcement disposition. Unknown/missing/contradictory metadata remains held. No agency class inferred from Medicaid program, survey type, date, current provider identity, or published UI availability."
+    },
+    "release_coordination": {
+      "main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+      "guard": 48865416757,
+      "jobs": "qualify/prepare/deploy/live success",
+      "manual_dispatch_runs_observed": 0,
+      "competing_drafts": [
+        665,
+        666
+      ],
+      "note": "New #666 is already-admitted reduced FS-025 only; do not conflate its 61443 observations with held ASC 61524 or promote ahead of financial delivery."
+    },
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "azure_writes": 0,
+    "publisher_workbook_downloads": 0,
+    "limitations": "Documentary discriminator, not exact historical event-level authority or reuse qualification. No support or FOIA submission. No new source rows. Main remains held."
   }
 }
