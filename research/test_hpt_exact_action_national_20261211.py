@@ -1,0 +1,48 @@
+"""Exercise the actual old/new link code over the complete admitted HPT edition."""
+import argparse
+from hashlib import file_digest, sha256
+import json
+from pathlib import Path
+import subprocess
+import tarfile
+from tempfile import TemporaryDirectory
+
+TAR = '5ab00ae66d9b2e857d1524f3745a82c7769bf8ebe49b905ca933fe02e0b5da0c'
+RUNTIME = 'b03ec1736483eaea2c461ffabc594d0fa2b35d0b'
+CANDIDATE_JS = 'f335e4d389ef43be69e88ee24a5ae3c8fa7c4c3ac9a43f719a1d3f554533efe2'
+CMS_EDITION = '3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9'
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('sealed_tar', type=Path)
+    p.add_argument('candidate_js', type=Path)
+    args = p.parse_args()
+    with args.sealed_tar.open('rb') as f:
+        assert file_digest(f, 'sha256').hexdigest() == TAR
+    assert sha256(args.candidate_js.read_bytes()).hexdigest() == CANDIDATE_JS
+    with tarfile.open(args.sealed_tar, 'r:') as t, TemporaryDirectory() as tmp:
+        files = {m.name.removeprefix('./'): m for m in t if m.isfile()}
+        def raw(p):
+            with t.extractfile(files[p]) as f:
+                return f.read()
+        marker = json.loads(raw('regulatory-delivery.json'))
+        assert marker['source_commit'] == RUNTIME and marker['workflow_run'] == '48865416757'
+        prefix = 'web/cms-hpt-enforcement/'
+        manifest = json.loads(raw(prefix+'manifest.json'))
+        assert manifest['source']['source_sha256'] == CMS_EDITION
+        states = json.loads(raw('web/public-directory/manifest.json'))['jurisdictions']
+        shards = {}
+        for k, pin in manifest['shards'].items():
+            content = raw(f'{prefix}shards/{k}.json')
+            assert sha256(content).hexdigest() == pin['sha256'] and len(content) == pin['bytes']
+            s = json.loads(content)
+            assert s['state'] == k and s['source_sha256'] == CMS_EDITION
+            shards[k] = s['rows']
+        loc = Path(tmp)
+        (loc/'baseline.js').write_bytes(raw('product/product.js'))
+        (loc/'cases.json').write_text(json.dumps(dict(manifest=manifest, jurisdictions=states, shards=shards)))
+        js = Path(__file__).with_name('test_hpt_exact_action_national_20261211.mjs')
+        subprocess.run(['node', js, loc/'baseline.js', args.candidate_js, loc/'cases.json'], check=True)
+
+if __name__ == '__main__':
+    main()
