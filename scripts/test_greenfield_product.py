@@ -56,8 +56,10 @@ def verify_opo_timeline(browser, width, base, root, output):
         for i, (event, date) in enumerate(order):
             expected_rows = matches[(event, date)]
             label = event + " (current survey)" if i == 0 else "Open survey " + event
-            assert rows_dom.nth(i).locator("td").all_text_contents() == [
-                date, label, str(len(expected_rows)), str(sum(x[5] == "memo" for x in expected_rows)),
+            row = rows_dom.nth(i)
+            assert row.locator("td").all_text_contents()[:2] == [date, label]
+            assert row.locator(".opo-timeline-count-value").all_text_contents() == [
+                str(len(expected_rows)), str(sum(x[5] == "memo" for x in expected_rows)),
                 str(sum(x[5] == "nonmemo_tag" for x in expected_rows)),
             ]
         assert timeline.get_by_role("region", name="Exact OPO survey timeline", exact=True).get_attribute("tabindex") == "0"
@@ -70,6 +72,17 @@ def verify_opo_timeline(browser, width, base, root, output):
                 [...a.getClientRects()].every(r => r.width > 0 && r.left >= b.left - 1 && r.right <= b.right + 1));
             }""")
             assert narrow_fit, "Exact survey links or counts clipped at narrow width"
+        phone_counts = None
+        semantic = timeline.get_by_role("table")
+        assert semantic.get_by_role("columnheader").count() == 5
+        if width <= 540:
+            for row in rows_dom.all():
+                captions = row.locator(".opo-timeline-count-label")
+                assert captions.all_text_contents() == ["Source rows", "Memo rows", "Non-memo tag rows"]
+                assert all(caption.is_visible() for caption in captions.all())
+            phone_counts = True
+        else:
+            assert timeline.locator(".opo-timeline-count-label:visible").count() == 0
         assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == ["4", "5", "6"]
         timeline.scroll_into_view_if_needed()
         page.screenshot(path=str(Path(output)/f"{width}-opo-exact-timeline.png"), animations="disabled")
@@ -102,7 +115,8 @@ def verify_opo_timeline(browser, width, base, root, output):
             assert page.locator("#opo-exact-timeline").count() == 0
         assert not errors, errors
         return {"width": width, "rows": len(rows), "groups": len(order), "csv_parity": True,
-                "exact_back_forward_reload": True, "closure_refusals": 3, "narrow_timeline_fits": narrow_fit}
+                "exact_back_forward_reload": True, "closure_refusals": 3, "narrow_timeline_fits": narrow_fit,
+                "phone_count_labels_visible": phone_counts}
     finally:
         ctx.close()
 

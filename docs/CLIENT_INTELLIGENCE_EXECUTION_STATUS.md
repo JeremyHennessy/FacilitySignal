@@ -8,6 +8,8 @@ Full-population checks used the unchanged FS-021 manifest and shard: 917 observa
 
 **Candidate review, December 12:** The first restored Chromium suite passed its original contracts at all seven widths, but direct inspection of the 390px image showed that the event identifiers and evidence counts were clipped until horizontal scrolling. The revised draft restricts wrapping and compact sizing to this exact OPO timeline below 800px; it validates all three previous-event link bounds and zero overflow in the timeline, as well as the unchanged original source, CSV, history and refusal checks. Require exact new checkout/restored screenshots and actual visual review. The earlier candidate evidence remains historical, not a pass for the revised commit. No production or reserved financial changes.
 
+**Phone reading follow-up:** Independently inspected restored run 49039943574, exact draft `a6242b466efbecc8ac0bc202688760b7674f0cd3`: the event identifiers fit at 390/768px and all seven source, CSV, navigation and refusal checks passed, but long count headings still fragmented word-by-word at 390px. The next exact draft lays out each phone row with its date and event first, then three clearly labeled counts. It keeps the same semantic table/CSV, desktop labels, original source identities and gates. Require new seven-width exact captures and screen-reader structure checks before considering it accepted. The older runs are not evidence of this revision.
+
 
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 

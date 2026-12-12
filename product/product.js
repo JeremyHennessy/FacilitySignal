@@ -2416,10 +2416,19 @@ function opoTimelinePanel(allRows,survey,capture){
  if(!groups.length){sec.append(node("p","notice","No exact survey history could be verified. No broader history was substituted."));return sec}
  sec.append(node("p","small",n(groups.length)+" retained survey groups for this reported OPO CCN and jurisdiction in the same CMS edition. Counts refer to source rows, not distinct deficiencies, corrections or current compliance."));
  const out=button("Export this OPO survey timeline",()=>csv("facilitysignal-opo-survey-timeline.csv",[opoTimelineCsvFields,...opoTimelineRows(groups,survey,capture)]),"secondary");
+ const count=(label,value)=>{
+  const caption=node("span","opo-timeline-count-label",label);caption.setAttribute("aria-hidden","true");
+  return add(node("span"),caption,node("span","opo-timeline-count-value",n(value)))
+ };
  const grid=table(["Reported survey date","Exact reported survey","Source observations","Memo rows","Non-memo tag rows"],groups.map(g=>[
   g.ref.date,opoBookmarkKey(g.ref)===active?node("span",null,g.ref.event+" (current survey)"):link("Open survey "+g.ref.event,route("opo-regulatory",g.ref)),
-  n(g.ordinals.length),n(g.memoRows),n(g.nonMemoRows)
+  count("Source rows",g.ordinals.length),count("Memo rows",g.memoRows),count("Non-memo tag rows",g.nonMemoRows)
  ]));grid.setAttribute("role","region");grid.setAttribute("aria-label","Exact OPO survey timeline");grid.tabIndex=0;
+ // Explicit table roles preserve structure when phone styles lay the same cells out as a grid.
+ for(const [selector,role] of [["table","table"],["thead,tbody","rowgroup"],["tr","row"],["th","columnheader"],["td","cell"]]){
+  for(const item of grid.querySelectorAll(selector))item.setAttribute("role",role)
+ }
+ for(const header of grid.querySelectorAll("th"))header.scope="col";
  sec.append(add(controls(),out),grid);return sec
 }
 function opoUnavailable(sec){sec.replaceChildren(node("h2",null,opoTitle),node("p","notice","Verified historical OPO observations unavailable. No compliance or property association inferred."));sec.dataset.ready="error"}
