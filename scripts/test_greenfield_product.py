@@ -4378,6 +4378,24 @@ try:
                     page.goto(bad);ready("cah-regulatory")
                     assert page.locator("#cah-history[data-ready=invalid]").count()==1
                     assert page.locator("#cah-results").count()==0
+                repeat_anchor=dict(state="AZ",ccn="031300",event="T30011",date="2025-04-30",edition=cahmanifest["source"]["source_sha256"])
+                repeat_url=BASE+"#cah-regulatory?"+urlencode(repeat_anchor)
+                page.goto(repeat_url);ready("cah-regulatory")
+                repeat=page.locator("#cah-earlier-tag-history")
+                repeat.get_by_label("Tag and tag type in this survey group").select_option(label="C0962 · standard")
+                assert repeat.locator("tbody a").all_text_contents()==["STNE11","93JH11","QAEB11"]
+                earlier=[x for x in cahrows if (x[4],x[1],x[8],x[9],x[11])==("AZ","031300","C0962","standard","nonmemo_tag") and x[3] < repeat_anchor["date"]]
+                earlier.sort(key=lambda x:x[2]);earlier.sort(key=lambda x:x[3],reverse=True)
+                assert [x[0] for x in earlier]==[740,751,767]
+                with page.expect_download() as dh:repeat.get_by_role("button",name="Export earlier matching CAH rows",exact=True).click()
+                with open(dh.value.path(),newline="",encoding="utf-8") as f:
+                    reader=csv.reader(f)
+                    assert next(reader)==["source_id","source_sha256","source_capture","anchor_event","anchor_reported_date",*cahmanifest["source"]["fields"]]
+                    assert list(reader)==[["FS-023",repeat_anchor["edition"],cahmanifest["source"]["source_capture"],"T30011","2025-04-30",*["" if v is None else str(v) for v in x]] for x in earlier]
+                repeat.locator(".table-scroll").scroll_into_view_if_needed();capture("cah-earlier-tag-history")
+                repeat.get_by_role("link",name="STNE11",exact=True).press("Enter");ready("cah-regulatory")
+                assert page.url==BASE+"#cah-regulatory?"+urlencode({**repeat_anchor,"event":"STNE11","date":"2023-02-03"})
+                page.go_back();ready("cah-regulatory");assert page.url==repeat_url
             page.goto(BASE+"#cah-regulatory?state="+st);ready("cah-regulatory")
             pattern="**/web/cms-qcor-cah/shards/"+st+".json?*"
             page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))

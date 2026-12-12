@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 12 UTC — CAH earlier matching tag history candidate (isolated)
+
+The [FS-023 read-only candidate receipt](../research/qcor_cah_earlier_tag_history_candidate_20261212.json) verifies an earlier-tag history on the existing exact reported CAH survey using the unchanged 56,226 public rows. Same reported CCN, jurisdiction, tag and type only; exact older survey keys and row-level CSV retain distinct records on the same prior date. Local national and exact route checks pass; checkout/browser/production acceptance is not yet recorded. This candidate does not advance the owner's #650 exact-main private qualification or any source hold.
+
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 
 **Live, scoped:** [#664 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/664#issuecomment-7632063706) for exact main `b9e1fc1e1ce61801f17653338aaf8c2e77ea3878`; all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48843373315) passed. Anonymous read-only report and 18-column public export, no saved portfolio data, exact directory-epoch and stale-link refusal, Back and reload all checked. Ordinary/tracked warm assets, 3,186 layouts at seven widths, 91 regulatory, 264 legacy and eight profiles, and the two exact reviewed captures passed. All 3,722 existing regulatory files are byte-identical to #662. No private data in the public package.
