@@ -1,5 +1,5 @@
 {
-  "status": "BACK_FORWARD_FIX_PREPARED_EXACT_BROWSER_PENDING",
+  "status": "BACK_FORWARD_FIX_RESTORED_PINS_REBOUND_BROWSER_PENDING",
   "exact_reconciled_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
   "live_guard_run": 48865416757,
   "scope": "FS-023 already admitted historical CAH structured edition only",
@@ -118,6 +118,23 @@
     "local_renderer": "Reproduced reset against exact public Arizona source; corrected renderer restores C0962. Unrelated survey, stale receipt, unknown tag/type and denied history write controls checked locally.",
     "method": "Store only the selected reported tag and type on the current browser-history entry, bound to the five-field exact survey key. Never change the URL, create an extra entry, or add client data to the choice.",
     "candidate_html_sha256": "192c5645f37b4232f0210113fc140b95d9e51ad80124cbd2c035dbb86c9f0cc6",
-    "exact_chrome_status": "PENDING_NEW_HEAD"
+    "exact_chrome_status": "CHECKOUT_PASSED_RESTORED_EXACT_ASSET_GATE_REPAIRED_NEW_HEAD_PENDING",
+    "exact_preflight_failure": {
+      "run_id": 49025138649,
+      "job_id": 150795790803,
+      "head": "6826be7634c4f1a183082081d9654986dc7a92e8",
+      "first_failure": "exact qualified candidate asset",
+      "browser_started": false,
+      "oldpins": [
+        "bec87f085f7ed75a44f6dfa50a8a755f44f32ee82c9afd8127e0dbd44a21952c",
+        "84a0af6e343584ceff55e97383ba3c88e33114303a4b1ad5002dac33ed0ba37b",
+        "0c23c925689de04c51aef094874f775da2e655c2"
+      ],
+      "newpins": [
+        "192c5645f37b4232f0210113fc140b95d9e51ad80124cbd2c035dbb86c9f0cc6",
+        "304b1d8d05a5babc2cba2c62ca01967a9cba03226273f4045e42958928ac3cf8",
+        "f916fde7bbefdc7970bf8cf537a30d06da17bb56"
+      ]
+    }
   }
 }

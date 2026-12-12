@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 12 UTC — exact restored CAH pin correction
+
+The Back/Forward candidate exact head `6826be7634c4f1a183082081d9654986dc7a92e8` passed [general](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49025138626) and [standalone](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49025138594) checks. The [restored job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49025138649) correctly refused to start Chrome because its isolated CAH profile still pinned the previous asset and test bytes. Rehashed the unchanged candidate HTML and JS and read back the exact Python test Git blob; update only those three CAH pins. The base runtime, private-data absence, inventory parity, all browser checks and publication controls remain required. Exact restored Chrome and promotion remain pending.
+
 ## December 12 UTC — CAH inspection Back and Forward correction in draft
 
 [Draft #670](https://github.com/JeremyHennessy/FacilitySignal/pull/670) exact earlier head `cb8984f05cfe66e6068834ded8999ef19741450d` passed the [standalone checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49019010169), [general verification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49019010177) and [seven-width restored browser run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49019010212). The restored artifact was independently rehashed and all seven screenshots inspected. This is historical qualification for that exact head, not for the revised candidate.

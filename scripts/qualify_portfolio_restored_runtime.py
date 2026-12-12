@@ -402,10 +402,10 @@ CAH_HISTORY_BASE_ASSETS={
     "product/client.css":"be6f9d69d30b2964eeec32eab18b8c7d682ab0f323e60596331d1ac22a0414e1",
 }
 CAH_HISTORY_ASSETS={
-    "product/index.html":"bec87f085f7ed75a44f6dfa50a8a755f44f32ee82c9afd8127e0dbd44a21952c",
-    "product/product.js":"84a0af6e343584ceff55e97383ba3c88e33114303a4b1ad5002dac33ed0ba37b",
+    "product/index.html":"192c5645f37b4232f0210113fc140b95d9e51ad80124cbd2c035dbb86c9f0cc6",
+    "product/product.js":"304b1d8d05a5babc2cba2c62ca01967a9cba03226273f4045e42958928ac3cf8",
 }
-CAH_HISTORY_TEST_BLOB="0c23c925689de04c51aef094874f775da2e655c2"
+CAH_HISTORY_TEST_BLOB="f916fde7bbefdc7970bf8cf537a30d06da17bb56"
 
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False, hospital_notice=False, clia_exact_group=False, clia_registry_round_trip=False, clia_notice_bridge=False, clia_registry_notice_chronology=False, home_care_combined=False, portable=False, snf_financial_inactive=False, cah_tag_history=False):
