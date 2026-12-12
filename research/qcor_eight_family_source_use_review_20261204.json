@@ -1832,5 +1832,157 @@
     "new_public_admitted_observations": 0,
     "azure_writes": 0,
     "publisher_downloads": 0
+  },
+  "rhc_reduced_event_grain_population_replay_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "EXISTING_ADMITTED_REDUCED_RHC_FULL_SHARD_REPLAY_EXACT_EVENT_WORKFLOW_PENDING",
+    "source_id": "FS-026",
+    "source_sha256": "6bc5ea259da6149770068d823f8223704e05e6505032d7b0528aa98bc3a66fc1",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "shards_verified": 32,
+    "totals": {
+      "rows": 16481,
+      "bytes": 817423,
+      "provider_keys": 3284,
+      "groups": 4246,
+      "days": 4231,
+      "multiple_days": 15,
+      "memo_only": 2257,
+      "nonmemo_only": 69,
+      "mixed": 1920,
+      "memo": 7537,
+      "nonmemo_tag": 8944
+    },
+    "day_only_group_loss_within_batches": 15,
+    "date_range": [
+      "2018-01-02",
+      "2026-07-07"
+    ],
+    "batch_results": [
+      {
+        "start": 0,
+        "rows": 4166,
+        "bytes": 208326,
+        "provider_keys": 830,
+        "groups": 1037,
+        "days": 1034,
+        "multiple_days": 3,
+        "max_events": 2,
+        "memo_only": 562,
+        "nonmemo_only": 22,
+        "mixed": 453,
+        "memo": 1827,
+        "nonmemo_tag": 2339,
+        "blobs": [
+          "0eeaaef1d4e7b62b0669b2d3b0f55e3babead020",
+          "17231331b63b3989b3062dea9cce6f21959e851f",
+          "5c8df65d2d77bd7194b66ae57ee4ad55df94b725",
+          "ec1326350daa3fe0b855fd92394ad330ba930c37",
+          "697d13050b3b6c4d40c97f181080bd0fe243ea10",
+          "d12dae523d2638eebf174a5318b02cb8c96b3db9",
+          "8a099174724aa4089f6ed0c894a587a9f5f73bd0",
+          "80b0a0c966f69228612ae946d71fe3e6263bb02d"
+        ]
+      },
+      {
+        "start": 8,
+        "rows": 619,
+        "bytes": 32008,
+        "provider_keys": 133,
+        "groups": 162,
+        "days": 162,
+        "multiple_days": 0,
+        "max_events": 1,
+        "memo_only": 94,
+        "nonmemo_only": 1,
+        "mixed": 67,
+        "memo": 299,
+        "nonmemo_tag": 320,
+        "blobs": [
+          "3f07bb4ea6bc9cf1ad088f9ebc00470fe08b0b8e",
+          "9f5db1b5c1ed2e92fe563ec8fce2d250a721276f",
+          "ee5d76de42c144bbbbe21afe8b03a7d67283a2da",
+          "43affe2b634b6a637f403f8893945952bc276c08",
+          "9d7d861e71b9c8a72bb20aea932b28e09ebaf070",
+          "234bd726b3b78413158baf2917a49cc97f7be596",
+          "ed85314d31e786bcd48babbd88c1a7482bf12213",
+          "6c76f6706cea6d681d94fc05a8901357359bf77a"
+        ]
+      },
+      {
+        "start": 16,
+        "rows": 3578,
+        "bytes": 175910,
+        "provider_keys": 716,
+        "groups": 981,
+        "days": 980,
+        "multiple_days": 1,
+        "max_events": 2,
+        "memo_only": 529,
+        "nonmemo_only": 20,
+        "mixed": 432,
+        "memo": 1754,
+        "nonmemo_tag": 1824,
+        "blobs": [
+          "38b0d4efbf8b86d49cff3fac8d517b16802554c1",
+          "7ad04b632cc6e7d1bde4450f21d02172155862c6",
+          "288df3979bae612d310349778fa07d191f422dcf",
+          "12f2cad42ed7fb28f4b01045892bc0363964d7b0",
+          "ec9ff361111e69434736a9be1f6a1dd82e796e53",
+          "31eec2f976a8a5bbb50e136546145e06af984b89",
+          "a9835924b565494b5a1eadcfc1b014564adb8b9a",
+          "9a42c2b10d06e9e85cfdc7a80bf3d6db7c948b16"
+        ]
+      },
+      {
+        "start": 24,
+        "rows": 8118,
+        "bytes": 401179,
+        "provider_keys": 1605,
+        "groups": 2066,
+        "days": 2055,
+        "multiple_days": 11,
+        "max_events": 2,
+        "memo_only": 1072,
+        "nonmemo_only": 26,
+        "mixed": 968,
+        "memo": 3657,
+        "nonmemo_tag": 4461,
+        "blobs": [
+          "8c84917dbac9fb6d82671d3d683316c291007f3a",
+          "2ad3f9eea3e04498545b891a77c932b2d0322524",
+          "ab2a84a1d4c8a5c242491c60a7bddbbfbe660daf",
+          "79271fd4e6835b0925aadd4846eca2978482b66b",
+          "1834c7e0de009b24a697c6afe50d55d3631ad6ec",
+          "af0caea1ebba0b37d71ce31182fb59c52274d0fd",
+          "5cc7e33d605c933b0bd94ccab3d12c35fa6141ae",
+          "836f0fff3bb934a6f37086c54dc081fc9d5b5fce"
+        ]
+      }
+    ],
+    "method": "Fetch exact main manifest and all FS-026-NN.json files in 4 batches of 8. Check ASCII-compatible character length against manifest bytes, bucket, format, source ID and source hash metadata, provider and row counts, no directory candidates, integer positive ordinal, no duplicates within batch, nonempty event, allowed row kind and exact ISO calendar roundtrip. Group using JSON tuple provider/event/date, provider/date, provider/event. Count distinct events by day and row-kind bitmask (1 memo, 2 nonmemo, 3 mixed). Zero errors in all batches; no provider/event keys associated with multiple dates within batches. Totals match manifest. Cross-batch uniqueness and SHA256 of payloads not independently verified; first all-shard call exceeded tool count before any usable result.",
+    "richer_private": {
+      "rows": 16481,
+      "field_receipt_blob": "6847852479a34b3d769f8eca1a3b9b93c52c53ee",
+      "native_receipt_blob": "56382fd33dce7bdfcc27204cce4e049a472feb32",
+      "delivery_receipt_blob": "7d73ba4995e47e1996a89806ada532cec5a050e4",
+      "registry_candidate_rows": 16109,
+      "no_candidate_rows": 372,
+      "unqualified_survey_type_rows": 1180,
+      "public_admission": "HOLD",
+      "limitation": "Equal aggregate row counts and kinds do not establish row-level equivalence of distinct captured workbooks. Registry candidate association is historical only and does not prove ownership or current certification. Survey authority not qualified; keep all eight holds."
+    },
+    "next": "After reserved financial release, reuse existing exact-event route/export with source identity, date, event and original ordinal, separate same-day events and memo-only groups. No richer private field admission without event authority and explicit field-use qualification.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }
