@@ -1984,5 +1984,102 @@
     "new_public_admitted_observations": 0,
     "azure_writes": 0,
     "publisher_downloads": 0
+  },
+  "transplant_reduced_event_grain_population_replay_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "df05a16d1285052a88c1d78e9af6264a857d90da",
+    "stage": "EXISTING_ADMITTED_REDUCED_TRANSPLANT_FULL_SHARD_REPLAY_EXACT_EVENT_WORKFLOW_PENDING",
+    "source_id": "FS-024",
+    "source_sha256": "fd21478cc1952c97846dbb131c71d19385cbbff8d5f8ea2bafb3570674737a43",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "shards_verified": 22,
+    "totals": {
+      "rows": 6634,
+      "providers": 263,
+      "groups": 1033,
+      "days": 1028,
+      "multi_event_days": 5,
+      "memo_only": 331,
+      "nonmemo_only": 187,
+      "mixed": 515,
+      "memo": 1023,
+      "nonmemo_tag": 5611,
+      "bytes": 292571
+    },
+    "date_range": [
+      "2010-01-12",
+      "2026-09-02"
+    ],
+    "batch_results": [
+      {
+        "shards": "00–07",
+        "rows": 1187,
+        "providers": 51,
+        "groups": 192,
+        "days": 192,
+        "multi_event_days": 0,
+        "memo_only": 73,
+        "nonmemo_only": 30,
+        "mixed": 89,
+        "memo": 190,
+        "nonmemo_tag": 997,
+        "bytes": 53161
+      },
+      {
+        "shards": "18–25",
+        "rows": 2373,
+        "providers": 89,
+        "groups": 361,
+        "days": 358,
+        "multi_event_days": 3,
+        "memo_only": 111,
+        "nonmemo_only": 66,
+        "mixed": 184,
+        "memo": 370,
+        "nonmemo_tag": 2003,
+        "bytes": 104194
+      },
+      {
+        "shards": "26–31",
+        "rows": 3074,
+        "providers": 123,
+        "groups": 480,
+        "days": 478,
+        "multi_event_days": 2,
+        "memo_only": 147,
+        "nonmemo_only": 91,
+        "mixed": 242,
+        "memo": 463,
+        "nonmemo_tag": 2611,
+        "bytes": 135216
+      }
+    ],
+    "method": "Read exact main manifest and every listed FS-024 shard in three batches (only 22 populated shard files; 08–17 absent from manifest). Validate ASCII byte lengths, bucket/source/hash metadata, format, provider and row counts, no directory candidates, positive unique ordinal within each batch, nonempty event, recognized row-kind and ISO date roundtrip. Group tuples provider/event/date, provider/date, provider/event; count row-kind bitmasks. All batches returned zero errors; no provider/event associated with multiple dates within a batch. Summed row/provider/event/kind totals equal manifest expected. Five same-day event collisions within batches. First oversized call exceeded tool limit and a wrong path returned 404; corrected before usable verification. Cross-batch uniqueness and independent payload SHA256 not verified.",
+    "richer_private": {
+      "rows": 6634,
+      "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+      "native_receipt_blob": "622c0d0e628bd794d82296f583ac1396755bb52e",
+      "delivery_receipt_blob": "7d73ba4995e47e1996a89806ada532cec5a050e4",
+      "recognized_survey_type": 6400,
+      "unqualified_survey_type": 234,
+      "memo": 1023,
+      "nonmemo_tag": 5532,
+      "unresolved_tag_kind": 79,
+      "host_crosswalk_required_rows": 6634,
+      "public_admission": "HOLD",
+      "limitation": "Distinct source hashes; matching aggregate rows and memo counts, and 5532+79=5611, do not establish row-level equivalence or justify treating unresolved tags as deficiencies. Prior form-grain and period evidence remains controlling; no host or individual event authority inferred."
+    },
+    "next": "After reserved finance release, reuse existing exact-event navigation/exports keyed by source and reported identifier/event/date, retaining every original ordinal and separate same-day events. Do not link transplant program to hospital without authoritative crosswalk; preserve richer private field hold.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }
