@@ -9111,5 +9111,219 @@
     "native_pairs": 0,
     "azure_writes": 0,
     "overall": "OPEN"
+  },
+  "archive_inventory_exact_pair_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+    "main_utilization_blob": "3daa9b4bc184f99204df4a0fcacb3b1f2001ac4b",
+    "method": "Exact join of receipt key and source_sha256, with distinct receipt-pair counts; no aggregation of observations across source grains. Read back original workflow jobs; no fresh Azure read or publisher retrieval.",
+    "inventory_receipt_pairs": 112,
+    "classified_pairs_in_pinned_base": 105,
+    "unclassified_pairs_in_pinned_base": 7,
+    "classification_pairs_without_inventory": 0,
+    "scope": "Seven original inventory receipt pairs missing from the base archive_receipt_families list, also absent in that list on #617 before this overlay. Not a live Azure inventory, not seven missing datasets, and not proof of omitted native functionality. Preserve the historical base list and earlier overlays.",
+    "receipts": [
+      {
+        "key": "epa-nei-2023-native-healthcare",
+        "source_sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2",
+        "kind": "publisher",
+        "observations": 48157,
+        "run": 46690642967,
+        "job": 142796917715,
+        "files": [
+          {
+            "bytes": 3796992,
+            "path": "projection.sqlite3",
+            "sha256": "0424e84c39e7b140b0136e58b2be1d405d6c937d8975c48aef542c17cda28251"
+          },
+          {
+            "bytes": 3475,
+            "path": "audit.json",
+            "sha256": "87fb15c9c51e9492959d1211365adf27f6d13173a3566f974fa39002efb541dc"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": null,
+        "independent_readback_job_conclusion": "not_present_in_original_run",
+        "related_scoped_native_receipt": null,
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-hpt-enforcement-july-2026",
+        "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+        "kind": "publisher",
+        "observations": 13355,
+        "run": 46739198035,
+        "job": 142971466672,
+        "files": [
+          {
+            "bytes": 3190784,
+            "path": "projection.sqlite3",
+            "sha256": "0b32836a8a4ac28d28472edbadf2ab2e0ea6d5b89f01235087ef86b3899d70f9"
+          },
+          {
+            "bytes": 3236,
+            "path": "audit.json",
+            "sha256": "7418111cca3b7a42fced8d2c7d9b8215b657fae2b4151a71c7a12a0012c2768a"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 142971873720,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": null,
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-hpt-cmp-notice-index",
+        "source_sha256": "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6",
+        "kind": "publisher",
+        "observations": 28,
+        "run": 46761853097,
+        "job": 143052455869,
+        "files": [
+          {
+            "bytes": 24576,
+            "path": "projection.sqlite3",
+            "sha256": "fd99d2ce045fbdd3e7217eb53af03c6519b857e074213a5d630d18817a44b661"
+          },
+          {
+            "bytes": 2436,
+            "path": "audit.json",
+            "sha256": "af1e478b1a0cebbe4c70f21d263d87dd8dd91335d33d9b79d32fa635b2e7219a"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143052786943,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": null,
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-public-certification-notices",
+        "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+        "kind": "publisher",
+        "observations": 382,
+        "run": 46779601739,
+        "job": 143114174046,
+        "files": [
+          {
+            "bytes": 159744,
+            "path": "projection.sqlite3",
+            "sha256": "7c133d829e6fd38e1a90813a6e5795efbff646c37966ddf7534ec559775f0230"
+          },
+          {
+            "bytes": 3954,
+            "path": "audit.json",
+            "sha256": "7a1e208166accba5c3db068ec2e1b85505d6f50dbb69eb88d1948e4c064e41ef"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143114310986,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/656#issuecomment-7612760311",
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-qcor-opo-2567",
+        "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+        "kind": "publisher",
+        "observations": 917,
+        "run": 46798177518,
+        "job": 143177498023,
+        "files": [
+          {
+            "bytes": 77824,
+            "path": "projection.sqlite3",
+            "sha256": "0197dd36fc140d2a2202f8f2725867e196d2784aa739a095f78bca938baf112c"
+          },
+          {
+            "bytes": 2742,
+            "path": "audit.json",
+            "sha256": "8196d6a066f75f5eaa7e60abfdf48c07adeabbb05a514a3558cc606d2db0312d"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143177679380,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/649#issuecomment-7596143419",
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "wa-dshs-nursing-institutional-identity",
+        "source_sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+        "kind": "publisher",
+        "observations": 198,
+        "run": 46826418043,
+        "job": 143272576606,
+        "files": [
+          {
+            "bytes": 28672,
+            "path": "projection.sqlite3",
+            "sha256": "d2b09b1bd31c19e905249d1d891846f8379d9b8d0f68b39d4a2448b6d09b924f"
+          },
+          {
+            "bytes": 3103,
+            "path": "audit.json",
+            "sha256": "03d73b55de32a54f204239974c36e431c5f90a1095d28d8d52d83070e954e540"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143272839161,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": null,
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      },
+      {
+        "key": "cms-qcor-cah-structured-fields",
+        "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+        "kind": "publisher",
+        "observations": 56226,
+        "run": 46861324934,
+        "job": 143391211858,
+        "files": [
+          {
+            "bytes": 9723904,
+            "path": "projection.sqlite3",
+            "sha256": "f7cb258b562778c8d03c9f6df0f3e05f3cb71445f8a32c7437cd50fa78f9069a"
+          },
+          {
+            "bytes": 4483,
+            "path": "audit.json",
+            "sha256": "c5a48957163fb6324bde93b1cf8047f54d1100e580e766d88341bd727bde302d"
+          }
+        ],
+        "base_receipt_sha256": "6fbcdfb7f1e4491b0874127ded141dd58e0fef95fe2dec57be64f0469167ab9e",
+        "stage": "ARCHIVE_JOB_VERIFIED",
+        "archive_job_conclusion": "success",
+        "independent_readback_job": 143392274546,
+        "independent_readback_job_conclusion": "success",
+        "related_scoped_native_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/648#issuecomment-7592648524",
+        "exact_archive_to_native_projection_join": "not_reconciled_in_this_overlay",
+        "new_public_admission": false
+      }
+    ],
+    "next": "Trace exact source SHA through existing admission/delivery manifests and field-to-route registers, beginning with OPO, CAH and public notices. Separate existing scoped native acceptance from original archive grain. For NEI locate independent readback if available; do not reacquire or assume archive failure. Keep financial exact-main reservation, original OPO failed guard and all admission holds.",
+    "main_changes": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }
