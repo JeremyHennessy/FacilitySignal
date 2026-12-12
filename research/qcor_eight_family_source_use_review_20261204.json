@@ -1516,5 +1516,74 @@
     "azure_writes": 0,
     "publisher_workbook_downloads": 0,
     "limitations": "Documentary discriminator, not exact historical event-level authority or reuse qualification. No support or FOIA submission. No new source rows. Main remains held."
+  },
+  "asc_alternate_publisher_exact_link_resolution_20261212": {
+    "as_of": "2026-12-12 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "status": "DISCOVERED_EXACT_PUBLISHER_LINKS_ARCHIVE_BYTES_UNVERIFIED_PRIVATE_HOLD",
+    "publisher_listing": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers",
+    "method": "Opened official Downloads listing and followed each numbered publisher link directly; no guessed endpoints. The web retriever disclosed each exact target URL but returned inaccessible without HTTP status; separate ordinary HEAD requests from local environment stopped at DNS resolution, with no HTTP response or payload. Do not interpret these as publisher denial, archive withdrawal, or another nursing PDC 403.",
+    "targets": [
+      {
+        "title": "ASC Complaint 2567 (ZIP)",
+        "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/certificationandcomplianc/downloads/asc-complaint-2567.zip",
+        "stage": "DISCOVERED_LINK_ONLY",
+        "period": null
+      },
+      {
+        "title": "Full Text Statements of Deficiencies ASC Surveys - 2023Q2 (ZIP)",
+        "url": "https://www.cms.gov/files/zip/full-text-statements-deficiencies-asc-surveys-2023q2.zip",
+        "stage": "DISCOVERED_LINK_ONLY",
+        "period_label": "2023Q2 (publisher title; not verified row coverage)"
+      }
+    ],
+    "exact_basename_search": {
+      "method": "Case-insensitive exact filename search over complete text of three pinned repository JSON inventories; parse all three as JSON; no match to either basename in any inventory.",
+      "inventories": [
+        {
+          "path": "research/azure_archive_inventory_20261126.json",
+          "blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+          "matches": [
+            0,
+            0
+          ]
+        },
+        {
+          "path": "docs/storage_coverage_reconciliation_20261126.json",
+          "blob": "f5d0c3cc1e117c39e5de4635b2809bcf527cff8f",
+          "matches": [
+            0,
+            0
+          ]
+        },
+        {
+          "path": "research/product_data_utilization_20261201.json",
+          "blob": "3daa9b4bc184f99204df4a0fcacb3b1f2001ac4b",
+          "matches": [
+            0,
+            0
+          ]
+        }
+      ],
+      "limitation": "Historical repository metadata only; not live Azure enumeration or proof of absence under alternate names."
+    },
+    "next_evidence": "Search the authorized immutable archive index by exact URL and basename first; if not retained, one publisher-supported bounded download on an authorized ordinary network, inspect archive identity/schema and inclusion/authority metadata privately, retain only permitted structured fields and aggregate receipts. No raw narrative retention, no automatic publication, no retry of failed nursing endpoints. Compare source event/CCN/state/date namespace and multiplicity to prior reduced FS-025 and held later ASC projection only after exact edition identification. Keep complaint and survey archives separate.",
+    "coordination": {
+      "main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+      "guard": 48865416757,
+      "jobs": "qualify/prepare/deploy/live success",
+      "manual_dispatch_runs_observed": 0,
+      "competing_drafts": [
+        665,
+        666,
+        667
+      ]
+    },
+    "held_asc_observations": 61524,
+    "held_eight_family_observations": 476550,
+    "public_admitted_observations": 0,
+    "public_promotion": false,
+    "azure_writes": 0,
+    "publisher_archive_bytes_downloaded": 0
   }
 }
