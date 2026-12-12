@@ -25,6 +25,7 @@ let out;
 const fields=manifest.source.fields;
 const api=src(need,ed,fields,fields,route,node,add,link,button,()=>node('div'),table,rows=>({rows}),link,(v)=>v,String,(name,rows)=>{out={name,rows}});
 let providers=0,groups=0,rows=0,fieldsCompared=0,rejections=0,renderCases=0;
+const reused=new Map();let sourceOnly=0, ambiguous=0;
 for(const [bucket,pin] of Object.entries(manifest.shards)){
  const data=pinned('shards/'+bucket+'.json',pin.sha256,pin.bytes);
  assert.equal(data.bucket,bucket);assert.equal(data.source_sha256,ed);
@@ -39,6 +40,18 @@ for(const [bucket,pin] of Object.entries(manifest.shards)){
    const q=api.emtalaExactQuery(p);
    assert.deepEqual(q,{ccn,state,event:group[0][1],date:group[0][2],edition:ed});
    assert.deepEqual(api.emtalaExactRows(record,q),group);
+   if(q.event==="5BRF11"){
+    reused.set(state+"/"+ccn,{q,record,ordinals:group.map(x=>x[0])});
+   }
+   if((ccn==="021303"&&q.event==="7DUE11")||(ccn==="192010"&&q.event==="4T9B11")){
+    const ui=node("section");api.renderEmtalaExactEvent(ui,q,record,manifest);
+    assert.equal(ui.dataset.ready,"exact-event");
+    const controls=ui.children.flatMap(x=>x.children||[]);
+    assert(controls.some(x=>x.tag==="button"&&x.label==="Export exact EMTALA event (CSV)"));
+    assert(!controls.some(x=>x.tag==="a"&&x.label.startsWith("Open ")));
+    if(record.directory_sources.length===0)sourceOnly++;
+    else {assert(record.directory_sources.length>1);ambiguous++;}
+   }
    const data=api.emtalaSourceCsv(ccn,state,'association',manifest,group);
    for(let i=0;i<group.length;i++){
     assert.deepEqual(data[i+1].slice(0,7),[title,ed,manifest.source.source_capture,ccn,state,'association','yes']);
@@ -68,5 +81,11 @@ for(const [bucket,pin] of Object.entries(manifest.shards)){
 }
 assert.equal(rows,11772);assert.equal(groups,4822);assert.equal(providers,2665);
 assert.equal(renderCases,2);
+assert.equal(sourceOnly,1);assert.equal(ambiguous,1);
+const ca=reused.get("CA/050492"),ne=reused.get("NE/280032");
+assert.deepEqual(ca.ordinals,[1352,1353]);assert.deepEqual(ne.ordinals,[6492,6493,6494,6495]);
+assert.deepEqual(api.emtalaExactRows(ca.record,{...ca.q,date:ne.q.date}),[]);
+assert.deepEqual(api.emtalaExactRows(ne.record,{...ne.q,date:ca.q.date}),[]);rejections+=2;
+
 assert.equal(api.emtalaExactQuery(new URLSearchParams('state=CA&ccn=050390')),null);
-console.log(JSON.stringify({providers,groups,rows,fieldsCompared,rejections,renderCases}));
+console.log(JSON.stringify({providers,groups,rows,fieldsCompared,rejections,renderCases,sourceOnly,ambiguous}));

@@ -2655,7 +2655,7 @@ async function appendHospitalObservationTimeline(r,signal,epoch,initial={}){
    const {record}=await loadEmtala(r.ccn,r.state,signal);
    if(!record)return {rows:[],status:"No matching source key"};
    if(record.directory_sources.length!==1||record.directory_sources[0]!==r.source)return {rows:[],status:"Unresolved association; source-native only"};
-   return {rows:record.rows.map(x=>({ordinal:x[0],date:fiscalDate(x[2])?x[2]:null,raw:x[2],kind:"EMTALA finding observation",reference:x[1],detail:x[4],association:"One exact CCN/state directory candidate",overlap:"Exact structured finding key also in hospital QCOR"})),status:"Qualified overlapping historical candidate"}
+   return {rows:record.rows.map(x=>({ordinal:x[0],date:fiscalDate(x[2])?x[2]:null,raw:x[2],kind:"EMTALA finding observation",reference:x[1],detail:x[4],association:"One exact CCN/state directory candidate",overlap:"Exact structured finding key also in hospital QCOR",href:fiscalDate(x[2])?emtalaExactPath(r.ccn,r.state,x):null})),status:"Qualified overlapping historical candidate"}
   }},
   {id:"hpt-enforcement",label:"Price transparency enforcement",sha:hptSource,link:route("hpt-enforcement",{state:r.state}),note:"Historical actions; ambiguous action dates remain unnormalized.",async load(){
    const m=await hptManifest(signal),all=await hptState(r.state,m,signal),relevant=all.filter(x=>hptMatch(x,r)),matched=relevant.filter(x=>x[13].length===1);

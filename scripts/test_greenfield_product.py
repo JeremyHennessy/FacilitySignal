@@ -3541,6 +3541,13 @@ try:
                 assert page.get_by_text("Invalid or stale exact EMTALA event link",exact=False).count()==1
                 page.goto(BASE+em_exact_hash+"&event="+em_event);ready("error")
                 assert page.get_by_text("Invalid exact EMTALA event link",exact=False).count()==1
+                reused={**em_exact,"ccn":"050492","state":"CA","event":"5BRF11","date":"2021-11-17"}
+                page.goto(BASE+"#emtala-regulatory?"+urlencode(reused));ready("emtala-regulatory")
+                expect(page.locator("#emtala-exact-event-findings tbody tr")).to_have_count(2)
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**reused,"date":"2018-07-26"}));ready("emtala-regulatory")
+                expect(page.locator("#emtala-qcor-history[data-ready=missing-event]")).to_be_visible()
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**reused,"ccn":"280032","state":"NE","date":"2018-07-26"}));ready("emtala-regulatory")
+                expect(page.locator("#emtala-exact-event-findings tbody tr")).to_have_count(4)
                 page.goto(BASE+"#facility?"+urlencode({"source":ef,"state":es,"ccn":ec}));ready("facility")
             else:
                 page.go_back();ready("facility")
@@ -3551,6 +3558,18 @@ try:
             em_timeline=timeline_export()
             assert sorted(int(x["source_ordinal"]) for x in em_timeline)==sorted(x[0] for x in expected_em)
             assert all(x["source_key"]=="emtala-qcor" and x["overlap_scope"]=="Exact structured finding key also in hospital QCOR" for x in em_timeline)
+            # Timeline routes directly to the exact source group rather than a broad lookup.
+            top_em=em_timeline[0]
+            timeline_context=page.url
+            exact_from_timeline=dict(ccn=ec,state=es,event=top_em["source_reference"],date=top_em["qualified_date"],edition=em_exact["edition"])
+            event_path="#emtala-regulatory?"+urlencode(exact_from_timeline)
+            target=timeline_results.locator("tbody tr").first.get_by_role("link",name="EMTALA QCOR",exact=True)
+            assert target.get_attribute("href")==event_path
+            target.click();ready("emtala-regulatory")
+            expect(page.locator("#emtala-qcor-history[data-ready=exact-event]")).to_be_visible()
+            page.go_back();ready("facility")
+            assert page.url==timeline_context
+            expect(page.locator("#hospital-observation-timeline select[name=timeline_source]")).to_have_value("emtala-qcor")
             ed.get_by_role("button",name="Next",exact=True).click()
             assert ed.locator("tbody tr").first.locator("td").first.inner_text()==str(expected_em[25][0])
             emsec.locator('input[name=emtala_q]').fill("no-such-emtala-fixture-482")
