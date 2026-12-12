@@ -662,6 +662,21 @@ try:
                 if sid in extfixtures:break
         assert len(extfixtures)==10
         extension_qcor_checks=[]
+        # ASC exact bookmarks use the unchanged reduced public FS-025 projection.
+        asc_event_checks=[]
+        asc_event_bucket="FS-025-00";asc_event_ccn="01C0001056";asc_event_date="2026-02-11"
+        asc_event_name="1E316F-H1";asc_event_other="1E316F-L1"
+        asc_event_edition="87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb"
+        asc_event_blob=(extroot/"shards"/(asc_event_bucket+".json")).read_bytes()
+        assert hashlib.sha256(asc_event_blob).hexdigest()==extmanifest["shards"][asc_event_bucket]["sha256"]
+        asc_event_pack=json.loads(asc_event_blob)
+        assert asc_event_pack["source_sha256"]==asc_event_edition
+        asc_event_rows=asc_event_pack["records"][asc_event_ccn]["rows"]
+        ase_expected=[r for r in asc_event_rows if r[1:3]==[asc_event_name,asc_event_date]]
+        ase_other=[r for r in asc_event_rows if r[1:3]==[asc_event_other,asc_event_date]]
+        assert len(asc_event_rows)==16 and [r[0] for r in ase_expected]==[388,389,390,391,392] and len(ase_other)==7
+        ase_broad="#additional-regulatory?"+urlencode({"sid":"FS-025","ccn":asc_event_ccn})
+        ase_exact=ase_broad+"&"+urlencode({"asc_event":asc_event_name,"asc_date":asc_event_date,"asc_pin":asc_event_edition})
         pnroot=ROOT/"web/cms-public-certification-notices"
         pnraw=(pnroot/"manifest.json").read_bytes()
         assert hashlib.sha256(pnraw).hexdigest()=="ba5a4841dd413564b90a82e3d41377dd16b889e58a75dfcb7430803a47ee5b9a"
@@ -3725,6 +3740,48 @@ try:
             assert page.locator("#extension-qcor-history[data-ready=error]").count()==1
             assert page.locator("#extension-qcor-history tbody tr").count()==0
             page.unroute(pattern)
+            # Exact historical ASC source evidence, not cross-program identity or a broad-date lookup.
+            page.goto(BASE+ase_broad);ready("additional-regulatory")
+            directory_rows=page.locator("#extension-qcor-results tbody tr")
+            assert directory_rows.count()==16
+            shown=page.locator("#extension-qcor-results").get_by_role("link",name=asc_event_name,exact=True)
+            expect(shown).to_have_count(5)
+            expect(shown.first).to_have_attribute("href",ase_exact)
+            shown.first.press("Enter");ready("additional-regulatory")
+            ase_panel=page.locator("#asc-survey-event[data-ready=true]")
+            ase_table=ase_panel.locator("#asc-survey-event-rows")
+            expect(ase_table.locator("tbody tr")).to_have_count(5)
+            assert ase_table.locator("td:first-child").all_text_contents()==[str(r[0]) for r in ase_expected]
+            assert ase_table.locator("td:nth-child(2)").all_text_contents()==[asc_event_name]*5
+            assert ase_table.locator("td:nth-child(3)").all_text_contents()==[asc_event_date]*5
+            assert ase_panel.get_by_text("No applicable directory family; source-native only",exact=True).count()==1
+            assert ase_panel.locator("a[href^='#facility']").count()==0
+            with page.expect_download() as dl:
+                ase_panel.get_by_role("button",name="Export this exact ASC survey event",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as fh:ase_export=list(csv.DictReader(fh))
+            assert len(ase_export)==5
+            for export,original in zip(ase_export,ase_expected):
+                assert export["source_ccn"]==asc_event_ccn and not export["source_state"] and export["source_sha256"]==asc_event_edition
+                assert [export[k] for k in extmanifest["sources"]["FS-025"]["fields"]]==[csv_value(v) for v in original]
+            ase_table.scroll_into_view_if_needed();capture("extension-asc-exact-survey-event")
+            page.reload();ready("additional-regulatory")
+            expect(ase_table.locator("tbody tr")).to_have_count(5)
+            page.evaluate("history.back()")
+            expect(directory_rows).to_have_count(16)
+            page.evaluate("history.forward()")
+            expect(ase_table.locator("tbody tr")).to_have_count(5)
+            ase_panel.get_by_role("link",name="Return to ASC source records",exact=True).click()
+            expect(directory_rows).to_have_count(16)
+            page.locator("#extension-qcor-results").get_by_role("link",name=asc_event_other,exact=True).first.click()
+            expect(ase_table.locator("tbody tr")).to_have_count(7)
+            assert ase_table.locator("td:first-child").all_text_contents()==[str(r[0]) for r in ase_other]
+            for bad in (ase_exact.replace(asc_event_edition,"0"*64),ase_exact.replace(asc_event_date,"2026-02-12"),
+                        ase_exact+"&asc_event="+asc_event_name,ase_exact.replace(asc_event_ccn,"01C9999999")):
+                page.goto(BASE+bad);ready("additional-regulatory")
+                expect(page.locator("#asc-survey-event[data-ready=invalid]")).to_be_visible()
+                assert page.locator("#asc-survey-event-rows").count()==0
+                assert page.get_by_role("button",name="Export this exact ASC survey event",exact=True).count()==0
+            asc_event_checks.append({"width":width,"exact_rows":5,"same_date_sibling_rows":7,"broad_rows":16,"exact_csv":True,"invalid_ref_controls":4,"source_only":True,"history_and_reload":True})
             # Reconcile native certification records and all seven dossier categories.
             for registry,(key,shard,rec) in certfixtures.items():
                 page.goto(BASE+"#certification-registry?"+urlencode({"registry":registry,"key":key}));ready("certification-registry")
@@ -4955,6 +5012,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"asc_event_checks":asc_event_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
