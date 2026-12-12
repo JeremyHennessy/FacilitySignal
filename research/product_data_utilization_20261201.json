@@ -9491,5 +9491,303 @@
     "new_public_admissions": 0,
     "main_changes": 0,
     "azure_writes": 0
+  },
+  "archive_remaining_four_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "9d9df4bf98a5afd582cc7bcefcf38bd7a7891592",
+    "stage": "FOUR_REMAINING_ARCHIVE_PAIRS_RECONCILED_WITH_ADMISSION_BOUNDARIES",
+    "method": "Exact key/source hash/file pin match against prior inventory overlay; receipt and independent readback comparison; HPT admitted manifest aggregates and complete Git tree byte lengths, seven state shard row replay, historical delivery and scoped native receipt. NEI original archive job log parsed and matched to persisted receipt; same-runner recovery distinguished from independent job.",
+    "families": [
+      {
+        "key": "cms-hpt-enforcement-july-2026",
+        "source_sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+        "archive_receipt": "research/cms_hpt_enforcement_receipt_20261201.json",
+        "archive_blob": "e13972ac75c4d26ceb2607f09c1d1881339e39a5",
+        "stage": "ADMITTED_HISTORICAL_DELIVERY_AND_RECORDED_SCOPED_NATIVE_ACCEPTANCE",
+        "manifest": "web/cms-hpt-enforcement/manifest.json",
+        "manifest_blob": "70d4c35cff49ce63f1a613580b94c666b1aca3e6",
+        "rows": 13355,
+        "fields": [
+          "source_ordinal",
+          "source_row_sha256",
+          "case_id",
+          "reported_hospital_name",
+          "reported_address",
+          "reported_city",
+          "reported_state",
+          "action",
+          "action_date_raw",
+          "action_category",
+          "action_date_iso",
+          "action_date_state",
+          "directory_association",
+          "directory_candidates"
+        ],
+        "shards": 53,
+        "checked_shard_sizes": 53,
+        "checked_rows": 3921,
+        "tested_shards": [
+          {
+            "state": "AK",
+            "rows": 53,
+            "git_blob": "71221bd54cf814f21e7c345232c34fad2cc05b47"
+          },
+          {
+            "state": "CA",
+            "rows": 1127,
+            "git_blob": "df94d5f843a45d3797e789b8842845e48e335b24"
+          },
+          {
+            "state": "FL",
+            "rows": 765,
+            "git_blob": "89cbbcf9226c13f9f97f0c63582bd9d1cfea0db4"
+          },
+          {
+            "state": "NY",
+            "rows": 427,
+            "git_blob": "cb4bf40dba5a1493a73d00064c8f20cb539486bc"
+          },
+          {
+            "state": "TX",
+            "rows": 1350,
+            "git_blob": "b8787f80b791d77e72602319cad751609dbe79d4"
+          },
+          {
+            "state": "VI",
+            "rows": 3,
+            "git_blob": "456d42d8ad1c2076a5e3425c34bcfc052d1a54c3"
+          },
+          {
+            "state": "WA",
+            "rows": 196,
+            "git_blob": "306d363c93a7fdd27b4441c78f6f8664b2ae23c9"
+          }
+        ],
+        "checked_categories": {
+          "Warning Notice": 1064,
+          "CAP Request": 543,
+          "Closure Notice": 1098,
+          "Administrative Closure": 28,
+          "Met Requirements": 1179,
+          "CMP Notice": 9
+        },
+        "checked_date_states": {
+          "mdy_only": 2384,
+          "ambiguous": 1396,
+          "both_same": 141
+        },
+        "checked_association_states": {
+          "single_exact_candidate": 745,
+          "no_exact_candidate": 3176
+        },
+        "full_manifest_summary": {
+          "action_categories": {
+            "Administrative Closure": 84,
+            "CAP Request": 2107,
+            "CMP Notice": 29,
+            "Closure Notice": 3869,
+            "Met Requirements": 3620,
+            "Warning Notice": 3646
+          },
+          "action_date_literal_shapes": {
+            "slash_numeric": 13355
+          },
+          "action_date_states": {
+            "ambiguous": 4733,
+            "both_same": 425,
+            "mdy_only": 8197
+          },
+          "blank_fields": {},
+          "candidate_relationships": 2521,
+          "canonical_properties_confirmed": 0,
+          "case_id_shapes": {
+            "digits": 13355
+          },
+          "case_ids_with_multiple_reported_location_tuples": 0,
+          "directory_association_rows": {
+            "multiple_exact_candidates": 3,
+            "no_exact_candidate": 10837,
+            "single_exact_candidate": 2515
+          },
+          "distinct_nonblank_case_ids": 8038,
+          "exact_duplicate_row_excess": 0,
+          "hospital_name_exception_reasons": {},
+          "hospital_name_layout_control_rows": 3,
+          "jurisdiction_groups": 53,
+          "maximum_field_lengths": {
+            "Action": 22,
+            "Case_ID": 4,
+            "City": 25,
+            "Date_of_Action": 10,
+            "Hosp_Address": 47,
+            "Hosp_Name": 86,
+            "State": 2
+          },
+          "public_field_domain_exceptions": {},
+          "source_observations": 13355,
+          "stored_rows": 13355
+        },
+        "delivery": {
+          "first_release": "344128d28abc185b5ad42d6a959a3e04790723fcbfc478d3aa6e1aece0ceee06",
+          "later_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+          "identical_zip": {
+            "bytes": 1040734,
+            "path": "cms-hpt-enforcement.zip",
+            "sha256": "03b15d4b44fe4b04afc7a012e18e760d328b759f234e559422ca4c786f25a40e"
+          },
+          "first_receipt_blob": "49f4d031e36d6acb2181ac7a0f1d284812d69a3f",
+          "later_receipt_blob": "59021f0ab43fd802e37603eadbc45a21038c42cd"
+        },
+        "recorded_native_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/642#issuecomment-7578543851",
+        "scope": "historical action observations, not unique penalties or sites. No penalty amounts. Ambiguous dates remain unnormalized."
+      },
+      {
+        "key": "cms-hpt-cmp-notice-index",
+        "source_sha256": "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6",
+        "archive_receipt": "research/cms_hpt_cmp_notice_index_receipt_20261201.json",
+        "archive_blob": "e17f4500160d9a1a5a67993cad078d9989f16852",
+        "stage": "PRIVATE_ARCHIVED_SEPARATE_READBACK_PASS_REUSE_PENDING",
+        "summary": {
+          "action_date_mentions": 29,
+          "action_date_mentions_by_year": {
+            "2022": 2,
+            "2023": 12,
+            "2024": 3,
+            "2025": 10,
+            "2026": 2
+          },
+          "confirmed_property_links": 0,
+          "distinct_document_reference_mentions": 29,
+          "effective_date_rows_by_year": {
+            "2021": 2,
+            "2022": 5,
+            "2023": 7,
+            "2024": 11,
+            "2025": 3
+          },
+          "limits": "Official historical notice-index rows and associated action-date references only; index review marker is not appeal adjudication or current compliance. 27 references satisfy the original PDF-path guard; two non-PDF-suffix references retain only a source-reference digest and explicit unresolved state. No document content, monetary amounts or facility links inferred.",
+          "monetary_amounts_retained": 0,
+          "multi_action_date_rows": 1,
+          "notice_index_rows": 28,
+          "pdf_path_qualified_references": 27,
+          "pdfs_retrieved": 0,
+          "public_promotion": false,
+          "source_observations": 28,
+          "stored_rows": 28,
+          "under_review_marker_rows": 1,
+          "unresolved_document_references": 2
+        },
+        "source_use": "Distinct index grain; not the 29 CMP action observations in HPT. No PDFs or monetary values retrieved; no facility joins or new public admission."
+      },
+      {
+        "key": "wa-dshs-nursing-institutional-identity",
+        "source_sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+        "archive_receipt": "research/wa_dshs_nursing_identity_archive_receipt_20261202.json",
+        "archive_blob": "7fee535beef316b205ff6300fd3d3d662d1f66b3",
+        "stage": "PRIVATE_ARCHIVED_SEPARATE_READBACK_PASS_REUSE_PENDING",
+        "summary": {
+          "confirmed_property_links": 0,
+          "confirmed_provider_links": 0,
+          "counts": {
+            "IM_rows": 3,
+            "NF_rows": 195,
+            "missing": 2,
+            "other_format": 4,
+            "other_provider_type": 3,
+            "rows": 198,
+            "single_directory_candidate": 189
+          },
+          "distinct_six_digit_literals": 189,
+          "federal_states": {
+            "null": 2,
+            "other_format_omitted": 7,
+            "six_digit_literal": 189
+          },
+          "limits": "Current edition state institutional source identity observations only; source object IDs are edition scoped. Federal matches are historical directory candidates, not confirmed provider, site, parcel or ownership relationships. Null inspection availability markers are not absence of inspections. No names, addresses, geometry or raw responses retained; public reuse pending.",
+          "null_report_markers": 198,
+          "personal_or_address_fields_retained": 0,
+          "projected_rows_sha256": "4e3977d9e9f23193d6f4a179c1411c5aec59a0788fea14348754762eaa649070",
+          "public_promotion": false,
+          "retained_columns": [
+            "source_oid",
+            "provider_type",
+            "license_literal",
+            "federal_literal",
+            "federal_state",
+            "report_marker",
+            "directory_candidate"
+          ],
+          "stored_rows": 198,
+          "unique_state_license_literals": 198
+        },
+        "source_use": "189 single federal-directory candidates not confirmed identities or properties; all 198 null report markers are not inspection absence; public commercial reuse pending."
+      },
+      {
+        "key": "epa-nei-2023-native-healthcare",
+        "source_sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2",
+        "archive_receipt": "research/nei_native_healthcare_archive_20261201.json",
+        "archive_blob": "7b7126b8c94c7630743e4fcce1d4299c0a84c4ea",
+        "stage": "PRIVATE_ARCHIVED_SAME_JOB_FRESH_PAYLOAD_RECOVERY_PASS_REUSE_PENDING",
+        "original_run": 46690642967,
+        "original_job": 142796917715,
+        "verified_original_log_matches_receipt": true,
+        "recovery": {
+          "checksum_files": 2,
+          "public_promotion": false,
+          "restored_rows": 48157,
+          "sqlite_integrity": "passed",
+          "status": "PASS"
+        },
+        "summary": {
+          "confirmed_facility_links": 0,
+          "confirmed_property_links": 0,
+          "confirmed_risk_or_exposure": 0,
+          "dispositions": {
+            "outside_sector_62": 2502129,
+            "retained": 48157,
+            "sensitive_location_text_excluded": 304,
+            "social_assistance_excluded": 2072
+          },
+          "distinct_native_eis_literals": 1451,
+          "native_unit_counts": {
+            "LB": 27856,
+            "TON": 20301
+          },
+          "numeric_states": {
+            "positive": 47703,
+            "zero": 454
+          },
+          "period_states": {
+            "unqualified_literal": 48157
+          },
+          "public_promotion": false,
+          "retained_sector_counts": {
+            "621": 7107,
+            "622": 35475,
+            "623": 5575
+          },
+          "scope": "2023 NEI public facility-pollutant source observations, NAICS 621–623 screen. Native EIS ID is not a CMS/FRS or property identity. Native amount/unit preserved without conversion or aggregation; native reporting period unqualified, no interpreted dates or current emissions. No names, addresses, coordinates, agency IDs, or installation claims.",
+          "selected_stream_sha256": "06f3e964481fc4f9daab7bd08c60dd645633c1feef81955f528a03fe97eaf24b",
+          "source_rows_screened": 2552662,
+          "source_sector_62_counts": {
+            "621": 7119,
+            "622": 35677,
+            "623": 5665,
+            "624": 2072
+          },
+          "stored_rows": 48157
+        },
+        "source_use": "No separate independent job or fresh runner established. Native units and unqualified reporting period retained; no confirmed CMS/property links or risk, current emissions or installed equipment. No public admission."
+      }
+    ],
+    "limits": [
+      "No fresh Azure reads, ZIP rehashes, private SQL row replay, full HPT row replay or new browser acceptance. Git blob identity and byte lengths checked; SHA256 shard hashes not recomputed.",
+      "Three private families remain held; no evidence of qualified public projection for these exact receipts. No publisher reacquisition. Earlier scoped acceptance receipts relied upon, not global parity."
+    ],
+    "next": "Qualify exact current-seal mapping and approved field-to-workflow usage; independently resolve held reuse and association conditions, no acquisition repeat. Keep main reserved for private financial dispatch.",
+    "new_public_admissions": 0,
+    "main_changes": 0,
+    "azure_writes": 0
   }
 }
