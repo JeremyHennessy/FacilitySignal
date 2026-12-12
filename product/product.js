@@ -1645,6 +1645,47 @@ function cahResults(detail,m,rows,p,dossier=false,exactSurvey=false){
  draw()
 }
 function cahUnavailable(sec){sec.replaceChildren(node("h2",null,cahTitle),node("p","notice","Verified structured CAH evidence unavailable. No compliance, correction or provider identity inferred."));sec.dataset.ready="error"}
+
+function cahEarlierGroupRows(stateRows,anchor){
+ const owned=stateRows.filter(x=>x[4]===anchor.state&&x[1]===anchor.ccn);
+ const tagged=x=>x[11]==="nonmemo_tag"&&/^[A-Z][0-9]{4}$/.test(x[8]||"")&&["standard","condition"].includes(x[9]);
+ const pair=x=>x[8]+":"+x[9];
+ const choices=new Map(owned.filter(x=>tagged(x)&&cahSurveyMatches(x,anchor)).map(x=>[pair(x),{tag:x[8],kind:x[9],groups:[]}]));
+ const buckets=new Map();
+ for(const row of owned){
+  if(!tagged(row)||row[3]>=anchor.date)continue;
+  const choice=choices.get(pair(row)),ref=cahSurveyRowRef(row);
+  if(!choice||!ref)continue;
+  const key=pair(row)+":"+ref.date+":"+ref.event;
+  if(!buckets.has(key)){const group={ref,rows:[]};buckets.set(key,group);choice.groups.push(group)}
+  buckets.get(key).rows.push(row);
+ }
+ for(const choice of choices.values())choice.groups.sort((a,b)=>b.ref.date.localeCompare(a.ref.date)||a.ref.event.localeCompare(b.ref.event));
+ return [...choices.values()].sort((a,b)=>a.tag.localeCompare(b.tag)||a.kind.localeCompare(b.kind));
+}
+function cahEarlierCitationPanel(m,anchor,stateRows){
+ const choices=cahEarlierGroupRows(stateRows,anchor),sec=panel("Earlier CAH observations with this reported tag",
+  node("p","small","Only earlier dates in this retained CAH edition, matching the same reported CCN, jurisdiction, tag and tag type. Each link opens the cited survey key. A matching tag does not establish a repeat violation, correction status or current compliance."));
+ sec.id="cah-earlier-tag-history";
+ if(!choices.length){sec.append(node("p","notice","No eligible non-memo tag is reported in this survey group."));return sec}
+ const initial=Math.max(0,choices.findIndex(x=>x.groups.length));
+ const form=field("Tag and tag type in this survey group","earlier_tag",String(initial),choices.map((x,i)=>[String(i),x.tag+" · "+x.kind]));
+ const select=form.querySelector("select"),view=node("div");
+ view.setAttribute("aria-live","polite");sec.append(form,view);
+ const draw=()=>{
+  const choice=choices[Number(select.value)];
+  if(!choice?.groups.length){view.replaceChildren(node("p","notice","No earlier observation for the selected tag and type is retained. This is not an all-clear."));return}
+  const rows=choice.groups.flatMap(g=>g.rows),dates=new Set(choice.groups.map(g=>g.ref.date));
+  const spreadsheet=button("Export earlier matching CAH rows",()=>csv("facilitysignal-cah-earlier-tags-"+anchor.state+"-"+anchor.ccn+"-"+anchor.event+"-"+anchor.date+"-"+choice.tag+"-"+choice.kind+".csv",[
+   ["source_id","source_sha256","source_capture","anchor_event","anchor_reported_date",...cahFields],
+   ...rows.map(x=>[m.source.source_id,m.source.source_sha256,m.source.source_capture,anchor.event,anchor.date,...x])
+  ]),"secondary");
+  view.replaceChildren(facts([["Earlier reported dates",n(dates.size)],["Earlier reported survey keys",n(choice.groups.length)],["Matching source rows",n(rows.length)]]),spreadsheet,
+   table(["Earlier reported date","Reported survey key","Matching source rows"],choice.groups.map(g=>[g.ref.date,link(g.ref.event,route("cah-regulatory",g.ref)),n(g.rows.length)])));
+ };
+ select.addEventListener("change",draw);draw();return sec
+}
+
 async function cahResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical regulatory evidence","Critical access hospital survey research","Search enriched CMS survey and deficiency observations, with exact historical directory-candidate navigation."),panel("Related research",link("Prior reduced CAH edition",route("additional-regulatory",{sid:"FS-023",ccn:p.ccn||""}),"button secondary"),link("Hospital QCOR research",route("hospital-regulatory"),"button secondary")));
  const sec=panel(cahTitle,node("p","loading","Checking qualified historical CAH records…"));sec.id="cah-history";app.append(sec);
@@ -1655,14 +1696,14 @@ async function cahResearch(p,signal,epoch){
  const m=await cahManifest(signal);if(epoch!==serial||signal.aborted)return;
  if(key){
   if(!Object.hasOwn(m.shards,key.state)){invalid();return}
-  const rows=(await cahLoadRows(m,[key.state],signal)).filter(x=>cahSurveyMatches(x,key));
+  const stateRows=await cahLoadRows(m,[key.state],signal),rows=stateRows.filter(x=>cahSurveyMatches(x,key));
   if(epoch!==serial||signal.aborted)return;
   if(!rows.length){invalid();return}
   const detail=node("div","panel");detail.id="cah-results";detail.setAttribute("aria-live","polite");
   const supported=rows.every(x=>x[12]==="one_exact_ccn_state_candidate"&&x[13]===key.state);
   const distinct=Array.from(new Set(rows.map(x=>cahTypes[x[6]??x[7]]))).join(", ");
   sec.replaceChildren(node("h2",null,"Exact reported CAH survey"),cahLimit(),node("p","small","Rows share the published survey key in this edition. A group is not a count of inspections or proof of current compliance."),facts([["Survey event ID",key.event],["Reported survey date",key.date],["Reported CCN",key.ccn],["Reported jurisdiction",key.state],["Reported survey type",distinct],["Source capture",m.source.source_capture.slice(0,10)]]),add(controls(),supported?link("Open linked hospital dossier",route("facility",{source:"hospital",state:key.state,ccn:key.ccn,return:route("cah-regulatory",key)}),"button secondary"):node("p","small","No historical hospital directory candidate is established for this group."),link("Search all CAH observations",route("cah-regulatory",{state:key.state,ccn:key.ccn}),"button secondary")),detail,provenance("CMS CAH 2567 structured workbook",m.source.source_url));
-  cahResults(detail,m,rows,{},false,true);sec.dataset.ready="true";return
+  cahResults(detail,m,rows,{},false,true);sec.append(cahEarlierCitationPanel(m,key,stateRows));sec.dataset.ready="true";return
  }
  need(!p.state||Object.hasOwn(m.shards,p.state),"Invalid CAH jurisdiction");
  const f=cahForm(m,p),detail=node("div","panel");detail.id="cah-results";detail.setAttribute("aria-live","polite");f.addEventListener("submit",e=>{e.preventDefault();set("cah-regulatory",{...Object.fromEntries(new FormData(f)),run:1})});
