@@ -10094,5 +10094,121 @@
     "new_publisher_data_downloads": 0,
     "azure_writes": 0,
     "next": "After reserved SNF workflow, restore exact existing hospital archive and selected PUF on authorized runner, join exact three-way cohort, verify units and form-period scope, actual signed/missing states and exact report-level values; do not acquire again or infer property relationships. Keep public admission separate."
+  },
+  "hospital_hcris_ecr_sign_missingness_contract_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "c73952c6bfc02382e26bee8546e794da9f1ce6b7",
+    "stage": "HISTORICAL_PUBLISHER_ECR_SIGN_AND_ABSENCE_CONTRACT_RECONCILED_WITH_EXISTING_AGGREGATE_RECEIPTS_NOT_ADMITTED",
+    "publisher": {
+      "url": "https://www.cms.gov/files/document/r22p240i.pdf",
+      "transmittal": 22,
+      "date": "2024-02-29",
+      "visual_pages_zero_based": [
+        355,
+        486,
+        522,
+        563
+      ],
+      "printed_pages": [
+        "40-225",
+        "40-726",
+        "40-752",
+        "40-785"
+      ],
+      "scope": "ECR submission specification, not a guarantee of public HCRIS/PUF export completeness or period applicability.",
+      "findings": [
+        "Section 4095 Table 3 distinguishes nonnegative integer usage 9 and signed integer usage -9. ECR zero records are omitted; absent ECR records are treated as zero in that format. This cannot justify filling missing PUF or retained archive values with zero.",
+        "Section 4040.4 line 3 explicitly subtracts line 2 from line 1, independently corroborating the form and resolving the intended formula against reversed dictionary prose. Do not derive or overwrite the reported value.",
+        "G-3 totals relate to the entire reporting facility; no building-specific attribution."
+      ]
+    },
+    "receipt_pins": {
+      "three_way_blob": "bddd4c5fa098d940f48757443ce7fc8417e0adc6",
+      "crosswalk_blob": "7dba1fe969c1e0b7d9e82345175dd8e65c4bc3a7",
+      "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "puf_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+      "full_puf_reports": 6109,
+      "matched_report_keys": 4339,
+      "candidate_reports": 3561
+    },
+    "fields": {
+      "Less Total Operating Expense": {
+        "coordinate": [
+          "G300000",
+          "00400",
+          "00100"
+        ],
+        "full_puf_shape_counts": {
+          "missing": 81,
+          "negative_integer": 1,
+          "positive_integer": 6027
+        },
+        "ecr_usage": "9",
+        "sign_exception_occurrences": 1,
+        "candidate_sign_exceptions_exact": null
+      },
+      "Overhead Non-Salary Costs": {
+        "coordinate": [
+          "A000000",
+          "20000",
+          "00200"
+        ],
+        "full_puf_shape_counts": {
+          "missing": 79,
+          "negative_integer": 2,
+          "positive_integer": 6028
+        },
+        "ecr_usage": "9",
+        "sign_exception_occurrences": 2,
+        "candidate_sign_exceptions_exact": null
+      },
+      "Total Salaries From Worksheet A": {
+        "coordinate": [
+          "A000000",
+          "20000",
+          "00100"
+        ],
+        "full_puf_shape_counts": {
+          "missing": 83,
+          "positive_integer": 6026
+        },
+        "ecr_usage": "9",
+        "sign_exception_occurrences": 0,
+        "candidate_sign_exceptions_exact": null
+      },
+      "Net Income": {
+        "coordinate": [
+          "G300000",
+          "02900",
+          "00100"
+        ],
+        "full_puf_shape_counts": {
+          "missing": 88,
+          "negative_integer": 1928,
+          "positive_integer": 4093
+        },
+        "ecr_usage": "-9",
+        "sign_exception_occurrences": 0,
+        "candidate_sign_exceptions_exact": null
+      }
+    },
+    "aggregate_checks": {
+      "pin_equality": true,
+      "four_coordinate_matches": true,
+      "four_shape_count_totals_equal_6109": true,
+      "nonnegative_spec_negative_occurrences": 3,
+      "net_income_negative_occurrences": 1928,
+      "grain": "full 6,109 PUF report keys; not the eligible 3,561 report cohort; negative occurrence counts not distinct facilities"
+    },
+    "runtime_contract": "Keep signed net income; do not absolute-value or clamp negative observations. Retain literal negative operating expense and non-salary expense privately as review exceptions, not automatically valid source values; confirm applicable form revision and report-level replay before admission. Keep source missing/null, not zero. ECR omitted zero is a source-format possibility only, not a verified interpretation of individual absent archive/PUF values. Preserve exact reported net patient revenue. No new financial inference, conversion, public release or private execution.",
+    "limits": [
+      "No fresh private archive restore, row-level sign/period replay, independent publisher byte hash or USD storage-scale qualification.",
+      "Existing ECR specification does not cover every target coordinate in the displayed table; no sign rule inferred for remaining fields.",
+      "No exact eligible-cohort sign counts or facility financial attribution."
+    ],
+    "next": "On authorized restored runner, test sign exceptions against exact report periods and both archive/PUF coordinates; maintain missing, reported positive, reported negative, explicit zero and review-held states separately; no overlap with reserved SNF release.",
+    "new_public_admissions": 0,
+    "azure_writes": 0
   }
 }
