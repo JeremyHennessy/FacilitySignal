@@ -42,6 +42,94 @@ def exact_hospital_notice_rows(state,ccn):
         assert all(x[3]==state and x[7]==["qies",item["record"][0],ccn,state] for x in rows)
     return sorted(rows,key=lambda x:(-int(x[1].replace("-","")),x[0]))
 
+def verify_organization_notice_journey(browser,width):
+    """Use the retained notice, current affiliation edition and exact iQIES row."""
+    web=ROOT/"web"
+    def read_pinned(path,expected,size=None):
+        payload=(web/path).read_bytes()
+        assert (size is None or len(payload)==size) and hashlib.sha256(payload).hexdigest()==expected,path
+        return json.loads(payload)
+    paths=["nursing-chain-evidence.json","public-directory/nursing.json","cms-public-certification-notices/manifest.json","cms-certification/manifest.json"]
+    if not all((web/x).is_file() for x in paths):return
+    chain=read_pinned(paths[0],"93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322")
+    directory=read_pinned(paths[1],chain["directory_sha256"])
+    manifest=read_pinned(paths[2],HOSPITAL_NOTICE_MANIFEST)
+    cert=read_pinned(paths[3],HOSPITAL_NOTICE_REGISTRY)
+    shard=manifest["shards"]["notices"]
+    notices=read_pinned("cms-public-certification-notices/shards/notices.json",shard["sha256"],shard["bytes"])
+    edition=manifest["source"]["source_sha256"]
+    assert manifest["source"]["source_id"]=="FS-181" and edition==notices["source_sha256"]
+    assert manifest["source"]["certification_manifest_sha256"]==HOSPITAL_NOTICE_REGISTRY
+    labels={g[0]:g for g in chain["groups"]}
+    cohort={ccn for ccn,st,grp in chain["members"] if st=="NY" and grp=="275"}
+    assert len(cohort)==13==labels["275"][2]
+    records={r["ccn"]:r for r in directory["records"] if r["state"]=="NY" and r["ccn"] in cohort}
+    assert set(records)==cohort
+    hits={x[8][2]:x for x in notices["rows"] if x[6]=="registry_and_directory_candidate" and x[8][:2]==["nursing","NY"] and x[8][2] in cohort}
+    assert [(k,x[0]) for k,x in hits.items()]==[("335082",97)]
+    notice=hits["335082"]
+    bucket="iqies-"+str(sum(b"335082")%128).zfill(3)
+    pin=cert["shards"][bucket]
+    reg=read_pinned("cms-certification/shards/"+bucket+".json",pin["sha256"],pin["bytes"])
+    item=reg["records"]["335082"]
+    assert reg["registry"]=="iqies" and reg["bucket"]==bucket and reg["source_sha256"]==cert["sources"]["iqies"]["source_sha256"]
+    assert len(item["directory_candidates"])==1 and item["directory_candidates"][0][:3]==["nursing","NY","same_state"]
+    assert item["record"][1]=="NY" and int(item["record"][2])==20 and notice[7]==["iqies",item["record"][0],"335082","NY"]
+    cols=["cms_group_id","cms_reported_group_label","scope_reported_state","affiliation_directory_release","provider_ccn","provider_reported_state","provider_reported_name","notice_source_id","notice_source_sha256","member_evidence_status","retained_notice_count","notice_source_ordinal","reported_notice_date","reported_notice_action","registry_source_ordinal","exact_notice_path"]
+    exact_hash="#public-notices?"+urlencode({"row":97,"state":"NY","edition":edition})
+    scope=BASE+"#organizations?id=275&state=NY"
+    ctx=browser.new_context(viewport={"width":width,"height":900},accept_downloads=True,service_workers="block")
+    try:
+        page=ctx.new_page();errors=[]
+        page.on("pageerror",lambda err:errors.append(str(err)))
+        page.goto(scope,wait_until="domcontentloaded")
+        page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
+        assert page.locator("#organization-legal-notices").count()==0
+        page.get_by_role("link",name="Review member legal notices",exact=True).click()
+        pnl=page.locator("#organization-legal-notices[data-ready=true]")
+        pnl.wait_for(timeout=30000)
+        assert pnl.get_by_text("does not prove ownership",exact=False).count()==1
+        assert pnl.locator("#organization-notice-members tbody tr").count()==13
+        with page.expect_download() as dl:
+            pnl.get_by_role("button",name="Export member legal notices (CSV)",exact=True).click()
+        assert dl.value.suggested_filename=="facilitysignal-organization-legal-notices-275.csv"
+        with open(dl.value.path(),newline="",encoding="utf-8") as file:
+            reader=csv.reader(file);assert next(reader)==cols
+            csv_rows=list(reader)
+            exported={row[4]:row for row in csv_rows}
+        assert set(exported)==cohort and len(exported)==len(csv_rows)==13
+        for ccn,row in exported.items():
+            assert row[:9]==["275",labels["275"][1],"NY",chain["release"],ccn,"NY",records[ccn]["name"],"FS-181",edition]
+            if ccn=="335082":
+                assert row[9:]==["verified","1","97",notice[1],notice[4],str(item["record"][0]),exact_hash]
+            else:assert row[9:]==["no_match","0","","","","",""]
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        pnl.scroll_into_view_if_needed()
+        page.screenshot(path=str(OUT/f"{width}-organization-legal-notice-cohort.png"),animations="disabled")
+        notice_link=pnl.get_by_role("link",name=notice[1]+" · "+notice[4]+" · row 97",exact=True)
+        assert notice_link.get_attribute("href")==exact_hash
+        notice_link.click()
+        page.get_by_text("Exact retained CMS notice row 97.",exact=False).wait_for(timeout=30000)
+        result=page.locator("#public-notice-results tbody tr")
+        assert result.count()==1 and result.first.locator("td").nth(0).inner_text().strip()=="97"
+        page.go_back(wait_until="domcontentloaded")
+        pnl.wait_for(timeout=30000)
+        assert "#organizations?id=275&state=NY&org_notices=1" in page.url
+        page.reload(wait_until="domcontentloaded");pnl.wait_for(timeout=30000)
+        page.get_by_role("link",name="Hide member legal notices",exact=True).click()
+        page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
+        assert page.locator("#organization-legal-notices").count()==0
+        if width in (390,1440):
+            page.goto(BASE+"#organizations?id=275&state=AZ&org_notices=1",wait_until="domcontentloaded")
+            page.locator("#organization-legal-notices[data-ready=empty]").wait_for(timeout=30000)
+            assert page.get_by_role("button",name="Export member legal notices (CSV)",exact=True).count()==0
+            page.goto(scope+"&org_notices=1&org_notices=1",wait_until="domcontentloaded")
+            page.get_by_text("Invalid organization notice scope",exact=False).wait_for(timeout=30000)
+            assert page.get_by_role("button",name="Export member legal notices (CSV)",exact=True).count()==0
+        assert not errors,errors
+    finally:
+        ctx.close()
+
 def verify_hospital_notice_journey(browser,width):
     expected=exact_hospital_notice_rows("CA","051331")
     if expected is None:return None
@@ -781,6 +869,7 @@ try:
         certification_checks=[]
         survey_registry_checks=[]
         for width in widths:
+            verify_organization_notice_journey(b,width)
             qualified_notices=verify_hospital_notice_journey(b,width)
             if qualified_notices is not None:hospital_notice_timeline_checks.append(qualified_notices)
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)

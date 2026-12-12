@@ -378,8 +378,74 @@ async function appendOrganizationHistorical(group,rows,p,signal,epoch){
   const pager=add(node("div","pager"),node("span","page-count","Historical reports page "+page+" of "+Math.max(1,Math.ceil(evidence.items.length/limit))));if(page>1)pager.append(link("Previous historical reports",route("organizations",{...p,histpage:page-1}),"button secondary"));if(page*limit<evidence.items.length)pager.append(link("Next historical reports",route("organizations",{...p,histpage:page+1}),"button secondary"));sec.append(pager);sec.dataset.ready="true";
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,heading),note,node("p","notice","Verified historical evidence unavailable or ambiguous. No substitute values or partial export shown."));sec.dataset.ready="error"}
 }
-async function organizations(p,signal,epoch){need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid jurisdiction");app.append(pagehead("Organizations / reported affiliations","Research healthcare groups","CMS nursing-chain membership is a reported publisher relationship, not proof of legal or property ownership."));const load=node("p","loading","Checking chain membership edition…");app.append(load);const c=await chains(signal);if(epoch!==serial)return;load.remove();
- if(p.id){const g=c.groups.get(p.id);need(g,"Group not in pinned release");const rows=g.members.filter(r=>!p.state||r.state===p.state).sort((a,b)=>a.name.localeCompare(b.name));const form=add(node("form","toolbar"),field("Reported jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Filter"));form.addEventListener("submit",e=>{e.preventDefault();set("organizations",{id:g.id,state:new FormData(form).get("state"),regulatory:p.regulatory==="1"?"1":"",historical:p.historical==="1"?"1":"",orgdates:p.orgdates,od_axis:p.od_axis,od_from:p.od_from,od_to:p.od_to,od_mode:p.od_mode})});const status=node("p","small","All matching members, across pages; maximum 100 total saved records.");const save=button("Save matching members",()=>{try{status.textContent=n(saveRows(rows))+" new records saved."}catch(e){status.textContent=e.message}});app.append(panel(g.name,node("p","muted","CMS group "+g.id+" · "+n(g.size)+" national member records · "+sourcePins.nursing[1]),form,add(controls(),save,button("Export matching members",()=>exportRows(rows),"secondary"),rows.length?button("Export affiliation evidence (CSV)",()=>exportChainMembers(g,rows),"secondary"):null,link(p.regulatory==="1"?"Hide regulatory report":"Investigate regulatory evidence",route("organizations",{id:g.id,state:p.state,page:p.page,regulatory:p.regulatory==="1"?"":"1"}),"button secondary"),link(p.historical==="1"?"Hide historical capacity":"Investigate historical capacity",route("organizations",{id:g.id,state:p.state,page:p.page,historical:p.historical==="1"?"":"1"}),"button secondary"),link("All groups",route("organizations"),"button secondary")),status));if(p.regulatory==="1")await appendOrganizationRegulatory(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;if(p.historical==="1")await appendOrganizationHistorical(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;app.append(renderRows(rows,"organizations",p));return}
+const orgNoticeStates=Object.freeze({verified:"Verified retained notice",no_match:"No matching notice in this edition",unverified:"Registry association could not be verified"});
+function orgNoticeRequest(p,query){
+ if(p.org_notices!=="1"||query.getAll("org_notices").length!==1||query.getAll("id").length!==1||query.getAll("state").length>1||query.getAll("onpage").length>1)return false;
+ return p.onpage===undefined||/^[1-9]\d{0,4}$/.test(p.onpage);
+}
+function orgNoticeCandidates(rows,noticeRows){
+ need(rows.every(r=>r.source==="nursing"&&r.release===sourcePins.nursing[1]&&baseline.manifest.jurisdictions.includes(r.state)&&/^[A-Z0-9]{6}$/.test(r.ccn))&&new Set(rows.map(key)).size===rows.length,"Invalid organization member scope");
+ const match=new Map(rows.map(r=>[key(r),[]]));
+ for(const x of noticeRows){
+  if(x[6]!=="registry_and_directory_candidate"||x[8]?.[0]!=="nursing")continue;
+  const list=match.get(x[8].join(":"));if(list)list.push(x);
+ }
+ return rows.map(record=>({record,candidates:match.get(key(record)),state:"no_match",rows:[]}));
+}
+async function loadOrganizationNotices(rows,signal,read=publicNoticeIndex,lookup=loadCertification){
+ signal.throwIfAborted();
+ const pack=await read(signal),members=orgNoticeCandidates(rows,pack.rows),pending=members.filter(x=>x.candidates.length);
+ let cursor=0;
+ async function worker(){
+  while(cursor<pending.length){
+   signal.throwIfAborted();
+   const e=pending[cursor++];e.state="unverified";
+   try{
+    const {item}=await lookup(certificationScopes.nursing[0],e.record.ccn,signal);
+    signal.throwIfAborted();if(!verifiedSavedNoticeRows(e.record,e.candidates,item))continue;
+    e.state="verified";e.rows=e.candidates.slice().sort((a,b)=>b[1].localeCompare(a[1])||a[0]-b[0]);
+   }catch(e){signal.throwIfAborted()}
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(4,pending.length)},()=>worker()));
+ signal.throwIfAborted();return {edition:pack.m.source.source_sha256,summary:pack.m.summary,members};
+}
+function orgNoticeExport(group,state,report){
+ const columns=["cms_group_id","cms_reported_group_label","scope_reported_state","affiliation_directory_release","provider_ccn","provider_reported_state","provider_reported_name","notice_source_id","notice_source_sha256","member_evidence_status","retained_notice_count","notice_source_ordinal","reported_notice_date","reported_notice_action","registry_source_ordinal","exact_notice_path"];
+ const rows=report.members.flatMap(m=>{
+  const vals=[group.id,group.name,state,m.record.release,m.record.ccn,m.record.state,m.record.name,"FS-181",report.edition,m.state,m.state==="unverified"?"":m.rows.length];
+  return m.rows.length?m.rows.map(x=>[...vals,x[0],x[1],x[4],x[7][1],noticeEditionPath(x,report.edition)]):[[...vals,"","","","",""]];
+ });
+ return [columns,...rows];
+}
+async function appendOrganizationNotices(group,rows,p,signal,epoch){
+ const title="Historical CMS legal notices for reported members";
+ const sec=panel(title,node("p","loading","Checking the historical notice edition and registry associations…"));sec.id="organization-legal-notices";app.append(sec);
+ const disclaimer=node("p","small","CMS group affiliation comes from a separate retained directory edition and does not prove ownership or membership on a historical notice date. Notice, effective termination and rescission are distinct. This is not current status or a complete notice history.");
+ const request=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
+ if(!orgNoticeRequest(p,request)){sec.replaceChildren(node("h2",null,title),disclaimer,node("p","notice","The requested exact group scope is invalid. No notice records were substituted."));sec.dataset.ready="unresolved";return}
+ if(!rows.length){sec.replaceChildren(node("h2",null,title),disclaimer,node("p","notice","No reported members in this jurisdiction."));sec.dataset.ready="empty";return}
+ try{
+  const report=await loadOrganizationNotices(rows,signal);
+  if(epoch!==serial||signal.aborted)return;
+  const verified=report.members.filter(m=>m.state==="verified"),unverified=report.members.filter(m=>m.state==="unverified");
+  const total=verified.reduce((sum,m)=>sum+m.rows.length,0);
+  const ordered=report.members.slice().sort((a,b)=>Number(b.state==="verified")-Number(a.state==="verified")||Number(b.state==="unverified")-Number(a.state==="unverified")||a.record.state.localeCompare(b.record.state)||a.record.name.localeCompare(b.record.name)||a.record.ccn.localeCompare(b.record.ccn));
+  const size=25,last=Math.ceil(ordered.length/size),page=Math.min(last,Number(p.onpage||1));
+  const part=ordered.slice((page-1)*size,page*size),pg=add(node("div","pager"),node("span","page-count","Member page "+n(page)+" of "+n(last)));
+  if(page>1)pg.append(link("Previous notice members",route("organizations",{...p,onpage:page-1}),"button secondary"));
+  if(page<last)pg.append(link("Next notice members",route("organizations",{...p,onpage:page+1}),"button secondary"));
+  const detail=part.map(m=>{
+   const actions=node("div","controls");
+   for(const x of m.rows)actions.append(link(x[1]+" · "+x[4]+" · row "+x[0],noticeEditionPath(x,report.edition)));
+   return [providerLink(m.record),m.record.state,m.record.ccn,orgNoticeStates[m.state],m.rows.length?actions:"Not shown"]
+  });
+  sec.replaceChildren(node("h2",null,title),disclaimer,facts([["Scoped member records",n(rows.length)],["Members with verified matching rows",n(verified.length)],["Verified retained notice rows",n(total)],["Members without a match in this edition",n(rows.length-verified.length-unverified.length)],["Association unresolved",n(unverified.length)],["Retained notice dates",report.summary.notice_date_min+" to "+report.summary.notice_date_max],["Affiliation edition",sourcePins.nursing[1]],["Notice source edition","FS-181 · "+report.edition.slice(0,12)]]),button("Export member legal notices (CSV)",()=>csv("facilitysignal-organization-legal-notices-"+group.id+".csv",orgNoticeExport(group,p.state||"",report)),"secondary"),namedTable("organization-notice-members","Reported members and source-linked notice evidence",["Member provider","State","CCN","Retained edition result","Exact notice source rows"],detail),pg);
+  sec.dataset.ready="true";
+ }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,title),disclaimer,node("p","notice","The retained notice source is unavailable for this scope. No counts or export were produced."));sec.dataset.ready="error"}
+}
+async function organizations(p,signal,epoch){if(Object.hasOwn(p,"org_notices"))need(p.id&&orgNoticeRequest(p,new URLSearchParams(location.hash.split("?").slice(1).join("?"))),"Invalid organization notice scope");need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid jurisdiction");app.append(pagehead("Organizations / reported affiliations","Research healthcare groups","CMS nursing-chain membership is a reported publisher relationship, not proof of legal or property ownership."));const load=node("p","loading","Checking chain membership edition…");app.append(load);const c=await chains(signal);if(epoch!==serial)return;load.remove();
+ if(p.id){const g=c.groups.get(p.id);need(g,"Group not in pinned release");const rows=g.members.filter(r=>!p.state||r.state===p.state).sort((a,b)=>a.name.localeCompare(b.name));const form=add(node("form","toolbar"),field("Reported jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Filter"));form.addEventListener("submit",e=>{e.preventDefault();set("organizations",{id:g.id,state:new FormData(form).get("state"),regulatory:p.regulatory==="1"?"1":"",historical:p.historical==="1"?"1":"",org_notices:p.org_notices==="1"?"1":"",orgdates:p.orgdates,od_axis:p.od_axis,od_from:p.od_from,od_to:p.od_to,od_mode:p.od_mode})});const status=node("p","small","All matching members, across pages; maximum 100 total saved records.");const save=button("Save matching members",()=>{try{status.textContent=n(saveRows(rows))+" new records saved."}catch(e){status.textContent=e.message}});app.append(panel(g.name,node("p","muted","CMS group "+g.id+" · "+n(g.size)+" national member records · "+sourcePins.nursing[1]),form,add(controls(),save,button("Export matching members",()=>exportRows(rows),"secondary"),rows.length?button("Export affiliation evidence (CSV)",()=>exportChainMembers(g,rows),"secondary"):null,link(p.regulatory==="1"?"Hide regulatory report":"Investigate regulatory evidence",route("organizations",{id:g.id,state:p.state,page:p.page,regulatory:p.regulatory==="1"?"":"1"}),"button secondary"),link(p.historical==="1"?"Hide historical capacity":"Investigate historical capacity",route("organizations",{id:g.id,state:p.state,page:p.page,historical:p.historical==="1"?"":"1"}),"button secondary"),link(p.org_notices==="1"?"Hide member legal notices":"Review member legal notices",route("organizations",{...p,id:g.id,state:p.state,org_notices:p.org_notices==="1"?"":"1",onpage:""}),"button secondary"),link("All groups",route("organizations"),"button secondary")),status));if(p.regulatory==="1")await appendOrganizationRegulatory(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;if(p.historical==="1")await appendOrganizationHistorical(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;if(Object.hasOwn(p,"org_notices"))await appendOrganizationNotices(g,rows,p,signal,epoch);if(epoch!==serial||signal.aborted)return;app.append(renderRows(rows,"organizations",p));return}
  const form=add(node("form","filterbar"),field("Group name or ID","q",p.q||""),field("Jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Find groups"));form.addEventListener("submit",e=>{e.preventDefault();set("organizations",Object.fromEntries(new FormData(form)))});const q=String(p.q||"").toLowerCase();let groups=Array.from(c.groups.values()).filter(g=>!q||g.name.toLowerCase().includes(q)||g.id===q).map(g=>({g,count:p.state?g.members.filter(r=>r.state===p.state).length:g.size})).filter(x=>x.count).sort((a,b)=>b.count-a.count);const page=Math.max(1,Math.min(Math.ceil(groups.length/25)||1,Number(p.page)||1)),show=groups.slice((page-1)*25,page*25);const content=panel(n(groups.length)+" matching groups",form,show.length?table(["Reported CMS group","Matching members","National members","Jurisdictions"],show.map(({g,count})=>[link(g.name,route("organizations",{id:g.id,state:p.state})),n(count),n(g.size),n(new Set(g.members.map(r=>r.state)).size)])):node("p","notice","No matching groups."));const pager=add(node("div","pager"),node("span","page-count","Page "+page));if(page>1)pager.append(link("Previous",route("organizations",{...p,page:page-1}),"button secondary"));if(page*25<groups.length)pager.append(link("Next",route("organizations",{...p,page:page+1}),"button secondary"));content.append(pager);app.append(content)}
 async function institutionalIndex(source,signal){
  const cfg=institution[source];need(cfg,"Institutional evidence not applicable");
