@@ -104,10 +104,13 @@ def verify_organization_notice_journey(browser,width):
                 assert row[9:]==["verified","1","97",notice[1],notice[4],str(item["record"][0]),exact_hash]
             else:assert row[9:]==["no_match","0","","","","",""]
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-        pnl.scroll_into_view_if_needed()
-        page.screenshot(path=str(OUT/f"{width}-organization-legal-notice-cohort.png"),animations="disabled")
-        notice_link=pnl.get_by_role("link",name=notice[1]+" · "+notice[4]+" · row 97",exact=True)
+        sources=pnl.locator("#organization-notice-source-links")
+        assert sources.locator("li").count()==1 and records["335082"]["name"] in sources.inner_text()
+        notice_link=sources.get_by_role("link",name=notice[1]+" · "+notice[4]+" · row 97",exact=True)
         assert notice_link.get_attribute("href")==exact_hash
+        assert notice_link.evaluate("(a)=>Array.from(a.getClientRects()).every(r=>r.left>=0 && r.right<=innerWidth+1)")
+        sources.scroll_into_view_if_needed()
+        page.screenshot(path=str(OUT/f"{width}-organization-legal-notice-cohort.png"),animations="disabled")
         notice_link.click()
         page.get_by_text("Exact retained CMS notice row 97.",exact=False).wait_for(timeout=30000)
         result=page.locator("#public-notice-results tbody tr")

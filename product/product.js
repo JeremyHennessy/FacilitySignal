@@ -435,12 +435,13 @@ async function appendOrganizationNotices(group,rows,p,signal,epoch){
   const part=ordered.slice((page-1)*size,page*size),pg=add(node("div","pager"),node("span","page-count","Member page "+n(page)+" of "+n(last)));
   if(page>1)pg.append(link("Previous notice members",route("organizations",{...p,onpage:page-1}),"button secondary"));
   if(page<last)pg.append(link("Next notice members",route("organizations",{...p,onpage:page+1}),"button secondary"));
-  const detail=part.map(m=>{
-   const actions=node("div","controls");
-   for(const x of m.rows)actions.append(link(x[1]+" · "+x[4]+" · row "+x[0],noticeEditionPath(x,report.edition)));
-   return [providerLink(m.record),m.record.state,m.record.ccn,orgNoticeStates[m.state],m.rows.length?actions:"Not shown"]
-  });
-  sec.replaceChildren(node("h2",null,title),disclaimer,facts([["Scoped member records",n(rows.length)],["Members with verified matching rows",n(verified.length)],["Verified retained notice rows",n(total)],["Members without a match in this edition",n(rows.length-verified.length-unverified.length)],["Association unresolved",n(unverified.length)],["Retained notice dates",report.summary.notice_date_min+" to "+report.summary.notice_date_max],["Affiliation edition",sourcePins.nursing[1]],["Notice source edition","FS-181 · "+report.edition.slice(0,12)]]),button("Export member legal notices (CSV)",()=>csv("facilitysignal-organization-legal-notices-"+group.id+".csv",orgNoticeExport(group,p.state||"",report)),"secondary"),namedTable("organization-notice-members","Reported members and source-linked notice evidence",["Member provider","State","CCN","Retained edition result","Exact notice source rows"],detail),pg);
+  const detail=part.map(m=>[providerLink(m.record),m.record.state,m.record.ccn,orgNoticeStates[m.state]]);
+  const exactLinks=node("ul","compact-list");exactLinks.id="organization-notice-source-links";
+  for(const m of ordered.filter(m=>m.state==="verified")){
+   for(const x of m.rows)exactLinks.append(add(node("li"),node("span",null,m.record.name+" · "),link(x[1]+" · "+x[4]+" · row "+x[0],noticeEditionPath(x,report.edition))));
+  }
+  const exactPanel=total?add(node("div"),node("h3",null,"Exact notice source links"),exactLinks):null;
+  sec.replaceChildren(node("h2",null,title),disclaimer,facts([["Scoped member records",n(rows.length)],["Members with verified matching rows",n(verified.length)],["Verified retained notice rows",n(total)],["Members without a match in this edition",n(rows.length-verified.length-unverified.length)],["Association unresolved",n(unverified.length)],["Dates covered by the notice edition",report.summary.notice_date_min+" to "+report.summary.notice_date_max],["Affiliation edition",sourcePins.nursing[1]],["Notice source edition","FS-181 · "+report.edition.slice(0,12)]]),...(exactPanel?[exactPanel]:[]),button("Export member legal notices (CSV)",()=>csv("facilitysignal-organization-legal-notices-"+group.id+".csv",orgNoticeExport(group,p.state||"",report)),"secondary"),namedTable("organization-notice-members","Reported members and source-linked notice evidence",["Member provider","State","CCN","Retained edition result"],detail),pg);
   sec.dataset.ready="true";
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,title),disclaimer,node("p","notice","The retained notice source is unavailable for this scope. No counts or export were produced."));sec.dataset.ready="error"}
 }
