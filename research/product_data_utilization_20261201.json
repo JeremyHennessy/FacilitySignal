@@ -8994,5 +8994,122 @@
     "new_public_rows": 0,
     "azure_writes": 0,
     "overall": "OPEN"
+  },
+  "nursing_original_indicator_population_filter_oracle_20261212": {
+    "stage": "AGGREGATE_DERIVED_FILTER_ORACLE_VERIFIED_ACTUAL_PRIVATE_FILTER_REPLAY_PENDING_NOT_ADMITTED",
+    "as_of": "2026-12-12",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_candidate": "1c7cc29c1ed23dc6c84615bc2da442aee5712ceb",
+    "source_receipt": {
+      "path": "research/nursing_archive_member_readback_20261208.json",
+      "git_blob": "9f8fab06f349fda70af18adfc9621b3a4b5c4cd8",
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "edition": "2026-10-28",
+      "scope": "Previously verified offline aggregate original literal combinations; raw ZIP and companion not accessed in this run."
+    },
+    "fields_order": [
+      "Standard Deficiency",
+      "Complaint Deficiency",
+      "Infection Control Inspection Deficiency"
+    ],
+    "method": "For each family and each of 27 triples over */N/Y, sum exact published-in-receipt combination counts matching every non-wildcard position. * means omitted criterion, not negative or missing. Verify full population, all six N/Y marginals per family, and every wildcard parent equals its disjoint N and Y children. Compare aggregate result to sum of per-provider private select_indicators results (canonical position/original ordinal), once authorized exact inputs are available. Never use aggregate cardinality as a substitute for row-level identity, independent exact CSV or actual native browser acceptance.",
+    "families": {
+      "nursing-fire": {
+        "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "rows": 200387,
+        "expected_and_selection_rows": {
+          "*/*/*": 200387,
+          "*/*/N": 200387,
+          "*/*/Y": 0,
+          "*/N/*": 198808,
+          "*/N/N": 198808,
+          "*/N/Y": 0,
+          "*/Y/*": 1579,
+          "*/Y/N": 1579,
+          "*/Y/Y": 0,
+          "N/*/*": 1503,
+          "N/*/N": 1503,
+          "N/*/Y": 0,
+          "N/N/*": 0,
+          "N/N/N": 0,
+          "N/N/Y": 0,
+          "N/Y/*": 1503,
+          "N/Y/N": 1503,
+          "N/Y/Y": 0,
+          "Y/*/*": 198884,
+          "Y/*/N": 198884,
+          "Y/*/Y": 0,
+          "Y/N/*": 198808,
+          "Y/N/N": 198808,
+          "Y/N/Y": 0,
+          "Y/Y/*": 76,
+          "Y/Y/N": 76,
+          "Y/Y/Y": 0
+        },
+        "standard_or_complaint": 200387,
+        "standard_plus_complaint_overcount": 76,
+        "idr_iidr_both_Y_bounds": [
+          0,
+          1
+        ],
+        "idr_or_iidr_Y_bounds": [
+          69,
+          70
+        ]
+      },
+      "nursing-health": {
+        "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "rows": 418682,
+        "expected_and_selection_rows": {
+          "*/*/*": 418682,
+          "*/*/N": 417974,
+          "*/*/Y": 708,
+          "*/N/*": 289285,
+          "*/N/N": 289225,
+          "*/N/Y": 60,
+          "*/Y/*": 129397,
+          "*/Y/N": 128749,
+          "*/Y/Y": 648,
+          "N/*/*": 100732,
+          "N/*/N": 100024,
+          "N/*/Y": 708,
+          "N/N/*": 60,
+          "N/N/N": 0,
+          "N/N/Y": 60,
+          "N/Y/*": 100672,
+          "N/Y/N": 100024,
+          "N/Y/Y": 648,
+          "Y/*/*": 317950,
+          "Y/*/N": 317950,
+          "Y/*/Y": 0,
+          "Y/N/*": 289225,
+          "Y/N/N": 289225,
+          "Y/N/Y": 0,
+          "Y/Y/*": 28725,
+          "Y/Y/N": 28725,
+          "Y/Y/Y": 0
+        },
+        "standard_or_complaint": 418622,
+        "standard_plus_complaint_overcount": 28725,
+        "idr_iidr_both_Y_bounds": [
+          0,
+          131
+        ],
+        "idr_or_iidr_Y_bounds": [
+          631,
+          762
+        ]
+      }
+    },
+    "limits": [
+      "27 exact AND query counts per family, 54 total. This is a reproducible aggregate expectation oracle, not execution of the private reader or native search.",
+      "IDR and IIDR marginal counts alone permit only Frechet bounds for their intersection and union. Do not assume exclusivity, independence, or derive joint counts with the other flags or cycle. Actual raw replay is required.",
+      "Counts are citation occurrences, not unique events, complaints, infections, providers, or current status. No raw row, new field admission, Azure write or public serving."
+    ],
+    "next": "Use existing #617 exact private retained-input replay. Compare the summed per-provider private selection results for all 27 conditions in each family against this oracle; check CSV membership/ordinal independently, and qualify the remaining cycle/IDR/IIDR joint filters from exact source rows, not marginal assumptions. Keep main fixed for #650 and all public admission gates.",
+    "new_public_pairs": 0,
+    "native_pairs": 0,
+    "azure_writes": 0,
+    "overall": "OPEN"
   }
 }
