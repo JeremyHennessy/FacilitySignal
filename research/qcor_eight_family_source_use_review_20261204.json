@@ -1672,5 +1672,165 @@
     "held_eight_family_observations": 476550,
     "azure_writes": 0,
     "publisher_downloads": 0
+  },
+  "icf_reduced_event_grain_population_replay_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "EXISTING_ADMITTED_REDUCED_ICF_POPULATION_REPLAY_SOURCE_NATIVE_BROAD_ROUTE_EXACT_EVENT_WORKFLOW_PENDING",
+    "source_id": "FS-031",
+    "source_sha256": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda",
+    "projection_ref": "c644f53b13dd031f4b7698c47ed5f31c5d122f4f",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "shards_verified": 32,
+    "totals": {
+      "rows": 385312,
+      "bytes": 16563436,
+      "provider_keys": 6239,
+      "provider_event_date_groups": 113034,
+      "provider_date_groups": 106990,
+      "multiple_event_provider_days": 5933,
+      "groups_on_multiple_event_days": 11977,
+      "max_events_per_day": 8,
+      "memo_rows": 143667,
+      "nonmemo_rows": 241645,
+      "memo_only_groups": 52228,
+      "nonmemo_only_groups": 2997,
+      "mixed_groups": 57809
+    },
+    "day_only_group_loss_within_batches": 6044,
+    "source_date_range": [
+      "2018-01-02",
+      "2026-11-23"
+    ],
+    "batch_results": [
+      {
+        "shards": "00–07",
+        "rows": 110170,
+        "bytes": 4722385,
+        "provider_keys": 1668,
+        "provider_event_date_groups": 32221,
+        "provider_date_groups": 30570,
+        "multiple_event_provider_days": 1599,
+        "groups_on_multiple_event_days": 3250,
+        "max_events_per_day": 8,
+        "memo_rows": 40003,
+        "nonmemo_rows": 70167,
+        "memo_only_groups": 15053,
+        "nonmemo_only_groups": 1274,
+        "mixed_groups": 15894,
+        "blobs": [
+          "f560a187900240a5079e714028d7319af54c5fdc",
+          "1ac6dba136abc6551e81ad56fd0b2d7db97f4c4c",
+          "bb195f6342ae761953f15dfe8eda855cbd916269",
+          "91ad4cd73a0b7a70ce0de5d0ebdd98c3b1795d82",
+          "2dde68d34d1d53dd2b7d78ac7fa86b88b01d24ef",
+          "d914b134f3e3113319a508370290eeab9a6658aa",
+          "bb8d917447009b3e9e67b675f49b201ea99f7bf5",
+          "a471737d566d5c9766bd795f91d123de627f2c5b"
+        ]
+      },
+      {
+        "shards": "08–15",
+        "rows": 199468,
+        "bytes": 8586532,
+        "provider_keys": 3291,
+        "provider_event_date_groups": 58373,
+        "provider_date_groups": 55331,
+        "multiple_event_provider_days": 3002,
+        "groups_on_multiple_event_days": 6044,
+        "max_events_per_day": 4,
+        "memo_rows": 74166,
+        "nonmemo_rows": 125302,
+        "memo_only_groups": 26562,
+        "nonmemo_only_groups": 1613,
+        "mixed_groups": 30198,
+        "blobs": [
+          "b965a0d78d8103a71fb990be6de19bc838fb17c7",
+          "6928bf5f27f22b3647f2c7437f2a6c05c6c5a57e",
+          "869db3d185d0ba154b35a0f79df8823115747a25",
+          "e3ad679a3e577d40496eb52ab230b7f9486040d2",
+          "8f2603a8d956a749e032454c186ecc407db37ec1",
+          "a07ac4e0bbf34465c69362e5dca6caefe0c13efe",
+          "d24d5fc2ec01ca2de3b59a2e08fa501748c52635",
+          "9065b145fbfcd05d12cd37a25461786956c821f3"
+        ]
+      },
+      {
+        "shards": "16–23",
+        "rows": 65171,
+        "bytes": 2811621,
+        "provider_keys": 1108,
+        "provider_event_date_groups": 19109,
+        "provider_date_groups": 18002,
+        "multiple_event_provider_days": 1094,
+        "groups_on_multiple_event_days": 2201,
+        "max_events_per_day": 4,
+        "memo_rows": 25013,
+        "nonmemo_rows": 40158,
+        "memo_only_groups": 8861,
+        "nonmemo_only_groups": 95,
+        "mixed_groups": 10153,
+        "blobs": [
+          "b0c4422601bda38d250dc94bf98095273f8710ee",
+          "e7a87ccd5e31d603d7e1c5cfbf78ab74282ef94a",
+          "dc0a18a0a0c3741594b6e1715512bef6911fdf23",
+          "25c47b335e79e9ad12748b26148f5e3ab59e6358",
+          "15f44ee56676ba3bc4117544e60e5f6c4931a47f",
+          "1b5b511980b1783a40c134b118d897cc53f6fe22",
+          "afc39594fbee3ee001c1b32b7fda1e57d4f7e1a5",
+          "ba779a84e2ec994713759a016672223a7d18f2b7"
+        ]
+      },
+      {
+        "shards": "24–31",
+        "rows": 10503,
+        "bytes": 442898,
+        "provider_keys": 172,
+        "provider_event_date_groups": 3331,
+        "provider_date_groups": 3087,
+        "multiple_event_provider_days": 238,
+        "groups_on_multiple_event_days": 482,
+        "max_events_per_day": 3,
+        "memo_rows": 4485,
+        "nonmemo_rows": 6018,
+        "memo_only_groups": 1752,
+        "nonmemo_only_groups": 15,
+        "mixed_groups": 1564,
+        "blobs": [
+          "f8e5f28ed8d86829cf93e1247481c06db6ead52c",
+          "0efab290ff73bdc1180667abee1f46079180985d",
+          "0f246e025490359565dbda91cc966b655915d2f5",
+          "e081aed9adb724a0daced8f593757a2bd875aac5",
+          "b08a3cb9c08fe193cab8bde4db27fda7d30cab1b",
+          "26706043af3e5de13c1ed150736bd6b3f07272b6",
+          "d7b9af264600e94023364be9224063c9a9979b23",
+          "27771efd6c45c3b39f0886921848e7ee3239a4d3"
+        ]
+      }
+    ],
+    "method": "Fetch each exact Git blob web/cms-qcor-extension/shards/FS-031-NN.json in four batches of eight. Parse ASCII JSON, compare byte length, bucket, source ID/hash, version, provider-key count and row count to manifest, check four-element rows and count row kinds, blank event/date and date shape. Per batch use Sets of provider keys and source ordinals, group by JSON tuple [provider,event,date], compare [provider,date] and [provider,event], classify groups by retained memo/nonmemo presence. All 32 shard metadata/row counts match, no duplicate provider keys or ordinals within batches, no blank event/date, date shape anomalies, multiple dates per provider/event within batches or directory candidates. Sum batch results; row, provider-key, event-group and kind counts equal original manifest. No independently recomputed SHA-256; cross-batch uniqueness and hash-bucket membership not independently tested, date shape is not full calendar validation. First oversized tool call failed before usable results; subsequent four batches completed.",
+    "native": {
+      "route": "/product/#additional-regulatory",
+      "current_product_blob": "629586ec149839af0c14ba8ed372c0dd4343c7a6",
+      "current_contract": "Exact source ID/identifier and record-kind/event-text filter, existing broad source native table/CSV; exact event-specific bookmark/return/export for ICF not verified. No facility association. Do not group by provider/date alone; preserve event ID and original ordinal. Memo/nonmemo row kind is not verified deficiency status."
+    },
+    "richer": {
+      "rows": 385707,
+      "public_admission": "HOLD",
+      "private_receipt_ref": "1bf1c73a21c9d8287625b473fc65ba42f96716b1",
+      "private_receipt_blob": "fc2e4df2a70cd6562ebedf2654cf0b6218f6854a",
+      "limitation": "395 aggregate row count difference is not an edition join or proof of new events; no private rows accessed. All eight richer holds unchanged."
+    },
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "next": "After financial slot, reuse exact-event native component with full event-ID/date/ordinal contract and same-day sibling, memo-only and mixed fixtures; qualify restored and actual browsers. Do not add competing candidate while release reserved. Continue publisher event-level authority and field-use qualification independently.",
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }
