@@ -9325,5 +9325,171 @@
     "main_changes": 0,
     "azure_writes": 0,
     "publisher_downloads": 0
+  },
+  "archive_to_native_manifest_reconciliation_20261212": {
+    "as_of": "2026-12-12",
+    "stage": "EXACT_ARCHIVE_SOURCE_TO_ADMITTED_MANIFEST_JOIN_HISTORICAL_DELIVERY_AND_SCOPED_NATIVE_RECEIPTS_RECONCILED",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "484a448553349fe84a23462de85015d4823d202e",
+    "method": "Match source key and SHA across original inventory overlay, archive receipt and current-main manifest. Verify archive readback flag, manifest sums, complete repository shard listing and byte lengths. Parse all OPO and notice rows, verify widths, ordinal uniqueness, independent aggregate counts and exact OPO event groups. CAH manifest state counts equal archive totals; preserve earlier reduced-edition overlap. Compare delivery ZIP pins across independently restored releases.",
+    "families": [
+      {
+        "key": "cms-qcor-opo-2567",
+        "source_sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+        "archive_receipt": "research/qcor_opo_archive_receipt_20261202.json",
+        "archive_receipt_git_blob": "e68b7052b3326bb25f4dc0192b9b05b8bef4aca4",
+        "manifest": "web/cms-qcor-opo/manifest.json",
+        "manifest_git_blob": "ffb0c0fc06865a8e5096d3fa92eba46c76a8d5fc",
+        "archive_rows": 917,
+        "projection_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "deficiency_tag",
+          "row_kind",
+          "reported_state",
+          "state_status",
+          "registry_candidate_ordinal"
+        ],
+        "source_use_scope": "Official public CMS QCOR OPO 2567 structured workbook fields only. Exact corroborated public CCN, event ID, survey date, tag code, derived row class, state and source ordinal. No third-party documents, narratives, personal names, unpublished findings or CMS endorsement.",
+        "delivery_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+        "delivery_zip": {
+          "bytes": 12221,
+          "path": "cms-qcor-opo.zip",
+          "sha256": "5ba796192155f11a4ec3ba32057fdc98c10d53a86c3c24f7c0300d18ca6d13d4"
+        },
+        "prior_delivery_zip_identical": true,
+        "recorded_native_acceptance_comment": 7596143419,
+        "qualification": {
+          "mode": "full repository shard parsed",
+          "blob": "3fe67fb9eb26a9a55b9038b00e0006aedbc152bb",
+          "rows": 917,
+          "unique_ordinals": 917,
+          "exact_groups": 263,
+          "row_kinds": {
+            "memo": 342,
+            "nonmemo_tag": 575
+          },
+          "registry_candidate_ordinals": 58
+        }
+      },
+      {
+        "key": "cms-qcor-cah-structured-fields",
+        "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+        "archive_receipt": "research/qcor_cah_structured_archive_receipt_20261202.json",
+        "archive_receipt_git_blob": "ed4b3a7de6e91d53f9e75d0f0e2973e2bab80fe6",
+        "manifest": "web/cms-qcor-cah/manifest.json",
+        "manifest_git_blob": "8b714140e8325d07b90b91fa8ed229e9d799915e",
+        "archive_rows": 56226,
+        "projection_fields": [
+          "source_ordinal",
+          "reported_ccn",
+          "survey_event",
+          "survey_date",
+          "reported_state",
+          "state_status",
+          "survey_type",
+          "survey_type_status",
+          "deficiency_tag",
+          "tag_type",
+          "tag_type_status",
+          "row_kind",
+          "directory_association",
+          "candidate_directory_state"
+        ],
+        "source_use_scope": "Official published CAH 2567 structured factual fields only: CCN, state, event, date, recognized survey type, tag code/type and derived dispositions. Unknown survey-type values withheld. No narratives, descriptions, names, addresses, third-party documents or government endorsement.",
+        "delivery_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+        "delivery_zip": {
+          "bytes": 559532,
+          "path": "cms-qcor-cah.zip",
+          "sha256": "fe099a899cd5d28575a15526825032cd38b7c1b90d33442c22eab5212f56db91"
+        },
+        "prior_delivery_zip_identical": false,
+        "recorded_native_acceptance_comment": 7592648524,
+        "qualification": {
+          "mode": "45 repository shard sizes and manifest state counts verified; no CAH row replay",
+          "shards": 45,
+          "rows": 56226,
+          "prior_reduced_ordinal_matches": 56226,
+          "unqualified_survey_type_rows": 2349
+        }
+      },
+      {
+        "key": "cms-public-certification-notices",
+        "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+        "archive_receipt": "research/cms_public_notices_archive_receipt_20261202.json",
+        "archive_receipt_git_blob": "2290dc903d4ea22faa463c566ed5347a5220ff35",
+        "manifest": "web/cms-public-certification-notices/manifest.json",
+        "manifest_git_blob": "19e9d0f75ce1801397d9310c64d35b076671ead9",
+        "archive_rows": 382,
+        "projection_fields": [
+          "source_ordinal",
+          "notice_date",
+          "reported_provider_type",
+          "reported_state",
+          "qualified_action",
+          "reported_identifier_shape",
+          "association_state",
+          "registry_candidate",
+          "directory_candidate"
+        ],
+        "source_use_scope": "Public factual notice dates, provider categories, jurisdictions and qualified action labels only; already-public exact registry identifiers in matched scope. No practitioner labels or third-party documents. CMS public source attribution; no endorsement. Historical capture, not a claim of current publication, completeness or effective sanctions.",
+        "delivery_release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+        "delivery_zip": {
+          "bytes": 11483,
+          "path": "cms-public-certification-notices.zip",
+          "sha256": "d5871c5026e6b1bdd48522c6e49db1d7930ec2318fc496d526c84824ce47d2d4"
+        },
+        "prior_delivery_zip_identical": true,
+        "recorded_native_acceptance_comment": 7612760311,
+        "qualification": {
+          "mode": "full repository shard parsed",
+          "blob": "b01a3936f4d84645d1f295debc9fc0568a1e66e0",
+          "rows": 382,
+          "unique_ordinals": 382,
+          "association_states": {
+            "clia_registry_candidate": 145,
+            "registry_and_directory_candidate": 119,
+            "registry_type_mismatch": 4,
+            "unsupported_provider_type": 18,
+            "missing_reported_state": 1,
+            "registry_candidate_without_directory": 70,
+            "registry_state_mismatch": 4,
+            "conflicting_notice_context": 11,
+            "unresolved_identifier": 2,
+            "no_registry_candidate": 7,
+            "unresolved_action": 1
+          },
+          "withheld_identifier_rows": 48
+        }
+      }
+    ],
+    "delivery_receipts": [
+      {
+        "path": "research/regulatory_blob_delivery_opo_receipt_20261202.json",
+        "git_blob": "d7bf7a26ecc4c6f4bc424d95601ac671b4c38fd8",
+        "release": "19256cba72fcd8dc6b09fc221a50d78be8b710d875c314ea8c373150131897b9",
+        "run": 46802877192,
+        "readback": "PASS"
+      },
+      {
+        "path": "research/regulatory_blob_delivery_cah_receipt_20261202.json",
+        "git_blob": "59021f0ab43fd802e37603eadbc45a21038c42cd",
+        "release": "abe15579e530beceaa8852ab76328fe9de771e73f1655006ff551fe93d61028b",
+        "run": 46869960416,
+        "readback": "PASS"
+      }
+    ],
+    "limits": [
+      "No fresh Azure payload restore, SHA256 rehash or actual current hosted screenshot replay; not private-row equality proof or full current seal hash chain.",
+      "CAH raw rows not replayed; earlier archive receipt confirms same reduced ordinal population despite distinct source hashes. Do not double count.",
+      "OPO original guard 48592769564 live FAIL preserved; scoped composite acceptance only. Notice hospital #656 and CLIA #663 scoped, not all 382 mapped to a facility.",
+      "No additional public rights, current compliance, physical property or inferred missing association."
+    ],
+    "next": "Trace other four archive pairs (price transparency, CMP, WA identity, NEI) and exact current seal delivery mapping. Hold exact main for private financial run.",
+    "new_public_admissions": 0,
+    "main_changes": 0,
+    "azure_writes": 0
   }
 }
