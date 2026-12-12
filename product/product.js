@@ -1668,7 +1668,11 @@ function cahEarlierCitationPanel(m,anchor,stateRows){
   node("p","small","Only earlier dates in this retained CAH edition, matching the same reported CCN, jurisdiction, tag and tag type. Each link opens the cited survey key. A matching tag does not establish a repeat violation, correction status or current compliance."));
  sec.id="cah-earlier-tag-history";
  if(!choices.length){sec.append(node("p","notice","No eligible non-memo tag is reported in this survey group."));return sec}
- const initial=Math.max(0,choices.findIndex(x=>x.groups.length));
+ // Keep the analyst's selection on this Back/Forward entry without changing source URLs.
+ const scope=JSON.stringify(cahSurveyKeys.map(k=>anchor[k]));
+ const cached=history.state?.facilitySignalCahEarlierTag;
+ const remembered=cached?.scope===scope?choices.findIndex(x=>x.tag===cached.tag&&x.kind===cached.kind):-1;
+ const initial=remembered>=0?remembered:Math.max(0,choices.findIndex(x=>x.groups.length));
  const form=field("Tag and tag type in this survey group","earlier_tag",String(initial),choices.map((x,i)=>[String(i),x.tag+" · "+x.kind]));
  const select=form.querySelector("select"),view=node("div");
  view.style.minWidth="0"; // Let the table scroll inside this grid child, not across the page.
@@ -1684,7 +1688,16 @@ function cahEarlierCitationPanel(m,anchor,stateRows){
   view.replaceChildren(facts([["Earlier reported dates",n(dates.size)],["Earlier reported survey keys",n(choice.groups.length)],["Matching source rows",n(rows.length)]]),spreadsheet,
    table(["Earlier reported date","Reported survey key","Matching source rows"],choice.groups.map(g=>[g.ref.date,link(g.ref.event,route("cah-regulatory",g.ref)),n(g.rows.length)])));
  };
- select.addEventListener("change",draw);draw();return sec
+ select.addEventListener("change",()=>{
+  const choice=choices[Number(select.value)];
+  if(choice){
+   const prior=history.state;
+   const preserved=prior&&typeof prior==="object"&&!Array.isArray(prior)?prior:{};
+   try{history.replaceState({...preserved,facilitySignalCahEarlierTag:{scope,tag:choice.tag,kind:choice.kind}},"")}
+   catch(_){/* Keep the active control usable if history storage is unavailable. */}
+  }
+  draw();
+ });draw();return sec
 }
 
 async function cahResearch(p,signal,epoch){

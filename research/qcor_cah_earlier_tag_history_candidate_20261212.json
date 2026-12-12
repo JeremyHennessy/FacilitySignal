@@ -1,12 +1,12 @@
 {
-  "status": "EXACT_SEALED_RUNTIME_PREFLIGHT_PASSED_SEVEN_WIDTH_BROWSER_PENDING",
+  "status": "BACK_FORWARD_FIX_PREPARED_EXACT_BROWSER_PENDING",
   "exact_reconciled_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
   "live_guard_run": 48865416757,
   "scope": "FS-023 already admitted historical CAH structured edition only",
   "source_manifest_sha256": "ee1bbc91c01ead95af58838a1d6c4733fdbd0aff5e91e5662441618cd8a3dd38",
   "source_workbook_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
-  "product_javascript_sha256": "84a0af6e343584ceff55e97383ba3c88e33114303a4b1ad5002dac33ed0ba37b",
-  "browser_fixture_sha256": "c85158cae6652f9da9553c8b489b459ca6def9735ab1bc70e8abfa0fddc64be2",
+  "product_javascript_sha256": "304b1d8d05a5babc2cba2c62ca01967a9cba03226273f4045e42958928ac3cf8",
+  "browser_fixture_sha256": "ab199430bdfe26cb8613bcaa34ec5dba8d1148d1523f2299c966267bfe393b46",
   "earlier_condition": [
     "strictly earlier qualified reported date",
     "same source edition and type-specific reported CCN and state",
@@ -58,8 +58,8 @@
     "Node syntax, Python compile and asset-stamp parity passed."
   ],
   "unverified": [
-    "The first candidate checkout failed at 390 px; its partial artifact is not a pass. The repaired checkout and the seven-width restored browser evidence must be checked separately.",
-    "No main advance, owner dispatch, new admission or deployment. Preserve the owner-only #650 exact-main private qualification and other candidate order."
+    "Re-run and independently inspect the same-head checkout and restored seven-width Chrome journeys for the navigation correction. The earlier exact head's passes do not qualify this candidate.",
+    "No main advance, owner dispatch, new admission or deployment. Preserve the owner-only exact-main private qualification and other candidate order."
   ],
   "source_change": false,
   "private_data_read": false,
@@ -78,27 +78,46 @@
     "retained_partial_artifact_id": 16633498197
   },
   "repair": "Set only the new grid child's min-width to zero, preserving the existing table's own horizontal overflow. Assert both the internal scrolling and absence of document overflow at 390px.",
-  "restored_public_runtime_preflight": {
-    "observed_utc": "2026-12-12T19:54:32.872Z",
-    "baseline_workflow_run": 48865416757,
-    "baseline_artifact_id": 16566163351,
-    "zip_sha256": "197f6f83c554cc55bc41f0b3673aa3725d3f9d73ff38354908d48b609be7aa84",
-    "tar_sha256": "5ab00ae66d9b2e857d1524f3745a82c7769bf8ebe49b905ca933fe02e0b5da0c",
-    "runtime_files": 3762,
-    "unchanged_files": 3760,
-    "changed_paths": [
-      "product/index.html",
-      "product/product.js"
-    ],
-    "candidate_html_sha256": "bec87f085f7ed75a44f6dfa50a8a755f44f32ee82c9afd8127e0dbd44a21952c",
-    "private_financial_payload": false,
-    "published_45_shards_rehashed": true,
-    "earlier_reported_dates": [
-      "2023-02-03",
-      "2022-01-11",
-      "2022-01-11"
-    ],
-    "exact_fixture_git_blob": "0c23c925689de04c51aef094874f775da2e655c2",
-    "browser_status": "PENDING"
+  "pre_correction_exact_qualification": {
+    "candidate_head": "cb8984f05cfe66e6068834ded8999ef19741450d",
+    "checkout_run": 49019010169,
+    "general_run": 49019010177,
+    "restored_run": 49019010212,
+    "outcome": "PASSED_EXACT_PREVIOUS_HEAD",
+    "restored_artifact": 16636464538,
+    "restored_artifact_sha256": "afd97411a718f6c785a55c35f3d3eb7c8aa1306b9052ad3c69592129c2daac3e",
+    "seven_widths": true,
+    "layout_checks": 3210,
+    "regulatory_checks": 91,
+    "restored_public_runtime_preflight": {
+      "observed_utc": "2026-12-12T19:54:32.872Z",
+      "baseline_workflow_run": 48865416757,
+      "baseline_artifact_id": 16566163351,
+      "zip_sha256": "197f6f83c554cc55bc41f0b3673aa3725d3f9d73ff38354908d48b609be7aa84",
+      "tar_sha256": "5ab00ae66d9b2e857d1524f3745a82c7769bf8ebe49b905ca933fe02e0b5da0c",
+      "runtime_files": 3762,
+      "unchanged_files": 3760,
+      "changed_paths": [
+        "product/index.html",
+        "product/product.js"
+      ],
+      "candidate_html_sha256": "bec87f085f7ed75a44f6dfa50a8a755f44f32ee82c9afd8127e0dbd44a21952c",
+      "private_financial_payload": false,
+      "published_45_shards_rehashed": true,
+      "earlier_reported_dates": [
+        "2023-02-03",
+        "2022-01-11",
+        "2022-01-11"
+      ],
+      "exact_fixture_git_blob": "0c23c925689de04c51aef094874f775da2e655c2",
+      "browser_status": "PENDING"
+    }
+  },
+  "navigation_correction": {
+    "observed": "Returning to T30011 after inspecting an earlier survey reset the analyst's selected tag/type to the first option with history.",
+    "local_renderer": "Reproduced reset against exact public Arizona source; corrected renderer restores C0962. Unrelated survey, stale receipt, unknown tag/type and denied history write controls checked locally.",
+    "method": "Store only the selected reported tag and type on the current browser-history entry, bound to the five-field exact survey key. Never change the URL, create an extra entry, or add client data to the choice.",
+    "candidate_html_sha256": "192c5645f37b4232f0210113fc140b95d9e51ad80124cbd2c035dbb86c9f0cc6",
+    "exact_chrome_status": "PENDING_NEW_HEAD"
   }
 }

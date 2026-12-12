@@ -4382,7 +4382,11 @@ try:
             repeat_url=BASE+"#cah-regulatory?"+urlencode(repeat_anchor)
             page.goto(repeat_url);ready("cah-regulatory")
             repeat=page.locator("#cah-earlier-tag-history")
+            page.evaluate("history.replaceState({...history.state,otherFacilitySignalState:'preserved'}, '')")
+            previous_entries=page.evaluate("history.length")
             repeat.get_by_label("Tag and tag type in this survey group").select_option(label="C0962 · standard")
+            assert page.url==repeat_url and page.evaluate("history.length")==previous_entries
+            assert page.evaluate("history.state.otherFacilitySignalState")=="preserved"
             assert repeat.locator("tbody a").all_text_contents()==["STNE11","93JH11","QAEB11"]
             history_viewport=repeat.locator(".table-scroll").evaluate("(el) => ({inner: el.clientWidth, content: el.scrollWidth, page: document.documentElement.scrollWidth})")
             assert 0 < history_viewport["inner"] <= width and history_viewport["page"] <= width + 1, history_viewport
@@ -4403,13 +4407,32 @@ try:
             repeat.get_by_role("link",name="STNE11",exact=True).press("Enter");ready("cah-regulatory")
             assert page.url==BASE+"#cah-regulatory?"+urlencode({**repeat_anchor,"event":"STNE11","date":"2023-02-03"})
             page.go_back();ready("cah-regulatory");assert page.url==repeat_url
+            assert repeat.locator("select option:checked").inner_text()=="C0962 · standard"
+            assert repeat.locator("tbody a").all_text_contents()==["STNE11","93JH11","QAEB11"]
+            page.go_forward();ready("cah-regulatory")
+            assert page.url==BASE+"#cah-regulatory?"+urlencode({**repeat_anchor,"event":"STNE11","date":"2023-02-03"})
+            page.go_back();ready("cah-regulatory");assert page.url==repeat_url
+            assert repeat.locator("select option:checked").inner_text()=="C0962 · standard"
+            page.reload();ready("cah-regulatory")
+            assert page.url==repeat_url and repeat.locator("select option:checked").inner_text()=="C0962 · standard"
+            with page.expect_download() as returned:repeat.get_by_role("button",name="Export earlier matching CAH rows",exact=True).click()
+            assert Path(returned.value.path()).read_bytes()==Path(dh.value.path()).read_bytes()
+            page.goto(BASE+"#cah-regulatory?"+urlencode({**repeat_anchor,"event":"93JH11","date":"2022-01-11"}));ready("cah-regulatory")
+            assert repeat.locator("select option:checked").inner_text()=="E0007 · standard"
+            assert page.url!=repeat_url
+            page.goto(repeat_url);ready("cah-regulatory")
+            repeat.get_by_label("Tag and tag type in this survey group").select_option(label="C0884 · standard")
+            page.reload();ready("cah-regulatory")
+            assert repeat.locator("select option:checked").inner_text()=="C0884 · standard"
+            assert repeat.get_by_text("No earlier observation for the selected tag and type is retained. This is not an all-clear.",exact=True).count()==1
+            assert repeat.get_by_role("button",name="Export earlier matching CAH rows",exact=True).count()==0
             page.goto(BASE+"#cah-regulatory?state="+st);ready("cah-regulatory")
             pattern="**/web/cms-qcor-cah/shards/"+st+".json?*"
             page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("cah-regulatory")
             assert page.locator("#cah-history[data-ready=error]").count()==1 and page.locator("#cah-results").count()==0
             page.unroute(pattern)
-            cah_checks.append({"width":width,"state_csv_parity":True,"type_tag_date_export":True,"exact_dossier":True,"unmatched_and_unknown":True,"empty_and_invalid_date":True,"corrupt_shard_rejected":True,"national_export":width==1440,"earlier_match_history":{"anchor":"T30011","source_ordinals":[x[0] for x in earlier],"distinct_prior_events":["STNE11","93JH11","QAEB11"],"exact_csv_and_keyboard_back":True,"widths":history_viewport}})
+            cah_checks.append({"width":width,"state_csv_parity":True,"type_tag_date_export":True,"exact_dossier":True,"unmatched_and_unknown":True,"empty_and_invalid_date":True,"corrupt_shard_rejected":True,"national_export":width==1440,"earlier_match_history":{"anchor":"T30011","source_ordinals":[x[0] for x in earlier],"distinct_prior_events":["STNE11","93JH11","QAEB11"],"exact_csv_and_keyboard_back":True,"selection_forward_reload_and_export":True,"selection_survey_scope_and_no_match":True,"widths":history_viewport}})
 
             if width in (390,1440):
                 # Exercise exact cross-program survey comparison from the existing 2–4 saved records.
