@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 12 UTC — isolated CAH history sealed-runtime preflight
+
+[Draft #670](https://github.com/JeremyHennessy/FacilitySignal/pull/670), production unchanged. The candidate changes only two files when overlaid on the exact public [guarded #650 runtime](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48865416757); 3,760 other files, including all admitted regulatory data, match the rehashed seal. The restored seal contains no private financial payload. Rehashed all 45 CAH shards in the actual sealed artifact (56,226 observations); the two distinct earlier survey keys on 2022-01-11 remain separate, alongside the 2023-02-03 match. Exact CSV, source links, keyboard round trip and viewport behavior are now required at seven widths by the isolated read-only restored candidate check. Preparation passed; exact browser/visual qualification, main reservation and live release remain open. No owner-only dispatch, new source admission, Azure write or deployment.
+
 ## December 12 UTC — CAH earlier matching tag history candidate (isolated)
 
 The [FS-023 read-only candidate receipt](../research/qcor_cah_earlier_tag_history_candidate_20261212.json) verifies an earlier-tag history on the existing exact reported CAH survey using the unchanged 56,226 public rows. Same reported CCN, jurisdiction, tag and type only; exact older survey keys and row-level CSV retain distinct records on the same prior date. Local national and exact route checks pass. The [first checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49012929356) reached the 390px exact route and found document overflow. A scoped grid-child width correction is staged with a regression for internal scrolling and page width. Restored/production browser acceptance is not recorded. This candidate does not advance the owner's #650 exact-main private qualification or any source hold.
