@@ -1306,6 +1306,31 @@ const emtalaFields=hospitalQcorFields.slice(0,9);
 const emtalaLabels=hospitalQcorLabels.slice(0,9);
 const emtalaTitle="CMS EMTALA historical findings";
 const emtalaFindingKey=row=>JSON.stringify([row[1],row[2],row[4],row[6],row[7]]);
+function emtalaExactQuery(params){
+ const keys=["ccn","state","event","date","edition"],seen=[...params.keys()];
+ if(!["event","date","edition"].some(k=>params.has(k)))return null;
+ need(seen.length===keys.length&&keys.every(k=>params.getAll(k).length===1),"Invalid exact EMTALA event link; no different records were substituted.");
+ const q=Object.fromEntries(params);
+ need(/^[A-Z0-9]{6}$/.test(q.ccn)&&/^[A-Z]{2}$/.test(q.state)&&/^[A-Z0-9]{6}$/.test(q.event)&&fiscalDate(q.date)&&q.edition===emtalaSource,"Invalid or stale exact EMTALA event link; no different records were substituted.");
+ return q
+}
+function emtalaExactPath(ccn,state,row){return route("emtala-regulatory",{ccn,state,event:row[1],date:row[2],edition:emtalaSource})}
+function emtalaExactRows(record,q){return (record?.rows||[]).filter(row=>row[1]===q.event&&row[2]===q.date).sort((a,b)=>a[0]-b[0])}
+function emtalaSourceCsv(ccn,state,association,m,rows){
+ return [["source_key","source_sha256","source_capture","reported_ccn","reported_state","directory_association","hospital_exact_finding_key_overlap",...emtalaFields],...rows.map(row=>["cms-qcor-emtala",emtalaSource,m.source.source_capture,ccn,state,association,"yes",...row])]
+}
+function renderEmtalaExactEvent(sec,q,record,m){
+ const heading=node("h2",null,"Exact retained EMTALA survey event"),back=link("All retained EMTALA findings for this provider",route("emtala-regulatory",{ccn:q.ccn,state:q.state}),"button secondary");
+ const rows=emtalaExactRows(record,q);
+ if(!rows.length){sec.replaceChildren(heading,node("p","notice","This exact provider, event and date combination is not in the retained EMTALA edition. No other findings were substituted."),back);sec.dataset.ready="missing-event";return}
+ const cs=record.directory_sources;
+ const association=cs.length===1?"One exact CCN and reported-state directory candidate ("+sourceLabel(cs[0])+")":cs.length?"Multiple exact CCN and state directory candidates; unresolved":"No exact directory candidate; source-native record only";
+ const detail=table(emtalaLabels,rows.map(row=>row.map(v=>v===null||v===""?"Not reported":String(v))));
+ detail.id="emtala-exact-event-findings";
+ const controlsRow=add(controls(),back,button("Export exact EMTALA event (CSV)",()=>csv("facilitysignal-emtala-event-"+q.state+"-"+q.ccn+"-"+q.event+"-"+q.date+".csv",emtalaSourceCsv(q.ccn,q.state,association,m,rows)),"secondary"));
+ if(cs.length===1)controlsRow.append(link("Open "+sourceLabel(cs[0])+" directory candidate",route("facility",{source:cs[0],state:q.state,ccn:q.ccn,return:route("emtala-regulatory",q)}),"button secondary"));
+ sec.replaceChildren(heading,node("p","small","Historical structured source rows. These findings overlap the general hospital QCOR source. Do not count them twice or infer current compliance, corrective action, case narrative or confirmed property identity."),facts([["Reported provider",q.state+" · "+q.ccn],["Survey event ID",q.event],["Reported date",q.date],["Exact retained finding rows",n(rows.length)],["Survey type not reported",n(rows.filter(r=>r[3]==="").length)],["Directory association",association],["Source edition","EMTALA QCOR · "+q.edition.slice(0,12)],["Source captured",m.source.source_capture]]),controlsRow,detail,provenance("CMS QCOR EMTALA 2567s",m.source.source_url));sec.dataset.ready="exact-event"
+}
 async function loadEmtala(ccn,state,signal){
  need(/^[A-Z0-9]{6}$/.test(ccn)&&/^[A-Z]{2}$/.test(state),"Invalid EMTALA source key");
  const root="cms-qcor-emtala/",m=await exact(root+"manifest.json",emtalaPin,signal),s=m.summary;
@@ -1349,9 +1374,9 @@ function renderEmtala(sec,ccn,state,record,m,source){
  function draw(){
   const matches=raw.filter(row=>(mode==="all"||(mode==="reported"?row[3]!=="":row[3]===""))&&(!q||row.some(v=>v!==null&&String(v).toLocaleLowerCase("en-US").includes(q))));
   const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(Math.max(1,page),pages);
-  const out=button("Export matching EMTALA records",()=>csv("facilitysignal-emtala-"+state+"-"+ccn+".csv",[["source_key","source_sha256","source_capture","reported_ccn","reported_state","directory_association","hospital_exact_finding_key_overlap",...emtalaFields],...matches.map(row=>["cms-qcor-emtala",emtalaSource,m.source.source_capture,ccn,state,association,"yes",...row])]),"secondary");out.disabled=!matches.length;
+  const out=button("Export matching EMTALA records",()=>csv("facilitysignal-emtala-"+state+"-"+ccn+".csv",emtalaSourceCsv(ccn,state,association,m,matches)),"secondary");out.disabled=!matches.length;
   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
-  detail.replaceChildren(node("p","notice",n(matches.length)+" matching EMTALA source rows of "+n(raw.length)+"."),add(controls(),out),matches.length?table(emtalaLabels,matches.slice((page-1)*25,page*25).map(row=>row.map(v=>v===null||v===""?"Not reported":String(v)))):node("p","notice","No EMTALA records match the current filter."),pager)
+  detail.replaceChildren(node("p","notice",n(matches.length)+" matching EMTALA source rows of "+n(raw.length)+"."),add(controls(),out),matches.length?table(emtalaLabels,matches.slice((page-1)*25,page*25).map(row=>row.map((v,i)=>i===1&&fiscalDate(row[2])?link(v,emtalaExactPath(ccn,state,row)):v===null||v===""?"Not reported":String(v)))):node("p","notice","No EMTALA records match the current filter."),pager)
  }
  form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);mode=v.get("emtala_type");q=String(v.get("emtala_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
  sec.replaceChildren(heading,note,facts([["Reported source CCN",ccn],["Reported source state",state],["Association",association],["Historical EMTALA source rows",n(raw.length)],["EMTALA survey-event groups",n(events)],["Rows with survey type not reported",n(raw.filter(row=>row[3]==="").length)],["Exact hospital finding-key overlap rows",n(raw.length)]]),form,detail,provenance("CMS QCOR EMTALA 2567s",m.source.source_url),lookup);draw();sec.dataset.ready="true"
@@ -1363,6 +1388,7 @@ async function appendEmtala(r,signal,epoch){
  try{const {record,manifest}=await loadEmtala(r.ccn,r.state,signal);if(epoch===serial)renderEmtala(sec,r.ccn,r.state,record,manifest,r.source)}catch(e){if(epoch!==serial||signal.aborted)return;emtalaUnavailable(sec)}
 }
 async function emtalaResearch(p,signal,epoch){
+ const exactEvent=emtalaExactQuery(new URLSearchParams(location.hash.split("?").slice(1).join("?")));
  const ccn=String(p.ccn||"").trim().toUpperCase(),state=String(p.state||"").trim().toUpperCase();
  need((!ccn||/^[A-Z0-9]{6}$/.test(ccn))&&(!state||/^[A-Z]{2}$/.test(state)),"Invalid EMTALA source lookup");
  app.append(pagehead("Discover / hospital regulatory evidence","EMTALA source records","Investigate retained historical EMTALA structured findings by reported CCN and state, including unresolved source records. Source observations overlap the general hospital findings and are not current compliance determinations."));
@@ -1370,7 +1396,7 @@ async function emtalaResearch(p,signal,epoch){
  form.addEventListener("submit",e=>{e.preventDefault();set("emtala-regulatory",Object.fromEntries(new FormData(form)))});app.append(panel("Exact EMTALA source lookup",form,link("Back to hospital QCOR research",route("hospital-regulatory",{ccn,state}),"button secondary")));
  if(!ccn||!state)return;
  const sec=panel(emtalaTitle,node("p","loading","Checking retained EMTALA source…"));sec.id="emtala-qcor-history";app.append(sec);
- try{const {record,manifest}=await loadEmtala(ccn,state,signal);if(epoch!==serial)return;renderEmtala(sec,ccn,state,record,manifest,null);if(record?.directory_sources.length)sec.append(add(controls(),...record.directory_sources.map(f=>link("Open "+sourceLabel(f)+" directory candidate",route("facility",{source:f,state,ccn,return:route("emtala-regulatory",{ccn,state})}),"button secondary"))))}catch(e){if(epoch!==serial||signal.aborted)return;emtalaUnavailable(sec)}
+ try{const {record,manifest}=await loadEmtala(ccn,state,signal);if(epoch!==serial)return;if(exactEvent){renderEmtalaExactEvent(sec,exactEvent,record,manifest);return}renderEmtala(sec,ccn,state,record,manifest,null);if(record?.directory_sources.length)sec.append(add(controls(),...record.directory_sources.map(f=>link("Open "+sourceLabel(f)+" directory candidate",route("facility",{source:f,state,ccn,return:route("emtala-regulatory",{ccn,state})}),"button secondary"))))}catch(e){if(epoch!==serial||signal.aborted)return;emtalaUnavailable(sec)}
 }
 
 const hptPin="75ca8a0f0a14998a4561424f10b9eb0c4cd24f2926bff39decf450ed9d545c2d",hptSource="3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9";
