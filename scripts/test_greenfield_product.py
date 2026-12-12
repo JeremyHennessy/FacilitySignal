@@ -3718,6 +3718,8 @@ try:
             expect(exact_result_rows).to_have_count(1)
             expect(exact_result_rows.locator("td").nth(0)).to_have_text("5753")
             expect(exact_result_rows.locator("td").nth(8)).to_have_text("2023-04-19")
+            expect(hpt_exact_result.get_by_text("CMS action row 5753 · CMP Notice",exact=True)).to_be_visible()
+            expect(hpt_exact_result.get_by_text("Qualified action date: 2023-04-19",exact=True)).to_be_visible()
             page.evaluate("history.back()")
             expect(notice_action).to_have_attribute("href",cmp_exact[5753])
             page.evaluate("history.forward()")
@@ -3759,12 +3761,23 @@ try:
             assert len(exact_csv)==1 and exact_csv[0]["source_id"]=="FS-169" and exact_csv[0]["source_sha256"]==hpt_exact_edition
             assert [exact_csv[0][k] for k in hptmanifest["source"]["fields"][:-1]]==[csv_value(v) for v in hpt_brief_action[:-1]]
             assert json.loads(exact_csv[0]["directory_candidates"])==hpt_brief_action[-1]
-            hpt_exact_result.scroll_into_view_if_needed();capture("hpt-exact-action")
+            hpt_exact_result.scroll_into_view_if_needed()
+            expect(hpt_exact_result.get_by_text("CMS action row 9158 · Closure Notice",exact=True)).to_be_in_viewport(ratio=0.95)
+            expect(hpt_exact_result.get_by_text("Qualified action date: 2026-06-23",exact=True)).to_be_in_viewport(ratio=0.95)
+            capture("hpt-exact-action")
             page.reload();ready("hpt-enforcement")
             expect(exact_result_rows.locator("td").nth(0)).to_have_text("9158")
             page.get_by_role("link",name="View all actions for this investigation").click()
             expect(exact_result_rows).to_have_count(3)
             assert exact_result_rows.locator("td:first-child").all_text_contents()==[str(r[0]) for r in hpt_brief_case]
+            assert hpt_exact_result.get_by_text("Qualified action date: 2026-06-23",exact=True).count()==0
+            undated_action=next(r for r in hpt_brief_case if r[0]==2806)
+            assert undated_action[7:12]==["Warning Notice","2/4/2026","Warning Notice",None,"ambiguous"]
+            page.goto(BASE+exact_hpt("AL",undated_action));ready("hpt-enforcement")
+            expect(exact_result_rows).to_have_count(1)
+            expect(hpt_exact_result.get_by_text("CMS action row 2806 · Warning Notice",exact=True)).to_be_visible()
+            expect(hpt_exact_result.get_by_text("No qualified action date. Reported: 2/4/2026",exact=True)).to_be_visible()
+            expect(exact_result_rows.locator("td").nth(8)).to_have_text("Not normalized")
             page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":"AL","ccn":"014014","timeline_source":"hpt-enforcement"}));ready("facility")
             expect(page.locator("#hospital-timeline-results a[href='"+hpt_brief_exact+"']")).to_be_visible()
             wrong_links=(hpt_brief_exact.replace("case=6938","case=6937"),hpt_brief_exact.replace(hpt_exact_edition,"0"*64),hpt_brief_exact+"&ordinal=9158")

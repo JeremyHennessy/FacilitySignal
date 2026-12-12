@@ -1428,6 +1428,12 @@ function hptExactActionRow(rows,target){
  return rows.find(r=>r[0]===target.ordinal&&r[2]===target.caseId&&r[6].trim().toUpperCase()===target.state)??null;
 }
 function hptNotice(){return node("p","small","Historical CMS investigation actions in the July 2026 publisher edition, captured December 1, 2026. A case can have repeated actions; neither rows nor case IDs establish unique penalties or facilities. Exact reported name, address, city and state directory candidates are not confirmed physical-site relationships. No current compliance, outstanding fine amount or penalty balance inferred. Ambiguous dates remain unnormalized.")}
+function hptActionResultNotice(count,total,exactRow=null){
+ const notice=node("p","notice",n(count)+" matching historical action "+(count===1?"row":"rows")+" of "+n(total)+".");
+ if(!exactRow)return notice;
+ const raw=String(exactRow[8]??""),status=fiscalDate(exactRow[10])?"Qualified action date: "+exactRow[10]:raw.trim()?"No qualified action date. Reported: "+raw:"No qualified action date. Source date not reported.";
+ return add(notice,node("br"),node("strong",null,"CMS action row "+exactRow[0]+" · "+exactRow[7]),node("br"),node("span",null,status))
+}
 function renderHptRows(sec,rows,m,state,source=null,ambiguous=0,initial={}){
  const heading=node("h2",null,hptTitle),cases=new Set(rows.map(x=>x[2]));
  const filters=add(node("form","filterbar"),field("Action type","hpt_action",initial.action||"all",[["all","All historical actions"],...Object.keys(hptActions).map(k=>[k,k])]),field("Case ID, hospital, address or city","hpt_q",initial.q||""),field("Date interpretation","hpt_date","all",[["all","All date states"],["ambiguous","Ambiguous date"],["both_same","Both interpretations agree"],["mdy_only","Only month/day/year valid"]]),node("button",null,"Apply enforcement filters"));
@@ -1444,7 +1450,7 @@ function renderHptRows(sec,rows,m,state,source=null,ambiguous=0,initial={}){
    const caseHref=route("hpt-enforcement",{state,case:r[2]});
    return [actionLink,link(r[2],caseHref),hptDisplayName(r[3]),r[4],r[5],r[6],r[7],r[8],r[10]??"Not normalized",hptDates[r[11]],add(node("div"),node("p","small",hptAssoc[r[12]]),...r[13].map(p=>link(sourceLabel(p[0])+" · "+p[2],route("facility",{source:p[0],state:p[1],ccn:p[2],return:initial.exactAction?hptExactActionHref(r):caseHref}))))];
   });
-  results.replaceChildren(node("p","notice",n(matches.length)+" matching historical action rows of "+n(rows.length)+"."),add(controls(),out),matches.length?table(labels,values):node("p","notice","No historical action rows match this filter; not evidence of compliance."),pager)
+  results.replaceChildren(initial.exactAction?hptActionResultNotice(matches.length,rows.length,matches[0]??null):node("p","notice",n(matches.length)+" matching historical action rows of "+n(rows.length)+"."),add(controls(),out),matches.length?table(labels,values):node("p","notice","No historical action rows match this filter; not evidence of compliance."),pager)
  }
  filters.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(filters);action=v.get("hpt_action");date=v.get("hpt_date");q=String(v.get("hpt_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
  const overview=facts([["Reported jurisdiction",state],["Historical action observations",n(rows.length)],["Distinct investigation case IDs",n(cases.size)],["Civil monetary penalty notice rows",n(rows.filter(x=>x[9]==="CMP Notice").length)],["Ambiguous date rows",n(rows.filter(x=>x[11]==="ambiguous").length)],...(source?[["Unresolved multi-candidate rows excluded from dossier",n(ambiguous)]]:[])]);
