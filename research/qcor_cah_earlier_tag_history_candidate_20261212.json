@@ -1,12 +1,12 @@
 {
-  "status": "STAGED_PUBLIC_SOURCE_ONLY_CHECKOUT_BROWSER_PENDING",
+  "status": "MOBILE_WIDTH_REPAIR_ON_DRAFT_CHECKOUT_BROWSER_PENDING",
   "exact_reconciled_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
   "live_guard_run": 48865416757,
   "scope": "FS-023 already admitted historical CAH structured edition only",
   "source_manifest_sha256": "ee1bbc91c01ead95af58838a1d6c4733fdbd0aff5e91e5662441618cd8a3dd38",
   "source_workbook_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
-  "product_javascript_sha256": "6f8ab2f8d10873b6d340d268291330a7a2c75d356fbc6c032e1f74af4177e6d6",
-  "browser_fixture_sha256": "ff9c7b3648d3e30fa3c5d93831173822b4e643c8a80013035388ab5bc0788281",
+  "product_javascript_sha256": "84a0af6e343584ceff55e97383ba3c88e33114303a4b1ad5002dac33ed0ba37b",
+  "browser_fixture_sha256": "132c31c5bf3721aa50ad71efcfc6edd8cda46046441d14d1bc381425ea6b083a",
   "earlier_condition": [
     "strictly earlier qualified reported date",
     "same source edition and type-specific reported CCN and state",
@@ -58,12 +58,24 @@
     "Node syntax, Python compile and asset-stamp parity passed."
   ],
   "unverified": [
-    "Targeted 390/1440 browser tests staged; exact checkout/hosted browser acceptance not claimed.",
+    "Original checkout failed at 390px; its partial artifact is not a pass. Repair passes syntax and exact asset stamp. New exact checkout browser outcome pending.",
     "No main advance or deployment. Preserve the owner-only #650 exact-main private qualification and other candidate order."
   ],
   "source_change": false,
   "private_data_read": false,
   "private_data_served": false,
   "azure_write": false,
-  "current_compliance_inferred": false
+  "current_compliance_inferred": false,
+  "failed_checkout_before_repair": {
+    "head": "62ffafde53be4cad295cce323de0128cb7f3e0ad",
+    "run_id": 49012929356,
+    "job_id": 150756269870,
+    "step": "test_greenfield_product.py",
+    "viewport_css_px": 390,
+    "document_scroll_width_css_px": 612,
+    "route": "exact reported CAH survey 031300 / T30011",
+    "result": "Failed: an unconstrained history panel grid child let a min-width table overflow the page.",
+    "retained_partial_artifact_id": 16633498197
+  },
+  "repair": "Set only the new grid child's min-width to zero, preserving the existing table's own horizontal overflow. Assert both the internal scrolling and absence of document overflow at 390px."
 }

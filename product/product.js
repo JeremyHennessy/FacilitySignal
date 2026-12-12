@@ -1671,6 +1671,7 @@ function cahEarlierCitationPanel(m,anchor,stateRows){
  const initial=Math.max(0,choices.findIndex(x=>x.groups.length));
  const form=field("Tag and tag type in this survey group","earlier_tag",String(initial),choices.map((x,i)=>[String(i),x.tag+" · "+x.kind]));
  const select=form.querySelector("select"),view=node("div");
+ view.style.minWidth="0"; // Let the table scroll inside this grid child, not across the page.
  view.setAttribute("aria-live","polite");sec.append(form,view);
  const draw=()=>{
   const choice=choices[Number(select.value)];

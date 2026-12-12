@@ -4384,6 +4384,10 @@ try:
                 repeat=page.locator("#cah-earlier-tag-history")
                 repeat.get_by_label("Tag and tag type in this survey group").select_option(label="C0962 · standard")
                 assert repeat.locator("tbody a").all_text_contents()==["STNE11","93JH11","QAEB11"]
+                if width==390:
+                    history_viewport=repeat.locator(".table-scroll").evaluate("(el) => ({inner: el.clientWidth, content: el.scrollWidth, page: document.documentElement.scrollWidth})")
+                    assert 0 < history_viewport["inner"] < width and history_viewport["content"] > history_viewport["inner"], history_viewport
+                    assert history_viewport["page"] <= width + 1, history_viewport
                 earlier=[x for x in cahrows if (x[4],x[1],x[8],x[9],x[11])==("AZ","031300","C0962","standard","nonmemo_tag") and x[3] < repeat_anchor["date"]]
                 earlier.sort(key=lambda x:x[2]);earlier.sort(key=lambda x:x[3],reverse=True)
                 assert [x[0] for x in earlier]==[740,751,767]

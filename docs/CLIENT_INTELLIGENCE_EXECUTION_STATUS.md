@@ -2,7 +2,7 @@
 
 ## December 12 UTC — CAH earlier matching tag history candidate (isolated)
 
-The [FS-023 read-only candidate receipt](../research/qcor_cah_earlier_tag_history_candidate_20261212.json) verifies an earlier-tag history on the existing exact reported CAH survey using the unchanged 56,226 public rows. Same reported CCN, jurisdiction, tag and type only; exact older survey keys and row-level CSV retain distinct records on the same prior date. Local national and exact route checks pass; checkout/browser/production acceptance is not yet recorded. This candidate does not advance the owner's #650 exact-main private qualification or any source hold.
+The [FS-023 read-only candidate receipt](../research/qcor_cah_earlier_tag_history_candidate_20261212.json) verifies an earlier-tag history on the existing exact reported CAH survey using the unchanged 56,226 public rows. Same reported CCN, jurisdiction, tag and type only; exact older survey keys and row-level CSV retain distinct records on the same prior date. Local national and exact route checks pass. The [first checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49012929356) reached the 390px exact route and found document overflow. A scoped grid-child width correction is staged with a regression for internal scrolling and page width. Restored/production browser acceptance is not recorded. This candidate does not advance the owner's #650 exact-main private qualification or any source hold.
 
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 
