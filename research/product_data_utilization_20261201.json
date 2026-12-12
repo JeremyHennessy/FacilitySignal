@@ -9908,5 +9908,191 @@
     "new_public_admissions": 0,
     "main_changes": 0,
     "azure_writes": 0
+  },
+  "hospital_hcris_financial_field_semantics_and_cohort_bounds_20261212": {
+    "as_of": "2026-12-12",
+    "main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "source": "HCRIS FY2024 hospital report record and selected PUF, existing archived cohort",
+    "receipt_paths": [
+      "research/hcris_direct_measure_crosswalk_20261126.json",
+      "research/hcris_three_way_candidates_20261126.json",
+      "research/hcris_capacity_candidate_receipts_20261126.json"
+    ],
+    "original_jobs": [
+      {
+        "run": 45867832459,
+        "job": 140075235262,
+        "conclusion": "success"
+      },
+      {
+        "run": 45871859227,
+        "job": 140089017328,
+        "conclusion": "success"
+      }
+    ],
+    "pins": {
+      "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "puf_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+      "historical_dictionary_sha256": "40342bb506d4c39ad6a3306d188f414e97e683c8c7241aa5e0975bdc59c87b81"
+    },
+    "publisher_semantics": {
+      "dictionary_url": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+      "worksheet_url": "https://www.cms.gov/files/document/r22p240f.pdf",
+      "dictionary_visual_pages_zero_based": [
+        3,
+        8
+      ],
+      "worksheet_visual_pages_zero_based": [
+        31,
+        117
+      ],
+      "fresh_dictionary_byte_hash_verified": false,
+      "period_applicability_final": false
+    },
+    "report_key_intersection": 4339,
+    "eligible_hospital_reports": 3561,
+    "eligible_hospital_providers": 3508,
+    "fields": {
+      "Depreciation Cost": {
+        "coordinate": [
+          "A700003",
+          "00300",
+          "00900"
+        ],
+        "definition": "Reported total depreciation for buildings/fixtures and movable equipment combined, A-7 Part III line 3 column 9; includes relevant adjustments and allocated costs; not property value, capital expenditure, equipment inventory or replacement demand.",
+        "archive_puf_equal_decimal": 4205,
+        "archive_puf_missing_absent": 134,
+        "eligible_cohort_equal_decimal_bounds": [
+          3427,
+          3561
+        ],
+        "unit_status": "monetary_source_value_scale_not_qualified",
+        "stage": "archived_parity_and_semantic_review_not_admitted"
+      },
+      "Less Total Operating Expense": {
+        "coordinate": [
+          "G300000",
+          "00400",
+          "00100"
+        ],
+        "definition": "Hospital reported operating expense, G-3 line 4, from G-2 Part II line 43 on the January 2022 worksheet; not a maintenance-only expense.",
+        "archive_puf_equal_decimal": 4258,
+        "archive_puf_missing_absent": 81,
+        "eligible_cohort_equal_decimal_bounds": [
+          3480,
+          3561
+        ],
+        "unit_status": "monetary_source_value_scale_not_qualified",
+        "stage": "archived_parity_and_semantic_review_not_admitted"
+      },
+      "Net Income": {
+        "coordinate": [
+          "G300000",
+          "02900",
+          "00100"
+        ],
+        "definition": "Reported period net income or loss, G-3 line 29; includes other income and expenses, not operating margin or EBITDA.",
+        "archive_puf_equal_decimal": 4251,
+        "archive_puf_missing_absent": 88,
+        "eligible_cohort_equal_decimal_bounds": [
+          3473,
+          3561
+        ],
+        "unit_status": "monetary_source_value_scale_not_qualified",
+        "stage": "archived_parity_and_semantic_review_not_admitted"
+      },
+      "Net Patient Revenue": {
+        "coordinate": [
+          "G300000",
+          "00300",
+          "00100"
+        ],
+        "definition": "Reported G-3 line 3. Form dated January 2022 shows line 1 minus line 2; dictionary prose reverses subtraction order. Preserve direct reported value; no derivation until documented discrepancy and exact reporting-period applicability reviewed.",
+        "archive_puf_equal_decimal": 4128,
+        "archive_puf_missing_absent": 211,
+        "eligible_cohort_equal_decimal_bounds": [
+          3350,
+          3561
+        ],
+        "unit_status": "monetary_source_value_scale_not_qualified",
+        "stage": "archived_parity_and_semantic_review_not_admitted"
+      },
+      "Overhead Non-Salary Costs": {
+        "coordinate": [
+          "A000000",
+          "20000",
+          "00200"
+        ],
+        "definition": "Worksheet A line 200 column 2: total non-salary expense from accounting records/trial balance, not narrowly overhead, contracted services or maintenance.",
+        "archive_puf_equal_decimal": 4260,
+        "archive_puf_missing_absent": 79,
+        "eligible_cohort_equal_decimal_bounds": [
+          3482,
+          3561
+        ],
+        "unit_status": "monetary_source_value_scale_not_qualified",
+        "stage": "archived_parity_and_semantic_review_not_admitted"
+      },
+      "Total Costs": {
+        "coordinate": [
+          "C000001",
+          "20200",
+          "00300"
+        ],
+        "definition": "Reported total hospital costs, C Part I line 202 column 3; distinct worksheet basis from G-3 operating expense; no interchangeable labeling.",
+        "archive_puf_equal_decimal": 4260,
+        "archive_puf_missing_absent": 79,
+        "eligible_cohort_equal_decimal_bounds": [
+          3482,
+          3561
+        ],
+        "unit_status": "monetary_source_value_scale_not_qualified",
+        "stage": "archived_parity_and_semantic_review_not_admitted"
+      },
+      "Total Patient Revenue": {
+        "coordinate": [
+          "G300000",
+          "00100",
+          "00100"
+        ],
+        "definition": "Reported total patient revenue, G-3 line 1; not cash collected, net revenue or revenue of an individual building.",
+        "archive_puf_equal_decimal": 4126,
+        "archive_puf_missing_absent": 213,
+        "eligible_cohort_equal_decimal_bounds": [
+          3348,
+          3561
+        ],
+        "unit_status": "monetary_source_value_scale_not_qualified",
+        "stage": "archived_parity_and_semantic_review_not_admitted"
+      },
+      "Total Salaries From Worksheet A": {
+        "coordinate": [
+          "A000000",
+          "20000",
+          "00100"
+        ],
+        "definition": "Reported total salary expenses from accounting records/trial balance, A line 200 column 1; not staffing headcount or contractor expenditure.",
+        "archive_puf_equal_decimal": 4256,
+        "archive_puf_missing_absent": 83,
+        "eligible_cohort_equal_decimal_bounds": [
+          3478,
+          3561
+        ],
+        "unit_status": "monetary_source_value_scale_not_qualified",
+        "stage": "archived_parity_and_semantic_review_not_admitted"
+      }
+    },
+    "all_eight_equal_decimal_cohort_bounds": [
+      2593,
+      3561
+    ],
+    "bounds_method": "Eligible report keys are a subset of the pinned report-key intersection. For each field at most its entire intersection missing count can fall in the eligible cohort. Across fields, union bound on missing occurrences; not measured exact complete-case count. Equal decimal includes any signed/zero values, not necessarily positive.",
+    "monetary_scale_qualified": false,
+    "facility_financial_attribution": false,
+    "public_serving": false,
+    "native_accepted": false,
+    "new_publisher_data_downloads": 0,
+    "azure_writes": 0,
+    "next": "After reserved SNF workflow, restore exact existing hospital archive and selected PUF on authorized runner, join exact three-way cohort, verify units and form-period scope, actual signed/missing states and exact report-level values; do not acquire again or infer property relationships. Keep public admission separate."
   }
 }
