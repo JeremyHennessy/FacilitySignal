@@ -153,6 +153,10 @@ def verify_hospital_notice_journey(browser,width):
             "narrow_pointer_source_visible":width==390,"mixed_provider_export_checked":mixed_exact}
 
 
+def exact_hpt_action_href(state,row,edition):
+    return "#hpt-enforcement?"+urlencode({"state":state,"case":row[2],"ordinal":row[0],"edition":edition})
+
+
 def check_hospital_hpt_brief(rows,state,ccn):
     """Parse exact published action rows independently of the browser brief."""
     folder=ROOT/"web/cms-hpt-enforcement"
@@ -202,7 +206,8 @@ def check_hospital_hpt_brief(rows,state,ccn):
     if records is not None and valid_dates:
         latest=next(x for x in actual if x["metric"]==latest_label)
         assert latest["source_reference"]==f"source_ordinal:{valid_dates[0][0]};case_id:{valid_dates[0][2]}"
-        assert latest["facilitysignal_url"].endswith("#hpt-enforcement?"+urlencode({"state":state,"case":valid_dates[0][2]}))
+        expected_href=exact_hpt_action_href(state,valid_dates[0],manifest["source"]["source_sha256"])
+        assert latest["facilitysignal_url"].endswith(expected_href),(state,ccn,latest["facilitysignal_url"],expected_href)
     return expected
 
 def verified_revalidated_asset(response,url,expected,*,warm,cold_verified,cdp,events,extras):
@@ -651,7 +656,7 @@ try:
         hpt_by_ordinal={r[0]:(st,r) for st,rows0 in hptstates.items() for r in rows0}
         assert len(hpt_by_ordinal)==13355
         def exact_hpt(st,r):
-            return "#hpt-enforcement?"+urlencode({"state":st,"case":r[2],"ordinal":r[0],"edition":hpt_exact_edition})
+            return exact_hpt_action_href(st,r,hpt_exact_edition)
         cmp_exact={}
         for raw,j,ref in cmp_refs:
             if not ref[2]:continue
@@ -1912,9 +1917,13 @@ try:
                                 capture("hospital-price-transparency-evidence-brief")
                                 evidence=hpt_region.get_by_role("link",name="Open source_ordinal:6806;case_id:1388",exact=True)
                                 evidence.focus();page.keyboard.press("Enter");ready("hpt-enforcement")
-                                assert page.url.endswith("#hpt-enforcement?state=AL&case=1388")
+                                exact_row=next(r for r in hptstates["AL"] if r[0]==6806)
+                                assert exact_row[2]=="1388" and exact_row[13]==[["hospital","AL","010138"]]
+                                assert page.url==BASE+exact_hpt("AL",exact_row)
                                 page.locator('#hpt-enforcement-history[data-ready="true"]').wait_for()
-                                expect(page.locator("#hpt-enforcement-results").get_by_text("6806",exact=True)).to_be_visible()
+                                focused_rows=page.locator("#hpt-enforcement-results tbody tr")
+                                expect(focused_rows).to_have_count(1)
+                                expect(focused_rows.locator("td").first).to_have_text("6806")
                                 page.go_back();ready("hospital-brief");assert page.url==brief_url
                             elif hpt_ccn=="010079":
                                 assert expected["Most recent qualified historical action date"]==("date_not_reported","")
