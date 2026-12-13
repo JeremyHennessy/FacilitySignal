@@ -3122,5 +3122,85 @@
     "publisher_downloads": 0,
     "limits": "Repository retained reduced projection integrity only; no fresh private archive replay, original publisher restoration, richer private admission, cross-batch provider comparison or native browser acceptance. Specific workflow runs URL rejected by connector; repository-wide event-filtered runs query returned zero.",
     "next": "Preserve exact financial release slot and existing owner dispatch handoff. Reuse qualified PRTF projection for native event navigation after reserved financial gate; separately establish richer edition authority and association."
+  },
+  "prtf_alternate_historical_publisher_workbook_discovery_20261213": {
+    "as_of": "2026-12-13",
+    "stage": "DISCOVERED_DISTINCT_PUBLISHER_HISTORICAL_WORKBOOK_LINK_BYTES_UNVERIFIED_PRIVATE_HOLD",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_checkpoint": "225e5db3dae5092c987400788789d08cecd21f97",
+    "prior_register_blob": "0353af07a1621db80a977e41aecce7a5d5e0baaf",
+    "source_id": "FS-029",
+    "publisher_listing": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/psychiatric-residential-treatment-facility-providers",
+    "publisher_title": "Psychiatric Residential Treatment Facilities – 2567 Full Text Statement of Deficiencies for CY 2016-2023Q2 (XLSX)",
+    "publisher_link": "https://www.cms.gov/files/document/psychiatric-residential-treatment-facilities-2567-full-text-statement-deficiencies-cy-2016-2023q2.xlsx",
+    "period_label": "CY 2016–2023Q2 (publisher title, not verified row coverage)",
+    "retrieval": "Followed exact numbered publisher link; web retrieval returned inaccessible, without HTTP status or file bytes. Not evidence of denial or withdrawal; no repeated request.",
+    "existing_edition_evidence": {
+      "reduced": {
+        "source_sha256": "a82e78cb58b6e94099190e353dfd7cf2405cf3f204d738eb3acdbc77e304ae9b",
+        "observations": 3458,
+        "receipt_run": 45848914611,
+        "observed_dates": [
+          "2018-01-05",
+          "2026-10-01"
+        ]
+      },
+      "richer_private": {
+        "source_sha256": "b24915e23a743d130b1c0f315e949c8dd2f62b1d6f352e4c43f246505d8a8ba4",
+        "observations": 3467,
+        "archive_receipt_blob": "525963b55f16c0329698ef1f12c141a746dec12e",
+        "stage": "VERIFIED_PRIVATE_33_PACK_HELD"
+      },
+      "interpretation": "Different publisher title and temporal scope; older workbook could contain earlier historical observations but neither row coverage nor overlap is established. Do not identify it with either previously pinned QCOR edition or sum counts."
+    },
+    "inventory_search": {
+      "method": "Parsed complete five pinned main JSON documents; case-insensitive exact filename or 2016-2023Q2 period expression search; zero matches in each. Existing FS-029 references identify reduced source only.",
+      "inventories": [
+        {
+          "path": "research/azure_archive_inventory_20261126.json",
+          "blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+          "exact_matches": 0
+        },
+        {
+          "path": "docs/storage_coverage_reconciliation_20261126.json",
+          "blob": "f5d0c3cc1e117c39e5de4635b2809bcf527cff8f",
+          "exact_matches": 0
+        },
+        {
+          "path": "research/product_data_utilization_20261201.json",
+          "blob": "3daa9b4bc184f99204df4a0fcacb3b1f2001ac4b",
+          "exact_matches": 0
+        },
+        {
+          "path": "research/facilitysignal_source_register_v0.2.json",
+          "blob": "8c76068a0030cf713e03a77f07504ef4993544db",
+          "exact_matches": 0
+        },
+        {
+          "path": "research/private_source_register_receipt_map_20261126.json",
+          "blob": "9adb7b3dc4e3c0976bea3488c90aae07b6eb16de",
+          "exact_matches": 0
+        }
+      ],
+      "limit": "Historical repository metadata, not fresh Azure listing or proof of absence."
+    },
+    "qcor_scope": {
+      "report": "https://qcor.cms.gov/PRTF_2567_Reports",
+      "report_index": "https://qcor.cms.gov/PRTFs",
+      "finding": "Live report defaults to deficiency-bearing surveys, permits all surveys and supplies a separate XLSX extract. Report index limits provider/count applicability to CASPER survey-record subset. Neither statement determines historic event conducting authority or workbook coverage."
+    },
+    "next": "Check authorized current immutable archive metadata by exact publisher URL and basename; if not retained, qualify one bounded authorized ordinary-network acquisition of the listed historical workbook, privately inspect exact workbook hash, sheet/member inventory, period, event authority and field-specific reuse. Do not retain raw narrative or resident identifiers. Compare source-key/date/ordinal and exact occurrence multiplicity only after pinning edition; preserve unknown authority. ICF-IID/ASC remain ahead of this PRTF historical follow-up for new held-family work.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "publisher_archive_bytes_downloaded": 0,
+    "azure_writes": 0,
+    "public_promotion": false,
+    "limits": "Link and historical inventory evidence only. No workbook inspection, fresh private readback, event admission, native or actual acceptance."
   }
 }
