@@ -2106,9 +2106,35 @@ try:
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical iQIES dialysis services",exact=True))
             assert section.get_by_text("Continued home peritoneal dialysis",exact=True).count()==1
             assert section.get_by_text("Continued home peritoneal dialysis",exact=True).locator("..").locator("dd").inner_text()=="Reported yes"
+            directory_file=ROOT/"web/public-directory/dialysis.json"
+            base_file=ROOT/"web/dialysis-service-evidence.json"
+            home_file=ROOT/"web/dialysis-home-pd-evidence.json"
+            base_pack=json.loads(base_file.read_text())
+            def exact_dialysis_download(provider, pd_missing=False):
+                button=section.get_by_role("button",name="Download exact iQIES evidence",exact=True)
+                with page.expect_download() as event: button.click()
+                filename="facilitysignal-dialysis-iqies-"+provider["state"]+"-"+provider["ccn"]+".csv"
+                assert event.value.suggested_filename==filename
+                with open(event.value.path(),newline="",encoding="utf-8") as fd: exact_rows=list(csv.DictReader(fd))
+                fields=["dlys_stn_cnt","hmdlys_srvc_sw","prtnl_dlys_srvc_sw","home_trng_sprt_only_srvc_sw","sp_home_trng_sprt_pd_sw"]
+                assert [x["Observation field"] for x in exact_rows]==fields and len(exact_rows)==5
+                ccn=provider["ccn"]
+                for idx,x in enumerate(exact_rows):
+                    field=fields[idx];home=idx==4
+                    status=("unavailable" if pd_missing else pd[ccn]) if home else base_pack["records"][ccn][field]["state"]
+                    value=str(base_pack["records"][ccn][field]["count"]) if status=="reported_count" else {"reported_yes":"yes","reported_no":"no"}.get(status,"")
+                    payload="" if home and pd_missing else hashlib.sha256((home_file if home else base_file).read_bytes()).hexdigest()
+                    assert (x["Provider category"],x["Reported jurisdiction"],x["CCN"],x["Provider"])==("dialysis",provider["state"],ccn,provider["name"])
+                    assert (x["Directory release"],x["Directory SHA-256"])==("2026-10-28",hashlib.sha256(directory_file.read_bytes()).hexdigest())
+                    assert (x["Source period"],x["Source SHA-256"],x["Dictionary SHA-256"],x["Public evidence payload SHA-256"])==(base_pack["period"],base_pack["source_sha256"],base_pack["dictionary_sha256"],payload)
+                    assert (x["Evidence state"],x["Reported value"])==(status,value)
+            if width in (390,1440):
+                exact_dialysis_download(r)
+                capture("dialysis-dossier-evidence-export")
             page.route("**/web/dialysis-home-pd-evidence.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("facility")
             assert section.get_by_text("Source unavailable",exact=True).count()==1
+            if width in (390,1440): exact_dialysis_download(r,pd_missing=True)
             page.goto(BASE+"#dialysis-services?field=sp_home_trng_sprt_pd_sw&value=reported_yes");ready("error")
             page.unroute("**/web/dialysis-home-pd-evidence.json?*")
             page.reload();ready("dialysis-services")

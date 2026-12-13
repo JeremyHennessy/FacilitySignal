@@ -483,11 +483,23 @@ function dialysisValue(data,r,field){
  return data.by.get(r.ccn)[field]
 }
 function dialysisDisplay(v){return v.state==="reported_count"?n(v.count):dialysisLabels[v.state]}
+function dialysisDossierEvidenceRows(data,r){
+ const d=sourcePins.dialysis,pin=dialysisPin;
+ const record=r?.source==="dialysis"&&r.release===d[1]
+  ?data.rows.find(x=>x.source==="dialysis"&&x.state===r.state&&x.ccn===r.ccn&&x.release===r.release):null;
+ need(record,"Exact dialysis provider identity not verified");
+ return [["Provider category","Reported jurisdiction","CCN","Provider","Directory release","Directory SHA-256","CMS source","Source period","Source SHA-256","Dictionary SHA-256","Public evidence payload SHA-256","Observation field","Evidence state","Reported value"],
+  ...dialysisFieldKeys.map(f=>{
+   const v=dialysisValue(data,record,f),payload=f===pdField?(data.pd?pin.pd:""):pin.payload;
+   return [record.source,record.state,record.ccn,record.name,record.release,d[3],"CMS iQIES Provider of Services",pin.period,pin.source,pin.dictionary,payload,f,v.state,
+    v.state==="reported_count"?v.count:v.state==="reported_yes"?"yes":v.state==="reported_no"?"no":""];
+  })];
+}
 async function appendDialysisEvidence(grid,r,signal,epoch){
  if(r.source!=="dialysis")return;
  const sec=panel("Historical iQIES dialysis services",node("p","loading","Checking qualified Q3 2026 observations…"));grid.append(sec);
  try{const data=await dialysisServices(signal);if(epoch!==serial)return;
-  sec.replaceChildren(node("h2",null,"Historical iQIES dialysis services"),facts(dialysisFieldKeys.map(f=>[dialysisServiceFields[f],dialysisDisplay(dialysisValue(data,r,f))])),node("p","small","Q3 2026 iQIES: a separate corroborated cohort. Historical approved station counts are not the Care Compare directory capacity measure; service flags do not establish current operation."),link("Research dialysis services",route("dialysis-services",{state:r.state})));
+  sec.replaceChildren(node("h2",null,"Historical iQIES dialysis services"),facts(dialysisFieldKeys.map(f=>[dialysisServiceFields[f],dialysisDisplay(dialysisValue(data,r,f))])),node("p","small","Q3 2026 iQIES: a separate corroborated cohort. Historical approved station counts are not the Care Compare directory capacity measure; service flags do not establish current operation."),add(controls(),button("Download exact iQIES evidence",()=>csv("facilitysignal-dialysis-iqies-"+r.state+"-"+r.ccn+".csv",dialysisDossierEvidenceRows(data,r)),"secondary"),link("Research dialysis services",route("dialysis-services",{state:r.state}))));
  }catch(e){if(epoch!==serial)return;sec.replaceChildren(node("h2",null,"Historical iQIES dialysis services"),node("p","notice","Qualified iQIES evidence unavailable; no service value inferred."))}
 }
 async function dialysisResearch(p,signal,epoch){
