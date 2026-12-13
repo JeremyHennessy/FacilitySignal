@@ -3042,8 +3042,8 @@
     "publisher_downloads": 0,
     "limits": "Independent payload SHA256, original source restoration, richer edition authority/registry association and actual native exact-event acceptance pending.",
     "next": "Keep exact financial release reserved; after financial gate reuse existing shared exact event workflow, preserving source edition and ordinal; verify payload hashes independently and qualify richer edition separately."
-  }
-  ,"prtf_reduced_payload_sha256_replay_20261213": {
+  },
+  "prtf_reduced_payload_sha256_replay_20261213": {
     "as_of": "2026-12-13",
     "stage": "EXISTING_ADMITTED_REDUCED_PRTF_PAYLOAD_SHA256_VERIFIED_NATIVE_EXACT_EVENT_PENDING",
     "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
@@ -3368,5 +3368,551 @@
     "new_public_admitted_observations": 0,
     "azure_writes": 0,
     "public_promotion": false
+  },
+  "icf_reduced_full_population_suffix_collision_closure_20261213": {
+    "as_of": "2026-12-13",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "ADMITTED_REDUCED_FULL_POPULATION_IDENTIFIER_COUNTERFACTUAL_VERIFIED_PRIVATE_HOLD_UNCHANGED",
+    "projection_ref": "c644f53b13dd031f4b7698c47ed5f31c5d122f4f",
+    "manifest_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "source_sha256": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda",
+    "scope": "24 newly examined shards 00–23 plus previous pinned 24–31 suffix receipt, not richer private edition. Provider sums reconciled to manifest and prior independent all-shard oracle; no fresh global uniqueness or SHA256 replay.",
+    "method": "Fetch exact pinned ASCII shards, check manifest identity and byte length and row/provider count. For each provider collect distinct tuple [event,date], [prefix,date] and prefix, removing only recognized suffix with /^([A-Z0-9]+)-([HL])([1-9]\\d*)$/. Count H/L and visit-number suffix shapes, and provider prefixes with both types or multiple visit numbers within a type; sum per-provider losses. Previously tested 24–31 reused unchanged. Shard 13 transient connector error corrected by successful same-ref retry.",
+    "columns": [
+      "rows",
+      "providers",
+      "groups",
+      "lossPrefixDate",
+      "lossPrefix",
+      "bothHL",
+      "multiVisit",
+      "legacy",
+      "H1",
+      "Hrevisit",
+      "L1",
+      "Lrevisit",
+      "other"
+    ],
+    "shards_00_23": [
+      {
+        "shard": "FS-031-00",
+        "blob": "f560a187900240a5079e714028d7319af54c5fdc",
+        "values": [
+          5050,
+          76,
+          1514,
+          3,
+          13,
+          13,
+          0,
+          4875,
+          103,
+          0,
+          72,
+          0,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-01",
+        "blob": "1ac6dba136abc6551e81ad56fd0b2d7db97f4c4c",
+        "values": [
+          7354,
+          107,
+          2343,
+          3,
+          19,
+          19,
+          0,
+          7015,
+          236,
+          0,
+          102,
+          1,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-02",
+        "blob": "bb195f6342ae761953f15dfe8eda855cbd916269",
+        "values": [
+          10698,
+          142,
+          3182,
+          10,
+          36,
+          34,
+          2,
+          10184,
+          336,
+          3,
+          172,
+          3,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-03",
+        "blob": "91ad4cd73a0b7a70ce0de5d0ebdd98c3b1795d82",
+        "values": [
+          11463,
+          171,
+          3516,
+          7,
+          27,
+          27,
+          0,
+          11021,
+          291,
+          4,
+          144,
+          3,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-04",
+        "blob": "2dde68d34d1d53dd2b7d78ac7fa86b88b01d24ef",
+        "values": [
+          16033,
+          234,
+          4537,
+          7,
+          48,
+          48,
+          0,
+          15411,
+          353,
+          2,
+          267,
+          0,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-05",
+        "blob": "d914b134f3e3113319a508370290eeab9a6658aa",
+        "values": [
+          16512,
+          263,
+          4686,
+          7,
+          50,
+          48,
+          2,
+          15866,
+          424,
+          5,
+          215,
+          2,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-06",
+        "blob": "bb8d917447009b3e9e67b675f49b201ea99f7bf5",
+        "values": [
+          20627,
+          322,
+          5875,
+          8,
+          62,
+          62,
+          0,
+          19888,
+          446,
+          5,
+          284,
+          4,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-07",
+        "blob": "a471737d566d5c9766bd795f91d123de627f2c5b",
+        "values": [
+          22433,
+          353,
+          6568,
+          13,
+          82,
+          78,
+          4,
+          21377,
+          687,
+          8,
+          355,
+          6,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-08",
+        "blob": "b965a0d78d8103a71fb990be6de19bc838fb17c7",
+        "values": [
+          25998,
+          407,
+          7461,
+          14,
+          87,
+          86,
+          1,
+          24999,
+          609,
+          8,
+          377,
+          5,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-09",
+        "blob": "6928bf5f27f22b3647f2c7437f2a6c05c6c5a57e",
+        "values": [
+          24235,
+          418,
+          7039,
+          17,
+          98,
+          94,
+          4,
+          23330,
+          532,
+          9,
+          357,
+          7,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-10",
+        "blob": "869db3d185d0ba154b35a0f79df8823115747a25",
+        "values": [
+          30165,
+          462,
+          8495,
+          12,
+          119,
+          115,
+          4,
+          28730,
+          898,
+          10,
+          517,
+          10,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-11",
+        "blob": "e3ad679a3e577d40496eb52ab230b7f9486040d2",
+        "values": [
+          27282,
+          454,
+          7935,
+          9,
+          108,
+          105,
+          3,
+          26074,
+          725,
+          12,
+          468,
+          3,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-12",
+        "blob": "8f2603a8d956a749e032454c186ecc407db37ec1",
+        "values": [
+          26092,
+          438,
+          7557,
+          15,
+          103,
+          100,
+          3,
+          24975,
+          684,
+          9,
+          420,
+          4,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-13",
+        "blob": "a07ac4e0bbf34465c69362e5dca6caefe0c13efe",
+        "values": [
+          25103,
+          420,
+          7661,
+          11,
+          98,
+          96,
+          2,
+          24092,
+          661,
+          6,
+          339,
+          5,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-14",
+        "blob": "d24d5fc2ec01ca2de3b59a2e08fa501748c52635",
+        "values": [
+          21731,
+          360,
+          6595,
+          14,
+          102,
+          98,
+          4,
+          20660,
+          703,
+          5,
+          360,
+          3,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-15",
+        "blob": "9065b145fbfcd05d12cd37a25461786956c821f3",
+        "values": [
+          18862,
+          332,
+          5630,
+          6,
+          74,
+          73,
+          1,
+          18063,
+          521,
+          2,
+          270,
+          6,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-16",
+        "blob": "b0c4422601bda38d250dc94bf98095273f8710ee",
+        "values": [
+          16484,
+          284,
+          4714,
+          10,
+          70,
+          66,
+          4,
+          15741,
+          485,
+          9,
+          246,
+          3,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-17",
+        "blob": "e7a87ccd5e31d603d7e1c5cfbf78ab74282ef94a",
+        "values": [
+          13301,
+          237,
+          4115,
+          13,
+          79,
+          78,
+          1,
+          12601,
+          429,
+          2,
+          262,
+          7,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-18",
+        "blob": "dc0a18a0a0c3741594b6e1715512bef6911fdf23",
+        "values": [
+          10736,
+          187,
+          3124,
+          9,
+          51,
+          51,
+          0,
+          10212,
+          346,
+          1,
+          175,
+          2,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-19",
+        "blob": "25c47b335e79e9ad12748b26148f5e3ab59e6358",
+        "values": [
+          8883,
+          147,
+          2512,
+          2,
+          35,
+          35,
+          0,
+          8537,
+          217,
+          4,
+          123,
+          2,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-20",
+        "blob": "15f44ee56676ba3bc4117544e60e5f6c4931a47f",
+        "values": [
+          6112,
+          103,
+          1800,
+          3,
+          21,
+          21,
+          0,
+          5836,
+          190,
+          2,
+          84,
+          0,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-21",
+        "blob": "1b5b511980b1783a40c134b118d897cc53f6fe22",
+        "values": [
+          4859,
+          74,
+          1346,
+          4,
+          19,
+          19,
+          0,
+          4618,
+          161,
+          2,
+          76,
+          2,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-22",
+        "blob": "afc39594fbee3ee001c1b32b7fda1e57d4f7e1a5",
+        "values": [
+          2728,
+          45,
+          795,
+          0,
+          14,
+          14,
+          0,
+          2569,
+          106,
+          0,
+          53,
+          0,
+          0
+        ]
+      },
+      {
+        "shard": "FS-031-23",
+        "blob": "ba779a84e2ec994713759a016672223a7d18f2b7",
+        "values": [
+          2068,
+          31,
+          703,
+          1,
+          11,
+          11,
+          0,
+          1946,
+          75,
+          0,
+          43,
+          4,
+          0
+        ]
+      }
+    ],
+    "reused_shards_24_31": {
+      "register_key": "icf_reduced_event_identifier_suffix_collision_replay_20261213",
+      "values": [
+        10503,
+        172,
+        3331,
+        10,
+        43,
+        43,
+        0,
+        9952,
+        331,
+        2,
+        215,
+        3,
+        0
+      ]
+    },
+    "totals": {
+      "rows": 385312,
+      "providers": 6239,
+      "groups": 113034,
+      "lossPrefixDate": 208,
+      "lossPrefix": 1469,
+      "bothHL": 1434,
+      "multiVisit": 35,
+      "legacy": 368572,
+      "H1": 10549,
+      "Hrevisit": 110,
+      "L1": 5996,
+      "Lrevisit": 85,
+      "other": 0
+    },
+    "interpretation": "Loss counts are counterfactual reductions in distinct reported groups, not individual confirmed inspection events or actual live defect. Suffix shape alone does not establish conducting authority, explicit H/L linkage, correction status or current compliance.",
+    "candidate": {
+      "pr": 672,
+      "head": "4c393d4f3f6a1895d02712e0455efee15828d1f0",
+      "standalone_fix": "Existing candidate owner repaired stale fake table and reports full standalone replay; no independent repetition here.",
+      "general": {
+        "run": 49153108742,
+        "status": "success"
+      },
+      "checkout": {
+        "run": 49153108727,
+        "status": "in_progress"
+      },
+      "restored": {
+        "run": 49153108726,
+        "status": "in_progress"
+      },
+      "acceptance": "No promotion; require exact corrected candidate qualification and reserved financial release."
+    },
+    "release": {
+      "guard": 48865416757,
+      "jobs": "qualify/prepare/deploy/live success",
+      "exact_main_dispatch_runs": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "public_promotion": false,
+    "next": "Use exact identifier/date/edition/provider contract for native selection/export; require corrected candidate browser evidence, then coordinate financial slot and ASC shared route overlap. Continue event-level conducting authority and private field-use qualification; no new admission."
   }
 }
