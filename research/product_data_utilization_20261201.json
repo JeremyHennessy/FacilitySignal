@@ -10211,4 +10211,87 @@
     "new_public_admissions": 0,
     "azure_writes": 0
   }
+,
+  "hospital_hcris_report_revision_and_edition_contract_20261212": {
+    "as_of": "2026-12-12",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "dd11215a8894898d890d54105166d161f44959d6",
+    "stage": "PUBLISHER_REPORT_STATUS_AND_EDITION_IDENTITY_CONTRACT_RECONCILED_WITH_PINNED_AGGREGATES_NOT_ADMITTED",
+    "publisher": {
+      "form": "CMS-2552-10",
+      "manual": "https://www.cms.gov/files/document/r22p240i.pdf",
+      "transmittal": 22,
+      "visual_pages_zero_based": [
+        0,
+        2,
+        30
+      ],
+      "printed_status_page": "40-26",
+      "status_codes": {
+        "1": "As submitted",
+        "2": "Settled without audit",
+        "3": "Settled with audit",
+        "4": "Reopened",
+        "5": "Amended"
+      },
+      "report_scope_codes": {
+        "F": "Full",
+        "L": "Low Medicare utilization",
+        "N": "No Medicare utilization"
+      },
+      "effective_date": "Revised electronic specifications apply to periods beginning on or after 2023-10-01; exact applicability of each field and every retained report still needs replay.",
+      "raw_release_policy_url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/hospital-2552-2010-form",
+      "raw_release_policy": "CMS describes selecting highest status for each reporting year; later reopened reports can replace settled ones. Do not equate final report flag with settled status or rank numeric codes as chronological versions.",
+      "puf_methodology_url": "https://data.cms.gov/resources/hospital-provider-cost-report-methodology",
+      "puf_snapshot_as_of": "2026-09-18",
+      "puf_snapshot_scope": "Current publisher methodology, not independently byte-bound to retained PUF; do not assign cutoff to archived edition without receipt."
+    },
+    "receipt_pins": {
+      "crosswalk_blob": "7dba1fe969c1e0b7d9e82345175dd8e65c4bc3a7",
+      "three_way_blob": "bddd4c5fa098d940f48757443ce7fc8417e0adc6",
+      "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "puf_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+      "original_runs": [
+        45867832459,
+        45871859227
+      ]
+    },
+    "counts": {
+      "archive_report_keys": 6113,
+      "puf_report_keys": 6109,
+      "matched_report_keys": 4339,
+      "archive_only": 1774,
+      "puf_only": 1770,
+      "union_report_keys": 7883,
+      "nonmatching_report_keys": 3544,
+      "matched_but_excluded": 778,
+      "eligible_reports": 3561,
+      "eligible_provider_candidates": 3508,
+      "report_count_minus_provider_count": 53,
+      "period_begin_end_matched": 4339,
+      "duplicate_period_pairs": 0,
+      "overlap_period_pairs": 0
+    },
+    "checks": {
+      "archive_partition": true,
+      "puf_partition": true,
+      "matched_partition": true,
+      "pins": true,
+      "intersection": true,
+      "period_equal": true,
+      "nonconflicting": true
+    },
+    "contract": "Keep form/subsystem + pinned source edition + exact report record number as provenance identity; preserve exact CCN, state and begin/end period separately for reviewed cross-edition candidate matching. Never merge unmatched keys by CCN alone, infer a revision/deletion from nonintersection, select by largest report number or sum alternate filings. Preserve source status, scope, receipt date, amendment/reopen count and NPR if individually qualified; unknown remains unknown. No signer data. A new filing, changed status, period collision or changed value requires explicit comparison/requalification; stable bookmarks must remain bound to original edition.",
+    "limits": [
+      "Status and scope definitions verified from publisher document, not actual row-level status/scope counts.",
+      "3544 nonmatching report keys are a symmetric difference, not 3544 distinct providers or confirmed revisions. Snapshot timing/status selection are possible explanations, not proven causes.",
+      "No fresh archive restore, source byte rehash, exact period applicability, monetary scale or public admission."
+    ],
+    "next": "After reserved SNF gate, on authorized restored runner classify unmatched report keys by exact typed CCN/state/period and report status, preserving one-to-many and conflicts; compare status/scope and source values without assuming replacement, derive exact change counts and pin both editions. Replay sign/unit/period checks for eligible cohort before native admission.",
+    "public_serving": false,
+    "native_accepted": false,
+    "new_public_admissions": 0,
+    "azure_writes": 0,
+    "new_publisher_dataset_downloads": 0
+  }
 }
