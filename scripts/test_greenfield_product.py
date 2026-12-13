@@ -662,6 +662,7 @@ try:
                 if sid in extfixtures:break
         assert len(extfixtures)==10
         extension_qcor_checks=[]
+        dialysis_exact_dossier_checks=[]
         pnroot=ROOT/"web/cms-public-certification-notices"
         pnraw=(pnroot/"manifest.json").read_bytes()
         assert hashlib.sha256(pnraw).hexdigest()=="ba5a4841dd413564b90a82e3d41377dd16b889e58a75dfcb7430803a47ee5b9a"
@@ -2101,14 +2102,59 @@ try:
             pd=json.loads((ROOT/"web/dialysis-home-pd-evidence.json").read_text())["records"]
             assert {r["CCN"] for r in exported}=={k for k,v in pd.items() if v=="reported_yes"}
             assert all(r["Continued home peritoneal dialysis evidence"]=="Reported yes" and r["iQIES period"]=="2026-07-01/2026-09-30" for r in exported)
-            r=next(r for r in json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"] if pd.get(r["ccn"])=="reported_yes")
+            r=next(r for r in json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"] if (r["state"],r["ccn"])==("AL","012306") and pd.get(r["ccn"])=="reported_yes")
             page.goto(BASE+"#facility?source=dialysis&state="+r["state"]+"&ccn="+r["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical iQIES dialysis services",exact=True))
             assert section.get_by_text("Continued home peritoneal dialysis",exact=True).count()==1
             assert section.get_by_text("Continued home peritoneal dialysis",exact=True).locator("..").locator("dd").inner_text()=="Reported yes"
+            directory_file=ROOT/"web/public-directory/dialysis.json"
+            base_file=ROOT/"web/dialysis-service-evidence.json"
+            home_file=ROOT/"web/dialysis-home-pd-evidence.json"
+            base_pack=json.loads(base_file.read_text())
+            def exact_dialysis_download(provider, pd_missing=False):
+                button=section.get_by_role("button",name="Download exact iQIES evidence",exact=True)
+                with page.expect_download() as event: button.click()
+                filename="facilitysignal-dialysis-iqies-"+provider["state"]+"-"+provider["ccn"]+".csv"
+                assert event.value.suggested_filename==filename
+                with open(event.value.path(),newline="",encoding="utf-8") as fd: exact_rows=list(csv.DictReader(fd))
+                fields=["dlys_stn_cnt","hmdlys_srvc_sw","prtnl_dlys_srvc_sw","home_trng_sprt_only_srvc_sw","sp_home_trng_sprt_pd_sw"]
+                assert [x["Observation field"] for x in exact_rows]==fields and len(exact_rows)==5
+                ccn=provider["ccn"]
+                for idx,x in enumerate(exact_rows):
+                    field=fields[idx];home=idx==4
+                    status=("unavailable" if pd_missing else pd[ccn]) if home else base_pack["records"][ccn][field]["state"]
+                    value=str(base_pack["records"][ccn][field]["count"]) if status=="reported_count" else {"reported_yes":"yes","reported_no":"no"}.get(status,"")
+                    payload="" if home and pd_missing else hashlib.sha256((home_file if home else base_file).read_bytes()).hexdigest()
+                    assert (x["Provider category"],x["Reported jurisdiction"],x["CCN"],x["Provider"])==("dialysis",provider["state"],ccn,provider["name"])
+                    assert (x["Directory release"],x["Directory SHA-256"])==("2026-10-28",hashlib.sha256(directory_file.read_bytes()).hexdigest())
+                    assert (x["Source period"],x["Source SHA-256"],x["Dictionary SHA-256"],x["Public evidence payload SHA-256"])==(base_pack["period"],base_pack["source_sha256"],base_pack["dictionary_sha256"],payload)
+                    assert (x["Evidence state"],x["Reported value"])==(status,value)
+            assert (r["state"], r["ccn"])==("AL","012306")
+            exact_dialysis_download(r)
+            if width in (390,1440): capture("dialysis-dossier-evidence-export")
             page.route("**/web/dialysis-home-pd-evidence.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("facility")
             assert section.get_by_text("Source unavailable",exact=True).count()==1
+            exact_dialysis_download(r,pd_missing=True)
+            base_pack_refused=None
+            if width in (390,1440):
+                base_bad="**/web/dialysis-service-evidence.json?*"
+                base_intercepts=[]
+                def corrupt_dialysis_base(route):
+                    base_intercepts.append(route.request.url)
+                    route.fulfill(status=200,body="{}")
+                page.route(base_bad,corrupt_dialysis_base)
+                page.reload();ready("facility")
+                refusal=page.get_by_text("Qualified iQIES evidence unavailable; no service value inferred.",exact=True)
+                refusal.wait_for(state="visible")
+                assert base_intercepts
+                assert page.get_by_role("button",name="Download exact iQIES evidence",exact=True).count()==0
+                page.unroute(base_bad)
+                page.reload();ready("facility")
+                assert section.get_by_text("Source unavailable",exact=True).count()==1
+                base_pack_refused=True
+            dialysis_exact_dossier_checks.append({"width":width,"provider":["dialysis","AL","012306"],
+                "exact_csv_rows":5,"directory_and_source_hashes":True,"partial_pd_failure":True,"base_pack_refused":base_pack_refused})
             page.goto(BASE+"#dialysis-services?field=sp_home_trng_sprt_pd_sw&value=reported_yes");ready("error")
             page.unroute("**/web/dialysis-home-pd-evidence.json?*")
             page.reload();ready("dialysis-services")
@@ -4955,6 +5001,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
