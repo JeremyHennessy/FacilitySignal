@@ -3737,15 +3737,28 @@ try:
                 expect(exact.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
                 assert exact.locator("tbody tr").count()==expected_size
                 group_table=exact.locator(".icf-exact-rows .table-scroll")
-                expect(group_table.get_by_role("columnheader",name="Source row",exact=True)).to_be_visible()
-                expect(group_table.get_by_role("columnheader",name="Retained row kind",exact=True)).to_be_visible()
+                # Read DOM before the role assertion, to distinguish a missing wrapper, hidden header, and a broken accessible name.
+                sizing=exact.evaluate("""sec=>{
+                  const box=sec.querySelector('.icf-exact-rows .table-scroll');
+                  return {script:[...document.scripts].map(s=>s.getAttribute('src')).find(s=>s?.startsWith("product.js")),
+                    width:document.documentElement.clientWidth, box:box&&[box.clientWidth,box.scrollWidth],
+                    headers:box?[...box.querySelectorAll('thead th')].map(th=>[th.textContent,th.scope,getComputedStyle(th).display]):[]};
+                }""")
+                print("ICF_EXACT_TABLE_LAYOUT "+json.dumps({"requested_width":width,"source_id":iccn,**sizing}),flush=True)
+                if width in (390,1440) and iccn=="10G087":
+                    page.screenshot(path=str(OUT/f"{width}-icf-exact-survey-layout-diagnostic.png"),full_page=True)
+                assert sizing["script"]=="product.js?v="+HASHES["product.js"][:16],sizing
+                assert sizing["box"] and len(sizing["headers"])==4 and all(h[1]=="col" for h in sizing["headers"]),sizing
+                visible=[h[0] for h in sizing["headers"] if h[2]!="none"]
+                expected_headers=["Source row","Retained row kind"] if width<=550 else ["Source row","Survey event ID","Survey date","Retained row kind"]
+                assert visible==expected_headers,sizing
+                accessible=group_table.get_by_role("table",name="Retained survey rows",exact=True)
+                for header in expected_headers:
+                    expect(accessible.get_by_role("columnheader",name=header,exact=True)).to_be_visible()
                 if width<=550:
-                    assert group_table.locator("th:visible").count()==2
-                    assert group_table.evaluate("(box)=>box.scrollWidth <= box.clientWidth+1")
-                    expect(exact.get_by_text(icdate,exact=True).first).to_be_visible()
-                    expect(exact.get_by_text(icevent,exact=True).first).to_be_visible()
-                else:
-                    assert group_table.locator("th:visible").count()==4
+                    assert sizing["box"][1] <= sizing["box"][0]+1,sizing
+                    expect(exact.locator(".facts").get_by_text(icdate,exact=True)).to_be_visible()
+                    expect(exact.locator(".facts").get_by_text(icevent,exact=True)).to_be_visible()
                 assert "/product/#additional-regulatory?" in page.url
                 with page.expect_download() as dl:
                     exact.get_by_role("button",name="Export this exact ICF-IID survey group",exact=True).click()
