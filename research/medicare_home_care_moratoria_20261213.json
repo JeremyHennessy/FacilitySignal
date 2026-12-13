@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "policy_id": "cms-medicare-hha-hospice-moratoria-2026-11",
+  "verified_as_of": "2026-12-13",
+  "coverage": "Nationwide Medicare enrollment policy context only",
+  "applicability": {
+    "provider_types": [
+      "home-health",
+      "hospice"
+    ],
+    "initial_effective": "2026-05-13",
+    "initial_application_scope": "The moratoria cover new Medicare enrollment applications, including non-exempt majority ownership changes that require initial enrollment. Applications received by the Medicare contractor before the original moratorium are a distinct exception.",
+    "existing_location_scope": "CMS says a currently enrolled provider can add a practice location in the same state under the same existing Medicare enrollment. This does not approve an individual application or supersede other requirements.",
+    "existing_enrollment_scope": "The extension does not itself end current Medicare participation or prohibit an otherwise authorized existing provider from continuing services.",
+    "medicaid_chip_scope": "State Medicaid and CHIP enrollment rules are separate; verify them in the relevant state."
+  },
+  "clocks": {
+    "formal_effective": "2026-11-12",
+    "cms_operating_page": "2026-11-13",
+    "federal_published": "2026-11-16",
+    "duration_months": 6,
+    "automatically_reopens": false,
+    "source_conflict_status": "do_not_infer_filing_boundary"
+  },
+  "references": {
+    "hha": {
+      "source_type": "Federal Register notice",
+      "title": "Home health: 91 FR 73603 (CMS-6101-N2)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-16/html/2026-23241.htm",
+      "locators": [
+        "DATES",
+        "I.D.1",
+        "I.D.2"
+      ]
+    },
+    "hospice": {
+      "source_type": "Federal Register notice",
+      "title": "Hospice: 91 FR 73597 (CMS-6102-N2)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-16/html/2026-23242.htm",
+      "locators": [
+        "DATES",
+        "I.D.1",
+        "I.D.2"
+      ]
+    },
+    "cms": {
+      "source_type": "CMS operating page",
+      "title": "CMS Provider Enrollment Moratoria",
+      "url": "https://www.cms.gov/medicare/enrollment-renewal/providers-suppliers/chain-ownership-system-pecos/provider-enrollment-moratoria",
+      "locators": [
+        "Are there any active moratoria?"
+      ]
+    },
+    "announcement": {
+      "source_type": "CMS announcement",
+      "title": "CMS scope modification announcement",
+      "url": "https://www.cms.gov/newsroom/press-releases/cms-extends-modifies-nationwide-freeze-new-medicare-hospice-home-health-enrollment-six-months-combat",
+      "locators": [
+        "November 12, 2026"
+      ]
+    }
+  }
+}
