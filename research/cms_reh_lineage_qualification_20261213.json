@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "qualification_time_utc": "2026-12-13T06:57:02.152Z",
+  "status": "OFFLINE_SOURCE_AND_EXACT_PUBLIC_PACK_LINKAGE_VERIFIED_NOT_ADMITTED_NOT_DEPLOYED",
+  "base_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+  "source": {
+    "title": "CMS Hospital Enrollments — November 2026",
+    "publisher_page": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-enrollments",
+    "catalog": "https://data.cms.gov/data.json",
+    "catalog_sha256": "17bc48a025b77c366b54aca1c77a988f9dd4276960c49241610dcb19e5f3adf0",
+    "edition_version": "a13f9528-2640-4f67-b716-884abdbe822c",
+    "edition_modified": "2026-11-24",
+    "csv": "https://data.cms.gov/sites/default/files/2026-11/68a679e0-ec3c-4c6f-98cf-566084547755/Hospital_Enrollments_2026.11.12.csv",
+    "dictionary": "https://data.cms.gov/sites/default/files/2026-07/Hospital_Enrollments_Data_Dictionary.pdf",
+    "interpretation": "https://data.cms.gov/sites/default/files/2026-02/Hospital_Data_Guidance.pdf#page=9",
+    "certification_distinction": "https://www.cms.gov/files/document/qso-24-20-reh-revised-2024-09-06.pdf",
+    "catalog_reuse_label": "https://www.usa.gov/government-works",
+    "grain": "Current PECOS enrollment edition. Date is earliest approved REH enrollment, not a certification effective date or a regulatory finding outcome. Historical CCNs are differently keyed and pipe-separated where CMS reports more than one."
+  },
+  "enrollment_and_directory_qualification": {
+    "classification": {
+      "out_of_scope": 9063,
+      "publisher_blank_date_and_predecessor": 6,
+      "verified_enrollment_lineage": 51
+    },
+    "columns": 39,
+    "dated_baseline_directory_successors": 44,
+    "directory_both_endpoints_edges": 4,
+    "directory_predecessor_edges": 10,
+    "directory_provider_rows": 5435,
+    "directory_release": "2026-11-12",
+    "directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+    "directory_successors_all": 49,
+    "earliest_reported_enrollment_approval": "2023-02-10",
+    "edge_associations": 78,
+    "enrollment_snapshot_sha256": "d7ce302f73195b3ce6018291f3ee82af0ec026e51a3145bb9af41be8fbaa194e",
+    "historical_spot_reconciliation": {
+      "2023-01": {
+        "aggregate_source_sha256": "88dfc0fa9dd768552a22e2c7c1e0d612f0b44400a11645f864c808a9aa173bab",
+        "alphanumeric_match": 0,
+        "ambiguous_duplicate_membership": 0,
+        "considered": 3,
+        "distinct_successors_matched": 1,
+        "exact_same_state_old_ccn_matches": 1,
+        "numeric_match": 1,
+        "publication_modified": "2023-03-06",
+        "source_identifier": "https://data.cms.gov/data-api/v1/dataset/4c7919b0-545e-4188-94fa-0819c5b3b063/data-viewer",
+        "source_rows": 7269,
+        "source_temporal_end": "2023-01-31",
+        "source_temporal_start": "2023-01-01",
+        "source_url": "https://data.cms.gov/sites/default/files/2023-01/438b668c-0361-4482-9ac1-98fca829b310/Hospital_Enrollments_2022.12.30.csv",
+        "strict_utf8": false
+      },
+      "2024-03": {
+        "aggregate_source_sha256": "ec6a313d2a95f6c05518cf37310c24e403a7afb6b7e6805fd35dfa3e1a0ff132",
+        "alphanumeric_match": 4,
+        "ambiguous_duplicate_membership": 0,
+        "considered": 9,
+        "distinct_successors_matched": 4,
+        "exact_same_state_old_ccn_matches": 9,
+        "numeric_match": 5,
+        "publication_modified": "2024-03-15",
+        "source_identifier": "https://data.cms.gov/data-api/v1/dataset/76dddaa4-4136-4642-a5fc-d05c19f60c9c/data-viewer",
+        "source_rows": 9341,
+        "source_temporal_end": "2024-03-31",
+        "source_temporal_start": "2024-03-01",
+        "source_url": "https://data.cms.gov/sites/default/files/2024-03/5b46a510-8e0c-46d3-a8d5-9bb67707095a/Hospital_Enrollments_2024.03.01.csv",
+        "strict_utf8": false
+      },
+      "2025-01": {
+        "aggregate_source_sha256": "44238386bf6a9ced350b3f9edd34872300fb238f22ab3c1759d163cda7816c83",
+        "alphanumeric_match": 1,
+        "ambiguous_duplicate_membership": 0,
+        "considered": 3,
+        "distinct_successors_matched": 2,
+        "exact_same_state_old_ccn_matches": 3,
+        "numeric_match": 2,
+        "publication_modified": "2025-01-15",
+        "source_identifier": "https://data.cms.gov/data-api/v1/dataset/4a4388c8-4a14-4a4d-b03a-f67d85d041f0/data-viewer",
+        "source_rows": 9272,
+        "source_temporal_end": "2025-01-31",
+        "source_temporal_start": "2025-01-01",
+        "source_url": "https://data.cms.gov/sites/default/files/2025-01/0ef8ef0d-bf93-4b00-a542-a4e2853947cc/Hospital_Enrollments_2025.01.02.csv",
+        "strict_utf8": false
+      },
+      "2026-02": {
+        "aggregate_source_sha256": "8d1f2ff2b3e5cddec23a0ab194c6c4792736f70093ac984e227269d6fe1231d8",
+        "alphanumeric_match": 3,
+        "ambiguous_duplicate_membership": 0,
+        "considered": 6,
+        "distinct_successors_matched": 3,
+        "exact_same_state_old_ccn_matches": 6,
+        "numeric_match": 3,
+        "publication_modified": "2026-03-04",
+        "source_identifier": "https://data.cms.gov/data-api/v1/dataset/033fc7d3-9175-4ee0-9365-9861d37864a5/data-viewer",
+        "source_rows": 9196,
+        "source_temporal_end": "2026-02-28",
+        "source_temporal_start": "2026-02-01",
+        "source_url": "https://data.cms.gov/sites/default/files/2026-02/8a659c8c-a372-4796-9752-a22de42a5720/Hospital_Enrollments_2026.02.02.csv",
+        "strict_utf8": false
+      },
+      "2026-08": {
+        "aggregate_source_sha256": "b62b961e03f90c5513b8b6a3e597fb871e42afb62960c757b82899539017000c",
+        "alphanumeric_match": 1,
+        "ambiguous_duplicate_membership": 0,
+        "considered": 2,
+        "distinct_successors_matched": 1,
+        "exact_same_state_old_ccn_matches": 2,
+        "numeric_match": 1,
+        "publication_modified": "2026-08-17",
+        "source_identifier": "https://data.cms.gov/data-api/v1/dataset/aa2e3ead-bbaa-4e71-b59d-a07ac7ed9ba5/data-viewer",
+        "source_rows": 9161,
+        "source_temporal_end": "2026-08-31",
+        "source_temporal_start": "2026-08-01",
+        "source_url": "https://data.cms.gov/sites/default/files/2026-08/bcf5ccda-1482-4c43-8198-de1efa2f83c8/Hospital_Enrollments_2026.07.31.csv",
+        "strict_utf8": false
+      }
+    },
+    "latest_reported_enrollment_approval": "2026-09-02",
+    "predecessor_alphanumeric": 26,
+    "public_example": [
+      {
+        "enrollment_date": "2025-02-10",
+        "new_ccn": "010780",
+        "old_ccn": "010175",
+        "one_old_enrollment_match": true,
+        "state": "AL",
+        "successor_directory_match": true
+      }
+    ],
+    "source_rows": 9120,
+    "source_types": {
+      "00-09": 6321,
+      "00-24": 57,
+      "00-85": 2742
+    },
+    "states_with_reh_rows": 22,
+    "successors_with_multiple_predecessor_ids": 23,
+    "unique_old_state_ccn": 78
+  },
+  "existing_cah_linkage": {
+    "manifest_sha256": "ee1bbc91c01ead95af58838a1d6c4733fdbd0aff5e91e5662441618cd8a3dd38",
+    "official_pack_source": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+    "states_requested": 22,
+    "shards": [
+      [
+        "AL",
+        236,
+        "3224bd212bcb895489c1a8c72688580f967b7fa2d36fb0529469b3a949753986"
+      ],
+      [
+        "AR",
+        1105,
+        "58dcc60ca8ace48ee9b05bf28959a840ea82c12abd31ea747ddcaa0d389af0d3"
+      ],
+      [
+        "GA",
+        469,
+        "4a9a73a6453aa90e94da0693a1e90c1c548ea7fd24d974c1a1c3f3726898a33f"
+      ],
+      [
+        "ID",
+        896,
+        "0a3adaa93964cd30f92e5d0001d9720651151f92af14b0b2b63331a43b11878e"
+      ],
+      [
+        "KS",
+        3056,
+        "44d2caff3d608d51ec0d9f4a9fc92c021ae36b985515df49012eae3670892067"
+      ],
+      [
+        "KY",
+        445,
+        "b00ad1ccb1f425182ce915aa3e07f85f2a6652a3f9f805e56dba24027189152d"
+      ],
+      [
+        "LA",
+        973,
+        "23e04ceccead450af4a6da1a9cde9657d95a3715077e7b186f9bb903736a1391"
+      ],
+      [
+        "MI",
+        943,
+        "1a646d76ef42c3b7f047c6d4b2b9b190d1a0a7bb73d3a9daa45f7952149cc186"
+      ],
+      [
+        "MN",
+        2939,
+        "9c50c60a2648d0a0ea1bcb670068c128d8fc4ca767ee1b6a55828c7e5f500a2f"
+      ],
+      [
+        "MO",
+        1560,
+        "7e328478bf9779bb3b07da36462ec648c308ba25627b04aaeb4344f1def56dbb"
+      ],
+      [
+        "MS",
+        831,
+        "abf837957eca70824c99b85fbd788c35236360c17f9eb2430b352d78cd5d6124"
+      ],
+      [
+        "MT",
+        2781,
+        "7a0b4575eb816a8dbf1179f11ea6b5859ab685dd515dcecddc0c425c80930429"
+      ],
+      [
+        "ND",
+        1895,
+        "3369919bd8eea15614dd69d881e2e9423d851ffb7b92f2696334f48de2a41140"
+      ],
+      [
+        "NE",
+        2538,
+        "8bbee428d54f96573ac2fb35fcfc7d6a359cccb404aad5e130ad41a8643d0cee"
+      ],
+      [
+        "NM",
+        308,
+        "bef7ff979b673283068c7e251d82a64fc9db69d8333da724d376d859174d0a6f"
+      ],
+      [
+        "NV",
+        396,
+        "6e168c4aeccd22be8408426253e88c8844c94a0a1cd2be09476973baa05de5bf"
+      ],
+      [
+        "NY",
+        399,
+        "9993e716741eda0ac66888583cc88c6c3f1f15d4e3ab5d4a5757b974f7db49f7"
+      ],
+      [
+        "OK",
+        2051,
+        "909be778a692f37a19fa5453e80da64f6c768644a9fe0443fb1b5ba6ab3e70e2"
+      ],
+      [
+        "SD",
+        1452,
+        "ead7e579213336331c8ee9a9540d2be623d416525dbf83ab676f290916218952"
+      ],
+      [
+        "TN",
+        390,
+        "42b1e3559f7a0f5c6e83afba3649e1d9ea017cc91ea3bf717abdc436065036a6"
+      ],
+      [
+        "TX",
+        2858,
+        "aece39903d5662f9e5a15a6bddf959299291fe0b6109e0c46c5e0cf665536129"
+      ],
+      [
+        "WA",
+        2874,
+        "1e4153b977a9f405eab86ed35f567881483bff8945a802ab4cff0180d7540578"
+      ]
+    ],
+    "read_observations": 31395,
+    "successors_with_historical_cah": 27,
+    "counts": {
+      "edges_any": 28,
+      "edges_pre": 28,
+      "pre_observations": 1254,
+      "pre_reported_groups": 207,
+      "pre_memo": 209,
+      "pre_nonmemo_tag": 1045,
+      "edges_same_or_later": 2,
+      "same_or_later_observations": 5
+    },
+    "documented_controls": [
+      {
+        "st": "WA",
+        "old": "501311",
+        "now": "500779",
+        "date": "2026-03-10",
+        "pre": 122,
+        "group": 15,
+        "later": 0,
+        "first": "2011-08-18",
+        "last": "2025-12-10"
+      },
+      {
+        "st": "NE",
+        "old": "281330",
+        "now": "280779",
+        "date": "2024-02-07",
+        "pre": 110,
+        "group": 10,
+        "later": 0,
+        "first": "2012-11-08",
+        "last": "2022-09-26"
+      }
+    ],
+    "matching_rule": "Original reported predecessor CCN plus reported state only. Earlier than the reported enrollment approval date; five same-day/later observations are not shown as preceding it. No name/address inference, and do not require that a deactivated CCN enter the current directory. Do not replace the successor CCN's native regulatory history. Each row is a source observation, and 209 memo rows are not citations."
+  },
+  "live_baseline_observed": {
+    "ordinary_product": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+    "index_sha256": "363580be5e96b17c4959964c46be533df5775c34b219f593c10a69564c83fd52",
+    "js_sha256": "4cc5719816d3b8eecaa5c1130d698eed991a5f39295669c617d0e13dda057999",
+    "hospital_directory_byte_equal": true,
+    "positive_case": {
+      "successor": "WA/500779",
+      "successor_directory_name": "EAST ADAMS RURAL HOSPITAL",
+      "published_enrollment_date": "2026-03-10",
+      "predecessor": "WA/501311",
+      "predecessor_is_not_in_current_directory": true,
+      "baseline_cah_browser_observations": 122,
+      "reported_groups_in_pinned_pack": 15,
+      "actual_exact_group": "4WC911",
+      "observed_survey_date": "2025-12-10",
+      "browser_url": "https://jeremyhennessy.github.io/FacilitySignal/product/#cah-regulatory?state=WA&ccn=501311&event=4WC911&date=2025-12-10&edition=3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386"
+    },
+    "no_match": {
+      "successor": "AL/010780",
+      "predecessor": "AL/010175",
+      "old_pecos_type": "00-09",
+      "current_app_has_predecessor_transition_section": false,
+      "baseline_cah_search_for_either_id": 0,
+      "interpretation": "No CAH record shown, not compliance or absence of another type of historical inspection."
+    },
+    "qualification_scope": "Single focused actual browser baseline. No new feature, write, visual release, clinical status, correction, physical property/ownership continuity, or admission claim."
+  },
+  "replay": {
+    "local_enrollment_fixture": "research/verify_cms_reh_lineage_qualification_20261213.py",
+    "fixture_tests_passed": 10,
+    "archive_text_caveat": "Five historical CSVs aren't strictly UTF-8. Exact ASCII state, CCN and provider-type join strings were verified; byte-preserving read only, no unrelated text normalized or published.",
+    "input_files": "enrollment-nov.csv, the exact historical enrollment-YYYY-MM.csv files, their archive-manifest.json, and hospital-pinned.json from the exact base main public directory"
+  },
+  "protected_release": {
+    "reserved_private_workflow": "https://github.com/JeremyHennessy/FacilitySignal/actions/workflows/snf-private-browser-qualification.yml",
+    "owner_dispatch_count_at_observation": 0,
+    "production_unchanged": true,
+    "azure_write": false,
+    "raw_source_rows_published": false,
+    "source_admission": false,
+    "dedicated_product_release": false
+  },
+  "next_action": "Review narrow public-use admission of original enrollment edges, then build the smallest historical-conversion card. Link prior CAH surveys by exact old CCN, state and strictly preapproval date; distinguish missing predecessor or when only the new CCN is on directory. Confirm the current-dossier subset of all 27 historical successor candidates. Preserve private financial qualification and existing release order."
+}
