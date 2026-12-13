@@ -46,4 +46,4 @@ function verify(js,raw,manifest,URLSearchParams){
  ok(unavailable.dataset.ready==="error"&&flat(unavailable).every(e=>e.id!=="cmp-exact-reference"&&!e.cb),"no substitute on failure");
  return {accepted,inspected,refusals,source:corpus.source_sha256,sourceRows:corpus.rows.length};
 }
-console.log(verify(readFileSync("product/product.js","utf8"),rows,manifest,URLSearchParams));
+console.log(JSON.stringify(verify(readFileSync("product/product.js","utf8"),rows,manifest,URLSearchParams)));
