@@ -95,7 +95,14 @@ def verify_organization_notice_journey(browser,width):
         assert pnl.locator("#organization-notice-members").is_visible() is (width>800)
         if width<=800:
             assert phone.get_by_role("listitem").count()==13
-            assert phone.get_by_role("listitem").filter(has_text=records["335082"]["name"]).get_by_text("Verified retained notice",exact=True).is_visible()
+            verified_member=phone.get_by_role("listitem").filter(has_text=records["335082"]["name"])
+            assert verified_member.get_by_text("Verified retained notice",exact=True).is_visible()
+            member_link=verified_member.get_by_role("link",name=records["335082"]["name"],exact=True)
+            member_metadata=verified_member.locator(":scope > div > small")
+            assert member_metadata.inner_text().startswith("335082 · ")
+            metadata_position=member_metadata.evaluate("(el)=>({display:getComputedStyle(el).display,top:el.getBoundingClientRect().top})")
+            assert metadata_position["display"]=="block"
+            assert metadata_position["top"]>=member_link.evaluate("(el)=>el.getBoundingClientRect().bottom")
             assert phone.get_by_text("No matching notice in this edition",exact=True).count()==12
             assert phone.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
             phone.get_by_role("listitem").first.scroll_into_view_if_needed()
