@@ -4021,5 +4021,130 @@
     "publisher_downloads": 0,
     "public_promotion": false,
     "next": "Preserve #666 and #672 exact qualified drafts behind the financial slot; use this full-population negative identity evidence when composing shared routes. Independently qualify event-level authority and field reuse for richer ASC and ICF editions; no new admission."
+  },
+  "asc_icf_shared_route_composition_preflight_20261213": {
+    "as_of": "2026-12-13 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "EXACT_DRAFT_SHARED_ROUTE_CONFLICT_IDENTIFIED_SCRATCH_PARSER_COMPOSITION_PASS_NOT_PROMOTED",
+    "asc": {
+      "pr": 666,
+      "head": "08e9bf4f6d71ec970dec354459ff6cb24c042d29",
+      "renderer_blob": "4f605a87da439e67a45c396e741411873896a9bc"
+    },
+    "icf": {
+      "pr": 672,
+      "head": "4c393d4f3f6a1895d02712e0455efee15828d1f0",
+      "renderer_blob": "84f5fe9b9a95a3688e066d296990a85d2578b2d6"
+    },
+    "base_renderer_blob": "629586ec149839af0c14ba8ed372c0dd4343c7a6",
+    "overlap": {
+      "product_js": "Both PRs independently replace base line 1558 listing-row expression in renderExtensionQcor and insert dispatch at additionalRegulatoryResearch; blindly taking one version loses the other family's exact links. Both also modify overlapping restored workflow, restored qualifier, browser tests, HTML asset stamps and rolling status. Preserve both independently tested routes and gate pins; no workflow modification performed.",
+      "selector_contract": "ASC sid/ccn/asc_event/asc_date/asc_pin; ICF sid/ccn/event/date/edition. Exact selectors are disjoint, reject partial/duplicate/mixed/wrong family/stale/invalid-date/extra-key requests rather than fall back to broad. Plain sid/ccn remains broad. Keep ICF link restricted to source-only context and retain its accessible link label."
+    },
+    "scratch": {
+      "method": "Extract exact candidate parsers, grouping helpers, base source pins, source-key validator, bucket function, fiscalDate and route from the pinned renderer blobs. Execute them in a JS isolate with a limited URLSearchParams substitute (ASCII cases only), plus the following proposed classification and link selection, not committed to product.",
+      "classification": "a=extensionAscEventRequest(hash); i=icfReducedGroupRef(q); reject if both !==undefined or either ===null; otherwise choose asc if a, icf if i, broad otherwise.",
+      "link_selection": "extensionAscEventKey(sid,ccn,row[1],row[2],pin) || (!r && sid===icfReducedSid ? icfReducedRowRef(ccn,row) : null). Preserve exact family-specific label and renderer in future composition.",
+      "assertions": 134,
+      "refusal_cases": 90,
+      "fixtures": [
+        [
+          "FS-025",
+          "01C0001056",
+          "1E316F-H1",
+          "2026-02-11",
+          [
+            388,
+            389,
+            390,
+            391,
+            392
+          ],
+          "FS-025-00",
+          "af8dc1ddab95104c2e10ef64fcf3927b7b8e7640"
+        ],
+        [
+          "FS-025",
+          "01C0001056",
+          "1E316F-L1",
+          "2026-02-11",
+          [
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            399
+          ],
+          "FS-025-00",
+          "af8dc1ddab95104c2e10ef64fcf3927b7b8e7640"
+        ],
+        [
+          "FS-031",
+          "10G087",
+          "HWLQ11",
+          "2025-07-30",
+          [
+            61928,
+            61929,
+            61930
+          ],
+          "FS-031-07",
+          "a471737d566d5c9766bd795f91d123de627f2c5b"
+        ],
+        [
+          "FS-031",
+          "45H307",
+          "HWLQ11",
+          "2025-07-30",
+          [
+            318284
+          ],
+          "FS-031-11",
+          "e3ad679a3e577d40496eb52ab230b7f9486040d2"
+        ],
+        [
+          "FS-031",
+          "01G011",
+          "ILEK11",
+          "2023-07-13",
+          [
+            44,
+            45
+          ],
+          "FS-031-26",
+          "0f246e025490359565dbda91cc966b655915d2f5"
+        ],
+        [
+          "FS-031",
+          "01G011",
+          "ILEK21",
+          "2023-07-13",
+          [
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "FS-031-26",
+          "0f246e025490359565dbda91cc966b655915d2f5"
+        ]
+      ],
+      "fixture_projection_ref": "c644f53b13dd031f4b7698c47ed5f31c5d122f4f",
+      "limits": "No actual composed renderer/CSV callback, standard URLSearchParams/browser, combined workflow qualification, source payload rehash or new publication. Initial isolate lacked URLSearchParams; corrected by explicit limited test substitute. Prior exact per-candidate browser evidence not repeated."
+    },
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "public_promotion": false,
+    "next": "Keep both existing drafts; after reserved financial release, reconcile one on then-accepted exact baseline; explicitly compose shared row links, dispatch/refusal, stamps and existing qualification profiles without weakening gates. Test both original positive journeys and cross-family negative cases in actual checkout/restored and hosted browsers. No date/prefix-only grouping, new source authority claim, or separate candidate."
   }
 }
