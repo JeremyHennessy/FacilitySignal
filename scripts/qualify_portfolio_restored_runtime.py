@@ -403,8 +403,8 @@ DOSSIER_SKIP_BASE_ASSETS={
     "product/client.css":"be6f9d69d30b2964eeec32eab18b8c7d682ab0f323e60596331d1ac22a0414e1",
 }
 DOSSIER_SKIP_ASSETS={
-    "product/index.html":"6b8b293f3f6a83be100a1f71267ecbd3d5c089c46b81c874726da8019adaa870",
-    "product/product.js":"1795bf5aa578fb4f3289ebe285fb34ac8cedd06809c90e40364549cd618a58e0",
+    "product/index.html":"5166128789f39f5398e184fb32d2bea2c51d890e1f6d18abb01dca8ab40f5636",
+    "product/product.js":"187e4dd8dd32aaf6e9084929357faed2366c03bb6844e8dce15bf3d6871e869c",
 }
 DOSSIER_SKIP_TEST_BLOB="7444f99114075aebda7b8ab328daf1a4bde5f344"
 
