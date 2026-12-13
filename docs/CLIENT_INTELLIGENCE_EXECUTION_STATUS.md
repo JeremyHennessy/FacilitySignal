@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 13 UTC — exact public dialysis dossier export candidate (#673)
+
+The candidate uses five already qualified historical iQIES service observations at the exact dialysis provider, with source/directory/dictionary hashes and leading-zero CCNs. The deployed AL 012306 case still shows six historical iQIES approved stations and no exact dossier export. The prior candidate checkout passed, but its public restore was skipped because no matching profile was configured. The candidate now has one read-only same-repository restore profile restricted to PR #673, its exact branch and accepted base `b03ec1736483eaea2c461ffabc594d0fa2b35d0b`. This profile uses only public Pages seal 16566163351. It requires the two candidate runtime overlays, both original stylesheets, every source file, all seven browser widths, a separate full-directory export oracle, optional home-PD isolation, and a refused export when the primary pack is unavailable. Actual hosted qualification and visual review remain pending; no release or public source admission. Financial #650's exact-main owner-only reservation stays open.
+
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 
 **Live, scoped:** [#664 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/664#issuecomment-7632063706) for exact main `b9e1fc1e1ce61801f17653338aaf8c2e77ea3878`; all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48843373315) passed. Anonymous read-only report and 18-column public export, no saved portfolio data, exact directory-epoch and stale-link refusal, Back and reload all checked. Ordinary/tracked warm assets, 3,186 layouts at seven widths, 91 regulatory, 264 legacy and eight profiles, and the two exact reviewed captures passed. All 3,722 existing regulatory files are byte-identical to #662. No private data in the public package.
