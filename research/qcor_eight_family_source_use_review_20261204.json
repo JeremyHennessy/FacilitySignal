@@ -4264,5 +4264,82 @@
       "main_move": false
     },
     "next": "Use exact existing FS-024 source-native event and ordinal contract for future native navigation; no host link, source authority or richer fields until explicit inclusion/reuse and dated host/program mapping are qualified. Preserve #650 dispatch reservation and prior candidate order."
+  },
+  "transplant_reduced_literal_multiplicity_export_contract_20261213": {
+    "as_of": "2026-12-13 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "22fb1cbfa9f1af4d1909a99150482afd73e63353",
+    "stage": "ADMITTED_REDUCED_FULL_POPULATION_LITERAL_MULTIPLICITY_VERIFIED_NATIVE_EXPORT_PENDING",
+    "source_id": "FS-024",
+    "source_sha256": "fd21478cc1952c97846dbb131c71d19385cbbff8d5f8ea2bafb3570674737a43",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "populated_shards": 22,
+    "batches": [
+      {
+        "shards": "00-07",
+        "providers": 51,
+        "rows": 1187,
+        "groups": 192,
+        "repeated_nonordinal_rows": 906,
+        "repeated_memo_rows": 28,
+        "repeated_nonmemo_rows": 878,
+        "groups_with_repeated_memo": 28,
+        "groups_with_repeated_nonmemo": 98
+      },
+      {
+        "shards": "18-25",
+        "providers": 89,
+        "rows": 2373,
+        "groups": 361,
+        "repeated_nonordinal_rows": 1828,
+        "repeated_memo_rows": 75,
+        "repeated_nonmemo_rows": 1753,
+        "groups_with_repeated_memo": 75,
+        "groups_with_repeated_nonmemo": 215
+      },
+      {
+        "shards": "26-31",
+        "providers": 123,
+        "rows": 3074,
+        "groups": 480,
+        "repeated_nonordinal_rows": 2352,
+        "repeated_memo_rows": 74,
+        "repeated_nonmemo_rows": 2278,
+        "groups_with_repeated_memo": 74,
+        "groups_with_repeated_nonmemo": 293
+      }
+    ],
+    "totals": {
+      "providers": 263,
+      "rows": 6634,
+      "groups": 1033,
+      "repeated_nonordinal_rows": 5086,
+      "repeated_memo_rows": 177,
+      "repeated_nonmemo_rows": 4909,
+      "groups_with_repeated_memo": 177,
+      "groups_with_repeated_nonmemo": 606,
+      "distinct_provider_event_date_kind_tuples": 1548,
+      "all_events_plain_six_character": 1033,
+      "hyphen_suffix_events": 0,
+      "provider_event_multiple_dates": 0,
+      "prefix_date_collapses": 0,
+      "prefix_only_collapses": 0
+    },
+    "method": "Read all 22 exact-main retained shards in three batches. For each provider count literal event/date groups and row-kind multiplicities, excess counts max(0, count-1) per kind; count format and prefix collisions. Verify source ID and bucket on read. Reuse prior independent checksum/ordinal and deterministic bucket uniqueness evidence (not recomputed). Batch totals reconcile prior 263 providers, 6634 rows, 1033 groups; repeated memo and nonmemo group counts are not disjoint. Source ordinal remains mandatory in row selection and export.",
+    "interpretation": "Deduplicating on the reduced provider/event/date/row-kind tuple would erase 5086 source observations (including 177 memo and 4909 nonmemo-tag observations), retaining only 1548 tuples. Identical reduced tuples do not establish identical original records; source ordinals distinguish them. This is an export acceptance requirement, not a demonstrated native defect. No claim that nonmemo observations are confirmed deficiencies, no historical authority or host mapping inferred. Absence of hyphen suffixes in this edition does not authorize truncation for other sources or editions.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs_returned": 0,
+      "actual_acceptance_receipt": 7635123960,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "next": "After the reserved financial release, require exact source/provider/event/date/ordinal export multiplicity with explicit repeated memo and nonmemo fixtures. Preserve separate same-day events, complete event IDs, program/host hold, and private richer-field hold."
   }
 }
