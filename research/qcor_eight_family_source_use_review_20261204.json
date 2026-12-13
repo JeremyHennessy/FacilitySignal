@@ -2357,5 +2357,112 @@
     "azure_writes": 0,
     "publisher_downloads": 0,
     "next": "After reserved finance, reuse exact-event navigation for CORF without facility association inference; qualify source-specific authority for all four richer editions; no automatic ordinal migration."
+  },
+  "fqhc_reduced_event_grain_population_replay_20261213": {
+    "as_of": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_blob": "73b76ba67338085e6bd1b8216e4ac93d49d5f6a6",
+    "stage": "EXISTING_ADMITTED_REDUCED_FQHC_FULL_SHARD_REPLAY_EXACT_EVENT_WORKFLOW_PENDING",
+    "source_id": "FS-027",
+    "source_sha256": "058bd6dbe8dafcb775d1c7eda09fb225197627b4a1a821d3906a65959a63c4ea",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "shards_verified": 32,
+    "totals": {
+      "bytes": 59119,
+      "rows": 875,
+      "providers": 483,
+      "groups": 691,
+      "days": 688,
+      "multi_days": 3,
+      "memo": 701,
+      "nonmemo": 174,
+      "memo_only": 599,
+      "mixed": 92,
+      "nonmemo_only": 0
+    },
+    "date_range": [
+      "2018-01-04",
+      "2026-11-12"
+    ],
+    "batch_results": [
+      {
+        "start": 0,
+        "bytes": 6627,
+        "rows": 89,
+        "providers": 45,
+        "groups": 66,
+        "days": 66,
+        "multi_days": 0,
+        "memo": 66,
+        "nonmemo": 23,
+        "memo_only": 56,
+        "mixed": 10
+      },
+      {
+        "start": 8,
+        "bytes": 8223,
+        "rows": 126,
+        "providers": 50,
+        "groups": 85,
+        "days": 85,
+        "multi_days": 0,
+        "memo": 86,
+        "nonmemo": 40,
+        "memo_only": 72,
+        "mixed": 13
+      },
+      {
+        "start": 16,
+        "bytes": 22221,
+        "rows": 333,
+        "providers": 193,
+        "groups": 267,
+        "days": 265,
+        "multi_days": 2,
+        "memo": 271,
+        "nonmemo": 62,
+        "memo_only": 235,
+        "mixed": 32
+      },
+      {
+        "start": 24,
+        "bytes": 22048,
+        "rows": 327,
+        "providers": 195,
+        "groups": 273,
+        "days": 272,
+        "multi_days": 1,
+        "memo": 278,
+        "nonmemo": 49,
+        "memo_only": 236,
+        "mixed": 37
+      }
+    ],
+    "method": "Read exact-main FS-027-00 through FS-027-31 from web/cms-qcor-extension/shards in batches of eight. Checked ASCII byte length against manifest, provider count and deterministic bucket, metadata, absence of directory candidates, positive integer source ordinals and uniqueness within each batch, calendar roundtrip, nonempty event, allowed row kinds, per-shard and aggregate counts. Group by literal provider/event/date and compare with provider/date grouping. No provider/event pair spanned multiple dates within a batch. Provider partitions are disjoint by bucket. First incorrect path without shards/ returned 404 and was corrected. No independently recomputed payload SHA256 or cross-batch ordinal uniqueness assertion.",
+    "richer_private": {
+      "rows": 880,
+      "prior_multiset_overlap": 875,
+      "additional_private_occurrences": 5,
+      "same_ordinal_tuple_matches": 409,
+      "prior_occurrences_not_matched_at_same_ordinal": 466,
+      "unknown_survey_type": 26,
+      "registry_candidate_rows": 879,
+      "no_candidate_rows": 1,
+      "source_sha256": "e96e1bbc5a31dfd0c7f4bb1a01551b29a3fa495738f343329106439cc01b819e",
+      "public_admission": "HOLD",
+      "basis": "Previously recorded four-family receipt join in corf_reduced_event_grain_and_four_edition_receipt_reconciliation_20261212; no fresh private replay."
+    },
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "interpretation": "Three same-provider/date groups contain separate events; date-only grouping would lose three groups. 599 memo-only event groups have no nonmemo-tag row in this reduced projection; not evidence of compliance or absence of deficiencies. Do not turn nonmemo_tag rows into distinct deficiencies. Keep original literal identifiers, source hash and edition-specific ordinal; no inferred facility association or automatic cross-edition migration.",
+    "next": "After reserved financial release, reuse shared exact-event native navigation and export for FQHC, preserving same-day separate events and memo-only groups; independently qualify richer edition inclusion/authority and field use. Keep eight holds.",
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }
