@@ -11576,5 +11576,124 @@
     "azure_writes": 0,
     "new_public_admissions": 0,
     "new_publisher_dataset_downloads": 0
+  },
+  "hospital_hcris_fy_start_and_restore_preflight_20261213": {
+    "as_of_utc": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "515d227712d5fc5eb40615b75d1481375a1cb7fb",
+    "stage": "RETAINED_HOSPITAL_COHORT_FY_START_APPLICABILITY_AND_RESTORE_INPUT_PREFLIGHT_VERIFIED_PRIVATE_REPLAY_PENDING",
+    "publisher": {
+      "manual": "https://www.cms.gov/files/document/r22p240i.pdf",
+      "transmittal": 22,
+      "issued": "2024-02-29",
+      "visual_pages_zero_based": [
+        0,
+        2,
+        10
+      ],
+      "general_revision_and_ecr_effective_start": "2023-10-01",
+      "limitations": "General start-date threshold met; revision-specific effective dates vary and unchanged prior material is not newly effective. Section 4000.1 fractional computation rules do not establish universal monetary storage scale. No field-specific revision or monetary scale approval."
+    },
+    "companion": {
+      "path": "web/hcris-capacity/hospital.json",
+      "blob": "2a2177a378dd4b6ccdfde3a3205df9189f7deff4",
+      "reports": 3561,
+      "start_min": "2023-10-01",
+      "start_max": "2024-09-30",
+      "end_max": "2025-10-31",
+      "start_year_counts": {
+        "2023": 541,
+        "2024": 3020
+      },
+      "end_boundary_counts": {
+        "ends_before_2024_10_01": 553,
+        "ends_2024_10_01_to_2025_09_30": 3007,
+        "ends_on_or_after_2025_10_01": 1
+      },
+      "all_meet_transmittal_22_general_start_threshold": true
+    },
+    "restore_preflight": {
+      "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "exact_database_count": 8,
+      "exact_database_bytes": 1646530560,
+      "largest_database_bytes": 257163264,
+      "payloads": [
+        {
+          "key": "hcris-hospital-2024-index",
+          "bytes": 315392,
+          "sha256": "5ce8d37c69e467166202af0985f7aa5dc70d3a4fca4b859d12998497938397c4"
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-00000001-03000000",
+          "bytes": 250191872,
+          "sha256": "911bb945bf9daea1d1627cd3e6d3a91989357100f8cb2983817c732af78df11f"
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-03000001-06000000",
+          "bytes": 250118144,
+          "sha256": "f487ed47ca8e69cb0d7d1bb086c4f5a6a14ddfeb11e69816346038dae74d0231"
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-06000001-09000000",
+          "bytes": 251568128,
+          "sha256": "549e0cbce9e79fd12885e04cedb5978fb96506355686875ac867edfebc77e665"
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-09000001-12000000",
+          "bytes": 256708608,
+          "sha256": "f4351e12afb20ee0973ac2d04939fe4dd1841f2ad3532f5a3528a59aa4fa4ee4"
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-12000001-15000000",
+          "bytes": 256905216,
+          "sha256": "0a7356b1375af3dcd370df8dd285a5fc729d19e67c4637aefdd3a6b9fb40f624"
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-15000001-18000000",
+          "bytes": 257163264,
+          "sha256": "9bbae7c5b6944cb5b349dfb3343bd60f244047df35a77b4a5cd219572efbc456"
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-18000001-19440697",
+          "bytes": 123559936,
+          "sha256": "4647ec8bfa541179b25f351b017b70a442950825dd8802d93b8605fbe0b2d7c7"
+        }
+      ],
+      "excluded": "audit.json, temporary SQLite scratch space, transfer staging, checkout and receipt output; total is a minimum database-only footprint, not runner capacity qualification",
+      "expected_numeric_rows": 19440697,
+      "read_only": true
+    },
+    "puf_recovery": {
+      "url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv",
+      "expected_bytes": 4153389,
+      "expected_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+      "attempt": "One direct ephemeral download attempt failed without HTTP status; no verified bytes obtained. Official dataset page browser-text open returned JavaScript requirement; search listing identifies FY2024 public-use release, not byte identity. Do not repeat unchanged probe or infer publisher denial."
+    },
+    "checks": {
+      "main_exact": true,
+      "branch_exact": true,
+      "companion_blob": true,
+      "inventory_blob": true,
+      "report_count": true,
+      "report_unique": true,
+      "all_start_in_fy2024": true,
+      "valid_dates": true,
+      "partition": true,
+      "db_count": true,
+      "all_pin_present": true,
+      "prior_fixture_qualified": true
+    },
+    "checks_passed": 12,
+    "limits": [
+      "No actual private restore, monetary observation, runner disk/runtime measurement, original filing status, exact field-specific form applicability or public admission.",
+      "No new publisher dataset successfully downloaded, no source byte rehash or monetary scale qualification.",
+      "Production #650 remains exact accepted qualification-only main; no workflow_dispatch returned; preserve main and no competing product promotions."
+    ],
+    "next": "Run the already fixture-qualified audit against eight exact read-only restored databases once authorized; verify available disk includes temp and staging, pins and integrity. For the non-retained exact PUF seek publisher-supported retrieval through documented HCRIS/data product contact or authorized original edition delivery; verify full hash before joining, preserve source version if different. Do not require PUF for bounded numeric-only replay. Separate field revision/scale and publication gates.",
+    "public_serving": false,
+    "native_accepted": false,
+    "azure_writes": 0,
+    "new_public_admissions": 0,
+    "new_publisher_datasets_successfully_downloaded": 0
   }
 }
