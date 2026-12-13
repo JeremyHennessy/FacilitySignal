@@ -4146,5 +4146,123 @@
     "azure_writes": 0,
     "public_promotion": false,
     "next": "Keep both existing drafts; after reserved financial release, reconcile one on then-accepted exact baseline; explicitly compose shared row links, dispatch/refusal, stamps and existing qualification profiles without weakening gates. Test both original positive journeys and cross-family negative cases in actual checkout/restored and hosted browsers. No date/prefix-only grouping, new source authority claim, or separate candidate."
+  },
+  "transplant_reduced_payload_integrity_and_period_parity_20261213": {
+    "as_of": "2026-12-13 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "ADMITTED_REDUCED_PAYLOAD_AND_ORDINAL_INTEGRITY_PLUS_CROSS_EDITION_PERIOD_AGGREGATE_PARITY_VERIFIED",
+    "source_id": "FS-024",
+    "public_source_sha256": "fd21478cc1952c97846dbb131c71d19385cbbff8d5f8ea2bafb3570674737a43",
+    "manifest_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "public_shards": 22,
+    "public_bytes": 292571,
+    "sha256_and_byte_matches": 22,
+    "reported_identifiers": 263,
+    "public_rows": 6634,
+    "public_event_groups": 1033,
+    "ordinal_union": {
+      "count": 6634,
+      "min": 2,
+      "max": 6635,
+      "duplicates": 0,
+      "gaps": 0,
+      "batch_counts": [
+        1187,
+        2373,
+        3074
+      ],
+      "batch_ranges": [
+        "719-786,812-903,3060-3122,3716-3741,4229-4290,4460-4519,4693-4913,4938-5039,5354-5395,5523-5626,5726-5861,6019-6108,6212-6332",
+        "2-300,398-537,787-811,904-941,961-965,1060-1244,1273-1596,1745-1795,1824-1871,1878-1885,2108-2399,2492-2569,2718-2738,2834-2906,3141-3348,3382-3539,3742-3796,3874-3923,5040-5176,5178-5192,5200-5219,6333-6423,6471-6522",
+        "301-397,538-718,942-960,966-1059,1245-1272,1597-1744,1796-1823,1872-1877,1886-2107,2400-2491,2570-2717,2739-2833,2907-3059,3123-3140,3349-3381,3540-3715,3797-3873,3924-4228,4291-4459,4520-4692,4914-4937,5177,5193-5199,5220-5353,5396-5522,5627-5725,5862-6018,6109-6211,6424-6470,6523-6635"
+      ]
+    },
+    "periods": [
+      {
+        "period": "pre_2013",
+        "start": "2010-01-12",
+        "end": "2012-12-31",
+        "public_rows": 2506,
+        "public_event_groups": 284,
+        "public_memo": 109,
+        "public_nonmemo": 2397,
+        "public_reported_identifiers": 220,
+        "private_rows": 2506,
+        "private_event_groups": 284,
+        "private_memo": 109,
+        "private_nonmemo_tag": 2318,
+        "private_unresolved_tag_kind": 79,
+        "aggregate_parity": true
+      },
+      {
+        "period": "2013_to_sep_2018",
+        "start": "2013-01-01",
+        "end": "2018-09-30",
+        "public_rows": 3247,
+        "public_event_groups": 368,
+        "public_memo": 356,
+        "public_nonmemo": 2891,
+        "public_reported_identifiers": 234,
+        "private_rows": 3247,
+        "private_event_groups": 368,
+        "private_memo": 356,
+        "private_nonmemo_tag": 2891,
+        "private_unresolved_tag_kind": 0,
+        "aggregate_parity": true
+      },
+      {
+        "period": "oct_to_dec_2018",
+        "start": "2018-10-01",
+        "end": "2018-12-31",
+        "public_rows": 0,
+        "public_event_groups": 0,
+        "public_memo": 0,
+        "public_nonmemo": 0,
+        "public_reported_identifiers": 0,
+        "private_rows": 0,
+        "private_event_groups": 0,
+        "private_memo": 0,
+        "private_nonmemo_tag": 0,
+        "private_unresolved_tag_kind": 0,
+        "aggregate_parity": true
+      },
+      {
+        "period": "2019_onward",
+        "start": "2019-01-01",
+        "end": "2026-09-02",
+        "public_rows": 881,
+        "public_event_groups": 381,
+        "public_memo": 558,
+        "public_nonmemo": 323,
+        "public_reported_identifiers": 217,
+        "private_rows": 881,
+        "private_event_groups": 381,
+        "private_memo": 558,
+        "private_nonmemo_tag": 323,
+        "private_unresolved_tag_kind": 0,
+        "aggregate_parity": true
+      }
+    ],
+    "prior_private_receipt": {
+      "run": 47474456099,
+      "job": 145530554533,
+      "artifact": 15912867695,
+      "json_sha256": "d762488097ecf7a648bc1d0839bd2151ec16149f666458ade360102990b42d8f",
+      "source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f"
+    },
+    "method": "Fetched exact main manifest and all 22 populated FS-024 shards in three batches (00–07, 18–25, 26–31), checked ASCII payload byte length and recomputed SHA-256 against every manifest entry using a JS SHA-256 implementation validated against the abc known-answer vector. Verified shard bucket, manifest row/provider counts, deterministic identifier bucket, no duplicate identifiers within each batch and no duplicate ordinals within each batch. Deterministic bucket validation excludes cross-shard duplicate provider keys. Independent decimal range union gives every ordinal 2–6635 exactly once after fixing a singleton-range parsing error in the initial union check. Counted literal provider/event/date groups and memo/nonmemo rows in previously defined date bands; compared to the existing trusted private aggregate, not private payload. Initial incorrect path and original research branch were discarded before writes; correct shard path and exact existing continuation branch verified.",
+    "interpretation": "Identical four period-level counts and memo/nonmemo aggregate does not establish row-level equality of differently hashed editions. Private receipt has 79 unresolved tag-kind observations in the pre-2013 band; public nonmemo classification cannot identify these individual observations or prove deficiencies. No observations in Oct–Dec 2018 in either retained projection does not prove no surveys occurred. Program context date bands do not identify conducting authority. Reported program identifiers are not hospital hosts or physical properties.",
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "next": "Use exact existing FS-024 source-native event and ordinal contract for future native navigation; no host link, source authority or richer fields until explicit inclusion/reuse and dated host/program mapping are qualified. Preserve #650 dispatch reservation and prior candidate order."
   }
 }
