@@ -1477,14 +1477,38 @@ async function cmpIndex(signal){
  need(action&&action[9]==="CMP Notice"&&action[10]===c.day&&hptDisplayName(action[3]).toLocaleLowerCase("en-US")===hptDisplayName(c.label).toLocaleLowerCase("en-US")&&action[13].length===1&&hptCandidateKey(action[13][0])===hptCandidateKey(c.candidate),"CMP indirect action linkage mismatch");
  return {m,refs}
 }
+const cmpReferenceParams=["row","ref","edition"];
+function cmpReferencePath(x){return route("cmp-notice",{row:x.ordinal,ref:x.reference,edition:cmpSource})}
+function cmpReferenceLink(x){const a=link(String(x.reference),cmpReferencePath(x));a.setAttribute("aria-label","Open exact reference "+x.ordinal+"."+x.reference);return a}
+function cmpReferenceRequest(hash){
+ const at=hash.indexOf("?");if(at<0)return undefined;
+ const q=new URLSearchParams(hash.slice(at+1));
+ if(!cmpReferenceParams.some(k=>q.has(k)))return undefined;
+ if(q.size!==cmpReferenceParams.length||cmpReferenceParams.some(k=>q.getAll(k).length!==1)||q.get("edition")!==cmpSource||
+    !/^(?:[1-9]|1[0-9]|2[0-8])$/.test(q.get("row")||"")||!/^[12]$/.test(q.get("ref")||""))return null;
+ return {row:Number(q.get("row")),ref:Number(q.get("ref"))}
+}
+const cmpCsvHeader=["source_id","source_sha256","source_ordinal","reference_ordinal","reported_hospital_label","effective_date","under_review_marker","action_date","reference_state","hpt_action_candidate_ordinals","indirect_directory_candidate"];
+function cmpReferenceCsv(refs){return [cmpCsvHeader,...refs.map(x=>["FS-169",cmpSource,x.ordinal,x.reference,x.label,x.effective,x.review,x.day,x.state,JSON.stringify(x.actions),JSON.stringify(x.candidate)])]}
+function cmpExactUnavailable(sec){
+ sec.replaceChildren(node("h2",null,"Exact CMP reference unavailable"),cmpLimit(),node("p","notice","No reference matches this exact source row, reference number and edition. No substitute is shown."),link("Browse all historical CMP references",route("cmp-notice"),"button secondary"));sec.dataset.ready="error"
+}
+function renderCmpExact(sec,ref,refs,m){
+ const result=add(node("section","panel"),node("h3",null,ref.label),facts([["Source row / reference",ref.ordinal+" / "+ref.reference],["Reported effective date",ref.effective],["Action date",ref.day],["Publisher review marker",ref.review?"Literal under-review marker":"No under-review marker"],["Document reference",cmpRefStates[ref.state]],["Historical action candidate row",ref.actions.length?ref.actions.join(", "):"No exact action candidate"],["Source edition",m.source.publisher_page_modified]]),button("Export this exact notice reference",()=>csv("facilitysignal-cmp-notice-"+ref.ordinal+"-"+ref.reference+".csv",cmpReferenceCsv([ref])),"secondary"));
+ result.id="cmp-exact-reference";
+ const others=refs.filter(x=>x.ordinal===ref.ordinal&&x.reference!==ref.reference);
+ if(others.length)result.append(add(controls(),...others.map(x=>link("Other reference: "+x.day,cmpReferencePath(x),"button secondary"))));
+ if(ref.candidate)result.append(link("Open indirect directory candidate",route("facility",{source:ref.candidate[0],state:ref.candidate[1],ccn:ref.candidate[2],return:cmpReferencePath(ref)}),"button secondary"));
+ sec.replaceChildren(node("h2",null,"Exact retained CMS CMP reference"),cmpLimit(),result,link("Browse all historical CMP references",route("cmp-notice"),"button secondary"),provenance("CMS CMP historical notice index",m.source.source_url));sec.dataset.ready="true"
+}
 function renderCmp(sec,refs,m,r=null){
  const filters=add(node("form","filterbar"),field("Hospital label or source row","cmp_q"),field("Action year","cmp_year","all",[["all","All years"],...["2022","2023","2024","2025","2026"].map(y=>[y,y])]),field("Reference state","cmp_state","all",[["all","All reference states"],...Object.entries(cmpRefStates)]),field("Action association","cmp_link","all",[["all","All candidate states"],["single","One action candidate"],["none","No action candidate"],["directory","Indirect directory candidate"]]),node("button",null,"Apply notice filters"));
  const detail=node("div","panel");detail.id="cmp-notice-results";detail.setAttribute("aria-live","polite");
  function draw(){
   const v=new FormData(filters),q=String(v.get("cmp_q")||"").trim().toLocaleLowerCase("en-US"),y=v.get("cmp_year"),st=v.get("cmp_state"),a=v.get("cmp_link");
   const matches=refs.filter(x=>(!q||String(x.ordinal)===q||x.label.toLocaleLowerCase("en-US").includes(q))&&(y==="all"||x.day.startsWith(y+"-"))&&(st==="all"||x.state===st)&&(a==="all"||(a==="single"&&x.actions.length===1)||(a==="none"&&!x.actions.length)||(a==="directory"&&x.candidate)));
-  const out=button("Export matching notice references",()=>csv("facilitysignal-cmp-notice-index.csv",[["source_id","source_sha256","source_ordinal","reference_ordinal","reported_hospital_label","effective_date","under_review_marker","action_date","reference_state","hpt_action_candidate_ordinals","indirect_directory_candidate"],...matches.map(x=>["FS-169",cmpSource,x.ordinal,x.reference,x.label,x.effective,x.review,x.day,x.state,JSON.stringify(x.actions),JSON.stringify(x.candidate)])]),"secondary");out.disabled=!matches.length;
-  const rows=matches.map(x=>[x.ordinal,x.reference,x.label,x.effective,x.day,x.review?"Literal under-review marker":"No under-review marker",cmpRefStates[x.state],x.actions.length?x.actions.join(", "):"No exact action candidate",x.candidate?link(sourceLabel(x.candidate[0])+" · "+x.candidate[2],route("facility",{source:x.candidate[0],state:x.candidate[1],ccn:x.candidate[2],return:route("cmp-notice")})):"No unique directory candidate"]);
+  const out=button("Export matching notice references",()=>csv("facilitysignal-cmp-notice-index.csv",cmpReferenceCsv(matches)),"secondary");out.disabled=!matches.length;
+  const rows=matches.map(x=>[x.ordinal,cmpReferenceLink(x),x.label,x.effective,x.day,x.review?"Literal under-review marker":"No under-review marker",cmpRefStates[x.state],x.actions.length?x.actions.join(", "):"No exact action candidate",x.candidate?link(sourceLabel(x.candidate[0])+" · "+x.candidate[2],route("facility",{source:x.candidate[0],state:x.candidate[1],ccn:x.candidate[2],return:route("cmp-notice")})):"No unique directory candidate"]);
   detail.replaceChildren(node("p","notice",n(matches.length)+" matching action-date references; "+n(new Set(matches.map(x=>x.ordinal)).size)+" notice-index observations."),add(controls(),out),rows.length?table(["Source row","Reference","Reported hospital","Effective date","Action date","Publisher review marker","Document reference","Historical action candidate row","Indirect directory candidate"],rows):node("p","notice","No notice references match this scope; not evidence of compliance."))
  }
  filters.addEventListener("submit",e=>{e.preventDefault();draw()});
@@ -1502,7 +1526,13 @@ async function cmpResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical enforcement","Historical CMP notice research","Research the separate CMS notice index, source action-date references and qualified historical action candidates."));
  app.append(panel("Related research",link("Back to hospital price transparency actions",route("hpt-enforcement"),"button secondary")));
  const sec=panel(cmpTitle,node("p","loading","Checking the qualified historical notice index…"));sec.id="cmp-notice-history";app.append(sec);
- try{const {m,refs}=await cmpIndex(signal);if(epoch===serial)renderCmp(sec,refs,m)}catch(e){if(epoch===serial&&!signal.aborted)cmpUnavailable(sec)}
+ const key=cmpReferenceRequest(location.hash);
+ if(key===null){cmpExactUnavailable(sec);return}
+ try{
+  const {m,refs}=await cmpIndex(signal);if(epoch!==serial||signal.aborted)return;
+  if(key){const ref=refs.find(x=>x.ordinal===key.row&&x.reference===key.ref);if(ref)renderCmpExact(sec,ref,refs,m);else cmpExactUnavailable(sec)}
+  else renderCmp(sec,refs,m)
+ }catch(e){if(epoch===serial&&!signal.aborted)cmpUnavailable(sec)}
 }
 
 const extensionQcorPin="4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5";

@@ -3667,6 +3667,7 @@ try:
             with page.expect_download() as dl:cd.get_by_role("button",name="Export matching notice references",exact=True).click()
             with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
             assert len(exported)==29
+            cmp_broad_export=exported
             for row,(raw,j,ref) in zip(exported,cmp_refs):
                 assert row["source_id"]=="FS-169" and int(row["source_ordinal"])==raw[0] and int(row["reference_ordinal"])==j
                 assert row["reported_hospital_label"]==raw[1] and row["effective_date"]==raw[2] and int(row["under_review_marker"])==raw[3]
@@ -3685,6 +3686,44 @@ try:
             cmp.scroll_into_view_if_needed();capture("cmp-notice-dossier")
             cmp.locator("#cmp-notice-results .table-scroll").scroll_into_view_if_needed();capture("cmp-notice-dossier-result")
             assert cmp.get_by_role("link",name="Search all historical notice references",exact=True).count()==1
+            # Exact reference links retain the source edition and the two independent action dates.
+            cmp.get_by_role("link",name="Open exact reference 22.1",exact=True).click()
+            ready("cmp-notice")
+            exact_cmp=page.locator("#cmp-exact-reference")
+            exact_cmp.wait_for(timeout=20000)
+            assert exact_cmp.get_by_role("link",name="Open indirect directory candidate",exact=True).count()==1
+            page.go_back(wait_until="domcontentloaded");ready("facility")
+            page.locator("#cmp-notice-history[data-ready=true]").wait_for(timeout=20000)
+            page.goto(BASE+"#cmp-notice");ready("cmp-notice")
+            cmp=page.locator("#cmp-notice-history[data-ready=true]");cmp.wait_for(timeout=20000)
+            ref_pin=json.loads(cmp_raw)["source_sha256"]
+            ref2="#cmp-notice?"+urlencode({"row":28,"ref":2,"edition":ref_pin})
+            ref1="#cmp-notice?"+urlencode({"row":28,"ref":1,"edition":ref_pin})
+            ref_link=cmp.get_by_role("link",name="Open exact reference 28.2",exact=True)
+            assert ref_link.get_attribute("href")==ref2
+            ref_link.click()
+            exact_cmp.wait_for(timeout=20000)
+            assert exact_cmp.get_by_text("2026-06-03",exact=True).count()==1
+            assert exact_cmp.get_by_text("No exact action candidate",exact=True).count()==1
+            assert exact_cmp.get_by_role("link",name="Open indirect directory candidate",exact=True).count()==0
+            with page.expect_download() as dl:
+                exact_cmp.get_by_role("button",name="Export this exact notice reference",exact=True).click()
+            assert dl.value.suggested_filename=="facilitysignal-cmp-notice-28-2.csv"
+            with open(dl.value.path(),newline="",encoding="utf-8") as file: one=list(csv.DictReader(file))
+            assert one==[row for row in cmp_broad_export if row["source_ordinal"]=="28" and row["reference_ordinal"]=="2"]
+            exact_cmp.scroll_into_view_if_needed();capture("cmp-notice-exact-reference-28-2")
+            exact_cmp.get_by_role("link",name="Other reference: 2026-02-04",exact=True).click()
+            exact_cmp.get_by_text("2026-02-04",exact=True).wait_for(timeout=20000)
+            assert page.url.endswith(ref1)
+            page.go_back(wait_until="domcontentloaded");page.reload(wait_until="domcontentloaded");ready("cmp-notice")
+            exact_cmp.get_by_text("2026-06-03",exact=True).wait_for(timeout=20000)
+            wrong=[ref2.replace(ref_pin,"0"*64),ref2.replace("row=28","row=9"),ref2+"&ref=1"]
+            for invalid in wrong:
+                page.goto(BASE+invalid);ready("cmp-notice")
+                refused=page.locator("#cmp-notice-history[data-ready=error]")
+                refused.get_by_role("heading",name="Exact CMP reference unavailable",exact=True).wait_for(timeout=20000)
+                assert page.locator("#cmp-exact-reference,#cmp-notice-results").count()==0
+                assert refused.get_by_role("button",name="Export this exact notice reference",exact=True).count()==0
             page.goto(BASE+"#cmp-notice");ready("cmp-notice")
             pattern="**/web/cms-cmp-notice-index/shards/notices.json?*"
             page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
@@ -3692,7 +3731,7 @@ try:
             assert page.locator("#cmp-notice-history[data-ready=error]").count()==1
             assert page.locator("#cmp-notice-results").count()==0
             page.unroute(pattern)
-            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True})
+            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,"exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True})
             # Ten source-specific QCOR namespaces; no fabricated state or tag detail.
             for sid,(ecc,esh,erec) in extfixtures.items():
                 esrc=extmanifest["sources"][sid]
