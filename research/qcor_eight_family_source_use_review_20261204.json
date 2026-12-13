@@ -2514,5 +2514,82 @@
     "new_public_admitted_observations": 0,
     "azure_writes": 0,
     "publisher_downloads": 0
+  },
+  "xray_reduced_event_grain_and_ordinal_replay_20261213": {
+    "as_of": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_checkpoint": "b5a8db2d57441146d67900766bb8311d5591fe82",
+    "prior_register_blob": "e5ed12c13ad592e8a0619fa15d866fecc46ef52a",
+    "stage": "EXISTING_ADMITTED_REDUCED_XRAY_EVENT_GRAIN_AND_ORDINALS_VERIFIED_NATIVE_EXACT_EVENT_PENDING",
+    "source_id": "FS-028",
+    "source_sha256": "1993d3954d0df88e8735343f117795fb1355a728b0f872feb37bcd28fe89d17e",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "totals": {
+      "shards": 31,
+      "bytes": 51056,
+      "rows": 751,
+      "provider_counts_summed": 347,
+      "groups": 418,
+      "provider_days": 418,
+      "memo": 399,
+      "nonmemo": 352,
+      "memo_only_groups": 295,
+      "mixed_groups": 104,
+      "nonmemo_only_groups": 19,
+      "ordinal_range": [
+        2,
+        752
+      ],
+      "duplicate_ordinals": 0,
+      "missing_ordinals": 0
+    },
+    "date_range": [
+      "2018-02-05",
+      "2026-10-22"
+    ],
+    "batch_results": [
+      {
+        "buckets": "00-15",
+        "shards": 16,
+        "bytes": 41725,
+        "rows": 652,
+        "providers": 283,
+        "groups": 348,
+        "days": 348,
+        "memo": 341,
+        "nonmemo": 311,
+        "memo_only": 245,
+        "mixed": 96,
+        "nonmemo_only": 7
+      },
+      {
+        "buckets": "16-31 excluding absent 20",
+        "shards": 15,
+        "bytes": 9331,
+        "rows": 99,
+        "providers": 64,
+        "groups": 70,
+        "days": 70,
+        "memo": 58,
+        "nonmemo": 41,
+        "memo_only": 50,
+        "mixed": 8,
+        "nonmemo_only": 12
+      }
+    ],
+    "method": "Read all 31 listed exact-main shard JSON texts; compare character/ASCII byte lengths, bucket/source hash metadata, provider and row counts to manifest, validate calendar dates, row-kind and event literals, no directory candidates, provider uniqueness within each half, and group by exact provider/event/date. Aggregate group counts match manifest. Replay first half ordinal set against second half explicit 99 ordinal list: 751 unique ordinals and contiguous 2-752. Initial manually transcribed bitset was incorrect (length and population mismatch); discarded that result and independently repeated first half against explicit list. No provider-event pair spanned dates within a half.",
+    "limits": "No independent payload SHA-256 recomputation, cross-half provider uniqueness verification, publisher original source restoration, registry association, richer private authority or native actual browser acceptance. The nonmemo-only groups are source observations, not counts of deficiencies or proof of noncompliance; memo-only is not evidence of compliance. Do not cross-edition migrate ordinals. No new data admission.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "prior_independent_scoped_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/650#issuecomment-7635123960",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "next": "Hold exact accepted main for owner private qualification; after financial release integrate exact source/provider/event/date/ordinal into shared native X-ray event navigation with separate row kinds and explicit no-directory-association. Qualify richer private edition separately.",
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }
