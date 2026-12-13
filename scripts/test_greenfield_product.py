@@ -1382,6 +1382,16 @@ try:
             page.goto(BASE+"#facility?source=nursing&state="+fire_record["state"]+"&ccn="+fire_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical fire citation evidence",exact=True))
             assert section.get_by_text(f'{fire_record["citation_rows"]:,}',exact=True).count()==1
+            dossier_url=page.url
+            history_before_skip=page.evaluate("history.length")
+            page.get_by_role("link",name="Skip to content",exact=True).press("Enter")
+            assert page.url==dossier_url,(width,"Skip to content changed the dossier route")
+            assert page.evaluate('document.activeElement===document.querySelector("main#content")'),(width,"Skip to content did not focus main")
+            assert page.evaluate("history.length")==history_before_skip,(width,"Skip to content changed browser history")
+            page.keyboard.press("Tab")
+            assert page.evaluate('document.querySelector("main#content").contains(document.activeElement)'),(width,"Tab did not continue inside the facility dossier")
+            assert section.get_by_text(f'{fire_record["citation_rows"]:,}',exact=True).count()==1
+            layout_checks.append({"width":width,"view":"dossier-keyboard-skip","dossier_unchanged":True,"focus_in_main":True,"history_unchanged":True})
             page.goto(BASE+"#directory?source=nursing&health=1");ready("directory")
             assert page.get_by_text("14,624 matching source records",exact=True).count()==1
             health=json.loads((ROOT/"web/public-directory/nursing-health.json").read_text())["records"]
