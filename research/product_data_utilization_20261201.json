@@ -11525,5 +11525,56 @@
     "public_serving": false,
     "native_accepted": false,
     "azure_writes": 0
+  },
+  "hospital_hcris_restored_numeric_fixture_qualification_20261213": {
+    "as_of_utc": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "OFFLINE_SYNTHETIC_RUNTIME_QUALIFIED_PRIVATE_RESTORE_PENDING",
+    "verifier_blob": "33a61f4c35f9b1e4231812ff754dd7efbfbce86b",
+    "test_commit": "9f1930a9b587577a0459f9ee030321ef5587ef2d",
+    "test_path": "tests/test_audit_hospital_hcris_restored_numeric.py",
+    "test_blob": "161bd0c4f227d20a26763ef647ea2843398d4063",
+    "test_sha256": "e325cca09f3f465555097fa272d42c094d2bea7d4f1cbd335ba206afa59f832f",
+    "execution": {
+      "command": "python -W error::ResourceWarning -m unittest -v test_fixture (identical fixture blob copied into isolated directory; repository run via unittest discovery)",
+      "python": "3.13",
+      "tests_passed": 15,
+      "tests_failed": 0,
+      "synthetic_parent_reports": 6113,
+      "synthetic_eligible_reports": 3561,
+      "synthetic_numeric_rows": 6146,
+      "synthetic_shards": 7,
+      "synthetic_coordinates": 9,
+      "all_fixture_db_hashes_unchanged_on_success": true,
+      "checks": [
+        "positive aggregate path; positive/negative/zero/blank/absent partition",
+        "byte pin rejection",
+        "sidecar rejection",
+        "lineage rejection",
+        "ordinal plan rejection",
+        "duplicate ordinal rejection",
+        "wrong source year rejection",
+        "parent count rejection",
+        "cross-shard duplicate coordinate rejection",
+        "value-state mismatch rejection",
+        "capacity parity rejection",
+        "crosswalk count rejection",
+        "Git blob pin tamper rejection",
+        "invalid decimal syntax rejection",
+        "SQLite read-only enforcement"
+      ]
+    },
+    "limits": [
+      "Fixture-only substitution of inventory/crosswalk input readers, companion digest and total row constant; actual SQLite database hashes and read-only paths exercised; separate real Git blob pin test. No actual restored input, private financial values, large-scale runtime or browser execution.",
+      "First fixture execution passed but emitted unclosed fixture database ResourceWarnings; fixture-only context-manager correction; rerun all 15 passed without warnings. Verifier unchanged.",
+      "Original archived source schema, decimal state function and inventory field contract checked against exact executed source and historical receipt; no fresh Azure readback.",
+      "Production guide/status/master still pre-#650; independent #650 scoped actual receipt 7635123960 and four successful jobs 48865416757 govern. No workflow_dispatch run returned for exact main; do not promote competing work."
+    ],
+    "next": "Authorized isolated restoration of existing eight pinned SQLite databases and aggregate replay with unmodified verifier; no new publisher downloads or Azure writes. Hold main for SNF private qualification, then explicit permitted public admission and actual native financial acceptance.",
+    "public_serving": false,
+    "native_accepted": false,
+    "azure_writes": 0,
+    "new_public_admissions": 0,
+    "new_publisher_dataset_downloads": 0
   }
 }
