@@ -7,7 +7,7 @@ const root=resolve(process.argv[2]??'.');
 const read=path=>readFileSync(resolve(root,path));
 const js=read('product/product.js').toString('utf8'),html=read('product/index.html').toString('utf8');
 const digest=x=>createHash('sha256').update(x).digest('hex');
-assert(html.includes('product.js?v='+digest(js).slice(0,16)));
+assert.deepEqual([...html.matchAll(/"product\.js\?v=([^"]+)"/g)].map(m=>m[1]),[digest(js).slice(0,16)]);
 const payloads=Object.fromEntries(['public-directory/dialysis.json','dialysis-service-evidence.json','dialysis-home-pd-evidence.json'].map(n=>[n,read('web/'+n)]));
 const entries=JSON.parse(payloads['public-directory/dialysis.json']);
 const source=JSON.parse(payloads['dialysis-service-evidence.json']);

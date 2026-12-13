@@ -12,6 +12,7 @@ Evidence:
 - Local candidate JS syntax, Python browser-test syntax and existing asset stamp passed. Candidate JS SHA-256 `6c17e600d5e08ec7d4ab725376702eeab7b76af81a092495a439b745b6369ba1`.
 - [Pinned fixture](verify-exact-dialysis-dossier-export.mjs): all 7,471 directory rows × 5 fields, 2,194 corroborated and 5,277 explicitly unlinked, exact hash lineage, four mismatch refusals, four simulated card clicks and both source failure paths. Run from repo root: `node research/verify-exact-dialysis-dossier-export.mjs`.
 - Existing greenfield browser suite now checks the exact download at 390 and 1440 pixels, including a failed home-PD pack. In this local executor the Chromium launcher points to a missing binary; no candidate rendering is claimed from the local fixture. General checkout and exact restored-runtime browser qualification and the existing release/legacy acceptance are separate gates.
+- Exact branch readback found an extra character in the initial HTML stamp. The successor pins the official 16-character digest, and the exact-token fixture now rejects a longer prefix match. The JS and public data packs did not change.
 - Open regulated evidence slices were reconciled at the file-hunk level. The nursing archive custodian and exact-main owner-only financial qualification were left untouched. No Azure write, private-data read or release dispatch.
 
 Do not promote while the exact-main financial reservation is open. Rebase the exact candidate on the next authorized unreserved main and use the then-current verified restored artifact.
