@@ -2591,5 +2591,250 @@
     "new_public_admitted_observations": 0,
     "azure_writes": 0,
     "publisher_downloads": 0
+  },
+  "xray_reduced_payload_integrity_replay_20261213": {
+    "as_of": "2026-12-13",
+    "stage": "EXISTING_ADMITTED_REDUCED_XRAY_PAYLOAD_AND_CROSS_SHARD_PROVIDER_INTEGRITY_VERIFIED_NATIVE_PENDING",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_checkpoint": "c7f97f145af77a69ef65fe4972775023b9ff8661",
+    "prior_register_blob": "b7dd607dfc93ff81dbbc6bd8ec8638ff2f007fbd",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "source_id": "FS-028",
+    "checks": {
+      "sha256_matches": 31,
+      "bytes": 51056,
+      "rows": 751,
+      "globally_unique_provider_keys": 347,
+      "duplicate_provider_keys": 0,
+      "previous_ordinal_check": "751 unique contiguous ordinals 2–752 at prior checkpoint; not independently repeated in this slice"
+    },
+    "shards": [
+      {
+        "bucket": "FS-028-00",
+        "bytes": 1667,
+        "sha256": "6a51a63c6208499f37c6cce3f9adbd06d1e70b57654caacf1e04adf679aa2c30",
+        "providers": 14,
+        "rows": 22
+      },
+      {
+        "bucket": "FS-028-01",
+        "bytes": 2559,
+        "sha256": "e40e386e21d7429f27879f1bd30b9cb032705f64007f33cb8f8dafd95f7fc4de",
+        "providers": 12,
+        "rows": 45
+      },
+      {
+        "bucket": "FS-028-02",
+        "bytes": 2420,
+        "sha256": "de2e18e50f61677ad9602a59c7dd9d89a8639b9b56e5c1b2cddd8fd954d9565d",
+        "providers": 19,
+        "rows": 35
+      },
+      {
+        "bucket": "FS-028-03",
+        "bytes": 3016,
+        "sha256": "42878378d363f4d0d899322392be790ea062df2c6c1849ac9f643613ce5b3ba8",
+        "providers": 22,
+        "rows": 46
+      },
+      {
+        "bucket": "FS-028-04",
+        "bytes": 3233,
+        "sha256": "8e65007b4111cd4c9de1c71903965bef5912ab7a1e4c02c0ea0faad60ff24678",
+        "providers": 26,
+        "rows": 48
+      },
+      {
+        "bucket": "FS-028-05",
+        "bytes": 2918,
+        "sha256": "17138785b6b283eca88362d7eaee568bfcd9794e553baf82ea2dd4286ef8c0fe",
+        "providers": 24,
+        "rows": 42
+      },
+      {
+        "bucket": "FS-028-06",
+        "bytes": 4577,
+        "sha256": "ada45616a73545eaeb34833c5081fbf984ae21a7dcfe559467a9033b73cd2eee",
+        "providers": 25,
+        "rows": 81
+      },
+      {
+        "bucket": "FS-028-07",
+        "bytes": 4435,
+        "sha256": "3f469af94b5b5fe8b2eeaaa23e66de92e5482d5a1e92543af4f06097ee34a08f",
+        "providers": 31,
+        "rows": 72
+      },
+      {
+        "bucket": "FS-028-08",
+        "bytes": 3705,
+        "sha256": "c776ed40545972ccb5c0277e97703d277a0e7384ace75edc3e6c48a9bebeeb77",
+        "providers": 28,
+        "rows": 56
+      },
+      {
+        "bucket": "FS-028-09",
+        "bytes": 2251,
+        "sha256": "2d1580f8834b07897be1f4969c92ef2b3dc766914734edbea75d08c31b4168cf",
+        "providers": 15,
+        "rows": 35
+      },
+      {
+        "bucket": "FS-028-10",
+        "bytes": 3308,
+        "sha256": "b67d5e1f8b9473b43bc1c1ea16769e9c8e0143b12c9198455010346be417e206",
+        "providers": 19,
+        "rows": 56
+      },
+      {
+        "bucket": "FS-028-11",
+        "bytes": 2634,
+        "sha256": "3f42600dcc871429fdc9268d94a5da2ff4e5b2761b98779057d2cf298f7a8903",
+        "providers": 17,
+        "rows": 41
+      },
+      {
+        "bucket": "FS-028-12",
+        "bytes": 1630,
+        "sha256": "0322e3b2491b3e43265379af93ec5e3a0d22af0d7ec2fae9e73e74fb77e69df6",
+        "providers": 13,
+        "rows": 22
+      },
+      {
+        "bucket": "FS-028-13",
+        "bytes": 1792,
+        "sha256": "9a3c340e02f601cb39bc0646816c98833b3027ab032ad3c69e7de35f2ae4f422",
+        "providers": 7,
+        "rows": 32
+      },
+      {
+        "bucket": "FS-028-14",
+        "bytes": 1090,
+        "sha256": "5997f34cb7606a7a3624b22dbaf7f78d8bc38148f2f1448264171bbd592460f3",
+        "providers": 8,
+        "rows": 14
+      },
+      {
+        "bucket": "FS-028-15",
+        "bytes": 490,
+        "sha256": "88cf5bd1420a9a0be47a7bd97f329de28dcce8d324d766f2897d47477ac1857e",
+        "providers": 3,
+        "rows": 5
+      },
+      {
+        "bucket": "FS-028-16",
+        "bytes": 918,
+        "sha256": "59eec03dc52eff86cb2c304b648d1cf28070056b0fbc550ebf37f173633b8ce4",
+        "providers": 6,
+        "rows": 12
+      },
+      {
+        "bucket": "FS-028-17",
+        "bytes": 330,
+        "sha256": "70fda22ed6372105defbea8f9973feae74b2ffd4139223b8b192d6a1682c9ded",
+        "providers": 2,
+        "rows": 2
+      },
+      {
+        "bucket": "FS-028-18",
+        "bytes": 537,
+        "sha256": "2dd592ba04491c87068d619664c39c5b14de4c94e81f7e88946dbdf35886013b",
+        "providers": 4,
+        "rows": 5
+      },
+      {
+        "bucket": "FS-028-19",
+        "bytes": 619,
+        "sha256": "a060c1df2a7c4ec1c6d0ed9f41c01539e6be7c849ca8c700d691061174d68c25",
+        "providers": 4,
+        "rows": 7
+      },
+      {
+        "bucket": "FS-028-21",
+        "bytes": 360,
+        "sha256": "aa54baab88d031da9b8db5a60405791c23ae4117ac964c5c8aa03e1d74ef61a3",
+        "providers": 2,
+        "rows": 3
+      },
+      {
+        "bucket": "FS-028-22",
+        "bytes": 327,
+        "sha256": "94d9fc18b7b4ea373851bb9ce5bec127b1a8cf1f356124230cc096dc680d9610",
+        "providers": 2,
+        "rows": 2
+      },
+      {
+        "bucket": "FS-028-23",
+        "bytes": 502,
+        "sha256": "deab5fc13d96d80d74acca596df3e683e88bf0281f4129065c468836a27998db",
+        "providers": 4,
+        "rows": 4
+      },
+      {
+        "bucket": "FS-028-24",
+        "bytes": 725,
+        "sha256": "433a13e662ccb20d7fd0240be5f303e87240849f769a7870d50b1f4b8aa71e84",
+        "providers": 4,
+        "rows": 9
+      },
+      {
+        "bucket": "FS-028-25",
+        "bytes": 674,
+        "sha256": "ac12b57765696fdad35011489cc70b3e22838c5214d3fc27cd4f86564c1ebbee",
+        "providers": 4,
+        "rows": 8
+      },
+      {
+        "bucket": "FS-028-26",
+        "bytes": 468,
+        "sha256": "3fb72919716f44cc5d375fa8bbd583ba5d1aa48ea3b625a23177cbd879518831",
+        "providers": 3,
+        "rows": 4
+      },
+      {
+        "bucket": "FS-028-27",
+        "bytes": 468,
+        "sha256": "37567cd6d63d05b48e55bbd15381374a208e6a2fee3355c58adc67069d71797d",
+        "providers": 3,
+        "rows": 4
+      },
+      {
+        "bucket": "FS-028-28",
+        "bytes": 534,
+        "sha256": "e1f5fcc749bc149aaf92dac803c27f4638ed64f471f35ecbec1e97dc6769b062",
+        "providers": 4,
+        "rows": 5
+      },
+      {
+        "bucket": "FS-028-29",
+        "bytes": 591,
+        "sha256": "184ff78507073de50a9ae2aff683ab2d4353cedd349ccccac5078d5b36745cd5",
+        "providers": 4,
+        "rows": 6
+      },
+      {
+        "bucket": "FS-028-30",
+        "bytes": 794,
+        "sha256": "a6c3de328c1cb70575b8bb58f95e859715d44618892abd73355a4a5238b97917",
+        "providers": 6,
+        "rows": 9
+      },
+      {
+        "bucket": "FS-028-31",
+        "bytes": 1484,
+        "sha256": "03f0a9aa207b7b6ff2cb6597b29b219da306d66ea072d05c79a88658c7de3c26",
+        "providers": 12,
+        "rows": 19
+      }
+    ],
+    "method": "Independently recomputed SHA-256 of exact ASCII repository file text using implementation self-tested against standard empty and abc vectors; verified all manifest byte lengths, hashes, bucket and provider/row counts in two batches (16 and 15). Checked cross-batch provider uniqueness using deterministic 48-bit SHA-256 prefixes (any duplicate ID necessarily duplicates its prefix), replaying first batch against 64 second-batch prefixes whose transfer SHA-256 matched 9a13aa8458c6b9b12f4def16924891b649b98c2af9180e36400f387ce37e03a3. No provider keys or hashes retained in register.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "limits": "Retained admitted reduced projection only; no original publisher restoration, richer private source admission, confirmed directory associations or native actual browser acceptance. Initial single-call replay exceeded connector call limit; split into batches. Initial encoded branch endpoint rejected; verified branch by exact commit branches-where-head. No new public admission, Azure writes or publisher downloads.",
+    "next": "Preserve reserved exact main pending private SNF dispatch; after financial release integrate exact event workflow using shared native components and existing qualified projection."
   }
 }
