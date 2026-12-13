@@ -3318,5 +3318,55 @@
     "azure_writes": 0,
     "public_promotion": false,
     "limits": "Only 8 of 32 reduced shards; no extrapolation, full population suffix analysis, new authority, fresh Azure readback, richer private payload or browser acceptance. PDF screenshot calls for printed pages 34/35 failed; prior reviewed authority context relied on rather than claiming new visual verification."
+  },
+  "icf_exact_event_candidate_verifier_regression_20261213": {
+    "as_of": "2026-12-13",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "EXACT_CANDIDATE_TEST_HARNESS_REGRESSION_REPRODUCED_NO_LIVE_DEFECT_OR_ADMISSION",
+    "candidate": {
+      "pr": 672,
+      "head": "b0a1a6a085a4fa29fcec24d756d7ceeb27eeeaf4",
+      "renderer_blob": "84f5fe9b9a95a3688e066d296990a85d2578b2d6",
+      "verifier_blob": "0177afe0c7361c7adaa56e8539a50db2ec4e492f",
+      "draft": true
+    },
+    "existing_qualification": {
+      "checkout": 49058732449,
+      "restored": 49058732417,
+      "general": 49058732415,
+      "all_success": true,
+      "prior_independent_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/672#issuecomment-7665430687",
+      "scope": "Already published reduced FS-031, 385312 rows, 113034 groups, 6239 provider keys; prior independent all-shard integrity and ordinal verification is recorded in PR discussion, not independently repeated here. Checkout/restored step lists do not invoke standalone mjs verifier. No fresh screenshot inspection."
+    },
+    "reproduction": {
+      "method": "Fetch exact renderer function and standalone script. Execute extracted renderer using standalone fake table object on one synthetic positive event and one same-date sibling; original adapter has parts/dataset/replaceChildren but no querySelector or querySelectorAll.",
+      "failure": "TypeError: results.querySelector is not a function",
+      "minimal_fix_experiment": "Supply fake table with querySelector('table') returning setAttribute recorder, querySelectorAll('thead th') returning four header objects, preserving fake parts. Reject unsupported selectors.",
+      "result": {
+        "accessible_name": "Retained survey rows",
+        "header_scopes": [
+          "col",
+          "col",
+          "col",
+          "col"
+        ],
+        "positive_export_rows": 1,
+        "same_date_sibling_excluded": true,
+        "no_match_export": false
+      },
+      "limitations": "Synthetic extracted-function harness only; not full standalone script, source replay, browser or actual live acceptance. No claim that public UI is defective."
+    },
+    "coordination": "https://github.com/JeremyHennessy/FacilitySignal/pull/672#issuecomment-7677933571",
+    "next": "On existing candidate before eligible promotion, repair only the fake table adapter, rerun standalone full 32-shard verifier and exact candidate qualification; preserve existing verified visual/runtime baseline. Do not alter main or supersede private financial reservation.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "public_promotion": false
   }
 }
