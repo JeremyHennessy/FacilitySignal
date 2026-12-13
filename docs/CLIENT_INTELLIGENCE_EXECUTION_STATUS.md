@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 13 UTC — national hospital CHOW source validated, not admitted
+
+[Official Q3 2026 ownership-change source qualification](CMS_HOSPITAL_CHOW_Q3_2026.md): all 779 publisher rows and 23 fields verified. Exact typed CCN/state candidate coverage is 598 rows / 591 distinct keys across three pinned directories; independent SQL parity and 11 focused checks passed. Candidate source evidence only: no Azure archival, public admission, new dashboard or change to the exact-main release reserve. Do not equate the reported event history with current ownership or the edition quarter with event dates.
+
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 
 **Live, scoped:** [#664 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/664#issuecomment-7632063706) for exact main `b9e1fc1e1ce61801f17653338aaf8c2e77ea3878`; all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48843373315) passed. Anonymous read-only report and 18-column public export, no saved portfolio data, exact directory-epoch and stale-link refusal, Back and reload all checked. Ordinary/tracked warm assets, 3,186 layouts at seven widths, 91 regulatory, 264 legacy and eight profiles, and the two exact reviewed captures passed. All 3,722 existing regulatory files are byte-identical to #662. No private data in the public package.
