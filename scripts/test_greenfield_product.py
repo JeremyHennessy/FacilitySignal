@@ -3531,6 +3531,22 @@ try:
             assert len(em_out)==len(em_group)
             assert all(r["reported_ccn"]==ec and r["reported_state"]==es and r["source_sha256"]==em_exact["edition"] and r["hospital_exact_finding_key_overlap"]=="yes" for r in em_out)
             assert [[r[k] for k in emmanifest["source"]["fields"]] for r in em_out]==[[csv_value(v) for v in row] for row in em_group]
+            compact_finding_list=em_event_panel.get_by_role("list",name="Exact retained EMTALA finding rows")
+            exact_table=em_event_panel.locator("#emtala-exact-event-findings")
+            compact=width<=800
+            assert compact_finding_list.is_visible() is compact
+            assert exact_table.is_visible() is (not compact)
+            if compact:
+                cards=compact_finding_list.get_by_role("listitem").all()
+                assert len(cards)==len(em_group)
+                for card,source_row in zip(cards,em_group):
+                    expected=["Not reported" if v is None or v=="" else str(v) for v in source_row]
+                    assert card.get_by_role("heading",name="Tag "+expected[4],exact=True).is_visible()
+                    assert card.get_by_text(expected[5],exact=True).first.is_visible()
+                    assert card.locator("dd").all_text_contents()==[expected[j] for j in (0,3,6,7,8)]
+                    assert card.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+                cards[0].scroll_into_view_if_needed()
+                capture("emtala-exact-readable-finding")
             em_event_panel.scroll_into_view_if_needed();capture("emtala-exact-event")
             page.reload();ready("emtala-regulatory");em_event_panel.wait_for()
             if width in (390,1440):
@@ -3612,7 +3628,7 @@ try:
             page.unroute(pattern)
             page.goto(BASE+"#emtala-regulatory?"+urlencode({"state":st,"ccn":"ZZZZZZ"}));ready("emtala-regulatory")
             assert page.locator("#emtala-qcor-history").get_by_text("No matching EMTALA observations",exact=False).count()==1
-            emtala_checks.append({"width":width,"csv_parity":True,"overlap_key_checked":True,"pagination":True,"missing_filter_and_csv":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"empty_state":True,"back_navigation":True})
+            emtala_checks.append({"width":width,"csv_parity":True,"overlap_key_checked":True,"pagination":True,"missing_filter_and_csv":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"empty_state":True,"back_navigation":True,"narrow_finding_cards":width<=800})
             # HPT source-native state/case research, candidate-only dossier and
             # raw date/whitespace parity, from the exact qualified source rows.
             st,single=hptfixtures["single"];family,state,ccn=single[13][0]

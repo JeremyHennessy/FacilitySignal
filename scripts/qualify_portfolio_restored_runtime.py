@@ -402,10 +402,11 @@ EMTALA_EXACT_BASE_ASSETS={
     "product/client.css":"be6f9d69d30b2964eeec32eab18b8c7d682ab0f323e60596331d1ac22a0414e1",
 }
 EMTALA_EXACT_ASSETS={
-    "product/index.html":"306a62a7322136c420ce5528def9ae7279c4208e5cc541806ae54f53c81c0fe0",
-    "product/product.js":"8e56cbbd95d5ed9adaa3ecc66013d943ea1ac1edc8794a71328415a58a83667a",
+    "product/index.html":"ab410697650ed348c83f3a0f6cb31379e1157d409c90e8081fe7fd2e566f3374",
+    "product/product.js":"d4032a8d89b95963c11da5bc41ddc5e050cbe591b768a62e86fe2bcfd45039d8",
+    "product/client.css":"4c860ab60bbd0d200f230c7c9f18d69d76b157480c93b8217db85f9127882efb",
 }
-EMTALA_EXACT_TEST_BLOB="b5ac5df143325a5f5725e5e4b08fb1f425241615"
+EMTALA_EXACT_TEST_BLOB="a2d9b013e02192e0f6824101720f10bc901ac09a"
 
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False, hospital_notice=False, clia_exact_group=False, clia_registry_round_trip=False, clia_notice_bridge=False, clia_registry_notice_chronology=False, home_care_combined=False, portable=False, snf_financial_inactive=False, emtala_exact_events=False):
@@ -1195,6 +1196,16 @@ def main():
                     name=f"{width}-emtala-exact-event.png"
                     pixels=(report.parent/name).read_bytes()
                     require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"exact EMTALA exact event browser journey")
+                    captures[name]=digest(pixels)
+                checks=result["emtala_checks"]
+                widths=(390,768,1024,1440,1920,2560,3440)
+                require(tuple(c["width"] for c in checks)==widths and all(
+                    c["narrow_finding_cards"] is (c["width"]<=800) and c["csv_parity"] is True for c in checks
+                ),"exact EMTALA event cards and unchanged verified exports at seven widths")
+                for width in (390,768):
+                    name=f"{width}-emtala-exact-readable-finding.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"visible source tags and evidence on narrow EMTALA view")
                     captures[name]=digest(pixels)
                 receipt["emtala_exact_event_browser_evidence"]=captures
             if args.snf_financial_inactive:

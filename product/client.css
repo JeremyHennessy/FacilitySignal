@@ -66,3 +66,13 @@
  #clia-registry-notices .table-scroll th:first-child{width:31%}
  #clia-registry-notices .table-scroll th:nth-child(2){width:39%}
 }
+
+/* Exact EMTALA findings: keep substantive tags and original row evidence readable on narrow screens. */
+#emtala-exact-event-mobile{display:none}
+@media(max-width:800px){
+ #emtala-exact-event-findings{display:none}
+ #emtala-exact-event-mobile{display:grid;gap:10px;list-style:none;margin:12px 0;padding:0;min-width:0}
+ #emtala-exact-event-mobile .emtala-event-finding{min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+ #emtala-exact-event-mobile h3,#emtala-exact-event-mobile .emtala-event-finding-description{margin:0 0 5px}
+ #emtala-exact-event-mobile .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
+}
