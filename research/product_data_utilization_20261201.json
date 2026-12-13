@@ -11492,4 +11492,38 @@
     "financial_native_accepted": false,
     "public_financial_serving": false
   }
+,
+  "hospital_hcris_restored_numeric_offline_audit_candidate_20261213": {
+    "as_of_utc": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "2ac8a6ab31248adc1d80e485a5ddb9e69d76ca14",
+    "stage": "OFFLINE_READ_ONLY_AGGREGATE_REPLAY_CANDIDATE_IMPLEMENTED_NOT_EXECUTED",
+    "script": "scripts/audit_hospital_hcris_restored_numeric.py",
+    "inputs": {
+      "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "crosswalk_blob": "7dba1fe969c1e0b7d9e82345175dd8e65c4bc3a7",
+      "companion_sha256": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
+      "index_reports": 6113,
+      "shards": 7,
+      "numeric_rows": 19440697,
+      "eligible_reports": 3561,
+      "coordinate_count": 9
+    },
+    "contract": [
+      "read-only immutable SQLite; exact restored payload byte length and SHA-256; integrity and no sidecars",
+      "full ordinal partition and per-report parent count reconciliation",
+      "global coordinate uniqueness and original crosswalk totals; eligible sign/blank/absence counts only",
+      "capacity value parity for all 3561 eligible reports; missing capacity is not zero",
+      "no monetary scale or public admission, no row-level output"
+    ],
+    "limits": [
+      "Candidate not executed against synthetic or restored databases in this run; exact source schema and pins reviewed, runtime qualification outstanding.",
+      "No new workflow or Azure access; no publisher acquisition or production change.",
+      "Original filing statuses and unmatched report identities remain unresolved."
+    ],
+    "next": "Run offline fixture tests before any trusted private execution; then obtain authorized isolated restoration of existing eight pinned databases without publisher download or Azure write. Keep reserved SNF main unchanged.",
+    "public_serving": false,
+    "native_accepted": false,
+    "azure_writes": 0
+  }
 }
