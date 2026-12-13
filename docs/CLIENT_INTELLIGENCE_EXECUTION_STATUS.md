@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 13 UTC — nursing fire/EP reference candidate (isolated only)
+
+Candidate adds ten exact CMS tag references to the existing pinned nursing-finding route, keeping standby-power preparedness and electrical findings separate. Seven published shards independently rehashed: 7,347 observations, 2,140 tag-reference matches and 35 same-provider/date dual-domain keys. Existing production Back/Forward and two exact 18-column CSVs verified; new panel not live. Focused Node checks and source asset stamp pass. See [candidate and remaining acceptance](NURSING_FIRE_TAG_REFERENCE_20261213.md). Hold behind the reserved exact-main private qualification. No source admission, Azure changes, workflow invocation or public promotion.
+
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 
 **Live, scoped:** [#664 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/664#issuecomment-7632063706) for exact main `b9e1fc1e1ce61801f17653338aaf8c2e77ea3878`; all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48843373315) passed. Anonymous read-only report and 18-column public export, no saved portfolio data, exact directory-epoch and stale-link refusal, Back and reload all checked. Ordinary/tracked warm assets, 3,186 layouts at seven widths, 91 regulatory, 264 legacy and eight profiles, and the two exact reviewed captures passed. All 3,722 existing regulatory files are byte-identical to #662. No private data in the public package.

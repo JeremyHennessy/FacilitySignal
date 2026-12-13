@@ -1127,6 +1127,60 @@ function nursingRelatedCitationPanel(p, raw, fields, position, family, state, cc
  }
  return add(pane,body);
 }
+// Historical fire / EP source context. This reference layer is separate from the
+// published observation and never changes finding bytes, comparison or CSV.
+const nursingFireReferenceDocs=Object.freeze({
+ life:Object.freeze({title:"CMS-2786R health care fire survey form",edition:"July 2018",url:"https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms2786r.pdf"}),
+ prep:Object.freeze({title:"CMS State Operations Manual, Appendix Z",edition:"Revision 204 · April 16, 2021",url:"https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_z_emergprep.pdf"})
+});
+const nursingFireReferenceTags=Object.freeze({
+ K0341:Object.freeze(["life",20,"Fire alarm installation","System installation and component documentation."]),
+ K0345:Object.freeze(["life",22,"Testing and upkeep of fire alarms","Fire alarm test and maintenance records."]),
+ K0351:Object.freeze(["life",23,"Installation of sprinklers","Installation, coverage and any documented exceptions."]),
+ K0352:Object.freeze(["life",23,"Sprinkler supervisory signals","Records of monitoring and impairment signals."]),
+ K0353:Object.freeze(["life",24,"Sprinkler and standpipe upkeep","Inspection, testing and maintenance records."]),
+ K0354:Object.freeze(["life",24,"Sprinkler impairment procedures","Impairment and response documentation."]),
+ K0355:Object.freeze(["life",24,"Portable extinguishers","Selection, inspection and servicing records."]),
+ K0918:Object.freeze(["life",42,"Testing and upkeep of essential electrical systems","Electrical-system and standby equipment test and service records."]),
+ E0039:Object.freeze(["prep",87,"Emergency-plan exercises","Exercise documentation and how the plan was tested."]),
+ E0041:Object.freeze(["prep",97,"Emergency planning for standby power","The power provisions of the emergency plan and associated records."])
+});
+function nursingFireReference(family,row){
+ if(family!=="fire_citations"||!Array.isArray(row)||row.length!==10||row[1]!=="Fire Safety"||typeof row[2]!=="string"||!/^[KE]0[0-9]{3}$/.test(row[2])||!Object.hasOwn(nursingFireReferenceTags,row[2]))return null;
+ const [kind,page,title,focus]=nursingFireReferenceTags[row[2]];
+ if(kind==="prep"&&row[3]!=="Emergency Preparedness Deficiencies")return null;
+ if(kind==="life"&&row[3]==="Emergency Preparedness Deficiencies")return null;
+ const doc=nursingFireReferenceDocs[kind];
+ return {tag:row[2],refTag:kind==="prep"?"E-"+row[2].slice(1):"K"+row[2].slice(2),kind,title,focus,page,doc};
+}
+function nursingFirePowerCompanions(family,rows,position){
+ if(!Array.isArray(rows)||!Number.isSafeInteger(position)||position<1)return [];
+ const current=rows[position-1],ref=nursingFireReference(family,current);
+ if(!ref||!(ref.tag==="K0918"||ref.tag==="E0041")||typeof current[0]!=="string"||!fiscalDate(current[0]))return [];
+ const wanted=ref.tag==="K0918"?"E0041":"K0918",hits=[];
+ for(let i=0;i<rows.length;i++)if(rows[i]?.[0]===current[0]&&rows[i]?.[2]===wanted&&nursingFireReference(family,rows[i]))hits.push({position:i+1,tag:wanted});
+ return hits;
+}
+function nursingFireReferencePanel(family,rows,position,r,p,manifest){
+ const ref=nursingFireReference(family,rows[position-1]);
+ if(!ref)return null;
+ const intro=node("p",null,ref.title+". Records to review: "+ref.focus);
+ const caveat=node("p","small","This is a reference for the published tag, not the survey record, the rule applied to a particular building, proof of equipment, verified correction, or a current compliance finding.");
+ const provenance=node("p","small","Reference: "+ref.doc.title+" · page "+ref.page+".");
+ const box=panel("CMS reference for this historical tag",intro,facts([["Published tag",ref.tag],["Reference tag",ref.refTag],["Reference edition",ref.doc.edition],["Topic",ref.kind==="prep"?"Emergency preparedness":ref.tag==="K0918"?"Health Care Facilities Code / electrical systems":"Life Safety Code / fire protection"]]),caveat,provenance);
+ box.id="nursing-fire-reference";
+ const other=nursingFirePowerCompanions(family,rows,position);
+ if(other.length){
+  const list=node("ul",null);
+  for(const item of other.slice(0,6)){
+   const target=route("nursing-finding",{state:r.state,ccn:r.ccn,family,edition:manifest.release,pack:nursingRegulatoryPin,position:item.position,saved_tag:item.tag,...nursingFindingCarry(p)});
+   list.append(add(node("li",null),link("Open "+item.tag+" · retained row "+item.position,target)));
+  }
+  box.append(node("h3",null,"Other power-related tags reported on this date"),node("p","small","Same provider and reported date only. The fire safety and preparedness tags remain separate records and may concern different equipment or events. Showing "+Math.min(6,other.length)+" of "+other.length+" matching rows."),list);
+ }
+ return box;
+}
+
 async function nursingFindingDetail(p,signal,epoch){
  const family=p.family,ccn=p.ccn||"",state=p.state||"";
  need(["health_citations","fire_citations"].includes(family)&&/^[A-Z0-9]{6}$/.test(ccn)&&baseline.manifest.jurisdictions.includes(state),"Invalid nursing finding key");
@@ -1148,7 +1202,10 @@ async function nursingFindingDetail(p,signal,epoch){
  const exportSelected=()=>csv("facilitysignal-nursing-finding.csv",[headers,[family,dataset,manifest.release,ccn,state,nursingRegulatorySources[family][2],position,nursingRegulatoryPin,...row]]);
  const source=panel("Exact source provenance",facts([["Dataset ID",dataset],["Source edition",manifest.release],["Provider association",nursingRegulatoryLinks[nursingRegulatorySources[family][2]]],["Retained pack position",position],["Pack manifest SHA-256",nursingRegulatoryPin]]),node("p","small","Position is one-based within this provider and citation family in the pinned delivery array. It is not a CMS citation ID, source-file ordinal or distinct inspection identifier."),button("Export exact finding",exportSelected,"secondary"),
   /^[A-Z][0-9]{4}$/.test(row[2]||"")?nursingEvidenceSaveActions("Save exact finding",{state,ccn,family,edition:manifest.release,pack:nursingRegulatoryPin,position,compare_position:0,tag:row[2]}):null);source.id="nursing-finding-provenance";
- app.append(identity,correction,source);
+ app.append(identity);
+ const fireReference=nursingFireReferencePanel(family,raw,position,r,p,manifest);
+ if(fireReference)app.append(fireReference);
+ app.append(correction,source);
  const related=nursingRelatedCitationPanel(p,raw,fields,position,family,state,ccn,manifest);
  if(related)app.append(related);
  if(Object.hasOwn(p,"compare_position")){

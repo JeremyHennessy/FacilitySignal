@@ -1,0 +1,183 @@
+{
+  "status": "candidate_not_deployed",
+  "base_commit": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+  "source_release": "2026-10-28",
+  "source_dataset": "ifjz-ge4w",
+  "source_fields": [
+    "survey_date",
+    "survey_type",
+    "tag",
+    "category",
+    "tag_description",
+    "scope_severity",
+    "reported_correction_wording",
+    "correction_evidence",
+    "reported_correction_date",
+    "correction_date_evidence"
+  ],
+  "source_rows": 200387,
+  "manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "checked_shards": [
+    {
+      "id": "AK-0",
+      "rows": 51,
+      "refs": 11,
+      "bothSameDay": 0,
+      "sha256": "7627857ece94a152c3e617bb9da16e65453c3dce9932dbfababa115e21571219",
+      "blob": "a8a4c96321359c7dae22e7c8c4da2eaf85c76cf2"
+    },
+    {
+      "id": "AZ-0",
+      "rows": 187,
+      "refs": 39,
+      "bothSameDay": 0,
+      "sha256": "88364fbe2a37f26ba7c691d7f83d32ebd5d3944616f9ae27173cea02f48dbb4f",
+      "blob": "125aec81a077143c9702e2711cf862b6207d8dd7"
+    },
+    {
+      "id": "CA-0",
+      "rows": 3071,
+      "refs": 999,
+      "bothSameDay": 26,
+      "sha256": "9a774bcdb5147a993a9c8223be20756e1579df1386961ac3eb5b2ca3c2e4f847",
+      "blob": "51be94997d57b0c60d8d076bfab3bd1040b73b81"
+    },
+    {
+      "id": "NY-0",
+      "rows": 1184,
+      "refs": 291,
+      "bothSameDay": 1,
+      "sha256": "c110f807a12b108c068daf6b31b0de7d0b4bd08dac77a859b1f291b326a90bc3",
+      "blob": "fa9a36f7a26f382bb90f3d68773ff3fc96ce154f"
+    },
+    {
+      "id": "TX-0",
+      "rows": 1144,
+      "refs": 335,
+      "bothSameDay": 2,
+      "sha256": "0ee183063dc12faf54fe82a0c89985c655b9e859eb20520c4c17dfc80ffbffe5",
+      "blob": "9e213b305f78d324870df190a981f3b8b0bc1551"
+    },
+    {
+      "id": "PA-0",
+      "rows": 991,
+      "refs": 261,
+      "bothSameDay": 4,
+      "sha256": "496df12ff5eed66f8a5830132d7f5435107a1e67d14d5f6627bdd0da3dd45dad",
+      "blob": "2fcc7e926db457605bbbf68767b455aed4d7923a"
+    },
+    {
+      "id": "FL-0",
+      "rows": 719,
+      "refs": 204,
+      "bothSameDay": 2,
+      "sha256": "e817e4c596de168449afce9a1eb6de8c355d79056b9253713810756b78097494",
+      "blob": "1372340d20c125a99cf03e8740cdb6e26395b16b"
+    }
+  ],
+  "checked_observations": 7347,
+  "reference_counts": {
+    "K0355": 235,
+    "K0351": 152,
+    "K0918": 474,
+    "K0353": 614,
+    "E0039": 145,
+    "K0345": 366,
+    "K0341": 42,
+    "K0354": 22,
+    "E0041": 61,
+    "K0352": 29
+  },
+  "reference_pages": {
+    "K0355": {
+      "kind": "life",
+      "tag": "K355",
+      "page": 24
+    },
+    "K0351": {
+      "kind": "life",
+      "tag": "K351",
+      "page": 23
+    },
+    "K0918": {
+      "kind": "life",
+      "tag": "K918",
+      "page": 42
+    },
+    "K0353": {
+      "kind": "life",
+      "tag": "K353",
+      "page": 24
+    },
+    "E0039": {
+      "kind": "prep",
+      "tag": "E-0039",
+      "page": 87
+    },
+    "K0345": {
+      "kind": "life",
+      "tag": "K345",
+      "page": 22
+    },
+    "K0341": {
+      "kind": "life",
+      "tag": "K341",
+      "page": 20
+    },
+    "K0354": {
+      "kind": "life",
+      "tag": "K354",
+      "page": 24
+    },
+    "E0041": {
+      "kind": "prep",
+      "tag": "E-0041",
+      "page": 97
+    },
+    "K0352": {
+      "kind": "life",
+      "tag": "K352",
+      "page": 23
+    }
+  },
+  "same_date_dual_tag_provider_count": 35,
+  "same_date_fixture": {
+    "id": "CA-0",
+    "ccn": "555027",
+    "k": 6,
+    "e": 7,
+    "date": "2023-10-05"
+  },
+  "authority": {
+    "fire_form": "https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms2786r.pdf",
+    "preparedness": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_z_emergprep.pdf"
+  },
+  "limits": [
+    "Sample not a national-coverage estimate. 200387 is the pinned source metadata total, not the number checked.",
+    "A calendar-date match is not a survey identifier, an asset join, proof of corrective action or a current-compliance determination.",
+    "No private sources, source re-admission, regulatory-data rewrite, Azure write, live visual acceptance or public deployment."
+  ],
+  "live_baseline": {
+    "script_version": "4cc5719816d3b8ee",
+    "candidate_absent": true,
+    "back_and_forward": true,
+    "downloads": [
+      {
+        "tag": "K0918",
+        "columns": 18,
+        "sha256": "98a223caa02392c3f7aa27392548826603793dcbdee6e52823aff0cfe8c88838"
+      },
+      {
+        "tag": "E0041",
+        "columns": 18,
+        "sha256": "295b073c5c9b259898d756759e5144aa66060618f15610b1d77d66cafdebd2a1"
+      }
+    ]
+  },
+  "candidate_checks": {
+    "node_focused_assertions": 34,
+    "route_loads": 4,
+    "repository_stamp_write_and_check": true,
+    "source_checksum_sample_verified": true
+  }
+}
