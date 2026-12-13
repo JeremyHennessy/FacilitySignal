@@ -330,6 +330,7 @@ try:
         entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
         widths=(390,768,1024,1440,1920,2560,3440)
         layout_checks=[]
+        commercial_criterion_checks=[]
 
         # Pick a real provider with observations in all five grains and >25 health
         # citations. Use staged file bytes, never the renderer's counts, as oracle.
@@ -2289,6 +2290,11 @@ try:
             criterion_fact("Missing or unknown",f"{sum(v is None for v in az_values):,}")
             criterion_fact("Criterion source","tbry-pc2d · 2026-10-28")
             criterion_fact("CMS processing date","2026-10-01")
+            criterion_case={"width":width,"az_fire_matched":len(expected),"az_fire_reported_zero":sum(v==0 for v in az_values),
+                            "az_fire_missing":sum(v is None for v in az_values),"az_dialysis_export_rows":len(actual),
+                            "catalog":"tbry-pc2d","catalog_edition":"2026-10-28","processing_date":"2026-10-01",
+                            "distinct_reported_zero_missing_and_dash":False,"history_and_unavailable_export":False,
+                            "zero_result_jurisdiction_note":False}
             if width in (390,1440):
                 assert next(r for r in nursing_directory if r["ccn"]=="025039")["state"]=="AK" and cycle["025039"]==0
                 assert next(r for r in nursing_directory if r["ccn"]=="215373")["state"]=="MD" and cycle["215373"] is None
@@ -2301,6 +2307,8 @@ try:
                 criterion_fact("Missing or unknown","1")
                 expect(page.get_by_role("heading",name="0 matching source records",exact=True)).to_be_visible()
                 expect(page.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
+                expect(page.get_by_text("No matching source records to group by jurisdiction.",exact=True)).to_be_visible()
+                expect(page.get_by_role("columnheader",name="Reported jurisdiction",exact=True)).to_have_count(0)
                 source_facts().scroll_into_view_if_needed()
                 capture("commercial-criterion-missing")
                 page.go_back();ready("commercial")
@@ -2317,6 +2325,10 @@ try:
                 criterion_fact("Missing or unknown","1")
                 criterion_fact("Criterion source","6jpm-sxkc · 2026-10-21")
                 expect(page.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
+                criterion_case["distinct_reported_zero_missing_and_dash"]=True
+                criterion_case["history_and_unavailable_export"]=True
+                criterion_case["zero_result_jurisdiction_note"]=True
+            commercial_criterion_checks.append(criterion_case)
             page.goto(BASE+"#evidence?topic=compliance-research");ready("evidence")
             assert page.get_by_role("heading",name="VA emergency department reporting coverage (OP-22)",exact=True).count()==1
             page.goto(BASE+"#evidence");ready("evidence")
@@ -4994,6 +5006,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"commercial_criterion_checks":commercial_criterion_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)

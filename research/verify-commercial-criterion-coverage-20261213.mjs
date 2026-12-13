@@ -69,13 +69,19 @@ async function one(s,p){
  const btn=s.app.find(n=>n.tag==="button"&&n.textContent==="Export matching evidence");
  if(!btn)throw Error("commercial export control missing");
  const blob=btn.disabled?"":(btn.events.click(),await s.blob.at(-1).text());
- return {blob,dis:btn.disabled,match:facts(s.app,"Matching source records")[0],before:facts(s.app,"Before evidence criterion")[0],labels:label=>facts(s.app,label)};
+ const jurisdiction=s.app.find(n=>n.tag==="table"&&n.textContent.includes("Reported jurisdiction"));
+ const emptyJurisdiction=s.app.all(n=>n.tag==="p"&&n.textContent==="No matching source records to group by jurisdiction.").length;
+ return {blob,dis:btn.disabled,jurisdiction,emptyJurisdiction,match:facts(s.app,"Matching source records")[0],before:facts(s.app,"Before evidence criterion")[0],labels:label=>facts(s.app,label)};
 }
 const old=setup(basePath),after=setup(appPath);
+let emptyJurisdictionStates=0,preservedJurisdictionTables=0;
 for(const p of cases){
  const [u,v]=await Promise.all([one(old,p),one(after,p)]);
  assert.equal(v.blob,u.blob);assert.equal(v.dis,u.dis);
  assert.equal(v.match,u.match);assert.equal(v.before,u.before);
+ assert.ok(u.jurisdiction&&!u.emptyJurisdiction,"baseline shows the table regardless of cohort size");
+ if(v.dis){assert.ok(!v.jurisdiction);assert.equal(v.emptyJurisdiction,1);emptyJurisdictionStates++;}
+ else{assert.ok(v.jurisdiction);assert.equal(v.emptyJurisdiction,0);preservedJurisdictionTables++;}
  assert.deepEqual(u.labels("Missing or unknown"),[]);
  const s=providerKeys[p.context],rows=inputs[s].records.filter(r=>(!p.q||r.ccn.toLowerCase()===p.q.toLowerCase()||r.name.toLowerCase().includes(p.q.toLowerCase()))&&(!p.state||p.state===r.state)&&(!p.min||cap(r.capacity)!==null&&cap(r.capacity)>=+p.min)),counts=[0,0,0,0];
  for(const r of rows)counts[states(p.context,r)]++;
@@ -93,4 +99,4 @@ for(const p of cases){
  if(s==="dialysis"||s==="nursing"||s==="long-term-hospital")assert.deepEqual(v.labels("Matched records with reported capacity"),[fmt(rows.filter(r=>[0,3].includes(states(p.context,r))&&cap(r.capacity)!==null).length)+" of "+fmt(counts[0]+counts[3])]);
 }
 assert.deepEqual(old.errors,[]);assert.deepEqual(after.errors,[]);
-console.log(JSON.stringify({passed:cases.length,unchangedCsvAndCohort:cases.length,pinnedRequests:marks.size,nationalExpected,nursingZero:[z0.state,z0.ccn],nursingUnknown:[f0.state,f0.ccn],hhaUnknown:[q0.state,q0.ccn]}));
+console.log(JSON.stringify({passed:cases.length,unchangedCsvAndCohort:cases.length,pinnedRequests:marks.size,emptyJurisdictionStates,preservedJurisdictionTables,nationalExpected,nursingZero:[z0.state,z0.ccn],nursingUnknown:[f0.state,f0.ccn],hhaUnknown:[q0.state,q0.ccn]}));
