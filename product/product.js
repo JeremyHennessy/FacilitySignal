@@ -677,6 +677,24 @@ async function procurementCoverage(signal){
  const d=await exact("../research/procurement_awards_audit_20261126.json",procurementAuditHash,signal),a=d.audit;
  need(Number.isSafeInteger(d.qualification_run)&&d.qualification_run===45824522674&&a?.qualification==="bounded_award_page_schema_and_grain"&&a.publisher==="USAspending.gov"&&a.sample_rows===100&&a.unique_generated_award_ids===100&&a.retained_row_level_records===0&&a.confirmed_active_opportunities===0&&a.confirmed_facility_relationships===0&&a.request?.page===1&&a.reuse_review==="pending","Procurement audit scope mismatch");return a
 }
+// Deliberately distinguish a reported negative or zero from an unpublished value.
+function commercialEvidenceState(type,value){
+ if(type==="directory")return "directory";
+ if(type==="institution")return value==="reported_yes"?"matching":value==="reported_no"?"nonmatching":"unknown";
+ if(type==="hha")return value==="yes"?"matching":value==="no"?"nonmatching":"unknown";
+ if(type==="cycle")return Number.isSafeInteger(value)&&value>=0?(value>0?"matching":"nonmatching"):"unknown";
+ throw Error("Unknown market evidence type");
+}
+function commercialCohortEvidence(type,filtered,read){
+ const counts={matching:0,nonmatching:0,unknown:0,directory:0},matches=[];
+ for(const r of filtered){const state=commercialEvidenceState(type,read(r));counts[state]++;if(state==="matching"||state==="directory")matches.push(r)}
+ return {counts,matches};
+}
+function commercialCoverageRows(m,coverage,displayN){
+ const {counts}=coverage,edition=m.type==="cycle"?cyclePin.release:sourcePins[m.source][1],dataset=m.type==="cycle"?cyclePin.dataset:sourcePins[m.source][4];
+ if(m.type==="directory")return [["Criteria evidence","Provider category only"],["No facility-specific criterion applied",displayN(counts.directory)],["Directory source",dataset+" · "+edition]];
+ return [["Meets the reported criterion",displayN(counts.matching)],[m.type==="cycle"?"Reported zero in this cycle":"Reported no",displayN(counts.nonmatching)],["Missing or unknown",displayN(counts.unknown)],["Criterion source",dataset+" · "+edition],...(m.type==="cycle"?[["CMS processing date",cyclePin.processing]]:[])];
+}
 async function commercialResearch(p,signal,epoch){
  const context=p.context||"dialysis-water",state=p.state||"",q=String(p.q||"").trim(),min=p.min||"";
  need(Object.hasOwn(marketContexts,context)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid commercial research filter");const m=marketContexts[context],unit=sourcePins[m.source][5],minimum=boundedInteger(min,0,1000000);need(minimum===null||unit,"This source has no qualified directory capacity measure");
@@ -687,14 +705,13 @@ async function commercialResearch(p,signal,epoch){
  form.addEventListener("submit",e=>{e.preventDefault();set("commercial",Object.fromEntries(new FormData(form)))});app.append(panel("Market research filters",form));
  const [dir,ev]=await Promise.all([directory(m.source,signal),m.type==="institution"?institutionalIndex(m.source,signal):m.type==="cycle"?cycleEvidence(signal):m.type==="hha"?hhaServiceEvidence(signal):null]);if(epoch!==serial)return;
  const value=r=>m.type==="institution"?ev.get(evidenceKey(r))?.[m.field]:m.type==="cycle"?ev.get(evidenceKey(r)):m.type==="hha"?ev.get(evidenceKey(r))?.[m.field]:null;
- const eligible=r=>m.type==="institution"?value(r)==="reported_yes":m.type==="cycle"?value(r)!==null&&value(r)>0:m.type==="hha"?value(r)==="yes":true;
  const label=m.type==="institution"?fieldLabels[m.field]:m.type==="cycle"?"Cycle 1 fire safety deficiencies":m.type==="hha"?m.field:"Provider category";
  const observed=r=>m.type==="cycle"?n(value(r)):m.type==="institution"||m.type==="hha"?"Reported yes":sourceLabel(r.source);
  const filtered=dir.filter(r=>(!state||r.state===state)&&(!q||r.ccn.toLowerCase()===q.toLowerCase()||r.name.toLowerCase().includes(q.toLowerCase()))&&(minimum===null||cap(r)!==null&&cap(r)>=minimum));
- const rows=filtered.filter(eligible).sort((a,b)=>a.name.localeCompare(b.name)||key(a).localeCompare(key(b))),known=unit?rows.filter(r=>cap(r)!==null):[],geo=new Map();
+ const coverage=commercialCohortEvidence(m.type,filtered,value),rows=coverage.matches.sort((a,b)=>a.name.localeCompare(b.name)||key(a).localeCompare(key(b))),known=unit?rows.filter(r=>cap(r)!==null):[],geo=new Map();
  for(const r of rows)geo.set(r.state,(geo.get(r.state)||0)+1);
  const reported=unit&&known.length?n(known.reduce((s,r)=>s+cap(r),0))+" "+unit:"Not available / applicable";
- app.append(panel("Cohort evidence and scale",facts([["Matching source records",n(rows.length)],["Before evidence criterion",n(filtered.length)],["Represented jurisdictions",n(geo.size)],["Reported capacity sum",reported]]),node("p","small",m.note+" Source edition "+sourcePins[m.source][1]+". Capacity units are not mixed."),table(["Reported jurisdiction","Matching records"],[...geo].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([st,count])=>[link(st,route("commercial",{context,state:st,q,min})),n(count)]))));
+ app.append(panel("Cohort evidence and scale",facts([["Matching source records",n(rows.length)],["Before evidence criterion",n(filtered.length)],["Represented jurisdictions",n(geo.size)],["Reported capacity sum",reported],...(unit?[["Matched records with reported capacity",n(known.length)+" of "+n(rows.length)]]:[])]),node("p","small",m.note+" Directory edition "+sourcePins[m.source][1]+". Capacity units are not mixed."),node("h3",null,"Criterion coverage before cohort selection"),facts(commercialCoverageRows(m,coverage,n)),node("p","small",m.type==="directory"?"Directory records are not evidence of service demand or equipment.":"Missing or unknown is excluded from the cohort and is not a reported no."),geo.size?table(["Reported jurisdiction","Matching records"],[...geo].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([st,count])=>[link(st,route("commercial",{context,state:st,q,min})),n(count)])):node("p","small","No matching source records to group by jurisdiction.")));
  app.append(researchTable("commercial",p,rows,[label,"Directory capacity","Source edition"],r=>[observed(r),unit?(cap(r)===null?"Not reported":n(cap(r))+" "+unit):"Not applicable",r.release],["Source","CCN","State","Provider","Directory release","Industry research context","Evidence field","Source value","Reported capacity","Capacity unit","Evidence qualification"],r=>[r.source,r.ccn,r.state,r.name,r.release,m.label,label,m.type==="cycle"?value(r):m.type==="directory"?sourceLabel(r.source):observed(r),unit?cap(r):null,unit||"",m.note],"facilitysignal-commercial-cohort.csv"));
  const sec=panel("Procurement evidence coverage",node("p","small","Historical award qualification is distinct from this market cohort. No active solicitation or facility-specific award is asserted."));app.append(sec);
  try{const a=await procurementCoverage(signal);if(epoch!==serial)return;sec.append(facts([["VA award-search sample screened",n(a.sample_rows)],["Qualified public award records retained",n(a.retained_row_level_records)],["Confirmed facility relationships",n(a.confirmed_facility_relationships)],["Confirmed active opportunities in this audit",n(a.confirmed_active_opportunities)]]),node("p","small","USAspending.gov · October 2026 search window; bounded first page, no retained award identities, recipient names or amounts. Procurement row-level publication remains pending."))}catch(e){if(epoch!==serial)return;sec.append(node("p","notice","Qualified procurement audit unavailable; no opportunity count inferred."))}
