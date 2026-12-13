@@ -402,10 +402,11 @@ ICF_REDUCED_BASE_ASSETS={
     "product/client.css":"be6f9d69d30b2964eeec32eab18b8c7d682ab0f323e60596331d1ac22a0414e1",
 }
 ICF_REDUCED_ASSETS={
-    "product/index.html":"335ff5d98e3137ecec5f25f2b673ad77ad3f643c17ffb4ca48a45240541f5d2b",
-    "product/product.js":"f7a620c1fea6f92462c379a655ed3b661e7b2018ff327588c744285b50d85bc3",
+    "product/index.html":"7838e1ab0905336dac8c8fd6847c8d65dc9d9c42b96a2e6cfbf7b4aec0e74beb",
+    "product/product.js":"19d39957215ce8d44c12530b79486fffad536259e93fe0e2aac7298bbdf4d8ae",
+    "product/client.css":"6b31486d2cd62a0c5756d817942c5f780b405b4fe15667209832bd7933e9a4c9",
 }
-ICF_REDUCED_TEST_BLOB="45c5f005e535d7ef86849bb9e794ba2e6c5cf3fe"
+ICF_REDUCED_TEST_BLOB="c731eb2c8bc5801cae09de744796adc6ffc08303"
 
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False, hospital_notice=False, clia_exact_group=False, clia_registry_round_trip=False, clia_notice_bridge=False, clia_registry_notice_chronology=False, home_care_combined=False, portable=False, snf_financial_inactive=False, icf_reduced_exact_survey=False):
@@ -1194,7 +1195,9 @@ def main():
                 checks=[x for x in result["extension_qcor_checks"] if x["source_id"]=="FS-031"]
                 require([x["width"] for x in checks]==widths and all(
                     x["csv_parity"] is True and x["source_state_not_inferred"] is True
-                    and x["exact_group_checked"] is True for x in checks),
+                    and x["exact_group_checked"] is True
+                    and x["exact_group_visible_columns"]==(2 if x["width"]<=550 else 4)
+                    and x["exact_group_mobile_no_scroll"] is (x["width"]<=550) for x in checks),
                     "exact FS-031 groups, source order, retained CSV, navigation and refusals across all widths")
                 captures={}
                 for width in (390,1440):

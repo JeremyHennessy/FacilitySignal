@@ -1561,7 +1561,7 @@ function icfReducedGroup(sec,source,record,ref){
  const rows=icfReducedGroupRows(record?.rows||[],ref);
  if(!rows.length){sec.replaceChildren(head,note,node("p","notice","No exact group matches this source identifier, event, date and edition. No other record was substituted."),add(controls(),back));sec.dataset.ready="true";return}
  const out=button("Export this exact ICF-IID survey group",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+"-survey.csv",[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],...rows.map(row=>[ref.sid,ref.edition,source.source_capture,ref.ccn,"","No applicable directory family; source-native only",...row])]),"secondary");
- sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],["Original source rows",n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),add(controls(),back,out),table(["Source row","Survey event ID","Survey date","Retained row kind"],rows.map(row=>[String(row[0]),row[1],row[2],extensionQcorKinds[row[3]]])));
+ sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],["Original source rows",n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),add(controls(),back,out),add(node("div","icf-exact-rows"),table(["Source row","Survey event ID","Survey date","Retained row kind"],rows.map(row=>[String(row[0]),row[1],row[2],extensionQcorKinds[row[3]]]))));
  sec.dataset.ready="true"
 }
 function renderExtensionQcor(sec,sid,ccn,record,source,r=null){

@@ -3736,6 +3736,16 @@ try:
                 exact=page.locator("#extension-qcor-history[data-ready=true]")
                 expect(exact.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
                 assert exact.locator("tbody tr").count()==expected_size
+                group_table=exact.locator(".icf-exact-rows .table-scroll")
+                expect(group_table.get_by_role("columnheader",name="Source row",exact=True)).to_be_visible()
+                expect(group_table.get_by_role("columnheader",name="Retained row kind",exact=True)).to_be_visible()
+                if width<=550:
+                    assert group_table.locator("th:visible").count()==2
+                    assert group_table.evaluate("(box)=>box.scrollWidth <= box.clientWidth+1")
+                    expect(exact.get_by_text(icdate,exact=True).first).to_be_visible()
+                    expect(exact.get_by_text(icevent,exact=True).first).to_be_visible()
+                else:
+                    assert group_table.locator("th:visible").count()==4
                 assert "/product/#additional-regulatory?" in page.url
                 with page.expect_download() as dl:
                     exact.get_by_role("button",name="Export this exact ICF-IID survey group",exact=True).click()
@@ -3775,7 +3785,7 @@ try:
                     with open(event_download.value.path(),newline="",encoding="utf-8") as file:
                         event_rows=list(csv.DictReader(file))
                     assert [(x["source_ordinal"],x["survey_event_id"]) for x in event_rows]==[(str(r),same_event) for r in range(first_row,first_row+count)]
-            next(x for x in reversed(extension_qcor_checks) if x["width"]==width and x["source_id"]=="FS-031")["exact_group_checked"]=True
+            next(x for x in reversed(extension_qcor_checks) if x["width"]==width and x["source_id"]=="FS-031").update(exact_group_checked=True,exact_group_visible_columns=2 if width<=550 else 4,exact_group_mobile_no_scroll=width<=550)
             ecc,esh,erec=extfixtures["FS-032"]
             page.goto(BASE+"#additional-regulatory?"+urlencode({"sid":"FS-032","ccn":ecc}));ready("additional-regulatory")
             pattern="**/web/cms-qcor-extension/shards/"+esh+".json?*"
