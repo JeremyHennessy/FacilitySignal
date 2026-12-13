@@ -10708,4 +10708,71 @@
     "new_public_admissions": 0,
     "new_publisher_dataset_downloads": 0
   }
+,
+  "hospital_hcris_existing_capacity_identity_companion_20261213": {
+    "as_of_utc": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "fab4135c5214db56b92c9190187e9be38204e129",
+    "stage": "EXISTING_ADMITTED_CAPACITY_IDENTITY_COMPANION_FULL_ROW_REPLAY_AND_EXACT_PAYLOAD_HASH_VERIFIED_FOR_MATCHED_COHORT_ONLY",
+    "method": "Read exact current-main already-admitted capacity file; recompute SHA-256 over complete ASCII UTF-8 bytes using SHA-256 implementation tested against standard abc vector; parse entire record population, check schema, lexical identifiers, valid ISO dates, unique report keys, provider-state grouping and inclusive interval overlap. Match original capacity rehearsal and three-way receipt source pins; independently read original job conclusions. No monetary records restored.",
+    "companion": {
+      "path": "web/hcris-capacity/hospital.json",
+      "git_blob": "2a2177a378dd4b6ccdfde3a3205df9189f7deff4",
+      "bytes": 546382,
+      "sha256": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
+      "fields": [
+        "report_key",
+        "ccn",
+        "state",
+        "period_begin",
+        "period_end",
+        "measures.available_beds_at_period_end"
+      ],
+      "reports": 3561,
+      "distinct_report_keys": 3561,
+      "provider_state_pairs": 3508,
+      "distinct_ccns": 3508,
+      "jurisdictions": 55,
+      "providers_with_multiple_reports": 51,
+      "inclusive_period_overlap_pairs": 0,
+      "schema_exceptions": 0,
+      "duplicate_keys": 0,
+      "available_beds": {
+        "positive_integer": 3527,
+        "null": 34,
+        "other": 0
+      },
+      "earliest_period_begin": "2023-10-01",
+      "latest_period_end": "2025-10-31"
+    },
+    "lineage": {
+      "capacity_receipt_blob": "0b1f7306ac06873c36c9d43c3f899796bc8a94ad",
+      "three_way_receipt_blob": "bddd4c5fa098d940f48757443ce7fc8417e0adc6",
+      "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "puf_sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+      "capacity_run": 45872218782,
+      "hospital_job": 140090276410,
+      "job_conclusion": "success",
+      "matched_reports": 4339,
+      "excluded_matched_reports": 778,
+      "excluded_breakdown": {
+        "alpha_missing_or_duplicate": 79,
+        "directory_not_unique_exact": 699
+      },
+      "archive_only": 1774,
+      "puf_only": 1770
+    },
+    "conclusion": "The earlier retention boundary applies to the original private numerical/index projections, not the separate admitted public capacity sidecar. Its exact 3561 report identity/period rows are already retained and match the original cohort rehearsal byte-for-byte; they are a usable identity companion for a future authorized read-only coordinate replay against the pinned private numerical archive. They cover only the already-qualified matched cohort; no coverage of either unmatched-key group is established, and the sidecar lacks report filing/status/scope. Do not reacquire or reconstruct these identity rows, do not conflate the source year with fiscal year, and do not infer monetary scale or attribution.",
+    "next": "When authorized isolated restore execution is available, join the existing seven exact numerical shards to this exact hash-pinned companion by report_key and pinned archive source, verify full key multiplicity and per-coordinate coverage/signs; keep monetary values private, require field/period/scale and explicit admission gates. Seek retained RPT/S2 identity evidence for 778 excluded matching and 3544 unmatched report keys separately; do not re-download existing numeric shards. Reserved main stays fixed for pending private SNF dispatch.",
+    "limits": [
+      "No fresh Azure listing or restoration, original report headers or individual monetary observations inspected, no new financial linkage or browser acceptance.",
+      "Initial source hash comparison used wrong three-way receipt key; corrected to publisher_archive_sha256 and both source hashes matched exactly.",
+      "Existing capacity admission only; not current certified beds, property ownership or financial publication."
+    ],
+    "new_public_admissions": 0,
+    "new_publisher_downloads": 0,
+    "azure_writes": 0,
+    "public_financial_serving": false,
+    "financial_native_accepted": false
+  }
 }
