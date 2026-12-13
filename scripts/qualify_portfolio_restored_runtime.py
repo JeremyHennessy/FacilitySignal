@@ -398,7 +398,7 @@ DIALYSIS_DOSSIER_PAYLOAD=712900203
 DIALYSIS_DOSSIER_BASE_ASSETS={
     "product/index.html":"363580be5e96b17c4959964c46be533df5775c34b219f593c10a69564c83fd52",
     "product/product.js":"4cc5719816d3b8eecaa5c1130d698eed991a5f39295669c617d0e13dda057999",
-    "product/product.css":"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d1f25f31a8c30a8802eee512",
+    "product/product.css":"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
     "product/client.css":"be6f9d69d30b2964eeec32eab18b8c7d682ab0f323e60596331d1ac22a0414e1",
 }
 DIALYSIS_DOSSIER_ASSETS={
