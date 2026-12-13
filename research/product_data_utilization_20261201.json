@@ -11695,5 +11695,246 @@
     "azure_writes": 0,
     "new_public_admissions": 0,
     "new_publisher_datasets_successfully_downloaded": 0
+  },
+  "hospital_hcris_property_operations_ecr_coordinate_contract_20261213": {
+    "as_of_utc": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "5dec0c3557220bc200fa2c18d9b7da2c806109af",
+    "stage": "PUBLISHER_FIELD_AND_ECR_COORDINATES_QUALIFIED_FOR_PRIVATE_ARCHIVE_PRESENCE_AUDIT_ONLY",
+    "source": {
+      "form": "CMS-2552-10",
+      "transmittal": 22,
+      "worksheets": "https://www.cms.gov/files/document/r22p240f.pdf",
+      "worksheet_visual_pages_zero_based": [
+        27
+      ],
+      "worksheet_printed_page": "40-524",
+      "instructions": "https://www.cms.gov/files/document/r22p240i.pdf",
+      "instruction_visual_pages_zero_based": [
+        139,
+        140,
+        141,
+        145,
+        474,
+        522
+      ],
+      "sections": [
+        "4013",
+        "4095 Table 2",
+        "4095 Table 3"
+      ],
+      "evidence": "Worksheet A (January 2022) shows the standard lines and omit-cents presentation; ECR Table 2 maps worksheet A to A000000; Table 3 (February 2024) explicitly lists signed integer columns 1 (lines 4–23), 2 (lines 1–23), and 7 (lines 1, 2, 4–23), 11-character fields. Instructions define column 7 as the adjusted balance transferred to Worksheet B. General reporting-period start threshold previously checked; field-specific subsequent changes and retained export storage scale not independently established."
+    },
+    "archive": {
+      "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "numeric_rows": 19440697,
+      "eligible_reports": 3561,
+      "crosswalk_blob": "7dba1fe969c1e0b7d9e82345175dd8e65c4bc3a7",
+      "existing_nine_coordinate_overlap": 0
+    },
+    "fields": [
+      {
+        "coordinate": [
+          "A000000",
+          "00100",
+          "00200"
+        ],
+        "standard_line": 1,
+        "standard_cost_center_code": "00100",
+        "cost_center": "Buildings and fixtures capital-related costs",
+        "column": 2,
+        "column_definition": "Other direct costs before reclassification/adjustment; includes contract labor but is not exclusively contract labor",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Capital cost-center expense, not asset purchase price, ownership, market value, or current lease.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00100",
+          "00700"
+        ],
+        "standard_line": 1,
+        "standard_cost_center_code": "00100",
+        "cost_center": "Buildings and fixtures capital-related costs",
+        "column": 7,
+        "column_definition": "Net expenses for allocation after reclassification and adjustment; not a separate additional expense",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Capital cost-center expense, not asset purchase price, ownership, market value, or current lease.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00200",
+          "00200"
+        ],
+        "standard_line": 2,
+        "standard_cost_center_code": "00200",
+        "cost_center": "Movable equipment capital-related costs",
+        "column": 2,
+        "column_definition": "Other direct costs before reclassification/adjustment; includes contract labor but is not exclusively contract labor",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Capital cost-center expense, not equipment count, installed model, replacement demand, or capital purchases.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00200",
+          "00700"
+        ],
+        "standard_line": 2,
+        "standard_cost_center_code": "00200",
+        "cost_center": "Movable equipment capital-related costs",
+        "column": 7,
+        "column_definition": "Net expenses for allocation after reclassification and adjustment; not a separate additional expense",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Capital cost-center expense, not equipment count, installed model, replacement demand, or capital purchases.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00600",
+          "00100"
+        ],
+        "standard_line": 6,
+        "standard_cost_center_code": "00600",
+        "cost_center": "Maintenance and repairs",
+        "column": 1,
+        "column_definition": "Direct salary and wages, including specified paid-leave and bonus amounts",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Includes routine building and grounds upkeep and repair; not a contractor-only or trade-specific measure.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00600",
+          "00200"
+        ],
+        "standard_line": 6,
+        "standard_cost_center_code": "00600",
+        "cost_center": "Maintenance and repairs",
+        "column": 2,
+        "column_definition": "Other direct costs before reclassification/adjustment; includes contract labor but is not exclusively contract labor",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Includes routine building and grounds upkeep and repair; not a contractor-only or trade-specific measure.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00600",
+          "00700"
+        ],
+        "standard_line": 6,
+        "standard_cost_center_code": "00600",
+        "cost_center": "Maintenance and repairs",
+        "column": 7,
+        "column_definition": "Net expenses for allocation after reclassification and adjustment; not a separate additional expense",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Includes routine building and grounds upkeep and repair; not a contractor-only or trade-specific measure.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00700",
+          "00100"
+        ],
+        "standard_line": 7,
+        "standard_cost_center_code": "00700",
+        "cost_center": "Operation of plant",
+        "column": 1,
+        "column_definition": "Direct salary and wages, including specified paid-leave and bonus amounts",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Includes indoor environmental and mechanical systems operation, including heating/cooling/ventilation; not HVAC-only spend or installed equipment.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00700",
+          "00200"
+        ],
+        "standard_line": 7,
+        "standard_cost_center_code": "00700",
+        "cost_center": "Operation of plant",
+        "column": 2,
+        "column_definition": "Other direct costs before reclassification/adjustment; includes contract labor but is not exclusively contract labor",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Includes indoor environmental and mechanical systems operation, including heating/cooling/ventilation; not HVAC-only spend or installed equipment.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      },
+      {
+        "coordinate": [
+          "A000000",
+          "00700",
+          "00700"
+        ],
+        "standard_line": 7,
+        "standard_cost_center_code": "00700",
+        "cost_center": "Operation of plant",
+        "column": 7,
+        "column_definition": "Net expenses for allocation after reclassification and adjustment; not a separate additional expense",
+        "ecr_usage": "-9",
+        "ecr_field_size": 11,
+        "source_form_unit": "omit cents",
+        "scope": "Includes indoor environmental and mechanical systems operation, including heating/cooling/ventilation; not HVAC-only spend or installed equipment.",
+        "archive_presence": "not_measured",
+        "public_admission": false
+      }
+    ],
+    "interpretation": [
+      "Standard cost-center lines only; providers may add subscripted cost centers or maintain detailed codes. Do not assume standard line totals include every subscript, silently aggregate, or infer an omitted standard line as zero. First count exact standard and subscript coordinates separately; subscript classification requires original code/label evidence, not line prefix alone.",
+      "Do not add column 2 to column 7 or column 1 to column 7: adjusted balance is not independent spending. Column 3 is shown on paper but not listed in this ECR table for Worksheet A, and salary column 1 is shaded for capital lines 1 and 2. No derived expense is a reported source cell.",
+      "Signed integer format permits negative departmental values; preserve source signs and blanks/absence, not automatically positive or zero. Whole-dollar form presentation is not independent validation of the archived numeric scale.",
+      "Potential historical institutional evidence for property oversight, underwriting, acquisition diligence and service-provider geographic cohorts. No inferred current expenditure, vendor demand, equipment, compliance or building attribution."
+    ],
+    "next": "After the existing nine-coordinate private replay, inspect these ten exact coordinates and separately enumerate subscript presence in the same authorized restored shards; verify duplicates, source ordinal, report identity/period, signed integer literals, actual missingness, and qualified units; do not alter existing verifier's fixed nine-field crosswalk or acquire the archive again. Only explicitly qualified fields may enter a subsequent native candidate.",
+    "validation": {
+      "new_unique_coordinates": 10,
+      "existing_crosswalk_overlap": 0,
+      "prior_entries_preserved": 113
+    },
+    "limits": [
+      "Publisher form and ECR schema only; no private database values or coverage measured, no actual archive replay, no confirmed public reuse, no full register or browser acceptance.",
+      "Independent isolated data lane; exact nursing main remains reserved."
+    ],
+    "public_serving": false,
+    "native_accepted": false,
+    "new_public_admissions": 0,
+    "azure_writes": 0,
+    "publisher_dataset_downloads": 0
   }
 }
