@@ -3043,4 +3043,84 @@
     "limits": "Independent payload SHA256, original source restoration, richer edition authority/registry association and actual native exact-event acceptance pending.",
     "next": "Keep exact financial release reserved; after financial gate reuse existing shared exact event workflow, preserving source edition and ordinal; verify payload hashes independently and qualify richer edition separately."
   }
+  ,"prtf_reduced_payload_sha256_replay_20261213": {
+    "as_of": "2026-12-13",
+    "stage": "EXISTING_ADMITTED_REDUCED_PRTF_PAYLOAD_SHA256_VERIFIED_NATIVE_EXACT_EVENT_PENDING",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_checkpoint": "65a4dcdcf1c743b2c18e18abb27bea0930f7e1a3",
+    "prior_register_blob": "f17b98c926c7b2c73026df5998bf76cebe9b565d",
+    "source_id": "FS-029",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "method": "Independently recomputed SHA-256 from exact-main fetched ASCII shard text including final newline, using SHA-256 implementation tested against empty and abc standard vectors in each of two batches. Each computed digest, byte length and provider count matched the manifest. Provider duplicates checked within each batch; cross-batch key comparison not independently rerun. Prior checkpoint records deterministic partition validation and full ordinal replay.",
+    "batches": [
+      {
+        "shards": 16,
+        "bytes": 135082,
+        "provider_keys": 267,
+        "hash_matches": 16,
+        "within_batch_duplicate_keys": 0
+      },
+      {
+        "shards": 15,
+        "bytes": 24084,
+        "provider_keys": 68,
+        "hash_matches": 15,
+        "within_batch_duplicate_keys": 0
+      }
+    ],
+    "totals": {
+      "shards": 31,
+      "bytes": 159166,
+      "hash_matches": 31,
+      "provider_keys_manifest_sum": 335,
+      "observations_prior_verified": 3458
+    },
+    "verified_digests": {
+      "FS-029-00": "37d9f3119e7b948b97cc5b44945f7f8ea70596c816466466530740f17d7c7f34",
+      "FS-029-01": "60b03cf4cd9872a7700d1d95b4d15fe8664405d9083788029464fb1df81402f8",
+      "FS-029-02": "1cc5fd31ac26fe5b95e0fd37530f7b8dc9856fbe21dbd8ecf7ef1e50660a31e7",
+      "FS-029-03": "1a8d087bdacd53ee9703b32cc36be55f46a2e1e8a5285d1ab666097e8a5b6428",
+      "FS-029-04": "0b46e5e004a706edd38e7d9a7bfa5deaf6fc79fb7d222d1070b12cf34c9125c5",
+      "FS-029-05": "a8d5d82bda79fba1a7821b626aafb476b2cf46157c201619b7bdb3ef1cceae3b",
+      "FS-029-06": "e841f0cc076971532fc18313609159e7624fd187130afb83ed253646dd481c9f",
+      "FS-029-07": "bc3880fb35b13fcb66cf3e932632e757bb1b1bc0fc3adedc8ac61b41aa00c5d8",
+      "FS-029-08": "f39a11ab31ba6d4fed51a19c12460643ba09974fd4e2ee5c8baab7923554f3d1",
+      "FS-029-09": "b6248843d90d78cc17900e13b9fff9b7dcbbdd7242f6fcb84231981f235920b8",
+      "FS-029-10": "2577d4676d142057bfe6525bcf1f25c9b2b974b4928a55ad2892948495e857a4",
+      "FS-029-11": "d36a89acd762f49cc2f774ab1bdd0171f9e9426a44a7b7986795c16024aec06b",
+      "FS-029-12": "ba7bff22fb37bf1c8a4127ad5d34a2026694c17bfec98342a5dafb72bc9a0b79",
+      "FS-029-13": "76fb523af0665be75e82c8e3359d0a2b6456fcce0bab8e2ef4091cef8ab68393",
+      "FS-029-14": "c0211daa2a4beab25c4c62d8942f2a467fb56ee0e77aa1249d46c56dc384b01b",
+      "FS-029-15": "6e6dd908807495613cdb31aa335277e68c22256bcc614646147eea754f57817a",
+      "FS-029-16": "2249453b17b73a48110ecda8018800fd80cc1d32d65dee1f1b7298c55829c0d6",
+      "FS-029-17": "da807854dd20a8daa4c39c880d8b815b78f7bab5bb5622e23b7c4713794583d1",
+      "FS-029-18": "9f88fde52beb971d41292f4c19e02b4290cfd6529405d49d4e865a3791872dfb",
+      "FS-029-19": "7ad65e14121f9342b492ae62212d8fde53ac2adaa27d05bf68e7e55168a6905a",
+      "FS-029-20": "13fb078b019d295d810a114220dfc84e356afd8f4c438deef315d5dc56f3452a",
+      "FS-029-21": "4534f347d6d49e20ba168218c4e95cd1160479c12cc01d5d34add3628b9d6326",
+      "FS-029-22": "4edee7fad30ab7685fd394a83d5825b33416a5c29365bc86846aaba34a02cc6a",
+      "FS-029-23": "373e227ba2c9040d6f564556b2df08e6be74e5c515300c5dc13016cea596ef19",
+      "FS-029-24": "19bc00ceb668a5986a2b0cacb3fa5eb7dddf14946a01ebfdd15a34b4c6da7e98",
+      "FS-029-25": "bcb912e46a0d2a1e5bf346b57002de389c998f195e998192c676f181727d04c0",
+      "FS-029-26": "1dacde962e22d94cc98aa7176147b6baa254504aeeee6b4238ea5ee1d77bbeaf",
+      "FS-029-27": "1031eb88423402aac23457f035cd70331299ee9c3152abb0cb3c1e86d3ed287a",
+      "FS-029-29": "229974d1fccfb512467c3fb38daa172bad238928781a565b07d022793984294c",
+      "FS-029-30": "8896aaa869ee441167d2ce8f4099c421021b5ec82a3d975b9aa5ae45635d14cf",
+      "FS-029-31": "58b4d874fe88c95ab9876d2ac5d8158561bbf76cf179b856c37b7deb52ae65b4"
+    },
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_workflow_id": 450312471,
+      "private_workflow_state": "active",
+      "repository_dispatch_query_total": 0,
+      "main_move": false
+    },
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "limits": "Repository retained reduced projection integrity only; no fresh private archive replay, original publisher restoration, richer private admission, cross-batch provider comparison or native browser acceptance. Specific workflow runs URL rejected by connector; repository-wide event-filtered runs query returned zero.",
+    "next": "Preserve exact financial release slot and existing owner dispatch handoff. Reuse qualified PRTF projection for native event navigation after reserved financial gate; separately establish richer edition authority and association."
+  }
 }
