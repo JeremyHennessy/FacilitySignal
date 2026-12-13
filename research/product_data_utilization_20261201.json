@@ -10775,4 +10775,86 @@
     "public_financial_serving": false,
     "financial_native_accepted": false
   }
+,
+  "hospital_hcris_exact_reporting_period_comparability_20261213": {
+    "as_of_utc": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "ee509a4f34eedef86ed25c2c7871ed621478dfc0",
+    "stage": "EXISTING_ADMITTED_CAPACITY_COMPANION_FULL_POPULATION_PERIOD_COMPARABILITY_REPLAY; PRIVATE_FINANCIAL_JOIN_NOT_EXECUTED",
+    "source": {
+      "path": "web/hcris-capacity/hospital.json",
+      "git_blob": "2a2177a378dd4b6ccdfde3a3205df9189f7deff4",
+      "sha256_previously_independently_verified": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
+      "reports": 3561,
+      "provider_state_pairs": 3508
+    },
+    "method": "On exact main read all records, calculate inclusive calendar day duration as (Date.parse(period_end)-Date.parse(period_begin))/86400000+1; group by exact start/end strings, and separately by lexical CCN plus state, sorted by start. Adjacent gap days = (next begin - prior end)/86400000-1. Recompute counts from records rather than aggregate receipts; prior payload digest not freshly recomputed. Retain date pairs and report identity as comparison keys.",
+    "duration": {
+      "invalid": 0,
+      "min_days": 31,
+      "max_days": 449,
+      "shorter_than_365": 140,
+      "exactly_365": 1494,
+      "exactly_366": 1909,
+      "longer_than_366": 18,
+      "missing_available_beds_by_duration": {
+        "shorter_than_365": 12,
+        "365_or_366": 19,
+        "longer_than_366": 3
+      }
+    },
+    "period_end_year": {
+      "2023": 8,
+      "2024": 2020,
+      "2025": 1533
+    },
+    "exact_period_pairs": {
+      "distinct": 113,
+      "singleton_pairs": 81,
+      "reports_in_pairs_with_at_least_100_reports": 3073,
+      "largest": [
+        {
+          "begin": "2024-01-01",
+          "end": "2024-12-31",
+          "reports": 1392
+        },
+        {
+          "begin": "2024-07-01",
+          "end": "2025-06-30",
+          "reports": 1212
+        },
+        {
+          "begin": "2023-10-01",
+          "end": "2024-09-30",
+          "reports": 469
+        }
+      ]
+    },
+    "provider_period_multiplicity": {
+      "one_report": 3457,
+      "two_reports": 49,
+      "three_reports": 2,
+      "multiple_report_providers": 51,
+      "multiple_report_providers_with_at_least_one_short_period": 51,
+      "adjacent_pairs": 53,
+      "contiguous": 53,
+      "gaps": 0,
+      "overlaps": 0
+    },
+    "acceptance_constraints": [
+      "Do not label source FY2024 as a common reporting interval: 113 distinct exact intervals and three end years exist.",
+      "Keep exact report key, CCN, state, inclusive start/end; equal duration alone does not establish comparable periods. Default exact-period comparison; flag distinct periods explicitly, do not annualize or prorate automatically.",
+      "Keep all adjacent reports separate; contiguous intervals do not establish revision, ownership change or authorization to add values. Preserve missing values and distinct report status unknown.",
+      "Apply same constraints to future private replay and authorized native reports; no monetary values, public admissions, or native acceptance in this checkpoint."
+    ],
+    "next": "Use the existing pinned seven numerical shards and identity companion in an authorized private restore to qualify coordinate values and report-period eligibility; retain all eight private regulatory holds and reserved SNF dispatch main. Scope any subsequent hospital comparison to exact date pairs or explicitly marked non-comparable periods.",
+    "limits": [
+      "No monetary records, original filing statuses, fresh Azure inventory, payload digest recomputation, private join, or browser acceptance in this run.",
+      "365/366 is a descriptive length bucket, not a determination of full fiscal year or filing validity."
+    ],
+    "new_public_admissions": 0,
+    "new_publisher_downloads": 0,
+    "azure_writes": 0,
+    "financial_native_accepted": false
+  }
 }
