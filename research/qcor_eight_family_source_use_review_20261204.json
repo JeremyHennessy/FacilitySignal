@@ -2464,5 +2464,55 @@
     "new_public_admitted_observations": 0,
     "azure_writes": 0,
     "publisher_downloads": 0
+  },
+  "fqhc_reduced_payload_integrity_and_source_ordinal_closure_20261213": {
+    "as_of": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_blob": "e4275ebc0ccc9817a8d636c7771a0bf6457bca44",
+    "stage": "EXISTING_ADMITTED_REDUCED_FQHC_PAYLOAD_AND_ORDINAL_INTEGRITY_VERIFIED_NATIVE_EXACT_EVENT_PENDING",
+    "source_id": "FS-027",
+    "source_sha256": "058bd6dbe8dafcb775d1c7eda09fb225197627b4a1a821d3906a65959a63c4ea",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "payload": {
+      "shards_sha256_matched": 32,
+      "bytes": 59119,
+      "rows": 875,
+      "unique_ordinals": 875,
+      "ordinal_range": [
+        2,
+        876
+      ],
+      "ordinal_gaps": 0,
+      "cross_half_duplicate_ordinals": 0,
+      "providers": 483,
+      "provider_event_pairs_with_multiple_dates": 0,
+      "half_receipts": [
+        {
+          "buckets": "00-15",
+          "rows": 215,
+          "bytes": 14850,
+          "sha256_of_ordered_bucket_space_payload_sha256_lf": "dda7abc5fdc337baf8f81aa0d0c5ae2283cdca5b5f16c65bb346fabb5e7be69b"
+        },
+        {
+          "buckets": "16-31",
+          "rows": 660,
+          "bytes": 44269,
+          "sha256_of_ordered_bucket_space_payload_sha256_lf": "622c93b1f64f11e7d7069a2b0195e342da3dd34fbf1794fd72be91fe942387ec"
+        }
+      ]
+    },
+    "method": "Read exact main raw manifest and all 32 existing ASCII JSON shard texts including final LF; recompute SHA-256 (standard abc known-answer self-test) and byte lengths against each manifest entry. Build exact ordinal bitsets across each half and test intersection zero and union contiguous 2 through 876. Check provider/event date consistency within provider-disjoint shards. Prior population receipt establishes grouping and partition. Initial oversized tool batch and hash helper variable shadow error yielded no accepted receipt; corrected two-half replay passed.",
+    "limits": "Reduced published projection only; neither original publisher source bytes nor richer private 880 observations restored. Contiguous reduced ordinals do not imply complete source coverage beyond this exact edition. No registry linkage, richer admission or actual new native workflow acceptance.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "prior_independent_scoped_receipt": "https://github.com/JeremyHennessy/FacilitySignal/pull/650#issuecomment-7635123960",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "next": "Preserve reserved exact main for owner dispatch. After financial release use exact source hash/provider/event/date/ordinal in shared native event navigation and scoped export; do not migrate ordinals to richer edition. No new acquisition or publication.",
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0
   }
 }
