@@ -3914,5 +3914,112 @@
     "azure_writes": 0,
     "public_promotion": false,
     "next": "Use exact identifier/date/edition/provider contract for native selection/export; require corrected candidate browser evidence, then coordinate financial slot and ASC shared route overlap. Continue event-level conducting authority and private field-use qualification; no new admission."
+  },
+  "asc_reduced_full_population_identifier_suffix_collision_replay_20261213": {
+    "as_of": "2026-12-13",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "ADMITTED_REDUCED_ASC_FULL_POPULATION_IDENTIFIER_COUNTERFACTUAL_VERIFIED_PRIVATE_HOLD_UNCHANGED",
+    "projection_ref": "c644f53b13dd031f4b7698c47ed5f31c5d122f4f",
+    "manifest_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "source_id": "FS-025",
+    "source_sha256": "87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb",
+    "method": "Fetch exact pinned web/cms-qcor-extension/manifest.json and all FS-025-00 through FS-025-31 shards. Verify source ID, bucket, source digest literal, ASCII JSON length and manifest row/provider counts. Within each provider, count distinct literal [event,date], [prefix,date] and prefix after removing only recognized suffix /^([A-Z0-9]+)-([HL])([1-9]\\d*)$/. Count row shapes and provider prefixes with both H and L. Sum per provider; no cross-provider grouping. Two nonoverlapping batches. Previous candidate full SHA256/ordinal verification relied on, not repeated.",
+    "columns": [
+      "rows",
+      "provider_keys",
+      "exact_groups",
+      "loss_prefix_date",
+      "loss_prefix_only",
+      "provider_prefixes_with_H_and_L",
+      "six_alphanumeric_rows",
+      "H1_rows",
+      "H_other_visit_rows",
+      "L1_rows",
+      "L_other_visit_rows",
+      "other_shape_rows"
+    ],
+    "batch_00_15": [
+      48446,
+      3552,
+      10846,
+      613,
+      1896,
+      1881,
+      28371,
+      10578,
+      55,
+      9405,
+      37,
+      0
+    ],
+    "batch_16_31": [
+      12997,
+      930,
+      2909,
+      204,
+      568,
+      564,
+      6824,
+      3120,
+      7,
+      3042,
+      4,
+      0
+    ],
+    "totals": [
+      61443,
+      4482,
+      13755,
+      817,
+      2464,
+      2445,
+      35195,
+      13698,
+      62,
+      12447,
+      41,
+      0
+    ],
+    "candidate": {
+      "pr": 666,
+      "head": "08e9bf4f6d71ec970dec354459ff6cb24c042d29",
+      "reported_exact_general": 49149739879,
+      "reported_exact_checkout": 49149739876,
+      "reported_exact_restored": 49149739900,
+      "prior_independent_review": "https://github.com/JeremyHennessy/FacilitySignal/pull/666",
+      "status": "Recorded exact candidate qualification in PR body; not independently rehashed or visually reviewed this run; not live."
+    },
+    "related_icf": {
+      "pr": 672,
+      "head": "4c393d4f3f6a1895d02712e0455efee15828d1f0",
+      "independently_observed_exact_workflow_conclusions": [
+        {
+          "id": 49153108742,
+          "status": "success"
+        },
+        {
+          "id": 49153108726,
+          "status": "success"
+        },
+        {
+          "id": 49153108727,
+          "status": "success"
+        }
+      ],
+      "limits": "Existing PR records independent artifact and visual review; not repeated."
+    },
+    "interpretation": "Counterfactual lost distinct reported groups, not confirmed separate physical inspections, actual live defects or authority evidence. Preserve literal provider, complete event, date, source and edition; no date/prefix-only bookmark, inferred linkage, correction, conducting authority or current compliance.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "repository_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "next": "Preserve #666 and #672 exact qualified drafts behind the financial slot; use this full-population negative identity evidence when composing shared routes. Independently qualify event-level authority and field reuse for richer ASC and ICF editions; no new admission."
   }
 }
