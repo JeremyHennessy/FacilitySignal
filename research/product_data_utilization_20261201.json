@@ -10857,4 +10857,639 @@
     "azure_writes": 0,
     "financial_native_accepted": false
   }
+,
+  "hospital_hcris_current_directory_join_coverage_20261213": {
+    "as_of_utc": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "4a0d93c081a62e73e1418268d1027aa03ffb0eee",
+    "stage": "EXISTING_ADMITTED_HOSPITAL_DIRECTORY_AND_CAPACITY_COMPANION_EXACT_JOIN_AND_GEOGRAPHIC_DENOMINATOR_REPLAY; PRIVATE_FINANCIAL_JOIN_NOT_EXECUTED",
+    "source": {
+      "directory": {
+        "path": "web/public-directory/hospital.json",
+        "blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+        "release": "2026-11-12",
+        "original_rehearsal_ref": "b2562b48ec886f92070b78523e93a1fa639716c6",
+        "original_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+        "original_receipt_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a"
+      },
+      "companion": {
+        "path": "web/hcris-capacity/hospital.json",
+        "blob": "2a2177a378dd4b6ccdfde3a3205df9189f7deff4",
+        "previously_verified_sha256": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5"
+      },
+      "capacity_receipt_blob": "0b1f7306ac06873c36c9d43c3f899796bc8a94ad"
+    },
+    "method": "Read complete exact main directory and capacity companion plus directory at original verified rehearsal commit. Compare complete directory text and Git blob identity. Index lexical CCN plus state, reject duplicate directory keys and any CCN in multiple states, join all eligible historical report identities, preserve separate reports and tally no eligible companion versus missing reported capacity by jurisdiction. No monetary rows read.",
+    "checks": {
+      "directory_byte_equal_original_rehearsal": true,
+      "manifest_count": true,
+      "release_equal": true,
+      "source_equal": true,
+      "directory_unique_keys": true,
+      "ccn_single_state": true,
+      "every_companion_exact_unique": true,
+      "report_key_unique": true,
+      "receipt_report_count": true,
+      "receipt_provider_count": true,
+      "all_state_report_totals": true,
+      "all_state_provider_totals": true,
+      "directory_partition": true,
+      "capacity_report_partition": true,
+      "capacity_provider_partition": true,
+      "capacity_receipt_counts": true,
+      "prior_entry": true,
+      "new_entry": true,
+      "main_exact": true,
+      "branch_exact": true
+    },
+    "checks_passed": 20,
+    "totals": {
+      "directory_provider_keys": 5435,
+      "eligible_companion_provider_keys": 3508,
+      "no_eligible_companion_provider_keys": 1927,
+      "report_rows": 3561,
+      "positive_capacity_report_rows": 3527,
+      "missing_capacity_report_rows": 34,
+      "provider_keys_with_positive_capacity": 3475,
+      "provider_keys_all_capacity_missing": 33
+    },
+    "jurisdictions": {
+      "AK": {
+        "directory_provider_keys": 25,
+        "eligible_companion_provider_keys": 16,
+        "no_eligible_companion_provider_keys": 9,
+        "report_rows": 16,
+        "positive_capacity_report_rows": 16,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 16,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "AL": {
+        "directory_provider_keys": 99,
+        "eligible_companion_provider_keys": 39,
+        "no_eligible_companion_provider_keys": 60,
+        "report_rows": 39,
+        "positive_capacity_report_rows": 38,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 38,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "AR": {
+        "directory_provider_keys": 90,
+        "eligible_companion_provider_keys": 55,
+        "no_eligible_companion_provider_keys": 35,
+        "report_rows": 55,
+        "positive_capacity_report_rows": 51,
+        "missing_capacity_report_rows": 4,
+        "provider_keys_with_positive_capacity": 51,
+        "provider_keys_all_capacity_missing": 4
+      },
+      "AS": {
+        "directory_provider_keys": 1,
+        "eligible_companion_provider_keys": 0,
+        "no_eligible_companion_provider_keys": 1,
+        "report_rows": 0,
+        "positive_capacity_report_rows": 0,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 0,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "AZ": {
+        "directory_provider_keys": 108,
+        "eligible_companion_provider_keys": 81,
+        "no_eligible_companion_provider_keys": 27,
+        "report_rows": 82,
+        "positive_capacity_report_rows": 82,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 81,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "CA": {
+        "directory_provider_keys": 378,
+        "eligible_companion_provider_keys": 287,
+        "no_eligible_companion_provider_keys": 91,
+        "report_rows": 295,
+        "positive_capacity_report_rows": 295,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 287,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "CO": {
+        "directory_provider_keys": 96,
+        "eligible_companion_provider_keys": 79,
+        "no_eligible_companion_provider_keys": 17,
+        "report_rows": 82,
+        "positive_capacity_report_rows": 82,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 79,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "CT": {
+        "directory_provider_keys": 36,
+        "eligible_companion_provider_keys": 20,
+        "no_eligible_companion_provider_keys": 16,
+        "report_rows": 20,
+        "positive_capacity_report_rows": 20,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 20,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "DC": {
+        "directory_provider_keys": 11,
+        "eligible_companion_provider_keys": 7,
+        "no_eligible_companion_provider_keys": 4,
+        "report_rows": 8,
+        "positive_capacity_report_rows": 8,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 7,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "DE": {
+        "directory_provider_keys": 13,
+        "eligible_companion_provider_keys": 3,
+        "no_eligible_companion_provider_keys": 10,
+        "report_rows": 3,
+        "positive_capacity_report_rows": 3,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 3,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "FL": {
+        "directory_provider_keys": 223,
+        "eligible_companion_provider_keys": 140,
+        "no_eligible_companion_provider_keys": 83,
+        "report_rows": 141,
+        "positive_capacity_report_rows": 141,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 140,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "GA": {
+        "directory_provider_keys": 148,
+        "eligible_companion_provider_keys": 83,
+        "no_eligible_companion_provider_keys": 65,
+        "report_rows": 85,
+        "positive_capacity_report_rows": 84,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 82,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "GU": {
+        "directory_provider_keys": 2,
+        "eligible_companion_provider_keys": 1,
+        "no_eligible_companion_provider_keys": 1,
+        "report_rows": 1,
+        "positive_capacity_report_rows": 1,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 1,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "HI": {
+        "directory_provider_keys": 23,
+        "eligible_companion_provider_keys": 21,
+        "no_eligible_companion_provider_keys": 2,
+        "report_rows": 21,
+        "positive_capacity_report_rows": 21,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 21,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "IA": {
+        "directory_provider_keys": 118,
+        "eligible_companion_provider_keys": 94,
+        "no_eligible_companion_provider_keys": 24,
+        "report_rows": 96,
+        "positive_capacity_report_rows": 96,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 94,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "ID": {
+        "directory_provider_keys": 49,
+        "eligible_companion_provider_keys": 33,
+        "no_eligible_companion_provider_keys": 16,
+        "report_rows": 33,
+        "positive_capacity_report_rows": 33,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 33,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "IL": {
+        "directory_provider_keys": 193,
+        "eligible_companion_provider_keys": 114,
+        "no_eligible_companion_provider_keys": 79,
+        "report_rows": 114,
+        "positive_capacity_report_rows": 114,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 114,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "IN": {
+        "directory_provider_keys": 145,
+        "eligible_companion_provider_keys": 110,
+        "no_eligible_companion_provider_keys": 35,
+        "report_rows": 110,
+        "positive_capacity_report_rows": 110,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 110,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "KS": {
+        "directory_provider_keys": 139,
+        "eligible_companion_provider_keys": 101,
+        "no_eligible_companion_provider_keys": 38,
+        "report_rows": 104,
+        "positive_capacity_report_rows": 101,
+        "missing_capacity_report_rows": 3,
+        "provider_keys_with_positive_capacity": 98,
+        "provider_keys_all_capacity_missing": 3
+      },
+      "KY": {
+        "directory_provider_keys": 103,
+        "eligible_companion_provider_keys": 74,
+        "no_eligible_companion_provider_keys": 29,
+        "report_rows": 76,
+        "positive_capacity_report_rows": 75,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 73,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "LA": {
+        "directory_provider_keys": 162,
+        "eligible_companion_provider_keys": 120,
+        "no_eligible_companion_provider_keys": 42,
+        "report_rows": 121,
+        "positive_capacity_report_rows": 120,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 119,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "MA": {
+        "directory_provider_keys": 85,
+        "eligible_companion_provider_keys": 51,
+        "no_eligible_companion_provider_keys": 34,
+        "report_rows": 52,
+        "positive_capacity_report_rows": 52,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 51,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "MD": {
+        "directory_provider_keys": 56,
+        "eligible_companion_provider_keys": 28,
+        "no_eligible_companion_provider_keys": 28,
+        "report_rows": 29,
+        "positive_capacity_report_rows": 29,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 28,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "ME": {
+        "directory_provider_keys": 36,
+        "eligible_companion_provider_keys": 22,
+        "no_eligible_companion_provider_keys": 14,
+        "report_rows": 22,
+        "positive_capacity_report_rows": 22,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 22,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "MI": {
+        "directory_provider_keys": 150,
+        "eligible_companion_provider_keys": 107,
+        "no_eligible_companion_provider_keys": 43,
+        "report_rows": 107,
+        "positive_capacity_report_rows": 106,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 106,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "MN": {
+        "directory_provider_keys": 136,
+        "eligible_companion_provider_keys": 78,
+        "no_eligible_companion_provider_keys": 58,
+        "report_rows": 80,
+        "positive_capacity_report_rows": 79,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 77,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "MO": {
+        "directory_provider_keys": 119,
+        "eligible_companion_provider_keys": 74,
+        "no_eligible_companion_provider_keys": 45,
+        "report_rows": 75,
+        "positive_capacity_report_rows": 74,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 73,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "MP": {
+        "directory_provider_keys": 1,
+        "eligible_companion_provider_keys": 1,
+        "no_eligible_companion_provider_keys": 0,
+        "report_rows": 1,
+        "positive_capacity_report_rows": 1,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 1,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "MS": {
+        "directory_provider_keys": 109,
+        "eligible_companion_provider_keys": 73,
+        "no_eligible_companion_provider_keys": 36,
+        "report_rows": 75,
+        "positive_capacity_report_rows": 68,
+        "missing_capacity_report_rows": 7,
+        "provider_keys_with_positive_capacity": 67,
+        "provider_keys_all_capacity_missing": 6
+      },
+      "MT": {
+        "directory_provider_keys": 63,
+        "eligible_companion_provider_keys": 42,
+        "no_eligible_companion_provider_keys": 21,
+        "report_rows": 42,
+        "positive_capacity_report_rows": 42,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 42,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "NC": {
+        "directory_provider_keys": 121,
+        "eligible_companion_provider_keys": 53,
+        "no_eligible_companion_provider_keys": 68,
+        "report_rows": 54,
+        "positive_capacity_report_rows": 54,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 53,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "ND": {
+        "directory_provider_keys": 47,
+        "eligible_companion_provider_keys": 36,
+        "no_eligible_companion_provider_keys": 11,
+        "report_rows": 36,
+        "positive_capacity_report_rows": 36,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 36,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "NE": {
+        "directory_provider_keys": 93,
+        "eligible_companion_provider_keys": 73,
+        "no_eligible_companion_provider_keys": 20,
+        "report_rows": 73,
+        "positive_capacity_report_rows": 72,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 72,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "NH": {
+        "directory_provider_keys": 27,
+        "eligible_companion_provider_keys": 16,
+        "no_eligible_companion_provider_keys": 11,
+        "report_rows": 16,
+        "positive_capacity_report_rows": 16,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 16,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "NJ": {
+        "directory_provider_keys": 79,
+        "eligible_companion_provider_keys": 45,
+        "no_eligible_companion_provider_keys": 34,
+        "report_rows": 45,
+        "positive_capacity_report_rows": 45,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 45,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "NM": {
+        "directory_provider_keys": 45,
+        "eligible_companion_provider_keys": 35,
+        "no_eligible_companion_provider_keys": 10,
+        "report_rows": 35,
+        "positive_capacity_report_rows": 33,
+        "missing_capacity_report_rows": 2,
+        "provider_keys_with_positive_capacity": 33,
+        "provider_keys_all_capacity_missing": 2
+      },
+      "NV": {
+        "directory_provider_keys": 46,
+        "eligible_companion_provider_keys": 38,
+        "no_eligible_companion_provider_keys": 8,
+        "report_rows": 40,
+        "positive_capacity_report_rows": 40,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 38,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "NY": {
+        "directory_provider_keys": 193,
+        "eligible_companion_provider_keys": 66,
+        "no_eligible_companion_provider_keys": 127,
+        "report_rows": 66,
+        "positive_capacity_report_rows": 65,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 65,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "OH": {
+        "directory_provider_keys": 193,
+        "eligible_companion_provider_keys": 150,
+        "no_eligible_companion_provider_keys": 43,
+        "report_rows": 156,
+        "positive_capacity_report_rows": 156,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 150,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "OK": {
+        "directory_provider_keys": 135,
+        "eligible_companion_provider_keys": 95,
+        "no_eligible_companion_provider_keys": 40,
+        "report_rows": 96,
+        "positive_capacity_report_rows": 93,
+        "missing_capacity_report_rows": 3,
+        "provider_keys_with_positive_capacity": 92,
+        "provider_keys_all_capacity_missing": 3
+      },
+      "OR": {
+        "directory_provider_keys": 62,
+        "eligible_companion_provider_keys": 48,
+        "no_eligible_companion_provider_keys": 14,
+        "report_rows": 48,
+        "positive_capacity_report_rows": 48,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 48,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "PA": {
+        "directory_provider_keys": 188,
+        "eligible_companion_provider_keys": 121,
+        "no_eligible_companion_provider_keys": 67,
+        "report_rows": 122,
+        "positive_capacity_report_rows": 122,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 121,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "PR": {
+        "directory_provider_keys": 59,
+        "eligible_companion_provider_keys": 33,
+        "no_eligible_companion_provider_keys": 26,
+        "report_rows": 33,
+        "positive_capacity_report_rows": 32,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 32,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "RI": {
+        "directory_provider_keys": 13,
+        "eligible_companion_provider_keys": 4,
+        "no_eligible_companion_provider_keys": 9,
+        "report_rows": 4,
+        "positive_capacity_report_rows": 4,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 4,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "SC": {
+        "directory_provider_keys": 66,
+        "eligible_companion_provider_keys": 29,
+        "no_eligible_companion_provider_keys": 37,
+        "report_rows": 29,
+        "positive_capacity_report_rows": 29,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 29,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "SD": {
+        "directory_provider_keys": 61,
+        "eligible_companion_provider_keys": 38,
+        "no_eligible_companion_provider_keys": 23,
+        "report_rows": 38,
+        "positive_capacity_report_rows": 38,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 38,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "TN": {
+        "directory_provider_keys": 121,
+        "eligible_companion_provider_keys": 57,
+        "no_eligible_companion_provider_keys": 64,
+        "report_rows": 57,
+        "positive_capacity_report_rows": 56,
+        "missing_capacity_report_rows": 1,
+        "provider_keys_with_positive_capacity": 56,
+        "provider_keys_all_capacity_missing": 1
+      },
+      "TX": {
+        "directory_provider_keys": 470,
+        "eligible_companion_provider_keys": 306,
+        "no_eligible_companion_provider_keys": 164,
+        "report_rows": 313,
+        "positive_capacity_report_rows": 309,
+        "missing_capacity_report_rows": 4,
+        "provider_keys_with_positive_capacity": 302,
+        "provider_keys_all_capacity_missing": 4
+      },
+      "UT": {
+        "directory_provider_keys": 52,
+        "eligible_companion_provider_keys": 33,
+        "no_eligible_companion_provider_keys": 19,
+        "report_rows": 33,
+        "positive_capacity_report_rows": 33,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 33,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "VA": {
+        "directory_provider_keys": 98,
+        "eligible_companion_provider_keys": 46,
+        "no_eligible_companion_provider_keys": 52,
+        "report_rows": 46,
+        "positive_capacity_report_rows": 46,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 46,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "VI": {
+        "directory_provider_keys": 2,
+        "eligible_companion_provider_keys": 2,
+        "no_eligible_companion_provider_keys": 0,
+        "report_rows": 2,
+        "positive_capacity_report_rows": 2,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 2,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "VT": {
+        "directory_provider_keys": 17,
+        "eligible_companion_provider_keys": 12,
+        "no_eligible_companion_provider_keys": 5,
+        "report_rows": 12,
+        "positive_capacity_report_rows": 12,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 12,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "WA": {
+        "directory_provider_keys": 101,
+        "eligible_companion_provider_keys": 78,
+        "no_eligible_companion_provider_keys": 23,
+        "report_rows": 78,
+        "positive_capacity_report_rows": 78,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 78,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "WI": {
+        "directory_provider_keys": 143,
+        "eligible_companion_provider_keys": 83,
+        "no_eligible_companion_provider_keys": 60,
+        "report_rows": 87,
+        "positive_capacity_report_rows": 87,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 83,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "WV": {
+        "directory_provider_keys": 55,
+        "eligible_companion_provider_keys": 33,
+        "no_eligible_companion_provider_keys": 22,
+        "report_rows": 33,
+        "positive_capacity_report_rows": 33,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 33,
+        "provider_keys_all_capacity_missing": 0
+      },
+      "WY": {
+        "directory_provider_keys": 31,
+        "eligible_companion_provider_keys": 24,
+        "no_eligible_companion_provider_keys": 7,
+        "report_rows": 24,
+        "positive_capacity_report_rows": 24,
+        "missing_capacity_report_rows": 0,
+        "provider_keys_with_positive_capacity": 24,
+        "provider_keys_all_capacity_missing": 0
+      }
+    },
+    "constraints": [
+      "A directory provider with no eligible retained companion is outside this historical comparison cohort, not proven to have no report, zero expenses or no beds.",
+      "A matched provider with missing capacity is not outside the companion cohort; capacity missingness does not establish monetary missingness.",
+      "State-level denominator is this exact hospital directory edition only; compare exact periods and field-level availability after private replay; do not describe cohort coverage as national hospital prevalence or current facility capacity.",
+      "Use exact lexical CCN/state and category pin; do not match by name, address or CCN alone on changed directory editions. Retain report-level identity and distinguish no-cohort, ambiguous and missing-value refusals."
+    ],
+    "limits": [
+      "No fresh private Azure restoration or SHA-256 recomputation, no private monetary observations, no publication admission, no browser acceptance. Original directory byte equality verified through Git file content and blob ID.",
+      "This is a full replay of existing public identity and capacity companion, not new ingestion, not evidence of financial value availability."
+    ],
+    "next": "After reserved private nursing dispatch, use the exact admitted hospital identity companion and seven pinned numerical shards in authorized isolated read-only execution; calculate actual per-coordinate presence, signs, scale and period-specific coverage before any financial admission. Requalify if directory edition changes.",
+    "new_public_admissions": 0,
+    "new_publisher_downloads": 0,
+    "azure_writes": 0,
+    "financial_native_accepted": false,
+    "public_financial_serving": false
+  }
 }
