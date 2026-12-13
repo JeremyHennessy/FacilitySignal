@@ -1,0 +1,129 @@
+{
+  "archive_bytes": 158320,
+  "archive_sha256": "a056e1894a82861bde8c76a6337d0b39105c431caecbc53572eaeb437517bf87",
+  "azure_write": false,
+  "comparisons": {
+    "2026-Q1 to 2026-Q2": {
+      "changed_fields_among_unique_shared_keys": {
+        "DOING BUSINESS AS NAME - BUYER": 6,
+        "MULTIPLE NPI FLAG - BUYER": 1,
+        "NPI - BUYER": 1,
+        "ORGANIZATION NAME - BUYER": 7,
+        "ORGANIZATION NAME - SELLER": 2
+      },
+      "later_only_keys_by_effective_year": {
+        "2023": 2,
+        "2024": 4,
+        "2025": 18,
+        "2026": 6
+      },
+      "later_only_provisional_keys": 30,
+      "later_only_unique_keys": 30,
+      "prior_only_provisional_keys": 13,
+      "same_ordered_pair_across_prior_only_and_later_only": 3,
+      "shared_ambiguous_keys": 0,
+      "shared_changed_unique_keys": 17,
+      "shared_identical_unique_keys": 725
+    },
+    "2026-Q1 to 2026-Q3": {
+      "changed_fields_among_unique_shared_keys": {
+        "DOING BUSINESS AS NAME - BUYER": 17,
+        "MULTIPLE NPI FLAG - BUYER": 4,
+        "NPI - BUYER": 1,
+        "ORGANIZATION NAME - BUYER": 12,
+        "ORGANIZATION NAME - SELLER": 5
+      },
+      "later_only_keys_by_effective_year": {
+        "2023": 2,
+        "2024": 4,
+        "2025": 26,
+        "2026": 14
+      },
+      "later_only_provisional_keys": 46,
+      "later_only_unique_keys": 46,
+      "prior_only_provisional_keys": 22,
+      "same_ordered_pair_across_prior_only_and_later_only": 3,
+      "shared_ambiguous_keys": 0,
+      "shared_changed_unique_keys": 37,
+      "shared_identical_unique_keys": 696
+    },
+    "2026-Q2 to 2026-Q3": {
+      "changed_fields_among_unique_shared_keys": {
+        "DOING BUSINESS AS NAME - BUYER": 11,
+        "MULTIPLE NPI FLAG - BUYER": 3,
+        "ORGANIZATION NAME - BUYER": 9,
+        "ORGANIZATION NAME - SELLER": 3
+      },
+      "later_only_keys_by_effective_year": {
+        "2025": 8,
+        "2026": 8
+      },
+      "later_only_provisional_keys": 16,
+      "later_only_unique_keys": 16,
+      "prior_only_provisional_keys": 9,
+      "same_ordered_pair_across_prior_only_and_later_only": 0,
+      "shared_ambiguous_keys": 0,
+      "shared_changed_unique_keys": 24,
+      "shared_identical_unique_keys": 739
+    }
+  },
+  "distinct_provisional_keys_across_editions": 801,
+  "edition_files": {
+    "2026-Q1": {
+      "ambiguous_provisional_keys": 0,
+      "bytes": 245191,
+      "first_effective_date": "2016-01-01",
+      "last_effective_date": "2025-12-28",
+      "member": "Hospital Change of Ownership/2026-Q1/Hospital_CHOW_2026.04.01.csv",
+      "provisional_keys": 755,
+      "raw_duplicate_rows": 0,
+      "rows": 755,
+      "sha256": "1a12c3d52c5bf7555fe23190da00cc85a769a3c758a35f4b16056f0f6427f6b7",
+      "source_types": {
+        "AM": 109,
+        "CH": 646
+      }
+    },
+    "2026-Q2": {
+      "ambiguous_provisional_keys": 0,
+      "bytes": 250997,
+      "first_effective_date": "2016-01-01",
+      "last_effective_date": "2026-04-12",
+      "member": "Hospital Change of Ownership/2026-Q2/Hospital_CHOW_2026.07.17.csv",
+      "provisional_keys": 772,
+      "raw_duplicate_rows": 0,
+      "rows": 772,
+      "sha256": "f23bf19be0a37850cf1f9ff8d002d8845bbf9802c054be5d738087547d828002",
+      "source_types": {
+        "AM": 115,
+        "CH": 657
+      }
+    },
+    "2026-Q3": {
+      "ambiguous_provisional_keys": 0,
+      "bytes": 253613,
+      "first_effective_date": "2016-01-01",
+      "last_effective_date": "2026-06-01",
+      "member": "Hospital Change of Ownership/2026-Q3/Hospital_CHOW_2026.09.29.csv",
+      "provisional_keys": 779,
+      "raw_duplicate_rows": 0,
+      "rows": 779,
+      "sha256": "a8cb5111dee64780f2c5bd9b10fdd304140848eeeee2e4b2c5012c7421533648",
+      "source_types": {
+        "AM": 116,
+        "CH": 663
+      }
+    }
+  },
+  "key_presence_by_q1_q2_q3": {
+    "001": 16,
+    "011": 30,
+    "100": 13,
+    "110": 9,
+    "111": 733
+  },
+  "native_deployed": false,
+  "public_admitted": false,
+  "simple_append_rows": 2306,
+  "status": "publisher_edition_history_validated_no_admission"
+}

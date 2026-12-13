@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 13 UTC — hospital change-of-ownership editions, qualified comparison only
+
+The [hospital CHOW edition comparison](CMS_HOSPITAL_CHOW_2026_EDITION_HISTORY.md) verifies three official 2026 quarters and independently matches 2,306 edition observations to 801 distinct **provisional** ordered-party/type/date keys; 733 occur in all three. Q2→Q3 has 24 changed shared observations, nine prior-only keys and 16 later-only keys. This establishes how the future ownership timeline must handle changes and missingness, not legal ownership or a count of newly occurring events. The exact Q3 bytes match the earlier single-edition qualification. Production Organizations was read-only checked; no source admission, Azure write, deployment or release reservation change. Reuse the existing archive and field approval path before any public dossier.
+
 ## December 13 UTC — national hospital CHOW source validated, not admitted
 
 [Official Q3 2026 ownership-change source qualification](CMS_HOSPITAL_CHOW_Q3_2026.md): all 779 publisher rows and 23 fields verified. Exact typed CCN/state candidate coverage is 598 rows / 591 distinct keys across three pinned directories; independent SQL parity and 11 focused checks passed. Candidate source evidence only: no Azure archival, public admission, new dashboard or change to the exact-main release reserve. Do not equate the reported event history with current ownership or the edition quarter with event dates.
