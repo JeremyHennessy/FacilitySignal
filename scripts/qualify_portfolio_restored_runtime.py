@@ -407,6 +407,7 @@ ICF_REDUCED_ASSETS={
     "product/client.css":"6b31486d2cd62a0c5756d817942c5f780b405b4fe15667209832bd7933e9a4c9",
 }
 ICF_REDUCED_TEST_BLOB="44c9c8be5687fa8e4435a87644ca599d9f48ebbc"
+ICF_REDUCED_ORACLE_BLOB="fee3e48f23cd007548c8ba4210546ac0b81186f7"
 
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False, hospital_notice=False, clia_exact_group=False, clia_registry_round_trip=False, clia_notice_bridge=False, clia_registry_notice_chronology=False, home_care_combined=False, portable=False, snf_financial_inactive=False, icf_reduced_exact_survey=False):
@@ -886,6 +887,17 @@ def main():
                                     check=True,capture_output=True,text=True)
                 require(unit.stdout.startswith("PASS: exact pointer"),"exact browser-local OPO storage contract")
                 receipt["opo_bookmark_storage_contract"]=unit.stdout.strip()
+            if args.icf_reduced_exact_survey:
+                oracle=ROOT/"scripts/verify_icf_reduced_exact_reported_survey.mjs"
+                body=oracle.read_bytes()
+                require(hashlib.sha1(("blob "+str(len(body))+"\0").encode()+body).hexdigest()==ICF_REDUCED_ORACLE_BLOB,
+                        "exact ICF-IID source and export oracle")
+                source=subprocess.run(["node",str(oracle),str(root)],cwd=root,check=True,capture_output=True,text=True)
+                scope=json.loads(source.stdout)
+                require(scope=={"sources":["FS-031"],"providers":6239,"counted":385312,"exactGroups":113034,
+                                "memoRows":143667,"refusals":226076,"rowsAdmitted":0},
+                        "reduced ICF-IID source groups, accessibility and exact export contract")
+                receipt["icf_reduced_source_oracle"]=scope
             subprocess.run([sys.executable,str(scripts/"test_greenfield_product.py")],cwd=root,check=True)
             report=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"greenfield-product-evidence/report.json"
             raw=report.read_bytes();result=json.loads(raw)

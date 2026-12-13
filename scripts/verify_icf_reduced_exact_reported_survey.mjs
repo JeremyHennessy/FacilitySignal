@@ -56,17 +56,32 @@ assert.deepEqual(groups.get(JSON.stringify(["01G011","ILEK11","2023-07-13"])).ma
 assert.deepEqual(groups.get(JSON.stringify(["01G011","ILEK21","2023-07-13"])).map(r=>r[0]),[46,47,48,49,50]);
 // Exercise the actual UI function's view, callback, exact export and missing state.
 const fake=(...parts)=>({parts,dataset:{},replaceChildren(...a){this.parts=a}});
+const viewTables=[];
+function fakeTable(headers, rows){
+ const attributes=new Map(), headersDom=headers.map(()=>({scope:null}));
+ const tableDom={setAttribute(name,value){attributes.set(name,value)}};
+ viewTables.push({attributes,headersDom,rows});
+ return Object.assign(fake(headers,rows),{
+   querySelector(selector){assert.equal(selector,"table");return tableDom},
+   querySelectorAll(selector){assert.equal(selector,"thead th");return headersDom}
+ });
+}
 const out=[];
 const view=new Function("node","link","route","button","csv","controls","add","n","table","facts",
  "icfReducedGroupRows","extensionQcorFields","extensionQcorKinds",
  app.slice(end,app.indexOf("function renderExtensionQcor",end))+"return icfReducedGroup")(
  fake,fake,(v,p)=>"#"+v+"?"+new URLSearchParams(p),(label,fn)=>({label,fn}),
  (name,payload)=>out.push({name,payload}),fake,(o,...v)=>({parts:[o,...v]}),
- String,fake,fake,rows,source.fields,{memo:"not a citation",nonmemo_tag:"tag row"});
+ String,fakeTable,fake,rows,source.fields,{memo:"not a citation",nonmemo_tag:"tag row"});
 const positive=ref(make({ccn:"10G087",event:"HWLQ11",date:"2025-07-30"}));
 const exact=groups.get(JSON.stringify(["10G087","HWLQ11","2025-07-30"]));
 const sec=fake(), providerRows=[...exact,...groups.get(JSON.stringify(["01G011","ILEK11","2023-07-13"]))];
 view(sec,source,{rows:providerRows},positive);
+assert.equal(viewTables.length,1);
+assert.equal(viewTables[0].attributes.get("aria-label"),"Retained survey rows");
+assert.equal(viewTables[0].headersDom.length,4);
+assert.ok(viewTables[0].headersDom.every(th=>th.scope==="col"));
+assert.deepEqual(viewTables[0].rows.map(row=>row[0]),["61928","61929","61930"]);
 const findButton=r=>!r?null:r.fn?r:(r.parts||[]).map(findButton).find(Boolean);
 assert.equal(sec.dataset.ready,"true");
 findButton(sec).fn();
