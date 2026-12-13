@@ -1560,5 +1560,24 @@
     "azure_writes": 0,
     "new_source_admission": false,
     "next": "Reserve #650; exact inactive-public CI, independent visual comparison, guarded qualification-only promotion, trusted private dispatch and separate public admission. #664 held in draft; coordination 7629056394."
+  },
+  "asc_exact_reported_event_candidate_20261211": {
+    "status": "STAGED_NOT_LIVE",
+    "route": "additional-regulatory",
+    "source_id": "FS-025",
+    "source_sha256": "87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb",
+    "source_identities": 4482,
+    "retained_observations": 61443,
+    "distinct_reported_event_date_groups": 13755,
+    "verified_shards": 32,
+    "national_round_trips": 13755,
+    "valid_ref_negative_checks": 27525,
+    "native_fixture_observations": 5,
+    "source_association": "source_native_only",
+    "richer_archive_public_admission": false,
+    "source_admission_changed": false,
+    "native_browser_acceptance": false,
+    "production_changed": false,
+    "scope_receipt": "research/qcor-asc-exact-event-candidate-20261211.md"
   }
 }

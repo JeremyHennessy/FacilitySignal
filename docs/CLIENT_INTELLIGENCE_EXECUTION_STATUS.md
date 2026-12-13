@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 11 UTC — isolated candidate: exact ASC survey evidence
+
+**Candidate only, not live.** The reduced, already-public FS-025 archive can open and export one exact reported survey event by source-family ID, literal CCN, event ID, date and full source SHA-256. The existing source list and broad export are unchanged. Thirty-two pinned shards contribute 61,443 observations across 13,755 archived event groups and 4,482 source-native IDs. No new source admission: the separate richer ASC pack, state, tag codes, narratives, directory, property and current-compliance claims remain held or unavailable. [Exact scope and verification](../research/qcor-asc-exact-event-candidate-20261211.md).
+
+The reserved #650 exact-main private qualification still controls. This separate branch is staged only; require existing seven-width restored/browser qualification, guarded release and hosted acceptance before advancing public status. No launch, Blob write or hourly custodian change.
+
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 
 **Live, scoped:** [#664 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/664#issuecomment-7632063706) for exact main `b9e1fc1e1ce61801f17653338aaf8c2e77ea3878`; all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48843373315) passed. Anonymous read-only report and 18-column public export, no saved portfolio data, exact directory-epoch and stale-link refusal, Back and reload all checked. Ordinary/tracked warm assets, 3,186 layouts at seven widths, 91 regulatory, 264 legacy and eight profiles, and the two exact reviewed captures passed. All 3,722 existing regulatory files are byte-identical to #662. No private data in the public package.
