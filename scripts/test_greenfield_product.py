@@ -2278,6 +2278,45 @@ try:
             page.goto(BASE+"#commercial?context=fire-protection&state=AZ");ready("commercial")
             expected={r["ccn"] for r in nursing_directory if r["state"]=="AZ" and cycle[r["ccn"]] is not None and cycle[r["ccn"]]>0}
             assert page.get_by_role("heading",name=f"{len(expected):,} matching source records",exact=True).count()==1
+            # Classify retained source absence separately from an explicit no/zero.
+            source_facts=lambda: page.locator("section.panel").filter(has=page.get_by_role("heading",name="Criterion coverage before cohort selection",exact=True))
+            def criterion_fact(title,value):
+                fact=source_facts().locator("dl.facts > div").filter(has=page.get_by_text(title,exact=True))
+                expect(fact.locator("dd")).to_have_text(value)
+            az_values=[cycle[r["ccn"]] for r in nursing_directory if r["state"]=="AZ"]
+            criterion_fact("Meets the reported criterion",f"{len(expected):,}")
+            criterion_fact("Reported zero in this cycle",f"{sum(v==0 for v in az_values):,}")
+            criterion_fact("Missing or unknown",f"{sum(v is None for v in az_values):,}")
+            criterion_fact("Criterion source","tbry-pc2d · 2026-10-28")
+            criterion_fact("CMS processing date","2026-10-01")
+            if width in (390,1440):
+                assert next(r for r in nursing_directory if r["ccn"]=="025039")["state"]=="AK" and cycle["025039"]==0
+                assert next(r for r in nursing_directory if r["ccn"]=="215373")["state"]=="MD" and cycle["215373"] is None
+                page.goto(BASE+"#commercial?context=fire-protection&state=AK&q=025039");ready("commercial")
+                criterion_fact("Reported zero in this cycle","1")
+                criterion_fact("Missing or unknown","0")
+                expect(page.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
+                page.goto(BASE+"#commercial?context=fire-protection&state=MD&q=215373");ready("commercial")
+                criterion_fact("Reported zero in this cycle","0")
+                criterion_fact("Missing or unknown","1")
+                expect(page.get_by_role("heading",name="0 matching source records",exact=True)).to_be_visible()
+                expect(page.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
+                source_facts().scroll_into_view_if_needed()
+                capture("commercial-criterion-missing")
+                page.go_back();ready("commercial")
+                criterion_fact("Reported zero in this cycle","1")
+                assert "q=025039" in page.url
+                page.go_forward();ready("commercial")
+                criterion_fact("Missing or unknown","1")
+                page.reload();ready("commercial")
+                criterion_fact("Missing or unknown","1")
+                service=json.loads((ROOT/"web/hha-service-evidence.json").read_text())
+                assert service["records"]["AK:027306"]["Nursing Care"]=="dash_marker"
+                page.goto(BASE+"#commercial?context=community-health&state=AK&q=027306");ready("commercial")
+                criterion_fact("Reported no","0")
+                criterion_fact("Missing or unknown","1")
+                criterion_fact("Criterion source","6jpm-sxkc · 2026-10-21")
+                expect(page.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
             page.goto(BASE+"#evidence?topic=compliance-research");ready("evidence")
             assert page.get_by_role("heading",name="VA emergency department reporting coverage (OP-22)",exact=True).count()==1
             page.goto(BASE+"#evidence");ready("evidence")
