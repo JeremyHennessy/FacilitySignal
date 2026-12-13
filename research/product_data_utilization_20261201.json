@@ -10563,4 +10563,149 @@
     "new_public_admissions": 0,
     "azure_writes": 0
   }
+,
+  "hospital_hcris_exact_retained_input_gate_20261213": {
+    "as_of_utc": "2026-12-13",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "863adf5cfddb7140735954a4cb237cf1bcec21fa",
+    "stage": "ARCHIVE_RETENTION_SCHEMA_AND_REPLAY_PREREQUISITES_VERIFIED_FROM_ORIGINAL_CODE_AND_PINNED_RECEIPTS_NOT_ADMITTED",
+    "evidence": {
+      "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "coverage_blob": "e44a7da36639f6e57996f7e7c7fda3051f045fea",
+      "source_hashes": {
+        "archive": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+        "puf": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782"
+      },
+      "index": {
+        "run": 45856388462,
+        "job": 140035884639,
+        "job_conclusion": "success",
+        "overall_run_conclusion": "failure (not rewritten)",
+        "source_commit": "71041557cca544cea42f825326a803b540e15a2f",
+        "script_blob": "22595b5b3b3e3eca8c3b78d40794ec90816960c1",
+        "publish_script_blob": "7d599d9f1c90f250e78ba47f7dc89cb661da7445",
+        "observations": 6113,
+        "db_sha256": "5ce8d37c69e467166202af0985f7aa5dc70d3a4fca4b859d12998497938397c4",
+        "retained": [
+          "source_year",
+          "report_key",
+          "ordinal",
+          "numeric_rows",
+          "alpha_rows"
+        ],
+        "not_retained": [
+          "report-header CCN",
+          "report-header fiscal dates",
+          "report filing status",
+          "report scope",
+          "alpha worksheet values",
+          "original source ZIP in this delivery"
+        ]
+      },
+      "numeric": {
+        "run": 45862301518,
+        "job": 140056581197,
+        "conclusion": "success",
+        "source_commit": "19adcddb509da84da8c31ba6cc77b738c18e47a8",
+        "script_blob": "2cbd4324ac6479e4042023c2ce49b1553ec1ab27",
+        "shards": 7,
+        "retained_numeric_rows": 19440697,
+        "ordinal_ranges": [
+          [
+            1,
+            3000000
+          ],
+          [
+            3000001,
+            6000000
+          ],
+          [
+            6000001,
+            9000000
+          ],
+          [
+            9000001,
+            12000000
+          ],
+          [
+            12000001,
+            15000000
+          ],
+          [
+            15000001,
+            18000000
+          ],
+          [
+            18000001,
+            19440697
+          ]
+        ],
+        "retained": [
+          "source_year",
+          "ordinal",
+          "report_key",
+          "worksheet",
+          "line",
+          "col",
+          "value_text",
+          "value_state"
+        ],
+        "not_retained": [
+          "alpha values",
+          "report-header metadata"
+        ]
+      },
+      "puf": {
+        "run": 45825853982,
+        "job": 139929679608,
+        "conclusion": "success",
+        "source_commit": "99e696556212fc23cd1b5416f26811dfe8b13105",
+        "script_blob": "9a6f2bedfebc032150f887ca11924febaebb5c83",
+        "workflow_blob": "c162d84d6fd21c18cc50f41b97a629b7d3ceea13",
+        "rows": 6109,
+        "bytes": 4153389,
+        "source_url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv",
+        "retention": "in-memory rows, only aggregate audit uploaded",
+        "exact_hash_inventory_matches": 0,
+        "artifact_list_returned": 0,
+        "inventory_scope": "112 historical receipt entries, not fresh complete Azure listing"
+      }
+    },
+    "checks": {
+      "main_exact": true,
+      "research_head_exact": true,
+      "prior_receipt_pin": true,
+      "index_unique": true,
+      "index_population": true,
+      "shard_count": true,
+      "shard_lineage": true,
+      "shard_coverage": true,
+      "shard_total": true,
+      "two_file_payloads": true,
+      "index_schema": true,
+      "index_no_alpha": true,
+      "numeric_schema": true,
+      "numeric_no_alpha": true,
+      "publisher_upload_allowlist": true,
+      "puf_receipt_pin": true,
+      "puf_in_memory": true,
+      "puf_aggregate_only": true,
+      "no_exact_puf_inventory": true,
+      "nonintersection": true,
+      "unique_new_entry": true
+    },
+    "checks_passed": 21,
+    "conclusion": "The exact identified retained archive index and numeric shards can support report-key/coordinate/value profiling but cannot supply report-header or S-2 alpha identity and period evidence needed to classify 1774 archive-only and 1770 PUF-only keys. The identified PUF qualification stored zero row-level records; no exact PUF hash appears in the pinned historical inventory. This does not prove absence from every authorized later source or publisher unavailability. Restoring these known projections alone cannot close the identity gate; avoid repeatedly scheduling that insufficient restore.",
+    "next": "First search authorized later inventory and existing exact retained source members for hospital RPT and S-2 allowlisted identity companions and exact PUF bytes. If absent, seek documented publisher-supported retrieval of the pinned edition only (verify full hash before use); a different edition is a separately qualified source, not replay. Continue independent numeric coordinate profiling on existing shards when an authorized runner is available; do not reacquire 19.44M numeric rows. Preserve reserved financial release; do not retain signer fields or public monetary values.",
+    "limits": [
+      "Source retention inferred from exact executed code and receipt file lists, not fresh SQLite inspection or Azure listing.",
+      "No new raw bytes restored, no independent payload digest recomputation, no row-level match or financial admission.",
+      "Original failed overall index workflow preserved; only hospital job success used."
+    ],
+    "public_serving": false,
+    "native_accepted": false,
+    "azure_writes": 0,
+    "new_public_admissions": 0,
+    "new_publisher_dataset_downloads": 0
+  }
 }
