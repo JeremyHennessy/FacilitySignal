@@ -2836,5 +2836,211 @@
     },
     "limits": "Retained admitted reduced projection only; no original publisher restoration, richer private source admission, confirmed directory associations or native actual browser acceptance. Initial single-call replay exceeded connector call limit; split into batches. Initial encoded branch endpoint rejected; verified branch by exact commit branches-where-head. No new public admission, Azure writes or publisher downloads.",
     "next": "Preserve reserved exact main pending private SNF dispatch; after financial release integrate exact event workflow using shared native components and existing qualified projection."
+  },
+  "prtf_reduced_event_grain_and_ordinal_replay_20261213": {
+    "as_of": "2026-12-13",
+    "stage": "EXISTING_ADMITTED_REDUCED_PRTF_EVENT_GRAIN_AND_ORDINALS_VERIFIED_NATIVE_EXACT_EVENT_PENDING",
+    "observed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_checkpoint": "528e038cebc5f7a3546db01f2996625431f22a5e",
+    "prior_register_blob": "3b6ccff5875bb3c7360a27a615c381fe77a57970",
+    "source_id": "FS-029",
+    "source_sha256": "a82e78cb58b6e94099190e353dfd7cf2405cf3f204d738eb3acdbc77e304ae9b",
+    "manifest_path": "web/cms-qcor-extension/manifest.json",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "totals": {
+      "shards": 31,
+      "bytes": 159166,
+      "rows": 3458,
+      "providers": 335,
+      "groups": 987,
+      "days": 979,
+      "multiDays": 8,
+      "memo": 1270,
+      "nonmemo": 2188,
+      "memoOnly": 553,
+      "mixed": 418,
+      "nonmemoOnly": 16,
+      "eventSpansDates": 0,
+      "ordinal_range": [
+        2,
+        3459
+      ],
+      "duplicate_ordinals": 0,
+      "missing_ordinals": 0
+    },
+    "date_range": [
+      "2018-01-05",
+      "2026-10-01"
+    ],
+    "batches": [
+      {
+        "buckets": "00–15",
+        "shards": 16,
+        "bytes": 135082,
+        "rows": 2999,
+        "providers": 267,
+        "groups": 885,
+        "days": 877,
+        "multiDays": 8,
+        "memo": 1102,
+        "nonmemo": 1897,
+        "memoOnly": 504,
+        "mixed": 366,
+        "nonmemoOnly": 15,
+        "eventSpansDates": 0,
+        "min": "2018-01-05",
+        "max": "2026-10-01"
+      },
+      {
+        "buckets": "16–31 excluding absent 28",
+        "shards": 15,
+        "bytes": 24084,
+        "rows": 459,
+        "providers": 68,
+        "groups": 102,
+        "days": 102,
+        "multiDays": 0,
+        "memo": 168,
+        "nonmemo": 291,
+        "memoOnly": 49,
+        "mixed": 52,
+        "nonmemoOnly": 1,
+        "eventSpansDates": 0,
+        "min": "2018-02-07",
+        "max": "2026-09-24"
+      }
+    ],
+    "second_batch_ordinal_ranges": [
+      [
+        2,
+        4
+      ],
+      [
+        24,
+        25
+      ],
+      [
+        63,
+        63
+      ],
+      [
+        423,
+        455
+      ],
+      [
+        469,
+        469
+      ],
+      [
+        514,
+        523
+      ],
+      [
+        1013,
+        1028
+      ],
+      [
+        1132,
+        1133
+      ],
+      [
+        1147,
+        1159
+      ],
+      [
+        1640,
+        1645
+      ],
+      [
+        1690,
+        1690
+      ],
+      [
+        1692,
+        1692
+      ],
+      [
+        2253,
+        2275
+      ],
+      [
+        2362,
+        2370
+      ],
+      [
+        2378,
+        2379
+      ],
+      [
+        2395,
+        2425
+      ],
+      [
+        2447,
+        2557
+      ],
+      [
+        2563,
+        2612
+      ],
+      [
+        3053,
+        3071
+      ],
+      [
+        3190,
+        3190
+      ],
+      [
+        3223,
+        3276
+      ],
+      [
+        3326,
+        3395
+      ]
+    ],
+    "method": "Read all 31 populated exact-main repository shard texts in two batches. Validate ASCII byte lengths, format/source/bucket, deterministic provider partition, no directory candidates, per-shard provider and row counts against manifest; verify date roundtrip, literal nonempty event, row kinds and per-batch ordinal uniqueness and range. Group by literal provider/event/date; count provider/date and event/date differences. Replay first batch against 22 exact ranges from second batch (459 ordinals); all 3458 ordinals 2–3459 uniquely present. Aggregate totals match manifest. No independent SHA256 recomputation in this slice.",
+    "interpretation": "Eight provider-date groups contain multiple reported events; exact event identity must survive bookmarks and exports. Memo-only groups do not establish compliance; nonmemo rows are not distinct deficiencies. No provider/event pair spans dates in this retained projection. No facility identity inference.",
+    "richer_private": {
+      "source_id": "FS-029",
+      "public_reduced_rows": 3458,
+      "private_rows": 3467,
+      "prior_multiset_overlap": 3458,
+      "additional_private_occurrences": 9,
+      "same_ordinal_tuple_matches": 1185,
+      "prior_occurrences_not_matched_at_same_ordinal": 2273,
+      "unknown_survey_type": 330,
+      "registry_partition": {
+        "iqies_registry_candidate": 3467
+      },
+      "private_manifest_sha256": "bbaaaae1737ea266c1b91d5470429f717267133609abd715b97431a9ec199b5b",
+      "private_zip_sha256": "708a9c479a6dad3dca7bae897dc5ee9449454e285561077aabe9be459961cabf",
+      "checks": {
+        "prior_population_matches_current_manifest": true,
+        "all_prior_occurrences_overlap": true,
+        "new_population_arithmetic": true,
+        "archive_native_source_hash": true,
+        "archive_native_projection_hash": true,
+        "archive_native_population": true,
+        "archive_native_unknown_type": true,
+        "native_delivery_manifest": true,
+        "registry_partition": true
+      },
+      "stage": "VERIFIED_PRIVATE_33_PACK_HELD",
+      "basis": "Historical receipt reconciliation only, not a fresh private replay.",
+      "public_admission": "HOLD"
+    },
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "private_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "limits": "Independent payload SHA256, original source restoration, richer edition authority/registry association and actual native exact-event acceptance pending.",
+    "next": "Keep exact financial release reserved; after financial gate reuse existing shared exact event workflow, preserving source edition and ordinal; verify payload hashes independently and qualify richer edition separately."
   }
 }
