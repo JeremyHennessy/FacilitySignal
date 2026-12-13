@@ -90,6 +90,16 @@ def verify_organization_notice_journey(browser,width):
         pnl.wait_for(timeout=30000)
         assert pnl.get_by_text("does not prove ownership",exact=False).count()==1
         assert pnl.locator("#organization-notice-members tbody tr").count()==13
+        phone=pnl.get_by_role("list",name="Reported members and retained notice results")
+        assert phone.is_visible() is (width<=800)
+        assert pnl.locator("#organization-notice-members").is_visible() is (width>800)
+        if width<=800:
+            assert phone.get_by_role("listitem").count()==13
+            assert phone.get_by_role("listitem").filter(has_text=records["335082"]["name"]).get_by_text("Verified retained notice",exact=True).is_visible()
+            assert phone.get_by_text("No matching notice in this edition",exact=True).count()==12
+            assert phone.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+            phone.get_by_role("listitem").first.scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/f"{width}-organization-notice-readable-member.png"),animations="disabled")
         with page.expect_download() as dl:
             pnl.get_by_role("button",name="Export member legal notices (CSV)",exact=True).click()
         assert dl.value.suggested_filename=="facilitysignal-organization-legal-notices-275.csv"
@@ -123,6 +133,69 @@ def verify_organization_notice_journey(browser,width):
         page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
         assert page.locator("#organization-legal-notices").count()==0
         if width in (390,1440):
+            # Distinct termination/rescission observations on one reported member
+            # must not collapse to one action or inflate the member count.
+            multi=[("620","OH","366094",(263,271),2,17),("710","FL","105765",(359,368),11,14)]
+            for gid,st,target,ordinals,state_count,national_count in multi:
+                bucket="iqies-"+str(sum(target.encode("ascii"))%128).zfill(3)
+                pin=cert["shards"][bucket]
+                reg=read_pinned("cms-certification/shards/"+bucket+".json",pin["sha256"],pin["bytes"])
+                item=reg["records"][target]
+                assert reg["registry"]=="iqies" and reg["bucket"]==bucket and reg["source_sha256"]==cert["sources"]["iqies"]["source_sha256"]
+                assert len(item["directory_candidates"])==1 and item["directory_candidates"][0][:3]==["nursing",st,"same_state"]
+                assert item["record"][1]==st and int(item["record"][2])==20
+                evidence=sorted((x for x in notices["rows"] if x[6]=="registry_and_directory_candidate" and x[8]==["nursing",st,target]),key=lambda x:(-int(x[1].replace("-","")),x[0]))
+                assert [x[0] for x in evidence]==list(ordinals)
+                assert all(x[3]==st and x[7]==["iqies",item["record"][0],target,st] for x in evidence)
+                for jurisdiction,size in ((st,state_count),("",national_count)):
+                    expected_keys={(s,k) for k,s,g in chain["members"] if g==gid and (not jurisdiction or s==jurisdiction)}
+                    lookup={(r["state"],r["ccn"]):r["name"] for r in directory["records"] if (r["state"],r["ccn"]) in expected_keys}
+                    assert len(expected_keys)==size and set(lookup)==expected_keys
+                    params={"id":gid,"org_notices":"1"}
+                    if jurisdiction: params["state"]=jurisdiction
+                    page.goto(BASE+"#organizations?"+urlencode(params),wait_until="domcontentloaded")
+                    pnl.wait_for(timeout=30000)
+                    assert pnl.get_by_text("not current status",exact=False).count()==1
+                    table=pnl.locator("#organization-notice-members")
+                    assert table.locator("tbody tr").count()==size
+                    assert table.locator("tbody tr").filter(has_text=target).count()==1
+                    assert table.is_visible() is (width>800)
+                    if width<=800:
+                        assert phone.get_by_role("listitem").count()==size
+                        assert phone.get_by_text("Verified retained notice",exact=True).count()==1
+                        assert phone.get_by_role("listitem").filter(has_text=lookup[(st,target)]).get_by_text("Verified retained notice",exact=True).is_visible()
+                        assert phone.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+                    links=pnl.locator("#organization-notice-source-links")
+                    assert links.locator("li").count()==2
+                    notice_paths=["#public-notices?"+urlencode({"row":x[0],"state":st,"edition":edition}) for x in evidence]
+                    for shown,x,href in zip(links.get_by_role("link").all(),evidence,notice_paths,strict=True):
+                        assert shown.inner_text()==x[1]+" · "+x[4]+" · row "+str(x[0])
+                        assert shown.get_attribute("href")==href
+                    with page.expect_download() as dl:
+                        pnl.get_by_role("button",name="Export member legal notices (CSV)",exact=True).click()
+                    assert dl.value.suggested_filename=="facilitysignal-organization-legal-notices-"+gid+".csv"
+                    with open(dl.value.path(),newline="",encoding="utf-8") as file:
+                        reader=csv.reader(file);assert next(reader)==cols
+                        rows=list(reader)
+                    assert len(rows)==size+1 and {(r[5],r[4]) for r in rows}==expected_keys
+                    selected=[]
+                    for row in rows:
+                        key=(row[5],row[4])
+                        assert len(row)==16 and row[:9]==[gid,labels[gid][1],jurisdiction,chain["release"],key[1],key[0],lookup[key],"FS-181",edition]
+                        if key==(st,target):selected.append(row[9:])
+                        else:assert row[9:]==["no_match","0","","","","",""]
+                    assert selected==[["verified","2",str(x[0]),x[1],x[4],str(item["record"][0]),href] for x,href in zip(evidence,notice_paths,strict=True)]
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    if jurisdiction:
+                        links.scroll_into_view_if_needed()
+                        page.screenshot(path=str(OUT/f"{width}-organization-legal-notice-multi-{st}.png"),animations="disabled")
+                        for x in evidence:
+                            links.get_by_role("link",name=x[1]+" · "+x[4]+" · row "+str(x[0]),exact=True).click()
+                            page.get_by_text(f"Exact retained CMS notice row {x[0]}.",exact=False).wait_for(timeout=30000)
+                            actual=page.locator("#public-notice-results tbody tr")
+                            assert actual.count()==1 and actual.locator("td").nth(0).inner_text().strip()==str(x[0])
+                            page.go_back(wait_until="domcontentloaded")
+                            pnl.wait_for(timeout=30000)
             page.goto(BASE+"#organizations?id=275&state=AZ&org_notices=1",wait_until="domcontentloaded")
             page.locator("#organization-legal-notices[data-ready=empty]").wait_for(timeout=30000)
             assert page.get_by_role("button",name="Export member legal notices (CSV)",exact=True).count()==0

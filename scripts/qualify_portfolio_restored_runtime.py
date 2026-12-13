@@ -402,10 +402,11 @@ ORG_NOTICES_BASE_ASSETS={
     "product/client.css":"be6f9d69d30b2964eeec32eab18b8c7d682ab0f323e60596331d1ac22a0414e1",
 }
 ORG_NOTICES_ASSETS={
-    "product/index.html":"f9c9b815542ca698e0a42199511adbafa5b41883041f77169b7f6c96080657fa",
-    "product/product.js":"b8d65aada946281477bc307da69a0227ce0ef419beb044b47d4250919e9dcd76",
+    "product/index.html":"b050c8bc8ab2e7a3573e49e10a98d7ba027f1a6081391de4579d8cb13007ae9c",
+    "product/product.js":"11e00bcf406258dbeae172b0de60d8c0e4571e5625836b27bc1ce3257197c413",
+    "product/client.css":"9f9b2888d73d869f31c4e53b496391dc3c3aaeaa4a7c6da287034248d760e9d8",
 }
-ORG_NOTICES_TEST_BLOB="d00afb0dea0a33cc05705784fb5e9febcb3d7b3a"
+ORG_NOTICES_TEST_BLOB="f37bc96011e183afa5b289b865cededf4bda0c76"
 
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False, hospital_notice=False, clia_exact_group=False, clia_registry_round_trip=False, clia_notice_bridge=False, clia_registry_notice_chronology=False, home_care_combined=False, portable=False, snf_financial_inactive=False, organization_notices=False):
@@ -1195,6 +1196,17 @@ def main():
                     name=f"{width}-organization-legal-notice-cohort.png"
                     pixels=(report.parent/name).read_bytes()
                     require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"exact organization notice browser journey")
+                    captures[name]=digest(pixels)
+                for width in (390,1440):
+                    for state in ("OH","FL"):
+                        name=f"{width}-organization-legal-notice-multi-{state}.png"
+                        pixels=(report.parent/name).read_bytes()
+                        require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"exact multirecord organization notice browser journey")
+                        captures[name]=digest(pixels)
+                for width in (390,768):
+                    name=f"{width}-organization-notice-readable-member.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"phone/tablet organization member evidence is readable")
                     captures[name]=digest(pixels)
                 receipt["organization_legal_notice_browser_evidence"]=captures
             if args.snf_financial_inactive:

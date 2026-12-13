@@ -66,3 +66,13 @@
  #clia-registry-notices .table-scroll th:first-child{width:31%}
  #clia-registry-notices .table-scroll th:nth-child(2){width:39%}
 }
+
+/* Keep reported member identity and the evidence result in the same narrow view. */
+#organization-notice-mobile{display:none}
+@media(max-width:800px){
+ #organization-notice-members{display:none}
+ #organization-notice-mobile{display:grid;gap:10px;list-style:none;margin:12px 0;padding:0;min-width:0}
+ #organization-notice-mobile .organization-notice-member{padding:12px;border:1px solid var(--line);border-radius:8px;min-width:0;overflow-wrap:anywhere}
+ #organization-notice-mobile .organization-notice-member-status{margin:5px 0;font-weight:700}
+ #organization-notice-mobile .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
+}
