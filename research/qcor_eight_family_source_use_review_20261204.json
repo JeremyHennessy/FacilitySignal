@@ -3202,5 +3202,121 @@
     "azure_writes": 0,
     "public_promotion": false,
     "limits": "Link and historical inventory evidence only. No workbook inspection, fresh private readback, event admission, native or actual acceptance."
+  },
+  "icf_reduced_event_identifier_suffix_collision_replay_20261213": {
+    "as_of": "2026-12-13",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "BOUNDED_ADMITTED_REDUCED_EVENT_ID_COLLISION_REPLAY_PRIVATE_HOLD_UNCHANGED",
+    "scope": "Eight exact retained reduced ICF-IID FS-031 shards 24–31, not a random or representative sample, not richer private edition. Independent prior full-population event replay recorded above; this new test examines ID suffix truncation rather than date-only grouping.",
+    "projection_ref": "c644f53b13dd031f4b7698c47ed5f31c5d122f4f",
+    "source_sha256": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "totals": {
+      "rows": 10503,
+      "providers": 172,
+      "exact_provider_event_date_groups": 3331,
+      "unique_source_ordinals": 10503,
+      "legacy_six_alphanumeric_shape_rows": 9952,
+      "other_shape_rows": 0,
+      "H1_rows": 331,
+      "H_revisit_suffix_shape_rows": 2,
+      "L1_rows": 215,
+      "L_revisit_suffix_shape_rows": 3,
+      "provider_prefixes_with_both_H_L": 43,
+      "provider_prefixes_with_multiple_visit_numbers_within_same_type": 0,
+      "exact_groups_lost_if_prefix_date_used": 10,
+      "exact_groups_lost_if_prefix_only_used": 43
+    },
+    "shards": [
+      {
+        "shard": "FS-031-24",
+        "blob": "f8e5f28ed8d86829cf93e1247481c06db6ead52c",
+        "rows": 955,
+        "groups": 311,
+        "providers": 19,
+        "bytes": 41325
+      },
+      {
+        "shard": "FS-031-25",
+        "blob": "0efab290ff73bdc1180667abee1f46079180985d",
+        "rows": 644,
+        "groups": 200,
+        "providers": 10,
+        "bytes": 27862
+      },
+      {
+        "shard": "FS-031-26",
+        "blob": "0f246e025490359565dbda91cc966b655915d2f5",
+        "rows": 554,
+        "groups": 208,
+        "providers": 11,
+        "bytes": 23260
+      },
+      {
+        "shard": "FS-031-27",
+        "blob": "e081aed9adb724a0daced8f593757a2bd875aac5",
+        "rows": 744,
+        "groups": 239,
+        "providers": 13,
+        "bytes": 30946
+      },
+      {
+        "shard": "FS-031-28",
+        "blob": "b08a3cb9c08fe193cab8bde4db27fda7d30cab1b",
+        "rows": 905,
+        "groups": 287,
+        "providers": 15,
+        "bytes": 37900
+      },
+      {
+        "shard": "FS-031-29",
+        "blob": "26706043af3e5de13c1ed150736bd6b3f07272b6",
+        "rows": 1334,
+        "groups": 397,
+        "providers": 22,
+        "bytes": 56011
+      },
+      {
+        "shard": "FS-031-30",
+        "blob": "d7b9af264600e94023364be9224063c9a9979b23",
+        "rows": 2182,
+        "groups": 729,
+        "providers": 33,
+        "bytes": 91064
+      },
+      {
+        "shard": "FS-031-31",
+        "blob": "27771efd6c45c3b39f0886921848e7ee3239a4d3",
+        "rows": 3185,
+        "groups": 960,
+        "providers": 49,
+        "bytes": 134530
+      }
+    ],
+    "method": "Fetch exact manifest and eight ASCII JSON shards at projection ref; verify bucket, source ID and SHA literal, byte length and row/provider counts to manifest, reject duplicate provider keys and ordinals across all eight. Within each provider, count distinct [literal event,date], [prefix,date] and prefix, using regex ^([A-Z0-9]+)-([HL])([1-9]\\\\d*)$ to remove only recognized suffix shapes for the counterfactual; otherwise prefix is entire event. Count suffix-shape rows separately and prefixes containing both H/L or multiple visit numbers within a type. Sum per-provider counts. No payload SHA256 independently recomputed. No individual provider or event values recorded in overlay.",
+    "publisher_semantics": {
+      "url": "https://qtso.cms.gov/system/files/qtso/S%20and%20C%20User%20Manual%20-%20Manage%20a%20Survey%20v2.9%20FINAL%2010.30.26_508.pdf",
+      "version": "2.9",
+      "date": "2026-10-30",
+      "printed_pages_visually_rechecked": [
+        26,
+        28,
+        45
+      ],
+      "interpretation": "Manual confirms new iQIES H/L type and visit suffix semantics; categories and regulation sets are separate fields. Existing authority review already established these documentary semantics; this is a new retained-data collision test. Do not interpret older identifier shape or infer conducting authority, correction, current compliance, explicit H/L linkage, or namespace solely from shape."
+    },
+    "workflow_acceptance_requirement": "For #672 or shared exact-event components, retain full case-sensitive event ID and date plus provider and source edition, preserve H/L siblings even on same date, preserve visits and exact source ordinals, do not derive a linked survey from prefix alone. Require exact native bookmark/return/export and restored/actual browser evidence after reserved financial slot.",
+    "release": {
+      "guard": 48865416757,
+      "jobs": "qualify/prepare/deploy/live success",
+      "exact_main_dispatch_runs": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "public_admitted_observations": 0,
+    "publisher_workbook_downloads": 0,
+    "azure_writes": 0,
+    "public_promotion": false,
+    "limits": "Only 8 of 32 reduced shards; no extrapolation, full population suffix analysis, new authority, fresh Azure readback, richer private payload or browser acceptance. PDF screenshot calls for printed pages 34/35 failed; prior reviewed authority context relied on rather than claiming new visual verification."
   }
 }
