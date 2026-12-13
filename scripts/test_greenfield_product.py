@@ -3717,6 +3717,88 @@ try:
                     assert esec.get_by_text("One same-family CCN-only candidate; original source state unavailable",exact=True).count()==1
                     assert esec.locator("#extension-qcor-results tbody tr").count()==min(25,len(erec["rows"]))
                 extension_qcor_checks.append({"width":width,"source_id":sid,"rows":len(erec["rows"]),"csv_parity":True,"source_state_not_inferred":True})
+            # Exact group navigation cannot substitute the same event/date at another CCN.
+            icevent,icdate="HWLQ11","2025-07-30"
+            for iccn,expected_size in (("10G087",3),("45H307",1)):
+                bucket="FS-031-"+str(sum(iccn.encode("ascii"))%32).zfill(2)
+                ib=(ROOT/"web/cms-qcor-extension/shards"/(bucket+".json")).read_bytes()
+                assert hashlib.sha256(ib).hexdigest()==extmanifest["shards"][bucket]["sha256"]
+                original=[r for r in json.loads(ib)["records"][iccn]["rows"] if r[1:3]==[icevent,icdate]]
+                assert len(original)==expected_size
+                q={"sid":"FS-031","ccn":iccn}
+                icbase=BASE+"#additional-regulatory?"+urlencode(q)
+                page.goto(icbase);ready("additional-regulatory")
+                psec=page.locator("#extension-qcor-history[data-ready=true]")
+                psec.locator('input[name=ext_q]').fill(icevent)
+                psec.get_by_role("button",name="Apply QCOR filters").click()
+                psec.get_by_role("link",name="Open reported ICF-IID event "+icevent+" for "+icdate,exact=True).first.press("Enter")
+                ready("additional-regulatory")
+                exact=page.locator("#extension-qcor-history[data-ready=true]")
+                expect(exact.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+                assert exact.locator("tbody tr").count()==expected_size
+                group_table=exact.locator(".icf-exact-rows .table-scroll")
+                # Read DOM before the role assertion, to distinguish a missing wrapper, hidden header, and a broken accessible name.
+                sizing=exact.evaluate("""sec=>{
+                  const box=sec.querySelector('.icf-exact-rows .table-scroll');
+                  return {script:[...document.scripts].map(s=>s.getAttribute('src')).find(s=>s?.startsWith("product.js")),
+                    width:document.documentElement.clientWidth, box:box&&[box.clientWidth,box.scrollWidth],
+                    headers:box?[...box.querySelectorAll('thead th')].map(th=>[th.textContent,th.scope,getComputedStyle(th).display]):[]};
+                }""")
+                print("ICF_EXACT_TABLE_LAYOUT "+json.dumps({"requested_width":width,"source_id":iccn,**sizing}),flush=True)
+                if width in (390,1440) and iccn=="10G087":
+                    page.screenshot(path=str(OUT/f"{width}-icf-exact-survey-layout-diagnostic.png"),full_page=True)
+                assert sizing["script"]=="product.js?v="+HASHES["product.js"][:16],sizing
+                assert sizing["box"] and len(sizing["headers"])==4 and all(h[1]=="col" for h in sizing["headers"]),sizing
+                visible=[h[0] for h in sizing["headers"] if h[2]!="none"]
+                expected_headers=["Source row","Retained row kind"] if width<=550 else ["Source row","Survey event ID","Survey date","Retained row kind"]
+                assert visible==expected_headers,sizing
+                accessible=group_table.get_by_role("table",name="Retained survey rows",exact=True)
+                for header in expected_headers:
+                    expect(accessible.get_by_role("columnheader",name=header,exact=True)).to_be_visible()
+                if width<=550:
+                    assert sizing["box"][1] <= sizing["box"][0]+1,sizing
+                    expect(exact.locator(".facts").get_by_text(icdate,exact=True)).to_be_visible()
+                    expect(exact.locator(".facts").get_by_text(icevent,exact=True)).to_be_visible()
+                assert "/product/#additional-regulatory?" in page.url
+                with page.expect_download() as dl:
+                    exact.get_by_role("button",name="Export this exact ICF-IID survey group",exact=True).click()
+                assert dl.value.suggested_filename==f"facilitysignal-FS-031-{iccn}-{icdate}-row-{original[0][0]}-survey.csv"
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:icexport=list(csv.DictReader(file))
+                assert [list(r) for r in icexport]==[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",*extmanifest["sources"]["FS-031"]["fields"]]]*expected_size
+                assert all([r["source_id"],r["source_sha256"],r["source_ccn"],r["source_state"]]==["FS-031",extmanifest["sources"]["FS-031"]["source_sha256"],iccn,""] for r in icexport)
+                assert [[r[f] for f in extmanifest["sources"]["FS-031"]["fields"]] for r in icexport]==[list(map(str,r)) for r in original]
+                if iccn=="10G087":
+                    page.reload();ready("additional-regulatory")
+                    assert page.locator("#extension-qcor-history tbody tr").count()==3
+                    if width in (390,1440):
+                        exact.scroll_into_view_if_needed();capture("icf-reduced-exact-group")
+                    exact.get_by_role("link",name="Back to retained ICF-IID source records",exact=True).click()
+                    ready("additional-regulatory")
+                    expect(page.locator("#extension-qcor-results")).to_be_visible()
+                    page.go_back();ready("additional-regulatory")
+                    expect(page.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+            valid={"sid":"FS-031","ccn":"10G087","event":icevent,"date":icdate,"edition":extmanifest["sources"]["FS-031"]["source_sha256"]}
+            url=BASE+"#additional-regulatory?"+urlencode(valid)
+            page.goto(url+"&event="+icevent);ready("additional-regulatory")
+            expect(page.get_by_text("No substitute record was opened.",exact=False)).to_be_visible()
+            assert not page.get_by_role("button",name="Export this exact ICF-IID survey group").count()
+            page.goto(BASE+"#additional-regulatory?"+urlencode({**valid,"date":"2025-07-29"}));ready("additional-regulatory")
+            expect(page.get_by_text("No other record was substituted.",exact=False)).to_be_visible()
+            assert not page.get_by_role("button",name="Export this exact ICF-IID survey group").count()
+            # Exact contiguous source ordinals disambiguate two event downloads at the same CCN/date.
+            if width in (390,1440):
+                for same_event,first_row,count in (("ILEK11",44,2),("ILEK21",46,5)):
+                    loc={**valid,"ccn":"01G011","event":same_event,"date":"2023-07-13"}
+                    page.goto(BASE+"#additional-regulatory?"+urlencode(loc));ready("additional-regulatory")
+                    other=page.locator("#extension-qcor-history[data-ready=true]")
+                    expect(other.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+                    with page.expect_download() as event_download:
+                        other.get_by_role("button",name="Export this exact ICF-IID survey group").click()
+                    assert event_download.value.suggested_filename==f"facilitysignal-FS-031-01G011-2023-07-13-row-{first_row}-survey.csv"
+                    with open(event_download.value.path(),newline="",encoding="utf-8") as file:
+                        event_rows=list(csv.DictReader(file))
+                    assert [(x["source_ordinal"],x["survey_event_id"]) for x in event_rows]==[(str(r),same_event) for r in range(first_row,first_row+count)]
+            next(x for x in reversed(extension_qcor_checks) if x["width"]==width and x["source_id"]=="FS-031").update(exact_group_checked=True,exact_group_visible_columns=2 if width<=550 else 4,exact_group_mobile_no_scroll=width<=550)
             ecc,esh,erec=extfixtures["FS-032"]
             page.goto(BASE+"#additional-regulatory?"+urlencode({"sid":"FS-032","ccn":ecc}));ready("additional-regulatory")
             pattern="**/web/cms-qcor-extension/shards/"+esh+".json?*"

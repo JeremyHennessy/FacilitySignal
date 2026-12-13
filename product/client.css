@@ -66,3 +66,12 @@
  #clia-registry-notices .table-scroll th:first-child{width:31%}
  #clia-registry-notices .table-scroll th:nth-child(2){width:39%}
 }
+
+/* In a selected ICF-IID group the event and date are already shown above every row. */
+@media(max-width:550px){
+ .icf-exact-rows .table-scroll table{width:100%;min-width:0;table-layout:fixed}
+ .icf-exact-rows .table-scroll th,.icf-exact-rows .table-scroll td{white-space:normal;overflow-wrap:anywhere;padding:8px}
+ .icf-exact-rows .table-scroll th:first-child{width:34%}
+ .icf-exact-rows .table-scroll tr>:is(th,td):nth-child(2),
+ .icf-exact-rows .table-scroll tr>:is(th,td):nth-child(3){display:none}
+}

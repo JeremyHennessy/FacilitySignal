@@ -1538,6 +1538,35 @@ async function loadExtensionQcor(sid,ccn,signal){
  }
  return {record,source}
 }
+const icfReducedSid="FS-031",icfReducedKeys=["sid","ccn","event","date","edition"];
+function icfReducedGroupRef(q){
+ if(!["event","date","edition"].some(key=>q.has(key)))return undefined;
+ if(q.size!==icfReducedKeys.length||icfReducedKeys.some(key=>q.getAll(key).length!==1))return null;
+ const k=Object.fromEntries(q);
+ if(k.sid!==icfReducedSid||!extensionQcorKey(k.sid,k.ccn)||!fiscalDate(k.date)
+    ||!k.event||k.event.length>100||k.event.trim()!==k.event||/[\x00-\x1f\x7f]/.test(k.event)
+    ||k.edition!==extensionQcorSources[icfReducedSid][1])return null;
+ return k;
+}
+function icfReducedRowRef(ccn,row){
+ return icfReducedGroupRef(new URLSearchParams({sid:icfReducedSid,ccn,event:row[1],date:row[2],edition:extensionQcorSources[icfReducedSid][1]}))
+}
+function icfReducedGroupRows(rows,ref){
+ return rows.filter(row=>row[1]===ref.event&&row[2]===ref.date)
+}
+function icfReducedGroup(sec,source,record,ref){
+ const back=link("Back to retained ICF-IID source records",route("additional-regulatory",{sid:ref.sid,ccn:ref.ccn}),"button secondary");
+ const head=node("h2",null,"Exact historical ICF-IID survey group");
+ const note=node("p","small","Reduced CMS QCOR archive captured "+source.source_capture.slice(0,10)+". Publisher edition and source state not reported. No individual tag codes, survey type, correction evidence, narratives, confirmed facility/property, or current compliance are inferred.");
+ const rows=icfReducedGroupRows(record?.rows||[],ref);
+ if(!rows.length){sec.replaceChildren(head,note,node("p","notice","No exact group matches this source identifier, event, date and edition. No other record was substituted."),add(controls(),back));sec.dataset.ready="true";return}
+ const out=button("Export this exact ICF-IID survey group",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+"-survey.csv",[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],...rows.map(row=>[ref.sid,ref.edition,source.source_capture,ref.ccn,"","No applicable directory family; source-native only",...row])]),"secondary");
+ const results=table(["Source row","Survey event ID","Survey date","Retained row kind"],rows.map(row=>[String(row[0]),row[1],row[2],extensionQcorKinds[row[3]]]));
+ results.querySelector("table").setAttribute("aria-label","Retained survey rows");
+ for(const header of results.querySelectorAll("thead th"))header.scope="col";
+ sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],["Original source rows",n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),add(controls(),back,out),add(node("div","icf-exact-rows"),results));
+ sec.dataset.ready="true"
+}
 function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
  const heading=node("h2",null,r?"Additional CMS QCOR historical source candidates":"Additional CMS QCOR source records");
  const note=node("p","small",source.name+" · "+sid+" · archive capture "+source.source_capture.slice(0,10)+". Publisher release date and source state are not reported. Individual tag codes, descriptions, survey types, corrections and narratives were not retained. Non-memo tag rows are not verified current violations; no current compliance or property conclusion.");
@@ -1555,7 +1584,7 @@ function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
   const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(Math.max(1,page),pages);
   const out=button("Export matching additional QCOR records",()=>csv("facilitysignal-"+sid+"-"+ccn+".csv",[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],...matches.map(row=>[sid,source.source_sha256,source.source_capture,ccn,"",association,...row])]),"secondary");out.disabled=!matches.length;
   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
-  detail.replaceChildren(node("p","notice",n(matches.length)+" matching additional QCOR source rows of "+n(raw.length)+"."),add(controls(),out),matches.length?table(["Source row","Survey event ID","Survey date","Retained row kind"],matches.slice((page-1)*25,page*25).map(row=>[String(row[0]),row[1],row[2],extensionQcorKinds[row[3]]])):node("p","notice","No records match the current filter."),pager)
+  detail.replaceChildren(node("p","notice",n(matches.length)+" matching additional QCOR source rows of "+n(raw.length)+"."),add(controls(),out),matches.length?table(["Source row","Survey event ID","Survey date","Retained row kind"],matches.slice((page-1)*25,page*25).map(row=>{const ref=!r&&sid===icfReducedSid?icfReducedRowRef(ccn,row):null;const ev=ref?link(row[1],route("additional-regulatory",ref)):row[1];if(ref)ev.setAttribute("aria-label","Open reported ICF-IID event "+row[1]+" for "+row[2]);return [String(row[0]),ev,row[2],extensionQcorKinds[row[3]]]})):node("p","notice","No records match the current filter."),pager)
  }
  form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);k=v.get("ext_kind");q=String(v.get("ext_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
  sec.replaceChildren(heading,note,facts([["Source identifier",ccn],["Source state","Not reported"],["Association",association],["Survey-event groups",n(events)],["Non-memo tag rows",n(raw.filter(v=>v[3]==="nonmemo_tag").length)],["Memo rows",n(raw.filter(v=>v[3]==="memo").length)]]),form,detail);
@@ -1568,6 +1597,11 @@ async function appendExtensionQcor(r,signal,epoch){
  try{const {record,source}=await loadExtensionQcor(sid,r.ccn,signal);if(epoch===serial)renderExtensionQcor(sec,sid,r.ccn,record,source,r)}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Additional CMS QCOR historical source candidates"),node("p","notice","Verified additional QCOR records unavailable. No compliance status inferred."));sec.dataset.ready="error"}
 }
 async function additionalRegulatoryResearch(p,signal,epoch){
+ const query=new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?")), icfRef=icfReducedGroupRef(query);
+ if(icfRef===null){
+  app.append(pagehead("Discover / additional regulatory evidence","Unsupported historical survey link","No survey was selected."),panel("Exact reduced ICF-IID link required",node("p","notice","The source identifier, event, date and retained edition must match exactly. No substitute record was opened."),link("Back to additional regulatory research",route("additional-regulatory",{sid:icfReducedSid}),"button secondary")));
+  return
+ }
  const sid=p.sid||"FS-023",ccn=String(p.ccn||"").trim().toUpperCase();need(Object.hasOwn(extensionQcorSources,sid)&&(!ccn||extensionQcorKey(sid,ccn)),"Invalid additional QCOR source key");
  const m=await extensionQcorManifest(signal);if(epoch!==serial)return;
  app.append(pagehead("Discover / additional regulatory evidence","Additional QCOR regulatory research","Ten retained source families. Exact source-specific identifier lookup; no inferred source state, tag details or facility identity."));
@@ -1576,7 +1610,7 @@ async function additionalRegulatoryResearch(p,signal,epoch){
  if(sid==="FS-023")app.append(panel("Enriched CAH edition",node("p","small","This reduced edition is preserved for historical comparison. Its observations overlap the enriched CAH edition."),link("Research structured CAH surveys",route("cah-regulatory",{ccn}),"button secondary")));
  if(!ccn){app.append(panel("Retained source coverage",table(["Source family","Retained source rows","Distinct source CCNs","Survey-event groups"],Object.entries(m.sources).map(([id,x])=>[x.name,n(x.expected.rows),n(x.expected.ccns),n(x.expected.events)])),node("p","small","Source categories and survey-event groups can overlap; never sum them as unique properties or violations.")));return}
  const sec=panel("Additional CMS QCOR source records",node("p","loading","Checking retained source…"));sec.id="extension-qcor-history";app.append(sec);
- try{const {record,source}=await loadExtensionQcor(sid,ccn,signal);if(epoch===serial)renderExtensionQcor(sec,sid,ccn,record,source)}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Additional CMS QCOR source records"),node("p","notice","Verified additional QCOR records unavailable. No compliance status inferred."));sec.dataset.ready="error"}
+ try{const {record,source}=await loadExtensionQcor(sid,ccn,signal);if(epoch===serial){if(icfRef)icfReducedGroup(sec,source,record,icfRef);else renderExtensionQcor(sec,sid,ccn,record,source)}}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Additional CMS QCOR source records"),node("p","notice","Verified additional QCOR records unavailable. No compliance status inferred."));sec.dataset.ready="error"}
 }
 
 
