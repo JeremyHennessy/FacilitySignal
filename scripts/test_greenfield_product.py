@@ -3739,6 +3739,7 @@ try:
                 assert "/product/#additional-regulatory?" in page.url
                 with page.expect_download() as dl:
                     exact.get_by_role("button",name="Export this exact ICF-IID survey group",exact=True).click()
+                assert dl.value.suggested_filename==f"facilitysignal-FS-031-{iccn}-{icdate}-row-{original[0][0]}-survey.csv"
                 with open(dl.value.path(),newline="",encoding="utf-8") as file:icexport=list(csv.DictReader(file))
                 assert [list(r) for r in icexport]==[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",*extmanifest["sources"]["FS-031"]["fields"]]]*expected_size
                 assert all([r["source_id"],r["source_sha256"],r["source_ccn"],r["source_state"]]==["FS-031",extmanifest["sources"]["FS-031"]["source_sha256"],iccn,""] for r in icexport)
@@ -3761,6 +3762,19 @@ try:
             page.goto(BASE+"#additional-regulatory?"+urlencode({**valid,"date":"2025-07-29"}));ready("additional-regulatory")
             expect(page.get_by_text("No other record was substituted.",exact=False)).to_be_visible()
             assert not page.get_by_role("button",name="Export this exact ICF-IID survey group").count()
+            # Exact contiguous source ordinals disambiguate two event downloads at the same CCN/date.
+            if width in (390,1440):
+                for same_event,first_row,count in (("ILEK11",44,2),("ILEK21",46,5)):
+                    loc={**valid,"ccn":"01G011","event":same_event,"date":"2023-07-13"}
+                    page.goto(BASE+"#additional-regulatory?"+urlencode(loc));ready("additional-regulatory")
+                    other=page.locator("#extension-qcor-history[data-ready=true]")
+                    expect(other.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+                    with page.expect_download() as event_download:
+                        other.get_by_role("button",name="Export this exact ICF-IID survey group").click()
+                    assert event_download.value.suggested_filename==f"facilitysignal-FS-031-01G011-2023-07-13-row-{first_row}-survey.csv"
+                    with open(event_download.value.path(),newline="",encoding="utf-8") as file:
+                        event_rows=list(csv.DictReader(file))
+                    assert [(x["source_ordinal"],x["survey_event_id"]) for x in event_rows]==[(str(r),same_event) for r in range(first_row,first_row+count)]
             next(x for x in reversed(extension_qcor_checks) if x["width"]==width and x["source_id"]=="FS-031")["exact_group_checked"]=True
             ecc,esh,erec=extfixtures["FS-032"]
             page.goto(BASE+"#additional-regulatory?"+urlencode({"sid":"FS-032","ccn":ecc}));ready("additional-regulatory")

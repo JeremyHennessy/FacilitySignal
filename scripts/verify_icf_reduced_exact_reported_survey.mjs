@@ -70,11 +70,19 @@ view(sec,source,{rows:providerRows},positive);
 const findButton=r=>!r?null:r.fn?r:(r.parts||[]).map(findButton).find(Boolean);
 assert.equal(sec.dataset.ready,"true");
 findButton(sec).fn();
-assert.equal(out[0].name,"facilitysignal-FS-031-10G087-2025-07-30-survey.csv");
+assert.equal(out[0].name,"facilitysignal-FS-031-10G087-2025-07-30-row-61928-survey.csv");
 assert.deepEqual(out[0].payload[0],["source_id","source_sha256","source_capture","source_ccn","source_state",
  "directory_association","source_ordinal","survey_event_id","survey_date","row_kind"]);
 assert.deepEqual(out[0].payload.slice(1).map(r=>r.slice(6)),exact);
 assert.ok(out[0].payload.slice(1).every(r=>r[0]==="FS-031"&&r[1]===edition&&r[3]==="10G087"&&r[4]===""));
+// Two separate events share this provider/date. Download names must still identify separate evidence.
+for(const [event,ordinal] of [["ILEK11",44],["ILEK21",46]]){
+ const date="2023-07-13",ccn="01G011",selected=groups.get(JSON.stringify([ccn,event,date]));
+ view(sec,source,{rows:selected},ref(make({ccn,event,date})));
+ findButton(sec).fn();
+ assert.equal(out.at(-1).name,"facilitysignal-FS-031-01G011-2023-07-13-row-"+ordinal+"-survey.csv");
+ assert.deepEqual(out.at(-1).payload.slice(1).map(r=>r.slice(6)),selected);
+}
 view(sec,source,{rows:providerRows},{...positive,date:"2025-07-29"});
 assert.equal(findButton(sec),undefined);
 assert.match(JSON.stringify(sec.parts),/No other record was substituted/);
