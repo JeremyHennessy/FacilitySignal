@@ -330,6 +330,7 @@ try:
         entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
         widths=(390,768,1024,1440,1920,2560,3440)
         layout_checks=[]
+        dossier_skip_checks=[]
 
         # Pick a real provider with observations in all five grains and >25 health
         # citations. Use staged file bytes, never the renderer's counts, as oracle.
@@ -1391,7 +1392,8 @@ try:
             page.keyboard.press("Tab")
             assert page.evaluate('document.querySelector("main#content").contains(document.activeElement)'),(width,"Tab did not continue inside the facility dossier")
             assert section.get_by_text(f'{fire_record["citation_rows"]:,}',exact=True).count()==1
-            layout_checks.append({"width":width,"view":"dossier-keyboard-skip","dossier_unchanged":True,"focus_in_main":True,"history_unchanged":True})
+            dossier_skip_checks.append({"width":width,"dossier_unchanged":True,"focus_in_main":True,"history_unchanged":True})
+            if width in (390,1440):capture("dossier-keyboard-skip")
             page.goto(BASE+"#directory?source=nursing&health=1");ready("directory")
             assert page.get_by_text("14,624 matching source records",exact=True).count()==1
             health=json.loads((ROOT/"web/public-directory/nursing-health.json").read_text())["records"]
@@ -4965,6 +4967,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
