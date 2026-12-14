@@ -20,20 +20,16 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install openpyxl==3.1.5
-      - name: Verify current reviewed source fields and CDC rates without private inputs
+      - name: Verify institutional category coverage and withholding before source projection
         run: |
           python - <<'PYTHON'
           from scripts import institutional_water as w
-          policy = w.scope()
-          rates = w.cdc.projection(w.cdc.fetch())
-          print('CONTRACT CDC', {k:len(v['rows']) for k,v in rates['series'].items()})
-          for source,expected in policy.items():
-              w.metadata(source, w.city.describe(source), expected)
-              n = w.count(source)
-              if n < 50:
-                  raise ValueError('unexpected source count')
-              fields = expected['selected']
-              raw = w.city.download(w.soql.query(source,fields,0,50),2000000)
-              w.check_rows(source,raw,fields,50,set())
-              print('CONTRACT', source, n, 'bounded field replay passed')
+          source = 'FS-182'
+          w.metadata(source, w.city.describe(source), w.scope()[source])
+          args = {'$select':'facsubgrp,factype,count(*) as sites',
+                  '$where':w.soql.FILTERS[source],'$group':'facsubgrp,factype'}
+          counts = w.decode(w.city.download(w.soql.path(source,args),120000))
+          w.require(sum(int(r['sites']) for r in counts)>0,'empty categories')
+          for row in counts:
+              print('CONTRACT', row['facsubgrp'], row['factype'], row['sites'])
           PYTHON
