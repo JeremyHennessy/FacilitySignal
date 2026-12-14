@@ -153,7 +153,46 @@ def joined_coverage(parents, found, corroborated, label_states, *, strict_text=F
             "unit_or_description_admission": False, "amounts_released": 0}
 
 
-def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=None, descriptions=None):
+def direct_cells():
+    """Exact single cells only. Keep the original archive-wide comparison immutable."""
+    from scripts.qualify_hcris_measure_crosswalk import MAPS
+    result = {coord[:3]:name for name,coord in MAPS["hospital"].items()}
+    # CMS Hospital Cost Report Data Dictionary, March 2024, PDF p. 5.
+    # S-3 Part II line 11, column 4 is a separate adjusted contract labor measure.
+    result[("S300002","01100","00400")] = "Contract Labor: Direct Patient Care"
+    require(len(result) == len(set(result.values())) == 10 and not set(result) & set(COORDS),
+            "distinct direct coordinates")
+    return result
+
+
+def direct_disposition(puf, observations):
+    # Absent, explicit blank, duplicate and zero are four different outcomes.
+    if len(observations) > 1:
+        return "multiple_cells"
+    if not observations:
+        return "archive_absent"
+    if observations[0] == "":
+        return "archive_blank"
+    archived = Decimal(observations[0])
+    if puf is None:
+        return "archive_zero" if archived == 0 else "archive_nonzero"
+    return "equal_decimal" if Decimal(puf) == archived else "different_decimal"
+
+
+def direct_parity(puf, found):
+    out = {}
+    for name in direct_cells().values():
+        result = defaultdict(Counter)
+        for key, row in puf.items():
+            value = row[name]
+            state = "stored_null_unresolved" if value is None else value_state(value)
+            result[state][direct_disposition(value, found[name].get(key, []))] += 1
+        out[name] = {k:dict(v) for k,v in result.items()}
+    return out
+
+
+def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=None, descriptions=None,
+            matched_puf=None):
     require(parent["key"] == PARENT and parent["kind"] == "publisher" and parent["source_sha256"] == SOURCE, "parent scope")
     parent_path = verified_db(root, parent)
     parent_digest = next(f["sha256"] for f in parent["files"] if f["path"] == "projection.sqlite3")
@@ -168,6 +207,15 @@ def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=N
     accounting = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     subscripts = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
     clauses, args = candidate_query(COORDS)
+    direct = {}
+    if matched_puf is not None:
+        require(recovery is not None and set(matched_puf) == recovery[0] and recovery[0] <= set(parents),
+                "direct comparisons require the same verified reports")
+        direct = direct_cells()
+        compared = {name:defaultdict(list) for name in direct.values()}
+        # Extend the existing shard SELECT. No second retrieval or source scan.
+        clauses = "(" + clauses + ") OR (worksheet,line,col) IN (" + ",".join(["(?,?,?)"]*len(direct)) + ")"
+        args.extend(x for coord in direct for x in coord)
     next_ordinal = 1
     for pin in sorted(shards, key=lambda x: x["ordinal_start"]):
         lo, hi = pin["ordinal_start"], pin["ordinal_end"]
@@ -185,6 +233,12 @@ def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=N
             for key,w,l,c,raw,state in db.execute("SELECT report_key,worksheet,line,col,value_text,value_state FROM numeric_cells WHERE " + clauses, args):
                 require(value_state(raw) == state, "candidate numeric state drift")
                 coord = (w,l,c)
+                if coord in direct:
+                    if key in matched_puf:
+                        values = compared[direct[coord]][key]
+                        if len(values) < 2:
+                            values.append(raw)
+                    continue
                 base = candidate_base(w,l,c)
                 require(base in COORDS, "unexpected candidate coordinate")
                 if coord not in COORDS:
@@ -231,6 +285,8 @@ def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=N
             result["period_code_and_text_coverage"] = joined_coverage(
                 parents, found, recovery[0], descriptions, strict_text=True)
         result["report_period_rechecked"] = True
+        if matched_puf is not None:
+            result["matched_report_parity"] = direct_parity(matched_puf, compared)
     return result
 
 

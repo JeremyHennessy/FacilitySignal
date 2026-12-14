@@ -843,5 +843,94 @@
     },
     "verification": "Exact single ZIP member, reconstructed staging digest and byte-for-byte expected aggregate.",
     "public_admitted_to_this_release": false
+  },
+  "commercial_and_financial_public_delivery_20261214": {
+    "as_of": "2026-12-14 14:44 UTC",
+    "stage": "LIVE_SCOPED_CMS_PUBLIC_USE_PROJECTION",
+    "deployed_source": "dee5c117ad4c8c0654252ff8f998e9355097e7e3",
+    "guarded_run": 49298841751,
+    "admission": "research/snf_public_admission_20261214.json",
+    "admission_sha256": "9a080f4de0bccb0409562885631ca7445d8e076b74d37e8ff358b300e111816c",
+    "private_browser_attempt_1": 49286153438,
+    "financial_reservation": "CLOSED",
+    "qualified_path": "web/cms-snf-fy2024/contract-personnel.json",
+    "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+    "source": "Skilled Nursing Facility Cost Report, FY2024 selected public use file",
+    "publisher_file": "https://data.cms.gov/sites/default/files/2026-10/0f2b9acd-7ed2-4984-b0d7-6ec003493c1c/CostReportsnf_Final_24.csv",
+    "source_sha256": "adcef64de8d15b772aa37ca03bba162e78f781d22198b8fbb478810685e6c05c",
+    "release_date": "2026-10-05",
+    "fields": [
+      "report_key",
+      "ccn",
+      "state",
+      "period_begin",
+      "period_end",
+      "contract_labor_usd"
+    ],
+    "measure": "Contract Labor",
+    "publisher_coordinate": "S3-Part2-Line-14-Column-3",
+    "unit": "USD",
+    "coverage": 13408,
+    "source_rows": 14587,
+    "excluded_reports": 1179,
+    "amount_states": {
+      "equal_positive_integer": 10003,
+      "puf_missing_archive_absent": 3405
+    },
+    "periods": [
+      "2023-11-27",
+      "2025-08-31"
+    ],
+    "period_basis": "Each report retains its original fiscal dates. The FY2024 cohort is not a common fiscal period.",
+    "definition": "Historical adjusted contract personnel expense for specified direct-care services and narrowly defined executive/nursing management roles; not aggregate supplier or outsourced facility operating spend.",
+    "missing": "An absent amount remains null. No zero substitution or inference of no contracts.",
+    "uses": [
+      "Nursing dossier and exact fiscal report",
+      "Historical report search by amount or missing state",
+      "Selected source comparison",
+      "Reported chain member history",
+      "Saved portfolio and shared facility reports",
+      "Scoped CSV exports and exact source references"
+    ],
+    "limitations": [
+      "private archive cells",
+      "all other monetary measures",
+      "personal data",
+      "current spending",
+      "property maintenance",
+      "vendor payments",
+      "purchasing intent",
+      "property ownership"
+    ],
+    "azure_writes": 0,
+    "regulatory_pack_counts_changed": false,
+    "browser": {
+      "member_reports": 37,
+      "missing_csv": 3405,
+      "mode": "live",
+      "ordinary_utm_warm": true,
+      "reported_csv": 10003,
+      "scoped_members": 40,
+      "snf_puf": {
+        "decision_sha256": "9a080f4de0bccb0409562885631ca7445d8e076b74d37e8ff358b300e111816c",
+        "not_reported": 3405,
+        "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+        "receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+        "reported_usd": 10003,
+        "reports": 13408
+      },
+      "status": "PASS",
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ]
+    },
+    "inspection": "Reviewed all 42 financial captures at seven widths. All 42 matched their live counterparts byte for byte. Compared 172 changed restored-to-prepared pairs, 16 differing prepared-to-live product pairs and 21 legacy differences. No visible regression found. Separate non-deploying rehearsal 49298841744 canceled near its 35-minute limit, which does not count as a pass.",
+    "manual_check": "Independent Chrome check on the ordinary URL. Casas Adobes CCN 035070 showed USD 876,112 in the dossier and report 1421179 for calendar 2024. Same-period Arizona research returned 109 reports. Filtering for CCN 035071 led to Mission Palms report 1421181, with the amount explicitly missing. Both matched the sealed public bytes."
   }
 }

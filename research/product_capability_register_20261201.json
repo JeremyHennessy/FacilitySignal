@@ -2199,5 +2199,294 @@
       "Critical access hospital earlier tags, OPO survey timelines and dialysis evidence exports"
     ],
     "open_work": "Ten end-to-end commercial journeys, public financial serving, evidence rights, relationship and property validation, broader regulatory coverage, migration parity and actual acceptance remain open."
+  },
+  "commercial_and_financial_public_delivery_20261214": {
+    "as_of": "2026-12-14 14:44 UTC",
+    "combined": {
+      "deployed_source": "4171e743cd98df2bf9d29e1d96a4cc89995cd0bb",
+      "guarded_run": 49287116767,
+      "verified_url": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+      "rendered_entry_points": [
+        "https://jeremyhennessy.github.io/FacilitySignal/product/",
+        "https://jeremyhennessy.github.io/FacilitySignal/product/?utm_source=chatgpt.com"
+      ],
+      "warm_asset_hashes_match": true,
+      "product_sha256": {
+        "client.css": "bdac91da2e1457f36ea904a0eac0b5496e556c9a09c8a2d9d1cb7e5245a50b40",
+        "index.html": "ff815b54a29aab88a424c3673a5c71f6aa1c593465e665b91994ad174a2bd98c",
+        "product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+        "product.js": "be6e325f3e883949a500b371e6269880f01f036d4ac732347fc48df953c131a2"
+      },
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "prepared_layouts": 3522,
+      "live_layouts": 3519,
+      "live_counts": {
+        "widths": 7,
+        "entry_checks": 2,
+        "layout_checks": 3519,
+        "dossier_skip_checks": 7,
+        "commercial_criterion_checks": 7,
+        "dialysis_exact_dossier_checks": 7,
+        "opo_timeline_checks": 7,
+        "hpt_exact_checks": 7,
+        "asc_event_checks": 7,
+        "regulatory_checks": 91,
+        "hospital_qcor_checks": 7,
+        "extension_qcor_checks": 70,
+        "certification_checks": 70,
+        "survey_registry_checks": 8,
+        "emtala_checks": 7,
+        "hpt_checks": 7,
+        "cmp_checks": 7,
+        "public_notice_checks": 7,
+        "hospital_notice_timeline_checks": 7,
+        "saved_notice_checks": 4,
+        "opo_checks": 7,
+        "clia_checks": 7,
+        "cah_checks": 7,
+        "saved_survey_checks": 2,
+        "hospital_general_checks": 7,
+        "hcahps_checks": 7,
+        "clinical_checks": 7,
+        "oas_checks": 7,
+        "payment_checks": 7,
+        "additional_quality_checks": 7,
+        "catalog_quality_checks": 7,
+        "final_catalog_checks": 7
+      },
+      "difference": "Three intentional synthetic failure cases for Virginia claim spending run locally at 1440 only.",
+      "marker_sha256": "e622c14060f63d051e47e5df35a4fd0ab696b4667efeb418ea999a80ab6231fc",
+      "runtime_manifest_sha256": "d3745d1f6bf0080c6fe40beedd6d8495d97a348bd18b2af38cc5da6a2b7bb29d",
+      "runtime_files": 3762,
+      "regulatory_packs": 25,
+      "regulatory_observations": 4526547,
+      "overlap": true,
+      "legacy_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "legacy_route_captures": 264,
+      "live_artifact_sha256": "2b062e4b96c906c49375f2e86f98c72ba4127d4ae1958246d95645ad0fad94e1",
+      "preparation_artifact_sha256": "c459e5e9f545c09baffbd4c3e22e13dd094887b52cdff9f7d97fa2e4726cfb8a",
+      "pages_artifact_sha256": "bf4b6adcef86d21a187165e41573c11b8b681557e0ffbb66a7d9772e218d53ee",
+      "visual_comparisons": {
+        "restored": {
+          "identical": 1851,
+          "different": 24,
+          "added": 0,
+          "missing": 0
+        },
+        "prepared": {
+          "identical": 1854,
+          "different": 21,
+          "added": 0,
+          "missing": 0
+        },
+        "previous": {
+          "identical": 1679,
+          "different": 128,
+          "added": 68,
+          "missing": 0
+        },
+        "legacy": {
+          "identical": 738,
+          "different": 18,
+          "added": 0,
+          "missing": 0
+        }
+      },
+      "stage": "LIVE_ACCEPTED_SCOPED_COMPOSITE",
+      "observed_utc": "2026-12-14 13:35",
+      "candidate_head": "99044896aa60088eb3fc4a4a7b2f17919091c6ba",
+      "prior": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+      "tree": "e8e9f5f763422aa03f931c01071fcbc280afebd8",
+      "pull_request": 676,
+      "inputs": [
+        665,
+        666,
+        667,
+        668,
+        669,
+        670,
+        671,
+        672,
+        673,
+        674,
+        675,
+        676
+      ],
+      "artifact_id": 16756521659,
+      "prepare_job": 151644885617,
+      "deploy_job": 151663406474,
+      "live_job": 151663642568,
+      "commercial_scope": [
+        "Dossier keyboard entry",
+        "Commercial evidence state fidelity",
+        "Shared report return navigation",
+        "ASC and reduced ICF-IID survey research",
+        "EMTALA event research",
+        "Hospital price transparency actions and CMS notices",
+        "Organization notice histories",
+        "Prior critical-access and organ procurement observations",
+        "Dialysis evidence export"
+      ],
+      "manual_browser": "Chrome. CCN 035070 returned 230 certified beds and 19 health and six fire/emergency rows. Tab/Enter kept the dossier address and moved focus to main. Back restored the filtered search. K0521 opened the March 28 2024 source row and returned with one of six matching.",
+      "inspection": "Reviewed new and changed pre-merge images, the 15 differing preparation pairs, 30 differing live pairs across both baselines, 18 changed legacy captures and representative actual narrow and wide route captures. No visible regression in those comparisons. The prior legacy-specific migration holds remain.",
+      "public_snf_projection": false,
+      "additional_source_observations": 0
+    },
+    "nursing_financial": {
+      "deployed_source": "dee5c117ad4c8c0654252ff8f998e9355097e7e3",
+      "guarded_run": 49298841751,
+      "verified_url": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+      "rendered_entry_points": [
+        "https://jeremyhennessy.github.io/FacilitySignal/product/",
+        "https://jeremyhennessy.github.io/FacilitySignal/product/?utm_source=chatgpt.com"
+      ],
+      "warm_asset_hashes_match": true,
+      "product_sha256": {
+        "client.css": "bdac91da2e1457f36ea904a0eac0b5496e556c9a09c8a2d9d1cb7e5245a50b40",
+        "index.html": "4db52cfcc0413d3201e396ad88f0bee8b345e57cd5c543f8c41fadf6cc4acd79",
+        "product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+        "product.js": "15847e80558b6ccf19aa17170bbad8f0b087d6e8e80ad3b145bd07a97cffd029"
+      },
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "prepared_layouts": 3522,
+      "live_layouts": 3519,
+      "live_counts": {
+        "widths": 7,
+        "entry_checks": 2,
+        "layout_checks": 3519,
+        "dossier_skip_checks": 7,
+        "commercial_criterion_checks": 7,
+        "dialysis_exact_dossier_checks": 7,
+        "opo_timeline_checks": 7,
+        "hpt_exact_checks": 7,
+        "asc_event_checks": 7,
+        "regulatory_checks": 91,
+        "hospital_qcor_checks": 7,
+        "extension_qcor_checks": 70,
+        "certification_checks": 70,
+        "survey_registry_checks": 8,
+        "emtala_checks": 7,
+        "hpt_checks": 7,
+        "cmp_checks": 7,
+        "public_notice_checks": 7,
+        "hospital_notice_timeline_checks": 7,
+        "saved_notice_checks": 4,
+        "opo_checks": 7,
+        "clia_checks": 7,
+        "cah_checks": 7,
+        "saved_survey_checks": 2,
+        "hospital_general_checks": 7,
+        "hcahps_checks": 7,
+        "clinical_checks": 7,
+        "oas_checks": 7,
+        "payment_checks": 7,
+        "additional_quality_checks": 7,
+        "catalog_quality_checks": 7,
+        "final_catalog_checks": 7
+      },
+      "difference": "Three intentional synthetic failure cases for Virginia claim spending run locally at 1440 only.",
+      "marker_sha256": "057a1cf1db3820406690ce384b278c3d4c8dcd38013ba8e31527bbd85403d393",
+      "runtime_manifest_sha256": "8f41cb32ca61e2247d74a8553b0a58382e9dc6e64cdf318863b08c1665785dd9",
+      "runtime_files": 3763,
+      "regulatory_packs": 25,
+      "regulatory_observations": 4526547,
+      "overlap": true,
+      "legacy_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "legacy_route_captures": 264,
+      "live_artifact_sha256": "2cc292b7350b9d5dcf21563fc17284240bf7d0b1f9c11e7aab7eccc4910e0fa1",
+      "preparation_artifact_sha256": "746948f9a04846c31d254f9ca62607309528d667a9e75e9a1a363c8302ba1407",
+      "pages_artifact_sha256": "194ffac4f2b062bf807d4e941de3cb856b2c559d2d51ce88092dab2c52939acb",
+      "visual_comparisons": {
+        "restored": {
+          "identical": 1697,
+          "different": 178,
+          "added": 42,
+          "missing": 0
+        },
+        "prepared": {
+          "identical": 1901,
+          "different": 16,
+          "added": 0,
+          "missing": 0
+        },
+        "previous": {
+          "identical": 1702,
+          "different": 173,
+          "added": 42,
+          "missing": 0
+        },
+        "legacy": {
+          "identical": 735,
+          "different": 21,
+          "added": 0,
+          "missing": 0
+        }
+      },
+      "stage": "LIVE_ACCEPTED_SCOPED_COMPOSITE",
+      "observed_utc": "2026-12-14 14:44 UTC",
+      "pull_request": 677,
+      "prior": "4171e743cd98df2bf9d29e1d96a4cc89995cd0bb",
+      "tree": "9e0971d5cf81f4b8c19818b8c47d3125b6b1ad69",
+      "candidate_head": "95d65e3a7e722246986948adfef5264a85a64578",
+      "prepare_job": 151685518269,
+      "deploy_job": 151707194436,
+      "live_job": 151707663169,
+      "manual_browser": "Independent Chrome check on the ordinary URL. Casas Adobes CCN 035070 showed USD 876,112 in the dossier and report 1421179 for calendar 2024. Same-period Arizona research returned 109 reports. Filtering for CCN 035071 led to Mission Palms report 1421181, with the amount explicitly missing. Both matched the sealed public bytes.",
+      "inspection": "Reviewed all 42 financial captures at seven widths. All 42 matched their live counterparts byte for byte. Compared 172 changed restored-to-prepared pairs, 16 differing prepared-to-live product pairs and 21 legacy differences. No visible regression found. Separate non-deploying rehearsal 49298841744 canceled near its 35-minute limit, which does not count as a pass.",
+      "financial_public_projection_present": true,
+      "financial_receipt": {
+        "member_reports": 37,
+        "missing_csv": 3405,
+        "mode": "live",
+        "ordinary_utm_warm": true,
+        "reported_csv": 10003,
+        "scoped_members": 40,
+        "snf_puf": {
+          "decision_sha256": "9a080f4de0bccb0409562885631ca7445d8e076b74d37e8ff358b300e111816c",
+          "not_reported": 3405,
+          "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+          "receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+          "reported_usd": 10003,
+          "reports": 13408
+        },
+        "status": "PASS",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ]
+      }
+    },
+    "mandate_complete": false
   }
 }

@@ -53,6 +53,40 @@ class HospitalPropertyLocalProfileTests(unittest.TestCase):
         self.assertNotIn("fixture-",json.dumps(out))
         self.assertFalse(out["public_promotion"])
 
+    def test_exact_period_direct_cells_in_same_shard_pass(self):
+        name = "Contract Labor: Direct Patient Care"
+        self.assertEqual(p.direct_cells()[("S300002","01100","00400")], name)
+        # One base, one subscript, one noncohort observation and one absent base.
+        for i, pin in enumerate(self.shards):
+            path = self.root/pin["key"]/"projection.sqlite3"
+            db = sqlite3.connect(path)
+            with db:
+                db.execute("UPDATE numeric_cells SET worksheet='S300002',line='01100',col='00400'")
+                if i:
+                    db.execute("UPDATE numeric_cells SET line='01101'")
+            db.close()
+            for blob in pin["files"]:
+                if blob["path"]=="projection.sqlite3":
+                    blob.update(bytes=path.stat().st_size,sha256=p.sha(path))
+        values = {k:{m:None for m in p.direct_cells().values()} for k in ("fixture-a","fixture-c")}
+        values["fixture-a"][name]="0.00"
+        out=p.profile(self.root,self.parent,self.shards,expected_rows=4,expected_reports=3,
+                      recovery=(set(values),{}),matched_puf=values)
+        self.assertEqual(out["matched_report_parity"][name],
+                         {"zero":{"equal_decimal":1},"stored_null_unresolved":{"archive_absent":1}})
+        self.assertFalse(out["monetary_scale_qualified"])
+        self.assertNotIn("fixture-",json.dumps(out))
+        with self.assertRaisesRegex(ValueError,"same verified reports"):
+            p.profile(self.root,self.parent,self.shards,expected_rows=4,expected_reports=3,
+                      recovery=({"fixture-c"},{}),matched_puf=values)
+
+    def test_explicit_amount_or_missing(self):
+        for x,obs,want in [(None,[],"archive_absent"),(None,[""],"archive_blank"),
+                           (None,["-0"],"archive_zero"),(None,["1"],"archive_nonzero"),
+                           ("3",["3","3"],"multiple_cells"),("3",["3.01"],"different_decimal"),
+                           ("-3.0",["-3"],"equal_decimal"),("0",[],"archive_absent")]:
+            self.assertEqual(p.direct_disposition(x,obs),want)
+
     def test_checksum_failure(self):
         (self.root/self.shards[0]["key"]/"audit.json").write_text("changed")
         with self.assertRaisesRegex(ValueError,"checksum"):

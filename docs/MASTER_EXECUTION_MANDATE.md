@@ -1,5 +1,13 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-14 14:44 UTC — Financial reservation closed and public scope verified
+
+The [public product](https://jeremyhennessy.github.io/FacilitySignal/product/) passed two coordinated releases. [#676](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49287116767) integrated #665–#676 at `4171e743cd98df2bf9d29e1d96a4cc89995cd0bb`. [#677](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49298841751) at `dee5c117ad4c8c0654252ff8f998e9355097e7e3` is the accepted public source. The owner-controlled [private qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49286153438) is complete. The public release used a separate admission, trusted read and live check. Keep original drafts, the earlier markers and the guarded rollback path. Do not replay completed storage, dispatch or ingestion.
+
+Nursing dossiers, historical cost reports, comparisons, reported chain members, shared and saved reports and CSVs now expose a single historical CMS FY2024 measure. The 13,408 qualified reports contain 10,003 positive adjusted contract personnel amounts in USD and 3,405 missing values. Fiscal ends span November 27, 2023 through August 31, 2025. Keep periods separate. The field covers specified direct care and limited management roles. It cannot establish total outsourced or maintenance spend, current contracts, property ownership or purchase intent. The other 1,179 source reports remain outside the matched cohort.
+
+Next, use #617's trusted read-only run to compare the existing hospital report index, seven numeric shards and extension with the recovered CMS headers and accounting labels. Check matched report and cell coverage before deciding on any expense. Also verify the retained nursing organization columns and ledger inventory. Keep the reconstructed original nursing members private pending secure Azure transfer, independent readback and field review. The eight richer regulatory families remain held. Continue native infrastructure research using only exact published tags. Prior conflicting instructions below are historical. The commercial mandate remains open.
+
 ## December 14, 12:45 UTC — private financial browser qualification passed
 
 The owner dispatched [#650 qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49286153438) on `b03ec1736483eaea2c461ffabc594d0fa2b35d0b`. The ZIP digest, sole aggregate and reconstructed staging digest matched. All 12 checks passed at 390 and 1440 px. The 13,408 reports include 10,003 positive amounts and 3,405 missing amounts. The reservation closed. Do not repeat the dispatch, ingest or delivery. The private check grants no public access.

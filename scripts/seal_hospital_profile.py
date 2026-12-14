@@ -35,6 +35,23 @@ def joined(block, gates):
     return out
 
 
+def seal_direct(block, measures):
+    names = set(h.cells.direct_cells().values())
+    h.require(type(block) is dict and set(block) == names, "direct measure allowlist")
+    out = {}
+    for name in sorted(names):
+        expected = measures[name]
+        states = block[name]
+        h.require(type(states) is dict and set(states) == set(expected), "direct PUF state reconciliation")
+        out[name] = {}
+        for state, total in expected.items():
+            allowed = {"archive_absent","archive_blank","multiple_cells"}
+            allowed |= ({"archive_zero","archive_nonzero"} if state=="stored_null_unresolved"
+                        else {"equal_decimal","different_decimal"})
+            out[name][state] = counts(states[state],allowed,total)
+    return out
+
+
 def seal(result):
     h.require(result["status"] == "PRIVATE_AGGREGATE_PROFILE_ONLY" and result["archive_sha256"] == h.SOURCE
               and result["common_report_keys"] == 4339 and result["capacity_period_matches"] == 3561
@@ -62,6 +79,7 @@ def seal(result):
     return dict(status="PINNED_PRIVATE_AGGREGATE_ONLY", archive_sha256=h.SOURCE, extension_sha256=h.EXTENSION,
                 numeric_rows=h.TOTAL,shards=7,reports=6113,alpha_rows=h.ALPHA,common_keys=4339,cohort_reports=3561,
                 puf_state_counts=measures,base_code_states=by_code,base_code_and_text_states=by_text,
+                matched_report_parity=seal_direct(a["matched_report_parity"],measures),
                 worksheet_a_accounting_all_reports=equations,amounts_released=0,public_serving_allowed=False,
                 numeric_zip_member_opened=False,azure_writes=0,monetary_scale_qualified=False,native_accepted=False)
 

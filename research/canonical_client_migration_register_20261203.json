@@ -1801,5 +1801,37 @@
       "financial_public_projection": false
     },
     "public_financial_draft": 677
+  },
+  "commercial_and_financial_public_delivery_20261214": {
+    "as_of": "2026-12-14 14:44 UTC",
+    "combined_sha": "4171e743cd98df2bf9d29e1d96a4cc89995cd0bb",
+    "combined_run": 49287116767,
+    "combined_priorities": [
+      "Dossier keyboard entry",
+      "Commercial evidence state fidelity",
+      "Shared report return navigation",
+      "ASC and reduced ICF-IID survey research",
+      "EMTALA event research",
+      "Hospital price transparency actions and CMS notices",
+      "Organization notice histories",
+      "Prior critical-access and organ procurement observations",
+      "Dialysis evidence export"
+    ],
+    "financial_sha": "dee5c117ad4c8c0654252ff8f998e9355097e7e3",
+    "financial_run": 49298841751,
+    "financial_paths": [
+      "Nursing dossier and exact fiscal report",
+      "Historical report search by amount or missing state",
+      "Selected source comparison",
+      "Reported chain member history",
+      "Saved portfolio and shared facility reports",
+      "Scoped CSV exports and exact source references"
+    ],
+    "live_layouts_per_release": 3519,
+    "legacy_captures_per_release": 264,
+    "recovery_legacy_unchanged": true,
+    "legacy_retirement_approved": false,
+    "complete_migration": false,
+    "detail_register": "research/product_capability_register_20261201.json#commercial_and_financial_public_delivery_20261214"
   }
 }

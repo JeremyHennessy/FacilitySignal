@@ -920,5 +920,71 @@
     "publisher_numeric_member_opened": false,
     "azure_writes": 0,
     "public_serving_allowed": false
+  },
+  "matching_period_direct_comparison_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "stage": "LOCAL_FIXTURES_PASSED_AWAITING_TRUSTED_PROFILE",
+    "workflow": "hospital-profile-20261214.yml",
+    "publisher_dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+    "general_form": "CMS-2552-10",
+    "direct_cells": {
+      "Number of Beds": [
+        "S300001",
+        "01400",
+        "00200"
+      ],
+      "Total Salaries From Worksheet A": [
+        "A000000",
+        "20000",
+        "00100"
+      ],
+      "Overhead Non-Salary Costs": [
+        "A000000",
+        "20000",
+        "00200"
+      ],
+      "Depreciation Cost": [
+        "A700003",
+        "00300",
+        "00900"
+      ],
+      "Total Costs": [
+        "C000001",
+        "20200",
+        "00300"
+      ],
+      "Total Patient Revenue": [
+        "G300000",
+        "00100",
+        "00100"
+      ],
+      "Net Patient Revenue": [
+        "G300000",
+        "00300",
+        "00100"
+      ],
+      "Less Total Operating Expense": [
+        "G300000",
+        "00400",
+        "00100"
+      ],
+      "Net Income": [
+        "G300000",
+        "02900",
+        "00100"
+      ],
+      "Contract Labor: Direct Patient Care": [
+        "S300002",
+        "01100",
+        "00400"
+      ]
+    },
+    "scope": "Compare the existing nine direct coordinates and one contract measure on the period-verified 3,561 reports only. Select exact base coordinates in the seven-shard property query. Retain the older archive-wide intersection evidence separately.",
+    "hospital_contract_basis": "CMS Hospital Cost Report Data Dictionary PDF page 5, Worksheet S-3 Part II line 11 column 4. Covers direct care and certain management services. Separate from the nursing form, maintenance, physical plant or total procurement.",
+    "identity": "Match report key, CCN, reported state and both fiscal dates to the capacity cohort via RPT, identifying alpha fields and retained public use extension. Reject mismatches. Never match by CCN alone.",
+    "missing_policy": "Within each public use positive, negative, zero or stored-null partition, distinguish absent, blank and multiple archived cells. A single numeric cell compares by exact decimal. For a missing PUF value distinguish explicit zero and nonzero. Do not fill blanks.",
+    "limits": "CMS-2552-10 instructions section 4000.1 and section 4095 Table 3 describe calculation rounding and electronic numeric formats. Decimal equality and format alone cannot establish monetary scale, update currency, reuse approval or facility-level attribution. Hold multicolumn balance sheet values outside the single-cell comparison.",
+    "public_serving_allowed": false,
+    "azure_writes": 0
   }
 }

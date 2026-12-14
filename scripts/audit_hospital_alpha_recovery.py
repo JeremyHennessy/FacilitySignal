@@ -160,7 +160,7 @@ def label_text_state(line, raw):
     return "standard_text_candidate" if text == STANDARD_TEXT[line] else "unresolved_code_or_text"
 
 
-def measure_states(rows, ids):
+def measure_states(rows, ids, *, comparison=None):
     from scripts.qualify_hospital_cost import MEASURES, number
     states = {name: Counter() for name in MEASURES}
     seen = set()
@@ -178,6 +178,8 @@ def measure_states(rows, ids):
                 parsed, state = number(value)
                 require(parsed == value and state in ("zero", "positive", "negative"), "PUF literal")
             states[name][state] += 1
+        if comparison is not None:
+            comparison[key] = values
     require(seen == ids, "historical measure coverage")
     return {k:dict(v) for k,v in states.items()}
 
@@ -239,9 +241,11 @@ def recover(archive, restored, extension, parent, prior, directory, records, *, 
             require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "extension integrity")
             rows = db.execute("SELECT report_key,ccn,state,begin_raw,end_raw FROM hospital_cost_report").fetchall()
             if profile_numeric:
+                # Ephemeral, within the authenticated replay only. Never attach PUF rows to out.
+                comparison = {}
                 out["retained_puf_measure_states"] = measure_states(
                     db.execute("SELECT report_key,measures_json FROM hospital_cost_report"),
-                    {r["report_key"] for r in records})
+                    {r["report_key"] for r in records}, comparison=comparison)
         puf = {key: tuple(values) for key, *values in rows}
         require(len(puf) == len(rows) == 6109, "PUF multiplicity")
         triple = three.assess({k: (v[0], v[2], v[3]) for k, v in headers.items()}, puf, fields, directory)
@@ -263,7 +267,7 @@ def recover(archive, restored, extension, parent, prior, directory, records, *, 
         out["archive_profile"] = cells.profile(restored, parent, shards, expected_rows=TOTAL,
                                                expected_reports=6113,
                                                recovery=({r["report_key"] for r in records}, labels),
-                                               descriptions=descriptions)
+                                               descriptions=descriptions, matched_puf=comparison)
     out.update(status="PRIVATE_AGGREGATE_PROFILE_ONLY" if index is not None else
                "PUBLISHER_PROFILE_ONLY_PRIVATE_INDEX_REQUIRED", archive_sha256=SOURCE,
                alpha_member_replayed=True, index_replayed=index is not None,

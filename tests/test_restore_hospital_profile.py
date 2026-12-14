@@ -65,7 +65,15 @@ class RestoreTests(unittest.TestCase):
                       public_serving_allowed=False,archive_profile=profile,
                       retained_puf_measure_states={k:{"positive":3561} for k in MEASURES},
                       unreviewed_extra="not-for-export")
+        direct = {name:{"positive":{"equal_decimal":3561}} for name in c.direct_cells().values()}
+        profile["matched_report_parity"] = direct
         out = s.seal(result)
+        self.assertEqual(out["matched_report_parity"], direct)
+        name = "Contract Labor: Direct Patient Care"
+        for bad in ({"positive":{"archive_zero":3561}}, {"positive":{"equal_decimal":3560}},
+                    {"positive":{"private_key":3561}}, {"negative":{"equal_decimal":3561}}):
+            with self.assertRaises(ValueError):
+                s.seal_direct({**direct,name:bad},result["retained_puf_measure_states"])
         self.assertNotIn("not-for-export",json.dumps(out))
         self.assertEqual(out["amounts_released"],0)
         for change in ({"public_serving_allowed":True},{"common_report_keys":4338},{"numeric_member_opened":True}):
