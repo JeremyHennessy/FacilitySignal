@@ -68,7 +68,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: facilitysignal-regulatory-pages-deployment
+  # A PR can only run read-only qualification. Give it its own queue so
+  # it cannot replace a pending production release or wait behind live checks.
+  group: ${{ github.event_name == 'pull_request' && format('facilitysignal-regulatory-pages-qualification-{0}', github.event.pull_request.number) || 'facilitysignal-regulatory-pages-deployment' }}
   cancel-in-progress: false
 jobs:
   qualify:
