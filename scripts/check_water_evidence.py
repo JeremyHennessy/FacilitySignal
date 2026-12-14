@@ -176,7 +176,8 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                     require([int(r['source_ordinal']) for r in survey]==ordinals and all(
                         r['survey_date']==day and r['survey_event_id']==event for r in survey),
                         'exact survey-key export drift')
-        if pin==gate.DIGEST and width in (390,1440):
+        if width in (390,1440):
+            # This case uses only the public hospital directory, including in PR fixtures.
             heading=page.locator('#woodhull-historical-procurement')
             def open_dossier(ccn):
                 page.goto(base+'product/'+utm+'#facility?'+urlencode(dict(
