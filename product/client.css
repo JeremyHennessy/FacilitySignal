@@ -66,3 +66,56 @@
  #clia-registry-notices .table-scroll th:first-child{width:31%}
  #clia-registry-notices .table-scroll th:nth-child(2){width:39%}
 }
+
+/* Keep reported member identity and the evidence result in the same narrow view. */
+#organization-notice-mobile{display:none}
+@media(max-width:800px){
+ #organization-notice-members{display:none}
+ #organization-notice-mobile{display:grid;gap:10px;list-style:none;margin:12px 0;padding:0;min-width:0}
+ #organization-notice-mobile .organization-notice-member{padding:12px;border:1px solid var(--line);border-radius:8px;min-width:0;overflow-wrap:anywhere}
+ #organization-notice-mobile .organization-notice-member > div > small{display:block;margin-top:2px}
+ #organization-notice-mobile .organization-notice-member-status{margin:5px 0;font-weight:700}
+ #organization-notice-mobile .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
+}
+
+/* Exact EMTALA findings: keep substantive tags and original row evidence readable on narrow screens. */
+#emtala-exact-event-mobile{display:none}
+@media(max-width:800px){
+ #emtala-exact-event-findings{display:none}
+ #emtala-exact-event-mobile{display:grid;gap:10px;list-style:none;margin:12px 0;padding:0;min-width:0}
+ #emtala-exact-event-mobile .emtala-event-finding{min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+ #emtala-exact-event-mobile h3,#emtala-exact-event-mobile .emtala-event-finding-description{margin:0 0 5px}
+ #emtala-exact-event-mobile .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
+}
+
+/* Keep exact OPO event links and evidence counts visible without horizontal scrolling. */
+@media(max-width:800px){
+ #opo-exact-timeline .table-scroll table{min-width:0;table-layout:fixed}
+ #opo-exact-timeline .table-scroll th,#opo-exact-timeline .table-scroll td{white-space:normal;overflow-wrap:anywhere;padding:8px 5px;font-size:.8rem}
+ #opo-exact-timeline .table-scroll th:first-child{width:27%}
+ #opo-exact-timeline .table-scroll th:nth-child(2){width:33%}
+ #opo-exact-timeline .table-scroll th:nth-child(3){width:15%}
+ #opo-exact-timeline .table-scroll th:nth-child(4){width:11%}
+}
+
+/* Keep the same semantic table, using a labeled count row on phones. */
+#opo-exact-timeline .opo-timeline-count-label{display:none}
+@media(max-width:540px){
+ #opo-exact-timeline .table-scroll{position:relative}
+ #opo-exact-timeline table,#opo-exact-timeline tbody{display:block;width:100%}
+ #opo-exact-timeline thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #opo-exact-timeline tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px;border-bottom:1px solid var(--line)}
+ #opo-exact-timeline tbody tr:last-child{border-bottom:0}
+ #opo-exact-timeline tbody td{grid-column:span 3;min-width:0;padding:4px 3px;border:0}
+ #opo-exact-timeline tbody td:nth-child(n+3){grid-column:span 2;overflow-wrap:normal}
+ #opo-exact-timeline .opo-timeline-count-label{display:block;font-weight:650;color:var(--muted)}
+}
+
+/* In a selected ICF-IID group the event and date are already shown above every row. */
+@media(max-width:550px){
+ .icf-exact-rows .table-scroll table{width:100%;min-width:0;table-layout:fixed}
+ .icf-exact-rows .table-scroll th,.icf-exact-rows .table-scroll td{white-space:normal;overflow-wrap:anywhere;padding:8px}
+ .icf-exact-rows .table-scroll th:first-child{width:34%}
+ .icf-exact-rows .table-scroll tr>:is(th,td):nth-child(2),
+ .icf-exact-rows .table-scroll tr>:is(th,td):nth-child(3){display:none}
+}

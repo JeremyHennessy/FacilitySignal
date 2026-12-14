@@ -5,6 +5,11 @@ on:
       - scripts/build_regulatory_pages_bundle.py
       - scripts/hospice_public_admission.py
       - scripts/hha_public_admission.py
+      - scripts/snf_public_admission.py
+      - scripts/check_snf_public_runtime.py
+      - scripts/check_snf_display_fixture.py
+      - research/snf_public_admission_20261214.json
+      - tests/test_regulatory_pages_snf_admission.py
       - tests/test_regulatory_pages_hha_admission.py
       - research/qcor_hha_public_admission_20261204.json
       - research/qcor_hha_private_delivery_receipt_20261204.json
@@ -45,6 +50,10 @@ on:
       - scripts/build_regulatory_pages_bundle.py
       - scripts/hospice_public_admission.py
       - scripts/hha_public_admission.py
+      - scripts/snf_public_admission.py
+      - scripts/check_snf_public_runtime.py
+      - research/snf_public_admission_20261214.json
+      - tests/test_regulatory_pages_snf_admission.py
       - tests/test_regulatory_pages_hha_admission.py
       - research/qcor_hha_public_admission_20261204.json
       - research/qcor_hha_private_delivery_receipt_20261204.json
@@ -59,7 +68,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: facilitysignal-regulatory-pages-deployment
+  # A PR can only run read-only qualification. Give it its own queue so
+  # it cannot replace a pending production release or wait behind live checks.
+  group: ${{ github.event_name == 'pull_request' && format('facilitysignal-regulatory-pages-qualification-{0}', github.event.pull_request.number) || 'facilitysignal-regulatory-pages-deployment' }}
   cancel-in-progress: false
 jobs:
   qualify:
@@ -74,6 +85,12 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
       - run: python -m unittest discover -s tests -p 'test_regulatory_pages_*.py' -v
+      - name: Test nursing expense display on an isolated synthetic copy
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python -m scripts.check_snf_display_fixture
   prepare:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
@@ -131,7 +148,7 @@ jobs:
           fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
-          python -m scripts.build_regulatory_pages_bundle --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          python -m scripts.build_regulatory_pages_bundle --admit-snf --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Browser qualification of the actual restored runtime
         run: |
@@ -146,6 +163,7 @@ jobs:
         id: prepared
         run: |
           set -euo pipefail
+          python -m scripts.check_snf_public_runtime --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/snf-public"
           python -m scripts.regulatory_pages_deployment prepare --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
           MARKER_SHA=$(sha256sum "$RUNNER_TEMP/regulatory-pages/regulatory-delivery.json" | cut -d' ' -f1)
           python -m scripts.regulatory_pages_deployment verify --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json" --marker-sha256 "$MARKER_SHA"
@@ -219,6 +237,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Ordinary public product and legacy browser checks
         run: |
+          python -m scripts.check_snf_public_runtime --live --out "$RUNNER_TEMP/greenfield-product-live/snf-public"
           python scripts/test_greenfield_product.py --live
           python scripts/verify_pages_live_visual.py
       - uses: actions/upload-artifact@v4

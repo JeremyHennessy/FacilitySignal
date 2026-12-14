@@ -10,6 +10,117 @@ parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
 HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+OPO_TIMELINE_HEADERS = [
+    "source_id", "source_sha256", "source_capture", "reported_state", "reported_ccn",
+    "reported_event_id", "reported_survey_date", "source_observation_count",
+    "memo_row_count", "nonmemo_tag_row_count", "source_ordinals", "selected_exact_survey",
+]
+
+
+def verify_opo_timeline(browser, width, base, root, output):
+    """Check a sealed exact group, complete local timeline, source export and refusals."""
+    folder = Path(root) / "web" / "cms-qcor-opo"
+    manifest_bytes = (folder / "manifest.json").read_bytes()
+    assert hashlib.sha256(manifest_bytes).hexdigest() == "b72d9c8849219baeda87b2afeabc70f1ec2102e87d04e5398c75300844b6ec7a"
+    manifest = json.loads(manifest_bytes)
+    payload = (folder / "shards" / "observations.json").read_bytes()
+    pin = manifest["shards"]["observations"]
+    assert len(payload) == pin["bytes"] and hashlib.sha256(payload).hexdigest() == pin["sha256"]
+    rows = json.loads(payload)["rows"]
+    version = manifest["source"]["source_sha256"]
+    capture = manifest["source"]["source_capture"]
+    assert len(rows) == 917 and json.loads(payload)["source_sha256"] == version
+    matches = {}
+    for x in rows:
+        if [x[6], x[1], x[7], x[8]] == ["HI", "12P001", "qualified_postal_code", 8505]:
+            matches.setdefault((x[2], x[3]), []).append(x)
+    order = sorted(matches, key=lambda k: (-int(k[1].replace("-", "")), k[0]))
+    assert order == [("233731-H1", "2026-07-01"), ("7UXV11", "2018-05-25"), ("560I11", "2014-04-23"), ("YQV011", "2010-06-23")]
+
+    def url(event, date, **override):
+        fields = dict(state="HI", ccn="12P001", event=event, date=date, edition=version)
+        return base + "#opo-regulatory?" + urlencode({**fields, **override})
+
+    first, second = order[:2]
+    ctx = browser.new_context(viewport={"width": width, "height": 900}, accept_downloads=True)
+    try:
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        normal = page.locator("#opo-history[data-ready=true]")
+        timeline = normal.locator("#opo-exact-timeline")
+        page.goto(url(*first), wait_until="domcontentloaded")
+        expect(timeline).to_be_visible(timeout=30000)
+        rows_dom = timeline.locator("tbody tr")
+        assert rows_dom.count() == 4
+        for i, (event, date) in enumerate(order):
+            expected_rows = matches[(event, date)]
+            label = event + " (current survey)" if i == 0 else "Open survey " + event
+            row = rows_dom.nth(i)
+            assert row.locator("td").all_text_contents()[:2] == [date, label]
+            assert row.locator(".opo-timeline-count-value").all_text_contents() == [
+                str(len(expected_rows)), str(sum(x[5] == "memo" for x in expected_rows)),
+                str(sum(x[5] == "nonmemo_tag" for x in expected_rows)),
+            ]
+        assert timeline.get_by_role("region", name="Exact OPO survey timeline", exact=True).get_attribute("tabindex") == "0"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+        narrow_fit = None
+        if width <= 800:
+            narrow_fit = timeline.get_by_role("region", name="Exact OPO survey timeline").evaluate("""el => {
+              const b = el.getBoundingClientRect(), links = [...el.querySelectorAll("tbody a")];
+              return el.scrollWidth <= el.clientWidth + 1 && links.length === 3 && links.every(a =>
+                [...a.getClientRects()].every(r => r.width > 0 && r.left >= b.left - 1 && r.right <= b.right + 1));
+            }""")
+            assert narrow_fit, "Exact survey links or counts clipped at narrow width"
+        phone_counts = None
+        semantic = timeline.get_by_role("table")
+        assert semantic.get_by_role("columnheader").count() == 5
+        if width <= 540:
+            for row in rows_dom.all():
+                captions = row.locator(".opo-timeline-count-label")
+                assert captions.all_text_contents() == ["Source rows", "Memo rows", "Non-memo tag rows"]
+                assert all(caption.is_visible() for caption in captions.all())
+            phone_counts = True
+        else:
+            assert timeline.locator(".opo-timeline-count-label:visible").count() == 0
+        assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == ["4", "5", "6"]
+        timeline.scroll_into_view_if_needed()
+        page.screenshot(path=str(Path(output)/f"{width}-opo-exact-timeline.png"), animations="disabled")
+        with page.expect_download() as dl:
+            timeline.get_by_role("button", name="Export this OPO survey timeline", exact=True).click()
+        assert dl.value.suggested_filename == "facilitysignal-opo-survey-timeline.csv"
+        with open(dl.value.path(), newline="", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            assert next(reader) == OPO_TIMELINE_HEADERS
+            expected = []
+            for event, date in order:
+                group = matches[(event, date)]
+                expected.append(["FS-021", version, capture, "HI", "12P001", event, date, str(len(group)),
+                    str(sum(x[5] == "memo" for x in group)), str(sum(x[5] == "nonmemo_tag" for x in group)),
+                    ";".join(str(x[0]) for x in group), "yes" if (event, date) == first else "no"])
+            assert list(reader) == expected
+        timeline.get_by_role("link", name="Open survey " + second[0], exact=True).press("Enter")
+        expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
+        assert page.url == url(*second)
+        assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == [str(x[0]) for x in matches[second]]
+        page.go_back()
+        expect(timeline.get_by_text(first[0] + " (current survey)", exact=True)).to_be_visible()
+        page.go_forward()
+        expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
+        page.reload()
+        expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
+        for refused in [url(*first, state="FL"), url(*first, edition="0"*64), url(*first)+"&event=OTHER"]:
+            page.goto(refused)
+            expect(page.locator("#opo-history[data-ready=invalid]")).to_be_visible()
+            assert page.locator("#opo-exact-timeline").count() == 0
+        assert not errors, errors
+        return {"width": width, "rows": len(rows), "groups": len(order), "csv_parity": True,
+                "exact_back_forward_reload": True, "closure_refusals": 3, "narrow_timeline_fits": narrow_fit,
+                "phone_count_labels_visible": phone_counts}
+    finally:
+        ctx.close()
+
+
 # Original source comparison is independent of renderer helpers and exact IDs in the UI.
 HOSPITAL_NOTICE_MANIFEST="ba5a4841dd413564b90a82e3d41377dd16b889e58a75dfcb7430803a47ee5b9a"
 HOSPITAL_NOTICE_REGISTRY="08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d"
@@ -41,6 +152,177 @@ def exact_hospital_notice_rows(state,ccn):
         assert item["record"][1]==state and int(item["record"][2])==1
         assert all(x[3]==state and x[7]==["qies",item["record"][0],ccn,state] for x in rows)
     return sorted(rows,key=lambda x:(-int(x[1].replace("-","")),x[0]))
+
+def verify_organization_notice_journey(browser,width):
+    """Use the retained notice, current affiliation edition and exact iQIES row."""
+    web=ROOT/"web"
+    def read_pinned(path,expected,size=None):
+        payload=(web/path).read_bytes()
+        assert (size is None or len(payload)==size) and hashlib.sha256(payload).hexdigest()==expected,path
+        return json.loads(payload)
+    paths=["nursing-chain-evidence.json","public-directory/nursing.json","cms-public-certification-notices/manifest.json","cms-certification/manifest.json"]
+    if not all((web/x).is_file() for x in paths):return
+    chain=read_pinned(paths[0],"93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322")
+    directory=read_pinned(paths[1],chain["directory_sha256"])
+    manifest=read_pinned(paths[2],HOSPITAL_NOTICE_MANIFEST)
+    cert=read_pinned(paths[3],HOSPITAL_NOTICE_REGISTRY)
+    shard=manifest["shards"]["notices"]
+    notices=read_pinned("cms-public-certification-notices/shards/notices.json",shard["sha256"],shard["bytes"])
+    edition=manifest["source"]["source_sha256"]
+    assert manifest["source"]["source_id"]=="FS-181" and edition==notices["source_sha256"]
+    assert manifest["source"]["certification_manifest_sha256"]==HOSPITAL_NOTICE_REGISTRY
+    labels={g[0]:g for g in chain["groups"]}
+    cohort={ccn for ccn,st,grp in chain["members"] if st=="NY" and grp=="275"}
+    assert len(cohort)==13==labels["275"][2]
+    records={r["ccn"]:r for r in directory["records"] if r["state"]=="NY" and r["ccn"] in cohort}
+    assert set(records)==cohort
+    hits={x[8][2]:x for x in notices["rows"] if x[6]=="registry_and_directory_candidate" and x[8][:2]==["nursing","NY"] and x[8][2] in cohort}
+    assert [(k,x[0]) for k,x in hits.items()]==[("335082",97)]
+    notice=hits["335082"]
+    bucket="iqies-"+str(sum(b"335082")%128).zfill(3)
+    pin=cert["shards"][bucket]
+    reg=read_pinned("cms-certification/shards/"+bucket+".json",pin["sha256"],pin["bytes"])
+    item=reg["records"]["335082"]
+    assert reg["registry"]=="iqies" and reg["bucket"]==bucket and reg["source_sha256"]==cert["sources"]["iqies"]["source_sha256"]
+    assert len(item["directory_candidates"])==1 and item["directory_candidates"][0][:3]==["nursing","NY","same_state"]
+    assert item["record"][1]=="NY" and int(item["record"][2])==20 and notice[7]==["iqies",item["record"][0],"335082","NY"]
+    cols=["cms_group_id","cms_reported_group_label","scope_reported_state","affiliation_directory_release","provider_ccn","provider_reported_state","provider_reported_name","notice_source_id","notice_source_sha256","member_evidence_status","retained_notice_count","notice_source_ordinal","reported_notice_date","reported_notice_action","registry_source_ordinal","exact_notice_path"]
+    exact_hash="#public-notices?"+urlencode({"row":97,"state":"NY","edition":edition})
+    scope=BASE+"#organizations?id=275&state=NY"
+    ctx=browser.new_context(viewport={"width":width,"height":900},accept_downloads=True,service_workers="block")
+    try:
+        page=ctx.new_page();errors=[]
+        page.on("pageerror",lambda err:errors.append(str(err)))
+        page.goto(scope,wait_until="domcontentloaded")
+        page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
+        assert page.locator("#organization-legal-notices").count()==0
+        page.get_by_role("link",name="Review member legal notices",exact=True).click()
+        pnl=page.locator("#organization-legal-notices[data-ready=true]")
+        pnl.wait_for(timeout=30000)
+        assert pnl.get_by_text("does not prove ownership",exact=False).count()==1
+        assert pnl.locator("#organization-notice-members tbody tr").count()==13
+        phone=pnl.get_by_role("list",name="Reported members and retained notice results")
+        assert phone.is_visible() is (width<=800)
+        assert pnl.locator("#organization-notice-members").is_visible() is (width>800)
+        if width<=800:
+            assert phone.get_by_role("listitem").count()==13
+            verified_member=phone.get_by_role("listitem").filter(has_text=records["335082"]["name"])
+            assert verified_member.get_by_text("Verified retained notice",exact=True).is_visible()
+            member_link=verified_member.get_by_role("link",name=records["335082"]["name"],exact=True)
+            member_metadata=verified_member.locator(":scope > div > small")
+            assert member_metadata.inner_text().startswith("335082 · ")
+            metadata_position=member_metadata.evaluate("(el)=>({display:getComputedStyle(el).display,top:el.getBoundingClientRect().top})")
+            assert metadata_position["display"]=="block"
+            assert metadata_position["top"]>=member_link.evaluate("(el)=>el.getBoundingClientRect().bottom")
+            assert phone.get_by_text("No matching notice in this edition",exact=True).count()==12
+            assert phone.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+            phone.get_by_role("listitem").first.scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/f"{width}-organization-notice-readable-member.png"),animations="disabled")
+        with page.expect_download() as dl:
+            pnl.get_by_role("button",name="Export member legal notices (CSV)",exact=True).click()
+        assert dl.value.suggested_filename=="facilitysignal-organization-legal-notices-275.csv"
+        with open(dl.value.path(),newline="",encoding="utf-8") as file:
+            reader=csv.reader(file);assert next(reader)==cols
+            csv_rows=list(reader)
+            exported={row[4]:row for row in csv_rows}
+        assert set(exported)==cohort and len(exported)==len(csv_rows)==13
+        for ccn,row in exported.items():
+            assert row[:9]==["275",labels["275"][1],"NY",chain["release"],ccn,"NY",records[ccn]["name"],"FS-181",edition]
+            if ccn=="335082":
+                assert row[9:]==["verified","1","97",notice[1],notice[4],str(item["record"][0]),exact_hash]
+            else:assert row[9:]==["no_match","0","","","","",""]
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        sources=pnl.locator("#organization-notice-source-links")
+        assert sources.locator("li").count()==1 and records["335082"]["name"] in sources.inner_text()
+        notice_link=sources.get_by_role("link",name=notice[1]+" · "+notice[4]+" · row 97",exact=True)
+        assert notice_link.get_attribute("href")==exact_hash
+        assert notice_link.evaluate("(a)=>Array.from(a.getClientRects()).every(r=>r.left>=0 && r.right<=innerWidth+1)")
+        sources.scroll_into_view_if_needed()
+        page.screenshot(path=str(OUT/f"{width}-organization-legal-notice-cohort.png"),animations="disabled")
+        notice_link.click()
+        page.get_by_text("Exact retained CMS notice row 97.",exact=False).wait_for(timeout=30000)
+        result=page.locator("#public-notice-results tbody tr")
+        assert result.count()==1 and result.first.locator("td").nth(0).inner_text().strip()=="97"
+        page.go_back(wait_until="domcontentloaded")
+        pnl.wait_for(timeout=30000)
+        assert "#organizations?id=275&state=NY&org_notices=1" in page.url
+        page.reload(wait_until="domcontentloaded");pnl.wait_for(timeout=30000)
+        page.get_by_role("link",name="Hide member legal notices",exact=True).click()
+        page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
+        assert page.locator("#organization-legal-notices").count()==0
+        if width in (390,1440):
+            # Distinct termination/rescission observations on one reported member
+            # must not collapse to one action or inflate the member count.
+            multi=[("620","OH","366094",(263,271),2,17),("710","FL","105765",(359,368),11,14)]
+            for gid,st,target,ordinals,state_count,national_count in multi:
+                bucket="iqies-"+str(sum(target.encode("ascii"))%128).zfill(3)
+                pin=cert["shards"][bucket]
+                reg=read_pinned("cms-certification/shards/"+bucket+".json",pin["sha256"],pin["bytes"])
+                item=reg["records"][target]
+                assert reg["registry"]=="iqies" and reg["bucket"]==bucket and reg["source_sha256"]==cert["sources"]["iqies"]["source_sha256"]
+                assert len(item["directory_candidates"])==1 and item["directory_candidates"][0][:3]==["nursing",st,"same_state"]
+                assert item["record"][1]==st and int(item["record"][2])==20
+                evidence=sorted((x for x in notices["rows"] if x[6]=="registry_and_directory_candidate" and x[8]==["nursing",st,target]),key=lambda x:(-int(x[1].replace("-","")),x[0]))
+                assert [x[0] for x in evidence]==list(ordinals)
+                assert all(x[3]==st and x[7]==["iqies",item["record"][0],target,st] for x in evidence)
+                for jurisdiction,size in ((st,state_count),("",national_count)):
+                    expected_keys={(s,k) for k,s,g in chain["members"] if g==gid and (not jurisdiction or s==jurisdiction)}
+                    lookup={(r["state"],r["ccn"]):r["name"] for r in directory["records"] if (r["state"],r["ccn"]) in expected_keys}
+                    assert len(expected_keys)==size and set(lookup)==expected_keys
+                    params={"id":gid,"org_notices":"1"}
+                    if jurisdiction: params["state"]=jurisdiction
+                    page.goto(BASE+"#organizations?"+urlencode(params),wait_until="domcontentloaded")
+                    pnl.wait_for(timeout=30000)
+                    assert pnl.get_by_text("not current status",exact=False).count()==1
+                    table=pnl.locator("#organization-notice-members")
+                    assert table.locator("tbody tr").count()==size
+                    assert table.locator("tbody tr").filter(has_text=target).count()==1
+                    assert table.is_visible() is (width>800)
+                    if width<=800:
+                        assert phone.get_by_role("listitem").count()==size
+                        assert phone.get_by_text("Verified retained notice",exact=True).count()==1
+                        assert phone.get_by_role("listitem").filter(has_text=lookup[(st,target)]).get_by_text("Verified retained notice",exact=True).is_visible()
+                        assert phone.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+                    links=pnl.locator("#organization-notice-source-links")
+                    assert links.locator("li").count()==2
+                    notice_paths=["#public-notices?"+urlencode({"row":x[0],"state":st,"edition":edition}) for x in evidence]
+                    for shown,x,href in zip(links.get_by_role("link").all(),evidence,notice_paths,strict=True):
+                        assert shown.inner_text()==x[1]+" · "+x[4]+" · row "+str(x[0])
+                        assert shown.get_attribute("href")==href
+                    with page.expect_download() as dl:
+                        pnl.get_by_role("button",name="Export member legal notices (CSV)",exact=True).click()
+                    assert dl.value.suggested_filename=="facilitysignal-organization-legal-notices-"+gid+".csv"
+                    with open(dl.value.path(),newline="",encoding="utf-8") as file:
+                        reader=csv.reader(file);assert next(reader)==cols
+                        rows=list(reader)
+                    assert len(rows)==size+1 and {(r[5],r[4]) for r in rows}==expected_keys
+                    selected=[]
+                    for row in rows:
+                        key=(row[5],row[4])
+                        assert len(row)==16 and row[:9]==[gid,labels[gid][1],jurisdiction,chain["release"],key[1],key[0],lookup[key],"FS-181",edition]
+                        if key==(st,target):selected.append(row[9:])
+                        else:assert row[9:]==["no_match","0","","","","",""]
+                    assert selected==[["verified","2",str(x[0]),x[1],x[4],str(item["record"][0]),href] for x,href in zip(evidence,notice_paths,strict=True)]
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                    if jurisdiction:
+                        links.scroll_into_view_if_needed()
+                        page.screenshot(path=str(OUT/f"{width}-organization-legal-notice-multi-{st}.png"),animations="disabled")
+                        for x in evidence:
+                            links.get_by_role("link",name=x[1]+" · "+x[4]+" · row "+str(x[0]),exact=True).click()
+                            page.get_by_text(f"Exact retained CMS notice row {x[0]}.",exact=False).wait_for(timeout=30000)
+                            actual=page.locator("#public-notice-results tbody tr")
+                            assert actual.count()==1 and actual.locator("td").nth(0).inner_text().strip()==str(x[0])
+                            page.go_back(wait_until="domcontentloaded")
+                            pnl.wait_for(timeout=30000)
+            page.goto(BASE+"#organizations?id=275&state=AZ&org_notices=1",wait_until="domcontentloaded")
+            page.locator("#organization-legal-notices[data-ready=empty]").wait_for(timeout=30000)
+            assert page.get_by_role("button",name="Export member legal notices (CSV)",exact=True).count()==0
+            page.goto(scope+"&org_notices=1&org_notices=1",wait_until="domcontentloaded")
+            page.get_by_text("Invalid organization notice scope",exact=False).wait_for(timeout=30000)
+            assert page.get_by_role("button",name="Export member legal notices (CSV)",exact=True).count()==0
+        assert not errors,errors
+    finally:
+        ctx.close()
 
 def verify_hospital_notice_journey(browser,width):
     expected=exact_hospital_notice_rows("CA","051331")
@@ -153,6 +435,10 @@ def verify_hospital_notice_journey(browser,width):
             "narrow_pointer_source_visible":width==390,"mixed_provider_export_checked":mixed_exact}
 
 
+def exact_hpt_action_href(state,row,edition):
+    return "#hpt-enforcement?"+urlencode({"state":state,"case":row[2],"ordinal":row[0],"edition":edition})
+
+
 def check_hospital_hpt_brief(rows,state,ccn):
     """Parse exact published action rows independently of the browser brief."""
     folder=ROOT/"web/cms-hpt-enforcement"
@@ -202,7 +488,8 @@ def check_hospital_hpt_brief(rows,state,ccn):
     if records is not None and valid_dates:
         latest=next(x for x in actual if x["metric"]==latest_label)
         assert latest["source_reference"]==f"source_ordinal:{valid_dates[0][0]};case_id:{valid_dates[0][2]}"
-        assert latest["facilitysignal_url"].endswith("#hpt-enforcement?"+urlencode({"state":state,"case":valid_dates[0][2]}))
+        expected_href=exact_hpt_action_href(state,valid_dates[0],manifest["source"]["source_sha256"])
+        assert latest["facilitysignal_url"].endswith(expected_href),(state,ccn,latest["facilitysignal_url"],expected_href)
     return expected
 
 def verified_revalidated_asset(response,url,expected,*,warm,cold_verified,cdp,events,extras):
@@ -317,9 +604,18 @@ def clinical_original_field_restore(region):
     region.evaluate("el=>{el.blur();el.scrollLeft=0}")
     expect(region).to_have_js_property("scrollLeft",0)
 server=None
+mount=None
 try:
     if not args.live:
-        server=subprocess.Popen(["python","-m","http.server","8120","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        served=ROOT
+        if (ROOT/"web/cms-snf-fy2024/contract-personnel.json").is_file():
+            # Exercise the ordinary Pages path for the admitted application.
+            import tempfile
+            mount=tempfile.TemporaryDirectory()
+            served=Path(mount.name)
+            (served/"FacilitySignal").symlink_to(ROOT,target_is_directory=True)
+            BASE="http://127.0.0.1:8120/FacilitySignal/product/"
+        server=subprocess.Popen(["python","-m","http.server","8120","--bind","127.0.0.1"],cwd=served,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         for _ in range(100):
             try:
                 with urlopen(BASE,timeout=2):break
@@ -330,6 +626,8 @@ try:
         entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
         widths=(390,768,1024,1440,1920,2560,3440)
         layout_checks=[]
+        commercial_criterion_checks=[]
+        dossier_skip_checks=[]
 
         # Pick a real provider with observations in all five grains and >25 health
         # citations. Use staged file bytes, never the renderer's counts, as oracle.
@@ -646,6 +944,28 @@ try:
         cmp_refs=[(row,j+1,ref) for row in cmp_rows for j,ref in enumerate(row[4])]
         assert len(cmp_rows)==28 and len(cmp_refs)==29 and sum(bool(x[2][2]) for x in cmp_refs)==17 and sum(x[2][3] is not None for x in cmp_refs)==1
         cmp_candidate=next(x[2][3] for x in cmp_refs if x[2][3] is not None)
+        # Independently derive all exact HPT pointers from already hash-checked source shards.
+        hpt_exact_edition=hptmanifest["source"]["source_sha256"]
+        hpt_by_ordinal={r[0]:(st,r) for st,rows0 in hptstates.items() for r in rows0}
+        assert len(hpt_by_ordinal)==13355
+        def exact_hpt(st,r):
+            return exact_hpt_action_href(st,r,hpt_exact_edition)
+        cmp_exact={}
+        for raw,j,ref in cmp_refs:
+            if not ref[2]:continue
+            assert len(ref[2])==1
+            o=ref[2][0];st,row0=hpt_by_ordinal[o]
+            assert row0[9]=="CMP Notice" and row0[10]==ref[0] and row0[11] in {"both_same","mdy_only"}
+            assert " ".join(row0[3].split()).casefold()==" ".join(raw[1].split()).casefold()
+            cmp_exact[o]=exact_hpt(st,row0)
+        assert len(cmp_exact)==17 and hpt_by_ordinal[5753][0]=="TX" and hpt_by_ordinal[5753][1][2]=="25"
+        hpt_brief_action=next(r for r in hptstates["AL"] if r[0]==9158)
+        hpt_brief_case=[r for r in hptstates["AL"] if r[2]==hpt_brief_action[2]]
+        assert [r[0] for r in hpt_brief_case]==[2806,5498,9158]
+        assert hpt_brief_action[2]=="6938" and hpt_brief_action[10]=="2026-06-23"
+        assert hpt_brief_action[13]==[["hospital","AL","014014"]]
+        hpt_brief_exact=exact_hpt("AL",hpt_brief_action)
+        hpt_exact_checks=[]
 
         extroot=ROOT/"web/cms-qcor-extension"
         extraw=(extroot/"manifest.json").read_bytes()
@@ -662,6 +982,22 @@ try:
                 if sid in extfixtures:break
         assert len(extfixtures)==10
         extension_qcor_checks=[]
+        # ASC exact bookmarks use the unchanged reduced public FS-025 projection.
+        asc_event_checks=[]
+        asc_event_bucket="FS-025-00";asc_event_ccn="01C0001056";asc_event_date="2026-02-11"
+        asc_event_name="1E316F-H1";asc_event_other="1E316F-L1"
+        asc_event_edition="87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb"
+        asc_event_blob=(extroot/"shards"/(asc_event_bucket+".json")).read_bytes()
+        assert hashlib.sha256(asc_event_blob).hexdigest()==extmanifest["shards"][asc_event_bucket]["sha256"]
+        asc_event_pack=json.loads(asc_event_blob)
+        assert asc_event_pack["source_sha256"]==asc_event_edition
+        asc_event_rows=asc_event_pack["records"][asc_event_ccn]["rows"]
+        ase_expected=[r for r in asc_event_rows if r[1:3]==[asc_event_name,asc_event_date]]
+        ase_other=[r for r in asc_event_rows if r[1:3]==[asc_event_other,asc_event_date]]
+        assert len(asc_event_rows)==16 and [r[0] for r in ase_expected]==[388,389,390,391,392] and len(ase_other)==7
+        ase_broad="#additional-regulatory?"+urlencode({"sid":"FS-025","ccn":asc_event_ccn})
+        ase_exact=ase_broad+"&"+urlencode({"asc_event":asc_event_name,"asc_date":asc_event_date,"asc_pin":asc_event_edition})
+        dialysis_exact_dossier_checks=[]
         pnroot=ROOT/"web/cms-public-certification-notices"
         pnraw=(pnroot/"manifest.json").read_bytes()
         assert hashlib.sha256(pnraw).hexdigest()=="ba5a4841dd413564b90a82e3d41377dd16b889e58a75dfcb7430803a47ee5b9a"
@@ -684,6 +1020,7 @@ try:
         opokey=oporows[0][1]
         opoexpected=[x for x in oporows if x[1]==opokey]
         opo_checks=[]
+        opo_timeline_checks=[]
         # Verify the CLIA candidate directly from all exact pinned state files.
         cliaroot=ROOT/"web/cms-qcor-clia"
         cliaraw=(cliaroot/"manifest.json").read_bytes()
@@ -781,6 +1118,9 @@ try:
         certification_checks=[]
         survey_registry_checks=[]
         for width in widths:
+            verify_organization_notice_journey(b,width)
+            if (ROOT/'web/cms-qcor-opo/manifest.json').is_file():
+                opo_timeline_checks.append(verify_opo_timeline(b,width,BASE,ROOT,OUT))
             qualified_notices=verify_hospital_notice_journey(b,width)
             if qualified_notices is not None:hospital_notice_timeline_checks.append(qualified_notices)
             ctx=b.new_context(viewport={"width":width,"height":900},accept_downloads=True)
@@ -1382,6 +1722,17 @@ try:
             page.goto(BASE+"#facility?source=nursing&state="+fire_record["state"]+"&ccn="+fire_record["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical fire citation evidence",exact=True))
             assert section.get_by_text(f'{fire_record["citation_rows"]:,}',exact=True).count()==1
+            dossier_url=page.url
+            history_before_skip=page.evaluate("history.length")
+            page.get_by_role("link",name="Skip to content",exact=True).press("Enter")
+            assert page.url==dossier_url,(width,"Skip to content changed the dossier route")
+            assert page.evaluate('document.activeElement===document.querySelector("main#content")'),(width,"Skip to content did not focus main")
+            assert page.evaluate("history.length")==history_before_skip,(width,"Skip to content changed browser history")
+            page.keyboard.press("Tab")
+            assert page.evaluate('document.querySelector("main#content").contains(document.activeElement)'),(width,"Tab did not continue inside the facility dossier")
+            assert section.get_by_text(f'{fire_record["citation_rows"]:,}',exact=True).count()==1
+            dossier_skip_checks.append({"width":width,"dossier_unchanged":True,"focus_in_main":True,"history_unchanged":True})
+            if width in (390,1440):capture("dossier-keyboard-skip")
             page.goto(BASE+"#directory?source=nursing&health=1");ready("directory")
             assert page.get_by_text("14,624 matching source records",exact=True).count()==1
             health=json.loads((ROOT/"web/public-directory/nursing-health.json").read_text())["records"]
@@ -1812,6 +2163,7 @@ try:
                 mixed_compare_url=page.url
                 page.get_by_role("link",name="Open combined facility evidence report",exact=True).click();ready("compare")
                 mixed_report_url=page.url
+                public_nursing_link=page.get_by_role("link",name="Open shareable public report",exact=True).get_attribute("href")
                 assert page.get_by_role("heading",name="Combined facility evidence report",exact=True).count()==1
                 with page.expect_download() as dl:page.get_by_role("button",name="Download combined evidence CSV",exact=True).click()
                 with open(dl.value.path(),newline="",encoding="utf-8") as f:mixed_rows=list(csv.DictReader(f))
@@ -1890,9 +2242,13 @@ try:
                                 capture("hospital-price-transparency-evidence-brief")
                                 evidence=hpt_region.get_by_role("link",name="Open source_ordinal:6806;case_id:1388",exact=True)
                                 evidence.focus();page.keyboard.press("Enter");ready("hpt-enforcement")
-                                assert page.url.endswith("#hpt-enforcement?state=AL&case=1388")
+                                exact_row=next(r for r in hptstates["AL"] if r[0]==6806)
+                                assert exact_row[2]=="1388" and exact_row[13]==[["hospital","AL","010138"]]
+                                assert page.url==BASE+exact_hpt("AL",exact_row)
                                 page.locator('#hpt-enforcement-history[data-ready="true"]').wait_for()
-                                expect(page.locator("#hpt-enforcement-results").get_by_text("6806",exact=True)).to_be_visible()
+                                focused_rows=page.locator("#hpt-enforcement-results tbody tr")
+                                expect(focused_rows).to_have_count(1)
+                                expect(focused_rows.locator("td").first).to_have_text("6806")
                                 page.go_back();ready("hospital-brief");assert page.url==brief_url
                             elif hpt_ccn=="010079":
                                 assert expected["Most recent qualified historical action date"]==("date_not_reported","")
@@ -2012,6 +2368,32 @@ try:
                         shared.get_by_role("link",name="Back to combined evidence report",exact=True).click();shared_ready()
                         assert shared.url==BASE+public_link
                         shared.reload();shared_ready()
+                        for family_context in ("home-health-MI-239074","hospice-AK-021500"):
+                            care=shared.locator("#portfolio-brief-"+family_context)
+                            # The named table and its provider actions are in the same panel.
+                            care.locator("xpath=..").get_by_role("link",name="Open individual home-care evidence brief",exact=True).click()
+                            shared.locator("#content[data-ready=home-care-brief]").wait_for(timeout=30000)
+                            back=shared.get_by_role("link",name="Back to combined evidence report",exact=True)
+                            assert back.get_attribute("href")==public_link
+                            shared.reload()
+                            shared.locator("#content[data-ready=home-care-brief]").wait_for(timeout=30000)
+                            expect(back).to_be_visible()
+                            back.click();shared_ready()
+                            assert shared.url==BASE+public_link
+                        shared.goto(BASE+public_nursing_link);shared_ready()
+                        shared.get_by_role("link",name="Open individual evidence brief",exact=True).click()
+                        shared.locator("#content[data-ready=facility-brief]").wait_for(timeout=30000)
+                        nursing_back=shared.get_by_role("link",name="Back to combined evidence report",exact=True)
+                        assert nursing_back.get_attribute("href")==public_nursing_link
+                        nursing_brief_url=shared.url
+                        shared.goto(nursing_brief_url+"&"+urlencode({"return":public_nursing_link}))
+                        shared.locator("#content[data-ready=facility-brief]").wait_for(timeout=30000)
+                        expect(nursing_back).to_have_count(0)
+                        expect(shared.get_by_role("link",name="Back to provider dossier",exact=True)).to_be_visible()
+                        shared.goto(nursing_brief_url)
+                        shared.locator("#content[data-ready=facility-brief]").wait_for(timeout=30000)
+                        nursing_back.click();shared_ready()
+                        assert shared.url==BASE+public_nursing_link
                         assert shared.evaluate("localStorage.getItem('facilitysignal.public.portfolio.v1')")=="invalid-portfolio-test-sentinel"
                         stale=shared_keys[0][:-1]+("0" if shared_keys[0][-1]!="0" else "1")
                         shared.goto(BASE+"#compare?"+urlencode({"providers":"|".join([stale,*shared_keys[1:]])}))
@@ -2101,14 +2483,59 @@ try:
             pd=json.loads((ROOT/"web/dialysis-home-pd-evidence.json").read_text())["records"]
             assert {r["CCN"] for r in exported}=={k for k,v in pd.items() if v=="reported_yes"}
             assert all(r["Continued home peritoneal dialysis evidence"]=="Reported yes" and r["iQIES period"]=="2026-07-01/2026-09-30" for r in exported)
-            r=next(r for r in json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"] if pd.get(r["ccn"])=="reported_yes")
+            r=next(r for r in json.loads((ROOT/"web/public-directory/dialysis.json").read_text())["records"] if (r["state"],r["ccn"])==("AL","012306") and pd.get(r["ccn"])=="reported_yes")
             page.goto(BASE+"#facility?source=dialysis&state="+r["state"]+"&ccn="+r["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical iQIES dialysis services",exact=True))
             assert section.get_by_text("Continued home peritoneal dialysis",exact=True).count()==1
             assert section.get_by_text("Continued home peritoneal dialysis",exact=True).locator("..").locator("dd").inner_text()=="Reported yes"
+            directory_file=ROOT/"web/public-directory/dialysis.json"
+            base_file=ROOT/"web/dialysis-service-evidence.json"
+            home_file=ROOT/"web/dialysis-home-pd-evidence.json"
+            base_pack=json.loads(base_file.read_text())
+            def exact_dialysis_download(provider, pd_missing=False):
+                button=section.get_by_role("button",name="Download exact iQIES evidence",exact=True)
+                with page.expect_download() as event: button.click()
+                filename="facilitysignal-dialysis-iqies-"+provider["state"]+"-"+provider["ccn"]+".csv"
+                assert event.value.suggested_filename==filename
+                with open(event.value.path(),newline="",encoding="utf-8") as fd: exact_rows=list(csv.DictReader(fd))
+                fields=["dlys_stn_cnt","hmdlys_srvc_sw","prtnl_dlys_srvc_sw","home_trng_sprt_only_srvc_sw","sp_home_trng_sprt_pd_sw"]
+                assert [x["Observation field"] for x in exact_rows]==fields and len(exact_rows)==5
+                ccn=provider["ccn"]
+                for idx,x in enumerate(exact_rows):
+                    field=fields[idx];home=idx==4
+                    status=("unavailable" if pd_missing else pd[ccn]) if home else base_pack["records"][ccn][field]["state"]
+                    value=str(base_pack["records"][ccn][field]["count"]) if status=="reported_count" else {"reported_yes":"yes","reported_no":"no"}.get(status,"")
+                    payload="" if home and pd_missing else hashlib.sha256((home_file if home else base_file).read_bytes()).hexdigest()
+                    assert (x["Provider category"],x["Reported jurisdiction"],x["CCN"],x["Provider"])==("dialysis",provider["state"],ccn,provider["name"])
+                    assert (x["Directory release"],x["Directory SHA-256"])==("2026-10-28",hashlib.sha256(directory_file.read_bytes()).hexdigest())
+                    assert (x["Source period"],x["Source SHA-256"],x["Dictionary SHA-256"],x["Public evidence payload SHA-256"])==(base_pack["period"],base_pack["source_sha256"],base_pack["dictionary_sha256"],payload)
+                    assert (x["Evidence state"],x["Reported value"])==(status,value)
+            assert (r["state"], r["ccn"])==("AL","012306")
+            exact_dialysis_download(r)
+            if width in (390,1440): capture("dialysis-dossier-evidence-export")
             page.route("**/web/dialysis-home-pd-evidence.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("facility")
             assert section.get_by_text("Source unavailable",exact=True).count()==1
+            exact_dialysis_download(r,pd_missing=True)
+            base_pack_refused=None
+            if width in (390,1440):
+                base_bad="**/web/dialysis-service-evidence.json?*"
+                base_intercepts=[]
+                def corrupt_dialysis_base(route):
+                    base_intercepts.append(route.request.url)
+                    route.fulfill(status=200,body="{}")
+                page.route(base_bad,corrupt_dialysis_base)
+                page.reload();ready("facility")
+                refusal=page.get_by_text("Qualified iQIES evidence unavailable; no service value inferred.",exact=True)
+                refusal.wait_for(state="visible")
+                assert base_intercepts
+                assert page.get_by_role("button",name="Download exact iQIES evidence",exact=True).count()==0
+                page.unroute(base_bad)
+                page.reload();ready("facility")
+                assert section.get_by_text("Source unavailable",exact=True).count()==1
+                base_pack_refused=True
+            dialysis_exact_dossier_checks.append({"width":width,"provider":["dialysis","AL","012306"],
+                "exact_csv_rows":5,"directory_and_source_hashes":True,"partial_pd_failure":True,"base_pack_refused":base_pack_refused})
             page.goto(BASE+"#dialysis-services?field=sp_home_trng_sprt_pd_sw&value=reported_yes");ready("error")
             page.unroute("**/web/dialysis-home-pd-evidence.json?*")
             page.reload();ready("dialysis-services")
@@ -2278,6 +2705,56 @@ try:
             page.goto(BASE+"#commercial?context=fire-protection&state=AZ");ready("commercial")
             expected={r["ccn"] for r in nursing_directory if r["state"]=="AZ" and cycle[r["ccn"]] is not None and cycle[r["ccn"]]>0}
             assert page.get_by_role("heading",name=f"{len(expected):,} matching source records",exact=True).count()==1
+            # Classify retained source absence separately from an explicit no/zero.
+            source_facts=lambda: page.locator("section.panel").filter(has=page.get_by_role("heading",name="Criterion coverage before cohort selection",exact=True))
+            def criterion_fact(title,value):
+                fact=source_facts().locator("dl.facts > div").filter(has=page.get_by_text(title,exact=True))
+                expect(fact.locator("dd")).to_have_text(value)
+            az_values=[cycle[r["ccn"]] for r in nursing_directory if r["state"]=="AZ"]
+            criterion_fact("Meets the reported criterion",f"{len(expected):,}")
+            criterion_fact("Reported zero in this cycle",f"{sum(v==0 for v in az_values):,}")
+            criterion_fact("Missing or unknown",f"{sum(v is None for v in az_values):,}")
+            criterion_fact("Criterion source","tbry-pc2d · 2026-10-28")
+            criterion_fact("CMS processing date","2026-10-01")
+            criterion_case={"width":width,"az_fire_matched":len(expected),"az_fire_reported_zero":sum(v==0 for v in az_values),
+                            "az_fire_missing":sum(v is None for v in az_values),"az_dialysis_export_rows":len(actual),
+                            "catalog":"tbry-pc2d","catalog_edition":"2026-10-28","processing_date":"2026-10-01",
+                            "distinct_reported_zero_missing_and_dash":False,"history_and_unavailable_export":False,
+                            "zero_result_jurisdiction_note":False}
+            if width in (390,1440):
+                assert next(r for r in nursing_directory if r["ccn"]=="025039")["state"]=="AK" and cycle["025039"]==0
+                assert next(r for r in nursing_directory if r["ccn"]=="215373")["state"]=="MD" and cycle["215373"] is None
+                page.goto(BASE+"#commercial?context=fire-protection&state=AK&q=025039");ready("commercial")
+                criterion_fact("Reported zero in this cycle","1")
+                criterion_fact("Missing or unknown","0")
+                expect(page.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
+                page.goto(BASE+"#commercial?context=fire-protection&state=MD&q=215373");ready("commercial")
+                criterion_fact("Reported zero in this cycle","0")
+                criterion_fact("Missing or unknown","1")
+                expect(page.get_by_role("heading",name="0 matching source records",exact=True)).to_be_visible()
+                expect(page.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
+                expect(page.get_by_text("No matching source records to group by jurisdiction.",exact=True)).to_be_visible()
+                expect(page.get_by_role("columnheader",name="Reported jurisdiction",exact=True)).to_have_count(0)
+                source_facts().scroll_into_view_if_needed()
+                capture("commercial-criterion-missing")
+                page.go_back();ready("commercial")
+                criterion_fact("Reported zero in this cycle","1")
+                assert "q=025039" in page.url
+                page.go_forward();ready("commercial")
+                criterion_fact("Missing or unknown","1")
+                page.reload();ready("commercial")
+                criterion_fact("Missing or unknown","1")
+                service=json.loads((ROOT/"web/hha-service-evidence.json").read_text())
+                assert service["records"]["AK:027306"]["Nursing Care"]=="dash_marker"
+                page.goto(BASE+"#commercial?context=community-health&state=AK&q=027306");ready("commercial")
+                criterion_fact("Reported no","0")
+                criterion_fact("Missing or unknown","1")
+                criterion_fact("Criterion source","6jpm-sxkc · 2026-10-21")
+                expect(page.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
+                criterion_case["distinct_reported_zero_missing_and_dash"]=True
+                criterion_case["history_and_unavailable_export"]=True
+                criterion_case["zero_result_jurisdiction_note"]=True
+            commercial_criterion_checks.append(criterion_case)
             page.goto(BASE+"#evidence?topic=compliance-research");ready("evidence")
             assert page.get_by_role("heading",name="VA emergency department reporting coverage (OP-22)",exact=True).count()==1
             page.goto(BASE+"#evidence");ready("evidence")
@@ -3514,6 +3991,59 @@ try:
                 assert row["source_key"]=="cms-qcor-emtala" and row["reported_ccn"]==ec and row["reported_state"]==es and row["hospital_exact_finding_key_overlap"]=="yes"
                 assert [row[k] for k in emmanifest["source"]["fields"]]==[csv_value(v) for v in original]
             ed.scroll_into_view_if_needed();capture("emtala-dossier")
+            em_event,em_date=expected_em[0][1:3]
+            em_group=sorted((r for r in expected_em if r[1:3]==[em_event,em_date]),key=lambda r:r[0])
+            em_exact={"ccn":ec,"state":es,"event":em_event,"date":em_date,"edition":emmanifest["source"]["source_sha256"]}
+            em_exact_hash="#emtala-regulatory?"+urlencode(em_exact)
+            em_link=ed.locator("tbody tr").first.get_by_role("link",name=em_event,exact=True)
+            assert em_link.get_attribute("href")==em_exact_hash
+            em_link.click();ready("emtala-regulatory")
+            em_event_panel=page.locator("#emtala-qcor-history[data-ready=exact-event]")
+            expect(em_event_panel.locator("#emtala-exact-event-findings tbody tr")).to_have_count(len(em_group))
+            assert em_event_panel.get_by_text("Do not count them twice",exact=False).count()==1
+            with page.expect_download() as dl:
+                em_event_panel.get_by_role("button",name="Export exact EMTALA event (CSV)",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:
+                em_out=list(csv.DictReader(file))
+            assert len(em_out)==len(em_group)
+            assert all(r["reported_ccn"]==ec and r["reported_state"]==es and r["source_sha256"]==em_exact["edition"] and r["hospital_exact_finding_key_overlap"]=="yes" for r in em_out)
+            assert [[r[k] for k in emmanifest["source"]["fields"]] for r in em_out]==[[csv_value(v) for v in row] for row in em_group]
+            compact_finding_list=em_event_panel.get_by_role("list",name="Exact retained EMTALA finding rows")
+            exact_table=em_event_panel.locator("#emtala-exact-event-findings")
+            compact=width<=800
+            assert compact_finding_list.is_visible() is compact
+            assert exact_table.is_visible() is (not compact)
+            if compact:
+                cards=compact_finding_list.get_by_role("listitem").all()
+                assert len(cards)==len(em_group)
+                for card,source_row in zip(cards,em_group):
+                    expected=["Not reported" if v is None or v=="" else str(v) for v in source_row]
+                    assert card.get_by_role("heading",name="Tag "+expected[4],exact=True).is_visible()
+                    assert card.get_by_text(expected[5],exact=True).first.is_visible()
+                    assert card.locator("dd").all_text_contents()==[expected[j] for j in (0,3,6,7,8)]
+                    assert card.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+                cards[0].scroll_into_view_if_needed()
+                capture("emtala-exact-readable-finding")
+            em_event_panel.scroll_into_view_if_needed();capture("emtala-exact-event")
+            page.reload();ready("emtala-regulatory");em_event_panel.wait_for()
+            if width in (390,1440):
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**em_exact,"date":"1900-01-01"}));ready("emtala-regulatory")
+                expect(page.locator("#emtala-qcor-history[data-ready=missing-event]")).to_be_visible()
+                assert page.get_by_role("button",name="Export exact EMTALA event (CSV)",exact=True).count()==0
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**em_exact,"edition":"0"*64}));ready("error")
+                assert page.get_by_text("Invalid or stale exact EMTALA event link",exact=False).count()==1
+                page.goto(BASE+em_exact_hash+"&event="+em_event);ready("error")
+                assert page.get_by_text("Invalid exact EMTALA event link",exact=False).count()==1
+                reused={**em_exact,"ccn":"050492","state":"CA","event":"5BRF11","date":"2021-11-17"}
+                page.goto(BASE+"#emtala-regulatory?"+urlencode(reused));ready("emtala-regulatory")
+                expect(page.locator("#emtala-exact-event-findings tbody tr")).to_have_count(2)
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**reused,"date":"2018-07-26"}));ready("emtala-regulatory")
+                expect(page.locator("#emtala-qcor-history[data-ready=missing-event]")).to_be_visible()
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**reused,"ccn":"280032","state":"NE","date":"2018-07-26"}));ready("emtala-regulatory")
+                expect(page.locator("#emtala-exact-event-findings tbody tr")).to_have_count(4)
+                page.goto(BASE+"#facility?"+urlencode({"source":ef,"state":es,"ccn":ec}));ready("facility")
+            else:
+                page.go_back();ready("facility")
             timeline=page.locator("#hospital-observation-timeline[data-ready=true]")
             timeline_results=timeline.locator("#hospital-timeline-results")
             timeline.locator('select[name=timeline_source]').select_option("emtala-qcor")
@@ -3521,6 +4051,18 @@ try:
             em_timeline=timeline_export()
             assert sorted(int(x["source_ordinal"]) for x in em_timeline)==sorted(x[0] for x in expected_em)
             assert all(x["source_key"]=="emtala-qcor" and x["overlap_scope"]=="Exact structured finding key also in hospital QCOR" for x in em_timeline)
+            # Timeline routes directly to the exact source group rather than a broad lookup.
+            top_em=em_timeline[0]
+            timeline_context=page.url
+            exact_from_timeline=dict(ccn=ec,state=es,event=top_em["source_reference"],date=top_em["qualified_date"],edition=em_exact["edition"])
+            event_path="#emtala-regulatory?"+urlencode(exact_from_timeline)
+            target=timeline_results.locator("tbody tr").first.get_by_role("link",name="EMTALA QCOR",exact=True)
+            assert target.get_attribute("href")==event_path
+            target.click();ready("emtala-regulatory")
+            expect(page.locator("#emtala-qcor-history[data-ready=exact-event]")).to_be_visible()
+            page.go_back();ready("facility")
+            assert page.url==timeline_context
+            expect(page.locator("#hospital-observation-timeline select[name=timeline_source]")).to_have_value("emtala-qcor")
             ed.get_by_role("button",name="Next",exact=True).click()
             assert ed.locator("tbody tr").first.locator("td").first.inner_text()==str(expected_em[25][0])
             emsec.locator('input[name=emtala_q]').fill("no-such-emtala-fixture-482")
@@ -3563,7 +4105,7 @@ try:
             page.unroute(pattern)
             page.goto(BASE+"#emtala-regulatory?"+urlencode({"state":st,"ccn":"ZZZZZZ"}));ready("emtala-regulatory")
             assert page.locator("#emtala-qcor-history").get_by_text("No matching EMTALA observations",exact=False).count()==1
-            emtala_checks.append({"width":width,"csv_parity":True,"overlap_key_checked":True,"pagination":True,"missing_filter_and_csv":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"empty_state":True,"back_navigation":True})
+            emtala_checks.append({"width":width,"csv_parity":True,"overlap_key_checked":True,"pagination":True,"missing_filter_and_csv":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"empty_state":True,"back_navigation":True,"narrow_finding_cards":width<=800})
             # HPT source-native state/case research, candidate-only dossier and
             # raw date/whitespace parity, from the exact qualified source rows.
             st,single=hptfixtures["single"];family,state,ccn=single[13][0]
@@ -3667,11 +4209,35 @@ try:
             with page.expect_download() as dl:cd.get_by_role("button",name="Export matching notice references",exact=True).click()
             with open(dl.value.path(),newline="",encoding="utf-8") as file:exported=list(csv.DictReader(file))
             assert len(exported)==29
+            cmp_broad_export=exported
             for row,(raw,j,ref) in zip(exported,cmp_refs):
                 assert row["source_id"]=="FS-169" and int(row["source_ordinal"])==raw[0] and int(row["reference_ordinal"])==j
                 assert row["reported_hospital_label"]==raw[1] and row["effective_date"]==raw[2] and int(row["under_review_marker"])==raw[3]
                 assert row["action_date"]==ref[0] and row["reference_state"]==ref[1] and json.loads(row["hpt_action_candidate_ordinals"])==ref[2] and json.loads(row["indirect_directory_candidate"])==ref[3]
             cd.scroll_into_view_if_needed();capture("cmp-notice-lookup")
+            action_links=cd.locator("td:nth-child(8) a")
+            expect(action_links).to_have_count(17)
+            assert dict(zip(action_links.all_text_contents(),action_links.evaluate_all("(xs)=>xs.map(a=>a.getAttribute('href'))")))=={"Action row "+str(o):href for o,href in cmp_exact.items()}
+            notice_action=cd.get_by_role("link",name="Action row 5753",exact=True)
+            if width==390:
+                notice_action.scroll_into_view_if_needed()
+                expect(notice_action).to_be_in_viewport(ratio=0.7)
+                assert notice_action.evaluate("a=>a.closest('.table-scroll').scrollLeft")>0
+                capture("cmp-notice-exact-mobile-link")
+            notice_action.press("Enter");ready("hpt-enforcement")
+            hpt_exact_result=page.locator("#hpt-enforcement-results")
+            exact_result_rows=hpt_exact_result.locator("tbody tr")
+            expect(exact_result_rows).to_have_count(1)
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("5753")
+            expect(exact_result_rows.locator("td").nth(8)).to_have_text("2023-04-19")
+            expect(hpt_exact_result.get_by_text("CMS action row 5753 · CMP Notice",exact=True)).to_be_visible()
+            expect(hpt_exact_result.get_by_text("Qualified action date: 2023-04-19",exact=True)).to_be_visible()
+            page.evaluate("history.back()")
+            expect(notice_action).to_have_attribute("href",cmp_exact[5753])
+            page.evaluate("history.forward()")
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("5753")
+            page.evaluate("history.back()")
+            expect(notice_action).to_be_visible()
             cmp.locator('select[name=cmp_link]').select_option("none")
             cmp.get_by_role("button",name="Apply notice filters").click()
             assert cd.locator("tbody tr").count()==12
@@ -3685,6 +4251,44 @@ try:
             cmp.scroll_into_view_if_needed();capture("cmp-notice-dossier")
             cmp.locator("#cmp-notice-results .table-scroll").scroll_into_view_if_needed();capture("cmp-notice-dossier-result")
             assert cmp.get_by_role("link",name="Search all historical notice references",exact=True).count()==1
+            # Exact reference links retain the source edition and the two independent action dates.
+            cmp.get_by_role("link",name="Open exact reference 22.1",exact=True).click()
+            ready("cmp-notice")
+            exact_cmp=page.locator("#cmp-exact-reference")
+            exact_cmp.wait_for(timeout=20000)
+            assert exact_cmp.get_by_role("link",name="Open indirect directory candidate",exact=True).count()==1
+            page.go_back(wait_until="domcontentloaded");ready("facility")
+            page.locator("#cmp-notice-history[data-ready=true]").wait_for(timeout=20000)
+            page.goto(BASE+"#cmp-notice");ready("cmp-notice")
+            cmp=page.locator("#cmp-notice-history[data-ready=true]");cmp.wait_for(timeout=20000)
+            ref_pin=json.loads(cmp_raw)["source_sha256"]
+            ref2="#cmp-notice?"+urlencode({"row":28,"ref":2,"edition":ref_pin})
+            ref1="#cmp-notice?"+urlencode({"row":28,"ref":1,"edition":ref_pin})
+            ref_link=cmp.get_by_role("link",name="Open exact reference 28.2",exact=True)
+            assert ref_link.get_attribute("href")==ref2
+            ref_link.click()
+            exact_cmp.wait_for(timeout=20000)
+            assert exact_cmp.get_by_text("2026-06-03",exact=True).count()==1
+            assert exact_cmp.get_by_text("No exact action candidate",exact=True).count()==1
+            assert exact_cmp.get_by_role("link",name="Open indirect directory candidate",exact=True).count()==0
+            with page.expect_download() as dl:
+                exact_cmp.get_by_role("button",name="Export this exact notice reference",exact=True).click()
+            assert dl.value.suggested_filename=="facilitysignal-cmp-notice-28-2.csv"
+            with open(dl.value.path(),newline="",encoding="utf-8") as file: one=list(csv.DictReader(file))
+            assert one==[row for row in cmp_broad_export if row["source_ordinal"]=="28" and row["reference_ordinal"]=="2"]
+            exact_cmp.scroll_into_view_if_needed();capture("cmp-notice-exact-reference-28-2")
+            exact_cmp.get_by_role("link",name="Other reference: 2026-02-04",exact=True).click()
+            exact_cmp.get_by_text("2026-02-04",exact=True).wait_for(timeout=20000)
+            assert page.url.endswith(ref1)
+            page.go_back(wait_until="domcontentloaded");page.reload(wait_until="domcontentloaded");ready("cmp-notice")
+            exact_cmp.get_by_text("2026-06-03",exact=True).wait_for(timeout=20000)
+            wrong=[ref2.replace(ref_pin,"0"*64),ref2.replace("row=28","row=9"),ref2+"&ref=1"]
+            for invalid in wrong:
+                page.goto(BASE+invalid);ready("cmp-notice")
+                refused=page.locator("#cmp-notice-history[data-ready=error]")
+                refused.get_by_role("heading",name="Exact CMP reference unavailable",exact=True).wait_for(timeout=20000)
+                assert page.locator("#cmp-exact-reference,#cmp-notice-results").count()==0
+                assert refused.get_by_role("button",name="Export this exact notice reference",exact=True).count()==0
             page.goto(BASE+"#cmp-notice");ready("cmp-notice")
             pattern="**/web/cms-cmp-notice-index/shards/notices.json?*"
             page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
@@ -3692,7 +4296,49 @@ try:
             assert page.locator("#cmp-notice-history[data-ready=error]").count()==1
             assert page.locator("#cmp-notice-results").count()==0
             page.unroute(pattern)
-            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True})
+            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,"exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True})
+            # A source pointer from the actual dated hospital brief selects just its historical row.
+            brief_hash="#hospital-brief?"+urlencode({"source":"hospital","state":"AL","ccn":"014014"})
+            page.goto(BASE+brief_hash);ready("hospital-brief")
+            hpt_brief_pointer=page.get_by_role("row",name="Most recent qualified historical action date",exact=False).get_by_role("link")
+            expect(hpt_brief_pointer).to_have_attribute("href",hpt_brief_exact)
+            hpt_brief_pointer.press("Enter");ready("hpt-enforcement")
+            expect(exact_result_rows).to_have_count(1)
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("9158")
+            expect(exact_result_rows.locator("td").nth(8)).to_have_text("2026-06-23")
+            with page.expect_download() as dl:hpt_exact_result.get_by_role("button",name="Export matching enforcement actions").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as fh:exact_csv=list(csv.DictReader(fh))
+            assert len(exact_csv)==1 and exact_csv[0]["source_id"]=="FS-169" and exact_csv[0]["source_sha256"]==hpt_exact_edition
+            assert [exact_csv[0][k] for k in hptmanifest["source"]["fields"][:-1]]==[csv_value(v) for v in hpt_brief_action[:-1]]
+            assert json.loads(exact_csv[0]["directory_candidates"])==hpt_brief_action[-1]
+            hpt_exact_result.scroll_into_view_if_needed()
+            expect(hpt_exact_result.get_by_text("CMS action row 9158 · Closure Notice",exact=True)).to_be_in_viewport(ratio=0.95)
+            expect(hpt_exact_result.get_by_text("Qualified action date: 2026-06-23",exact=True)).to_be_in_viewport(ratio=0.95)
+            capture("hpt-exact-action")
+            page.reload();ready("hpt-enforcement")
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("9158")
+            page.get_by_role("link",name="View all actions for this investigation").click()
+            expect(exact_result_rows).to_have_count(3)
+            assert exact_result_rows.locator("td:first-child").all_text_contents()==[str(r[0]) for r in hpt_brief_case]
+            assert hpt_exact_result.get_by_text("Qualified action date: 2026-06-23",exact=True).count()==0
+            undated_action=next(r for r in hpt_brief_case if r[0]==2806)
+            assert undated_action[7:12]==["Warning Notice","2/4/2026","Warning Notice",None,"ambiguous"]
+            page.goto(BASE+exact_hpt("AL",undated_action));ready("hpt-enforcement")
+            expect(exact_result_rows).to_have_count(1)
+            expect(hpt_exact_result.get_by_text("CMS action row 2806 · Warning Notice",exact=True)).to_be_visible()
+            expect(hpt_exact_result.get_by_text("No qualified action date. Reported: 2/4/2026",exact=True)).to_be_visible()
+            expect(exact_result_rows.locator("td").nth(8)).to_have_text("Not normalized")
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":"AL","ccn":"014014","timeline_source":"hpt-enforcement"}));ready("facility")
+            expect(page.locator("#hospital-timeline-results a[href='"+hpt_brief_exact+"']")).to_be_visible()
+            wrong_links=(hpt_brief_exact.replace("case=6938","case=6937"),hpt_brief_exact.replace(hpt_exact_edition,"0"*64),hpt_brief_exact+"&ordinal=9158")
+            for href in wrong_links:
+                page.goto(BASE+href)
+                expect(page.get_by_text("No broader lookup was substituted.",exact=False)).to_be_visible()
+                assert exact_result_rows.count()==0
+                assert page.get_by_role("button",name="Export matching enforcement actions").count()==0
+            hpt_exact_checks.append({"width":width,"notice_exact_links":17,"notice_original_no_match":12,"notice_history_roundtrip":True,
+                                     "brief_exact_row":9158,"exact_csv_rows":1,"unchanged_broad_case_count":3,
+                                     "timeline_exact_link":True,"wrong_link_no_broad_fallback":len(wrong_links)})
             # Ten source-specific QCOR namespaces; no fabricated state or tag detail.
             for sid,(ecc,esh,erec) in extfixtures.items():
                 esrc=extmanifest["sources"][sid]
@@ -3717,6 +4363,88 @@ try:
                     assert esec.get_by_text("One same-family CCN-only candidate; original source state unavailable",exact=True).count()==1
                     assert esec.locator("#extension-qcor-results tbody tr").count()==min(25,len(erec["rows"]))
                 extension_qcor_checks.append({"width":width,"source_id":sid,"rows":len(erec["rows"]),"csv_parity":True,"source_state_not_inferred":True})
+            # Exact group navigation cannot substitute the same event/date at another CCN.
+            icevent,icdate="HWLQ11","2025-07-30"
+            for iccn,expected_size in (("10G087",3),("45H307",1)):
+                bucket="FS-031-"+str(sum(iccn.encode("ascii"))%32).zfill(2)
+                ib=(ROOT/"web/cms-qcor-extension/shards"/(bucket+".json")).read_bytes()
+                assert hashlib.sha256(ib).hexdigest()==extmanifest["shards"][bucket]["sha256"]
+                original=[r for r in json.loads(ib)["records"][iccn]["rows"] if r[1:3]==[icevent,icdate]]
+                assert len(original)==expected_size
+                q={"sid":"FS-031","ccn":iccn}
+                icbase=BASE+"#additional-regulatory?"+urlencode(q)
+                page.goto(icbase);ready("additional-regulatory")
+                psec=page.locator("#extension-qcor-history[data-ready=true]")
+                psec.locator('input[name=ext_q]').fill(icevent)
+                psec.get_by_role("button",name="Apply QCOR filters").click()
+                psec.get_by_role("link",name="Open reported ICF-IID event "+icevent+" for "+icdate,exact=True).first.press("Enter")
+                ready("additional-regulatory")
+                exact=page.locator("#extension-qcor-history[data-ready=true]")
+                expect(exact.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+                assert exact.locator("tbody tr").count()==expected_size
+                group_table=exact.locator(".icf-exact-rows .table-scroll")
+                # Read DOM before the role assertion, to distinguish a missing wrapper, hidden header, and a broken accessible name.
+                sizing=exact.evaluate("""sec=>{
+                  const box=sec.querySelector('.icf-exact-rows .table-scroll');
+                  return {script:[...document.scripts].map(s=>s.getAttribute('src')).find(s=>s?.startsWith("product.js")),
+                    width:document.documentElement.clientWidth, box:box&&[box.clientWidth,box.scrollWidth],
+                    headers:box?[...box.querySelectorAll('thead th')].map(th=>[th.textContent,th.scope,getComputedStyle(th).display]):[]};
+                }""")
+                print("ICF_EXACT_TABLE_LAYOUT "+json.dumps({"requested_width":width,"source_id":iccn,**sizing}),flush=True)
+                if width in (390,1440) and iccn=="10G087":
+                    page.screenshot(path=str(OUT/f"{width}-icf-exact-survey-layout-diagnostic.png"),full_page=True)
+                assert sizing["script"]=="product.js?v="+HASHES["product.js"][:16],sizing
+                assert sizing["box"] and len(sizing["headers"])==4 and all(h[1]=="col" for h in sizing["headers"]),sizing
+                visible=[h[0] for h in sizing["headers"] if h[2]!="none"]
+                expected_headers=["Source row","Retained row kind"] if width<=550 else ["Source row","Survey event ID","Survey date","Retained row kind"]
+                assert visible==expected_headers,sizing
+                accessible=group_table.get_by_role("table",name="Retained survey rows",exact=True)
+                for header in expected_headers:
+                    expect(accessible.get_by_role("columnheader",name=header,exact=True)).to_be_visible()
+                if width<=550:
+                    assert sizing["box"][1] <= sizing["box"][0]+1,sizing
+                    expect(exact.locator(".facts").get_by_text(icdate,exact=True)).to_be_visible()
+                    expect(exact.locator(".facts").get_by_text(icevent,exact=True)).to_be_visible()
+                assert "/product/#additional-regulatory?" in page.url
+                with page.expect_download() as dl:
+                    exact.get_by_role("button",name="Export this exact ICF-IID survey group",exact=True).click()
+                assert dl.value.suggested_filename==f"facilitysignal-FS-031-{iccn}-{icdate}-row-{original[0][0]}-survey.csv"
+                with open(dl.value.path(),newline="",encoding="utf-8") as file:icexport=list(csv.DictReader(file))
+                assert [list(r) for r in icexport]==[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",*extmanifest["sources"]["FS-031"]["fields"]]]*expected_size
+                assert all([r["source_id"],r["source_sha256"],r["source_ccn"],r["source_state"]]==["FS-031",extmanifest["sources"]["FS-031"]["source_sha256"],iccn,""] for r in icexport)
+                assert [[r[f] for f in extmanifest["sources"]["FS-031"]["fields"]] for r in icexport]==[list(map(str,r)) for r in original]
+                if iccn=="10G087":
+                    page.reload();ready("additional-regulatory")
+                    assert page.locator("#extension-qcor-history tbody tr").count()==3
+                    if width in (390,1440):
+                        exact.scroll_into_view_if_needed();capture("icf-reduced-exact-group")
+                    exact.get_by_role("link",name="Back to retained ICF-IID source records",exact=True).click()
+                    ready("additional-regulatory")
+                    expect(page.locator("#extension-qcor-results")).to_be_visible()
+                    page.go_back();ready("additional-regulatory")
+                    expect(page.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+            valid={"sid":"FS-031","ccn":"10G087","event":icevent,"date":icdate,"edition":extmanifest["sources"]["FS-031"]["source_sha256"]}
+            url=BASE+"#additional-regulatory?"+urlencode(valid)
+            page.goto(url+"&event="+icevent);ready("additional-regulatory")
+            expect(page.get_by_text("No substitute record was opened.",exact=False)).to_be_visible()
+            assert not page.get_by_role("button",name="Export this exact ICF-IID survey group").count()
+            page.goto(BASE+"#additional-regulatory?"+urlencode({**valid,"date":"2025-07-29"}));ready("additional-regulatory")
+            expect(page.get_by_text("No other record was substituted.",exact=False)).to_be_visible()
+            assert not page.get_by_role("button",name="Export this exact ICF-IID survey group").count()
+            # Exact contiguous source ordinals disambiguate two event downloads at the same CCN/date.
+            if width in (390,1440):
+                for same_event,first_row,count in (("ILEK11",44,2),("ILEK21",46,5)):
+                    loc={**valid,"ccn":"01G011","event":same_event,"date":"2023-07-13"}
+                    page.goto(BASE+"#additional-regulatory?"+urlencode(loc));ready("additional-regulatory")
+                    other=page.locator("#extension-qcor-history[data-ready=true]")
+                    expect(other.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+                    with page.expect_download() as event_download:
+                        other.get_by_role("button",name="Export this exact ICF-IID survey group").click()
+                    assert event_download.value.suggested_filename==f"facilitysignal-FS-031-01G011-2023-07-13-row-{first_row}-survey.csv"
+                    with open(event_download.value.path(),newline="",encoding="utf-8") as file:
+                        event_rows=list(csv.DictReader(file))
+                    assert [(x["source_ordinal"],x["survey_event_id"]) for x in event_rows]==[(str(r),same_event) for r in range(first_row,first_row+count)]
+            next(x for x in reversed(extension_qcor_checks) if x["width"]==width and x["source_id"]=="FS-031").update(exact_group_checked=True,exact_group_visible_columns=2 if width<=550 else 4,exact_group_mobile_no_scroll=width<=550)
             ecc,esh,erec=extfixtures["FS-032"]
             page.goto(BASE+"#additional-regulatory?"+urlencode({"sid":"FS-032","ccn":ecc}));ready("additional-regulatory")
             pattern="**/web/cms-qcor-extension/shards/"+esh+".json?*"
@@ -3725,6 +4453,48 @@ try:
             assert page.locator("#extension-qcor-history[data-ready=error]").count()==1
             assert page.locator("#extension-qcor-history tbody tr").count()==0
             page.unroute(pattern)
+            # Exact historical ASC source evidence, not cross-program identity or a broad-date lookup.
+            page.goto(BASE+ase_broad);ready("additional-regulatory")
+            directory_rows=page.locator("#extension-qcor-results tbody tr")
+            assert directory_rows.count()==16
+            shown=page.locator("#extension-qcor-results").get_by_role("link",name=asc_event_name,exact=True)
+            expect(shown).to_have_count(5)
+            expect(shown.first).to_have_attribute("href",ase_exact)
+            shown.first.press("Enter");ready("additional-regulatory")
+            ase_panel=page.locator("#asc-survey-event[data-ready=true]")
+            ase_table=ase_panel.locator("#asc-survey-event-rows")
+            expect(ase_table.locator("tbody tr")).to_have_count(5)
+            assert ase_table.locator("td:first-child").all_text_contents()==[str(r[0]) for r in ase_expected]
+            assert ase_table.locator("td:nth-child(2)").all_text_contents()==[asc_event_name]*5
+            assert ase_table.locator("td:nth-child(3)").all_text_contents()==[asc_event_date]*5
+            assert ase_panel.get_by_text("No applicable directory family; source-native only",exact=True).count()==1
+            assert ase_panel.locator("a[href^='#facility']").count()==0
+            with page.expect_download() as dl:
+                ase_panel.get_by_role("button",name="Export this exact ASC survey event",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as fh:ase_export=list(csv.DictReader(fh))
+            assert len(ase_export)==5
+            for export,original in zip(ase_export,ase_expected):
+                assert export["source_ccn"]==asc_event_ccn and not export["source_state"] and export["source_sha256"]==asc_event_edition
+                assert [export[k] for k in extmanifest["sources"]["FS-025"]["fields"]]==[csv_value(v) for v in original]
+            ase_table.scroll_into_view_if_needed();capture("extension-asc-exact-survey-event")
+            page.reload();ready("additional-regulatory")
+            expect(ase_table.locator("tbody tr")).to_have_count(5)
+            page.evaluate("history.back()")
+            expect(directory_rows).to_have_count(16)
+            page.evaluate("history.forward()")
+            expect(ase_table.locator("tbody tr")).to_have_count(5)
+            ase_panel.get_by_role("link",name="Return to ASC source records",exact=True).click()
+            expect(directory_rows).to_have_count(16)
+            page.locator("#extension-qcor-results").get_by_role("link",name=asc_event_other,exact=True).first.click()
+            expect(ase_table.locator("tbody tr")).to_have_count(7)
+            assert ase_table.locator("td:first-child").all_text_contents()==[str(r[0]) for r in ase_other]
+            for bad in (ase_exact.replace(asc_event_edition,"0"*64),ase_exact.replace(asc_event_date,"2026-02-12"),
+                        ase_exact+"&asc_event="+asc_event_name,ase_exact.replace(asc_event_ccn,"01C9999999")):
+                page.goto(BASE+bad);ready("additional-regulatory")
+                expect(page.locator("#asc-survey-event[data-ready=invalid]")).to_be_visible()
+                assert page.locator("#asc-survey-event-rows").count()==0
+                assert page.get_by_role("button",name="Export this exact ASC survey event",exact=True).count()==0
+            asc_event_checks.append({"width":width,"exact_rows":5,"same_date_sibling_rows":7,"broad_rows":16,"exact_csv":True,"invalid_ref_controls":4,"source_only":True,"history_and_reload":True})
             # Reconcile native certification records and all seven dossier categories.
             for registry,(key,shard,rec) in certfixtures.items():
                 page.goto(BASE+"#certification-registry?"+urlencode({"registry":registry,"key":key}));ready("certification-registry")
@@ -4378,13 +5148,61 @@ try:
                     page.goto(bad);ready("cah-regulatory")
                     assert page.locator("#cah-history[data-ready=invalid]").count()==1
                     assert page.locator("#cah-results").count()==0
+            repeat_anchor=dict(state="AZ",ccn="031300",event="T30011",date="2025-04-30",edition=cahmanifest["source"]["source_sha256"])
+            repeat_url=BASE+"#cah-regulatory?"+urlencode(repeat_anchor)
+            page.goto(repeat_url);ready("cah-regulatory")
+            repeat=page.locator("#cah-earlier-tag-history")
+            page.evaluate("history.replaceState({...history.state,otherFacilitySignalState:'preserved'}, '')")
+            previous_entries=page.evaluate("history.length")
+            repeat.get_by_label("Tag and tag type in this survey group").select_option(label="C0962 · standard")
+            assert page.url==repeat_url and page.evaluate("history.length")==previous_entries
+            assert page.evaluate("history.state.otherFacilitySignalState")=="preserved"
+            assert repeat.locator("tbody a").all_text_contents()==["STNE11","93JH11","QAEB11"]
+            history_viewport=repeat.locator(".table-scroll").evaluate("(el) => ({inner: el.clientWidth, content: el.scrollWidth, page: document.documentElement.scrollWidth})")
+            assert 0 < history_viewport["inner"] <= width and history_viewport["page"] <= width + 1, history_viewport
+            if width==390:
+                assert history_viewport["content"] > history_viewport["inner"], history_viewport
+            earlier=[x for x in cahrows if (x[4],x[1],x[8],x[9],x[11])==("AZ","031300","C0962","standard","nonmemo_tag") and x[3] < repeat_anchor["date"]]
+            earlier.sort(key=lambda x:x[2]);earlier.sort(key=lambda x:x[3],reverse=True)
+            assert [x[0] for x in earlier]==[740,751,767]
+            assert [(x[2],x[3]) for x in earlier]==[("STNE11","2023-02-03"),("93JH11","2022-01-11"),("QAEB11","2022-01-11")]
+            assert repeat.locator("tbody a").evaluate_all("(links) => links.map(a => a.href)")==[
+                BASE+"#cah-regulatory?"+urlencode({**repeat_anchor,"event":x[2],"date":x[3]}) for x in earlier]
+            with page.expect_download() as dh:repeat.get_by_role("button",name="Export earlier matching CAH rows",exact=True).click()
+            with open(dh.value.path(),newline="",encoding="utf-8") as f:
+                reader=csv.reader(f)
+                assert next(reader)==["source_id","source_sha256","source_capture","anchor_event","anchor_reported_date",*cahmanifest["source"]["fields"]]
+                assert list(reader)==[["FS-023",repeat_anchor["edition"],cahmanifest["source"]["source_capture"],"T30011","2025-04-30",*["" if v is None else str(v) for v in x]] for x in earlier]
+            repeat.locator(".table-scroll").scroll_into_view_if_needed();capture("cah-earlier-tag-history")
+            repeat.get_by_role("link",name="STNE11",exact=True).press("Enter");ready("cah-regulatory")
+            assert page.url==BASE+"#cah-regulatory?"+urlencode({**repeat_anchor,"event":"STNE11","date":"2023-02-03"})
+            page.go_back();ready("cah-regulatory");assert page.url==repeat_url
+            assert repeat.locator("select option:checked").inner_text()=="C0962 · standard"
+            assert repeat.locator("tbody a").all_text_contents()==["STNE11","93JH11","QAEB11"]
+            page.go_forward();ready("cah-regulatory")
+            assert page.url==BASE+"#cah-regulatory?"+urlencode({**repeat_anchor,"event":"STNE11","date":"2023-02-03"})
+            page.go_back();ready("cah-regulatory");assert page.url==repeat_url
+            assert repeat.locator("select option:checked").inner_text()=="C0962 · standard"
+            page.reload();ready("cah-regulatory")
+            assert page.url==repeat_url and repeat.locator("select option:checked").inner_text()=="C0962 · standard"
+            with page.expect_download() as returned:repeat.get_by_role("button",name="Export earlier matching CAH rows",exact=True).click()
+            assert Path(returned.value.path()).read_bytes()==Path(dh.value.path()).read_bytes()
+            page.goto(BASE+"#cah-regulatory?"+urlencode({**repeat_anchor,"event":"93JH11","date":"2022-01-11"}));ready("cah-regulatory")
+            assert repeat.locator("select option:checked").inner_text()=="E0007 · standard"
+            assert page.url!=repeat_url
+            page.goto(repeat_url);ready("cah-regulatory")
+            repeat.get_by_label("Tag and tag type in this survey group").select_option(label="C0884 · standard")
+            page.reload();ready("cah-regulatory")
+            assert repeat.locator("select option:checked").inner_text()=="C0884 · standard"
+            assert repeat.get_by_text("No earlier observation for the selected tag and type is retained. This is not an all-clear.",exact=True).count()==1
+            assert repeat.get_by_role("button",name="Export earlier matching CAH rows",exact=True).count()==0
             page.goto(BASE+"#cah-regulatory?state="+st);ready("cah-regulatory")
             pattern="**/web/cms-qcor-cah/shards/"+st+".json?*"
             page.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("cah-regulatory")
             assert page.locator("#cah-history[data-ready=error]").count()==1 and page.locator("#cah-results").count()==0
             page.unroute(pattern)
-            cah_checks.append({"width":width,"state_csv_parity":True,"type_tag_date_export":True,"exact_dossier":True,"unmatched_and_unknown":True,"empty_and_invalid_date":True,"corrupt_shard_rejected":True,"national_export":width==1440})
+            cah_checks.append({"width":width,"state_csv_parity":True,"type_tag_date_export":True,"exact_dossier":True,"unmatched_and_unknown":True,"empty_and_invalid_date":True,"corrupt_shard_rejected":True,"national_export":width==1440,"earlier_match_history":{"anchor":"T30011","source_ordinals":[x[0] for x in earlier],"distinct_prior_events":["STNE11","93JH11","QAEB11"],"exact_csv_and_keyboard_back":True,"selection_forward_reload_and_export":True,"selection_survey_scope_and_no_match":True,"widths":history_viewport}})
 
             if width in (390,1440):
                 # Exercise exact cross-program survey comparison from the existing 2–4 saved records.
@@ -4955,6 +5773,7 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
+    if mount:mount.cleanup()
