@@ -2123,7 +2123,7 @@ function medicalWaterHistory(d,p){
 async function federalResearch(p,signal,epoch){
  let d;
  try{
-  d=await exact("federal-context/summary.json",federalContextPin,signal,6090);
+  d=await exact("federal-context/summary.json",federalContextPin,signal,6091);
   need(d.version===1&&d.water.quarter==="2026Q3"&&d.markets.va.total===4325&&d.markets.hhs.total===161,"Mismatched edition");
  }catch(e){signal.throwIfAborted();if(epoch===serial)app.append(panel("Federal evidence unavailable",node("p","notice","The national summary could not be verified. No partial counts are shown.")));return}
  if(epoch!==serial||signal.aborted)return;
