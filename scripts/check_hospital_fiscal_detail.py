@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright, expect
 from scripts import check_hospital_property as original
 from scripts import check_hospital_property_fixture as prior_fixture
 from scripts import hospital_detail_admission as release
-from scripts.check_nursing_review import read
+from scripts.check_nursing_review import read, address_view
 
 runtime = original.runtime
 hp = release.hp
@@ -223,6 +223,8 @@ def run(root, out, fixture):
             for w in (390,1440) if fixture else runtime.WIDTHS:
                 for query in ("","?utm_source=chatgpt.com"):
                     inspect(browser,base,w,out,data,pins,{r[0][0]:r for r in originals},query)
+                    if fixture and not query:
+                        address_view(browser,w,base,None,query)
             if root:
                 page = browser.new_page()
                 page.route("**/cms-hospital-fiscal-detail/statement.json*",lambda r:r.fulfill(status=200,body="{}"))

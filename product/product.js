@@ -1464,7 +1464,101 @@ async function systemResearch(p,signal,epoch){
  app.append(results);
 }
 
+const addressLimit="The street line, city, state and five-digit ZIP agree after ignoring case and extra spaces. Unit numbers and punctuation must match. Source dates vary. This does not verify a shared building, parcel, owner or operator.";
+function addressKey(r){
+ const [street,city,state,zip]=[r.address,r.city,r.state,r.zip].map(v=>String(v??"").trim().toUpperCase().replace(/\s+/g," "));
+ if(!city||!state||!/^\d{5}$/.test(zip)||zip==="00000"||!/^\d/.test(street)||!/[A-Z]/.test(street)||
+    /\b(?:P\.?\s*O\.?|POST OFFICE)\s*BOX\b|\bRR\s*[0-9]|\bRURAL ROUTE/.test(street))return null;
+ return JSON.stringify([street,city,state,zip])
+}
+function reportedAddressGroups(rows){
+ const groups=new Map(),seen=new Set();let skipped=0;
+ for(const r of rows){
+  need(!seen.has(key(r)),"Duplicate provider record");seen.add(key(r));
+  const k=addressKey(r);if(!k){skipped++;continue}
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(r)
+ }
+ const shared=[];
+ for(const list of groups.values()){
+  if(list.length<2)continue;
+  list.sort((a,b)=>key(a).localeCompare(key(b)));
+  shared.push(list)
+ }
+ shared.sort(([a],[b])=>a.state.localeCompare(b.state)||a.city.localeCompare(b.city)||a.address.localeCompare(b.address)||key(a).localeCompare(key(b)));
+ return {shared,skipped}
+}
+function addressMatches(groups,{q="",state="",category="",other=""}){
+ const term=q.trim().toUpperCase();
+ return groups.filter(group=>(!state||group[0].state===state)&&
+  (!category||group.some(r=>r.source===category))&&(!other||group.some(r=>r.source===other))&&
+  (!term||group.some(r=>r.ccn===term||[r.address,r.city,r.zip,r.name].some(v=>String(v).toUpperCase().includes(term)))))
+}
+function sharedAddressRoute(r){
+ return route("commercial",{context:"reported-addresses",source:r.source,state:r.state,ccn:r.ccn})
+}
+function addressExport(groups){
+ return [["group_reference","matching_records","category","ccn","provider","address","city","state","zip","directory_edition","directory_sha256","facility_url","address_review_url","limits"],
+ ...groups.flatMap(group=>group.map(r=>[key(group[0]),group.length,r.source,r.ccn,r.name,r.address,r.city,r.state,r.zip,r.release,sourcePins[r.source][3],
+  new URL(route("facility",{source:r.source,state:r.state,ccn:r.ccn}),location.href).href,new URL(sharedAddressRoute(group[0]),location.href).href,addressLimit]))]
+}
+async function addressResearch(p,signal,epoch){
+ const state=p.state||"",q=(p.q||"").trim(),category=p.category||"",other=p.other||"",direct=Object.hasOwn(p,"ccn")||Object.hasOwn(p,"source");
+ const allowed=direct?["context","state","source","ccn"]:["context","state","q","category","other","page"];
+ const params=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
+ need(Object.keys(p).every(k=>allowed.includes(k))&&allowed.every(k=>params.getAll(k).length<=1)&&
+  (!state||baseline.manifest.jurisdictions.includes(state))&&(!category||keys.includes(category))&&(!other||keys.includes(other))&&
+  (!other||category!==other)&&q.length<=100&&(!p.page||/^[1-9][0-9]{0,3}$/.test(p.page))&&
+  (!direct||keys.includes(p.source)&&state&&/^[A-Z0-9]{6}$/.test(p.ccn||"")),"Select valid provider categories and an exact address reference.");
+ app.append(pagehead("Commercial research / reported addresses","Shared reported addresses","Review separate CMS provider records that list the same address. "+addressLimit));
+ if(!direct){
+  const form=add(node("form","search-form"),add(node("div","filterbar"),field("Address, city, ZIP, provider or exact CCN","q",q),field("Reported jurisdiction","state",state,stateOpts()),node("button",null,"Find addresses")),
+   add(node("div","advanced-grid"),field("Include category","category",category,srcOpts()),field("Also include category","other",other,srcOpts())),
+   node("p","small","Choose two different categories to find addresses with both. Results keep every matching provider record at each address."));
+  form.addEventListener("submit",e=>{
+   e.preventDefault();const values=Object.fromEntries(new FormData(form));
+   if(values.other&&values.category===values.other){feedback.textContent="Choose two different categories or clear one.";return}
+   set("commercial",{context:"reported-addresses",...values})
+  });
+  const feedback=node("p","small");feedback.setAttribute("role","status");
+  app.append(panel("Find matching records",form,feedback,link("Reset address filters",route("commercial",{context:"reported-addresses"}))))
+ }
+ const all=link("Review all shared addresses",route("commercial",{context:"reported-addresses",state}),"button secondary");
+ const back=link("Back to commercial research",route("commercial",{state}),"button secondary");
+ let records;
+ try{records=(await Promise.all(keys.map(k=>directory(k,signal)))).flat();need(records.length===48004,"Directory coverage")}
+ catch(e){signal.throwIfAborted();if(epoch===serial)app.append(panel("Address review unavailable",node("p","notice","The seven source directories could not all be verified. No partial matches are shown."),back));return}
+ if(epoch!==serial||signal.aborted)return;
+ const {shared,skipped}=reportedAddressGroups(records);
+ let groups;
+ if(direct){
+  const anchor=records.find(r=>r.source===p.source&&r.state===state&&r.ccn===p.ccn);
+  need(anchor,"The requested provider record could not be verified.");
+  groups=shared.filter(list=>list.includes(anchor));
+  const ret=link("Open source record",route("facility",{source:p.source,state,ccn:p.ccn}),"button secondary");
+  app.append(panel(anchor.name,node("p","small",[anchor.address,anchor.city,state,anchor.zip].filter(Boolean).join(", ")),add(controls(),ret,all)));
+  if(!groups.length){app.append(panel("No shared address shown",node("p","notice",addressKey(anchor)?"No second record met the exact address rule. Variations in spelling or unit numbers may prevent a match.":"The reported address is outside the street and ZIP rules. No association was made.")));return}
+ }else groups=addressMatches(shared,{q,state,category,other});
+ const size=10,pages=Math.max(1,Math.ceil(groups.length/size)),page=Math.min(pages,Number(p.page||1)),subset=groups.slice((page-1)*size,page*size);
+ const total=groups.reduce((s,list)=>s+list.length,0);
+ const summary=panel("Address review",facts([["Matching addresses",n(groups.length)],["Provider records",n(total)],["Multiple categories",n(groups.filter(g=>new Set(g.map(r=>r.source)).size>1).length)]]),
+  node("p","small","National coverage across seven CMS directories. "+n(skipped)+" of "+n(records.length)+" records fall outside the matching rules, which require a numbered street, city, state and ZIP and exclude identified postal boxes and rural routes."),
+  add(controls(),groups.length?button("Export matching addresses CSV",()=>csv("facilitysignal-addresses.csv",addressExport(groups))):null,link("Open portfolio","#portfolio","button secondary"),back));
+ if(!groups.length)summary.append(node("p","notice","No shared address matched these filters."));
+ app.append(summary);
+ for(const [i,group] of subset.entries()){
+  const first=group[0],title=[first.address,first.city,first.state,first.zip].join(", ");
+  const status=node("p","small");status.setAttribute("role","status");
+  const save=button("Save these providers",()=>{try{status.textContent=n(saveRows(group))+" new provider records saved."}catch(e){status.textContent=e.message}});
+  const rows=group.map(r=>[providerLink(r),sourceLabel(r.source),[r.address,r.city,r.state,r.zip].join(", "),r.release,
+   ["hospital","nursing"].includes(r.source)?link("Research reports",route("historical-reports",{source:r.source,state:r.state,ccn:r.ccn})):"See dossier"]);
+  app.append(panel(title,namedTable("reported-address-"+i,title,["Provider and CCN","CMS category","Reported address","Edition","Cost reports"],rows),
+   add(controls(),save,direct?null:link("Open address",sharedAddressRoute(first),"button secondary")),status))
+ }
+ if(pages>1)app.append(add(node("div","pager"),page>1?link("Previous",route("commercial",{...p,page:page-1}),"button secondary"):null,node("span","page-count","Page "+page+" of "+pages),page<pages?link("Next",route("commercial",{...p,page:page+1}),"button secondary"):null))
+}
 async function commercialResearch(p,signal,epoch){
+ if(p.context==="reported-addresses"&&snfPublic())return addressResearch(p,signal,epoch);
  if(p.context==="nursing-systems")return systemResearch(p,signal,epoch);
  if(p.context==="nursing-roles"&&snfPublic())return roleResearch(p,signal,epoch);
  const context=p.context||"dialysis-water",state=p.state||"",q=String(p.q||"").trim(),min=p.min||"";
@@ -1476,7 +1570,8 @@ async function commercialResearch(p,signal,epoch){
  form.addEventListener("submit",e=>{e.preventDefault();set("commercial",Object.fromEntries(new FormData(form)))});app.append(panel("Market research filters",form,
   add(controls(),link("Research nursing home infrastructure findings",route("commercial",{context:"nursing-systems",state}),"button secondary"),
    snfPublic()?link("Research hospital costs and property balances",route("historical-reports",{source:"hospital",finance:"maintenance",state}),"button secondary"):null,
-   snfPublic()?link("Research nursing home organization roles",route("commercial",{context:"nursing-roles",state}),"button secondary"):null)));
+   snfPublic()?link("Research nursing home organization roles",route("commercial",{context:"nursing-roles",state}),"button secondary"):null,
+   snfPublic()?link("Review shared reported addresses",route("commercial",{context:"reported-addresses",state}),"button secondary"):null)));
  const [dir,ev]=await Promise.all([directory(m.source,signal),m.type==="institution"?institutionalIndex(m.source,signal):m.type==="cycle"?cycleEvidence(signal):m.type==="hha"?hhaServiceEvidence(signal):null]);if(epoch!==serial)return;
  const value=r=>m.type==="institution"?ev.get(evidenceKey(r))?.[m.field]:m.type==="cycle"?ev.get(evidenceKey(r)):m.type==="hha"?ev.get(evidenceKey(r))?.[m.field]:null;
  const label=m.type==="institution"?fieldLabels[m.field]:m.type==="cycle"?"Cycle 1 fire safety deficiencies":m.type==="hha"?m.field:"Provider category";
@@ -4753,7 +4848,7 @@ async function nursingFacilityBrief(p,signal,epoch){
 
 async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact source key");const rows=await directory(p.source,signal),r=rows.find(x=>x.ccn===p.ccn&&x.state===p.state);need(r,"Record not found in pinned source edition");if(epoch!==serial)return;const status=node("small",null,"Stored only in this browser."),save=button("Save to portfolio",()=>{try{status.textContent=saveRows([r])?"Record saved.":"Already saved."}catch(e){status.textContent=e.message}});const back=typeof p.return==="string"&&/^#(?:home|inspections|markets|capacity|directory|organizations|portfolio|portfolio-evidence|facility-brief|community-services|dialysis-services|historical-reports|historical-report|compare|regulatory|hospital-regulatory|hospital-quality|hospital-patient-experience|hospital-clinical|hospital-outpatient-experience|hospital-payment|hospital-additional-quality|hospital-final-catalog|emtala-regulatory|hpt-enforcement|cmp-notice|public-notices|cah-regulatory|hospice-regulatory|hha-regulatory|additional-regulatory|certification-registry|commercial)(?:\?|$)/.test(p.return)&&p.return.length<1000?p.return:route("directory",{source:r.source,state:r.state});
  app.append(link("Back to research",back),add(node("section","dossier-header"),node("p","eyebrow",sourceLabel(r.source)+" / "+r.state+" / "+r.ccn),node("h1",null,r.name),node("p",null,[r.address,r.city,r.state,r.zip].filter(Boolean).join(", ")),add(controls(),save,r.source==="nursing"?link("Open due diligence brief",nursingBriefHref(r,"facility-brief"),"button secondary"):r.source==="hospital"?link("Open hospital evidence brief",nursingBriefHref(r,"hospital-brief",{return:route("facility",p)}),"button secondary"):null,["home-health","hospice"].includes(r.source)?link("Open historical regulatory brief",route("home-care-brief",{source:r.source,state:r.state,ccn:r.ccn}),"button secondary"):null,link("Explore related providers",route("directory",{source:r.source,state:r.state}),"button"),status)));
- const snapshot=panel("Facility at a glance",node("p","loading","Preparing verified facility summary…"));snapshot.id="client-facility-summary";app.append(snapshot);const grid=node("div","dossier-grid");grid.id="client-facility-overview";app.append(grid);grid.append(panel("Source identity",facts([["CMS certification number",r.ccn],["Source category",sourceLabel(r.source)],["Reported location",r.state],["Source edition",r.release]])),panel("Infrastructure and capacity",facts([[sourcePins[r.source][5]||"Source-specific capacity",sourcePins[r.source][5]?cap(r):"Not applicable"]]),node("p","muted","Reported source capacity is not occupancy or verified installed equipment.")));
+ const snapshot=panel("Facility at a glance",node("p","loading","Preparing verified facility summary…"));snapshot.id="client-facility-summary";app.append(snapshot);const grid=node("div","dossier-grid");grid.id="client-facility-overview";app.append(grid);grid.append(panel("Source identity",facts([["CMS certification number",r.ccn],["Source category",sourceLabel(r.source)],["Reported location",r.state],["Source edition",r.release]]),snfPublic()?link("Check for other records at this address",sharedAddressRoute(r)):null),panel("Infrastructure and capacity",facts([[sourcePins[r.source][5]||"Source-specific capacity",sourcePins[r.source][5]?cap(r):"Not applicable"]]),node("p","muted","Reported source capacity is not occupancy or verified installed equipment.")));
  if(institution[r.source]){const sec=panel("Reported institutional characteristics",node("p","loading","Checking evidence…"));grid.append(sec);try{const data=await institutional(r,signal);if(epoch!==serial)return;sec.replaceChildren(node("h2",null,"Reported institutional characteristics"),facts(data),node("small",null,"Historical CMS flags; not current operation, legal ownership or risk."))}catch(e){if(epoch!==serial)return;sec.replaceChildren(node("h2",null,"Reported institutional characteristics"),node("p","notice","Qualified evidence unavailable; no yes/no value inferred."))}}
  if(r.source==="nursing"){const sec=panel("Organization affiliation",node("p","loading","Checking membership…"));grid.append(sec);try{const c=await chains(signal);if(epoch!==serial)return;const id=c.membership.get(r.state+":"+r.ccn);sec.replaceChildren(node("h2",null,"Organization affiliation"),id?link(c.groups.get(id).name,route("organizations",{id})):node("p",null,"No group assignment reported in this edition."),node("small",null,"Reported chain membership does not establish legal or property ownership."))}catch(e){if(epoch!==serial)return;sec.append(node("p","notice","Chain evidence unavailable; no affiliation inferred."))}}
  if(r.source==="nursing"){

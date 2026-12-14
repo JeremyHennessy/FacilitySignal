@@ -6,6 +6,8 @@
 
 [Protected review](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49374961270) reproduced 61,138 additional amounts in the existing 3,561 reports. [Candidate #681](https://github.com/JeremyHennessy/FacilitySignal/pull/681) adds 22 measures, including signed net income, service costs and direct patient care contract labour. Keep the 30,249 unreported cells across all 38 measures distinct from zero. Compare selected hospitals only on identical fiscal dates. Retain both provider and report identity when opening findings and refuse ambiguous links.
 
+Address review checks all seven existing public directories and groups 1,045 provider records at 501 matching addresses. Of those groups, 181 include both a hospital and a nursing home. Match street, city, state and five-digit ZIP with case and whitespace differences only. Keep 805 ineligible records out of matching. Preserve individual source editions, separate provider identities and independent report links. An address match cannot establish shared property or management.
+
 The candidate connects 5,755 tag and 3,665 memo rows to 1,587 hospital reports. Original October nursing files independently match all 108,479 health and 46,480 fire and emergency citation rows in 11,222 nursing reports, including the 14,526 previously selected infrastructure rows. The dates establish overlap only. No raw files, wages, management expense or additional nursing indicators are admitted. Require exact restored, prepared, public and visual review of #681 before counting these features as live. Keep the eight richer regulatory packs on hold and require independent Azure readback for the original nursing fields.
 
 ## 2026-12-14 17:42 UTC — Historical hospital costs and balances cleared for guarded delivery

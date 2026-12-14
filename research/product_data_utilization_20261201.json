@@ -14312,7 +14312,96 @@
         },
         "status": "PASS"
       },
-      "limits": "Historical date overlap only. No expense attribution, physical asset, vendor, title or current compliance inference. No new admission of private nursing fields or richer held records."
+      "limits": "Historical date overlap only. No expense attribution, physical asset, vendor, title or current compliance inference. No new admission of private nursing fields or richer held records.",
+      "address_research": {
+        "scope": "Pinned public CMS directory observations only. Exact street, city, state and ZIP after case and whitespace normalization. No common asset or enterprise inferred.",
+        "examined": 48004,
+        "excluded": 805,
+        "matching_address_groups": 501,
+        "provider_records": 1045,
+        "multiple_categories": 394,
+        "hospital_and_nursing": 181,
+        "publication": "candidate",
+        "test": "tests/verify_reported_address_research.mjs"
+      }
+    },
+    "private_comparison": {
+      "azure_run": 49374961410,
+      "artifact": 16799604010,
+      "sha256": "e3dfb05313718d7bc27d99153ca9b0a5ee5207620658f16f1268b87eb6ecacf4",
+      "current_inventory": {
+        "object_count": 1947,
+        "object_bytes": 12988208669,
+        "complete_known_source_editions": 190,
+        "complete_unmapped_source_editions": 14,
+        "stable_double_listing": true,
+        "payload_sha256_recomputed": false,
+        "nursing_standalone_candidates_metadata_only": {
+          "companion_manifest": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": null
+          },
+          "context": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": null
+          },
+          "nursing-fire": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": 0
+          },
+          "nursing-health": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": 0
+          },
+          "october_zip": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": 0
+          }
+        },
+        "current_regulatory_comparison": {
+          "admitted_from_held": 0,
+          "held_populations": {
+            "cms-qcor-asc-2567-factual": 61524,
+            "cms-qcor-corf-factual": 1104,
+            "cms-qcor-fqhc-factual": 880,
+            "cms-qcor-icf-factual": 385707,
+            "cms-qcor-prtf-factual": 3467,
+            "cms-qcor-rhc-factual": 16481,
+            "cms-qcor-transplant-factual": 6634,
+            "cms-qcor-xray-factual": 753
+          },
+          "matching_inherited_packs": 25,
+          "receipts": [
+            {
+              "observations": 4526547,
+              "packs": 25,
+              "payload_bytes": 65349806,
+              "payload_files": 26,
+              "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c"
+            },
+            {
+              "observations": 5003097,
+              "packs": 33,
+              "payload_bytes": 70600073,
+              "payload_files": 34,
+              "release": "594a06b12594dc38ce4e916511e59ad410b69860d61d98c0aab36fd2335df3cc"
+            }
+          ]
+        }
+      },
+      "prtf_run": 49374961270,
+      "prtf_artifact": 16800858457,
+      "prtf_sha256": "4008b51b9ff07e13c6437e8c6848371d74571525ff413aa7c62c0a59d0fe4633",
+      "prtf_result": "HISTORICAL_WORKBOOK_INSPECTED_SCOPE_HELD",
+      "agency_evidence": false,
+      "exact_historical_triples": 951,
+      "matched": 0,
+      "limits": "Metadata comparison only. No separate original nursing source or companion of the required byte lengths in the authorized prefix. The owner-supplied ZIP and local reproduction match the pinned October edition. Additional fields still require protected delivery and independent readback. Historical PRTF workbook does not prove attribution for the held edition."
     }
   }
 }

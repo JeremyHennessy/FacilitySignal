@@ -217,6 +217,78 @@ def surveys(browser,width,base,out):
         ctx.close()
 
 
+
+def address_view(browser,width,base,out,query):
+    ctx=browser.new_context(viewport={"width":width,"height":950},accept_downloads=True,service_workers="block")
+    try:
+        page=ctx.new_page()
+        page.set_default_timeout(45000)
+        errors=[]
+        page.on("pageerror",lambda _: errors.append("script"))
+        def get(role,label):
+            return page.get_by_role(role,name=label,exact=True)
+        def ready(view):
+            page.locator('main[data-ready="'+view+'"]').wait_for()
+            require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"address overflow")
+        def shot(label,loc):
+            if query or out is None:
+                return
+            loc.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            page.screenshot(path=out/f"{width}-review-{label}.png",animations="disabled")
+        page.goto(base+"product/"+query+"#commercial?context=reported-addresses&state=AK&q=021311",
+                  wait_until="domcontentloaded")
+        ready("commercial")
+        region=page.locator("#reported-address-0")
+        expect(region.locator("tbody tr")).to_have_count(2)
+        page.reload()
+        ready("commercial")
+        expect(region).to_contain_text("025010")
+        shot("addresses",region)
+        export="Export matching addresses CSV"
+        rows=finance.download(page,export)
+        require(len(rows)==2 and {r["ccn"] for r in rows}=={"021311","025010"} and
+                all(r["state"]=="AK" and r["zip"]=="99901" and r["matching_records"]=="2" for r in rows),
+                "AK source identity")
+        if query:
+            return
+        before=page.url
+        region.get_by_role("link",name="PEACEHEALTH KETCHIKAN MEDICAL CENTER",exact=True).click()
+        ready("facility")
+        action=get("link","Check for other records at this address")
+        expect(action).to_be_visible()
+        shot("address-provider",action)
+        get("link","Back to research").click()
+        ready("commercial")
+        require(page.url==before,"lost address filters")
+        get("link","Open address").click()
+        ready("commercial")
+        expect(get("link","Open source record")).to_be_visible()
+        get("button","Save these providers").click()
+        expect(page.get_by_text("2 new provider records saved.",exact=True)).to_be_visible()
+        if width==1440:
+            page.goto(base+"product/#commercial?context=reported-addresses",wait_until="domcontentloaded")
+            expect(get("button","Find addresses")).to_be_visible()
+            all_rows=finance.download(page,export)
+            require(len(all_rows)==len({(r["category"],r["ccn"],r["state"]) for r in all_rows})==1045 and
+                    len({r["group_reference"] for r in all_rows})==501, "complete address download")
+            page.locator("select[name=category]").select_option("hospital")
+            page.locator("select[name=other]").select_option("nursing")
+            get("button","Find addresses").click()
+            expect(page.get_by_text("181",exact=True).first).to_be_visible()
+            selected=finance.download(page,export)
+            groups={}
+            for r in selected:
+                groups.setdefault(r["group_reference"],set()).add(r["category"])
+            require(len(groups)==181 and all({"hospital","nursing"}<=g for g in groups.values()),
+                    "all requested categories present per group")
+            page.locator("input[name=q]").fill("zz-no-shared-address-fixture")
+            get("button","Find addresses").click()
+            expect(page.get_by_text("No shared address matched these filters.",exact=True)).to_be_visible()
+            require(not get("button",export).count(), "empty address export")
+        require(not errors,"address script")
+    finally:
+        ctx.close()
+
 def main():
     p=ArgumentParser()
     mode=p.add_mutually_exclusive_group(required=True)
@@ -241,12 +313,13 @@ def main():
             for width in finance.WIDTHS:
                 for query in ("","?utm_source=chatgpt.com"):
                     inspect(browser,width,base,args.out,financial,org,query,args.restored)
+                    address_view(browser,width,base,args.out,query)
                 surveys(browser,width,base,args.out)
             if not args.live:
                 unavailable(browser,base,financial,args.restored)
     result=dict(status="PASS",mode="restored" if args.restored else "live" if args.live else "prepared",
                 widths=finance.WIDTHS,ordinary_utm_warm=True,az_sprinkler_reports=20,az_citations=22,
-                survey_families=6,tx_health_and_fire_rows=5,az_missing_amounts=6,organization_provider_rows=len(org),unknown_tested=not args.restored,
+                survey_families=6,tx_health_and_fire_rows=5,shared_addresses=501,az_missing_amounts=6,organization_provider_rows=len(org),unknown_tested=not args.restored,
                 corruption_tested=not args.live)
     (args.out/"review.json").write_text(json.dumps(result,sort_keys=True))
 

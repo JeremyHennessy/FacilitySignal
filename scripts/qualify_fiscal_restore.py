@@ -16,12 +16,13 @@ RUN = "49357994831"
 ARCHIVE = "ed902ff3f09b2cfc47717c184d7f9fe06d88118478549ce4c5704eb075c2f4d3"
 FILES = "aa15af8b58a4dd560f19bb3e3960d34c2c55813d3f229acdd1ef8c6f4479be83"
 OVERLAYS = {
-    "product/product.js": "04ec5a4042b312883ca7517d417b14ddb3c1965a4dabe0c8541d3aa83b67da20",
-    "product/index.html": "b32617a3b60e8c487dc62f64bf1fee91971a9805e0aaed3283336ec719f01c3f",
+    "product/product.js": "826c897e024e76fec4b6e0341be840702d5261d5d27a16505c5e875796eef6dd",
+    "product/index.html": "3f9d29c1f81dd9f73a2b1e491cb91faef8145b259924f1e39b77ea899e08b80a",
 }
 SUITES = {
+    "tests/verify_reported_address_research.mjs": "f293a2bcfeac127afb1b7c56e673fcf34173d3eef7c28a22169a0e433a118216",
     "tests/verify_hospital_fiscal_detail.mjs": "90278135fcedca40d0f6c20e8df5f4766ad1c6498e1211bf04df1c874d87e3ad",
-    "scripts/check_nursing_review.py": "09b1784a889a21d7ea6584798656a1424286a75a984c2252745d604105008fc2",
+    "scripts/check_nursing_review.py": "750ede575755f13a221710e240d39305843a327d34adccb6485023e87b1872b4",
     "scripts/check_hospital_property.py": "fc087d43a9ad632842056ec8774d0e72d59d72f28cfb5e81c0eb7be87209d454",
     "scripts/test_greenfield_product.py": "eebbb837756d4b5e8ad65ad19eb2757c0a90d77ef7f33735f79702ca74987891",
     "tests/verify_exact_historical_report_query.mjs": "97d9bd62c28522446caadae9991a274c8d16c80383a2918b1f7c997b07da429e",
@@ -54,6 +55,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=out) as temp:
         root = Path(temp)
         restore(out/"portfolio-sealed/artifact.tar", root)
+        subprocess.run(["node", "tests/verify_reported_address_research.mjs", str(root)], cwd=ROOT, check=True)
         subprocess.run(["node", "tests/verify_hospital_fiscal_detail.mjs", str(root)], cwd=ROOT, check=True)
         subprocess.run(["node", "tests/verify_exact_historical_report_query.mjs", str(root/"product/product.js"),
                         str(root/"web/hcris-capacity/hospital.json")], cwd=ROOT, check=True)

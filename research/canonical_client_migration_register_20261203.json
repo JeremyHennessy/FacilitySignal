@@ -2088,7 +2088,18 @@
         },
         "status": "PASS"
       },
-      "limits": "Historical date overlap only. No expense attribution, physical asset, vendor, title or current compliance inference. No new admission of private nursing fields or richer held records."
+      "limits": "Historical date overlap only. No expense attribution, physical asset, vendor, title or current compliance inference. No new admission of private nursing fields or richer held records.",
+      "address_research": {
+        "scope": "Pinned public CMS directory observations only. Exact street, city, state and ZIP after case and whitespace normalization. No common asset or enterprise inferred.",
+        "examined": 48004,
+        "excluded": 805,
+        "matching_address_groups": 501,
+        "provider_records": 1045,
+        "multiple_categories": 394,
+        "hospital_and_nursing": 181,
+        "publication": "candidate",
+        "test": "tests/verify_reported_address_research.mjs"
+      }
     }
   }
 }
