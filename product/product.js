@@ -2167,10 +2167,16 @@ async function hospitalRegulatoryResearch(p,signal,epoch){
 const hospitalWaterAppendix="https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_a_hospitals.pdf#page=402";
 const hospitalWaterExpiredMemo="https://www.cms.gov/medicare/provider-enrollment-and-certification/surveycertificationgeninfo/policy-and-memos-to-states-and-regions-items/survey-and-cert-letter-17-30-";
 const hospitalWaterGuidanceFrom="2025-09-05";
+function hospitalWaterPublisherReference(label,href){
+ need(href===hospitalWaterAppendix||href===hospitalWaterExpiredMemo,"Unknown hospital water publisher reference");
+ const anchor=node("a","button secondary",label);
+ anchor.href=href;anchor.target="_blank";anchor.rel="noopener noreferrer";
+ return anchor;
+}
 function hospitalWaterGuidance(row,candidates){
  if(row[4]!=="A0750"||row[6]!=="Standard"||row[7]!=="tag"||row[8]!=="Short Term"||candidates.length!==1||candidates[0]!=="hospital")return null;
  const timing=!fiscalDate(row[2])?"This record has no qualified survey date.":row[2]<hospitalWaterGuidanceFrom?"The survey predates the September 5, 2025 effective date printed in the displayed guidance.":"The survey is on or after the September 5, 2025 effective date printed in the displayed guidance.";
- const sec=panel("Building water and infection prevention",node("p",null,"CMS Appendix A includes building-water management in its guidance for this broad infection-prevention tag. A0750 alone does not establish a water-system deficiency, a Legionella finding or an outbreak."),node("p","small",timing+" This is a reference, not a determination of what the surveyor cited or whether the facility is currently compliant."),add(controls(),link("Read current CMS Appendix A water guidance",hospitalWaterAppendix,"button secondary"),link("Read the expired CMS water memo",hospitalWaterExpiredMemo,"button secondary")),node("p","small","CMS marked the separate historical memo expired on September 2, 2025. Its expiry does not determine which other requirements apply."));
+ const sec=panel("Building water and infection prevention",node("p",null,"CMS Appendix A includes building-water management in its guidance for this broad infection-prevention tag. A0750 alone does not establish a water-system deficiency, a Legionella finding or an outbreak."),node("p","small",timing+" This is a reference, not a determination of what the surveyor cited or whether the facility is currently compliant."),add(controls(),hospitalWaterPublisherReference("Read current CMS Appendix A water guidance",hospitalWaterAppendix),hospitalWaterPublisherReference("Read the expired CMS water memo",hospitalWaterExpiredMemo)),node("p","small","CMS marked the separate historical memo expired on September 2, 2025. Its expiry does not determine which other requirements apply."));
  sec.id="hospital-water-guidance";
  return sec;
 }

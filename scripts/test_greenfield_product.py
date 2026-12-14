@@ -63,6 +63,10 @@ def verify_hospital_water_guidance(page,width,base,cases,fields,out):
         expect(panel).to_contain_text("not a determination of what the surveyor cited")
         assert panel.get_by_role("link",name="Read current CMS Appendix A water guidance",exact=True).get_attribute("href")==WATER_APPENDIX_URL
         assert panel.get_by_role("link",name="Read the expired CMS water memo",exact=True).get_attribute("href")==WATER_MEMO_URL
+        for label in ("Read current CMS Appendix A water guidance","Read the expired CMS water memo"):
+            official=panel.get_by_role("link",name=label,exact=True)
+            assert official.get_attribute("target")=="_blank"
+            assert set(official.get_attribute("rel").split())=={"noopener","noreferrer"}
         assert panel.evaluate("""el => {
           const b = el.getBoundingClientRect();
           return b.left >= 0 && b.right <= innerWidth+1 && el.scrollWidth <= el.clientWidth+1;
