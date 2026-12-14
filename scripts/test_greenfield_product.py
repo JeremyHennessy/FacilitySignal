@@ -3596,6 +3596,42 @@ try:
             invalid.update(position=1,pack="0"*64)
             page.goto(BASE+"#nursing-finding?"+urlencode(invalid));ready("error")
             assert page.get_by_text("Nursing finding edition is unavailable",exact=False).count()==1
+            # Exact nursing links are a one-row identity, not a last-parameter preference.
+            # The independently reconciled AZ infrastructure exemplar is also a live fire citation.
+            az_raw=(regroot/"shards/AZ-7.json").read_bytes()
+            az_pin=regmanifest["shards"]["AZ-7"]
+            assert len(az_raw)==az_pin["bytes"] and hashlib.sha256(az_raw).hexdigest()==az_pin["sha256"]
+            az_pack=json.loads(az_raw)["records"]["035070"]["fire_citations"]
+            assert az_pack is not None and az_pack[2][0]=="2024-03-28" and az_pack[2][2]=="K0521" and az_pack[0][2]=="K0324"
+            az_identity={"ccn":"035070","state":"AZ","family":"fire_citations","edition":regmanifest["release"],"pack":hashlib.sha256(regraw).hexdigest(),"position":3}
+            az_exact=BASE+"#nursing-finding?"+urlencode(az_identity)
+            page.goto(az_exact);ready("nursing-finding")
+            az_finding=page.locator("#nursing-finding-record")
+            expect(az_finding.get_by_text("K0521",exact=True)).to_be_visible()
+            page.reload();ready("nursing-finding")
+            with page.expect_download() as az_csv:
+                page.get_by_role("button",name="Export exact finding",exact=True).click()
+            with open(az_csv.value.path(),newline="",encoding="utf-8") as csv_az:
+                az_export=list(csv.DictReader(csv_az))
+            assert len(az_export)==1 and az_export[0]["retained_pack_position"]=="3"
+            assert [az_export[0][k] for k in regmanifest["sources"]["fire_citations"]["fields"]]==[csv_value(x) for x in az_pack[2]]
+            for n,ambiguity in enumerate(("position=1","pos%69tion=1","position=3","state=AZ","related_from=1&related_from=2")):
+                page.goto(az_exact+"&"+ambiguity);ready("error")
+                expect(page.get_by_text("Invalid or ambiguous exact nursing finding link. No different record was substituted.",exact=True)).to_be_visible()
+                assert page.locator("#nursing-finding-record").count()==0
+                assert page.get_by_role("button",name="Export exact finding",exact=True).count()==0
+                if n==0:
+                    page.screenshot(path=str(OUT/f"{width}-nursing-finding-ambiguous.png"),animations="disabled")
+                    page.go_back();ready("nursing-finding")
+                    assert page.url==az_exact
+                    expect(az_finding.get_by_text("K0521",exact=True)).to_be_visible()
+                    page.go_forward();ready("error")
+                    page.reload();ready("error")
+                page.go_back();ready("nursing-finding")
+                expect(az_finding.get_by_text("K0521",exact=True)).to_be_visible()
+            # Unrelated analytics query fields are not acting as source selectors.
+            page.goto(az_exact+"&utm_source=fixture&utm_source=another");ready("nursing-finding")
+            expect(az_finding.get_by_text("K0521",exact=True)).to_be_visible()
             # Exact filtered second-page citation selection: independently read pinned
             # provider rows, not the displayed order or a synthetic citation identity.
             trace_shard=(regroot/"shards/DC-3.json").read_bytes()
