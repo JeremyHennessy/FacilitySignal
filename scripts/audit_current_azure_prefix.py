@@ -125,6 +125,62 @@ def source_record(store,items,identity,members,known):
     return {"source_key":key,"source_sha256":digest,"receipt_sha256":receipt_sha,"state":"COMPLETE_RECEIPT_METADATA_MATCH",
             "known_repository_evidence":known is not None,"repository_evidence":known["origins"] if known else [],**payload}
 
+def nursing_candidates(items):
+    """Find standalone copies even under changed filenames. Size alone never qualifies data."""
+    scope = load(ROOT/"research/nursing_archive_member_readback_20261208.json")
+    pins = {"october_zip":scope["archive"], **scope["sources"],
+            "context":{"bytes":2022,"sha256":"6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"},
+            "companion_manifest":{"bytes":70241,"sha256":"6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774"}}
+    require(set(pins)=={"october_zip","nursing-health","nursing-fire","context","companion_manifest"},
+            "scope drift")
+    result = {}
+    for key, pin in pins.items():
+        candidates = [name for name,(size,_,folder) in items.items() if not folder and size==pin["bytes"]]
+        basename = (pin["cms_archive_url"].rsplit("/",1)[1] if key=="october_zip"
+                    else pin.get("publisher_manifest_member",{}).get("member"))
+        result[key] = dict(same_size=len(candidates), same_size_and_exact_basename=sum(
+            name.rsplit("/",1)[-1]==basename for name in candidates) if basename else None,
+            same_size_and_digest_in_path=sum(pin["sha256"] in name for name in candidates))
+    return result
+
+
+def regulatory_comparison(base, expanded):
+    require(set(base)==set(delivery.twentyfive_private_specs()) and
+            set(expanded)==set(delivery.thirtythree_private_specs()), "exact deployed and held pack membership")
+    require(all(expanded[k]["archive"]==entry["archive"] and
+                expanded[k]["qualification"]["manifest_sha256"]==entry["qualification"]["manifest_sha256"]
+                for k,entry in base.items()), "inherited archive or manifest changed")
+    held = {k:expanded[k]["qualification"]["source_observations"] for k in sorted(expanded.keys()-base.keys())}
+    require(len(held)==8 and sum(held.values())==476550 and
+            all(n==delivery.thirtythree_private_specs()[k][1] for k,n in held.items()),"held populations")
+    return {"matching_inherited_packs":len(base),"held_populations":held,"admitted_from_held":0}
+
+
+def current_regulatory_scope(store,items,deliveries):
+    packs, proofs = [], []
+    for key, pin, count in (
+            ("hha","e12387e3764f92cb221608c6484632f6fef9b1091ec442396103e2caaba002c4",25),
+            ("four_remaining","9d090a544005497c3f762aa792d4d429b2c13f5723c1ff437aa1ecf556bb08ea",33)):
+        path=ROOT/f"research/qcor_{key}_private_delivery_receipt_20261204.json"
+        require(hashlib.sha256(path.read_bytes()).hexdigest()==pin,"delivery decision changed")
+        proof=load(path)
+        require(proof["packs"]==count and proof["status"]=="BLOB_DELIVERY_VERIFIED_PRIVATE_ONLY" and
+                proof["independent_artifact_byte_rehash"] is True and proof["independent_prior_zip_map_equality"] is True,
+                "independent delivery checks")
+        release=proof["release"]
+        files=deliveries[release]
+        rec,_,_=ext.read_small(store,files["complete.json"],proof["receipt_sha256"])
+        idx,_,head=ext.read_small(store,files["files/index.json"],release)
+        delivery.validate_index(idx)
+        delivery.validate_receipt(rec,release,delivery.records(idx,{"path":"index.json","bytes":head["bytes"],"sha256":release}))
+        totals=payload_metadata(items,files,rec)
+        require(all(totals[k]==proof[k] for k in totals) and
+                all(idx[k]==proof[k] for k in ("source_observations","shards")), "private pack metadata")
+        proofs.append(dict(totals,release=release,packs=count,observations=idx["source_observations"]))
+        packs.append(idx["packs"])
+    return dict(regulatory_comparison(*packs),receipts=proofs)
+
+
 def run(store,ledger,catalog,latest):
     store.private();historic.totals(ledger);expected=expected_sources(ledger,catalog)
     first=scan(store)
@@ -151,6 +207,7 @@ def run(store,ledger,catalog,latest):
     require(set(index["packs"])==set(delivery.twentytwo_specs()) and index["source_observations"]==latest["source_observations"] and index["shards"]==latest["shards"],"latest delivery index scope")
     payload=payload_metadata(first,members,rec)
     require(payload=={"payload_files":latest["payload_files"],"payload_bytes":latest["payload_bytes"]},"latest delivery size pin")
+    current=current_regulatory_scope(store,first,deliveries)
     second=scan(store);require(first==second,"prefix inventory changed during scan; no stable snapshot")
     ext.unchanged(store,national);store.private()
     state_counts=Counter(x["state"] for x in records)
@@ -166,6 +223,8 @@ def run(store,ledger,catalog,latest):
         "historical_base_layers":layer_records,
         "delivery_release_count":len(deliveries),
         "delivery_releases":[{"release":k,"objects":len(v),"bytes":sum(first[x][0] for x in v.values()),"completion_marker_present":"complete.json" in v} for k,v in sorted(deliveries.items())],
+        "nursing_standalone_candidates_metadata_only":nursing_candidates(first),
+        "current_regulatory_comparison":current,
         "latest_delivery":{"release":release,"receipt_sha256":latest["receipt_sha256"],**payload,"index_verified":True},
         "unclassified_object_counts":other,"payload_sha256_recomputed":False,"publisher_downloads":0,"azure_writes":0,"public_promotion":False}
 

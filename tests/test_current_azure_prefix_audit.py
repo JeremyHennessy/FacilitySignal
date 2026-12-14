@@ -44,3 +44,28 @@ class PrefixMetadataAuditTests(unittest.TestCase):
         self.assertNotIn("secret",str(result))
         for names in ([p+"x",p+"x"],["outside/prefix"]):
             with self.assertRaises(ValueError):m.scan(SimpleNamespace(container=Container(names)))
+
+    def test_october_standalone_search_is_aggregate_only(self):
+        p=m.a.PREFIX+"/"
+        items={p+"undisclosed.zip":(37083011,"private",False),
+               p+"prior/nursing-homes_2026-10-28.zip":(37083011,"private",False),
+               p+"other":(70241,"private",False), p+"not-a-file":(2022,"private",True)}
+        out=m.nursing_candidates(items)
+        self.assertEqual(out["october_zip"],dict(same_size=2,same_size_and_exact_basename=1,same_size_and_digest_in_path=0))
+        self.assertEqual(out["context"]["same_size"],0)
+        self.assertEqual(out["companion_manifest"]["same_size"],1)
+        self.assertNotIn("undisclosed",str(out))
+        self.assertNotIn("private",str(out))
+
+    def test_separate_held_scope_and_inherited_metadata(self):
+        full={k:{"archive":{"sha256":v[0]},"qualification":{"manifest_sha256":v[0],"source_observations":v[1]}}
+              for k,v in m.delivery.thirtythree_private_specs().items()}
+        base={k:full[k] for k in m.delivery.twentyfive_private_specs()}
+        result=m.regulatory_comparison(base,full)
+        self.assertEqual(result["matching_inherited_packs"],25)
+        self.assertEqual(sum(result["held_populations"].values()),476550)
+        self.assertEqual(result["admitted_from_held"],0)
+        key=next(iter(base))
+        for changed in (base,{**full,key:dict(full[key],archive={})},{**full,"unknown":full[key]}):
+            with self.assertRaises(ValueError):
+                m.regulatory_comparison(base,changed)

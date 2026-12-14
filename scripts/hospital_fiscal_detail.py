@@ -5,11 +5,8 @@ statement fields and standard cost centre columns. No source downloads, no
 contract labour field, no controls or individual records in job output.
 """
 from collections import Counter
-from contextlib import closing
 from decimal import Decimal
 from hashlib import sha256
-import os
-from pathlib import Path
 import re
 
 from scripts import hospital_property_admission as base
@@ -114,7 +111,12 @@ def parent(store, context):
     return select(raw, context)
 
 
+# Exercise the former partition delivery contract with memory fixtures only.
+# Production reads the original receipt in hospital_statement_projection.
 class DetailStore(source.Store):
+    def __init__(self, *args, **kwargs):
+        raise ValueError("independent partition storage disabled")
+
     def bind(self, digest):
         super().bind(digest)
         require(digest != base.PROJECTION, "separate output location")
@@ -160,34 +162,3 @@ def deliver(store, parts, context, run, commit, expected=None):
                 receipt_sha256=receipt, source_receipt_sha256=base.RECEIPT, origin_run=rec["run"],
                 origin_commit=rec["commit"], new_objects=writes, public_rows=0, publisher_downloads=0,
                 public_serving=False, verification_run=run, verification_commit=commit)
-
-
-def main(env):
-    run, commit = source.trusted(env)
-    tmp = Path(env["RUNNER_TEMP"]).resolve()
-    require(tmp.is_dir() and not tmp.is_relative_to(base.ROOT), "private runner directory")
-    os.umask(0o077)
-    context = scope()
-    job = env["GITHUB_JOB"]
-    expected = None if job == "deliver" else (env["EXPECTED_PROJECTION"], env["EXPECTED_RECEIPT"])
-    with closing(source.Store(env)) as reader:
-        parts = parent(reader, context)
-    with closing(DetailStore(env)) as store:
-        store.writable = job == "deliver"
-        proof = deliver(store, parts, context, run, commit, expected)
-    if job == "deliver":
-        with Path(env["GITHUB_OUTPUT"]).open("a") as out:
-            print("receipt="+proof["receipt_sha256"], file=out)
-            print("projection="+proof["projection_sha256"], file=out)
-    with (tmp/(job+"-hospital-accounting-aggregate.json")).open("xb") as f:
-        f.write(archive.encode(dict(proof, verified_by=job)))
-
-
-if __name__ == "__main__":
-    try:
-        main(os.environ)
-    except Exception as exc:
-        import traceback
-        lines = [x.lineno for x in traceback.extract_tb(exc.__traceback__) if x.filename == __file__]
-        raise SystemExit("Hospital fiscal projection stopped "+type(exc).__name__+" "+str(lines)) from None
-    print("PRIVATE_FISCAL_DETAIL_CHECK_PASSED")

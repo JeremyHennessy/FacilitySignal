@@ -1,0 +1,324 @@
+{
+  "applicability": "Original report periods, not a calendar-year total. Fiscal starts 2023-10-01 through 2024-09-30. Fiscal ends 2023-10-31 through 2025-10-31. CMS electronic reporting transmittal 22 covers starts from 2023-10-01 and transmittal 24 covers ends from 2025-06-30. The two layouts agree on every selected field. The transmittal 23 start threshold and transmittal 25 end threshold are outside this cohort.",
+  "as_of": "2026-12-14 19:05 UTC",
+  "azure_writes": 0,
+  "conditions": "Read only the 740,211-byte immutable report fragment and its completion receipt. Reuse the existing public period index. No source refresh, dashboard access, raw output or copy of the private data. Recreate a deterministic projection in memory and export only its digest, byte length and exhaustive coverage counts. Require separate field and public delivery decisions.",
+  "field_review": {
+    "A": "Forms pp. 28–30 and section 4013. Exact standard cost-center code and text for every populated base line 6 through 10. Whole USD. Columns 1 and 2 are salary and other expense before reclassification. Column 3 is the reported subtotal. Check only complete triples for arithmetic parity. Never add the subtotal to either component or to column 7. No subscript synthesis.",
+    "A7": "Forms p. 32 and section 4015. Part III line 3 column 9 reconciles reported depreciation for buildings, fixtures and movable equipment. Historical USD expense, distinct from the accumulated balance on G. Do not infer equipment in service.",
+    "C": "Forms p. 68. Part I line 202 column 3 is the reported total cost after applicable line 201 adjustments. Keep it separate from G-3 line 4 and other worksheet totals.",
+    "G3": "Transmittal 22 form p. 118 and transmittal 24 p. 120. Lines 1, 3, 4 and 29 column 1 are total and net patient revenue, operating expenses, and the period net income or loss. The selected-file dictionary description of line 3 reverses the subtraction in the form. Preserve the exact signed filed line, without calculating it. The form gives line 1 less line 2. Never label line 29 as an operating margin.",
+    "S3": "Both forms p. 10 and both manuals section 4005.2. Part II line 11 column 4 is the adjusted direct patient care contract labor amount after salary reclassification. The dictionary coordinate is correct, but its description also mentions top management. The filing instructions explicitly exclude management, consulting, housekeeping and other non-care services. Line 12 is separate. No management amount, combined outsourcing total, average wage or nursing comparison is allowed. A missing entry remains unknown. An incomplete hours check cannot authenticate a wage.",
+    "controls": "The aggregate readback verifies zero fractional monetary values, 56 exact positive E Part A rate observations, 1,558 complete line 11 arithmetic matches and no complete mismatch. One adjusted positive amount lacks a complete arithmetic check. The independent exact PUF and numeric comparison includes all 1,559 positive entries and 2,002 missing pairs. Neither this nor any other average hourly check permits a provider wage claim."
+  },
+  "patient_records": false,
+  "private_partition_sha256": "68245e183c8c7fa3c65d1f80c41008d92ccd456a19450fed37566dee72022daa",
+  "projection_schema": {
+    "cells": [
+      [
+        "A000000",
+        "00600",
+        "00100"
+      ],
+      [
+        "A000000",
+        "00600",
+        "00200"
+      ],
+      [
+        "A000000",
+        "00600",
+        "00300"
+      ],
+      [
+        "A000000",
+        "00700",
+        "00100"
+      ],
+      [
+        "A000000",
+        "00700",
+        "00200"
+      ],
+      [
+        "A000000",
+        "00700",
+        "00300"
+      ],
+      [
+        "A000000",
+        "00800",
+        "00100"
+      ],
+      [
+        "A000000",
+        "00800",
+        "00200"
+      ],
+      [
+        "A000000",
+        "00800",
+        "00300"
+      ],
+      [
+        "A000000",
+        "00900",
+        "00100"
+      ],
+      [
+        "A000000",
+        "00900",
+        "00200"
+      ],
+      [
+        "A000000",
+        "00900",
+        "00300"
+      ],
+      [
+        "A000000",
+        "01000",
+        "00100"
+      ],
+      [
+        "A000000",
+        "01000",
+        "00200"
+      ],
+      [
+        "A000000",
+        "01000",
+        "00300"
+      ],
+      [
+        "A700003",
+        "00300",
+        "00900"
+      ],
+      [
+        "C000001",
+        "20200",
+        "00300"
+      ],
+      [
+        "G300000",
+        "00100",
+        "00100"
+      ],
+      [
+        "G300000",
+        "00300",
+        "00100"
+      ],
+      [
+        "G300000",
+        "00400",
+        "00100"
+      ],
+      [
+        "G300000",
+        "02900",
+        "00100"
+      ],
+      [
+        "S300002",
+        "01100",
+        "00400"
+      ]
+    ],
+    "currency": "USD",
+    "fields": [
+      "maintenance_salaries",
+      "maintenance_other",
+      "maintenance_total",
+      "plant_salaries",
+      "plant_other",
+      "plant_total",
+      "laundry_salaries",
+      "laundry_other",
+      "laundry_total",
+      "housekeeping_salaries",
+      "housekeeping_other",
+      "housekeeping_total",
+      "dietary_salaries",
+      "dietary_other",
+      "dietary_total",
+      "depreciation",
+      "costs",
+      "patient_revenue",
+      "net_patient_revenue",
+      "operating_expenses",
+      "net_income",
+      "contract_direct"
+    ],
+    "form": "CMS-2552-10",
+    "keys": [
+      "report_key",
+      "ccn",
+      "state",
+      "period_begin",
+      "period_end"
+    ],
+    "numeric_source": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+    "period_index": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
+    "puf": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+    "version": 1
+  },
+  "public_serving": false,
+  "publisher_sources": [
+    "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+    "https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report",
+    "https://data.cms.gov/sites/default/files/2026-09/16b44b10-5cc2-49cf-8f06-0af2bb28fb8b/Hospital%20Provider%20Cost%20Report%20Methodology.pdf",
+    "https://www.cms.gov/files/document/r22p240f.pdf",
+    "https://www.cms.gov/files/document/r22p240i.pdf",
+    "https://www.cms.gov/files/document/r24p240f.pdf",
+    "https://www.cms.gov/files/document/r24p240i.pdf"
+  ],
+  "report_scope": "c6f1d349c42585b1077e7d9c11760764c56047db3eee98522bb95a6f4743706d",
+  "retained_signed_coverage": {
+    "A:10:1": {
+      "absent": 758,
+      "negative": 5,
+      "positive": 2798
+    },
+    "A:10:2": {
+      "absent": 142,
+      "negative": 9,
+      "positive": 3410
+    },
+    "A:10:3": {
+      "absent": 140,
+      "negative": 1,
+      "positive": 3420
+    },
+    "A:6:1": {
+      "absent": 2459,
+      "negative": 1,
+      "positive": 1101
+    },
+    "A:6:2": {
+      "absent": 2272,
+      "negative": 3,
+      "positive": 1286
+    },
+    "A:6:3": {
+      "absent": 2270,
+      "negative": 2,
+      "positive": 1289
+    },
+    "A:7:1": {
+      "absent": 966,
+      "negative": 4,
+      "positive": 2591
+    },
+    "A:7:2": {
+      "absent": 410,
+      "negative": 8,
+      "positive": 3143
+    },
+    "A:7:3": {
+      "absent": 406,
+      "negative": 3,
+      "positive": 3152
+    },
+    "A:8:1": {
+      "absent": 2492,
+      "negative": 8,
+      "positive": 1061
+    },
+    "A:8:2": {
+      "absent": 763,
+      "negative": 35,
+      "positive": 2763
+    },
+    "A:8:3": {
+      "absent": 754,
+      "negative": 27,
+      "positive": 2780
+    },
+    "A:9:1": {
+      "absent": 771,
+      "negative": 6,
+      "positive": 2784
+    },
+    "A:9:2": {
+      "absent": 154,
+      "negative": 34,
+      "positive": 3373
+    },
+    "A:9:3": {
+      "absent": 145,
+      "negative": 6,
+      "positive": 3410
+    },
+    "Contract Labor: Direct Patient Care": {
+      "absent": 2002,
+      "positive": 1559
+    },
+    "Depreciation Cost": {
+      "absent": 43,
+      "negative": 27,
+      "positive": 3491
+    },
+    "Less Total Operating Expense": {
+      "absent": 2,
+      "positive": 3559
+    },
+    "Net Income": {
+      "absent": 9,
+      "negative": 1148,
+      "positive": 2404
+    },
+    "Net Patient Revenue": {
+      "absent": 122,
+      "negative": 6,
+      "positive": 3433
+    },
+    "Total Costs": {
+      "positive": 3561
+    },
+    "Total Patient Revenue": {
+      "absent": 124,
+      "positive": 3437
+    }
+  },
+  "separate_PRTF_review": {
+    "historical_link": "https://www.cms.gov/files/document/psychiatric-residential-treatment-facilities-2567-full-text-statement-deficiencies-cy-2016-2023q2.xlsx",
+    "inventory": {
+      "docs/storage_coverage_reconciliation_20261126.json": {
+        "basename": 0,
+        "exact_url": 0,
+        "sha256": "df88a37c102b7754e4f097f8d2c58d0caa83f1f9ddafda29d2a26648e5b755a3"
+      },
+      "research/azure_archive_inventory_20261126.json": {
+        "basename": 0,
+        "exact_url": 0,
+        "sha256": "ea906a13a348da8a9dc5bf8c9d65685a09b8cd54bb9d081be4b7b0060689dd1c"
+      },
+      "research/private_source_register_receipt_map_20261126.json": {
+        "basename": 0,
+        "exact_url": 0,
+        "sha256": "c9d90c1989fa3a18637a6eccf748002b53000a876723cdde52924f10f8c79b1d"
+      },
+      "research/product_data_utilization_20261201.json": {
+        "basename": 0,
+        "exact_url": 0,
+        "sha256": "a9e778d89aa07ad9cbfce8537e31b6dff13c2a575ad59eb566392f245f25526f"
+      },
+      "research/qcor_prtf_field_recovery_receipt_20261204.json": {
+        "basename": 0,
+        "exact_url": 0,
+        "sha256": "5a10258026f64d27b7cb7c5918d85e039d533e542a3549db05e4bba83e3f0bd3"
+      }
+    },
+    "limits": "Prior receipt and source inventories only. No assertion about the entire live account. A separate credential-free job may check the historical listed workbook once, with no redirects. Expose only bounded aggregate schema and exact event overlap. No narratives, names, individuals, cell contents, agency attribution, current findings, publication or transfer to the other edition.",
+    "public_edition": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5",
+    "reduced_groups_in_period": 600,
+    "reduced_rows_in_period": 2374,
+    "source_id": "FS-029",
+    "source_listing": "https://www.cms.gov/medicare/health-safety-standards/certification-compliance/psychiatric-residential-treatment-facility-providers"
+  },
+  "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+  "source_use": "CMS publicly supplies the HCRIS report facts and the free selected annual institutional public-use file. The retained selected-file license points to US government works. Reuse the defined factual numeric observations with CMS attribution and no endorsement. Follow the HCRIS disclaimer, retain the original filing basis and attribute matching and analysis to FacilitySignal. No narratives, record images, private archive files, individuals or third-party materials. Do not use this decision for other sources.",
+  "stage": "ALLOW_RESTRICTED_FIELD_CHECKS_ONLY"
+}
