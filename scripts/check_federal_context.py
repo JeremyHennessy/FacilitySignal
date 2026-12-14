@@ -21,6 +21,9 @@ def candidate(root, path):
     shutil.copytree(gate.ROOT/'product',root/'product')
     (root/gate.PATH).parent.mkdir(parents=True)
     (root/gate.PATH).write_bytes(raw)
+    for file in ('web/public-directory/manifest.json','web/market-summary.json','web/market-boundaries.json'):
+        (root/file).parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(gate.ROOT/file,root/file)
 
 
 def review(browser, base, width, query, data, output):
