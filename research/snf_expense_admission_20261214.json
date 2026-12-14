@@ -1,0 +1,174 @@
+{
+  "as_of": "2026-12-14 20:26 UTC",
+  "decision": "ADMIT_EXACT_DERIVED_CMS_2540_10_PERIOD_AMOUNTS_ONLY_TO_GUARDED_PAGES",
+  "exclusions": [
+    "Raw report files, the private statement, subscripted base amounts and private receipt bodies",
+    "Any person, address or supplemental roster",
+    "No ownership, fair value, repair or compliance inference"
+  ],
+  "file": "web/cms-snf-expenses/statement.json",
+  "header": {
+    "cohort": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+    "coordinates": [
+      [
+        "A000000",
+        "00100",
+        "00300"
+      ],
+      [
+        "A000000",
+        "00200",
+        "00300"
+      ],
+      [
+        "A000000",
+        "00500",
+        "00300"
+      ],
+      [
+        "A000000",
+        "00600",
+        "00300"
+      ],
+      [
+        "A000000",
+        "00700",
+        "00300"
+      ],
+      [
+        "A000000",
+        "10000",
+        "00100"
+      ],
+      [
+        "A000000",
+        "10000",
+        "00200"
+      ],
+      [
+        "A000000",
+        "10000",
+        "00300"
+      ],
+      [
+        "C000000",
+        "10000",
+        "00100"
+      ],
+      [
+        "C000000",
+        "10000",
+        "00200"
+      ]
+    ],
+    "form": "CMS-2540-10",
+    "keys": [
+      "report_key",
+      "ccn",
+      "state",
+      "period_begin",
+      "period_end"
+    ],
+    "labels": [
+      "Buildings and fixtures",
+      "Movable equipment",
+      "Plant operation, maintenance and repairs",
+      "Laundry and linen",
+      "Housekeeping",
+      "Salary expense",
+      "Other expense",
+      "Total trial balance expense",
+      "Total costs",
+      "Gross patient charges"
+    ],
+    "source": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+    "subscript_exclusions": [
+      1,
+      2,
+      5,
+      6,
+      7
+    ],
+    "unit": "as_filed",
+    "version": 1,
+    "year": 2024
+  },
+  "interpret": [
+    "Use CMS-2540-10 for the pinned FY2024 cohort only. The release keeps source amounts as filed with no scale conversion, annualization, price adjustment or inferred zeros.",
+    "Worksheet A page 41-316 and manual section 4113 define the base trial balance expenses before reallocations. Omit the affected center when there are subscript rows. Preserve the report's distinct overall balance.",
+    "Worksheet C total costs and gross patient charges have distinct meanings. Charges include charity care and do not measure receipts. Do not sum either with the trial balance.",
+    "The reports may cover a complex. Keep them separate by report and period. A reported expense does not identify an asset, its owner, maintenance backlog, vendor or present purchasing need."
+  ],
+  "prior_scope_sha256": "8378a16cfeec544ffa81229a82c54e79b70368e9d572183642c5963a965b26d7",
+  "private_delivery_file_authorized": false,
+  "projection": {
+    "azure_writes": 0,
+    "bytes": 1760243,
+    "commit": "00f39ddacf0b484b757602b6b0cc68b42fba6bec",
+    "public_admission": false,
+    "public_rows": 0,
+    "publisher_downloads": 0,
+    "receipt_sha256": "96b1dcbadeb37d9b8b05a0d5edfc0e791aa69fd53f7377ec5d45edf5d06b96c2",
+    "reported": 128160,
+    "reports": 13408,
+    "run": "bootstrap-49384542771-1",
+    "sha256": "f3d7547a84713553d25f863c07eb4e00ac8561d8e84a69b83c1762794ca4ffc7",
+    "states": {
+      "Buildings and fixtures": {
+        "absent": 177,
+        "negative": 7,
+        "positive": 13201,
+        "subscripts": 23
+      },
+      "Gross patient charges": {
+        "absent": 1,
+        "positive": 13407
+      },
+      "Housekeeping": {
+        "absent": 105,
+        "negative": 1,
+        "positive": 13298,
+        "subscripts": 4
+      },
+      "Laundry and linen": {
+        "absent": 561,
+        "negative": 6,
+        "positive": 12839,
+        "subscripts": 2
+      },
+      "Movable equipment": {
+        "absent": 5013,
+        "negative": 22,
+        "positive": 8364,
+        "subscripts": 9
+      },
+      "Other expense": {
+        "positive": 13408
+      },
+      "Plant operation, maintenance and repairs": {
+        "absent": 8,
+        "positive": 13383,
+        "subscripts": 17
+      },
+      "Salary expense": {
+        "positive": 13408
+      },
+      "Total costs": {
+        "positive": 13408
+      },
+      "Total trial balance expense": {
+        "positive": 13408
+      }
+    },
+    "status": "PASS"
+  },
+  "proof_archive_sha256": "82fb80a644e58fb67b29ee9a607a926b8d263f48336c26d35d857e64ba40ac61",
+  "raw_authorized": false,
+  "source_approval": "Historical report and form controls in snf_fiscal_source_scope_20261214.json. Use CMS attribution without suggesting endorsement. No expansion of the earlier selected PUF scope.",
+  "source_review": {
+    "dictionary": "https://data.cms.gov/sites/default/files/2023-12/Skilled%20Nursing%20Facility%20Cost%20Report%20Data%20Dictionary_508.pdf",
+    "form": "https://www.cms.gov/files/document/r11p241f.pdf",
+    "instructions": "https://www.cms.gov/files/document/r11p241i.pdf"
+  },
+  "source_use": "Historical institutional CMS report research. The approved output is limited to the independently reproduced ten reported amounts, five subscript indicators and exact report keys. The prior contract personnel file stays unchanged."
+}
