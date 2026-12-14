@@ -253,7 +253,11 @@ if __name__ == "__main__":
                 and not args.out, "PR-only offline check")
         with TemporaryDirectory() as folder:
             root = Path(folder)
-            run(root, None, synthetic(root))
+            from unittest.mock import patch
+            isolated = synthetic(root)
+            # The existing 16-field validator also checks the exact CSV projection digest.
+            with patch.dict(original.release.FILE,sha256=isolated[1][0]):
+                run(root, None, isolated)
     else:
         require(args.out and (not args.runtime or not args.out.resolve().is_relative_to(args.runtime.resolve())),
                 "separate evidence directory")
