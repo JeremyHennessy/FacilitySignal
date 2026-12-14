@@ -21,10 +21,10 @@ def path(source, params):
 
 def profile():
     errors = []
-    for source, params in PARAMS.items():
+    for source, params in [('FS-184', {'$select':'sampledatetime','$order':'sampledatetime DESC','$where':'sampledatetime IS NOT NULL','$limit':'1'})]:
         try:
             raw = json.loads(download(path(source, params), 65_536))
-            assert raw and all(int(line['total']) > 0 for line in raw)
+            assert len(raw) == 1 and raw[0]['sampledatetime']
             print('CONTRACT', source, json.dumps(raw, sort_keys=True))
         except (OSError, ValueError, AssertionError) as exc:
             errors.append([source, type(exc).__name__, getattr(exc, 'code', None)])

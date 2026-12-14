@@ -1,4 +1,6 @@
 """National and jurisdiction-level historical surveillance rates. No facility attribution."""
+import csv
+import io
 import hashlib
 import json
 import re
@@ -11,6 +13,10 @@ URL = 'https://www.cdc.gov/legionella/php/surveillance/'
 BASE = 'https://www.cdc.gov/legionella/'
 
 
+DATA_ROOT = 'https://www.cdc.gov/wcms/vizdata/Respitory_Viruses/DBD%20Visuals-temp/Legionellosis/'
+URLS = [DATA_ROOT + f for f in ('IncidenceByYearAndState.csv', 'IncidenceByYear_2026-06-17.csv')]
+
+
 class CDC(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if not newurl.startswith(BASE):
@@ -19,7 +25,7 @@ class CDC(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url, maximum=2_000_000):
-    if not url.startswith(BASE):
+    if url not in URLS and not url.startswith(BASE):
         raise ValueError('publisher path')
     with urllib.request.build_opener(CDC).open(url, timeout=50) as response:
         raw = response.read(maximum + 1)
@@ -57,20 +63,13 @@ def locate():
 CHARTS = [URL + 'incidence-by-' + grain + '.json' for grain in ('state', 'year')]
 
 
-def structure(obj, trail=''):
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            if isinstance(v, str) and v.endswith(('.csv', '.json')):
-                print('CONTRACT', trail + k, v[:170])
-            if isinstance(v, (list, dict)):
-                structure(v, trail + k + '/')
-    elif isinstance(obj, list) and obj and isinstance(obj[0], dict):
-        print('CONTRACT', trail, len(obj), list(obj[0])[:10])
+def profile():
+    for url in URLS:
+        raw = fetch(url, 100_000)
+        data = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
+        print('CONTRACT', url.rsplit('/', 1)[1], len(raw), hashlib.sha256(raw).hexdigest(),
+              len(data), data[:2], data[-1])
 
 
 if __name__ == '__main__':
-    for url in CHARTS:
-        raw = fetch(url)
-        data = json.loads(raw)
-        print('CONTRACT', url, len(raw), hashlib.sha256(raw).hexdigest(), str(list(data))[:230])
-        structure(data)
+    profile()
