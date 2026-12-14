@@ -1,0 +1,133 @@
+name: FacilitySignal medical service area water history
+on:
+  push:
+    branches: [main]
+    paths: [scripts/archive_sdwis_medical.py]
+  pull_request:
+    paths:
+      - scripts/sdwis_medical_history.py
+      - tests/test_sdwis_medical_history.py
+      - scripts/archive_sdwis_medical.py
+      - .github/workflows/sdwis-medical-history.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_sdwis_medical_history.py
+      - name: Count quarterly national service areas, visits, sample results and enforcement
+        if: github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'data/sdwis-medical-service-history-20261214' && github.run_attempt == '1'
+        run: python -m scripts.sdwis_medical_history
+      - uses: actions/upload-artifact@v4
+        if: github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'data/sdwis-medical-service-history-20261214' && github.run_attempt == '1'
+        with:
+          name: sdwis-medical-national-counts
+          path: ${{ runner.temp }}/sdwis-medical.json
+          retention-days: 30
+          if-no-files-found: error
+  deliver:
+    needs: qualify
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    permissions:
+      contents: read
+      actions: read
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      receipt: ${{ steps.stage.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Retrieve the exact reviewed count file without any publisher or storage access
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 49409140652
+          name: sdwis-medical-national-counts
+          path: ${{ runner.temp }}/reviewed
+          github-token: ${{ github.token }}
+      - name: Verify national count balance and complete private readback
+        id: stage
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.archive_sdwis_medical
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdwis-deliver-counts
+          path: ${{ runner.temp }}/quarterly-counts.json
+          retention-days: 30
+          if-no-files-found: error
+  readback:
+    needs: deliver
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    permissions:
+      contents: read
+      actions: read
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Retrieve the exact reviewed count file without any publisher or storage access
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 49409140652
+          name: sdwis-medical-national-counts
+          path: ${{ runner.temp }}/reviewed
+          github-token: ${{ github.token }}
+      - name: Verify national count balance and complete private readback
+        id: stage
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+          EXPECTED_RECEIPT: ${{ needs.deliver.outputs.receipt }}
+        run: python -m scripts.archive_sdwis_medical
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdwis-readback-counts
+          path: ${{ runner.temp }}/quarterly-counts.json
+          retention-days: 30
+          if-no-files-found: error
