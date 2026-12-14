@@ -35,8 +35,8 @@ def describe(source):
     code = SOURCES[source]
     meta = download('/api/views/' + code + '.json', 2_000_000)
     view = json.loads(meta)
-    if view['id'] != code or view['publicationStage'] != 'published' or 'public' not in view['grants']:
-        raise ValueError('dataset identity or public status')
+    if view['id'] != code or view['publicationStage'] != 'published' or 'read' not in view['grants'] or not view.get('publicationDate'):
+        raise ValueError(('dataset identity or public status', view.get('id'), view.get('publicationStage'), view.get('grants'), view.get('publicationDate')))
     fields = [{k: col.get(k) for k in ('name', 'fieldName', 'dataTypeName', 'description')}
               for col in view['columns'] if not col['fieldName'].startswith(':')]
     if len({c['fieldName'] for c in fields}) != len(fields) or not fields:
