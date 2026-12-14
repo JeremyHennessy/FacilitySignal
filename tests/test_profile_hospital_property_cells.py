@@ -136,3 +136,20 @@ class HospitalPropertyLocalProfileTests(unittest.TestCase):
         self.assertNotIn("fixture-",json.dumps(out))
         self.assertFalse(out["public_promotion"])
         self.assertFalse(out["commercial_reuse_cleared"])
+
+    def test_verified_cohort_join_never_combines_label_states_or_units(self):
+        recovery = ({"fixture-a", "fixture-b"}, {("fixture-a", "00600"): "standard_code_candidate"})
+        out = p.profile(self.root, self.parent, self.shards, expected_rows=4, expected_reports=3,
+                        recovery=recovery)
+        coverage = out["period_and_code_coverage"]
+        self.assertEqual(coverage["reports_outside_scope"], 1)
+        self.assertEqual(coverage["amounts_released"], 0)
+        self.assertEqual(coverage["base_coordinate_coverage"]["A:6:1"],
+                         {"standard_code_candidate": {"multiple_cells": 1},
+                          "no_base_label": {"negative": 1}})
+        self.assertEqual(coverage["base_coordinate_coverage"]["S3II:33:4"],
+                         {"separate_wage_index_coordinate": {"absent": 1, "blank": 1}})
+        self.assertNotIn("fixture-", json.dumps(out))
+        self.assertFalse(out["monetary_scale_qualified"])
+        with self.assertRaisesRegex(ValueError, "unknown three-way"):
+            p.joined_coverage({"a"}, {}, {"b"}, {})

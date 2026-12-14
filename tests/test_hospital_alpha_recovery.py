@@ -48,3 +48,15 @@ class RecoveryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 a.recover(source, None, None, None, None, None, [])
             opener.assert_not_called()
+
+    def test_no_label_inference_or_silent_profile_downgrade(self):
+        states = {}
+        for n, line, value in [("r", "00601", "00600subline"), ("a", "00600", "00600text"),
+                               ("b", "00600", "00700text"), ("c", "00600", "00600"),
+                               ("d", "00600", ""), ("e", "00600", "00600one"), ("e", "00600", "00600two")]:
+            a.note_label(states, [n, "A000000", line, "00000", value])
+        self.assertNotIn(("r", "00601"), states)
+        self.assertEqual(list(states.values()), ["standard_code_candidate", "other_or_unresolved",
+                                                "other_or_unresolved", "blank_label", "multiple_labels"])
+        with self.assertRaisesRegex(ValueError, "identity inputs"):
+            a.recover(None, None, None, None, None, None, [], profile_numeric=True)

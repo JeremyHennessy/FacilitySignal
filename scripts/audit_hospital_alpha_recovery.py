@@ -3,7 +3,9 @@
 Use --receipts DIR (original Actions ZIPs named a<ID>.zip) for receipt
 reconciliation, or --archive ZIP for a publisher-only replay. Use both plus
 --restored DIR and optionally --extension SQLITE for private comparisons.
-No network, numeric member parsing, raw exports, spending or public admission.
+--profile-numeric also checks the seven already restored shards for the
+corroborated cohort only. No network, numeric ZIP member parsing, raw exports,
+expense assignment or public admission.
 Receipt-only or publisher-only results exit 3. A bad input exits 2.
 """
 import argparse
@@ -18,6 +20,7 @@ import zipfile
 from scripts import qualify_irf_hcris_relationship as original
 from scripts import qualify_hcris_three_way as three
 from scripts import hospital_alpha_selector as selector
+from scripts import profile_hospital_property_cells as cells
 from scripts.audit_hospital_hcris_restored_numeric import (
     ROOT, PARENT, SOURCE, TOTAL, digest, open_db, pinned_json, require,
 )
@@ -144,7 +147,24 @@ def capacity_match(records, headers, fields, puf=None):
     return len(records)
 
 
-def recover(archive, restored, extension, parent, prior, directory, records):
+def note_label(states, row):
+    report, sheet, line, col, raw = row
+    if sheet != "A000000" or col != "00000" or line not in selector.STANDARD:
+        return
+    key = (report, line)
+    if key in states:
+        states[key] = "multiple_labels"
+    elif not raw.strip():
+        states[key] = "blank_label"
+    elif raw.startswith(line) and raw[5:].strip() and "\n" not in raw and "\r" not in raw:
+        states[key] = "standard_code_candidate"
+    else:
+        states[key] = "other_or_unresolved"
+
+
+def recover(archive, restored, extension, parent, prior, directory, records, *, profile_numeric=False):
+    require(not profile_numeric or (restored is not None and extension is not None and parent is not None),
+            "numeric analysis requires verified private identity inputs")
     index = read_parent(restored, parent) if restored is not None else None
     original.pinned(archive)
     with zipfile.ZipFile(archive) as z:
@@ -156,10 +176,14 @@ def recover(archive, restored, extension, parent, prior, directory, records):
             require(list(headers) == [r[0] for r in index], "parent keys in exact RPT order")
         fields, counts = defaultdict(lambda: defaultdict(list)), Counter()
 
+        labels = {}
+
         def observed():
             for row in original.alpha_rows(z, "HOSP10_2024_alpha.csv"):
                 require(len(row) == 5 and row[0] in headers, "alpha parent or width")
                 counts[row[0]] += 1
+                if profile_numeric:
+                    note_label(labels, row)
                 name = selector.HEADER.get(tuple(row[1:4]))
                 if name:
                     fields[row[0]][name].append(row[4])
@@ -181,6 +205,21 @@ def recover(archive, restored, extension, parent, prior, directory, records):
         require(all(value == prior[key] for key,value in triple.items()), "three-way replay")
         out["common_report_keys"] = triple["report_key_intersection"]
     out["capacity_period_matches"] = capacity_match(records, headers, fields, puf)
+    if profile_numeric:
+        inv = pinned_json(ROOT / "research/azure_archive_inventory_20261126.json",
+                          "1b788ddeb02810d829e781aead0951f52b5e6c2e")
+        shards = [v for v in inv["receipts"] if v["source_sha256"] == SOURCE and
+                  v["kind"] == "supplemental_numeric"]
+        require(len(shards) == 7 and len(records) == 3561 and triple["candidate_reports_in_period_conflicts"] == 0,
+                "financial cohort scope")
+        for line in selector.STANDARD:
+            observed_counts = Counter(state for (_, code), state in labels.items() if code == line)
+            require(observed_counts["standard_code_candidate"] ==
+                    out["labels_by_line"][line].get("matching_standard_code_candidate", 0),
+                    "inconsistent cost center prefix count")
+        out["archive_profile"] = cells.profile(restored, parent, shards, expected_rows=TOTAL,
+                                               expected_reports=6113,
+                                               recovery=({r["report_key"] for r in records}, labels))
     out.update(status="PRIVATE_AGGREGATE_PROFILE_ONLY" if index is not None else
                "PUBLISHER_PROFILE_ONLY_PRIVATE_INDEX_REQUIRED", archive_sha256=SOURCE,
                alpha_member_replayed=True, index_replayed=index is not None,
@@ -194,8 +233,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("receipts", "archive", "restored", "extension"):
         p.add_argument("--" + name, type=Path)
+    p.add_argument("--profile-numeric", action="store_true")
     a = p.parse_args()
     try:
+        require(not a.profile_numeric or all((a.archive, a.receipts, a.restored, a.extension)),
+                "numeric profile needs all inputs")
         if a.receipts is not None:
             result, *scope = reconcile(a.receipts)
         else:
@@ -208,7 +250,7 @@ def main():
             require(a.restored is None and a.extension is None, "missing publisher archive")
         else:
             require(a.restored is not None or a.extension is None, "missing parent index")
-            result.update(recover(a.archive, a.restored, a.extension, *scope))
+            result.update(recover(a.archive, a.restored, a.extension, *scope, profile_numeric=a.profile_numeric))
         print(json.dumps(result, sort_keys=True))
     except (OSError, ValueError, KeyError, sqlite3.Error, zipfile.BadZipFile, csv.Error):
         p.exit(2, "Pinned hospital input verification failed. No financial output.\n")

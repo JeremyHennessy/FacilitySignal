@@ -121,7 +121,37 @@ def subscript_profile(parents, found, subscripts):
                                  for (w,l),(base,sub) in sorted(grouped.items())}}
 
 
-def profile(root, parent, shards, *, expected_rows, expected_reports):
+def joined_coverage(parents, found, corroborated, label_states):
+    """Partition base cell coverage after three-way provider and period replay.
+
+    Only aggregate state counts leave this function. Even an exact five-digit
+    prefix is a code candidate, not a verified label, expenditure or dollar unit.
+    Never combine S-3 wage-index cells with Worksheet A cost totals.
+    """
+    require(corroborated and corroborated <= set(parents), "unknown three-way parent")
+    result = {}
+    for (worksheet, line, _), name in COORDS.items():
+        by_gate = defaultdict(Counter)
+        for key in corroborated:
+            gate = ("separate_wage_index_coordinate" if worksheet == "S300002" else
+                    label_states.get((key, line), "no_base_label"))
+            require(gate in ("separate_wage_index_coordinate", "no_base_label", "blank_label",
+                             "other_or_unresolved", "multiple_labels", "standard_code_candidate"),
+                    "unknown label state")
+            states = found[name].get(key)
+            state = ("absent" if not states else "multiple_cells" if sum(states.values()) != 1
+                     else next(iter(states)))
+            by_gate[gate][state] += 1
+        require(sum(sum(v.values()) for v in by_gate.values()) == len(corroborated),
+                "incomplete joined coverage")
+        result[name] = dict(by_gate)
+    return {"corroborated_reports": len(corroborated),
+            "reports_outside_scope": len(parents) - len(corroborated),
+            "base_coordinate_coverage": result, "subscript_values_included": False,
+            "unit_or_description_admission": False, "amounts_released": 0}
+
+
+def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=None):
     require(parent["key"] == PARENT and parent["kind"] == "publisher" and parent["source_sha256"] == SOURCE, "parent scope")
     parent_path = verified_db(root, parent)
     parent_digest = next(f["sha256"] for f in parent["files"] if f["path"] == "projection.sqlite3")
@@ -183,7 +213,7 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
             for key in parents)
         require(sum(dispositions.values()) == len(parents), "accounting disposition reconciliation")
         equations[f"A:{line}:1+2=3"] = dict(sorted(dispositions.items()))
-    return {"status":"LOCAL_CANDIDATE_PROFILE_COMPLETE", "source_sha256":SOURCE, "year":"2024",
+    result = {"status":"LOCAL_CANDIDATE_PROFILE_COMPLETE", "source_sha256":SOURCE, "year":"2024",
             "report_keys":len(parents), "numeric_rows":expected_rows, "shards":len(shards),
             "measures":measures, "worksheet_a_accounting":equations,
             "candidate_subscript_coverage":subscript_profile(parents,found,subscripts),
@@ -192,6 +222,12 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
             "row_values_exported":False, "monetary_scale_qualified":False,
             "report_period_rechecked":False, "facility_financial_attribution":False,
             "commercial_reuse_cleared":False, "public_promotion":False}
+
+    if recovery is not None:
+        result["period_and_code_coverage"] = joined_coverage(parents, found, *recovery)
+        result["report_period_rechecked"] = True
+    return result
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
