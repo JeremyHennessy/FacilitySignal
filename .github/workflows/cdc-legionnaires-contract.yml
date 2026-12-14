@@ -1,0 +1,18 @@
+name: CDC national and jurisdiction surveillance rates
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - scripts/cdc_legionnaires.py
+      - .github/workflows/cdc-legionnaires-contract.yml
+permissions:
+  contents: read
+jobs:
+  identify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m scripts.cdc_legionnaires
