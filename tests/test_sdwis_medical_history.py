@@ -19,3 +19,14 @@ class MedicalHistory(unittest.TestCase):
         rows = [a+('7','PB90','0','E','MG/L'), a+('8','CU90','','L','MG/L')]
         data = events('LCR_SAMPLES', rows, '2026Q1')
         self.assertEqual(data['distributions']['measure_presence'], {'reported':1,'absent':1})
+
+    def test_observation_pin_and_source_boundary(self):
+        from scripts import archive_sdwis_medical as a
+        with self.assertRaises(ValueError):
+            a.check(b'{}')
+        path = a.storage.prefix_for(a.KEY, a.SOURCE)
+        self.assertEqual(a.storage.safe(path+'/complete.json'), path+'/complete.json')
+        with self.assertRaises(ValueError):
+            a.storage.safe(path+'/files/history.csv')
+        with self.assertRaises(ValueError):
+            a.main({'GITHUB_REF': 'refs/pull/1/merge'})
