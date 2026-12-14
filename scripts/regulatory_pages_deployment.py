@@ -20,6 +20,7 @@ from scripts import hospital_property_admission as property_release
 from scripts import hospital_detail_admission as fiscal
 from scripts import nursing_citation_admission as citations
 from scripts import snf_expense_admission as expenses
+from scripts import water_admission as water
 
 MARKER = "regulatory-delivery.json"
 URL = "https://jeremyhennessy.github.io/FacilitySignal/"
@@ -59,6 +60,9 @@ def prepare(root, manifest, commit, run, attempt):
     if expenses.check_manifest(m):
         expenses.validate((root / expenses.PATH).read_bytes())
         doc["snf_statement"] = m["snf_statement"]
+    if water.check_manifest(m):
+        water.validate((root / water.PATH).read_bytes())
+        doc["water_evidence"] = m["water_evidence"]
     target = root / MARKER
     with target.open("xb") as out:
         out.write(bundle.blob.a.encode(doc))
@@ -88,6 +92,9 @@ def verify_prepared(root, manifest, marker_sha):
     require(doc.get("nursing_original") == m.get("nursing_original"), "October citation marker lineage")
     if expenses.check_manifest(m):
         extra.add("snf_statement")
+    if water.check_manifest(m):
+        extra.add("water_evidence")
+    require(doc.get("water_evidence") == m.get("water_evidence"), "water marker lineage")
     require(doc.get("snf_statement") == m.get("snf_statement"), "nursing expense marker lineage")
     require(set(doc) == extra | {"format_version", "scope", "release_sha256", "receipt_sha256",
                         "runtime_manifest_sha256", "regulatory_files", "runtime_files_excluding_marker",
@@ -185,6 +192,10 @@ def verify_live(marker_sha, manifest_path):
     require(marker.get("snf_statement") == m.get("snf_statement"), "live nursing expense marker drift")
     if has_expenses:
         expenses.validate(get(expenses.PATH, expenses.FILE["bytes"]))
+    has_water = water.check_manifest(m)
+    require(marker.get("water_evidence") == m.get("water_evidence"), "live water marker drift")
+    if has_water:
+        water.validate(get(water.PATH, water.FILE["bytes"]))
     pins = live_manifest_pins(m)
     for p in pins:
         raw = get(p["path"], p["bytes"])
@@ -195,6 +206,7 @@ def verify_live(marker_sha, manifest_path):
             **({"nursing_roles": m["nursing_roles"]} if has_roles else {}),
             **({"hospital_detail": m["hospital_detail"]} if has_detail else {}),
             **({"nursing_original": m["nursing_original"]} if has_citations else {}),
+            **({"water_evidence": m["water_evidence"]} if has_water else {}),
             **({"snf_statement": m["snf_statement"]} if has_expenses else {}),
             **({"hospital_property": m["hospital_property"]} if has_property else {})}
 

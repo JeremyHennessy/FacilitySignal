@@ -10,6 +10,97 @@ parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true
 OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
 BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
 HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+QD_WATER_CASES=(
+    ("NY","330204",174322,"2026-05-14","B67311","A0750","Short Term",["hospital"],"on or after"),
+    ("NY","330019",169831,"2022-02-22","9YYV11","A0750","Short Term",["hospital"],"predates"),
+    ("NY","330011",169631,"2026-08-11","26HT11","A0395","Short Term",["hospital"],None),
+    ("TX","453048",246328,"2025-11-05","4X5Z11","A0750","Rehab",["rehabilitation"],None),
+)
+WATER_APPENDIX_URL="https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_a_hospitals.pdf#page=402"
+WATER_MEMO_URL="https://www.cms.gov/medicare/provider-enrollment-and-certification/surveycertificationgeninfo/policy-and-memos-to-states-and-regions-items/survey-and-cert-letter-17-30-"
+
+
+def hospital_water_oracle(root,manifest):
+    """Authenticate original rows separately from the guidance renderer."""
+    output=[]
+    for state,ccn,ordinal,date,event,tag,subtype,sources,phrase in QD_WATER_CASES:
+        bucket=f"{state}-{sum(ccn.encode('ascii'))%8}"
+        pin=manifest["shards"][bucket]
+        raw=(root/"shards"/(bucket+".json")).read_bytes()
+        assert len(raw)==pin["bytes"] and hashlib.sha256(raw).hexdigest()==pin["sha256"]
+        shard=json.loads(raw)
+        assert shard["bucket"]==bucket and shard["source_sha256"]==manifest["source"]["source_sha256"]
+        record=shard["records"][ccn]
+        assert record["directory_sources"]==sources
+        rows=[x for x in record["rows"] if x[0]==ordinal]
+        assert len(rows)==1 and isinstance(rows[0][0],int)
+        row=rows[0]
+        assert [row[1],row[2],row[4],row[6],row[7],row[8]]==[event,date,tag,"Standard","tag",subtype]
+        group=[x for x in record["rows"] if x[1:3]==[event,date]]
+        output.append((state,ccn,ordinal,row,group,phrase))
+    return output
+
+
+def verify_hospital_water_guidance(page,width,base,cases,fields,out):
+    panel=page.locator("#hospital-water-guidance")
+    detail=page.locator("#hospital-finding-record")
+    ready=page.locator('main[data-ready="hospital-finding"]')
+    def direct(case,utm=""):
+        state,ccn,ordinal,_,_,_=case
+        return base+utm+"#hospital-finding?"+urlencode(dict(state=state,ccn=ccn,ordinal=ordinal))
+    def matching(case):
+        _,ccn,ordinal,row,_,phrase=case
+        expect(ready).to_be_visible(timeout=30000)
+        expect(detail).to_contain_text(str(ordinal))
+        expect(detail).to_contain_text(ccn)
+        expect(detail).to_contain_text(row[1])
+        if phrase is None:
+            expect(panel).to_have_count(0)
+            return
+        expect(panel).to_be_visible()
+        expect(panel).to_contain_text(phrase)
+        expect(panel).to_contain_text("does not establish a water-system deficiency, a Legionella finding or an outbreak")
+        expect(panel).to_contain_text("not a determination of what the surveyor cited")
+        expect(panel).to_contain_text("Appendix A · A-0750 · pp. 401–402")
+        expect(panel.locator("span[title]")).to_have_count(2)
+        expect(panel.locator("span[title]").first).to_have_attribute("title","CMS Appendix A water guidance — "+WATER_APPENDIX_URL)
+        expect(panel.locator("span[title]").last).to_have_attribute("title","Expired CMS water memo — "+WATER_MEMO_URL)
+        expect(panel.locator("a")).to_have_count(0)
+        assert panel.evaluate("""el => {
+          const b = el.getBoundingClientRect();
+          return b.left >= 0 && b.right <= innerWidth+1 && el.scrollWidth <= el.clientWidth+1;
+        }""")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    latest,earlier,other,rehab=cases
+    page.goto(direct(latest));matching(latest)
+    panel.scroll_into_view_if_needed()
+    page.screenshot(path=str(out/f"{width}-hospital-water-guidance.png"),animations="disabled")
+    if width in (390,1440):
+        with page.expect_download() as dl:
+            page.locator("#hospital-finding-event").get_by_role("button",name="Export exact survey-key records",exact=True).click()
+        def cell(v):
+            if v is None:return ""
+            x=str(v)
+            return "'"+x if x.lstrip().startswith(("=","+","@","-")) else x
+        with open(dl.value.path(),newline="",encoding="utf-8") as f:
+            reader=csv.DictReader(f)
+            assert reader.fieldnames==["source_id","source_sha256","source_capture","reported_ccn","reported_state","directory_association",*fields]
+            rows=list(reader)
+        assert [[x[k] for k in fields] for x in rows]==[[cell(v) for v in x] for x in latest[4]]
+        assert all(r["source_id"]=="FS-020" and r["reported_state"]=="NY" and r["reported_ccn"]=="330204" for r in rows)
+        page.goto(direct(earlier));matching(earlier)
+        page.goto(direct(other));matching(other)
+        page.goto(direct(rehab));matching(rehab)
+        page.go_back();matching(other)
+        page.go_back();matching(earlier)
+        page.reload();matching(earlier)
+        page.go_forward();matching(other)
+        page.goto(direct(latest,"?utm_source=chatgpt.com"));matching(latest)
+        page.reload();matching(latest)
+    return {"width":width,"exact_source_guard":True,"official_source_provenance":True,"fit":True,
+            "separate_historical_scope":width in (390,1440),"no_false_tag_or_rehab_inference":width in (390,1440),
+            "exact_unmodified_csv_and_history":width in (390,1440)}
+
 OPO_TIMELINE_HEADERS = [
     "source_id", "source_sha256", "source_capture", "reported_state", "reported_ccn",
     "reported_event_id", "reported_survey_date", "source_observation_count",
@@ -798,6 +889,9 @@ try:
             if qcorfixture and unmatched_qcor and ambiguous_qcor:break
         assert qcorfixture and unmatched_qcor and ambiguous_qcor
         hospital_qcor_checks=[]
+        water_guidance_checks=[]
+        water_guidance_cases=(hospital_water_oracle(qcorroot,qcormanifest)
+            if b"function hospitalWaterGuidance(" in (ROOT/"product"/"product.js").read_bytes() else None)
         # Independent full population oracle for the 37-field general information pack.
         hgroot=ROOT/"web/cms-hospital-general"
         hgraw=(hgroot/"manifest.json").read_bytes()
@@ -2994,9 +3088,18 @@ try:
             period=pair[0]["period_begin"]+"/"+pair[0]["period_end"]
             page.goto(BASE+"#compare?"+urlencode({"records":selection,"nursing_period":period}));ready("compare")
             compare_section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Same fiscal period",exact=False))
-            assert compare_section.locator("tbody tr").count()==2
+            # The admitted nursing expense statement adds a nested ten-row table.
+            # Keep the two-provider capacity assertion on the native comparison table.
+            comparison_table=compare_section.locator(":scope > .table-scroll > table")
+            assert comparison_table.count()==1
+            assert comparison_table.locator("tbody tr").count()==2
             for x in pair:
-                assert compare_section.get_by_role("link",name=x["report_key"],exact=True).count()==1
+                assert comparison_table.get_by_role("link",name=x["report_key"],exact=True).count()==1
+            if args.live or (ROOT/"web/cms-snf-expenses/statement.json").is_file():
+                nursing_statement=compare_section.get_by_role("region",name="Nursing report amounts",exact=True)
+                assert nursing_statement.locator("tbody tr").count()==10
+                for x in pair:
+                    assert nursing_statement.get_by_role("columnheader").filter(has_text=re.compile(r" · "+re.escape(x["report_key"])+r" · ")).count()==1
             with page.expect_download() as dl:compare_section.get_by_role("button",name="fiscal-period comparison",exact=False).click()
             with open(dl.value.path(),newline="",encoding="utf-8") as f:comparison=list(csv.DictReader(f))
             assert len(comparison)==2 and {v["Report key"] for v in comparison}=={x["report_key"] for x in pair}
@@ -4143,6 +4246,8 @@ try:
             page.goto(BASE+"#hospital-finding?"+urlencode({"state":qs,"ccn":qc,"ordinal":99999999}));ready("error")
             assert page.get_by_text("No unique finding at this source ordinal and provider key",exact=True).count()==1
             hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"finding_detail_and_survey_key_export":True})
+            if water_guidance_cases:
+                water_guidance_checks.append(verify_hospital_water_guidance(page,width,BASE,water_guidance_cases,qcorfields,OUT))
             # Native EMTALA uses the separately retained exact source pack, not a
             # count added to the already-overlapping hospital findings.
             es,ec,esh,er=emfixtures["pagination"];ef=er["directory_sources"][0];expected_em=er["rows"]
@@ -5941,7 +6046,7 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"system_checks":system_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"system_checks":system_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"hospital_water_guidance_checks":water_guidance_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
     if mount:mount.cleanup()
