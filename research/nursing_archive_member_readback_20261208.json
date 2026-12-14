@@ -555,5 +555,104 @@
     },
     "export_scope": "Every unfiltered provider/family export compared to original cells and displayed record. 53 additional filter checks include empty results. Only the six closed-domain indicators plus exact evidence keys and scope. No raw CSV persisted.",
     "next": "Source-specific field admission review and guarded immutable Azure delivery with independent readback of companion and sidecar. Then qualify exact client details, filters, reports and exports. No repeat retrieval or raw publication."
+  },
+  "full_member_reconstruction_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "source_worktree": "90e15e4e7ffc43ba582d75f5f896073ddbe1be1b38b577b1a26372fada390441",
+    "method": "Reconstructed the complete ordered members in memory without opening the source ZIP, using only the previously admitted directory and citation pack, private companion and pinned 2,022-byte sidecar. Independently rehashed the actual October ZIP members and compared both byte lengths and SHA-256 values.",
+    "original_edition_bytes": 234727764,
+    "matched_cells": 14857656,
+    "correction_dates_after_edition": 128,
+    "overlap_standard_and_complaint": 28801,
+    "status": "BOTH_COMPLETE_SOURCE_MEMBERS_RECONSTRUCTED_EXACTLY_NOT_SERVED",
+    "receipt": {
+      "azure_writes": 0,
+      "base_pack_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "companion_manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "context_sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020",
+      "edition": "2026-10-28",
+      "families": {
+        "fire_citations": {
+          "bytes": 69355711,
+          "cells": 4809288,
+          "correction_dates": {
+            "after_release": 119,
+            "blank": 1636,
+            "on_or_before_release": 198632
+          },
+          "fields": 24,
+          "idr_iidr": {
+            "NN": 200317,
+            "NY": 1,
+            "YN": 69
+          },
+          "rows": 200387,
+          "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+          "standard_complaint_infection": {
+            "NYN": 1503,
+            "YNN": 198808,
+            "YYN": 76
+          }
+        },
+        "health_citations": {
+          "bytes": 165372053,
+          "cells": 10048368,
+          "correction_dates": {
+            "after_release": 9,
+            "blank": 2610,
+            "on_or_before_release": 416063
+          },
+          "fields": 24,
+          "idr_iidr": {
+            "NN": 417920,
+            "NY": 131,
+            "YN": 631
+          },
+          "rows": 418682,
+          "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+          "standard_complaint_infection": {
+            "NNY": 60,
+            "NYN": 100024,
+            "NYY": 648,
+            "YNN": 289225,
+            "YYN": 28725
+          }
+        }
+      },
+      "public_serving_allowed": false,
+      "publisher_downloads": 0,
+      "raw_exports": 0,
+      "status": "EXACT_CSV_MEMBER_BYTES_REPRODUCED_PRIVATE_ONLY"
+    },
+    "field_use_review": {
+      "edition": "2026-10-28",
+      "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+      "dictionary_version": "October 2026",
+      "sections": "Fire Safety Deficiencies, Health Deficiencies and Footnote Codes",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "sources": [
+        "https://data.cms.gov/provider-data/dataset/r5ix-sfxw",
+        "https://data.cms.gov/provider-data/dataset/ifjz-ge4w"
+      ],
+      "use": "Historical institutional citation research only. The source flags may overlap. No unique event, remediation, property identity, current dispute outcome, current compliance, rating or commercial intent follows.",
+      "meanings": {
+        "Inspection Cycle": "1 is most recent in the edition. Standard inspections count sequentially, complaints annually. A joint standard/complaint row takes the standard cycle.",
+        "standard_complaint_infection": "Independent CMS indicators in that order, Y or N. Count a row once even if it has multiple Y values.",
+        "idr_iidr": "Separate informal and independent informal dispute resolution indicators in that order, as reported in this edition.",
+        "Survey Footnote": "Health only. 29 denotes a risk-based survey. A blank has no inferred designation.",
+        "Tag Version": "Fire only. New applies to citations on or after July 5, 2016. Preserve K tag version and wording.",
+        "Processing Date": "Publisher retrieval date, distinct from survey, correction and release dates.",
+        "Location": "A reported address string, not a verified physical property or geocode.",
+        "Correction Date": "Keep raw blank and after-release values distinct. Do not infer whether corrective action took place."
+      },
+      "release_boundary": "The private indicator companion and context are required. Do not expose them or the reconstructed CSV members. Authorize and verify a scoped Azure delivery and independent readback, then a separate native field admission and guarded acceptance."
+    },
+    "temporary_workflows_retired_from_branch": [
+      "nursing-archive-official-ui-diagnostic-20261209",
+      "nursing-original-private-replay-once-20261209",
+      "asc-publisher-schema-once-20261214",
+      "hospital-alpha-source-once-20261214"
+    ],
+    "historical_workflows_at": "160bd414558a53e563ccb6b32e71bffb86eac45c"
   }
 }

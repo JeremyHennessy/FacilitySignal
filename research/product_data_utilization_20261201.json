@@ -12931,5 +12931,15 @@
     "receipts": 112,
     "register_sources": 181,
     "status": "HISTORICAL_RECEIPTS_TO_EXACT_PUBLIC_BYTES_ONLY"
+  },
+  "nursing_source_fidelity_20261214": {
+    "register": "nursing_archive_member_readback_20261208.json",
+    "verified_fields_per_family": 24,
+    "rows": 619069,
+    "source_cells": 14857656,
+    "source_bytes": 234727764,
+    "exact_sha256_matches": 2,
+    "azure_companion_readback": false,
+    "new_public_fields": 0
   }
 }
