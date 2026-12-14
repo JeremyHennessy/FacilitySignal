@@ -74,6 +74,15 @@ def review(browser, base, width, query, data, output):
         page.reload()
         expect(years.first.locator('td').last).to_have_text('1,774')
         capture('years',years.first)
+        reporting = page.locator('section.panel').filter(has=page.get_by_role('heading',name='Historical visits and reporting',exact=True))
+        enforcement = page.locator('section.panel').filter(has=page.get_by_role('heading',name='Violations and related actions',exact=True))
+        copper = 'Copper 90th-percentile records (CU90)'
+        expect(reporting.get_by_text(copper,exact=True)).to_be_visible()
+        expect(reporting.get_by_text('731',exact=True)).to_be_visible()
+        expect(enforcement.get_by_text(copper,exact=True)).to_have_count(0)
+        if width <= 600:
+            require(page.locator('#water-years').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),
+                    'annual EPA table must expose every column without horizontal scrolling on phones')
         categories = page.locator('#water-categories tbody tr')
         expect(categories).to_have_count(7)
         capture('categories',categories.first)
@@ -84,6 +93,9 @@ def review(browser, base, width, query, data, output):
             counts = {(r['Scope'],r['Measure']):int(r['Count']) for r in exported}
             require(counts['2025','Visit year']==948 and counts['All retained history or snapshot','Distinct violations']==58111,
                     'distinct water history')
+            require(counts['All retained history or snapshot',copper]==731 and
+                    counts['All retained history or snapshot','Lead 90th-percentile records (PB90)']==13283,
+                    'EPA analytical record counts and labels')
     finally:
         page.close()
 
