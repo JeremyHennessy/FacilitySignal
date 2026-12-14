@@ -11,6 +11,15 @@ on:
       - scripts/hospital_detail_admission.py
       - scripts/nursing_citation_admission.py
       - scripts/snf_expense_admission.py
+      - scripts/water_admission.py
+      - scripts/federal_context_admission.py
+      - scripts/check_federal_context.py
+      - tests/test_federal_context_admission.py
+      - research/federal_context_admission_20261214.json
+      - scripts/check_water_evidence.py
+      - scripts/verify_property_topics.py
+      - research/water_evidence_admission_20261214.json
+      - tests/test_regulatory_pages_water.py
       - scripts/check_snf_expenses.py
       - research/snf_expense_admission_20261214.json
       - tests/test_regulatory_pages_snf_expenses.py
@@ -81,6 +90,15 @@ on:
       - scripts/hospital_detail_admission.py
       - scripts/nursing_citation_admission.py
       - scripts/snf_expense_admission.py
+      - scripts/water_admission.py
+      - scripts/federal_context_admission.py
+      - scripts/check_federal_context.py
+      - tests/test_federal_context_admission.py
+      - research/federal_context_admission_20261214.json
+      - scripts/check_water_evidence.py
+      - scripts/verify_property_topics.py
+      - research/water_evidence_admission_20261214.json
+      - tests/test_regulatory_pages_water.py
       - scripts/check_snf_expenses.py
       - research/snf_expense_admission_20261214.json
       - tests/test_regulatory_pages_snf_expenses.py
@@ -135,6 +153,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
       - run: python -m unittest discover -s tests -p 'test_regulatory_pages_*.py' -v
+      - run: node research/verify-hospital-water-guidance-20261214.mjs
       - run: node tests/verify_hospital_fiscal_detail.mjs
       - run: node tests/verify_reported_address_research.mjs
       - run: node tests/verify_original_citation_rows.mjs
@@ -146,6 +165,7 @@ jobs:
           python -m playwright install --with-deps chromium
           python -m scripts.check_original_citations --fixture
           python -m scripts.check_snf_expenses --fixture
+          python -m scripts.check_water_evidence --fixture --out "$RUNNER_TEMP/water-fixture"
           python -m scripts.check_snf_display_fixture
           python -m scripts.check_hospital_property_fixture
           python -m scripts.check_hospital_fiscal_detail --fixture
@@ -156,6 +176,13 @@ jobs:
           path: ${{ runner.temp }}/citation-fixture/*.png
           retention-days: 7
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: water-fixture-visuals
+          path: ${{ runner.temp }}/water-fixture
+          if-no-files-found: warn
+          retention-days: 7
   prepare:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
@@ -213,7 +240,7 @@ jobs:
           fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
-          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --admit-water --admit-federal --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Browser qualification of the actual restored runtime
         run: |
@@ -236,6 +263,9 @@ jobs:
           python -m scripts.check_original_citations --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/original-citations"
           node tests/verify_snf_expenses.mjs "$RUNNER_TEMP/regulatory-pages"
           python -m scripts.check_snf_expenses --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/snf-statement"
+          python -m scripts.check_water_evidence --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/water"
+          python -m scripts.check_federal_context --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/federal"
+          python -m scripts.verify_property_topics "$RUNNER_TEMP/regulatory-pages" > "$RUNNER_TEMP/regulatory-local/property-topics.json"
           python -m scripts.regulatory_pages_deployment prepare --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
           MARKER_SHA=$(sha256sum "$RUNNER_TEMP/regulatory-pages/regulatory-delivery.json" | cut -d' ' -f1)
           python -m scripts.regulatory_pages_deployment verify --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json" --marker-sha256 "$MARKER_SHA"
@@ -312,6 +342,8 @@ jobs:
           python -m scripts.check_snf_public_runtime --live --out "$RUNNER_TEMP/greenfield-product-live/snf-public"
           python -m scripts.check_nursing_review --live --out "$RUNNER_TEMP/greenfield-product-live/nursing-review"
           python -m scripts.check_original_citations --live --out "$RUNNER_TEMP/greenfield-product-live/original-citations"
+          python -m scripts.check_water_evidence --live --out "$RUNNER_TEMP/greenfield-product-live/water"
+          python -m scripts.check_federal_context --live --out "$RUNNER_TEMP/greenfield-product-live/federal"
           python -m scripts.check_snf_expenses --live --out "$RUNNER_TEMP/greenfield-product-live/snf-statement"
           python -m scripts.check_hospital_property --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-property"
           python -m scripts.check_hospital_fiscal_detail --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-detail"

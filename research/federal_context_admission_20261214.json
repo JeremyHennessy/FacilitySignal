@@ -1,0 +1,45 @@
+{
+  "admitted": {
+    "path": "web/federal-context/summary.json",
+    "bytes": 6090,
+    "sha256": "3c36e722b0044f8609b0ee70417cbdad62154916f27c7f0f649aa42c89d242c1",
+    "origin": "verified-federal-aggregates"
+  },
+  "minimum_amount_group": 3,
+  "facility_links": 0,
+  "raw_records": false,
+  "award_receipts": {
+    "va": "43ace617cfa2b6d95b4f3357827b8b56a6b30c05e1e187ae0337d7470f96d97f",
+    "hhs": "af8b26df08aa31e1e9cdbc44ee92f50e2c0f8a832e81b18d53cfebd6548deeba"
+  },
+  "sdwis_receipt": "049ee8dea9d019e82e25ec821b1093d027e2b3cc6a525b8fa0bfd94f38476a02",
+  "award_restore": {
+    "sha": "3919cbf3ed943ad624531c586ef115c4f76a20d9",
+    "run": "bootstrap-49407864833-1",
+    "evidence": "6666da436167b56593a1ea4e4985e38fd59ccd92ca7e0d4c957f7f38be4f5848"
+  },
+  "water_restore": {
+    "sha": "1c801d07719a34e020439e447b5b8158096b966a",
+    "run": "bootstrap-49410069845-1",
+    "evidence": "5afd87e2df3b2a81b219c20488aac7efa96b4f75e4a5131761d190eaab2125cd"
+  },
+  "sources": {
+    "FS-060": [
+      "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "https://www.usaspending.gov/data-sources",
+      "https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/search_filters.md"
+    ],
+    "FS-064": [
+      "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
+      "https://echo.epa.gov/tools/data-downloads/sdwis-download-summary",
+      "https://echo.epa.gov/help/facility-search/drinking-water-search-results-help",
+      "https://echo.epa.gov/resources/echo-data/about-the-data"
+    ]
+  },
+  "scope": [
+    "Limited factual calculations for informational use from the two USAspending agency editions and quarterly EPA ECHO tables. No endorsement.",
+    "October 2026 VA and HHS new prime contracts by original award transaction date. Use registered counts by reported performance jurisdiction and selected NAICS. National sums of the original award amounts as of retrieval only for at least three reported values per agency and industry. No rollup across snapshots. Exclude recipient identities, project descriptions, locations below state, award identifiers and individual amounts.",
+    "EPA fiscal 2026 Q3 medical service areas. Aggregate visits, analytical result identifiers and historical violation and enforcement counts. Show 2016 through 2025 year buckets separately from all-history totals. No record IDs, locations, contact data, water-system names or results. Association at snapshot only. No clinical or provider attribution.",
+    "Use a read-only client and rederive at guarded preparation. Original databases, artifacts and raw files remain excluded from the application. Original source review states continue to apply."
+  ]
+}

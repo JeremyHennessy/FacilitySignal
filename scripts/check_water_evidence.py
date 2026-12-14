@@ -1,0 +1,221 @@
+"""Verify source-bound searches, comparisons and CSVs against the prepared or live edition."""
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+from urllib.parse import urlencode
+
+from playwright.sync_api import sync_playwright,expect
+from build_combined import require
+from scripts import check_nursing_review as prior
+from scripts import check_snf_public_runtime as finance
+from scripts import water_admission as gate
+
+projection = gate.projection
+w = projection.w
+
+
+def fixture(root):
+    require(os.environ.get('GITHUB_EVENT_NAME')=='pull_request' and not os.environ.get('AZURE_STORAGE_KEY'),
+            'unprivileged PR only')
+    rows = []
+    properties = {}
+    data = {'directories':w.directory()[1],'contract':w.PIN,'summary':{'held':[]},
+            'provenance':{id:dict(dataset=id,rows_updated_utc='2026-10-01',finished='2026-12-01') for id in w.ORDER},
+            'care_sites':rows,'properties':properties,
+            'distribution':[dict(source_row='sample-1',borough='Brooklyn',sampledatetime='2026-09-01T10:00:00.000',
+                                 analyte='Illustrative result',final='<0.2',units='Test units')],
+            'incidence':dict(edition='2026-07-08',publisher='Test',scope='Fixture only',disclaimer='Test',
+                columns=['area','year','rate','status','row'],series={
+                    name:dict(sha256='1'*64,rows=[[k,y,'0.42','Provisional' if y>=2024 else 'Observed',i]
+                        for i,(k,y) in enumerate((k,y) for k in areas for y in years)])
+                    for name,areas,years in [('national',['US'],range(2000,2026)),
+                    ('jurisdictions',['NEW YORK CITY']+['AREA '+str(i) for i in range(51)],range(2014,2026))]})}
+    for i in (1,2):
+        site = dict(source_row='site-'+str(i),facname='Example Community University General Hospital '+str(i),
+                    factype='HOSPITAL',facsubgrp='HOSPITALS AND CLINICS',bin='123456'+str(i),
+                    bbl='100010000'+str(i),boro='Manhattan',address='1 Test Street',zipcode='10010')
+        k = w.property_key(site,'FS-182')
+        rows.append(dict(site=site,property_key=k,address_candidates=[]))
+        properties[k] = dict(records={id:[dict(source_row='record-'+str(i),bin=site['bin'],bbl=site['bbl'],
+            borough='MANHATTAN',block='10',lot=str(i),system_id='0000000001',activeequipment='0',
+            violation_code='CODE',sampledates=', '.join(['01/01/2026']*40),inspection_date='2026-01-01T00:00:00.000')]
+            for id in projection.HEADERS if id!='FS-184'})
+    raw,_ = projection.evaluate(data)
+    pin = sha256(raw).hexdigest()
+    require(pin!=gate.DIGEST,'fixture identity')
+    target = root/gate.PATH
+    target.parent.mkdir(parents=True)
+    target.write_bytes(raw)
+    for f in (gate.ROOT/'web').iterdir():
+        (root/'web'/f.name).symlink_to(f,target_is_directory=f.is_dir())
+    shutil.copytree(gate.ROOT/'product',root/'product')
+    js = root/'product/product.js'
+    require(js.read_text().count(gate.DIGEST)==1,'one water pin')
+    js.write_text(js.read_text().replace(gate.DIGEST,pin))
+    return w.decode(raw),pin
+
+
+def verify_browser(browser,base,width,utm,data,pin,out):
+    ctx = browser.new_context(viewport={'width':width,'height':960},service_workers='block',accept_downloads=True)
+    page = ctx.new_page()
+    page.set_default_timeout(45000)
+    errors = []
+    page.on('pageerror',lambda error:errors.append(str(error)))
+    def find(role,name):
+        return page.get_by_role(role,name=name,exact=True)
+    def capture(name,loc):
+        loc.first.wait_for()
+        require(page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),'water viewport overflow '+name)
+        if out and not utm:
+            loc.first.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            page.screenshot(path=out/f'{width}-water-{name}.png',animations='disabled')
+    def visit(**params):
+        page.goto('about:blank')
+        page.goto(base+'product/'+utm+'#commercial?'+urlencode(dict(context='building-water',**params)),
+                  wait_until='domcontentloaded')
+        page.locator('main[data-ready=commercial]').wait_for()
+    try:
+        visit()
+        sites = find('region','New York City sites')
+        expect(sites.locator('tbody tr')).to_have_count(min(25,len(data['sites'])))
+        capture('sites',sites)
+        page.locator('select[name=family]').select_option('FS-094')
+        find('button','Find city sites').click()
+        valid = [s for s in data['sites'] if data['properties'].get(s[-2],{}).get('FS-094')]
+        expect(sites.locator('tbody tr')).to_have_count(min(25,len(valid)))
+        records = finance.download(page,'Export matching sites CSV')
+        require({s[0] for s in valid}=={r['row'] for r in records} and all(r['evidence_sha256']==pin for r in records),
+                'site export population')
+        anchor = sites.locator('tbody tr').first.locator('a')
+        href = anchor.get_attribute('href')
+        anchor.click()
+        details = page.locator('#water-property-records')
+        expect(details).to_be_visible()
+        record = next(s for s in valid if href.endswith('site='+s[0]))
+        group = data['properties'][record[-2]]
+        capture('dates',details)
+        page.reload(wait_until='domcontentloaded')
+        expect(details).to_be_visible()
+        exported = finance.download(page,'Export building records CSV')
+        require([r[0] for r in group['FS-094']]==[r['row'] for r in exported]
+                and all(r['building_lot']==record[-2] and r['evidence_sha256']==pin for r in exported),'tower rows')
+        second = next(s for s in data['sites'] if s[0]!=record[0])
+        page.locator('select[name=other]').select_option(second[0])
+        find('button','Compare sites').click()
+        comparison = find('region','Property comparison')
+        expect(comparison).to_contain_text(second[2])
+        capture('comparison',comparison)
+        if not utm:
+            extra = ('FS-188','FS-189','FS-190','FS-191','FS-192','FS-193') if pin==gate.DIGEST else ()
+            def expected_records(site,code):
+                records = data['properties'].get(site[-2],{})
+                if code=='FS-189':
+                    return data['parcels'][site[-2].split('/')[1]] if records.get('FS-188') else []
+                return records.get(code,[])
+            for code in ('FS-095','FS-183','FS-185','FS-186',*extra):
+                sample = next(r for r in data['sites'] if expected_records(r,code))
+                visit(site=sample[0],family=code)
+                capture(code,details)
+                if width in (390,1440):
+                    selected = finance.download(page,'Export building records CSV')
+                    require([r['row'] for r in selected]==[r[0] for r in expected_records(sample,code)],'city row identity')
+        find('link','Distribution results').click()
+        samples = find('region','Distribution measurements')
+        expect(samples).to_be_visible()
+        param = next(row[4] for row in data['distribution'] if row[4])
+        page.locator('select[name=analyte]').select_option(param)
+        find('button','Filter water results').click()
+        expect(
+               page.get_by_role('heading',name='matching observations',exact=False)).to_be_visible()
+        capture('supply',samples)
+        if width in (390,1440):
+            source = [row for row in data['distribution'] if row[4]==param]
+            selected = finance.download(page,'Export water results CSV')
+            require({r['row'] for r in selected}=={r[0] for r in source},'distribution filter')
+        find('link','Legionnaires’ disease rates').click()
+        rates = find('region','Annual reported incidence')
+        expect(rates.locator('tbody tr')).to_have_count(26)
+        page.locator('select[name=area]').select_option('NEW YORK CITY')
+        find('button','Show annual rates').click()
+        expect(rates.locator('tbody tr')).to_have_count(12)
+        expect(rates.get_by_text('Provisional',exact=True)).to_have_count(2)
+        capture('rates',rates)
+        if not utm:
+            issued = finance.download(page,'Export annual rates CSV')
+            expected = [r for r in data['incidence']['series']['jurisdictions']['rows'] if r[0]=='NEW YORK CITY']
+            require(len(issued)==12 and sorted((int(r['year']),r['rate']) for r in issued)==
+                    sorted((r[1],r[2]) for r in expected),'CDC area and values')
+            visit(q='zz-no-city-site-987654')
+            expect(page.get_by_text('No site matched this search.',exact=False)).to_be_visible()
+        if pin==gate.DIGEST:
+            for state,ccn,ordinal,phrase,event,day,ordinals in [
+                    ('NY','330204',174322,'is on or after','B67311','2026-05-14',[174321,174322]),
+                    ('NY','330019',169831,'predates','9YYV11','2022-02-22',[169829,169830,169831]),
+                    ('NY','330011',169631,None,'26HT11','2026-08-11',[169630,169631]),
+                    ('TX','453048',246328,None,'4X5Z11','2025-11-05',[246325,246326,246327,246328])]:
+                page.goto(base+'product/'+utm+'#hospital-finding?'+urlencode(dict(
+                          state=state,ccn=ccn,ordinal=ordinal)),wait_until='domcontentloaded')
+                record = page.locator('#hospital-finding-record')
+                expect(record).to_contain_text(str(ordinal))
+                guidance = page.locator('#hospital-water-guidance')
+                if phrase:
+                    expect(guidance).to_contain_text(phrase)
+                    expect(guidance).to_contain_text('A0750 alone does not establish')
+                    capture('guidance-'+ccn,guidance)
+                    if ordinal==174322:
+                        page.reload(wait_until='domcontentloaded')
+                        expect(guidance).to_contain_text(phrase)
+                else:
+                    expect(guidance).to_have_count(0)
+                if width in (390,1440) or not utm:
+                    survey = finance.download(page,'Export exact survey-key records')
+                    require([int(r['source_ordinal']) for r in survey]==ordinals and all(
+                        r['survey_date']==day and r['survey_event_id']==event for r in survey),
+                        'exact survey-key export drift')
+        require(not errors,'runtime errors')
+    finally:
+        ctx.close()
+
+
+def main():
+    parser = ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--runtime',type=Path)
+    mode.add_argument('--live',action='store_true')
+    mode.add_argument('--fixture',action='store_true')
+    parser.add_argument('--out',type=Path,required=True)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True,exist_ok=False)
+    with TemporaryDirectory() as d:
+        if args.fixture:
+            args.runtime = Path(d)
+            data,pin = fixture(args.runtime)
+        else:
+            require(not args.runtime or not args.out.resolve().is_relative_to(args.runtime.resolve()),'separate browser proof')
+        with finance.site(args.runtime) as base:
+            if not args.fixture:
+                pin = gate.DIGEST
+                data = gate.validate(prior.read(base,gate.PATH,pin,gate.FILE['bytes']))
+            with sync_playwright() as engine,engine.chromium.launch(headless=True) as browser:
+                widths = (390,1440) if args.fixture else finance.WIDTHS
+                for width in widths:
+                    for utm in ('','?utm_source=chatgpt.com'):
+                        verify_browser(browser,base,width,utm,data,pin,args.out)
+                if not args.live:
+                    page = browser.new_page()
+                    page.route('**/institutional-water/evidence.json*',lambda route:route.fulfill(status=200,body='{}'))
+                    page.goto(base+'product/#commercial?context=building-water')
+                    expect(page.get_by_text('Water evidence unavailable',exact=True)).to_be_visible(timeout=30000)
+                    require(not page.locator('#water-sites').count(),'partial results')
+                    page.close()
+            (args.out/'water-review.json').write_text(json.dumps(dict(status='PASS',mode='live' if args.live else
+                'fixture' if args.fixture else 'prepared',widths=widths,ordinary_utm_warm=True,
+                water_sha256=pin,summary=data['summary'],corruption_tested=not args.live),sort_keys=True))
+
+
+if __name__=='__main__':
+    main()

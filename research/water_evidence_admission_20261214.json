@@ -1,0 +1,818 @@
+{
+  "contract": "LIMITED_INSTITUTIONAL_EVIDENCE_1",
+  "path": "web/institutional-water/evidence.json",
+  "proofs": [
+    {
+      "job": "deliver",
+      "linked_sha256": "789578ea17cdca52327d203b4bcb0b36c20be27ce9d80748e8e70dd32aa92bb5",
+      "new_objects": 3,
+      "origin_commit": "ae5429afb657167393cd74e2f2fe8d6877a6580b",
+      "origin_run": "bootstrap-49404482066-1",
+      "policy": "5b8bcfd883fb188a27580f8230e9544c36b12a3f358b298c31bd36a9b6f44d1a",
+      "receipt_sha256": "58fdd7a1b9823054540e0b18bba9216654cc1df812fb4cd5a50c1849ca79d6f5",
+      "source_sha256": "99e2e68a1ae70406960a0fabc08692c49c2b6edccb16a334df5dea298eb05b83",
+      "summary": {
+        "benchmark_years": {
+          "2022": 89,
+          "2023": 126,
+          "2024": 179,
+          "2025": 209
+        },
+        "candidate_pairs": 225,
+        "cms_relationships_confirmed": 0,
+        "covered_keys": {
+          "FS-188": 216,
+          "FS-189": 215,
+          "FS-190": 201,
+          "FS-191": 174,
+          "FS-192": 183,
+          "FS-193": 180
+        },
+        "held": [],
+        "matched_rows": {
+          "FS-188": 216,
+          "FS-189": 215,
+          "FS-190": 603,
+          "FS-191": 6352,
+          "FS-192": 7261,
+          "FS-193": 2344
+        },
+        "multiple_eligible_buildings_on_lot": 1,
+        "ownership_confirmed": 0,
+        "public_rows": 0,
+        "public_serving": false,
+        "qualified_building_lots": 216,
+        "reported_fields": {
+          "FS-188": {
+            "base_bbl": 216,
+            "bin": 216,
+            "construction_year": 215,
+            "doitt_id": 216
+          },
+          "FS-189": {
+            "areasource": 215,
+            "assessland": 215,
+            "assesstot": 215,
+            "bbl": 215,
+            "bldgarea": 215,
+            "bldgclass": 215,
+            "block": 215,
+            "borocode": 215,
+            "exempttot": 215,
+            "firm07_flag": 27,
+            "landuse": 215,
+            "lot": 215,
+            "lotarea": 215,
+            "numbldgs": 215,
+            "numfloors": 215,
+            "ownertype": 84,
+            "pfirm15_flag": 31,
+            "version": 215,
+            "yearalter1": 215,
+            "yearalter2": 215,
+            "yearbuilt": 215
+          },
+          "FS-190": {
+            "diesel_2_use_kbtu": 603,
+            "direct_ghg_emissions_metric": 603,
+            "district_chilled_water_use": 603,
+            "district_hot_water_use_kbtu": 603,
+            "district_steam_use_kbtu": 603,
+            "electricity_use_grid_purchase_1": 603,
+            "energy_star_score": 603,
+            "fuel_oil_1_use_kbtu": 603,
+            "fuel_oil_2_use_kbtu": 603,
+            "fuel_oil_4_use_kbtu": 603,
+            "fuel_oil_5_6_use_kbtu": 603,
+            "hospital_general_medical": 603,
+            "hospital_general_medical_1": 603,
+            "hospital_general_medical_10": 603,
+            "hospital_general_medical_2": 603,
+            "hospital_general_medical_3": 603,
+            "hospital_general_medical_4": 603,
+            "hospital_general_medical_6": 603,
+            "hospital_general_medical_9": 603,
+            "indoor_water_use_all_water": 603,
+            "metered_areas_water": 593,
+            "natural_gas_use_kbtu": 603,
+            "net_emissions_metric_tons": 89,
+            "number_of_buildings": 603,
+            "nyc_borough_block_and_lot": 603,
+            "nyc_building_identification": 603,
+            "parent_property_id": 603,
+            "primary_property_type": 603,
+            "primary_property_type_self": 603,
+            "property_gfa_self_reported": 603,
+            "property_id": 603,
+            "report_year": 603,
+            "senior_living_community_gross": 603,
+            "site_energy_use_kbtu": 603,
+            "site_eui_kbtu_ft": 603,
+            "water_use_all_water_sources": 603,
+            "year_built": 603,
+            "year_ending": 603
+          },
+          "FS-191": {
+            "bin_number": 6352,
+            "boiler_make": 5990,
+            "boiler_model": 2678,
+            "defects_exist": 6292,
+            "inspection_date": 6352,
+            "inspection_type": 6298,
+            "pressure_type": 6347,
+            "report_status": 6352,
+            "report_type": 6352
+          },
+          "FS-192": {
+            "approved_date": 7261,
+            "bbl": 7261,
+            "bin": 7261,
+            "estimated_job_costs": 7261,
+            "expired_date": 7260,
+            "filing_reason": 7261,
+            "issued_date": 7261,
+            "job_filing_number": 7261,
+            "permit_status": 7261,
+            "sequence_number": 7261,
+            "work_permit": 7261,
+            "work_type": 7261
+          },
+          "FS-193": {
+            "bin": 2344,
+            "boiler_burner_wiring": 2344,
+            "building_use_type": 2344,
+            "completion_date": 2344,
+            "existing_meters": 2344,
+            "filing_date": 2344,
+            "filing_status": 2344,
+            "filing_type": 2344,
+            "general_wiring": 2344,
+            "gis_bbl": 2344,
+            "hvac_wiring": 2344,
+            "job_filing_number": 2344,
+            "job_start_date": 2344,
+            "job_status": 2344,
+            "lighting_work": 2344,
+            "new_meters": 2344,
+            "permit_issued_date": 1991,
+            "remove_meters": 2344,
+            "total_meters": 2344
+          }
+        },
+        "source_rows": {
+          "FS-188": 222,
+          "FS-189": 224,
+          "FS-190": 816,
+          "FS-191": 6449,
+          "FS-192": 8099,
+          "FS-193": 2548
+        },
+        "unique_tax_lots": 215,
+        "unresolved": {
+          "different_or_missing_lot": 6,
+          "unresolved_building": 3
+        },
+        "withheld": {
+          "FS-188": {
+            "unconfirmed_building": 6
+          },
+          "FS-189": {
+            "unconfirmed_parcel": 9
+          },
+          "FS-190": {
+            "multiple_unknown_buildings_or_year": 27,
+            "other_compound_or_missing_lot": 161,
+            "unconfirmed_building": 25
+          },
+          "FS-191": {
+            "unconfirmed_building": 97
+          },
+          "FS-192": {
+            "other_compound_or_missing_lot": 53,
+            "unconfirmed_building": 785
+          },
+          "FS-193": {
+            "other_compound_or_missing_lot": 11,
+            "unconfirmed_building": 193
+          }
+        }
+      },
+      "verification_commit": "ae5429afb657167393cd74e2f2fe8d6877a6580b",
+      "verification_run": "bootstrap-49404482066-1",
+      "verified": true
+    },
+    {
+      "evaluation": {
+        "azure_writes": 0,
+        "bytes": 5682108,
+        "public_rows": 0,
+        "public_serving": false,
+        "publisher_downloads": 0,
+        "sha256": "2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc",
+        "status": "VERIFIED_PRIVATE_EVALUATION",
+        "summary": {
+          "address_matches": 120,
+          "distribution": 18152,
+          "incidence": 650,
+          "institutional_operators": 112,
+          "properties": 225,
+          "properties_with_records": 224,
+          "records": {
+            "FS-094": 93,
+            "FS-095": 2492,
+            "FS-183": 290,
+            "FS-185": 578,
+            "FS-186": 1585,
+            "FS-188": 216,
+            "FS-189": 215,
+            "FS-190": 603,
+            "FS-191": 6352,
+            "FS-192": 7261,
+            "FS-193": 2344
+          },
+          "sites": 239,
+          "unique_parcels": 215,
+          "verified_building_lots": 216
+        }
+      },
+      "job": "readback",
+      "linked_sha256": "789578ea17cdca52327d203b4bcb0b36c20be27ce9d80748e8e70dd32aa92bb5",
+      "new_objects": 0,
+      "origin_commit": "ae5429afb657167393cd74e2f2fe8d6877a6580b",
+      "origin_run": "bootstrap-49404482066-1",
+      "policy": "5b8bcfd883fb188a27580f8230e9544c36b12a3f358b298c31bd36a9b6f44d1a",
+      "receipt_sha256": "58fdd7a1b9823054540e0b18bba9216654cc1df812fb4cd5a50c1849ca79d6f5",
+      "source_sha256": "99e2e68a1ae70406960a0fabc08692c49c2b6edccb16a334df5dea298eb05b83",
+      "summary": {
+        "benchmark_years": {
+          "2022": 89,
+          "2023": 126,
+          "2024": 179,
+          "2025": 209
+        },
+        "candidate_pairs": 225,
+        "cms_relationships_confirmed": 0,
+        "covered_keys": {
+          "FS-188": 216,
+          "FS-189": 215,
+          "FS-190": 201,
+          "FS-191": 174,
+          "FS-192": 183,
+          "FS-193": 180
+        },
+        "held": [],
+        "matched_rows": {
+          "FS-188": 216,
+          "FS-189": 215,
+          "FS-190": 603,
+          "FS-191": 6352,
+          "FS-192": 7261,
+          "FS-193": 2344
+        },
+        "multiple_eligible_buildings_on_lot": 1,
+        "ownership_confirmed": 0,
+        "public_rows": 0,
+        "public_serving": false,
+        "qualified_building_lots": 216,
+        "reported_fields": {
+          "FS-188": {
+            "base_bbl": 216,
+            "bin": 216,
+            "construction_year": 215,
+            "doitt_id": 216
+          },
+          "FS-189": {
+            "areasource": 215,
+            "assessland": 215,
+            "assesstot": 215,
+            "bbl": 215,
+            "bldgarea": 215,
+            "bldgclass": 215,
+            "block": 215,
+            "borocode": 215,
+            "exempttot": 215,
+            "firm07_flag": 27,
+            "landuse": 215,
+            "lot": 215,
+            "lotarea": 215,
+            "numbldgs": 215,
+            "numfloors": 215,
+            "ownertype": 84,
+            "pfirm15_flag": 31,
+            "version": 215,
+            "yearalter1": 215,
+            "yearalter2": 215,
+            "yearbuilt": 215
+          },
+          "FS-190": {
+            "diesel_2_use_kbtu": 603,
+            "direct_ghg_emissions_metric": 603,
+            "district_chilled_water_use": 603,
+            "district_hot_water_use_kbtu": 603,
+            "district_steam_use_kbtu": 603,
+            "electricity_use_grid_purchase_1": 603,
+            "energy_star_score": 603,
+            "fuel_oil_1_use_kbtu": 603,
+            "fuel_oil_2_use_kbtu": 603,
+            "fuel_oil_4_use_kbtu": 603,
+            "fuel_oil_5_6_use_kbtu": 603,
+            "hospital_general_medical": 603,
+            "hospital_general_medical_1": 603,
+            "hospital_general_medical_10": 603,
+            "hospital_general_medical_2": 603,
+            "hospital_general_medical_3": 603,
+            "hospital_general_medical_4": 603,
+            "hospital_general_medical_6": 603,
+            "hospital_general_medical_9": 603,
+            "indoor_water_use_all_water": 603,
+            "metered_areas_water": 593,
+            "natural_gas_use_kbtu": 603,
+            "net_emissions_metric_tons": 89,
+            "number_of_buildings": 603,
+            "nyc_borough_block_and_lot": 603,
+            "nyc_building_identification": 603,
+            "parent_property_id": 603,
+            "primary_property_type": 603,
+            "primary_property_type_self": 603,
+            "property_gfa_self_reported": 603,
+            "property_id": 603,
+            "report_year": 603,
+            "senior_living_community_gross": 603,
+            "site_energy_use_kbtu": 603,
+            "site_eui_kbtu_ft": 603,
+            "water_use_all_water_sources": 603,
+            "year_built": 603,
+            "year_ending": 603
+          },
+          "FS-191": {
+            "bin_number": 6352,
+            "boiler_make": 5990,
+            "boiler_model": 2678,
+            "defects_exist": 6292,
+            "inspection_date": 6352,
+            "inspection_type": 6298,
+            "pressure_type": 6347,
+            "report_status": 6352,
+            "report_type": 6352
+          },
+          "FS-192": {
+            "approved_date": 7261,
+            "bbl": 7261,
+            "bin": 7261,
+            "estimated_job_costs": 7261,
+            "expired_date": 7260,
+            "filing_reason": 7261,
+            "issued_date": 7261,
+            "job_filing_number": 7261,
+            "permit_status": 7261,
+            "sequence_number": 7261,
+            "work_permit": 7261,
+            "work_type": 7261
+          },
+          "FS-193": {
+            "bin": 2344,
+            "boiler_burner_wiring": 2344,
+            "building_use_type": 2344,
+            "completion_date": 2344,
+            "existing_meters": 2344,
+            "filing_date": 2344,
+            "filing_status": 2344,
+            "filing_type": 2344,
+            "general_wiring": 2344,
+            "gis_bbl": 2344,
+            "hvac_wiring": 2344,
+            "job_filing_number": 2344,
+            "job_start_date": 2344,
+            "job_status": 2344,
+            "lighting_work": 2344,
+            "new_meters": 2344,
+            "permit_issued_date": 1991,
+            "remove_meters": 2344,
+            "total_meters": 2344
+          }
+        },
+        "source_rows": {
+          "FS-188": 222,
+          "FS-189": 224,
+          "FS-190": 816,
+          "FS-191": 6449,
+          "FS-192": 8099,
+          "FS-193": 2548
+        },
+        "unique_tax_lots": 215,
+        "unresolved": {
+          "different_or_missing_lot": 6,
+          "unresolved_building": 3
+        },
+        "withheld": {
+          "FS-188": {
+            "unconfirmed_building": 6
+          },
+          "FS-189": {
+            "unconfirmed_parcel": 9
+          },
+          "FS-190": {
+            "multiple_unknown_buildings_or_year": 27,
+            "other_compound_or_missing_lot": 161,
+            "unconfirmed_building": 25
+          },
+          "FS-191": {
+            "unconfirmed_building": 97
+          },
+          "FS-192": {
+            "other_compound_or_missing_lot": 53,
+            "unconfirmed_building": 785
+          },
+          "FS-193": {
+            "other_compound_or_missing_lot": 11,
+            "unconfirmed_building": 193
+          }
+        }
+      },
+      "verification_commit": "ae5429afb657167393cd74e2f2fe8d6877a6580b",
+      "verification_run": "bootstrap-49404482066-1",
+      "verified": true
+    }
+  ],
+  "archive_receipts": [
+    "fba2e1e6465e48c12291b9954305a18e3fce415f29a628a576be125a7fcd1a0f",
+    "9e046d749a8cb642fe6bf24936c41cbf9329d36b5aad6e9562117a97bd172871"
+  ],
+  "source_policy": "40c38556a4e2b07daa450d9bb9c8f857befcf482b6b2d0503581186eb3fe0c72",
+  "raw_publication": false,
+  "limited_factual_derivative": true,
+  "source_archive": false,
+  "authority": [
+    "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje",
+    "https://cityofnewyork.github.io/opendatatsm/citystandards.html"
+  ],
+  "public_review": "Only structured facts about selected hospital and nursing sites, their institutional operators, documented building evidence and separately scoped area observations. Exclude personal and applicant fields, raw files, narratives, license numbers and device identifiers. Preserve row keys, edition dates, agency attribution, field definitions and limits. No inference of current conditions or corporate relationships. No agency endorsement.",
+  "water_scope": "Require same city building and tax lot identifiers for property records. Address agreement can only create review candidates. Tower sampling dates contain no microbiological results. City supply measurements and public reporting-area incidence are never facility observations.",
+  "fields": {
+    "FS-094": [
+      "system_id",
+      "date_registered",
+      "activeequipment",
+      "sampledates"
+    ],
+    "FS-095": [
+      "system_id",
+      "inspection_date",
+      "inspection_type",
+      "violation_code",
+      "law_section",
+      "violation_type"
+    ],
+    "FS-183": [
+      "activity_type",
+      "activity_year",
+      "status",
+      "number_of_dwt",
+      "compliance_year",
+      "date_of_occurrence",
+      "violation_code",
+      "law_section"
+    ],
+    "FS-185": [
+      "requestid",
+      "applicationid",
+      "requesttype",
+      "status",
+      "issuedate",
+      "expirationdate",
+      "primaryfuel",
+      "secondaryfuel",
+      "quantity"
+    ],
+    "FS-186": [
+      "device_type",
+      "device_status",
+      "status_date",
+      "equipment_type",
+      "periodic_report_year",
+      "cat1_report_year",
+      "cat1_latest_report_filed",
+      "cat5_latest_report_filed",
+      "periodic_latest_inspection"
+    ],
+    "FS-184": [
+      "sampledatetime",
+      "borough",
+      "sample_type",
+      "analyte",
+      "final",
+      "units",
+      "resultstatus"
+    ],
+    "FS-182": [
+      "uid",
+      "facname",
+      "address",
+      "boro",
+      "zipcode",
+      "facsubgrp",
+      "factype",
+      "capacity",
+      "captype",
+      "datasource",
+      "overagency",
+      "optype",
+      "reported_organization",
+      "bin_bbl",
+      "address_candidates"
+    ],
+    "FS-188": [
+      "bin",
+      "base_bbl",
+      "construction_year"
+    ],
+    "FS-189": [
+      "bbl",
+      "bldgclass",
+      "landuse",
+      "ownertype",
+      "lotarea",
+      "bldgarea",
+      "areasource",
+      "numbldgs",
+      "numfloors",
+      "assessland",
+      "assesstot",
+      "exempttot",
+      "yearbuilt",
+      "yearalter1",
+      "yearalter2",
+      "firm07_flag",
+      "pfirm15_flag",
+      "version"
+    ],
+    "FS-190": [
+      "property_id",
+      "report_year",
+      "year_ending",
+      "primary_property_type",
+      "number_of_buildings",
+      "property_gfa_self_reported",
+      "metered_areas_water",
+      "water_use_all_water_sources",
+      "indoor_water_use_all_water",
+      "energy_star_score",
+      "site_eui_kbtu_ft",
+      "site_energy_use_kbtu",
+      "electricity_use_grid_purchase_1",
+      "natural_gas_use_kbtu",
+      "district_steam_use_kbtu",
+      "district_chilled_water_use",
+      "district_hot_water_use_kbtu",
+      "fuel_oil_1_use_kbtu",
+      "fuel_oil_2_use_kbtu",
+      "fuel_oil_4_use_kbtu",
+      "fuel_oil_5_6_use_kbtu",
+      "diesel_2_use_kbtu",
+      "direct_ghg_emissions_metric",
+      "net_emissions_metric_tons",
+      "hospital_general_medical",
+      "hospital_general_medical_1",
+      "hospital_general_medical_2",
+      "hospital_general_medical_3",
+      "hospital_general_medical_4",
+      "hospital_general_medical_6",
+      "hospital_general_medical_9",
+      "hospital_general_medical_10",
+      "senior_living_community_gross"
+    ],
+    "FS-191": [
+      "report_type",
+      "pressure_type",
+      "inspection_type",
+      "inspection_date",
+      "defects_exist",
+      "report_status"
+    ],
+    "FS-192": [
+      "job_filing_number",
+      "sequence_number",
+      "filing_reason",
+      "work_type",
+      "permit_status",
+      "approved_date",
+      "issued_date",
+      "expired_date",
+      "estimated_job_costs"
+    ],
+    "FS-193": [
+      "job_filing_number",
+      "filing_date",
+      "filing_type",
+      "filing_status",
+      "job_status",
+      "building_use_type",
+      "general_wiring",
+      "lighting_work",
+      "hvac_wiring",
+      "boiler_burner_wiring",
+      "existing_meters",
+      "new_meters",
+      "remove_meters",
+      "total_meters",
+      "permit_issued_date",
+      "job_start_date",
+      "completion_date"
+    ]
+  },
+  "cdc": "https://www.cdc.gov/legionella/php/surveillance/",
+  "notices": "City and federal source attribution and limitations must remain visible. Preserve CDC methodology, provisional reporting labels and separate New York City geography.",
+  "parent_proofs": [
+    {
+      "job": "deliver",
+      "linked_sha256": "d3924cb2952129dc929d9acbdf04bc062104ddd0c15880acfcb4284d0c89a13d",
+      "new_objects": 3,
+      "origin_commit": "19a2a1bf53efbae68d806cd351a98e2097efa5d5",
+      "origin_run": "bootstrap-49403132538-1",
+      "policy": "40c38556a4e2b07daa450d9bb9c8f857befcf482b6b2d0503581186eb3fe0c72",
+      "receipt_sha256": "7d4de531721a5b02e1db0d4d79325783c82a6c92e600a11efc635648258a3d06",
+      "source_sha256": "7b46d92ba1a898088437c581b9be2be404967218b7a994d561388bd391664017",
+      "summary": {
+        "counts": {
+          "FS-094": {
+            "at_same_building_lot": 386,
+            "building_and_lot_rows": 4635,
+            "distinct_matched_properties": 191,
+            "distinct_systems": 4852,
+            "matched_rows_with_dates": 368,
+            "matched_systems": 275,
+            "rows_with_reported_dates": 5369,
+            "source_rows": 5897
+          },
+          "FS-095": {
+            "at_same_building_lot": 9771,
+            "building_and_lot_rows": 125328,
+            "coded_rows": 90657,
+            "distinct_matched_properties": 348,
+            "distinct_systems": 6185,
+            "matched_coded_rows": 6362,
+            "source_rows": 126127
+          },
+          "FS-182": {
+            "building_and_lot_rows": 2825,
+            "sites_with_address_candidates": 338,
+            "sites_with_operator": 3059,
+            "source_rows": 3059,
+            "unique_building_lots": 1748
+          },
+          "FS-183": {
+            "at_same_building_lot": 1289,
+            "building_and_lot_rows": 26836,
+            "coded_rows": 2258,
+            "distinct_matched_properties": 260,
+            "matched_coded_rows": 110,
+            "source_rows": 26847
+          },
+          "FS-184": {
+            "distinct_samples": 1764,
+            "results_reported": 18152,
+            "source_rows": 18152
+          },
+          "FS-185": {
+            "at_same_building_lot": 1712,
+            "building_and_lot_rows": 63159,
+            "distinct_matched_properties": 864,
+            "source_rows": 70502
+          },
+          "FS-186": {
+            "at_same_building_lot": 6688,
+            "building_and_lot_rows": 118552,
+            "distinct_matched_properties": 1358,
+            "source_rows": 120952
+          },
+          "FS-187": {
+            "jurisdictions": 624,
+            "national": 26
+          }
+        },
+        "held": [],
+        "properties_with_records": 1475,
+        "public_rows": 0,
+        "public_serving": false,
+        "tower_results_with_same_property_and_registered_system": 5132
+      },
+      "verification_commit": "19a2a1bf53efbae68d806cd351a98e2097efa5d5",
+      "verification_run": "bootstrap-49403132538-1",
+      "verified": true
+    },
+    {
+      "evaluation": {
+        "azure_writes": 0,
+        "bytes": 2744211,
+        "public_rows": 0,
+        "public_serving": false,
+        "publisher_downloads": 0,
+        "sha256": "c4e1932b30a93889bf00b3af4495735ffd75d7142d98e5f2f53b8b45bdf8aa97",
+        "status": "VERIFIED_PRIVATE_EVALUATION",
+        "summary": {
+          "address_matches": 120,
+          "distribution": 18152,
+          "incidence": 650,
+          "institutional_operators": 112,
+          "properties": 225,
+          "properties_with_records": 220,
+          "records": {
+            "FS-094": 93,
+            "FS-095": 2492,
+            "FS-183": 290,
+            "FS-185": 578,
+            "FS-186": 1585
+          },
+          "sites": 239
+        }
+      },
+      "job": "readback",
+      "linked_sha256": "d3924cb2952129dc929d9acbdf04bc062104ddd0c15880acfcb4284d0c89a13d",
+      "new_objects": 0,
+      "origin_commit": "19a2a1bf53efbae68d806cd351a98e2097efa5d5",
+      "origin_run": "bootstrap-49403132538-1",
+      "policy": "40c38556a4e2b07daa450d9bb9c8f857befcf482b6b2d0503581186eb3fe0c72",
+      "receipt_sha256": "7d4de531721a5b02e1db0d4d79325783c82a6c92e600a11efc635648258a3d06",
+      "source_sha256": "7b46d92ba1a898088437c581b9be2be404967218b7a994d561388bd391664017",
+      "summary": {
+        "counts": {
+          "FS-094": {
+            "at_same_building_lot": 386,
+            "building_and_lot_rows": 4635,
+            "distinct_matched_properties": 191,
+            "distinct_systems": 4852,
+            "matched_rows_with_dates": 368,
+            "matched_systems": 275,
+            "rows_with_reported_dates": 5369,
+            "source_rows": 5897
+          },
+          "FS-095": {
+            "at_same_building_lot": 9771,
+            "building_and_lot_rows": 125328,
+            "coded_rows": 90657,
+            "distinct_matched_properties": 348,
+            "distinct_systems": 6185,
+            "matched_coded_rows": 6362,
+            "source_rows": 126127
+          },
+          "FS-182": {
+            "building_and_lot_rows": 2825,
+            "sites_with_address_candidates": 338,
+            "sites_with_operator": 3059,
+            "source_rows": 3059,
+            "unique_building_lots": 1748
+          },
+          "FS-183": {
+            "at_same_building_lot": 1289,
+            "building_and_lot_rows": 26836,
+            "coded_rows": 2258,
+            "distinct_matched_properties": 260,
+            "matched_coded_rows": 110,
+            "source_rows": 26847
+          },
+          "FS-184": {
+            "distinct_samples": 1764,
+            "results_reported": 18152,
+            "source_rows": 18152
+          },
+          "FS-185": {
+            "at_same_building_lot": 1712,
+            "building_and_lot_rows": 63159,
+            "distinct_matched_properties": 864,
+            "source_rows": 70502
+          },
+          "FS-186": {
+            "at_same_building_lot": 6688,
+            "building_and_lot_rows": 118552,
+            "distinct_matched_properties": 1358,
+            "source_rows": 120952
+          },
+          "FS-187": {
+            "jurisdictions": 624,
+            "national": 26
+          }
+        },
+        "held": [],
+        "properties_with_records": 1475,
+        "public_rows": 0,
+        "public_serving": false,
+        "tower_results_with_same_property_and_registered_system": 5132
+      },
+      "verification_commit": "19a2a1bf53efbae68d806cd351a98e2097efa5d5",
+      "verification_run": "bootstrap-49403132538-1",
+      "verified": true
+    }
+  ],
+  "parent_archive_receipts": [
+    "09198cfd01bc2750c1120b18c24c205f90e1f006999088c80d69ecba0e2c45ce",
+    "eedba483e692b7e78a08946d6207d6a8f9d2a1371a0a2b681044d2a0023358eb"
+  ],
+  "property_policy": "5b8bcfd883fb188a27580f8230e9544c36b12a3f358b298c31bd36a9b6f44d1a",
+  "property_scope": "Require the same individual building identification number and physical tax lot in Facilities Database and OTI building point attributes, plus one matching PLUTO record whose borough, block and lot agree. These editions can differ in date. A provider street address is never a link. Keep parcel records once. Boiler reports have a building key only. Energy, construction and electrical facts must also agree on the tax lot. Exclude multi-building benchmarks. No multiplication by facilities at the site.",
+  "property_limits": [
+    "PLUTO land and total assessments are parcel estimates for taxation. These are distinct from market values or sale prices.",
+    "2007 and preliminary 2015 floodplain flags identify areas in a dated map edition touching a parcel. No current determination for a building or flood insurance.",
+    "Local Law 84 reports may contain estimates, multiple years, missing or unavailable reporting and regulatory data revisions. Keep text exactly as supplied including zeroes, missing values and reported units.",
+    "Boiler reports are filing history. Permit estimates and status may repeat across amendments. Do not sum as actual capital spend."
+  ]
+}
