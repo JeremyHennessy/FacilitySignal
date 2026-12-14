@@ -718,5 +718,49 @@
     },
     "interpretation": "Start dates alone do not identify the operator on a prior survey date. Correction dates and dispute flags are source literals. They do not prove repair or adjudication.",
     "private_fields_admitted": false
+  },
+  "exact_private_recovery_20261214": {
+    "status": "OFFLINE_REPLAY_PASSED_PROTECTED_DELIVERY_PENDING",
+    "controls": {
+      "candidate": {
+        "manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+        "total_shard_bytes": 20986772,
+        "shards": 415
+      },
+      "source_members": {
+        "health_citations": {
+          "rows": 418682,
+          "fields": 24,
+          "cells": 10048368,
+          "bytes": 165372053,
+          "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
+        },
+        "fire_citations": {
+          "rows": 200387,
+          "fields": 24,
+          "cells": 4809288,
+          "bytes": 69355711,
+          "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+        }
+      }
+    },
+    "files": [
+      {
+        "path": "indicators.zip",
+        "bytes": 21101957,
+        "sha256": "6da8bdf379ebdd02908aef388de4251755465f0c084e12aae22d8b7fc49832f5"
+      },
+      {
+        "path": "context.json",
+        "bytes": 2022,
+        "sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+      }
+    ],
+    "projection_sha256": "9db4997fba770b35506d32f03d8eb940656d0ae11c8569f930efb1ace7933467",
+    "evidence": "Re-imported the two October members offline, recovered each original row by exact normalized row hash and ordinal bridge, compared all 417 companion and context files with the original archive conversion, then verified both source CSV hashes and byte counts.",
+    "limits": "Only this exact release and private paired objects. Source dictionaries and archive checks govern. No public admission, future substitution, individual ownership data or personal narratives.",
+    "public_serving": false,
+    "public_rows": 0,
+    "additional_publisher_requests": 0
   }
 }
