@@ -654,5 +654,69 @@
       "hospital-alpha-source-once-20261214"
     ],
     "historical_workflows_at": "160bd414558a53e563ccb6b32e71bffb86eac45c"
+  },
+  "infrastructure_period_alignment_20261214": {
+    "verified": "2026-12-14 17:37 UTC",
+    "tool": "scripts/align_nursing_infrastructure_periods.py",
+    "verification": "In-memory SQL comparison against both exact original CSV members, management source rows, reported chain and historical fiscal intervals. All eight topics and their combined population matched across seven dimensions. No individual organization attribution.",
+    "output_sha256": "548875d4556b95c5d50e81a89b39095cd1297cdb08df4b63634e8d041dc9aa59",
+    "national": {
+      "correction_date_state": {
+        "after_release": 51,
+        "blank": 800,
+        "on_or_before_release": 61464
+      },
+      "fiscal_period": {
+        "after_latest_period": 20822,
+        "before_earliest_period": 20230,
+        "no_matched_report": 6737,
+        "within_one_period": 14526
+      },
+      "idr_iidr": {
+        "NN": 62295,
+        "YN": 20
+      },
+      "inspection_cycle": {
+        "1": 20679,
+        "2": 21692,
+        "3": 19944
+      },
+      "management_start": {
+        "all_reported_starts_after_survey": 4438,
+        "all_reported_starts_on_or_before_survey": 26471,
+        "at_least_one_missing_start": 1,
+        "no_reported_organization_management_row": 30157,
+        "reported_starts_on_both_sides": 1248
+      },
+      "reported_chain": {
+        "not_reported": 18287,
+        "reported": 44028
+      },
+      "standard_complaint_infection": {
+        "NYN": 836,
+        "NYY": 1,
+        "YNN": 61323,
+        "YYN": 155
+      }
+    },
+    "scope": {
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "azure_writes": 0,
+      "capacity_sha256": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+      "companion_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "edition": "2026-10-28",
+      "grain": "One dated source citation per group. Topic totals partition the same overall rows.",
+      "organization_attribution": false,
+      "pack_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "provider_records": 12839,
+      "public_admission": false,
+      "remediation_verified": false,
+      "role_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+      "rows": 62315,
+      "source_rows_emitted": 0,
+      "start_fields_sha256": "5577bdba3656cc85827c712cdc11b057ba8d5328e9dfe04479a5b6682b45f3d5"
+    },
+    "interpretation": "Start dates alone do not identify the operator on a prior survey date. Correction dates and dispute flags are source literals. They do not prove repair or adjudication.",
+    "private_fields_admitted": false
   }
 }
