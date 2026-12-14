@@ -121,6 +121,30 @@ def inspect(browser,width,base,out,financial,org,query,restore):
                 expect(summary.locator("tbody tr")).to_have_count(sum(n>0 for n in org["AZ","035070"]))
                 shot("provider",summary)
                 require(len(finance.download(page,"Export organization role counts (CSV)"))==1,"provider export")
+        visit("historical-report","source=nursing&state=TX&ccn=455952&report=1400533")
+        citations=get("region","Nursing citations in this report period")
+        expect(citations.locator("tbody tr")).to_have_count(5)
+        shot("citations",citations)
+        page.reload()
+        ready("historical-report")
+        expect(citations.locator("tbody tr")).to_have_count(5)
+        posted=finance.download(page,"Export citations for this period CSV")
+        require(len(posted)==5 and {(a["tag"],a["scope_severity"]) for a in posted}==
+                {("K0372","E"),("K0521","C"),("F0645","D"),("F0658","D"),("F0755","D")}
+                and all(a["ccn"]=="455952" and a["state"]=="TX" and a["survey_date"]=="2024-03-13"
+                        and a["report_key"]=="1400533" and a["period_begin"]=="2024-01-01"
+                        and a["period_end"]=="2024-05-31" and a["dataset_id"]==
+                        ("ifjz-ge4w" if a["tag"].startswith("K") else "r5ix-sfxw") for a in posted),
+                "nursing period CSV scope")
+        if not query:
+            for prefix in ("K0521","F0645"):
+                position=next(a["retained_pack_position"] for a in posted if a["tag"]==prefix)
+                get("link","Open "+prefix+" · "+position).click()
+                ready("nursing-finding")
+                expect(get("heading","Deficiency tag "+prefix)).to_be_visible()
+                get("link","Back to cost report 1400533").click()
+                ready("historical-report")
+                expect(citations.locator("tbody tr")).to_have_count(5)
         require(not bad,"browser error or private path")
     finally:
         ctx.close()
@@ -222,7 +246,7 @@ def main():
                 unavailable(browser,base,financial,args.restored)
     result=dict(status="PASS",mode="restored" if args.restored else "live" if args.live else "prepared",
                 widths=finance.WIDTHS,ordinary_utm_warm=True,az_sprinkler_reports=20,az_citations=22,
-                survey_families=6,az_missing_amounts=6,organization_provider_rows=len(org),unknown_tested=not args.restored,
+                survey_families=6,tx_health_and_fire_rows=5,az_missing_amounts=6,organization_provider_rows=len(org),unknown_tested=not args.restored,
                 corruption_tested=not args.live)
     (args.out/"review.json").write_text(json.dumps(result,sort_keys=True))
 

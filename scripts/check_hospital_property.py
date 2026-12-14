@@ -112,6 +112,8 @@ def check(browser,base,width,out,keyed,pair,query):
             expect(page.get_by_text("Invalid or ambiguous exact historical report link. No different report was substituted.",exact=True)).to_be_visible()
             require(get("button","Export exact report").count()==0 and
                     get("button","Export hospital costs and balances CSV").count()==0,"ambiguous report exposed an export")
+            if duplicate==f"report={k}":
+                shot("ambiguous",page.locator("#content"))
             page.go_back()
             ready("historical-report")
             require(page.url==exact_report,"lost exact report after refusal")

@@ -16,11 +16,13 @@ RUN = "49357994831"
 ARCHIVE = "ed902ff3f09b2cfc47717c184d7f9fe06d88118478549ce4c5704eb075c2f4d3"
 FILES = "aa15af8b58a4dd560f19bb3e3960d34c2c55813d3f229acdd1ef8c6f4479be83"
 OVERLAYS = {
-    "product/product.js": "deeedb7802890ee7f881ac5ec8574be6ebaca4a8465bb2f069ba585cd811ed5a",
-    "product/index.html": "946b9277cc68c1086864c0309be9ebc8bc05bd85c1cb3b6c61795135a4904666",
+    "product/product.js": "04ec5a4042b312883ca7517d417b14ddb3c1965a4dabe0c8541d3aa83b67da20",
+    "product/index.html": "b32617a3b60e8c487dc62f64bf1fee91971a9805e0aaed3283336ec719f01c3f",
 }
 SUITES = {
-    "scripts/check_hospital_property.py": "3b56416f6968954163319421f6a345e397056c3429ce5a239ba604fb5de5af25",
+    "tests/verify_hospital_fiscal_detail.mjs": "90278135fcedca40d0f6c20e8df5f4766ad1c6498e1211bf04df1c874d87e3ad",
+    "scripts/check_nursing_review.py": "09b1784a889a21d7ea6584798656a1424286a75a984c2252745d604105008fc2",
+    "scripts/check_hospital_property.py": "fc087d43a9ad632842056ec8774d0e72d59d72f28cfb5e81c0eb7be87209d454",
     "scripts/test_greenfield_product.py": "eebbb837756d4b5e8ad65ad19eb2757c0a90d77ef7f33735f79702ca74987891",
     "tests/verify_exact_historical_report_query.mjs": "97d9bd62c28522446caadae9991a274c8d16c80383a2918b1f7c997b07da429e",
 }
@@ -52,10 +54,13 @@ def main():
     with tempfile.TemporaryDirectory(dir=out) as temp:
         root = Path(temp)
         restore(out/"portfolio-sealed/artifact.tar", root)
+        subprocess.run(["node", "tests/verify_hospital_fiscal_detail.mjs", str(root)], cwd=ROOT, check=True)
         subprocess.run(["node", "tests/verify_exact_historical_report_query.mjs", str(root/"product/product.js"),
                         str(root/"web/hcris-capacity/hospital.json")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, "-m", "scripts.check_hospital_property", "--runtime", str(root),
                         "--out", str(out/"hospital-fiscal-evidence")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "-m", "scripts.check_nursing_review", "--runtime", str(root),
+                        "--out", str(out/"nursing-review")], cwd=ROOT, check=True)
         test = root/"scripts/test_greenfield_product.py"
         test.parent.mkdir()
         test.write_bytes((ROOT/"scripts/test_greenfield_product.py").read_bytes())
