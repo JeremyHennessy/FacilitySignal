@@ -66,9 +66,13 @@ CHARTS = [URL + 'incidence-by-' + grain + '.json' for grain in ('state', 'year')
 def profile():
     for url in URLS:
         raw = fetch(url, 100_000)
-        data = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
+        print('CONTRACT extended bytes', sorted(set(b for b in raw if b >= 128)))
+        data = list(csv.reader(io.StringIO(raw.decode('cp1252'))))
         print('CONTRACT', url.rsplit('/', 1)[1], len(raw), hashlib.sha256(raw).hexdigest(),
               len(data), data[:2], data[-1])
+        for column in zip(*data[1:]):
+            values = set(v.strip() for v in column)
+            print('CONTRACT values', len(values), sorted(v for v in values if not re.fullmatch('[0-9.]+', v))[:65])
 
 
 if __name__ == '__main__':

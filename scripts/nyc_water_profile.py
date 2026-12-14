@@ -3,30 +3,41 @@ import json
 from urllib.parse import urlencode
 from scripts.nyc_building_water import download, SOURCES
 
-PARAMS = {
-    'FS-094': {'$select': 'count(*) as total,count(distinct system_id) as systems,count(sampledates) as with_dates,count(bbl) as with_lot,count(bin) as with_bin'},
-    'FS-095': {'$select': 'count(*) as total,count(violation_code) as coded,count(distinct system_id) as systems,min(inspection_date) as from_date,max(inspection_date) as through_date'},
-    'FS-182': {'$select': 'facgroup,count(*) as total,count(bin) as with_bin,count(bbl) as with_lot', '$group':'facgroup'},
-    'FS-183': {'$select': 'activity_type,count(*) as total,count(violation_code) as coded', '$group':'activity_type'},
-    'FS-184': {'$select': 'borough,count(*) as total,min(sampledatetime) as from_date,max(sampledatetime) as through_date',
-               '$where': "sampledatetime >= '2026-11-01T00:00:00.000' AND sampledatetime < '2026-12-01T00:00:00.000'", '$group':'borough'},
-    'FS-185': {'$select': 'requesttype,count(*) as total,count(bin) as with_bin,count(quantity) as with_quantity', '$group':'requesttype'},
-    'FS-186': {'$select': 'device_type,count(*) as total,count(bin) as with_bin,count(bbl) as with_lot', '$group':'device_type'}
-}
+# Latest observed sample on 14 December was 15 October. Leave the partial month out.
+WINDOW = "sampledatetime >= '2026-09-01T00:00:00.000' AND sampledatetime < '2026-10-01T00:00:00.000'"
+FILTERS = {'FS-182':"facgroup = 'HEALTH CARE'", 'FS-184':WINDOW}
 
 
 def path(source, params):
     return '/resource/' + SOURCES[source] + '.json?' + urlencode(params)
 
 
+def query(source, fields, offset, limit=25000):
+    args = {'$select':':id as source_row,' + ','.join(fields), '$order':':id',
+            '$limit':str(limit), '$offset':str(offset)}
+    if source in FILTERS:
+        args['$where'] = FILTERS[source]
+    return path(source, args)
+
+
 def profile():
+    from pathlib import Path
+    scope = json.loads(Path('research/nyc_institutional_water_scope_20261214.json').read_bytes())
     errors = []
-    for source, params in [('FS-184', {'$select':'sampledatetime','$order':'sampledatetime DESC','$where':'sampledatetime IS NOT NULL','$limit':'1'})]:
+    for source, items in scope['datasets'].items():
         try:
-            raw = json.loads(download(path(source, params), 65_536))
-            assert len(raw) == 1 and raw[0]['sampledatetime']
-            print('CONTRACT', source, json.dumps(raw, sort_keys=True))
-        except (OSError, ValueError, AssertionError) as exc:
+            selected = items['selected']
+            sample = json.loads(download(query(source, selected, 0, 10), 200000))
+            if len(sample) != 10 or any(set(r)-set(selected)-{'source_row'} for r in sample):
+                raise ValueError('source projection')
+            if source == 'FS-184':
+                detail = json.loads(download(path(source,{'$select':'count(*) as observations,count(distinct sampleid) as samples',
+                                                         '$where':WINDOW}), 2000))
+                print('CONTRACT September distribution', detail)
+                if int(detail[0]['observations']) == 0:
+                    raise ValueError('empty September')
+            print('CONTRACT', source, len(sample), 'accepted')
+        except (OSError, ValueError, KeyError) as exc:
             errors.append([source, type(exc).__name__, getattr(exc, 'code', None)])
     if errors:
         raise SystemExit(str(errors))
