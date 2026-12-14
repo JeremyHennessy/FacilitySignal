@@ -422,5 +422,132 @@
     "limits": "No actual archive cells or label rows read, no code-to-row mapping, no monetary profile, no financial admission. Do not apply Worksheet A coding to S-3 II wage-index lines. No production modification.",
     "azure_writes": 0,
     "publisher_data_downloads": 0
+  },
+  "hospital_property_alpha_retention_trace_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "HISTORICAL_PINNED_ARCHIVE_ALPHA_VALUES_NOT_RETAINED_CONFIRMED",
+    "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+    "index_job": {
+      "run": 45856388462,
+      "job": 140035884639,
+      "head": "71041557cca544cea42f825326a803b540e15a2f",
+      "projector_git_blob": "22595b5b3b3e3eca8c3b78d40794ec90816960c1",
+      "receipt_status": "COMPLETE",
+      "sha256_readback": true,
+      "report_rows": 6113,
+      "report_metadata_fields_retained": [
+        "source_year",
+        "report_key",
+        "ordinal"
+      ],
+      "alpha_member": {
+        "coordinate_shapes": {
+          "bounded_source_coordinate": 3763488
+        },
+        "reports_with_cells": 6113,
+        "rows": 3763488,
+        "uncompressed_bytes": 145534467,
+        "value_states": {
+          "present": 3763488
+        },
+        "zip_crc32": "3662afce"
+      },
+      "alpha_values_retained": 0,
+      "numeric_member": {
+        "coordinate_shapes": {
+          "bounded_source_coordinate": 19440697
+        },
+        "reports_with_cells": 6113,
+        "rows": 19440697,
+        "uncompressed_bytes": 673482184,
+        "value_states": {
+          "negative": 606584,
+          "positive": 18834113
+        },
+        "zip_crc32": "162c94e6"
+      },
+      "screened_child_rows": 23204185,
+      "raw_source_retained": false
+    },
+    "numeric_job": {
+      "run": 45862301518,
+      "job": 140056581197,
+      "head": "19adcddb509da84da8c31ba6cc77b738c18e47a8",
+      "projector_git_blob": "2cbd4324ac6479e4042023c2ce49b1553ec1ab27",
+      "shards": [
+        {
+          "key": "hcris-hospital-2024-numeric-00000001-03000000",
+          "ordinal_start": 1,
+          "ordinal_end": 3000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-03000001-06000000",
+          "ordinal_start": 3000001,
+          "ordinal_end": 6000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-06000001-09000000",
+          "ordinal_start": 6000001,
+          "ordinal_end": 9000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-09000001-12000000",
+          "ordinal_start": 9000001,
+          "ordinal_end": 12000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-12000001-15000000",
+          "ordinal_start": 12000001,
+          "ordinal_end": 15000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-15000001-18000000",
+          "ordinal_start": 15000001,
+          "ordinal_end": 18000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-18000001-19440697",
+          "ordinal_start": 18000001,
+          "ordinal_end": 19440697,
+          "rows": 1440697,
+          "alpha_values_retained": 0
+        }
+      ],
+      "rows": 19440697,
+      "positive": 18834113,
+      "negative": 606584
+    },
+    "reconciliation": {
+      "inventory_git_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "matched_receipts": 8,
+      "matched_file_byte_sha256_pins": 16,
+      "contiguous_numeric_receipt_ordinal_ranges": true,
+      "numeric_sign_aggregate_parity": true,
+      "alpha_member_presence_and_counts_only": true,
+      "actual_payload_read_this_run": false
+    },
+    "classification": {
+      "alpha_values": "not retained by these eight exact projections; original member had present values; no evidence all alpha values were cost-center codes or labels",
+      "report_header": "report key/source year/ordinal and child counts retained; remaining 18-column header fields not retained in index",
+      "numeric_values": "archived in seven private shards; actual category profiler and monetary semantics pending",
+      "other_authorized_copies": "unverified, not proven unavailable"
+    },
+    "limits": "Historical logs and inventory pins compared, not direct payload readback in this run. No proof of container-wide absence. Index job passed although another form failed in same run. No source re-fetch, financial admission or production change.",
+    "next": "Locate any separate existing exact-edition original alpha and report-header retention through authorized inventory. If none, pursue one explicitly scoped hash-pinned publisher recovery of omitted report-specific code/description and required header fields only under existing authorized private path and release gates; do not rearchive numeric data. Run qualified numeric profiler when authorized local copies become available. Keep category totals held and main reserved for nursing private qualification.",
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
   }
 }
