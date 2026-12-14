@@ -1,18 +1,39 @@
-name: CDC national and jurisdiction surveillance rates
+name: CDC national and jurisdiction surveillance rates and municipal contract
 on:
   pull_request:
     types: [opened, synchronize]
     paths:
       - scripts/cdc_legionnaires.py
       - .github/workflows/cdc-legionnaires-contract.yml
+      - scripts/nyc_water_profile.py
+      - scripts/institutional_water.py
+      - scripts/nyc_building_water.py
+      - research/nyc_institutional_water_scope_20261214.json
 permissions:
   contents: read
 jobs:
   identify:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python -m scripts.cdc_legionnaires
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Verify current reviewed source fields and CDC rates without private inputs
+        run: |
+          python - <<'PYTHON'
+          from scripts import institutional_water as w
+          policy = w.scope()
+          rates = w.cdc.projection(w.cdc.fetch())
+          print('CONTRACT CDC', {k:len(v['rows']) for k,v in rates['series'].items()})
+          for source,expected in policy.items():
+              w.metadata(source, w.city.describe(source), expected)
+              n = w.count(source)
+              if n < 50:
+                  raise ValueError('unexpected source count')
+              fields = expected['selected']
+              raw = w.city.download(w.soql.query(source,fields,0,50),2000000)
+              w.check_rows(source,raw,fields,50,set())
+              print('CONTRACT', source, n, 'bounded field replay passed')
+          PYTHON

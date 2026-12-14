@@ -1,18 +1,116 @@
-name: NYC building water registration and inspection source qualification
+name: NYC building water and property evidence in private Azure
 on:
   pull_request:
-    types: [opened, synchronize]
     paths:
-      - scripts/nyc_water_profile.py
       - .github/workflows/nyc-building-water-contract.yml
+      - scripts/nyc_building_water.py
+      - scripts/nyc_water_profile.py
+      - scripts/institutional_water.py
+      - scripts/deliver_institutional_water.py
+      - scripts/cdc_legionnaires.py
+      - research/nyc_institutional_water_scope_20261214.json
+      - tests/test_institutional_water.py
+  push:
+    branches: [main]
+    paths: [scripts/deliver_institutional_water.py]
 permissions:
   contents: read
+concurrency:
+  group: institutional-water-edition-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  contract:
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python -m scripts.nyc_water_profile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_institutional_water.py
+  deliver:
+    needs: test
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    outputs:
+      receipt: ${{ steps.stage.outputs.receipt }}
+      projection: ${{ steps.stage.outputs.projection }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Retrieve reviewed publisher projections without storage credentials
+        env:
+          WATER_ACQUIRE: '1'
+        run: python -m scripts.deliver_institutional_water
+      - name: Verify sealed source bytes and building relationships
+        id: stage
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.deliver_institutional_water
+      - uses: actions/upload-artifact@v4
+        with:
+          name: water-deliver-counts-only
+          path: ${{ runner.temp }}/deliver-water-aggregate.json
+          retention-days: 30
+          if-no-files-found: error
+  readback:
+    needs: deliver
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Verify sealed source bytes and building relationships
+        id: stage
+        env:
+          EXPECTED_PROJECTION: ${{ needs.deliver.outputs.projection }}
+          EXPECTED_RECEIPT: ${{ needs.deliver.outputs.receipt }}
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.deliver_institutional_water
+      - uses: actions/upload-artifact@v4
+        with:
+          name: water-readback-counts-only
+          path: ${{ runner.temp }}/readback-water-aggregate.json
+          retention-days: 30
+          if-no-files-found: error
