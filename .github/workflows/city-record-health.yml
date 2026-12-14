@@ -1,0 +1,27 @@
+name: FacilitySignal municipal hospital contract history
+on:
+  pull_request:
+    paths:
+      - scripts/city_record_health.py
+      - .github/workflows/city-record-health.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m scripts.city_record_health
+      - uses: actions/upload-artifact@v4
+        with:
+          name: municipal-contract-dictionary
+          path: ${{ runner.temp }}/city-record-fields.json
+          if-no-files-found: error
+          retention-days: 14
