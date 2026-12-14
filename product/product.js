@@ -1652,6 +1652,8 @@ function originalExport(r,rows,family,report){
 function originalCitationView(r,records,signal,{finding,report}={}){
  const box=node("details","panel advanced-options"),title=finding?"Inspection flags and 24 original CMS fields":report?"Inspection flags during this fiscal period":"Review inspection flags and original CMS fields";
  box.id="original-citation-review";
+ // Details wraps its contents in an anonymous grid item. Leave overflow with the named table.
+ box.style.display="block";
  const summary=node("summary",null,title),result=node("div");
  box.append(summary,result);
  let busy=false;

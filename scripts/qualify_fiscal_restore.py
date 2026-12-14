@@ -16,8 +16,8 @@ RUN = "49357994831"
 ARCHIVE = "ed902ff3f09b2cfc47717c184d7f9fe06d88118478549ce4c5704eb075c2f4d3"
 FILES = "aa15af8b58a4dd560f19bb3e3960d34c2c55813d3f229acdd1ef8c6f4479be83"
 OVERLAYS = {
-    "product/product.js": "c351c655573b5bbbf94952829550feeef56f0b78e98f8da5deb787fcc97e80ea",
-    "product/index.html": "1779c5dcef41bd0a7cb9e52cc072f76252c67a5127a13d77acc008a9ac4a14fd",
+    "product/product.js": "92df7b3e6fca83a363c7e3a6d1d2d6b477064e3e1784820522e85fed29970f11",
+    "product/index.html": "ba383ccf5a3d0e75ebced6d2015171e819dc2533b392bf3e3759029d6f8bf4ef",
 }
 SUITES = {
     "tests/verify_original_citation_rows.mjs": "9f49d85657e2b7c27c6ec71f2775ca0998010a7628ebd958354fec73acd423b3",
