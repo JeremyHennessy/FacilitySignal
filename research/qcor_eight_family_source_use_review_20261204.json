@@ -4732,5 +4732,371 @@
     "publisher_downloads": 0,
     "public_promotion": false,
     "next": "Preserve reserved financial main; after financial release, qualify exact CORF event/ordinal selection and export with repeated memo and nonmemo fixtures; keep private richer authority and field use hold. Reconcile governing registers with scoped accepted receipts when release reservation permits."
+  },
+  "rhc_reduced_payload_integrity_and_literal_multiplicity_20261213": {
+    "as_of": "2026-12-13 Halifax / 2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "373c31ca47693e1ff87fbcc25c1a9a3b1550a4e5",
+    "stage": "ADMITTED_REDUCED_RHC_PAYLOAD_SHA256_AND_LITERAL_MULTIPLICITY_VERIFIED_NATIVE_EXACT_EXPORT_PENDING",
+    "source_id": "FS-026",
+    "source_sha256": "6bc5ea259da6149770068d823f8223704e05e6505032d7b0528aa98bc3a66fc1",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "sha256_and_byte_matches": 32,
+    "totals": {
+      "bytes": 817423,
+      "rows": 16481,
+      "provider_keys_summed": 3284,
+      "groups": 4246,
+      "extra_memo": 3360,
+      "extra_nonmemo": 6955,
+      "distinct_provider_event_date_kind_tuples_within_shards": 6166,
+      "repeated_nonordinal_rows": 10315
+    },
+    "shard_columns": [
+      "bucket_decimal",
+      "bytes",
+      "rows",
+      "provider_keys",
+      "groups",
+      "extra_memo",
+      "extra_nonmemo",
+      "distinct_tuples"
+    ],
+    "shards": [
+      [
+        0,
+        40509,
+        815,
+        162,
+        213,
+        158,
+        351,
+        306
+      ],
+      [
+        1,
+        36339,
+        731,
+        143,
+        184,
+        143,
+        318,
+        270
+      ],
+      [
+        2,
+        31278,
+        623,
+        129,
+        160,
+        125,
+        274,
+        224
+      ],
+      [
+        3,
+        32486,
+        658,
+        119,
+        151,
+        118,
+        320,
+        220
+      ],
+      [
+        4,
+        26992,
+        544,
+        100,
+        123,
+        99,
+        264,
+        181
+      ],
+      [
+        5,
+        18195,
+        360,
+        75,
+        89,
+        73,
+        159,
+        128
+      ],
+      [
+        6,
+        13155,
+        258,
+        55,
+        63,
+        50,
+        119,
+        89
+      ],
+      [
+        7,
+        9372,
+        177,
+        47,
+        54,
+        46,
+        59,
+        72
+      ],
+      [
+        8,
+        6886,
+        126,
+        38,
+        43,
+        35,
+        35,
+        56
+      ],
+      [
+        9,
+        4715,
+        90,
+        20,
+        23,
+        18,
+        40,
+        32
+      ],
+      [
+        10,
+        3102,
+        61,
+        9,
+        9,
+        9,
+        38,
+        14
+      ],
+      [
+        11,
+        1731,
+        29,
+        10,
+        10,
+        9,
+        7,
+        13
+      ],
+      [
+        12,
+        2217,
+        41,
+        11,
+        14,
+        12,
+        11,
+        18
+      ],
+      [
+        13,
+        2135,
+        37,
+        13,
+        16,
+        15,
+        1,
+        21
+      ],
+      [
+        14,
+        3839,
+        77,
+        13,
+        17,
+        15,
+        37,
+        25
+      ],
+      [
+        15,
+        7383,
+        158,
+        19,
+        30,
+        25,
+        83,
+        50
+      ],
+      [
+        16,
+        9217,
+        192,
+        31,
+        47,
+        38,
+        82,
+        72
+      ],
+      [
+        17,
+        9670,
+        191,
+        44,
+        57,
+        48,
+        66,
+        77
+      ],
+      [
+        18,
+        13301,
+        270,
+        53,
+        71,
+        57,
+        107,
+        106
+      ],
+      [
+        19,
+        17551,
+        357,
+        69,
+        88,
+        77,
+        148,
+        132
+      ],
+      [
+        20,
+        23712,
+        489,
+        89,
+        124,
+        102,
+        205,
+        182
+      ],
+      [
+        21,
+        26241,
+        529,
+        114,
+        154,
+        132,
+        174,
+        223
+      ],
+      [
+        22,
+        37738,
+        774,
+        145,
+        198,
+        156,
+        331,
+        287
+      ],
+      [
+        23,
+        38480,
+        776,
+        171,
+        242,
+        183,
+        259,
+        334
+      ],
+      [
+        24,
+        37013,
+        734,
+        170,
+        215,
+        166,
+        257,
+        311
+      ],
+      [
+        25,
+        46014,
+        927,
+        195,
+        263,
+        197,
+        343,
+        387
+      ],
+      [
+        26,
+        54386,
+        1117,
+        203,
+        271,
+        210,
+        513,
+        394
+      ],
+      [
+        27,
+        51514,
+        1044,
+        206,
+        261,
+        217,
+        431,
+        396
+      ],
+      [
+        28,
+        52947,
+        1064,
+        219,
+        275,
+        212,
+        453,
+        399
+      ],
+      [
+        29,
+        51989,
+        1048,
+        212,
+        271,
+        216,
+        434,
+        398
+      ],
+      [
+        30,
+        54625,
+        1109,
+        212,
+        272,
+        219,
+        497,
+        393
+      ],
+      [
+        31,
+        52691,
+        1075,
+        188,
+        238,
+        180,
+        539,
+        356
+      ]
+    ],
+    "method": "Fetch exact-main manifest and all 32 FS-026 shards in two batches of 16. Independently recompute SHA256 with ASCII JS implementation verified against abc known answer in both batches; match byte lengths, bucket, provider and row counts against manifest. Group per provider within shard by complete literal event/date and count memo/nonmemo multiplicity. Reconcile totals with previous exact event grain receipt. Prior row-kind and ordinal checks reused; global cross-batch provider and ordinal uniqueness not independently established here.",
+    "interpretation": "Removing repeated reduced tuples would discard 10315 source observations even within individual provider arrays; identical reduced tuples do not establish identical original source rows. Preserve source hash, full provider/event/date and ordinal; nonmemo tag is not necessarily a confirmed deficiency. Richer field and event authority remain held.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "next": "Keep reserved financial main; after financial release qualify native RHC exact event navigation and CSV with repeated memo/nonmemo, same-date separate events and no inferred directory or richer associations. Cross-batch ordinal uniqueness remains an outstanding independent check."
   }
 }
