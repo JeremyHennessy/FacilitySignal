@@ -1,0 +1,106 @@
+name: FacilitySignal hospital statement and historical survey scope
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/hospital-statement-review.yml
+      - research/operating_statement_source_scope_20261214.json
+      - scripts/hospital_fiscal_detail.py
+      - tests/test_hospital_fiscal_detail.py
+      - scripts/hospital_statement_projection.py
+      - tests/test_hospital_statement_projection.py
+      - scripts/audit_prtf_historical_scope.py
+      - tests/test_prtf_historical_scope.py
+  push:
+    branches: [main]
+    paths: [research/operating_statement_source_scope_20261214.json]
+permissions:
+  contents: read
+concurrency:
+  group: statement-evaluation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_hospital_fiscal_detail.py
+          python -m unittest discover -s tests -p test_hospital_statement_projection.py
+          python -m unittest discover -s tests -p test_prtf_historical_scope.py
+  evaluate:
+    needs: test
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && github.event.before == '47237054c35733bf25edb3c3480700cd849dd57f'
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum research/operating_statement_source_scope_20261214.json | cut -d" " -f1)" = bc95caffd9b733c5362727af3fa6a01804de0b0497a7c85ae08ccfcfc4b6e0a8
+      - name: Check original statement fields without publishing or writing to storage
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.hospital_statement_projection
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-statement-counts-only
+          path: ${{ runner.temp }}/statement-aggregate.json
+          retention-days: 30
+          if-no-files-found: error
+  prtf:
+    needs: test
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && github.event.before == '47237054c35733bf25edb3c3480700cd849dd57f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum research/operating_statement_source_scope_20261214.json | cut -d" " -f1)" = bc95caffd9b733c5362727af3fa6a01804de0b0497a7c85ae08ccfcfc4b6e0a8
+      - name: Compare the documented historical PRTF workbook and reduced events
+        run: python -W ignore -m scripts.audit_prtf_historical_scope
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-prtf-counts-only
+          path: ${{ runner.temp }}/prtf-aggregate.json
+          retention-days: 30
+          if-no-files-found: error
