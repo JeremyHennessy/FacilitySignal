@@ -176,6 +176,25 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                     require([int(r['source_ordinal']) for r in survey]==ordinals and all(
                         r['survey_date']==day and r['survey_event_id']==event for r in survey),
                         'exact survey-key export drift')
+        if pin==gate.DIGEST and width in (390,1440):
+            heading=page.locator('#woodhull-historical-procurement')
+            def open_dossier(ccn):
+                page.goto(base+'product/'+utm+'#facility?'+urlencode(dict(
+                    source='hospital',state='NY',ccn=ccn)),wait_until='domcontentloaded')
+                page.locator('main[data-ready=facility]').wait_for()
+            open_dossier('330396')
+            expect(heading).to_contain_text('August 27, 2026')
+            expect(heading).to_contain_text('October 15, 2026')
+            expect(heading).to_contain_text('No award or installation verified')
+            expect(heading.get_by_role('link',name='Official early-work notice',exact=True)).to_have_attribute(
+                'href','https://a856-cityrecord.nyc.gov/RequestDetail/20260618001')
+            expect(heading.get_by_role('link',name='Separate main construction notice',exact=True)).to_have_attribute(
+                'href','https://a856-cityrecord.nyc.gov/RequestDetail/20260624027')
+            capture('woodhull-historical-notice',heading)
+            page.reload(wait_until='domcontentloaded')
+            expect(heading).to_contain_text('Historical solicitation, not an open opportunity')
+            open_dossier('330204')
+            expect(heading).to_have_count(0)
         require(not errors,'runtime errors')
     finally:
         ctx.close()
