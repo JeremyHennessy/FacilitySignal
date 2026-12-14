@@ -39,3 +39,18 @@ class BuildingChanges(unittest.TestCase):
         self.assertEqual(data[0][0],'1234567/1000100001')
         self.assertNotIn('private',str(data))
         self.assertIn('false',data[0][1])
+
+    def test_chart_and_data_locations(self):
+        from unittest.mock import MagicMock
+        calls=[]
+        def response(url,timeout):
+            calls.append(url)
+            r=MagicMock()
+            r.__enter__.return_value.status=200
+            r.__enter__.return_value.read.return_value=b'checked'
+            return r
+        checksum=m.hashlib.sha256(b'checked').hexdigest()
+        with patch.object(m,'CHARTS',{'national':('rate.json',checksum,'rate.csv',checksum)}),patch.object(m,'build_opener') as op:
+            op.return_value.open.side_effect=response
+            self.assertEqual(m.rates()['status'],'same_pinned_bytes')
+        self.assertEqual(calls,[m.w.cdc.URL+'rate.json',m.w.cdc.ROOT+'rate.csv'])

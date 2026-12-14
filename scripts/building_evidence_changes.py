@@ -122,13 +122,13 @@ def city_status(source,definition,doc):
 
 def rates():
     for key,(chart,chart_hash,filename,digest) in CHARTS.items():
-        for name,pin in ((chart,chart_hash),(filename,digest)):
-            with build_opener(w.cdc.Fixed).open(w.cdc.ROOT+name,timeout=45) as resp:
+        for root,name,pin in ((w.cdc.URL,chart,chart_hash),(w.cdc.ROOT,filename,digest)):
+            with build_opener(w.cdc.Fixed).open(root+name,timeout=45) as resp:
                 raw=resp.read(1000001)
                 require(resp.status==200 and 0<len(raw)<=1000000,'bounded CDC change review')
                 if hashlib.sha256(raw).hexdigest()!=pin:
                     return dict(status='publisher_update',series=key,changed='table' if name==filename else 'chart')
-    return dict(status='same_pinned_bytes',tables=2,charts=2)
+    return dict(status='same_pinned_bytes',tables=len(CHARTS),charts=len(CHARTS))
 
 
 def run(output,contract_only=False):
