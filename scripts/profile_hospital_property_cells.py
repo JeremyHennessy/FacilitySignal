@@ -75,7 +75,124 @@ def accounting_disposition(values):
         a, b, total = (Decimal(v[0]) for v in values)
         return "equal" if a + b == total else "different"
 
-def profile(root, parent, shards, *, expected_rows, expected_reports):
+def candidate_query(coords):
+    clauses = " OR ".join("(worksheet=? AND substr(line,1,3)=? AND substr(col,1,3)=?)" for _ in coords)
+    digits = "[0-9]" * 5
+    return ("(" + clauses + ") AND line GLOB ? AND col GLOB ?",
+            [v for w,l,c in coords for v in (w,l[:3],c[:3])] + [digits,digits])
+
+
+def candidate_base(w, l, c):
+    return w, l[:3] + "00", c[:3] + "00"
+
+
+def coverage_counts(parents, base_keys, subscript_keys):
+    base, sub = set(base_keys), set(subscript_keys)
+    require(base <= parents and sub <= parents, "candidate parent scope")
+    return {"base_only":len(base-sub), "subscript_only":len(sub-base),
+            "both":len(base&sub), "neither":len(parents-(base|sub))}
+
+
+def subscript_profile(parents, found, subscripts):
+    parents = set(parents)
+    grouped = defaultdict(lambda: [set(),set()])
+    coordinates = {}
+    for coord, name in COORDS.items():
+        w,l,c = coord
+        base_keys = set(found[name])
+        sub_keys = set()
+        exact = []
+        for (sw,sl,sc), keys in sorted(subscripts.get(name, {}).items()):
+            sub_keys.update(keys)
+            counts = Counter("multiple_cells" if sum(states.values()) != 1 else next(iter(states))
+                             for states in keys.values())
+            counts["absent"] = len(parents)-len(keys)
+            require(sum(counts.values()) == len(parents), "subscript disposition reconciliation")
+            exact.append({"coordinate":[sw,sl,sc], "report_dispositions":dict(sorted(counts.items())),
+                          "observations":sum(sum(states.values()) for states in keys.values())})
+        coordinates[name] = {"coverage":coverage_counts(parents,base_keys,sub_keys),
+                             "exact_subscript_coordinates":exact}
+        line = grouped[(w,l)]
+        line[0].update(base_keys)
+        line[1].update(sub_keys)
+    return {"scope":"candidate prefixes only; no semantic equivalence or aggregation of monetary values",
+            "by_base_coordinate":coordinates,
+            "by_candidate_line":{f"{w}:{l}":coverage_counts(parents,base,sub)
+                                 for (w,l),(base,sub) in sorted(grouped.items())}}
+
+
+def joined_coverage(parents, found, corroborated, label_states, *, strict_text=False):
+    """Partition base cell coverage after three-way provider and period replay.
+
+    Only aggregate state counts leave this function. Even an exact five-digit
+    prefix is a code candidate, not a verified label, expenditure or dollar unit.
+    Never combine S-3 wage-index cells with Worksheet A cost totals.
+    """
+    require(corroborated and corroborated <= set(parents), "unknown three-way parent")
+    result = {}
+    for (worksheet, line, _), name in COORDS.items():
+        by_gate = defaultdict(Counter)
+        for key in corroborated:
+            gate = ("separate_wage_index_coordinate" if worksheet == "S300002" else
+                    label_states.get((key, line), "no_base_label"))
+            require(gate in (("standard_text_candidate", "unresolved_code_or_text", "multiple_labels",
+                              "no_base_label", "separate_wage_index_coordinate") if strict_text else
+                             ("separate_wage_index_coordinate", "no_base_label", "blank_label",
+                             "other_or_unresolved", "multiple_labels", "standard_code_candidate")),
+                    "unknown label state")
+            states = found[name].get(key)
+            state = ("absent" if not states else "multiple_cells" if sum(states.values()) != 1
+                     else next(iter(states)))
+            by_gate[gate][state] += 1
+        require(sum(sum(v.values()) for v in by_gate.values()) == len(corroborated),
+                "incomplete joined coverage")
+        result[name] = dict(by_gate)
+    return {"corroborated_reports": len(corroborated),
+            "reports_outside_scope": len(parents) - len(corroborated),
+            "base_coordinate_coverage": result, "subscript_values_included": False,
+            "unit_or_description_admission": False, "amounts_released": 0}
+
+
+def direct_cells():
+    """Exact single cells only. Keep the original archive-wide comparison immutable."""
+    from scripts.qualify_hcris_measure_crosswalk import MAPS
+    result = {coord[:3]:name for name,coord in MAPS["hospital"].items()}
+    # CMS Hospital Cost Report Data Dictionary, March 2024, PDF p. 5.
+    # S-3 Part II line 11, column 4 is a separate adjusted contract labor measure.
+    result[("S300002","01100","00400")] = "Contract Labor: Direct Patient Care"
+    require(len(result) == len(set(result.values())) == 10 and not set(result) & set(COORDS),
+            "distinct direct coordinates")
+    return result
+
+
+def direct_disposition(puf, observations):
+    # Absent, explicit blank, duplicate and zero are four different outcomes.
+    if len(observations) > 1:
+        return "multiple_cells"
+    if not observations:
+        return "archive_absent"
+    if observations[0] == "":
+        return "archive_blank"
+    archived = Decimal(observations[0])
+    if puf is None:
+        return "archive_zero" if archived == 0 else "archive_nonzero"
+    return "equal_decimal" if Decimal(puf) == archived else "different_decimal"
+
+
+def direct_parity(puf, found):
+    out = {}
+    for name in direct_cells().values():
+        result = defaultdict(Counter)
+        for key, row in puf.items():
+            value = row[name]
+            state = "stored_null_unresolved" if value is None else value_state(value)
+            result[state][direct_disposition(value, found[name].get(key, []))] += 1
+        out[name] = {k:dict(v) for k,v in result.items()}
+    return out
+
+
+def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=None, descriptions=None,
+            matched_puf=None):
     require(parent["key"] == PARENT and parent["kind"] == "publisher" and parent["source_sha256"] == SOURCE, "parent scope")
     parent_path = verified_db(root, parent)
     parent_digest = next(f["sha256"] for f in parent["files"] if f["path"] == "projection.sqlite3")
@@ -88,8 +205,17 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
     actual = Counter()
     found = {name: defaultdict(Counter) for name in COORDS.values()}
     accounting = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-    clauses = " OR ".join("(worksheet=? AND line=? AND col=?)" for _ in COORDS)
-    args = [v for c in COORDS for v in c]
+    subscripts = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
+    clauses, args = candidate_query(COORDS)
+    direct = {}
+    if matched_puf is not None:
+        require(recovery is not None and set(matched_puf) == recovery[0] and recovery[0] <= set(parents),
+                "direct comparisons require the same verified reports")
+        direct = direct_cells()
+        compared = {name:defaultdict(list) for name in direct.values()}
+        # Extend the existing shard SELECT. No second retrieval or source scan.
+        clauses = "(" + clauses + ") OR (worksheet,line,col) IN (" + ",".join(["(?,?,?)"]*len(direct)) + ")"
+        args.extend(x for coord in direct for x in coord)
     next_ordinal = 1
     for pin in sorted(shards, key=lambda x: x["ordinal_start"]):
         lo, hi = pin["ordinal_start"], pin["ordinal_end"]
@@ -106,7 +232,19 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
                 actual[key] += count
             for key,w,l,c,raw,state in db.execute("SELECT report_key,worksheet,line,col,value_text,value_state FROM numeric_cells WHERE " + clauses, args):
                 require(value_state(raw) == state, "candidate numeric state drift")
-                found[COORDS[(w,l,c)]][key][state] += 1
+                coord = (w,l,c)
+                if coord in direct:
+                    if key in matched_puf:
+                        values = compared[direct[coord]][key]
+                        if len(values) < 2:
+                            values.append(raw)
+                    continue
+                base = candidate_base(w,l,c)
+                require(base in COORDS, "unexpected candidate coordinate")
+                if coord not in COORDS:
+                    subscripts[COORDS[base]][coord][key][state] += 1
+                    continue  # not a base cell or an accounting equation input
+                found[COORDS[coord]][key][state] += 1
                 if w == "A000000" and c in ("00100","00200","00300"):
                     bucket = accounting[l][key][c]
                     if len(bucket) < 2:
@@ -131,14 +269,26 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
             for key in parents)
         require(sum(dispositions.values()) == len(parents), "accounting disposition reconciliation")
         equations[f"A:{line}:1+2=3"] = dict(sorted(dispositions.items()))
-    return {"status":"LOCAL_CANDIDATE_PROFILE_COMPLETE", "source_sha256":SOURCE, "year":"2024",
+    result = {"status":"LOCAL_CANDIDATE_PROFILE_COMPLETE", "source_sha256":SOURCE, "year":"2024",
             "report_keys":len(parents), "numeric_rows":expected_rows, "shards":len(shards),
             "measures":measures, "worksheet_a_accounting":equations,
+            "candidate_subscript_coverage":subscript_profile(parents,found,subscripts),
             "accounting_absence_policy":"explicit_single_numeric_cells_only; original ECR zero omission does not establish archive applicability",
             "azure_calls":0, "publisher_downloads":0,
             "row_values_exported":False, "monetary_scale_qualified":False,
             "report_period_rechecked":False, "facility_financial_attribution":False,
             "commercial_reuse_cleared":False, "public_promotion":False}
+
+    if recovery is not None:
+        result["period_and_code_coverage"] = joined_coverage(parents, found, *recovery)
+        if descriptions is not None:
+            result["period_code_and_text_coverage"] = joined_coverage(
+                parents, found, recovery[0], descriptions, strict_text=True)
+        result["report_period_rechecked"] = True
+        if matched_puf is not None:
+            result["matched_report_parity"] = direct_parity(matched_puf, compared)
+    return result
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

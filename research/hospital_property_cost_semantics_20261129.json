@@ -163,5 +163,828 @@
     "No new source rows read or retained; counts are derived from pinned aggregate parity evidence.",
     "Matched measure counts overlap across the same report keys; not unique facilities.",
     "Additional worksheet candidates are semantic definitions only. Electronic worksheet IDs, subscripts and actual value profiles must be checked before extraction; no zero imputation. Do not add capital and operating categories without checking accounting overlap."
-  ]
+  ],
+  "hospital_property_base_coordinate_scope_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "ARCHIVED_PINNED_SOURCE_BASE_COORDINATE_SCOPE_VERIFIED_SYNTHETIC_SELECTOR_COUNTEREXAMPLE_ACTUAL_PROFILE_PENDING",
+    "prior_work": [
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/198",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/200",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/202",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/203"
+    ],
+    "profiler": {
+      "path": "scripts/profile_hospital_property_cells.py",
+      "git_blob": "1caf32ce9e9791552a84cabbaebf42ddc26580e5",
+      "scope": "29 exact base coordinates only: A000000 lines 6–10 columns 1,2,3,7 and S300002 lines 28,33,35 columns 2,4,5; exact equality predicates do not inspect subscripted lines or columns. This is a qualification-scope limitation, not a demonstrated live defect."
+    },
+    "publisher_evidence": {
+      "url": "https://www.cms.gov/files/document/r23p240i.pdf",
+      "transmittal": 23,
+      "date": "2024-12-20",
+      "inspected_printed_pages": [
+        "40-716",
+        "40-726"
+      ],
+      "findings": "Electronic worksheet indicators match the profiler. Table 3 documents standard line subscripts and exceptions; original ECR zero omission is not proof of zero or applicability in this retained archive. Same-prefix rows are candidates for review, not automatically same-category costs. Transmittal changes apply on specified dates; report-specific applicability remains required."
+    },
+    "fixture": {
+      "environment": "Python sqlite3 in-memory, synthetic six rows; replicated exact COORDS construction and SQL predicate, not full profiler",
+      "rows": [
+        [
+          "base",
+          "A000000",
+          "00600",
+          "00300",
+          "20"
+        ],
+        [
+          "both",
+          "A000000",
+          "00600",
+          "00300",
+          "20"
+        ],
+        [
+          "both",
+          "A000000",
+          "00601",
+          "00300",
+          "30"
+        ],
+        [
+          "sub_only",
+          "A000000",
+          "00601",
+          "00300",
+          "30"
+        ],
+        [
+          "s3",
+          "S300002",
+          "03301",
+          "00400",
+          "40"
+        ],
+        [
+          "other",
+          "A000000",
+          "01101",
+          "00300",
+          "50"
+        ]
+      ],
+      "exact_selected": 2,
+      "candidate_subscript_rows_excluded_by_exact_selector": 3,
+      "unrelated": 1,
+      "base_and_subscript_report_fixture": 1,
+      "subscript_only_report_fixture": 2,
+      "diagnostic_sql": "SELECT report_key,line FROM numeric_cells WHERE ((worksheet='A000000' AND substr(line,1,3) IN ('006','007','008','009','010')) OR (worksheet='S300002' AND substr(line,1,3) IN ('028','033','035'))) AND length(line)=5 AND substr(line,4,2)<>'00'",
+      "result": "PASS for selector discrimination; not evidence that these synthetic subscript coordinates exist or are permissible in a particular report."
+    },
+    "archive_pins": {
+      "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "report_index_count": 6113,
+      "numeric_shards": 7,
+      "numeric_rows": 19440697,
+      "pinned_payload_bytes": 1646549026,
+      "actual_local_archive_read": false
+    },
+    "next_gate": "On authorized existing local copies only, extend the existing profiler to aggregate base-only/subscript-only/both/neither at report and candidate line scope, include candidate column subscripts, preserve exact coordinate multiplicity, independently resolve cost-center descriptions/codes and dated applicability before summing, and retain absent/blank/zero/duplicate states. Do not label base cells as complete maintenance, plant, HVAC, laundry, housekeeping, dietary or outsourcing costs. Execute existing full pin and accounting gates; no new data downloads or transfers without verified authority and cost headroom.",
+    "limits": "No authorized local HCRIS SQLite copies found in this runtime; raw GitHub host DNS unavailable, connector file read succeeded. No actual archive profile or row-level values, no financial attribution or admission, no production changes. Existing base-coordinate profiler unchanged. Financial reservation retained.",
+    "release": {
+      "exact_main_dispatch_runs": 0,
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "public_promotion": false
+    },
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
+  },
+  "hospital_property_subscript_candidate_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "OFFLINE_PROFILE_CANDIDATE_HELPERS_TESTED_FULL_PROFILE_AND_ACTUAL_ARCHIVE_PENDING",
+    "baseline_parent": "ba795a3dbeb2af65c2123a7ba3a80248ccc5683a",
+    "prior_section": "hospital_property_base_coordinate_scope_20261214",
+    "profiler_path": "scripts/profile_hospital_property_cells.py",
+    "test_path": "tests/test_profile_hospital_property_cells.py",
+    "changes": "Retains exact base-coordinate measures and accounting gate; adds candidate five-digit line and column prefix selection, aggregate per-base-coordinate and candidate-line coverage, literal subscript coordinate counts and missing/blank/zero/positive/negative/multiple-cell dispositions. Subscript rows never enter base accounting or monetary sums. Preserves full member/parent pin and ordinal gates; no data transfers.",
+    "local_test": {
+      "environment": "Python sqlite3 synthetic fixture; extracted helper functions and equivalent selection loop, not the complete profiler",
+      "cases": 2,
+      "selected_rows": 8,
+      "excluded_rows": 7,
+      "base_coordinates": 29,
+      "candidate_lines": 8,
+      "tests": "PASS: candidate selection excludes unrelated/malformed coordinates, line and column subscripts, cross-coordinate coverage unions, exact repeated cell ambiguity, missing and zero states, parent-scope refusal",
+      "fixture_script_sha256": "47b92f08ef61e8d4f489e3155e75949f033108eef08f0437095c77bbdba867a9",
+      "helper_file_sha256": "ab414faaa1b6a60f5ab1647033fb5c9caaa5a847fd71b2fdc45eef46fb44b0c5"
+    },
+    "limits": "Integrated pinned synthetic full-profile unit test added, not executed in this run. Actual authorized archive copies unavailable; no actual prevalence or amounts measured, no semantic equivalence, no report period or facility association, no commercial reuse clearance, no public promotion. Same-prefix candidates not automatically additive.",
+    "next": "Execute existing and new full-profile tests on exact candidate, then run only against existing verified local pinned archive copies and review exact cost-center codes and dated applicability. Preserve financial main reservation; no new data acquisition or public admission.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs": 0
+    },
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
+  },
+  "hospital_property_subscript_integrated_test_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "OFFLINE_FULL_PROFILE_SYNTHETIC_TEST_PASS_ACTUAL_ARCHIVE_PENDING",
+    "tested_commit": "58c83d978469db0e90f1dd181974042deb1d852d",
+    "exact_git_blobs": {
+      "scripts/profile_hospital_property_cells.py": "2f6b22a30e62b9c0ecf7c7551ad969336b1d125a",
+      "tests/test_profile_hospital_property_cells.py": "e32df0028a418eb6f89139bcccc1adcf561224ff"
+    },
+    "replay": {
+      "environment": "Python 3.13.5, local isolated SQLite synthetic databases; Git hash-object independently matched both retrieved repository blobs byte-for-byte",
+      "command": "python -m unittest discover -s tests -p test_profile_hospital_property_cells.py -v",
+      "result": "PASS",
+      "tests": 6,
+      "failed": 0,
+      "test_names": [
+        "test_accounting_gate",
+        "test_candidate_subscript_full_profile",
+        "test_checksum_failure",
+        "test_dispositions_and_privacy",
+        "test_incomplete_shard_set",
+        "test_numeric_states"
+      ],
+      "scope": "Full profile function executed on pinned synthetic parent and two shards; tests cover 29 exact base measures, eight candidate line groups, candidate coordinate selection, missing/zero/negative/blank/multiple cell distinctions, accounting, privacy, checksum failure and incomplete shard refusal. CLI against actual archive not executed."
+    },
+    "archive_inventory": {
+      "git_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "report_keys": 6113,
+      "numeric_shards": 7,
+      "numeric_rows": 19440697,
+      "pinned_payload_bytes": 1646549026,
+      "actual_archive_read": false
+    },
+    "release": {
+      "guard": 48865416757,
+      "jobs": {
+        "qualify": "success",
+        "prepare": "success",
+        "deploy": "success",
+        "live": "success"
+      },
+      "exact_main_dispatch_runs": 0,
+      "public_promotion": false
+    },
+    "limits": "Repository DNS unavailable in execution container; connector retrieval and byte-for-byte Git blob verification succeeded. No authorized hospital archive mounted, no actual data prevalence, monetary scale, dated cost-center applicability, report-to-facility attribution or reuse admission established. No new public acceptance, source admission, or infrastructure change. Main remains reserved for #650.",
+    "next": "Execute the exact profiler against already-authorized verified local copies of the pinned index and seven shards, or through a separately authorized existing read-only trusted path after the financial reservation permits; retain aggregate-only output and qualify literal cost-center descriptions and dated applicability before monetary aggregation. Do not re-run unchanged synthetic tests or acquire duplicate source data.",
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
+  },
+  "hospital_property_cost_center_code_gate_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "PUBLISHER_HISTORICAL_COST_CENTER_CODING_SEMANTICS_VERIFIED_PINNED_LABEL_ARCHIVE_NOT_ESTABLISHED",
+    "publisher": {
+      "url": "https://www.cms.gov/files/document/r23p240i.pdf",
+      "transmittal": 23,
+      "date": "2024-12-20",
+      "inspected_printed_pages": [
+        "40-82",
+        "40-87",
+        "40-806",
+        "40-807",
+        "40-809"
+      ],
+      "scope": "Historical instruction snapshot; verify applicable report dates and Table 6 exceptions. Standard cost-center code is distinct from worksheet line position."
+    },
+    "standard_code_families": [
+      {
+        "category": "maintenance_repairs",
+        "base_line": "00600",
+        "base_code": "00600",
+        "table5_use": 20
+      },
+      {
+        "category": "plant_operation",
+        "base_line": "00700",
+        "base_code": "00700",
+        "table5_use": 20
+      },
+      {
+        "category": "laundry_linen",
+        "base_line": "00800",
+        "base_code": "00800",
+        "table5_use": 20
+      },
+      {
+        "category": "housekeeping",
+        "base_line": "00900",
+        "base_code": "00900",
+        "table5_use": 20
+      },
+      {
+        "category": "dietary",
+        "base_line": "01000",
+        "base_code": "01000",
+        "table5_use": 20
+      }
+    ],
+    "counterexample": "Table 5 p40-806 explicitly allows standard plant code family 00700–00719 and nonstandard general-service codes on line 7 and its subscripts, subject to Table 6 edits. A line prefix alone cannot classify its amounts as plant costs. Provider descriptions and codes must be checked; no implied HVAC-only spend, contract values, physical site or service demand.",
+    "archive_review": {
+      "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "matching_receipts": 8,
+      "receipt_keys": [
+        "hcris-hospital-2024-index",
+        "hcris-hospital-2024-numeric-00000001-03000000",
+        "hcris-hospital-2024-numeric-03000001-06000000",
+        "hcris-hospital-2024-numeric-06000001-09000000",
+        "hcris-hospital-2024-numeric-09000001-12000000",
+        "hcris-hospital-2024-numeric-12000001-15000000",
+        "hcris-hospital-2024-numeric-15000001-18000000",
+        "hcris-hospital-2024-numeric-18000001-19440697"
+      ],
+      "index_reports": 6113,
+      "numeric_rows": 19440697,
+      "listed_payload_bytes": 1646549026,
+      "separately_identified_label_or_alpha_receipts": 0,
+      "scope": "Pinned inventory is not current container-wide listing; index SQLite contents not inspected, absence of separately identified label receipt does not establish that original labels are not retained elsewhere."
+    },
+    "next": "Run existing verified numeric profiler once authorized copies are accessible. Separately locate exact-edition provider label and five-digit code records within authorized existing archive/inventory; preserve report key and literal worksheet/line/column; verify unique association, date rules, nonstandard code and Table 6 exceptions before category aggregation. If labels are not retained in accessible archive, leave subscript category totals held; report standard exact cells only after applicable qualification with clearly bounded scope. No duplicate acquisition or public values.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs": 0
+    },
+    "limits": "No actual archive cells or label rows read, no code-to-row mapping, no monetary profile, no financial admission. Do not apply Worksheet A coding to S-3 II wage-index lines. No production modification.",
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
+  },
+  "hospital_property_alpha_retention_trace_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "HISTORICAL_PINNED_ARCHIVE_ALPHA_VALUES_NOT_RETAINED_CONFIRMED",
+    "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+    "index_job": {
+      "run": 45856388462,
+      "job": 140035884639,
+      "head": "71041557cca544cea42f825326a803b540e15a2f",
+      "projector_git_blob": "22595b5b3b3e3eca8c3b78d40794ec90816960c1",
+      "receipt_status": "COMPLETE",
+      "sha256_readback": true,
+      "report_rows": 6113,
+      "report_metadata_fields_retained": [
+        "source_year",
+        "report_key",
+        "ordinal"
+      ],
+      "alpha_member": {
+        "coordinate_shapes": {
+          "bounded_source_coordinate": 3763488
+        },
+        "reports_with_cells": 6113,
+        "rows": 3763488,
+        "uncompressed_bytes": 145534467,
+        "value_states": {
+          "present": 3763488
+        },
+        "zip_crc32": "3662afce"
+      },
+      "alpha_values_retained": 0,
+      "numeric_member": {
+        "coordinate_shapes": {
+          "bounded_source_coordinate": 19440697
+        },
+        "reports_with_cells": 6113,
+        "rows": 19440697,
+        "uncompressed_bytes": 673482184,
+        "value_states": {
+          "negative": 606584,
+          "positive": 18834113
+        },
+        "zip_crc32": "162c94e6"
+      },
+      "screened_child_rows": 23204185,
+      "raw_source_retained": false
+    },
+    "numeric_job": {
+      "run": 45862301518,
+      "job": 140056581197,
+      "head": "19adcddb509da84da8c31ba6cc77b738c18e47a8",
+      "projector_git_blob": "2cbd4324ac6479e4042023c2ce49b1553ec1ab27",
+      "shards": [
+        {
+          "key": "hcris-hospital-2024-numeric-00000001-03000000",
+          "ordinal_start": 1,
+          "ordinal_end": 3000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-03000001-06000000",
+          "ordinal_start": 3000001,
+          "ordinal_end": 6000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-06000001-09000000",
+          "ordinal_start": 6000001,
+          "ordinal_end": 9000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-09000001-12000000",
+          "ordinal_start": 9000001,
+          "ordinal_end": 12000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-12000001-15000000",
+          "ordinal_start": 12000001,
+          "ordinal_end": 15000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-15000001-18000000",
+          "ordinal_start": 15000001,
+          "ordinal_end": 18000000,
+          "rows": 3000000,
+          "alpha_values_retained": 0
+        },
+        {
+          "key": "hcris-hospital-2024-numeric-18000001-19440697",
+          "ordinal_start": 18000001,
+          "ordinal_end": 19440697,
+          "rows": 1440697,
+          "alpha_values_retained": 0
+        }
+      ],
+      "rows": 19440697,
+      "positive": 18834113,
+      "negative": 606584
+    },
+    "reconciliation": {
+      "inventory_git_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "matched_receipts": 8,
+      "matched_file_byte_sha256_pins": 16,
+      "contiguous_numeric_receipt_ordinal_ranges": true,
+      "numeric_sign_aggregate_parity": true,
+      "alpha_member_presence_and_counts_only": true,
+      "actual_payload_read_this_run": false
+    },
+    "classification": {
+      "alpha_values": "not retained by these eight exact projections; original member had present values; no evidence all alpha values were cost-center codes or labels",
+      "report_header": "report key/source year/ordinal and child counts retained; remaining 18-column header fields not retained in index",
+      "numeric_values": "archived in seven private shards; actual category profiler and monetary semantics pending",
+      "other_authorized_copies": "unverified, not proven unavailable"
+    },
+    "limits": "Historical logs and inventory pins compared, not direct payload readback in this run. No proof of container-wide absence. Index job passed although another form failed in same run. No source re-fetch, financial admission or production change.",
+    "next": "Locate any separate existing exact-edition original alpha and report-header retention through authorized inventory. If none, pursue one explicitly scoped hash-pinned publisher recovery of omitted report-specific code/description and required header fields only under existing authorized private path and release gates; do not rearchive numeric data. Run qualified numeric profiler when authorized local copies become available. Keep category totals held and main reserved for nursing private qualification.",
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
+  },
+  "historical_alpha_and_report_recovery_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "public_admission": false,
+    "azure_writes": 0,
+    "workflow_commit": "059e2e9a646299ba056ca3080d6714490e8c7789",
+    "workflow_run": 49282002505,
+    "job": 151626960742,
+    "artifact": 16749446393,
+    "zip_sha256": "5b56295d08d7ace38e814908491449a9265bde852c665b2af7351993e5a05d63",
+    "publisher": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP",
+    "archive_bytes": 135705434,
+    "prior_receipts": {
+      "alpha_member_replayed": false,
+      "alpha_rows_screened_historically": 3763488,
+      "alpha_values_retained_in_index_and_shards": 0,
+      "artifacts": [
+        15134949506,
+        15137739706,
+        15133255742
+      ],
+      "capacity_report_keys": 3561,
+      "facility_financial_attribution": false,
+      "monetary_scale_qualified": false,
+      "native_accepted": false,
+      "numeric_member_opened": false,
+      "numeric_rows": 19440697,
+      "numeric_shards": 7,
+      "numeric_value_states": {
+        "negative": 606584,
+        "positive": 18834113
+      },
+      "public_serving_allowed": false,
+      "report_keys": 6113,
+      "selected_puf_reports": 6109,
+      "status": "RECEIPTS_VERIFIED_PRIVATE_INPUTS_REQUIRED"
+    },
+    "source_result": {
+      "alpha_member_replayed": true,
+      "alpha_rows": 3763488,
+      "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "azure_writes": 0,
+      "capacity_period_matches": 3561,
+      "extension_replayed": false,
+      "facility_financial_attribution": false,
+      "header_fields": {
+        "begin": {
+          "absent": 79,
+          "single_literal": 6034
+        },
+        "ccn": {
+          "header_equal": 6113
+        },
+        "end": {
+          "absent": 79,
+          "single_literal": 6034
+        },
+        "state": {
+          "single_literal": 6113
+        }
+      },
+      "index_replayed": false,
+      "label_observations": 27870,
+      "labels_by_line": {
+        "00600": {
+          "absent": 3282,
+          "matching_standard_code_candidate": 2831
+        },
+        "00601": {
+          "absent": 5975,
+          "matching_standard_code_candidate": 1,
+          "other_code_unqualified": 137
+        },
+        "00602": {
+          "absent": 6064,
+          "other_code_unqualified": 49
+        },
+        "00603": {
+          "absent": 6094,
+          "other_code_unqualified": 19
+        },
+        "00604": {
+          "absent": 6099,
+          "other_code_unqualified": 14
+        },
+        "00605": {
+          "absent": 6107,
+          "other_code_unqualified": 6
+        },
+        "00606": {
+          "absent": 6107,
+          "other_code_unqualified": 6
+        },
+        "00607": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00608": {
+          "absent": 6110,
+          "other_code_unqualified": 3
+        },
+        "00609": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00610": {
+          "absent": 6109,
+          "other_code_unqualified": 4
+        },
+        "00612": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00616": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00619": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00620": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00622": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00626": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00627": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00628": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00630": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00632": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00633": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00634": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00635": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00700": {
+          "absent": 394,
+          "matching_standard_code_candidate": 5719
+        },
+        "00701": {
+          "absent": 5748,
+          "other_code_unqualified": 365
+        },
+        "00702": {
+          "absent": 5966,
+          "other_code_unqualified": 147
+        },
+        "00703": {
+          "absent": 6020,
+          "other_code_unqualified": 93
+        },
+        "00704": {
+          "absent": 6059,
+          "other_code_unqualified": 54
+        },
+        "00705": {
+          "absent": 6081,
+          "other_code_unqualified": 32
+        },
+        "00706": {
+          "absent": 6093,
+          "other_code_unqualified": 20
+        },
+        "00707": {
+          "absent": 6096,
+          "other_code_unqualified": 17
+        },
+        "00708": {
+          "absent": 6102,
+          "other_code_unqualified": 11
+        },
+        "00709": {
+          "absent": 6102,
+          "other_code_unqualified": 11
+        },
+        "00710": {
+          "absent": 6104,
+          "other_code_unqualified": 9
+        },
+        "00711": {
+          "absent": 6107,
+          "other_code_unqualified": 6
+        },
+        "00712": {
+          "absent": 6109,
+          "other_code_unqualified": 4
+        },
+        "00713": {
+          "absent": 6110,
+          "other_code_unqualified": 3
+        },
+        "00714": {
+          "absent": 6110,
+          "other_code_unqualified": 3
+        },
+        "00715": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00716": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00717": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00718": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00719": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00750": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00800": {
+          "absent": 232,
+          "matching_standard_code_candidate": 5881
+        },
+        "00801": {
+          "absent": 6069,
+          "other_code_unqualified": 44
+        },
+        "00802": {
+          "absent": 6104,
+          "other_code_unqualified": 9
+        },
+        "00803": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00811": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00900": {
+          "absent": 110,
+          "matching_standard_code_candidate": 6003
+        },
+        "00901": {
+          "absent": 5984,
+          "other_code_unqualified": 129
+        },
+        "00902": {
+          "absent": 6070,
+          "other_code_unqualified": 43
+        },
+        "00903": {
+          "absent": 6094,
+          "other_code_unqualified": 19
+        },
+        "00904": {
+          "absent": 6103,
+          "other_code_unqualified": 10
+        },
+        "00905": {
+          "absent": 6109,
+          "other_code_unqualified": 4
+        },
+        "00906": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00907": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00910": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00911": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00950": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "01000": {
+          "absent": 260,
+          "matching_standard_code_candidate": 5853
+        },
+        "01001": {
+          "absent": 6009,
+          "other_code_unqualified": 104
+        },
+        "01002": {
+          "absent": 5945,
+          "other_code_unqualified": 168
+        },
+        "01003": {
+          "absent": 6109,
+          "other_code_unqualified": 4
+        },
+        "01004": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "01011": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        }
+      },
+      "monetary_scale_qualified": false,
+      "native_accepted": false,
+      "numeric_member_opened": false,
+      "public_serving_allowed": false,
+      "raw_values_exported": false,
+      "reports": 6113,
+      "status": "PUBLISHER_PROFILE_ONLY_PRIVATE_INDEX_REQUIRED"
+    },
+    "scope": "Only the RPT and alpha members were opened after verifying the edition. No numeric decompression, financial serving, retained labels, upload or recovery of existing numeric rows.",
+    "base_prefix_matches": {
+      "00600": 2831,
+      "00700": 5719,
+      "00800": 5881,
+      "00900": 6003,
+      "01000": 5853
+    },
+    "subline_prefix_candidates": 1,
+    "subline_other_unqualified": 1582,
+    "interpretation": "Counts by exact report and line. Prefix plus nonempty description does not prove the description, amount, unit or applicable edits. Missing labels never establish zero cost. The 79 absent starts and 79 absent ends are field counts.",
+    "recovery": "scripts.audit_hospital_alpha_recovery --profile-numeric requires --receipts, --archive, --restored and --extension. Compare the same parent index, selected PUF, three-way periods and seven pinned existing numeric shards once inside authorized storage. Joined coverage tests use fixtures only. Keep sublines, contract hours, wage-index amounts, base costs and adjusted totals separate.",
+    "next": "Verify the private join and edition-specific accounting instructions, label, missingness, period, conflict, scale and source-use gates before admission. Do not infer a mechanical contract, property ownership, transaction or intent."
+  },
+  "private_replay_contract_20261214": {
+    "previously_verified_original": 49282002505,
+    "stage": "LOCAL_TESTS_ONLY_AWAITING_TRUSTED_MAIN",
+    "workflow": "hospital-profile-20261214.yml",
+    "reuses": "original three aggregate receipts, extension, parent index and seven numeric shards",
+    "additional_review": "CMS-2552-10 section 4013 lines 6–10 and section 4095 Table 5. Exact standard text candidates separately from five-digit prefixes. Normalize only case, spaces and ampersand. Other descriptions remain unresolved. Period-specific applicability, Table 6 and unit verification remain open.",
+    "sources": [
+      "https://www.cms.gov/files/document/r23p240i.pdf",
+      "https://www.cms.gov/Regulations-and-Guidance/Guidance/Transmittals/Downloads/R7P240s.pdf"
+    ],
+    "scope": "Aggregate coverage of selected Worksheet A and S-3 II coordinates, separate label, identity and period states and retained public-use measure availability. No raw labels, report identifiers or values released.",
+    "publisher_numeric_member_opened": false,
+    "azure_writes": 0,
+    "public_serving_allowed": false
+  },
+  "matching_period_direct_comparison_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "stage": "LOCAL_FIXTURES_PASSED_AWAITING_TRUSTED_PROFILE",
+    "workflow": "hospital-profile-20261214.yml",
+    "publisher_dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+    "general_form": "CMS-2552-10",
+    "direct_cells": {
+      "Number of Beds": [
+        "S300001",
+        "01400",
+        "00200"
+      ],
+      "Total Salaries From Worksheet A": [
+        "A000000",
+        "20000",
+        "00100"
+      ],
+      "Overhead Non-Salary Costs": [
+        "A000000",
+        "20000",
+        "00200"
+      ],
+      "Depreciation Cost": [
+        "A700003",
+        "00300",
+        "00900"
+      ],
+      "Total Costs": [
+        "C000001",
+        "20200",
+        "00300"
+      ],
+      "Total Patient Revenue": [
+        "G300000",
+        "00100",
+        "00100"
+      ],
+      "Net Patient Revenue": [
+        "G300000",
+        "00300",
+        "00100"
+      ],
+      "Less Total Operating Expense": [
+        "G300000",
+        "00400",
+        "00100"
+      ],
+      "Net Income": [
+        "G300000",
+        "02900",
+        "00100"
+      ],
+      "Contract Labor: Direct Patient Care": [
+        "S300002",
+        "01100",
+        "00400"
+      ]
+    },
+    "scope": "Compare the existing nine direct coordinates and one contract measure on the period-verified 3,561 reports only. Select exact base coordinates in the seven-shard property query. Retain the older archive-wide intersection evidence separately.",
+    "hospital_contract_basis": "CMS Hospital Cost Report Data Dictionary PDF page 5, Worksheet S-3 Part II line 11 column 4. Covers direct care and certain management services. Separate from the nursing form, maintenance, physical plant or total procurement.",
+    "identity": "Match report key, CCN, reported state and both fiscal dates to the capacity cohort via RPT, identifying alpha fields and retained public use extension. Reject mismatches. Never match by CCN alone.",
+    "missing_policy": "Within each public use positive, negative, zero or stored-null partition, distinguish absent, blank and multiple archived cells. A single numeric cell compares by exact decimal. For a missing PUF value distinguish explicit zero and nonzero. Do not fill blanks.",
+    "limits": "CMS-2552-10 instructions section 4000.1 and section 4095 Table 3 describe calculation rounding and electronic numeric formats. Decimal equality and format alone cannot establish monetary scale, update currency, reuse approval or facility-level attribution. Hold multicolumn balance sheet values outside the single-cell comparison.",
+    "public_serving_allowed": false,
+    "azure_writes": 0
+  }
 }
