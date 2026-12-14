@@ -5154,5 +5154,39 @@
     "publisher_downloads": 0,
     "public_promotion": false,
     "next": "Hold financial main. For strict exact ordinal proof compare both bitsets in a single authorized local execution, then qualify native RHC event/export on eligible accepted baseline; no repeat of already qualified payload checks."
+  },
+  "rhc_reduced_exact_global_ordinal_set_replay_20261214": {
+    "as_of": "2026-12-13 Halifax / 2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "36597913c04b5c3d2ec4aae033a7f1d682dd2cea",
+    "stage": "ADMITTED_REDUCED_RHC_EXACT_GLOBAL_ORDINAL_COVERAGE_VERIFIED_NATIVE_PENDING",
+    "source_id": "FS-026",
+    "source_sha256": "6bc5ea259da6149770068d823f8223704e05e6505032d7b0528aa98bc3a66fc1",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "method": "Fetch all 32 pinned Git blobs in two batches; use exact ordinal-indexed bit arrays covering inclusive 2..16482. Transfer first batch membership by alternating zero/one run lengths in base36; require 604 runs, 16481 total positions, 4785 set positions. Compare each second batch ordinal directly for overlap and within-batch duplication, then test each position for missingness. Prior independent SHA256 and provider partition receipts reused. Initial manually transferred hexadecimal bitmap failed length/population validation and was discarded; successful run-length transfer used a fresh first-batch replay.",
+    "results": {
+      "shards": 32,
+      "first_batch_distinct": 4785,
+      "second_batch_distinct": 11696,
+      "cross_batch_overlap": 0,
+      "second_batch_duplicates": 0,
+      "missing_ordinals": 0,
+      "total_distinct": 16481,
+      "first_ordinal": 2,
+      "last_ordinal": 16482
+    },
+    "limits": "Exact retained reduced payload coverage only; no row equivalence to richer edition, authority, new admission, native export acceptance or current certification established.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "next": "Exact global RHC ordinal requirement closed. Preserve reserved financial main pending private qualification; move to other substantive source-use work, and qualify native RHC event export after the financial release."
   }
 }
