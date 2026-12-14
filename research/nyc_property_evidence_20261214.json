@@ -1,0 +1,1390 @@
+{
+  "contract": "NYC_HEALTHCARE_PROPERTIES_1",
+  "public_serving": false,
+  "site_policy": "40c38556a4e2b07daa450d9bb9c8f857befcf482b6b2d0503581186eb3fe0c72",
+  "terms": [
+    "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje",
+    "https://cityofnewyork.github.io/opendatatsm/citystandards.html"
+  ],
+  "source_sha256": "7b46d92ba1a898088437c581b9be2be404967218b7a994d561388bd391664017",
+  "receipt_sha256": "7d4de531721a5b02e1db0d4d79325783c82a6c92e600a11efc635648258a3d06",
+  "site_projection": "c4e1932b30a93889bf00b3af4495735ffd75d7142d98e5f2f53b8b45bdf8aa97",
+  "publisher_review": {
+    "run": 49396688487,
+    "sha": "ed234ffc302cc0faaaa7ff7db414892325822162",
+    "artifact": "0597af69495ca4b80b78e4199fc10179fa6204d7f80817e3338c792d79e44393",
+    "scope": "Six publisher dictionaries. Qualified 103 fields using 100 responses across six queries."
+  },
+  "boundary": "Institutional building research only. No owner or contractor names, contact details, licenses or free-text job narratives. City agencies retain their data. No inference of current title, insured value, compliance, operational condition, demand, project award or completed work. No full dataset redistribution.",
+  "relationship": "Require the same individual building identification number and physical tax lot in Facilities Database and OTI building point attributes, plus one matching PLUTO record whose borough, block and lot agree. These editions can differ in date. A provider street address is never a link. Keep parcel records once. Boiler reports have a building key only. Energy, construction and electrical facts must also agree on the tax lot. Exclude multi-building benchmarks. No multiplication by facilities at the site.",
+  "limitations": [
+    "PLUTO land and total assessments are parcel estimates for taxation. These are distinct from market values or sale prices.",
+    "2007 and preliminary 2015 floodplain flags identify areas in a dated map edition touching a parcel. No current determination for a building or flood insurance.",
+    "Local Law 84 reports may contain estimates, multiple years, missing or unavailable reporting and regulatory data revisions. Keep text exactly as supplied including zeroes, missing values and reported units.",
+    "Boiler reports are filing history. Permit estimates and status may repeat across amendments. Do not sum as actual capital spend."
+  ],
+  "datasets": {
+    "FS-188": {
+      "dataset": "u9wf-3gbt",
+      "url": "https://data.cityofnewyork.us/d/u9wf-3gbt",
+      "agency": {
+        "name": "BUILDING_P",
+        "attribution": "Office of Technology and Innovation (OTI)",
+        "licenseId": null,
+        "license": null,
+        "publicationDate": 1748455571,
+        "description": "Footprint outlines of buildings in New York City. Please see the following link for additional documentation: https://github.com/CityOfNewYork/nyc-geo-metadata/blob/master/Metadata/Metadata_BuildingFootprints.md\n\nP Layers are the centroid layers for the Building and Building Historic layers. They contain the same data as those layers but are represented as points instead of polygons.\n\nFor additional resources, please refer to https://nycmaps-nyc.hub.arcgis.com/search?tags=building&type=feature%2520service%2Cfeature%2520layer",
+        "publisher_notes": {
+          "Data Collection": {
+            "Data Collection": "Building Footprints"
+          },
+          "Update": {
+            "Automation": "No",
+            "Date Made Public": "5/3/2016",
+            "Update Frequency": "Weekly"
+          },
+          "Dataset Information": {
+            "Agency": "Office of Technology and Innovation (OTI)"
+          }
+        },
+        "attachments": []
+      },
+      "reviewed_at": 1779033008,
+      "reviewed_metadata_sha256": "0eec94ec50f69bdf66c061172bb7bb90f65392eaa484128d91cf39457419f54a",
+      "selected": [
+        "bin",
+        "base_bbl",
+        "doitt_id",
+        "construction_year"
+      ],
+      "fields": [
+        {
+          "name": "BIN",
+          "fieldName": "bin",
+          "dataTypeName": "number",
+          "description": "Building Identification Number. A number assigned by City Planning and used by Dept. of Buildings to reference information pertaining to an individual building. The first digit is a borough code (1 = Manhattan, 2 = The Bronx, 3 = Brooklyn, 4 = Queens, 5 = Staten Island). The remaining 6 digits are unique for buildings within that borough. In some cases where these 6 digits are all zeros (e.g. 1000000, 2000000, etc.) the BIN is unassigned or unknown."
+        },
+        {
+          "name": "DOITT_ID",
+          "fieldName": "doitt_id",
+          "dataTypeName": "number",
+          "description": "Consistent unique identifier assigned by OTI (formerly DOITT)."
+        },
+        {
+          "name": "BASE_BBL",
+          "fieldName": "base_bbl",
+          "dataTypeName": "text",
+          "description": "Borough, block, and lot number for the tax lot that the footprint is physically located within."
+        },
+        {
+          "name": "Construction Year",
+          "fieldName": "construction_year",
+          "dataTypeName": "number",
+          "description": null
+        }
+      ],
+      "omitted": [
+        "the_geom",
+        "name",
+        "objectid",
+        "feature_code",
+        "geom_source",
+        "ground_elevation",
+        "height_roof",
+        "last_edited_date",
+        "last_status_type",
+        "mappluto_bbl"
+      ]
+    },
+    "FS-189": {
+      "dataset": "64uk-42ks",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "agency": {
+        "name": "Primary Land Use Tax Lot Output (PLUTO)",
+        "attribution": "Department of City Planning (DCP)",
+        "licenseId": null,
+        "license": null,
+        "publicationDate": 1779987139,
+        "description": "Extensive land use and geographic data at the tax lot level in comma-separated values (CSV) file format. The PLUTO files contain more than seventy fields derived from data maintained by city agencies.\n\nAll previously released versions of this data are available on the <a href=\"https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change\">DCP Website: BYTES of the BIG APPLE</a>. Current version: 26v3",
+        "publisher_notes": {
+          "Update": {
+            "Automation": "Yes",
+            "Update Frequency": "Quarterly",
+            "Data Change Frequency": "Quarterly"
+          },
+          "Dataset Information": {
+            "Agency": "Department of City Planning (DCP)"
+          }
+        },
+        "attachments": [
+          "pluto_readme.pdf",
+          "pluto_datadictionary.pdf"
+        ]
+      },
+      "reviewed_at": 1795476446,
+      "reviewed_metadata_sha256": "76b39e6e4e469a9a9836b32c8d77155f9af9870261d079ad7efcfd2519b025b9",
+      "selected": [
+        "bbl",
+        "block",
+        "lot",
+        "borocode",
+        "landuse",
+        "ownertype",
+        "bldgclass",
+        "lotarea",
+        "bldgarea",
+        "areasource",
+        "numbldgs",
+        "numfloors",
+        "assessland",
+        "assesstot",
+        "exempttot",
+        "yearbuilt",
+        "yearalter1",
+        "yearalter2",
+        "firm07_flag",
+        "pfirm15_flag",
+        "version"
+      ],
+      "fields": [
+        {
+          "name": "Tax block",
+          "fieldName": "block",
+          "dataTypeName": "number",
+          "description": "The tax block in which the tax lot is located.\nThis field contains a one to five-digit tax block number.\nEach tax block is unique within a borough (see BOROUGH)."
+        },
+        {
+          "name": "Tax lot",
+          "fieldName": "lot",
+          "dataTypeName": "number",
+          "description": "The number of the tax lot.\n\nThis field contains a one to four-digit tax lot number.\n\nEach tax lot is unique within a tax block (see TAX BLOCK).\n\n<b>Special handling for condominiums:</b>\n\nIn a condominium complex, each condominium unit is a separate tax lot and has its own lot number. In a residential condominium, the condominium units are generally the individual apartments; in a commercial condominium, the units might be floors in an office building, individual retail shops, or blocks of office space. These unit lot numbers have values between 1001 - 6999.\n\nEach unit tax lot has an associated billing lot number, with values between 7501 - 7599. Lots in a condominium complex on the same block will have the same billing lot number. To make condominium information more compatible with parcel information, the Department of City Planning aggregates condominium unit tax lot information to the billing lot. For example, if a residential condominium building contains 20 units, the Department of Finance will assign 20 unit lot numbers and each of these lot numbers will have the same billing lot number. PLUTO will contain one record with the billing lot number and RESIDENTIAL UNITS will be set to 20.\n\nIf the Department of Finance has not yet assigned a billing lot number to the condominium complex, PLUTO uses the lowest unit lot number within the complex.\n\nNote on MapPLUTO: The Department of Finance Digital Tax Map (DTM) contains the geography of the base lot for condominiums. The base lot is also called the \"Formerly Known As\" or FKA lot. For most condominium complexes, there is one base lot per billing lot. In using the DTM to create MapPLUTO, DCP replaces the base lot number with the billing lot number. If there is more than one base lot with the same billing lot number, DCP merges the base lots to create a geography for the billing lot.\n\nUnder certain circumstances, DCP is unable to aggregate condominium unit tax lot information to the billing lot or to the lowest unit lot number. This occurs when a CONDOMINIUM NUMBER has not yet been assigned to the unit lots in PTS. In most cases, these unit lots will appear in PLUTO and in the NOT_MAPPED_LOTS table that is released with MapPLUTO. Before including these unit lots, the data is checked to verify that it pertains only to the unit lot. If unit lots have an identical address and a value for RESIDENTIAL UNITS that is greater than 1 and the same for all records, and there is no matching BBL in the DTM, they are assumed to part of the same condominium. BUILDING AREA is checked in the same way. These unit lots are removed from PLUTO and NOT_MAPPED_LOTS to avoid overcounting the number of residential units and building area."
+        },
+        {
+          "name": "bldgclass",
+          "fieldName": "bldgclass",
+          "dataTypeName": "text",
+          "description": "A code describing the major use of structures on the tax lot.\n\nExcept as described below, BUILDING CLASS is taken from PTS without modification.\n\nFor condominiums, PTS contains the building class for each unit lot. When merging this data into a single record for the billing lot, DCP creates several mixed-use building classes (RC, RD, RI, RM, RX, and RZ). These are assigned as follows:\n• If all unit lots have the same building class, that building class is used for the\nbilling lot.\n• PTS building class types are grouped as follows:\n  o Commercial - R5, R7, R8, RA, RB, RH, and RK\n  o Residential - R1, R2, R3, R4, R6, and RR\n  o Mixed commercial and residential - R9\n  o Industrial/warehouse - RW\n• If the unit lots are a mixture of commercial building types, BUILDING CLASS = RC.\n• If the unit lots are a mixture of residential building types, BUILDING CLASS = RD.\n• If the unit lots are a mixture of commercial and residential building types, BUILDING CLASS = RM.\n• If the unit lots are a mixture of commercial and industrial/warehouse building types, BUILDING CLASS = RI.\n• If the unit lots are a mixture of commercial, residential, and industrial/warehouse building types, BUILDING CLASS = RX.\n• If the unit lots are a mixture of residential and industrial/warehouse building types, BUILDING CLASS = RZ.\n• When unit lots with a building class of RG (Indoor Parking), RP (Outdoor Parking), RS (Non-Business Storage Space), or RT (Terraces/Gardens/Cabanas) have the same billing lot as another building class, their building class is ignored. For example, if the billing lot has unit lots with a building class of R4 (Residential Unit in Elevator Bldg) and RG (Indoor Parking), BUILDING CLASS = R4.\n\nQ0 is assigned by DCP to tax lots with a PTS building class starting with \"V\" that are identified in the NYC GIS Zoning Database as PARK, BALL FIELD, PLAYGROUND, or PUBLIC SPACE.\n\nQG is assigned by DCP to tax lots with a PTS building class starting with \"V\" that contain community gardens from the Department of Parks and Recreation's NYC Greenthumb Community Gardens dataset. This is done to comply with Local Law 46 of 2020, which requires that such lots be given a land use category of open space, outdoor recreation, a community garden, or other similar description. Lots with a BUILDING CLASS of QG are assigned to LAND USE CATEGORY \"09\" (Open Space & Outdoor Recreation). This land use assignment is solely informational and does not confer or change a legal status for such a tax lot.\n\nPTS contains two building classes for some tax lots, with one of the building classes being Z7 (Easement). BUILDING CLASS is only set to Z7 when it is the only PTS building class for the tax lot.\n\nSee Appendix C - Building Class Codes for valid values"
+        },
+        {
+          "name": "landuse",
+          "fieldName": "landuse",
+          "dataTypeName": "number",
+          "description": "A code for the tax lot's land use category.\n\nThe Department of City Planning has created 11 land use categories and assigns each BUILDING CLASS to the most appropriate land use category.\n\nAppendix D - Land Use Categories details the relationship of building classes to land use categories."
+        },
+        {
+          "name": "ownertype",
+          "fieldName": "ownertype",
+          "dataTypeName": "text",
+          "description": "A code indicating type of ownership for the tax lot.\n\nOnly one data source is used per tax lot.\n\nThe COLP file, which contains more accurate and specific type of city ownership data than PTS, is used when data is available for that lot. Codes C, M, O, P are derived from COLP.\n\nIf the tax lot is not in COLP, PTS is checked to see if the lot's EXEMPT TOTAL VALUE equals its ASSESSED TOTAL VALUE. If the two values are the same, the lot is given a code of X. Otherwise the tax lot is not given any TYPE OF OWNERSHIP CODE.\n\nOWNER NAME should be referenced to verify type of ownership, particularly when it's important to distinguish between state, federal, and public authority ownership."
+        },
+        {
+          "name": "lotarea",
+          "fieldName": "lotarea",
+          "dataTypeName": "number",
+          "description": "Total area of the tax lot, expressed in square feet rounded to the nearest integer.\n\nLOT AREA contains street beds when the tax lot contains \"paper streets\" i.e., streets mapped but not built.\n\nIf the tax lot is not an irregularly shaped lot (see IRREGULAR LOT CODE) the Department of Finance calculates the LOT AREA by multiplying the LOT FRONTAGE by the LOT DEPTH. If the tax lot is irregularly shaped, DOF calculates the LOT AREA from the Digital Tax Map.\n\nIf PTS contains a zero value for LOT AREA, this field is changed to show the area of the tax lot's geometric shape in the Digital Tax Map and DCPEdited is set to \"1\". (see CHANGED BY DCP)."
+        },
+        {
+          "name": "bldgarea",
+          "fieldName": "bldgarea",
+          "dataTypeName": "number",
+          "description": "The total gross area in square feet, except for condominium measurements which come from the Condo Declaration and are net square footage not gross.\n\nTOTAL BUILDING FLOOR AREA is populated in the following order of preference:\n  1. Gross floor area from PTS\n  2. Gross floor area from CAMA\n  3. Calculated from the PTS building dimensions and number of stories for the primary building on the lot. TOTAL BUILDING FLOOR AREA calculated by this method will not include floor area for any other buildings on the lot.\n  4. TOTAL BUILDING FLOOR AREA is set to zero if the building class starts with \"V\" and the number of buildings is zero.\n\nSee TOTAL BUILDING FLOOR AREA SOURCE CODE to determine which method was used.\n\nIf TOTAL BUILDING FLOOR AREA SOURCE CODE has a value of 2 (PTS) or 7 (CAMA), the TOTAL BUILDING FLOOR AREA is based on gross building area, also known as total gross square feet. For these data sources, the TOTAL BUILDING FLOOR AREA is for all of the structures on the tax lot, including stairwells, halls, elevator shafts, attics and extensions such as attached garages. Measurements are based on exterior dimensions and take into account setbacks.\n\nIf the TOTAL BUILDING FLOOR AREA SOURCE CODE field has a value of 5, the floor area was calculated from the DOF Property Tax System (PTS) using the building dimensions and number of stories for ONLY the largest structure on the tax lot.\n\nIn all cases, this is a rough estimate of the gross building floor area and does not necessarily take into account all the criteria for calculating floor area as defined in section 12-10 of the Zoning Resolution.\n\nRoof areas used for parking/garden/playground are not included in the floor area.\n\nIf TOTAL BUILDING FLOOR AREA SOURCE CODE is 2, TOTAL BUILDING FLOOR AREA contains the common area for condominiums.\n\nIf FLOOR AREA, TOTAL BUILDING SOURCE CODE is 7, TOTAL BUILDING FLOOR AREA does not include below grade finished basements.\n\nIf the basement in a one, two or three family structure is above grade and finished, its square footage is included in TOTAL BUILDING FLOOR AREA.\n\nA TOTAL BUILDING FLOOR AREA of zero can mean it is either not available or not applicable. If NUMBER OF BUILDINGS is greater than zero, then a TOTAL BUILDING FLOOR AREA of zero means it is not available. If NUMBER OF BUILDINGS is zero, then a TOTAL BUILDING FLOOR AREA of zero means it is not applicable."
+        },
+        {
+          "name": "areasource",
+          "fieldName": "areasource",
+          "dataTypeName": "number",
+          "description": "A code indicating the methodology used to determine the tax lot's TOTAL BUILDING FLOOR AREA (BldgArea)\n\nOnly one source is used per tax lot."
+        },
+        {
+          "name": "numbldgs",
+          "fieldName": "numbldgs",
+          "dataTypeName": "number",
+          "description": "The number of buildings on the tax lot.\n\nThe number of buildings on a lot is calculated by taking the Building Identification Number (BIN) for every building in DoITT's Building Footprints dataset, running Geosupport function BN to get the BBL associated with that BIN, and summing the number of buildings per tax lot."
+        },
+        {
+          "name": "numfloors",
+          "fieldName": "numfloors",
+          "dataTypeName": "number",
+          "description": "The number of full and partial floors starting from the ground floor, for the tallest building on the tax lot. A partial floor is a floor that does not span the entire building envelope. For example, if a building is 3 stories tall and 2 floors cover the entire footprint of the building and one floor covers half of the footprint, the number of floors would be 2.5.\n\nAbove ground basements are not included in the NUMBER OF FLOORS.\n\nA roof used for parking, farming, playground, etc. is not included in NUMBER OF FLOORS.\n\nIf the NUMBER OF FLOORS is null and the NUMBER OF BUILDINGS is greater than zero, then NUMBER OF FLOORS is not available for the tax lot."
+        },
+        {
+          "name": "assessland",
+          "fieldName": "assessland",
+          "dataTypeName": "number",
+          "description": "The assessed land value for the tax lot.\n\nThe Department of Finance calculates the assessed value by multiplying the tax lot's estimated full market land value, determined as if vacant and unimproved, by a uniform percentage for the property's tax class.\n\nAssessed and exempt values are updated twice a year. Tentative values are released in mid-January and final values are released around May 25. If the date on source file (PTS), as reported in the Readme file, is between January 15 and May 25, ASSESSED LAND VALUE is from the tentative roll for the tax year starting in July. Otherwise, ASSESSED LAND VALUE is from the final roll."
+        },
+        {
+          "name": "assesstot",
+          "fieldName": "assesstot",
+          "dataTypeName": "number",
+          "description": "The assessed total value for the tax lot.\n\nThe Department of Finance (DOF) calculates the assessed value by multiplying the tax lot's estimated full market value by a uniform percentage for the property's tax class.\n\nDOF values properties based on current and constructive use, rather than legal use. The predominant active use, which determines the classification of a property, is determined by square footage. If the second story of a three-story building is mixed-use, an interior inspection may be necessary to establish the commercial percentage of that story before reclassification. In other cases, a two-story building with retail on the first floor may have a sign identifying a second story accounting office.  If, for example, the second story is a primary residence and there is a difference in square footage from the first to second floor, the mere presence of a business sign does not confirm a predominant commercial use.\n\nAdditional research is required to ensure proper classification.  This can include an internal inspection, speaking to someone at the location or a neighbor, and researching various records (such as filed Real Property Income and Expenses statements) from DOF or other city agencies.\n\nNYC Property Tax Classes are determined by NYS and described under Real Property Tax Law (RPTL) [Article §18-02](https://gcc02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.nysenate.gov%2Flegislation%2Flaws%2FRPT%2F1802&data=05%7C01%7CLSeirup%40planning.nyc.gov%7Cd62da5a4813248adc71e08dab374460e%7C32f56fc75f814e22a95b15da66513bef%7C0%7C0%7C638019609211103424%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=rr4wH48ewePfrBbuHeY18ewwelGkQVsF62Rs9tJbBj8%3D&reserved=0) which mentions primary use for real property classification.\n\nProperty value is assessed as of January 5th.  If a new building is not completed by April 14th, the assessed building value is 0 and the Building Class reverts to Vacant.\n\nAssessed and exempt values are updated twice a year. Tentative values are released in mid-January and final values are released around May 25. If the date on source file (PTS), as reported in the Readme file, is between January 15 and May 25, ASSESSED TOTAL VALUE is from the tentative roll for the tax year starting in July. Otherwise, ASSESSED TOTAL VALUE is from the final roll"
+        },
+        {
+          "name": "exempttot",
+          "fieldName": "exempttot",
+          "dataTypeName": "number",
+          "description": "The exempt total value, which is determined differently for each exemption program, is the dollar amount related to that portion of the tax lot that has received an exemption.\n\nAssessed and exempt values are updated twice a year. Tentative values are released in mid-January and final values are released around May 25. If the date on source file (PTS), as reported in the Readme file, is between January 15 and May 25, EXEMPT TOTAL VALUE is from the tentative roll for the tax year starting in July. Otherwise, EXEMPT TOTAL VALUE is from the final roll.\n\nNote that New York State typically releases STAR exempt values right after the tentative roll is released. EXEMPT TOTAL VALUE will change to reflect these values after they are received."
+        },
+        {
+          "name": "yearbuilt",
+          "fieldName": "yearbuilt",
+          "dataTypeName": "number",
+          "description": "The year construction of the building was completed.\n\nIn general, YEAR BUILT is accurate for the decade, but not necessarily for the specific year. Between 1910 and 1985, the majority of YEAR BUILT values are in years ending in 5 or 0. Many structures built between 1800s and early 1900s have a YEAR BUILT between 1899 and 1901.\n\nFor ~26,000 buildings in historic districts, YEAR BUILT has been changed to the date_high value from Landmarks Preservation Commission's [Individual Landmark and Historic District Building Database](https://data.cityofnewyork.us/Housing-Development/LPC-Individual-Landmark-and-Historic-District-Buil/7mgd-s57w). Any tax lot updated with LPC data has a value of 1 in field CHANGED BY DCP. The original YEAR BUILT value can be found in PLUTOChangeFileYYv#.#.csv, where YYv#.# is the version number.\n\nIf Year Built is null or 0, then the value is unknown."
+        },
+        {
+          "name": "yearalter1",
+          "fieldName": "yearalter1",
+          "dataTypeName": "number",
+          "description": "If a building has only been altered once, YEAR ALTERED 1 is the date that alteration began.\n\nIf a building has been altered more than once, YEAR ALTERED 1 is the year of the second most recent alteration.\n\nThe Department of Finance defines alterations as modifications to the structure that, according to the assessor, change the value of the real property.\n\nThe date comes from Department of Buildings permits and may either be the actual date or an estimate."
+        },
+        {
+          "name": "yearalter2",
+          "fieldName": "yearalter2",
+          "dataTypeName": "number",
+          "description": "If a building has only been altered once, this field is blank.\n\nIf a building has been altered more than once, YEAR ALTERED 2 is the year that the most recent alteration began.\n\nThe Department of Finance defines alterations as modifications to the structure that, according to the assessor, change the value of the real property.\n\nThe date comes from Department of Buildings permits and may either be the actual date or an estimate."
+        },
+        {
+          "name": "borocode",
+          "fieldName": "borocode",
+          "dataTypeName": "number",
+          "description": "The borough in which the tax lot is located.\n\nTwo portions of the city, Marble Hill and Rikers Island, are legally located in one borough but are serviced by a different borough. The BORO CODEs associated with these areas are the boroughs in which they are legally located.\n\nMarble Hill is serviced by the Bronx, but is legally located in Manhattan and has a BORO CODE of 1. Rikers Island is serviced by Queens, but is legally located in the Bronx and has a BORO CODE of 2."
+        },
+        {
+          "name": "BBL",
+          "fieldName": "bbl",
+          "dataTypeName": "number",
+          "description": "A concatenation of the borough code, tax block and tax lot.\n\nThis field consists of the borough code followed by the tax block followed by the tax lot.  The borough code is one numeric digit.  The tax block is one to five numeric digits, preceded with leading zeros when the block is less than five digits.  The tax lot is one to four digits and is preceded with leading zeros when the lot is less than four digits.\n\nFor condominiums, the BBL is for the billing lot. See TAX LOT for more information on how condominiums are handled.\n\nExamples:\nManhattan Borough Code 1, Tax Block 16, Tax Lot 100 would be stored as 1000160100.\nBrooklyn Borough Code 3, Tax Block 15828, Tax Lot 7501 would be stored as 3158287501."
+        },
+        {
+          "name": "version",
+          "fieldName": "version",
+          "dataTypeName": "text",
+          "description": "The version number for this release of PLUTO.\n\nThe Version Number is in the format YYv#.# where:\n  YY is the last two digits of the year;\n  v stands for version;\n  \\# is the release number for that year; and .# indicates an amendment to the original release, if applicable."
+        },
+        {
+          "name": "firm07_flag",
+          "fieldName": "firm07_flag",
+          "dataTypeName": "number",
+          "description": "A value of 1 means that some portion of the tax lot falls within the 1% annual chance floodplain as determined by FEMA's 2007 Flood Insurance Rate Map.\n\nNote that buildings on the tax lot may or may not be in the portion of the tax lot that is within the 1% annual chance floodplain."
+        },
+        {
+          "name": "pfirm15_flag",
+          "fieldName": "pfirm15_flag",
+          "dataTypeName": "number",
+          "description": "A value of 1 means that some portion of the tax lot falls within the 1% annual chance floodplain as determined by FEMA's 2015 Preliminary Flood Insurance Rate Map.\n\nNote that buildings on the tax lot may or may not be in the portion of the tax lot that is within the 1% annual chance floodplain."
+        }
+      ],
+      "omitted": [
+        "borough",
+        "cd",
+        "ct2010",
+        "cb2010",
+        "schooldist",
+        "council",
+        "zipcode",
+        "firecomp",
+        "policeprct",
+        "healtharea",
+        "sanitboro",
+        "sanitsub",
+        "address",
+        "zonedist1",
+        "zonedist2",
+        "zonedist3",
+        "zonedist4",
+        "overlay1",
+        "overlay2",
+        "spdist1",
+        "spdist2",
+        "spdist3",
+        "ltdheight",
+        "splitzone",
+        "easements",
+        "ownername",
+        "comarea",
+        "resarea",
+        "officearea",
+        "retailarea",
+        "garagearea",
+        "strgearea",
+        "factryarea",
+        "otherarea",
+        "unitsres",
+        "unitstotal",
+        "lotfront",
+        "lotdepth",
+        "bldgfront",
+        "bldgdepth",
+        "ext",
+        "proxcode",
+        "irrlotcode",
+        "lottype",
+        "bsmtcode",
+        "histdist",
+        "landmark",
+        "builtfar",
+        "residfar",
+        "commfar",
+        "facilfar",
+        "affresfar",
+        "mnffar",
+        "condono",
+        "tract2010",
+        "xcoord",
+        "ycoord",
+        "latitude",
+        "longitude",
+        "zonemap",
+        "zmcode",
+        "sanborn",
+        "taxmap",
+        "edesignum",
+        "appbbl",
+        "appdate",
+        "plutomapid",
+        "sanitdistrict",
+        "healthcenterdistrict",
+        "dcpedited",
+        "notes",
+        "bct2020",
+        "bctcb2020",
+        "mih_opt1",
+        "mih_opt2",
+        "mih_opt3",
+        "mih_opt4",
+        "transitzone",
+        "geom",
+        "basempdate",
+        "dcasdate",
+        "edesigdate",
+        "landmkdate",
+        "masdate",
+        "polidate",
+        "rpaddate",
+        "zoningdate"
+      ]
+    },
+    "FS-190": {
+      "dataset": "5zyy-y8am",
+      "url": "https://data.cityofnewyork.us/d/5zyy-y8am",
+      "agency": {
+        "name": "NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)",
+        "attribution": "Department of Buildings (DOB)",
+        "licenseId": null,
+        "license": null,
+        "publicationDate": 1727798884,
+        "description": "Local Law 84 of 2009 (LL84) requires annual energy and water benchmarking data to be submitted by owners of buildings with more than 50,000 square feet. This data is collected via the Environmental Protection Agency's (EPA) <a href=\"https://www.energystar.gov/buildings/tools-and-resources/portfolio-manager-0\">Portfolio Manager website</a>\r\n\r\nEach property is identified by it's EPA assigned property ID, and can contain one or more tax lots identified by one or more BBLs (Borough, Block, Lot) or one or more buildings identified by one or more building identification numbers (BIN)\r\n\r\nPlease visit <a href=\"https://www1.nyc.gov/site/buildings/codes/benchmarking.page\">DOB's Benchmarking and Energy Efficiency Rating page</a>\r\n for additional information.",
+        "publisher_notes": {
+          "Data Collection": {
+            "Data Collection": "Local Law 84"
+          },
+          "Update": {
+            "Automation": "No",
+            "Date Made Public": "08/30/2023",
+            "Update Frequency": "Annually",
+            "Data Change Frequency": "Annually\t"
+          },
+          "Dataset Information": {
+            "Agency": "Department of Buildings (DOB)"
+          }
+        },
+        "attachments": [
+          "NYC_BuildingEnergyWaterData_LocalLaw84_DataDictionary.xlsx"
+        ]
+      },
+      "reviewed_at": 1795016511,
+      "reviewed_metadata_sha256": "688fc02456050adfd71aa58cf639d398e552ca1d7754b1826ec49836dc1a1179",
+      "selected": [
+        "nyc_building_identification",
+        "nyc_borough_block_and_lot",
+        "report_year",
+        "property_id",
+        "parent_property_id",
+        "year_ending",
+        "primary_property_type",
+        "primary_property_type_self",
+        "number_of_buildings",
+        "year_built",
+        "property_gfa_self_reported",
+        "metered_areas_water",
+        "water_use_all_water_sources",
+        "indoor_water_use_all_water",
+        "energy_star_score",
+        "site_eui_kbtu_ft",
+        "site_energy_use_kbtu",
+        "electricity_use_grid_purchase_1",
+        "natural_gas_use_kbtu",
+        "district_steam_use_kbtu",
+        "district_chilled_water_use",
+        "district_hot_water_use_kbtu",
+        "fuel_oil_1_use_kbtu",
+        "fuel_oil_2_use_kbtu",
+        "fuel_oil_4_use_kbtu",
+        "fuel_oil_5_6_use_kbtu",
+        "diesel_2_use_kbtu",
+        "direct_ghg_emissions_metric",
+        "net_emissions_metric_tons",
+        "hospital_general_medical",
+        "hospital_general_medical_1",
+        "hospital_general_medical_2",
+        "hospital_general_medical_3",
+        "hospital_general_medical_4",
+        "hospital_general_medical_6",
+        "hospital_general_medical_9",
+        "hospital_general_medical_10",
+        "senior_living_community_gross"
+      ],
+      "fields": [
+        {
+          "name": "Calendar Year",
+          "fieldName": "report_year",
+          "dataTypeName": "number",
+          "description": "Time period for the report"
+        },
+        {
+          "name": "Property ID",
+          "fieldName": "property_id",
+          "dataTypeName": "number",
+          "description": "Property IDs are unique identifiers for your property that can be used by EPA, you, or other organizations to track and manage your property. There are four main types of Property IDs: Portfolio Manager Property IDs - This is a unique ID assigned by EPA to each property. Portfolio Manager Parent Property IDs - If your property is a campus of buildings and you benchmark one or more \"\"child\"\" buildings individually, then each child building will be associated to its parent through this ID. Custom IDs - A custom ID is an ID that you can set, for example, it could be an ID associated with your company or an ID for a campaign in which you are participating. When you enter a Custom ID, you can enter both a name for the ID and its actual value. For example: (Company ABC Inventory ID, 01234). When you search for these custom IDs in reports, you will see them only as Custom ID 1, Custom ID 2, and Custom ID 3, because Custom ID 1 could be different for different properties in your portfolio. Standard IDs - A standard ID is a special type of ID with a set name that is available within Portfolio Manager. These are IDs associated with local legislation, national campaigns, or other large benchmarking activities. For example, New York City uses the Borough Block and Lot (BBL) number to track buildings in their jurisdiction. To enter a standard ID you can select the ID name from our dropdown list and then enter the value. See Standard ID for a full list."
+        },
+        {
+          "name": "Parent Property ID",
+          "fieldName": "parent_property_id",
+          "dataTypeName": "text",
+          "description": "The ID for the campus is referred to as the Parent Property ID."
+        },
+        {
+          "name": "Year Ending",
+          "fieldName": "year_ending",
+          "dataTypeName": "calendar_date",
+          "description": "Calendar year"
+        },
+        {
+          "name": "NYC Borough, Block and Lot (BBL)",
+          "fieldName": "nyc_borough_block_and_lot",
+          "dataTypeName": "text",
+          "description": "10-digit property borough, block and lot identifier, originally entered into the \"Standard IDs\" field in Portfolio Manager and then verified and corrected, as necessary, by the Department of Finance (DOF). The first number represents the borough, where 1 is Manhattan, 2 is the Bronx, 3 is Brooklyn, 4 is Queens, and 5 is Staten Island. The following five numbers represent the tax block. If a property has a tax block that is less than 5 digits, then zeros are added before the block number so there are five digits in total.  The last four digits are the tax lot number."
+        },
+        {
+          "name": "NYC Building Identification Number (BIN)",
+          "fieldName": "nyc_building_identification",
+          "dataTypeName": "text",
+          "description": "A seven-digit identifier Example: 1234567 Find your BIN located at the top of each building’s Property Profile Overview screen on the New York City Department of Buildings’ Building Information System (BIS)."
+        },
+        {
+          "name": "Primary Property Type - Self Selected",
+          "fieldName": "primary_property_type_self",
+          "dataTypeName": "text",
+          "description": "This is the primary property type that you select. You select the type with which you most closely identify and you can change it at any time (on the Details tab, under Basic Information)."
+        },
+        {
+          "name": "Primary Property Type - Portfolio Manager-Calculated",
+          "fieldName": "primary_property_type",
+          "dataTypeName": "text",
+          "description": "Portfolio Manager calculates a property type based on the property uses that you have entered. This is the property type that accounts for more than 50% of your property. For example, if you enter a property that has an Office that accounts for 60% of your Gross Floor Area (GFA) and a Retail store for 40%, the \"Portfolio Manager-Calculated\" Property Type will be \"Office.\" This property type is used to determine your peer group for comparison to the National Median. If no individual property type accounts for more than 50%, then it will be designated as Mixed Use."
+        },
+        {
+          "name": "Year Built",
+          "fieldName": "year_built",
+          "dataTypeName": "number",
+          "description": "This is the year in which your property was constructed. If your property has undergone a complete renovation that included gutting and rebuilding the interior, then you can indicate the date of this renovation as the year built. The year built is not used to calculate the ENERGY STAR Score; it is simply for property information. If you don't know the exact year the property was built, enter an estimate."
+        },
+        {
+          "name": "Number of Buildings",
+          "fieldName": "number_of_buildings",
+          "dataTypeName": "number",
+          "description": "Number of Buildings indicates the total number of buildings that are located on a multi-building property. You enter this value into Portfolio Manager whenever you create a multi-building property.  Please note that this value is not the number of buildings that have been individually benchmarked on a multi-building property. For example, you may operate a large university campus with 85 buildings. When you benchmark your property you indicate that there are 85 buildings, but you may only have building-level data to track 4 individual buildings on your campus. In this case, the Number of Buildings is still listed as 85, as you entered it."
+        },
+        {
+          "name": "Metered Areas (Water)",
+          "fieldName": "metered_areas_water",
+          "dataTypeName": "text",
+          "description": "Metered Areas is a designation of what areas within your building are covered by your energy and water meters."
+        },
+        {
+          "name": "ENERGY STAR Score",
+          "fieldName": "energy_star_score",
+          "dataTypeName": "text",
+          "description": "The ENERGY STAR Score is a measure of how well your property is performing relative to similar properties, when normalized for climate and operational characteristics.  The ENERGY STAR scores are based on data from national building energy consumption surveys, and this allows Portfolio Manager to control for key variables affecting a building’s energy performance, including climate, hours of operation, and building size. What this means is that buildings from around the country, with different operating parameters and subject to different weather patterns, can be compared side-by-side in order to see how they stack up in terms of energy performance. The specific factors that are included in this normalization (Hours, Workers, Climate, etc) will depend on the property type.  The 1-100 scale is set so that 1 represents the worst performing buildings and 100 represents the best performing buildings. A score of 50 indicates that a building is performing at the national median, taking into account its size, location, and operating parameters. A score of 75 indicates that a property is performing in the 75th percentile and may be eligible to earn ENERGY STAR Certification.  ENERGY STAR Scores are available for many property types.  The 1-100 scale is based on the country in which your property is located. Properties in the US are compared to the national population of properties in the US. Similarly, properties in Canada are compared to the national population of properties in Canada. At this time there are no ENERGY STAR scores specifically developed for other countries. Therefore, properties located in other countries will be compared to the US national population, by default."
+        },
+        {
+          "name": "Site EUI (kBtu/ft²)",
+          "fieldName": "site_eui_kbtu_ft",
+          "dataTypeName": "text",
+          "description": "The Site Energy Use divided by the property square foot."
+        },
+        {
+          "name": "Site Energy Use (kBtu)",
+          "fieldName": "site_energy_use_kbtu",
+          "dataTypeName": "text",
+          "description": "The annual amount of all the energy your property consumes on-site, regardless of the source. It includes energy purchased from the grid or in bulk (which are the amounts on utility bills), as well as renewable energy generated and consumed on-site such as from solar and wind (excess renewable energy generated on-site and sold to the utility is excluded from site energy use). Site Energy can be used to understand how the energy use for an individual property has changed over time."
+        },
+        {
+          "name": "Fuel Oil #1 Use (kBtu)",
+          "fieldName": "fuel_oil_1_use_kbtu",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "Fuel Oil #2 Use (kBtu)",
+          "fieldName": "fuel_oil_2_use_kbtu",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "Fuel Oil #4 Use (kBtu)",
+          "fieldName": "fuel_oil_4_use_kbtu",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "Fuel Oil #5 & 6 Use (kBtu)",
+          "fieldName": "fuel_oil_5_6_use_kbtu",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "Diesel #2 Use (kBtu)",
+          "fieldName": "diesel_2_use_kbtu",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "District Steam Use (kBtu)",
+          "fieldName": "district_steam_use_kbtu",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "District Hot Water Use (kBtu)",
+          "fieldName": "district_hot_water_use_kbtu",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "District Chilled Water Use (kBtu)",
+          "fieldName": "district_chilled_water_use",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "Natural Gas Use (kBtu)",
+          "fieldName": "natural_gas_use_kbtu",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "Electricity Use - Grid Purchase (kWh)",
+          "fieldName": "electricity_use_grid_purchase_1",
+          "dataTypeName": "text",
+          "description": "Energy Use by Type is a summary of the annual consumption of an individual type of energy (e.g. electricity or natural gas)."
+        },
+        {
+          "name": "Direct GHG Emissions (Metric Tons CO2e)",
+          "fieldName": "direct_ghg_emissions_metric",
+          "dataTypeName": "text",
+          "description": "Greenhouse Gas (GHG) Emissions are the carbon dioxide (CO2), methane (CH4), and nitrous oxide (N2O) gases released into the atmosphere as a result of energy consumption at the property. GHG emissions are expressed in carbon dioxide equivalent (CO2e), a universal unit of measure that combines the quantity and global warming potential of each greenhouse gas. Emissions are reported in four categories, each is available as a total amount in metric tons (Metric Tons CO2e) or as an intensity value in kilograms per square foot (kgCO2e/ft2):  Direct Emissions – Direct Emissions are emissions associated with onsite fuel combustion (e.g. combustion of natural gas or fuel oil). Indirect Emissions – Indirect Emissions are emissions associated with purchases of electricity, district steam, district hot water, or district chilled water. These emissions occur at your utility’s plant, but they are a result of your property’s energy consumption and therefore contribute to your overall GHG footprint. Biomass Emissions– Biomass Emissions are emissions associated with biogenic fuels such as wood or biogas (captured methane). The only biomass fuel currently available in Portfolio Manager is wood. Biogenic fuels are combusted onsite, but do not contribute to Direct or Total Emissions. Total Emissions – Total Emissions is the sum of Direct Emissions and Indirect Emissions."
+        },
+        {
+          "name": "Net Emissions (Metric Tons CO2e)",
+          "fieldName": "net_emissions_metric_tons",
+          "dataTypeName": "text",
+          "description": "Net emissions per metric tons CO2e"
+        },
+        {
+          "name": "Hospital (General Medical & Surgical) - Full-Time Equivalent (FTE) Workers",
+          "fieldName": "hospital_general_medical",
+          "dataTypeName": "text",
+          "description": "\"The Number of Full Time Equivalent Workers should be computed as the total number of hours worked by all workers in a week divided by the standard hours worked by one full time worker in a week. Workers may include employees of the property, sub-contractors who are onsite regularly, and volunteers who perform regular onsite tasks to support facility operation. Workers should not include visitors to the property such as clients, customers, patients or spectators.  \""
+        },
+        {
+          "name": "Hospital (General Medical & Surgical) - Gross Floor Area (ft²)",
+          "fieldName": "hospital_general_medical_1",
+          "dataTypeName": "text",
+          "description": "\"The Gross Floor Area (GFA) is the total “property” square footage, and a “property” can be a: Single building Campus of buildings Part of a building (such as a single tenant space). Depending on which above type you have, your exact GFA is determined differently: “Single buildings” and “campuses of buildings” measure the GFA between the outside surface of the exterior walls of the building(s). This includes all areas inside the building(s) including supporting areas. GFA is not the same as rentable space, but rather includes all area inside the building(s). Include in GFA: lobbies, tenant areas, common areas, meeting rooms, break rooms, atriums (count the base level only), restrooms, elevator shafts, stairwells, mechanical equipment areas, basements, storage rooms. Do not include in GFA: exterior spaces, balconies, patios, exterior loading docks, driveways, covered walkways, outdoor play courts (tennis, basketball, etc.), parking (How to enter parking?), the interstitial plenum space between floors (which house pipes and ventilation), crawl spaces. Although you do not include these areas in your GFA, you do include their energy use. Our algorithms assume buildings have outdoor usage, too. The GFA refers specifically to interior space. But, the energy use evaluated should be all the energy required to operate your building, which includes the energy used both inside and out. You may exclude the GFA of certain Property Uses, if they meet these 4 criteria (see this FAQ for details): The Property Use is less than 10% of the building’s GFA The Property Use is not a property type eligible to receive an ENERGY STAR score The Property Use is sub-metered so that both the Property Use’s energy consumption and GFA can be excluded The Property Use’s energy use patterns are significantly different than those of the rest of the building (ex: A cell phone tower on a building) “Parts of a building,” such as tenant spaces, measure the GFA of the “usable square feet.” Usable square feet include the specific area the tenant occupies to do business. Learn more about how to benchmark a tenant space.\""
+        },
+        {
+          "name": "Hospital (General Medical & Surgical) - Laboratory",
+          "fieldName": "hospital_general_medical_2",
+          "dataTypeName": "text",
+          "description": "\"A Laboratory is entered as either Yes or No. Yes – The property contains a laboratory, which is typically an area used for experimentation/testing that has independently controlled and specifically designed environmental systems. No – The property does not contain a laboratory. \""
+        },
+        {
+          "name": "Hospital (General Medical & Surgical) - Licensed Bed Capacity",
+          "fieldName": "hospital_general_medical_3",
+          "dataTypeName": "text",
+          "description": "Licensed Bed Capacity is the total number of beds that your hospital is licensed to have in operation. This may be more than your Staffed Beds, which are those that are set up and ready for use."
+        },
+        {
+          "name": "Hospital (General Medical & Surgical) - Number of MRI Machines",
+          "fieldName": "hospital_general_medical_4",
+          "dataTypeName": "text",
+          "description": "\"The Number of Magnetic Resonance Imaging (MRI) machines is a count of the MRIs that are present at the property. You should only include MRIs that are permanently at the property, which may include machines present in a mobile trailer only if the mobile trailer is present for 10 or more months. Do not include any other imaging equipment (X-ray, CT Scan, etc.).  \""
+        },
+        {
+          "name": "Hospital (General Medical & Surgical) - Number of Staffed Beds",
+          "fieldName": "hospital_general_medical_6",
+          "dataTypeName": "text",
+          "description": "\"The Number of Staffed Beds is the number of beds set up and staffed for use by inpatients. This count does not include newborn bassinets, labor room, post anesthesia, or postoperative recovery room beds, psychiatric holding beds, and beds that are used only as holding facilities for patients prior to their transfer to another hospital/inpatient facility. \""
+        },
+        {
+          "name": "Hospital (General Medical & Surgical) - Percent That Can Be Cooled",
+          "fieldName": "hospital_general_medical_9",
+          "dataTypeName": "text",
+          "description": "Percent That Can Be Cooled is the total percentage of your property that can be cooled by mechanical equipment. This includes all types of cooling from central air to individual window units. You enter this percent rounded to the nearest tenth. Use rounding when necessary."
+        },
+        {
+          "name": "Hospital (General Medical & Surgical) - Percent That Can Be Heated",
+          "fieldName": "hospital_general_medical_10",
+          "dataTypeName": "text",
+          "description": "Percent That Can Be Heated is the total percentage of your property that can be heated by mechanical equipment."
+        },
+        {
+          "name": "Senior Living Community - Gross Floor Area (ft²)",
+          "fieldName": "senior_living_community_gross",
+          "dataTypeName": "text",
+          "description": "\"The Gross Floor Area (GFA) is the total “property” square footage, and a “property” can be a: Single building Campus of buildings Part of a building (such as a single tenant space). Depending on which above type you have, your exact GFA is determined differently: “Single buildings” and “campuses of buildings” measure the GFA between the outside surface of the exterior walls of the building(s). This includes all areas inside the building(s) including supporting areas. GFA is not the same as rentable space, but rather includes all area inside the building(s). Include in GFA: lobbies, tenant areas, common areas, meeting rooms, break rooms, atriums (count the base level only), restrooms, elevator shafts, stairwells, mechanical equipment areas, basements, storage rooms. Do not include in GFA: exterior spaces, balconies, patios, exterior loading docks, driveways, covered walkways, outdoor play courts (tennis, basketball, etc.), parking (How to enter parking?), the interstitial plenum space between floors (which house pipes and ventilation), crawl spaces. Although you do not include these areas in your GFA, you do include their energy use. Our algorithms assume buildings have outdoor usage, too. The GFA refers specifically to interior space. But, the energy use evaluated should be all the energy required to operate your building, which includes the energy used both inside and out. You may exclude the GFA of certain Property Uses, if they meet these 4 criteria (see this FAQ for details): The Property Use is less than 10% of the building’s GFA The Property Use is not a property type eligible to receive an ENERGY STAR score The Property Use is sub-metered so that both the Property Use’s energy consumption and GFA can be excluded The Property Use’s energy use patterns are significantly different than those of the rest of the building (ex: A cell phone tower on a building) “Parts of a building,” such as tenant spaces, measure the GFA of the “usable square feet.” Usable square feet include the specific area the tenant occupies to do business. Learn more about how to benchmark a tenant space.\""
+        },
+        {
+          "name": "Property GFA - Self-Reported (ft²)",
+          "fieldName": "property_gfa_self_reported",
+          "dataTypeName": "number",
+          "description": "The number you enter when you first create a property. It can be edited on the Details tab, under “Basic Information.” This value does not change over time, and it is not time weighted. If you edit it, it deletes the previous value without saving a record of what it had been."
+        },
+        {
+          "name": "Water Use (All Water Sources) (kgal)",
+          "fieldName": "water_use_all_water_sources",
+          "dataTypeName": "text",
+          "description": "Sum of all water meters"
+        },
+        {
+          "name": "Indoor Water Use (All Water Sources) (kgal)",
+          "fieldName": "indoor_water_use_all_water",
+          "dataTypeName": "text",
+          "description": "Sum of all Indoor water meters"
+        }
+      ],
+      "omitted": [
+        "property_name",
+        "parent_property_name",
+        "address_1",
+        "city",
+        "postal_code",
+        "national_median_reference",
+        "list_of_all_property_use",
+        "largest_property_use_type",
+        "largest_property_use_type_1",
+        "_2nd_largest_property_use",
+        "_2nd_largest_property_use_1",
+        "_3rd_largest_property_use",
+        "_3rd_largest_property_use_1",
+        "construction_status",
+        "occupancy",
+        "metered_areas_energy",
+        "national_median_energy_star",
+        "target_energy_star_score",
+        "reason_s_for_no_score",
+        "energy_star_certification",
+        "eligible_for_certification_for_report_ped_y_n_",
+        "energy_star_certification_1",
+        "energy_star_certification_application_status",
+        "weather_normalized_site_eui",
+        "national_median_site_eui",
+        "weather_normalized_site_energy",
+        "electricity_weather_normalized",
+        "electricity_weather_normalized_1",
+        "percent_electricity",
+        "natural_gas_weather_normalized",
+        "natural_gas_weather_normalized_1",
+        "source_eui_kbtu_ft",
+        "weather_normalized_source",
+        "national_median_source_eui",
+        "source_energy_use_kbtu",
+        "weather_normalized_source_1",
+        "propane_use_kbtu",
+        "kerosene_use_kbtu",
+        "natural_gas_use_therms_",
+        "electricity_use_grid_purchase",
+        "electricity_use_grid_purchase_2",
+        "electricity_use_grid_purchase_3",
+        "electricity_use_generated",
+        "electricity_use_generated_1",
+        "electricity_use_generated_2",
+        "electricity_use_generated_3",
+        "annual_maximum_demand_kw",
+        "annual_maximum_demand_mm",
+        "annual_maximum_demand_meter",
+        "green_power_onsite_kwh",
+        "green_power_offsite_kwh",
+        "green_power_onsite_and_offsite",
+        "total_location_based_ghg",
+        "total_location_based_ghg_1",
+        "direct_ghg_emissions_intensity",
+        "indirect_location_based_ghg",
+        "indirect_location_based_ghg_1",
+        "national_median_total_location",
+        "avoided_emissions_onsite",
+        "avoided_emissions_offsite",
+        "avoided_emissions_onsite_1",
+        "percent_of_electricity_that",
+        "percent_of_recs_retained",
+        "percent_of_total_electricity",
+        "leed_us_project_id",
+        "default_values",
+        "temporary_values",
+        "estimated_values_energy",
+        "estimated_values_water",
+        "alert_energy_meter_has_less",
+        "alert_energy_meter_has_gaps",
+        "alert_energy_meter_has",
+        "alert_energy_no_meters",
+        "alert_energy_meter_has_single",
+        "alert_property_has_no_uses",
+        "alert_water_meter_has_less",
+        "alert_data_center_issue_with",
+        "alert_gross_floor_area_is",
+        "estimated_data_flag",
+        "estimated_data_flag_natural",
+        "estimated_data_flag_district",
+        "estimated_data_flag_1",
+        "estimated_data_flag_fuel",
+        "estimated_data_flag_fuel_1",
+        "estimated_data_flag_fuel_2",
+        "estimated_data_flag_fuel_3",
+        "estimated_data_flag_diesel",
+        "estimated_data_flag_2",
+        "data_center_ups_output_meter",
+        "data_center_pdu_input_meter",
+        "data_center_pdu_output_meter",
+        "data_center_it_equipment",
+        "data_center_it_site_energy",
+        "data_center_it_source_energy",
+        "data_center_pue",
+        "data_center_national_median",
+        "data_center_gross_floor_area",
+        "data_center_ups_system",
+        "data_center_it_energy",
+        "data_center_energy_estimates",
+        "data_center_cooling_equipment",
+        "adult_education_gross_floor",
+        "ambulatory_surgical_center",
+        "automobile_dealership_gross",
+        "bank_branch_gross_floor_area",
+        "barracks_gross_floor_area",
+        "college_university_gross",
+        "convention_center_gross_floor",
+        "courthouse_gross_floor_area",
+        "distribution_center_gross",
+        "enclosed_mall_gross_floor",
+        "energy_power_station_gross",
+        "financial_office_gross_floor",
+        "financial_office_number_of",
+        "financial_office_weekly",
+        "financial_office_number_of_1",
+        "fitness_center_health_club",
+        "food_sales_gross_floor_area",
+        "food_service_gross_floor",
+        "hospital_general_medical_5",
+        "hospital_general_medical_7",
+        "hospital_general_medical_8",
+        "medical_office_gross_floor",
+        "medical_office_number_of",
+        "medical_office_number_of_1",
+        "medical_office_number_of_2",
+        "medical_office_percent_that",
+        "medical_office_percent_that_1",
+        "medical_office_weekly",
+        "outpatient_rehabilitation",
+        "urgent_care_clinic_other",
+        "hotel_gross_floor_area_ft",
+        "hotel_gym_fitness_center",
+        "k_12_school_gross_floor_area",
+        "pre_school_daycare_gross",
+        "laboratory_gross_floor_area",
+        "mailing_center_post_office",
+        "movie_theater_gross_floor",
+        "manufacturing_industrial",
+        "multifamily_housing_government",
+        "institutional_property_y_n_",
+        "multifamily_housing_gross",
+        "multifamily_housing_number",
+        "multifamily_housing_number_1",
+        "multifamily_housing_number_2",
+        "multifamily_housing_number_3",
+        "multifamily_housing_number_4",
+        "multifamily_housing_percent",
+        "multifamily_housing_percent_1",
+        "multifamily_housing_total",
+        "multifamily_housing_total_1",
+        "multifamily_housing_number_5",
+        "multifamily_housing_number_6",
+        "multifamily_housing_number_7",
+        "multifamily_housing_resident",
+        "residence_hall_dormitory",
+        "refrigerated_warehouse_gross",
+        "non_refrigerated_warehouse",
+        "office_gross_floor_area_ft",
+        "office_number_of_computers",
+        "office_number_of_workers",
+        "office_percent_that_can_be",
+        "office_percent_that_can_be_1",
+        "office_weekly_operating_hours",
+        "office_worker_density_number",
+        "other_gross_floor_area_ft",
+        "museum_gross_floor_area_ft",
+        "performing_arts_gross_floor",
+        "parking_gross_floor_area",
+        "parking_open_parking_lot",
+        "parking_completely_enclosed",
+        "parking_partially_enclosed",
+        "restaurant_gross_floor_area",
+        "restaurant_weekly_operating",
+        "restaurant_worker_density",
+        "retail_store_gross_floor",
+        "retail_store_number_of_walk",
+        "retail_store_number_of_open",
+        "self_storage_facility_gross",
+        "senior_living_community_living",
+        "social_meeting_hall_gross",
+        "supermarket_grocery_gross",
+        "supermarket_grocery_number",
+        "supermarket_grocery_number_1",
+        "wholesale_club_supercenter",
+        "wholesale_club_supercenter_1",
+        "wastewater_treatment_plant",
+        "worship_facility_gross_floor",
+        "strip_mall_gross_floor_area",
+        "property_gfa_calculated",
+        "property_gfa_calculated_1",
+        "property_gfa_calculated_2",
+        "property_notes",
+        "outdoor_water_use_all_water",
+        "municipally_supplied_potable",
+        "municipally_supplied_potable_1",
+        "municipally_supplied_potable_2",
+        "municipally_supplied_potable_3",
+        "third_party_certification",
+        "third_party_certification_1",
+        "third_party_certification_2",
+        "data_quality_checker_run_",
+        "data_quality_checker_date_run",
+        "last_modified_date_property",
+        "last_modified_date_electric",
+        "electric_distribution_utility",
+        "last_modified_date_gas_meters",
+        "last_modified_date_non",
+        "last_modified_date_water",
+        "last_modified_date_property_1",
+        "last_modified_date_property_2",
+        "number_of_active_energy_meters",
+        "number_of_active_energy_meters_1",
+        "number_of_active_energy_meters_2",
+        "number_of_active_it_meters",
+        "aggregate_meter_s_electric_number_of_individual_meters_included",
+        "aggregate_meter_s_natural_gas_number_of_individual_meters_included",
+        "aggregate_meter_s_district_steam_number_of_individual_meters_included",
+        "report_generation_date",
+        "report_submission_date",
+        "borough",
+        "latitude",
+        "longitude",
+        "community_board",
+        "council_district",
+        "ct2020",
+        "nta2020"
+      ]
+    },
+    "FS-191": {
+      "dataset": "52dp-yji6",
+      "url": "https://data.cityofnewyork.us/d/52dp-yji6",
+      "agency": {
+        "name": "DOB NOW: Safety Boiler",
+        "attribution": "Department of Buildings (DOB)",
+        "licenseId": null,
+        "license": null,
+        "publicationDate": 1510780592,
+        "description": "Annual compliance filings for high and low pressure boilers installed in buildings.\r\n\r\nThe Department of Buildings’ Boiler Unit oversees the installation and operation of New York City’s boilers. Property owners are responsible for ensuring that their boilers operate safely and are in compliance with the Building Code and all related regulations.",
+        "publisher_notes": {
+          "Update": {
+            "Automation": "Yes",
+            "Date Made Public": "9/29/2017",
+            "Update Frequency": "Daily"
+          },
+          "Dataset Information": {
+            "Agency": "Department of Buildings (DOB)"
+          }
+        },
+        "attachments": [
+          "DD_DOB_NOW_Safety_Boiler_2017-09-08.xlsx"
+        ]
+      },
+      "reviewed_at": 1797281401,
+      "reviewed_metadata_sha256": "6e5c8bde8aff8991c1809c339d1e65e6de90fcb357a02c97dcd9edd27c436ad3",
+      "selected": [
+        "bin_number",
+        "report_type",
+        "boiler_make",
+        "boiler_model",
+        "pressure_type",
+        "inspection_type",
+        "inspection_date",
+        "defects_exist",
+        "report_status"
+      ],
+      "fields": [
+        {
+          "name": "Report Type",
+          "fieldName": "report_type",
+          "dataTypeName": "text",
+          "description": "The type of compliance filing.     Expected values:\n• Initial = the initial boiler compliance filing for this device in this inspection cycle\n• Subsequent = a subsequent filing is submitted to correct defects on a previous filing."
+        },
+        {
+          "name": "Boiler Make",
+          "fieldName": "boiler_make",
+          "dataTypeName": "text",
+          "description": "The manufacturer of the boiler."
+        },
+        {
+          "name": "Boiler Model",
+          "fieldName": "boiler_model",
+          "dataTypeName": "text",
+          "description": "The model of the boiler."
+        },
+        {
+          "name": "Pressure Type",
+          "fieldName": "pressure_type",
+          "dataTypeName": "text",
+          "description": "The type of boiler: either low or high pressure."
+        },
+        {
+          "name": "Inspection Type",
+          "fieldName": "inspection_type",
+          "dataTypeName": "text",
+          "description": "Low pressure boilers only require an external inspection. High pressure boilers require both an external and an internal inspection.\n\n\nExpected values:\n• Internal = inspection by DOB staff\n• External = inspection performed by an inspector hired by the building owner.\n"
+        },
+        {
+          "name": "Inspection Date",
+          "fieldName": "inspection_date",
+          "dataTypeName": "text",
+          "description": "Date that the boiler was inspected. Date in ISO 8601 format"
+        },
+        {
+          "name": "Defects Exist",
+          "fieldName": "defects_exist",
+          "dataTypeName": "text",
+          "description": "This indicates if any defects were found during the inspection. Expected values:\n• true = Defects were found\n• false = Defects were not found"
+        },
+        {
+          "name": "Report Status",
+          "fieldName": "report_status",
+          "dataTypeName": "text",
+          "description": "Work Flow Status for the life cycle of the filing. Expected Values: Pre-Filing, QA Review, Rejected, Accepted"
+        },
+        {
+          "name": "Bin Number",
+          "fieldName": "bin_number",
+          "dataTypeName": "number",
+          "description": ""
+        }
+      ],
+      "omitted": [
+        "tracking_number",
+        "boiler_id",
+        "applicantfirst_name",
+        "applicant_last_name",
+        "applicant_license_type",
+        "applicant_license_number",
+        "owner_first_name",
+        "owner_last_name",
+        "lff_45_days",
+        "lff_180_days",
+        "filing_fee",
+        "total_amount_paid"
+      ]
+    },
+    "FS-192": {
+      "dataset": "rbx6-tga4",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "agency": {
+        "name": "DOB NOW: Build – Approved Permits",
+        "attribution": "Department of Buildings (DOB)",
+        "licenseId": null,
+        "license": null,
+        "publicationDate": 1758727154,
+        "description": "List of all approved construction permits in DOB NOW except for <a href=\"https://data.cityofnewyork.us/City-Government/DOB-NOW-Electrical-Permit-Applications/dm9a-ab7w\">Electrical</a>, <a href=\"https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Build-Elevator-Permit-Applications/kfp4-dz4h\">Elevator</a>, and <a href=\"https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Build-Limited-Alteration-Applications/xxbr-ypig\">Limited Alteration Application (LAA)</a> which have their own datasets.",
+        "publisher_notes": {
+          "Update": {
+            "Automation": "Yes",
+            "Date Made Public": "6/28/2016",
+            "Update Frequency": "Daily"
+          },
+          "Dataset Information": {
+            "Agency": "Department of Buildings (DOB)"
+          }
+        },
+        "attachments": [
+          "DOB_NOW_Build_Approved_Permits_Data_Dictionary.xlsx"
+        ]
+      },
+      "reviewed_at": 1797277941,
+      "reviewed_metadata_sha256": "43af7c55ec4f9c882aa46aa4ac3637a2457f396fbf975301748717c40815aa38",
+      "selected": [
+        "bin",
+        "bbl",
+        "job_filing_number",
+        "work_permit",
+        "sequence_number",
+        "filing_reason",
+        "work_type",
+        "permit_status",
+        "approved_date",
+        "issued_date",
+        "expired_date",
+        "estimated_job_costs"
+      ],
+      "fields": [
+        {
+          "name": "Job Filing Number",
+          "fieldName": "job_filing_number",
+          "dataTypeName": "text",
+          "description": null
+        },
+        {
+          "name": "Work Permit",
+          "fieldName": "work_permit",
+          "dataTypeName": "text",
+          "description": ""
+        },
+        {
+          "name": "Sequence Number",
+          "fieldName": "sequence_number",
+          "dataTypeName": "text",
+          "description": ""
+        },
+        {
+          "name": "Filing Reason",
+          "fieldName": "filing_reason",
+          "dataTypeName": "text",
+          "description": ""
+        },
+        {
+          "name": "Bin",
+          "fieldName": "bin",
+          "dataTypeName": "text",
+          "description": ""
+        },
+        {
+          "name": "Work Type",
+          "fieldName": "work_type",
+          "dataTypeName": "text",
+          "description": ""
+        },
+        {
+          "name": "Approved Date",
+          "fieldName": "approved_date",
+          "dataTypeName": "calendar_date",
+          "description": ""
+        },
+        {
+          "name": "Issued Date",
+          "fieldName": "issued_date",
+          "dataTypeName": "calendar_date",
+          "description": ""
+        },
+        {
+          "name": "Expired Date",
+          "fieldName": "expired_date",
+          "dataTypeName": "calendar_date",
+          "description": ""
+        },
+        {
+          "name": "Estimated Job Costs",
+          "fieldName": "estimated_job_costs",
+          "dataTypeName": "text",
+          "description": ""
+        },
+        {
+          "name": "Permit Status",
+          "fieldName": "permit_status",
+          "dataTypeName": "text",
+          "description": ""
+        },
+        {
+          "name": "BBL",
+          "fieldName": "bbl",
+          "dataTypeName": "number",
+          "description": ""
+        }
+      ],
+      "omitted": [
+        "house_no",
+        "street_name",
+        "borough",
+        "lot",
+        "block",
+        "c_b_no",
+        "apt_condo_no_s",
+        "work_on_floor",
+        "permittee_s_license_type",
+        "applicant_license",
+        "applicant_first_name",
+        "applicant_middle_name",
+        "applicant_last_name",
+        "applicant_business_name",
+        "applicant_business_address",
+        "filing_representative_first_name",
+        "filing_representative_middle_initial",
+        "filing_representative_last_name",
+        "filing_representative_business_name",
+        "job_description",
+        "owner_business_name",
+        "owner_name",
+        "owner_street_address",
+        "owner_city",
+        "owner_state",
+        "owner_zip_code",
+        "tracking_number",
+        "zip_code",
+        "latitude",
+        "longitude",
+        "community_board",
+        "council_district",
+        "census_tract",
+        "nta"
+      ]
+    },
+    "FS-193": {
+      "dataset": "dm9a-ab7w",
+      "url": "https://data.cityofnewyork.us/d/dm9a-ab7w",
+      "agency": {
+        "name": "DOB NOW: Electrical Permit Applications",
+        "attribution": "Department of Buildings (DOB)",
+        "licenseId": null,
+        "license": null,
+        "publicationDate": 1780419755,
+        "description": "This dataset is part of the DOB NOW Electrical Permit Data Collection: https://data.cityofnewyork.us/browse?Data-Collection_Data-Collection=DOB+NOW+Electrical+Permits+Data\r\nThis dataset contains general information about the job filing, including location, applicant, type of work and fee information. Each instance of electrical work might have one row/record for the Initial application, as well as one or more Post Approval Amendment or Subsequent Filing. (See Filing_Type field.)",
+        "publisher_notes": {
+          "Data Collection": {
+            "Data Collection": "DOB NOW Electrical Permits Data"
+          },
+          "Update": {
+            "Automation": "Yes",
+            "Date Made Public": "5/13/2019",
+            "Update Frequency": "Daily"
+          },
+          "Dataset Information": {
+            "Agency": "Department of Buildings (DOB)"
+          }
+        },
+        "attachments": [
+          "DD_DOB_NOW_Build-Electrical_Filings_2019-05-14.xlsx"
+        ]
+      },
+      "reviewed_at": 1797115422,
+      "reviewed_metadata_sha256": "9cd06087eaab053a94508e8c19a9ea04deda5bf90852826d53b9412aa3756963",
+      "selected": [
+        "bin",
+        "gis_bbl",
+        "job_filing_number",
+        "filing_date",
+        "filing_type",
+        "filing_status",
+        "job_status",
+        "building_use_type",
+        "general_wiring",
+        "lighting_work",
+        "hvac_wiring",
+        "boiler_burner_wiring",
+        "existing_meters",
+        "new_meters",
+        "remove_meters",
+        "total_meters",
+        "permit_issued_date",
+        "job_start_date",
+        "completion_date"
+      ],
+      "fields": [
+        {
+          "name": "JOB_FILING_NUMBER",
+          "fieldName": "job_filing_number",
+          "dataTypeName": "text",
+          "description": "A unique identifier assigned to a job filing. It consists of job number (a letter indicating the borough followed by an 8-digit number)  hyphenated with Filing Number (a 2-digit code identifying the filing type). Once the permit is issued, a suffix  \"-EL\" is added to the job filing number. (Example: M00000001-I1-EL)"
+        },
+        {
+          "name": "FILING_DATE",
+          "fieldName": "filing_date",
+          "dataTypeName": "calendar_date",
+          "description": "Date the filing was created. This should be the earliest date associated with this Job Filing Number. "
+        },
+        {
+          "name": "FILING_TYPE",
+          "fieldName": "filing_type",
+          "dataTypeName": "text",
+          "description": "Indicates whether this filing is new, subsequent or Post Approval Amendment (PAA) filing"
+        },
+        {
+          "name": "FILING_STATUS",
+          "fieldName": "filing_status",
+          "dataTypeName": "text",
+          "description": "Indicates the stage of this filing as it progresses through the permit application process. "
+        },
+        {
+          "name": "JOB_STATUS",
+          "fieldName": "job_status",
+          "dataTypeName": "text",
+          "description": "Indicates the overall status of the electrical job. "
+        },
+        {
+          "name": "BIN",
+          "fieldName": "bin",
+          "dataTypeName": "text",
+          "description": "Building Identification Number (BIN) of the job location. Assigned by Department of City Planning."
+        },
+        {
+          "name": "BUILDING_USE_TYPE",
+          "fieldName": "building_use_type",
+          "dataTypeName": "text",
+          "description": "Letter code and description of the building class "
+        },
+        {
+          "name": "GENERAL_WIRING",
+          "fieldName": "general_wiring",
+          "dataTypeName": "text",
+          "description": "Indicates whether \"General Wiring\" category of work is selected"
+        },
+        {
+          "name": "LIGHTING_WORK",
+          "fieldName": "lighting_work",
+          "dataTypeName": "text",
+          "description": "Indicates whether \"Lighting Work\" category of work is selected "
+        },
+        {
+          "name": "HVAC_WIRING",
+          "fieldName": "hvac_wiring",
+          "dataTypeName": "text",
+          "description": "Indicates whether \"HVAC Wiring\" category of work is selected  "
+        },
+        {
+          "name": "BOILER_BURNER_WIRING",
+          "fieldName": "boiler_burner_wiring",
+          "dataTypeName": "text",
+          "description": "Indicates whether \"Boiler Burner Wiring\" category of work is selected"
+        },
+        {
+          "name": "EXISTING_METERS",
+          "fieldName": "existing_meters",
+          "dataTypeName": "number",
+          "description": "Indicates number of existing meters in scope of this work"
+        },
+        {
+          "name": "NEW_METERS",
+          "fieldName": "new_meters",
+          "dataTypeName": "number",
+          "description": "Indicates number of meters to be added by this work"
+        },
+        {
+          "name": "REMOVE_METERS",
+          "fieldName": "remove_meters",
+          "dataTypeName": "number",
+          "description": "Indicates number of meters to be removed by this work "
+        },
+        {
+          "name": "TOTAL_METERS",
+          "fieldName": "total_meters",
+          "dataTypeName": "number",
+          "description": "Indicates total number of meters (existing meters + new meters - removed meters) "
+        },
+        {
+          "name": "PERMIT_ISSUED_DATE",
+          "fieldName": "permit_issued_date",
+          "dataTypeName": "calendar_date",
+          "description": "Date and time the permit was issued"
+        },
+        {
+          "name": "JOB_START_DATE",
+          "fieldName": "job_start_date",
+          "dataTypeName": "calendar_date",
+          "description": "Planned start date and time of the work"
+        },
+        {
+          "name": "COMPLETION_DATE",
+          "fieldName": "completion_date",
+          "dataTypeName": "calendar_date",
+          "description": "Planned end date and time of the work"
+        },
+        {
+          "name": "BBL",
+          "fieldName": "gis_bbl",
+          "dataTypeName": "text",
+          "description": ""
+        }
+      ],
+      "omitted": [
+        "job_number",
+        "filing_number",
+        "house_number",
+        "street_name",
+        "borough",
+        "zip_code",
+        "block",
+        "lot",
+        "community_board",
+        "joint_venture_work",
+        "applicant_first_name",
+        "applicant_last_name",
+        "license_type",
+        "license_number",
+        "firm_name",
+        "firm_number",
+        "firm_address",
+        "city",
+        "state",
+        "zip",
+        "general_liability_company",
+        "general_liability_policy",
+        "general_liability_expiration",
+        "worker_comp_company_name",
+        "worker_comp_policy",
+        "worker_comp_expiration_date",
+        "disability_company_name",
+        "disability_policy",
+        "disability_expiration_date",
+        "owner_first_name",
+        "owner_last_name",
+        "title",
+        "business_name",
+        "owner_address",
+        "owner_city",
+        "owner_state",
+        "owner_zip",
+        "owner_type",
+        "auth_rep_first_name",
+        "auth_rep_last_name",
+        "auth_rep_owner_relation",
+        "coo_related",
+        "const_bis_job_number",
+        "removal_of_vio_or_owner",
+        "svc_work_notify_utility",
+        "temp_construction_svc",
+        "temp_light_power",
+        "category_work_list",
+        "_3_wire",
+        "_4_wire",
+        "_10_points",
+        "job_description",
+        "filing_fee",
+        "legalization_fee",
+        "nogood_check_fee",
+        "total_billable_work_fee",
+        "amount_paid",
+        "amount_due",
+        "payment_method",
+        "gis_latitude",
+        "gis_longitude",
+        "gis_council_district",
+        "gis_census_tract",
+        "gis_nta_name"
+      ]
+    }
+  }
+}

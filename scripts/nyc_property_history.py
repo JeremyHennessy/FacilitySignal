@@ -1,10 +1,5 @@
 """NYC institutional property source identities. Allow field definitions and counts only on PRs."""
-import json
-from pathlib import Path
 from urllib.parse import urlencode
-import os
-import re
-from urllib.error import HTTPError
 
 from scripts import nyc_building_water as city
 
@@ -49,39 +44,3 @@ def query(source,values,offset=0,limit=1000):
     group = ','.join(values if source in ('FS-188','FS-189','FS-191') else ["'"+v+"'" for v in values])
     return path(source,{'$select':':id as source_row,'+','.join(FIELDS[source].split()),'$where':field+' in ('+group+')',
                         '$order':':id','$limit':limit,'$offset':offset})
-
-
-def review(out):
-    if os.environ.get('GITHUB_EVENT_NAME')!='pull_request' or 'AZURE_STORAGE_KEY' in os.environ:
-        raise ValueError('public qualification only')
-    held=[]
-    out.mkdir()
-    for source in SOURCES:
-        try:
-            view = describe(source)
-            with (out/(source+'.json')).open('x') as f:
-                json.dump(view,f,ensure_ascii=False,indent=2)
-            if source not in FIELDS:
-                continue
-            fields = FIELDS[source].split()
-            assert set(fields)<={c['fieldName'] for c in view['fields']}
-            field = KEY[source]
-            text = 'length('+field+')=7' if source not in ('FS-188','FS-189','FS-191') else field+' > 1000000'
-            sample = json.loads(city.download(path(source,{'$select':field,'$where':text,'$limit':10}),10000))
-            values = [re.sub(r'\.0+$','',r[field]) for r in sample if re.fullmatch(r'[0-9]+(?:\.0+)?',r[field])]
-            if not values:
-                raise ValueError('No selectable numeric identity')
-            rows = json.loads(city.download(query(source,values,0,20),200000))
-            assert rows and all(re.sub(r'\.0+$','',r[field]) in values and r['source_row'] and set(r)<={'source_row',*fields} for r in rows)
-            print(source,'selected fields',len(fields),'validated records',len(rows))
-        except Exception as e:
-            print('Held',source,type(e).__name__,getattr(e,'code',None),str(e)[:100])
-            held.append(source)
-            if isinstance(e,HTTPError):
-                print('Endpoint feedback',e.read(240).decode(errors='replace'))
-    if held:
-        raise ValueError('Incomplete query coverage '+','.join(held))
-
-
-if __name__=='__main__':
-    review(Path(os.environ['RUNNER_TEMP'])/'property-review')
