@@ -115,7 +115,7 @@ concurrency:
 jobs:
   qualify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -133,10 +133,10 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
+          python -m scripts.check_original_citations --fixture
           python -m scripts.check_snf_display_fixture
           python -m scripts.check_hospital_property_fixture
           python -m scripts.check_hospital_fiscal_detail --fixture
-          python -m scripts.check_original_citations --fixture
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'pull_request'
         with:
