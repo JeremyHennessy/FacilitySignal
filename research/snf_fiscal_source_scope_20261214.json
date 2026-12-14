@@ -1,0 +1,73 @@
+{
+  "header": {
+    "centers": [
+      "buildings_fixtures",
+      "movable_equipment",
+      "plant_operation_maintenance_repairs",
+      "laundry_linen",
+      "housekeeping",
+      "trial_balance"
+    ],
+    "cohort": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+    "columns": [
+      "salary",
+      "other",
+      "total"
+    ],
+    "fields": [
+      "A:1:1",
+      "A:1:2",
+      "A:1:3",
+      "A:2:1",
+      "A:2:2",
+      "A:2:3",
+      "A:5:1",
+      "A:5:2",
+      "A:5:3",
+      "A:6:1",
+      "A:6:2",
+      "A:6:3",
+      "A:7:1",
+      "A:7:2",
+      "A:7:3",
+      "A:100:1",
+      "A:100:2",
+      "A:100:3",
+      "Total Costs",
+      "Total Charges"
+    ],
+    "form": "CMS-2540-10",
+    "keys": [
+      "report_key",
+      "ccn",
+      "state",
+      "period_begin",
+      "period_end"
+    ],
+    "lines": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      100
+    ],
+    "private": true,
+    "source": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+    "unit": "as_reported",
+    "version": 1,
+    "year": 2024
+  },
+  "public": false,
+  "rules": [
+    "CMS-2540-10 Worksheet A, printed page 41-316 and section 4113. Preserve base rows 1, 2, 5, 6, 7 and 100. Salary plus other should equal the reported total before reclassification. Never calculate missing values. Keep subscripted lines separate and flag complete-row discrepancies.",
+    "CMS selected file dictionary page 4 identifies Worksheet A line 100 columns 1 and 2 and C line 100 columns 1 and 2. Charges are gross patient charges and do not measure collections. The totals on these two worksheets represent different accounting concepts.",
+    "Reconcile the existing contract expense projection and two capacity measures on exact keys. No inferred zero, occupancy, property value, free-standing facility assumption or extension to the subsequent form. Public use and unit applicability require separate evidence."
+  ],
+  "scope": "Private archival projection of historical, signed, pre-reclassification Worksheet A bases and Worksheet C reported totals. No expenses are allocated to a physical site, inspection, repair, purchase, vendor or current owner.",
+  "sources": {
+    "dictionary": "https://data.cms.gov/sites/default/files/2023-12/Skilled%20Nursing%20Facility%20Cost%20Report%20Data%20Dictionary_508.pdf",
+    "form": "https://www.cms.gov/files/document/r11p241f.pdf",
+    "instructions": "https://www.cms.gov/files/document/r11p241i.pdf"
+  }
+}
