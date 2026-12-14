@@ -12941,5 +12941,128 @@
     "exact_sha256_matches": 2,
     "azure_companion_readback": false,
     "new_public_fields": 0
+  },
+  "nursing_organization_roles_and_fiscal_period_alignment_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "source_id": "FS-039",
+    "dataset": "y2hd-n93e",
+    "release": "2026-10-28",
+    "processing_date": "2026-10-01",
+    "publisher": "https://data.cms.gov/provider-data/dataset/y2hd-n93e",
+    "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+    "table": 13,
+    "reader": "scripts/reconcile_nursing_reported_roles.py",
+    "scope": "Retained CMS ZIP and FS-039 source hash match. In-memory organizational projection only. Existing Azure files left unchanged. No personal owner, address, transaction, or published role rows.",
+    "definitions": {
+      "association_date": "Publisher-reported beginning of this particular role. Require literal since MM/DD/YYYY (calendar-valid up to processing) or NO DATE PROVIDED. End date unknown.",
+      "ownership_percentage": "Only the Table 13 direct and indirect roles explicitly stating 5% or greater. Integer 5–100 percent. Keep missing distinct from not applicable. No summing across roles or identities.",
+      "key": "October directory CCN plus reported state. Reported chain membership requires a non-null exact group and reconciliation to group counts. No name merging.",
+      "period_comparison": "One organization-role source ordinal per exact matching report key. Dates only. Starts before or during a fiscal period cannot verify continued association. A later start cannot explain prior expenditure.",
+      "exclusions": "180,548 individual and 650 unspecified owner-type rows excluded upstream. A missing organization row does not establish no owner. No ownership of real estate, risk judgment, beneficial control, procurement intent or spending attribution."
+    },
+    "state": "LOCAL_SOURCE_REPLAY_ONLY_PENDING_RETAINED_COLUMN_COMPARISON_AND_REUSE_REVIEW",
+    "evidence": {
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "association": {
+        "not_provided": 6,
+        "reported_start": 71264
+      },
+      "azure_reads": 0,
+      "azure_writes": 0,
+      "by_role": {
+        "5% or greater direct ownership interest": {
+          "not_provided": 849,
+          "reported_percent": 7290
+        },
+        "5% or greater indirect ownership interest": {
+          "not_provided": 6648,
+          "reported_percent": 2523
+        },
+        "5% or greater mortgage interest": {
+          "not_applicable": 1573
+        },
+        "5% or greater security interest": {
+          "not_applicable": 1604
+        },
+        "adp of the snf": {
+          "not_applicable": 30239
+        },
+        "direct ownership interest": {
+          "not_applicable": 2057
+        },
+        "general partnership interest": {
+          "not_applicable": 289
+        },
+        "indirect ownership interest": {
+          "not_applicable": 4975
+        },
+        "limited partnership interest": {
+          "not_applicable": 396
+        },
+        "operational/managerial control": {
+          "not_applicable": 12442
+        },
+        "trustee of the snf": {
+          "not_applicable": 385
+        }
+      },
+      "capacity_sha256": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+      "chain_sha256": "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+      "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+      "expense_attribution": false,
+      "individual_rows_retained": 0,
+      "logical_projection": {
+        "also_historical_capacity_providers": 10871,
+        "also_reported_chain_members": 9305,
+        "directory_providers_without_organization_rows": 2634,
+        "exact_directory_providers": 12052,
+        "exact_providers_by_reported_role": {
+          "5% or greater direct ownership interest": 6824,
+          "5% or greater indirect ownership interest": 3014,
+          "5% or greater mortgage interest": 1214,
+          "5% or greater security interest": 1108,
+          "adp of the snf": 7420,
+          "direct ownership interest": 1562,
+          "general partnership interest": 235,
+          "indirect ownership interest": 1386,
+          "limited partnership interest": 175,
+          "operational/managerial control": 7858,
+          "trustee of the snf": 238
+        },
+        "historical_reports": 11344,
+        "multi_role_providers": 9598,
+        "organization_role_rows": 71270,
+        "projected_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+        "source_row_partition": {
+          "directory_chain_no_period": 4344,
+          "directory_chain_period": 56092,
+          "directory_no_chain_no_period": 1526,
+          "directory_no_chain_period": 9308
+        },
+        "stored_literal_status": {
+          "other_text_review": 7497,
+          "outside_dictionary_role_missing": 53960,
+          "percent_marked_shape": 9813
+        },
+        "unmatched_role_provider_keys": 0
+      },
+      "percentage": {
+        "not_applicable": 53960,
+        "not_provided": 7497,
+        "reported_percent": 9813
+      },
+      "property_title_verified": false,
+      "public_admission": false,
+      "publisher_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+      "receipt_sha256": "53a41d21ffb2082afe89735d07ab958236a5874da3b9e4c027e6ea608ceb13eb",
+      "recovered_field_digest": "5577bdba3656cc85827c712cdc11b057ba8d5328e9dfe04479a5b6682b45f3d5",
+      "role_report_pairs": {
+        "began_after_period": 19011,
+        "began_before_period": 42462,
+        "began_within_period": 7104,
+        "start_unreported": 6
+      }
+    },
+    "remaining": "Compare the original retained organizational columns with the exact archived projection digest. Association dates were omitted from that projection and remain separate. Require field-specific source-use and delivery decisions before any public use."
   }
 }
