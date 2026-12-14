@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 
 from build_combined import require, sha
 from scripts import build_regulatory_pages_bundle as bundle
+from scripts import snf_public_admission as snf
 
 MARKER = "regulatory-delivery.json"
 URL = "https://jeremyhennessy.github.io/FacilitySignal/"
@@ -34,6 +35,9 @@ def prepare(root, manifest, commit, run, attempt):
            "runtime_files_excluding_marker": m["runtime_files"],
            "source_observations": m["source_observations"],
            "source_commit": commit, "workflow_run": run, "workflow_attempt": attempt}
+    if snf.check_manifest(m):
+        snf.validate_public_bytes((root / snf.PATH).read_bytes())
+        doc["snf_puf"] = m["snf_puf"]
     target = root / MARKER
     with target.open("xb") as out:
         out.write(bundle.blob.a.encode(doc))
@@ -47,7 +51,9 @@ def verify_prepared(root, manifest, marker_sha):
     target = root / MARKER
     require(target.is_file() and not target.is_symlink() and sha(target) == marker_sha, "marker bytes")
     doc = bundle.load(target)
-    require(set(doc) == {"format_version", "scope", "release_sha256", "receipt_sha256",
+    extra = {"snf_puf"} if snf.check_manifest(m) else set()
+    require(doc.get("snf_puf") == m.get("snf_puf"), "SNF marker lineage")
+    require(set(doc) == extra | {"format_version", "scope", "release_sha256", "receipt_sha256",
                         "runtime_manifest_sha256", "regulatory_files", "runtime_files_excluding_marker",
                         "source_observations", "source_commit", "workflow_run", "workflow_attempt"}, "marker scope")
     require(doc["format_version"] == 1 and doc["runtime_manifest_sha256"] == sha(manifest)
@@ -118,12 +124,17 @@ def verify_live(marker_sha, manifest_path):
         time.sleep(5)
     require(marker is not None, "ordinary public provenance marker unavailable")
     require(marker["release_sha256"] == m["release"] and marker["runtime_manifest_sha256"] == sha(manifest_path), "live release mismatch")
+    admitted = snf.check_manifest(m)
+    require(marker.get("snf_puf") == m.get("snf_puf"), "live SNF marker drift")
+    if admitted:
+        snf.validate_public_bytes(get(snf.PATH, snf.FILE["bytes"]))
     pins = live_manifest_pins(m)
     for p in pins:
         raw = get(p["path"], p["bytes"])
         require(len(raw) == p["bytes"] and hashlib.sha256(raw).hexdigest() == p["sha256"], "live regulatory manifest drift")
     return {"status": "PASS", "scope": "ordinary public marker and regulatory manifest bytes; browser gate separate",
-            "release": m["release"], "marker_sha256": marker_sha, "manifest_count": len(pins)}
+            "release": m["release"], "marker_sha256": marker_sha, "manifest_count": len(pins),
+            **({"snf_puf": m["snf_puf"]} if admitted else {})}
 
 
 def main():

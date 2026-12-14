@@ -1,0 +1,107 @@
+{
+  "decision": "ADMIT_EXACT_CMS_PUBLIC_USE_PROJECTION_TO_GUARDED_PAGES_ONLY",
+  "date": "2026-12-14",
+  "publisher": "Centers for Medicare & Medicaid Services",
+  "dataset": "Skilled Nursing Facility Cost Report, FY2024 selected public use file",
+  "release_date": "2026-10-05",
+  "authority": [
+    "https://data.cms.gov/provider-compliance/cost-reports/skilled-nursing-facility-cost-report",
+    "https://data.cms.gov/about",
+    "https://data.cms.gov/sites/default/files/2023-12/Skilled%20Nursing%20Facility%20Cost%20Report%20Data%20Dictionary_508.pdf",
+    "https://www.cms.gov/files/document/r11p241i.pdf"
+  ],
+  "license": "https://www.usa.gov/government-works",
+  "publisher_file": "https://data.cms.gov/sites/default/files/2026-10/0f2b9acd-7ed2-4984-b0d7-6ec003493c1c/CostReportsnf_Final_24.csv",
+  "publisher_version": "16af99d3-49cc-4845-8707-2f94542ddcb2",
+  "source_sha256": "adcef64de8d15b772aa37ca03bba162e78f781d22198b8fbb478810685e6c05c",
+  "dictionary_sha256": "5f75e6a5680a9e975501cc7935f14901e602cbf6e3c783396c733d6d6264df49",
+  "dictionary_page": 4,
+  "source_field": "Contract Labor",
+  "form": "CMS-2540-10",
+  "coordinate": "S3-Part2-Line-14-Column-3",
+  "instructions": "Transmittal 11, section 4105.1, pp. 41-25 through 41-27",
+  "definition": "Historical adjusted contract personnel expense for specified direct-care services and narrowly defined executive/nursing management roles; not aggregate supplier or outsourced facility operating spend.",
+  "unit": "USD",
+  "grain": "one qualified historical institutional cost report",
+  "fiscal_period_end_bounds": [
+    "2023-11-27",
+    "2025-08-31"
+  ],
+  "period_basis": "Each report retains its original fiscal dates. The FY2024 cohort is not a common fiscal period.",
+  "source_rows": 14587,
+  "cohort_reports": 13408,
+  "outside_cohort": 1179,
+  "counts": {
+    "equal_positive_integer": 10003,
+    "puf_missing_archive_absent": 3405
+  },
+  "missing": "An absent amount remains null. No zero substitution or inference of no contracts.",
+  "reuse_review": "CMS designates this institutional annual file for public use. Only the six listed fields from that public file are admitted. The previously admitted identity and date fields were matched to the CMS worksheet measure and the exact published capacity cohort. Credit CMS, identify the edition and exclude any implication of endorsement. No private archive value may supply or fill a missing cell.",
+  "allowlist": [
+    "report_key",
+    "ccn",
+    "state",
+    "period_begin",
+    "period_end",
+    "contract_labor_usd"
+  ],
+  "excluded": [
+    "private archive cells",
+    "all other monetary measures",
+    "personal data",
+    "current spending",
+    "property maintenance",
+    "vendor payments",
+    "purchasing intent",
+    "property ownership"
+  ],
+  "capacity_sha256": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+  "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+  "projection_bytes": 1804656,
+  "path": "web/cms-snf-fy2024/contract-personnel.json",
+  "delivery_run": 48557718885,
+  "delivery_receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+  "private_qualification": {
+    "job": 151641248464,
+    "artifact": 16751352726,
+    "zip_sha256": "3d1efbd0edfe9b095838ea1390dabcd6dfd5023ba1e9dc2d6eba33ce7725cf45",
+    "aggregate_sha256": "d1167c8514d34eaafc4081064d8ebd2b529edcd687c3d8178d19e47ff378de61",
+    "aggregate": {
+      "attempt": "1",
+      "azure_writes": 0,
+      "checks": [
+        "positive",
+        "missing",
+        "no_cohort",
+        "mismatched_report",
+        "disabled_without_pin",
+        "exact_historical_period",
+        "exact_return",
+        "individual_brief",
+        "combined_nursing_brief",
+        "mixed_brief",
+        "source_csv_parity",
+        "public_share_isolated_with_private_preview_pin"
+      ],
+      "commit": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+      "native_accepted": false,
+      "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+      "public_serving_allowed": false,
+      "publisher_downloads": 0,
+      "reports": 13408,
+      "run": "49286153438",
+      "staging_receipt_sha256": "f048ef0318fe084a5dafbe442ce7442da03f6c3d1110ae167d6f7a61253872ea",
+      "status": "PASS_PRIVATE_SCOPED_BROWSER",
+      "trusted_delivery_receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+      "widths": [
+        390,
+        1440
+      ]
+    }
+  },
+  "required": "Existing trusted main-only read of the verified PUF projection, exact bytes and all identities, full restored browser and export tests, sealed provenance and ordinary live verification. No ingestion or writes.",
+  "guarded_public_projection_allowed": true,
+  "private_preview_allowed_on_pages": false,
+  "other_financial_fields_allowed": false,
+  "live_acceptance": false
+}

@@ -604,9 +604,18 @@ def clinical_original_field_restore(region):
     region.evaluate("el=>{el.blur();el.scrollLeft=0}")
     expect(region).to_have_js_property("scrollLeft",0)
 server=None
+mount=None
 try:
     if not args.live:
-        server=subprocess.Popen(["python","-m","http.server","8120","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        served=ROOT
+        if (ROOT/"web/cms-snf-fy2024/contract-personnel.json").is_file():
+            # Exercise the ordinary Pages path for the admitted application.
+            import tempfile
+            mount=tempfile.TemporaryDirectory()
+            served=Path(mount.name)
+            (served/"FacilitySignal").symlink_to(ROOT,target_is_directory=True)
+            BASE="http://127.0.0.1:8120/FacilitySignal/product/"
+        server=subprocess.Popen(["python","-m","http.server","8120","--bind","127.0.0.1"],cwd=served,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         for _ in range(100):
             try:
                 with urlopen(BASE,timeout=2):break
@@ -5767,3 +5776,4 @@ try:
     (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
+    if mount:mount.cleanup()
