@@ -1,5 +1,13 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-14 20:06 UTC — Original nursing citation fields
+
+[Private delivery and independent readback](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49378535213) on [#683](https://github.com/JeremyHennessy/FacilitySignal/pull/683) recovered the exact October fields from the national archive. The two files and completion receipt remain private. No source download. This resolves the missing companion and context noted at 19:39 UTC.
+
+The [source decision](../research/nursing_citation_admission_20261214.json) covers one derived file for the [canonical product](https://jeremyhennessy.github.io/FacilitySignal/product/). Independent Python and client JavaScript checks reproduced both October CMS members, including 418,682 health and 200,387 fire and emergency rows. The proposed review opens from the facility, fiscal period and exact citation. Each family retains its 24 fields. Preserve both flags on the 28,801 rows with standard and complaint indicators. The data cannot establish a current dispute, outcome or verified repair.
+
+At this checkpoint #679 was the accepted public release and [#681](https://github.com/JeremyHennessy/FacilitySignal/pull/681) was in qualification. Retain its financial, address and survey workflows. Verify this extension separately in the restored application, prepared public bundle and actual seven-width client before counting it as live. Keep the eight other private regulatory families on hold.
+
 ## 2026-12-14 19:39 UTC — Historical statements and citation research
 
 [Release #679](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49357994831) passed public review at `47237054c35733bf25edb3c3480700cd849dd57f`. The [canonical product](https://jeremyhennessy.github.io/FacilitySignal/product/) serves 43,931 reported hospital amounts across 16 measures, organization role counts for 12,052 nursing providers, the selected infrastructure overlaps and six families of reduced survey records. The ordinary and ChatGPT entry points passed warm reload and browser asset checks. See the existing migration register for inspected views, hashes and recovery details.

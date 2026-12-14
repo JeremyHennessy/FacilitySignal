@@ -14403,5 +14403,107 @@
       "matched": 0,
       "limits": "Metadata comparison only. No separate original nursing source or companion of the required byte lengths in the authorized prefix. The owner-supplied ZIP and local reproduction match the pinned October edition. Additional fields still require protected delivery and independent readback. Historical PRTF workbook does not prove attribution for the held edition."
     }
+  },
+  "october_nursing_citation_fields_20261214": {
+    "as_of": "2026-12-14 20:06 UTC",
+    "private_delivery": {
+      "files": [
+        {
+          "bytes": 21101957,
+          "path": "indicators.zip",
+          "sha256": "6da8bdf379ebdd02908aef388de4251755465f0c084e12aae22d8b7fc49832f5"
+        },
+        {
+          "bytes": 2022,
+          "path": "context.json",
+          "sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+        }
+      ],
+      "manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "national_database_sha256": "138ad57c3719fe63895eeaff702c04b51107fe1cf6dc4daf403a554985a1f033",
+      "new_objects": 0,
+      "origin_commit": "a96854a7183346e16825bc0f8304224e5394aa6c",
+      "origin_run": "bootstrap-49378535213-1",
+      "projection_sha256": "9db4997fba770b35506d32f03d8eb940656d0ae11c8569f930efb1ace7933467",
+      "public_rows": 0,
+      "public_serving": false,
+      "publisher_downloads": 0,
+      "receipt_sha256": "81e4f2da74280baa0b722a091d617f6805f30423f05802135a87a7d4d4dc1527",
+      "source_members": {
+        "fire_citations": {
+          "bytes": 69355711,
+          "cells": 4809288,
+          "fields": 24,
+          "rows": 200387,
+          "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+        },
+        "health_citations": {
+          "bytes": 165372053,
+          "cells": 10048368,
+          "fields": 24,
+          "rows": 418682,
+          "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
+        }
+      },
+      "status": "PASS",
+      "verification_commit": "a96854a7183346e16825bc0f8304224e5394aa6c",
+      "verification_run": "bootstrap-49378535213-1",
+      "verified_by": "readback"
+    },
+    "azure_checksum_verified": true,
+    "private_workflow": 49378535213,
+    "verified_receipt_artifacts": [
+      "86a1e7807c574acc66d793866acece3aad40c1e29b692b06fffe1904f5b79fea",
+      "729ac4d92dd173556e59b36849f961fd721643fa03350de8c74ee67e9efa47b1"
+    ],
+    "decision": "research/nursing_citation_admission_20261214.json",
+    "decision_sha256": "48a7ec6a8027f3ec8089370046cf900f0129fb206c192db98c64352d2a6bcb12",
+    "public_status": "CANDIDATE_GUARDED_ONLY",
+    "file": {
+      "path": "web/cms-nursing-original/citations.json",
+      "bytes": 5734479,
+      "sha256": "3b30625ec3516dda7679e9d8ea75b4e0e3e8bdb508c9912a0c3745ac269c66da",
+      "origin": "verified-nursing-original-citations"
+    },
+    "verified_source_members": {
+      "fire_citations": {
+        "both_standard_and_complaint": 76,
+        "bytes": 69355711,
+        "complaint": 1579,
+        "cycle_1": 65253,
+        "cycle_2": 69555,
+        "cycle_3": 65579,
+        "fields": 24,
+        "footnote_29": 0,
+        "idr": 69,
+        "iidr": 1,
+        "infection": 0,
+        "rows": 200387,
+        "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+        "standard": 198884
+      },
+      "health_citations": {
+        "both_standard_and_complaint": 28725,
+        "bytes": 165372053,
+        "complaint": 129397,
+        "cycle_1": 135182,
+        "cycle_2": 143777,
+        "cycle_3": 139723,
+        "fields": 24,
+        "footnote_29": 194,
+        "idr": 631,
+        "iidr": 131,
+        "infection": 708,
+        "rows": 418682,
+        "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+        "standard": 317950
+      }
+    },
+    "prior_release": 679,
+    "depends_on": 681,
+    "source_edition": "2026-10-28",
+    "source_cells": 14857656,
+    "scope": "The two October institutional citation families in the verified edition. No other source, private file, current status or owner inference.",
+    "checks": "The product literal mapping and an independent Python reader each reproduced all 619,069 ordered rows and both original CSV hashes. Source fields are evaluated separately from public browser acceptance."
   }
 }

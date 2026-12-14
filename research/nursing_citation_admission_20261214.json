@@ -1,0 +1,182 @@
+{
+  "aggregate_proofs": [
+    {
+      "files": [
+        {
+          "bytes": 21101957,
+          "path": "indicators.zip",
+          "sha256": "6da8bdf379ebdd02908aef388de4251755465f0c084e12aae22d8b7fc49832f5"
+        },
+        {
+          "bytes": 2022,
+          "path": "context.json",
+          "sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+        }
+      ],
+      "manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "national_database_sha256": "138ad57c3719fe63895eeaff702c04b51107fe1cf6dc4daf403a554985a1f033",
+      "new_objects": 3,
+      "origin_commit": "a96854a7183346e16825bc0f8304224e5394aa6c",
+      "origin_run": "bootstrap-49378535213-1",
+      "projection_sha256": "9db4997fba770b35506d32f03d8eb940656d0ae11c8569f930efb1ace7933467",
+      "public_rows": 0,
+      "public_serving": false,
+      "publisher_downloads": 0,
+      "receipt_sha256": "81e4f2da74280baa0b722a091d617f6805f30423f05802135a87a7d4d4dc1527",
+      "source_members": {
+        "fire_citations": {
+          "bytes": 69355711,
+          "cells": 4809288,
+          "fields": 24,
+          "rows": 200387,
+          "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+        },
+        "health_citations": {
+          "bytes": 165372053,
+          "cells": 10048368,
+          "fields": 24,
+          "rows": 418682,
+          "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
+        }
+      },
+      "status": "PASS",
+      "verification_commit": "a96854a7183346e16825bc0f8304224e5394aa6c",
+      "verification_run": "bootstrap-49378535213-1",
+      "verified_by": "deliver"
+    },
+    {
+      "files": [
+        {
+          "bytes": 21101957,
+          "path": "indicators.zip",
+          "sha256": "6da8bdf379ebdd02908aef388de4251755465f0c084e12aae22d8b7fc49832f5"
+        },
+        {
+          "bytes": 2022,
+          "path": "context.json",
+          "sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020"
+        }
+      ],
+      "manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "national_database_sha256": "138ad57c3719fe63895eeaff702c04b51107fe1cf6dc4daf403a554985a1f033",
+      "new_objects": 0,
+      "origin_commit": "a96854a7183346e16825bc0f8304224e5394aa6c",
+      "origin_run": "bootstrap-49378535213-1",
+      "projection_sha256": "9db4997fba770b35506d32f03d8eb940656d0ae11c8569f930efb1ace7933467",
+      "public_rows": 0,
+      "public_serving": false,
+      "publisher_downloads": 0,
+      "receipt_sha256": "81e4f2da74280baa0b722a091d617f6805f30423f05802135a87a7d4d4dc1527",
+      "source_members": {
+        "fire_citations": {
+          "bytes": 69355711,
+          "cells": 4809288,
+          "fields": 24,
+          "rows": 200387,
+          "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+        },
+        "health_citations": {
+          "bytes": 165372053,
+          "cells": 10048368,
+          "fields": 24,
+          "rows": 418682,
+          "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
+        }
+      },
+      "status": "PASS",
+      "verification_commit": "a96854a7183346e16825bc0f8304224e5394aa6c",
+      "verification_run": "bootstrap-49378535213-1",
+      "verified_by": "readback"
+    }
+  ],
+  "as_of": "2026-12-14 20:00 UTC",
+  "authorized_additions": [
+    "Original one-based data row position",
+    "Inspection Cycle",
+    "Standard Deficiency",
+    "Complaint Deficiency",
+    "Infection Control Inspection Deficiency",
+    "Citation under IDR",
+    "Citation under IIDR",
+    "Survey Footnote",
+    "Tag Version",
+    "Processing Date"
+  ],
+  "bytes": 5734479,
+  "coverage": {
+    "fire_citations": {
+      "both_standard_and_complaint": 76,
+      "bytes": 69355711,
+      "complaint": 1579,
+      "cycle_1": 65253,
+      "cycle_2": 69555,
+      "cycle_3": 65579,
+      "fields": 24,
+      "footnote_29": 0,
+      "idr": 69,
+      "iidr": 1,
+      "infection": 0,
+      "rows": 200387,
+      "sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+      "standard": 198884
+    },
+    "health_citations": {
+      "both_standard_and_complaint": 28725,
+      "bytes": 165372053,
+      "complaint": 129397,
+      "cycle_1": 135182,
+      "cycle_2": 143777,
+      "cycle_3": 139723,
+      "fields": 24,
+      "footnote_29": 194,
+      "idr": 631,
+      "iidr": 131,
+      "infection": 708,
+      "rows": 418682,
+      "sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+      "standard": 317950
+    }
+  },
+  "datasets": [
+    "r5ix-sfxw",
+    "ifjz-ge4w"
+  ],
+  "decision": "ADMIT_SUBSET_OF_OCTOBER_INSTITUTIONAL_CITATION_FIELDS_TO_GUARDED_PAGES",
+  "delivery_evidence_sha256": [
+    "86a1e7807c574acc66d793866acece3aad40c1e29b692b06fffe1904f5b79fea",
+    "729ac4d92dd173556e59b36849f961fd721643fa03350de8c74ee67e9efa47b1"
+  ],
+  "derived_from_existing": "The exact certified public provider directory, geographic fields, service date, source tag components and correction wording remain pinned. Location is the four original location components without added spaces. Every restored value and both full source checksums must match.",
+  "exclusions": [
+    "No raw or private file hosting, names of people, case narratives, rating calculations or later releases.",
+    "Citations may have both standard and complaint flags. Count each matching row once. No count of distinct inspections or complaints.",
+    "A dispute flag reports a historical field. Neither an outcome nor a present dispute follows. Keep blank fields blank and retain dates after the edition as source literals.",
+    "Do not infer current compliance, resolution, title, responsible party, vendor, repair costs or endorsement."
+  ],
+  "intended_use": "Historical facility, fiscal period and individual citation review, filtering and evidence exports by provider identity. Preserve the two CMS families and their literal values.",
+  "metadata": {
+    "base": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "directory": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+    "edition": "2026-10-28",
+    "families": [
+      "health_citations",
+      "fire_citations"
+    ],
+    "fire_tag_version": "New",
+    "health_footnote": "29",
+    "processing": "2026-10-01",
+    "sources": [
+      "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+      "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+    ],
+    "version": 1
+  },
+  "other_editions_allowed": false,
+  "path": "web/cms-nursing-original/citations.json",
+  "private_files_allowed": false,
+  "public_release_requires_guard": true,
+  "references": "October dictionary and November 2026 tables 6 and 7 for fire and health citations. Page 37 of the November dictionary covers public domain reuse, attribution and no endorsement. The October ZIP controls literal data and order.",
+  "sha256": "3b30625ec3516dda7679e9d8ea75b4e0e3e8bdb508c9912a0c3745ac269c66da",
+  "source": "CMS Nursing Home Care Compare and Provider Data Catalog Consolidated Data Dictionary",
+  "url": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf"
+}

@@ -9,6 +9,12 @@ on:
       - scripts/nursing_role_admission.py
       - scripts/hospital_property_admission.py
       - scripts/hospital_detail_admission.py
+      - scripts/nursing_citation_admission.py
+      - scripts/nursing_citation_projection.py
+      - scripts/check_original_citations.py
+      - research/nursing_citation_admission_20261214.json
+      - tests/test_regulatory_pages_original_citations.py
+      - tests/verify_original_citation_rows.mjs
       - scripts/check_hospital_fiscal_detail.py
       - research/hospital_fiscal_detail_admission_20261214.json
       - tests/test_regulatory_pages_hospital_detail.py
@@ -68,6 +74,12 @@ on:
       - scripts/nursing_role_admission.py
       - scripts/hospital_property_admission.py
       - scripts/hospital_detail_admission.py
+      - scripts/nursing_citation_admission.py
+      - scripts/nursing_citation_projection.py
+      - scripts/check_original_citations.py
+      - research/nursing_citation_admission_20261214.json
+      - tests/test_regulatory_pages_original_citations.py
+      - tests/verify_original_citation_rows.mjs
       - scripts/check_hospital_fiscal_detail.py
       - research/hospital_fiscal_detail_admission_20261214.json
       - tests/test_regulatory_pages_hospital_detail.py
@@ -115,6 +127,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_regulatory_pages_*.py' -v
       - run: node tests/verify_hospital_fiscal_detail.mjs
       - run: node tests/verify_reported_address_research.mjs
+      - run: node tests/verify_original_citation_rows.mjs
       - name: Test nursing expense display on an isolated synthetic copy
         if: github.event_name == 'pull_request'
         run: |
@@ -123,6 +136,7 @@ jobs:
           python -m scripts.check_snf_display_fixture
           python -m scripts.check_hospital_property_fixture
           python -m scripts.check_hospital_fiscal_detail --fixture
+          python -m scripts.check_original_citations --fixture
   prepare:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
@@ -180,7 +194,7 @@ jobs:
           fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
-          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Browser qualification of the actual restored runtime
         run: |
@@ -199,6 +213,8 @@ jobs:
           python -m scripts.check_nursing_review --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/nursing-review"
           python -m scripts.check_hospital_property --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/hospital-property"
           python -m scripts.check_hospital_fiscal_detail --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/hospital-detail"
+          node tests/verify_original_citation_rows.mjs "$RUNNER_TEMP/regulatory-pages"
+          python -m scripts.check_original_citations --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/original-citations"
           python -m scripts.regulatory_pages_deployment prepare --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
           MARKER_SHA=$(sha256sum "$RUNNER_TEMP/regulatory-pages/regulatory-delivery.json" | cut -d' ' -f1)
           python -m scripts.regulatory_pages_deployment verify --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json" --marker-sha256 "$MARKER_SHA"
@@ -274,6 +290,7 @@ jobs:
         run: |
           python -m scripts.check_snf_public_runtime --live --out "$RUNNER_TEMP/greenfield-product-live/snf-public"
           python -m scripts.check_nursing_review --live --out "$RUNNER_TEMP/greenfield-product-live/nursing-review"
+          python -m scripts.check_original_citations --live --out "$RUNNER_TEMP/greenfield-product-live/original-citations"
           python -m scripts.check_hospital_property --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-property"
           python -m scripts.check_hospital_fiscal_detail --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-detail"
           python scripts/test_greenfield_product.py --live

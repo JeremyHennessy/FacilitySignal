@@ -1230,7 +1230,7 @@ async function appendReportFindings(r,x,signal,epoch,back){
   sec.append(node("p","small","CMS nursing home citations · October 28, 2026 · 20 selected tags in eight topics. "+periodLimits),
    found.length?namedTable("period-finding-topics","Infrastructure findings in this report period",["Open matching findings","Citation rows","Latest survey","Tags"],found):
    node("p","notice","No selected citations during this period. This does not establish compliance."));
-  app.append(sec,citations);return
+  app.append(sec,citations,originalCitationView(r,records,signal,{report:x}));return
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.append(node("p","notice","Infrastructure and citation coverage unavailable. No finding count inferred."))}
  app.append(sec);
 }
@@ -1613,6 +1613,93 @@ function nursingCitationDateSeverityMatches(row,from,to,severity){
  if(severity==="other")return code!==null&&code!==""&&!/^[A-L]$/.test(code);
  return code===severity;
 }
+// October institutional source rows. All other date and correction interpretations stay separate.
+const originalNursingHash="3b30625ec3516dda7679e9d8ea75b4e0e3e8bdb508c9912a0c3745ac269c66da";
+const inspectionFlags=["Standard inspection","Complaint inspection","Infection control inspection","Informal dispute (IDR)","Independent informal dispute (IIDR)"];
+const originalColumns=family=>["CMS Certification Number (CCN)","Provider Name","Provider Address","City/Town","State","ZIP Code","Survey Date",...(family==="health_citations"?["Survey Footnote"]:[]),
+ "Survey Type","Deficiency Prefix","Deficiency Category","Deficiency Tag Number",...(family==="fire_citations"?["Tag Version"]:[]),
+ "Deficiency Description","Scope Severity Code","Deficiency Corrected","Correction Date","Inspection Cycle","Standard Deficiency","Complaint Deficiency","Infection Control Inspection Deficiency","Citation under IDR","Citation under IIDR","Location","Processing Date"];
+function originalNursingValues(r,a,code){
+ const {row,family}=a,health=family==="health_citations",ordinal=Math.floor(code/256),cycle=code&3;
+ need(Number.isSafeInteger(code)&&nursingCitationFamilies.includes(family)&&ordinal>=1&&ordinal<=nursingRegulatorySources[family][3]&&cycle>0&&(health||!(code&128))&&/^[A-Z][0-9]{4}$/.test(row[2]),"Original citation position");
+ const flags=inspectionFlags.map((_,i)=>code&(4<<i)?"Y":"N");
+ const values=[r.ccn,r.name,r.address,r.city,r.state,r.zip,row[0],...(health?[code&128?"29":""]:[]),row[1],row[2][0],row[3],row[2].slice(1),...(health?[]:["New"]),
+  row[4],row[5],row[6]||"",row[8]||"",String(cycle),...flags,[r.address,r.city,r.state,r.zip].join(","),"2026-10-01"];
+ need(values.length===24&&values.every(v=>typeof v==="string"),"Missing original field");
+ return {...a,ordinal,cycle,flags,values}
+}
+function originalRows(r,records,selection,doc){
+ const pair=doc.records[r.ccn];
+ need(doc.version===1&&doc.edition==="2026-10-28"&&doc.base===nursingRegulatoryPin&&doc.directory===sourcePins.nursing[3]&&doc.processing==="2026-10-01"&&doc.fire_tag_version==="New"&&doc.health_footnote==="29"&&
+  Array.isArray(pair)&&pair.length===2&&nursingCitationFamilies.every((s,i)=>doc.families[i]===s&&doc.sources[i]===nursingRegulatorySources[s][1]&&Array.isArray(pair[i])&&pair[i].length===records[s].length),"Source edition does not match");
+ return selection.map(a=>{
+  const {family,position,row}=a;
+  need(Number.isInteger(position)&&position>0&&records[family][position-1]===row,"Position changed");
+  return originalNursingValues(r,a,pair[nursingCitationFamilies.indexOf(family)][position-1])
+ })
+}
+function matchingOriginalRows(rows,kind,cycle){
+ return rows.filter(a=>(!cycle||String(a.cycle)===cycle)&&(!kind||(kind==="both"?a.flags[0]==="Y"&&a.flags[1]==="Y":kind==="review"?a.flags[3]==="Y"||a.flags[4]==="Y":a.flags[Number(kind)]==="Y")))
+}
+function originalRecordLink(r,a,report){
+ return route("nursing-finding",{state:r.state,ccn:r.ccn,family:a.family,position:a.position,pack:nursingRegulatoryPin,edition:"2026-10-28",fiscal_report:report?.report_key})
+}
+function originalExport(r,rows,family,report){
+ return [[...originalColumns(family),"CMS data row","CMS dataset","Edition","Source SHA-256","Retained position","Evidence URL","Fiscal report","Period start","Period end"],
+  ...rows.filter(a=>a.family===family).map(a=>[...a.values,a.ordinal,nursingRegulatorySources[family][0],"2026-10-28",nursingRegulatorySources[family][1],a.position,
+   new URL(originalRecordLink(r,a,report),location.href).href,report?.report_key||"",report?.period_begin||"",report?.period_end||""])]
+}
+function originalCitationView(r,records,signal,{finding,report}={}){
+ const box=node("details","panel advanced-options"),title=finding?"Inspection flags and 24 original CMS fields":report?"Inspection flags during this fiscal period":"Review inspection flags and original CMS fields";
+ box.id="original-citation-review";
+ const summary=node("summary",null,title),result=node("div");
+ box.append(summary,result);
+ let busy=false;
+ box.addEventListener("toggle",async()=>{
+  if(!box.open||busy||signal.aborted||result.dataset.ready)return;
+  busy=true;
+  result.replaceChildren(node("p","loading","Checking the October citation fields…"));
+  try{
+   const doc=await exact("cms-nursing-original/citations.json",originalNursingHash,signal,5734480);
+   if(signal.aborted)return;
+   const selected=finding?[finding]:report?nursingPeriodRows(records,report):nursingCitationFamilies.flatMap(family=>records[family].map((row,i)=>({family,position:i+1,row}))).sort((a,b)=>b.row[0].localeCompare(a.row[0]));
+   const rows=originalRows(r,records,selected,doc);
+   const intro=node("p","small","CMS Care Compare · October 28, 2026. Cycle 1 is the most recent in this edition. Standard cycles follow inspections. Complaint cycles use annual windows. A citation can involve both a standard inspection and a complaint inspection. Each row counts once. Dispute flags reflect the source at that time and do not establish the outcome.");
+   const out=node("div");
+   const exportsFor=list=>nursingCitationFamilies.filter(s=>list.some(a=>a.family===s)).map(s=>button(
+    "Export original "+(s==="health_citations"?"health":"fire and emergency")+" fields CSV",
+    ()=>csv("facilitysignal-"+r.ccn+"-"+s+".csv",originalExport(r,list,s,report)),"secondary"));
+   if(finding){
+    const a=rows[0];
+    out.append(facts([["Inspection cycle",a.cycle],...inspectionFlags.map((label,i)=>[label,a.flags[i]==="Y"?"Yes":"No"]),["CMS data row",n(a.ordinal)]]),
+     ...exportsFor(rows),node("p","small","Data row numbers exclude the header. Blank fields appear as “Not reported” and remain blank in the export."),
+     namedTable("nursing-original-fields","Original CMS citation fields",["CMS field","Reported value"],originalColumns(a.family).map((k,i)=>[k,a.values[i]])));
+    result.replaceChildren(intro,out)
+   }else{
+    const kind=field("Inspection or dispute","inspection_flag","",[["","All citation rows"],...inspectionFlags.map((s,i)=>[String(i),s]),["both","Both standard and complaint"],["review","Either dispute flag"]]);
+    const cycle=field("Inspection cycle","inspection_cycle","",[["","All cycles"],["1","Cycle 1"],["2","Cycle 2"],["3","Cycle 3"]]);
+    const form=add(node("form","filterbar"),kind,cycle,node("button",null,"Apply inspection filters"));
+    out.setAttribute("aria-live","polite");
+    const show=()=>{
+     const matches=matchingOriginalRows(rows,kind.querySelector("select").value,cycle.querySelector("select").value);
+     if(!matches.length){out.replaceChildren(node("p","notice","No matching citation rows in this edition. This does not establish compliance."));return}
+     out.replaceChildren(facts([["Citation rows",n(matches.length)],["Complaint inspection",n(matchingOriginalRows(matches,"1","").length)],["Either dispute flag",n(matchingOriginalRows(matches,"review","").length)]]),
+      ...exportsFor(matches),node("p","small","Open a tag for all 24 fields. The exports include every matching citation in the selected family."),
+      namedTable("nursing-original-results","Matching original citations",["Survey date","Open tag","Cycle","Inspection and dispute flags","CMS data row"],matches.map(a=>[
+       a.row[0],link(a.row[2],originalRecordLink(r,a,report)),a.cycle,inspectionFlags.filter((_,i)=>a.flags[i]==="Y").join(" · ")||"None marked",a.ordinal])))
+    };
+    form.addEventListener("submit",e=>{e.preventDefault();show()});
+    show();
+    result.replaceChildren(intro,node("p","small",report?"Only rows with survey dates in report "+report.report_key+". The dates do not attribute any expense to a finding.":"All health, fire and emergency citations for this facility. These filters are independent of the regulatory history filters."),form,out)
+   }
+   result.dataset.ready="true"
+  }catch(e){
+   if(!signal.aborted)result.replaceChildren(node("p","notice","The original October fields could not be verified. No flags were inferred. Close and reopen this section to retry."))
+  }finally{busy=false}
+ });
+ return box
+}
+
 function nursingRegulatoryBucket(ccn,state){return state+"-"+([...ccn].reduce((a,c)=>a+c.charCodeAt(0),0)%8)}
 async function loadNursingRegulatory(r,signal){
  const basePath="cms-nursing-regulatory/",manifest=await exact(basePath+"manifest.json",nursingRegulatoryPin,signal);
@@ -1856,7 +1943,7 @@ async function appendNursingRegulatoryDossier(r,signal,epoch,initial={}){
   choose.querySelector("select").addEventListener("change",()=>{currentSource=choose.querySelector("select").value;query="";correction="";from="";to="";severity="";search.querySelector("input").value="";syncCorrectionControl();page=1;applyRegulatoryState()});
   const chronologyOpen=initial.nursing_chronology==="1",contextOpen=!chronologyOpen&&initial.nursing_date_context==="1",contextToggle=button(contextOpen?"Hide regulatory date context":"Explore regulatory date context",()=>set("facility",{...parse().p,nursing_chronology:"",nursing_date_context:contextOpen?"":"1",nursing_context_corrections:"",nursing_context_denials:"",nursing_context_date:"",nursing_context_axis:"",nursing_context_page:"",regulatory_focus:1}),"secondary");
   const chronologyToggle=button(chronologyOpen?"Hide regulatory chronology":"Explore regulatory chronology",()=>set("facility",{...parse().p,nursing_chronology:chronologyOpen?"":"1",nursing_date_context:"",nc_axis:"",nc_mode:"",nc_from:"",nc_to:"",nc_page:"",regulatory_focus:1}),"secondary");
-  sec.replaceChildren(heading,disclaimer,scope,contextToggle,chronologyToggle,...(contextOpen?[nursingDateContextPanel(r,records,manifest,initial)]:[]),...(chronologyOpen?[nursingChronologyPanel(r,records,manifest,initial)]:[]),form,detail,node("p","small","Tag descriptions are CMS generic descriptions, not individual inspection narratives. Some fields (including original citation version, certain complaint/dispute flags and summary category breakdowns) were not retained in this archive. Source row counts include repeated historical observations."));
+  sec.replaceChildren(heading,disclaimer,scope,contextToggle,chronologyToggle,...(contextOpen?[nursingDateContextPanel(r,records,manifest,initial)]:[]),...(chronologyOpen?[nursingChronologyPanel(r,records,manifest,initial)]:[]),form,detail,node("p","small","Tag descriptions are CMS generic descriptions, not individual inspection narratives. Source row counts include repeated historical observations. Summary category breakdowns are unavailable."),originalCitationView(r,records,signal));
   syncCorrectionControl();renderDetail();sec.dataset.ready="true";
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"CMS inspections & regulatory history"),node("p","notice","Verified individual regulatory records are unavailable. No missing values or compliance status inferred."));sec.dataset.ready="error"}
 }
@@ -2043,12 +2130,12 @@ async function nursingFindingDetail(p,signal,epoch,routeHash){
  const f=i=>regulatoryCell(fields[i],row[i]),label=nursingRegulatoryLabels[family],dataset=nursingRegulatorySources[family][0];
  app.append(link(dateContext?"Back to facility date context":"Back to facility regulatory history",back),pagehead("Nursing / "+label,"Deficiency tag "+f(2),r.name+" · "+state+" · "+ccn+" · "+f(0)));
  const identity=panel("Published finding",facts([["Survey date",f(0)],["Survey type",f(1)],["Deficiency tag",f(2)],["Category",f(3)],["Scope / severity code",f(5)]]),nursingScopeSeverityNote(family,row[5]),node("p","small","Scope and severity are shown as published. This historical observation is not a current compliance conclusion."),node("h3",null,"Published tag description"),node("p",null,f(4)),node("p","small","The description is the generic CMS tag wording, not the individual inspection narrative."));identity.id="nursing-finding-record";
- const correction=panel("Reported correction evidence",facts([["Reported correction wording",f(6)],["Correction interpretation",f(7)],["Reported correction date",f(8)],["Date evidence",f(9)]]),node("p","small","Reported correction is not independent evidence of a completed correction or revisit. Individual inspection narrative, original citation version, certain complaint/dispute fields and follow-up verification are not retained in this qualified archive."));correction.id="nursing-finding-correction";
+ const correction=panel("Reported correction evidence",facts([["Reported correction wording",f(6)],["Correction interpretation",f(7)],["Reported correction date",f(8)],["Date evidence",f(9)]]),node("p","small","Reported correction is not independent evidence of a completed correction or revisit. Individual inspection narratives and follow-up verification remain unavailable."));correction.id="nursing-finding-correction";
  const headers=["source","dataset_id","release","directory_ccn","directory_state","association","retained_pack_position","pack_manifest_sha256",...fields];
  const exportSelected=()=>csv("facilitysignal-nursing-finding.csv",[headers,[family,dataset,manifest.release,ccn,state,nursingRegulatorySources[family][2],position,nursingRegulatoryPin,...row]]);
  const source=panel("Exact source provenance",facts([["Dataset ID",dataset],["Source edition",manifest.release],["Provider association",nursingRegulatoryLinks[nursingRegulatorySources[family][2]]],["Retained pack position",position],["Pack manifest SHA-256",nursingRegulatoryPin]]),node("p","small","Position is one-based within this provider and citation family in the pinned delivery array. It is not a CMS citation ID, source-file ordinal or distinct inspection identifier."),button("Export exact finding",exportSelected,"secondary"),
   /^[A-Z][0-9]{4}$/.test(row[2]||"")?nursingEvidenceSaveActions("Save exact finding",{state,ccn,family,edition:manifest.release,pack:nursingRegulatoryPin,position,compare_position:0,tag:row[2]}):null);source.id="nursing-finding-provenance";
- app.append(identity,correction,source);
+ app.append(identity,correction,source,originalCitationView(r,records,signal,{finding:{family,position,row}}));
  const related=nursingRelatedCitationPanel(p,raw,fields,position,family,state,ccn,manifest);
  if(related)app.append(related);
  if(Object.hasOwn(p,"compare_position")){

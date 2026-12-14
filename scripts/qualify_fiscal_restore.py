@@ -16,10 +16,12 @@ RUN = "49357994831"
 ARCHIVE = "ed902ff3f09b2cfc47717c184d7f9fe06d88118478549ce4c5704eb075c2f4d3"
 FILES = "aa15af8b58a4dd560f19bb3e3960d34c2c55813d3f229acdd1ef8c6f4479be83"
 OVERLAYS = {
-    "product/product.js": "826c897e024e76fec4b6e0341be840702d5261d5d27a16505c5e875796eef6dd",
-    "product/index.html": "3f9d29c1f81dd9f73a2b1e491cb91faef8145b259924f1e39b77ea899e08b80a",
+    "product/product.js": "c351c655573b5bbbf94952829550feeef56f0b78e98f8da5deb787fcc97e80ea",
+    "product/index.html": "1779c5dcef41bd0a7cb9e52cc072f76252c67a5127a13d77acc008a9ac4a14fd",
 }
 SUITES = {
+    "tests/verify_original_citation_rows.mjs": "9f49d85657e2b7c27c6ec71f2775ca0998010a7628ebd958354fec73acd423b3",
+    "scripts/check_original_citations.py": "0693eb879b72fafadef02fef4974ecbe10aa7d209c5ecc7a4244981a30223eff",
     "tests/verify_reported_address_research.mjs": "f293a2bcfeac127afb1b7c56e673fcf34173d3eef7c28a22169a0e433a118216",
     "tests/verify_hospital_fiscal_detail.mjs": "90278135fcedca40d0f6c20e8df5f4766ad1c6498e1211bf04df1c874d87e3ad",
     "scripts/check_nursing_review.py": "750ede575755f13a221710e240d39305843a327d34adccb6485023e87b1872b4",

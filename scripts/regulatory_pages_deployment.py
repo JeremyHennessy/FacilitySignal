@@ -18,6 +18,7 @@ from scripts import snf_public_admission as snf
 from scripts import nursing_role_admission as counts
 from scripts import hospital_property_admission as property_release
 from scripts import hospital_detail_admission as fiscal
+from scripts import nursing_citation_admission as citations
 
 MARKER = "regulatory-delivery.json"
 URL = "https://jeremyhennessy.github.io/FacilitySignal/"
@@ -51,6 +52,9 @@ def prepare(root, manifest, commit, run, attempt):
         for i, entry in enumerate(fiscal.FILES):
             fiscal.validate((root/entry["path"]).read_bytes(), i)
         doc["hospital_detail"] = m["hospital_detail"]
+    if citations.check_manifest(m):
+        citations.validate((root / citations.PATH).read_bytes())
+        doc["nursing_original"] = m["nursing_original"]
     target = root / MARKER
     with target.open("xb") as out:
         out.write(bundle.blob.a.encode(doc))
@@ -75,6 +79,9 @@ def verify_prepared(root, manifest, marker_sha):
     if fiscal.check_manifest(m):
         extra.add("hospital_detail")
     require(doc.get("hospital_detail") == m.get("hospital_detail"), "fiscal marker lineage")
+    if citations.check_manifest(m):
+        extra.add("nursing_original")
+    require(doc.get("nursing_original") == m.get("nursing_original"), "October citation marker lineage")
     require(set(doc) == extra | {"format_version", "scope", "release_sha256", "receipt_sha256",
                         "runtime_manifest_sha256", "regulatory_files", "runtime_files_excluding_marker",
                         "source_observations", "source_commit", "workflow_run", "workflow_attempt"}, "marker scope")
@@ -163,6 +170,10 @@ def verify_live(marker_sha, manifest_path):
     if has_detail:
         for i, entry in enumerate(fiscal.FILES):
             fiscal.validate(get(entry["path"], entry["bytes"]), i)
+    has_citations = citations.check_manifest(m)
+    require(marker.get("nursing_original") == m.get("nursing_original"), "live October marker drift")
+    if has_citations:
+        citations.validate(get(citations.PATH, citations.FILE["bytes"]))
     pins = live_manifest_pins(m)
     for p in pins:
         raw = get(p["path"], p["bytes"])
@@ -172,6 +183,7 @@ def verify_live(marker_sha, manifest_path):
             **({"snf_puf": m["snf_puf"]} if admitted else {}),
             **({"nursing_roles": m["nursing_roles"]} if has_roles else {}),
             **({"hospital_detail": m["hospital_detail"]} if has_detail else {}),
+            **({"nursing_original": m["nursing_original"]} if has_citations else {}),
             **({"hospital_property": m["hospital_property"]} if has_property else {})}
 
 
