@@ -32,7 +32,7 @@ SUITES = {
     "tests/verify_hospital_fiscal_detail.mjs": "90278135fcedca40d0f6c20e8df5f4766ad1c6498e1211bf04df1c874d87e3ad",
     "scripts/check_nursing_review.py": "750ede575755f13a221710e240d39305843a327d34adccb6485023e87b1872b4",
     "scripts/check_hospital_property.py": "fc087d43a9ad632842056ec8774d0e72d59d72f28cfb5e81c0eb7be87209d454",
-    "scripts/test_greenfield_product.py": "626dad2d5f6d2aa9c2d593903e9a41d2fac8fe99519f6ac7d947726f26b7e406",
+    "scripts/test_greenfield_product.py": "bf9f061f072373425f8cd25db4d9fd6e78d6d1668f4bae59b6f4fca9674043ed",
     "tests/verify_exact_historical_report_query.mjs": "97d9bd62c28522446caadae9991a274c8d16c80383a2918b1f7c997b07da429e",
 }
 
