@@ -80,6 +80,7 @@ KEYS.update(["cms-supplemental-maternal-hospital-2026-11-12","cms-supplemental-p
 KEYS.update(["cms-catalog-asc-quality-facility-2026-11-12","cms-catalog-asc-quality-state-2026-11-12","cms-catalog-asc-quality-national-2026-11-12","cms-catalog-ipf-facility-2026-11-12","cms-catalog-ipf-state-2026-11-12","cms-catalog-data-updates-2026-11-12"])
 KEYS.update(["cms-remaining-vha-behavioral-2026-11-12","cms-remaining-maternal-national-2026-11-12","cms-remaining-maternal-state-2026-11-12","cms-remaining-birthing-map-2026-11-12","cms-remaining-psi-precision-2026-11-12","cms-remaining-spending-claim-2026-11-12","cms-remaining-vha-timely-2026-11-12","cms-remaining-ipf-national-2026-11-12","cms-remaining-cjr-provider-2026-11-12","cms-remaining-vha-provider-2026-11-12","cms-remaining-reh-imaging-national-2026-11-12"])
 KEYS.add("epa-sdwis-medical-service-history")
+KEYS.add("nyc-health-hospitals-procurement")
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
