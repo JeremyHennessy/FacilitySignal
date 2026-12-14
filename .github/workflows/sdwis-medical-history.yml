@@ -1,0 +1,32 @@
+name: FacilitySignal medical service area water history
+on:
+  pull_request:
+    paths:
+      - scripts/sdwis_medical_history.py
+      - tests/test_sdwis_medical_history.py
+      - .github/workflows/sdwis-medical-history.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_sdwis_medical_history.py
+      - name: Count quarterly national service areas, visits, sample results and enforcement
+        if: github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'data/sdwis-medical-service-history-20261214' && github.run_attempt == '1'
+        run: python -m scripts.sdwis_medical_history
+      - uses: actions/upload-artifact@v4
+        if: github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'data/sdwis-medical-service-history-20261214' && github.run_attempt == '1'
+        with:
+          name: sdwis-medical-national-counts
+          path: ${{ runner.temp }}/sdwis-medical.json
+          retention-days: 30
+          if-no-files-found: error
