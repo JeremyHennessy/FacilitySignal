@@ -53,5 +53,24 @@ def locate():
     return sorted(parser.urls)
 
 
+
+CHARTS = [URL + 'incidence-by-' + grain + '.json' for grain in ('state', 'year')]
+
+
+def structure(obj, trail=''):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(v, str) and v.endswith(('.csv', '.json')):
+                print('CONTRACT', trail + k, v[:170])
+            if isinstance(v, (list, dict)):
+                structure(v, trail + k + '/')
+    elif isinstance(obj, list) and obj and isinstance(obj[0], dict):
+        print('CONTRACT', trail, len(obj), list(obj[0])[:10])
+
+
 if __name__ == '__main__':
-    locate()
+    for url in CHARTS:
+        raw = fetch(url)
+        data = json.loads(raw)
+        print('CONTRACT', url, len(raw), hashlib.sha256(raw).hexdigest(), str(list(data))[:230])
+        structure(data)

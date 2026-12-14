@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [opened, synchronize]
     paths:
-      - scripts/nyc_building_water.py
+      - scripts/nyc_water_profile.py
       - .github/workflows/nyc-building-water-contract.yml
 permissions:
   contents: read
@@ -15,10 +15,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python -m scripts.nyc_building_water
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: nyc-publisher-contract
-          path: nyc-contract.json
-          if-no-files-found: error
+      - run: python -m scripts.nyc_water_profile
