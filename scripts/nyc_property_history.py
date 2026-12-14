@@ -3,10 +3,12 @@ import json
 from pathlib import Path
 from urllib.parse import urlencode
 import os
+import re
+from urllib.error import HTTPError
 
 from scripts import nyc_building_water as city
 
-SOURCES = {'FS-188':'3g6p-4u5s','FS-189':'64uk-42ks','FS-190':'5zyy-y8am',
+SOURCES = {'FS-188':'u9wf-3gbt','FS-189':'64uk-42ks','FS-190':'5zyy-y8am',
            'FS-191':'52dp-yji6','FS-192':'rbx6-tga4','FS-193':'dm9a-ab7w'}
 
 
@@ -19,6 +21,7 @@ def describe(source):
 
 
 FIELDS = {
+    'FS-188':'bin base_bbl doitt_id construction_year',
     'FS-189': 'bbl block lot borocode landuse ownertype bldgclass lotarea bldgarea areasource numbldgs numfloors '
               'assessland assesstot exempttot yearbuilt yearalter1 yearalter2 firm07_flag pfirm15_flag version',
     'FS-190': 'nyc_building_identification nyc_borough_block_and_lot report_year property_id parent_property_id '
@@ -38,12 +41,12 @@ FIELDS = {
               'general_wiring lighting_work hvac_wiring boiler_burner_wiring existing_meters new_meters '
               'remove_meters total_meters permit_issued_date job_start_date completion_date',
 }
-KEY = {'FS-189':'bbl','FS-190':'nyc_building_identification','FS-191':'bin_number','FS-192':'bin','FS-193':'bin'}
+KEY = {'FS-188':'bin','FS-189':'bbl','FS-190':'nyc_building_identification','FS-191':'bin_number','FS-192':'bin','FS-193':'bin'}
 
 
 def query(source,values,offset=0,limit=1000):
     field = KEY[source]
-    group = ','.join(values if source in ('FS-189','FS-191') else ["'"+v+"'" for v in values])
+    group = ','.join(values if source in ('FS-188','FS-189','FS-191') else ["'"+v+"'" for v in values])
     return path(source,{'$select':':id as source_row,'+','.join(FIELDS[source].split()),'$where':field+' in ('+group+')',
                         '$order':':id','$limit':limit,'$offset':offset})
 
@@ -51,6 +54,7 @@ def query(source,values,offset=0,limit=1000):
 def review(out):
     if os.environ.get('GITHUB_EVENT_NAME')!='pull_request' or 'AZURE_STORAGE_KEY' in os.environ:
         raise ValueError('public qualification only')
+    held=[]
     out.mkdir()
     for source in SOURCES:
         try:
@@ -62,20 +66,21 @@ def review(out):
             fields = FIELDS[source].split()
             assert set(fields)<={c['fieldName'] for c in view['fields']}
             field = KEY[source]
-            text = 'length('+field+')=7' if source not in ('FS-189','FS-191') else field+' > 1000000'
+            text = 'length('+field+')=7' if source not in ('FS-188','FS-189','FS-191') else field+' > 1000000'
             sample = json.loads(city.download(path(source,{'$select':field,'$where':text,'$limit':10}),10000))
-            values = [r[field] for r in sample if r[field].isdigit()]
+            values = [re.sub(r'\.0+$','',r[field]) for r in sample if re.fullmatch(r'[0-9]+(?:\.0+)?',r[field])]
+            if not values:
+                raise ValueError('No selectable numeric identity')
             rows = json.loads(city.download(query(source,values,0,20),200000))
-            assert rows and all(r[field] in values and r['source_row'] and set(r)<={'source_row',*fields} for r in rows)
+            assert rows and all(re.sub(r'\.0+$','',r[field]) in values and r['source_row'] and set(r)<={'source_row',*fields} for r in rows)
             print(source,'selected fields',len(fields),'validated records',len(rows))
         except Exception as e:
             print('Held',source,type(e).__name__,getattr(e,'code',None),str(e)[:100])
-            if source=='FS-188':
-                meta=json.loads(city.download('/api/views/'+SOURCES[source]+'.json',6000000))
-                print('Footprint metadata', {k:meta.get(k) for k in ('id','name','viewType','publicationStage',
-                      'publicationDate','assetType')},len(meta.get('columns',[])))
-            else:
-                raise
+            held.append(source)
+            if isinstance(e,HTTPError):
+                print('Endpoint feedback',e.read(240).decode(errors='replace'))
+    if held:
+        raise ValueError('Incomplete query coverage '+','.join(held))
 
 
 if __name__=='__main__':
