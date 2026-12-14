@@ -121,7 +121,7 @@ def subscript_profile(parents, found, subscripts):
                                  for (w,l),(base,sub) in sorted(grouped.items())}}
 
 
-def joined_coverage(parents, found, corroborated, label_states):
+def joined_coverage(parents, found, corroborated, label_states, *, strict_text=False):
     """Partition base cell coverage after three-way provider and period replay.
 
     Only aggregate state counts leave this function. Even an exact five-digit
@@ -135,8 +135,10 @@ def joined_coverage(parents, found, corroborated, label_states):
         for key in corroborated:
             gate = ("separate_wage_index_coordinate" if worksheet == "S300002" else
                     label_states.get((key, line), "no_base_label"))
-            require(gate in ("separate_wage_index_coordinate", "no_base_label", "blank_label",
-                             "other_or_unresolved", "multiple_labels", "standard_code_candidate"),
+            require(gate in (("standard_text_candidate", "unresolved_code_or_text", "multiple_labels",
+                              "no_base_label", "separate_wage_index_coordinate") if strict_text else
+                             ("separate_wage_index_coordinate", "no_base_label", "blank_label",
+                             "other_or_unresolved", "multiple_labels", "standard_code_candidate")),
                     "unknown label state")
             states = found[name].get(key)
             state = ("absent" if not states else "multiple_cells" if sum(states.values()) != 1
@@ -151,7 +153,7 @@ def joined_coverage(parents, found, corroborated, label_states):
             "unit_or_description_admission": False, "amounts_released": 0}
 
 
-def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=None):
+def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=None, descriptions=None):
     require(parent["key"] == PARENT and parent["kind"] == "publisher" and parent["source_sha256"] == SOURCE, "parent scope")
     parent_path = verified_db(root, parent)
     parent_digest = next(f["sha256"] for f in parent["files"] if f["path"] == "projection.sqlite3")
@@ -225,6 +227,9 @@ def profile(root, parent, shards, *, expected_rows, expected_reports, recovery=N
 
     if recovery is not None:
         result["period_and_code_coverage"] = joined_coverage(parents, found, *recovery)
+        if descriptions is not None:
+            result["period_code_and_text_coverage"] = joined_coverage(
+                parents, found, recovery[0], descriptions, strict_text=True)
         result["report_period_rechecked"] = True
     return result
 

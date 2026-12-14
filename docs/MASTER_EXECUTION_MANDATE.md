@@ -1,5 +1,13 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 14, 12:45 UTC — private financial browser qualification passed
+
+The owner dispatched [#650 qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49286153438) on `b03ec1736483eaea2c461ffabc594d0fa2b35d0b`. The ZIP digest, sole aggregate and reconstructed staging digest matched. All 12 checks passed at 390 and 1440 px. The 13,408 reports include 10,003 positive amounts and 3,405 missing amounts. The reservation closed. Do not repeat the dispatch, ingest or delivery. The private check grants no public access.
+
+[#676](https://github.com/JeremyHennessy/FacilitySignal/pull/676) integrated #665–#676. The merged tree on `4171e743cd98df2bf9d29e1d96a4cc89995cd0bb` matches the tested head. [Guarded production acceptance](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49287116767) remains in progress. Preserve #650 for recovery. Leave the original drafts as historical evidence. Hold main through independent live acceptance. Financial public admission and native delivery are separate on [#677](https://github.com/JeremyHennessy/FacilitySignal/pull/677).
+
+[#617](https://github.com/JeremyHennessy/FacilitySignal/pull/617) prepares an aggregate-only hospital comparison on trusted main. Reuse the existing extension database, hospital report index and seven verified private numeric shards. Read only the report headers and accounting descriptions from the pinned publisher ZIP. Keep code, description, fiscal-period, monetary scale and commercial use decisions separate. No expense or regulatory source hold is lifted by this diagnostic. Historical next actions below yield to newer evidence.
+
 ## December 14 UTC — one integrated candidate, with production reserved
 
 The [accepted live release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48865416757) is `b03ec1736483eaea2c461ffabc594d0fa2b35d0b`. The ordinary production dossier still routes a keyboard skip to an unavailable workspace. The combined fix is on [#676](https://github.com/JeremyHennessy/FacilitySignal/pull/676). Main and the existing hourly custodian retain the financial reservation.

@@ -905,5 +905,20 @@
     "interpretation": "Counts by exact report and line. Prefix plus nonempty description does not prove the description, amount, unit or applicable edits. Missing labels never establish zero cost. The 79 absent starts and 79 absent ends are field counts.",
     "recovery": "scripts.audit_hospital_alpha_recovery --profile-numeric requires --receipts, --archive, --restored and --extension. Compare the same parent index, selected PUF, three-way periods and seven pinned existing numeric shards once inside authorized storage. Joined coverage tests use fixtures only. Keep sublines, contract hours, wage-index amounts, base costs and adjusted totals separate.",
     "next": "Verify the private join and edition-specific accounting instructions, label, missingness, period, conflict, scale and source-use gates before admission. Do not infer a mechanical contract, property ownership, transaction or intent."
+  },
+  "private_replay_contract_20261214": {
+    "previously_verified_original": 49282002505,
+    "stage": "LOCAL_TESTS_ONLY_AWAITING_TRUSTED_MAIN",
+    "workflow": "hospital-profile-20261214.yml",
+    "reuses": "original three aggregate receipts, extension, parent index and seven numeric shards",
+    "additional_review": "CMS-2552-10 section 4013 lines 6–10 and section 4095 Table 5. Exact standard text candidates separately from five-digit prefixes. Normalize only case, spaces and ampersand. Other descriptions remain unresolved. Period-specific applicability, Table 6 and unit verification remain open.",
+    "sources": [
+      "https://www.cms.gov/files/document/r23p240i.pdf",
+      "https://www.cms.gov/Regulations-and-Guidance/Guidance/Transmittals/Downloads/R7P240s.pdf"
+    ],
+    "scope": "Aggregate coverage of selected Worksheet A and S-3 II coordinates, separate label, identity and period states and retained public-use measure availability. No raw labels, report identifiers or values released.",
+    "publisher_numeric_member_opened": false,
+    "azure_writes": 0,
+    "public_serving_allowed": false
   }
 }

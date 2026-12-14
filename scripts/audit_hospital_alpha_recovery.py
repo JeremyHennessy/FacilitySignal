@@ -147,6 +147,41 @@ def capacity_match(records, headers, fields, puf=None):
     return len(records)
 
 
+# CMS-2552-10 Table 5. A line number alone is insufficient. Compare only
+# complete base descriptions, ignoring case, spaces and & versus "and".
+STANDARD_TEXT = {"00600":"maintenance and repairs", "00700":"operation of plant",
+                 "00800":"laundry and linen service", "00900":"housekeeping", "01000":"dietary"}
+
+
+def label_text_state(line, raw):
+    if line not in STANDARD_TEXT or not raw.startswith(line) or "\n" in raw or "\r" in raw:
+        return "unresolved_code_or_text"
+    text = " ".join(raw[5:].lower().replace("&"," and ").split())
+    return "standard_text_candidate" if text == STANDARD_TEXT[line] else "unresolved_code_or_text"
+
+
+def measure_states(rows, ids):
+    from scripts.qualify_hospital_cost import MEASURES, number
+    states = {name: Counter() for name in MEASURES}
+    seen = set()
+    for key, raw in rows:
+        if key not in ids:
+            continue
+        require(key not in seen, "duplicate measure record")
+        seen.add(key)
+        values = json.loads(raw)
+        require(set(values) == set(MEASURES), "retained PUF measure schema")
+        for name, value in values.items():
+            if value is None:
+                state = "stored_null_unresolved"
+            else:
+                parsed, state = number(value)
+                require(parsed == value and state in ("zero", "positive", "negative"), "PUF literal")
+            states[name][state] += 1
+    require(seen == ids, "historical measure coverage")
+    return {k:dict(v) for k,v in states.items()}
+
+
 def note_label(states, row):
     report, sheet, line, col, raw = row
     if sheet != "A000000" or col != "00000" or line not in selector.STANDARD:
@@ -176,7 +211,7 @@ def recover(archive, restored, extension, parent, prior, directory, records, *, 
             require(list(headers) == [r[0] for r in index], "parent keys in exact RPT order")
         fields, counts = defaultdict(lambda: defaultdict(list)), Counter()
 
-        labels = {}
+        labels, descriptions = {}, {}
 
         def observed():
             for row in original.alpha_rows(z, "HOSP10_2024_alpha.csv"):
@@ -184,6 +219,10 @@ def recover(archive, restored, extension, parent, prior, directory, records, *, 
                 counts[row[0]] += 1
                 if profile_numeric:
                     note_label(labels, row)
+                    k = (row[0], row[2])
+                    if row[1] == "A000000" and row[3] == "00000" and row[2] in selector.STANDARD:
+                        descriptions[k] = ("multiple_labels" if k in descriptions else
+                                           label_text_state(row[2], row[4]))
                 name = selector.HEADER.get(tuple(row[1:4]))
                 if name:
                     fields[row[0]][name].append(row[4])
@@ -199,6 +238,10 @@ def recover(archive, restored, extension, parent, prior, directory, records, *, 
         with closing(sqlite3.connect(extension.resolve().as_uri()+"?mode=ro&immutable=1", uri=True)) as db:
             require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "extension integrity")
             rows = db.execute("SELECT report_key,ccn,state,begin_raw,end_raw FROM hospital_cost_report").fetchall()
+            if profile_numeric:
+                out["retained_puf_measure_states"] = measure_states(
+                    db.execute("SELECT report_key,measures_json FROM hospital_cost_report"),
+                    {r["report_key"] for r in records})
         puf = {key: tuple(values) for key, *values in rows}
         require(len(puf) == len(rows) == 6109, "PUF multiplicity")
         triple = three.assess({k: (v[0], v[2], v[3]) for k, v in headers.items()}, puf, fields, directory)
@@ -219,7 +262,8 @@ def recover(archive, restored, extension, parent, prior, directory, records, *, 
                     "inconsistent cost center prefix count")
         out["archive_profile"] = cells.profile(restored, parent, shards, expected_rows=TOTAL,
                                                expected_reports=6113,
-                                               recovery=({r["report_key"] for r in records}, labels))
+                                               recovery=({r["report_key"] for r in records}, labels),
+                                               descriptions=descriptions)
     out.update(status="PRIVATE_AGGREGATE_PROFILE_ONLY" if index is not None else
                "PUBLISHER_PROFILE_ONLY_PRIVATE_INDEX_REQUIRED", archive_sha256=SOURCE,
                alpha_member_replayed=True, index_replayed=index is not None,

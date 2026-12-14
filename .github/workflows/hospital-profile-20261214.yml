@@ -1,0 +1,91 @@
+name: FacilitySignal hospital accounting and fiscal coverage
+on:
+  pull_request:
+    paths:
+      - scripts/restore_hospital_profile.py
+      - scripts/seal_hospital_profile.py
+      - scripts/audit_hospital_alpha_recovery.py
+      - scripts/profile_hospital_property_cells.py
+      - .github/workflows/hospital-profile-20261214.yml
+  push:
+    branches: [main]
+    paths: [scripts/restore_hospital_profile.py]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facilitysignal-hcris-measure-crosswalk
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p 'test_*hospital*py'
+      - name: Verify the three immutable aggregate inputs without Azure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m scripts.check_hospital_receipts "$RUNNER_TEMP/receipts"
+  profile:
+    needs: test
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Confirm reviewed main and exact historical metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          python -m scripts.check_hospital_receipts "$RUNNER_TEMP/hospital-profile"
+      - name: Retrieve the pinned original for its omitted RPT and accounting descriptions
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP/hospital-profile"
+          curl --proto '=https' --silent --show-error --fail --max-time 240 \
+            --max-filesize 135705434 --output source.zip https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP
+          echo "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2  source.zip" | sha256sum --check
+      - name: Read the verified extension, parent and seven exact shards
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.restore_hospital_profile
+      - name: Compare period, description, code and cell coverage offline
+        run: |
+          set -euo pipefail
+          test -z "${AZURE_STORAGE_KEY:-}"
+          work="$RUNNER_TEMP/hospital-profile"
+          python -m scripts.audit_hospital_alpha_recovery --archive "$work/source.zip" --receipts "$work" \
+            --extension "$work/extension.sqlite3" --restored "$work/restored" --profile-numeric > "$work/profile.json"
+          python -m scripts.seal_hospital_profile "$work/profile.json" "$RUNNER_TEMP/hospital-profile-counts.json"
+      - name: Remove temporary inputs and intermediate results
+        if: always()
+        run: rm -rf -- "${RUNNER_TEMP:?}/hospital-profile"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: hospital-accounting-aggregate-only
+          path: ${{ runner.temp }}/hospital-profile-counts.json
+          if-no-files-found: error
+          retention-days: 30

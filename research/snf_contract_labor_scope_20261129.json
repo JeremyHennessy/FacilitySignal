@@ -800,5 +800,48 @@
     "azure_writes": 0,
     "new_source_admission": false,
     "next": "Reserve #650; exact inactive-public CI, independent visual comparison, guarded qualification-only promotion, trusted private dispatch and separate public admission. #664 held in draft; coordination 7629056394."
+  },
+  "actual_private_browser_20261214": {
+    "as_of": "2026-12-14 12:45 UTC",
+    "owner_dispatch": "SUCCEEDED_AND_INDEPENDENTLY_VERIFIED",
+    "reservation_closed": true,
+    "job": 151641248464,
+    "artifact": 16751352726,
+    "zip_sha256": "3d1efbd0edfe9b095838ea1390dabcd6dfd5023ba1e9dc2d6eba33ce7725cf45",
+    "aggregate_sha256": "d1167c8514d34eaafc4081064d8ebd2b529edcd687c3d8178d19e47ff378de61",
+    "receipt": {
+      "attempt": "1",
+      "azure_writes": 0,
+      "checks": [
+        "positive",
+        "missing",
+        "no_cohort",
+        "mismatched_report",
+        "disabled_without_pin",
+        "exact_historical_period",
+        "exact_return",
+        "individual_brief",
+        "combined_nursing_brief",
+        "mixed_brief",
+        "source_csv_parity",
+        "public_share_isolated_with_private_preview_pin"
+      ],
+      "commit": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+      "native_accepted": false,
+      "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+      "public_serving_allowed": false,
+      "publisher_downloads": 0,
+      "reports": 13408,
+      "run": "49286153438",
+      "staging_receipt_sha256": "f048ef0318fe084a5dafbe442ce7442da03f6c3d1110ae167d6f7a61253872ea",
+      "status": "PASS_PRIVATE_SCOPED_BROWSER",
+      "trusted_delivery_receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    "verification": "Exact single ZIP member, reconstructed staging digest and byte-for-byte expected aggregate.",
+    "public_admitted_to_this_release": false
   }
 }
