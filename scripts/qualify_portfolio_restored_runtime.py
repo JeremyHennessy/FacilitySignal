@@ -388,7 +388,12 @@ SNF_INACTIVE_ASSETS={"product/index.html":"363580be5e96b17c4959964c46be533df5775
 SNF_INACTIVE_TEST_BLOB=PORTABLE_TEST_BLOB
 
 
-# #676: exact public production seal; no private runtime or financial projection.
+# #676 coordinated release (#665–676): exact public production seal; no private runtime or financial projection.
+ASC_EVENT_ORACLE_BLOB="d7a6624ac503295916d7c3a9b5c922c589951f9b"
+ICF_REDUCED_ORACLE_BLOB="fee3e48f23cd007548c8ba4210546ac0b81186f7"
+DIALYSIS_DOSSIER_ORACLE_BLOB="cce5a0d715c7aec564dbc13e39b4f8ce4eeb2813"
+CMP_REFERENCE_ORACLE_BLOB="d23e08da606efa04a963eb08df442dc58a6df91d"
+COMMERCIAL_COVERAGE_ORACLE_BLOB="e648a4086cdc27075ca22eb5a12e1f3c0bc3f39b"
 DOSSIER_SKIP_BASE="b03ec1736483eaea2c461ffabc594d0fa2b35d0b"
 DOSSIER_SKIP_RUN="48865416757"
 DOSSIER_SKIP_MARKER="baf250ae8e5607ed2b240c1d4775e61d56ba2bfb20f7efce1aa9cbec49e48cf9"
@@ -403,10 +408,11 @@ DOSSIER_SKIP_BASE_ASSETS={
     "product/client.css":"be6f9d69d30b2964eeec32eab18b8c7d682ab0f323e60596331d1ac22a0414e1",
 }
 DOSSIER_SKIP_ASSETS={
-    "product/index.html":"a69de84545ce417015395b4d2466ec924b895412e645dad3b5ab3d1ee59010dd",
-    "product/product.js":"7c82c47cdf18c216a96c9f22d1e99a72ad79c2238ae94dba612d2701d57a6591",
+    "product/index.html":"ff815b54a29aab88a424c3673a5c71f6aa1c593465e665b91994ad174a2bd98c",
+    "product/product.js":"be6e325f3e883949a500b371e6269880f01f036d4ac732347fc48df953c131a2",
+    "product/client.css":"bdac91da2e1457f36ea904a0eac0b5496e556c9a09c8a2d9d1cb7e5245a50b40",
 }
-DOSSIER_SKIP_TEST_BLOB="7444f99114075aebda7b8ab328daf1a4bde5f344"
+DOSSIER_SKIP_TEST_BLOB="fc82212cce60495a3531c0be6616432280bd839a"
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False, hospital_notice=False, clia_exact_group=False, clia_registry_round_trip=False, clia_notice_bridge=False, clia_registry_notice_chronology=False, home_care_combined=False, portable=False, snf_financial_inactive=False, dossier_skip=False):
     # Independently measured exact retained artifact; candidate selects only one named baseline.
@@ -651,7 +657,7 @@ def main():
     p.add_argument("--snf-financial-inactive",action="store_true",help="Qualify financial code on exact #664 public runtime with no private projection")
     p.add_argument("--portable",action="store_true",help="Qualify the exact public shareable report over hosted #662")
     p.add_argument("--home-care-combined",action="store_true",help="Qualify the exact home-care combined report over hosted #663")
-    p.add_argument("--dossier-skip",action="store_true",help="Qualify keyboard navigation of the source-backed dossier against the exact public seal")
+    p.add_argument("--dossier-skip",action="store_true",help="Qualify combined facility research, exact exports and keyboard navigation against the exact public seal")
     args=p.parse_args()
     require(sum((args.dossier_skip,args.snf_financial_inactive,args.portable,args.home_care_combined,args.clia_registry_notice_chronology,args.clia_notice_bridge,args.clia_registry_round_trip,args.clia_exact_group,args.hospital_notice,args.home_care_brief,args.saved_notice_review,args.home_survey_registry,args.saved_survey_comparison,args.opo_bookmarks,args.opo_exact_survey,args.cah_exact_survey,args.hospice_exact_survey,args.hha_exact_survey,args.public_notice_row,args.hospital_hpt_brief,args.hospital_survey_keys,args.hospital_evidence_brief,args.mixed_provider_report,args.combined_nursing_report,args.nursing_brief_cycle1,args.nursing_brief,args.regulatory_handoff,args.saved_nursing_dates,args.organization_dates,args.nursing_chronology,args.hospital_timeline,args.nursing_bookmarks,args.nursing_severity,args.nursing_comparison,args.nursing_same_tag,args.nursing_date_links,args.nursing_date_default,args.hha_pinned_retry,args.asc_bounded,args.portfolio_enforcement))<=1, "one exact candidate profile")
     clia_notice_suite=args.dossier_skip or args.clia_notice_bridge or args.clia_registry_notice_chronology or args.home_care_combined or args.portable or args.snf_financial_inactive
@@ -672,6 +678,8 @@ def main():
         before=inventory(root)
         require(len(before)==3762,"exact sealed inventory")
         require(all(before[k]["sha256"]==v for k,v in (DOSSIER_SKIP_BASE_ASSETS if args.dossier_skip else SNF_INACTIVE_BASE_ASSETS if args.snf_financial_inactive else PORTABLE_BASE_ASSETS if args.portable else HOME_COMBINED_BASE_ASSETS if args.home_care_combined else CLIA_CHRON_BASE_ASSETS if args.clia_registry_notice_chronology else CLIA_NOTICE_BASE_ASSETS if args.clia_notice_bridge else CLIA_ROUND_BASE_ASSETS if args.clia_registry_round_trip else CLIA_GROUP_BASE_ASSETS if args.clia_exact_group else HOSPITAL_NOTICE_BASE_ASSETS if args.hospital_notice else HOME_CARE_BRIEF_BASE_ASSETS if args.home_care_brief else SAVED_NOTICE_REVIEW_BASE_ASSETS if args.saved_notice_review else HOME_SURVEY_REGISTRY_BASE_ASSETS if args.home_survey_registry else SAVED_SURVEY_BASE_ASSETS if args.saved_survey_comparison else OPO_BOOKMARKS_BASE_ASSETS if args.opo_bookmarks else OPO_EXACT_BASE_ASSETS if args.opo_exact_survey else CAH_EXACT_BASE_ASSETS if args.cah_exact_survey else HHA_EXACT_SURVEY_ASSETS if args.hospice_exact_survey else PUBLIC_NOTICE_ROW_ASSETS if args.hha_exact_survey else HOSPITAL_HPT_BRIEF_ASSETS if args.public_notice_row else HOSPITAL_SURVEY_KEYS_ASSETS if args.hospital_hpt_brief else HOSPITAL_EVIDENCE_BRIEF_ASSETS if args.hospital_survey_keys else MIXED_PROVIDER_REPORT_ASSETS if args.hospital_evidence_brief else {**NURSING_DATE_DEFAULT_ASSETS,**SAVED_NURSING_DATES_ASSETS} if handoff_or_brief else {**NURSING_DATE_DEFAULT_ASSETS,**ORGANIZATION_DATES_ASSETS} if args.saved_nursing_dates else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_CHRONOLOGY_ASSETS} if args.organization_dates else {**NURSING_DATE_DEFAULT_ASSETS,**HOSPITAL_TIMELINE_ASSETS} if args.nursing_chronology else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_BOOKMARKS_ASSETS} if args.hospital_timeline else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_SEVERITY_ASSETS} if args.nursing_bookmarks else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_COMPARISON_ASSETS} if args.nursing_severity else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS} if args.nursing_same_tag else {**NURSING_DATE_DEFAULT_ASSETS,**NURSING_DATE_LINKS_ASSETS,**NURSING_SAME_TAG_ASSETS} if args.nursing_comparison else NURSING_DATE_DEFAULT_ASSETS if args.nursing_date_links else BASE_ASSETS).items()),"exact deployed base assets")
+        if args.dossier_skip:
+            commercial_baseline_bytes=(root/"product/product.js").read_bytes()
         for name,pin in assets.items():
             raw=(ROOT/name).read_bytes()
             require(digest(raw)==pin,"exact qualified candidate asset")
@@ -886,6 +894,67 @@ def main():
                                     check=True,capture_output=True,text=True)
                 require(unit.stdout.startswith("PASS: exact pointer"),"exact browser-local OPO storage contract")
                 receipt["opo_bookmark_storage_contract"]=unit.stdout.strip()
+            if args.dossier_skip:
+                require(not (root/"web/hcris-financial").exists() and not (root/"product/hcris-financial").exists(),
+                        "public-only combined runtime")
+                subprocess.run(["node",str(ROOT/"research/portable_evidence_brief_return_20261211.mjs")],cwd=ROOT,check=True)
+                for test in ("test_hpt_exact_action_national_20261211.py","test_cmp_notice_exact_hpt_20261211.py"):
+                    run=subprocess.run([sys.executable,str(ROOT/"research"/test),str(args.sealed.resolve()),str(root/"product/product.js")],
+                                       cwd=root,check=True,capture_output=True,text=True)
+                    receipt[test]=json.loads(run.stdout)
+                oracle=ROOT/"research/verify_asc_survey_event_20261211.mjs"
+                body=oracle.read_bytes()
+                require(hashlib.sha1(("blob "+str(len(body))+"\0").encode()+body).hexdigest()==ASC_EVENT_ORACLE_BLOB,
+                        "exact ASC candidate source selector and export oracle")
+                suite=subprocess.run(["node",str(oracle),str(root/"product/product.js"),
+                                      str(root/"web/cms-qcor-extension")],
+                                     cwd=root,check=True,capture_output=True,text=True)
+                scope=json.loads(suite.stdout)
+                require(scope=={"files":32,"ids":4482,"obs":61443,"groups":13755,"refs":13755,"largest":67,
+                               "neg":27525,"crossId":4,"renderCsv":"pass"},
+                        "exact ASC edition, all existing bookmarks and no-substitution controls")
+                receipt["asc_exact_source_contract"]=scope
+                oracle=ROOT/"scripts/verify_icf_reduced_exact_reported_survey.mjs"
+                body=oracle.read_bytes()
+                require(hashlib.sha1(("blob "+str(len(body))+"\0").encode()+body).hexdigest()==ICF_REDUCED_ORACLE_BLOB,
+                        "exact ICF-IID source and export oracle")
+                source=subprocess.run(["node",str(oracle),str(root)],cwd=root,check=True,capture_output=True,text=True)
+                scope=json.loads(source.stdout)
+                require(scope=={"sources":["FS-031"],"providers":6239,"counted":385312,"exactGroups":113034,
+                                "memoRows":143667,"refusals":226076,"rowsAdmitted":0},
+                        "reduced ICF-IID source groups, accessibility and exact export contract")
+                receipt["icf_reduced_source_oracle"]=scope
+                oracle=ROOT/"research/verify-exact-dialysis-dossier-export.mjs"
+                body=oracle.read_bytes()
+                require(hashlib.sha1(("blob "+str(len(body))+"\0").encode()+body).hexdigest()==DIALYSIS_DOSSIER_ORACLE_BLOB,
+                        "exact national dialysis source/export oracle")
+                source=json.loads(subprocess.check_output(["node",str(oracle),str(root)],cwd=root,text=True))
+                require([source[k] for k in ("providers","fieldRows","linked","unlinked","pdUnavailable","identityRefusals","cardActions")]
+                        ==[7471,37355,2194,5277,3,4,4],"exact dialysis source, qualified identities and optional-source states")
+                receipt["dialysis_source_oracle"]=source
+                oracle=ROOT/"research/verify-cmp-exact-reference-20261213.mjs"
+                body=oracle.read_bytes()
+                require(hashlib.sha1(("blob "+str(len(body))+"\0").encode()+body).hexdigest()==CMP_REFERENCE_ORACLE_BLOB,
+                        "exact CMP candidate source selector and export oracle")
+                suite=subprocess.run(["node",str(oracle)],cwd=root,check=True,capture_output=True,text=True)
+                scope=json.loads(suite.stdout)
+                require(scope=={"accepted":29,"inspected":29,"refusals":145,"sourceRows":28,
+                               "source":"0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6"},
+                        "exact CMP edition, all references, one-row exports and refusal controls")
+                receipt["cmp_exact_source_contract"]=scope
+                oracle=ROOT/"research/verify-commercial-criterion-coverage-20261213.mjs"
+                body=oracle.read_bytes()
+                require(hashlib.sha1(("blob "+str(len(body))+"\0").encode()+body).hexdigest()==COMMERCIAL_COVERAGE_ORACLE_BLOB,
+                        "exact commercial evidence source and export oracle")
+                with tempfile.TemporaryDirectory(prefix="public-criterion-comparator-") as refdir:
+                    commercial_baseline=Path(refdir)/"accepted-product.js"
+                    commercial_baseline.write_bytes(commercial_baseline_bytes)
+                    suite=subprocess.run(["node",str(oracle),str(root),str(commercial_baseline),str(root/"product/product.js")],
+                                         cwd=root,check=True,capture_output=True,text=True)
+                coverage=json.loads(suite.stdout)
+                require(coverage=={"passed":13,"unchangedCsvAndCohort":13,"pinnedRequests":12,"emptyJurisdictionStates":4,"preservedJurisdictionTables":9,"nationalExpected":{"dialysis-water":[6959,512,0],"fire-protection":[12177,2506,3],"hospital-emergency":[4501,934,0],"community-health":[10208,34,2167]},"nursingZero":["AK","025039"],"nursingUnknown":["MD","215373"],"hhaUnknown":["AK","027306"]},
+                        "exact admitted source classes, unchanged cohort and CSV bytes")
+                receipt["commercial_criterion_source_contract"]=coverage
             subprocess.run([sys.executable,str(scripts/"test_greenfield_product.py")],cwd=root,check=True)
             report=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"greenfield-product-evidence/report.json"
             raw=report.read_bytes();result=json.loads(raw)
@@ -1159,7 +1228,7 @@ def main():
                                 "visible CLIA notice-to-survey and no-match evidence")
                         frames[name]=digest(pixels)
                 receipt["clia_notice_bridge_browser_evidence"]={"checks":checks,"screenshots":frames}
-            if args.clia_registry_notice_chronology or args.home_care_combined or args.portable or args.snf_financial_inactive:
+            if args.dossier_skip or args.clia_registry_notice_chronology or args.home_care_combined or args.portable or args.snf_financial_inactive:
                 history={"same_date_rows":[239,240],"different_date_rows":[22,128],"no_survey_notice":132,
                          "no_notice_registry_ordinal":11988,"exact_csv_all_fields":True,"wrong_ordinal_refused":True,
                          "independent_notice_failure":True,"history_and_reload":True}
@@ -1173,7 +1242,7 @@ def main():
                         require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"visible CLIA registry history evidence")
                         frames[name]=digest(pixels)
                 receipt["clia_registry_notice_chronology_browser_evidence"]={"checks":checks,"screenshots":frames}
-            if args.home_care_combined or args.portable or args.snf_financial_inactive:
+            if args.dossier_skip or args.home_care_combined or args.portable or args.snf_financial_inactive:
                 captures={}
                 for width in (390,1440):
                     name=f"{width}-combined-home-care-facility-evidence-report.png"
@@ -1181,7 +1250,7 @@ def main():
                     require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"visible exact combined home-care evidence")
                     captures[name]=digest(pixels)
                 receipt["combined_home_care_browser_evidence"]=captures
-            if args.portable or args.snf_financial_inactive:
+            if args.dossier_skip or args.portable or args.snf_financial_inactive:
                 captures={}
                 for width in (390,1440):
                     name=f"{width}-portable-public-facility-evidence-report.png"
@@ -1202,6 +1271,171 @@ def main():
                             "actual keyboard-focused dossier capture")
                     captures[name]=digest(pixels)
                 receipt["dossier_skip_browser_evidence"]={"checks":checks,"screenshots":captures}
+            if args.dossier_skip:
+                require(result["hpt_exact_checks"]==[{"width":w,"notice_exact_links":17,"notice_original_no_match":12,
+                        "notice_history_roundtrip":True,"brief_exact_row":9158,"exact_csv_rows":1,"unchanged_broad_case_count":3,
+                        "timeline_exact_link":True,"wrong_link_no_broad_fallback":3} for w in result["widths"]],
+                        "exact HPT and notice links across seven widths")
+                receipt["hpt_exact_browser_evidence"]=result["hpt_exact_checks"]
+                checks=result["asc_event_checks"]
+                widths=[390,768,1024,1440,1920,2560,3440]
+                scope={"exact_rows":5,"same_date_sibling_rows":7,"broad_rows":16,"exact_csv":True,
+                       "invalid_ref_controls":4,"source_only":True,"history_and_reload":True}
+                require(checks==[{"width":w,**scope} for w in widths],
+                        "exact ASC evidence, export, sibling separation and refusal at seven widths")
+                screenshots={}
+                for w in widths:
+                    name=f"{w}-extension-asc-exact-survey-event.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),
+                            "actual ASC capture")
+                    screenshots[name]=digest(pixels)
+                receipt["asc_exact_browser_evidence"]={"checks":checks,"screenshots":screenshots}
+                require(not (root/"web/hcris-financial").exists(),"financial payload remains absent")
+                captures={}
+                for width in (390,768,1024,1440,1920,2560,3440):
+                    name=f"{width}-organization-legal-notice-cohort.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"exact organization notice browser journey")
+                    captures[name]=digest(pixels)
+                for width in (390,1440):
+                    for state in ("OH","FL"):
+                        name=f"{width}-organization-legal-notice-multi-{state}.png"
+                        pixels=(report.parent/name).read_bytes()
+                        require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"exact multirecord organization notice browser journey")
+                        captures[name]=digest(pixels)
+                for width in (390,768):
+                    name=f"{width}-organization-notice-readable-member.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"phone/tablet organization member evidence is readable")
+                    captures[name]=digest(pixels)
+                receipt["organization_legal_notice_browser_evidence"]=captures
+                require(not (root/"web/hcris-financial").exists(),"financial payload remains absent")
+                captures={}
+                for width in (390,768,1024,1440,1920,2560,3440):
+                    name=f"{width}-emtala-exact-event.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"exact EMTALA exact event browser journey")
+                    captures[name]=digest(pixels)
+                checks=result["emtala_checks"]
+                widths=(390,768,1024,1440,1920,2560,3440)
+                require(tuple(c["width"] for c in checks)==widths and all(
+                    c["narrow_finding_cards"] is (c["width"]<=800) and c["csv_parity"] is True for c in checks
+                ),"exact EMTALA event cards and unchanged verified exports at seven widths")
+                for width in (390,768):
+                    name=f"{width}-emtala-exact-readable-finding.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"visible source tags and evidence on narrow EMTALA view")
+                    captures[name]=digest(pixels)
+                receipt["emtala_exact_event_browser_evidence"]=captures
+                require(not (root/"web/hcris-financial").exists(),"financial payload remains absent")
+                captures={}
+                checks=result["cah_checks"]
+                widths=(390,768,1024,1440,1920,2560,3440)
+                require(tuple(q["width"] for q in checks)==widths,"exact seven-width CAH coverage")
+                for check in checks:
+                    width=check["width"]
+                    h=check["earlier_match_history"]
+                    v=h["widths"]
+                    require(h["anchor"]=="T30011" and h["source_ordinals"]==[740,751,767]
+                            and h["distinct_prior_events"]==["STNE11","93JH11","QAEB11"]
+                            and h["exact_csv_and_keyboard_back"] and 0<v["inner"]<=width
+                            and v["page"]<=width+1 and (width!=390 or v["content"]>v["inner"]),
+                            "original CAH history CSV, navigation and independently restrained table")
+                    name=f"{width}-cah-earlier-tag-history.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"visible earlier CAH tag history")
+                    captures[name]=digest(pixels)
+                receipt["cah_earlier_tag_history_browser_evidence"]={"checks":checks,"screenshots":captures}
+                require(not (root/"web/hcris-financial").exists(),"financial payload remains absent")
+                captures={}
+                checks=result["opo_timeline_checks"]
+                widths=(390,768,1024,1440,1920,2560,3440)
+                require(tuple(q["width"] for q in checks)==widths,"exact seven-width OPO timeline coverage")
+                for check in checks:
+                    width=check["width"]
+                    require(check["rows"]==917 and check["groups"]==4
+                            and check["csv_parity"] is True
+                            and check["exact_back_forward_reload"] is True
+                            and check["closure_refusals"]==3
+                            and check["narrow_timeline_fits"] is (True if width<=800 else None)
+                            and check["phone_count_labels_visible"] is (True if width<=540 else None),
+                            "exact OPO timeline records, source CSV, visible links and counts, keyboard history")
+                    # Exact same-width inspection is still required before release.
+                    name=f"{width}-opo-exact-timeline.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"visible exact OPO survey timeline")
+                    captures[name]=digest(pixels)
+                receipt["opo_survey_timeline_browser_evidence"]={"checks":checks,"screenshots":captures}
+                require(not (root/"web/hcris-financial").exists(),"financial payload remains absent")
+                widths=[390,768,1024,1440,1920,2560,3440]
+                checks=[x for x in result["extension_qcor_checks"] if x["source_id"]=="FS-031"]
+                require([x["width"] for x in checks]==widths and all(
+                    x["csv_parity"] is True and x["source_state_not_inferred"] is True
+                    and x["exact_group_checked"] is True
+                    and x["exact_group_visible_columns"]==(2 if x["width"]<=550 else 4)
+                    and x["exact_group_mobile_no_scroll"] is (x["width"]<=550) for x in checks),
+                    "exact FS-031 groups, source order, retained CSV, navigation and refusals across all widths")
+                captures={}
+                for width in (390,1440):
+                    name=f"{width}-icf-reduced-exact-group.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"visible exact reported FS-031 group")
+                    captures[name]=digest(pixels)
+                receipt["icf_reduced_exact_group_browser_evidence"]={"checks":checks,"screenshots":captures}
+                require(not (root/"web/hcris-financial").exists(),"financial payload remains absent")
+                checks=result["dialysis_exact_dossier_checks"]
+                require([c["width"] for c in checks]==[390,768,1024,1440,1920,2560,3440] and all(
+                    c["provider"]==["dialysis","AL","012306"] and c["exact_csv_rows"]==5
+                    and c["directory_and_source_hashes"] is True and c["partial_pd_failure"] is True
+                    and c["base_pack_refused"] is (True if c["width"] in (390,1440) else None) for c in checks
+                ),"exact restored dialysis CSV at seven widths and fail-closed source paths")
+                frames={}
+                for width in (390,1440):
+                    name=f"{width}-dialysis-dossier-evidence-export.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),"restored dialysis evidence screenshot")
+                    frames[name]=digest(pixels)
+                receipt["dialysis_exact_dossier_browser_evidence"]={"checks":checks,"screenshots":frames}
+                checks=result["cmp_checks"]
+                widths=[390,768,1024,1440,1920,2560,3440]
+                scope={"source_index_rows":28,"action_references":29,"csv_parity":True,"candidate_dossier":True,
+                       "unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,
+                       "exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True}
+                require(checks==[{"width":w,**scope} for w in widths],
+                        "exact CMP references, CSV, sibling isolation and refusal at seven widths")
+                screenshots={}
+                for w in widths:
+                    name=f"{w}-cmp-notice-exact-reference-28-2.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),
+                            "actual CMP capture")
+                    screenshots[name]=digest(pixels)
+                receipt["cmp_exact_browser_evidence"]={"checks":checks,"screenshots":screenshots}
+                checks=result["commercial_criterion_checks"]
+                widths=[390,768,1024,1440,1920,2560,3440]
+                nursing=json.loads((root/"web/public-directory/nursing.json").read_bytes())["records"]
+                fire=json.loads((root/"web/nursing-cycle1-fire-summary.json").read_bytes())["records"]
+                arizona=[fire[r["ccn"]] for r in nursing if r["state"]=="AZ"]
+                dialysis=json.loads((root/"web/institutional-evidence.json").read_bytes())["sources"]["dialysis"]
+                ix=dialysis["fields"].index("in_center_hemodialysis")+2
+                scope={"az_fire_matched":sum(v is not None and v>0 for v in arizona),
+                       "az_fire_reported_zero":sum(v==0 for v in arizona),
+                       "az_fire_missing":sum(v is None for v in arizona),
+                       "az_dialysis_export_rows":sum(x[1]=="AZ" and x[ix]=="reported_yes" for x in dialysis["records"]),
+                       "catalog":"tbry-pc2d","catalog_edition":"2026-10-28","processing_date":"2026-10-01"}
+                require(checks==[{"width":w,**scope,"distinct_reported_zero_missing_and_dash":w in (390,1440),
+                                 "history_and_unavailable_export":w in (390,1440),
+                                 "zero_result_jurisdiction_note":w in (390,1440)} for w in widths],
+                        "commercial evidence coverage and exports at seven widths")
+                captures={}
+                for w in (390,1440):
+                    name=f"{w}-commercial-criterion-missing.png"
+                    pixels=(report.parent/name).read_bytes()
+                    require(len(pixels)>100 and pixels.startswith(bytes.fromhex("89504e470d0a1a0a")),
+                            "actual commercial coverage capture")
+                    captures[name]=digest(pixels)
+                receipt["commercial_criterion_browser_evidence"]={"checks":checks,"screenshots":captures}
             if args.dossier_skip or args.snf_financial_inactive:
                 require(not (root/"web/hcris-financial").exists(),"financial payload remains absent")
                 receipt["financial_public_projection_present"]=False
