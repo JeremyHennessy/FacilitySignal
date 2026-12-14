@@ -16,9 +16,9 @@ RUN = "49388721498"
 ARCHIVE = "328ac7657e6dd9c619b17554454438d3cc94f782873aeaf69782f91193ab3320"
 FILES = "bafdbe28e5ab8cb8a9a30fc2ee665ce5f6166ca1a40b9625214ff58d8e901a4a"
 OVERLAYS = {
-    "product/product.css": "76f6799e84f35b7af6b77f04e5c1cf0803f7d1a687957840cea672a8434df0fc",
+    "product/client.css": "309870812c34862708cc03db0de4e4d71535906d0de9ad4fd1ace542a54dd05b",
     "product/product.js": "61d2a088713c6b0f1e3c5f69806df2712ef599f44683ec639f490cc0136f5de1",
-    "product/index.html": "68d43ffec2f6c9f48eb3b6d3a7e5de8e639a72de1a25c20a36ccb409d333afa6",
+    "product/index.html": "1904d2b3f53eb0e7738b8bf930c00a3fae8f228b3ce83fdb28a2f6867efd20de",
 }
 SUITES = {
     "scripts/check_water_evidence.py": "7b5500da0d69965dac4c2c7e50ad3a3a1b69956d237fdb76cf44afaeb77a4922",

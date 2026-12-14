@@ -40,10 +40,3 @@ main{max-width:none;margin:auto;padding:clamp(20px,3.6vw,48px);min-height:70vh;d
   .clinical-row-details,.clinical-row-details>section{padding:10px}
   .clinical-row-details>section>.facts{grid-template-columns:minmax(0,1fr)}
 }
-
-/* Limit wrapping to the new water evidence controls and source records. */
-.water-form .filterbar{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
-.water-form label,.water-form select{min-width:0}
-.water-record{margin-top:.85rem;border-top:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}
-.water-record summary{cursor:pointer;color:var(--accent);font-weight:650}
-.water-record .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}

@@ -119,3 +119,10 @@
  .icf-exact-rows .table-scroll tr>:is(th,td):nth-child(2),
  .icf-exact-rows .table-scroll tr>:is(th,td):nth-child(3){display:none}
 }
+
+/* Limit wrapping to the new water evidence controls and source records. */
+.water-form .filterbar{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.water-form label,.water-form select{min-width:0}
+.water-record{margin-top:.85rem;border-top:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}
+.water-record summary{cursor:pointer;color:var(--accent);font-weight:650}
+.water-record .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
