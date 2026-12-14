@@ -14,7 +14,12 @@ const js=readFileSync(productPath,'utf8'),core=js.slice(js.indexOf('function emt
 const date=js.split('\n').find(x=>x.startsWith('function fiscalDate('));
 const need=(c,m)=>{if(!c)throw Error(m)};
 const route=(v,p)=>'#'+v+'?'+new URLSearchParams(p);
-const node=(tag,cls,s)=>({tag,cls,s,children:[],dataset:{},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a}});
+const node=(tag,cls,s)=>({tag,cls,s,children:[],dataset:{},attributes:{},
+ append(...a){this.children.push(...a.flat().filter(x=>x!==undefined&&x!==null))},
+ replaceChildren(...a){this.children=[];this.append(...a)},
+ setAttribute(k,v){this.attributes[k]=String(v)},
+ getAttribute(k){return this.attributes[k]??null}
+});
 const add=(n,...a)=>(n.append(...a),n);
 const link=(label,href)=>({tag:'a',label,href});
 const button=(label,run)=>({tag:'button',label,run});
@@ -24,7 +29,22 @@ const src=Function('need','emtalaSource','emtalaFields','emtalaLabels','route','
 let out;
 const fields=manifest.source.fields;
 const api=src(need,ed,fields,fields,route,node,add,link,button,()=>node('div'),table,rows=>({rows}),link,(v)=>v,String,(name,rows)=>{out={name,rows}});
-let providers=0,groups=0,rows=0,fieldsCompared=0,rejections=0,renderCases=0;
+let providers=0,groups=0,rows=0,fieldsCompared=0,rejections=0,renderCases=0,mobileCases=0;
+function verifyMobile(ui,group){
+ const list=ui.children.find(t=>t.id==='emtala-exact-event-mobile');
+ assert.equal(list?.tag,'ul');
+ assert.equal(list.getAttribute('aria-label'),'Exact retained EMTALA finding rows');
+ assert.equal(list.children.length,group.length);
+ for(let i=0;i<group.length;i++){
+  const item=list.children[i],r=group[i],shown=x=>x===null||x===''?'Not reported':String(x);
+  assert.equal(item.tag,'li');
+  assert.equal(item.children[0].s,'Tag '+shown(r[4]));
+  assert.equal(item.children[1].s,shown(r[5]));
+  assert.deepEqual(item.children[2].rows,[['Source row',shown(r[0])],['Survey type',shown(r[3])],['Tag type',shown(r[6])],['Row kind',shown(r[7])],['Reported subtype',shown(r[8])]]);
+ }
+ mobileCases++;
+}
+
 const reused=new Map();let sourceOnly=0, ambiguous=0;
 for(const [bucket,pin] of Object.entries(manifest.shards)){
  const data=pinned('shards/'+bucket+'.json',pin.sha256,pin.bytes);
@@ -46,6 +66,7 @@ for(const [bucket,pin] of Object.entries(manifest.shards)){
    if((ccn==="021303"&&q.event==="7DUE11")||(ccn==="192010"&&q.event==="4T9B11")){
     const ui=node("section");api.renderEmtalaExactEvent(ui,q,record,manifest);
     assert.equal(ui.dataset.ready,"exact-event");
+    verifyMobile(ui,group);
     const controls=ui.children.flatMap(x=>x.children||[]);
     assert(controls.some(x=>x.tag==="button"&&x.label==="Export exact EMTALA event (CSV)"));
     assert(!controls.some(x=>x.tag==="a"&&x.label.startsWith("Open ")));
@@ -68,6 +89,7 @@ for(const [bucket,pin] of Object.entries(manifest.shards)){
     assert.deepEqual(group.map(r=>r[0]),[1242,1243,1244,1245,1246]);
     const ui=node('section');api.renderEmtalaExactEvent(ui,q,record,manifest);
     assert.equal(ui.dataset.ready,'exact-event');
+    verifyMobile(ui,group);
     const exportBtn=ui.children.flatMap(c=>c.children||[]).find(x=>x.tag==='button');exportBtn.run();
     assert.equal(out.rows.length,6);assert.equal(out.name,'facilitysignal-emtala-event-CA-050390-YUE411-2025-05-30.csv');
     assert.equal(ui.children.find(t=>t.id==='emtala-exact-event-findings').rows.length,5);
@@ -80,7 +102,7 @@ for(const [bucket,pin] of Object.entries(manifest.shards)){
  assert.equal(count,pin.rows);
 }
 assert.equal(rows,11772);assert.equal(groups,4822);assert.equal(providers,2665);
-assert.equal(renderCases,2);
+assert.equal(renderCases,2);assert.equal(mobileCases,3);
 assert.equal(sourceOnly,1);assert.equal(ambiguous,1);
 const ca=reused.get("CA/050492"),ne=reused.get("NE/280032");
 assert.deepEqual(ca.ordinals,[1352,1353]);assert.deepEqual(ne.ordinals,[6492,6493,6494,6495]);
@@ -88,4 +110,4 @@ assert.deepEqual(api.emtalaExactRows(ca.record,{...ca.q,date:ne.q.date}),[]);
 assert.deepEqual(api.emtalaExactRows(ne.record,{...ne.q,date:ca.q.date}),[]);rejections+=2;
 
 assert.equal(api.emtalaExactQuery(new URLSearchParams('state=CA&ccn=050390')),null);
-console.log(JSON.stringify({providers,groups,rows,fieldsCompared,rejections,renderCases,sourceOnly,ambiguous}));
+console.log(JSON.stringify({providers,groups,rows,fieldsCompared,rejections,renderCases,mobileCases,sourceOnly,ambiguous}));
