@@ -5098,5 +5098,61 @@
     "publisher_downloads": 0,
     "public_promotion": false,
     "next": "Keep reserved financial main; after financial release qualify native RHC exact event navigation and CSV with repeated memo/nonmemo, same-date separate events and no inferred directory or richer associations. Cross-batch ordinal uniqueness remains an outstanding independent check."
+  },
+  "rhc_reduced_cross_shard_ordinal_partition_replay_20261213": {
+    "as_of": "2026-12-13 Halifax / 2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "prior_register_commit": "25303e84856efa4a12251b525744b5097114b186",
+    "stage": "ADMITTED_REDUCED_RHC_PROVIDER_PARTITION_VERIFIED_ORDINAL_COMPLEMENT_FINGERPRINT_MATCH_NATIVE_PENDING",
+    "source_id": "FS-026",
+    "source_sha256": "6bc5ea259da6149770068d823f8223704e05e6505032d7b0528aa98bc3a66fc1",
+    "manifest_git_blob": "1b675d27417c7d90e7204d4522b886b0dff9ff3b",
+    "builder": "scripts/build_cms_qcor_extension_regulatory.py",
+    "method": "Read the 32 immutable Git blobs pinned by prior event-grain receipt, check source hash metadata, bucket, byte lengths, provider/row counts against exact main manifest. For each provider verify builder partition sum of character codes modulo 32. Within each 16-shard batch require integer ordinal in [2,16482] and unique. For ascending ordinal positions 2..16482, fingerprint the complement of first batch and membership of second batch via h=(h*base+bit)%mod, initial zero; use bases 257 and 263 and moduli 2^127-1 and 2^107-1 respectively. Compare both fingerprints and population counts. Prior byte-level SHA256 receipt reused; no raw keys retained.",
+    "batches": [
+      {
+        "shards": "00-15",
+        "rows": 4785,
+        "distinct_ordinals": 4785,
+        "providers": 963,
+        "errors": 0
+      },
+      {
+        "shards": "16-31",
+        "rows": 11696,
+        "distinct_ordinals": 11696,
+        "providers": 2321,
+        "errors": 0
+      }
+    ],
+    "totals": {
+      "rows": 16481,
+      "provider_keys": 3284,
+      "partition_errors": 0,
+      "within_batch_ordinal_duplicates": 0,
+      "ordinal_range": [
+        2,
+        16482
+      ],
+      "complement_count": 11696,
+      "complement_and_membership_fingerprint": [
+        "14315083490712066842654818718550772740",
+        "132157283041545055964926415527313"
+      ],
+      "both_fingerprints_match": true
+    },
+    "interpretation": "Deterministic provider partition check establishes no provider key spans shards (given parsed object keys). Ordinal membership fingerprints and exact counts provide strong evidence of full contiguous coverage, not a mathematically exact cross-batch set comparison; no absolute global ordinal uniqueness claim. Native exact event/CSV acceptance remains pending, richer private fields and authority held.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs_returned": 0,
+      "main_move": false
+    },
+    "held_observations": 476550,
+    "new_public_admitted_observations": 0,
+    "azure_writes": 0,
+    "publisher_downloads": 0,
+    "public_promotion": false,
+    "next": "Hold financial main. For strict exact ordinal proof compare both bitsets in a single authorized local execution, then qualify native RHC event/export on eligible accepted baseline; no repeat of already qualified payload checks."
   }
 }
