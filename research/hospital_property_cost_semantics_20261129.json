@@ -292,5 +292,55 @@
     },
     "azure_writes": 0,
     "publisher_data_downloads": 0
+  },
+  "hospital_property_subscript_integrated_test_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "OFFLINE_FULL_PROFILE_SYNTHETIC_TEST_PASS_ACTUAL_ARCHIVE_PENDING",
+    "tested_commit": "58c83d978469db0e90f1dd181974042deb1d852d",
+    "exact_git_blobs": {
+      "scripts/profile_hospital_property_cells.py": "2f6b22a30e62b9c0ecf7c7551ad969336b1d125a",
+      "tests/test_profile_hospital_property_cells.py": "e32df0028a418eb6f89139bcccc1adcf561224ff"
+    },
+    "replay": {
+      "environment": "Python 3.13.5, local isolated SQLite synthetic databases; Git hash-object independently matched both retrieved repository blobs byte-for-byte",
+      "command": "python -m unittest discover -s tests -p test_profile_hospital_property_cells.py -v",
+      "result": "PASS",
+      "tests": 6,
+      "failed": 0,
+      "test_names": [
+        "test_accounting_gate",
+        "test_candidate_subscript_full_profile",
+        "test_checksum_failure",
+        "test_dispositions_and_privacy",
+        "test_incomplete_shard_set",
+        "test_numeric_states"
+      ],
+      "scope": "Full profile function executed on pinned synthetic parent and two shards; tests cover 29 exact base measures, eight candidate line groups, candidate coordinate selection, missing/zero/negative/blank/multiple cell distinctions, accounting, privacy, checksum failure and incomplete shard refusal. CLI against actual archive not executed."
+    },
+    "archive_inventory": {
+      "git_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "report_keys": 6113,
+      "numeric_shards": 7,
+      "numeric_rows": 19440697,
+      "pinned_payload_bytes": 1646549026,
+      "actual_archive_read": false
+    },
+    "release": {
+      "guard": 48865416757,
+      "jobs": {
+        "qualify": "success",
+        "prepare": "success",
+        "deploy": "success",
+        "live": "success"
+      },
+      "exact_main_dispatch_runs": 0,
+      "public_promotion": false
+    },
+    "limits": "Repository DNS unavailable in execution container; connector retrieval and byte-for-byte Git blob verification succeeded. No authorized hospital archive mounted, no actual data prevalence, monetary scale, dated cost-center applicability, report-to-facility attribution or reuse admission established. No new public acceptance, source admission, or infrastructure change. Main remains reserved for #650.",
+    "next": "Execute the exact profiler against already-authorized verified local copies of the pinned index and seven shards, or through a separately authorized existing read-only trusted path after the financial reservation permits; retain aggregate-only output and qualify literal cost-center descriptions and dated applicability before monetary aggregation. Do not re-run unchanged synthetic tests or acquire duplicate source data.",
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
   }
 }
