@@ -9,8 +9,14 @@ from tempfile import TemporaryDirectory
 
 TAR = '5ab00ae66d9b2e857d1524f3745a82c7769bf8ebe49b905ca933fe02e0b5da0c'
 RUNTIME = 'b03ec1736483eaea2c461ffabc594d0fa2b35d0b'
-CANDIDATE_JS = 'f335e4d389ef43be69e88ee24a5ae3c8fa7c4c3ac9a43f719a1d3f554533efe2'
+CANDIDATE_JS = '6d21029f8ef3ed5826b9dbf6a53b7a39cef4179f79f31a3856fee7af1c46337e'
 CMS_EDITION = '3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9'
+
+
+def require_pinned(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
 
 def main():
     p = argparse.ArgumentParser()
@@ -18,25 +24,31 @@ def main():
     p.add_argument('candidate_js', type=Path)
     args = p.parse_args()
     with args.sealed_tar.open('rb') as f:
-        assert file_digest(f, 'sha256').hexdigest() == TAR
-    assert sha256(args.candidate_js.read_bytes()).hexdigest() == CANDIDATE_JS
+        require_pinned(file_digest(f, 'sha256').hexdigest() == TAR,
+                       'Sealed public runtime SHA-256 mismatch')
+    require_pinned(sha256(args.candidate_js.read_bytes()).hexdigest() == CANDIDATE_JS,
+                   'Exact price-transparency candidate JS SHA-256 mismatch')
     with tarfile.open(args.sealed_tar, 'r:') as t, TemporaryDirectory() as tmp:
         files = {m.name.removeprefix('./'): m for m in t if m.isfile()}
         def raw(p):
             with t.extractfile(files[p]) as f:
                 return f.read()
         marker = json.loads(raw('regulatory-delivery.json'))
-        assert marker['source_commit'] == RUNTIME and marker['workflow_run'] == '48865416757'
+        require_pinned(marker['source_commit'] == RUNTIME and marker['workflow_run'] == '48865416757',
+                       'Sealed public runtime provenance mismatch')
         prefix = 'web/cms-hpt-enforcement/'
         manifest = json.loads(raw(prefix+'manifest.json'))
-        assert manifest['source']['source_sha256'] == CMS_EDITION
+        require_pinned(manifest['source']['source_sha256'] == CMS_EDITION,
+                       'Price-transparency source edition mismatch')
         states = json.loads(raw('web/public-directory/manifest.json'))['jurisdictions']
         shards = {}
         for k, pin in manifest['shards'].items():
             content = raw(f'{prefix}shards/{k}.json')
-            assert sha256(content).hexdigest() == pin['sha256'] and len(content) == pin['bytes']
+            require_pinned(sha256(content).hexdigest() == pin['sha256'] and len(content) == pin['bytes'],
+                           f'Price-transparency shard byte pin mismatch: {k}')
             s = json.loads(content)
-            assert s['state'] == k and s['source_sha256'] == CMS_EDITION
+            require_pinned(s['state'] == k and s['source_sha256'] == CMS_EDITION,
+                           f'Price-transparency shard source identity mismatch: {k}')
             shards[k] = s['rows']
         loc = Path(tmp)
         (loc/'baseline.js').write_bytes(raw('product/product.js'))
