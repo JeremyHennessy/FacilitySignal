@@ -31,8 +31,8 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def describe(source):
-    code = SOURCES[source]
+def describe(source, registry=SOURCES):
+    code = registry[source]
     meta = download('/api/views/' + code + '.json', 2_000_000)
     view = json.loads(meta)
     anonymous = any(g.get('type') == 'viewer' and 'public' in g.get('flags', [])

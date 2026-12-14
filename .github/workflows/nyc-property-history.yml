@@ -1,0 +1,24 @@
+name: NYC property and equipment history
+on:
+  pull_request:
+    paths:
+      - .github/workflows/nyc-property-history.yml
+      - scripts/nyc_property_history.py
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m scripts.nyc_property_history
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: property-source-definitions
+          path: ${{ runner.temp }}/property-review/*.json
+          if-no-files-found: error
+          retention-days: 7
