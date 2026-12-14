@@ -1,12 +1,15 @@
 """NYC DOHMH building water records. Publisher-only field and edition contract."""
 import hashlib
 import json
+import re
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 ORIGIN = 'https://data.cityofnewyork.us'
-SOURCES = {'FS-094': 'y4fw-iqfr', 'FS-095': 'f9wb-g8mb'}
+SOURCES = {'FS-094': 'y4fw-iqfr', 'FS-095': 'f9wb-g8mb',
+           'FS-182': 'ji82-xba5', 'FS-183': 'rytv-g5ui', 'FS-184': 'bkwf-xfky',
+           'FS-185': '5mxc-f32z', 'FS-186': 'e5aq-a4j2'}
 
 
 class SameOrigin(urllib.request.HTTPRedirectHandler):
@@ -65,6 +68,16 @@ def main():
                 raise ValueError('empty source')
             contract['row_count'] = count
             print(source, 'publisher count', count)
+            # Anonymous ordering and key shapes only. Never return raw records or values.
+            fields = [c['fieldName'] for c in contract['fields']
+                      if c['fieldName'] in ('bin','bbl','system_id','sampledates','violation_code')]
+            query = ':id%20as%20source_row' + ''.join(',' + field for field in fields)
+            sample = json.loads(download('/resource/' + code + '.json?$select=' + query +
+                                         '&$order=:id&$limit=25', 150_000))
+            if len({r['source_row'] for r in sample}) != min(count, 25):
+                raise ValueError('source row identifiers')
+            contract['shapes'] = {f:sorted({re.sub('[a-zA-Z]', 'A', re.sub('[0-9]', '0', str(r.get(f, ''))))[:45]
+                                            for r in sample}) for f in fields + ['source_row']}
         except urllib.error.HTTPError as exc:
             print(source, 'HTTP', exc.code)
             failed = True
