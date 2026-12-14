@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 13 UTC — exact EMTALA source review at phone and tablet widths (#669)
+
+The predecessor exact draft `5089499c504fefc96446a95715ae9131d244a942` passed general, checkout, and full restored-browser qualification, and the two authenticated browser ZIPs agree on all seven exact-event captures. Visual review of FL 100080/FYOD11 showed that at 390 px the default view exposed repeated source row/event/date values but hid the actual finding tag and description behind horizontal scrolling; at 768 px the description was clipped. The current isolated successor presents those substantive fields first in labeled finding cards at 390/768 px while retaining all source details (event/date in summary), the existing desktop table, and the identical exact CSV. Checks require each retained field and no clipped card, plus full restored browser and actual focused QA. The production CA 050492 lookup remains broad-read-only (eight source observations, existing export, no exact event links). No source, archive, overlap, private-financial, or production change. #650's exact-main owner-only reservation continues.
+
 ## December 11 UTC — exact public report accepted; financial qualification reserved
 
 **Live, scoped:** [#664 actual acceptance](https://github.com/JeremyHennessy/FacilitySignal/pull/664#issuecomment-7632063706) for exact main `b9e1fc1e1ce61801f17653338aaf8c2e77ea3878`; all four [guard jobs](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/48843373315) passed. Anonymous read-only report and 18-column public export, no saved portfolio data, exact directory-epoch and stale-link refusal, Back and reload all checked. Ordinary/tracked warm assets, 3,186 layouts at seven widths, 91 regulatory, 264 legacy and eight profiles, and the two exact reviewed captures passed. All 3,722 existing regulatory files are byte-identical to #662. No private data in the public package.

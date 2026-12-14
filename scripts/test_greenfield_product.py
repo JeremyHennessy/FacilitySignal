@@ -3514,6 +3514,59 @@ try:
                 assert row["source_key"]=="cms-qcor-emtala" and row["reported_ccn"]==ec and row["reported_state"]==es and row["hospital_exact_finding_key_overlap"]=="yes"
                 assert [row[k] for k in emmanifest["source"]["fields"]]==[csv_value(v) for v in original]
             ed.scroll_into_view_if_needed();capture("emtala-dossier")
+            em_event,em_date=expected_em[0][1:3]
+            em_group=sorted((r for r in expected_em if r[1:3]==[em_event,em_date]),key=lambda r:r[0])
+            em_exact={"ccn":ec,"state":es,"event":em_event,"date":em_date,"edition":emmanifest["source"]["source_sha256"]}
+            em_exact_hash="#emtala-regulatory?"+urlencode(em_exact)
+            em_link=ed.locator("tbody tr").first.get_by_role("link",name=em_event,exact=True)
+            assert em_link.get_attribute("href")==em_exact_hash
+            em_link.click();ready("emtala-regulatory")
+            em_event_panel=page.locator("#emtala-qcor-history[data-ready=exact-event]")
+            expect(em_event_panel.locator("#emtala-exact-event-findings tbody tr")).to_have_count(len(em_group))
+            assert em_event_panel.get_by_text("Do not count them twice",exact=False).count()==1
+            with page.expect_download() as dl:
+                em_event_panel.get_by_role("button",name="Export exact EMTALA event (CSV)",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:
+                em_out=list(csv.DictReader(file))
+            assert len(em_out)==len(em_group)
+            assert all(r["reported_ccn"]==ec and r["reported_state"]==es and r["source_sha256"]==em_exact["edition"] and r["hospital_exact_finding_key_overlap"]=="yes" for r in em_out)
+            assert [[r[k] for k in emmanifest["source"]["fields"]] for r in em_out]==[[csv_value(v) for v in row] for row in em_group]
+            compact_finding_list=em_event_panel.get_by_role("list",name="Exact retained EMTALA finding rows")
+            exact_table=em_event_panel.locator("#emtala-exact-event-findings")
+            compact=width<=800
+            assert compact_finding_list.is_visible() is compact
+            assert exact_table.is_visible() is (not compact)
+            if compact:
+                cards=compact_finding_list.get_by_role("listitem").all()
+                assert len(cards)==len(em_group)
+                for card,source_row in zip(cards,em_group):
+                    expected=["Not reported" if v is None or v=="" else str(v) for v in source_row]
+                    assert card.get_by_role("heading",name="Tag "+expected[4],exact=True).is_visible()
+                    assert card.get_by_text(expected[5],exact=True).first.is_visible()
+                    assert card.locator("dd").all_text_contents()==[expected[j] for j in (0,3,6,7,8)]
+                    assert card.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+                cards[0].scroll_into_view_if_needed()
+                capture("emtala-exact-readable-finding")
+            em_event_panel.scroll_into_view_if_needed();capture("emtala-exact-event")
+            page.reload();ready("emtala-regulatory");em_event_panel.wait_for()
+            if width in (390,1440):
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**em_exact,"date":"1900-01-01"}));ready("emtala-regulatory")
+                expect(page.locator("#emtala-qcor-history[data-ready=missing-event]")).to_be_visible()
+                assert page.get_by_role("button",name="Export exact EMTALA event (CSV)",exact=True).count()==0
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**em_exact,"edition":"0"*64}));ready("error")
+                assert page.get_by_text("Invalid or stale exact EMTALA event link",exact=False).count()==1
+                page.goto(BASE+em_exact_hash+"&event="+em_event);ready("error")
+                assert page.get_by_text("Invalid exact EMTALA event link",exact=False).count()==1
+                reused={**em_exact,"ccn":"050492","state":"CA","event":"5BRF11","date":"2021-11-17"}
+                page.goto(BASE+"#emtala-regulatory?"+urlencode(reused));ready("emtala-regulatory")
+                expect(page.locator("#emtala-exact-event-findings tbody tr")).to_have_count(2)
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**reused,"date":"2018-07-26"}));ready("emtala-regulatory")
+                expect(page.locator("#emtala-qcor-history[data-ready=missing-event]")).to_be_visible()
+                page.goto(BASE+"#emtala-regulatory?"+urlencode({**reused,"ccn":"280032","state":"NE","date":"2018-07-26"}));ready("emtala-regulatory")
+                expect(page.locator("#emtala-exact-event-findings tbody tr")).to_have_count(4)
+                page.goto(BASE+"#facility?"+urlencode({"source":ef,"state":es,"ccn":ec}));ready("facility")
+            else:
+                page.go_back();ready("facility")
             timeline=page.locator("#hospital-observation-timeline[data-ready=true]")
             timeline_results=timeline.locator("#hospital-timeline-results")
             timeline.locator('select[name=timeline_source]').select_option("emtala-qcor")
@@ -3521,6 +3574,18 @@ try:
             em_timeline=timeline_export()
             assert sorted(int(x["source_ordinal"]) for x in em_timeline)==sorted(x[0] for x in expected_em)
             assert all(x["source_key"]=="emtala-qcor" and x["overlap_scope"]=="Exact structured finding key also in hospital QCOR" for x in em_timeline)
+            # Timeline routes directly to the exact source group rather than a broad lookup.
+            top_em=em_timeline[0]
+            timeline_context=page.url
+            exact_from_timeline=dict(ccn=ec,state=es,event=top_em["source_reference"],date=top_em["qualified_date"],edition=em_exact["edition"])
+            event_path="#emtala-regulatory?"+urlencode(exact_from_timeline)
+            target=timeline_results.locator("tbody tr").first.get_by_role("link",name="EMTALA QCOR",exact=True)
+            assert target.get_attribute("href")==event_path
+            target.click();ready("emtala-regulatory")
+            expect(page.locator("#emtala-qcor-history[data-ready=exact-event]")).to_be_visible()
+            page.go_back();ready("facility")
+            assert page.url==timeline_context
+            expect(page.locator("#hospital-observation-timeline select[name=timeline_source]")).to_have_value("emtala-qcor")
             ed.get_by_role("button",name="Next",exact=True).click()
             assert ed.locator("tbody tr").first.locator("td").first.inner_text()==str(expected_em[25][0])
             emsec.locator('input[name=emtala_q]').fill("no-such-emtala-fixture-482")
@@ -3563,7 +3628,7 @@ try:
             page.unroute(pattern)
             page.goto(BASE+"#emtala-regulatory?"+urlencode({"state":st,"ccn":"ZZZZZZ"}));ready("emtala-regulatory")
             assert page.locator("#emtala-qcor-history").get_by_text("No matching EMTALA observations",exact=False).count()==1
-            emtala_checks.append({"width":width,"csv_parity":True,"overlap_key_checked":True,"pagination":True,"missing_filter_and_csv":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"empty_state":True,"back_navigation":True})
+            emtala_checks.append({"width":width,"csv_parity":True,"overlap_key_checked":True,"pagination":True,"missing_filter_and_csv":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"empty_state":True,"back_navigation":True,"narrow_finding_cards":width<=800})
             # HPT source-native state/case research, candidate-only dossier and
             # raw date/whitespace parity, from the exact qualified source rows.
             st,single=hptfixtures["single"];family,state,ccn=single[13][0]
