@@ -13064,5 +13064,473 @@
       }
     },
     "remaining": "Compare the original retained organizational columns with the exact archived projection digest. Association dates were omitted from that projection and remain separate. Require field-specific source-use and delivery decisions before any public use."
+  },
+  "nursing_infrastructure_and_operating_periods_20261214": {
+    "verified_utc_date": "2026-12-14",
+    "source": "Controlled local October archive and #676 exact restored 415-shard pack",
+    "prototype": "scripts/qualify_nursing_operations.py",
+    "publisher_documentation": [
+      "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+      "https://www.cms.gov/files/document/five-star-users-guide-september-2026.pdf"
+    ],
+    "authority": "CMS 4pq5-n9py provider information, qmdc-9999 reporting intervals, tbry-pc2d cycle summaries, tagd-9999 literal tag descriptions, ifjz-ge4w and r5ix-sfxw previously admitted citation projections.",
+    "units": {
+      "nursing_levels": "Reported hours per resident per day for the indicated category or weekend. No combining staff classes or adjusted figures.",
+      "turnover": "CMS annual total nursing and RN turnover in percent. Administrator departures are counts.",
+      "average_residents": "MDS average daily resident count. No derived occupancy or assumption of staffing reference dates.",
+      "basis": "Keep reported footnote codes with each value, including the staffing rating. Blank, zero and unavailable remain distinct. No period assigned to a measure by matching the release date.",
+      "automatic_sprinklers": "Provider-reported coverage of required areas in the October file. No association with a particular inspection date, operational status or code finding.",
+      "summary": "Three historical cycles. 18 category counts reconciled to each reported fire total. A zero for a summary field cannot exclude equipment references in other categories.",
+      "tag_scope": "20 exact tags in 8 selected topics. A single row requires the appropriate family, literal prefix and four digits, exact CMS category and exact description. Distinct CCN plus jurisdiction per cohort. Counts across topics overlap. Same-date observations can repeat. No inferred installation, current deficiency, control, clearance or buying intent."
+    },
+    "example": "CMS K0353 and K0345 appear in Smoke Deficiencies. Zero sums in the two corresponding named cycle summary fields therefore cannot drive tag discovery. Source category remains unchanged.",
+    "limitations": "Only the underlying citation tags and the Cycle 1 total are verified here in the published pack. Staffing, turnover, sprinkler coverage and further summaries are private qualification only. Preserve the private-only sprinkler restriction. No new data serving, archived delivery or client workflow acceptance from this test.",
+    "evidence": {
+      "azure_writes": 0,
+      "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+      "edition": "2026-10-28",
+      "fire_summary": {
+        "category_fields": {
+          "Count of Automatic Sprinkler Systems Deficiencies": 0,
+          "Count of Construction Deficiencies": 4234,
+          "Count of Corridor Walls and Doors Deficiencies": 0,
+          "Count of Egress Deficiencies": 25590,
+          "Count of Electrical Deficiencies": 274,
+          "Count of Emergency Plans and Fire Drills Deficiencies": 0,
+          "Count of Emergency Preparedness Deficiencies": 21625,
+          "Count of Fire Alarm Systems Deficiencies": 0,
+          "Count of Gas and Vacuum and Electrical Systems Deficiencies": 36076,
+          "Count of Hazardous Area Deficiencies": 0,
+          "Count of Illumination and Emergency Power Deficiencies": 0,
+          "Count of Interior Deficiencies": 1,
+          "Count of Laboratories Deficiencies": 0,
+          "Count of Medical Gases and Anaesthetizing Areas Deficiencies": 0,
+          "Count of Miscellaneous Deficiencies": 21181,
+          "Count of Services Deficiencies": 12661,
+          "Count of Smoke Deficiencies": 78745,
+          "Count of Smoking Regulations Deficiencies": 0
+        },
+        "cycle1_exact_matches": 14686,
+        "cycle_states": {
+          "1": {
+            "missing": 3,
+            "positive": 12177,
+            "zero": 2506
+          },
+          "2": {
+            "missing": 4,
+            "positive": 12368,
+            "zero": 2278
+          },
+          "3": {
+            "missing": 12,
+            "positive": 11892,
+            "zero": 2691
+          }
+        }
+      },
+      "pack_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+      "processing": "2026-10-01",
+      "provider_measures": {
+        "notes": {
+          "Average Number of Residents per Day": {
+            "not_reported_code_10": 58
+          },
+          "Number of administrators who have left the nursing home": {
+            "not_reported_code_26": 1379,
+            "not_reported_code_27": 274
+          },
+          "Registered Nurse hours per resident per day on the weekend": {
+            "not_reported_code_23": 122,
+            "not_reported_code_25": 160,
+            "not_reported_code_6": 85
+          },
+          "Registered Nurse turnover": {
+            "not_reported_code_26": 879,
+            "not_reported_code_27": 997
+          },
+          "Reported LPN Staffing Hours per Resident per Day": {
+            "not_reported_code_23": 122,
+            "not_reported_code_25": 160,
+            "not_reported_code_6": 85
+          },
+          "Reported Licensed Staffing Hours per Resident per Day": {
+            "not_reported_code_23": 122,
+            "not_reported_code_25": 160,
+            "not_reported_code_6": 85
+          },
+          "Reported Nurse Aide Staffing Hours per Resident per Day": {
+            "not_reported_code_23": 122,
+            "not_reported_code_25": 160,
+            "not_reported_code_6": 85
+          },
+          "Reported Physical Therapist Staffing Hours per Resident Per Day": {
+            "not_reported_code_23": 122,
+            "not_reported_code_6": 246
+          },
+          "Reported RN Staffing Hours per Resident per Day": {
+            "not_reported_code_23": 122,
+            "not_reported_code_25": 160,
+            "not_reported_code_6": 85
+          },
+          "Reported Total Nurse Staffing Hours per Resident per Day": {
+            "not_reported_code_23": 122,
+            "not_reported_code_25": 160,
+            "not_reported_code_6": 85
+          },
+          "Staffing Rating": {
+            "not_reported_code_1": 39,
+            "not_reported_code_18": 87,
+            "not_reported_code_2": 77,
+            "reported_positive_code_23": 119,
+            "reported_positive_code_24": 274,
+            "reported_positive_code_25": 136
+          },
+          "Total number of nurse staff hours per resident per day on the weekend": {
+            "not_reported_code_23": 122,
+            "not_reported_code_25": 160,
+            "not_reported_code_6": 85
+          },
+          "Total nursing staff turnover": {
+            "not_reported_code_26": 892,
+            "not_reported_code_27": 207
+          }
+        },
+        "sprinklers": {
+          "Data Not Available": 51,
+          "Partial": 36,
+          "Yes": 14599
+        },
+        "states": {
+          "Average Number of Residents per Day": {
+            "not_reported": 58,
+            "reported_positive": 14628
+          },
+          "Number of administrators who have left the nursing home": {
+            "not_reported": 1653,
+            "reported_positive": 4842,
+            "reported_zero": 8191
+          },
+          "Registered Nurse hours per resident per day on the weekend": {
+            "not_reported": 367,
+            "reported_positive": 14310,
+            "reported_zero": 9
+          },
+          "Registered Nurse turnover": {
+            "not_reported": 1876,
+            "reported_positive": 12523,
+            "reported_zero": 287
+          },
+          "Reported LPN Staffing Hours per Resident per Day": {
+            "not_reported": 367,
+            "reported_positive": 14274,
+            "reported_zero": 45
+          },
+          "Reported Licensed Staffing Hours per Resident per Day": {
+            "not_reported": 367,
+            "reported_positive": 14319
+          },
+          "Reported Nurse Aide Staffing Hours per Resident per Day": {
+            "not_reported": 367,
+            "reported_positive": 14304,
+            "reported_zero": 15
+          },
+          "Reported Physical Therapist Staffing Hours per Resident Per Day": {
+            "not_reported": 368,
+            "reported_positive": 13502,
+            "reported_zero": 816
+          },
+          "Reported RN Staffing Hours per Resident per Day": {
+            "not_reported": 367,
+            "reported_positive": 14317,
+            "reported_zero": 2
+          },
+          "Reported Total Nurse Staffing Hours per Resident per Day": {
+            "not_reported": 367,
+            "reported_positive": 14319
+          },
+          "Staffing Rating": {
+            "not_reported": 203,
+            "reported_positive": 14483
+          },
+          "Total number of nurse staff hours per resident per day on the weekend": {
+            "not_reported": 367,
+            "reported_positive": 14319
+          },
+          "Total nursing staff turnover": {
+            "not_reported": 1099,
+            "reported_positive": 13586,
+            "reported_zero": 1
+          }
+        },
+        "total_nursing_hours_and_turnover": {
+          "hours_only": 856,
+          "neither": 243,
+          "staff_hours_and_turnover": 13463,
+          "turnover_only": 124
+        }
+      },
+      "public_admission": false,
+      "public_tag_review": {
+        "groups": {
+          "backup_water_supply": [
+            "F0922"
+          ],
+          "electrical": [
+            "K0911",
+            "K0919"
+          ],
+          "emergency_power": [
+            "E0041",
+            "K0918"
+          ],
+          "essential_equipment": [
+            "F0908"
+          ],
+          "fire_alarm": [
+            "K0341",
+            "K0342",
+            "K0343",
+            "K0345",
+            "K0346"
+          ],
+          "heating_and_ventilation": [
+            "K0521",
+            "F0923"
+          ],
+          "medical_gas": [
+            "K0907",
+            "K0922",
+            "K0923"
+          ],
+          "sprinkler": [
+            "K0351",
+            "K0352",
+            "K0353",
+            "K0354"
+          ]
+        },
+        "scope": {
+          "fire_citations": 200387,
+          "health_citations": 418682
+        },
+        "selected": {
+          "E0041": {
+            "first": "2018-01-16",
+            "last": "2026-09-03",
+            "providers": 1413,
+            "rows": 1671
+          },
+          "F0908": {
+            "first": "2018-04-11",
+            "last": "2026-09-12",
+            "providers": 1660,
+            "rows": 1934
+          },
+          "F0922": {
+            "first": "2018-12-21",
+            "last": "2026-04-17",
+            "providers": 41,
+            "rows": 41
+          },
+          "F0923": {
+            "first": "2019-04-16",
+            "last": "2026-08-31",
+            "providers": 133,
+            "rows": 140
+          },
+          "K0341": {
+            "first": "2017-07-13",
+            "last": "2026-09-02",
+            "providers": 1546,
+            "rows": 1669
+          },
+          "K0342": {
+            "first": "2018-01-04",
+            "last": "2026-08-28",
+            "providers": 550,
+            "rows": 606
+          },
+          "K0343": {
+            "first": "2018-01-11",
+            "last": "2026-08-20",
+            "providers": 397,
+            "rows": 415
+          },
+          "K0345": {
+            "first": "2017-07-13",
+            "last": "2026-09-17",
+            "providers": 6470,
+            "rows": 9125
+          },
+          "K0346": {
+            "first": "2017-07-21",
+            "last": "2026-09-04",
+            "providers": 894,
+            "rows": 972
+          },
+          "K0351": {
+            "first": "2017-08-01",
+            "last": "2026-09-03",
+            "providers": 3141,
+            "rows": 3768
+          },
+          "K0352": {
+            "first": "2017-10-12",
+            "last": "2026-08-26",
+            "providers": 395,
+            "rows": 410
+          },
+          "K0353": {
+            "first": "2017-01-09",
+            "last": "2026-09-17",
+            "providers": 9765,
+            "rows": 16500
+          },
+          "K0354": {
+            "first": "2018-06-27",
+            "last": "2026-09-04",
+            "providers": 1023,
+            "rows": 1162
+          },
+          "K0521": {
+            "first": "2017-07-13",
+            "last": "2026-09-04",
+            "providers": 3231,
+            "rows": 4551
+          },
+          "K0907": {
+            "first": "2018-12-20",
+            "last": "2026-09-04",
+            "providers": 73,
+            "rows": 78
+          },
+          "K0911": {
+            "first": "2017-07-13",
+            "last": "2026-08-27",
+            "providers": 1299,
+            "rows": 1441
+          },
+          "K0918": {
+            "first": "2017-07-13",
+            "last": "2026-09-17",
+            "providers": 7559,
+            "rows": 11281
+          },
+          "K0919": {
+            "first": "2017-08-10",
+            "last": "2026-08-31",
+            "providers": 924,
+            "rows": 1154
+          },
+          "K0922": {
+            "first": "2018-04-05",
+            "last": "2026-08-26",
+            "providers": 196,
+            "rows": 219
+          },
+          "K0923": {
+            "first": "2017-09-08",
+            "last": "2026-09-04",
+            "providers": 4257,
+            "rows": 5178
+          },
+          "any_selected_tag": {
+            "first": "2017-01-09",
+            "last": "2026-09-17",
+            "providers": 12839,
+            "rows": 62315
+          },
+          "backup_water_supply": {
+            "first": "2018-12-21",
+            "last": "2026-04-17",
+            "providers": 41,
+            "rows": 41
+          },
+          "electrical": {
+            "first": "2017-07-13",
+            "last": "2026-08-31",
+            "providers": 2127,
+            "rows": 2595
+          },
+          "emergency_power": {
+            "first": "2017-07-13",
+            "last": "2026-09-17",
+            "providers": 7815,
+            "rows": 12952
+          },
+          "essential_equipment": {
+            "first": "2018-04-11",
+            "last": "2026-09-12",
+            "providers": 1660,
+            "rows": 1934
+          },
+          "fire_alarm": {
+            "first": "2017-07-13",
+            "last": "2026-09-17",
+            "providers": 7620,
+            "rows": 12787
+          },
+          "heating_and_ventilation": {
+            "first": "2017-07-13",
+            "last": "2026-09-04",
+            "providers": 3338,
+            "rows": 4691
+          },
+          "medical_gas": {
+            "first": "2017-09-08",
+            "last": "2026-09-04",
+            "providers": 4403,
+            "rows": 5475
+          },
+          "sprinkler": {
+            "first": "2017-01-09",
+            "last": "2026-09-17",
+            "providers": 10503,
+            "rows": 21840
+          }
+        },
+        "sprinkler_tag_provider_edition_status": {
+          "Data Not Available": 34,
+          "Partial": 26,
+          "Yes": 10443
+        }
+      },
+      "raw_rows_saved": 0,
+      "source_members": {
+        "4pq5-n9py": [
+          "ab70309ae6f0ee86b19fe9acb61a6d2953f970d3b09e80bb9b090e4b19ce35a2",
+          14686,
+          102
+        ],
+        "qmdc-9999": [
+          "d54c8297fd0f042fa80a97ec72b5643014c7b6565bf9e82718f30df396ac7bc1",
+          47,
+          6
+        ],
+        "tagd-9999": [
+          "063ad15eeb92aad2d65d44995be5cb6220dab715cc01437e43b694e9c218f6c8",
+          643,
+          5
+        ],
+        "tbry-pc2d": [
+          "2aefb25a631161fc060af82bd3fa10923356e08b93d8521f4061051e8271f687",
+          43931,
+          42
+        ]
+      },
+      "source_zip": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "staffing_intervals": {
+        "STAFFING_LEVELS": [
+          "2026-04-01",
+          "2026-06-30"
+        ],
+        "STAFFING_TURNOVER": [
+          "2025-04-01",
+          "2026-03-31"
+        ]
+      },
+      "summary_sha256": "7013f208cc98eee164bb67e52b53289012a8a9b004407fda88c5ced255dca5d8"
+    }
   }
 }
