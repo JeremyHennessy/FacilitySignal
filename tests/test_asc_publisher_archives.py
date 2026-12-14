@@ -29,3 +29,17 @@ class AscAlternativeTests(unittest.TestCase):
             self.assertEqual((out["http"], out["rows_admitted"]), (403, 0))
             self.assertFalse(out["authority_verified"])
             opener.return_value.open.assert_called_once()
+
+    def test_exact_triples_preserve_multiplicity_and_ignore_bad_keys(self):
+        from scripts.audit_asc_publisher_event_overlap import compare, read_public
+        ccn = "01C0000001"
+        exact = (ccn, "E1", "2020-01-01")
+        result = compare([exact, exact, (ccn, "E2", "2020-01-01"),
+                          (ccn, "E1", "2020-01-02"), (ccn, "E1", "01/01/20"),
+                          ("1C0000001", "E1", exact[2]), (ccn, 1, exact[2])], {exact: 1})
+        self.assertEqual(result["matching_tuples"], 1)
+        self.assertEqual(result["equal_row_multiplicity"], 0)
+        self.assertEqual(result["distinct_tuples"], 3)
+        self.assertEqual(result["excluded_first_reason"], dict(date=1, provider=1, event=1))
+        self.assertNotIn(ccn, json.dumps(result))
+        self.assertEqual(len(read_public()), 13755)
