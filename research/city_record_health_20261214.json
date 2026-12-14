@@ -1,0 +1,274 @@
+{
+  "agency": "NYC Health + Hospitals",
+  "dataset": "dg92-zbpx",
+  "limits": "Private history of reported notices. Title feature counts can overlap. No current opportunity, installed equipment, bid result, award linkage or payment is inferred. No raw contact, description, vendor, property or title data in the archive.",
+  "metadata_run": 49419570744,
+  "notice_boundaries": {
+    "20260309026": "Separate March exterior notice",
+    "20260618001": "Corrected exterior and lower tower scope 1 and upper tower scope 1B",
+    "20260624027": "Separate main construction deadline"
+  },
+  "section": "Procurement",
+  "source": "FS-194",
+  "titles": {
+    "20260309026": "84c8fb9895a393d197d214a69be0a3157af92639ee16bb3d57ea554f6f8576c4",
+    "20260618001": "1f77a5382704fce2a9a254e2cda318547b5e7d8a0c7f5e625a0911bb41e7e386",
+    "20260624027": "077e03dffb7cb61a9750af028478949aa7dd2d4470ef465d420f6ad4267a6eca"
+  },
+  "view": {
+    "attachments": [
+      "City_Record_Online_Data_Dictionary.xlsx"
+    ],
+    "attribution": "Department of Citywide Administrative Services (DCAS)",
+    "dataset": "dg92-zbpx",
+    "description": "The City Record Online (CROL) is a fully searchable database of notices published in the City Record newspaper, including, but not limited to: public hearings and meetings, public auctions and sales, solicitations and awards and official rules proposed and adopted by city agencies.",
+    "fields": [
+      {
+        "dataTypeName": "number",
+        "description": "Unique identifier for the City Record notice\n",
+        "fieldName": "request_id",
+        "name": "RequestID"
+      },
+      {
+        "dataTypeName": "calendar_date",
+        "description": "The first date on which the notice appears in the paper publication\n",
+        "fieldName": "start_date",
+        "name": "StartDate"
+      },
+      {
+        "dataTypeName": "calendar_date",
+        "description": "The last date on which the notice appears in the paper publication\n",
+        "fieldName": "end_date",
+        "name": "EndDate"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "The agency which has submitted the notice\n",
+        "fieldName": "agency_name",
+        "name": "AgencyName"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "A description of the published notice\n",
+        "fieldName": "type_of_notice_description",
+        "name": "TypeOfNoticeDescription"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "The category of the published notice\n",
+        "fieldName": "category_description",
+        "name": "CategoryDescription"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Short Title\n",
+        "fieldName": "short_title",
+        "name": "ShortTitle"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement notices: the selection method to be used, such as Competitive Sealed Bids or Competitive Sealed Proposals \n",
+        "fieldName": "selection_method_description",
+        "name": "SelectionMethodDescription"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "The section of the City Record in which the notice appears\n",
+        "fieldName": "section_name",
+        "name": "SectionName"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement notices: the rationale for using the listed selection method, such as \"available only from a single source\"\n",
+        "fieldName": "special_case_reason_description",
+        "name": "SpecialCaseReasonDescription"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement notices: Procurement Identification Number\n",
+        "fieldName": "pin",
+        "name": "PIN"
+      },
+      {
+        "dataTypeName": "calendar_date",
+        "description": "For procurement notices: The date when the bid or other response is due\n",
+        "fieldName": "due_date",
+        "name": "DueDate"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement notices: The address to which bids or other responses are to be sent \n",
+        "fieldName": "address_to_request",
+        "name": "AddressToRequest"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement notices: The person to contact for procurement notice information \n",
+        "fieldName": "contact_name",
+        "name": "ContactName"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement notices: The person to contact for procurement notice information \n",
+        "fieldName": "contact_phone",
+        "name": "ContactPhone"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement notices: The email address to which requests for procurement notice information can be sent \n",
+        "fieldName": "email",
+        "name": "Email"
+      },
+      {
+        "dataTypeName": "number",
+        "description": "For procurement notices: The amount of the contract for which bids or other responses are being solicited\n",
+        "fieldName": "contract_amount",
+        "name": "ContractAmount"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement notices: The fax number for procurement notice information\n",
+        "fieldName": "contact_fax",
+        "name": "ContactFax"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Additional information regarding the notice not included in other fields\n",
+        "fieldName": "additional_description_1",
+        "name": "AdditionalDescription1"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Additional information regarding the notice not included in other fields(2)\n",
+        "fieldName": "additional_description_2",
+        "name": "AdditionalDesctription2"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Additional information regarding the notice not included in other fields(3)\n",
+        "fieldName": "additional_description_3",
+        "name": "AdditionalDescription3"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Further information regarding the notice\n",
+        "fieldName": "other_info_1",
+        "name": "OtherInfo1"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Further information regarding the notice(2)\n",
+        "fieldName": "other_info_2",
+        "name": "OtherInfo2"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Further information regarding the notice(3)\n",
+        "fieldName": "other_info_3",
+        "name": "OtherInfo3"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement award notices: name of vendor\n",
+        "fieldName": "vendor_name",
+        "name": "VendorName"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For procurement award notices: address of vendor\n",
+        "fieldName": "vendor_address",
+        "name": "VendorAddress"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Formatted OtherInfo or AdditionalDescription, depending on the notice\n",
+        "fieldName": "printout_1",
+        "name": "Printout1"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Formatted OtherInfo or AdditionalDescription, depending on the notice(2)\n",
+        "fieldName": "printout_2",
+        "name": "Printout2"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "Formatted OtherInfo or AdditionalDescription, depending on the notice(3)\n",
+        "fieldName": "printout_3",
+        "name": "Printout3"
+      },
+      {
+        "dataTypeName": "url",
+        "description": "Links to the public facing City Record website to view any documents associated with the notice\n",
+        "fieldName": "document_links",
+        "name": "DocumentLinks"
+      },
+      {
+        "dataTypeName": "calendar_date",
+        "description": "For public hearings and meetings notices: Date and time of event\n",
+        "fieldName": "event_date",
+        "name": "EventDate"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For public hearings and meetings notices: Building name where the event is being held\n",
+        "fieldName": "building_name",
+        "name": "EventBuildingName"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For public hearings and meetings notices: Address where the event is being held\n",
+        "fieldName": "street_address_1",
+        "name": "EventStreetAddress1"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For public hearings and meetings notices: Address where the event is being held(2)\n",
+        "fieldName": "street_address_2",
+        "name": "EventStreetAddress2"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For public hearings and meetings notices: City where the event is being held\n",
+        "fieldName": "city",
+        "name": "EventCity"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For public hearings and meetings notices: State where the event is being held\n",
+        "fieldName": "state",
+        "name": "EventStateCode"
+      },
+      {
+        "dataTypeName": "text",
+        "description": "For public hearings and meetings notices: Zip Code for the location where the event is being held\n",
+        "fieldName": "zip_code",
+        "name": "EventZipCode"
+      }
+    ],
+    "license": {
+      "name": "Public Domain"
+    },
+    "licenseId": "PUBLIC_DOMAIN",
+    "metadata_sha256": "ce8fa2ab8baa1433d2e2466b7abe262cfd31e0eb554bb0e07bf8ee3229cab43c",
+    "name": "City Record Online",
+    "publicationDate": 1438905414,
+    "publisher_notes": {
+      "Dataset Information": {
+        "Agency": "Department of Citywide Administrative Services (DCAS)"
+      },
+      "Legislative Compliance": {
+        "Geo-coding Attached?": ""
+      },
+      "Update": {
+        "Automation": "Yes",
+        "Data Change Frequency": "Daily",
+        "Date Made Public": "8/10/2015",
+        "Update Frequency": "Daily"
+      }
+    },
+    "rowsUpdatedAt": 1797255754,
+    "source": "FS-194",
+    "viewLastModified": 1716483983
+  }
+}
