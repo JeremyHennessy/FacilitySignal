@@ -163,5 +163,104 @@
     "No new source rows read or retained; counts are derived from pinned aggregate parity evidence.",
     "Matched measure counts overlap across the same report keys; not unique facilities.",
     "Additional worksheet candidates are semantic definitions only. Electronic worksheet IDs, subscripts and actual value profiles must be checked before extraction; no zero imputation. Do not add capital and operating categories without checking accounting overlap."
-  ]
+  ],
+  "hospital_property_base_coordinate_scope_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "ARCHIVED_PINNED_SOURCE_BASE_COORDINATE_SCOPE_VERIFIED_SYNTHETIC_SELECTOR_COUNTEREXAMPLE_ACTUAL_PROFILE_PENDING",
+    "prior_work": [
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/198",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/200",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/202",
+      "https://github.com/JeremyHennessy/FacilitySignal/pull/203"
+    ],
+    "profiler": {
+      "path": "scripts/profile_hospital_property_cells.py",
+      "git_blob": "1caf32ce9e9791552a84cabbaebf42ddc26580e5",
+      "scope": "29 exact base coordinates only: A000000 lines 6–10 columns 1,2,3,7 and S300002 lines 28,33,35 columns 2,4,5; exact equality predicates do not inspect subscripted lines or columns. This is a qualification-scope limitation, not a demonstrated live defect."
+    },
+    "publisher_evidence": {
+      "url": "https://www.cms.gov/files/document/r23p240i.pdf",
+      "transmittal": 23,
+      "date": "2024-12-20",
+      "inspected_printed_pages": [
+        "40-716",
+        "40-726"
+      ],
+      "findings": "Electronic worksheet indicators match the profiler. Table 3 documents standard line subscripts and exceptions; original ECR zero omission is not proof of zero or applicability in this retained archive. Same-prefix rows are candidates for review, not automatically same-category costs. Transmittal changes apply on specified dates; report-specific applicability remains required."
+    },
+    "fixture": {
+      "environment": "Python sqlite3 in-memory, synthetic six rows; replicated exact COORDS construction and SQL predicate, not full profiler",
+      "rows": [
+        [
+          "base",
+          "A000000",
+          "00600",
+          "00300",
+          "20"
+        ],
+        [
+          "both",
+          "A000000",
+          "00600",
+          "00300",
+          "20"
+        ],
+        [
+          "both",
+          "A000000",
+          "00601",
+          "00300",
+          "30"
+        ],
+        [
+          "sub_only",
+          "A000000",
+          "00601",
+          "00300",
+          "30"
+        ],
+        [
+          "s3",
+          "S300002",
+          "03301",
+          "00400",
+          "40"
+        ],
+        [
+          "other",
+          "A000000",
+          "01101",
+          "00300",
+          "50"
+        ]
+      ],
+      "exact_selected": 2,
+      "candidate_subscript_rows_excluded_by_exact_selector": 3,
+      "unrelated": 1,
+      "base_and_subscript_report_fixture": 1,
+      "subscript_only_report_fixture": 2,
+      "diagnostic_sql": "SELECT report_key,line FROM numeric_cells WHERE ((worksheet='A000000' AND substr(line,1,3) IN ('006','007','008','009','010')) OR (worksheet='S300002' AND substr(line,1,3) IN ('028','033','035'))) AND length(line)=5 AND substr(line,4,2)<>'00'",
+      "result": "PASS for selector discrimination; not evidence that these synthetic subscript coordinates exist or are permissible in a particular report."
+    },
+    "archive_pins": {
+      "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "report_index_count": 6113,
+      "numeric_shards": 7,
+      "numeric_rows": 19440697,
+      "pinned_payload_bytes": 1646549026,
+      "actual_local_archive_read": false
+    },
+    "next_gate": "On authorized existing local copies only, extend the existing profiler to aggregate base-only/subscript-only/both/neither at report and candidate line scope, include candidate column subscripts, preserve exact coordinate multiplicity, independently resolve cost-center descriptions/codes and dated applicability before summing, and retain absent/blank/zero/duplicate states. Do not label base cells as complete maintenance, plant, HVAC, laundry, housekeeping, dietary or outsourcing costs. Execute existing full pin and accounting gates; no new data downloads or transfers without verified authority and cost headroom.",
+    "limits": "No authorized local HCRIS SQLite copies found in this runtime; raw GitHub host DNS unavailable, connector file read succeeded. No actual archive profile or row-level values, no financial attribution or admission, no production changes. Existing base-coordinate profiler unchanged. Financial reservation retained.",
+    "release": {
+      "exact_main_dispatch_runs": 0,
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "public_promotion": false
+    },
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
+  }
 }
