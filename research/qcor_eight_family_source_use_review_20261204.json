@@ -5625,5 +5625,52 @@
     "interpretation": "The two official CMS ASC archives were reachable on the hosted runner. Exact string facility and event IDs plus calendar date only. Tuple coincidence is not inspection identity. Of 2,834 survey tuples shared with reduced FS-025, 769 have different row counts. No complaint tuples matched. No mapping to the separate private 61,524 rows.",
     "limits": "No narratives, public rights, new provider links, agency attribution or current compliance. Unknown column labels were suppressed. No match to the bounded agency vocabulary establishes no positive authority evidence. It does not establish absence.",
     "next": "Preserve these four workbook schema hashes. Establish exact survey authority, scope and reuse for each edition through publisher documentation or authorized retained original metadata. Hold 476,550. No repeat unmodified probes."
+  },
+  "six_source_survey_browse_20261214": {
+    "verified": "2026-12-14 17:40 UTC",
+    "reviewed_source": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+    "native_release_acceptance": false,
+    "held_fields_admitted": 0,
+    "reduced_source_totals": {
+      "FS-024": {
+        "groups": 1033,
+        "rows": 6634,
+        "suffixed_rows": 0,
+        "multi_row_groups": 799
+      },
+      "FS-026": {
+        "groups": 4246,
+        "rows": 16481,
+        "suffixed_rows": 0,
+        "multi_row_groups": 3717
+      },
+      "FS-027": {
+        "groups": 691,
+        "rows": 875,
+        "suffixed_rows": 38,
+        "multi_row_groups": 101
+      },
+      "FS-028": {
+        "groups": 418,
+        "rows": 751,
+        "suffixed_rows": 55,
+        "multi_row_groups": 113
+      },
+      "FS-029": {
+        "groups": 987,
+        "rows": 3458,
+        "suffixed_rows": 54,
+        "multi_row_groups": 536
+      },
+      "FS-030": {
+        "groups": 156,
+        "rows": 1104,
+        "suffixed_rows": 47,
+        "multi_row_groups": 124
+      }
+    },
+    "test": "scripts/check_six_source_surveys.mjs",
+    "identity": "Exact source pin, family, CCN, unmodified event ID including suffix, and survey date. Preserve all source ordinals. No source state, individual tag detail, clinical narrative, complaint status or current condition inferred.",
+    "recovery": "Leave existing ASC and ICF-IID lookup and exact group contracts intact. All eight richer editions remain private."
   }
 }

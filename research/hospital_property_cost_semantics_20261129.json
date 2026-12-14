@@ -1753,5 +1753,1140 @@
     "worksheet_A": "Transmittal 23 Form p. 40-524 gives cost center codes 00600 through 01000. Omit cents on the form. Columns 1 and 2 are salaries and other expenses. Column 3 is their total, column 7 the net for allocation after reclassification and adjustments. Do not sum these columns or infer vendor expenditures.",
     "scale": "Whole-unit form presentation does not establish every edition, stored HCRIS or selected-file scaling. Require report-specific applicability and scale corroboration before releasing amounts.",
     "public_admission": false
+  },
+  "private_fiscal_projection_20261214": {
+    "as_of": "2026-12-14",
+    "status": "PRIVATE_HOSPITAL_PERIOD_NORMALIZATION_ONLY",
+    "source": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+    "puf": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+    "certificate": "d0f242bf90f113661aba5979c745a4a056ecbebe595df56250330ce5defe0e01",
+    "capacity": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
+    "public_serving": false,
+    "customer_delivery": false,
+    "report_identity": "3,561 exact state, provider, report key and fiscal periods across 3,508 provider keys. Use the exact previously verified header, alpha, selected report and directory intersection only.",
+    "source_basis": "CMS FY2024 CMS-2552-10 institutional accounting information. Scope limited to privately retained source facts. This authorizes no publishing, no new publisher retrieval and no storage of unreviewed text or identifying data about individuals.",
+    "fields": {
+      "version": 1,
+      "archive": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "puf": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+      "cohort": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
+      "certificate": "d0f242bf90f113661aba5979c745a4a056ecbebe595df56250330ce5defe0e01",
+      "keys": [
+        "report_key",
+        "ccn",
+        "state",
+        "period_begin",
+        "period_end"
+      ],
+      "order": [
+        "A:6:1",
+        "A:6:2",
+        "A:6:3",
+        "A:6:7",
+        "A:7:1",
+        "A:7:2",
+        "A:7:3",
+        "A:7:7",
+        "A:8:1",
+        "A:8:2",
+        "A:8:3",
+        "A:8:7",
+        "A:9:1",
+        "A:9:2",
+        "A:9:3",
+        "A:9:7",
+        "A:10:1",
+        "A:10:2",
+        "A:10:3",
+        "A:10:7",
+        "Total Salaries From Worksheet A",
+        "Overhead Non-Salary Costs",
+        "Depreciation Cost",
+        "Total Costs",
+        "Total Patient Revenue",
+        "Net Patient Revenue",
+        "Less Total Operating Expense",
+        "Net Income",
+        "Contract Labor: Direct Patient Care",
+        "Land",
+        "Land Improvements",
+        "Buildings",
+        "Leasehold Improvements",
+        "Fixed Equipment",
+        "Major Movable Equipment",
+        "Minor Equipment Depreciable",
+        "Total Fixed Assets",
+        "Total Assets"
+      ],
+      "cells": {
+        "A:6:1": [
+          [
+            "A000000",
+            "00600",
+            "00100"
+          ]
+        ],
+        "A:6:2": [
+          [
+            "A000000",
+            "00600",
+            "00200"
+          ]
+        ],
+        "A:6:3": [
+          [
+            "A000000",
+            "00600",
+            "00300"
+          ]
+        ],
+        "A:6:7": [
+          [
+            "A000000",
+            "00600",
+            "00700"
+          ]
+        ],
+        "A:7:1": [
+          [
+            "A000000",
+            "00700",
+            "00100"
+          ]
+        ],
+        "A:7:2": [
+          [
+            "A000000",
+            "00700",
+            "00200"
+          ]
+        ],
+        "A:7:3": [
+          [
+            "A000000",
+            "00700",
+            "00300"
+          ]
+        ],
+        "A:7:7": [
+          [
+            "A000000",
+            "00700",
+            "00700"
+          ]
+        ],
+        "A:8:1": [
+          [
+            "A000000",
+            "00800",
+            "00100"
+          ]
+        ],
+        "A:8:2": [
+          [
+            "A000000",
+            "00800",
+            "00200"
+          ]
+        ],
+        "A:8:3": [
+          [
+            "A000000",
+            "00800",
+            "00300"
+          ]
+        ],
+        "A:8:7": [
+          [
+            "A000000",
+            "00800",
+            "00700"
+          ]
+        ],
+        "A:9:1": [
+          [
+            "A000000",
+            "00900",
+            "00100"
+          ]
+        ],
+        "A:9:2": [
+          [
+            "A000000",
+            "00900",
+            "00200"
+          ]
+        ],
+        "A:9:3": [
+          [
+            "A000000",
+            "00900",
+            "00300"
+          ]
+        ],
+        "A:9:7": [
+          [
+            "A000000",
+            "00900",
+            "00700"
+          ]
+        ],
+        "A:10:1": [
+          [
+            "A000000",
+            "01000",
+            "00100"
+          ]
+        ],
+        "A:10:2": [
+          [
+            "A000000",
+            "01000",
+            "00200"
+          ]
+        ],
+        "A:10:3": [
+          [
+            "A000000",
+            "01000",
+            "00300"
+          ]
+        ],
+        "A:10:7": [
+          [
+            "A000000",
+            "01000",
+            "00700"
+          ]
+        ],
+        "Total Salaries From Worksheet A": [
+          [
+            "A000000",
+            "20000",
+            "00100"
+          ]
+        ],
+        "Overhead Non-Salary Costs": [
+          [
+            "A000000",
+            "20000",
+            "00200"
+          ]
+        ],
+        "Depreciation Cost": [
+          [
+            "A700003",
+            "00300",
+            "00900"
+          ]
+        ],
+        "Total Costs": [
+          [
+            "C000001",
+            "20200",
+            "00300"
+          ]
+        ],
+        "Total Patient Revenue": [
+          [
+            "G300000",
+            "00100",
+            "00100"
+          ]
+        ],
+        "Net Patient Revenue": [
+          [
+            "G300000",
+            "00300",
+            "00100"
+          ]
+        ],
+        "Less Total Operating Expense": [
+          [
+            "G300000",
+            "00400",
+            "00100"
+          ]
+        ],
+        "Net Income": [
+          [
+            "G300000",
+            "02900",
+            "00100"
+          ]
+        ],
+        "Contract Labor: Direct Patient Care": [
+          [
+            "S300002",
+            "01100",
+            "00400"
+          ]
+        ],
+        "Land": [
+          [
+            "G000000",
+            "01200",
+            "00100"
+          ],
+          [
+            "G000000",
+            "01200",
+            "00200"
+          ],
+          [
+            "G000000",
+            "01200",
+            "00300"
+          ],
+          [
+            "G000000",
+            "01200",
+            "00400"
+          ]
+        ],
+        "Land Improvements": [
+          [
+            "G000000",
+            "01300",
+            "00100"
+          ],
+          [
+            "G000000",
+            "01300",
+            "00200"
+          ],
+          [
+            "G000000",
+            "01300",
+            "00300"
+          ],
+          [
+            "G000000",
+            "01300",
+            "00400"
+          ]
+        ],
+        "Buildings": [
+          [
+            "G000000",
+            "01500",
+            "00100"
+          ],
+          [
+            "G000000",
+            "01500",
+            "00200"
+          ],
+          [
+            "G000000",
+            "01500",
+            "00300"
+          ],
+          [
+            "G000000",
+            "01500",
+            "00400"
+          ]
+        ],
+        "Leasehold Improvements": [
+          [
+            "G000000",
+            "01700",
+            "00100"
+          ],
+          [
+            "G000000",
+            "01700",
+            "00200"
+          ],
+          [
+            "G000000",
+            "01700",
+            "00300"
+          ],
+          [
+            "G000000",
+            "01700",
+            "00400"
+          ]
+        ],
+        "Fixed Equipment": [
+          [
+            "G000000",
+            "01900",
+            "00100"
+          ],
+          [
+            "G000000",
+            "01900",
+            "00200"
+          ],
+          [
+            "G000000",
+            "01900",
+            "00300"
+          ],
+          [
+            "G000000",
+            "01900",
+            "00400"
+          ]
+        ],
+        "Major Movable Equipment": [
+          [
+            "G000000",
+            "02300",
+            "00100"
+          ],
+          [
+            "G000000",
+            "02300",
+            "00200"
+          ],
+          [
+            "G000000",
+            "02300",
+            "00300"
+          ],
+          [
+            "G000000",
+            "02300",
+            "00400"
+          ]
+        ],
+        "Minor Equipment Depreciable": [
+          [
+            "G000000",
+            "02500",
+            "00100"
+          ],
+          [
+            "G000000",
+            "02500",
+            "00200"
+          ],
+          [
+            "G000000",
+            "02500",
+            "00300"
+          ],
+          [
+            "G000000",
+            "02500",
+            "00400"
+          ]
+        ],
+        "Total Fixed Assets": [
+          [
+            "G000000",
+            "03000",
+            "00100"
+          ],
+          [
+            "G000000",
+            "03000",
+            "00200"
+          ],
+          [
+            "G000000",
+            "03000",
+            "00300"
+          ],
+          [
+            "G000000",
+            "03000",
+            "00400"
+          ]
+        ],
+        "Total Assets": [
+          [
+            "G000000",
+            "03600",
+            "00100"
+          ],
+          [
+            "G000000",
+            "03600",
+            "00200"
+          ],
+          [
+            "G000000",
+            "03600",
+            "00300"
+          ],
+          [
+            "G000000",
+            "03600",
+            "00400"
+          ]
+        ]
+      },
+      "g_fields": [
+        "Land",
+        "Land Improvements",
+        "Buildings",
+        "Leasehold Improvements",
+        "Fixed Equipment",
+        "Major Movable Equipment",
+        "Minor Equipment Depreciable",
+        "Total Fixed Assets",
+        "Total Assets"
+      ],
+      "form": "CMS-2552-10",
+      "public_serving": false,
+      "monetary_scale_qualified": false
+    },
+    "private_parts": [
+      [
+        "A:6:7",
+        "A:7:7",
+        "A:8:7",
+        "A:9:7",
+        "A:10:7",
+        "Total Salaries From Worksheet A",
+        "Overhead Non-Salary Costs",
+        "Land",
+        "Land Improvements",
+        "Buildings",
+        "Leasehold Improvements",
+        "Fixed Equipment",
+        "Major Movable Equipment",
+        "Minor Equipment Depreciable",
+        "Total Fixed Assets",
+        "Total Assets"
+      ],
+      [
+        "A:6:1",
+        "A:6:2",
+        "A:6:3",
+        "A:7:1",
+        "A:7:2",
+        "A:7:3",
+        "A:8:1",
+        "A:8:2",
+        "A:8:3",
+        "A:9:1",
+        "A:9:2",
+        "A:9:3",
+        "A:10:1",
+        "A:10:2",
+        "A:10:3",
+        "Depreciation Cost",
+        "Total Costs",
+        "Total Patient Revenue",
+        "Net Patient Revenue",
+        "Less Total Operating Expense",
+        "Net Income",
+        "Contract Labor: Direct Patient Care"
+      ]
+    ],
+    "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf",
+    "form": "https://www.cms.gov/files/document/r23p240f.pdf#page=116",
+    "manual": "https://www.cms.gov/files/document/r23p240i.pdf",
+    "definitions": {
+      "A": "Lines 6 through 10 are maintenance and repairs, operation of plant, laundry and linen, housekeeping, and dietary. Keep salaries, other costs, pre-adjustment total and adjusted net for allocation separate. The signed full-population check must establish every nonmissing value has an exact standard code and matching description. No matching by line number alone.",
+      "G": "Worksheet G p. 40-600 identifies four fund columns. Keep a selected-file balance only if reproduced exactly from reported values in columns 1 to 4. Count single and multiple contributions separately. No inferred zero. Asset balances do not verify property ownership, equipment condition, purchase, or installation.",
+      "direct": "Nine selected-file financial fields compared independently with the single original accounting cell. Beds remain a control. Line 11 is separate from management. Preserve the dictionary conflict and hold it for public use.",
+      "proof": "Check S-3 II line 11 wage arithmetic per section 4005.2 and section 4000.1. Separately count E Part A line 45 positive values matching the 435.60 rate under CMS edits 10160E and 10161E for starts before 2024-10-01. Report exceptions only in aggregate. No applicability or scale inference from one control, no rate data in provider rows."
+    },
+    "evidence": "Stored inputs must match prior immutable receipts. Preserve negative literals, missing cells, and unresolved or conflicting fund combinations separately. No currency conversion. A separate field, fiscal edition, scale, reuse, delivery and browser decision is required before any public application use.",
+    "delivery": "Two nonoverlapping parts of one create-only private content-addressed projection. Hold 16 property and operating fields in their own component and segregate the remaining 22. Require exact receipt and independent readback under the existing Azure delivery prefix. No changes to the national, extension or Pages pointer. No source rows in GitHub."
+  },
+  "verified_private_fiscal_components_20261214": {
+    "as_of": "2026-12-14 17:42 UTC",
+    "decision": "research/hospital_property_admission_20261214.json",
+    "sha": "9662cde0d7dc3c52454d5b061a09a3fd58ab4054cf3b37ff5f5338e8aa936cd0",
+    "proofs": [
+      {
+        "counts": {
+          "cells": 105069,
+          "checks": {
+            "rate": {
+              "absent": 3505,
+              "exact": 56
+            },
+            "wage": {
+              "equal": 1558,
+              "incomplete": 2003
+            }
+          },
+          "fields": 38,
+          "funds": {
+            "Buildings": {
+              "both_absent": 528,
+              "equal_one": 3033
+            },
+            "Fixed Equipment": {
+              "both_absent": 1431,
+              "equal_one": 2130
+            },
+            "Land": {
+              "both_absent": 920,
+              "equal_multiple": 2,
+              "equal_one": 2639
+            },
+            "Land Improvements": {
+              "both_absent": 1238,
+              "equal_one": 2323
+            },
+            "Leasehold Improvements": {
+              "both_absent": 1927,
+              "equal_one": 1634
+            },
+            "Major Movable Equipment": {
+              "both_absent": 536,
+              "equal_multiple": 3,
+              "equal_one": 3022
+            },
+            "Minor Equipment Depreciable": {
+              "both_absent": 3018,
+              "equal_one": 543
+            },
+            "Total Assets": {
+              "both_absent": 179,
+              "equal_multiple": 168,
+              "equal_one": 3214
+            },
+            "Total Fixed Assets": {
+              "both_absent": 219,
+              "equal_multiple": 7,
+              "equal_one": 3335
+            }
+          },
+          "non_integral": {},
+          "providers": 3508,
+          "reports": 3561,
+          "states": {
+            "A:10:1": {
+              "absent": 758,
+              "negative": 5,
+              "positive": 2798
+            },
+            "A:10:2": {
+              "absent": 142,
+              "negative": 9,
+              "positive": 3410
+            },
+            "A:10:3": {
+              "absent": 140,
+              "negative": 1,
+              "positive": 3420
+            },
+            "A:10:7": {
+              "absent": 115,
+              "negative": 24,
+              "positive": 3422
+            },
+            "A:6:1": {
+              "absent": 2459,
+              "negative": 1,
+              "positive": 1101
+            },
+            "A:6:2": {
+              "absent": 2272,
+              "negative": 3,
+              "positive": 1286
+            },
+            "A:6:3": {
+              "absent": 2270,
+              "negative": 2,
+              "positive": 1289
+            },
+            "A:6:7": {
+              "absent": 2200,
+              "negative": 8,
+              "positive": 1353
+            },
+            "A:7:1": {
+              "absent": 966,
+              "negative": 4,
+              "positive": 2591
+            },
+            "A:7:2": {
+              "absent": 410,
+              "negative": 8,
+              "positive": 3143
+            },
+            "A:7:3": {
+              "absent": 406,
+              "negative": 3,
+              "positive": 3152
+            },
+            "A:7:7": {
+              "absent": 304,
+              "negative": 10,
+              "positive": 3247
+            },
+            "A:8:1": {
+              "absent": 2492,
+              "negative": 8,
+              "positive": 1061
+            },
+            "A:8:2": {
+              "absent": 763,
+              "negative": 35,
+              "positive": 2763
+            },
+            "A:8:3": {
+              "absent": 754,
+              "negative": 27,
+              "positive": 2780
+            },
+            "A:8:7": {
+              "absent": 342,
+              "negative": 12,
+              "positive": 3207
+            },
+            "A:9:1": {
+              "absent": 771,
+              "negative": 6,
+              "positive": 2784
+            },
+            "A:9:2": {
+              "absent": 154,
+              "negative": 34,
+              "positive": 3373
+            },
+            "A:9:3": {
+              "absent": 145,
+              "negative": 6,
+              "positive": 3410
+            },
+            "A:9:7": {
+              "absent": 85,
+              "negative": 2,
+              "positive": 3474
+            },
+            "Buildings": {
+              "absent": 528,
+              "negative": 3,
+              "positive": 3030
+            },
+            "Contract Labor: Direct Patient Care": {
+              "absent": 2002,
+              "positive": 1559
+            },
+            "Depreciation Cost": {
+              "absent": 43,
+              "negative": 27,
+              "positive": 3491
+            },
+            "Fixed Equipment": {
+              "absent": 1431,
+              "negative": 7,
+              "positive": 2123
+            },
+            "Land": {
+              "absent": 920,
+              "negative": 5,
+              "positive": 2636
+            },
+            "Land Improvements": {
+              "absent": 1238,
+              "negative": 13,
+              "positive": 2310
+            },
+            "Leasehold Improvements": {
+              "absent": 1927,
+              "negative": 13,
+              "positive": 1621
+            },
+            "Less Total Operating Expense": {
+              "absent": 2,
+              "positive": 3559
+            },
+            "Major Movable Equipment": {
+              "absent": 536,
+              "negative": 7,
+              "positive": 3018
+            },
+            "Minor Equipment Depreciable": {
+              "absent": 3018,
+              "negative": 9,
+              "positive": 534
+            },
+            "Net Income": {
+              "absent": 9,
+              "negative": 1148,
+              "positive": 2404
+            },
+            "Net Patient Revenue": {
+              "absent": 122,
+              "negative": 6,
+              "positive": 3433
+            },
+            "Overhead Non-Salary Costs": {
+              "positive": 3561
+            },
+            "Total Assets": {
+              "absent": 179,
+              "negative": 51,
+              "positive": 3331
+            },
+            "Total Costs": {
+              "positive": 3561
+            },
+            "Total Fixed Assets": {
+              "absent": 219,
+              "negative": 8,
+              "positive": 3334
+            },
+            "Total Patient Revenue": {
+              "absent": 124,
+              "positive": 3437
+            },
+            "Total Salaries From Worksheet A": {
+              "absent": 3,
+              "positive": 3558
+            }
+          }
+        },
+        "monetary_scale_qualified": false,
+        "new_objects": 3,
+        "origin_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "origin_run": "bootstrap-49350278009-1",
+        "parts": [
+          {
+            "bytes": 1126159,
+            "path": "hospital-property-periods.json",
+            "sha256": "b4aa66f4d1d3022a2edef36ef2c971ca6b5f042f04166fd405e9b59f3faf11d4"
+          },
+          {
+            "bytes": 740211,
+            "path": "hospital-fy2024-private-accounting.json",
+            "sha256": "68245e183c8c7fa3c65d1f80c41008d92ccd456a19450fed37566dee72022daa"
+          }
+        ],
+        "policy_sha256": "4e1194fe1d2a1cd172a882c674defdc0bf32a6ee8f2a2f8b9ddb9b712b829005",
+        "projection_bytes": 1821054,
+        "projection_sha256": "548cc21c249b1e13b66e102e4527ba49b5a80bf2aaaf4a3b8ca27ffd31441f99",
+        "public_rows": 0,
+        "public_serving": false,
+        "publisher_downloads": 0,
+        "receipt_sha256": "c6f1d349c42585b1077e7d9c11760764c56047db3eee98522bb95a6f4743706d",
+        "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+        "status": "PASS",
+        "verification_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "verification_run": "bootstrap-49350278009-1",
+        "verified_by": "deliver"
+      },
+      {
+        "counts": {
+          "cells": 105069,
+          "checks": {
+            "rate": {
+              "absent": 3505,
+              "exact": 56
+            },
+            "wage": {
+              "equal": 1558,
+              "incomplete": 2003
+            }
+          },
+          "fields": 38,
+          "funds": {
+            "Buildings": {
+              "both_absent": 528,
+              "equal_one": 3033
+            },
+            "Fixed Equipment": {
+              "both_absent": 1431,
+              "equal_one": 2130
+            },
+            "Land": {
+              "both_absent": 920,
+              "equal_multiple": 2,
+              "equal_one": 2639
+            },
+            "Land Improvements": {
+              "both_absent": 1238,
+              "equal_one": 2323
+            },
+            "Leasehold Improvements": {
+              "both_absent": 1927,
+              "equal_one": 1634
+            },
+            "Major Movable Equipment": {
+              "both_absent": 536,
+              "equal_multiple": 3,
+              "equal_one": 3022
+            },
+            "Minor Equipment Depreciable": {
+              "both_absent": 3018,
+              "equal_one": 543
+            },
+            "Total Assets": {
+              "both_absent": 179,
+              "equal_multiple": 168,
+              "equal_one": 3214
+            },
+            "Total Fixed Assets": {
+              "both_absent": 219,
+              "equal_multiple": 7,
+              "equal_one": 3335
+            }
+          },
+          "non_integral": {},
+          "providers": 3508,
+          "reports": 3561,
+          "states": {
+            "A:10:1": {
+              "absent": 758,
+              "negative": 5,
+              "positive": 2798
+            },
+            "A:10:2": {
+              "absent": 142,
+              "negative": 9,
+              "positive": 3410
+            },
+            "A:10:3": {
+              "absent": 140,
+              "negative": 1,
+              "positive": 3420
+            },
+            "A:10:7": {
+              "absent": 115,
+              "negative": 24,
+              "positive": 3422
+            },
+            "A:6:1": {
+              "absent": 2459,
+              "negative": 1,
+              "positive": 1101
+            },
+            "A:6:2": {
+              "absent": 2272,
+              "negative": 3,
+              "positive": 1286
+            },
+            "A:6:3": {
+              "absent": 2270,
+              "negative": 2,
+              "positive": 1289
+            },
+            "A:6:7": {
+              "absent": 2200,
+              "negative": 8,
+              "positive": 1353
+            },
+            "A:7:1": {
+              "absent": 966,
+              "negative": 4,
+              "positive": 2591
+            },
+            "A:7:2": {
+              "absent": 410,
+              "negative": 8,
+              "positive": 3143
+            },
+            "A:7:3": {
+              "absent": 406,
+              "negative": 3,
+              "positive": 3152
+            },
+            "A:7:7": {
+              "absent": 304,
+              "negative": 10,
+              "positive": 3247
+            },
+            "A:8:1": {
+              "absent": 2492,
+              "negative": 8,
+              "positive": 1061
+            },
+            "A:8:2": {
+              "absent": 763,
+              "negative": 35,
+              "positive": 2763
+            },
+            "A:8:3": {
+              "absent": 754,
+              "negative": 27,
+              "positive": 2780
+            },
+            "A:8:7": {
+              "absent": 342,
+              "negative": 12,
+              "positive": 3207
+            },
+            "A:9:1": {
+              "absent": 771,
+              "negative": 6,
+              "positive": 2784
+            },
+            "A:9:2": {
+              "absent": 154,
+              "negative": 34,
+              "positive": 3373
+            },
+            "A:9:3": {
+              "absent": 145,
+              "negative": 6,
+              "positive": 3410
+            },
+            "A:9:7": {
+              "absent": 85,
+              "negative": 2,
+              "positive": 3474
+            },
+            "Buildings": {
+              "absent": 528,
+              "negative": 3,
+              "positive": 3030
+            },
+            "Contract Labor: Direct Patient Care": {
+              "absent": 2002,
+              "positive": 1559
+            },
+            "Depreciation Cost": {
+              "absent": 43,
+              "negative": 27,
+              "positive": 3491
+            },
+            "Fixed Equipment": {
+              "absent": 1431,
+              "negative": 7,
+              "positive": 2123
+            },
+            "Land": {
+              "absent": 920,
+              "negative": 5,
+              "positive": 2636
+            },
+            "Land Improvements": {
+              "absent": 1238,
+              "negative": 13,
+              "positive": 2310
+            },
+            "Leasehold Improvements": {
+              "absent": 1927,
+              "negative": 13,
+              "positive": 1621
+            },
+            "Less Total Operating Expense": {
+              "absent": 2,
+              "positive": 3559
+            },
+            "Major Movable Equipment": {
+              "absent": 536,
+              "negative": 7,
+              "positive": 3018
+            },
+            "Minor Equipment Depreciable": {
+              "absent": 3018,
+              "negative": 9,
+              "positive": 534
+            },
+            "Net Income": {
+              "absent": 9,
+              "negative": 1148,
+              "positive": 2404
+            },
+            "Net Patient Revenue": {
+              "absent": 122,
+              "negative": 6,
+              "positive": 3433
+            },
+            "Overhead Non-Salary Costs": {
+              "positive": 3561
+            },
+            "Total Assets": {
+              "absent": 179,
+              "negative": 51,
+              "positive": 3331
+            },
+            "Total Costs": {
+              "positive": 3561
+            },
+            "Total Fixed Assets": {
+              "absent": 219,
+              "negative": 8,
+              "positive": 3334
+            },
+            "Total Patient Revenue": {
+              "absent": 124,
+              "positive": 3437
+            },
+            "Total Salaries From Worksheet A": {
+              "absent": 3,
+              "positive": 3558
+            }
+          }
+        },
+        "monetary_scale_qualified": false,
+        "new_objects": 0,
+        "origin_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "origin_run": "bootstrap-49350278009-1",
+        "parts": [
+          {
+            "bytes": 1126159,
+            "path": "hospital-property-periods.json",
+            "sha256": "b4aa66f4d1d3022a2edef36ef2c971ca6b5f042f04166fd405e9b59f3faf11d4"
+          },
+          {
+            "bytes": 740211,
+            "path": "hospital-fy2024-private-accounting.json",
+            "sha256": "68245e183c8c7fa3c65d1f80c41008d92ccd456a19450fed37566dee72022daa"
+          }
+        ],
+        "policy_sha256": "4e1194fe1d2a1cd172a882c674defdc0bf32a6ee8f2a2f8b9ddb9b712b829005",
+        "projection_bytes": 1821054,
+        "projection_sha256": "548cc21c249b1e13b66e102e4527ba49b5a80bf2aaaf4a3b8ca27ffd31441f99",
+        "public_rows": 0,
+        "public_serving": false,
+        "publisher_downloads": 0,
+        "receipt_sha256": "c6f1d349c42585b1077e7d9c11760764c56047db3eee98522bb95a6f4743706d",
+        "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+        "status": "PASS",
+        "verification_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "verification_run": "bootstrap-49350278009-1",
+        "verified_by": "readback"
+      }
+    ],
+    "stage": "PRIVATE_PROJECTION_READBACK_COMPLETE",
+    "public_fields": [
+      "A:6:7",
+      "A:7:7",
+      "A:8:7",
+      "A:9:7",
+      "A:10:7",
+      "Total Salaries From Worksheet A",
+      "Overhead Non-Salary Costs",
+      "Land",
+      "Land Improvements",
+      "Buildings",
+      "Leasehold Improvements",
+      "Fixed Equipment",
+      "Major Movable Equipment",
+      "Minor Equipment Depreciable",
+      "Total Fixed Assets",
+      "Total Assets"
+    ],
+    "reserved": [
+      "A:6:1",
+      "A:6:2",
+      "A:6:3",
+      "A:7:1",
+      "A:7:2",
+      "A:7:3",
+      "A:8:1",
+      "A:8:2",
+      "A:8:3",
+      "A:9:1",
+      "A:9:2",
+      "A:9:3",
+      "A:10:1",
+      "A:10:2",
+      "A:10:3",
+      "Depreciation Cost",
+      "Total Costs",
+      "Total Patient Revenue",
+      "Net Patient Revenue",
+      "Less Total Operating Expense",
+      "Net Income",
+      "Contract Labor: Direct Patient Care"
+    ],
+    "native_accepted": false
   }
 }

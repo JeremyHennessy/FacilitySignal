@@ -115,6 +115,24 @@ jobs:
           cp scripts/test_greenfield_product.py scripts/verify_pages_live_visual.py "$RUNNER_TEMP/regulatory-pages/scripts/"
           RUNNER_TEMP="$RUNNER_TEMP/regulatory-local" python "$RUNNER_TEMP/regulatory-pages/scripts/test_greenfield_product.py"
           RUNNER_TEMP="$RUNNER_TEMP/regulatory-local" python "$RUNNER_TEMP/regulatory-pages/scripts/verify_pages_live_visual.py" --local
+      - name: Wait for the ordinary public entry to match this candidate
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          from time import sleep
+          from urllib.request import urlopen
+          expected = Path("product/index.html").read_bytes()
+          for attempt in range(60):
+              try:
+                  with urlopen("https://jeremyhennessy.github.io/FacilitySignal/product/",timeout=10) as r:
+                      if r.status == 200 and r.read(len(expected)+1) == expected:
+                          break
+              except OSError:
+                  pass
+              sleep(10)
+          else:
+              raise SystemExit("Ordinary public entry still differs from reviewed HTML")
+          PYTHON
       - name: Ordinary public mirror parity only; not Blob-derived deployment
         run: |
           RUNNER_TEMP="$RUNNER_TEMP/regulatory-live" python "$RUNNER_TEMP/regulatory-pages/scripts/test_greenfield_product.py" --live

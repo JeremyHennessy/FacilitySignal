@@ -35,8 +35,8 @@ BASE_ASSETS = {
     "regulatory-delivery.json": MARKER,
 }
 OVERLAYS = {
-    "product/product.js": "122952d21ef9b01cf1a1e5fbfa27b1540838a91677dacdf4ef05112de32a827e",
-    "product/index.html": "963795aa627fcbf0da9fdc254552af1f946f29112b01598df8241da99aeb2246",
+    "product/product.js": "79f834abbd8ca8a2ab317d193c456607e4e15b862d698f0819e85ba7ef67d2f0",
+    "product/index.html": "ebe6b4e8a627fb0236211aab38fac80aa8dbb597a4fd5631dfa19d67246456c3",
 }
 TEST = "d3f2b763aa6775ff7b5b4f071a631d34559ecc69"
 NODE_TEST = "beecf05c384afc6df208575b461325ddb3a4813d"

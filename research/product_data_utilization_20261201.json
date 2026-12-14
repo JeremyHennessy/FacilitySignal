@@ -13700,5 +13700,471 @@
     "interpretation": "The 112 pinned receipts and base layers passed metadata verification. Scope excludes unpinned later editions. No full rehash of all payloads. Retained organization fields matched the independent public-source reconstruction exactly. Start dates and unretained fields were not established by readback. Ownership of the real property and current operational control remain unverified.",
     "hospital_summary": "Of 6,113 original reports, 4,339 keys intersected the selected file and 3,561 reports matched the provider, state and fiscal period controls. All 35,610 comparisons across ten direct fields resolved to 33,271 equal numeric cells (including 3,527 bed counts) and 2,339 absent pairs. Contract labor accounted for 1,559 matches and 2,002 missing pairs. For Worksheet A column 7, counts with matching standard code, text and positive cells were 1,353 maintenance, 3,247 plant operation, 3,207 laundry, 3,474 housekeeping and 3,422 dietary. Keep negative, absent and unclassified cells distinct. These overlapping counts do not establish monetary units, commercial reuse, service purchases or property attribution. Hold public hospital amounts pending scale and source review.",
     "hospital_detail": "research/hospital_property_cost_semantics_20261129.json#retained_archive_and_hospital_report_profile_20261214"
+  },
+  "nursing_infrastructure_research_20261214": {
+    "actual": {
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "observed_utc": "2026-12-14 17:37 UTC",
+      "release": "eee04f860db5bf385b8f6dc904c9cea84d56ae26",
+      "tree": "347524f24d0c19097d63d6cac1afe88262cb9ae1",
+      "prior": "dee5c117ad4c8c0654252ff8f998e9355097e7e3",
+      "pr": 678,
+      "qualified_head": "889e1b22033ee9e70be0c10a90ff60d39f8f6388",
+      "production": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+      "example": "https://jeremyhennessy.github.io/FacilitySignal/product/#commercial?context=nursing-systems&state=AZ&topic=sprinkler",
+      "manual": "Chrome on the ordinary URL. Arizona automatic sprinklers checked 140 records and found 90 historical citation rows across 65 provider records. Verified page two. Filtered Arizona heating and ventilation by CCN 035070, opened March 28, 2024 K0521 at Casas Adobes and returned via facility regulatory history to the same search.",
+      "review": "Inspected all sixteen live systems captures, all 23 changed product pairs versus preparation and all 30 changed legacy pairs versus the accepted financial release. No missing legacy views or unexplained layout change. All systems and 42 SNF captures match restored. Independent Chrome verified AZ sprinklers, page two and the exact Casas Adobes K0521 return.",
+      "independent_mirror": "Rehearsal 49323794036 passed on the deployed revision. Matched 15 asset hashes on ordinary and UTM warm paths and 264 legacy checks via job logs. Full rehearsal ZIP retrieval failed. Reviewed the guarded live archive independently.",
+      "source_scope": {
+        "states": 53,
+        "tags": 20,
+        "topics": 8,
+        "scope": {
+          "rows": 62315,
+          "providers": 12839,
+          "first": "2017-01-09",
+          "last": "2026-09-17"
+        },
+        "verifiedExportPositions": 62315
+      },
+      "edition": "2026-10-28",
+      "new_source_observations": 0,
+      "uses": "Historical CMS tags, filters, exact findings, dated follow-up, comparison, portfolio and CSV. No current compliance, purchasing or installation inference.",
+      "guard": 49323793967,
+      "prepare_job": 151774286227,
+      "deploy_job": 151798393621,
+      "live_job": 151833740743,
+      "first_live_job": 151801276649,
+      "first_live_evidence": 16783416617,
+      "first_live_evidence_sha256": "827fbd7cfcba7ca2cdb7d8c2d5e06803a9822432b4af7f3ef5ba4c8211a3acf9",
+      "first_live_result": "Time limit in legacy checks after 684 of 756 images. No repeated deployment.",
+      "artifacts": {
+        "restored": {
+          "run_id": 49315258849,
+          "id": 16773477045,
+          "sha256": "e6f94b457dc5a4d32bdc930256821fe036f012b556c6438d4baa601d2d44e9fc"
+        },
+        "checkout": {
+          "run_id": 49315258860,
+          "id": 16772276517,
+          "sha256": "9bff7fbad143200c4677a8726cd07723f97391010bdb6ba3a5354204ee33ba7f"
+        },
+        "prep": {
+          "run_id": 49323793967,
+          "id": 16776542676,
+          "sha256": "d0098317947eaeef375e539090843164b12957487ecdc54aec32ef0eb0b60216"
+        },
+        "pages": {
+          "run_id": 49323793967,
+          "id": 16777811358,
+          "sha256": "7416d114df64ef812dbf9fccc85f18f930cc734926a6f3c8caf431c0847256fe"
+        },
+        "live": {
+          "run_id": 49323793967,
+          "id": 16787964045,
+          "sha256": "8130a162f939b507a3632b02d888f5b691856c848be505d601e59c93c472c5f3"
+        }
+      },
+      "sealed_tar_sha256": "3a2e6046b46987ffb07a0b2a1b1c9a653bcc0cf1c7fc425f95ac0790840fe651",
+      "runtime_files": 3763,
+      "product_assets": {
+        "client.css": "bdac91da2e1457f36ea904a0eac0b5496e556c9a09c8a2d9d1cb7e5245a50b40",
+        "index.html": "db63121840134031ee19ba79e3278a1c210072126a38fa92978c1e2bb5f5accf",
+        "product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+        "product.js": "45ff9df90d71aca6a69e5bfd8580a2e2f88056a2dac891dec12534db91af3fcc"
+      },
+      "runtime_manifest_sha256": "89d99d059b7440369fadfbba8c0bc72ba001e1de5b374c11ad2b8cf6ee6ef328",
+      "marker_sha256": "53194f246f08d4f72e32ab6829668c1813bff733a13dca7c851f91f541641ac2",
+      "regulatory_packs": 25,
+      "regulatory_observations": 4526547,
+      "source_overlap": true,
+      "live_layouts": 3519,
+      "prepared_layouts": 3522,
+      "regulatory_checks": 91,
+      "legacy_screens": 264,
+      "product_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "legacy_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "ordinary_and_chatgpt_utm_warm": true,
+      "financial_projection": {
+        "decision_sha256": "9a080f4de0bccb0409562885631ca7445d8e076b74d37e8ff358b300e111816c",
+        "not_reported": 3405,
+        "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+        "receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+        "reported_usd": 10003,
+        "reports": 13408
+      }
+    },
+    "period_alignment": {
+      "verified": "2026-12-14 17:37 UTC",
+      "tool": "scripts/align_nursing_infrastructure_periods.py",
+      "verification": "In-memory SQL comparison against both exact original CSV members, management source rows, reported chain and historical fiscal intervals. All eight topics and their combined population matched across seven dimensions. No individual organization attribution.",
+      "output_sha256": "548875d4556b95c5d50e81a89b39095cd1297cdb08df4b63634e8d041dc9aa59",
+      "national": {
+        "correction_date_state": {
+          "after_release": 51,
+          "blank": 800,
+          "on_or_before_release": 61464
+        },
+        "fiscal_period": {
+          "after_latest_period": 20822,
+          "before_earliest_period": 20230,
+          "no_matched_report": 6737,
+          "within_one_period": 14526
+        },
+        "idr_iidr": {
+          "NN": 62295,
+          "YN": 20
+        },
+        "inspection_cycle": {
+          "1": 20679,
+          "2": 21692,
+          "3": 19944
+        },
+        "management_start": {
+          "all_reported_starts_after_survey": 4438,
+          "all_reported_starts_on_or_before_survey": 26471,
+          "at_least_one_missing_start": 1,
+          "no_reported_organization_management_row": 30157,
+          "reported_starts_on_both_sides": 1248
+        },
+        "reported_chain": {
+          "not_reported": 18287,
+          "reported": 44028
+        },
+        "standard_complaint_infection": {
+          "NYN": 836,
+          "NYY": 1,
+          "YNN": 61323,
+          "YYN": 155
+        }
+      },
+      "scope": {
+        "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+        "azure_writes": 0,
+        "capacity_sha256": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+        "companion_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+        "edition": "2026-10-28",
+        "grain": "One dated source citation per group. Topic totals partition the same overall rows.",
+        "organization_attribution": false,
+        "pack_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+        "provider_records": 12839,
+        "public_admission": false,
+        "remediation_verified": false,
+        "role_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+        "rows": 62315,
+        "source_rows_emitted": 0,
+        "start_fields_sha256": "5577bdba3656cc85827c712cdc11b057ba8d5328e9dfe04479a5b6682b45f3d5"
+      },
+      "interpretation": "Start dates alone do not identify the operator on a prior survey date. Correction dates and dispute flags are source literals. They do not prove repair or adjudication.",
+      "private_fields_admitted": false
+    },
+    "historical_report_intersections": {
+      "stage": "OFFLINE_RECONCILED",
+      "totals": {
+        "sprinkler": {
+          "reports": 4258,
+          "citations": 5073,
+          "providers": 4244,
+          "reports_with_amount_available": 3259,
+          "citations_with_amount_available": 3902,
+          "inclusive_boundary_citations": 3
+        },
+        "fire_alarm": {
+          "reports": 2600,
+          "citations": 2967,
+          "providers": 2590,
+          "reports_with_amount_available": 2003,
+          "citations_with_amount_available": 2301,
+          "inclusive_boundary_citations": 3
+        },
+        "heating_and_ventilation": {
+          "reports": 1099,
+          "citations": 1105,
+          "providers": 1098,
+          "reports_with_amount_available": 830,
+          "citations_with_amount_available": 836,
+          "inclusive_boundary_citations": 0
+        },
+        "backup_water_supply": {
+          "reports": 10,
+          "citations": 10,
+          "providers": 10,
+          "reports_with_amount_available": 9,
+          "citations_with_amount_available": 9,
+          "inclusive_boundary_citations": 0
+        },
+        "essential_equipment": {
+          "reports": 450,
+          "citations": 462,
+          "providers": 449,
+          "reports_with_amount_available": 353,
+          "citations_with_amount_available": 363,
+          "inclusive_boundary_citations": 0
+        },
+        "electrical": {
+          "reports": 582,
+          "citations": 601,
+          "providers": 582,
+          "reports_with_amount_available": 499,
+          "citations_with_amount_available": 515,
+          "inclusive_boundary_citations": 0
+        },
+        "emergency_power": {
+          "reports": 2728,
+          "citations": 3104,
+          "providers": 2723,
+          "reports_with_amount_available": 2119,
+          "citations_with_amount_available": 2423,
+          "inclusive_boundary_citations": 4
+        },
+        "medical_gas": {
+          "reports": 1184,
+          "citations": 1204,
+          "providers": 1183,
+          "reports_with_amount_available": 904,
+          "citations_with_amount_available": 920,
+          "inclusive_boundary_citations": 0
+        },
+        "all": {
+          "reports": 6482,
+          "providers": 6454,
+          "reports_with_amount_available": 4965,
+          "citations": 14526,
+          "citations_with_amount_available": 11269,
+          "inclusive_boundary_citations": 10
+        },
+        "multiple_topics": 3794,
+        "multiple_findings": 3992
+      },
+      "check": "Independent in-memory SQL and JavaScript on exact public projection and 415 sealed shards. Preserve every citation position but count an amount once per report. Overlap by date does not establish cause. Topic populations share reports."
+    }
+  },
+  "fs039_private_role_count_scope_20261214": {
+    "as_of": "2026-12-14",
+    "scope": "PRIVATE_PROVIDER_ROLE_COUNTS_ONLY",
+    "source": "FS-039",
+    "dataset": "y2hd-n93e",
+    "release": "2026-10-28",
+    "processing_date": "2026-10-01",
+    "publisher": "https://data.cms.gov/provider-data/dataset/y2hd-n93e",
+    "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+    "table": 13,
+    "retained_columns_check": {
+      "run_id": 49312987068,
+      "id": 16764457473,
+      "sha256": "d74808987604613e44a61ae1011017d1a5235e2f9f9626cf7f447de0a5dc09ee"
+    },
+    "retained_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+    "publisher_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+    "archive_receipt_sha256": "53a41d21ffb2082afe89735d07ab958236a5874da3b9e4c027e6ea608ceb13eb",
+    "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+    "fields": [
+      "state",
+      "ccn",
+      "organization_role_row_counts"
+    ],
+    "definition": "October snapshot of counts of explicitly organizational source rows in each of eleven retained reported roles. Preserve source multiplicity. Zero in a covered row denotes no retained row for that role. An uncovered provider remains unknown.",
+    "purpose": "Internal provider due diligence and historical source coverage pending separate reuse, client and public release review.",
+    "disallow": "No personal or unspecified owner rows, names, addresses, individual records, shares, association dates, property ownership, beneficial control, spend or attribution of any survey to a manager. Do not interpret row counts as distinct organizations.",
+    "evidence": "Independent original CSV tally and retained-column SQLite reconstruction produced the same canonical bytes. The raw ZIP remains separate from the trusted delivery.",
+    "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+    "projection_bytes": 483626,
+    "source_rows": 71270,
+    "provider_keys": 12052,
+    "provider_roles": 31034,
+    "multi_role_providers": 9598,
+    "repeated_role_at_providers": 7346,
+    "directory_unknown": 2634,
+    "delivery_authorized": "Exact create-only private projection with independent readback using the established delivery prefix.",
+    "public_serving": false,
+    "native_accepted": false
+  },
+  "nursing_organization_counts_verified_20261214": {
+    "observed": "2026-12-14 17:40 UTC",
+    "protected_release": {
+      "run": 49350277638,
+      "sha": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+      "jobs": [
+        {
+          "id": 151869347483,
+          "name": "test",
+          "conclusion": "success"
+        },
+        {
+          "id": 151869548703,
+          "name": "deliver",
+          "conclusion": "success"
+        },
+        {
+          "id": 151870028930,
+          "name": "readback",
+          "conclusion": "success"
+        }
+      ],
+      "deliver": {
+        "run_id": 49350277638,
+        "id": 16789351593,
+        "sha256": "66a6d953eea0578d344c08fccab75496f477504d6799b7f0e566e9b592278f90"
+      },
+      "readback": {
+        "run_id": 49350277638,
+        "id": 16791240348,
+        "sha256": "c0ed34e7bd91a694c6700b3860f6811c09f6a7e81415d46b19c920ae991531db"
+      }
+    },
+    "validation": [
+      {
+        "association_dates_in_projection": 0,
+        "counts": {
+          "directory_without_organization_rows": 2634,
+          "multiple_roles": 9598,
+          "provider_keys": 12052,
+          "provider_role_pairs": 31034,
+          "repeated_role_rows_at_providers": 7346,
+          "roles": 11,
+          "source_observations": 71270
+        },
+        "individual_rows_in_projection": 0,
+        "names_in_projection": 0,
+        "new_objects": 2,
+        "origin_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "origin_run": "bootstrap-49350277638-1",
+        "projection_bytes": 483626,
+        "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+        "public_rows": 0,
+        "public_serving": false,
+        "publisher_downloads": 0,
+        "receipt_sha256": "d60a539e3ae31e3aa7117f34ad5ab6b083b1d27a5fccb082262186bcf2df0cfa",
+        "retained_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+        "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+        "status": "PASS",
+        "verification_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "verification_run": "bootstrap-49350277638-1",
+        "verified_by": "deliver"
+      },
+      {
+        "association_dates_in_projection": 0,
+        "counts": {
+          "directory_without_organization_rows": 2634,
+          "multiple_roles": 9598,
+          "provider_keys": 12052,
+          "provider_role_pairs": 31034,
+          "repeated_role_rows_at_providers": 7346,
+          "roles": 11,
+          "source_observations": 71270
+        },
+        "individual_rows_in_projection": 0,
+        "names_in_projection": 0,
+        "new_objects": 0,
+        "origin_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "origin_run": "bootstrap-49350277638-1",
+        "projection_bytes": 483626,
+        "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+        "public_rows": 0,
+        "public_serving": false,
+        "publisher_downloads": 0,
+        "receipt_sha256": "d60a539e3ae31e3aa7117f34ad5ab6b083b1d27a5fccb082262186bcf2df0cfa",
+        "retained_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+        "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+        "status": "PASS",
+        "verification_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "verification_run": "bootstrap-49350277638-1",
+        "verified_by": "readback"
+      }
+    ],
+    "stage": "PRIVATE_DELIVERY_READBACK_VERIFIED_SEPARATE_PUBLIC_DECISION",
+    "decision": "research/nursing_role_count_admission_20261214.json",
+    "decision_sha256": "fd18d9b6888587d915acd87121a58cf9b9d27c11d9989185f5e4855fe8af3e87",
+    "customer_delivery_accepted": false,
+    "report_scope": {
+      "all": {
+        "citations": 14526,
+        "citations_with_amount_available": 11269,
+        "inclusive_boundary_citations": 10,
+        "providers": 6454,
+        "reports": 6482,
+        "reports_with_amount_available": 4965
+      },
+      "backup_water_supply": {
+        "citations": 10,
+        "citations_with_amount_available": 9,
+        "inclusive_boundary_citations": 0,
+        "providers": 10,
+        "reports": 10,
+        "reports_with_amount_available": 9
+      },
+      "electrical": {
+        "citations": 601,
+        "citations_with_amount_available": 515,
+        "inclusive_boundary_citations": 0,
+        "providers": 582,
+        "reports": 582,
+        "reports_with_amount_available": 499
+      },
+      "emergency_power": {
+        "citations": 3104,
+        "citations_with_amount_available": 2423,
+        "inclusive_boundary_citations": 4,
+        "providers": 2723,
+        "reports": 2728,
+        "reports_with_amount_available": 2119
+      },
+      "essential_equipment": {
+        "citations": 462,
+        "citations_with_amount_available": 363,
+        "inclusive_boundary_citations": 0,
+        "providers": 449,
+        "reports": 450,
+        "reports_with_amount_available": 353
+      },
+      "fire_alarm": {
+        "citations": 2967,
+        "citations_with_amount_available": 2301,
+        "inclusive_boundary_citations": 3,
+        "providers": 2590,
+        "reports": 2600,
+        "reports_with_amount_available": 2003
+      },
+      "heating_and_ventilation": {
+        "citations": 1105,
+        "citations_with_amount_available": 836,
+        "inclusive_boundary_citations": 0,
+        "providers": 1098,
+        "reports": 1099,
+        "reports_with_amount_available": 830
+      },
+      "medical_gas": {
+        "citations": 1204,
+        "citations_with_amount_available": 920,
+        "inclusive_boundary_citations": 0,
+        "providers": 1183,
+        "reports": 1184,
+        "reports_with_amount_available": 904
+      },
+      "multiple_findings": 3992,
+      "multiple_topics": 3794,
+      "sprinkler": {
+        "citations": 5073,
+        "citations_with_amount_available": 3902,
+        "inclusive_boundary_citations": 3,
+        "providers": 4244,
+        "reports": 4258,
+        "reports_with_amount_available": 3259
+      }
+    },
+    "use_limit": "Keep historical expenditure at report grain. No survey, expense or property attribution by organization role."
   }
 }

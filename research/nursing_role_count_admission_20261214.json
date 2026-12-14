@@ -1,0 +1,146 @@
+{
+  "allowlist": [
+    "state",
+    "ccn",
+    "organization_role_row_counts"
+  ],
+  "archive_receipt_sha256": "53a41d21ffb2082afe89735d07ab958236a5874da3b9e4c027e6ea608ceb13eb",
+  "as_of": "2026-12-14 17:40 UTC",
+  "authority": "CMS Nursing Home Care Compare and Provider Data Catalog Consolidated Data Dictionary. Table 13 identifies organizational owner type and role fields. Page 37 addresses reuse of these government data with attribution and no endorsement.",
+  "dataset": "y2hd-n93e",
+  "decision": "ADMIT_EXACT_INSTITUTIONAL_COUNT_PROJECTION_ONLY_TO_GUARDED_PAGES",
+  "definition": "October snapshot of counts of explicitly organizational source rows in each of eleven retained reported roles. Preserve source multiplicity. Zero in a covered row denotes no retained row for that role. An uncovered provider remains unknown.",
+  "dictionary": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+  "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+  "exclusions": "No personal or unspecified owner rows, names, addresses, individual records, shares, association dates, property ownership, beneficial control, spend or attribution of any survey to a manager. Do not interpret row counts as distinct organizations.",
+  "guarded_public_counts": true,
+  "metadata": {
+    "dataset": "y2hd-n93e",
+    "directory_sha256": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+    "fields": [
+      "state",
+      "ccn",
+      "organization_role_row_counts"
+    ],
+    "processing_date": "2026-10-01",
+    "publisher_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+    "release": "2026-10-28",
+    "roles": [
+      "5% or greater direct ownership interest",
+      "5% or greater indirect ownership interest",
+      "5% or greater mortgage interest",
+      "5% or greater security interest",
+      "adp of the snf",
+      "direct ownership interest",
+      "general partnership interest",
+      "indirect ownership interest",
+      "limited partnership interest",
+      "operational/managerial control",
+      "trustee of the snf"
+    ]
+  },
+  "names_allowed": false,
+  "path": "web/cms-nursing-roles/organization-counts.json",
+  "private_proofs": [
+    {
+      "association_dates_in_projection": 0,
+      "counts": {
+        "directory_without_organization_rows": 2634,
+        "multiple_roles": 9598,
+        "provider_keys": 12052,
+        "provider_role_pairs": 31034,
+        "repeated_role_rows_at_providers": 7346,
+        "roles": 11,
+        "source_observations": 71270
+      },
+      "individual_rows_in_projection": 0,
+      "names_in_projection": 0,
+      "new_objects": 2,
+      "origin_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+      "origin_run": "bootstrap-49350277638-1",
+      "projection_bytes": 483626,
+      "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+      "public_rows": 0,
+      "public_serving": false,
+      "publisher_downloads": 0,
+      "receipt_sha256": "d60a539e3ae31e3aa7117f34ad5ab6b083b1d27a5fccb082262186bcf2df0cfa",
+      "retained_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+      "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+      "status": "PASS",
+      "verification_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+      "verification_run": "bootstrap-49350277638-1",
+      "verified_by": "deliver"
+    },
+    {
+      "association_dates_in_projection": 0,
+      "counts": {
+        "directory_without_organization_rows": 2634,
+        "multiple_roles": 9598,
+        "provider_keys": 12052,
+        "provider_role_pairs": 31034,
+        "repeated_role_rows_at_providers": 7346,
+        "roles": 11,
+        "source_observations": 71270
+      },
+      "individual_rows_in_projection": 0,
+      "names_in_projection": 0,
+      "new_objects": 0,
+      "origin_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+      "origin_run": "bootstrap-49350277638-1",
+      "projection_bytes": 483626,
+      "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+      "public_rows": 0,
+      "public_serving": false,
+      "publisher_downloads": 0,
+      "receipt_sha256": "d60a539e3ae31e3aa7117f34ad5ab6b083b1d27a5fccb082262186bcf2df0cfa",
+      "retained_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+      "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+      "status": "PASS",
+      "verification_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+      "verification_run": "bootstrap-49350277638-1",
+      "verified_by": "readback"
+    }
+  ],
+  "private_verification": {
+    "deliver": {
+      "id": 16789351593,
+      "run_id": 49350277638,
+      "sha256": "66a6d953eea0578d344c08fccab75496f477504d6799b7f0e566e9b592278f90"
+    },
+    "jobs": [
+      {
+        "conclusion": "success",
+        "id": 151869347483,
+        "name": "test"
+      },
+      {
+        "conclusion": "success",
+        "id": 151869548703,
+        "name": "deliver"
+      },
+      {
+        "conclusion": "success",
+        "id": 151870028930,
+        "name": "readback"
+      }
+    ],
+    "readback": {
+      "id": 16791240348,
+      "run_id": 49350277638,
+      "sha256": "c0ed34e7bd91a694c6700b3860f6811c09f6a7e81415d46b19c920ae991531db"
+    },
+    "run": 49350277638,
+    "sha": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd"
+  },
+  "processing_date": "2026-10-01",
+  "projection_bytes": 483626,
+  "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+  "property_title": false,
+  "provider_data_catalog": "https://data.cms.gov/provider-data/dataset/y2hd-n93e",
+  "publisher": "Centers for Medicare & Medicaid Services",
+  "publisher_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+  "raw_records_allowed": false,
+  "release": "2026-10-28",
+  "release_requirement": "Read only the exact independently verified private count projection on trusted main. Verify sealed provenance, live hashes, seven-width customer workflows and CSV before acceptance.",
+  "source_use": "Published institutional facts only. Preserve the original reported categories and multiplicity. These counts do not carry a license for other sources, survey narratives or third-party materials."
+}
