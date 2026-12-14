@@ -31,7 +31,7 @@ jobs:
           python - <<'PY'
           from scripts import archive_city_record_health as c
           print(c.checked_view()['name'],c.count())
-          assert c.measure()['witnesses'][1]['request_id']=='20260618001'
+          assert c.source.measure()['witnesses'][1]['request_id']=='20260618001'
           PY
   deliver:
     needs: verify
