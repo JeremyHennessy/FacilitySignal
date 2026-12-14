@@ -75,6 +75,52 @@ def accounting_disposition(values):
         a, b, total = (Decimal(v[0]) for v in values)
         return "equal" if a + b == total else "different"
 
+def candidate_query(coords):
+    clauses = " OR ".join("(worksheet=? AND substr(line,1,3)=? AND substr(col,1,3)=?)" for _ in coords)
+    digits = "[0-9]" * 5
+    return ("(" + clauses + ") AND line GLOB ? AND col GLOB ?",
+            [v for w,l,c in coords for v in (w,l[:3],c[:3])] + [digits,digits])
+
+
+def candidate_base(w, l, c):
+    return w, l[:3] + "00", c[:3] + "00"
+
+
+def coverage_counts(parents, base_keys, subscript_keys):
+    base, sub = set(base_keys), set(subscript_keys)
+    require(base <= parents and sub <= parents, "candidate parent scope")
+    return {"base_only":len(base-sub), "subscript_only":len(sub-base),
+            "both":len(base&sub), "neither":len(parents-(base|sub))}
+
+
+def subscript_profile(parents, found, subscripts):
+    parents = set(parents)
+    grouped = defaultdict(lambda: [set(),set()])
+    coordinates = {}
+    for coord, name in COORDS.items():
+        w,l,c = coord
+        base_keys = set(found[name])
+        sub_keys = set()
+        exact = []
+        for (sw,sl,sc), keys in sorted(subscripts.get(name, {}).items()):
+            sub_keys.update(keys)
+            counts = Counter("multiple_cells" if sum(states.values()) != 1 else next(iter(states))
+                             for states in keys.values())
+            counts["absent"] = len(parents)-len(keys)
+            require(sum(counts.values()) == len(parents), "subscript disposition reconciliation")
+            exact.append({"coordinate":[sw,sl,sc], "report_dispositions":dict(sorted(counts.items())),
+                          "observations":sum(sum(states.values()) for states in keys.values())})
+        coordinates[name] = {"coverage":coverage_counts(parents,base_keys,sub_keys),
+                             "exact_subscript_coordinates":exact}
+        line = grouped[(w,l)]
+        line[0].update(base_keys)
+        line[1].update(sub_keys)
+    return {"scope":"candidate prefixes only; no semantic equivalence or aggregation of monetary values",
+            "by_base_coordinate":coordinates,
+            "by_candidate_line":{f"{w}:{l}":coverage_counts(parents,base,sub)
+                                 for (w,l),(base,sub) in sorted(grouped.items())}}
+
+
 def profile(root, parent, shards, *, expected_rows, expected_reports):
     require(parent["key"] == PARENT and parent["kind"] == "publisher" and parent["source_sha256"] == SOURCE, "parent scope")
     parent_path = verified_db(root, parent)
@@ -88,8 +134,8 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
     actual = Counter()
     found = {name: defaultdict(Counter) for name in COORDS.values()}
     accounting = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-    clauses = " OR ".join("(worksheet=? AND line=? AND col=?)" for _ in COORDS)
-    args = [v for c in COORDS for v in c]
+    subscripts = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
+    clauses, args = candidate_query(COORDS)
     next_ordinal = 1
     for pin in sorted(shards, key=lambda x: x["ordinal_start"]):
         lo, hi = pin["ordinal_start"], pin["ordinal_end"]
@@ -106,7 +152,13 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
                 actual[key] += count
             for key,w,l,c,raw,state in db.execute("SELECT report_key,worksheet,line,col,value_text,value_state FROM numeric_cells WHERE " + clauses, args):
                 require(value_state(raw) == state, "candidate numeric state drift")
-                found[COORDS[(w,l,c)]][key][state] += 1
+                coord = (w,l,c)
+                base = candidate_base(w,l,c)
+                require(base in COORDS, "unexpected candidate coordinate")
+                if coord not in COORDS:
+                    subscripts[COORDS[base]][coord][key][state] += 1
+                    continue  # not a base cell or an accounting equation input
+                found[COORDS[coord]][key][state] += 1
                 if w == "A000000" and c in ("00100","00200","00300"):
                     bucket = accounting[l][key][c]
                     if len(bucket) < 2:
@@ -134,6 +186,7 @@ def profile(root, parent, shards, *, expected_rows, expected_reports):
     return {"status":"LOCAL_CANDIDATE_PROFILE_COMPLETE", "source_sha256":SOURCE, "year":"2024",
             "report_keys":len(parents), "numeric_rows":expected_rows, "shards":len(shards),
             "measures":measures, "worksheet_a_accounting":equations,
+            "candidate_subscript_coverage":subscript_profile(parents,found,subscripts),
             "accounting_absence_policy":"explicit_single_numeric_cells_only; original ECR zero omission does not establish archive applicability",
             "azure_calls":0, "publisher_downloads":0,
             "row_values_exported":False, "monetary_scale_qualified":False,

@@ -262,5 +262,35 @@
     },
     "azure_writes": 0,
     "publisher_data_downloads": 0
+  },
+  "hospital_property_subscript_candidate_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "OFFLINE_PROFILE_CANDIDATE_HELPERS_TESTED_FULL_PROFILE_AND_ACTUAL_ARCHIVE_PENDING",
+    "baseline_parent": "ba795a3dbeb2af65c2123a7ba3a80248ccc5683a",
+    "prior_section": "hospital_property_base_coordinate_scope_20261214",
+    "profiler_path": "scripts/profile_hospital_property_cells.py",
+    "test_path": "tests/test_profile_hospital_property_cells.py",
+    "changes": "Retains exact base-coordinate measures and accounting gate; adds candidate five-digit line and column prefix selection, aggregate per-base-coordinate and candidate-line coverage, literal subscript coordinate counts and missing/blank/zero/positive/negative/multiple-cell dispositions. Subscript rows never enter base accounting or monetary sums. Preserves full member/parent pin and ordinal gates; no data transfers.",
+    "local_test": {
+      "environment": "Python sqlite3 synthetic fixture; extracted helper functions and equivalent selection loop, not the complete profiler",
+      "cases": 2,
+      "selected_rows": 8,
+      "excluded_rows": 7,
+      "base_coordinates": 29,
+      "candidate_lines": 8,
+      "tests": "PASS: candidate selection excludes unrelated/malformed coordinates, line and column subscripts, cross-coordinate coverage unions, exact repeated cell ambiguity, missing and zero states, parent-scope refusal",
+      "fixture_script_sha256": "47b92f08ef61e8d4f489e3155e75949f033108eef08f0437095c77bbdba867a9",
+      "helper_file_sha256": "ab414faaa1b6a60f5ab1647033fb5c9caaa5a847fd71b2fdc45eef46fb44b0c5"
+    },
+    "limits": "Integrated pinned synthetic full-profile unit test added, not executed in this run. Actual authorized archive copies unavailable; no actual prevalence or amounts measured, no semantic equivalence, no report period or facility association, no commercial reuse clearance, no public promotion. Same-prefix candidates not automatically additive.",
+    "next": "Execute existing and new full-profile tests on exact candidate, then run only against existing verified local pinned archive copies and review exact cost-center codes and dated applicability. Preserve financial main reservation; no new data acquisition or public admission.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs": 0
+    },
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
   }
 }

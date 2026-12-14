@@ -81,3 +81,58 @@ class HospitalPropertyLocalProfileTests(unittest.TestCase):
         ]:
             with self.subTest(expected=expected):
                 self.assertEqual(p.accounting_disposition(inputs),expected)
+
+    def test_candidate_subscript_full_profile(self):
+        # Separate pinned synthetic archive: exact source ordinals and all parent totals.
+        self.root = Path(self.temp.name)/"subscript"
+        self.root.mkdir()
+        self.parent = self.make(p.PARENT,"publisher",
+            "CREATE TABLE reports(source_year TEXT,report_key TEXT,numeric_rows INTEGER)",
+            [("2024","fixture-a",2),("2024","fixture-b",3),("2024","fixture-c",2),
+             ("2024","fixture-d",1),("2024","fixture-e",7)],5)
+        observations = [
+            ("fixture-a","A000000","00600","00300","1","positive"),
+            ("fixture-b","A000000","00600","00300","0","zero"),
+            ("fixture-b","A000000","00601","00300","2","positive"),
+            ("fixture-b","A000000","00601","00300","-2","negative"),
+            ("fixture-c","A000000","00600","00301","","blank"),
+            ("fixture-c","A000000","00601","00302","1","positive"),
+            ("fixture-a","A000000","00601","00100","1","positive"),
+            ("fixture-d","S300002","03301","00400","0","zero"),
+            ("fixture-e","A000000","01101","00300","1","positive"),
+            ("fixture-e","A000000","00601","00500","1","positive"),
+            ("fixture-e","A000000","0060X","00300","1","positive"),
+            ("fixture-e","A000000","006000","00300","1","positive"),
+            ("fixture-e","A000000","00601","0030X","1","positive"),
+            ("fixture-e","A000000","00601","003000","1","positive"),
+            ("fixture-e","S300001","03301","00400","1","positive"),
+        ]
+        self.shards = []
+        for lo,hi in [(1,3),(4,15)]:
+            shard=self.make(f"hcris-hospital-2024-numeric-{lo:08}-{hi:08}","supplemental_numeric",
+                "CREATE TABLE numeric_cells(source_year TEXT,ordinal INTEGER,report_key TEXT,worksheet TEXT,line TEXT,col TEXT,value_text TEXT,value_state TEXT)",
+                [("2024",n,*observations[n-1]) for n in range(lo,hi+1)],hi-lo+1)
+            shard.update(ordinal_start=lo,ordinal_end=hi,parent_database_sha256=self.parent["files"][0]["sha256"])
+            self.shards.append(shard)
+        out=p.profile(self.root,self.parent,self.shards,expected_rows=15,expected_reports=5)
+        sub=out["candidate_subscript_coverage"]
+        self.assertEqual(len(sub["by_base_coordinate"]),29)
+        self.assertEqual(len(sub["by_candidate_line"]),8)
+        m=sub["by_base_coordinate"]["A:6:3"]
+        self.assertEqual(m["coverage"],{"base_only":1,"subscript_only":1,"both":1,"neither":2})
+        self.assertEqual(sub["by_candidate_line"]["A000000:00600"],
+                         {"base_only":0,"subscript_only":1,"both":2,"neither":2})
+        self.assertEqual(sub["by_candidate_line"]["S300002:03300"],
+                         {"base_only":0,"subscript_only":1,"both":0,"neither":4})
+        exact=m["exact_subscript_coordinates"]
+        self.assertEqual([x["coordinate"] for x in exact],
+                         [["A000000","00600","00301"],["A000000","00601","00300"],["A000000","00601","00302"]])
+        self.assertEqual(exact[0]["report_dispositions"],{"absent":4,"blank":1})
+        self.assertEqual(exact[1]["report_dispositions"],{"absent":4,"multiple_cells":1})
+        self.assertEqual(exact[1]["observations"],2)
+        self.assertEqual(exact[2]["report_dispositions"],{"absent":4,"positive":1})
+        self.assertEqual(out["measures"]["A:6:3"]["report_dispositions"],{"absent":3,"positive":1,"zero":1})
+        self.assertEqual(out["worksheet_a_accounting"]["A:6:1+2=3"],{"incomplete_absent":5})
+        self.assertNotIn("fixture-",json.dumps(out))
+        self.assertFalse(out["public_promotion"])
+        self.assertFalse(out["commercial_reuse_cleared"])
