@@ -1,0 +1,1466 @@
+{
+  "contract": "FACILITYSIGNAL_NYC_FACILITY_WATER_1",
+  "public_serving": false,
+  "contract_run": 49389086678,
+  "publisher_contract_sha256": "2483c2b50cdffdd429b9de2f9765dd8d419311a289adc7f815c9717ef23c8a96",
+  "terms": [
+    "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje",
+    "https://cityofnewyork.github.io/opendatatsm/citystandards.html"
+  ],
+  "source_authority": "Institutional factual research only. City agencies retain their data. Changes and omissions are possible. No endorsement or fitness assurance. No blanket commercial redistribution rights inferred. Review any additional agency conditions before public use.",
+  "scope": "Only selected fields. Retain source record keys, selected publisher bytes, units, original dates, codes and dictionaries. Missing and zero remain distinct. Withhold private raw data, unknown associations, individuals, exact equipment identifiers and free text citations.",
+  "attribution": "City of New York, NYC Open Data, respective submitting agencies. Historical edition only.",
+  "join": "NYC facility records with a reported BIN and BBL are linked to other city records on both keys. Exclude placeholder lots and buildings. CMS records can be research candidates by complete street and ZIP only. Do not infer property title, service to a particular facility, violations by the facility, outcomes, exposure or current status.",
+  "datasets": {
+    "FS-094": {
+      "name": "NYC Cooling Tower Registrations",
+      "attribution": "Department of Health and Mental Hygiene",
+      "description": "This dataset contains cooling tower systems currently registered in the NYC Cooling Tower Registration Portal and <i>Legionella</i> water test dates as reported by a building's qualified person. Decommissioned cooling tower systems are excluded from the dataset. \r\n\r\nCooling tower registration in NYC was mandated by Section 17-194.1 of the NYC Administrative Code on August 18, 2015, and operation and maintenance of cooling towers in NYC are ruled by Chapter 8 of Title 24 of the Rules of the City of New York (Chapter 8). \r\n\r\nThe cooling tower system’s qualified person, as defined in Chapter 8, must report Legionella water test dates to the NYC Health Department as required by amendments to the NYC Administrative Code Section 17-194.1(f) on April 28, 2019.\r\n\r\nThe NYC Department of Buildings requires building owners and managers to register their cooling tower systems and the registration data is shared with BWSO for this dataset. Registration data is entered by building owners and managers through the NYC Cooling Tower Registration Portal and cooling tower characteristics (such as building address) are published as entered by the registrant.",
+      "licenseId": null,
+      "license": null,
+      "publicationDate": 1779285443,
+      "rowsUpdatedAt": 1797260492,
+      "viewLastModified": 1797260454,
+      "source": "FS-094",
+      "dataset": "y4fw-iqfr",
+      "fields": [
+        {
+          "name": "BIN",
+          "fieldName": "bin",
+          "dataTypeName": "number",
+          "description": "Department of Buildings (DOB) Building Identification Number",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "system_id",
+          "fieldName": "system_id",
+          "dataTypeName": "text",
+          "description": "Unique NYC Cooling Tower System Identification Number",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Date_Registered",
+          "fieldName": "date_registered",
+          "dataTypeName": "calendar_date",
+          "description": "Cooling tower system registration date",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Number",
+          "fieldName": "number",
+          "dataTypeName": "text",
+          "description": "House number",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Street",
+          "fieldName": "street",
+          "dataTypeName": "text",
+          "description": "Street name",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Borough",
+          "fieldName": "borough",
+          "dataTypeName": "text",
+          "description": "Borough of the physical location of the cooling tower system",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Zip_Code",
+          "fieldName": "zip",
+          "dataTypeName": "text",
+          "description": "ZIP code of the physical location of the cooling tower system",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Sample_Dates",
+          "fieldName": "sampledates",
+          "dataTypeName": "text",
+          "description": "Dates of water tests reported by the qualified person",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Active_Equip",
+          "fieldName": "activeequipment",
+          "dataTypeName": "number",
+          "description": "Number of active cooling tower equipment associated with the cooling tower system at the time of publication",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "BBL",
+          "fieldName": "bbl",
+          "dataTypeName": "text",
+          "description": "Borough Block Lot",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Latitude",
+          "fieldName": "latitude",
+          "dataTypeName": "number",
+          "description": "Latitude of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Longitude",
+          "fieldName": "longitude",
+          "dataTypeName": "number",
+          "description": "Longitude of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Community_Board",
+          "fieldName": "community_board",
+          "dataTypeName": "text",
+          "description": "Community Board of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Council_District",
+          "fieldName": "council_district",
+          "dataTypeName": "text",
+          "description": "Council District of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Census_Tract",
+          "fieldName": "census_tract",
+          "dataTypeName": "text",
+          "description": "The Census Tract of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "NTA_Code",
+          "fieldName": "ntacode",
+          "dataTypeName": "text",
+          "description": "NTA (Neighborhood Tabulation Area) code of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        }
+      ],
+      "metadata_sha256": "67f8018b5ef56f3a41cd3c8da425470c3731a4ca84480335180a9846a6cb57aa",
+      "publisher_notes": {
+        "Update": {
+          "Automation": "Yes",
+          "Date Made Public": "2/2/2018",
+          "Update Frequency": "Daily"
+        },
+        "Dataset Information": {
+          "Agency": "Department of Health and Mental Hygiene (DOHMH)"
+        }
+      },
+      "attachments": [
+        "DOHMH_DataDictionary_Cooling_Tower_Registrations_(July2023).xlsx"
+      ],
+      "row_count": 5897,
+      "selected": [
+        "bin",
+        "system_id",
+        "date_registered",
+        "number",
+        "street",
+        "borough",
+        "zip",
+        "sampledates",
+        "activeequipment",
+        "bbl"
+      ],
+      "url": "https://data.cityofnewyork.us/d/y4fw-iqfr",
+      "scope": "Registrations exclude decommissioned systems. A reported test date carries no result. A system can have multiple source rows. Equipment counts refer to the publication snapshot."
+    },
+    "FS-095": {
+      "name": "NYC Cooling Tower System Inspection Results",
+      "attribution": "Department of Health and Mental Hygiene",
+      "description": "This dataset includes cooling tower regulatory inspection results from the NYC Health Department’s Office of Building Water Systems Oversight (BWSO). \r\n\r\nThe dataset includes results from two inspection types: cycle or non-cycle.  Cycle inspections are regular compliance inspections conducted by BWSO to confirm adherence with cooling tower regulations.  Non-cycle may include follow-up inspections or other regulatory inspections to evaluate public health risks.Cooling tower systems that are compliant at the time of inspection have the inspection date with blank values for the violation and citation columns. Building owners that are subject to financial penalties for a cited violation receive a notice of violation with a summons number, as shown in the dataset. The Office of Administrative Trial and Hearings (OATH) adjudicates the summons.\r\n\r\nHearing status and adjudication result are shown separately in the Cooling Tower Hearings dataset (a subset of the OATH Hearings Division Case Status dataset). The summons number in this dataset corresponds with the ticket number field in the Cooling Towers Hearings dataset.",
+      "licenseId": null,
+      "license": null,
+      "publicationDate": 1675879077,
+      "rowsUpdatedAt": 1794932120,
+      "viewLastModified": 1794932119,
+      "source": "FS-095",
+      "dataset": "f9wb-g8mb",
+      "fields": [
+        {
+          "name": "BIN",
+          "fieldName": "bin",
+          "dataTypeName": "text",
+          "description": "Department of Buildings (DOB) Building Identification Number",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "System_ID",
+          "fieldName": "system_id",
+          "dataTypeName": "text",
+          "description": "Unique NYC Cooling Tower System Identification Number",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Address",
+          "fieldName": "address",
+          "dataTypeName": "text",
+          "description": "Street name and street number of the physical location of the cooling tower system",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Borough",
+          "fieldName": "borough",
+          "dataTypeName": "text",
+          "description": "Borough of the physical location of the cooling tower system",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "ZIP_Code",
+          "fieldName": "zip_code",
+          "dataTypeName": "text",
+          "description": "ZIP code of the physical location of the cooling tower system",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Status",
+          "fieldName": "status",
+          "dataTypeName": "text",
+          "description": "Registration status of the cooling tower system ",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Active_Equip",
+          "fieldName": "active_equip",
+          "dataTypeName": "number",
+          "description": "Number of active cooling tower equipment associated with the cooling tower system at the time of publication",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Inspection_date",
+          "fieldName": "inspection_date",
+          "dataTypeName": "calendar_date",
+          "description": "Cooling tower system inspection date",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Violation_Code",
+          "fieldName": "violation_code",
+          "dataTypeName": "text",
+          "description": "OATH (Office of Administrative Trials and Hearings) Code",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Law_Section",
+          "fieldName": "law_section",
+          "dataTypeName": "text",
+          "description": "Section/Rule of Law of Violation",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Violation_Text",
+          "fieldName": "violation_text",
+          "dataTypeName": "text",
+          "description": "Description of Violation",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Violation_Type",
+          "fieldName": "violation_type",
+          "dataTypeName": "text",
+          "description": "Health Hazard Category of Violation",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Citation_Text",
+          "fieldName": "citation_text",
+          "dataTypeName": "text",
+          "description": "Details of the Violation",
+          "use": "exclude case narrative and possible personal information"
+        },
+        {
+          "name": "Summons_Number",
+          "fieldName": "summons_number",
+          "dataTypeName": "text",
+          "description": "Summons or Ticket Number for OATH hearing at ECB (Environmental Control Board)",
+          "use": "separate adjudication outside scope"
+        },
+        {
+          "name": "Inspection_Type",
+          "fieldName": "inspection_type",
+          "dataTypeName": "text",
+          "description": "Type of inspection conducted",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "BBL",
+          "fieldName": "bbl",
+          "dataTypeName": "text",
+          "description": "Borough Block Lot",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Latitude",
+          "fieldName": "latitude",
+          "dataTypeName": "number",
+          "description": "Latitude of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Longitude",
+          "fieldName": "longitude",
+          "dataTypeName": "number",
+          "description": "Longitude of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Community_Board",
+          "fieldName": "community_board",
+          "dataTypeName": "text",
+          "description": "Community Board of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Council_District",
+          "fieldName": "council_district",
+          "dataTypeName": "text",
+          "description": "Council District of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Census_Tract",
+          "fieldName": "census_tract",
+          "dataTypeName": "text",
+          "description": "The 2020 Census Tract of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "NTA_Code",
+          "fieldName": "nta_code",
+          "dataTypeName": "text",
+          "description": "NTA (Neighborhood Tabulation Area) code of the location of the building having the cooling tower",
+          "use": "outside selected site and activity dimensions"
+        }
+      ],
+      "metadata_sha256": "6c52ea243ab4081ccb188d90128324176010870cc6bb9f85c00243b3c41bb6fc",
+      "publisher_notes": {
+        "Update": {
+          "Automation": "No",
+          "Date Made Public": "7/14/2023",
+          "Update Frequency": "Quarterly"
+        },
+        "Dataset Information": {
+          "Agency": "Department of Health and Mental Hygiene (DOHMH)"
+        }
+      },
+      "attachments": [
+        "DOHMH_DataDictionary_Cooling_Tower_Inspections_Mar_2024.xlsx"
+      ],
+      "row_count": 126127,
+      "selected": [
+        "bin",
+        "system_id",
+        "address",
+        "borough",
+        "zip_code",
+        "status",
+        "active_equip",
+        "inspection_date",
+        "violation_code",
+        "law_section",
+        "violation_text",
+        "violation_type",
+        "inspection_type",
+        "bbl"
+      ],
+      "url": "https://data.cityofnewyork.us/d/f9wb-g8mb",
+      "scope": "Inspection results including rows without violation codes. One inspection can yield multiple rows. No adjudication or current compliance conclusion."
+    },
+    "FS-182": {
+      "name": "Facilities Database",
+      "attribution": "Department of City Planning (DCP)",
+      "description": "The Department of City Planning aggregates information about 30,000+ facilities and program sites that are owned, operated, funded, licensed, or certified by a City, State, or Federal agency in the City of New York into a central database called the City Planning Facilities Database (FacDB). These facilities generally help to shape quality of life in the city's neighborhoods, and this dataset is the basis for a series of planning activities. This public data resource allows all New Yorkers to understand the breadth of government resources in their neighborhoods. The data is also complemented with a <b><a href=\"https://capitalplanning.nyc.gov/facilities\">new interactive web map</a></b> that enables users to easily filter the data for their needs. Users are strongly encouraged to read the database documentation, particularly with regard to analytical limitations.\n\nQuestions about this database can be directed to <b><a href=\"mailto:dcpopendata@planning.nyc.gov\">dcpopendata@planning.nyc.gov</a></b>.\n\nAll previously released versions of this data are available on the <a href=\"https://www.nyc.gov/content/planning/pages/resources/datasets/facilities\">DCP Website: BYTES of the BIG APPLE</a>. Current version: 26v1",
+      "licenseId": null,
+      "license": null,
+      "publicationDate": 1719868841,
+      "rowsUpdatedAt": 1784223208,
+      "viewLastModified": 1784223181,
+      "source": "FS-182",
+      "dataset": "ji82-xba5",
+      "fields": [
+        {
+          "name": "uid",
+          "fieldName": "uid",
+          "dataTypeName": "text",
+          "description": "Universal Unique Identifier. When a row is added to the table the UID is automatically generated, enabling database replication.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "facname",
+          "fieldName": "facname",
+          "dataTypeName": "text",
+          "description": "The name of the facility in proper case.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "addressnum",
+          "fieldName": "addressnum",
+          "dataTypeName": "text",
+          "description": "The address number of where the facility is located, validated by GeoClient. If the address that is available for the site is not complete with an address number (only the street name), this field is left blank.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "streetname",
+          "fieldName": "streetname",
+          "dataTypeName": "text",
+          "description": "The name of the street where the facility is located, validated by GeoClient. If the address that is available for the site is not complete with an address number (only the street name), this field is left blank.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "address",
+          "fieldName": "address",
+          "dataTypeName": "text",
+          "description": "The concatenated value of AddressNumber and StreetName of where the facility is located. If there is not a valid, complete address available, any location description that was provided is included in this field.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "city",
+          "fieldName": "city",
+          "dataTypeName": "text",
+          "description": "The USPS preferred name of the addressed city where the facility is located. Generated by GeoClient and spatial joins. This field contains some blanks for facilities that do not overlap with the shoreline Zip Code boundaries.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "boro",
+          "fieldName": "boro",
+          "dataTypeName": "text",
+          "description": "The full name the borough the facility is within.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "borocode",
+          "fieldName": "borocode",
+          "dataTypeName": "number",
+          "description": "The number value representing the borough the facility is within.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "zipcode",
+          "fieldName": "zipcode",
+          "dataTypeName": "text",
+          "description": "The ZIP Code the facility is within. This field contains some blanks for facilities that do not overlap with the shoreline Zip Code boundaries.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "latitude",
+          "fieldName": "latitude",
+          "dataTypeName": "number",
+          "description": "The latitude of the location either calculated using the coordinates in the source data or provided by GeoClient.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "longitude",
+          "fieldName": "longitude",
+          "dataTypeName": "number",
+          "description": "The longitude of the location either calculated using the coordinates in the source data or provided by GeoClient.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "xcoord",
+          "fieldName": "xcoord",
+          "dataTypeName": "number",
+          "description": "The X coordinate of the location either calculated using the coordinates in the source data or provided by GeoClient.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "ycoord",
+          "fieldName": "ycoord",
+          "dataTypeName": "number",
+          "description": "The Y coordinate of the location either calculated using the coordinates in the source data or provided by GeoClient.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "bin",
+          "fieldName": "bin",
+          "dataTypeName": "number",
+          "description": "The BIN values for the buildings the facility is located in. This field contains blanks, because 1) some lots do not have buildings on them, and 2) some lots have multiple buildings and a single BIN could not be reliably assigned given the information provided in the source data.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "bbl",
+          "fieldName": "bbl",
+          "dataTypeName": "number",
+          "description": "The BBL values for the tax lots the facility is located on. This field contains blanks, because some facility categories, like pedestrian plazas are not located on tax lots.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "cd",
+          "fieldName": "cd",
+          "dataTypeName": "number",
+          "description": "The Community District the facility is within. This field contains blanks because the Community District boundaries do not capture facilities beyond the shoreline.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "council",
+          "fieldName": "council",
+          "dataTypeName": "number",
+          "description": "The City Council District the facility is within",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "ct2010",
+          "fieldName": "ct2010",
+          "dataTypeName": "text",
+          "description": "The 2010 U.S. Census Tract the facility is within",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "ct2020",
+          "fieldName": "ct2020",
+          "dataTypeName": "text",
+          "description": "The 2020 U.S. Census Tract the facility is within",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "nta2010",
+          "fieldName": "nta2010",
+          "dataTypeName": "text",
+          "description": "The 2010 Neighborhood Tabulation Area (NTA) the facility is within. This field contains blanks because the NTA boundaries do not capture facilities beyond the shoreline.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "nta2020",
+          "fieldName": "nta2020",
+          "dataTypeName": "text",
+          "description": "The 2020 Neighborhood Tabulation Area (NTA) the facility is within. This field contains blanks because the NTA boundaries do not capture facilities beyond the shoreline.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "facgroup",
+          "fieldName": "facgroup",
+          "dataTypeName": "text",
+          "description": "The value representing the group type, the second broadest category.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "facsubgrp",
+          "fieldName": "facsubgrp",
+          "dataTypeName": "text",
+          "description": "The value representing the subgroup type.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "factype",
+          "fieldName": "factype",
+          "dataTypeName": "text",
+          "description": "The value representing the facility type, the most granular category of facilities.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "capacity",
+          "fieldName": "capacity",
+          "dataTypeName": "text",
+          "description": "How many of capacity type/unit the facility is intended to hold. For many types of facilities, no capacity information was available. The capacity-related fields are blank when no information was provided in the source data.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "captype",
+          "fieldName": "captype",
+          "dataTypeName": "text",
+          "description": "The value representing the unit type of capacity, such as beds, visitors, seats, etc.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "optype",
+          "fieldName": "optype",
+          "dataTypeName": "text",
+          "description": "Indicates whether the operating entity is public or non-public.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "opname",
+          "fieldName": "opname",
+          "dataTypeName": "text",
+          "description": "The name of the operating entity.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "opabbrev",
+          "fieldName": "opabbrev",
+          "dataTypeName": "text",
+          "description": "Abbreviation for the oversight agency.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "overlevel",
+          "fieldName": "overlevel",
+          "dataTypeName": "text",
+          "description": "The level of government of the oversight agency: City, State, City-State, Federal, or Non-public Oversight.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "overagency",
+          "fieldName": "overagency",
+          "dataTypeName": "text",
+          "description": "The name of the agency overseeing the facility.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "overabbrev",
+          "fieldName": "overabbrev",
+          "dataTypeName": "text",
+          "description": "Abbreviation for the oversight agency.",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "datasource",
+          "fieldName": "datasource",
+          "dataTypeName": "text",
+          "description": "The Agency whose data was used as the source for the record.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "facdomain",
+          "fieldName": "facdomain",
+          "dataTypeName": "text",
+          "description": "The value representing the facility domain, the broadest category.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "schooldist",
+          "fieldName": "schooldist",
+          "dataTypeName": "number",
+          "description": "",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "policeprct",
+          "fieldName": "policeprct",
+          "dataTypeName": "number",
+          "description": "",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "servarea",
+          "fieldName": "servarea",
+          "dataTypeName": "text",
+          "description": "",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "geometry",
+          "fieldName": "geometry",
+          "dataTypeName": "text",
+          "description": "Spatial data for the facility.",
+          "use": "outside selected site and activity dimensions"
+        }
+      ],
+      "metadata_sha256": "bd3ea2b7f454dced70207dce1ea9ca20b20c003dcdb298a0285b19efa8f533da",
+      "publisher_notes": {
+        "Update": {
+          "Automation": "Yes",
+          "Update Frequency": "Every 6 months",
+          "Data Change Frequency": "Bi-annually"
+        },
+        "Dataset Information": {
+          "Agency": "Department of City Planning (DCP)"
+        }
+      },
+      "attachments": [
+        "facilities_data_dictionary.xlsx",
+        "facilities_readme.pdf"
+      ],
+      "row_count": 34446,
+      "selected": [
+        "uid",
+        "facname",
+        "addressnum",
+        "streetname",
+        "address",
+        "city",
+        "boro",
+        "borocode",
+        "zipcode",
+        "bin",
+        "bbl",
+        "facgroup",
+        "facsubgrp",
+        "factype",
+        "capacity",
+        "captype",
+        "optype",
+        "opname",
+        "overlevel",
+        "overagency",
+        "datasource",
+        "facdomain"
+      ],
+      "url": "https://data.cityofnewyork.us/d/ji82-xba5",
+      "scope": "HEALTH CARE group only. DCP reports site attributes and operating entities. No legal title or operator inference from physical equipment."
+    },
+    "FS-183": {
+      "name": "NYC Drinking Water Tank Inspections and Audits Compliance Results",
+      "attribution": "Department of Health and Mental Hygiene (DOHMH)",
+      "description": "This is an official NYC Health Department dataset. The Health Department does not endorse datasets using these data that may be created by others. The dataset contains the drinking water tank oversight activity and compliance results for NYC  buildings that have water tanks. The buildings listed have been reported to the NYC Health Department through the <a href=\"https://www.nyc.gov/site/doh/business/permits-and-licenses/drinking-water-tank-inspection-reporting.page\" target=”_blank” rel=“noopener noreferrer”>NYC Drinking Water Tank Inspection Reporting Site </a> or were identified  by the NYC Health Department during field observations. This dataset includes self-reported annual inspections (submitted by a certified water tank inspector on behalf of the building owner), NYC Health Department inspections, NYC Health Department audits, and other drinking water tank regulatory activity results.",
+      "licenseId": null,
+      "license": null,
+      "publicationDate": 1743107955,
+      "rowsUpdatedAt": 1793806582,
+      "viewLastModified": 1793806580,
+      "source": "FS-183",
+      "dataset": "rytv-g5ui",
+      "fields": [
+        {
+          "name": "BIN",
+          "fieldName": "bin",
+          "dataTypeName": "text",
+          "description": "Department of Buildings (DOB) Building Identification Number",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "House #",
+          "fieldName": "house",
+          "dataTypeName": "text",
+          "description": "House number of the physical location of the drinking water tank(s)",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Street Name",
+          "fieldName": "street_name",
+          "dataTypeName": "text",
+          "description": "Street name of the physical location of the drinking water tank(s)",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Zip_code",
+          "fieldName": "zip_code",
+          "dataTypeName": "text",
+          "description": "ZIP code of the physical location of the drinking water tank(s)",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Borough",
+          "fieldName": "borough",
+          "dataTypeName": "text",
+          "description": "Borough of the physical location of the drinking water tank(s)",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Status",
+          "fieldName": "status",
+          "dataTypeName": "text",
+          "description": "Status of a building's drinking water tank(s) ",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Number of DWT",
+          "fieldName": "number_of_dwt",
+          "dataTypeName": "number",
+          "description": "Number of drinking water tank(s) (DWT) reported by building owner, certified water tank inspector or confirmed by the NYC Health Department during inspections,  audits or other activities. ",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Activity_Type",
+          "fieldName": "activity_type",
+          "dataTypeName": "text",
+          "description": "Activity type regarding the drinking water tank(s) (DWT)",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Activity_Year",
+          "fieldName": "activity_year",
+          "dataTypeName": "text",
+          "description": "Year in which activity took place ",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Violation_Code",
+          "fieldName": "violation_code",
+          "dataTypeName": "text",
+          "description": "OATH (Office of Administrative Trials and Hearings) Code",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Law_Section",
+          "fieldName": "law_section",
+          "dataTypeName": "text",
+          "description": "Section/Rule of Law of Violation",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Violation_Text",
+          "fieldName": "violation_text",
+          "dataTypeName": "text",
+          "description": "Description of Violation",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Compliance_Year",
+          "fieldName": "compliance_year",
+          "dataTypeName": "text",
+          "description": "Year for which a water tank was inspected, audited or other type of activity occurred",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Date_of_Occurrence",
+          "fieldName": "date_of_occurrence",
+          "dataTypeName": "calendar_date",
+          "description": "Date of occurrence of the violation",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Summons_Number",
+          "fieldName": "summons_number",
+          "dataTypeName": "text",
+          "description": "Summons or Ticket Number for OATH hearing at ECB (Environmental Control Board)",
+          "use": "separate adjudication outside scope"
+        },
+        {
+          "name": "BBL",
+          "fieldName": "bbl",
+          "dataTypeName": "text",
+          "description": "Borough Block Lot of the building with the drinking water tank",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Longitude",
+          "fieldName": "longitude",
+          "dataTypeName": "number",
+          "description": "Longitude of the location of the building with the drinking water tank",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Latitude",
+          "fieldName": "latitude",
+          "dataTypeName": "number",
+          "description": "Latitude of the location of the building with the drinking water tank",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Community_Board",
+          "fieldName": "community_board",
+          "dataTypeName": "text",
+          "description": "Community Board of the location of the building with the drinking water tank",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Council_District",
+          "fieldName": "council_district",
+          "dataTypeName": "text",
+          "description": "Council District of the location of the building with the drinking water tank",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Census_Tract",
+          "fieldName": "census_tract",
+          "dataTypeName": "text",
+          "description": "The Census Tract of the location of the building with the drinking water tank",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "NTA_Code",
+          "fieldName": "nta_code",
+          "dataTypeName": "text",
+          "description": "NTA code of the location of the building with the drinking water tank",
+          "use": "outside selected site and activity dimensions"
+        }
+      ],
+      "metadata_sha256": "f7eee4b4ca9dad883de97558bcf96549e83bfb4c0e7ac22e87777c147f519f70",
+      "publisher_notes": {
+        "Update": {
+          "Automation": "No",
+          "Update Frequency Details": "NYC Health Department audit and inspection results are added to the dataset within 35 days after they are completed. Annual inspections reported to NYC Health Department by a certified water tank inspector are updated in this dataset once a year.",
+          "Update Frequency": "As needed",
+          "Data Change Frequency": "As needed"
+        },
+        "Dataset Information": {
+          "Agency": "Department of Health and Mental Hygiene (DOHMH)"
+        }
+      },
+      "attachments": [
+        "DataDictionaryNYC_Drinking_Water_Tank_Inspections_and_Audits_Compliance_Results_April2025.xlsx"
+      ],
+      "row_count": 26847,
+      "selected": [
+        "bin",
+        "house",
+        "street_name",
+        "zip_code",
+        "borough",
+        "status",
+        "number_of_dwt",
+        "activity_type",
+        "activity_year",
+        "violation_code",
+        "law_section",
+        "violation_text",
+        "compliance_year",
+        "date_of_occurrence",
+        "bbl"
+      ],
+      "url": "https://data.cityofnewyork.us/d/rytv-g5ui",
+      "scope": "Keep self-reported annual inspections apart from city audits and inspections. Multiple actions can involve one building."
+    },
+    "FS-184": {
+      "name": "Distribution Water Quality",
+      "attribution": "Department of Environmental Protection (DEP)",
+      "description": "Laboratory and field results associated with water supply distribution locations.",
+      "licenseId": null,
+      "license": null,
+      "publicationDate": 1794035877,
+      "rowsUpdatedAt": 1794255374,
+      "viewLastModified": 1796245417,
+      "source": "FS-184",
+      "dataset": "bkwf-xfky",
+      "fields": [
+        {
+          "name": "SampleDateTime",
+          "fieldName": "sampledatetime",
+          "dataTypeName": "calendar_date",
+          "description": "Date/Time when sample was collected\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "SampleId",
+          "fieldName": "sampleid",
+          "dataTypeName": "text",
+          "description": "Unique identifier for each sample\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "SiteStation",
+          "fieldName": "sitestation",
+          "dataTypeName": "text",
+          "description": "Station ID for site\n",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Site",
+          "fieldName": "site",
+          "dataTypeName": "text",
+          "description": "Site where sample was tested",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Sample_Type",
+          "fieldName": "sample_type",
+          "dataTypeName": "text",
+          "description": "Type of sample being tested\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Analyte",
+          "fieldName": "analyte",
+          "dataTypeName": "text",
+          "description": "Analyzed/tested parameter\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Final",
+          "fieldName": "final",
+          "dataTypeName": "text",
+          "description": "The final result for specified analyte\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Units",
+          "fieldName": "units",
+          "dataTypeName": "text",
+          "description": "Analyte Units\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Method",
+          "fieldName": "method",
+          "dataTypeName": "text",
+          "description": "The analytical method used to test the sample\n",
+          "use": "outside environmental result scope"
+        },
+        {
+          "name": "ResultStatus",
+          "fieldName": "resultstatus",
+          "dataTypeName": "text",
+          "description": "Status of result\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Comments",
+          "fieldName": "comments",
+          "dataTypeName": "text",
+          "description": "Analytical comments associated with result\n",
+          "use": "exclude free text"
+        },
+        {
+          "name": "System",
+          "fieldName": "system",
+          "dataTypeName": "text",
+          "description": "Sample site system\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Borough",
+          "fieldName": "borough",
+          "dataTypeName": "text",
+          "description": "Sample site borough\n",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Location",
+          "fieldName": "location",
+          "dataTypeName": "text",
+          "description": "Sample site location\n",
+          "use": "exclude site location details"
+        },
+        {
+          "name": "Facility",
+          "fieldName": "facility",
+          "dataTypeName": "text",
+          "description": "Sample site facility\n",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Description",
+          "fieldName": "description",
+          "dataTypeName": "text",
+          "description": "Sample site description\n",
+          "use": "outside selected site and activity dimensions"
+        }
+      ],
+      "metadata_sha256": "e5ac078f0f938106c0aeaa59ba6927075eb2ae23d80545bafc11d36080d69d37",
+      "publisher_notes": {
+        "Update": {
+          "Automation": "Yes",
+          "Date Made Public": "2/24/2015",
+          "Update Frequency": "Monthly"
+        },
+        "Dataset Information": {
+          "Agency": "Department of Environmental Protection (DEP)"
+        }
+      },
+      "attachments": [
+        "OpenData_Distribution_Water_Quality_Sampling_Sites_Updated_2021-0618.xlsx",
+        "Data_Dictionary_Distribution.xlsx"
+      ],
+      "row_count": 10747298,
+      "selected": [
+        "sampledatetime",
+        "sampleid",
+        "sample_type",
+        "analyte",
+        "final",
+        "units",
+        "resultstatus",
+        "system",
+        "borough"
+      ],
+      "url": "https://data.cityofnewyork.us/d/bkwf-xfky",
+      "scope": "One complete historical calendar month in the source publication. Distribution observations only. No building, premise plumbing or provider join."
+    },
+    "FS-185": {
+      "name": "Boiler Permits",
+      "attribution": "Department of Environmental Protection (DEP)",
+      "description": "Contains information on current boiler and industrial operation permits in New York City registered with  DEP.",
+      "licenseId": "PUBLIC_DOMAIN",
+      "license": {
+        "name": "Public Domain"
+      },
+      "publicationDate": 1505177099,
+      "rowsUpdatedAt": 1797211865,
+      "viewLastModified": 1480546203,
+      "source": "FS-185",
+      "dataset": "5mxc-f32z",
+      "fields": [
+        {
+          "name": "RequestID",
+          "fieldName": "requestid",
+          "dataTypeName": "number",
+          "description": "ID Representing Request",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "ApplicationID",
+          "fieldName": "applicationid",
+          "dataTypeName": "text",
+          "description": "Application ID for the Premise Address",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "RequestType",
+          "fieldName": "requesttype",
+          "dataTypeName": "text",
+          "description": "Type of Request Submitted",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "House",
+          "fieldName": "house",
+          "dataTypeName": "text",
+          "description": "House Number of Premises",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Street",
+          "fieldName": "street",
+          "dataTypeName": "text",
+          "description": "Street Name of Premises",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Borough",
+          "fieldName": "borough",
+          "dataTypeName": "text",
+          "description": "Borough Name of Premises",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Bin",
+          "fieldName": "bin",
+          "dataTypeName": "number",
+          "description": "Bin of Premises",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Block",
+          "fieldName": "block",
+          "dataTypeName": "text",
+          "description": "block number of Premises",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Lot",
+          "fieldName": "lot",
+          "dataTypeName": "text",
+          "description": "lot number of Premises",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "OwnerName",
+          "fieldName": "ownername",
+          "dataTypeName": "text",
+          "description": "Name of owner who own the building",
+          "use": "exclude unreviewed persons and ownership"
+        },
+        {
+          "name": "ExpirationDate",
+          "fieldName": "expirationdate",
+          "dataTypeName": "calendar_date",
+          "description": "Permit Expiration Date",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Make",
+          "fieldName": "make",
+          "dataTypeName": "text",
+          "description": "Boiler Make",
+          "use": "exclude manufacturer details"
+        },
+        {
+          "name": "Model",
+          "fieldName": "model",
+          "dataTypeName": "text",
+          "description": "Boiler Model",
+          "use": "exclude model details"
+        },
+        {
+          "name": "BurnerMake",
+          "fieldName": "burnermake",
+          "dataTypeName": "text",
+          "description": "Burner Make",
+          "use": "exclude manufacturer details"
+        },
+        {
+          "name": "BurnerModel",
+          "fieldName": "burnermodel",
+          "dataTypeName": "text",
+          "description": "Burner Model",
+          "use": "exclude model details"
+        },
+        {
+          "name": "PrimaryFuel",
+          "fieldName": "primaryfuel",
+          "dataTypeName": "text",
+          "description": "Primary Fuel: NaturalGas\nNo2Fuel\nNo2FuelB2\nNo4Fuel\nNo6Fuel",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "SecondaryFuel",
+          "fieldName": "secondaryfuel",
+          "dataTypeName": "text",
+          "description": "Secondary Fuel: NaturalGas\nNo2Fuel\nNo2FuelB2\nNo4Fuel\nNo6Fuel",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Quantity",
+          "fieldName": "quantity",
+          "dataTypeName": "number",
+          "description": "Number of Boilers",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "IssueDate",
+          "fieldName": "issuedate",
+          "dataTypeName": "calendar_date",
+          "description": "Permit Issue Date",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "status",
+          "fieldName": "status",
+          "dataTypeName": "text",
+          "description": "Status of the Application",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "PremiseName",
+          "fieldName": "premisename",
+          "dataTypeName": "text",
+          "description": "Name of Premises",
+          "use": "exclude unreviewed names"
+        }
+      ],
+      "metadata_sha256": "93841db8199f0e6e84153e282fe73a5a56937ee3b7c077d172aa7d4394e85f06",
+      "publisher_notes": {
+        "Update": {
+          "Automation": "Yes",
+          "Update Frequency": "As needed"
+        },
+        "Dataset Information": {
+          "Agency": "Department of Environmental Protection (DEP)"
+        }
+      },
+      "attachments": [],
+      "row_count": 70502,
+      "selected": [
+        "requestid",
+        "applicationid",
+        "requesttype",
+        "house",
+        "street",
+        "borough",
+        "bin",
+        "block",
+        "lot",
+        "expirationdate",
+        "primaryfuel",
+        "secondaryfuel",
+        "quantity",
+        "issuedate",
+        "status"
+      ],
+      "url": "https://data.cityofnewyork.us/d/5mxc-f32z",
+      "scope": "DEP boiler and industrial operation permit records. No inference of installed equipment, quantity in use or current licensure."
+    },
+    "FS-186": {
+      "name": "DOB NOW Elevator Safety Compliance",
+      "attribution": "Department of Buildings (DOB)",
+      "description": "This data set includes elevator inspection and report filing information through the New York City Department of Buildings' DOB NOW: Elevator Compliance Filings module. The data is collected because the Department of Buildings tracks elevator inspection information.This data include items such as device number, device status, report filing dates, inspetion dates, BIN, and other location information.",
+      "licenseId": null,
+      "license": null,
+      "publicationDate": 1759347688,
+      "rowsUpdatedAt": 1797197538,
+      "viewLastModified": 1797197495,
+      "source": "FS-186",
+      "dataset": "e5aq-a4j2",
+      "fields": [
+        {
+          "name": "Device Number",
+          "fieldName": "device_number",
+          "dataTypeName": "text",
+          "description": "The devices identification number",
+          "use": "exclude equipment identifiers"
+        },
+        {
+          "name": "Device Type",
+          "fieldName": "device_type",
+          "dataTypeName": "text",
+          "description": "The type of device group",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Device Status",
+          "fieldName": "device_status",
+          "dataTypeName": "text",
+          "description": "The status of the device",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Status Date",
+          "fieldName": "status_date",
+          "dataTypeName": "calendar_date",
+          "description": "The date of the elevator device's current status",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Equipment Type",
+          "fieldName": "equipment_type",
+          "dataTypeName": "text",
+          "description": "The specific type of elevator equipment",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Periodic Report Year",
+          "fieldName": "periodic_report_year",
+          "dataTypeName": "text",
+          "description": "The year of the periodic report filing",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "CAT1 Report Year",
+          "fieldName": "cat1_report_year",
+          "dataTypeName": "text",
+          "description": "The reporting year for the Category 1 report",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "CAT1 Latest Report Filed Date",
+          "fieldName": "cat1_latest_report_filed",
+          "dataTypeName": "calendar_date",
+          "description": "The latest filing date of the Category 1 report",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "CAT5 Latest Report Filed Date",
+          "fieldName": "cat5_latest_report_filed",
+          "dataTypeName": "calendar_date",
+          "description": "The latest filing date of the Category 5 report",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Periodic Latest Inspection Date",
+          "fieldName": "periodic_latest_inspection",
+          "dataTypeName": "calendar_date",
+          "description": "The most recent date of inspection",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "BIN",
+          "fieldName": "bin",
+          "dataTypeName": "text",
+          "description": "Building Identification Number assigned by Department of City Planning",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Borough",
+          "fieldName": "borough",
+          "dataTypeName": "text",
+          "description": "A name to indicate the NYC borough where the proposed work will take place",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "House Number",
+          "fieldName": "house_number",
+          "dataTypeName": "text",
+          "description": "The house number for the building owner's address.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Street Name",
+          "fieldName": "street_name",
+          "dataTypeName": "text",
+          "description": "The street name for the building owner's address.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Block",
+          "fieldName": "block",
+          "dataTypeName": "text",
+          "description": "Tax Block assigned to the location of the proposed work by the Department of Finance.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Lot",
+          "fieldName": "lot",
+          "dataTypeName": "text",
+          "description": "Tax Lot assigned to the location of the proposed work by the Department of Finance.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Postcode",
+          "fieldName": "zip_code",
+          "dataTypeName": "text",
+          "description": "The Zip Code for the filing representative's address.",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Latitude",
+          "fieldName": "latitude",
+          "dataTypeName": "number",
+          "description": "Latitude of the building's location",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Longitude",
+          "fieldName": "longitude",
+          "dataTypeName": "number",
+          "description": "Longitude of the building's location",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Community Board",
+          "fieldName": "communitydistrict",
+          "dataTypeName": "text",
+          "description": "The Community Board field indicates the New York City Community District where the building is located",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Council District",
+          "fieldName": "citycouncildistrict",
+          "dataTypeName": "text",
+          "description": "The Council District field indicates the New York City Council District where the building is located",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "BBL",
+          "fieldName": "bbl",
+          "dataTypeName": "text",
+          "description": "The BBL (Borough, Block, and Lot) is a unique identifier for each tax lot in the City",
+          "use": "retain original value privately"
+        },
+        {
+          "name": "Census Tract (2020)",
+          "fieldName": "censustract",
+          "dataTypeName": "text",
+          "description": "The Census Tract (Census 2020) field indicates the U.S. Census Tract where the building is located. Please note that as part of the geocoding process, leading and trailing zeros are dropped",
+          "use": "outside selected site and activity dimensions"
+        },
+        {
+          "name": "Neighborhood Tabulation Area (NTA) (2020)",
+          "fieldName": "ntaname",
+          "dataTypeName": "text",
+          "description": "The Neighborhood Tabulation Area (Census 2020) field indicates the New York City Neighborhood area where the building is located",
+          "use": "outside selected site and activity dimensions"
+        }
+      ],
+      "metadata_sha256": "ed0d540b199cdbfd54efeea3a587c14af63cbbd546143b49c161661e0e0fecd7",
+      "publisher_notes": {
+        "Update": {
+          "Automation": "Yes",
+          "Update Frequency Details": "The underlying data changes second-to-second in the system of record.",
+          "Date Made Public": "5/19/2023",
+          "Update Frequency": "Daily",
+          "Data Change Frequency": "Daily"
+        },
+        "Dataset Information": {
+          "Agency": "Department of Buildings (DOB)"
+        }
+      },
+      "attachments": [
+        "Data_Dictionary_DOB_NOW_Elevator_Safety_Compliance_Filings.xlsx"
+      ],
+      "row_count": 120952,
+      "selected": [
+        "device_type",
+        "device_status",
+        "status_date",
+        "equipment_type",
+        "periodic_report_year",
+        "cat1_report_year",
+        "cat1_latest_report_filed",
+        "cat5_latest_report_filed",
+        "periodic_latest_inspection",
+        "bin",
+        "borough",
+        "house_number",
+        "street_name",
+        "block",
+        "lot",
+        "zip_code",
+        "bbl"
+      ],
+      "url": "https://data.cityofnewyork.us/d/e5aq-a4j2",
+      "scope": "Device filing records include more than elevators. Keep device type, equipment type, dates and status separate. No inference of passing inspections."
+    }
+  }
+}
