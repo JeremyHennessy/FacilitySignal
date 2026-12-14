@@ -2164,6 +2164,17 @@ async function hospitalRegulatoryResearch(p,signal,epoch){
 }
 
 
+const hospitalWaterAppendix="https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_a_hospitals.pdf#page=402";
+const hospitalWaterExpiredMemo="https://www.cms.gov/medicare/provider-enrollment-and-certification/surveycertificationgeninfo/policy-and-memos-to-states-and-regions-items/survey-and-cert-letter-17-30-";
+const hospitalWaterGuidanceFrom="2025-09-05";
+function hospitalWaterGuidance(row,candidates){
+ if(row[4]!=="A0750"||row[6]!=="Standard"||row[7]!=="tag"||row[8]!=="Short Term"||candidates.length!==1||candidates[0]!=="hospital")return null;
+ const timing=!fiscalDate(row[2])?"This record has no qualified survey date.":row[2]<hospitalWaterGuidanceFrom?"The survey predates the September 5, 2025 effective date printed in the displayed guidance.":"The survey is on or after the September 5, 2025 effective date printed in the displayed guidance.";
+ const sec=panel("Building water and infection prevention",node("p",null,"CMS Appendix A includes building-water management in its guidance for this broad infection-prevention tag. A0750 alone does not establish a water-system deficiency, a Legionella finding or an outbreak."),node("p","small",timing+" This is a reference, not a determination of what the surveyor cited or whether the facility is currently compliant."),add(controls(),link("Read current CMS Appendix A water guidance",hospitalWaterAppendix,"button secondary"),link("Read the expired CMS water memo",hospitalWaterExpiredMemo,"button secondary")),node("p","small","CMS marked the separate historical memo expired on September 2, 2025. Its expiry does not determine which other requirements apply."));
+ sec.id="hospital-water-guidance";
+ return sec;
+}
+
 /* A source-native reading view, not a reconstructed survey report. */
 async function hospitalFindingDetail(p,signal,epoch){
  const ccn=String(p.ccn||"").trim().toUpperCase(),state=String(p.state||"").trim().toUpperCase(),ordinal=String(p.ordinal||"");
@@ -2192,6 +2203,7 @@ async function hospitalFindingDetail(p,signal,epoch){
  const finding=panel("Reported finding details",facts([["CMS certification number (CCN)",ccn],["Reported state",state],["Survey date",row[2]],["Survey event ID",row[1]],["Survey type",row[3]],["Reported tag",row[4]],["Reported tag type",row[6]],["Source row",row[0]],["Record kind",isMemo?"Memo — not a deficiency citation":"Deficiency-tag observation"],["Directory association",association]]));
  finding.id="hospital-finding-record";
  app.append(finding,panel("What the published tag describes",node("p",null,row[5]||"No generic description reported."),node("p","small","This is the publisher's generic tag description, not the inspector's actual narrative or evidence that the finding remains unresolved.")),panel("Inspection report and follow-up",node("p","notice","Inspection narrative, plan of correction, correction date and revisit outcome are not available in this qualified projection. No correction or enforcement outcome is inferred from this record.")));
+ const waterGuidance=hospitalWaterGuidance(row,candidates);if(waterGuidance)app.append(waterGuidance);
  const completeKey=typeof row[1]==="string"&&row[1]!==""&&fiscalDate(row[2]);
  const group=completeKey?record.rows.filter(x=>x[1]===row[1]&&x[2]===row[2]):[row];
  const event=panel("Records with this reported survey key",node("p","small",completeKey?"Exact reported CCN, state, event ID and survey date within the retained hospital QCOR source. Repeated source rows remain; not a cross-source or unique inspection count.":"The event identifier or date is unqualified; no other rows are grouped."),facts([["Related source observations",n(group.length)],["Deficiency-tag observations",n(group.filter(x=>x[7]==="tag").length)],["Memo observations",n(group.filter(x=>x[7]==="memo").length)]]));
