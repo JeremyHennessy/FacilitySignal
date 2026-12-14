@@ -317,5 +317,243 @@
     "new_raw_bytes": 0,
     "new_public_admission": 0,
     "azure_writes": 0
+  },
+  "original_edition_reader_and_csv_replay_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "public_admission": false,
+    "azure_writes": 0,
+    "status": "ACTUAL_PRIVATE_READER_REPLAY_PASSED_NOT_ADMITTED",
+    "validated_source_code": "6d66d5561ac521e395ee049cace440c10bb040d7",
+    "export_code": "1616522056d13ff006a087275786e6ab55bff988",
+    "method": "Owner-supplied, hash-pinned CMS ZIP after a successful ordinary CMS listing download. Local execution of the four private stages with reviewed aggregate assertions. No automated CMS retry or claim of restored network access.",
+    "base_checks": "The admitted public directory, manifest and 415 shards match Pages artifact 16566163351. Every canonical position and member ordinal reconciled. The October edition stands alone.",
+    "receipt": {
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "azure_writes": 0,
+      "blank": 418488,
+      "companion_manifest_sha256": "6f0d681136bbc2c68b5f4faeb14621ac8bddc30fb0589daecd43cfca8751c774",
+      "context_sidecar_sha256": "6a5eab110c19398951e70edb18a1d5f61181726ef84b44d7639c81664de1e020",
+      "family_stream_sha256": {
+        "fire_citations": "d1be8472c006241dbe44825ae6a3f18405cebfdd6afd90bfea1d24900bde2404",
+        "health_citations": "74bbd8acad925dcd807e757f2cba712abc0b270f4fc6caa4c6ab74e2087a5d33"
+      },
+      "field_occurrences": 7428828,
+      "populated": 7010340,
+      "publication_authorized": false,
+      "raw_rows_emitted": 0,
+      "retention": "Ephemeral local workspace only. No immutable Azure receipt.",
+      "shards": 415,
+      "source_rows": 619069,
+      "status": "ACTUAL_PRIVATE_READER_REPLAY_PASSED_NOT_ADMITTED"
+    },
+    "per_family": {
+      "fire_citations": {
+        "canonical_reader_stream_sha256": "d1be8472c006241dbe44825ae6a3f18405cebfdd6afd90bfea1d24900bde2404",
+        "field_counts": {
+          "Citation under IDR": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Citation under IIDR": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "City/Town": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Complaint Deficiency": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Infection Control Inspection Deficiency": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Inspection Cycle": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Location": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Processing Date": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Provider Address": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Standard Deficiency": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "Tag Version": {
+            "blank": 0,
+            "populated": 200387
+          },
+          "ZIP Code": {
+            "blank": 0,
+            "populated": 200387
+          }
+        },
+        "providers": 14686,
+        "rows": 200387,
+        "verified_cells": 2404644
+      },
+      "health_citations": {
+        "canonical_reader_stream_sha256": "74bbd8acad925dcd807e757f2cba712abc0b270f4fc6caa4c6ab74e2087a5d33",
+        "field_counts": {
+          "Citation under IDR": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Citation under IIDR": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "City/Town": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Complaint Deficiency": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Infection Control Inspection Deficiency": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Inspection Cycle": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Location": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Processing Date": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Provider Address": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Standard Deficiency": {
+            "blank": 0,
+            "populated": 418682
+          },
+          "Survey Footnote": {
+            "blank": 418488,
+            "populated": 194
+          },
+          "ZIP Code": {
+            "blank": 0,
+            "populated": 418682
+          }
+        },
+        "providers": 14686,
+        "rows": 418682,
+        "verified_cells": 5024184
+      }
+    },
+    "in_memory_export": {
+      "archive_sha256": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+      "azure_writes": 0,
+      "csv_files_written": 0,
+      "families": {
+        "fire_citations": {
+          "flags_yes": {
+            "Citation under IDR": 69,
+            "Citation under IIDR": 1,
+            "Complaint Deficiency": 1579,
+            "Infection Control Inspection Deficiency": 0,
+            "Standard Deficiency": 198884
+          },
+          "header_only": 777,
+          "inspection_cycle": {
+            "1": 65253,
+            "2": 69555,
+            "3": 65579
+          },
+          "ordered_csv_hashes_sha256": "f4189b7fe579ca5d97a497ed85c5c4eb633337df5216145781e74829c60e6803",
+          "rows": 200387,
+          "scoped_exports": 14686,
+          "selected_checks": {
+            "Citation under IDR empty": 2,
+            "Citation under IDR populated": 2,
+            "Citation under IIDR empty": 2,
+            "Citation under IIDR populated": 1,
+            "Complaint Deficiency empty": 2,
+            "Complaint Deficiency populated": 2,
+            "Infection Control Inspection Deficiency empty": 2,
+            "Inspection Cycle empty": 2,
+            "Inspection Cycle populated": 2,
+            "Standard Deficiency + Complaint Deficiency empty": 2,
+            "Standard Deficiency + Complaint Deficiency populated": 2,
+            "Standard Deficiency empty": 2,
+            "Standard Deficiency populated": 2
+          },
+          "source_sha256": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7",
+          "standard_and_complaint_yes": 76
+        },
+        "health_citations": {
+          "flags_yes": {
+            "Citation under IDR": 631,
+            "Citation under IIDR": 131,
+            "Complaint Deficiency": 129397,
+            "Infection Control Inspection Deficiency": 708,
+            "Standard Deficiency": 317950
+          },
+          "header_only": 62,
+          "inspection_cycle": {
+            "1": 135182,
+            "2": 143777,
+            "3": 139723
+          },
+          "ordered_csv_hashes_sha256": "f5979a037581c6fc8ec03e7da7461269bf442d69d368f4d54458fd6da1373761",
+          "rows": 418682,
+          "scoped_exports": 14686,
+          "selected_checks": {
+            "Citation under IDR empty": 2,
+            "Citation under IDR populated": 2,
+            "Citation under IIDR empty": 2,
+            "Citation under IIDR populated": 2,
+            "Complaint Deficiency empty": 2,
+            "Complaint Deficiency populated": 2,
+            "Infection Control Inspection Deficiency empty": 2,
+            "Infection Control Inspection Deficiency populated": 2,
+            "Inspection Cycle empty": 2,
+            "Inspection Cycle populated": 2,
+            "Standard Deficiency + Complaint Deficiency empty": 2,
+            "Standard Deficiency + Complaint Deficiency populated": 2,
+            "Standard Deficiency empty": 2,
+            "Standard Deficiency populated": 2
+          },
+          "source_sha256": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+          "standard_and_complaint_yes": 28725
+        }
+      },
+      "public_admission": false,
+      "raw_rows_emitted": 0,
+      "status": "PRIVATE_INDICATOR_EXPORT_REPLAY_PASSED_NOT_ADMITTED"
+    },
+    "dictionary": {
+      "url": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+      "edition": "October 2026",
+      "references": "Tables 6, 7 and 15",
+      "rules": [
+        "Use the source cycle for the edition. Standards count surveys and complaints use annual windows. Preserve both indicators for concurrent findings without counting a row twice.",
+        "Preserve IDR and IIDR as separate historical dispute fields. No outcome or current dispute inferred.",
+        "Keep the reported fire tag version with its description. Do not transfer life safety rows to health ratings.",
+        "Leave blank footnotes blank. Use code 29 only where present. Source address, locality, ZIP and Location do not verify real estate ownership. Preserve leading zeros and processing date separately."
+      ]
+    },
+    "export_scope": "Every unfiltered provider/family export compared to original cells and displayed record. 53 additional filter checks include empty results. Only the six closed-domain indicators plus exact evidence keys and scope. No raw CSV persisted.",
+    "next": "Source-specific field admission review and guarded immutable Azure delivery with independent readback of companion and sidecar. Then qualify exact client details, filters, reports and exports. No repeat retrieval or raw publication."
   }
 }

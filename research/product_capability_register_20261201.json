@@ -2149,5 +2149,55 @@
     "azure_writes": 0,
     "new_source_admission": false,
     "next": "Reserve #650; exact inactive-public CI, independent visual comparison, guarded qualification-only promotion, trusted private dispatch and separate public admission. #664 held in draft; coordination 7629056394."
+  },
+  "commercial_combined_candidate_20261214": {
+    "as_of": "2026-12-14 12:18 UTC",
+    "stage": "COMBINED_CANDIDATE_PASSED_RESERVED_MAIN_NO_DEPLOYMENT",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "guard_run": 48865416757,
+    "live_receipt": 7635123960,
+    "private_financial_workflow": "snf-private-browser-qualification.yml",
+    "owner_dispatch_seen": false,
+    "live_observation": "Ordinary product directory showed 48,004 records. Nursing 035070 opened with 230 certified beds, 19 health and six fire rows. Keyboard skip changed the route to #content and lost the dossier. Browser Back recovered it.",
+    "combined_pr": 676,
+    "head": "99044896aa60088eb3fc4a4a7b2f17919091c6ba",
+    "general_run": 49279318866,
+    "checkout_run": 49279318895,
+    "restored_run": 49279318893,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "ordinary_and_utm_warm": true,
+    "checkout_layouts": 3391,
+    "restored_layouts": 3522,
+    "regulatory_checks": 91,
+    "runtime_files": 3762,
+    "unchanged_files": 3759,
+    "public_packs": 25,
+    "assets": {
+      "product/index.html": "ff815b54a29aab88a424c3673a5c71f6aa1c593465e665b91994ad174a2bd98c",
+      "product/product.js": "be6e325f3e883949a500b371e6269880f01f036d4ac732347fc48df953c131a2",
+      "product/client.css": "bdac91da2e1457f36ea904a0eac0b5496e556c9a09c8a2d9d1cb7e5245a50b40"
+    },
+    "test_blob": "fc82212cce60495a3531c0be6616432280bd839a",
+    "restored_report_sha256": "83a369caece45527ba3f48b0e0c25fb05b7e8b9aac30f427012d3cc1cc063068",
+    "public_financial_projection_present": false,
+    "public_admission": false,
+    "production_accepted_for_combined_head": false,
+    "next": "Owner dispatch on exact main, verify private aggregate, then separate public financial decision and guarded customer release. Preserve combined branch and require fresh exact qualification if code or base changes. Never merge the inputs sequentially.",
+    "customer_scope": [
+      "Dossier keyboard focus and return from individual briefs to the shared report",
+      "Missing versus reported zero in commercial criteria",
+      "Exact ASC, ICF-IID and EMTALA event research and scoped CSV on existing public editions",
+      "Exact hospital price actions, penalty references and organization legal notices",
+      "Critical access hospital earlier tags, OPO survey timelines and dialysis evidence exports"
+    ],
+    "open_work": "Ten end-to-end commercial journeys, public financial serving, evidence rights, relationship and property validation, broader regulatory coverage, migration parity and actual acceptance remain open."
   }
 }

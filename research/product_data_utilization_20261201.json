@@ -11936,5 +11936,1000 @@
     "new_public_admissions": 0,
     "azure_writes": 0,
     "publisher_dataset_downloads": 0
+  },
+  "private_recovery_and_edition_evidence_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "public_admission": false,
+    "azure_writes": 0,
+    "original_nursing": {
+      "register": "nursing_archive_member_readback_20261208.json",
+      "reader_rows": 619069,
+      "recovered_pairs": 24,
+      "verified_export_scopes": 29372,
+      "public_new_fields": 0
+    },
+    "hospital": {
+      "register": "hospital_property_cost_semantics_20261129.json",
+      "replayed_header_rows": 6113,
+      "replayed_alpha_rows": 3763488,
+      "historical_capacity_period_matches": 3561,
+      "numeric_rows_reprocessed": 0,
+      "monetary_admission": false
+    },
+    "regulatory": {
+      "register": "qcor_eight_family_source_use_review_20261204.json",
+      "held_rows": 476550,
+      "separate_reduced_rows": 476058,
+      "reduced_event_groups": 134320,
+      "new_asc_rows_admitted": 0
+    },
+    "azure_scope": "Historical receipts and inventory pins only. No fresh live container census or private database restoration."
+  },
+  "public_bytes_against_historical_archive_20261214": {
+    "archive_database_byte_matches": 0,
+    "artifact_tar_sha256": "5ab00ae66d9b2e857d1524f3745a82c7769bf8ebe49b905ca933fe02e0b5da0c",
+    "azure_reads": 0,
+    "dated_inventory": "2026-11-26",
+    "dated_public_register": "2026-12-02",
+    "distinct_receipt_hashes": 71,
+    "field_ledger_editions": [
+      {
+        "columns": 38,
+        "register_ids": [
+          "FS-006"
+        ],
+        "release": "2026-11-12",
+        "source": "hospital",
+        "web_data": [
+          "cms-hospital-general",
+          "institutional-evidence-manifest.json",
+          "institutional-evidence.json"
+        ]
+      },
+      {
+        "columns": 102,
+        "register_ids": [
+          "FS-038"
+        ],
+        "release": "2026-10-28",
+        "source": "nursing",
+        "web_data": [
+          "institutional-evidence-manifest.json",
+          "institutional-evidence.json",
+          "nursing-chain-evidence.json"
+        ]
+      },
+      {
+        "columns": 146,
+        "register_ids": [],
+        "release": "2026-10-28",
+        "source": "dialysis",
+        "web_data": [
+          "institutional-evidence-manifest.json",
+          "institutional-evidence.json"
+        ]
+      },
+      {
+        "columns": 24,
+        "register_ids": [
+          "FS-033"
+        ],
+        "release": "2026-10-28",
+        "source": "nursing-health",
+        "web_data": [
+          "cms-nursing-regulatory"
+        ]
+      },
+      {
+        "columns": 24,
+        "register_ids": [
+          "FS-035"
+        ],
+        "release": "2026-10-28",
+        "source": "nursing-fire",
+        "web_data": [
+          "cms-nursing-regulatory"
+        ]
+      },
+      {
+        "columns": 96,
+        "register_ids": [],
+        "release": "2026-10-21",
+        "source": "home-health",
+        "web_data": [
+          "hha-service-evidence.json"
+        ]
+      },
+      {
+        "columns": 12,
+        "register_ids": [],
+        "release": "2026-11-20",
+        "source": "hospice",
+        "web_data": []
+      },
+      {
+        "columns": 12,
+        "register_ids": [],
+        "release": "2026-09-23",
+        "source": "rehabilitation",
+        "web_data": []
+      },
+      {
+        "columns": 13,
+        "register_ids": [],
+        "release": "2026-09-23",
+        "source": "long-term-hospital",
+        "web_data": [
+          "public-directory"
+        ]
+      },
+      {
+        "columns": 473,
+        "register_ids": [
+          "FS-001"
+        ],
+        "release": "2026-07-01/2026-09-30",
+        "source": "qies",
+        "web_data": [
+          "cms-certification"
+        ]
+      },
+      {
+        "columns": 186,
+        "register_ids": [
+          "FS-002"
+        ],
+        "release": "2026-07-01/2026-09-30",
+        "source": "iqies",
+        "web_data": [
+          "cms-certification",
+          "dialysis-home-pd-evidence.json",
+          "dialysis-service-evidence.json"
+        ]
+      },
+      {
+        "columns": 103,
+        "register_ids": [
+          "FS-003"
+        ],
+        "release": "2026-07-01/2026-09-30",
+        "source": "clia",
+        "web_data": [
+          "cms-certification",
+          "cms-qcor-clia"
+        ]
+      },
+      {
+        "columns": 18,
+        "register_ids": [
+          "FS-020"
+        ],
+        "release": null,
+        "source": "qcor-hospital",
+        "web_data": [
+          "cms-qcor-hospital"
+        ]
+      },
+      {
+        "columns": 39,
+        "register_ids": [],
+        "release": "2026-11-01/2026-11-30",
+        "source": "hospital-enrollment",
+        "web_data": []
+      },
+      {
+        "columns": 38,
+        "register_ids": [
+          "FS-045"
+        ],
+        "release": "2026-11-01/2026-11-30",
+        "source": "hospital-owner",
+        "web_data": []
+      },
+      {
+        "columns": 23,
+        "register_ids": [
+          "FS-046"
+        ],
+        "release": "2026-07-01/2026-09-30",
+        "source": "hospital-chow",
+        "web_data": []
+      },
+      {
+        "columns": 23,
+        "register_ids": [
+          "FS-008"
+        ],
+        "release": "2026-11-01/2026-11-30",
+        "source": "snf-enrollment",
+        "web_data": []
+      },
+      {
+        "columns": 40,
+        "register_ids": [
+          "FS-047"
+        ],
+        "release": "2026-11-01/2026-11-30",
+        "source": "snf-owner",
+        "web_data": []
+      },
+      {
+        "columns": 23,
+        "register_ids": [
+          "FS-048"
+        ],
+        "release": "2026-07-01/2026-09-30",
+        "source": "snf-chow",
+        "web_data": []
+      }
+    ],
+    "historical_field_dispositions": {
+      "blocked_semantics": 6,
+      "no_observed_values": 291,
+      "prior_mapping_retained": 248,
+      "restricted_review": 37,
+      "semantic_or_use_review_required": 617,
+      "targeted_diagnostic_evidence": 234
+    },
+    "historical_payload_bytes": 10990920255,
+    "historical_payload_files": 290,
+    "layers": 2,
+    "limits": "Historical snapshot only. No inference of field use, absence, publication right, UI access or current Azure coverage from digest presence or absence. Data references exclude the public source register and research documents.",
+    "lineage": [
+      {
+        "receipt_keys": [
+          "nppes-weekly"
+        ],
+        "register_ids": [
+          "FS-004"
+        ],
+        "sha256": "080d7707861576c58d769796c5991904c7bd8a183c2cb7db76159c9a98ca1e5a",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "mn-boiler-institutional-candidates"
+        ],
+        "register_ids": [
+          "FS-105"
+        ],
+        "sha256": "09e9c4929103c3d7ef886afc7e418b3f1d87e0d38b76dd67a5ef328def39f6e9",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hrsa-grants-program-cohorts"
+        ],
+        "register_ids": [
+          "FS-061"
+        ],
+        "sha256": "09ed9e10d88597a5ed9de8b5dd5958df6dc1f14e9658536d5fa90912326c068c",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "cms-hpt-cmp-notice-index"
+        ],
+        "register_ids": [
+          "FS-169"
+        ],
+        "sha256": "0e5c00ba6b5ef1834cd41b12a02db2bb98a7be5a61bc5e1dabe0b53bf9b200e6",
+        "web_data": [
+          "cms-cmp-notice-index"
+        ]
+      },
+      {
+        "receipt_keys": [
+          "usaspending-federal-contract-awards"
+        ],
+        "register_ids": [
+          "FS-060"
+        ],
+        "sha256": "1521409bf1ee008241b458571cc1f5ad6215811136dda5f32d7a5139d684baa9",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-npdes-institutional-history"
+        ],
+        "register_ids": [
+          "FS-066"
+        ],
+        "sha256": "164fb8cc0d3b771cfe6e10bc716141381079614525eb1c9840b816fe2fdc3335",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "il-reportcard-ascs"
+        ],
+        "register_ids": [],
+        "sha256": "1f6545c8d698ac517aacc6354b2daef3855f763a1c9125c0c905686f0cab0d26",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-nei-2023-native-healthcare"
+        ],
+        "register_ids": [
+          "FS-180"
+        ],
+        "sha256": "212f9e77cb1318438476d700c40bb0fc93edad8bf6432463c2ad9ad3853b9dd2",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hospice-organizational-ownership"
+        ],
+        "register_ids": [
+          "FS-050"
+        ],
+        "sha256": "23de741ded45d49bb889fb2df3d8330d0884bf241c876d42cd47d93cf1ba208f",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "osha-enforcement-healthcare-aggregate"
+        ],
+        "register_ids": [
+          "FS-070"
+        ],
+        "sha256": "24437f80a29c4f4f5bd6c8660d7991557d440f07cb9fe1f9739d21abda972df3",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hcris-hospital-2024-index",
+          "hcris-hospital-2024-numeric-00000001-03000000",
+          "hcris-hospital-2024-numeric-03000001-06000000",
+          "hcris-hospital-2024-numeric-06000001-09000000",
+          "hcris-hospital-2024-numeric-09000001-12000000",
+          "hcris-hospital-2024-numeric-12000001-15000000",
+          "hcris-hospital-2024-numeric-15000001-18000000",
+          "hcris-hospital-2024-numeric-18000001-19440697"
+        ],
+        "register_ids": [
+          "FS-055"
+        ],
+        "sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hcris-rhc-2017-index",
+          "hcris-rhc-2017-numeric"
+        ],
+        "register_ids": [
+          "FS-055"
+        ],
+        "sha256": "2a333c852896ea58118d409b7e2e556f0e87961f8c96e002d355445a266bc40d",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "cms-public-certification-notices"
+        ],
+        "register_ids": [
+          "FS-181"
+        ],
+        "sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+        "web_data": [
+          "cms-public-certification-notices"
+        ]
+      },
+      {
+        "receipt_keys": [
+          "hcris-cmhc-2017-index",
+          "hcris-cmhc-2017-numeric"
+        ],
+        "register_ids": [
+          "FS-055"
+        ],
+        "sha256": "2b52cc74a765737afc779009b6ebf042befefdc24b49fd26db426edabc7f6dbd",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "cms-qcor-opo-2567"
+        ],
+        "register_ids": [
+          "FS-021"
+        ],
+        "sha256": "2e2d82fd5975de1ccd73034ef0a0fa1b3f113ea36c24822dfbf6be62e7ead880",
+        "web_data": [
+          "cms-qcor-opo"
+        ]
+      },
+      {
+        "receipt_keys": [
+          "cms-qcor-cah-structured-fields"
+        ],
+        "register_ids": [
+          "FS-023"
+        ],
+        "sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+        "web_data": [
+          "cms-qcor-cah"
+        ]
+      },
+      {
+        "receipt_keys": [
+          "census-hospital-range-geography-candidates"
+        ],
+        "register_ids": [
+          "FS-080"
+        ],
+        "sha256": "33b43a981034e9be62c5840062704b72165a02d233574069650e3f3892b63337",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "usaspending-federal-contract-awards"
+        ],
+        "register_ids": [
+          "FS-060"
+        ],
+        "sha256": "3dc61afe270d55bd9a7a24c56c82f0aec9c35b6d6fee8f26e69cbc2aa1cf67b5",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hrsa-fixed-health-center-sites"
+        ],
+        "register_ids": [
+          "FS-009"
+        ],
+        "sha256": "3e0c54a9224f81385ee11886f67ae2dbbda47fb61cc39787faecc63731f74aeb",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hha-selected-cost-2024"
+        ],
+        "register_ids": [],
+        "sha256": "3e864b52252b587aae6509449c657321c155b47eafd063016ea3ca458de77a74",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "cms-hpt-enforcement-july-2026"
+        ],
+        "register_ids": [
+          "FS-169"
+        ],
+        "sha256": "3f221b9685ce5181bda5a61d28c79ba982c3071004f82787543a74272510cee9",
+        "web_data": [
+          "cms-cmp-notice-index",
+          "cms-hpt-enforcement"
+        ]
+      },
+      {
+        "receipt_keys": [
+          "epa-frs-institutional-corroboration"
+        ],
+        "register_ids": [
+          "FS-062"
+        ],
+        "sha256": "4032a0df5e24104f17c753cea1deaadd3088c6de93b92de669712551544e780e",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-rcra-institutional-history"
+        ],
+        "register_ids": [
+          "FS-065"
+        ],
+        "sha256": "437bd6abb6f1a3893671bbd10ad62b40a4335642f1e65a720a97443dcd33bcc6",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "irs-990-healthcare-filing-index"
+        ],
+        "register_ids": [
+          "FS-052"
+        ],
+        "sha256": "4c641a304b2678478427663d68efafc62347a77209618a258b10099b7a550e7f",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "irs-990-healthcare-filing-index"
+        ],
+        "register_ids": [
+          "FS-052"
+        ],
+        "sha256": "4d5b67b2e800a157190ed145b3ada703775d9e156b536b3055e8f42f4d2d7c55",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "il-reportcard-hospitals"
+        ],
+        "register_ids": [],
+        "sha256": "522c8d54ad3890a1afdb9d7e10b58929ec91742a69d6a0fe4da0d59b382974f6",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hcris-hospice-2014-index",
+          "hcris-hospice-2024-numeric",
+          "hcris-hospice-numeric-years-2015-2016",
+          "hcris-hospice-numeric-years-2017-2018",
+          "hcris-hospice-numeric-years-2019-2019",
+          "hcris-hospice-numeric-years-2020-2020",
+          "hcris-hospice-numeric-years-2021-2021",
+          "hcris-hospice-numeric-years-2022-2022",
+          "hcris-hospice-numeric-years-2023-2023",
+          "hcris-hospice-numeric-years-2025-2026"
+        ],
+        "register_ids": [
+          "FS-055"
+        ],
+        "sha256": "525b89fa99231aa79cc66c45c9a5403c48b21602beff19167db0c16e54a7eb17",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "irs-eo-bmf-healthcare-organizations"
+        ],
+        "register_ids": [
+          "FS-053"
+        ],
+        "sha256": "5602295bbdeed4daa50dabfd046a0d5e89f0853696799a9f76239f2a8d6f34bf",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "pecos-ppef-enrollment-corroboration"
+        ],
+        "register_ids": [],
+        "sha256": "5918d959ffd0ccef77de6c4feacf34df4e7e1b814661c70f40991f3b5d19501d",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hcris-renal-2011-index",
+          "hcris-renal-2024-numeric",
+          "hcris-renal-numeric-years-2011-2011",
+          "hcris-renal-numeric-years-2012-2012",
+          "hcris-renal-numeric-years-2013-2013",
+          "hcris-renal-numeric-years-2014-2014",
+          "hcris-renal-numeric-years-2015-2015",
+          "hcris-renal-numeric-years-2016-2016",
+          "hcris-renal-numeric-years-2017-2017",
+          "hcris-renal-numeric-years-2018-2018",
+          "hcris-renal-numeric-years-2019-2019",
+          "hcris-renal-numeric-years-2020-2020",
+          "hcris-renal-numeric-years-2021-2021",
+          "hcris-renal-numeric-years-2022-2022",
+          "hcris-renal-numeric-years-2023-2023",
+          "hcris-renal-numeric-years-2025-2026"
+        ],
+        "register_ids": [
+          "FS-055"
+        ],
+        "sha256": "5cf223ba1af1e4fc8ba7a7e92e219fd94298a5febe1cca929b12fe7cf104abe9",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "mn-boiler-aggregate"
+        ],
+        "register_ids": [
+          "FS-105"
+        ],
+        "sha256": "68e8efc1e73dfa061c51ff98855a2b70de474729d51e2635e09ef9eeba38383f",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-npdes-part1-healthcare-aggregate"
+        ],
+        "register_ids": [
+          "FS-063",
+          "FS-066"
+        ],
+        "sha256": "6d74d96ae82588aaf77ade357bc0423fcb00fc79e69d133cc527a1eb45335bed",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "nc-smfp-2027-recommended-needs"
+        ],
+        "register_ids": [],
+        "sha256": "72770400be94d665cbfbf73b3bdb788084b4a47ff7523e38ddb88bb83472e62b",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "nppes-weekly"
+        ],
+        "register_ids": [
+          "FS-004"
+        ],
+        "sha256": "7505d1bc29d416cac13e1515555a34e1e0236c14e03343810ad6caa63388acdb",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hha-organizational-ownership"
+        ],
+        "register_ids": [
+          "FS-049"
+        ],
+        "sha256": "75f6de0bde699b85de15f8b206b3c287afc05388400b78e7ee42284f15ebbf02",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "nc-dhsr-acute-licensure-institutional"
+        ],
+        "register_ids": [],
+        "sha256": "77cdb699da90b135b0ceab5344c208d85bb8c608ff8097c4d377774c0783bacd",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "cms-nursing-ownership-organizations"
+        ],
+        "register_ids": [
+          "FS-039"
+        ],
+        "sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "nc-con-2026-decisions"
+        ],
+        "register_ids": [
+          "FS-120"
+        ],
+        "sha256": "7f7d5d38f49f253989425f71ba044cd59433d91a07c5c1ca95bb1d1662c15413",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "mn-elevator-aggregate"
+        ],
+        "register_ids": [
+          "FS-116"
+        ],
+        "sha256": "81014bada07b0ebcf841b83a571d1cbdaf33d74beea859a748b9bd5b81b21aff",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "usgs-hospital-structure-candidates"
+        ],
+        "register_ids": [
+          "FS-019"
+        ],
+        "sha256": "841a46a61d75088b94e676149a5bb56ae7d47cdd9c1816981f2683b6a4797af1",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hrsa-grants-program-cohorts"
+        ],
+        "register_ids": [
+          "FS-061"
+        ],
+        "sha256": "896c9252f626cd900d8abfc440cfa2da185e4b9c1520ffca96e18b5984c994b5",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "osha-enforcement-healthcare-aggregate"
+        ],
+        "register_ids": [
+          "FS-070"
+        ],
+        "sha256": "8aff0f1394e6d67ed303b5571a75ef1d27374d592e1d22a96f11ab697ac1b8cb",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-frs-healthcare-aggregate"
+        ],
+        "register_ids": [
+          "FS-062",
+          "FS-063"
+        ],
+        "sha256": "8d92a808cc5cb90a6d10210198f397d5b4ef80939d3201f32601731fa87b1c42",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hcris-fqhc-2014-index",
+          "hcris-fqhc-2024-numeric",
+          "hcris-fqhc-numeric-years-2014-2019",
+          "hcris-fqhc-numeric-years-2020-2026"
+        ],
+        "register_ids": [
+          "FS-055"
+        ],
+        "sha256": "92bb395dd7eb3e82859bb506d83e04d8e5510ae3e4cdaf40315bedafc3e07e4c",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "mn-elevator-aggregate"
+        ],
+        "register_ids": [
+          "FS-116"
+        ],
+        "sha256": "9d57f92eb27b4c33ce9d88c85090eaf2653347b0444f0aa2c5c80cc127d9f210",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "wa-dshs-nursing-institutional-identity"
+        ],
+        "register_ids": [],
+        "sha256": "9f523b597b49a7170151642e090c5586f8ef6ad7d4eccbc82d5e72e26679bc31",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-npdes-part1-healthcare-aggregate"
+        ],
+        "register_ids": [
+          "FS-063",
+          "FS-066"
+        ],
+        "sha256": "a1d9d9b9ba2a43c6bc61a0dfe1079b04e4a9a43919d5a539a4a53f9fcd35b03e",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "mn-elevator-institutional-candidates"
+        ],
+        "register_ids": [
+          "FS-116"
+        ],
+        "sha256": "a2370372edea7b31d7aa53913330da130d3e3e4ebd54b737cf2a1911668b09ab",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "il-idph-hospital-directory"
+        ],
+        "register_ids": [
+          "FS-150"
+        ],
+        "sha256": "a4f5bc44dd64b998d0ec92eaff6408318d1b7635d00de12514e138b302123ee4",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hcris-snf-2024-index",
+          "hcris-snf-2024-numeric-00000001-03000000",
+          "hcris-snf-2024-numeric-03000001-06000000",
+          "hcris-snf-2024-numeric-06000001-09000000",
+          "hcris-snf-2024-numeric-09000001-12000000",
+          "hcris-snf-2024-numeric-12000001-13769223"
+        ],
+        "register_ids": [
+          "FS-055"
+        ],
+        "sha256": "a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "mn-boiler-aggregate"
+        ],
+        "register_ids": [
+          "FS-105"
+        ],
+        "sha256": "a9b6054c1b19e65931135cb3a72a8c3e6829ba36e7cfa10a070040cb6e0b6b49",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-frs-healthcare-aggregate"
+        ],
+        "register_ids": [
+          "FS-062",
+          "FS-063"
+        ],
+        "sha256": "ba245b37de34bce4d6b2ca9a42e3342c928f330b436addd40d69436e43815f30",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "institutional-field-observations"
+        ],
+        "register_ids": [],
+        "sha256": "c19f08e7c24abf2469d161105f487cd36ef8fc9e2fa725ef64164e4e90e8736c",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-portfolio-manager-wui-2019-aggregate"
+        ],
+        "register_ids": [],
+        "sha256": "c21c5114e2eb99ffef8153e38f5f1a9d6f9b1fe7f1b318be501a661834d5d8b6",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-echo-air-emissions-institutional-history"
+        ],
+        "register_ids": [
+          "FS-063"
+        ],
+        "sha256": "c50fbf73ea027e155500d6bb1a032e2f03666ca0dcce7906705a08c58c65b4ae",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "nppes-monthly"
+        ],
+        "register_ids": [
+          "FS-004"
+        ],
+        "sha256": "c5a34fba9b2e04bcb87358a1e3f9f4bbfc79b49b71fb37b71f9de43570c18713",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "ppef-type2-enrollment"
+        ],
+        "register_ids": [
+          "FS-005"
+        ],
+        "sha256": "c80bda03a8328b838d001aa696d0a26d9113de305fad236fb9eaa182d756ee30",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-icis-air-institutional-history"
+        ],
+        "register_ids": [
+          "FS-067"
+        ],
+        "sha256": "ca3c82cc6ace63a956938dd2f42808749f774cf767fe8af3a3e6be2616a1123f",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-sdwa-aggregate"
+        ],
+        "register_ids": [
+          "FS-063",
+          "FS-064",
+          "FS-157"
+        ],
+        "sha256": "cad153417ac7f22726bd4b5ebe1cb4aca6088b45910a0b343324fc82cf78ce21",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hospice-enrollment-organizations"
+        ],
+        "register_ids": [],
+        "sha256": "cedea131bb00cc14ccc77440176574796bce5222817a301fe1c7cc00d121850b",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "nppes-weekly"
+        ],
+        "register_ids": [
+          "FS-004"
+        ],
+        "sha256": "cfdac80d3056c24428d8a96dc4b02c5a3cda336c44ea6016e416657cb2e35054",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "nppes-weekly"
+        ],
+        "register_ids": [
+          "FS-004"
+        ],
+        "sha256": "d0e73f9d00ee816d1053d9c1005bd429183b13fce3ebf55bc2fde382274d2897",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hcris-hha-2024"
+        ],
+        "register_ids": [
+          "FS-055"
+        ],
+        "sha256": "d3bf63b5d6293aa98f5a1cee096858c5d32d322f3cbe8471d9b6d410b37182d6",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "hha-enrollment-organizations"
+        ],
+        "register_ids": [],
+        "sha256": "d76ecbb2b50a7047cf913ba819cd9187bc344aaa357ee2c3ea584e663303cbb4",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "repository-data-evidence"
+        ],
+        "register_ids": [],
+        "sha256": "d99a4a943482a3611048ac037e9181a83c9a4250640bf592e3e3877134522844",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "fema-nri-county-context"
+        ],
+        "register_ids": [
+          "FS-084"
+        ],
+        "sha256": "ed476e5ceaa5dae8fa8aee295d558e9ea527391aecfee5b448fd36d0c5a35524",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "wa-xray-aggregate"
+        ],
+        "register_ids": [
+          "FS-109"
+        ],
+        "sha256": "eec10fcf396ed921ba35b2b55b4f4766f77e32470ed466acb29c7d4ba447b0c7",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-rcra-healthcare-aggregate"
+        ],
+        "register_ids": [
+          "FS-063",
+          "FS-065"
+        ],
+        "sha256": "f1c289a446689d37925688afedfa9a14c4de77342915441aa7c3933868bef705",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "epa-rcra-healthcare-aggregate"
+        ],
+        "register_ids": [
+          "FS-063",
+          "FS-065"
+        ],
+        "sha256": "faba1c79e5c21486adfd7f9e046c3891ec2b86070d27f5517e1f620b4d6cad59",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "pecos-nppes-identity-candidates"
+        ],
+        "register_ids": [],
+        "sha256": "faf0318d9f32b87c1b1801ed5b00a3f9c97d567881f9a710467b9719ec1e6141",
+        "web_data": []
+      },
+      {
+        "receipt_keys": [
+          "nc-con-2026-no-review-exemptions"
+        ],
+        "register_ids": [
+          "FS-120"
+        ],
+        "sha256": "fb15ee0ca79ee40ad3d0d884707555ef9fb7cf06bf42e125d5fd7a0346635a4b",
+        "web_data": []
+      }
+    ],
+    "partition": {
+      "neither": 13,
+      "register_only": 53,
+      "web_data_reference": 5
+    },
+    "public_admission": false,
+    "receipts": 112,
+    "register_sources": 181,
+    "status": "HISTORICAL_RECEIPTS_TO_EXACT_PUBLIC_BYTES_ONLY"
   }
 }

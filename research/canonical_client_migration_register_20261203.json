@@ -1560,5 +1560,189 @@
     "azure_writes": 0,
     "new_source_admission": false,
     "next": "Reserve #650; exact inactive-public CI, independent visual comparison, guarded qualification-only promotion, trusted private dispatch and separate public admission. #664 held in draft; coordination 7629056394."
+  },
+  "commercial_combined_candidate_20261214": {
+    "as_of": "2026-12-14 12:18 UTC",
+    "stage": "COMBINED_CANDIDATE_PASSED_RESERVED_MAIN_NO_DEPLOYMENT",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "guard_run": 48865416757,
+    "live_receipt": 7635123960,
+    "private_financial_workflow": "snf-private-browser-qualification.yml",
+    "owner_dispatch_seen": false,
+    "live_observation": "Ordinary product directory showed 48,004 records. Nursing 035070 opened with 230 certified beds, 19 health and six fire rows. Keyboard skip changed the route to #content and lost the dossier. Browser Back recovered it.",
+    "combined_pr": 676,
+    "head": "99044896aa60088eb3fc4a4a7b2f17919091c6ba",
+    "general_run": 49279318866,
+    "checkout_run": 49279318895,
+    "restored_run": 49279318893,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "ordinary_and_utm_warm": true,
+    "checkout_layouts": 3391,
+    "restored_layouts": 3522,
+    "regulatory_checks": 91,
+    "runtime_files": 3762,
+    "unchanged_files": 3759,
+    "public_packs": 25,
+    "assets": {
+      "product/index.html": "ff815b54a29aab88a424c3673a5c71f6aa1c593465e665b91994ad174a2bd98c",
+      "product/product.js": "be6e325f3e883949a500b371e6269880f01f036d4ac732347fc48df953c131a2",
+      "product/client.css": "bdac91da2e1457f36ea904a0eac0b5496e556c9a09c8a2d9d1cb7e5245a50b40"
+    },
+    "test_blob": "fc82212cce60495a3531c0be6616432280bd839a",
+    "restored_report_sha256": "83a369caece45527ba3f48b0e0c25fb05b7e8b9aac30f427012d3cc1cc063068",
+    "public_financial_projection_present": false,
+    "public_admission": false,
+    "production_accepted_for_combined_head": false,
+    "next": "Owner dispatch on exact main, verify private aggregate, then separate public financial decision and guarded customer release. Preserve combined branch and require fresh exact qualification if code or base changes. Never merge the inputs sequentially.",
+    "inputs_before_consolidation": {
+      "665": {
+        "head": "a836d3d85376ceff7d4dc1a5e0e01cc22aac4c8f",
+        "base": "b9e1fc1e1ce61801f17653338aaf8c2e77ea3878",
+        "restored": 48846785774,
+        "result": "skipped",
+        "general": "success",
+        "checkout": "success"
+      },
+      "666": {
+        "head": "08e9bf4f6d71ec970dec354459ff6cb24c042d29",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49149739900,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "667": {
+        "head": "6fe442ec3d3c805d50edfbaab00a3f1bff8004e5",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49191352511,
+        "result": "skipped",
+        "general": "success",
+        "checkout": "success"
+      },
+      "668": {
+        "head": "e4efc566199d44577d149637cefcde5b6c6ef3e6",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49114892246,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "669": {
+        "head": "d1e09d6aa44ca6a6f3449a031ab39325de2830a7",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49184661892,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "670": {
+        "head": "a303aec87375b5cc87d337b5e19d9e9219edbe79",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49028065776,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "671": {
+        "head": "e0d206428b4b37f9117888215f46273220414599",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49042452810,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "672": {
+        "head": "4c393d4f3f6a1895d02712e0455efee15828d1f0",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49153108726,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "673": {
+        "head": "937fe0edda2c5ad0432579f38f8c29769b9f0b64",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49100796516,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "674": {
+        "head": "a5a83ff6e2a16d5b00a7c33f38ad035e5c24680b",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49159410535,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "675": {
+        "head": "755cff6d8c8349bf6f985c45c1c11092bfd69ad2",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49165819594,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      },
+      "676": {
+        "head": "6f989382ea76a424b243d3f7c41e12a6f5ee82a6",
+        "base": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+        "restored": 49178416435,
+        "result": "success",
+        "general": "success",
+        "checkout": "success"
+      }
+    },
+    "visual_evidence": {
+      "live_650": {
+        "artifact": 16568962565,
+        "zip_sha256": "add3a9bd52c0a48c63d6ad9e79127532bbc5e3f434180c7e8a0c720eaeaaf47e"
+      },
+      "restored": {
+        "artifact": 16748818926,
+        "zip_sha256": "7073c326ddee1cd9cb971df366b25029d679b843dcd0846b1e728b31e1f1562c"
+      },
+      "checkout": {
+        "artifact": 16750076144,
+        "zip_sha256": "224fa383670083ad9c518c48c8030a19c1787106ecc2e1fa80fcb918bb554452"
+      },
+      "live_product_captures": 1807,
+      "restored_product_captures": 1875,
+      "matched_live_png_sha256": 1668,
+      "different_pngs": 139,
+      "added_pngs": 68,
+      "missing_live_pngs": 0,
+      "checkout_product_captures": 1807,
+      "checkout_to_restored_common_png_differences": 61,
+      "all_68_new_captures_identical_across_candidate_runs": true,
+      "review": "Inspected montages of every new view, changed pairs with live, and checkout differences. Inspected individual 390 px captures of keyboard focus, cohort unknown, CMP link, ASC event, CAH history and exact HPT. Visible focus stays in the dossier. Tables retain internal horizontal scrolling on narrow screens. The 324 px chronology panel at 390 is an element capture on both builds. No blocking visual regression observed at this review scope. This is not a new live acceptance.",
+      "new_capture_families": {
+        "cah-earlier-tag-history": 7,
+        "cmp-notice-exact-mobile-link": 1,
+        "cmp-notice-exact-reference-28-2": 7,
+        "commercial-criterion-missing": 2,
+        "dialysis-dossier-evidence-export": 2,
+        "dossier-keyboard-skip": 2,
+        "emtala-exact-event": 7,
+        "emtala-exact-readable-finding": 2,
+        "extension-asc-exact-survey-event": 7,
+        "hpt-exact-action": 7,
+        "icf-exact-survey-layout-diagnostic": 2,
+        "icf-reduced-exact-group": 2,
+        "opo-exact-timeline": 7,
+        "organization-legal-notice-cohort": 7,
+        "organization-legal-notice-multi-FL": 2,
+        "organization-legal-notice-multi-OH": 2,
+        "organization-notice-readable-member": 2
+      }
+    },
+    "integration": "Shared report return and duplicate-parameter protection. Separate ASC and ICF-IID event selectors. CMP reference and price-action destinations coexist. No raw or financial payload. Original #665 and #667 restored jobs skipped. Their integrated paths ran on #676. Other original results remain historical."
   }
 }

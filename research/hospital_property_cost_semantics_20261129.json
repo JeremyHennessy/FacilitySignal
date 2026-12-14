@@ -549,5 +549,361 @@
     "next": "Locate any separate existing exact-edition original alpha and report-header retention through authorized inventory. If none, pursue one explicitly scoped hash-pinned publisher recovery of omitted report-specific code/description and required header fields only under existing authorized private path and release gates; do not rearchive numeric data. Run qualified numeric profiler when authorized local copies become available. Keep category totals held and main reserved for nursing private qualification.",
     "azure_writes": 0,
     "publisher_data_downloads": 0
+  },
+  "historical_alpha_and_report_recovery_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "public_admission": false,
+    "azure_writes": 0,
+    "workflow_commit": "059e2e9a646299ba056ca3080d6714490e8c7789",
+    "workflow_run": 49282002505,
+    "job": 151626960742,
+    "artifact": 16749446393,
+    "zip_sha256": "5b56295d08d7ace38e814908491449a9265bde852c665b2af7351993e5a05d63",
+    "publisher": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP",
+    "archive_bytes": 135705434,
+    "prior_receipts": {
+      "alpha_member_replayed": false,
+      "alpha_rows_screened_historically": 3763488,
+      "alpha_values_retained_in_index_and_shards": 0,
+      "artifacts": [
+        15134949506,
+        15137739706,
+        15133255742
+      ],
+      "capacity_report_keys": 3561,
+      "facility_financial_attribution": false,
+      "monetary_scale_qualified": false,
+      "native_accepted": false,
+      "numeric_member_opened": false,
+      "numeric_rows": 19440697,
+      "numeric_shards": 7,
+      "numeric_value_states": {
+        "negative": 606584,
+        "positive": 18834113
+      },
+      "public_serving_allowed": false,
+      "report_keys": 6113,
+      "selected_puf_reports": 6109,
+      "status": "RECEIPTS_VERIFIED_PRIVATE_INPUTS_REQUIRED"
+    },
+    "source_result": {
+      "alpha_member_replayed": true,
+      "alpha_rows": 3763488,
+      "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "azure_writes": 0,
+      "capacity_period_matches": 3561,
+      "extension_replayed": false,
+      "facility_financial_attribution": false,
+      "header_fields": {
+        "begin": {
+          "absent": 79,
+          "single_literal": 6034
+        },
+        "ccn": {
+          "header_equal": 6113
+        },
+        "end": {
+          "absent": 79,
+          "single_literal": 6034
+        },
+        "state": {
+          "single_literal": 6113
+        }
+      },
+      "index_replayed": false,
+      "label_observations": 27870,
+      "labels_by_line": {
+        "00600": {
+          "absent": 3282,
+          "matching_standard_code_candidate": 2831
+        },
+        "00601": {
+          "absent": 5975,
+          "matching_standard_code_candidate": 1,
+          "other_code_unqualified": 137
+        },
+        "00602": {
+          "absent": 6064,
+          "other_code_unqualified": 49
+        },
+        "00603": {
+          "absent": 6094,
+          "other_code_unqualified": 19
+        },
+        "00604": {
+          "absent": 6099,
+          "other_code_unqualified": 14
+        },
+        "00605": {
+          "absent": 6107,
+          "other_code_unqualified": 6
+        },
+        "00606": {
+          "absent": 6107,
+          "other_code_unqualified": 6
+        },
+        "00607": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00608": {
+          "absent": 6110,
+          "other_code_unqualified": 3
+        },
+        "00609": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00610": {
+          "absent": 6109,
+          "other_code_unqualified": 4
+        },
+        "00612": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00616": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00619": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00620": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00622": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00626": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00627": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00628": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00630": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00632": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00633": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00634": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00635": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00700": {
+          "absent": 394,
+          "matching_standard_code_candidate": 5719
+        },
+        "00701": {
+          "absent": 5748,
+          "other_code_unqualified": 365
+        },
+        "00702": {
+          "absent": 5966,
+          "other_code_unqualified": 147
+        },
+        "00703": {
+          "absent": 6020,
+          "other_code_unqualified": 93
+        },
+        "00704": {
+          "absent": 6059,
+          "other_code_unqualified": 54
+        },
+        "00705": {
+          "absent": 6081,
+          "other_code_unqualified": 32
+        },
+        "00706": {
+          "absent": 6093,
+          "other_code_unqualified": 20
+        },
+        "00707": {
+          "absent": 6096,
+          "other_code_unqualified": 17
+        },
+        "00708": {
+          "absent": 6102,
+          "other_code_unqualified": 11
+        },
+        "00709": {
+          "absent": 6102,
+          "other_code_unqualified": 11
+        },
+        "00710": {
+          "absent": 6104,
+          "other_code_unqualified": 9
+        },
+        "00711": {
+          "absent": 6107,
+          "other_code_unqualified": 6
+        },
+        "00712": {
+          "absent": 6109,
+          "other_code_unqualified": 4
+        },
+        "00713": {
+          "absent": 6110,
+          "other_code_unqualified": 3
+        },
+        "00714": {
+          "absent": 6110,
+          "other_code_unqualified": 3
+        },
+        "00715": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00716": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00717": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00718": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00719": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00750": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00800": {
+          "absent": 232,
+          "matching_standard_code_candidate": 5881
+        },
+        "00801": {
+          "absent": 6069,
+          "other_code_unqualified": 44
+        },
+        "00802": {
+          "absent": 6104,
+          "other_code_unqualified": 9
+        },
+        "00803": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00811": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00900": {
+          "absent": 110,
+          "matching_standard_code_candidate": 6003
+        },
+        "00901": {
+          "absent": 5984,
+          "other_code_unqualified": 129
+        },
+        "00902": {
+          "absent": 6070,
+          "other_code_unqualified": 43
+        },
+        "00903": {
+          "absent": 6094,
+          "other_code_unqualified": 19
+        },
+        "00904": {
+          "absent": 6103,
+          "other_code_unqualified": 10
+        },
+        "00905": {
+          "absent": 6109,
+          "other_code_unqualified": 4
+        },
+        "00906": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00907": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00910": {
+          "absent": 6111,
+          "other_code_unqualified": 2
+        },
+        "00911": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "00950": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "01000": {
+          "absent": 260,
+          "matching_standard_code_candidate": 5853
+        },
+        "01001": {
+          "absent": 6009,
+          "other_code_unqualified": 104
+        },
+        "01002": {
+          "absent": 5945,
+          "other_code_unqualified": 168
+        },
+        "01003": {
+          "absent": 6109,
+          "other_code_unqualified": 4
+        },
+        "01004": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        },
+        "01011": {
+          "absent": 6112,
+          "other_code_unqualified": 1
+        }
+      },
+      "monetary_scale_qualified": false,
+      "native_accepted": false,
+      "numeric_member_opened": false,
+      "public_serving_allowed": false,
+      "raw_values_exported": false,
+      "reports": 6113,
+      "status": "PUBLISHER_PROFILE_ONLY_PRIVATE_INDEX_REQUIRED"
+    },
+    "scope": "Only the RPT and alpha members were opened after verifying the edition. No numeric decompression, financial serving, retained labels, upload or recovery of existing numeric rows.",
+    "base_prefix_matches": {
+      "00600": 2831,
+      "00700": 5719,
+      "00800": 5881,
+      "00900": 6003,
+      "01000": 5853
+    },
+    "subline_prefix_candidates": 1,
+    "subline_other_unqualified": 1582,
+    "interpretation": "Counts by exact report and line. Prefix plus nonempty description does not prove the description, amount, unit or applicable edits. Missing labels never establish zero cost. The 79 absent starts and 79 absent ends are field counts.",
+    "recovery": "scripts.audit_hospital_alpha_recovery --profile-numeric requires --receipts, --archive, --restored and --extension. Compare the same parent index, selected PUF, three-way periods and seven pinned existing numeric shards once inside authorized storage. Joined coverage tests use fixtures only. Keep sublines, contract hours, wage-index amounts, base costs and adjusted totals separate.",
+    "next": "Verify the private join and edition-specific accounting instructions, label, missingness, period, conflict, scale and source-use gates before admission. Do not infer a mechanical contract, property ownership, transaction or intent."
   }
 }

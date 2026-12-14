@@ -5188,5 +5188,442 @@
     "publisher_downloads": 0,
     "public_promotion": false,
     "next": "Exact global RHC ordinal requirement closed. Preserve reserved financial main pending private qualification; move to other substantive source-use work, and qualify native RHC event export after the financial release."
+  },
+  "all_eight_grain_and_asc_alternate_edition_comparison_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "public_admission": false,
+    "azure_writes": 0,
+    "scope": "All eight exact reduced editions versus separate held aggregate receipts. The public evidence is not additive to any held or older population.",
+    "earlier_inventory": "Exact URL and basename both absent from the three documented register snapshots, including product utilization blob 24225c94cddcbdb2b1cc49018f58b6cd8bc8a182. No claim about all live storage.",
+    "artifact_650": 16566163351,
+    "partitions": {
+      "families": {
+        "asc": {
+          "held_registry_states": {
+            "iqies_asc_registry_candidate": 61498,
+            "no_iqies_candidate": 26
+          },
+          "held_rows": 61524,
+          "held_source_sha256": "829b8860894b7a723e727cfa90439ae330bcab12e83d76bf500ef15d10c5e664",
+          "reduced": {
+            "exact_event_groups": 13755,
+            "groups_lost_by_ignoring_event_id": 1821,
+            "kinds": {
+              "memo": 19082,
+              "nonmemo_tag": 42361
+            },
+            "provider_days_with_multiple_events": 1806,
+            "provider_events_with_multiple_dates": 0,
+            "rows": 61443,
+            "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 39064,
+            "shards": 32,
+            "source_ids": 4482,
+            "source_sha256": "87be909585e91ce0c2bf97586944e79eb640fc338dab5b7d54b9bc8c93be9bbb"
+          },
+          "source_id": "FS-025"
+        },
+        "corf": {
+          "held_registry_states": {
+            "iqies_registry_candidate": 1104
+          },
+          "held_rows": 1104,
+          "held_source_sha256": "40f1330f31b378b5e2b170678cc333a4f4f609ac8a73412076cbc73024afd254",
+          "reduced": {
+            "exact_event_groups": 156,
+            "groups_lost_by_ignoring_event_id": 2,
+            "kinds": {
+              "memo": 259,
+              "nonmemo_tag": 845
+            },
+            "provider_days_with_multiple_events": 2,
+            "provider_events_with_multiple_dates": 0,
+            "rows": 1104,
+            "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 868,
+            "shards": 26,
+            "source_ids": 118,
+            "source_sha256": "aa9157fb1c59901ab6a38c41aced4fe79a2093a6b238cb9715f7538904184239"
+          },
+          "source_id": "FS-030"
+        },
+        "fqhc": {
+          "held_registry_states": {
+            "iqies_registry_candidate": 879,
+            "no_iqies_candidate": 1
+          },
+          "held_rows": 880,
+          "held_source_sha256": "e96e1bbc5a31dfd0c7f4bb1a01551b29a3fa495738f343329106439cc01b819e",
+          "reduced": {
+            "exact_event_groups": 691,
+            "groups_lost_by_ignoring_event_id": 3,
+            "kinds": {
+              "memo": 701,
+              "nonmemo_tag": 174
+            },
+            "provider_days_with_multiple_events": 3,
+            "provider_events_with_multiple_dates": 0,
+            "rows": 875,
+            "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 92,
+            "shards": 32,
+            "source_ids": 483,
+            "source_sha256": "058bd6dbe8dafcb775d1c7eda09fb225197627b4a1a821d3906a65959a63c4ea"
+          },
+          "source_id": "FS-027"
+        },
+        "icf": {
+          "held_registry_states": {
+            "iqies_icf_registry_candidate": 385707
+          },
+          "held_rows": 385707,
+          "held_source_sha256": "95c23b4b2657386d28225e43cea70c49151bb7121ce9620e9c70d8b46a1265e2",
+          "reduced": {
+            "exact_event_groups": 113034,
+            "groups_lost_by_ignoring_event_id": 6044,
+            "kinds": {
+              "memo": 143667,
+              "nonmemo_tag": 241645
+            },
+            "provider_days_with_multiple_events": 5933,
+            "provider_events_with_multiple_dates": 0,
+            "rows": 385312,
+            "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 214469,
+            "shards": 32,
+            "source_ids": 6239,
+            "source_sha256": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda"
+          },
+          "source_id": "FS-031"
+        },
+        "prtf": {
+          "held_registry_states": {
+            "iqies_registry_candidate": 3467
+          },
+          "held_rows": 3467,
+          "held_source_sha256": "b24915e23a743d130b1c0f315e949c8dd2f62b1d6f352e4c43f246505d8a8ba4",
+          "reduced": {
+            "exact_event_groups": 987,
+            "groups_lost_by_ignoring_event_id": 8,
+            "kinds": {
+              "memo": 1270,
+              "nonmemo_tag": 2188
+            },
+            "provider_days_with_multiple_events": 8,
+            "provider_events_with_multiple_dates": 0,
+            "rows": 3458,
+            "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 2053,
+            "shards": 31,
+            "source_ids": 335,
+            "source_sha256": "a82e78cb58b6e94099190e353dfd7cf2405cf3f204d738eb3acdbc77e304ae9b"
+          },
+          "source_id": "FS-029"
+        },
+        "rhc": {
+          "held_registry_states": {
+            "iqies_rhc_registry_candidate": 16109,
+            "no_iqies_candidate": 372
+          },
+          "held_rows": 16481,
+          "held_source_sha256": "a901d2f57afb6c73014b2d123e688b8539f12fee4d865d3e855346fe6aaa1c1a",
+          "reduced": {
+            "exact_event_groups": 4246,
+            "groups_lost_by_ignoring_event_id": 15,
+            "kinds": {
+              "memo": 7537,
+              "nonmemo_tag": 8944
+            },
+            "provider_days_with_multiple_events": 15,
+            "provider_events_with_multiple_dates": 0,
+            "rows": 16481,
+            "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 10315,
+            "shards": 32,
+            "source_ids": 3284,
+            "source_sha256": "6bc5ea259da6149770068d823f8223704e05e6505032d7b0528aa98bc3a66fc1"
+          },
+          "source_id": "FS-026"
+        },
+        "transplant": {
+          "held_registry_states": {
+            "transplant_program_crosswalk_required": 6634
+          },
+          "held_rows": 6634,
+          "held_source_sha256": "b4a1d7c4456b4d63d7cee21459397c645da8de2e2d2652cbf2ecfb6229d9439f",
+          "reduced": {
+            "exact_event_groups": 1033,
+            "groups_lost_by_ignoring_event_id": 5,
+            "kinds": {
+              "memo": 1023,
+              "nonmemo_tag": 5611
+            },
+            "provider_days_with_multiple_events": 5,
+            "provider_events_with_multiple_dates": 0,
+            "rows": 6634,
+            "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 5086,
+            "shards": 22,
+            "source_ids": 263,
+            "source_sha256": "fd21478cc1952c97846dbb131c71d19385cbbff8d5f8ea2bafb3570674737a43"
+          },
+          "source_id": "FS-024"
+        },
+        "xray": {
+          "held_registry_states": {
+            "iqies_registry_candidate": 743,
+            "no_iqies_candidate": 10
+          },
+          "held_rows": 753,
+          "held_source_sha256": "061f46e09d55302c6b292333e2c77ccbfa64fb5dad9d3d2f964b5999e2aa0bef",
+          "reduced": {
+            "exact_event_groups": 418,
+            "groups_lost_by_ignoring_event_id": 0,
+            "kinds": {
+              "memo": 399,
+              "nonmemo_tag": 352
+            },
+            "provider_days_with_multiple_events": 0,
+            "provider_events_with_multiple_dates": 0,
+            "rows": 751,
+            "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 229,
+            "shards": 31,
+            "source_ids": 347,
+            "source_sha256": "1993d3954d0df88e8735343f117795fb1355a728b0f872feb37bcd28fe89d17e"
+          },
+          "source_id": "FS-028"
+        }
+      },
+      "limits": "Distinct editions. No row crosswalk, authority attribution or additive coverage. Retain family, edition, provider identifier, literal event, date and row ordinal.",
+      "private_inputs_read": false,
+      "public_admission_from_held": 0,
+      "public_promotion": false,
+      "reduced_manifest_sha256": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5",
+      "reduced_population": {
+        "exact_event_groups": 134320,
+        "groups_lost_by_ignoring_event_id": 7898,
+        "provider_days_with_multiple_events": 7772,
+        "provider_events_with_multiple_dates": 0,
+        "rows": 476058,
+        "rows_lost_if_ordinal_discarded_and_literals_deduplicated": 272176,
+        "shards": 238
+      }
+    },
+    "script": "scripts.audit_qcor_public_private_boundaries --runtime PATH_TO_VERIFIED_PAGES_ROOT",
+    "schema_run": 49283034797,
+    "schema_artifact": 16750435089,
+    "schema_zip_sha256": "e10363e1101a910d49a57c7852212571409cad91e947c0b7e25060bf029c5ba7",
+    "schema": {
+      "archives": {
+        "complaint": {
+          "authority_verified": false,
+          "bytes": 1398010,
+          "http": 200,
+          "members": [
+            {
+              "crc32": "de0edd2f",
+              "headers": [
+                {
+                  "columns": 11,
+                  "header_sha256": "0a70d3efaf0b6dd5e1c750a0ca2f9d3b07f307673f18b0b785c001d521d6c8fe",
+                  "potential_authority_headers": [],
+                  "recognized": [
+                    "facilityid",
+                    "state",
+                    "deficiencytag",
+                    "inspectiondate",
+                    "eventid"
+                  ],
+                  "unknown": 6
+                }
+              ],
+              "kind": ".xlsx",
+              "name_sha256": "b71428c875df784f8b9141908e0d1b2e05edb066f2a0484fa9ae4a9b23e52857",
+              "size": 1411584
+            }
+          ],
+          "rows_admitted": 0,
+          "sha256": "75a0ede6f4ea99f125fc4f09bdf438cdc27641c9599bde985e2c6ac19ff41167",
+          "stage": "ARCHIVE_INSPECTED_AUTHORITY_HOLD",
+          "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/certificationandcomplianc/downloads/asc-complaint-2567.zip"
+        },
+        "survey_2023q2": {
+          "authority_verified": false,
+          "bytes": 83341434,
+          "http": 200,
+          "members": [
+            {
+              "crc32": "d6ef4a00",
+              "headers": [
+                {
+                  "columns": 10,
+                  "header_sha256": "6af839abc1b1d7f862bbbe474304812b958349eb424a7cb7dbf1a4f4c0b7f328",
+                  "potential_authority_headers": [],
+                  "recognized": [
+                    "facilityid",
+                    "state",
+                    "deficiencytag",
+                    "inspectiondate",
+                    "eventid"
+                  ],
+                  "unknown": 5
+                }
+              ],
+              "kind": ".xlsx",
+              "name_sha256": "7b363872c306ffe217723ce26bc70fd9096b7160be24c29b65bcc3f807671f75",
+              "size": 37689762
+            },
+            {
+              "crc32": "c70588b9",
+              "headers": [
+                {
+                  "columns": 10,
+                  "header_sha256": "6af839abc1b1d7f862bbbe474304812b958349eb424a7cb7dbf1a4f4c0b7f328",
+                  "potential_authority_headers": [],
+                  "recognized": [
+                    "facilityid",
+                    "state",
+                    "deficiencytag",
+                    "inspectiondate",
+                    "eventid"
+                  ],
+                  "unknown": 5
+                }
+              ],
+              "kind": ".xlsx",
+              "name_sha256": "94003ed98de8f21fb49ac5c074b1dad8362273d1fdc80d4472183979a7b8f8fa",
+              "size": 31803499
+            },
+            {
+              "crc32": "3e9d603f",
+              "headers": [
+                {
+                  "columns": 10,
+                  "header_sha256": "6af839abc1b1d7f862bbbe474304812b958349eb424a7cb7dbf1a4f4c0b7f328",
+                  "potential_authority_headers": [],
+                  "recognized": [
+                    "facilityid",
+                    "state",
+                    "deficiencytag",
+                    "inspectiondate",
+                    "eventid"
+                  ],
+                  "unknown": 5
+                }
+              ],
+              "kind": ".xlsx",
+              "name_sha256": "7b21597e633726bddb7baa6f3097b698c7d2fe4ebac043b5e1d53875ec0a6ad5",
+              "size": 13818516
+            }
+          ],
+          "rows_admitted": 0,
+          "sha256": "851c563752e3a2a416e453a2ed016a224197a29db07149229b4e017f007c25c7",
+          "stage": "ARCHIVE_INSPECTED_AUTHORITY_HOLD",
+          "url": "https://www.cms.gov/files/zip/full-text-statements-deficiencies-asc-surveys-2023q2.zip"
+        }
+      },
+      "azure_writes": 0,
+      "public_promotion": false,
+      "raw_records_emitted": 0
+    },
+    "event_run": 49283399893,
+    "event_artifact": 16748978499,
+    "event_zip_sha256": "1fbc4e13347ce6e51b2d06cce0b46276c526e5f98428a232fb78545b4ffdd0dc",
+    "overlap": {
+      "archives": {
+        "complaint": {
+          "authority_verified": false,
+          "comparison": {
+            "baseline_only_tuples": 13755,
+            "distinct_provider_literals": 390,
+            "distinct_tuples": 502,
+            "equal_row_multiplicity": 0,
+            "excluded_first_reason": {},
+            "first_date": "2004-03-16",
+            "last_date": "2016-07-12",
+            "matching_tuples": 0,
+            "qualified_key_rows": 1570,
+            "rows": 1570,
+            "unmatched_tuples": 502
+          },
+          "expected_sha256": "75a0ede6f4ea99f125fc4f09bdf438cdc27641c9599bde985e2c6ac19ff41167",
+          "rows_admitted": 0,
+          "stage": "PINNED_TUPLE_COMPARISON_ONLY",
+          "workbook_headers": [
+            [
+              "facilityname",
+              "facilityid",
+              "address",
+              "city",
+              "state",
+              "deficiencytag",
+              "inspectiondate",
+              "eventid",
+              "standard",
+              "unreviewed",
+              "unreviewed"
+            ]
+          ]
+        },
+        "survey_2023q2": {
+          "authority_verified": false,
+          "comparison": {
+            "baseline_only_tuples": 10921,
+            "distinct_provider_literals": 5886,
+            "distinct_tuples": 31955,
+            "equal_row_multiplicity": 2065,
+            "excluded_first_reason": {},
+            "first_date": "1989-12-15",
+            "last_date": "2022-05-04",
+            "matching_tuples": 2834,
+            "qualified_key_rows": 147148,
+            "rows": 147148,
+            "unmatched_tuples": 29121
+          },
+          "expected_sha256": "851c563752e3a2a416e453a2ed016a224197a29db07149229b4e017f007c25c7",
+          "rows_admitted": 0,
+          "stage": "PINNED_TUPLE_COMPARISON_ONLY",
+          "workbook_headers": [
+            [
+              "facilityname",
+              "facilityid",
+              "address",
+              "city",
+              "state",
+              "deficiencytag",
+              "unreviewed",
+              "inspectiondate",
+              "eventid",
+              "unreviewed"
+            ],
+            [
+              "facilityname",
+              "facilityid",
+              "address",
+              "city",
+              "state",
+              "deficiencytag",
+              "unreviewed",
+              "inspectiondate",
+              "eventid",
+              "unreviewed"
+            ],
+            [
+              "facilityname",
+              "facilityid",
+              "address",
+              "city",
+              "state",
+              "deficiencytag",
+              "unreviewed",
+              "inspectiondate",
+              "eventid",
+              "unreviewed"
+            ]
+          ]
+        }
+      },
+      "azure_writes": 0,
+      "public_promotion": false,
+      "raw_records_emitted": 0,
+      "reduced_manifest_sha256": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5"
+    },
+    "interpretation": "The two official CMS ASC archives were reachable on the hosted runner. Exact string facility and event IDs plus calendar date only. Tuple coincidence is not inspection identity. Of 2,834 survey tuples shared with reduced FS-025, 769 have different row counts. No complaint tuples matched. No mapping to the separate private 61,524 rows.",
+    "limits": "No narratives, public rights, new provider links, agency attribution or current compliance. Unknown column labels were suppressed. No match to the bounded agency vocabulary establishes no positive authority evidence. It does not establish absence.",
+    "next": "Preserve these four workbook schema hashes. Establish exact survey authority, scope and reuse for each edition through publisher documentation or authorized retained original metadata. Hold 476,550. No repeat unmodified probes."
   }
 }
