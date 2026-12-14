@@ -980,7 +980,7 @@
       ]
     },
     "scope": "Compare the existing nine direct coordinates and one contract measure on the period-verified 3,561 reports only. Select exact base coordinates in the seven-shard property query. Retain the older archive-wide intersection evidence separately.",
-    "hospital_contract_basis": "CMS Hospital Cost Report Data Dictionary PDF page 5, Worksheet S-3 Part II line 11 column 4. Covers direct care and certain management services. Separate from the nursing form, maintenance, physical plant or total procurement.",
+    "hospital_contract_basis": "CMS Hospital Cost Report Data Dictionary PDF page 5, Worksheet S-3 Part II line 11 column 4. The dictionary mentions management but the hospital instructions exclude it from this line. See hospital_contract_and_form_scale_review_20261214. Separate from the nursing form, maintenance, physical plant or total procurement.",
     "identity": "Match report key, CCN, reported state and both fiscal dates to the capacity cohort via RPT, identifying alpha fields and retained public use extension. Reject mismatches. Never match by CCN alone.",
     "missing_policy": "Within each public use positive, negative, zero or stored-null partition, distinguish absent, blank and multiple archived cells. A single numeric cell compares by exact decimal. For a missing PUF value distinguish explicit zero and nonzero. Do not fill blanks.",
     "limits": "CMS-2552-10 instructions section 4000.1 and section 4095 Table 3 describe calculation rounding and electronic numeric formats. Decimal equality and format alone cannot establish monetary scale, update currency, reuse approval or facility-level attribution. Hold multicolumn balance sheet values outside the single-cell comparison.",
@@ -1730,5 +1730,28 @@
       }
     },
     "assessment": "Of 6,113 original reports, 4,339 keys intersected the selected file and 3,561 reports matched the provider, state and fiscal period controls. All 35,610 comparisons across ten direct fields resolved to 33,271 equal numeric cells (including 3,527 bed counts) and 2,339 absent pairs. Contract labor accounted for 1,559 matches and 2,002 missing pairs. For Worksheet A column 7, counts with matching standard code, text and positive cells were 1,353 maintenance, 3,247 plant operation, 3,207 laundry, 3,474 housekeeping and 3,422 dietary. Keep negative, absent and unclassified cells distinct. These overlapping counts do not establish monetary units, commercial reuse, service purchases or property attribution. Hold public hospital amounts pending scale and source review."
+  },
+  "hospital_contract_and_form_scale_review_20261214": {
+    "as_of": "2026-12-14",
+    "status": "EXACT_COORDINATE_VERIFIED_DICTIONARY_DESCRIPTION_CONFLICT_HELD",
+    "sources": {
+      "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf#page=5",
+      "form_S3II": "https://www.cms.gov/files/document/r23p240f.pdf#page=10",
+      "manual_4005_2": "https://www.cms.gov/files/document/r23p240i.pdf#page=86",
+      "later_form": "https://www.cms.gov/files/document/r25p240f.pdf#page=10",
+      "later_manual": "https://www.cms.gov/files/document/r25p240i.pdf#page=85",
+      "form_A": "https://www.cms.gov/files/document/r23p240f.pdf#page=28"
+    },
+    "retained": [
+      "S300002",
+      "01100",
+      "00400"
+    ],
+    "management_line_excluded": "01200",
+    "decision": "Hospital CMS-2552-10 S-3 Part II line 11 column 4 concerns direct patient care only. The public dictionary includes broader management language, while section 4005.2 excludes these contracts from line 11. Management and administration have their own line 12. Preserve the source label and disagreement. Do not expand line 11 or transfer the nursing definition.",
+    "amount_scope": "1,559 positive direct decimal matches, 2,002 missing on both sides for the same 3,561 fiscal reports. No management costs attributed. No change to CMS-2540-10.",
+    "worksheet_A": "Transmittal 23 Form p. 40-524 gives cost center codes 00600 through 01000. Omit cents on the form. Columns 1 and 2 are salaries and other expenses. Column 3 is their total, column 7 the net for allocation after reclassification and adjustments. Do not sum these columns or infer vendor expenditures.",
+    "scale": "Whole-unit form presentation does not establish every edition, stored HCRIS or selected-file scaling. Require report-specific applicability and scale corroboration before releasing amounts.",
+    "public_admission": false
   }
 }
