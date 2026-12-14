@@ -15,6 +15,8 @@ from urllib.request import Request, urlopen
 from build_combined import require, sha
 from scripts import build_regulatory_pages_bundle as bundle
 from scripts import snf_public_admission as snf
+from scripts import nursing_role_admission as counts
+from scripts import hospital_property_admission as property_release
 
 MARKER = "regulatory-delivery.json"
 URL = "https://jeremyhennessy.github.io/FacilitySignal/"
@@ -38,6 +40,12 @@ def prepare(root, manifest, commit, run, attempt):
     if snf.check_manifest(m):
         snf.validate_public_bytes((root / snf.PATH).read_bytes())
         doc["snf_puf"] = m["snf_puf"]
+    if counts.check_manifest(m):
+        counts.delivery.validate((root / counts.PATH).read_bytes())
+        doc["nursing_roles"] = m["nursing_roles"]
+    if property_release.check_manifest(m):
+        property_release.validate((root / property_release.PATH).read_bytes())
+        doc["hospital_property"] = m["hospital_property"]
     target = root / MARKER
     with target.open("xb") as out:
         out.write(bundle.blob.a.encode(doc))
@@ -53,6 +61,12 @@ def verify_prepared(root, manifest, marker_sha):
     doc = bundle.load(target)
     extra = {"snf_puf"} if snf.check_manifest(m) else set()
     require(doc.get("snf_puf") == m.get("snf_puf"), "SNF marker lineage")
+    if counts.check_manifest(m):
+        extra.add("nursing_roles")
+    require(doc.get("nursing_roles") == m.get("nursing_roles"), "organization role marker lineage")
+    if property_release.check_manifest(m):
+        extra.add("hospital_property")
+    require(doc.get("hospital_property") == m.get("hospital_property"), "property marker lineage")
     require(set(doc) == extra | {"format_version", "scope", "release_sha256", "receipt_sha256",
                         "runtime_manifest_sha256", "regulatory_files", "runtime_files_excluding_marker",
                         "source_observations", "source_commit", "workflow_run", "workflow_attempt"}, "marker scope")
@@ -128,13 +142,23 @@ def verify_live(marker_sha, manifest_path):
     require(marker.get("snf_puf") == m.get("snf_puf"), "live SNF marker drift")
     if admitted:
         snf.validate_public_bytes(get(snf.PATH, snf.FILE["bytes"]))
+    has_roles = counts.check_manifest(m)
+    require(marker.get("nursing_roles") == m.get("nursing_roles"), "live role marker drift")
+    if has_roles:
+        counts.delivery.validate(get(counts.PATH, counts.FILE["bytes"]))
+    has_property = property_release.check_manifest(m)
+    require(marker.get("hospital_property") == m.get("hospital_property"), "live property marker drift")
+    if has_property:
+        property_release.validate(get(property_release.PATH, property_release.FILE["bytes"]))
     pins = live_manifest_pins(m)
     for p in pins:
         raw = get(p["path"], p["bytes"])
         require(len(raw) == p["bytes"] and hashlib.sha256(raw).hexdigest() == p["sha256"], "live regulatory manifest drift")
     return {"status": "PASS", "scope": "ordinary public marker and regulatory manifest bytes; browser gate separate",
             "release": m["release"], "marker_sha256": marker_sha, "manifest_count": len(pins),
-            **({"snf_puf": m["snf_puf"]} if admitted else {})}
+            **({"snf_puf": m["snf_puf"]} if admitted else {}),
+            **({"nursing_roles": m["nursing_roles"]} if has_roles else {}),
+            **({"hospital_property": m["hospital_property"]} if has_property else {})}
 
 
 def main():

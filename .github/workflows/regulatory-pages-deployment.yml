@@ -6,6 +6,14 @@ on:
       - scripts/hospice_public_admission.py
       - scripts/hha_public_admission.py
       - scripts/snf_public_admission.py
+      - scripts/nursing_role_admission.py
+      - scripts/hospital_property_admission.py
+      - scripts/check_hospital_property.py
+      - scripts/check_hospital_property_fixture.py
+      - research/hospital_property_admission_20261214.json
+      - scripts/check_nursing_review.py
+      - research/nursing_role_count_admission_20261214.json
+      - tests/test_regulatory_pages_role_admission.py
       - scripts/check_snf_public_runtime.py
       - scripts/check_snf_display_fixture.py
       - research/snf_public_admission_20261214.json
@@ -51,6 +59,14 @@ on:
       - scripts/hospice_public_admission.py
       - scripts/hha_public_admission.py
       - scripts/snf_public_admission.py
+      - scripts/nursing_role_admission.py
+      - scripts/hospital_property_admission.py
+      - scripts/check_hospital_property.py
+      - scripts/check_hospital_property_fixture.py
+      - research/hospital_property_admission_20261214.json
+      - scripts/check_nursing_review.py
+      - research/nursing_role_count_admission_20261214.json
+      - tests/test_regulatory_pages_role_admission.py
       - scripts/check_snf_public_runtime.py
       - research/snf_public_admission_20261214.json
       - tests/test_regulatory_pages_snf_admission.py
@@ -91,11 +107,12 @@ jobs:
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
           python -m scripts.check_snf_display_fixture
+          python -m scripts.check_hospital_property_fixture
   prepare:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 58
     environment: azure-production
     permissions:
       contents: read
@@ -148,7 +165,7 @@ jobs:
           fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
-          python -m scripts.build_regulatory_pages_bundle --admit-snf --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Browser qualification of the actual restored runtime
         run: |
@@ -164,6 +181,8 @@ jobs:
         run: |
           set -euo pipefail
           python -m scripts.check_snf_public_runtime --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/snf-public"
+          python -m scripts.check_nursing_review --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/nursing-review"
+          python -m scripts.check_hospital_property --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/hospital-property"
           python -m scripts.regulatory_pages_deployment prepare --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
           MARKER_SHA=$(sha256sum "$RUNNER_TEMP/regulatory-pages/regulatory-delivery.json" | cut -d' ' -f1)
           python -m scripts.regulatory_pages_deployment verify --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json" --marker-sha256 "$MARKER_SHA"
@@ -213,7 +232,7 @@ jobs:
     needs: [prepare, deploy]
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && needs.deploy.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
         with:
@@ -238,6 +257,8 @@ jobs:
       - name: Ordinary public product and legacy browser checks
         run: |
           python -m scripts.check_snf_public_runtime --live --out "$RUNNER_TEMP/greenfield-product-live/snf-public"
+          python -m scripts.check_nursing_review --live --out "$RUNNER_TEMP/greenfield-product-live/nursing-review"
+          python -m scripts.check_hospital_property --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-property"
           python scripts/test_greenfield_product.py --live
           python scripts/verify_pages_live_visual.py
       - uses: actions/upload-artifact@v4

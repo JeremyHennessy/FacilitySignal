@@ -13991,5 +13991,180 @@
     "delivery_authorized": "Exact create-only private projection with independent readback using the established delivery prefix.",
     "public_serving": false,
     "native_accepted": false
+  },
+  "nursing_organization_counts_verified_20261214": {
+    "observed": "2026-12-14 17:40 UTC",
+    "protected_release": {
+      "run": 49350277638,
+      "sha": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+      "jobs": [
+        {
+          "id": 151869347483,
+          "name": "test",
+          "conclusion": "success"
+        },
+        {
+          "id": 151869548703,
+          "name": "deliver",
+          "conclusion": "success"
+        },
+        {
+          "id": 151870028930,
+          "name": "readback",
+          "conclusion": "success"
+        }
+      ],
+      "deliver": {
+        "run_id": 49350277638,
+        "id": 16789351593,
+        "sha256": "66a6d953eea0578d344c08fccab75496f477504d6799b7f0e566e9b592278f90"
+      },
+      "readback": {
+        "run_id": 49350277638,
+        "id": 16791240348,
+        "sha256": "c0ed34e7bd91a694c6700b3860f6811c09f6a7e81415d46b19c920ae991531db"
+      }
+    },
+    "validation": [
+      {
+        "association_dates_in_projection": 0,
+        "counts": {
+          "directory_without_organization_rows": 2634,
+          "multiple_roles": 9598,
+          "provider_keys": 12052,
+          "provider_role_pairs": 31034,
+          "repeated_role_rows_at_providers": 7346,
+          "roles": 11,
+          "source_observations": 71270
+        },
+        "individual_rows_in_projection": 0,
+        "names_in_projection": 0,
+        "new_objects": 2,
+        "origin_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "origin_run": "bootstrap-49350277638-1",
+        "projection_bytes": 483626,
+        "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+        "public_rows": 0,
+        "public_serving": false,
+        "publisher_downloads": 0,
+        "receipt_sha256": "d60a539e3ae31e3aa7117f34ad5ab6b083b1d27a5fccb082262186bcf2df0cfa",
+        "retained_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+        "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+        "status": "PASS",
+        "verification_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "verification_run": "bootstrap-49350277638-1",
+        "verified_by": "deliver"
+      },
+      {
+        "association_dates_in_projection": 0,
+        "counts": {
+          "directory_without_organization_rows": 2634,
+          "multiple_roles": 9598,
+          "provider_keys": 12052,
+          "provider_role_pairs": 31034,
+          "repeated_role_rows_at_providers": 7346,
+          "roles": 11,
+          "source_observations": 71270
+        },
+        "individual_rows_in_projection": 0,
+        "names_in_projection": 0,
+        "new_objects": 0,
+        "origin_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "origin_run": "bootstrap-49350277638-1",
+        "projection_bytes": 483626,
+        "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+        "public_rows": 0,
+        "public_serving": false,
+        "publisher_downloads": 0,
+        "receipt_sha256": "d60a539e3ae31e3aa7117f34ad5ab6b083b1d27a5fccb082262186bcf2df0cfa",
+        "retained_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+        "source_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+        "status": "PASS",
+        "verification_commit": "e97b62f02fd3340a5b06995fda38a5ff62d3e3fd",
+        "verification_run": "bootstrap-49350277638-1",
+        "verified_by": "readback"
+      }
+    ],
+    "stage": "PRIVATE_DELIVERY_READBACK_VERIFIED_SEPARATE_PUBLIC_DECISION",
+    "decision": "research/nursing_role_count_admission_20261214.json",
+    "decision_sha256": "fd18d9b6888587d915acd87121a58cf9b9d27c11d9989185f5e4855fe8af3e87",
+    "customer_delivery_accepted": false,
+    "report_scope": {
+      "all": {
+        "citations": 14526,
+        "citations_with_amount_available": 11269,
+        "inclusive_boundary_citations": 10,
+        "providers": 6454,
+        "reports": 6482,
+        "reports_with_amount_available": 4965
+      },
+      "backup_water_supply": {
+        "citations": 10,
+        "citations_with_amount_available": 9,
+        "inclusive_boundary_citations": 0,
+        "providers": 10,
+        "reports": 10,
+        "reports_with_amount_available": 9
+      },
+      "electrical": {
+        "citations": 601,
+        "citations_with_amount_available": 515,
+        "inclusive_boundary_citations": 0,
+        "providers": 582,
+        "reports": 582,
+        "reports_with_amount_available": 499
+      },
+      "emergency_power": {
+        "citations": 3104,
+        "citations_with_amount_available": 2423,
+        "inclusive_boundary_citations": 4,
+        "providers": 2723,
+        "reports": 2728,
+        "reports_with_amount_available": 2119
+      },
+      "essential_equipment": {
+        "citations": 462,
+        "citations_with_amount_available": 363,
+        "inclusive_boundary_citations": 0,
+        "providers": 449,
+        "reports": 450,
+        "reports_with_amount_available": 353
+      },
+      "fire_alarm": {
+        "citations": 2967,
+        "citations_with_amount_available": 2301,
+        "inclusive_boundary_citations": 3,
+        "providers": 2590,
+        "reports": 2600,
+        "reports_with_amount_available": 2003
+      },
+      "heating_and_ventilation": {
+        "citations": 1105,
+        "citations_with_amount_available": 836,
+        "inclusive_boundary_citations": 0,
+        "providers": 1098,
+        "reports": 1099,
+        "reports_with_amount_available": 830
+      },
+      "medical_gas": {
+        "citations": 1204,
+        "citations_with_amount_available": 920,
+        "inclusive_boundary_citations": 0,
+        "providers": 1183,
+        "reports": 1184,
+        "reports_with_amount_available": 904
+      },
+      "multiple_findings": 3992,
+      "multiple_topics": 3794,
+      "sprinkler": {
+        "citations": 5073,
+        "citations_with_amount_available": 3902,
+        "inclusive_boundary_citations": 3,
+        "providers": 4244,
+        "reports": 4258,
+        "reports_with_amount_available": 3259
+      }
+    },
+    "use_limit": "Keep historical expenditure at report grain. No survey, expense or property attribution by organization role."
   }
 }
