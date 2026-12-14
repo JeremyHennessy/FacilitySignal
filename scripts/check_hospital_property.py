@@ -105,6 +105,19 @@ def check(browser,base,width,out,keyed,pair,query):
         expect(detail.locator("tbody tr")).to_have_count(16)
         compare(runtime.download(page,"Export hospital costs and balances CSV"),{k:keyed[k]},METRICS)
         shot("exact",detail.locator("tbody tr").first)
+        exact_report=page.url
+        for duplicate in (f"report={k}",f"r%65port={k}",f"state={s}","return=x&return=y"):
+            page.goto(exact_report+"&"+duplicate,wait_until="domcontentloaded")
+            ready("error")
+            expect(page.get_by_text("Invalid or ambiguous exact historical report link. No different report was substituted.",exact=True)).to_be_visible()
+            require(get("button","Export exact report").count()==0 and
+                    get("button","Export hospital costs and balances CSV").count()==0,"ambiguous report exposed an export")
+            if duplicate==f"report={k}":
+                shot("ambiguous",page.locator("#content"))
+            page.go_back()
+            ready("historical-report")
+            require(page.url==exact_report,"lost exact report after refusal")
+            expect(get("heading",f"Historical cost report {k}")).to_be_visible()
         get("link","Back to historical research").click()
         ready("historical-reports")
         require(page.url==back,"lost exact search context")

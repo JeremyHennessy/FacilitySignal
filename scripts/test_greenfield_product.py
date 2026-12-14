@@ -2662,6 +2662,16 @@ try:
             page.reload();ready("dialysis-services")
             page.goto(BASE+"#historical-reports?source=hospital");ready("historical-reports")
             assert page.get_by_role("heading",name="3,561 matching historical reports",exact=True).count()==1
+            # Both CMS records are valid for one facility but have distinct fiscal periods.
+            public_period_path=BASE+"#historical-report?source=hospital&state=CA&ccn=050855&report=775808"
+            page.goto(public_period_path);ready("historical-report")
+            expect(page.get_by_role("heading",name="Historical cost report 775808",exact=True)).to_be_visible()
+            page.goto(public_period_path+"&report=810697");ready("error")
+            expect(page.get_by_text("Invalid or ambiguous exact historical report link. No different report was substituted.",exact=True)).to_be_visible()
+            assert page.get_by_role("button",name="Export exact report",exact=True).count()==0
+            page.go_back();ready("historical-report")
+            assert page.url==public_period_path
+            expect(page.get_by_role("heading",name="Historical cost report 775808",exact=True)).to_be_visible()
             page.goto(BASE+"#historical-reports?source=nursing&ccn="+report["ccn"]);ready("historical-reports")
             assert page.get_by_role("heading",name="1 matching historical reports",exact=True).count()==1
             assert page.get_by_text(report["report_key"],exact=True).count()==1

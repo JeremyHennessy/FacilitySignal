@@ -198,19 +198,21 @@ def verify(bundle, manifest):
     counts.check_manifest(m)
     from scripts import hospital_property_admission as property_release
     property_release.check_manifest(m)
+    from scripts import hospital_detail_admission as detail
+    detail.check_manifest(m)
     records = m["files"]
     names = {x["path"] for x in records}
     require(len(records) == len(names) == m["runtime_files"] and inventory(bundle) == names, "bundle inventory")
     require(sum(x["bytes"] for x in records) == m["runtime_bytes"], "bundle byte total")
     for x in records:
-        require(set(x) == {"path", "bytes", "sha256", "origin"} and x["origin"] in ("verified-regulatory-blob", "approved-checkout", snf.ORIGIN, counts.ORIGIN, property_release.ORIGIN), "bundle file pin")
+        require(set(x) == {"path", "bytes", "sha256", "origin"} and x["origin"] in ("verified-regulatory-blob", "approved-checkout", snf.ORIGIN, counts.ORIGIN, property_release.ORIGIN, detail.ORIGIN), "bundle file pin")
         k = x["path"]
         require(record(bundle / k, k) == {j: x[j] for j in ("path", "bytes", "sha256")}, "bundle file drift")
     require(sum(x["origin"] == "verified-regulatory-blob" for x in records) == m["regulatory_files"], "Blob-origin count")
     return m
 
 
-def build(restored, restore_receipt, out, manifest, root=ROOT, pin_path=PIN, *, admit_snf=False, admit_roles=False, admit_property=False):
+def build(restored, restore_receipt, out, manifest, root=ROOT, pin_path=PIN, *, admit_snf=False, admit_roles=False, admit_property=False, admit_detail=False):
     require(not out.exists() and not manifest.exists(), "new output required")
     pin, reg = restored_paths(restored, restore_receipt, pin_path)
     require(not reg & STATIC, "runtime scope overlap")
@@ -251,6 +253,10 @@ def build(restored, restore_receipt, out, manifest, root=ROOT, pin_path=PIN, *, 
         from scripts import hospital_property_admission as property_release
         require(admit_roles and admit_snf, "property release requires the verified nursing projections")
         property_release.append_projection(out, root, result)
+    if admit_detail:
+        from scripts import hospital_detail_admission as detail
+        require(admit_property, "fiscal detail requires exact prior property data")
+        detail.append_projection(out, root, result)
     with manifest.open("xb") as f:
         f.write(blob.a.encode(result))
     verify(out, manifest)
@@ -267,6 +273,7 @@ def main():
     p.add_argument("--admit-snf", action="store_true")
     p.add_argument("--admit-roles", action="store_true")
     p.add_argument("--admit-property", action="store_true")
+    p.add_argument("--admit-detail", action="store_true")
     p.add_argument("--verify", action="store_true")
     p.add_argument("--edition", choices=("initial", "emtala", "hpt", "cmp", "public-notice", "opo", "cah", "hospital-general", "hospital-hcahps", "hospital-clinical", "hospital-oas", "hospital-payment", "hospital-additional-quality", "hospital-catalog", "hospital-asc-factual", "hospital-final-catalog", "clia", "hospice", "hha-factual"), default="initial")
     args = p.parse_args()
@@ -282,10 +289,13 @@ def main():
         if args.admit_property:
             from scripts import hospital_property_admission as property_release
             property_release.check_manifest(m, required=True)
+        if args.admit_detail:
+            from scripts import hospital_detail_admission as detail
+            detail.check_manifest(m, required=True)
         print("FACILITYSIGNAL_REGULATORY_PAGES_BUNDLE_RECHECK PASS")
     else:
         require(args.restored is not None and args.restore_receipt is not None, "Blob restore evidence required")
-        build(args.restored, args.restore_receipt, args.out, args.manifest, pin_path=edition_pin(args.edition), admit_snf=args.admit_snf, admit_roles=args.admit_roles, admit_property=args.admit_property)
+        build(args.restored, args.restore_receipt, args.out, args.manifest, pin_path=edition_pin(args.edition), admit_snf=args.admit_snf, admit_roles=args.admit_roles, admit_property=args.admit_property, admit_detail=args.admit_detail)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ from scripts import build_regulatory_pages_bundle as bundle
 from scripts import snf_public_admission as snf
 from scripts import nursing_role_admission as counts
 from scripts import hospital_property_admission as property_release
+from scripts import hospital_detail_admission as fiscal
 
 MARKER = "regulatory-delivery.json"
 URL = "https://jeremyhennessy.github.io/FacilitySignal/"
@@ -46,6 +47,10 @@ def prepare(root, manifest, commit, run, attempt):
     if property_release.check_manifest(m):
         property_release.validate((root / property_release.PATH).read_bytes())
         doc["hospital_property"] = m["hospital_property"]
+    if fiscal.check_manifest(m):
+        for i, entry in enumerate(fiscal.FILES):
+            fiscal.validate((root/entry["path"]).read_bytes(), i)
+        doc["hospital_detail"] = m["hospital_detail"]
     target = root / MARKER
     with target.open("xb") as out:
         out.write(bundle.blob.a.encode(doc))
@@ -67,6 +72,9 @@ def verify_prepared(root, manifest, marker_sha):
     if property_release.check_manifest(m):
         extra.add("hospital_property")
     require(doc.get("hospital_property") == m.get("hospital_property"), "property marker lineage")
+    if fiscal.check_manifest(m):
+        extra.add("hospital_detail")
+    require(doc.get("hospital_detail") == m.get("hospital_detail"), "fiscal marker lineage")
     require(set(doc) == extra | {"format_version", "scope", "release_sha256", "receipt_sha256",
                         "runtime_manifest_sha256", "regulatory_files", "runtime_files_excluding_marker",
                         "source_observations", "source_commit", "workflow_run", "workflow_attempt"}, "marker scope")
@@ -150,6 +158,11 @@ def verify_live(marker_sha, manifest_path):
     require(marker.get("hospital_property") == m.get("hospital_property"), "live property marker drift")
     if has_property:
         property_release.validate(get(property_release.PATH, property_release.FILE["bytes"]))
+    has_detail = fiscal.check_manifest(m)
+    require(marker.get("hospital_detail") == m.get("hospital_detail"), "live fiscal marker drift")
+    if has_detail:
+        for i, entry in enumerate(fiscal.FILES):
+            fiscal.validate(get(entry["path"], entry["bytes"]), i)
     pins = live_manifest_pins(m)
     for p in pins:
         raw = get(p["path"], p["bytes"])
@@ -158,6 +171,7 @@ def verify_live(marker_sha, manifest_path):
             "release": m["release"], "marker_sha256": marker_sha, "manifest_count": len(pins),
             **({"snf_puf": m["snf_puf"]} if admitted else {}),
             **({"nursing_roles": m["nursing_roles"]} if has_roles else {}),
+            **({"hospital_detail": m["hospital_detail"]} if has_detail else {}),
             **({"hospital_property": m["hospital_property"]} if has_property else {})}
 
 

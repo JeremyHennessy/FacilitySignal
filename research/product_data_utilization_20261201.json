@@ -14166,5 +14166,242 @@
       }
     },
     "use_limit": "Keep historical expenditure at report grain. No survey, expense or property attribution by organization role."
+  },
+  "hospital_financial_and_survey_periods_20261214": {
+    "as_of": "2026-12-14 19:39 UTC",
+    "actual": {
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "observed_utc": "2026-12-14 19:37 UTC",
+      "release": "47237054c35733bf25edb3c3480700cd849dd57f",
+      "tree": "4e92d9d2ec4195cd1c95d7e4fd4c60440dd297e0",
+      "prior": "eee04f860db5bf385b8f6dc904c9cea84d56ae26",
+      "pr": 679,
+      "qualified_head": "4bffaf76a1f6f9b079b8dfe104f7799bd1d4612f",
+      "production": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+      "manual": "Opened both CA 050855 periods from the public application. Report 775808 shows $4,399,605 for plant operation from October 11 through December 31, 2023. Report 810697 shows $20,613,158 for calendar 2024. Unreported balances remain unreported.",
+      "review": "Inspected all 37 hospital views, 42 nursing review screens and seven ambiguous citation refusals across the seven widths. Of 2,775 live PNGs, 2,730 matched prepared bytes. The only large change was a vertical scroll difference on the 390 px legacy saved list. Identical assets, no observed blocking layout defect.",
+      "guard": 49357994831,
+      "prepare_job": 151897186995,
+      "deploy_job": 151929251865,
+      "live_job": 151929519019,
+      "artifacts": [
+        {
+          "id": 16801830835,
+          "name": "regulatory-pages-live-evidence",
+          "digest": "sha256:99f692cd8750b3fce7676658f88a7769f6900408cbb13cac976f105166545b5a"
+        },
+        {
+          "id": 16796592584,
+          "name": "github-pages",
+          "digest": "sha256:7369d23d75231c55549fee9adf525f0b3415be00704264000d9cafe3c3b377a4"
+        },
+        {
+          "id": 16796382455,
+          "name": "regulatory-pages-preparation-evidence",
+          "digest": "sha256:233912e05c446e8f4ff9311b30f92885ff193ce12531ef0029773fd643c46f4e"
+        }
+      ],
+      "sealed_tar_sha256": "ed902ff3f09b2cfc47717c184d7f9fe06d88118478549ce4c5704eb075c2f4d3",
+      "runtime_files": 3765,
+      "product_assets": {
+        "index.html": "ebe6b4e8a627fb0236211aab38fac80aa8dbb597a4fd5631dfa19d67246456c3",
+        "product.js": "79f834abbd8ca8a2ab317d193c456607e4e15b862d698f0819e85ba7ef67d2f0",
+        "product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+        "client.css": "bdac91da2e1457f36ea904a0eac0b5496e556c9a09c8a2d9d1cb7e5245a50b40"
+      },
+      "runtime_manifest_sha256": "45702fd4b1c4264965bac0ef40d9c025d0affcf866ad59e759ae6c8f671b8762",
+      "marker_sha256": "d9bb744a2e0a4f48f3b369eb943f93ee5242429db2983c59c12f71a335f00c36",
+      "regulatory_packs": 25,
+      "regulatory_observations": 4526547,
+      "source_overlap": "Source observations may overlap. Historical only.",
+      "live_layouts": 3631,
+      "prepared_layouts": 3634,
+      "regulatory_checks": 91,
+      "legacy_screens": 264,
+      "product_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "legacy_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "ordinary_and_chatgpt_utm_warm": true,
+      "hospital_property": {
+        "decision_sha256": "9662cde0d7dc3c52454d5b061a09a3fd58ab4054cf3b37ff5f5338e8aa936cd0",
+        "measures": 16,
+        "projection_sha256": "b4aa66f4d1d3022a2edef36ef2c971ca6b5f042f04166fd405e9b59f3faf11d4",
+        "provider_records": 3508,
+        "receipt_sha256": "c6f1d349c42585b1077e7d9c11760764c56047db3eee98522bb95a6f4743706d",
+        "reported_amounts": 43931,
+        "reports": 3561
+      },
+      "nursing_roles": {
+        "decision_sha256": "fd18d9b6888587d915acd87121a58cf9b9d27c11d9989185f5e4855fe8af3e87",
+        "missing_providers": 2634,
+        "projection_sha256": "35196113e562cc3d862021742f60b0b55c571689ccc4b722f3f74b940208f1aa",
+        "receipt_sha256": "d60a539e3ae31e3aa7117f34ad5ab6b083b1d27a5fccb082262186bcf2df0cfa",
+        "reported_provider_records": 12052,
+        "role_rows": 71270,
+        "roles": 11
+      },
+      "snf": {
+        "decision_sha256": "9a080f4de0bccb0409562885631ca7445d8e076b74d37e8ff358b300e111816c",
+        "not_reported": 3405,
+        "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+        "receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+        "reported_usd": 10003,
+        "reports": 13408
+      },
+      "reduced_groups": 7531,
+      "reduced_rows": 29303
+    },
+    "candidate": {
+      "status": "CANDIDATE_REQUIRES_EXACT_GUARD_AND_LIVE_REVIEW",
+      "pr": 681,
+      "protected_review": "bootstrap-49374961270-1",
+      "review_commit": "feb980dbb0c83beba0ee95532ed69906984d8c1e",
+      "statement_projection": "6a4aacb73dfd4fb9e1e4c7036869fc4e56b7981206c2ab7bafc38a98993a1b36",
+      "source_decision": "e0a6906da0d3fc50f69acbca2f0f0874e786b37115ee4309a6959ad27c9217c4",
+      "additional_measures": 22,
+      "additional_reported_usd": 61138,
+      "additional_absent": 17204,
+      "combined_measures": 38,
+      "combined_reported_usd": 105069,
+      "combined_absent": 30249,
+      "report_count": 3561,
+      "provider_records": 3508,
+      "qcor": {
+        "family": "FS-020",
+        "considered": 284391,
+        "match": 1587,
+        "ambiguous": 3,
+        "other_dates": 1831,
+        "no_record": 140,
+        "tags": 5755,
+        "memos": 3665,
+        "event_date_keys": 3513
+      },
+      "snf": {
+        "archive": "b456ceebba420790142cd833988bbf93e17b7610791a2ba3af6217b6d2b6df28",
+        "azure_writes": 0,
+        "capacity": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+        "financial": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+        "newly_admitted_fields": 0,
+        "population": {
+          "fire_citations": 200387,
+          "health_citations": 418682
+        },
+        "provider_records": 11021,
+        "public_pack": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+        "raw_exports": 0,
+        "reports": 11222,
+        "rows": {
+          "fire_citations": 46480,
+          "health_citations": 108479,
+          "infrastructure_subset": 14526,
+          "missing_amount": 35336,
+          "reported_amount": 119623
+        },
+        "status": "PASS"
+      },
+      "limits": "Historical date overlap only. No expense attribution, physical asset, vendor, title or current compliance inference. No new admission of private nursing fields or richer held records.",
+      "address_research": {
+        "scope": "Pinned public CMS directory observations only. Exact street, city, state and ZIP after case and whitespace normalization. No common asset or enterprise inferred.",
+        "examined": 48004,
+        "excluded": 805,
+        "matching_address_groups": 501,
+        "provider_records": 1045,
+        "multiple_categories": 394,
+        "hospital_and_nursing": 181,
+        "publication": "candidate",
+        "test": "tests/verify_reported_address_research.mjs"
+      }
+    },
+    "private_comparison": {
+      "azure_run": 49374961410,
+      "artifact": 16799604010,
+      "sha256": "e3dfb05313718d7bc27d99153ca9b0a5ee5207620658f16f1268b87eb6ecacf4",
+      "current_inventory": {
+        "object_count": 1947,
+        "object_bytes": 12988208669,
+        "complete_known_source_editions": 190,
+        "complete_unmapped_source_editions": 14,
+        "stable_double_listing": true,
+        "payload_sha256_recomputed": false,
+        "nursing_standalone_candidates_metadata_only": {
+          "companion_manifest": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": null
+          },
+          "context": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": null
+          },
+          "nursing-fire": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": 0
+          },
+          "nursing-health": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": 0
+          },
+          "october_zip": {
+            "same_size": 0,
+            "same_size_and_digest_in_path": 0,
+            "same_size_and_exact_basename": 0
+          }
+        },
+        "current_regulatory_comparison": {
+          "admitted_from_held": 0,
+          "held_populations": {
+            "cms-qcor-asc-2567-factual": 61524,
+            "cms-qcor-corf-factual": 1104,
+            "cms-qcor-fqhc-factual": 880,
+            "cms-qcor-icf-factual": 385707,
+            "cms-qcor-prtf-factual": 3467,
+            "cms-qcor-rhc-factual": 16481,
+            "cms-qcor-transplant-factual": 6634,
+            "cms-qcor-xray-factual": 753
+          },
+          "matching_inherited_packs": 25,
+          "receipts": [
+            {
+              "observations": 4526547,
+              "packs": 25,
+              "payload_bytes": 65349806,
+              "payload_files": 26,
+              "release": "9a6439a7fbe4286082c9e91a79c74a182f782d7277659b9434da48b218200e2c"
+            },
+            {
+              "observations": 5003097,
+              "packs": 33,
+              "payload_bytes": 70600073,
+              "payload_files": 34,
+              "release": "594a06b12594dc38ce4e916511e59ad410b69860d61d98c0aab36fd2335df3cc"
+            }
+          ]
+        }
+      },
+      "prtf_run": 49374961270,
+      "prtf_artifact": 16800858457,
+      "prtf_sha256": "4008b51b9ff07e13c6437e8c6848371d74571525ff413aa7c62c0a59d0fe4633",
+      "prtf_result": "HISTORICAL_WORKBOOK_INSPECTED_SCOPE_HELD",
+      "agency_evidence": false,
+      "exact_historical_triples": 951,
+      "matched": 0,
+      "limits": "Metadata comparison only. No separate original nursing source or companion of the required byte lengths in the authorized prefix. The owner-supplied ZIP and local reproduction match the pinned October edition. Additional fields still require protected delivery and independent readback. Historical PRTF workbook does not prove attribution for the held edition."
+    }
   }
 }
