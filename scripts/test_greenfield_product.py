@@ -2994,9 +2994,18 @@ try:
             period=pair[0]["period_begin"]+"/"+pair[0]["period_end"]
             page.goto(BASE+"#compare?"+urlencode({"records":selection,"nursing_period":period}));ready("compare")
             compare_section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Same fiscal period",exact=False))
-            assert compare_section.locator("tbody tr").count()==2
+            # The admitted nursing expense statement adds a nested ten-row table.
+            # Keep the two-provider capacity assertion on the native comparison table.
+            comparison_table=compare_section.locator(":scope > .table-scroll > table")
+            assert comparison_table.count()==1
+            assert comparison_table.locator("tbody tr").count()==2
             for x in pair:
-                assert compare_section.get_by_role("link",name=x["report_key"],exact=True).count()==1
+                assert comparison_table.get_by_role("link",name=x["report_key"],exact=True).count()==1
+            if (ROOT/"web/cms-snf-expenses/statement.json").is_file():
+                nursing_statement=compare_section.get_by_role("region",name="Nursing report amounts",exact=True)
+                assert nursing_statement.locator("tbody tr").count()==10
+                for x in pair:
+                    assert nursing_statement.get_by_role("columnheader").filter(has_text=re.compile(r" · "+re.escape(x["report_key"])+r" · ")).count()==1
             with page.expect_download() as dl:compare_section.get_by_role("button",name="fiscal-period comparison",exact=False).click()
             with open(dl.value.path(),newline="",encoding="utf-8") as f:comparison=list(csv.DictReader(f))
             assert len(comparison)==2 and {v["Report key"] for v in comparison}=={x["report_key"] for x in pair}
