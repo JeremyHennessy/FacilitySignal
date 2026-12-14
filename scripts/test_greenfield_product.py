@@ -597,7 +597,13 @@ def check_system_research(browser,width,regroot,regmanifest):
             facilities=download("Export matching evidence")
             fields=regmanifest["sources"]["fire_citations"]["fields"]
             assert len(hits)==len(expected)==90 and len(facilities)==len({k[0] for k in expected})==65
-            assert {(r["ccn"],r["position_in_provider_family"]):[r[k] for k in fields] for r in hits}==expected
+            # JSON null becomes an empty CSV field. Check the two missing source
+            # correction dates explicitly and preserve every other literal.
+            assert [i for x in expected.values() for i,v in enumerate(x) if v is None]==[8,8]
+            assert fields[8]=="reported_correction_date"
+            expected_csv={k:["" if v is None else v for v in row] for k,row in expected.items()}
+            assert {(r["ccn"],r["position_in_provider_family"]):[r[k] for k in fields] for r in hits}==expected_csv
+            assert sum(r["reported_correction_date"]=="" for r in hits)==2
             assert {r["CCN"]:int(r["Matched rows"]) for r in facilities}=={k:sum(a==k for a,_ in expected) for k,_ in expected}
             assert main.locator("tbody tr").count()==25
             result.scroll_into_view_if_needed()

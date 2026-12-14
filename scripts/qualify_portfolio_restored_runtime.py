@@ -443,7 +443,7 @@ SERVICES_ASSETS={
     "product/index.html": "db63121840134031ee19ba79e3278a1c210072126a38fa92978c1e2bb5f5accf",
     "product/product.js": "45ff9df90d71aca6a69e5bfd8580a2e2f88056a2dac891dec12534db91af3fcc"
 }
-SERVICES_TEST_BLOB="02c57a8546599878a6601f6e6390dc6bf4ac4b60"
+SERVICES_TEST_BLOB="bfd38351ea7d5b45bab25d0563936d4c2df9b599"
 SERVICES_ORACLE_SHA="6d7b947a3131302fcc3895912e8274341bbfdf6878b9dc8b4097a318cb6d0227"
 
 def unpack(archive, root, nursing_date_links=False, nursing_same_tag=False, nursing_comparison=False, nursing_severity=False, nursing_bookmarks=False, hospital_timeline=False, nursing_chronology=False, organization_dates=False, saved_nursing_dates=False, regulatory_handoff=False, hospital_evidence_brief=False, hospital_survey_keys=False, hospital_hpt_brief=False, public_notice_row=False, hha_exact_survey=False, hospice_exact_survey=False, cah_exact_survey=False, opo_exact_survey=False, opo_bookmarks=False, saved_survey_comparison=False, home_survey_registry=False, saved_notice_review=False, home_care_brief=False, hospital_notice=False, clia_exact_group=False, clia_registry_round_trip=False, clia_notice_bridge=False, clia_registry_notice_chronology=False, home_care_combined=False, portable=False, snf_financial_inactive=False, dossier_skip=False, snf_public=False, systems=False):
