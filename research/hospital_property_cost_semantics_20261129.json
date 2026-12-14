@@ -342,5 +342,85 @@
     "next": "Execute the exact profiler against already-authorized verified local copies of the pinned index and seven shards, or through a separately authorized existing read-only trusted path after the financial reservation permits; retain aggregate-only output and qualify literal cost-center descriptions and dated applicability before monetary aggregation. Do not re-run unchanged synthetic tests or acquire duplicate source data.",
     "azure_writes": 0,
     "publisher_data_downloads": 0
+  },
+  "hospital_property_cost_center_code_gate_20261214": {
+    "as_of": "2026-12-14 UTC",
+    "reviewed_main": "b03ec1736483eaea2c461ffabc594d0fa2b35d0b",
+    "stage": "PUBLISHER_HISTORICAL_COST_CENTER_CODING_SEMANTICS_VERIFIED_PINNED_LABEL_ARCHIVE_NOT_ESTABLISHED",
+    "publisher": {
+      "url": "https://www.cms.gov/files/document/r23p240i.pdf",
+      "transmittal": 23,
+      "date": "2024-12-20",
+      "inspected_printed_pages": [
+        "40-82",
+        "40-87",
+        "40-806",
+        "40-807",
+        "40-809"
+      ],
+      "scope": "Historical instruction snapshot; verify applicable report dates and Table 6 exceptions. Standard cost-center code is distinct from worksheet line position."
+    },
+    "standard_code_families": [
+      {
+        "category": "maintenance_repairs",
+        "base_line": "00600",
+        "base_code": "00600",
+        "table5_use": 20
+      },
+      {
+        "category": "plant_operation",
+        "base_line": "00700",
+        "base_code": "00700",
+        "table5_use": 20
+      },
+      {
+        "category": "laundry_linen",
+        "base_line": "00800",
+        "base_code": "00800",
+        "table5_use": 20
+      },
+      {
+        "category": "housekeeping",
+        "base_line": "00900",
+        "base_code": "00900",
+        "table5_use": 20
+      },
+      {
+        "category": "dietary",
+        "base_line": "01000",
+        "base_code": "01000",
+        "table5_use": 20
+      }
+    ],
+    "counterexample": "Table 5 p40-806 explicitly allows standard plant code family 00700–00719 and nonstandard general-service codes on line 7 and its subscripts, subject to Table 6 edits. A line prefix alone cannot classify its amounts as plant costs. Provider descriptions and codes must be checked; no implied HVAC-only spend, contract values, physical site or service demand.",
+    "archive_review": {
+      "inventory_blob": "1b788ddeb02810d829e781aead0951f52b5e6c2e",
+      "source_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "matching_receipts": 8,
+      "receipt_keys": [
+        "hcris-hospital-2024-index",
+        "hcris-hospital-2024-numeric-00000001-03000000",
+        "hcris-hospital-2024-numeric-03000001-06000000",
+        "hcris-hospital-2024-numeric-06000001-09000000",
+        "hcris-hospital-2024-numeric-09000001-12000000",
+        "hcris-hospital-2024-numeric-12000001-15000000",
+        "hcris-hospital-2024-numeric-15000001-18000000",
+        "hcris-hospital-2024-numeric-18000001-19440697"
+      ],
+      "index_reports": 6113,
+      "numeric_rows": 19440697,
+      "listed_payload_bytes": 1646549026,
+      "separately_identified_label_or_alpha_receipts": 0,
+      "scope": "Pinned inventory is not current container-wide listing; index SQLite contents not inspected, absence of separately identified label receipt does not establish that original labels are not retained elsewhere."
+    },
+    "next": "Run existing verified numeric profiler once authorized copies are accessible. Separately locate exact-edition provider label and five-digit code records within authorized existing archive/inventory; preserve report key and literal worksheet/line/column; verify unique association, date rules, nonstandard code and Table 6 exceptions before category aggregation. If labels are not retained in accessible archive, leave subscript category totals held; report standard exact cells only after applicable qualification with clearly bounded scope. No duplicate acquisition or public values.",
+    "release": {
+      "guard": 48865416757,
+      "all_four_jobs": "success",
+      "exact_main_dispatch_runs": 0
+    },
+    "limits": "No actual archive cells or label rows read, no code-to-row mapping, no monetary profile, no financial admission. Do not apply Worksheet A coding to S-3 II wage-index lines. No production modification.",
+    "azure_writes": 0,
+    "publisher_data_downloads": 0
   }
 }
