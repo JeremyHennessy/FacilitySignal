@@ -4,12 +4,14 @@ on:
     paths:
       - .github/workflows/hospital-periods.yml
       - scripts/deliver_hospital_periods.py
+      - scripts/hospital_fiscal_detail.py
+      - tests/test_hospital_fiscal_detail.py
       - scripts/hospital_period_financials.py
       - tests/test_deliver_hospital_periods.py
       - research/hospital_property_cost_semantics_20261129.json
   push:
     branches: [main]
-    paths: [scripts/deliver_hospital_periods.py]
+    paths: [scripts/hospital_fiscal_detail.py]
 permissions:
   contents: read
 concurrency:
@@ -29,7 +31,7 @@ jobs:
       - run: python -m pip install openpyxl==3.1.5
       - run: |
           set -euo pipefail
-          for suite in test_deliver_hospital_periods.py test_hospital_property_cost_semantics.py test_hospital_alpha_recovery.py; do
+          for suite in test_hospital_fiscal_detail.py test_deliver_hospital_periods.py test_hospital_property_cost_semantics.py test_hospital_alpha_recovery.py; do
             python -m unittest discover -s tests -p "$suite"
           done
   deliver:
@@ -58,14 +60,14 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain)"
-      - name: Private hospital accounting projection
+      - name: Verify and split the existing hospital accounting projection
         id: stage
         env:
           AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
           AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
           AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
-        run: python -m scripts.deliver_hospital_periods
+        run: python -m scripts.hospital_fiscal_detail
       - uses: actions/upload-artifact@v4
         with:
           name: hospital-accounting-deliver-counts-only
@@ -95,7 +97,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain)"
-      - name: Private hospital accounting projection
+      - name: Verify and split the existing hospital accounting projection
         id: stage
         env:
           EXPECTED_PROJECTION: ${{ needs.deliver.outputs.projection }}
@@ -104,7 +106,7 @@ jobs:
           AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
           AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
-        run: python -m scripts.deliver_hospital_periods
+        run: python -m scripts.hospital_fiscal_detail
       - uses: actions/upload-artifact@v4
         with:
           name: hospital-accounting-readback-counts-only

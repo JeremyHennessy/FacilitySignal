@@ -2888,5 +2888,42 @@
       "Contract Labor: Direct Patient Care"
     ],
     "native_accepted": false
+  },
+  "fiscal_detail_20261214": {
+    "source_receipt": "c6f1d349c42585b1077e7d9c11760764c56047db3eee98522bb95a6f4743706d",
+    "components": {
+      "statement.json": [
+        "Depreciation Cost",
+        "Total Costs",
+        "Total Patient Revenue",
+        "Net Patient Revenue",
+        "Less Total Operating Expense",
+        "Net Income"
+      ],
+      "cost-centres.json": [
+        "A:6:1",
+        "A:6:2",
+        "A:6:3",
+        "A:7:1",
+        "A:7:2",
+        "A:7:3",
+        "A:8:1",
+        "A:8:2",
+        "A:8:3",
+        "A:9:1",
+        "A:9:2",
+        "A:9:3",
+        "A:10:1",
+        "A:10:2",
+        "A:10:3"
+      ]
+    },
+    "excluded": [
+      "Contract Labor: Direct Patient Care"
+    ],
+    "public_serving": false,
+    "purpose": "Private FY2024 derivative only. Keep exact HCRIS report identifiers, provider, filed period and signed amounts. Split the six matched financial statement and cost fields from the fifteen standard Worksheet A cost centre fields. No wage checks, rates, labour field or other columns.",
+    "arithmetic": "Compare A columns 1 and 2 with column 3 only on complete triples. Never impute blanks. Do not combine these pre-adjustment figures with column 7. Record exceptions independently for each line.",
+    "next": "Require independent readback, field-specific semantic and public use decisions, and full protected and actual browser verification before public use."
   }
 }
