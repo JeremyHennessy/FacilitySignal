@@ -20,16 +20,28 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install openpyxl==3.1.5
-      - name: Verify institutional category coverage and withholding before source projection
+      - name: Check reviewed annual rates and selected site classes against both official publishers
         run: |
           python - <<'PYTHON'
-          from scripts import institutional_water as w
+          from scripts import institutional_water as w, water_projection as pr
+          rates = w.cdc.projection(w.cdc.fetch())
+          print('CONTRACT CDC', {k:len(v['rows']) for k,v in rates['series'].items()})
+          policy = w.scope()
+          for source,expected in policy.items():
+              w.metadata(source, w.city.describe(source), expected)
+              n = w.count(source)
+              w.require(n >= 50,'source scope')
+              fields = expected['selected']
+              raw = w.city.download(w.soql.query(source,fields,0,50),2000000)
+              rows = w.check_rows(source,raw,fields,50,set())
+              for row in rows:
+                  pr.public_row(row,pr.SITE if source=='FS-182' else pr.HEADERS[source])
+              print('CONTRACT', source, n, 'field selection passed')
           source = 'FS-182'
-          w.metadata(source, w.city.describe(source), w.scope()[source])
           args = {'$select':'facsubgrp,factype,count(*) as sites',
                   '$where':w.soql.FILTERS[source],'$group':'facsubgrp,factype'}
           counts = w.decode(w.city.download(w.soql.path(source,args),120000))
-          w.require(sum(int(r['sites']) for r in counts)>0,'empty categories')
-          for row in counts:
-              print('CONTRACT', row['facsubgrp'], row['factype'], row['sites'])
+          approved = [int(r['sites']) for r in counts if (r.get('facsubgrp'),r.get('factype')) in pr.CLASSES]
+          w.require(sorted(approved)==[11,62,166],'institutional coverage changed')
+          print('CONTRACT care sites',sum(approved))
           PYTHON

@@ -116,3 +116,20 @@ class InstitutionalWater(unittest.TestCase):
                           ('GITHUB_WORKFLOW_REF','untrusted'),('GITHUB_RUN_ATTEMPT','2')):
             with self.assertRaises(ValueError):
                 d.trusted(dict(env,**{key:value}))
+
+    def test_limited_derived_scope(self):
+        from scripts import water_projection as derived
+        self.assertIsNone(derived.organization('Individual'))
+        self.assertEqual(derived.organization('Example Medical Center'),'Example Medical Center')
+        self.assertEqual(derived.clean('<0.02'),'<0.02')
+        with self.assertRaises(ValueError):
+            derived.clean('<script>')
+        for name, fields in derived.HEADERS.items():
+            self.assertTrue(set(fields)<=set(w.scope()[name]['selected']))
+        self.assertNotIn('citation_text',derived.HEADERS['FS-095'])
+        self.assertNotIn('sampleid',derived.HEADERS['FS-184'])
+        self.assertNotIn('device_number',derived.HEADERS['FS-186'])
+        self.assertNotIn('ownername',derived.HEADERS['FS-185'])
+        self.assertNotIn(('MENTAL HEALTH','SUPPORT MENTAL HEALTH'),derived.CLASSES)
+        with self.assertRaises(ValueError):
+            derived.evaluate({'contract':w.PIN,'summary':{'held':['FS-094']}})

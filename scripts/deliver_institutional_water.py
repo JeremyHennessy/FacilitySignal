@@ -119,6 +119,9 @@ def main(env):
             store.bind(env['EXPECTED_PROJECTION'])
             proof,writes = verify(store,env['EXPECTED_RECEIPT']),0
     summary = dict(proof,job=job,verification_run=run,verification_commit=commit,new_objects=writes)
+    if job=='readback':
+        from scripts import water_projection
+        summary['evaluation'] = water_projection.measure(env)
     with (temp/(job+'-water-aggregate.json')).open('xb') as f:
         f.write(archive.encode(summary))
 
@@ -130,5 +133,5 @@ if __name__ == '__main__':
         import traceback
         frames = [(Path(t.filename).name,t.lineno) for t in traceback.extract_tb(e.__traceback__)
                   if Path(t.filename).name in ('deliver_institutional_water.py','institutional_water.py',
-                                               'build_combined.py','cdc_legionnaires.py')]
+                                               'build_combined.py','cdc_legionnaires.py','water_projection.py')]
         raise SystemExit('Private water source check stopped '+type(e).__name__+' '+str(frames)) from None

@@ -5,6 +5,7 @@ on:
       - .github/workflows/nyc-building-water-contract.yml
       - scripts/nyc_building_water.py
       - scripts/nyc_water_profile.py
+      - scripts/water_projection.py
       - scripts/institutional_water.py
       - scripts/deliver_institutional_water.py
       - scripts/cdc_legionnaires.py
