@@ -2,7 +2,6 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
-import re
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -137,13 +136,11 @@ def examine(browser,base,width,utm,data,pin,out):
         table=panel.get_by_role("region",name="Nursing report amounts",exact=True)
         expect(table.locator("tbody tr")).to_have_count(10)
         cols=table.locator("thead th").all_text_contents()
-        print("SNF_HEADER_REVIEW",width,"header_cells",len(cols),
-              "computed_column_roles",table.get_by_role("columnheader").count(),
-              "regex_matches",[table.get_by_role("columnheader").filter(has_text=re.compile(r" · "+re.escape(rid)+r" · ")).count() for rid in reports],
-              "keys_and_dates",[c.rsplit(" · ",2)[-2:] for c in cols[2:]],flush=True)
-        expected_columns=[[rid,"2023-10-16 to 2023-12-31"] for rid in reports]
+        capacity_order=panel.locator(":scope > .table-scroll > table tbody tr td:nth-child(2) a").all_text_contents()
+        require(sorted(capacity_order)==reports,"same reports in the capacity table")
+        expected_columns=[[rid,"2023-10-16 to 2023-12-31"] for rid in capacity_order]
         require(cols[:2]==["Reported measure","CMS coordinate"] and
-                sorted([c.rsplit(" · ",2)[-2:] for c in cols[2:]])==expected_columns,"exact date and report columns")
+                [c.rsplit(" · ",2)[-2:] for c in cols[2:]]==expected_columns,"exact date and report columns")
         verify_csv(finance.download(page,"Export nursing cost statements CSV"),{k:data[k] for k in reports},pin)
         shot("comparison-period",details)
         identity=data[key][0]

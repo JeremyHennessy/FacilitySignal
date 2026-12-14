@@ -3098,8 +3098,14 @@ try:
             if args.live or (ROOT/"web/cms-snf-expenses/statement.json").is_file():
                 nursing_statement=compare_section.get_by_role("region",name="Nursing report amounts",exact=True)
                 assert nursing_statement.locator("tbody tr").count()==10
-                for x in pair:
-                    assert nursing_statement.get_by_role("columnheader").filter(has_text=re.compile(r" · "+re.escape(x["report_key"])+r" · ")).count()==1
+                statement_headers=nursing_statement.locator("thead th").all_text_contents()
+                assert statement_headers[:2]==["Reported measure","CMS coordinate"] and len(statement_headers)==4
+                # Compare each native header with its own capacity row, including both fiscal dates.
+                statement_capacity_order=comparison_table.locator("tbody tr td:nth-child(2) a").all_text_contents()
+                assert sorted(statement_capacity_order)==sorted(x["report_key"] for x in pair)
+                for statement_column,statement_report_id in zip(statement_headers[2:],statement_capacity_order,strict=True):
+                    statement_provider_name,statement_rid,statement_dates=statement_column.rsplit(" · ",2)
+                    assert statement_provider_name.strip() and statement_rid==statement_report_id and statement_dates==period.replace("/"," to ")
             with page.expect_download() as dl:compare_section.get_by_role("button",name="fiscal-period comparison",exact=False).click()
             with open(dl.value.path(),newline="",encoding="utf-8") as f:comparison=list(csv.DictReader(f))
             assert len(comparison)==2 and {v["Report key"] for v in comparison}=={x["report_key"] for x in pair}
