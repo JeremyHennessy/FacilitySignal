@@ -110,6 +110,21 @@ class LiveManifestScopeTests(unittest.TestCase):
                     d.live_manifest_pins(m)
 
 
+
+class DeployWorkflowBudgetTests(unittest.TestCase):
+    def test_pages_sync_deadline_precedes_runner_cutoff(self):
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/regulatory-pages-deployment.yml").read_text()
+        deploy=workflow.split("\n  deploy:\n",1)[1].split("\n  live:\n",1)[0]
+        job_timeout=next(line.split(": ",1)[1] for line in deploy.splitlines()
+                         if line.startswith("    timeout-minutes: "))
+        action_step=deploy.split("        uses: actions/deploy-pages@v4\n",1)[1]
+        self.assertTrue(action_step.startswith("        with:\n          timeout: "))
+        action_timeout=int(action_step.splitlines()[1].split(": ",1)[1])
+        self.assertEqual(action_timeout,1_200_000)
+        self.assertEqual(int(job_timeout),22)
+        self.assertGreaterEqual(int(job_timeout)*60_000-action_timeout,120_000)
+
+
 class LiveWorkflowDependencyTests(unittest.TestCase):
     def test_live_verifier_dependencies_installed_before_import(self):
         # Each Actions job has a fresh runner. The provenance module imports

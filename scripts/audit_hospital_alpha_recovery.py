@@ -1,0 +1,219 @@
+"""Read only the pinned FY2024 RPT and alpha members in a private workspace.
+
+Use --receipts DIR (original Actions ZIPs named a<ID>.zip) for receipt
+reconciliation, or --archive ZIP for a publisher-only replay. Use both plus
+--restored DIR and optionally --extension SQLITE for private comparisons.
+No network, numeric member parsing, raw exports, spending or public admission.
+Receipt-only or publisher-only results exit 3. A bad input exits 2.
+"""
+import argparse
+from collections import Counter, defaultdict
+from contextlib import closing
+import csv
+import json
+from pathlib import Path
+import sqlite3
+import zipfile
+
+from scripts import qualify_irf_hcris_relationship as original
+from scripts import qualify_hcris_three_way as three
+from scripts import hospital_alpha_selector as selector
+from scripts.audit_hospital_hcris_restored_numeric import (
+    ROOT, PARENT, SOURCE, TOTAL, digest, open_db, pinned_json, require,
+)
+from scripts.qualify_hcris_provider_period import directory_index
+
+RECEIPTS = {
+    15134949506: ("hcris-form-receipt.json", "0d12b6ab640f9d3fa1f79831ad0b6f0c61b14395db2a8198543f44c8451020aa"),
+    15137739706: ("large-numeric-receipt.json", "9ac46bb50e3fe50578d49f3ba84e4473aa453cd70798499e96b5ca0de58addbd"),
+    15133255742: ("extension-recovery.json", "6639cb762e9697d77f23ecfcccab6d77a50d2a09ecc86df92ab023ed77396975"),
+}
+EXTENSION = "4090f140a45bdee990a0669e357d6d8d4672aff829ff0e52fb8f34e2e5d7e9bf"
+ALPHA = 3763488
+
+
+def receipt(folder, artifact):
+    name, pin = RECEIPTS[artifact]
+    path = folder / f"a{artifact}.zip"
+    require(digest(path) == pin, "receipt ZIP hash")
+    with zipfile.ZipFile(path) as z:
+        require(z.namelist() == [name], "unexpected receipt member")
+        return json.loads(z.read(name))
+
+
+def capacity_scope(prior):
+    directory, identity = directory_index(ROOT, "hospital")
+    require(identity == prior["directory"], "directory edition")
+    capacity = ROOT / "web/hcris-capacity/hospital.json"
+    require(digest(capacity) == "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5", "capacity")
+    records = json.loads(capacity.read_bytes())["records"]
+    ids = {r["report_key"] for r in records}
+    require(len(ids) == len(records) == prior["nonconflicting_three_way_candidate_reports"] == 3561
+            and all(directory[r["ccn"]][r["state"]] == 1 for r in records), "capacity cohort")
+    return directory, records
+
+
+def reconcile(folder):
+    inv = pinned_json(ROOT / "research/azure_archive_inventory_20261126.json",
+                      "1b788ddeb02810d829e781aead0951f52b5e6c2e")
+    prior = pinned_json(ROOT / "research/hcris_three_way_candidates_20261126.json",
+                        "bddd4c5fa098d940f48757443ce7fc8417e0adc6")["forms"]["hospital"]
+    ext = pinned_json(ROOT / "research/azure_extension_recovery_pin_20261126.json",
+                      "1ffce7f894fae7589b4072e6c234292295ffd342")["source_log_results"]["FS-056"]
+    index, numeric, extension = (receipt(folder, n) for n in RECEIPTS)
+    pins = {p["key"]: p for p in inv["receipts"] if p["source_sha256"] == SOURCE}
+    require(len(pins) == 8 and index["key"] == numeric["source_index_key"] == PARENT, "source set")
+    parent = pins[PARENT]
+    require(index["publisher"]["bytes"] == original.ZIP_BYTES and SOURCE == original.ZIP_HASH
+            == prior["publisher_archive_sha256"] == numeric["source_sha256"], "edition")
+    for r in [index, *numeric["receipts"]]:
+        p = pins[r["key"]]
+        require(r["source_sha256"] == r["publisher"]["sha256"] == SOURCE and r["files"] == p["files"]
+                and r["status"] == "COMPLETE" and r["sha256_readback"] is True
+                and r["public_promotion"] is False and r["summary"]["alpha_values_retained"] == 0,
+                "original receipt lineage")
+    s = index["summary"]
+    year = s["annual_partitions"]["2024"]
+    require(year["report_width_counts"] == {"18": 6113} and s["stored_rows"] == 6113
+            and s["report_metadata_fields_retained"] == ["source_year", "report_key", "ordinal"],
+            "parent schema")
+    for kind, suffix, rows in (("alpha", "alpha", ALPHA), ("numeric", "nmrc", TOTAL)):
+        member = year["child_tables"][kind]
+        require(member["rows"] == rows and member["reports_with_cells"] == 6113 and
+                (member["uncompressed_bytes"], member["zip_crc32"]) ==
+                original.MEMBERS[f"HOSP10_2024_{suffix}.csv"], "child coverage")
+    require(numeric["status"] == "COMPLETE" and numeric["all_shard_sha256_readback"] is True
+            and not numeric["public_promotion"] and len(numeric["receipts"]) == numeric["shards"] == 7
+            and numeric["source_index_sha256"] == next(f["sha256"] for f in parent["files"]
+                                                       if f["path"] == "projection.sqlite3"), "numeric pins")
+    end = 0
+    signs = Counter()
+    for r in sorted(numeric["receipts"], key=lambda x: x["summary"]["ordinal_start"]):
+        p, q = pins[r["key"]], r["summary"]
+        require(q["ordinal_start"] == p["ordinal_start"] == end + 1 and q["ordinal_end"] == p["ordinal_end"]
+                and q["stored_rows"] == p["observations"] == p["ordinal_end"] - end
+                and q["source_index_sha256"] == p["parent_database_sha256"] == numeric["source_index_sha256"]
+                and q["source_year"] == "2024" and q["units_interpreted"] is False
+                and q["coordinate_review_rows"] == q["numeric_syntax_review_rows"] == q["unresolved_parent_rows"] == 0,
+                "shard coverage")
+        signs.update(q["retained_value_states"])
+        end = p["ordinal_end"]
+    require(end == numeric["retained_numeric_rows"] == TOTAL
+            and dict(signs) == year["child_tables"]["numeric"]["value_states"], "whole member")
+    require(extension["status"] == "COMPLETE" and extension["sqlite_integrity"] == "passed"
+            and extension["database_sha256"] == EXTENSION and extension["pointer_verified"] is True
+            and ext["rows"] == 6109 and ext["source_sha256"] == prior["puf_sha256"], "extension")
+    require(digest(ROOT / "scripts/hospital_alpha_selector.py") ==
+            "558676676fff081c32a9a9283ea08c30e3abc51b578e1b1e8f82b2999d9f1ede", "reviewed selector")
+    directory, records = capacity_scope(prior)
+    result = dict(status="RECEIPTS_VERIFIED_PRIVATE_INPUTS_REQUIRED", artifacts=list(RECEIPTS),
+                  report_keys=s["stored_rows"], numeric_rows=end, numeric_shards=7,
+                  numeric_value_states=dict(signs), alpha_rows_screened_historically=ALPHA,
+                  alpha_values_retained_in_index_and_shards=0, capacity_report_keys=len(records),
+                  selected_puf_reports=ext["rows"], public_serving_allowed=False,
+                  native_accepted=False, alpha_member_replayed=False, numeric_member_opened=False,
+                  monetary_scale_qualified=False, facility_financial_attribution=False)
+    return result, parent, prior, directory, records
+
+
+def read_parent(restored, parent):
+    with closing(open_db(restored, parent)) as db:
+        index = db.execute("SELECT report_key,ordinal,alpha_rows,numeric_rows FROM reports "
+                           "WHERE source_year='2024' ORDER BY ordinal").fetchall()
+    require(len(index) == 6113 and sum(x[2] for x in index) == ALPHA and sum(x[3] for x in index) == TOTAL,
+            "parent population")
+    require([x[1] for x in index] == list(range(1, 6114)), "parent ordinals")
+    return index
+
+
+def capacity_match(records, headers, fields, puf=None):
+    for row in records:
+        k, provider, state = row["report_key"], row["ccn"], row["state"]
+        require(k in headers and headers[k][0] == provider and fields[k]["state"] == [state]
+                and fields[k]["ccn"] == [provider], "capacity identity")
+        if puf is not None:
+            require(k in puf and puf[k][:2] == (provider, state), "PUF identity")
+        for i, name in enumerate(("begin", "end")):
+            expected = original.formatted_date(row["period_" + name])
+            dates = fields[k][name]
+            require(len(dates) == 1 and expected is not None, "missing or duplicate date")
+            values = [dates[0], headers[k][i+2]]
+            if puf is not None:
+                values.append(puf[k][i+2])
+            require(all(three.documented_date(raw)[0] == expected for raw in values), "period conflict")
+    return len(records)
+
+
+def recover(archive, restored, extension, parent, prior, directory, records):
+    index = read_parent(restored, parent) if restored is not None else None
+    original.pinned(archive)
+    with zipfile.ZipFile(archive) as z:
+        members = z.infolist()
+        require(len(members) == 3 and {x.filename: (x.file_size, f"{x.CRC:08x}") for x in members}
+                == original.MEMBERS, "ZIP members")
+        headers = original.load_reports(z)
+        if index is not None:
+            require(list(headers) == [r[0] for r in index], "parent keys in exact RPT order")
+        fields, counts = defaultdict(lambda: defaultdict(list)), Counter()
+
+        def observed():
+            for row in original.alpha_rows(z, "HOSP10_2024_alpha.csv"):
+                require(len(row) == 5 and row[0] in headers, "alpha parent or width")
+                counts[row[0]] += 1
+                name = selector.HEADER.get(tuple(row[1:4]))
+                if name:
+                    fields[row[0]][name].append(row[4])
+                yield row
+        out = selector.profile(headers, observed(), ALPHA)
+        require(set(counts) == set(headers), "alpha parent population")
+        if index is not None:
+            require(counts == {r[0]: r[2] for r in index}, "parent alpha multiplicity")
+    puf = None
+    if extension is not None:
+        require(extension.stat().st_size == 107786240 and digest(extension) == EXTENSION and
+                not any(Path(str(extension) + s).exists() for s in ("-wal", "-shm", "-journal")), "extension pin")
+        with closing(sqlite3.connect(extension.resolve().as_uri()+"?mode=ro&immutable=1", uri=True)) as db:
+            require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "extension integrity")
+            rows = db.execute("SELECT report_key,ccn,state,begin_raw,end_raw FROM hospital_cost_report").fetchall()
+        puf = {key: tuple(values) for key, *values in rows}
+        require(len(puf) == len(rows) == 6109, "PUF multiplicity")
+        triple = three.assess({k: (v[0], v[2], v[3]) for k, v in headers.items()}, puf, fields, directory)
+        require(all(value == prior[key] for key,value in triple.items()), "three-way replay")
+        out["common_report_keys"] = triple["report_key_intersection"]
+    out["capacity_period_matches"] = capacity_match(records, headers, fields, puf)
+    out.update(status="PRIVATE_AGGREGATE_PROFILE_ONLY" if index is not None else
+               "PUBLISHER_PROFILE_ONLY_PRIVATE_INDEX_REQUIRED", archive_sha256=SOURCE,
+               alpha_member_replayed=True, index_replayed=index is not None,
+               extension_replayed=extension is not None, numeric_member_opened=False,
+               monetary_scale_qualified=False, facility_financial_attribution=False,
+               azure_writes=0)
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("receipts", "archive", "restored", "extension"):
+        p.add_argument("--" + name, type=Path)
+    a = p.parse_args()
+    try:
+        if a.receipts is not None:
+            result, *scope = reconcile(a.receipts)
+        else:
+            require(a.archive is not None and a.restored is None and a.extension is None,
+                    "publisher only")
+            prior = pinned_json(ROOT / "research/hcris_three_way_candidates_20261126.json",
+                                "bddd4c5fa098d940f48757443ce7fc8417e0adc6")["forms"]["hospital"]
+            result, scope = {}, (None, prior, *capacity_scope(prior))
+        if a.archive is None:
+            require(a.restored is None and a.extension is None, "missing publisher archive")
+        else:
+            require(a.restored is not None or a.extension is None, "missing parent index")
+            result.update(recover(a.archive, a.restored, a.extension, *scope))
+        print(json.dumps(result, sort_keys=True))
+    except (OSError, ValueError, KeyError, sqlite3.Error, zipfile.BadZipFile, csv.Error):
+        p.exit(2, "Pinned hospital input verification failed. No financial output.\n")
+    return 3 if a.restored is None else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

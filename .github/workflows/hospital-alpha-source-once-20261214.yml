@@ -1,0 +1,60 @@
+name: FacilitySignal FY2024 hospital header and cost center source check
+on:
+  push:
+    branches: [data/cms-nursing-archive-readback-20261208]
+    paths: [.github/workflows/hospital-alpha-source-once-20261214.yml]
+permissions:
+  contents: read
+concurrency:
+  group: hospital-alpha-source-20261214
+  cancel-in-progress: false
+jobs:
+  source:
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/data/cms-nursing-archive-readback-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test field selection, dates and denial of unpinned inputs
+        run: |
+          python -m pip install openpyxl==3.1.5
+          python -m unittest discover -s tests -p test_hospital_alpha_recovery.py
+      - name: Check one CMS edition and read only its RPT and alpha members
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/hospital-alpha.XXXXXXXX")"
+          trap 'rm -rf "$work"' EXIT
+          # The original ZIP digest is the trusted strong pin. The historical
+          # member receipts contain CRC32 and length only. No numeric extraction.
+          curl --proto '=https' --silent --show-error --fail --max-time 240 \
+            --max-filesize 135705434 --output "$work/source.zip" \
+            --write-out 'CMS HTTP %{http_code}, %{size_download} bytes\n' \
+            https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP
+          echo "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2  $work/source.zip" | sha256sum --check
+          result=0
+          python -m scripts.audit_hospital_alpha_recovery --archive "$work/source.zip" > "$work/output.json" || result=$?
+          test "$result" = 3
+          python - "$work/output.json" "$RUNNER_TEMP/hospital-alpha-aggregate.json" <<'PY'
+          import json, pathlib, sys
+          p = json.loads(pathlib.Path(sys.argv[1]).read_bytes())
+          if (p["status"] != "PUBLISHER_PROFILE_ONLY_PRIVATE_INDEX_REQUIRED" or
+              (p["reports"], p["alpha_rows"], p["capacity_period_matches"]) != (6113, 3763488, 3561)
+              or any(p[k] is not False for k in ("index_replayed", "extension_replayed", "native_accepted",
+                  "public_serving_allowed", "monetary_scale_qualified", "facility_financial_attribution",
+                  "numeric_member_opened", "raw_values_exported")) or p["azure_writes"] != 0):
+              raise SystemExit("aggregate receipt scope")
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(p, sort_keys=True, indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-alpha-aggregate-only
+          path: ${{ runner.temp }}/hospital-alpha-aggregate.json
+          if-no-files-found: error
+          retention-days: 30

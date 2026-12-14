@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "status": "SCOPED_PRODUCTION_ACCEPTED",
+  "deployed_commit": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
+  "guard_run": 48666991082,
+  "acceptance": "https://github.com/JeremyHennessy/FacilitySignal/pull/653#issuecomment-7604692695",
+  "previous_accepted_commit": "58a0f92cef87ed29b2dcff8baf25ff3cf2033008",
+  "artifact_sha256": {
+    "16467036942": "a0e204e41a1f74a0eb35d81992914210061437fc3e5cb84a56b9276aff152882",
+    "16465723912": "65222d3c5af334ac70b37a2ca496e8c80402173d06fd8de5ca92c5ddac7af84b",
+    "16470316475": "d318c7dfacf2cb6a6e6f97b1d64fa2950a042a7f0a5171034b8c889c84a7a83d"
+  },
+  "sealed_tar_sha256": "00cd0050df7236dcb8ec6d34c52fa4bd4884d31bc1a393697f6db0fd9e32781a",
+  "delivery_marker_sha256": "ddd24851dd483fcab70c86e6d74c8f46ba9ab8bc1adc28dad2dd85fe6d71bcaa",
+  "manifest_sha256": "d1be418783988ca68e7424224140c982427dcd10503a3ebb85383637c898daca",
+  "same_runtime_files_excluding_provenance_and_two_product_overlays": 3759,
+  "hosted_layout_checks": 3052,
+  "regulatory_checks": 91,
+  "legacy_cases": 264,
+  "actual_target_widths": [
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "exact_browser_round_trips": 8,
+  "exact_captures_identical": 16,
+  "source_admission_changed": false,
+  "azure_writes": 0,
+  "private_serving": false,
+  "legacy_retirement_allowed": false
+}

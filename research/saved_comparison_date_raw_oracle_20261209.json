@@ -1,0 +1,222 @@
+{
+  "release": "2026-10-28",
+  "manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "providers": [
+    {
+      "state": "AZ",
+      "ccn": "035070",
+      "name": "CASAS ADOBES POST ACUTE REHAB CENTER",
+      "shard": "AZ-7",
+      "sha256": "3440c283b03e11729ff975831dd6a2853eb31effa249336da74235f66e87fcfb",
+      "axes": {
+        "survey_dates:survey_date": {
+          "calendar": 14,
+          "missing": 0,
+          "rows": 14,
+          "may22_2026": 3,
+          "march13_2026": 0
+        },
+        "health_citations:survey_date": {
+          "calendar": 19,
+          "missing": 0,
+          "rows": 19,
+          "may22_2026": 2,
+          "march13_2026": 0
+        },
+        "fire_citations:survey_date": {
+          "calendar": 6,
+          "missing": 0,
+          "rows": 6,
+          "may22_2026": 2,
+          "march13_2026": 0
+        },
+        "survey_summary:health_survey_date": {
+          "calendar": 3,
+          "missing": 0,
+          "rows": 3,
+          "may22_2026": 1,
+          "march13_2026": 0
+        },
+        "survey_summary:fire_survey_date": {
+          "calendar": 3,
+          "missing": 0,
+          "rows": 3,
+          "may22_2026": 1,
+          "march13_2026": 0
+        },
+        "penalties:penalty_date": {
+          "calendar": 0,
+          "missing": 0,
+          "rows": 0,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "health_citations:reported_correction_date": {
+          "calendar": 19,
+          "missing": 0,
+          "rows": 19,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "fire_citations:reported_correction_date": {
+          "calendar": 6,
+          "missing": 0,
+          "rows": 6,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "penalties:reported_payment_denial_start": {
+          "calendar": 0,
+          "missing": 0,
+          "rows": 0,
+          "may22_2026": 0,
+          "march13_2026": 0
+        }
+      }
+    },
+    {
+      "state": "NY",
+      "ccn": "335148",
+      "name": "THE WILLOWS AT RAMAPO REHAB AND NURSING CENTER",
+      "shard": "NY-0",
+      "sha256": "c110f807a12b108c068daf6b31b0de7d0b4bd08dac77a859b1f291b326a90bc3",
+      "axes": {
+        "survey_dates:survey_date": {
+          "calendar": 10,
+          "missing": 0,
+          "rows": 10,
+          "may22_2026": 0,
+          "march13_2026": 2
+        },
+        "health_citations:survey_date": {
+          "calendar": 30,
+          "missing": 0,
+          "rows": 30,
+          "may22_2026": 0,
+          "march13_2026": 7
+        },
+        "fire_citations:survey_date": {
+          "calendar": 25,
+          "missing": 0,
+          "rows": 25,
+          "may22_2026": 0,
+          "march13_2026": 8
+        },
+        "survey_summary:health_survey_date": {
+          "calendar": 3,
+          "missing": 0,
+          "rows": 3,
+          "may22_2026": 0,
+          "march13_2026": 1
+        },
+        "survey_summary:fire_survey_date": {
+          "calendar": 3,
+          "missing": 0,
+          "rows": 3,
+          "may22_2026": 0,
+          "march13_2026": 1
+        },
+        "penalties:penalty_date": {
+          "calendar": 0,
+          "missing": 0,
+          "rows": 0,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "health_citations:reported_correction_date": {
+          "calendar": 30,
+          "missing": 0,
+          "rows": 30,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "fire_citations:reported_correction_date": {
+          "calendar": 25,
+          "missing": 0,
+          "rows": 25,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "penalties:reported_payment_denial_start": {
+          "calendar": 0,
+          "missing": 0,
+          "rows": 0,
+          "may22_2026": 0,
+          "march13_2026": 0
+        }
+      }
+    },
+    {
+      "state": "NY",
+      "ccn": "335023",
+      "name": "A Holly Patterson Extended Care Facility",
+      "shard": "NY-0",
+      "sha256": "c110f807a12b108c068daf6b31b0de7d0b4bd08dac77a859b1f291b326a90bc3",
+      "axes": {
+        "survey_dates:survey_date": {
+          "calendar": 12,
+          "missing": 0,
+          "rows": 12,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "health_citations:survey_date": {
+          "calendar": 24,
+          "missing": 0,
+          "rows": 24,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "fire_citations:survey_date": {
+          "calendar": 26,
+          "missing": 0,
+          "rows": 26,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "survey_summary:health_survey_date": {
+          "calendar": 3,
+          "missing": 0,
+          "rows": 3,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "survey_summary:fire_survey_date": {
+          "calendar": 3,
+          "missing": 0,
+          "rows": 3,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "penalties:penalty_date": {
+          "calendar": 5,
+          "missing": 0,
+          "rows": 5,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "health_citations:reported_correction_date": {
+          "calendar": 24,
+          "missing": 0,
+          "rows": 24,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "fire_citations:reported_correction_date": {
+          "calendar": 26,
+          "missing": 0,
+          "rows": 26,
+          "may22_2026": 0,
+          "march13_2026": 0
+        },
+        "penalties:reported_payment_denial_start": {
+          "calendar": 1,
+          "missing": 4,
+          "rows": 5,
+          "may22_2026": 0,
+          "march13_2026": 0
+        }
+      }
+    }
+  ]
+}

@@ -115,12 +115,63 @@ def compare(mapping,parents,records,found):
         result[name]={"coordinate":list(coord[:3]),"unit_candidate":coord[3],"archive_coordinate_rows":sum(map(len,cells.values())),"archive_report_keys_with_coordinate":len(cells),"archive_duplicate_coordinate_report_keys":duplicates,"comparisons":dict(sorted(counts.items())),"qualification":"matched_report_parity_supported" if complete else "review_required"}
     return {"report_key_intersection":len(overlap),"archive_only_report_keys":len(set(parents)-overlap),"puf_only_report_keys":len(set(records)-overlap),"measures":result}
 
+
+# Join only the exact, previously qualified provider/period capacity cohort.
+# No individual monetary value or report identifier leaves this runner.
+SNF_CAPACITY_SHA="fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f"
+def contract_labor_cohort(pack,identity,parents,records,found):
+    from datetime import date
+    from scripts.qualify_hcris_three_way import documented_date
+    require(pack["form"]=="snf","SNF capacity form")
+    counts=Counter();seen=set()
+    for row in pack["records"]:
+        key=row["report_key"]
+        require(key not in seen,"duplicate capacity report key");seen.add(key)
+        if key not in parents or key not in records or key not in identity:
+            counts["report_missing_from_pinned_inputs"]+=1;continue
+        ccn,state,begin,end=identity[key]
+        b,_=documented_date(begin);e,_=documented_date(end)
+        if b is None or e is None or b>e or (ccn,state,b.isoformat(),e.isoformat())!=(row["ccn"],row["state"],row["period_begin"],row["period_end"]):
+            counts["identity_or_period_conflict"]+=1;continue
+        if e>=date(2025,9,30):
+            counts["outside_form_period"]+=1;continue
+        pv,ps=records[key]["Contract Labor"]
+        av=found["Contract Labor"].get(key,[])
+        if len(av)>1:status="ambiguous_coordinate"
+        elif not av:status="puf_missing_archive_absent" if pv is None else "puf_numeric_archive_absent"
+        else:
+            v,st=av[0]
+            if pv is None and v is None:status="both_explicit_missing"
+            elif pv is None:status="puf_missing_archive_explicit_zero" if v==0 else "puf_missing_archive_numeric"
+            elif v is None:status="puf_numeric_archive_explicit_missing"
+            elif pv!=v:status="unequal_decimal"
+            elif v!=v.to_integral_value():status="equal_fractional_review"
+            elif v==0:status="equal_zero"
+            elif v<0:status="equal_negative_integer"
+            else:status="equal_positive_integer"
+        counts[status]+=1
+    require(sum(counts.values())==len(pack["records"]),"contract labor cohort accounting")
+    return {"capacity_reports":len(seen),"counts":dict(sorted(counts.items())),
+            "exact_integer_matches":sum(counts[k] for k in ("equal_zero","equal_negative_integer","equal_positive_integer")),
+            "row_level_output_retained":False,"publication_cleared":False}
+
+def snf_contract_labor_joint(raw,audit,parents,records,found):
+    from scripts.qualify_hcris_provider_period import parse_puf_identity
+    data=(ROOT/"web/hcris-capacity/snf.json").read_bytes()
+    require(hashlib.sha256(data).hexdigest()==SNF_CAPACITY_SHA,"exact public capacity cohort pin")
+    pack=json.loads(data)
+    require(len(pack["records"])==13408,"exact SNF capacity cohort count")
+    result=contract_labor_cohort(pack,parse_puf_identity(raw,audit,"snf"),parents,records,found)
+    result["capacity_sha256"]=SNF_CAPACITY_SHA
+    return result
+
 def run(form,store,root):
     ledger=json.loads(inventory.LEDGER.read_text());inventory.totals(ledger)
     cov=json.loads((ROOT/"research/coverage_status.json").read_text());audit=cov[form+"_cost_qualified_baseline"]["audit"]
     require(audit["publisher"]["dictionary_candidate"]==DICTIONARIES[form],"dictionary catalog link")
     doc=download(DICTIONARIES[form],"application/pdf",10_000_000);require(doc.startswith(b"%PDF-"),"publisher dictionary PDF")
-    records=parse_puf(download(audit["publisher"]["url"],"text/csv",audit["bytes"]),audit,MAPS[form])
+    raw=download(audit["publisher"]["url"],"text/csv",audit["bytes"])
+    records=parse_puf(raw,audit,MAPS[form])
     national=ext.national_manifest(store)
     parent=next(x for x in ledger["receipts"] if x["key"]==f"hcris-{form}-2024-index" and x["kind"]=="publisher")
     path=root/"parent.sqlite3";load_db(store,parent,national,path);parents=read_parents(path,parent["observations"]);path.unlink()
@@ -136,8 +187,9 @@ def run(form,store,root):
         for key in ("unresolved_parent_rows","coordinate_review_rows","numeric_syntax_review_rows"):excluded[key]+=rec["summary"][key]
     require(observations+sum(excluded.values())==sum(parents.values()),"whole numeric member accounting")
     require(all(counts[n]==sum(map(len,found[n].values())) for n in MAPS[form]),"coordinate count reconciliation")
+    joint={"snf_contract_labor_joint":snf_contract_labor_joint(raw,audit,parents,records,found)} if form=="snf" else {}
     ext.unchanged(store,national)
-    return {"status":"COMPLETE","form":form,"archive_source_sha256":parent["source_sha256"],"puf_sha256":audit["source_sha256"],"dictionary_url":DICTIONARIES[form],"dictionary_sha256":hashlib.sha256(doc).hexdigest(),"archive_reports":len(parents),"puf_reports":len(records),"numeric_shards":len(pins),"verified_archived_numeric_rows":observations,"excluded_source_rows":dict(excluded),**compare(MAPS[form],parents,records,found),"monetary_scale_qualified":False,"report_cutoffs_assumed_equal":False,"facility_financial_attribution":False,"individual_values_retained":False,"azure_writes":0,"public_promotion":False}
+    return {**joint,"status":"COMPLETE","form":form,"archive_source_sha256":parent["source_sha256"],"puf_sha256":audit["source_sha256"],"dictionary_url":DICTIONARIES[form],"dictionary_sha256":hashlib.sha256(doc).hexdigest(),"archive_reports":len(parents),"puf_reports":len(records),"numeric_shards":len(pins),"verified_archived_numeric_rows":observations,"excluded_source_rows":dict(excluded),**compare(MAPS[form],parents,records,found),"monetary_scale_qualified":False,"report_cutoffs_assumed_equal":False,"facility_financial_attribution":False,"individual_values_retained":False,"azure_writes":0,"public_promotion":False}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--form",choices=MAPS,required=True);p.add_argument("--receipt",type=Path,required=True);args=p.parse_args()
