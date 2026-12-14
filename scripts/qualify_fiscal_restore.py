@@ -21,7 +21,7 @@ OVERLAYS = {
 }
 SUITES = {
     "tests/verify_original_citation_rows.mjs": "9f49d85657e2b7c27c6ec71f2775ca0998010a7628ebd958354fec73acd423b3",
-    "scripts/check_original_citations.py": "0693eb879b72fafadef02fef4974ecbe10aa7d209c5ecc7a4244981a30223eff",
+    "scripts/check_original_citations.py": "1e996736aeeeca97d14d962afa7bc2940a74709b58ad087984a77f1d17bd8542",
     "tests/verify_reported_address_research.mjs": "f293a2bcfeac127afb1b7c56e673fcf34173d3eef7c28a22169a0e433a118216",
     "tests/verify_hospital_fiscal_detail.mjs": "90278135fcedca40d0f6c20e8df5f4766ad1c6498e1211bf04df1c874d87e3ad",
     "scripts/check_nursing_review.py": "750ede575755f13a221710e240d39305843a327d34adccb6485023e87b1872b4",

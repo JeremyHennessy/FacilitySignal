@@ -71,6 +71,16 @@ def view(browser,width,base,out,providers,records,utm,fixture):
         if not box.evaluate("el=>el.open"):
             box.locator("summary").click()
         box.locator('[data-ready="true"]').wait_for()
+        if fixture:
+            proof=Path(os.environ["RUNNER_TEMP"])/"citation-fixture"
+            proof.mkdir(exist_ok=True)
+            box.evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+            page.screenshot(path=proof/f"{width}-{view}.png",animations="disabled")
+            if not page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
+                print("Synthetic width evidence",page.evaluate("""()=>[innerWidth,document.documentElement.scrollWidth,
+                  ...[...document.querySelectorAll('main,main>*,#original-citation-review *')]
+                    .filter(x=>x.getBoundingClientRect().right>innerWidth||x.scrollWidth>x.clientWidth+1)
+                    .slice(0,20).map(x=>[x.tagName,x.id,x.className,x.clientWidth,x.scrollWidth,Math.round(x.getBoundingClientRect().right)])]"""))
         require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"citation review overflow")
 
     def capture(name):

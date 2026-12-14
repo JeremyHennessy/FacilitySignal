@@ -137,6 +137,13 @@ jobs:
           python -m scripts.check_hospital_property_fixture
           python -m scripts.check_hospital_fiscal_detail --fixture
           python -m scripts.check_original_citations --fixture
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: citation-fixture-widths
+          path: ${{ runner.temp }}/citation-fixture/*.png
+          retention-days: 7
+          if-no-files-found: warn
   prepare:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
