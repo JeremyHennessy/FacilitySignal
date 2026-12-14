@@ -10,6 +10,11 @@ on:
       - scripts/hospital_property_admission.py
       - scripts/hospital_detail_admission.py
       - scripts/nursing_citation_admission.py
+      - scripts/snf_expense_admission.py
+      - scripts/check_snf_expenses.py
+      - research/snf_expense_admission_20261214.json
+      - tests/test_regulatory_pages_snf_expenses.py
+      - tests/verify_snf_expenses.mjs
       - scripts/nursing_citation_projection.py
       - scripts/check_original_citations.py
       - research/nursing_citation_admission_20261214.json
@@ -75,6 +80,11 @@ on:
       - scripts/hospital_property_admission.py
       - scripts/hospital_detail_admission.py
       - scripts/nursing_citation_admission.py
+      - scripts/snf_expense_admission.py
+      - scripts/check_snf_expenses.py
+      - research/snf_expense_admission_20261214.json
+      - tests/test_regulatory_pages_snf_expenses.py
+      - tests/verify_snf_expenses.mjs
       - scripts/nursing_citation_projection.py
       - scripts/check_original_citations.py
       - research/nursing_citation_admission_20261214.json
@@ -128,12 +138,14 @@ jobs:
       - run: node tests/verify_hospital_fiscal_detail.mjs
       - run: node tests/verify_reported_address_research.mjs
       - run: node tests/verify_original_citation_rows.mjs
+      - run: node tests/verify_snf_expenses.mjs
       - name: Test nursing expense display on an isolated synthetic copy
         if: github.event_name == 'pull_request'
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
           python -m scripts.check_original_citations --fixture
+          python -m scripts.check_snf_expenses --fixture
           python -m scripts.check_snf_display_fixture
           python -m scripts.check_hospital_property_fixture
           python -m scripts.check_hospital_fiscal_detail --fixture
@@ -201,7 +213,7 @@ jobs:
           fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
-          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Browser qualification of the actual restored runtime
         run: |
@@ -222,6 +234,8 @@ jobs:
           python -m scripts.check_hospital_fiscal_detail --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/hospital-detail"
           node tests/verify_original_citation_rows.mjs "$RUNNER_TEMP/regulatory-pages"
           python -m scripts.check_original_citations --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/original-citations"
+          node tests/verify_snf_expenses.mjs "$RUNNER_TEMP/regulatory-pages"
+          python -m scripts.check_snf_expenses --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/snf-statement"
           python -m scripts.regulatory_pages_deployment prepare --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
           MARKER_SHA=$(sha256sum "$RUNNER_TEMP/regulatory-pages/regulatory-delivery.json" | cut -d' ' -f1)
           python -m scripts.regulatory_pages_deployment verify --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json" --marker-sha256 "$MARKER_SHA"
@@ -298,6 +312,7 @@ jobs:
           python -m scripts.check_snf_public_runtime --live --out "$RUNNER_TEMP/greenfield-product-live/snf-public"
           python -m scripts.check_nursing_review --live --out "$RUNNER_TEMP/greenfield-product-live/nursing-review"
           python -m scripts.check_original_citations --live --out "$RUNNER_TEMP/greenfield-product-live/original-citations"
+          python -m scripts.check_snf_expenses --live --out "$RUNNER_TEMP/greenfield-product-live/snf-statement"
           python -m scripts.check_hospital_property --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-property"
           python -m scripts.check_hospital_fiscal_detail --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-detail"
           python scripts/test_greenfield_product.py --live

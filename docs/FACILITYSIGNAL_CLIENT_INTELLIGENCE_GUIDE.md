@@ -1,5 +1,13 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-14 20:30 UTC — Nursing expenses by reporting period
+
+[Private readback](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49382324865) of the FY2024 CMS-2540-10 archive confirmed 221,562 of 268,160 selected cells on 13,408 reports for 12,894 provider records. The five shards reproduced the existing contract personnel file and both capacity fields. All complete, unsplit expense rows balanced. The report total balanced in every report. No publisher requests.
+
+The first review skipped the protected read because the predecessor identified the hospital release. The [corrected read-only review](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49384542771) verified 128,160 values across ten measures. The [field decision](../research/snf_expense_admission_20261214.json) preserves 5,865 blanks separately from 55 withheld cost categories with extra reporting lines. Plant operation, maintenance and repairs have 13,383 eligible amounts, eight missing and 17 withheld. Keep the original contract personnel projection unchanged.
+
+The candidate supports report search, signed sorting, provider dossiers, identical-period comparison and exports alongside the [#684 citation review](https://github.com/JeremyHennessy/FacilitySignal/pull/684). Verify the restored, prepared and actual public browser evidence before recording either addition as delivered. Keep the eight historical regulatory holds separate. Prior public acceptance at this checkpoint remains #679.
+
 ## 2026-12-14 20:06 UTC — Original nursing citation fields
 
 [Private delivery and independent readback](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49378535213) on [#683](https://github.com/JeremyHennessy/FacilitySignal/pull/683) recovered the exact October fields from the national archive. The two files and completion receipt remain private. No source download. This resolves the missing companion and context noted at 19:39 UTC.
