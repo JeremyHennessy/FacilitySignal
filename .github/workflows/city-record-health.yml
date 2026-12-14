@@ -1,8 +1,14 @@
 name: FacilitySignal municipal hospital contract history
 on:
+  push:
+    branches: [main]
+    paths: [scripts/archive_city_record_health.py]
   pull_request:
     paths:
       - scripts/city_record_health.py
+      - scripts/archive_city_record_health.py
+      - tests/test_city_record_health.py
+      - research/city_record_health_20261214.json
       - .github/workflows/city-record-health.yml
 permissions:
   contents: read
@@ -18,10 +24,95 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
-      - run: python -m scripts.city_record_health
+      - run: python -m unittest discover -s tests -p test_city_record_health.py
+      - name: Verify source count, selected fields and exact notice scope
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          from scripts import archive_city_record_health as c
+          print(c.checked_view()['name'],c.count())
+          assert c.measure()['witnesses'][1]['request_id']=='20260618001'
+          PY
+  deliver:
+    needs: verify
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      receipt: ${{ steps.stage.outputs.receipt }}
+      source: ${{ steps.stage.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Collect only reviewed municipal fields without storage credentials
+        env:
+          COLLECT_CITY_RECORD: '1'
+        run: python -m scripts.archive_city_record_health
+      - name: Verify municipal scope and complete private readback
+        id: stage
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.archive_city_record_health
       - uses: actions/upload-artifact@v4
         with:
-          name: municipal-contract-dictionary
-          path: ${{ runner.temp }}/city-record-fields.json
+          name: city-deliver-counts
+          path: ${{ runner.temp }}/municipal-counts.json
+          retention-days: 30
           if-no-files-found: error
-          retention-days: 14
+  readback:
+    needs: deliver
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Verify municipal scope and complete private readback
+        id: stage
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+          SOURCE: ${{ needs.deliver.outputs.source }}
+          RECEIPT: ${{ needs.deliver.outputs.receipt }}
+        run: python -m scripts.archive_city_record_health
+      - uses: actions/upload-artifact@v4
+        with:
+          name: city-readback-counts
+          path: ${{ runner.temp }}/municipal-counts.json
+          retention-days: 30
+          if-no-files-found: error
