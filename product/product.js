@@ -818,14 +818,171 @@ function commercialCoverageRows(m,coverage,displayN){
  if(m.type==="directory")return [["Criteria evidence","Provider category only"],["No facility-specific criterion applied",displayN(counts.directory)],["Directory source",dataset+" · "+edition]];
  return [["Meets the reported criterion",displayN(counts.matching)],[m.type==="cycle"?"Reported zero in this cycle":"Reported no",displayN(counts.nonmatching)],["Missing or unknown",displayN(counts.unknown)],["Criterion source",dataset+" · "+edition],...(m.type==="cycle"?[["CMS processing date",cyclePin.processing]]:[])];
 }
+// Research only the verified CMS tags in this dated public citation pack.
+// The publisher can group sprinkler and alarm tags under "Smoke Deficiencies".
+const systemTopics={
+ sprinkler:["Automatic sprinklers",["K0351","K0352","K0353","K0354"]],
+ fire_alarm:["Fire alarms",["K0341","K0342","K0343","K0345","K0346"]],
+ heating_and_ventilation:["Heating and ventilation",["K0521","F0923"]],
+ backup_water_supply:["Backup water supply",["F0922"]],
+ essential_equipment:["Essential equipment",["F0908"]],
+ electrical:["Electrical systems and equipment",["K0911","K0919"]],
+ emergency_power:["Emergency and standby power",["E0041","K0918"]],
+ medical_gas:["Medical gas systems and equipment",["K0907","K0922","K0923"]]
+};
+const systemFollowUp={
+ sprinkler:"Request the latest sprinkler inspection and service records and evidence of any follow-up work.",
+ fire_alarm:"Ask for the latest alarm inspection report, service history and records of any outstanding work.",
+ heating_and_ventilation:"Confirm whether ventilation uses windows, mechanical equipment or both. Request the current equipment list and service history.",
+ backup_water_supply:"Request the current water continuity plan and dated supply records. These citations do not measure water quality.",
+ essential_equipment:"Identify the equipment involved from the original inspection and compare it with the current inventory and service records.",
+ electrical:"Review the latest electrical inspection and maintenance records for the areas covered by the original inspection.",
+ emergency_power:"Confirm the current standby power arrangement and request dated maintenance and test records.",
+ medical_gas:"Request the current equipment list and service records for medical gas and vacuum systems."
+};
+const systemTagLabels={K0351:"Installation",K0352:"Supervision",K0353:"Inspection, testing and maintenance",K0354:"Outage procedures",
+ K0341:"Audible alarms",K0342:"Activation",K0343:"Transmission",K0345:"Installation, maintenance and testing",K0346:"Outage procedures",
+ K0521:"Heating and ventilation systems",F0923:"Outside ventilation",F0922:"Backup water supply",F0908:"Essential equipment",
+ K0911:"Electrical systems",K0919:"Electrical equipment",E0041:"Emergency and standby power",K0918:"Alternate power source",
+ K0907:"Medical gas and vacuum maintenance",K0922:"Medical gas equipment",K0923:"Medical gas storage"};
+function systemFilters(p,states){
+ const {state="",topic="sprinkler",tag="",q="",city="",min="",from="",to="",severity="",correction=""}=p;
+ need(Object.keys(p).every(k=>["context","state","topic","tag","q","city","min","from","to","severity","correction","page"].includes(k))&&
+  p.context==="nursing-systems"&&(!state||states.has(state))&&Object.hasOwn(systemTopics,topic)&&
+  (!tag||systemTopics[topic][1].includes(tag))&&q.length<=100&&city.length<=100&&
+  (!from||fiscalDate(from))&&(!to||fiscalDate(to))&&(!from||!to||from<=to)&&
+  nursingSeverityFilter(severity)!=="invalid"&&nursingCorrectionFilter(correction)!=="invalid"&&
+  (!p.page||/^[1-9][0-9]{0,4}$/.test(p.page))&&route("commercial",p).length<970,"Invalid infrastructure filters");
+ return {state,topic,tag,q:q.trim(),city:city.trim(),min,minimum:boundedInteger(min,0,1000000),from,to,severity,correction};
+}
+function systemMatches(records,f){
+ const matches=[],codes=f.tag?[f.tag]:systemTopics[f.topic][1];
+ for(const family of nursingCitationFamilies){
+  records[family].forEach((row,i)=>{
+   if(!codes.includes(row[2]))return;
+   need((row[2][0]==="F"?"health_citations":"fire_citations")===family&&fiscalDate(row[0]),"Citation identity or date mismatch");
+   if(nursingCitationDateSeverityMatches(row,f.from,f.to,f.severity)&&nursingCorrectionMatches(row[7],f.correction))
+    matches.push({family,position:i+1,row});
+  });
+ }
+ return matches.sort((a,b)=>b.row[0].localeCompare(a.row[0])||a.row[2].localeCompare(b.row[2])||a.position-b.position);
+}
+async function systemCohort(providers,f,signal){
+ const work=new Map(),hits=new Map();
+ for(const r of providers){
+  const bucket=nursingRegulatoryBucket(r.ccn,r.state);
+  if(!work.has(bucket))work.set(bucket,[]);
+  work.get(bucket).push(r);
+ }
+ const groups=[...work.values()];let next=0,checked=0;
+ async function readGroup(){
+  while(next<groups.length){
+   signal.throwIfAborted();
+   const group=groups[next++],{verifiedBucketRecords}=await loadNursingRegulatory(group[0],signal);
+   for(const r of group){
+    need(Object.hasOwn(verifiedBucketRecords,r.ccn),"Missing source member");
+    const rows=systemMatches(verifiedBucketRecords[r.ccn],f);
+    if(rows.length)hits.set(key(r),rows);
+    checked++;
+   }
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(groups.length,3)},()=>readGroup()));
+ signal.throwIfAborted();need(checked===providers.length,"Incomplete regional evidence");
+ return hits;
+}
+function systemFindingHref(r,hit,f,back){
+ const {family,position,row}=hit;
+ return route("nursing-finding",{ccn:r.ccn,state:r.state,family,position,edition:r.release,pack:nursingRegulatoryPin,
+  saved_tag:row[2],q:row[2],from:f.from,to:f.to,correction:f.correction,severity:f.severity,return:back});
+}
+function systemExport(rows,hits,f){
+ const fields=nursingRegulatorySources.fire_citations[4];
+ need(JSON.stringify(fields)===JSON.stringify(nursingRegulatorySources.health_citations[4]),"Citation schema mismatch");
+ const output=[["ccn","state","provider","city","certified_beds","directory_edition","directory_sha256","infrastructure_topic","family",
+  "cms_dataset","source_sha256","public_pack_sha256","position_in_provider_family",...fields,"finding_url","suggested_follow_up","use_limit"]];
+ for(const r of rows)for(const hit of hits.get(key(r))){
+  const {family,position,row}=hit,[dataset,pin]=nursingRegulatorySources[family];
+  output.push([r.ccn,r.state,r.name,r.city,cap(r),r.release,sourcePins.nursing[3],systemTopics[f.topic][0],family,dataset,pin,
+   nursingRegulatoryPin,position,...row,"https://jeremyhennessy.github.io/FacilitySignal/product/"+systemFindingHref(r,hit,f,""),systemFollowUp[f.topic],
+   "Historical CMS record only. Current status, installation, remediation and purchasing intent are unknown."]);
+ }
+ return output;
+}
+async function systemResearch(p,signal,epoch){
+ const dir=await directory("nursing",signal);if(epoch!==serial)return;
+ const states=new Set(dir.map(r=>r.state).sort()),f=systemFilters(p,states),[label,tags]=systemTopics[f.topic];
+ const topic=field("Infrastructure topic","topic",f.topic,Object.entries(systemTopics).map(([k,x])=>[k,x[0]]));
+ const tag=field("CMS deficiency tag","tag",f.tag,[["","All listed tags for this topic"],...tags.map(t=>[t,t+" · "+systemTagLabels[t]])]);
+ topic.querySelector("select").addEventListener("change",()=>{
+  const choices=systemTopics[topic.querySelector("select").value][1],picker=tag.querySelector("select");
+  picker.replaceChildren(new Option("All listed tags for this topic",""),...choices.map(t=>new Option(t+" · "+systemTagLabels[t],t)));
+ });
+ const locationField=field("Reported jurisdiction","state",f.state,[["","Choose a jurisdiction"],...[...states].map(s=>[s,s])]);
+ locationField.querySelector("select").required=true;
+ const start=field("Surveyed from","from",f.from),end=field("Surveyed through","to",f.to);
+ for(const group of [start,end])group.querySelector("input").type="date";
+ const form=add(node("form","search-form"),add(node("div","filterbar"),locationField,topic,tag,node("button",null,"Find findings")),
+  add(node("div","advanced-grid"),field("Provider name or exact CCN","q",f.q),field("City","city",f.city),numberField("Minimum certified beds","min",f.min),
+   start,end,field("Scope and severity","severity",f.severity,nursingSeverityOptions.filter(x=>x[0]!=="invalid")),
+   field("Reported correction evidence","correction",f.correction,nursingCorrectionOptions)),
+  node("p","small","Use one jurisdiction at a time. Survey dates are inclusive. Select a topic to see its tags. Different tags for a system may appear under other CMS categories."));
+ form.addEventListener("submit",e=>{e.preventDefault();
+  const values=Object.fromEntries(new FormData(form)),a=start.querySelector("input");
+  if(values.from&&values.to&&values.from>values.to){a.setCustomValidity("Choose a start date on or before the end date.");a.reportValidity();a.setCustomValidity("");return}
+  set("commercial",{context:"nursing-systems",...values});
+ });
+ app.append(link("Back to commercial markets",route("commercial",{state:f.state})),
+  pagehead("Markets & services / Nursing homes","Research infrastructure findings","Find historical CMS citations for a building system, open the exact finding and save facilities for comparison."),
+  panel("Search by system and survey date",form));
+ if(!f.state)return;
+ const providers=dir.filter(r=>r.state===f.state&&(!f.q||r.ccn===f.q.toUpperCase()||r.name.toLowerCase().includes(f.q.toLowerCase()))&&
+  (!f.city||String(r.city||"").toLowerCase().includes(f.city.toLowerCase()))&&(f.minimum===null||cap(r)!==null&&cap(r)>=f.minimum));
+ const loading=node("p","loading","Checking all matching facility records in "+f.state+"…");loading.setAttribute("role","status");app.append(loading);
+ let hits;
+ try{hits=await systemCohort(providers,f,signal)}catch(e){
+  if(epoch!==serial||signal.aborted)return;
+  loading.replaceWith(node("p","notice","The complete citation records could not be verified. No partial totals, results or exports are shown."));return;
+ }
+ if(epoch!==serial||signal.aborted)return;
+ const paired=r=>hits.get(key(r)),rows=providers.filter(r=>hits.has(key(r))).sort((a,b)=>paired(b)[0].row[0].localeCompare(paired(a)[0].row[0])||key(a).localeCompare(key(b)));
+ const total=rows.reduce((s,r)=>s+paired(r).length,0),scope=f.tag?[f.tag]:tags,back=route("commercial",p);
+ const summary=panel(label+" · "+f.state,facts([["Facilities checked",n(providers.length)],["Facilities with findings",n(rows.length)],["Historical citation rows",n(total)],["Exact tags included",scope.join(", ")]]),
+  node("p","small","CMS Care Compare · October 28, 2026. A provider may have several rows from one survey. No match does not establish compliance. These records do not confirm installed equipment, outstanding work or a purchase decision."));
+ loading.replaceWith(summary);
+ if(total)summary.append(node("h3",null,"What to verify"),node("p",null,systemFollowUp[f.topic]),
+  node("p","small","For due diligence, open the provider dossier or review a specific citation. To compare facilities, save two to four records and open your portfolio."),
+  button("Download all matching findings (CSV)",()=>csv("facilitysignal-"+f.state+"-"+f.topic+"-findings.csv",systemExport(rows,hits,f))));
+ function details(r){
+  const list=paired(r),more=add(node("details"),node("summary",null,"Review "+n(list.length)+(list.length===1?" finding":" findings")));
+  for(const hit of list)more.append(add(node("p","small"),link(hit.row[0]+" · "+hit.row[2],systemFindingHref(r,hit,f,back)),node("br"),hit.row[4],node("br"),regulatoryCell("correction_evidence",hit.row[7])));
+  return more;
+ }
+ const results=researchTable("commercial",p,rows,["Exact findings","Certified beds","Latest matching survey"],
+  r=>[details(r),cap(r),paired(r)[0].row[0]],
+  ["Source","CCN","State","Provider","City","Directory release","Certified beds","Topic","Included tags","Matched rows","Latest matching survey","Matching tags","Public pack SHA256","Suggested follow-up","Use limit"],
+  r=>[r.source,r.ccn,r.state,r.name,r.city,r.release,cap(r),label,scope.join(" "),paired(r).length,paired(r)[0].row[0],
+   [...new Set(paired(r).map(hit=>hit.row[2]))].sort().join(" "),nursingRegulatoryPin,systemFollowUp[f.topic],"Historical only. No current compliance or buying inference."],
+  "facilitysignal-"+f.state+"-"+f.topic+"-facilities.csv");
+ const tableRegion=results.querySelector(".table-scroll");
+ if(tableRegion){
+  tableRegion.setAttribute("role","region");
+  tableRegion.setAttribute("aria-label","Facilities with matching infrastructure findings");
+  tableRegion.tabIndex=0;
+ }
+ app.append(results);
+}
+
 async function commercialResearch(p,signal,epoch){
+ if(p.context==="nursing-systems")return systemResearch(p,signal,epoch);
  const context=p.context||"dialysis-water",state=p.state||"",q=String(p.q||"").trim(),min=p.min||"";
  need(Object.hasOwn(marketContexts,context)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid commercial research filter");const m=marketContexts[context],unit=sourcePins[m.source][5],minimum=boundedInteger(min,0,1000000);need(minimum===null||unit,"This source has no qualified directory capacity measure");
  app.append(pagehead("Discover / commercial market intelligence","Research commercial markets","Build evidence-backed facility cohorts by industry context and geography. Review the actual reported evidence, save source records and export your matching scope. No lead score or purchasing-intent inference."));
  const ctx=field("Industry research context","context",context,Object.entries(marketContexts).map(([k,v])=>[k,v.label])),minField=numberField("Minimum reported directory capacity","min",min),mi=minField.querySelector("input");mi.disabled=!unit;
  ctx.querySelector("select").addEventListener("change",e=>set("commercial",{context:e.target.value,state,q}));
  const form=add(node("form","search-form"),add(node("div","filterbar"),field("Provider name or exact CCN","q",q),ctx,field("Reported jurisdiction","state",state,stateOpts()),node("button",null,"Search")),add(node("div","advanced-grid"),minField),node("p","small",m.note),link("Reset market filters",route("commercial",{context})));
- form.addEventListener("submit",e=>{e.preventDefault();set("commercial",Object.fromEntries(new FormData(form)))});app.append(panel("Market research filters",form));
+ form.addEventListener("submit",e=>{e.preventDefault();set("commercial",Object.fromEntries(new FormData(form)))});app.append(panel("Market research filters",form,
+  add(controls(),link("Research nursing home infrastructure findings",route("commercial",{context:"nursing-systems",state}),"button secondary"))));
  const [dir,ev]=await Promise.all([directory(m.source,signal),m.type==="institution"?institutionalIndex(m.source,signal):m.type==="cycle"?cycleEvidence(signal):m.type==="hha"?hhaServiceEvidence(signal):null]);if(epoch!==serial)return;
  const value=r=>m.type==="institution"?ev.get(evidenceKey(r))?.[m.field]:m.type==="cycle"?ev.get(evidenceKey(r)):m.type==="hha"?ev.get(evidenceKey(r))?.[m.field]:null;
  const label=m.type==="institution"?fieldLabels[m.field]:m.type==="cycle"?"Cycle 1 fire safety deficiencies":m.type==="hha"?m.field:"Provider category";

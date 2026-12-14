@@ -980,11 +980,778 @@
       ]
     },
     "scope": "Compare the existing nine direct coordinates and one contract measure on the period-verified 3,561 reports only. Select exact base coordinates in the seven-shard property query. Retain the older archive-wide intersection evidence separately.",
-    "hospital_contract_basis": "CMS Hospital Cost Report Data Dictionary PDF page 5, Worksheet S-3 Part II line 11 column 4. Covers direct care and certain management services. Separate from the nursing form, maintenance, physical plant or total procurement.",
+    "hospital_contract_basis": "CMS Hospital Cost Report Data Dictionary PDF page 5, Worksheet S-3 Part II line 11 column 4. The dictionary mentions management but the hospital instructions exclude it from this line. See hospital_contract_and_form_scale_review_20261214. Separate from the nursing form, maintenance, physical plant or total procurement.",
     "identity": "Match report key, CCN, reported state and both fiscal dates to the capacity cohort via RPT, identifying alpha fields and retained public use extension. Reject mismatches. Never match by CCN alone.",
     "missing_policy": "Within each public use positive, negative, zero or stored-null partition, distinguish absent, blank and multiple archived cells. A single numeric cell compares by exact decimal. For a missing PUF value distinguish explicit zero and nonzero. Do not fill blanks.",
     "limits": "CMS-2552-10 instructions section 4000.1 and section 4095 Table 3 describe calculation rounding and electronic numeric formats. Decimal equality and format alone cannot establish monetary scale, update currency, reuse approval or facility-level attribution. Hold multicolumn balance sheet values outside the single-cell comparison.",
     "public_serving_allowed": false,
     "azure_writes": 0
+  },
+  "retained_archive_and_hospital_report_profile_20261214": {
+    "observed_utc": "2026-12-14 14:50 UTC",
+    "source": "79d6db8e23bcccd4f95e90dc9bbf7a7d650b996a",
+    "trusted_run": 49312987068,
+    "attempt": 1,
+    "scope": "Read-only aggregate diagnostic. No new public data or expense attribution.",
+    "public_admission": false,
+    "azure_writes": 0,
+    "job": 151735657111,
+    "artifact": {
+      "run_id": 49312987068,
+      "id": 16765356940,
+      "sha256": "1f112d961ec8749e2517d88b031675123c84ec276c60c4ac9b134d590f68c3de"
+    },
+    "counts": {
+      "alpha_rows": 3763488,
+      "amounts_released": 0,
+      "archive_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+      "azure_writes": 0,
+      "base_code_and_text_states": {
+        "A:10:1": {
+          "no_base_label": {
+            "absent": 64
+          },
+          "standard_text_candidate": {
+            "absent": 694,
+            "negative": 5,
+            "positive": 2798
+          }
+        },
+        "A:10:2": {
+          "no_base_label": {
+            "absent": 64
+          },
+          "standard_text_candidate": {
+            "absent": 78,
+            "negative": 9,
+            "positive": 3410
+          }
+        },
+        "A:10:3": {
+          "no_base_label": {
+            "absent": 64
+          },
+          "standard_text_candidate": {
+            "absent": 76,
+            "negative": 1,
+            "positive": 3420
+          }
+        },
+        "A:10:7": {
+          "no_base_label": {
+            "absent": 64
+          },
+          "standard_text_candidate": {
+            "absent": 51,
+            "negative": 24,
+            "positive": 3422
+          }
+        },
+        "A:6:1": {
+          "no_base_label": {
+            "absent": 1731
+          },
+          "standard_text_candidate": {
+            "absent": 728,
+            "negative": 1,
+            "positive": 1101
+          }
+        },
+        "A:6:2": {
+          "no_base_label": {
+            "absent": 1731
+          },
+          "standard_text_candidate": {
+            "absent": 541,
+            "negative": 3,
+            "positive": 1286
+          }
+        },
+        "A:6:3": {
+          "no_base_label": {
+            "absent": 1731
+          },
+          "standard_text_candidate": {
+            "absent": 539,
+            "negative": 2,
+            "positive": 1289
+          }
+        },
+        "A:6:7": {
+          "no_base_label": {
+            "absent": 1731
+          },
+          "standard_text_candidate": {
+            "absent": 469,
+            "negative": 8,
+            "positive": 1353
+          }
+        },
+        "A:7:1": {
+          "no_base_label": {
+            "absent": 196
+          },
+          "standard_text_candidate": {
+            "absent": 770,
+            "negative": 4,
+            "positive": 2591
+          }
+        },
+        "A:7:2": {
+          "no_base_label": {
+            "absent": 196
+          },
+          "standard_text_candidate": {
+            "absent": 214,
+            "negative": 8,
+            "positive": 3143
+          }
+        },
+        "A:7:3": {
+          "no_base_label": {
+            "absent": 196
+          },
+          "standard_text_candidate": {
+            "absent": 210,
+            "negative": 3,
+            "positive": 3152
+          }
+        },
+        "A:7:7": {
+          "no_base_label": {
+            "absent": 196
+          },
+          "standard_text_candidate": {
+            "absent": 108,
+            "negative": 10,
+            "positive": 3247
+          }
+        },
+        "A:8:1": {
+          "no_base_label": {
+            "absent": 97
+          },
+          "standard_text_candidate": {
+            "absent": 2395,
+            "negative": 8,
+            "positive": 1061
+          }
+        },
+        "A:8:2": {
+          "no_base_label": {
+            "absent": 97
+          },
+          "standard_text_candidate": {
+            "absent": 666,
+            "negative": 35,
+            "positive": 2763
+          }
+        },
+        "A:8:3": {
+          "no_base_label": {
+            "absent": 97
+          },
+          "standard_text_candidate": {
+            "absent": 657,
+            "negative": 27,
+            "positive": 2780
+          }
+        },
+        "A:8:7": {
+          "no_base_label": {
+            "absent": 97
+          },
+          "standard_text_candidate": {
+            "absent": 245,
+            "negative": 12,
+            "positive": 3207
+          }
+        },
+        "A:9:1": {
+          "no_base_label": {
+            "absent": 21
+          },
+          "standard_text_candidate": {
+            "absent": 750,
+            "negative": 6,
+            "positive": 2784
+          }
+        },
+        "A:9:2": {
+          "no_base_label": {
+            "absent": 21
+          },
+          "standard_text_candidate": {
+            "absent": 133,
+            "negative": 34,
+            "positive": 3373
+          }
+        },
+        "A:9:3": {
+          "no_base_label": {
+            "absent": 21
+          },
+          "standard_text_candidate": {
+            "absent": 124,
+            "negative": 6,
+            "positive": 3410
+          }
+        },
+        "A:9:7": {
+          "no_base_label": {
+            "absent": 21
+          },
+          "standard_text_candidate": {
+            "absent": 64,
+            "negative": 2,
+            "positive": 3474
+          }
+        },
+        "S3II:28:2": {
+          "separate_wage_index_coordinate": {
+            "absent": 2145,
+            "positive": 1416
+          }
+        },
+        "S3II:28:4": {
+          "separate_wage_index_coordinate": {
+            "absent": 2140,
+            "positive": 1421
+          }
+        },
+        "S3II:28:5": {
+          "separate_wage_index_coordinate": {
+            "absent": 2137,
+            "positive": 1424
+          }
+        },
+        "S3II:33:2": {
+          "separate_wage_index_coordinate": {
+            "absent": 2901,
+            "positive": 660
+          }
+        },
+        "S3II:33:4": {
+          "separate_wage_index_coordinate": {
+            "absent": 2897,
+            "positive": 664
+          }
+        },
+        "S3II:33:5": {
+          "separate_wage_index_coordinate": {
+            "absent": 2892,
+            "positive": 669
+          }
+        },
+        "S3II:35:2": {
+          "separate_wage_index_coordinate": {
+            "absent": 2891,
+            "negative": 1,
+            "positive": 669
+          }
+        },
+        "S3II:35:4": {
+          "separate_wage_index_coordinate": {
+            "absent": 2887,
+            "negative": 1,
+            "positive": 673
+          }
+        },
+        "S3II:35:5": {
+          "separate_wage_index_coordinate": {
+            "absent": 2887,
+            "positive": 674
+          }
+        }
+      },
+      "base_code_states": {
+        "A:10:1": {
+          "no_base_label": {
+            "absent": 64
+          },
+          "standard_code_candidate": {
+            "absent": 694,
+            "negative": 5,
+            "positive": 2798
+          }
+        },
+        "A:10:2": {
+          "no_base_label": {
+            "absent": 64
+          },
+          "standard_code_candidate": {
+            "absent": 78,
+            "negative": 9,
+            "positive": 3410
+          }
+        },
+        "A:10:3": {
+          "no_base_label": {
+            "absent": 64
+          },
+          "standard_code_candidate": {
+            "absent": 76,
+            "negative": 1,
+            "positive": 3420
+          }
+        },
+        "A:10:7": {
+          "no_base_label": {
+            "absent": 64
+          },
+          "standard_code_candidate": {
+            "absent": 51,
+            "negative": 24,
+            "positive": 3422
+          }
+        },
+        "A:6:1": {
+          "no_base_label": {
+            "absent": 1731
+          },
+          "standard_code_candidate": {
+            "absent": 728,
+            "negative": 1,
+            "positive": 1101
+          }
+        },
+        "A:6:2": {
+          "no_base_label": {
+            "absent": 1731
+          },
+          "standard_code_candidate": {
+            "absent": 541,
+            "negative": 3,
+            "positive": 1286
+          }
+        },
+        "A:6:3": {
+          "no_base_label": {
+            "absent": 1731
+          },
+          "standard_code_candidate": {
+            "absent": 539,
+            "negative": 2,
+            "positive": 1289
+          }
+        },
+        "A:6:7": {
+          "no_base_label": {
+            "absent": 1731
+          },
+          "standard_code_candidate": {
+            "absent": 469,
+            "negative": 8,
+            "positive": 1353
+          }
+        },
+        "A:7:1": {
+          "no_base_label": {
+            "absent": 196
+          },
+          "standard_code_candidate": {
+            "absent": 770,
+            "negative": 4,
+            "positive": 2591
+          }
+        },
+        "A:7:2": {
+          "no_base_label": {
+            "absent": 196
+          },
+          "standard_code_candidate": {
+            "absent": 214,
+            "negative": 8,
+            "positive": 3143
+          }
+        },
+        "A:7:3": {
+          "no_base_label": {
+            "absent": 196
+          },
+          "standard_code_candidate": {
+            "absent": 210,
+            "negative": 3,
+            "positive": 3152
+          }
+        },
+        "A:7:7": {
+          "no_base_label": {
+            "absent": 196
+          },
+          "standard_code_candidate": {
+            "absent": 108,
+            "negative": 10,
+            "positive": 3247
+          }
+        },
+        "A:8:1": {
+          "no_base_label": {
+            "absent": 97
+          },
+          "standard_code_candidate": {
+            "absent": 2395,
+            "negative": 8,
+            "positive": 1061
+          }
+        },
+        "A:8:2": {
+          "no_base_label": {
+            "absent": 97
+          },
+          "standard_code_candidate": {
+            "absent": 666,
+            "negative": 35,
+            "positive": 2763
+          }
+        },
+        "A:8:3": {
+          "no_base_label": {
+            "absent": 97
+          },
+          "standard_code_candidate": {
+            "absent": 657,
+            "negative": 27,
+            "positive": 2780
+          }
+        },
+        "A:8:7": {
+          "no_base_label": {
+            "absent": 97
+          },
+          "standard_code_candidate": {
+            "absent": 245,
+            "negative": 12,
+            "positive": 3207
+          }
+        },
+        "A:9:1": {
+          "no_base_label": {
+            "absent": 21
+          },
+          "standard_code_candidate": {
+            "absent": 750,
+            "negative": 6,
+            "positive": 2784
+          }
+        },
+        "A:9:2": {
+          "no_base_label": {
+            "absent": 21
+          },
+          "standard_code_candidate": {
+            "absent": 133,
+            "negative": 34,
+            "positive": 3373
+          }
+        },
+        "A:9:3": {
+          "no_base_label": {
+            "absent": 21
+          },
+          "standard_code_candidate": {
+            "absent": 124,
+            "negative": 6,
+            "positive": 3410
+          }
+        },
+        "A:9:7": {
+          "no_base_label": {
+            "absent": 21
+          },
+          "standard_code_candidate": {
+            "absent": 64,
+            "negative": 2,
+            "positive": 3474
+          }
+        },
+        "S3II:28:2": {
+          "separate_wage_index_coordinate": {
+            "absent": 2145,
+            "positive": 1416
+          }
+        },
+        "S3II:28:4": {
+          "separate_wage_index_coordinate": {
+            "absent": 2140,
+            "positive": 1421
+          }
+        },
+        "S3II:28:5": {
+          "separate_wage_index_coordinate": {
+            "absent": 2137,
+            "positive": 1424
+          }
+        },
+        "S3II:33:2": {
+          "separate_wage_index_coordinate": {
+            "absent": 2901,
+            "positive": 660
+          }
+        },
+        "S3II:33:4": {
+          "separate_wage_index_coordinate": {
+            "absent": 2897,
+            "positive": 664
+          }
+        },
+        "S3II:33:5": {
+          "separate_wage_index_coordinate": {
+            "absent": 2892,
+            "positive": 669
+          }
+        },
+        "S3II:35:2": {
+          "separate_wage_index_coordinate": {
+            "absent": 2891,
+            "negative": 1,
+            "positive": 669
+          }
+        },
+        "S3II:35:4": {
+          "separate_wage_index_coordinate": {
+            "absent": 2887,
+            "negative": 1,
+            "positive": 673
+          }
+        },
+        "S3II:35:5": {
+          "separate_wage_index_coordinate": {
+            "absent": 2887,
+            "positive": 674
+          }
+        }
+      },
+      "cohort_reports": 3561,
+      "common_keys": 4339,
+      "extension_sha256": "4090f140a45bdee990a0669e357d6d8d4672aff829ff0e52fb8f34e2e5d7e9bf",
+      "matched_report_parity": {
+        "Contract Labor: Direct Patient Care": {
+          "positive": {
+            "equal_decimal": 1559
+          },
+          "stored_null_unresolved": {
+            "archive_absent": 2002
+          }
+        },
+        "Depreciation Cost": {
+          "negative": {
+            "equal_decimal": 27
+          },
+          "positive": {
+            "equal_decimal": 3491
+          },
+          "stored_null_unresolved": {
+            "archive_absent": 43
+          }
+        },
+        "Less Total Operating Expense": {
+          "positive": {
+            "equal_decimal": 3559
+          },
+          "stored_null_unresolved": {
+            "archive_absent": 2
+          }
+        },
+        "Net Income": {
+          "negative": {
+            "equal_decimal": 1148
+          },
+          "positive": {
+            "equal_decimal": 2404
+          },
+          "stored_null_unresolved": {
+            "archive_absent": 9
+          }
+        },
+        "Net Patient Revenue": {
+          "negative": {
+            "equal_decimal": 6
+          },
+          "positive": {
+            "equal_decimal": 3433
+          },
+          "stored_null_unresolved": {
+            "archive_absent": 122
+          }
+        },
+        "Number of Beds": {
+          "positive": {
+            "equal_decimal": 3527
+          },
+          "stored_null_unresolved": {
+            "archive_absent": 34
+          }
+        },
+        "Overhead Non-Salary Costs": {
+          "positive": {
+            "equal_decimal": 3561
+          }
+        },
+        "Total Costs": {
+          "positive": {
+            "equal_decimal": 3561
+          }
+        },
+        "Total Patient Revenue": {
+          "positive": {
+            "equal_decimal": 3437
+          },
+          "stored_null_unresolved": {
+            "archive_absent": 124
+          }
+        },
+        "Total Salaries From Worksheet A": {
+          "positive": {
+            "equal_decimal": 3558
+          },
+          "stored_null_unresolved": {
+            "archive_absent": 3
+          }
+        }
+      },
+      "monetary_scale_qualified": false,
+      "native_accepted": false,
+      "numeric_rows": 19440697,
+      "numeric_zip_member_opened": false,
+      "public_serving_allowed": false,
+      "puf_state_counts": {
+        "Buildings": {
+          "negative": 3,
+          "positive": 3030,
+          "stored_null_unresolved": 528
+        },
+        "Contract Labor: Direct Patient Care": {
+          "positive": 1559,
+          "stored_null_unresolved": 2002
+        },
+        "Depreciation Cost": {
+          "negative": 27,
+          "positive": 3491,
+          "stored_null_unresolved": 43
+        },
+        "Fixed Equipment": {
+          "negative": 7,
+          "positive": 2123,
+          "stored_null_unresolved": 1431
+        },
+        "Land": {
+          "negative": 5,
+          "positive": 2636,
+          "stored_null_unresolved": 920
+        },
+        "Land Improvements": {
+          "negative": 13,
+          "positive": 2310,
+          "stored_null_unresolved": 1238
+        },
+        "Leasehold Improvements": {
+          "negative": 13,
+          "positive": 1621,
+          "stored_null_unresolved": 1927
+        },
+        "Less Total Operating Expense": {
+          "positive": 3559,
+          "stored_null_unresolved": 2
+        },
+        "Major Movable Equipment": {
+          "negative": 7,
+          "positive": 3018,
+          "stored_null_unresolved": 536
+        },
+        "Minor Equipment Depreciable": {
+          "negative": 9,
+          "positive": 534,
+          "stored_null_unresolved": 3018
+        },
+        "Net Income": {
+          "negative": 1148,
+          "positive": 2404,
+          "stored_null_unresolved": 9
+        },
+        "Net Patient Revenue": {
+          "negative": 6,
+          "positive": 3433,
+          "stored_null_unresolved": 122
+        },
+        "Number of Beds": {
+          "positive": 3527,
+          "stored_null_unresolved": 34
+        },
+        "Overhead Non-Salary Costs": {
+          "positive": 3561
+        },
+        "Total Assets": {
+          "negative": 51,
+          "positive": 3331,
+          "stored_null_unresolved": 179
+        },
+        "Total Costs": {
+          "positive": 3561
+        },
+        "Total Fixed Assets": {
+          "negative": 8,
+          "positive": 3334,
+          "stored_null_unresolved": 219
+        },
+        "Total Patient Revenue": {
+          "positive": 3437,
+          "stored_null_unresolved": 124
+        },
+        "Total Salaries From Worksheet A": {
+          "positive": 3558,
+          "stored_null_unresolved": 3
+        }
+      },
+      "reports": 6113,
+      "shards": 7,
+      "status": "PINNED_PRIVATE_AGGREGATE_ONLY",
+      "worksheet_a_accounting_all_reports": {
+        "A:10:1+2=3": {
+          "equal": 4626,
+          "incomplete_absent": 1487
+        },
+        "A:6:1+2=3": {
+          "equal": 1629,
+          "incomplete_absent": 4484
+        },
+        "A:7:1+2=3": {
+          "equal": 4407,
+          "incomplete_absent": 1706
+        },
+        "A:8:1+2=3": {
+          "equal": 1684,
+          "incomplete_absent": 4429
+        },
+        "A:9:1+2=3": {
+          "equal": 4609,
+          "incomplete_absent": 1504
+        }
+      }
+    },
+    "assessment": "Of 6,113 original reports, 4,339 keys intersected the selected file and 3,561 reports matched the provider, state and fiscal period controls. All 35,610 comparisons across ten direct fields resolved to 33,271 equal numeric cells (including 3,527 bed counts) and 2,339 absent pairs. Contract labor accounted for 1,559 matches and 2,002 missing pairs. For Worksheet A column 7, counts with matching standard code, text and positive cells were 1,353 maintenance, 3,247 plant operation, 3,207 laundry, 3,474 housekeeping and 3,422 dietary. Keep negative, absent and unclassified cells distinct. These overlapping counts do not establish monetary units, commercial reuse, service purchases or property attribution. Hold public hospital amounts pending scale and source review."
+  },
+  "hospital_contract_and_form_scale_review_20261214": {
+    "as_of": "2026-12-14",
+    "status": "EXACT_COORDINATE_VERIFIED_DICTIONARY_DESCRIPTION_CONFLICT_HELD",
+    "sources": {
+      "dictionary": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf#page=5",
+      "form_S3II": "https://www.cms.gov/files/document/r23p240f.pdf#page=10",
+      "manual_4005_2": "https://www.cms.gov/files/document/r23p240i.pdf#page=86",
+      "later_form": "https://www.cms.gov/files/document/r25p240f.pdf#page=10",
+      "later_manual": "https://www.cms.gov/files/document/r25p240i.pdf#page=85",
+      "form_A": "https://www.cms.gov/files/document/r23p240f.pdf#page=28"
+    },
+    "retained": [
+      "S300002",
+      "01100",
+      "00400"
+    ],
+    "management_line_excluded": "01200",
+    "decision": "Hospital CMS-2552-10 S-3 Part II line 11 column 4 concerns direct patient care only. The public dictionary includes broader management language, while section 4005.2 excludes these contracts from line 11. Management and administration have their own line 12. Preserve the source label and disagreement. Do not expand line 11 or transfer the nursing definition.",
+    "amount_scope": "1,559 positive direct decimal matches, 2,002 missing on both sides for the same 3,561 fiscal reports. No management costs attributed. No change to CMS-2540-10.",
+    "worksheet_A": "Transmittal 23 Form p. 40-524 gives cost center codes 00600 through 01000. Omit cents on the form. Columns 1 and 2 are salaries and other expenses. Column 3 is their total, column 7 the net for allocation after reclassification and adjustments. Do not sum these columns or infer vendor expenditures.",
+    "scale": "Whole-unit form presentation does not establish every edition, stored HCRIS or selected-file scaling. Require report-specific applicability and scale corroboration before releasing amounts.",
+    "public_admission": false
   }
 }

@@ -13607,5 +13607,98 @@
     ],
     "new_financial_measures": 1,
     "private_family_admission": false
+  },
+  "retained_archive_and_hospital_report_profile_20261214": {
+    "observed_utc": "2026-12-14 14:50 UTC",
+    "source": "79d6db8e23bcccd4f95e90dc9bbf7a7d650b996a",
+    "trusted_run": 49312987068,
+    "attempt": 1,
+    "scope": "Read-only aggregate diagnostic. No new public data or expense attribution.",
+    "public_admission": false,
+    "azure_writes": 0,
+    "job": 151735658832,
+    "artifacts": [
+      {
+        "run_id": 49312987068,
+        "id": 16764457473,
+        "sha256": "d74808987604613e44a61ae1011017d1a5235e2f9f9626cf7f447de0a5dc09ee"
+      },
+      {
+        "run_id": 49312987068,
+        "id": 16766425161,
+        "sha256": "071131cdbe189be9d17f83ea861fe14c6a5f93f3268d16d198ef659e63e0ad68"
+      }
+    ],
+    "organization": {
+      "azure_writes": 0,
+      "property_title_verified": false,
+      "public_admission": false,
+      "publisher_sha256": "7a103a44530a2cc8756d9a9d3cfa01819ad74ef67f59d7eefa798d5573518045",
+      "receipt_sha256": "53a41d21ffb2082afe89735d07ab958236a5874da3b9e4c027e6ea608ceb13eb",
+      "retained_columns": {
+        "also_historical_capacity_providers": 10871,
+        "also_reported_chain_members": 9305,
+        "directory_providers_without_organization_rows": 2634,
+        "exact_directory_providers": 12052,
+        "exact_providers_by_reported_role": {
+          "5% or greater direct ownership interest": 6824,
+          "5% or greater indirect ownership interest": 3014,
+          "5% or greater mortgage interest": 1214,
+          "5% or greater security interest": 1108,
+          "adp of the snf": 7420,
+          "direct ownership interest": 1562,
+          "general partnership interest": 235,
+          "indirect ownership interest": 1386,
+          "limited partnership interest": 175,
+          "operational/managerial control": 7858,
+          "trustee of the snf": 238
+        },
+        "historical_reports": 11344,
+        "multi_role_providers": 9598,
+        "organization_role_rows": 71270,
+        "projected_columns_sha256": "b9a61eee34115e76bef384ff7fc6cea0e16890bd3bc28afae0fc425798164975",
+        "source_row_partition": {
+          "directory_chain_no_period": 4344,
+          "directory_chain_period": 56092,
+          "directory_no_chain_no_period": 1526,
+          "directory_no_chain_period": 9308
+        },
+        "stored_literal_status": {
+          "other_text_review": 7497,
+          "outside_dictionary_role_missing": 53960,
+          "percent_marked_shape": 9813
+        },
+        "unmatched_role_provider_keys": 0
+      },
+      "source_only_dates_compared": false,
+      "status": "PASS"
+    },
+    "inventory": {
+      "mode": "metadata_inventory",
+      "national_and_extension_pointers_unchanged": true,
+      "payload_sha256_recomputed": false,
+      "public_promotion": false,
+      "scope": "pinned completed archive only",
+      "status": "PASS",
+      "totals": {
+        "aggregate_evidence_releases": 15,
+        "aggregate_source_rows_screened": 81144948,
+        "derived_candidate_observations": 28722,
+        "derived_enrollment_corroboration_rows": 40709,
+        "derived_institutional_observations": 101534,
+        "payload_bytes": 10990920255,
+        "payload_files": 290,
+        "publisher_releases": 86,
+        "repository_data_evidence_files": 73,
+        "repository_supplemental_data_files": 13,
+        "source_observations": 118281609,
+        "supplemental_numeric_archives": 41,
+        "supplemental_numeric_observations": 107619587
+      },
+      "writes": 0
+    },
+    "interpretation": "The 112 pinned receipts and base layers passed metadata verification. Scope excludes unpinned later editions. No full rehash of all payloads. Retained organization fields matched the independent public-source reconstruction exactly. Start dates and unretained fields were not established by readback. Ownership of the real property and current operational control remain unverified.",
+    "hospital_summary": "Of 6,113 original reports, 4,339 keys intersected the selected file and 3,561 reports matched the provider, state and fiscal period controls. All 35,610 comparisons across ten direct fields resolved to 33,271 equal numeric cells (including 3,527 bed counts) and 2,339 absent pairs. Contract labor accounted for 1,559 matches and 2,002 missing pairs. For Worksheet A column 7, counts with matching standard code, text and positive cells were 1,353 maintenance, 3,247 plant operation, 3,207 laundry, 3,474 housekeeping and 3,422 dietary. Keep negative, absent and unclassified cells distinct. These overlapping counts do not establish monetary units, commercial reuse, service purchases or property attribution. Hold public hospital amounts pending scale and source review.",
+    "hospital_detail": "research/hospital_property_cost_semantics_20261129.json#retained_archive_and_hospital_report_profile_20261214"
   }
 }

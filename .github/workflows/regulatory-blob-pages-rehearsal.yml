@@ -65,7 +65,8 @@ jobs:
     needs: qualify
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    # This job runs both the local and live browser suites serially (45 + 40 minutes).
+    timeout-minutes: 85
     environment: azure-production
     steps:
       - uses: actions/checkout@v4

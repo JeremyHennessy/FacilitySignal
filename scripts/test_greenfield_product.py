@@ -515,6 +515,126 @@ def verified_revalidated_asset(response,url,expected,*,warm,cold_verified,cdp,ev
     actual=hashlib.sha256(body).hexdigest()
     assert actual==expected,"Stale revalidated browser asset "+url
     return {"url":url,"wire_status":304,"browser_status":network["status"],"sha256":actual}
+def check_system_research(browser,width,regroot,regmanifest):
+    """Match visible systems research to literal rows across all AZ shards in an empty browser context."""
+    ctx=browser.new_context(viewport={"width":width,"height":950},accept_downloads=True)
+    try:
+        pg=ctx.new_page()
+        errors=[]
+        pg.on("pageerror",lambda e:errors.append(str(e)))
+        main=pg.locator("main")
+        def click(role,name):main.get_by_role(role,name=name,exact=True).click()
+        def ready(route):
+            pg.locator(f'main[data-ready="{route}"]').wait_for(timeout=45000)
+            assert pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+        def capture(key):
+            pg.screenshot(path=OUT/f"{width}-systems-{key}.png",animations="disabled")
+        def download(label):
+            with pg.expect_download() as pending:click("button",label)
+            with open(pending.value.path(),newline="",encoding="utf-8") as f:return list(csv.DictReader(f))
+        pg.goto(BASE+"#commercial")
+        ready("commercial")
+        click("link","Research nursing home infrastructure findings")
+        form=main.locator("form").filter(has=pg.locator("select[name=topic]"))
+        def select(k,v):form.locator(f"select[name={k}]").select_option(v)
+        def fill(k,v):form.locator(f"input[name={k}]").fill(v)
+        select("state","AZ")
+        select("topic","heating_and_ventilation")
+        select("tag","K0521")
+        fill("q","035070")
+        fill("city","Tucson")
+        fill("min","230")
+        for k in ["from","to"]:fill(k,"2024-03-28")
+        select("severity","E")
+        select("correction","source_reports_date_of_correction")
+        click("button","Find findings")
+        result=main.get_by_role("button",name="Download all matching findings (CSV)",exact=True)
+        expect(result).to_be_visible(timeout=45000)
+        ready("commercial")
+        exact=pg.url
+        pg.evaluate("window.scrollTo(0,0)")
+        capture("filters")
+        data=download("Download all matching findings (CSV)")
+        assert len(data)==1
+        row=data[0]
+        assert [row[k] for k in ("ccn","state","certified_beds","survey_date","tag","scope_severity","cms_dataset","position_in_provider_family")]==["035070","AZ","230","2024-03-28","K0521","E","ifjz-ge4w","3"]
+        assert "mechanical equipment" in row["suggested_follow_up"]
+        expect(main.get_by_role("region",name="Facilities with matching infrastructure findings")).to_have_attribute("tabindex","0")
+        assert row["family"]=="fire_citations" and "saved_tag=K0521" in row["finding_url"]
+        assert main.locator("tbody tr").count()==1
+        main.locator("tbody summary").click()
+        click("link","2024-03-28 · K0521")
+        ready("nursing-finding")
+        expect(main.locator("#nursing-finding-record")).to_contain_text(row["tag_description"])
+        pg.evaluate("window.scrollTo(0,0)")
+        capture("finding")
+        click("link","Back to facility regulatory history")
+        ready("facility")
+        assert "regulatory_q=K0521" in pg.url and "regulatory_severity=E" in pg.url
+        click("link","Back to research")
+        expect(result).to_be_visible(timeout=45000)
+        ready("commercial")
+        assert pg.url==exact and form.locator("select[name=tag]").input_value()=="K0521"
+        fill("min","231")
+        click("button","Find findings")
+        expect(main.get_by_text("No matching source records.",exact=True)).to_be_visible(timeout=45000)
+        expect(result).to_have_count(0)
+        expect(main.get_by_role("button",name="Export matching evidence",exact=True)).to_be_disabled()
+        receipt=dict(width=width,exact_finding_and_return=True,zero_results=True)
+        if width in (390,1440):
+            expected={}
+            for i in range(8):
+                bucket="AZ-"+str(i)
+                raw=(regroot/"shards"/(bucket+".json")).read_bytes()
+                assert hashlib.sha256(raw).hexdigest()==regmanifest["shards"][bucket]["sha256"]
+                for ccn,r in json.loads(raw)["records"].items():
+                    for pos,x in enumerate(r["fire_citations"],1):
+                        if x[2] in ("K0351","K0352","K0353","K0354"):expected[(ccn,str(pos))]=x
+            pg.goto(BASE+"#commercial?context=nursing-systems&state=AZ&topic=sprinkler")
+            expect(result).to_be_visible(timeout=45000)
+            ready("commercial")
+            hits=download("Download all matching findings (CSV)")
+            facilities=download("Export matching evidence")
+            fields=regmanifest["sources"]["fire_citations"]["fields"]
+            assert len(hits)==len(expected)==90 and len(facilities)==len({k[0] for k in expected})==65
+            # JSON null becomes an empty CSV field. Check the two missing source
+            # correction dates explicitly and preserve every other literal.
+            assert [i for x in expected.values() for i,v in enumerate(x) if v is None]==[8,8]
+            assert fields[8]=="reported_correction_date"
+            expected_csv={k:["" if v is None else v for v in row] for k,row in expected.items()}
+            assert {(r["ccn"],r["position_in_provider_family"]):[r[k] for k in fields] for r in hits}==expected_csv
+            assert sum(r["reported_correction_date"]=="" for r in hits)==2
+            assert {r["CCN"]:int(r["Matched rows"]) for r in facilities}=={k:sum(a==k for a,_ in expected) for k,_ in expected}
+            assert main.locator("tbody tr").count()==25
+            result.scroll_into_view_if_needed()
+            capture("results")
+            click("link","Next")
+            expect(main.get_by_text("Page 2 of 3",exact=True)).to_be_visible(timeout=45000)
+            check=main.locator("tbody input[type=checkbox]")
+            for i in range(2):check.nth(i).check()
+            click("button","Save selected")
+            expect(main.get_by_text("2 new records saved.",exact=True)).to_be_visible()
+            click("link","Open portfolio")
+            ready("portfolio")
+            expect(check).to_have_count(2)
+            for i in range(2):check.nth(i).check()
+            click("button","Compare selected")
+            ready("compare")
+            assert all(("nursing:AZ:"+r["CCN"]) in parse_qs(pg.url.split("?",1)[1])["records"][0] for r in facilities[25:27])
+            pg.route("**/web/cms-nursing-regulatory/shards/AZ-0.json?*",lambda r:r.fulfill(status=200,body="{}"))
+            pg.goto(BASE+"#commercial?context=nursing-systems&state=AZ&topic=sprinkler")
+            pg.reload()
+            expect(main.get_by_text("The complete citation records could not be verified.",exact=False)).to_be_visible(timeout=45000)
+            expect(main.locator("tbody tr")).to_have_count(0)
+            expect(main.get_by_role("button",name="Export matching evidence",exact=True)).to_have_count(0)
+            expect(result).to_have_count(0)
+            receipt.update(complete_rows=len(hits),facilities=len(facilities),saved_comparison=True,damaged_shard_withheld=True)
+        assert not errors,errors
+        return receipt
+    finally:
+        ctx.close()
+
+
 def entry(browser,query):
     for attempt in range(30 if args.live else 1):
         ctx=browser.new_context(viewport={"width":1440,"height":900});page=ctx.new_page()
@@ -626,6 +746,7 @@ try:
         entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
         widths=(390,768,1024,1440,1920,2560,3440)
         layout_checks=[]
+        system_checks=[]
         commercial_criterion_checks=[]
         dossier_skip_checks=[]
 
@@ -2755,6 +2876,7 @@ try:
                 criterion_case["history_and_unavailable_export"]=True
                 criterion_case["zero_result_jurisdiction_note"]=True
             commercial_criterion_checks.append(criterion_case)
+            system_checks.append(check_system_research(b,width,regroot,regmanifest))
             page.goto(BASE+"#evidence?topic=compliance-research");ready("evidence")
             assert page.get_by_role("heading",name="VA emergency department reporting coverage (OP-22)",exact=True).count()==1
             page.goto(BASE+"#evidence");ready("evidence")
@@ -5773,7 +5895,7 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"system_checks":system_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
     if mount:mount.cleanup()
