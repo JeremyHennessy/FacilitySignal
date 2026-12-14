@@ -9,7 +9,7 @@ on:
       - tests/test_snf_expense_projection.py
   push:
     branches: [main]
-    paths: [research/snf_expense_projection_20261214.json]
+    paths: [.github/workflows/snf-expense-projection.yml]
 permissions:
   contents: read
 concurrency:
@@ -32,7 +32,7 @@ jobs:
           python -m unittest discover -s tests -p test_snf_expense_projection.py
   evaluate:
     needs: test
-    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && github.event.before == '47237054c35733bf25edb3c3480700cd849dd57f'
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && github.event.before == '7867f87d2e3d6c92b2efed6003cdb90c1b895c68'
     environment: azure-production
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -53,6 +53,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain)"
+          test "$(sha256sum research/snf_expense_projection_20261214.json | cut -d" " -f1)" = 8378a16cfeec544ffa81229a82c54e79b70368e9d572183642c5963a965b26d7
       - name: Check original statement fields without publishing or writing to storage
         env:
           AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
