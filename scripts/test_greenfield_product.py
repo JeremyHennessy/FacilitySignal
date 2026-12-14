@@ -153,6 +153,10 @@ def verify_hospital_notice_journey(browser,width):
             "narrow_pointer_source_visible":width==390,"mixed_provider_export_checked":mixed_exact}
 
 
+def exact_hpt_action_href(state,row,edition):
+    return "#hpt-enforcement?"+urlencode({"state":state,"case":row[2],"ordinal":row[0],"edition":edition})
+
+
 def check_hospital_hpt_brief(rows,state,ccn):
     """Parse exact published action rows independently of the browser brief."""
     folder=ROOT/"web/cms-hpt-enforcement"
@@ -202,7 +206,8 @@ def check_hospital_hpt_brief(rows,state,ccn):
     if records is not None and valid_dates:
         latest=next(x for x in actual if x["metric"]==latest_label)
         assert latest["source_reference"]==f"source_ordinal:{valid_dates[0][0]};case_id:{valid_dates[0][2]}"
-        assert latest["facilitysignal_url"].endswith("#hpt-enforcement?"+urlencode({"state":state,"case":valid_dates[0][2]}))
+        expected_href=exact_hpt_action_href(state,valid_dates[0],manifest["source"]["source_sha256"])
+        assert latest["facilitysignal_url"].endswith(expected_href),(state,ccn,latest["facilitysignal_url"],expected_href)
     return expected
 
 def verified_revalidated_asset(response,url,expected,*,warm,cold_verified,cdp,events,extras):
@@ -646,6 +651,28 @@ try:
         cmp_refs=[(row,j+1,ref) for row in cmp_rows for j,ref in enumerate(row[4])]
         assert len(cmp_rows)==28 and len(cmp_refs)==29 and sum(bool(x[2][2]) for x in cmp_refs)==17 and sum(x[2][3] is not None for x in cmp_refs)==1
         cmp_candidate=next(x[2][3] for x in cmp_refs if x[2][3] is not None)
+        # Independently derive all exact HPT pointers from already hash-checked source shards.
+        hpt_exact_edition=hptmanifest["source"]["source_sha256"]
+        hpt_by_ordinal={r[0]:(st,r) for st,rows0 in hptstates.items() for r in rows0}
+        assert len(hpt_by_ordinal)==13355
+        def exact_hpt(st,r):
+            return exact_hpt_action_href(st,r,hpt_exact_edition)
+        cmp_exact={}
+        for raw,j,ref in cmp_refs:
+            if not ref[2]:continue
+            assert len(ref[2])==1
+            o=ref[2][0];st,row0=hpt_by_ordinal[o]
+            assert row0[9]=="CMP Notice" and row0[10]==ref[0] and row0[11] in {"both_same","mdy_only"}
+            assert " ".join(row0[3].split()).casefold()==" ".join(raw[1].split()).casefold()
+            cmp_exact[o]=exact_hpt(st,row0)
+        assert len(cmp_exact)==17 and hpt_by_ordinal[5753][0]=="TX" and hpt_by_ordinal[5753][1][2]=="25"
+        hpt_brief_action=next(r for r in hptstates["AL"] if r[0]==9158)
+        hpt_brief_case=[r for r in hptstates["AL"] if r[2]==hpt_brief_action[2]]
+        assert [r[0] for r in hpt_brief_case]==[2806,5498,9158]
+        assert hpt_brief_action[2]=="6938" and hpt_brief_action[10]=="2026-06-23"
+        assert hpt_brief_action[13]==[["hospital","AL","014014"]]
+        hpt_brief_exact=exact_hpt("AL",hpt_brief_action)
+        hpt_exact_checks=[]
 
         extroot=ROOT/"web/cms-qcor-extension"
         extraw=(extroot/"manifest.json").read_bytes()
@@ -1890,9 +1917,13 @@ try:
                                 capture("hospital-price-transparency-evidence-brief")
                                 evidence=hpt_region.get_by_role("link",name="Open source_ordinal:6806;case_id:1388",exact=True)
                                 evidence.focus();page.keyboard.press("Enter");ready("hpt-enforcement")
-                                assert page.url.endswith("#hpt-enforcement?state=AL&case=1388")
+                                exact_row=next(r for r in hptstates["AL"] if r[0]==6806)
+                                assert exact_row[2]=="1388" and exact_row[13]==[["hospital","AL","010138"]]
+                                assert page.url==BASE+exact_hpt("AL",exact_row)
                                 page.locator('#hpt-enforcement-history[data-ready="true"]').wait_for()
-                                expect(page.locator("#hpt-enforcement-results").get_by_text("6806",exact=True)).to_be_visible()
+                                focused_rows=page.locator("#hpt-enforcement-results tbody tr")
+                                expect(focused_rows).to_have_count(1)
+                                expect(focused_rows.locator("td").first).to_have_text("6806")
                                 page.go_back();ready("hospital-brief");assert page.url==brief_url
                             elif hpt_ccn=="010079":
                                 assert expected["Most recent qualified historical action date"]==("date_not_reported","")
@@ -3672,6 +3703,29 @@ try:
                 assert row["reported_hospital_label"]==raw[1] and row["effective_date"]==raw[2] and int(row["under_review_marker"])==raw[3]
                 assert row["action_date"]==ref[0] and row["reference_state"]==ref[1] and json.loads(row["hpt_action_candidate_ordinals"])==ref[2] and json.loads(row["indirect_directory_candidate"])==ref[3]
             cd.scroll_into_view_if_needed();capture("cmp-notice-lookup")
+            action_links=cd.locator("td:nth-child(8) a")
+            expect(action_links).to_have_count(17)
+            assert dict(zip(action_links.all_text_contents(),action_links.evaluate_all("(xs)=>xs.map(a=>a.getAttribute('href'))")))=={"Action row "+str(o):href for o,href in cmp_exact.items()}
+            notice_action=cd.get_by_role("link",name="Action row 5753",exact=True)
+            if width==390:
+                notice_action.scroll_into_view_if_needed()
+                expect(notice_action).to_be_in_viewport(ratio=0.7)
+                assert notice_action.evaluate("a=>a.closest('.table-scroll').scrollLeft")>0
+                capture("cmp-notice-exact-mobile-link")
+            notice_action.press("Enter");ready("hpt-enforcement")
+            hpt_exact_result=page.locator("#hpt-enforcement-results")
+            exact_result_rows=hpt_exact_result.locator("tbody tr")
+            expect(exact_result_rows).to_have_count(1)
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("5753")
+            expect(exact_result_rows.locator("td").nth(8)).to_have_text("2023-04-19")
+            expect(hpt_exact_result.get_by_text("CMS action row 5753 · CMP Notice",exact=True)).to_be_visible()
+            expect(hpt_exact_result.get_by_text("Qualified action date: 2023-04-19",exact=True)).to_be_visible()
+            page.evaluate("history.back()")
+            expect(notice_action).to_have_attribute("href",cmp_exact[5753])
+            page.evaluate("history.forward()")
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("5753")
+            page.evaluate("history.back()")
+            expect(notice_action).to_be_visible()
             cmp.locator('select[name=cmp_link]').select_option("none")
             cmp.get_by_role("button",name="Apply notice filters").click()
             assert cd.locator("tbody tr").count()==12
@@ -3693,6 +3747,48 @@ try:
             assert page.locator("#cmp-notice-results").count()==0
             page.unroute(pattern)
             cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True})
+            # A source pointer from the actual dated hospital brief selects just its historical row.
+            brief_hash="#hospital-brief?"+urlencode({"source":"hospital","state":"AL","ccn":"014014"})
+            page.goto(BASE+brief_hash);ready("hospital-brief")
+            hpt_brief_pointer=page.get_by_role("row",name="Most recent qualified historical action date",exact=False).get_by_role("link")
+            expect(hpt_brief_pointer).to_have_attribute("href",hpt_brief_exact)
+            hpt_brief_pointer.press("Enter");ready("hpt-enforcement")
+            expect(exact_result_rows).to_have_count(1)
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("9158")
+            expect(exact_result_rows.locator("td").nth(8)).to_have_text("2026-06-23")
+            with page.expect_download() as dl:hpt_exact_result.get_by_role("button",name="Export matching enforcement actions").click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as fh:exact_csv=list(csv.DictReader(fh))
+            assert len(exact_csv)==1 and exact_csv[0]["source_id"]=="FS-169" and exact_csv[0]["source_sha256"]==hpt_exact_edition
+            assert [exact_csv[0][k] for k in hptmanifest["source"]["fields"][:-1]]==[csv_value(v) for v in hpt_brief_action[:-1]]
+            assert json.loads(exact_csv[0]["directory_candidates"])==hpt_brief_action[-1]
+            hpt_exact_result.scroll_into_view_if_needed()
+            expect(hpt_exact_result.get_by_text("CMS action row 9158 · Closure Notice",exact=True)).to_be_in_viewport(ratio=0.95)
+            expect(hpt_exact_result.get_by_text("Qualified action date: 2026-06-23",exact=True)).to_be_in_viewport(ratio=0.95)
+            capture("hpt-exact-action")
+            page.reload();ready("hpt-enforcement")
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("9158")
+            page.get_by_role("link",name="View all actions for this investigation").click()
+            expect(exact_result_rows).to_have_count(3)
+            assert exact_result_rows.locator("td:first-child").all_text_contents()==[str(r[0]) for r in hpt_brief_case]
+            assert hpt_exact_result.get_by_text("Qualified action date: 2026-06-23",exact=True).count()==0
+            undated_action=next(r for r in hpt_brief_case if r[0]==2806)
+            assert undated_action[7:12]==["Warning Notice","2/4/2026","Warning Notice",None,"ambiguous"]
+            page.goto(BASE+exact_hpt("AL",undated_action));ready("hpt-enforcement")
+            expect(exact_result_rows).to_have_count(1)
+            expect(hpt_exact_result.get_by_text("CMS action row 2806 · Warning Notice",exact=True)).to_be_visible()
+            expect(hpt_exact_result.get_by_text("No qualified action date. Reported: 2/4/2026",exact=True)).to_be_visible()
+            expect(exact_result_rows.locator("td").nth(8)).to_have_text("Not normalized")
+            page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":"AL","ccn":"014014","timeline_source":"hpt-enforcement"}));ready("facility")
+            expect(page.locator("#hospital-timeline-results a[href='"+hpt_brief_exact+"']")).to_be_visible()
+            wrong_links=(hpt_brief_exact.replace("case=6938","case=6937"),hpt_brief_exact.replace(hpt_exact_edition,"0"*64),hpt_brief_exact+"&ordinal=9158")
+            for href in wrong_links:
+                page.goto(BASE+href)
+                expect(page.get_by_text("No broader lookup was substituted.",exact=False)).to_be_visible()
+                assert exact_result_rows.count()==0
+                assert page.get_by_role("button",name="Export matching enforcement actions").count()==0
+            hpt_exact_checks.append({"width":width,"notice_exact_links":17,"notice_original_no_match":12,"notice_history_roundtrip":True,
+                                     "brief_exact_row":9158,"exact_csv_rows":1,"unchanged_broad_case_count":3,
+                                     "timeline_exact_link":True,"wrong_link_no_broad_fallback":len(wrong_links)})
             # Ten source-specific QCOR namespaces; no fabricated state or tag detail.
             for sid,(ecc,esh,erec) in extfixtures.items():
                 esrc=extmanifest["sources"][sid]
@@ -4955,6 +5051,6 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"hpt_exact_checks":hpt_exact_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
