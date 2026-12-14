@@ -1833,5 +1833,114 @@
     "legacy_retirement_approved": false,
     "complete_migration": false,
     "detail_register": "research/product_capability_register_20261201.json#commercial_and_financial_public_delivery_20261214"
+  },
+  "nursing_infrastructure_research_20261214": {
+    "verified": "2026-12-14 17:37 UTC",
+    "actual": {
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "observed_utc": "2026-12-14 17:37 UTC",
+      "release": "eee04f860db5bf385b8f6dc904c9cea84d56ae26",
+      "tree": "347524f24d0c19097d63d6cac1afe88262cb9ae1",
+      "prior": "dee5c117ad4c8c0654252ff8f998e9355097e7e3",
+      "pr": 678,
+      "qualified_head": "889e1b22033ee9e70be0c10a90ff60d39f8f6388",
+      "production": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+      "example": "https://jeremyhennessy.github.io/FacilitySignal/product/#commercial?context=nursing-systems&state=AZ&topic=sprinkler",
+      "manual": "Chrome on the ordinary URL. Arizona automatic sprinklers checked 140 records and found 90 historical citation rows across 65 provider records. Verified page two. Filtered Arizona heating and ventilation by CCN 035070, opened March 28, 2024 K0521 at Casas Adobes and returned via facility regulatory history to the same search.",
+      "review": "Inspected all sixteen live systems captures, all 23 changed product pairs versus preparation and all 30 changed legacy pairs versus the accepted financial release. No missing legacy views or unexplained layout change. All systems and 42 SNF captures match restored. Independent Chrome verified AZ sprinklers, page two and the exact Casas Adobes K0521 return.",
+      "independent_mirror": "Rehearsal 49323794036 passed on the deployed revision. Matched 15 asset hashes on ordinary and UTM warm paths and 264 legacy checks via job logs. Full rehearsal ZIP retrieval failed. Reviewed the guarded live archive independently.",
+      "source_scope": {
+        "states": 53,
+        "tags": 20,
+        "topics": 8,
+        "scope": {
+          "rows": 62315,
+          "providers": 12839,
+          "first": "2017-01-09",
+          "last": "2026-09-17"
+        },
+        "verifiedExportPositions": 62315
+      },
+      "edition": "2026-10-28",
+      "new_source_observations": 0,
+      "uses": "Historical CMS tags, filters, exact findings, dated follow-up, comparison, portfolio and CSV. No current compliance, purchasing or installation inference.",
+      "guard": 49323793967,
+      "prepare_job": 151774286227,
+      "deploy_job": 151798393621,
+      "live_job": 151833740743,
+      "first_live_job": 151801276649,
+      "first_live_evidence": 16783416617,
+      "first_live_evidence_sha256": "827fbd7cfcba7ca2cdb7d8c2d5e06803a9822432b4af7f3ef5ba4c8211a3acf9",
+      "first_live_result": "Time limit in legacy checks after 684 of 756 images. No repeated deployment.",
+      "artifacts": {
+        "restored": {
+          "run_id": 49315258849,
+          "id": 16773477045,
+          "sha256": "e6f94b457dc5a4d32bdc930256821fe036f012b556c6438d4baa601d2d44e9fc"
+        },
+        "checkout": {
+          "run_id": 49315258860,
+          "id": 16772276517,
+          "sha256": "9bff7fbad143200c4677a8726cd07723f97391010bdb6ba3a5354204ee33ba7f"
+        },
+        "prep": {
+          "run_id": 49323793967,
+          "id": 16776542676,
+          "sha256": "d0098317947eaeef375e539090843164b12957487ecdc54aec32ef0eb0b60216"
+        },
+        "pages": {
+          "run_id": 49323793967,
+          "id": 16777811358,
+          "sha256": "7416d114df64ef812dbf9fccc85f18f930cc734926a6f3c8caf431c0847256fe"
+        },
+        "live": {
+          "run_id": 49323793967,
+          "id": 16787964045,
+          "sha256": "8130a162f939b507a3632b02d888f5b691856c848be505d601e59c93c472c5f3"
+        }
+      },
+      "sealed_tar_sha256": "3a2e6046b46987ffb07a0b2a1b1c9a653bcc0cf1c7fc425f95ac0790840fe651",
+      "runtime_files": 3763,
+      "product_assets": {
+        "client.css": "bdac91da2e1457f36ea904a0eac0b5496e556c9a09c8a2d9d1cb7e5245a50b40",
+        "index.html": "db63121840134031ee19ba79e3278a1c210072126a38fa92978c1e2bb5f5accf",
+        "product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+        "product.js": "45ff9df90d71aca6a69e5bfd8580a2e2f88056a2dac891dec12534db91af3fcc"
+      },
+      "runtime_manifest_sha256": "89d99d059b7440369fadfbba8c0bc72ba001e1de5b374c11ad2b8cf6ee6ef328",
+      "marker_sha256": "53194f246f08d4f72e32ab6829668c1813bff733a13dca7c851f91f541641ac2",
+      "regulatory_packs": 25,
+      "regulatory_observations": 4526547,
+      "source_overlap": true,
+      "live_layouts": 3519,
+      "prepared_layouts": 3522,
+      "regulatory_checks": 91,
+      "legacy_screens": 264,
+      "product_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "legacy_widths": [
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "ordinary_and_chatgpt_utm_warm": true,
+      "financial_projection": {
+        "decision_sha256": "9a080f4de0bccb0409562885631ca7445d8e076b74d37e8ff358b300e111816c",
+        "not_reported": 3405,
+        "projection_sha256": "ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016",
+        "receipt_sha256": "b05a98bcfe47c88d8823063ec5811f293b244d5f6967b4dd6214851812604e9b",
+        "reported_usd": 10003,
+        "reports": 13408
+      }
+    },
+    "remaining": "Other original fields, industry workflows, exports and historical route parity remain open. Preserve the recovery application."
   }
 }
