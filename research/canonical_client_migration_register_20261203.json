@@ -2753,7 +2753,22 @@
     "repair_pr_qualification_workflow": 49474566620,
     "repair_main_commit": "f1a87011919695bf466525634fa348187cb2e251",
     "repair_main_guarded_run": 49474876222,
-    "nursing_f880_reconciled_head": "37737edd3274a3e603d0433420d0a3e4065519c6"
+    "nursing_f880_reconciled_head": "37737edd3274a3e603d0433420d0a3e4065519c6",
+    "nursing_f880_candidate_browser": {
+      "head": "37737edd3274a3e603d0433420d0a3e4065519c6",
+      "run": 49474931032,
+      "ci": 49474931052,
+      "artifact": 16849974762,
+      "artifact_sha256": "7ee9c12c9dc9525055f4cd44d12c89f168b3d3db44a1cec609536bfaaac4132e",
+      "report_sha256": "c0be43c3855cb1bb9934246c2a18be6b26d17471fd45bbb35aec1128fa3d5786",
+      "layouts": 3587,
+      "regulatory_checks": 91,
+      "inspected_widths": [
+        390,
+        1440
+      ],
+      "live": false
+    }
   },
   "water_city_search_return_20261215": {
     "pr": 706,
