@@ -3230,5 +3230,103 @@
       "verification": "Exact independent nonoverlapping three-way renderer composition, 15 water and one organization hunk; JS syntax, 18 refusal tests, Python syntax. Exact combined CI and public acceptance remain mandatory.",
       "purpose": "One coordinated candidate with unchanged source and Azure scope; source PRs are preserved evidence and must not merge in parallel."
     }
+  },
+  "water_permits_and_private_measurements_20261215": {
+    "observed_utc": "2026-12-15T12:25:00Z",
+    "accepted": "f0b7a14c2d797d8738d255d5b27c7ed456effebe",
+    "current_guard": {
+      "source": "47c580c5ba1c5c46980a2ef1a9365ee664cde62c",
+      "run": 49533492289,
+      "observed": "preparing"
+    },
+    "candidate": {
+      "pr": 712,
+      "head": "60be40b39925bcad4e332d67a0675ecae1519b1c",
+      "run": 49538842515,
+      "live_accepted": false,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "water_edition": "2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc",
+      "national_summary": "3c36e722b0044f8609b0ee70417cbdad62154916f27c7f0f649aa42c89d242c1",
+      "captures": {
+        "16878258396": "70fd0ba5013c019d21d9246db5fcaacbdfafb989a95d8e19028f8e8d2250d08f",
+        "16878303006": "877164909f1e4962492c64b556e6ed922f2c5a9420e9603f23914224be9ccfa2"
+      },
+      "city": {
+        "property_rows": 22029,
+        "site_associations": 25069,
+        "measurements": 18152,
+        "building_confirmations": 216,
+        "distinct_lots": 215,
+        "permits": 7261,
+        "filing_numbers": 3521,
+        "plumbing_rows": 1225,
+        "plumbing_filing_numbers": 608,
+        "plumbing_pairs": 115
+      },
+      "national": {
+        "medical_service_area_systems": 2435,
+        "unresolved_keys": 11,
+        "prime_awards": 4486,
+        "in_selected_industries": 511
+      }
+    },
+    "private_qualification": [
+      {
+        "pr": 701,
+        "source": "FS-195",
+        "run": 49425565254,
+        "head": "85baf990e548041f42615eb2948a6e8a5ea9f746",
+        "reports": 3106,
+        "mention_legionella": 937,
+        "public": false
+      },
+      {
+        "pr": 713,
+        "source": "FS-184",
+        "run": 49536488111,
+        "head": "15010f34efb5b5ac37fe33766d7df9669cc46f31",
+        "observations": 224713,
+        "policy": "research/nyc_distribution_history_20261215.json",
+        "public": false
+      }
+    ],
+    "edition_review": {
+      "run": 49538294192,
+      "check": "9ca92884f88b64f73088b887692355f1da3450f75f0cb0c9c31f991cae8bd2a3",
+      "sources": 14,
+      "changes": {
+        "FS-185": {
+          "affected_keys": 1,
+          "current_rows": 578,
+          "currently_only": 1,
+          "previously_only": 1,
+          "prior_rows": 578,
+          "unchanged": 577
+        },
+        "FS-193": {
+          "affected_keys": 0,
+          "current_rows": 2344,
+          "currently_only": 0,
+          "previously_only": 0,
+          "prior_rows": 2344,
+          "unchanged": 2344
+        }
+      },
+      "reconciliation_run": 49538949006,
+      "matched_industrial_permit_keys": 578,
+      "changed_fields": {
+        "status": 1
+      },
+      "changed_public_rows": 0,
+      "weekly_candidate": "aaa03f3fd33c2c5ebadb3c49bc7a02c4e7b6dae0"
+    }
   }
 }
