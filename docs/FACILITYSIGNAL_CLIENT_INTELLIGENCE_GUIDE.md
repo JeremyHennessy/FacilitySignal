@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-15 14:56 UTC — Serving vs. full acceptance
+
+Exact #712 is being served. Direct Chrome exports verified one city water measurement and VA/Texas market counts, with missing fields and scope limits intact. Preserve the release lock through complete hosted acceptance; the rolling register distinguishes prepared, served, verified sample workflow, and full acceptance. #714 remains a draft and now has a pinned full-browser restore using only the exact public Pages archive; it does not publish or modify data.
+
 ## 2026-12-15 13:52 UTC — Current accepted public and private delivery boundaries
 
 [#711 verification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49533492289/attempts/2) accepted the exact public tower workflow at seven widths and the legacy compatibility checks. The [#713 private archive readback](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49553310454) independently verified 224,713 historical distribution measurements with no facility attribution or public migration. #712 is the next coordinated public integration; #714 is separately browser-qualified in checkout only. See the [rolling register](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for immutable receipts and current boundaries.
