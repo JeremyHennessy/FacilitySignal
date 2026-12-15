@@ -1,0 +1,65 @@
+{
+  "observed_utc": "2026-12-15T08:54:23.761Z",
+  "pr": 707,
+  "head": "165932525bcf10d3dd96ef6a35b2e3983db308f3",
+  "stage": "CANDIDATE_FIXTURE_AND_REAL_SOURCE_REPLAY_PASS_NOT_DEPLOYED",
+  "ci": {
+    "standard": 49496855733,
+    "standard_result": "success",
+    "fixture_run": 49496855729,
+    "water_artifact": 16858750282,
+    "rehash": "76da318d3236daa39d7614f179ea37cbd6f76ec8576bc5cf3c39b5cffa73a4e9",
+    "water_browser_widths": [
+      390,
+      1440
+    ],
+    "utm_warm": true,
+    "reject_verified": true,
+    "report_sha256": "3c44c2593d660c988502d936e7b2f69be9cde37d6a70ca4161381d8dc5951d3e",
+    "screenshots_inspected": {
+      "390": "23b5b38dd65eb3b8082286083363cc04f4889a0cce8907f7b258c09311884c3b",
+      "1440": "3628a15b8bcafcd33b7da78e5a21e0ae3a2b4c277524eb5ef22eb39ae84ece84"
+    }
+  },
+  "real_source_replay": {
+    "public_pages_artifact": 16850556586,
+    "archive_sha256": "5f24d8001ab2e97c28b47fea443f7dcd4fdaa84d9ca55415d484bc9c36fceaf6",
+    "projection_sha256": "2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc",
+    "renderer_sha256": "2ab1368029f05fc056f607ea832c35e4187eb8d4d24b15854644e8c783fac205",
+    "dataset_ids": {
+      "FS-094": "y4fw-iqfr",
+      "FS-095": "f9wb-g8mb"
+    },
+    "exact_unchanged_csv_rows": {
+      "FS-094": 93,
+      "FS-095": 2492
+    },
+    "wrong_property_refusals": 2585,
+    "explicit_or_implicit_returns": 5170,
+    "kind": "Exact code readback and model/view-construction replay; not real-data browser or hosted acceptance."
+  },
+  "release_recovery": {
+    "pr": 708,
+    "head": "4a99561cb38bb162cc2df61870ad4a82e6d4b443",
+    "run": 49496740710,
+    "status": "in_progress",
+    "conclusion": null,
+    "last_full_acceptance": "f1a87011919695bf466525634fa348187cb2e251"
+  },
+  "weekly_refresh": {
+    "run": 49500475059,
+    "qualified_nppes_week": "2026-12-07/2026-12-13",
+    "organizations": 7125,
+    "taxonomy_observations": 12169,
+    "private_archive_restore": "passed",
+    "not_applied_to_monthly": true,
+    "public_release": false,
+    "monthly": "December 14 metadata detected only",
+    "care_compare_requests": 0,
+    "retained_dialysis_publisher_http": 403,
+    "retained_denial_source_run": 46542759980,
+    "national_pointer_unchanged": true,
+    "public_packs_unchanged": true,
+    "workflow_result": "Incomplete CMS branch remained failed; independent registry candidate was retained."
+  }
+}
