@@ -1,0 +1,39 @@
+{
+  "revision": "708779040ae26f3f3af8259c96059b33f3583bbb",
+  "deploy_run": 49458603070,
+  "hosted_job": 152268535245,
+  "completed_utc": "2026-12-15T05:09:32Z",
+  "qualify": "success",
+  "prepare": "success",
+  "deploy": "success",
+  "hosted": "success",
+  "live_artifact": {
+    "id": 16846710580,
+    "sha256": "a3a866211aefd1793fc21ffd9b0af9f58f0d984843176fc75285b2cd97c8e636",
+    "report_sha256": "b0529781d655390a78ebe36ccffebf3e7201209552cd2b22d775548515ca67cb"
+  },
+  "widths": [
+    390,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3440
+  ],
+  "layout_checks": 3687,
+  "regulatory_checks": 91,
+  "legacy_screens": 264,
+  "admitted_links": 17,
+  "unmatched_explicit": 12,
+  "visual_review": [
+    390,
+    1440
+  ],
+  "ordinary": {
+    "notice": "4.1",
+    "action": "TX/25/5753",
+    "back_and_forward": true
+  },
+  "scope": "Exact historical reported name and action-date associations only; no claim of case identity, property identity or current compliance."
+}

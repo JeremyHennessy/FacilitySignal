@@ -4,7 +4,7 @@
   "canonical": "/FacilitySignal/product/",
   "visual_baseline": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
   "candidate": "5581166310403ada8b80a63089cae74afc67fac2",
-  "status": "OPEN_SCOPED_FIRST_SLICE_LIVE_ACCEPTED",
+  "status": "OPEN_MULTIPLE_SCOPED_LIVE_RELEASES_ACCEPTED",
   "legacy_retirement_allowed": false,
   "portfolio_storage_key": "facilitysignal.public.portfolio.v1",
   "note": "Initial route inventory from actual root router. Equivalents are proposed, not full query, data or capability parity. Preserve original detailed source/field registers, all old paths and bookmarks until verified. First canonical slice actual acceptance is scoped; route/query/export parity remains open. Preserve legacy viewport discrepancy as open.",
@@ -826,8 +826,8 @@
       "gap": "Every aggregate and delivered source population"
     }
   ],
-  "deployed_commit": "8ccdf808f8cd33e3f985ccca18af16d0050fc501",
-  "live_acceptance_receipt": "research/home_survey_registry_actual_acceptance_20261210.json",
+  "deployed_commit": "708779040ae26f3f3af8259c96059b33f3583bbb",
+  "live_acceptance_receipt": "research/guarded_cms_notice_action_live_20261215.json",
   "latest_scoped_nursing_brief_release_20261209": {
     "as_of": "2026-12-09",
     "overall": "OPEN",
@@ -2444,7 +2444,7 @@
     "notes": "Exact period and document keys. All 13,408 overall trial balances match. Gross charges differ from collections. No attribution to an incident or underlying physical asset. Private evidence and proposed projection are separate from live release."
   },
   "guarded_release_reconciliation_20261215": {
-    "as_of": "2026-12-15T03:53:43.498Z",
+    "as_of": "2026-12-15T05:22:23.768Z",
     "prior_full_hosted_acceptance": {
       "sha": "b17a1c2ce8e0f9c3e1ba5e61c11aca8bc53d6fc4",
       "run": 49388721498,
@@ -2480,7 +2480,7 @@
       "merged_sha": "bdf64dbdacd8e326f9d91931696cd3c1ba7d96c9",
       "guard_run": 49442035599
     },
-    "next_write_condition": "Preserve exact main during the CMS notice-to-action guarded release; accept only after exact restored and hosted verification.",
+    "next_write_condition": "The CMS live lock closed. Preserve the historical evidence and run the next exact candidate through all existing gates; #703 requires its corrected checkout and evidence before promotion.",
     "acceptance": {
       "status": "LIVE_ACCEPTED_SCOPED",
       "validated_utc": "2026-12-15T01:28:33Z",
@@ -2518,7 +2518,7 @@
     "following_candidate": {
       "pr": 702,
       "head": "6d3d96918cb64241c350696393cb43cb77e241ee",
-      "status": "DEPLOYED_EXACT_ORDINARY_ROUTE_PASS_FULL_HOSTED_GATE_PENDING",
+      "status": "LIVE_ACCEPTED",
       "browser_run": 49446026300,
       "verification_run": 49446026183,
       "restored_candidate_by_allowlist": "SKIPPED",
@@ -2579,6 +2579,45 @@
           "renderer_asset_stamp": "1fbaf8e7688c2187"
         },
         "limit": "Full live product and legacy job open; do not advance main."
+      },
+      "hosted_acceptance": {
+        "revision": "708779040ae26f3f3af8259c96059b33f3583bbb",
+        "deploy_run": 49458603070,
+        "hosted_job": 152268535245,
+        "completed_utc": "2026-12-15T05:09:32Z",
+        "qualify": "success",
+        "prepare": "success",
+        "deploy": "success",
+        "hosted": "success",
+        "live_artifact": {
+          "id": 16846710580,
+          "sha256": "a3a866211aefd1793fc21ffd9b0af9f58f0d984843176fc75285b2cd97c8e636",
+          "report_sha256": "b0529781d655390a78ebe36ccffebf3e7201209552cd2b22d775548515ca67cb"
+        },
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "layout_checks": 3687,
+        "regulatory_checks": 91,
+        "legacy_screens": 264,
+        "admitted_links": 17,
+        "unmatched_explicit": 12,
+        "visual_review": [
+          390,
+          1440
+        ],
+        "ordinary": {
+          "notice": "4.1",
+          "action": "TX/25/5753",
+          "back_and_forward": true
+        },
+        "scope": "Exact historical reported name and action-date associations only; no claim of case identity, property identity or current compliance."
       }
     },
     "woodhull_production_observation": {
