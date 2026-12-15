@@ -135,3 +135,11 @@
 @media(max-width:550px){
  #hospital-earlier-water-rows th,#hospital-earlier-water-rows td{padding:8px 5px}
 }
+
+/* Keep both property columns visible in the same phone-width comparison. */
+@media(max-width:650px){
+ #water-compare{min-width:0;max-width:100%}
+ #water-compare table{min-width:0;table-layout:fixed}
+ #water-compare th,#water-compare td{padding:8px 5px;white-space:normal;overflow-wrap:anywhere;font-size:.8rem}
+ #water-compare th:first-child{width:34%}
+}

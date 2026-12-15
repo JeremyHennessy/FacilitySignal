@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode
 
 from playwright.sync_api import sync_playwright,expect
 from build_combined import require
@@ -40,7 +40,7 @@ def fixture(root):
                     bbl='100010000'+str(i),boro='Manhattan',address='1 Test Street',zipcode='10010')
         k = w.property_key(site,'FS-182')
         rows.append(dict(site=site,property_key=k,address_candidates=[]))
-        properties[k] = dict(records={id:[dict(source_row='record-'+str(i),bin=site['bin'],bbl=site['bbl'],
+        properties[k] = dict(records={id:[dict(source_row='record~'+str(i),bin=site['bin'],bbl=site['bbl'],
             borough='MANHATTAN',block='10',lot=str(i),system_id='0000000001',activeequipment='0',
             violation_code='CODE',sampledates=', '.join(['01/01/2026']*40),inspection_date='2026-01-01T00:00:00.000')]
             for id in projection.HEADERS if id!='FS-184'})
@@ -67,6 +67,17 @@ def verify_browser(browser,base,width,utm,data,pin,out):
     page.on('pageerror',lambda error:errors.append(str(error)))
     def find(role,name):
         return page.get_by_role(role,name=name,exact=True)
+    def publisher_link(card,code):
+        link=card.get_by_role('link',name='Open current NYC Open Data dataset',exact=True)
+        official={'FS-094':'https://data.cityofnewyork.us/City-Government/NYC-Cooling-Tower-Registrations/y4fw-iqfr',
+                  'FS-095':'https://data.cityofnewyork.us/Health/NYC-Cooling-Tower-System-Inspection-Results/f9wb-g8mb/data'}
+        if pin==gate.DIGEST:
+            expect(link).to_have_attribute('href',official[code])
+            expect(link).to_have_attribute('target','_blank')
+            expect(link).to_have_attribute('rel','noopener noreferrer')
+            expect(card.get_by_text('The publisher dataset may have changed since this retained edition.',exact=False)).to_be_visible()
+        else:
+            expect(link).to_have_count(0)
     def capture(name,loc):
         loc.first.wait_for()
         require(page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),'water viewport overflow '+name)
@@ -92,10 +103,13 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                 'site export population')
         anchor = sites.locator('tbody tr').first.locator('a')
         href = anchor.get_attribute('href')
+        selected_scope = parse_qs(page.evaluate('location.hash').partition('?')[2])
+        opened = parse_qs(href.partition('?')[2])
+        require(parse_qs(opened['back'][0]) == {'family':['FS-094']},'exact site search return bookmark')
         anchor.click()
         details = page.locator('#water-property-records')
         expect(details).to_be_visible()
-        record = next(s for s in valid if href.endswith('site='+s[0]))
+        record = next(s for s in valid if opened['site']==[s[0]])
         group = data['properties'][record[-2]]
         capture('dates',details)
         page.reload(wait_until='domcontentloaded')
@@ -103,12 +117,81 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         exported = finance.download(page,'Export building records CSV')
         require([r[0] for r in group['FS-094']]==[r['row'] for r in exported]
                 and all(r['building_lot']==record[-2] and r['evidence_sha256']==pin for r in exported),'tower rows')
+        record_link = details.locator('details[open]').get_by_role('link',name='Open exact source row '+exported[0]['row'],exact=True)
+        if not record_link.count():
+            # The on-screen order is by reported registration date, not publisher row order.
+            record_link = details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False)
+        exact_href = record_link.get_attribute('href')
+        exact_params = parse_qs(exact_href.partition('?')[2])
+        require(exact_params['pack']==[pin] and exact_params['site']==[record[0]] and exact_params['family']==['FS-094'],
+                'edition-bound exact city link')
+        detail_list_hash = page.evaluate('location.hash')
+        record_link.click()
+        exact_card = page.locator('#water-exact-record')
+        expect(exact_card).to_be_visible()
+        publisher_link(exact_card,'FS-094')
+        capture('exact-tower-row',exact_card.locator('h2'))
+        exact_csv = finance.download(page,'Export exact city record CSV')
+        require(exact_csv==[next(r for r in exported if r['row']==exact_params['record'][0])],'exact city CSV equals one unchanged source row')
+        page.reload(wait_until='domcontentloaded')
+        expect(exact_card).to_be_visible()
+        find('link','Return to building records').click()
+        expect(details).to_be_visible()
+        def same_scope(before,after):
+            name,_,query = before.partition('?')
+            new_name,_,new_query = after.partition('?')
+            return name==new_name and parse_qs(query,keep_blank_values=True)==parse_qs(new_query,keep_blank_values=True)
+        require(same_scope(detail_list_hash,page.evaluate('location.hash')),'return to exact building records')
+        # The initial filter may be implicit. Return must not convert that bookmark into an explicit choice.
+        if width in (390,1440):
+            visit(site=record[0])
+            expect(details).to_be_visible()
+            inferred_scope=page.evaluate('location.hash')
+            implicit=details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False)
+            implicit.click()
+            expect(exact_card).to_be_visible()
+            find('link','Return to building records').click()
+            expect(details).to_be_visible()
+            require(same_scope(inferred_scope,page.evaluate('location.hash')),'return without inventing a family filter')
+            page.goto(base+'product/'+utm+detail_list_hash,wait_until='domcontentloaded')
+            expect(details).to_be_visible()
+            details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False).click()
+            expect(exact_card).to_be_visible()
+            find('link','Return to building records').click()
+            expect(details).to_be_visible()
+        page.go_back()
+        expect(exact_card).to_be_visible()
+        page.go_forward()
+        expect(details).to_be_visible()
         second = next(s for s in data['sites'] if s[0]!=record[0])
+        for changes in ({'pack':'0'*64}, {'record':'record-not-in-edition'}, {'site':second[0]}, {'from_family':'FS-095'}):
+            bad = dict((key,exp[0]) for key,exp in exact_params.items())
+            bad.update(changes)
+            page.goto(base+'product/'+utm+'#commercial?'+urlencode(bad),wait_until='domcontentloaded')
+            expect(page.locator('main[data-ready=error]')).to_be_visible()
+            expect(exact_card).to_have_count(0)
+        page.goto(base+'product/'+utm+detail_list_hash,wait_until='domcontentloaded')
+        expect(details).to_be_visible()
         page.locator('select[name=other]').select_option(second[0])
         find('button','Compare sites').click()
         comparison = find('region','Property comparison')
         expect(comparison).to_contain_text(second[2])
+        if width <= 650:
+            compare_scroll = page.locator('#water-compare')
+            require(compare_scroll.evaluate("""el => {const third=el.querySelector('tbody tr td:nth-child(3)');
+                const r=third.getBoundingClientRect(), b=el.getBoundingClientRect();
+                return el.scrollWidth<=el.clientWidth+1 && r.left>=b.left && r.right<=b.right+1;
+            }"""),'compare both records at once without sideways scrolling')
+            capture('comparison-header',compare_scroll.locator('thead'))
         capture('comparison',comparison)
+        find('link','Return to city sites').click()
+        expect(sites.locator('tbody tr')).to_have_count(min(25,len(valid)))
+        expect(page.locator('select[name=family]')).to_have_value('FS-094')
+        require(parse_qs(page.evaluate('location.hash').partition('?')[2])==selected_scope,'return to same filter scope')
+        page.go_back()
+        expect(comparison).to_contain_text(second[2])
+        page.go_forward()
+        expect(page.locator('select[name=family]')).to_have_value('FS-094')
         if not utm:
             extra = ('FS-188','FS-189','FS-190','FS-191','FS-192','FS-193') if pin==gate.DIGEST else ()
             def expected_records(site,code):
@@ -123,6 +206,12 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                 if width in (390,1440):
                     selected = finance.download(page,'Export building records CSV')
                     require([r['row'] for r in selected]==[r[0] for r in expected_records(sample,code)],'city row identity')
+                    if code=='FS-095':
+                        details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False).click()
+                        expect(exact_card).to_be_visible()
+                        publisher_link(exact_card,'FS-095')
+                        find('link','Return to building records').click()
+                        expect(details).to_be_visible()
         find('link','Distribution results').click()
         samples = find('region','Distribution measurements')
         expect(samples).to_be_visible()
