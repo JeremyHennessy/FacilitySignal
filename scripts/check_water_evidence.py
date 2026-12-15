@@ -57,7 +57,22 @@ def fixture(root):
     shutil.copytree(gate.ROOT/'product',root/'product')
     js = root/'product/product.js'
     require(js.read_text().count(gate.DIGEST)==1,'one water pin')
-    js.write_text(js.read_text().replace(gate.DIGEST,pin))
+    from scripts.water_history_admission import rules
+    policy = rules()
+    dest = root/'web/water-history'
+    dest.mkdir()
+    city = policy['FS-184']['months']['2025-10']
+    month = dict(source='FS-184',dataset='bkwf-xfky',month='2025-10',version=1,
+                 columns=policy['FS-184']['fields'], rows=[
+                     ['sample-oct','2025-10-02T09:00:00.000',None,'Illustrative','Example','< 1',None,'Warning']])
+    reports = dict(onset=[['2000',4,2,1]],area=[['Example',4,2]],classification=[['confirmed',2]])
+    code = js.read_text().replace(gate.DIGEST,pin)
+    for name,body,digest in [('2025-10',month,city['sha256']),('reports',reports,policy['FS-195']['sha256'])]:
+        blob = w.encode(body)
+        (dest/(name+'.json')).write_bytes(blob)
+        require(code.count(digest)==1,'one history pin')
+        code = code.replace(digest,sha256(blob).hexdigest())
+    js.write_text(code.replace('",21054]', '",1]'))
     return w.decode(raw),pin
 
 
@@ -283,7 +298,7 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         page.locator('select[name=analyte]').select_option(param)
         find('button','Filter water results').click()
         expect(
-               page.get_by_role('heading',name='matching observations',exact=False)).to_be_visible()
+               page.get_by_role('heading',name='matching observation',exact=False)).to_be_visible()
         capture('supply',samples)
         if width in (390,1440):
             source = [row for row in data['distribution'] if row[4]==param]
@@ -361,6 +376,38 @@ def verify_browser(browser,base,width,utm,data,pin,out):
             page.goto(base+'product/'+utm+'#commercial?context=building-water&view=supply&sample_from=2026-09-03&sample_to=2026-09-01',wait_until='domcontentloaded')
             expect(page.locator('main[data-ready=error]')).to_contain_text('Invalid sample date range')
             visit(view='supply')
+        if width in finance.WIDTHS:
+            real = pin==gate.DIGEST
+            visit(view='supply')
+            page.locator('select[name=month]').select_option('2025-10')
+            find('button','Open month').click()
+            expect(page.get_by_text('21,054 matching observations' if real else '1 matching observation',exact=True)).to_be_visible()
+            capture('historical-supply',samples)
+            first = samples.locator('tbody tr').first.locator('a')
+            expected_id = parse_qs(first.get_attribute('href').partition('?')[2])['record'][0]
+            first.click()
+            expect(page.locator('#water-measurement')).to_contain_text(expected_id)
+            if not utm:
+                exact = finance.download(page,'Export exact measurement CSV')
+                require(len(exact)==1 and exact[0]['row']==expected_id and
+                        exact[0]['sampledatetime'].startswith('2025-10-'), 'exact historical observation')
+            find('link','Return to water results').click()
+            expect(page.locator('select[name=month]')).to_have_value('2025-10')
+            find('link','Outbreak reports').click()
+            reports = find('region','Outbreak report totals')
+            expect(reports.locator('tbody tr')).to_have_count(53 if real else 1)
+            capture('outbreaks',reports)
+            if not utm:
+                export = finance.download(page,'Export outbreak summary CSV')
+                require(len(export)==(53 if real else 1) and all('do not endorse' in r['disclaimer'] for r in export)
+                        and [sum(int(r[k]) for r in export) for k in ('Waterborne reports','Listing Legionella',
+                             'Listing Legionella in care settings')] == ([3106,937,374] if real else [4,2,1]), 'CDC annual export')
+            for basis, size in [('area',58),('classification',3)]:
+                page.locator('select[name=basis]').select_option(basis)
+                find('button','Show reports').click()
+                expect(reports.locator('tbody tr')).to_have_count(size if real else 1)
+            page.reload(wait_until='domcontentloaded')
+            expect(reports.locator('tbody tr')).to_have_count(3 if real else 1)
         find('link','Legionnaires’ disease rates').click()
         rates = find('region','Annual reported incidence')
         expect(rates.locator('tbody tr')).to_have_count(26)

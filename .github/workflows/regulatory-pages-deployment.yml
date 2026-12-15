@@ -12,6 +12,8 @@ on:
       - scripts/nursing_citation_admission.py
       - scripts/snf_expense_admission.py
       - scripts/water_admission.py
+      - scripts/water_history_admission.py
+      - research/water_history_projection_20261215.json
       - scripts/federal_context_admission.py
       - scripts/check_federal_context.py
       - tests/test_federal_context_admission.py
@@ -93,6 +95,8 @@ on:
       - scripts/nursing_citation_admission.py
       - scripts/snf_expense_admission.py
       - scripts/water_admission.py
+      - scripts/water_history_admission.py
+      - research/water_history_projection_20261215.json
       - scripts/federal_context_admission.py
       - scripts/check_federal_context.py
       - tests/test_federal_context_admission.py
@@ -245,7 +249,7 @@ jobs:
           fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
-          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --admit-water --admit-federal --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --admit-water --admit-federal --admit-history --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Browser qualification of the actual restored runtime
         run: |

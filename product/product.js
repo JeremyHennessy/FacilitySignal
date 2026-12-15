@@ -1891,7 +1891,7 @@ function waterCode(d,sid,rows){
 function waterExport(d,sid,rows,k="",oneRecord=false){
  const src=d.sources[sid],header=d.columns[sid];
  csv("FacilitySignal-"+sid+(oneRecord?"-exact-record.csv":"-records.csv"),[[...header,"source_dataset","source_updated_utc","building_lot","evidence_sha256","scope"],
-  ...rows.map(r=>[...r,src.dataset,src.rows_updated_utc,sid==="FS-189"?k.split("/")[1]:k,waterPin.sha,sid==="FS-184"?distributionBoundary:buildingScopes[sid]||waterBoundary])])
+  ...rows.map(r=>[...r,src.dataset,src.rows_updated_utc,sid==="FS-189"?k.split("/")[1]:k,d.measurementDigest||waterPin.sha,sid==="FS-184"?distributionBoundary:buildingScopes[sid]||waterBoundary])])
 }
 function waterSource(d,id){
  const {dataset,rows_updated_utc,finished}=d.sources[id],def=d.definitions[id];
@@ -2044,8 +2044,8 @@ function waterSite(d,sites,p){
  }
  sec.id="water-property-records";app.append(sec)
 }
-function distributionSelection(rows,p){
- need(p.pack===waterPin.sha&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),"Invalid distribution result edition or identifier.");
+function distributionSelection(rows,p,digest=waterPin.sha){
+ need(p.pack===digest&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),"Invalid distribution result edition or identifier.");
  const matches=rows.filter(r=>r.row===p.record);
  need(matches.length===1,"No unique measurement in this selection. No other result was substituted.");
  return matches[0]
@@ -2139,7 +2139,7 @@ function waterDistribution(d,p){
  const rows=waterDistributionRows(values,p);
  const statusNote="The city reports a status for each measurement. A Warning label alone does not confirm a violation or an exposure.";
  if(Object.hasOwn(p,"record")){
-  const r=distributionSelection(rows,p),src=d.sources[id];
+  const r=distributionSelection(rows,p,d.measurementDigest),src=d.sources[id];
   const section=panel("Distribution water measurement",
    link("Return to water results",waterRoute({...p,record:null,pack:null}),"button secondary"),
    node("p",null,distributionBoundary+" "+statusNote),
@@ -2149,16 +2149,18 @@ function waterDistribution(d,p){
   section.id="water-measurement";app.append(section);return
  }
  const {subset,nav}=waterPage(p,rows);
- const section=panel("Distribution water quality",node("p",null,"New York City · September 2026. "+distributionBoundary),
-  waterForm({view:"supply"},[field("Parameter","analyte",p.analyte||"",options),field("Sample borough","boro",p.boro||"",areas),
+ const section=panel("Distribution water quality",node("p",null,"New York City · "+(p.month||"September 2026")+". "+distributionBoundary),
+  waterForm({view:"supply"},[field("Collection month","month",p.month||"",[["","September 2026"],...Object.keys(distributionMonths).reverse().map(m=>[m,m])])],"Open month"),
+  node("p","small","Changing month clears filters. Date ranges apply within the selected month."),
+  waterForm({view:"supply",month:p.month},[field("Parameter","analyte",p.analyte||"",options),field("Sample borough","boro",p.boro||"",areas),
    field("Sample type","sample_type",p.sample_type||"",types),field("Result status","resultstatus",p.resultstatus||"",statuses),
    waterSampleDateField("Sample date from","sample_from",p.sample_from),waterSampleDateField("Sample date through","sample_to",p.sample_to)],"Filter water results"),
   node("p","small","Date filters include both endpoints and use the collection date as reported by NYC, without a time-zone conversion."),
-  link("Clear measurement filters",waterRoute({view:"supply"})),
-  node("h3",null,n(rows.length)+" matching observations"),node("p","small","One sample can have many measurements. Select a collection time to review and export one result. Missing values remain unknown. "+statusNote));
+  link("Clear measurement filters",waterRoute({view:"supply",month:p.month})),
+  node("h3",null,n(rows.length)+(rows.length===1?" matching observation":" matching observations")),node("p","small","One sample can have many measurements. Select a collection time to review and export one result. Missing values remain unknown. "+statusNote));
  if(rows.length)section.append(button("Export water results CSV",()=>waterExport(d,id,rows.map(r=>columns.map(c=>r[c])))),
   namedTable("water-results","Distribution measurements",["Collection time","Borough","Parameter","Published result","Unit","Status","Sample type","Source row"],
-   subset.map(r=>[link(r.sampledatetime.replace("T"," ").replace(/\.000$/,""),waterRoute({...p,record:r.row,pack:waterPin.sha})),r.borough,r.analyte,r.final,r.units,r.resultstatus,r.sample_type,r.row])),nav);
+   subset.map(r=>[link(r.sampledatetime.replace("T"," ").replace(/\.000$/,""),waterRoute({...p,record:r.row,pack:d.measurementDigest||waterPin.sha})),r.borough,r.analyte,r.final,r.units,r.resultstatus,r.sample_type,r.row])),nav);
  section.append(waterSource(d,id));app.append(section)
 }
 function waterRates(d,p){
@@ -2174,8 +2176,37 @@ function waterRates(d,p){
   namedTable("water-rates","Annual reported incidence",["Year","Cases per 100,000","Publication status"],selected.map(r=>[r[1],r[2],r[3]])),
   node("p","small",data.publisher+" · Legionellosis Surveillance and Trends · "+data.edition+". Historical extract. CDC may revise the figures. "+data.disclaimer)))
 }
+const distributionMonths={"2025-10":["79f3f1bb403bdf1ce563734408894f990b3e7c7a377e9768ed37154bcc8e9a2c",21054],"2025-11":["be8dac5d6bcf36a5b0f84ee48480157b00c4a4dc55890fad325ecd86c45bbd33",20443],"2025-12":["f0491dffdcdfaade8f50848aff4280c77fe1e5512fe266678f9bed7020aac280",22701],"2026-01":["582fa9a6558486a7da038f2282120e0a6287adbd75aa688ea610370528fcbe3a",20363],"2026-02":["e466dc7d37f63de127fb41cb48af5165b0d9cf397ad3c8f23d779e5fc66f015d",19106],"2026-03":["71f9a391b89a58585dbd563817efffe44a228f1fbeb7f612ab36a27e13179e5c",22644],"2026-04":["5029288e2b9892386aa2fcb2bae7164786dd52f2caddc6246421e0e03113e310",18962],"2026-05":["0adb20ff523898cb7c7c5802f476af8c6f05ff788993457c4f5ec16fdbfe82e8",19637],"2026-06":["9b2bb31ef62827dc863a782bfec46f315681f49c9db0cc0de2ecee21f8799313",20249],"2026-07":["7b20b985d16acb7b84541be80c90b766d1ca5ffb8d7ff07220808aab5404609b",20128],"2026-08":["a72ce0aca9f8bb6eef58dd8a9e0417f83936d23ee417ad7396d9ebeff3e380fa",19426]};
+async function historicalDistribution(d,p,signal){
+ const pin=distributionMonths[p.month];
+ need(Object.hasOwn(distributionMonths,p.month),"Unknown distribution month.");
+ const archive=await exact("water-history/"+p.month+".json",pin[0],signal);
+ need(archive.source==="FS-184"&&archive.dataset==="bkwf-xfky"&&archive.month===p.month&&archive.rows.length===pin[1]&&
+  JSON.stringify(archive.columns)===JSON.stringify(d.columns["FS-184"]),"Distribution edition mismatch.");
+ return {...d,distribution:archive.rows,measurementDigest:pin[0],sources:{...d.sources,"FS-184":{...d.sources["FS-184"],finished:"2026-12-15"}}}
+}
+function waterOutbreaks(data,p){
+ const basis=p.basis||"onset";
+ const groups={onset:["First illness year","Waterborne reports","Listing Legionella","Listing Legionella in care settings"],
+  area:["Exposure area","Waterborne reports","Listing Legionella"],classification:["Legionella classification","Reports"]};
+ need(Object.hasOwn(groups,basis),"Unknown report grouping.");
+ const columns=groups[basis],rows=[...data[basis]];
+ if(basis==="onset")rows.reverse();
+ const source="FacilitySignal calculations from CDC National Outbreak Reporting System, data revision December 20, 2024. Original data freely available from CDC.";
+ const disclaimer="CDC, ATSDR, HHS and the U.S. government do not endorse FacilitySignal, Pharm3r or their services.";
+ const limits="Counts describe voluntarily reported outbreaks. They do not measure patient numbers, population rates or current risk at a facility. Reporting changed over time. The first illness year and reported exposure area are separate summaries.";
+ const method="Legionella includes confirmed, suspected and unresolved reports. Care settings include hospitals, nursing and long-term care, assisted living and rehabilitation. Each qualifying report counts once even if settings overlap.";
+ const url="https://data.cdc.gov/d/5xkq-dg7x";
+ const original=node("a",null,"Original CDC data");original.href=url;original.target="_blank";original.rel="noopener noreferrer";
+ const section=panel("Waterborne outbreak reports",node("p",null,"1971–2023 · 3,106 reported outbreaks. Of 937 listing Legionella, 374 mention at least one care setting."),
+  node("p","notice",limits),node("p",null,method),node("p","small",source),node("p",null,disclaimer),original,
+  waterForm({view:"outbreaks"},[field("Group reports by","basis",basis,[["onset","First illness year"],["area","Exposure area"],["classification","Legionella classification"]])],"Show reports"),
+  button("Export outbreak summary CSV",()=>csv("FacilitySignal-water-reports-"+basis+".csv",[[...columns,"source","original","limits","method","disclaimer"],...rows.map(r=>[...r,source,url,limits,method,disclaimer])])),
+  namedTable("water-outbreaks","Outbreak report totals",columns,rows));
+ app.append(section)
+}
 async function waterResearch(p,signal,epoch){
- const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,permits:["view","trade","reason","year","status","q","page","pack","record"],supply:["view","analyte","boro","sample_type","resultstatus","sample_from","sample_to","page","record","pack"],rates:["view","area"]};
+ const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,permits:["view","trade","reason","year","status","q","page","pack","record"],outbreaks:["view","basis"],supply:["view","month","analyte","boro","sample_type","resultstatus","sample_from","sample_to","page","record","pack"],rates:["view","area"]};
  const params=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
  need(Object.hasOwn(fields,mode)&&Object.keys(p).every(k=>["context",...fields[mode]].includes(k)&&params.getAll(k).length===1&&p[k].length<=(k==="back"?1600:100))&&
   (!p.page||/^[1-9][0-9]{0,3}$/.test(p.page))&&((!p.source&&!p.ccn)||(keys.includes(p.source)&&/^[A-Z0-9]{6}$/.test(p.ccn||""))),
@@ -2185,11 +2216,17 @@ async function waterResearch(p,signal,epoch){
  app.append(pagehead("Markets & services","Water and building research","Explore New York City property records, city water measurements and separate CDC population trends."),
   add(controls(),link("City care sites",waterRoute(),"button secondary"),link("Permit history",waterRoute({view:"permits"}),"button secondary"),link("Distribution results",waterRoute({view:"supply"}),"button secondary"),
    link("National medical water systems",route("commercial",{context:"medical-water"}),"button secondary"),
-   link("Legionnaires’ disease rates",waterRoute({view:"rates"}),"button secondary"),link("Dialysis services",route("commercial",{context:"dialysis-water"}),"button secondary"),
+   link("Legionnaires’ disease rates",waterRoute({view:"rates"}),"button secondary"),link("Outbreak reports",waterRoute({view:"outbreaks"}),"button secondary"),link("Dialysis services",route("commercial",{context:"dialysis-water"}),"button secondary"),
    link("Backup water findings",route("commercial",{context:"nursing-systems",topic:"backup_water_supply"}),"button secondary")));
  let d,sites;
  try{
+  if(mode==="outbreaks"){
+   const reports=await exact("water-history/reports.json","8891773d695e493f2629778c6de0a84bdafe4563504b2c16f630a47d1d751ac0",signal);
+   if(epoch===serial&&!signal.aborted)waterOutbreaks(reports,p);
+   return
+  }
   d=await exact(waterPin.file,waterPin.sha,signal);sites=waterIndex(d);
+  if(mode==="supply"&&p.month)d=await historicalDistribution(d,p,signal);
   if(p.source){
    const src=await directory(p.source,signal);
    need(src.some(r=>r.state==="NY"&&r.ccn===p.ccn),"Invalid provider record.")

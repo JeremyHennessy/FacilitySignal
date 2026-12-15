@@ -1,0 +1,101 @@
+{
+  "required_review": "Private readback plus independent source-to-output parity on both receipts before release.",
+  "FS-184": {
+    "agency": "NYC Department of Environmental Protection",
+    "dataset": "bkwf-xfky",
+    "edition": "2026-11-09",
+    "grain": "One distribution observation. The identifier is local to this edition. Preserve missing fields. Never infer a site, exposure or violation.",
+    "fields": [
+      "row",
+      "sampledatetime",
+      "borough",
+      "sample_type",
+      "analyte",
+      "final",
+      "units",
+      "resultstatus"
+    ],
+    "exclude": [
+      "sampleid",
+      "system"
+    ],
+    "months": {
+      "2025-10": {
+        "bytes": 2317127,
+        "held": false,
+        "rows": 21054,
+        "sha256": "79f3f1bb403bdf1ce563734408894f990b3e7c7a377e9768ed37154bcc8e9a2c"
+      },
+      "2025-11": {
+        "bytes": 2253301,
+        "held": false,
+        "rows": 20443,
+        "sha256": "be8dac5d6bcf36a5b0f84ee48480157b00c4a4dc55890fad325ecd86c45bbd33"
+      },
+      "2025-12": {
+        "bytes": 2495916,
+        "held": false,
+        "rows": 22701,
+        "sha256": "f0491dffdcdfaade8f50848aff4280c77fe1e5512fe266678f9bed7020aac280"
+      },
+      "2026-01": {
+        "bytes": 2241760,
+        "held": false,
+        "rows": 20363,
+        "sha256": "582fa9a6558486a7da038f2282120e0a6287adbd75aa688ea610370528fcbe3a"
+      },
+      "2026-02": {
+        "bytes": 2103966,
+        "held": false,
+        "rows": 19106,
+        "sha256": "e466dc7d37f63de127fb41cb48af5165b0d9cf397ad3c8f23d779e5fc66f015d"
+      },
+      "2026-03": {
+        "bytes": 2491443,
+        "held": false,
+        "rows": 22644,
+        "sha256": "71f9a391b89a58585dbd563817efffe44a228f1fbeb7f612ab36a27e13179e5c"
+      },
+      "2026-04": {
+        "bytes": 2096735,
+        "held": false,
+        "rows": 18962,
+        "sha256": "5029288e2b9892386aa2fcb2bae7164786dd52f2caddc6246421e0e03113e310"
+      },
+      "2026-05": {
+        "bytes": 2172963,
+        "held": false,
+        "rows": 19637,
+        "sha256": "0adb20ff523898cb7c7c5802f476af8c6f05ff788993457c4f5ec16fdbfe82e8"
+      },
+      "2026-06": {
+        "bytes": 2234350,
+        "held": false,
+        "rows": 20249,
+        "sha256": "9b2bb31ef62827dc863a782bfec46f315681f49c9db0cc0de2ecee21f8799313"
+      },
+      "2026-07": {
+        "bytes": 2221165,
+        "held": false,
+        "rows": 20128,
+        "sha256": "7b20b985d16acb7b84541be80c90b766d1ca5ffb8d7ff07220808aab5404609b"
+      },
+      "2026-08": {
+        "bytes": 2148085,
+        "held": false,
+        "rows": 19426,
+        "sha256": "a72ce0aca9f8bb6eef58dd8a9e0417f83936d23ee417ad7396d9ebeff3e380fa"
+      }
+    }
+  },
+  "FS-195": {
+    "agency": "CDC National Outbreak Reporting System",
+    "dataset": "5xkq-dg7x",
+    "edition": "2024-12-20",
+    "source": "https://data.cdc.gov/d/5xkq-dg7x",
+    "terms": "https://www.cdc.gov/other/agencymaterials.html",
+    "scope": "Separate onset, exposure area and classification totals only. Care settings counted once per report. No joint area-year detail, outbreak rows, facilities, individuals, disease rates or exposure attribution. Include source, revision, free availability, limits and nonendorsement in view and export.",
+    "sha256": "8891773d695e493f2629778c6de0a84bdafe4563504b2c16f630a47d1d751ac0",
+    "bytes": 2138
+  }
+}
