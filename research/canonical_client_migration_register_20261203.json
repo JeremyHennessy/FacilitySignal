@@ -4,7 +4,7 @@
   "canonical": "/FacilitySignal/product/",
   "visual_baseline": "f95cca83e5accdef14ef89a713b29f73c4259b9c",
   "candidate": "5581166310403ada8b80a63089cae74afc67fac2",
-  "status": "OPEN_MULTIPLE_SCOPED_LIVE_RELEASES_ACCEPTED",
+  "status": "OPEN_SCOPED_FIRST_SLICE_LIVE_ACCEPTED",
   "legacy_retirement_allowed": false,
   "portfolio_storage_key": "facilitysignal.public.portfolio.v1",
   "note": "Initial route inventory from actual root router. Equivalents are proposed, not full query, data or capability parity. Preserve original detailed source/field registers, all old paths and bookmarks until verified. First canonical slice actual acceptance is scoped; route/query/export parity remains open. Preserve legacy viewport discrepancy as open.",
@@ -2718,6 +2718,21 @@
         "failed_evidence_artifact": 16843213356
       },
       "repair": "Scope shrinkable intermediate wrapper and wrapped table cells to new A0750 history; keep all width and source assertions."
+    },
+    "nursing_f880_candidate": {
+      "pr": 704,
+      "sha": "0c80961230194be99771a458770855164a0a1517",
+      "state": "DRAFT_SOURCE_AND_UNIT_VERIFIED_NOT_RELEASED",
+      "source_scope": {
+        "shards": 415,
+        "health_rows_f0880": 24413,
+        "exact_provider_records": 12011,
+        "older": 15548,
+        "on_or_after_displayed_effective_date": 8865,
+        "fire_rows_f0880": 0
+      },
+      "boundary": "Official Appendix PP F880 context only; no survey-date rule determination, water deficiency, infection, outbreak, correction, or risk is inferred.",
+      "next": "Qualify exact browser evidence after #703; reconcile any renderer and asset stamp changes against exact main before promotion."
     }
   }
 }
