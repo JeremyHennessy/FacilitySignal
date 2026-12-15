@@ -3393,7 +3393,7 @@
     "broader_private_admission": false,
     "legacy_retirement_allowed": false,
     "follow_on": {
-      "observed_utc": "2026-12-15T16:25:42.046Z",
+      "observed_utc": "2026-12-15T16:53:08.336Z",
       "prior_independent_rehearsal": {
         "run": 49557111534,
         "status": "success",
@@ -3404,7 +3404,30 @@
         "exact_main": "f18b65a493ef22630d8beb3765de51f9cd1f5ec8",
         "run": 49582489368,
         "status": "in_progress",
-        "public_accepted": false
+        "public_accepted": false,
+        "qualify": "success",
+        "prepare": "success",
+        "deploy": "success",
+        "live_job": 152716719952,
+        "live": "in_progress",
+        "published_probe": {
+          "confirmed": true,
+          "verified_view": "organization_507_AZ",
+          "js_pin": "c2f8c4088dcb0e38",
+          "css_pin": "9afa9d35cdb1cf92",
+          "verified_families": 5,
+          "scoped_members": 40,
+          "national_members": 347
+        },
+        "prepared_artifact": {
+          "id": 16905916717,
+          "sha256": "68a59908c986b282601dc1667483110c5c69e1b645b1b205a6143f8951b04b66",
+          "pages_id": 16905662047,
+          "pages_sha256": "435cf0e1a85464b7e0a5c7cd486c78824b1b8adb963d7694286bfdbc0a097e6b",
+          "tar_sha256": "f9f352875cbbdef1d03ee5c406ed45d2fc9e2ce75a441f1e66f2bbbde46cf234",
+          "manifest_sha256": "3df170c364d109ae7b1efe4c7c3f08514dc26d267fad245a3a474269e5ea93c1",
+          "files": 3770
+        }
       },
       "actual_edition_date_candidate": {
         "pr": 717,
@@ -3428,6 +3451,17 @@
         "verified_links": 1690,
         "verified_nonlinks": 245,
         "browser_qualified": false,
+        "public_promotion": false
+      },
+      "local_candidate_compatibility": {
+        "prs": [
+          717,
+          718
+        ],
+        "product_js_blob": "65278ebb3040f4f71f1ebabd698484af305bb4c0",
+        "intervals": 465,
+        "regulatory_links": 1690,
+        "regulatory_nonlinks": 245,
         "public_promotion": false
       }
     }
