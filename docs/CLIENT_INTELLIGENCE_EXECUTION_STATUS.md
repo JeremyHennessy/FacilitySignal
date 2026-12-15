@@ -2,6 +2,8 @@
 
 ## December 15 — Current release gates and next eligible actions
 
+[#703](https://github.com/JeremyHennessy/FacilitySignal/pull/703) stages exact same-hospital A0750 history, anchored to original CMS ordinals and exportable without treating the broad tag as a water-related finding. A replay checked 420 sealed public shards, 415 dated source rows in 331 hospitals, and 53 hospitals with observations on different dates. [Exact browser checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49462633843) is pending. Do not promote during the #702 lock.
+
 [#702](https://github.com/JeremyHennessy/FacilitySignal/pull/702) merged as `708779040ae26f3f3af8259c96059b33f3583bbb`. The [exact guarded Pages run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49458603070) is in progress. Lock main during qualification, restoration, deployment and hosted acceptance; #702 is not live-accepted yet.
 
 The [38-measure hospital release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49388721498) passed the full hosted gate at `b17a1c2ce8e0f9c3e1ba5e61c11aca8bc53d6fc4`. Its 105,069 reported amounts and 30,249 missing entries concern historical reports, not current asset value or compliance.

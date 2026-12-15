@@ -2629,6 +2629,29 @@
         1440
       ],
       "verified_scope": "Hospital NY/330396 only; Bellevue control excluded on every width; exact early and main notices, address context and browser back, no finding of award, installation, inspection or illness."
+    },
+    "hospital_earlier_a0750_candidate": {
+      "pr": 703,
+      "sha": "1613f8e66b59cb6aec92cf03a57baa17a327f20d",
+      "base": "708779040ae26f3f3af8259c96059b33f3583bbb",
+      "status": "DRAFT_IMPLEMENTED_AND_SOURCE_REPLAY_VERIFIED_NOT_DEPLOYED",
+      "checkout_browser_run": 49462633843,
+      "general_ci_run": 49462633905,
+      "known_independent_restricted_lane": "SKIPPED_EXISTING_ALLOWLIST",
+      "source_checks": {
+        "shards": 420,
+        "unique_hospital_records": 331,
+        "dated_exact_tag_rows": 415,
+        "providers_with_multiple_dates": 53,
+        "largest_dated_rows_per_provider": 6,
+        "example": {
+          "state": "AR",
+          "ccn": "040071",
+          "anchor": 12826,
+          "prior": 12833
+        }
+      },
+      "limits": "Reported exact tag rows only; do not infer number of inspections, water involvement or compliance."
     }
   }
 }
