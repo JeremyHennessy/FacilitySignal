@@ -50,6 +50,23 @@ class DistributionHistory(TestCase):
             _,summary = h.replay(db,capture)
             self.assertEqual(summary['observations'],11)
             self.assertEqual(summary['missing']['borough'],11)
+            gate.stage_months(db,summary['monthly'])
+            manifest = gate.verify_months(db,summary['monthly'])
+            self.assertEqual(len(manifest),11)
+            self.assertFalse(any(m['held'] for m in manifest.values()))
+            self.assertEqual(h.replay(db,capture)[1],summary)
+            con = sqlite3.connect(db)
+            raw, = con.execute('SELECT body FROM private_months WHERE month=?',('2026-03',)).fetchone()
+            parsed=h.water.decode(raw)
+            self.assertEqual(parsed['columns'],['row','sampledatetime','borough','sample_type','analyte',
+                                                 'final','units','resultstatus'])
+            self.assertEqual(parsed['rows'][0][5:7],['< 0.4','µg/L'])
+            self.assertIsNone(parsed['rows'][0][2])
+            con.execute("UPDATE private_months SET body=NULL WHERE month='2026-02'")
+            con.commit()
+            con.close()
+            with self.assertRaisesRegex(ValueError,'monthly payload drift'):
+                gate.verify_months(db,summary['monthly'])
             with self.assertRaises(ValueError):
                 gate.check(db,capture)
             con=sqlite3.connect(db)
@@ -58,3 +75,20 @@ class DistributionHistory(TestCase):
             con.close()
             with self.assertRaisesRegex(ValueError,'parity'):
                 h.replay(db,capture)
+
+    def test_unsafe_value_holds_the_whole_month_without_erasing_the_source(self):
+        with TemporaryDirectory() as tmp, patch.object(h,'MONTHS',('2026-04',)):
+            db=Path(tmp)/'projection.sqlite3'
+            con=sqlite3.connect(db)
+            con.execute('create table measurements(source_row text primary key,'+
+                        ','.join(k+' TEXT' for k in h.FIELDS[1:])+',month text,offset_rows integer,position integer)')
+            for i,field in enumerate(['12','<a>']):
+                con.execute('INSERT INTO measurements VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                            ('key-0'+str(i),'2026-04-02T01:02:00','never public','type','analyte',field,'u',
+                             None,'never public',None,'2026-04',0,i+1))
+            con.commit()
+            monthly={'2026-04':2}
+            gate.stage_months(db,monthly)
+            self.assertEqual(gate.verify_months(db,monthly)['2026-04'],dict(rows=2,held=True,bytes=0,sha256=None))
+            self.assertEqual(con.execute('SELECT count(*) FROM measurements').fetchone()[0],2)
+            con.close()

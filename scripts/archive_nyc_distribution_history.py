@@ -1,11 +1,14 @@
 """FS-184 private source edition. Replay exact DEP pages after write and on a fresh runner."""
 from contextlib import closing
 import os
+import re
+import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import azure_national_archive as archive
-from build_combined import require, sha
+from build_combined import require, sha, readonly
+from scripts import water_projection as projection
 from scripts import azure_source_archive as storage, azure_verified_extension as ext
 from scripts import nyc_distribution_history as source
 
@@ -36,6 +39,51 @@ def check(db, capture):
                 authority=POLICY_SHA,attribution=capture['metadata']['attribution']),summary
 
 
+def month_candidates(con,monthly):
+    """Stage the same eight public-edition column names privately. No public admission here."""
+    cols = projection.HEADERS[source.ID]
+    require(cols==['sampledatetime','borough','sample_type','analyte','final','units','resultstatus'],
+            'review columns')
+    for month in source.MONTHS:
+        cursor = con.execute('SELECT source_row,'+','.join(cols)+' FROM measurements WHERE month=? '
+                             'ORDER BY offset_rows,position',(month,))
+        rows = cursor.fetchall()
+        require(len(rows)==monthly[month] and all(r[1].startswith(month+'-') for r in rows),'month population')
+        try:
+            for key,*values in rows:
+                require(re.fullmatch('[a-zA-Z0-9_.~-]{5,90}',key),'row key')
+                for value in values:
+                    projection.clean(value)
+        except ValueError:
+            # An unsafe value holds this entire candidate. Preserve the private source unmodified.
+            yield month,None
+            continue
+        body = source.water.encode(dict(version=1,dataset='bkwf-xfky',source=source.ID,month=month,
+                                       columns=['row',*cols],rows=rows))
+        require(len(body)<12_000_000,'monthly size limit')
+        yield month,body
+
+
+def stage_months(db,monthly):
+    with closing(sqlite3.connect(db)) as con:
+        con.execute('CREATE TABLE private_months(month TEXT PRIMARY KEY,body BLOB)')
+        con.executemany('INSERT INTO private_months VALUES(?,?)',month_candidates(con,monthly))
+        con.commit()
+
+
+def verify_months(db,monthly):
+    manifest = {}
+    with closing(readonly(db)) as con:
+        actual = con.execute('SELECT month,body FROM private_months ORDER BY month')
+        for expected,stored in zip(month_candidates(con,monthly),actual,strict=True):
+            require(expected==stored,'private monthly payload drift')
+            month,body = stored
+            manifest[month] = dict(rows=monthly[month],held=body is None,bytes=len(body or b''),
+                                   sha256=None if body is None else source.water.city.digest(body))
+    require(sorted(manifest)==list(source.MONTHS),'all months replayed')
+    return manifest
+
+
 class Reader(storage.SourceAzure):
     def create(self,*args,**kwargs):
         raise ValueError('read only')
@@ -57,7 +105,9 @@ def restore(store, folder, receipt):
             and audit['projection_sha256']==sha(db) and audit['projection_bytes']==db.stat().st_size
             and audit['public_promotion'] is False,'independent historical replay')
     require(ext.read_small(store,name,pin)[2]==head,'receipt drift')
-    return pin,summary
+    months = verify_months(db,summary['monthly'])
+    require(months==audit['private_months'],'review manifest drift')
+    return pin,summary,months
 
 
 def main(env):
@@ -99,20 +149,22 @@ def main(env):
                     metadata.is_file() and not metadata.is_symlink() and 0<metadata.stat().st_size<=2_000_000,
                     'qualified inputs only')
             publisher,summary = check(db,source.water.decode(metadata.read_bytes()))
-            audit = dict(publisher=publisher,summary=summary,projection_sha256=sha(db),
+            stage_months(db,summary['monthly'])
+            months = verify_months(db,summary['monthly'])
+            audit = dict(publisher=publisher,summary=summary,private_months=months,projection_sha256=sha(db),
                          projection_bytes=db.stat().st_size,public_promotion=False,reuse_review='pending')
             storage.publish(store,KEY,publisher,db,audit,Path(tmp),national)
             created = True
         replay = Path(tmp)/'restore'
         replay.mkdir()
-        pin,summary = restore(store,replay,expected)
+        pin,summary,months = restore(store,replay,expected)
         ext.unchanged(store,national)
         store.private()
     if not readback:
         with Path(env['GITHUB_OUTPUT']).open('a') as f:
             print('receipt='+pin,file=f)
     proof = dict(job=job,run=run,commit=commit,source_sha256=digest,receipt_sha256=pin,created=created,
-                 verified=True,checksummed_files=2,summary=summary)
+                 verified=True,checksummed_files=2,summary=summary,private_months=months,public_promotion=False)
     with (root/'distribution-replay.json').open('xb') as f:
         f.write(archive.encode(proof))
 
