@@ -298,7 +298,7 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         page.locator('select[name=analyte]').select_option(param)
         find('button','Filter water results').click()
         expect(
-               page.get_by_role('heading',name='matching observations',exact=False)).to_be_visible()
+               page.get_by_role('heading',name='matching observation',exact=False)).to_be_visible()
         capture('supply',samples)
         if width in (390,1440):
             source = [row for row in data['distribution'] if row[4]==param]
@@ -381,7 +381,7 @@ def verify_browser(browser,base,width,utm,data,pin,out):
             visit(view='supply')
             page.locator('select[name=month]').select_option('2025-10')
             find('button','Open month').click()
-            expect(page.get_by_text('21,054 matching observations' if real else '1 matching observations',exact=True)).to_be_visible()
+            expect(page.get_by_text('21,054 matching observations' if real else '1 matching observation',exact=True)).to_be_visible()
             capture('historical-supply',samples)
             first = samples.locator('tbody tr').first.locator('a')
             expected_id = parse_qs(first.get_attribute('href').partition('?')[2])['record'][0]

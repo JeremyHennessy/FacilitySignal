@@ -2157,7 +2157,7 @@ function waterDistribution(d,p){
    waterSampleDateField("Sample date from","sample_from",p.sample_from),waterSampleDateField("Sample date through","sample_to",p.sample_to)],"Filter water results"),
   node("p","small","Date filters include both endpoints and use the collection date as reported by NYC, without a time-zone conversion."),
   link("Clear measurement filters",waterRoute({view:"supply",month:p.month})),
-  node("h3",null,n(rows.length)+" matching observations"),node("p","small","One sample can have many measurements. Select a collection time to review and export one result. Missing values remain unknown. "+statusNote));
+  node("h3",null,n(rows.length)+(rows.length===1?" matching observation":" matching observations")),node("p","small","One sample can have many measurements. Select a collection time to review and export one result. Missing values remain unknown. "+statusNote));
  if(rows.length)section.append(button("Export water results CSV",()=>waterExport(d,id,rows.map(r=>columns.map(c=>r[c])))),
   namedTable("water-results","Distribution measurements",["Collection time","Borough","Parameter","Published result","Unit","Status","Sample type","Source row"],
    subset.map(r=>[link(r.sampledatetime.replace("T"," ").replace(/\.000$/,""),waterRoute({...p,record:r.row,pack:d.measurementDigest||waterPin.sha})),r.borough,r.analyte,r.final,r.units,r.resultstatus,r.sample_type,r.row])),nav);
