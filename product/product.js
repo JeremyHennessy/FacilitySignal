@@ -368,7 +368,17 @@ async function appendOrganizationRegulatory(group,rows,p,signal,epoch){
   compactScope.id="organization-regulatory-summary-mobile";
   compactScope.setAttribute("role","list");
   compactScope.setAttribute("aria-label","Organization regulatory evidence summary");
-  const members=table(["Member provider",...nursingRegulatoryOrder.map(s=>nursingRegulatoryLabels[s])],subset.map(r=>[providerLink(r.provider),...nursingRegulatoryOrder.map(s=>r.counts[s]===0?"No matching rows":n(r.counts[s]))]));members.id="organization-regulatory-members";
+  const reportReturn=route("organizations",{id:group.id,state:p.state,regulatory:1,regpage:page,orgdates:dated?"1":"",
+   od_axis:dateScope?.axis,od_from:dateScope?.from,od_to:dateScope?.to,od_mode:dateScope?.mode,od_page:dateScope?.page});
+  const members=namedTable("organization-regulatory-members","Member regulatory evidence",
+   ["Member provider",...nursingRegulatoryOrder.map(s=>nursingRegulatoryLabels[s])],subset.map(r=>[providerLink(r.provider),
+    ...nursingRegulatoryOrder.map(s=>{
+     const count=r.counts[s];if(count===0)return "No matching rows";
+     const target=route("facility",{source:"nursing",state:r.provider.state,ccn:r.provider.ccn,
+      regulatory_source:s,regulatory_focus:1,return:reportReturn});
+     const a=link(n(count),target);a.setAttribute("aria-label",n(count)+" "+nursingRegulatoryLabels[s]+" source observations for "+r.provider.name);
+     return a;
+    })]));
   const pager=add(node("div","pager"),node("span","page-count","Regulatory members "+n((page-1)*limit+1)+"–"+n(Math.min(page*limit,records.length))+" of "+n(records.length)));
   if(page>1)pager.append(link("Previous regulatory members",route("organizations",{...p,regpage:page-1}),"button secondary"));if(page*limit<records.length)pager.append(link("Next regulatory members",route("organizations",{...p,regpage:page+1}),"button secondary"));
   sec.replaceChildren(heading,node("p","muted",n(records.length)+" of "+n(group.size)+" national reported members · "+(p.state||"All jurisdictions")),notice,add(controls(),button("Export regulatory summary (CSV)",()=>exportOrganizationRegulatory(group,p.state,records,true),"secondary"),button("Export member regulatory evidence (CSV)",()=>exportOrganizationRegulatory(group,p.state,records,false),"secondary"),link(dated?"Hide member chronology":"Compare reported dates across members",route("organizations",{...p,orgdates:dated?"":"1",od_axis:"",od_from:"",od_to:"",od_mode:"",od_page:""}),"button secondary")),scope,compactScope,...(dated?[organizationDatesPanel(group,p,dateScope,records)]:[]),node("h3",null,"Member evidence — open provider for source records"),members,pager);sec.dataset.ready="true";
