@@ -2749,6 +2749,10 @@
     "repair_head": "c48ffc7612fccf21ccbaa59405ac09424efe1f1f",
     "live_accepted": false,
     "last_verified_live": "708779040ae26f3f3af8259c96059b33f3583bbb",
-    "nursing_f880_pr": 704
+    "nursing_f880_pr": 704,
+    "repair_pr_qualification_workflow": 49474566620,
+    "repair_main_commit": "f1a87011919695bf466525634fa348187cb2e251",
+    "repair_main_guarded_run": 49474876222,
+    "nursing_f880_reconciled_head": "37737edd3274a3e603d0433420d0a3e4065519c6"
   }
 }
