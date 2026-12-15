@@ -143,3 +143,14 @@
  #water-compare th,#water-compare td{padding:8px 5px;white-space:normal;overflow-wrap:anywhere;font-size:.8rem}
  #water-compare th:first-child{width:34%}
 }
+
+/* Keep all summary fields visible on narrow organization evidence reports. */
+.organization-evidence-summary-mobile{display:none}
+@media (max-width:650px){
+ #organization-regulatory-summary{display:none}
+ .organization-evidence-summary-mobile{display:grid;gap:10px;list-style:none;margin:12px 0;padding:0;min-width:0}
+ .organization-evidence-summary-mobile>li{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0;overflow-wrap:anywhere}
+ .organization-evidence-summary-mobile h3{margin:0}
+ .organization-evidence-summary-mobile .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
+ .organization-evidence-summary-mobile .facts>div:last-child{grid-column:1/-1}
+}
