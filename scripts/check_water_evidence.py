@@ -40,7 +40,7 @@ def fixture(root):
                     bbl='100010000'+str(i),boro='Manhattan',address='1 Test Street',zipcode='10010')
         k = w.property_key(site,'FS-182')
         rows.append(dict(site=site,property_key=k,address_candidates=[]))
-        properties[k] = dict(records={id:[dict(source_row='record-'+str(i),bin=site['bin'],bbl=site['bbl'],
+        properties[k] = dict(records={id:[dict(source_row='record~'+str(i),bin=site['bin'],bbl=site['bbl'],
             borough='MANHATTAN',block='10',lot=str(i),system_id='0000000001',activeequipment='0',
             violation_code='CODE',sampledates=', '.join(['01/01/2026']*40),inspection_date='2026-01-01T00:00:00.000')]
             for id in projection.HEADERS if id!='FS-184'})
@@ -106,7 +106,60 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         exported = finance.download(page,'Export building records CSV')
         require([r[0] for r in group['FS-094']]==[r['row'] for r in exported]
                 and all(r['building_lot']==record[-2] and r['evidence_sha256']==pin for r in exported),'tower rows')
+        record_link = details.locator('details[open]').get_by_role('link',name='Open exact source row '+exported[0]['row'],exact=True)
+        if not record_link.count():
+            # The on-screen order is by reported registration date, not publisher row order.
+            record_link = details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False)
+        exact_href = record_link.get_attribute('href')
+        exact_params = parse_qs(exact_href.partition('?')[2])
+        require(exact_params['pack']==[pin] and exact_params['site']==[record[0]] and exact_params['family']==['FS-094'],
+                'edition-bound exact city link')
+        detail_list_hash = page.evaluate('location.hash')
+        record_link.click()
+        exact_card = page.locator('#water-exact-record')
+        expect(exact_card).to_be_visible()
+        capture('exact-tower-row',exact_card.locator('h2'))
+        exact_csv = finance.download(page,'Export exact city record CSV')
+        require(exact_csv==[next(r for r in exported if r['row']==exact_params['record'][0])],'exact city CSV equals one unchanged source row')
+        page.reload(wait_until='domcontentloaded')
+        expect(exact_card).to_be_visible()
+        find('link','Return to building records').click()
+        expect(details).to_be_visible()
+        def same_scope(before,after):
+            name,_,query = before.partition('?')
+            new_name,_,new_query = after.partition('?')
+            return name==new_name and parse_qs(query,keep_blank_values=True)==parse_qs(new_query,keep_blank_values=True)
+        require(same_scope(detail_list_hash,page.evaluate('location.hash')),'return to exact building records')
+        # The initial filter may be implicit. Return must not convert that bookmark into an explicit choice.
+        if width in (390,1440):
+            visit(site=record[0])
+            expect(details).to_be_visible()
+            inferred_scope=page.evaluate('location.hash')
+            implicit=details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False)
+            implicit.click()
+            expect(exact_card).to_be_visible()
+            find('link','Return to building records').click()
+            expect(details).to_be_visible()
+            require(same_scope(inferred_scope,page.evaluate('location.hash')),'return without inventing a family filter')
+            page.goto(base+'product/'+utm+detail_list_hash,wait_until='domcontentloaded')
+            expect(details).to_be_visible()
+            details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False).click()
+            expect(exact_card).to_be_visible()
+            find('link','Return to building records').click()
+            expect(details).to_be_visible()
+        page.go_back()
+        expect(exact_card).to_be_visible()
+        page.go_forward()
+        expect(details).to_be_visible()
         second = next(s for s in data['sites'] if s[0]!=record[0])
+        for changes in ({'pack':'0'*64}, {'record':'record-not-in-edition'}, {'site':second[0]}, {'from_family':'FS-095'}):
+            bad = dict((key,exp[0]) for key,exp in exact_params.items())
+            bad.update(changes)
+            page.goto(base+'product/'+utm+'#commercial?'+urlencode(bad),wait_until='domcontentloaded')
+            expect(page.locator('main[data-ready=error]')).to_be_visible()
+            expect(exact_card).to_have_count(0)
+        page.goto(base+'product/'+utm+detail_list_hash,wait_until='domcontentloaded')
+        expect(details).to_be_visible()
         page.locator('select[name=other]').select_option(second[0])
         find('button','Compare sites').click()
         comparison = find('region','Property comparison')
