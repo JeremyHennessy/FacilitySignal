@@ -75,6 +75,15 @@ def review(browser, base, width, query, data, output):
     def capture(name,loc):
         expect(loc).to_be_visible()
         require(page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),'overflow '+name)
+        if width <= 700:
+            require(loc.first.evaluate("""el => {
+                const frame = el.closest('.table-scroll'), bounds = frame.getBoundingClientRect();
+                return frame.scrollWidth <= frame.clientWidth + 1 &&
+                    Array.from(frame.querySelectorAll('tbody td')).every(td => {
+                        const rect = td.getBoundingClientRect();
+                        return rect.width > 0 && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+                    });
+            }"""), 'column outside mobile viewport '+name)
         if not query:
             loc.first.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
             page.screenshot(path=output/f'{width}-federal-{name}.png',animations='disabled')

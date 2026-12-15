@@ -150,4 +150,21 @@
  #water-years th,#water-years td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}
  #water-years th:first-child{width:26%}
  #water-years th:nth-child(2){width:27%}
+ #water-categories table{min-width:0;table-layout:fixed}
+ #water-categories th,#water-categories td{white-space:normal;overflow-wrap:anywhere;padding:8px}
+ #water-categories th:last-child{width:35%}
+ #water-categories tr>:last-child{text-align:right}
+}
+@media(max-width:700px){
+ #award-matches{position:relative}
+ #award-matches table,#award-matches tbody{display:block;min-width:0;width:100%}
+ #award-matches thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #award-matches tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:12px}
+ #award-matches tbody tr+tr{border-top:1px solid var(--line)}
+ #award-matches tbody td{grid-column:1/-1;padding:0;min-width:0;border:0;overflow-wrap:anywhere}
+ #award-matches tbody td:nth-child(3),#award-matches tbody td:nth-child(4){grid-column:span 1}
+ #award-matches tbody td:nth-child(n+3)::before{display:block;font-size:.8rem;color:var(--muted);font-weight:650}
+ #award-matches tbody td:nth-child(3)::before{content:"Awards"}
+ #award-matches tbody td:nth-child(4)::before{content:"Amounts reported"}
+ #award-matches tbody td:nth-child(5)::before{content:"Sum of reported USD"}
 }
