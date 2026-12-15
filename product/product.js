@@ -1898,10 +1898,18 @@ function waterCode(d,sid,rows){
  const idx=d.columns[sid].indexOf("violation_code");
  return idx<0?0:rows.filter(r=>r[idx]).length
 }
+const distributionArchiveEdition=Object.freeze({publisherEdition:"2026-11-09",capturedUtc:"2026-12-15T12:14:09.294172+00:00"});
+function historicalDistributionExportFields(d,columns,row){
+ const archive=d.measurementArchive;
+ if(!archive)return [];
+ const query=waterRoute({view:"supply",month:archive.month,record:row[columns.indexOf("row")],pack:d.measurementDigest});
+ return [archive.month,archive.publisherEdition,archive.capturedUtc,new URL(query,location.origin+location.pathname).href]
+}
 function waterExport(d,sid,rows,k="",oneRecord=false){
  const src=d.sources[sid],header=d.columns[sid];
- csv("FacilitySignal-"+sid+(oneRecord?"-exact-record.csv":"-records.csv"),[[...header,"source_dataset","source_updated_utc","building_lot","evidence_sha256","scope"],
-  ...rows.map(r=>[...r,src.dataset,src.rows_updated_utc,sid==="FS-189"?k.split("/")[1]:k,d.measurementDigest||waterPin.sha,sid==="FS-184"?distributionBoundary:buildingScopes[sid]||waterBoundary])])
+ const historical=sid==="FS-184"&&d.measurementArchive;
+ csv("FacilitySignal-"+sid+(oneRecord?"-exact-record.csv":"-records.csv"),[[...header,"source_dataset","source_updated_utc","building_lot","evidence_sha256","scope",...(historical?["collection_month","publisher_edition","archive_captured_utc","record_url"]:[])],
+  ...rows.map(r=>[...r,src.dataset,src.rows_updated_utc,sid==="FS-189"?k.split("/")[1]:k,d.measurementDigest||waterPin.sha,sid==="FS-184"?distributionBoundary:buildingScopes[sid]||waterBoundary,...(historical?historicalDistributionExportFields(d,header,r):[])])])
 }
 function waterSource(d,id){
  const {dataset,rows_updated_utc,finished}=d.sources[id],def=d.definitions[id];
@@ -2146,7 +2154,8 @@ function waterDistribution(d,p){
  if(values.some(r=>!r.borough))areas.push(["unreported","Borough not reported"]);
  const types=waterOptions(values,"sample_type","All sample types"),statuses=waterOptions(values,"resultstatus","All statuses");
  need([[p.analyte,options],[p.boro,areas],[p.sample_type,types],[p.resultstatus,statuses]].every(([v,list])=>!v||list.some(([k])=>k===v)),"Invalid water sample filter.");
- const rows=waterDistributionRows(values,p);
+ const rows=waterDistributionRows(values,p),archive=d.measurementArchive;
+ const archiveFacts=()=>facts([["Collection month",archive.month],["NYC publisher edition",archive.publisherEdition],["Archive captured (UTC)",archive.capturedUtc]]);
  const statusNote="The city reports a status for each measurement. A Warning label alone does not confirm a violation or an exposure.";
  if(Object.hasOwn(p,"record")){
   const r=distributionSelection(rows,p,d.measurementDigest),src=d.sources[id];
@@ -2155,11 +2164,13 @@ function waterDistribution(d,p){
    node("p",null,distributionBoundary+" "+statusNote),
    facts(columns.map(k=>[waterLabel[k],r[k]])),
    facts([["NYC Open Data dataset",src.dataset],["Retained source updated",src.rows_updated_utc]]),
+   ...(archive?[archiveFacts()]:[]),
    button("Export exact measurement CSV",()=>waterExport(d,id,[columns.map(c=>r[c])],"",true),"secondary"),waterSource(d,id));
   section.id="water-measurement";app.append(section);return
  }
  const {subset,nav}=waterPage(p,rows);
  const section=panel("Distribution water quality",node("p",null,"New York City · "+(p.month||"September 2026")+". "+distributionBoundary),
+  ...(archive?[archiveFacts()]:[]),
   waterForm({view:"supply"},[field("Collection month","month",p.month||"",[["","September 2026"],...Object.keys(distributionMonths).reverse().map(m=>[m,m])])],"Open month"),
   node("p","small","Changing month clears filters. Date ranges apply within the selected month."),
   waterForm({view:"supply",month:p.month},[field("Parameter","analyte",p.analyte||"",options),field("Sample borough","boro",p.boro||"",areas),
@@ -2193,7 +2204,7 @@ async function historicalDistribution(d,p,signal){
  const archive=await exact("water-history/"+p.month+".json",pin[0],signal);
  need(archive.source==="FS-184"&&archive.dataset==="bkwf-xfky"&&archive.month===p.month&&archive.rows.length===pin[1]&&
   JSON.stringify(archive.columns)===JSON.stringify(d.columns["FS-184"]),"Distribution edition mismatch.");
- return {...d,distribution:archive.rows,measurementDigest:pin[0],sources:{...d.sources,"FS-184":{...d.sources["FS-184"],finished:"2026-12-15"}}}
+ return {...d,distribution:archive.rows,measurementDigest:pin[0],measurementArchive:{...distributionArchiveEdition,month:p.month},sources:{...d.sources,"FS-184":{...d.sources["FS-184"],finished:distributionArchiveEdition.capturedUtc}}}
 }
 function waterOutbreaks(data,p){
  const basis=p.basis||"onset";
