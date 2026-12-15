@@ -3391,6 +3391,31 @@
       "public_promotion": false
     },
     "broader_private_admission": false,
-    "legacy_retirement_allowed": false
+    "legacy_retirement_allowed": false,
+    "follow_on": {
+      "observed_utc": "2026-12-15T15:56:53.950Z",
+      "prior_independent_rehearsal": {
+        "run": 49557111534,
+        "status": "success",
+        "read_only": true
+      },
+      "active_main_guard": {
+        "pr": 714,
+        "exact_main": "f18b65a493ef22630d8beb3765de51f9cd1f5ec8",
+        "run": 49582489368,
+        "status": "in_progress",
+        "public_accepted": false
+      },
+      "actual_edition_date_candidate": {
+        "pr": 717,
+        "head": "bc3f8b945d36052f13884e5e996bcc40139d3214",
+        "real_restored_run": 49582466941,
+        "checkout_run": 49582466901,
+        "standard_run": 49582466887,
+        "isolated_run": 49582466931,
+        "real_edition_browser_qualified": false,
+        "public_promotion": false
+      }
+    }
   }
 }
