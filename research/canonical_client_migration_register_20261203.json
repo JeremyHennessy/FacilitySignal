@@ -2457,7 +2457,7 @@
       "prepare": "success",
       "deploy": "success",
       "live_exact_files": "success",
-      "full_hosted_browser": "in_progress",
+      "full_hosted_browser": "success",
       "scoped_live_browser": {
         "period": "2023-10-16/2023-12-31",
         "provider_reports": {
@@ -2475,9 +2475,45 @@
       "pr": 699,
       "sha": "aba5966296f44a53dcebca67c9a5d76cabed4a05",
       "qualification_run": 49428252478,
-      "state": "CANDIDATE_BROWSER_PASSED_NOT_DEPLOYED",
-      "nonoverlapping_source_only_pr": 701
+      "state": "MERGED_NEW_RELEASE_IN_PROGRESS_NOT_LIVE_ACCEPTED",
+      "nonoverlapping_source_only_pr": 701,
+      "merged_sha": "bdf64dbdacd8e326f9d91931696cd3c1ba7d96c9",
+      "guard_run": 49442035599
     },
-    "next_write_condition": "Do not advance main until exact guarded release and live acceptance are reconciled."
+    "next_write_condition": "Preserve exact main during Woodhull deployment and hosted acceptance.",
+    "acceptance": {
+      "status": "LIVE_ACCEPTED_SCOPED",
+      "validated_utc": "2026-12-15T01:28:33Z",
+      "release": "d5608ef32dd962e62a47fd756501d3becc714e84",
+      "guard": 49424909318,
+      "live_job": 152162469402,
+      "artifact": {
+        "id": 16832621614,
+        "sha256": "db97dd6aabba5b37d241d92db74989966f67cc77958973c056893f3a353d27a9"
+      },
+      "ordinary_product_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "ordinary_product_layouts": 3652,
+      "regulatory_checks": 91,
+      "legacy_screens": 264,
+      "original_nursing_citation_rows": 619069,
+      "original_nursing_fields_per_family": 24,
+      "nursing_report_amounts": 128160,
+      "nursing_report_missing": 5865,
+      "nursing_report_held_extra_lines": 55,
+      "visual_review": [
+        "390 and 1440: historical hospital water guidance",
+        "390 and 1440: original citation filters and export",
+        "390 and 1440: exact same-period nursing comparison"
+      ],
+      "source_limits": "Public admission only for verified projections. Historical observations do not imply current compliance, water-related cause, or expenses attributable to a citation."
+    }
   }
 }
