@@ -155,3 +155,28 @@ class BuildingChanges(unittest.TestCase):
         for invalid in [[first,first],[('pair-1',(None,*fields[1:]))]]:
             with self.assertRaises(ValueError):
                 m.industrial_changes([first],invalid)
+
+
+class FieldReview(unittest.TestCase):
+    def test_repeated_tower_and_missingness(self):
+        a=('building',('system','2020','1',None))
+        b=('building',('system','2020','2','later'))
+        c=('building',('system','2020','1','later'))
+        result=m.field_differences('FS-094',[a,b],[b,c])
+        self.assertEqual(result['differing_groups_by_field'],{'sampledates':1})
+        self.assertEqual(result['changed_multirow_groups'],1)
+        self.assertNotIn('later',str(result))
+        self.assertEqual(m.field_differences('FS-094',[a,b],[b,a])['changed_equal_size_groups'],0)
+        d=('building',('system','2020','2',None))
+        self.assertEqual(m.field_differences('FS-094',[a,b],[c,d])['changed_combinations_only'],1)
+
+    def test_unmatched_and_resized_groups(self):
+        a=('building',('filing','01')+(None,)*7)
+        missing=('building',('filing',None)+(None,)*7)
+        result=m.field_differences('FS-192',[a,missing],[a,a])
+        self.assertEqual(result['resized_groups'],1)
+        self.assertEqual(result['missing_key_rows_before'],1)
+        self.assertEqual(result['differing_groups_by_field'],{})
+        boiler=('building',(None,)*6)
+        self.assertEqual(m.field_differences('FS-191',[],[boiler])['current_only_groups'],1)
+        self.assertRaises(ValueError,m.field_differences,'FS-191',[],[a])
