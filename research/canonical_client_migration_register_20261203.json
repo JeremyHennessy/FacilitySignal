@@ -2518,7 +2518,7 @@
     "following_candidate": {
       "pr": 702,
       "head": "6d3d96918cb64241c350696393cb43cb77e241ee",
-      "status": "MERGED_EXACT_GUARDED_RELEASE_IN_PROGRESS_NOT_ACCEPTED",
+      "status": "DEPLOYED_EXACT_ORDINARY_ROUTE_PASS_FULL_HOSTED_GATE_PENDING",
       "browser_run": 49446026300,
       "verification_run": 49446026183,
       "restored_candidate_by_allowlist": "SKIPPED",
@@ -2561,7 +2561,25 @@
         "qualification": "Exact candidate renderer tested against manifested public runtime data. This is not hosted browser acceptance or the full restored-runtime job."
       },
       "main": "708779040ae26f3f3af8259c96059b33f3583bbb",
-      "guard_run": 49458603070
+      "guard_run": 49458603070,
+      "actual_scope": {
+        "guard": 49458603070,
+        "live_job": 152268535245,
+        "prepare_completed": "2026-12-15T04:34:50Z",
+        "deploy_completed": "2026-12-15T04:35:15Z",
+        "pages_artifact": {
+          "id": 16843552026,
+          "sha256": "2170235630d1f7a58260a28b8446f4f0f394a778dcfdde8bde0e2ac9a99d0251"
+        },
+        "chrome": {
+          "notice": "4.1",
+          "action": "TX/25/5753",
+          "reverse_exact": true,
+          "back_forward": true,
+          "renderer_asset_stamp": "1fbaf8e7688c2187"
+        },
+        "limit": "Full live product and legacy job open; do not advance main."
+      }
     },
     "woodhull_production_observation": {
       "at_utc": "2026-12-15T02:50:31.979Z",
@@ -2632,11 +2650,11 @@
     },
     "hospital_earlier_a0750_candidate": {
       "pr": 703,
-      "sha": "1613f8e66b59cb6aec92cf03a57baa17a327f20d",
+      "sha": "5bddea3918214aad348bd82f55880a7ac80ddb1a",
       "base": "708779040ae26f3f3af8259c96059b33f3583bbb",
-      "status": "DRAFT_IMPLEMENTED_AND_SOURCE_REPLAY_VERIFIED_NOT_DEPLOYED",
-      "checkout_browser_run": 49462633843,
-      "general_ci_run": 49462633905,
+      "status": "NARROW_WIDTH_FIX_STAGED_AND_SOURCE_TESTS_PASS_NEW_BROWSER_PENDING",
+      "checkout_browser_run": 49466433687,
+      "general_ci_run": 49466433702,
       "known_independent_restricted_lane": "SKIPPED_EXISTING_ALLOWLIST",
       "source_checks": {
         "shards": 420,
@@ -2651,7 +2669,16 @@
           "prior": 12833
         }
       },
-      "limits": "Reported exact tag rows only; do not infer number of inspections, water involvement or compliance."
+      "limits": "Reported exact tag rows only; do not infer number of inspections, water involvement or compliance.",
+      "prior_head": "1613f8e66b59cb6aec92cf03a57baa17a327f20d",
+      "initial_checkout_failure": {
+        "run": 49462633843,
+        "job": 152263214930,
+        "first_failed_assertion": "document.documentElement.scrollWidth <= innerWidth + 1",
+        "previous_exact_source_assertions": true,
+        "failed_evidence_artifact": 16843213356
+      },
+      "repair": "Scope shrinkable intermediate wrapper and wrapped table cells to new A0750 history; keep all width and source assertions."
     }
   }
 }

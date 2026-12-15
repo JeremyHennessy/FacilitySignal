@@ -2,6 +2,8 @@
 
 ## December 15 — Current release gates and next eligible actions
 
+#702 deployed at 04:35 UTC. Independent ordinary Chrome verified exact Kell West notice reference 4.1 → TX action 5753 → reference 4.1, with working Back and Forward and the exact renderer stamp. [Full guarded live suite](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49458603070) remains open, so main stays locked. #703's first checkout confirmed the exact history row but failed the page-width assertion. Narrow scoped wrapping and table containment are staged in `5bddea3918214aad348bd82f55880a7ac80ddb1a`; replay, source test and asset stamp pass. [Exact new checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49466433687) is pending.
+
 [#703](https://github.com/JeremyHennessy/FacilitySignal/pull/703) stages exact same-hospital A0750 history, anchored to original CMS ordinals and exportable without treating the broad tag as a water-related finding. A replay checked 420 sealed public shards, 415 dated source rows in 331 hospitals, and 53 hospitals with observations on different dates. [Exact browser checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49462633843) is pending. Do not promote during the #702 lock.
 
 [#702](https://github.com/JeremyHennessy/FacilitySignal/pull/702) merged as `708779040ae26f3f3af8259c96059b33f3583bbb`. The [exact guarded Pages run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49458603070) is in progress. Lock main during qualification, restoration, deployment and hosted acceptance; #702 is not live-accepted yet.
