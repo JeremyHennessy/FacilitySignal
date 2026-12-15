@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
-from urllib.parse import parse_qs, urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from playwright.sync_api import sync_playwright,expect
 from build_combined import require
@@ -386,11 +386,27 @@ def verify_browser(browser,base,width,utm,data,pin,out):
             first = samples.locator('tbody tr').first.locator('a')
             expected_id = parse_qs(first.get_attribute('href').partition('?')[2])['record'][0]
             first.click()
-            expect(page.locator('#water-measurement')).to_contain_text(expected_id)
+            panel = page.locator('#water-measurement')
+            expect(panel).to_contain_text(expected_id)
+            expect(panel).to_contain_text('Archive captured (UTC)')
+            expect(panel).to_contain_text('2026-12-15T12:14:09.294172+00:00')
+            expect(panel).to_contain_text('NYC publisher edition')
             if not utm:
                 exact = finance.download(page,'Export exact measurement CSV')
                 require(len(exact)==1 and exact[0]['row']==expected_id and
-                        exact[0]['sampledatetime'].startswith('2025-10-'), 'exact historical observation')
+                        exact[0]['sampledatetime'].startswith('2025-10-') and
+                        exact[0]['collection_month']=='2025-10' and exact[0]['publisher_edition']=='2026-11-09' and
+                        exact[0]['archive_captured_utc']=='2026-12-15T12:14:09.294172+00:00',
+                        'exact historical observation and provenance')
+                bookmark = exact[0]['record_url']
+                bookmark_bits = urlsplit(bookmark)
+                quoted = parse_qs(bookmark_bits.fragment.partition('?')[2])
+                require(quoted['month']==['2025-10'] and quoted['record']==[expected_id] and
+                        quoted['pack']==[exact[0]['evidence_sha256']] and quoted['context']==['building-water'] and
+                        bookmark_bits.fragment.startswith('commercial?') and not bookmark_bits.query,
+                        'reopenable exact archive CSV URL')
+                page.goto(bookmark,wait_until='domcontentloaded')
+                expect(panel).to_contain_text(expected_id)
             find('link','Return to water results').click()
             expect(page.locator('select[name=month]')).to_have_value('2025-10')
             find('link','Outbreak reports').click()
