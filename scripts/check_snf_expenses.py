@@ -124,6 +124,25 @@ def examine(browser,base,width,utm,data,pin,out):
         ready("compare")
         verify_csv(finance.download(page,"Export nursing cost statements CSV"),{k:data[k] for k in selected},pin)
         shot("comparison",details)
+        # Reproduce the first exact two-provider period from the release browser.
+        visit("historical-reports",snf_cost="plant",period="2023-10-16/2023-12-31")
+        reports=["1388972","1389951"]
+        for rid in reports:
+            row=rows.filter(has=page.get_by_role("link",name=rid,exact=True))
+            row.get_by_role("checkbox").check()
+        get("button","Save and compare nursing reports").click()
+        ready("compare")
+        panel=page.locator(".panel").filter(has=page.get_by_role("heading",name="Same fiscal period",exact=False))
+        table=panel.get_by_role("region",name="Nursing report amounts",exact=True)
+        expect(table.locator("tbody tr")).to_have_count(10)
+        cols=table.locator("thead th").all_text_contents()
+        capacity_order=panel.locator(":scope > .table-scroll > table tbody tr td:nth-child(2) a").all_text_contents()
+        require(sorted(capacity_order)==reports,"same reports in the capacity table")
+        expected_columns=[[rid,"2023-10-16 to 2023-12-31"] for rid in capacity_order]
+        require(cols[:2]==["Reported measure","CMS coordinate"] and
+                [c.rsplit(" · ",2)[-2:] for c in cols[2:]]==expected_columns,"exact date and report columns")
+        verify_csv(finance.download(page,"Export nursing cost statements CSV"),{k:data[k] for k in reports},pin)
+        shot("comparison-period",details)
         identity=data[key][0]
         visit("facility",state=identity[2],ccn=identity[1])
         get("button","Show nursing costs and property expenses").click()

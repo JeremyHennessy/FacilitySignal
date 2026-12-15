@@ -841,13 +841,15 @@ def clinical_original_field_keyboard(page,region,width):
 def clinical_original_field_restore(region):
     region.evaluate("el=>{el.blur();el.scrollLeft=0}")
     expect(region).to_have_js_property("scrollLeft",0)
+WOODHULL_CARD_PRESENT=b'out.id="woodhull-historical-procurement"' in (ROOT/"product"/"product.js").read_bytes()
 server=None
 mount=None
 try:
     if not args.live:
         served=ROOT
-        if (ROOT/"web/cms-snf-fy2024/contract-personnel.json").is_file():
-            # Exercise the ordinary Pages path for the admitted application.
+        if WOODHULL_CARD_PRESENT or (ROOT/"web/cms-snf-fy2024/contract-personnel.json").is_file():
+            # The native history card is a canonical Pages-path feature. Its public directory
+            # fixture needs no nursing financial file, but must use the same browser path.
             import tempfile
             mount=tempfile.TemporaryDirectory()
             served=Path(mount.name)
@@ -918,7 +920,6 @@ try:
         hospital_qcor_checks=[]
         water_guidance_checks=[]
         woodhull_procurement_checks=[]
-        has_woodhull_card=b"id=\"woodhull-historical-procurement\"" in (ROOT/"product"/"product.js").read_bytes()
         water_guidance_cases=(hospital_water_oracle(qcorroot,qcormanifest)
             if b"function hospitalWaterGuidance(" in (ROOT/"product"/"product.js").read_bytes() else None)
         # Independent full population oracle for the 37-field general information pack.
@@ -3127,8 +3128,14 @@ try:
             if args.live or (ROOT/"web/cms-snf-expenses/statement.json").is_file():
                 nursing_statement=compare_section.get_by_role("region",name="Nursing report amounts",exact=True)
                 assert nursing_statement.locator("tbody tr").count()==10
-                for x in pair:
-                    assert nursing_statement.get_by_role("columnheader").filter(has_text=re.compile(r" · "+re.escape(x["report_key"])+r" · ")).count()==1
+                statement_headers=nursing_statement.locator("thead th").all_text_contents()
+                assert statement_headers[:2]==["Reported measure","CMS coordinate"] and len(statement_headers)==4
+                # Compare each native header with its own capacity row, including both fiscal dates.
+                statement_capacity_order=comparison_table.locator("tbody tr td:nth-child(2) a").all_text_contents()
+                assert sorted(statement_capacity_order)==sorted(x["report_key"] for x in pair)
+                for statement_column,statement_report_id in zip(statement_headers[2:],statement_capacity_order,strict=True):
+                    statement_provider_name,statement_rid,statement_dates=statement_column.rsplit(" · ",2)
+                    assert statement_provider_name.strip() and statement_rid==statement_report_id and statement_dates==period.replace("/"," to ")
             with page.expect_download() as dl:compare_section.get_by_role("button",name="fiscal-period comparison",exact=False).click()
             with open(dl.value.path(),newline="",encoding="utf-8") as f:comparison=list(csv.DictReader(f))
             assert len(comparison)==2 and {v["Report key"] for v in comparison}=={x["report_key"] for x in pair}
@@ -4277,7 +4284,7 @@ try:
             hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"finding_detail_and_survey_key_export":True})
             if water_guidance_cases:
                 water_guidance_checks.append(verify_hospital_water_guidance(page,width,BASE,water_guidance_cases,qcorfields,OUT))
-            if has_woodhull_card:
+            if WOODHULL_CARD_PRESENT:
                 woodhull_procurement_checks.append(verify_woodhull_procurement(page,width,BASE,OUT))
             # Native EMTALA uses the separately retained exact source pack, not a
             # count added to the already-overlapping hospital findings.
