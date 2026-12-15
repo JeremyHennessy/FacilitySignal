@@ -2,6 +2,8 @@
 
 ## December 15 — Current release gates and next eligible actions
 
+[#702](https://github.com/JeremyHennessy/FacilitySignal/pull/702) merged as `708779040ae26f3f3af8259c96059b33f3583bbb`. The [exact guarded Pages run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49458603070) is in progress. Lock main during qualification, restoration, deployment and hosted acceptance; #702 is not live-accepted yet.
+
 The [38-measure hospital release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49388721498) passed the full hosted gate at `b17a1c2ce8e0f9c3e1ba5e61c11aca8bc53d6fc4`. Its 105,069 reported amounts and 30,249 missing entries concern historical reports, not current asset value or compliance.
 
 The [exact public release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49424909318) at `d5608ef32dd962e62a47fd756501d3becc714e84` completed full hosted verification at 01:28 UTC. The [checksum-verified browser evidence](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49424909318/artifacts/16832621614) includes 3,652 layout checks across all seven widths, 91 regulatory checks and 264 legacy screens. Independently inspected the 390/1440 findings guidance, original-citation filters/exports and same-period nursing comparison. The public scoped projections contain 619,069 original nursing citation rows with the admitted 24 fields per family and 128,160 historical expense amounts, excluding 5,865 missing values and 55 split reporting groups. Guidance is historical/referential and not a compliance or Legionella finding.

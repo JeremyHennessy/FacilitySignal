@@ -2444,7 +2444,7 @@
     "notes": "Exact period and document keys. All 13,408 overall trial balances match. Gross charges differ from collections. No attribution to an incident or underlying physical asset. Private evidence and proposed projection are separate from live release."
   },
   "guarded_release_reconciliation_20261215": {
-    "as_of": "2026-12-15T03:53:07.638Z",
+    "as_of": "2026-12-15T03:53:43.498Z",
     "prior_full_hosted_acceptance": {
       "sha": "b17a1c2ce8e0f9c3e1ba5e61c11aca8bc53d6fc4",
       "run": 49388721498,
@@ -2480,7 +2480,7 @@
       "merged_sha": "bdf64dbdacd8e326f9d91931696cd3c1ba7d96c9",
       "guard_run": 49442035599
     },
-    "next_write_condition": "Woodhull full lock closed. Verify exact-main and active workers before placing the next qualified candidate into the existing guarded release. Keep public and private scopes separate.",
+    "next_write_condition": "Preserve exact main during the CMS notice-to-action guarded release; accept only after exact restored and hosted verification.",
     "acceptance": {
       "status": "LIVE_ACCEPTED_SCOPED",
       "validated_utc": "2026-12-15T01:28:33Z",
@@ -2518,7 +2518,7 @@
     "following_candidate": {
       "pr": 702,
       "head": "6d3d96918cb64241c350696393cb43cb77e241ee",
-      "status": "DRAFT_VERIFIED_PUBLIC_CHECKOUT_AND_PINNED_SOURCE_REPLAY_NOT_PROMOTED",
+      "status": "MERGED_EXACT_GUARDED_RELEASE_IN_PROGRESS_NOT_ACCEPTED",
       "browser_run": 49446026300,
       "verification_run": 49446026183,
       "restored_candidate_by_allowlist": "SKIPPED",
@@ -2559,7 +2559,9 @@
         "unmatched": 12,
         "negative_checks": 153,
         "qualification": "Exact candidate renderer tested against manifested public runtime data. This is not hosted browser acceptance or the full restored-runtime job."
-      }
+      },
+      "main": "708779040ae26f3f3af8259c96059b33f3583bbb",
+      "guard_run": 49458603070
     },
     "woodhull_production_observation": {
       "at_utc": "2026-12-15T02:50:31.979Z",
