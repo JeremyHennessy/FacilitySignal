@@ -1,0 +1,110 @@
+{
+  "commit": "3806c0ed62c43287003f065298ae8341ee33a0d6",
+  "publisher": "massgov/MassDEP",
+  "path": "brp/dwp/pws-documents-search/public/data",
+  "receipts": [
+    "7725942241",
+    "7727235852",
+    "7735147854"
+  ],
+  "public_promotion": false,
+  "scope": "Selected public water system document indexes only. Never request referenced documents. Exclude contacts, addresses and URLs from derived tables. Empty indexes do not establish absence. No provider association.",
+  "objects": {
+    "1132001": [
+      493,
+      "94077c6fb7082dd8942620901cb988a58c3848b04ed9001122af81cdc29fc950"
+    ],
+    "1214001": [
+      7072,
+      "482520f89975b06ed5df2f4cf7e388e52791260b8be703956d29b6f3a1e8b223"
+    ],
+    "1260001": [
+      7268,
+      "8438474e997de67fbe89a7cf7fab7f161bf7551c62ae0def8aa4df86be90ee4e"
+    ],
+    "1313001": [
+      489,
+      "af6c97486bd901811e10027dff8fad5343792fb654c21635508be08c21daf2f1"
+    ],
+    "1329001": [
+      489,
+      "70919dfb04d98da47193397a2bb4d8294bb41e9652a6c46c1c204e75ac1c87d8"
+    ],
+    "1341003": [
+      7259,
+      "d375e248a40aa9c1bd00dbec1f428042e49f6addd28b434a09a2ca355ef3b19a"
+    ],
+    "1341029": [
+      499,
+      "2e29076295f47e138f2fe1658050ef713eadd7d37523a7c6e175c9443527f91f"
+    ],
+    "2054005": [
+      7261,
+      "737d0b3cde8679760ff4c06c872300d20918f8a10e03961e63c54dc89dbc6014"
+    ],
+    "2286002": [
+      475,
+      "899f431fe979b413e05092133ea6963504c66e86e96f767d6662959f8110b2dc"
+    ],
+    "2287022": [
+      495,
+      "e7e0bbf51b2fc6bdac424457b5f899471163ddd0376f052d59537af3959a49bc"
+    ],
+    "2290027": [
+      6388,
+      "d89a883ab159f7ca4569cc53f55c71b87e79f28160de90b9d21a4c70d84da618"
+    ],
+    "2328001": [
+      2516,
+      "dee3206331b74afdc567a3ab8460048150b68ae72e18dfe016fa8e9cd44b717e"
+    ],
+    "3023001": [
+      3859,
+      "583de11f8802cd07094df671eb6119da18f850ff9f896f6b0f266529c416163c"
+    ],
+    "3026001": [
+      499,
+      "1a9201778ca9d3fc4104d95882d0888d7727b0823bee8fe6c6032f7185a6220b"
+    ],
+    "3067020": [
+      5541,
+      "326940252304d16adfa2f3a4281a25444e0f9aff014bf41a1c93c5ae0444aeae"
+    ],
+    "3160001": [
+      493,
+      "86d53318bdeafa1ee753f3bba483d67af39bc2841090490a8dcc308daab1d6ef"
+    ],
+    "3166003": [
+      6367,
+      "62865d10dc7a818d26dc61d40850e9aa9ecd8b0306608f3cc43386a9419d5990"
+    ],
+    "3295001": [
+      7205,
+      "928bc757dc6254f3fa8db4f9986ba734db51320036095e064fbf28aece38b60e"
+    ],
+    "4044013": [
+      6381,
+      "791f2e06335f0f5bfe2ae607b797962ecd3c8a059a9989ae7dbe55d97776b8e5"
+    ],
+    "4095010": [
+      1841,
+      "6250c3d32ef37ed10b2270736b70ceb91264d3b46b07c1e41dbc4c3d283615ee"
+    ],
+    "4146005": [
+      498,
+      "4d57dd23993e6be797b5a5f587d9ebdba30ec3426fd36b1e3dfaf0f40cf742f9"
+    ],
+    "4172007": [
+      498,
+      "d4418c51467b223d4cb6f21ca1379ea4416c386b983b8332a5aa141968513807"
+    ],
+    "4182015": [
+      7082,
+      "34475ef01aacc6334cc09b6278d727c6341e7012f3f6eac0cb9218c08366fb75"
+    ],
+    "4318103": [
+      5185,
+      "380561020a4c8bfa37cb7168f4a2c7fa9fd2deadec492b547fab47d12ab07a5e"
+    ]
+  }
+}
