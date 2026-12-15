@@ -15,7 +15,7 @@ ID = '5xkq-dg7x'
 ROOT = 'https://data.cdc.gov'
 VIEW = ROOT+'/api/views/'+ID
 LINK = ROOT+'/Foodborne-Waterborne-and-Related-Diseases/NORS/'+ID+'/about_data'
-COLUMNS = ('year','primary_mode','etiology','etiology_status','setting','water_exposure','water_type')
+COLUMNS = ('year','primary_mode','etiology','etiology_status','setting','water_exposure','water_type','state')
 QUERY = {'$where':"primary_mode='Water'",'$select':','.join(COLUMNS),'$order':':id','$limit':5000}
 URL = ROOT+'/resource/'+ID+'.json?'+urlencode(QUERY)
 REV = 1734724660
@@ -66,27 +66,36 @@ def classify(etiology,status):
 
 def summarize(rows):
     years,exposures,types,settings,labels = (Counter() for _ in range(5))
-    total = Counter()
+    total,areas,legionella_areas,clinical,annual = (Counter() for _ in range(5))
     for i,entry in enumerate(rows,1):
         require(len(entry)==len(COLUMNS)+1 and int(entry[0])==i and all(
                 v is None or type(v) is str and len(v)<2000 and not re.search(r'[<>@\x00-\x1f]',v)
                 for v in entry[1:]),'CDC retained columns')
-        _,year,mode,etiology,status,setting,exposure,water = entry
+        _,year,mode,etiology,status,setting,exposure,water,state = entry
         require(mode=='Water' and re.fullmatch('[0-9]{4}',year) and 1900<=int(year)<=2024,'waterborne onset year')
         total[year] += 1
+        areas[state or 'Unreported'] += 1
         group = classify(etiology,status)
         if group is None:
             continue
         years[year] += 1
+        legionella_areas[state or 'Unreported'] += 1
+        venues = {k.strip() for k in (setting or '').split(';')}
+        matches = venues & {'Hospital','Long-term care/nursing home/assisted living facility','Assisted Living/Rehab'}
+        if matches:
+            clinical.update(matches)
+            annual[year] += 1
         exposures[exposure or 'Unreported'] += 1
         types[water or 'Unreported'] += 1
         settings[setting or 'Unreported'] += 1
         labels[group] += 1
     count = sum(years.values())
-    require(len(rows)==N and count>0 and all(sum(b.values())==count for b in (labels,exposures,types,settings)),
+    require(len(rows)==N and count>0 and all(sum(b.values())==count for b in (labels,exposures,types,settings,legionella_areas)),
             'one count per outbreak')
     return dict(waterborne=len(rows),water_by_onset=total,legionella=count,legionella_by_onset=years,
                 exposure=exposures,water_type=types,setting=settings,etiology_status=labels,
+                area=areas,legionella_by_area=legionella_areas,clinical_settings=clinical,
+                clinical_by_onset=annual,clinical_outbreaks=sum(annual.values()),
                 confirmed_facility_links=0,public_rows=0)
 
 
@@ -97,7 +106,7 @@ def acquire():
     result=[[str(i),*(row.get(k) for k in COLUMNS)] for i,row in enumerate(data,1)]
     end=view()
     require(start['dictionary']==end['dictionary'],'definition change')
-    return result,dict(**start,source='FS-195',url=URL,about=LINK,attribution=PUBLISHER,
+    return result,dict(**start,retained_sha256=digest(json.dumps(result,ensure_ascii=True,separators=(',',':')).encode()),source='FS-195',url=URL,about=LINK,attribution=PUBLISHER,
                        selected_response_sha256=pin,retrieved_at=datetime.now(timezone.utc).isoformat())
 
 
