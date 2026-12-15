@@ -351,8 +351,9 @@ def verify_browser(browser,base,width,utm,data,pin,out):
             require(params['sample_from']==params['sample_to']==[sample_day] and
                     params['record'][0] in matching,'report date carried in exact source link')
             link_date.click()
-            expect(measure).to_contain_text(params['record'][0])
+            expect(page.locator('#water-measurement')).to_contain_text(params['record'][0])
             find('link','Return to water results').click()
+            expect(samples.locator('tbody tr')).to_have_count(len(matching))
             require(same_scope(start,page.evaluate('location.hash')),'return preserves report dates')
             page.reload(wait_until='domcontentloaded')
             expect(page.locator('input[name=sample_from]')).to_have_value(sample_day)
