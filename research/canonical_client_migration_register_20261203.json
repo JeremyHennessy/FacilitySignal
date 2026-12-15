@@ -2734,5 +2734,21 @@
       "boundary": "Official Appendix PP F880 context only; no survey-date rule determination, water deficiency, infection, outbreak, correction, or risk is inferred.",
       "next": "Qualify exact browser evidence after #703; reconcile any renderer and asset stamp changes against exact main before promotion."
     }
+  },
+  "hospital_a0750_history_and_recovery_20261215": {
+    "hospital_pr": 703,
+    "tested_head": "5bddea3918214aad348bd82f55880a7ac80ddb1a",
+    "checkout_workflow": 49466433687,
+    "checkout_artifact": 16846339845,
+    "checkout_sha256": "709e5ca26c64456f985c33d63d4c46146b905eb3e4448a10d3c0a88be4822a1d",
+    "merged_commit": "46f113eb0cda822ccca1ad42a09366fb3b15deae",
+    "guarded_run": 49474382016,
+    "outcome": "QUALIFY_FAILED_PREPARE_DEPLOY_LIVE_SKIPPED",
+    "first_failure": "Historical hospital-guidance fixture assumed app.append had exactly one argument.",
+    "repair_pr": 705,
+    "repair_head": "c48ffc7612fccf21ccbaa59405ac09424efe1f1f",
+    "live_accepted": false,
+    "last_verified_live": "708779040ae26f3f3af8259c96059b33f3583bbb",
+    "nursing_f880_pr": 704
   }
 }

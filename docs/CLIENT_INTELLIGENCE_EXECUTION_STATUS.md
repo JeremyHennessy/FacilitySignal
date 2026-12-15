@@ -1,6 +1,12 @@
 # FacilitySignal — rolling client intelligence execution status
 
-## December 15 — Current release gates and next eligible actions
+## December 15 — A0750 deployment qualification and next action
+
+The exact [#703 checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49466433687) passed source-row and CSV behavior at all seven widths (3,559 layout and 91 regulatory checks), ordinary/UTM warm reload, and visible 390/1440 screenshots. #703 merged at `46f113eb0cda822ccca1ad42a09366fb3b15deae`. The [guarded deployment](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49474382016) stopped in qualify at the stale single-argument mount assertion; prepare, deploy and live jobs were skipped. Ordinary Chrome still served #702’s renderer and exact Kell West association. Do not record #703 as live. Its evidence does not attribute a water or infection finding.
+
+[Repair #705](https://github.com/JeremyHennessy/FacilitySignal/pull/705) scopes the assertion to one guarded mount in the hospital finding function and adds the exact earlier-history fixture to that same qualification. Reproduced the old failure on the exact renderer, checked both fixtures with #703 and staged #704, and confirmed that actually deleting the mount still fails. No application, data, privacy or release controls changed. Require exact PR qualification, then the guarded main prepare/deploy/live evidence before acceptance. Keep #704 separate; its branch must be reconciled against the exact settled main and requalified.
+
+## December 15 — Earlier candidate checkpoints
 
 [#704](https://github.com/JeremyHennessy/FacilitySignal/pull/704) stages the exact CMS Appendix PP water guidance alongside retained nursing F880 records. Verified all 415 sealed nursing regulatory shards and 24,413 historical health citations across 12,011 exact providers; those are broad infection prevention observations, not water findings. Official source, fixture, tag/date refusals and immutable export boundary checked. Candidate browser/release gates and #703 reconciliation remain pending.
 
