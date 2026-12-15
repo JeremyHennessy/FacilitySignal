@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+const src=fs.readFileSync(new URL("../product/product.js",import.meta.url),"utf8");
+const start=src.indexOf("const waterSiteListFields=");
+const end=src.indexOf("function waterValues(",start);
+assert(start>=0 && end>start);
+const ctx=vm.createContext({URLSearchParams,keys:["hospital","nursing"],need:(v,m)=>{if(!v)throw new Error(m)}});
+vm.runInContext(src.slice(start,end),ctx);
+const scope={q:"Café / clinic & hospital",family:"FS-094",type:"NURSING HOME",boro:"MANHATTAN",source:"nursing",ccn:"335347",page:"2"};
+const encoded=ctx.waterListBookmark({...scope,context:"building-water",site:"ignored",other:"ignored"});
+assert.deepEqual(JSON.parse(JSON.stringify(ctx.waterListReturn(encoded))),scope);
+assert.deepEqual(JSON.parse(JSON.stringify(ctx.waterListReturn(""))),{});
+for(const invalid of ["source=nursing","ccn=335347","source=other&ccn=335347","source=nursing&ccn=12345","family=FS-094&family=FS-095","view=rates","site=other","page=0001","page=10000","other=example","https://example.com","q="+"x".repeat(101)])assert.throws(()=>ctx.waterListReturn(invalid),/Invalid city site return scope/);
+console.log("City site search round-trip and 12 malformed-context refusals passed");

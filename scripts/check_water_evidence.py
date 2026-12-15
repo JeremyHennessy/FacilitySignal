@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode
 
 from playwright.sync_api import sync_playwright,expect
 from build_combined import require
@@ -92,10 +92,13 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                 'site export population')
         anchor = sites.locator('tbody tr').first.locator('a')
         href = anchor.get_attribute('href')
+        selected_scope = parse_qs(page.evaluate('location.hash').partition('?')[2])
+        opened = parse_qs(href.partition('?')[2])
+        require(parse_qs(opened['back'][0]) == {'family':['FS-094']},'exact site search return bookmark')
         anchor.click()
         details = page.locator('#water-property-records')
         expect(details).to_be_visible()
-        record = next(s for s in valid if href.endswith('site='+s[0]))
+        record = next(s for s in valid if opened['site']==[s[0]])
         group = data['properties'][record[-2]]
         capture('dates',details)
         page.reload(wait_until='domcontentloaded')
@@ -109,6 +112,14 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         comparison = find('region','Property comparison')
         expect(comparison).to_contain_text(second[2])
         capture('comparison',comparison)
+        find('link','Return to city sites').click()
+        expect(sites.locator('tbody tr')).to_have_count(min(25,len(valid)))
+        expect(page.locator('select[name=family]')).to_have_value('FS-094')
+        require(parse_qs(page.evaluate('location.hash').partition('?')[2])==selected_scope,'return to same filter scope')
+        page.go_back()
+        expect(comparison).to_contain_text(second[2])
+        page.go_forward()
+        expect(page.locator('select[name=family]')).to_have_value('FS-094')
         if not utm:
             extra = ('FS-188','FS-189','FS-190','FS-191','FS-192','FS-193') if pin==gate.DIGEST else ()
             def expected_records(site,code):
