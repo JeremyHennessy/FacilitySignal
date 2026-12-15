@@ -1,5 +1,11 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 15 — Guarded production verification stopped at organization report readiness
+
+[Run 49487399494](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49487399494) qualified, prepared and deployed `b04e459cac726bd9e7740aa3109ec70f0e313615`, but the full public browser check stopped at an immediate count on the all-jurisdiction organization report. On the same live content the report initially displayed “Checking the pinned regulatory records”, then showed all 347 members with source totals and both export controls. The exact Alaska F0880 dossier dated November 21, 2025 was also observed directly, with CMS guidance and an explicit no-water-deficiency or outbreak inference. This is partial direct browser evidence, not full hosted acceptance. The last accepted main remains `f1a87011919695bf466525634fa348187cb2e251`.
+
+[Test-only recovery #708](https://github.com/JeremyHennessy/FacilitySignal/pull/708) at `4a99561cb38bb162cc2df61870ad4a82e6d4b443` waits for the verified child report's success, empty or error state before making the existing exact assertions. No data or product code changed. First qualify the exact repair and close the full guarded hosted check. #706 remains queued with its exact fixture evidence. [Stacked #707](https://github.com/JeremyHennessy/FacilitySignal/pull/707) fixed the distinction between an explicit family selection and an automatic default, and its browser test no longer mistakes reordered query parameters for a changed bookmark; `165932525bcf10d3dd96ef6a35b2e3983db308f3` awaits exact browser qualification. No new source or Azure writes.
+
 ## December 15 — Current release gates and next eligible actions
 
 The [38-measure hospital release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49388721498) passed the full hosted gate at `b17a1c2ce8e0f9c3e1ba5e61c11aca8bc53d6fc4`. Its 105,069 reported amounts and 30,249 missing entries concern historical reports, not current asset value or compliance.

@@ -2899,5 +2899,84 @@
         "conclusion": null
       }
     ]
+  },
+  "nursing_f880_public_guard_recovery_20261215": {
+    "observedUTC": "2026-12-15T08:23:50.895Z",
+    "public_commit": "b04e459cac726bd9e7740aa3109ec70f0e313615",
+    "last_full_hosted_commit": "f1a87011919695bf466525634fa348187cb2e251",
+    "run": 49487399494,
+    "stages": {
+      "qualify": "success",
+      "prepare": "success",
+      "deploy": "success",
+      "full_live": "failure"
+    },
+    "live_job": 152364623649,
+    "failure": "At the 1440px trace, the national organization report was asserted present immediately after the generic route became ready, before the asynchronously populated panel settled.",
+    "hosted_artifact": 16858190642,
+    "hosted_artifact_sha256_github_receipt": "9af6ac2da6adcb7c75292351a1a6f19d2d2a67370457caab592c32aedae9b369",
+    "accepted": false,
+    "direct_public_browser": {
+      "organization_group": 507,
+      "member_scope": 347,
+      "first_state": "loading",
+      "final_state": "report with exact pinned family counts and export controls",
+      "health_rows": 10406,
+      "fire_rows": 3956,
+      "nursing_finding": {
+        "state": "AK",
+        "ccn": "025018",
+        "tag": "F0880",
+        "date": "2025-11-21",
+        "historic_guidance_only": true
+      }
+    },
+    "repair": {
+      "pr": 708,
+      "head": "4a99561cb38bb162cc2df61870ad4a82e6d4b443",
+      "runs": [
+        [
+          49496740682,
+          "FacilitySignal canonical directory full restored runtime candidate",
+          "completed",
+          "skipped"
+        ],
+        [
+          49496740710,
+          "FacilitySignal greenfield product candidate",
+          "in_progress",
+          null
+        ],
+        [
+          49496740715,
+          "FacilitySignal verification",
+          "completed",
+          "success"
+        ]
+      ],
+      "scope": "Wait for nested report terminal state, reject errors/false empty states; exact CSV and coverage assertions retained."
+    },
+    "stacked_candidate": {
+      "pr": 707,
+      "head": "165932525bcf10d3dd96ef6a35b2e3983db308f3",
+      "runs": [
+        [
+          49496855729,
+          "FacilitySignal verified regulatory Pages deployment",
+          "in_progress",
+          null
+        ],
+        [
+          49496855733,
+          "FacilitySignal verification",
+          "in_progress",
+          null
+        ]
+      ],
+      "rejected_fixture": 49492233995,
+      "first_failed_assertion": "return to exact building records",
+      "fix": "Compare route scope semantically and preserve implicitly selected property family on return."
+    },
+    "next": "First qualify #708 and finish the full exact hosted gate for #704 content. Reconcile #706 against the resulting main; keep #707 stacked until #706 completes. Do not mark failed hosted evidence accepted."
   }
 }
