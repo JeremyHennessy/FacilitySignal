@@ -2124,14 +2124,29 @@ function cityPermits(d,sites,p){
  else sec.append(node("p",null,"No records match these filters in the retained permit history."));
  sec.append(waterSource(d,family));app.append(sec)
 }
+function waterDistributionRows(values,p){
+ const from=p.sample_from||"",to=p.sample_to||"";
+ need((!from||fiscalDate(from))&&(!to||fiscalDate(to))&&(!from||!to||from<=to),
+  "Invalid sample date range. Enter valid dates with the start on or before the end.");
+ return values.filter(r=>{
+  if((p.analyte&&r.analyte!==p.analyte)||(p.boro&&(r.borough||"unreported")!==p.boro)||
+     (p.sample_type&&r.sample_type!==p.sample_type)||(p.resultstatus&&r.resultstatus!==p.resultstatus))return false;
+  if(!from&&!to)return true;
+  const day=typeof r.sampledatetime==="string"?r.sampledatetime.split("T",1)[0]:"";
+  return fiscalDate(day)&&(!from||day>=from)&&(!to||day<=to)
+ }).sort((a,b)=>b.sampledatetime.localeCompare(a.sampledatetime))
+}
+function waterSampleDateField(label,name,value){
+ const input=node("input");input.type="date";input.name=name;input.value=value||"";
+ return add(node("label",null,label),input)
+}
 function waterDistribution(d,p){
  const id="FS-184",columns=d.columns[id],values=d.distribution.map(r=>waterValues(r,columns));
  const options=waterOptions(values,"analyte","All parameters"),areas=waterOptions(values,"borough","All boroughs");
  if(values.some(r=>!r.borough))areas.push(["unreported","Borough not reported"]);
  const types=waterOptions(values,"sample_type","All sample types"),statuses=waterOptions(values,"resultstatus","All statuses");
  need([[p.analyte,options],[p.boro,areas],[p.sample_type,types],[p.resultstatus,statuses]].every(([v,list])=>!v||list.some(([k])=>k===v)),"Invalid water sample filter.");
- const rows=values.filter(r=>(!p.analyte||r.analyte===p.analyte)&&(!p.boro||(r.borough||"unreported")===p.boro)&&
-  (!p.sample_type||r.sample_type===p.sample_type)&&(!p.resultstatus||r.resultstatus===p.resultstatus)).sort((a,b)=>b.sampledatetime.localeCompare(a.sampledatetime));
+ const rows=waterDistributionRows(values,p);
  const statusNote="The city reports a status for each measurement. A Warning label alone does not confirm a violation or an exposure.";
  if(Object.hasOwn(p,"record")){
   const r=distributionSelection(rows,p),src=d.sources[id];
@@ -2146,7 +2161,9 @@ function waterDistribution(d,p){
  const {subset,nav}=waterPage(p,rows);
  const section=panel("Distribution water quality",node("p",null,"New York City · September 2026. "+distributionBoundary),
   waterForm({view:"supply"},[field("Parameter","analyte",p.analyte||"",options),field("Sample borough","boro",p.boro||"",areas),
-   field("Sample type","sample_type",p.sample_type||"",types),field("Result status","resultstatus",p.resultstatus||"",statuses)],"Filter water results"),
+   field("Sample type","sample_type",p.sample_type||"",types),field("Result status","resultstatus",p.resultstatus||"",statuses),
+   waterSampleDateField("Sample date from","sample_from",p.sample_from),waterSampleDateField("Sample date through","sample_to",p.sample_to)],"Filter water results"),
+  node("p","small","Date filters include both endpoints and use the collection date as reported by NYC, without a time-zone conversion."),
   link("Clear measurement filters",waterRoute({view:"supply"})),
   node("h3",null,n(rows.length)+" matching observations"),node("p","small","One sample can have many measurements. Select a collection time to review and export one result. Missing values remain unknown. "+statusNote));
  if(rows.length)section.append(button("Export water results CSV",()=>waterExport(d,id,rows.map(r=>columns.map(c=>r[c])))),
@@ -2168,7 +2185,7 @@ function waterRates(d,p){
   node("p","small",data.publisher+" · Legionellosis Surveillance and Trends · "+data.edition+". Historical extract. CDC may revise the figures. "+data.disclaimer)))
 }
 async function waterResearch(p,signal,epoch){
- const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,permits:["view","trade","reason","year","status","q","page","pack","record"],supply:["view","analyte","boro","sample_type","resultstatus","page","record","pack"],rates:["view","area"]};
+ const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,permits:["view","trade","reason","year","status","q","page","pack","record"],supply:["view","analyte","boro","sample_type","resultstatus","sample_from","sample_to","page","record","pack"],rates:["view","area"]};
  const params=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
  need(Object.hasOwn(fields,mode)&&Object.keys(p).every(k=>["context",...fields[mode]].includes(k)&&params.getAll(k).length===1&&p[k].length<=(k==="back"?1600:100))&&
   (!p.page||/^[1-9][0-9]{0,3}$/.test(p.page))&&((!p.source&&!p.ccn)||(keys.includes(p.source)&&/^[A-Z0-9]{6}$/.test(p.ccn||""))),

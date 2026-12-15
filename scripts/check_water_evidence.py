@@ -26,8 +26,10 @@ def fixture(root):
     data = {'directories':w.directory()[1],'contract':w.PIN,'summary':{'held':[]},
             'provenance':{id:dict(dataset=id,rows_updated_utc='2026-10-01',finished='2026-12-01') for id in w.ORDER},
             'care_sites':rows,'properties':properties,
-            'distribution':[dict(source_row='sample-1',borough='Brooklyn',sampledatetime='2026-09-01T10:00:00.000',
-                                 analyte='Illustrative result',final='<0.2',units='Test units')],
+            'distribution':[dict(source_row='sample-'+str(i),borough='Brooklyn',sampledatetime=f'2026-09-{day:02d}T{hour}:00:00.000',
+                                 analyte='Illustrative result',final='<0.2',units='Test units',
+                                 sample_type='Prefinished',resultstatus='Warning')
+                            for i,(day,hour) in enumerate(((1,'00'),(1,'23'),(2,'00')),1)],
             'incidence':dict(edition='2026-07-08',publisher='Test',scope='Fixture only',disclaimer='Test',
                 columns=['area','year','rate','status','row'],series={
                     name:dict(sha256='1'*64,rows=[[k,y,'0.42','Provisional' if y>=2024 else 'Observed',i]
@@ -329,6 +331,36 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                 visit(view='supply',sample_type='Prefinished',boro='Queens')
                 expect(page.get_by_role('heading',name='0 matching observations',exact=True)).to_be_visible()
                 expect(find('button','Export water results CSV')).to_have_count(0)
+        if width in finance.WIDTHS:
+            sample_day = next(r[1].split('T')[0] for r in data['distribution'] if r[7]=='Warning')
+            visit(view='supply',resultstatus='Warning')
+            page.locator('input[name=sample_from]').fill(sample_day)
+            page.locator('input[name=sample_to]').fill(sample_day)
+            find('button','Filter water results').click()
+            matching = {r[0]:r for r in data['distribution'] if r[7]=='Warning' and r[1].split('T')[0]==sample_day}
+            expect(samples.locator('tbody tr')).to_have_count(len(matching))
+            require({r['row'] for r in finance.download(page,'Export water results CSV')}==matching.keys(),
+                    'report-date range scopes whole CSV')
+            capture('supply-reported-date',samples)
+            for selector in ('input[name=sample_from]','input[name=sample_to]'):
+                require(page.locator(selector).evaluate('e=>e.getBoundingClientRect().right<=innerWidth+1'),
+                        'sample date control outside viewport')
+            start = page.evaluate('location.hash')
+            link_date = samples.locator('tbody tr').first.locator('a')
+            params = parse_qs(link_date.get_attribute('href').partition('?')[2])
+            require(params['sample_from']==params['sample_to']==[sample_day] and
+                    params['record'][0] in matching,'report date carried in exact source link')
+            link_date.click()
+            expect(page.locator('#water-measurement')).to_contain_text(params['record'][0])
+            find('link','Return to water results').click()
+            expect(samples.locator('tbody tr')).to_have_count(len(matching))
+            require(same_scope(start,page.evaluate('location.hash')),'return preserves report dates')
+            page.reload(wait_until='domcontentloaded')
+            expect(page.locator('input[name=sample_from]')).to_have_value(sample_day)
+            expect(page.locator('input[name=sample_to]')).to_have_value(sample_day)
+            page.goto(base+'product/'+utm+'#commercial?context=building-water&view=supply&sample_from=2026-09-03&sample_to=2026-09-01',wait_until='domcontentloaded')
+            expect(page.locator('main[data-ready=error]')).to_contain_text('Invalid sample date range')
+            visit(view='supply')
         find('link','Legionnaires’ disease rates').click()
         rates = find('region','Annual reported incidence')
         expect(rates.locator('tbody tr')).to_have_count(26)

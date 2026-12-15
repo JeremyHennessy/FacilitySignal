@@ -2235,7 +2235,7 @@ try:
                     assert date_panel.get_by_role("button",name="Export member chronology coverage (CSV)").count()==0
                 finally:
                     orgday.close()
-            if width==1440:
+            if width in (390,1440):
                 organization_report.get_by_role("link",name="Next regulatory members",exact=True).click();ready("organizations")
                 organization_report=ready_organization_report()
                 expect(organization_report.locator("#organization-regulatory-members tbody tr")).to_have_count(15,timeout=30000)
