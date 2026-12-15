@@ -2815,8 +2815,8 @@
     "admission_changed": false,
     "live_accepted": false,
     "qualified_original_fixture": 49478733358,
-    "fixture_artifact": 16851620193,
-    "fixture_sha256": "f17e04d7dfcfe7c576ea8a9d5e90d3407afda0bd27f706f6b4ef3a0260c74f41",
+    "fixture_artifact": 16854127738,
+    "fixture_sha256": "500d952a2da26a56cef6e46ca86392e5190b4f2c875ff4af0a2ae299ee6d0ce1",
     "phone_comparison_fixed_head": "e5a390e436656821b71c03adaaa300401e31f1f2",
     "mobile_css_sha256": "983045d94c9dc2b496289a477ed8fe4cb75da9b38e22ca92bbc0a73f28b71491",
     "mobile_candidate_qualified_fixture": true,
@@ -2840,6 +2840,60 @@
       {
         "id": 49487608091,
         "event": "pull_request",
+        "name": "FacilitySignal verification",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "exact_reconciled_standard_run": 49487608091,
+    "exact_reconciled_fixture_run": 49487608109,
+    "fixture_report_sha256": "09e28fdd42ce62bc945ccc14ee3a35b1aae136537544cd861d3ea5c755c93263",
+    "exact_reconciled_fixture_accepted": true,
+    "full_live_accepted": false
+  },
+  "water_exact_public_rows_20261215": {
+    "branch": "calvin/city-tower-exact-record-20261215",
+    "sha": "dcad1ae6ca7fcab2f3abf6071b0af9a1773b73ca",
+    "pr": 707,
+    "url": "https://github.com/JeremyHennessy/FacilitySignal/pull/707",
+    "verified": true,
+    "actual": {
+      "properties": 225,
+      "sites": 239,
+      "families": {
+        "FS-094": {
+          "rows": 93,
+          "sites": 43,
+          "represented_pairs": 37
+        },
+        "FS-095": {
+          "rows": 2492,
+          "sites": 104,
+          "represented_pairs": 95
+        }
+      },
+      "wrong_property_controls": 2585,
+      "verified_public_example": {
+        "city_site": "row-hgzn_zdf3-9zs4",
+        "registration": "row-yp8k.w98a_dpxp",
+        "inspection_rows": 16
+      }
+    },
+    "renderer": "69524b2ad8f1fbf6a0618c66ea2a5f3ea47be0062676afb02b45e6b91cca8975",
+    "status": "REPLAYED_AGAINST_ACTUAL_ADMITTED_PROJECTION_DRAFT",
+    "base_pr": 706,
+    "source_admission_changed": false,
+    "public_live_accepted": false,
+    "approval_required_to_publish_new_data": false,
+    "candidate_runs": [
+      {
+        "id": 49492233995,
+        "name": "FacilitySignal verified regulatory Pages deployment",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "id": 49492233997,
         "name": "FacilitySignal verification",
         "status": "in_progress",
         "conclusion": null

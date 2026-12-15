@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 15 — City cooling-tower rows become portable in the candidate
+
+**07:54 UTC.** The reconciled #706 exact HEAD `3352cbb0965e3c3e75e7a32b59a5b51368a22dcb` passed [standard verification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49487608091) and [guarded browser fixture](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49487608109). Rehashed artifact 16854127738; inspected 390px and 1440px comparison captures. Both property columns fit on a phone, return retains filters, and this remains candidate qualification, not hosted acceptance. [The #704 main guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49487399494) is in_progress; last fully accepted main remains #705 pending the complete #704 hosted check. Do not advance main under the active lock.
+
+[Stacked #707](https://github.com/JeremyHennessy/FacilitySignal/pull/707) at `dcad1ae6ca7fcab2f3abf6071b0af9a1773b73ca` opens a single existing NYC tower registration or inspection source row and exports that exact record. Its first local regex omitted a literal publisher tilde; replaying the exact released data exposed 1,144 rejected source IDs. The corrected reader resolved all 93 registrations and all 2,492 inspection rows from the sealed projection, and refused 2,585 wrong-property controls. The real Amsterdam Nursing Home registration and its 16 separate inspection rows are unchanged. This creates no new site, system, owner, compliance, test result, disease or exposure claim. No data/Azure/admission changes. Requires exact candidate browser qualification, then staged guarded deployment after #706, without merging into the current #706 head.
+
 ## December 15 — Nursing F880 guarded release; city-water candidate reconciled
 
 **07:24 UTC queue checkpoint.** [#704](https://github.com/JeremyHennessy/FacilitySignal/pull/704) merged as exact main `b04e459cac726bd9e7740aa3109ec70f0e313615` after fully verified hospital release. The [guarded deployment](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49487399494) remains open. Main verification 49487399498. Nursing F880 is not yet marked accepted or public; retain recovery target `f1a87011919695bf466525634fa348187cb2e251`, and do not advance main or admit new sources while the guard is open.
