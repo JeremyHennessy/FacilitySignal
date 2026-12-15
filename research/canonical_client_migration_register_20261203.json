@@ -2884,7 +2884,7 @@
     "base_pr": 706,
     "source_admission_changed": false,
     "public_live_accepted": false,
-    "approval_required_to_publish_new_data": false,
+    "new_source_admission_requested": false,
     "candidate_runs": [
       {
         "id": 49492233995,
