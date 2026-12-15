@@ -3328,5 +3328,69 @@
       "changed_public_rows": 0,
       "weekly_candidate": "aaa03f3fd33c2c5ebadb3c49bc7a02c4e7b6dae0"
     }
+  },
+  "national_water_federal_live_acceptance_20261215": {
+    "observed_utc": "2026-12-15T15:52:40.167Z",
+    "overall_mandate": "OPEN",
+    "public_release": {
+      "pr": 712,
+      "main": "337fc0d2e738c87b66ad43991cf330a7c0ddf27f",
+      "run": 49557111565,
+      "live_job": 152626905150,
+      "qualify": "success",
+      "prepare": "success",
+      "deploy": "success",
+      "live": "success",
+      "live_evidence": {
+        "id": 16896959427,
+        "sha256": "af0d370fca46d8b246c8f35b79cc5f4ce702504256979e4c482b846ff6cd4a66",
+        "greenfield_report_sha256": "89bfc045e1ac3ebfced53c056c94cbc1d2303baf66736badd7c0b3a92e4e8c34",
+        "layout_checks": 3715,
+        "regulatory_checks": 91,
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "legacy_screens": 264,
+        "matched_prepared_targeted_captures": 4
+      },
+      "public_distributions": 18152,
+      "epa_medical_coded_systems": 2435,
+      "epa_unresolved_keys": 11,
+      "federal_selected_awards": 511,
+      "federal_population": 4486,
+      "city_unique_property_evidence": 22029,
+      "city_associations": 25069
+    },
+    "phone_candidate": {
+      "pr": 714,
+      "head": "f2fcd157ad18deb13345e5ec65e4bf5686d273f0",
+      "restored_run": 49569118920,
+      "evidence_id": 16899380099,
+      "evidence_sha256": "f32f3d618e260643e2f31e69be83a87db5cea17813ac99c024f87a2f1a1f69bd",
+      "public_promotion": false
+    },
+    "dates_candidate": {
+      "pr": 717,
+      "head": "cc618273b2d78c864da3c3899a13840b41c0177e",
+      "fixture_run": 49575505972,
+      "standard_run": 49575506210,
+      "evidence_id": 16898521328,
+      "evidence_sha256": "61bf331f5383b4e60f632cbfad9cfc85b427b8ede5c36352a367458e7c7aef84",
+      "fixture_widths": [
+        390,
+        1440
+      ],
+      "real_intervals_tested": 465,
+      "real_edition_browser_qualified": false,
+      "public_promotion": false
+    },
+    "broader_private_admission": false,
+    "legacy_retirement_allowed": false
   }
 }
