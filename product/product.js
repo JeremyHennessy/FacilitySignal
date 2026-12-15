@@ -1963,8 +1963,15 @@ function waterExactSelection(d,r,p){
  need(rows.length===1,"This property does not have one exact matching city source row. No other record was substituted.");
  return rows[0]
 }
+function waterExactPublisher(family,dataset){
+ if(family==="FS-094"&&dataset==="y4fw-iqfr")return "https://data.cityofnewyork.us/City-Government/NYC-Cooling-Tower-Registrations/y4fw-iqfr";
+ if(family==="FS-095"&&dataset==="f9wb-g8mb")return "https://data.cityofnewyork.us/Health/NYC-Cooling-Tower-System-Inspection-Results/f9wb-g8mb/data";
+ return null
+}
 function waterExactDetail(d,r,p){
  const row=waterExactSelection(d,r,p),cols=d.columns[p.family],src=d.sources[p.family];
+ const publisher=waterExactPublisher(p.family,src.dataset),sourceLink=publisher?node("a","button secondary","Open current NYC Open Data dataset"):null;
+ if(sourceLink){sourceLink.href=publisher;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer"}
  const back=waterRoute({site:r.row,family:p.from_family,page:p.page,other:p.other,back:p.back});
  const scope=p.family==="FS-094"?"The registration can contain reported test dates, not test results or illness information.":"This is one source row, not a distinct inspection count. A reported code does not establish a hearing outcome or current compliance.";
  const sec=panel("Exact cooling tower source row",
@@ -1972,6 +1979,7 @@ function waterExactDetail(d,r,p){
   node("p",null,scope),facts([["City care-site record",r.facname],["City care-site source row",r.row],["Building / lot",r.bin_bbl],
    ["Source family",waterFamilies[p.family]],["NYC Open Data dataset",src.dataset],["Retained source updated",src.rows_updated_utc]]),
   facts(cols.map((col,i)=>[buildingValueLabel(d,p.family,col),row[i]])),
+  sourceLink?add(node("div","notice"),sourceLink,node("p","small","The publisher dataset may have changed since this retained edition. Export the retained row for the exact evidence shown here.")):null,
   button("Export exact city record CSV",()=>waterExport(d,p.family,[row],r.bin_bbl,true),"secondary"),
   waterSource(d,p.family));
  sec.id="water-exact-record";app.append(sec)
