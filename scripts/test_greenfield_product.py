@@ -4549,6 +4549,22 @@ try:
             expect(exact_result_rows.locator("td").nth(0)).to_have_text("5753")
             page.evaluate("history.back()")
             expect(notice_action).to_be_visible()
+            notice_action.click();ready("hpt-enforcement")
+            reciprocal=page.locator("#hpt-cmp-exact-reference")
+            related=reciprocal.get_by_role("link",name="Open CMP notice reference 4.1",exact=True)
+            expected_ref="#cmp-notice?"+urlencode({"row":4,"ref":1,"edition":json.loads(cmp_raw)["source_sha256"]})
+            expect(related).to_have_attribute("href",expected_ref)
+            reciprocal.scroll_into_view_if_needed();capture("cmp-hpt-roundtrip")
+            related.click();ready("cmp-notice")
+            notice_exact=page.locator("#cmp-exact-reference")
+            expect(notice_exact.get_by_role("heading",name="Kell West Regional Hospital",exact=True)).to_be_visible()
+            direct_action=notice_exact.get_by_role("link",name="Open historical CMS action row 5753",exact=True)
+            expect(direct_action).to_have_attribute("href",cmp_exact[5753])
+            direct_action.click();ready("hpt-enforcement")
+            expect(exact_result_rows.locator("td").nth(0)).to_have_text("5753")
+            page.go_back(wait_until="domcontentloaded");ready("cmp-notice")
+            expect(direct_action).to_have_attribute("href",cmp_exact[5753])
+            page.goto(BASE+"#cmp-notice");ready("cmp-notice")
             cmp.locator('select[name=cmp_link]').select_option("none")
             cmp.get_by_role("button",name="Apply notice filters").click()
             assert cd.locator("tbody tr").count()==12
@@ -4581,6 +4597,7 @@ try:
             exact_cmp.wait_for(timeout=20000)
             assert exact_cmp.get_by_text("2026-06-03",exact=True).count()==1
             assert exact_cmp.get_by_text("No exact action candidate",exact=True).count()==1
+            expect(exact_cmp.get_by_role("link",name="Open historical CMS action row",exact=False)).to_have_count(0)
             assert exact_cmp.get_by_role("link",name="Open indirect directory candidate",exact=True).count()==0
             with page.expect_download() as dl:
                 exact_cmp.get_by_role("button",name="Export this exact notice reference",exact=True).click()

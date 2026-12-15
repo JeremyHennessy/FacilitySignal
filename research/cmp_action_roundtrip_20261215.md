@@ -1,0 +1,9 @@
+# Exact two-way history: CMS notice reference ↔ CMS action row
+
+Candidate only. Base bdf64dbdacd8e326f9d91931696cd3c1ba7d96c9. Preserves the deployed-direction foundations from the older #667 and #674 candidate work already present on main. Does not reapply or merge their old asset pins and workflow profiles.
+
+An exact retained CMP notice can open its unique qualified action. From the exact action, FacilitySignal rechecks the original notice edition and matches action ordinal, reported state, case ID, action type, normalized action date and the reported hospital label, then links back to the original notice row/reference. A missing, ambiguous, incompatible or unavailable match leaves the action visible but shows no substitute notice. Existing case and broad-result behavior and CSV data remain unchanged. Neither record proves that the records identify the same property or a unique penalty, that an amount was owed, or that a facility is currently compliant.
+
+Reproducible source/renderer check: node research/verify-cmp-action-roundtrip-20261215.mjs. Passed 17 qualified round trips across 12 exact state shards and 153 negative controls, with 12 notice references remaining unmatched. Candidate Node syntax and Python browser-suite compilation passed. Existing greenfield suite adds seven-width exact-link cases, a direct CMP-to-HPT return and Browser Back plus a no-action control. Await result against the exact candidate and subsequent guarded production acceptance; none is represented as completed here.
+
+Woodhull's [active production qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49442035599) retains the exact-main lock. No source changes, producer access, artifact uploads, private inputs, workflow permissions, approval changes, or deployment were performed for this candidate.
