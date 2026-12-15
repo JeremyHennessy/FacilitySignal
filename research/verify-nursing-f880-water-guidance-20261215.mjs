@@ -19,3 +19,32 @@ for(const tag of ["F880","F0881","X0880","F08800",""," F0880"])assert.equal(cont
 assert.equal(context.nursingWaterGuidance("fire_citations",row("2025-04-25","F0880")),null);
 assert.equal(context.nursingWaterGuidance(h,null),null);
 console.log("Nursing F880 exact tag, date boundary, source and no-attribution controls passed");
+
+if(process.argv[2]){
+ const {createHash}=await import("node:crypto"),{join}=await import("node:path");
+ const dig=b=>createHash("sha256").update(b).digest("hex");
+ const root=join(process.argv[2],"web/cms-nursing-regulatory");
+ const raw=fs.readFileSync(join(root,"manifest.json"));
+ assert.equal(dig(raw),"509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948");
+ const manifest=JSON.parse(raw), providers=new Set();
+ let exact=0,older=0,current=0,undated=0,rows=0;
+ for(const [id,pin] of Object.entries(manifest.shards)){
+  const b=fs.readFileSync(join(root,"shards",id+".json"));
+  assert.equal(b.length,pin.bytes);assert.equal(dig(b),pin.sha256);
+  const shard=JSON.parse(b);assert.equal(shard.release,manifest.release);assert.equal(shard.bucket,id);
+  for(const [ccn,record] of Object.entries(shard.records)) for(const family of [h,"fire_citations"]){
+   for(const recordRow of record[family]){
+    rows++;
+    const view=context.nursingWaterGuidance(family,recordRow);
+    if(family!==h||recordRow[2]!=="F0880"){assert.equal(view,null);continue}
+    assert.equal(view.id,"nursing-finding-water-guidance");exact++;providers.add(id.slice(0,2)+":"+ccn);
+    const caption=JSON.stringify(view);
+    if(caption.includes("No qualified survey date"))undated++;
+    else if(recordRow[0]<"2025-04-25"){assert.match(caption,/predates/);older++}
+    else {assert.match(caption,/on or after/);current++}
+   }
+  }
+ }
+ assert.deepEqual([Object.keys(manifest.shards).length,exact,providers.size,older,current,undated],[415,24413,12011,15548,8865,0]);
+ console.log(JSON.stringify({rows,exact,providers:providers.size,older,current,undated}));
+}

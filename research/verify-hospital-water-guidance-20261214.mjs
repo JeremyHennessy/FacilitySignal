@@ -29,7 +29,12 @@ for(const [index,value] of [[4,"A0749"],[4,"A0750 "],[6,"Condition"],[7,"memo"],
  const r=[...row];r[index]=value;assert.equal(ctx.hospitalWaterGuidance(r,["hospital"]),null);
 }
 for(const d of [[],["rehabilitation"],["hospital","rehabilitation"],["hospital","hospital"]])assert.equal(ctx.hospitalWaterGuidance(row,d),null);
-assert.equal(code.split("app.append(waterGuidance)").length,2);
+const detailStart=code.indexOf("async function hospitalFindingDetail(");
+const detailEnd=code.indexOf("function emtalaExactQuery(",detailStart);
+assert.ok(detailStart>=0 && detailEnd>detailStart);
+const detail=code.slice(detailStart,detailEnd);
+const hospitalMount=[...detail.matchAll(/const\s+waterGuidance\s*=\s*hospitalWaterGuidance\(row,candidates\);\s*if\(waterGuidance\)\s*app\.append\(waterGuidance\s*(?:,|\))/g)];
+assert.equal(hospitalMount.length,1,"The exact hospital finding must mount CMS water guidance once, with or without an adjacent history panel.");
 console.log("HOSPITAL_WATER_GUIDANCE_PASS 16 cases plus source wiring and wording");
 
 if(process.argv[2]){

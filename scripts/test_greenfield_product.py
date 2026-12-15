@@ -128,6 +128,50 @@ def verify_hospital_water_guidance(page,width,base,cases,fields,out):
             "separate_historical_scope":width in (390,1440),"no_false_tag_or_rehab_inference":width in (390,1440),
             "exact_unmodified_csv_and_history":width in (390,1440)}
 
+def verify_hospital_earlier_water(page,width,base,root,manifest,fields,out):
+    """Check the new workflow against an independently authenticated retained record."""
+    state,ccn,anchor="AR","040071",12826
+    bucket=f"{state}-{sum(ccn.encode('ascii'))%8}"
+    pin=manifest["shards"][bucket]
+    payload=(root/"shards"/(bucket+".json")).read_bytes()
+    assert len(payload)==pin["bytes"] and hashlib.sha256(payload).hexdigest()==pin["sha256"]
+    record=json.loads(payload)["records"][ccn]
+    assert record["directory_sources"]==["hospital"]
+    focal,=[x for x in record["rows"] if x[0]==anchor]
+    prior,=[x for x in record["rows"] if x[0]==12833]
+    assert focal[1:3]==["K0VJ11","2024-09-13"] and prior[1:3]==["Z51L11","2024-09-12"]
+    assert prior[4:9:2]==["A0750","Standard","Short Term"] and prior[7]=="tag"
+    url=base+"#hospital-finding?"+urlencode(dict(state=state,ccn=ccn,ordinal=anchor))
+    page.goto(url); h=page.locator("#hospital-earlier-water-history")
+    expect(h).to_be_visible(timeout=30000)
+    expect(h).to_contain_text("does not establish that an issue persisted or that water was involved")
+    tab=h.locator("#hospital-earlier-water-rows tbody tr")
+    expect(tab).to_have_count(1)
+    observed=tab.locator("td").all_text_contents()
+    assert [x.strip() for x in observed]==[prior[2],prior[1],"Open source row 12833"]
+    dimensions=h.evaluate("""box => { const region=box.querySelector("#hospital-earlier-water-rows"); const pane=box.getBoundingClientRect(); return {width:innerWidth, viewport:document.documentElement.scrollWidth, left:pane.left, right:pane.right, table:region.scrollWidth, tableClient:region.clientWidth}; }""")
+    assert dimensions["left"]>=0 and dimensions["right"]<=width+1 and dimensions["viewport"]<=width+1 and dimensions["table"]<=dimensions["tableClient"]+1, dimensions
+    with page.expect_download() as dl:
+        h.get_by_role("button",name="Export earlier A0750 rows (CSV)",exact=True).click()
+    with open(dl.value.path(),newline="",encoding="utf-8") as stream:
+        exported,=list(csv.DictReader(stream))
+    def escaped(v):
+        if v is None: return ""
+        t=str(v)
+        return "'"+t if t.lstrip().startswith(("=","+","@","-")) else t
+    assert [exported[k] for k in fields]==[escaped(v) for v in prior]
+    assert [exported[x] for x in ("reported_state","reported_ccn","anchor_source_ordinal","anchor_survey_date","source_sha256")]==[state,ccn,str(anchor),focal[2],manifest["source"]["source_sha256"]]
+    if width in (390,1440):
+        h.screenshot(path=str(out/f"{width}-hospital-earlier-water-history.png"),animations="disabled")
+    h.get_by_role("link",name="Open source row 12833",exact=True).press("Enter")
+    expect(page.locator("#hospital-finding-record")).to_contain_text(prior[1])
+    expect(h).to_contain_text("No earlier dated matching row is retained")
+    expect(h.get_by_role("button",name="Export earlier A0750 rows (CSV)",exact=True)).to_have_count(0)
+    page.go_back(); expect(h.get_by_role("link",name="Open source row 12833",exact=True)).to_be_visible()
+    page.reload(); expect(h.get_by_role("link",name="Open source row 12833",exact=True)).to_be_visible()
+    return {"width":width,"source_ordinals":[focal[0],prior[0]],"export_exact":True,"history_and_empty_state":True}
+
+
 OPO_TIMELINE_HEADERS = [
     "source_id", "source_sha256", "source_capture", "reported_state", "reported_ccn",
     "reported_event_id", "reported_survey_date", "source_observation_count",
@@ -4319,6 +4363,8 @@ try:
             hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"finding_detail_and_survey_key_export":True})
             if water_guidance_cases:
                 water_guidance_checks.append(verify_hospital_water_guidance(page,width,BASE,water_guidance_cases,qcorfields,OUT))
+                if b'out.id="hospital-earlier-water-history"' in (ROOT/"product/product.js").read_bytes():
+                    water_guidance_checks[-1]["earlier_water_history"]=verify_hospital_earlier_water(page,width,BASE,qcorroot,qcormanifest,qcorfields,OUT)
             if WOODHULL_CARD_PRESENT:
                 woodhull_procurement_checks.append(verify_woodhull_procurement(page,width,BASE,OUT))
             # Native EMTALA uses the separately retained exact source pack, not a
