@@ -149,7 +149,8 @@ def verify_hospital_earlier_water(page,width,base,root,manifest,fields,out):
     expect(tab).to_have_count(1)
     observed=tab.locator("td").all_text_contents()
     assert [x.strip() for x in observed]==[prior[2],prior[1],"Open source row 12833"]
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    dimensions=h.evaluate("""box => { const region=box.querySelector("#hospital-earlier-water-rows"); const pane=box.getBoundingClientRect(); return {width:innerWidth, viewport:document.documentElement.scrollWidth, left:pane.left, right:pane.right, table:region.scrollWidth, tableClient:region.clientWidth}; }""")
+    assert dimensions["left"]>=0 and dimensions["right"]<=width+1 and dimensions["viewport"]<=width+1 and dimensions["table"]<=dimensions["tableClient"]+1, dimensions
     with page.expect_download() as dl:
         h.get_by_role("button",name="Export earlier A0750 rows (CSV)",exact=True).click()
     with open(dl.value.path(),newline="",encoding="utf-8") as stream:
