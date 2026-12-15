@@ -2098,6 +2098,7 @@ try:
                 result.wait_for(state="visible",timeout=120000)
                 actual=result.get_attribute("data-ready")
                 assert actual==expected, f"Organization regulatory report expected {expected}, got {actual}: {result.inner_text()[:400]}"
+                assert result.evaluate("(section) => Array.from(section.childNodes).every(n => n.nodeType !== Node.TEXT_NODE || !n.textContent.trim())"), "Organization report contains stray text nodes"
                 return result
             organization_report=ready_organization_report()
             families=["survey_dates","health_citations","fire_citations","survey_summary","penalties"]
