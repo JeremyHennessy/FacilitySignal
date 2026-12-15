@@ -137,3 +137,21 @@ class BuildingChanges(unittest.TestCase):
             self.assertFalse(report['publication'])
             self.assertEqual(report['raw_rows'],0)
             self.assertEqual(report['azure_writes'],0)
+
+    def test_same_industrial_permit_distinguishes_changed_fields_and_new_keys(self):
+        fields=('request-1','application-1','type','active','date',None,'fuel',None,'0')
+        first=('pair-1',fields)
+        revised=('pair-1',(*fields[:3],'new status',*fields[4:8],None))
+        moved=('pair-2',fields)
+        detail=m.industrial_changes([first],[moved,revised])
+        self.assertEqual(detail['matched_keys'],1)
+        self.assertEqual(detail['new_keys'],1)
+        self.assertEqual(detail['changed_fields'],dict(status=1,quantity=1))
+        self.assertEqual(detail['changed_rows'],1)
+        self.assertNotIn('application-1',str(detail))
+        self.assertNotIn('new status',str(detail))
+        removed=m.industrial_changes([first],[moved])
+        self.assertEqual((removed['missing_keys'],removed['changed_rows']),(1,0))
+        for invalid in [[first,first],[('pair-1',(None,*fields[1:]))]]:
+            with self.assertRaises(ValueError):
+                m.industrial_changes([first],invalid)

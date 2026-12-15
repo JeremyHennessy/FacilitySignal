@@ -95,6 +95,27 @@ def property_rows(doc,source,rule,view):
     require(all(after[k]==v for k,v in view.items() if k!='metadata_sha256'),'edition changed during review')
 
 
+def industrial_changes(previous,current):
+    """Compare the same building/lot, request and application. Never export identifiers or values."""
+    headers=projection.HEADERS['FS-185']
+    require(headers[:2]==['requestid','applicationid'],'permit identity columns')
+    def index(rows):
+        indexed={}
+        for pair,fields in rows:
+            key=(pair,*fields[:2])
+            require(len(fields)==len(headers) and all(key) and key not in indexed,
+                    'unresolved industrial permit identity')
+            indexed[key]=fields
+        return indexed
+    before,after=index(previous),index(current)
+    shared=before.keys()&after.keys()
+    changes=Counter(field for key in shared
+                    for field,x,y in zip(headers,before[key],after[key],strict=True) if x!=y)
+    return dict(matched_keys=len(shared),missing_keys=len(before.keys()-shared),new_keys=len(after.keys()-shared),
+                changed_rows=sum(before[k]!=after[k] for k in shared),changed_fields=dict(changes),
+                retained_fields_sha256=hashlib.sha256(w.encode(sorted(current))).hexdigest())
+
+
 def city_status(source,definition,doc):
     if source in w.city.SOURCES:
         view=w.city.describe(source)
@@ -117,7 +138,11 @@ def city_status(source,definition,doc):
         result['last_observed']=observation.date().isoformat()
         result['later_closed_calendar_month_to_review']=(observation.year,observation.month)>(2026,10)
     if doc and latest>baseline and (source in CITY_RECORDS or source in history.HEADERS):
-        result['row_changes']=compare(prior_rows(doc,source),property_rows(doc,source,definition,view))
+        previous,current=prior_rows(doc,source),property_rows(doc,source,definition,view)
+        if source=='FS-185':
+            previous,current=list(previous),list(current)
+            result['request_changes']=industrial_changes(previous,current)
+        result['row_changes']=compare(previous,current)
     return result
 
 
