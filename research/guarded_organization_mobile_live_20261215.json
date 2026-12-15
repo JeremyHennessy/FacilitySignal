@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "published_revision": "f18b65a493ef22630d8beb3765de51f9cd1f5ec8",
+  "run": 49582489368,
+  "live_job": 152716719952,
+  "live_artifact": 16909827489,
+  "live_artifact_sha256": "b33fd198d8072b1d508074e4de5b3e2e3f6e32b0f6e2e654f9eb84890ab098b6",
+  "verified_main": "bbd2886804124b8b81fb0a47723cc0cfbe13f92d",
+  "live_report_sha256": "883fc95b0b7532fac3c949adcc1243e68d2311107f4615a7e38e723ac140407c",
+  "legacy_report_sha256": "3b2857c9dbbd24fd7ce940102b13ca0baa7db343513de69c6f7a378ea7f03213",
+  "ordinary_widths": 7,
+  "layout_checks": 3715,
+  "regulatory_checks": 91,
+  "legacy_captures": 264,
+  "matched_capture_sha256": {
+    "mobile_390": "2d3a0f7d4e29746dcee560a9a4bd1bb41d3e18ba5605374947f16b7558de7c35",
+    "desktop_1440": "d0e67ace9a440eac6c8d2bbaeb2f789e7430fedcec6eac04447a64cb164556ca"
+  },
+  "next_candidate": {
+    "pr": 717,
+    "head": "b99432acd81c24db6775841a1cd9f923c94a56a6",
+    "state": "exact-head qualification started, not merged or deployed"
+  },
+  "source_admission_changed": false
+}
