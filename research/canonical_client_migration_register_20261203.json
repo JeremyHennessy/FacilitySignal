@@ -2442,5 +2442,42 @@
       "excluded_subscripted": 55
     },
     "notes": "Exact period and document keys. All 13,408 overall trial balances match. Gross charges differ from collections. No attribution to an incident or underlying physical asset. Private evidence and proposed projection are separate from live release."
+  },
+  "guarded_release_reconciliation_20261215": {
+    "as_of": "2026-12-15T01:25:35.548Z",
+    "prior_full_hosted_acceptance": {
+      "sha": "b17a1c2ce8e0f9c3e1ba5e61c11aca8bc53d6fc4",
+      "run": 49388721498,
+      "scope": "38-measure hospital release"
+    },
+    "current": {
+      "sha": "d5608ef32dd962e62a47fd756501d3becc714e84",
+      "run": 49424909318,
+      "qualify": "success",
+      "prepare": "success",
+      "deploy": "success",
+      "live_exact_files": "success",
+      "full_hosted_browser": "in_progress",
+      "scoped_live_browser": {
+        "period": "2023-10-16/2023-12-31",
+        "provider_reports": {
+          "225176": "1388972",
+          "225253": "1389951"
+        },
+        "scope": "Exact same-period nursing comparison and presence of CSV control."
+      },
+      "artifacts": {
+        "pages": 16829796793,
+        "preparation_evidence": 16829632009
+      }
+    },
+    "candidate": {
+      "pr": 699,
+      "sha": "aba5966296f44a53dcebca67c9a5d76cabed4a05",
+      "qualification_run": 49428252478,
+      "state": "CANDIDATE_BROWSER_PASSED_NOT_DEPLOYED",
+      "nonoverlapping_source_only_pr": 701
+    },
+    "next_write_condition": "Do not advance main until exact guarded release and live acceptance are reconciled."
   }
 }
