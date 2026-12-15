@@ -2514,6 +2514,20 @@
         "390 and 1440: exact same-period nursing comparison"
       ],
       "source_limits": "Public admission only for verified projections. Historical observations do not imply current compliance, water-related cause, or expenses attributable to a citation."
+    },
+    "following_candidate": {
+      "pr": 702,
+      "head": "6d3d96918cb64241c350696393cb43cb77e241ee",
+      "status": "DRAFT_PUBLIC_CHECKOUT_BROWSER_IN_PROGRESS_NOT_DEPLOYED",
+      "browser_run": 49446026300,
+      "verification_run": 49446026183,
+      "restored_candidate_by_allowlist": "SKIPPED",
+      "validated_associations": 17,
+      "state_shards": 12,
+      "negative_controls": 153,
+      "notice_references_without_candidate": 12,
+      "live_baseline_observed": "Exact Kell West Regional Hospital notice row 4 reference 1 displayed source action row 5753 and no direct exact-action link.",
+      "scope": "Two-way navigation on the same immutable named CMS datasets; no claimed case/property identity or current compliance."
     }
   }
 }
