@@ -20,6 +20,33 @@ WATER_APPENDIX_URL="https://www.cms.gov/regulations-and-guidance/guidance/manual
 WATER_MEMO_URL="https://www.cms.gov/medicare/provider-enrollment-and-certification/surveycertificationgeninfo/policy-and-memos-to-states-and-regions-items/survey-and-cert-letter-17-30-"
 
 
+def verify_woodhull_procurement(page,width,base,out):
+    """Exercise the ordinary dossier route with public directory identity only."""
+    def open_dossier(ccn):
+        page.goto(base+"#facility?"+urlencode({"source":"hospital","state":"NY","ccn":ccn}),
+                  wait_until="domcontentloaded")
+        page.locator("main[data-ready=facility]").wait_for()
+
+    card=page.locator("#woodhull-historical-procurement")
+    open_dossier("330396")
+    expect(card).to_contain_text("August 27, 2026")
+    expect(card).to_contain_text("October 15, 2026")
+    expect(card).to_contain_text("No award or installation verified")
+    official="https://a856-cityrecord.nyc.gov/RequestDetail/"
+    expect(card.get_by_role("link",name="Official early-work notice",exact=True)).to_have_attribute(
+        "href",official+"20260618001")
+    expect(card.get_by_role("link",name="Separate main construction notice",exact=True)).to_have_attribute(
+        "href",official+"20260624027")
+    card.screenshot(path=str(out/f"{width}-woodhull-historical-procurement.png"),animations="disabled")
+    open_dossier("330204")
+    expect(card).to_have_count(0)
+    page.go_back(wait_until="domcontentloaded")
+    expect(card).to_contain_text("Historical solicitation, not an open opportunity")
+    return {"width":width,"facility":"hospital/NY/330396",
+            "historical_notices":["20260618001","20260624027"],
+            "other_dossier_unmodified":True,"browser_back":True}
+
+
 def hospital_water_oracle(root,manifest):
     """Authenticate original rows separately from the guidance renderer."""
     output=[]
@@ -814,13 +841,15 @@ def clinical_original_field_keyboard(page,region,width):
 def clinical_original_field_restore(region):
     region.evaluate("el=>{el.blur();el.scrollLeft=0}")
     expect(region).to_have_js_property("scrollLeft",0)
+WOODHULL_CARD_PRESENT=b'out.id="woodhull-historical-procurement"' in (ROOT/"product"/"product.js").read_bytes()
 server=None
 mount=None
 try:
     if not args.live:
         served=ROOT
-        if (ROOT/"web/cms-snf-fy2024/contract-personnel.json").is_file():
-            # Exercise the ordinary Pages path for the admitted application.
+        if WOODHULL_CARD_PRESENT or (ROOT/"web/cms-snf-fy2024/contract-personnel.json").is_file():
+            # The native history card is a canonical Pages-path feature. Its public directory
+            # fixture needs no nursing financial file, but must use the same browser path.
             import tempfile
             mount=tempfile.TemporaryDirectory()
             served=Path(mount.name)
@@ -890,6 +919,7 @@ try:
         assert qcorfixture and unmatched_qcor and ambiguous_qcor
         hospital_qcor_checks=[]
         water_guidance_checks=[]
+        woodhull_procurement_checks=[]
         water_guidance_cases=(hospital_water_oracle(qcorroot,qcormanifest)
             if b"function hospitalWaterGuidance(" in (ROOT/"product"/"product.js").read_bytes() else None)
         # Independent full population oracle for the 37-field general information pack.
@@ -4254,6 +4284,8 @@ try:
             hospital_qcor_checks.append({"width":width,"source_rows":len(expected),"csv_parity":True,"unmatched_and_ambiguous":True,"corrupt_shard_rejected":True,"finding_detail_and_survey_key_export":True})
             if water_guidance_cases:
                 water_guidance_checks.append(verify_hospital_water_guidance(page,width,BASE,water_guidance_cases,qcorfields,OUT))
+            if WOODHULL_CARD_PRESENT:
+                woodhull_procurement_checks.append(verify_woodhull_procurement(page,width,BASE,OUT))
             # Native EMTALA uses the separately retained exact source pack, not a
             # count added to the already-overlapping hospital findings.
             es,ec,esh,er=emfixtures["pagination"];ef=er["directory_sources"][0];expected_em=er["rows"]
@@ -6052,7 +6084,7 @@ try:
             assert not errors,errors
             ctx.close()
         b.close()
-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"system_checks":system_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"hospital_water_guidance_checks":water_guidance_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
+    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"system_checks":system_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"hospital_water_guidance_checks":water_guidance_checks,"woodhull_procurement_checks":woodhull_procurement_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
 finally:
     if server:server.terminate();server.wait(timeout=5)
     if mount:mount.cleanup()
