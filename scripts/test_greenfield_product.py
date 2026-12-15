@@ -3825,6 +3825,41 @@ try:
             # Unrelated analytics query fields are not acting as source selectors.
             page.goto(az_exact+"&utm_source=fixture&utm_source=another");ready("nursing-finding")
             expect(az_finding.get_by_text("K0521",exact=True)).to_be_visible()
+            if b'out.id="nursing-finding-water-guidance"' in (ROOT/"product/product.js").read_bytes():
+                water=page.locator("#nursing-finding-water-guidance")
+                expect(water).to_have_count(0)
+                ak_raw=(regroot/"shards/AK-0.json").read_bytes();ak_pin=regmanifest["shards"]["AK-0"]
+                assert len(ak_raw)==ak_pin["bytes"] and hashlib.sha256(ak_raw).hexdigest()==ak_pin["sha256"]
+                ak=json.loads(ak_raw)["records"]
+                water_pin=hashlib.sha256(regraw).hexdigest()
+                f880_routes=[
+                    ("025018",4,"2025-11-21","F0880","on or after"),
+                    ("025027",22,"2024-02-16","F0880","predates"),
+                    ("025018",1,"2026-03-26","F0684",None),
+                ]
+                for fccn,fpos,fdate,ftag,phrase in f880_routes:
+                    exact_row=ak[fccn]["health_citations"][fpos-1]
+                    assert exact_row[0]==fdate and exact_row[2]==ftag
+                    opts=dict(ccn=fccn,state="AK",family="health_citations",position=fpos,edition=regmanifest["release"],pack=water_pin)
+                    page.goto(BASE+"#nursing-finding?"+urlencode(opts));ready("nursing-finding")
+                    expect(page.locator("#nursing-finding-record").get_by_text(ftag,exact=True)).to_be_visible()
+                    if phrase is None:
+                        expect(water).to_have_count(0)
+                        continue
+                    expect(water).to_contain_text(phrase)
+                    expect(water).to_contain_text("does not establish a water-system deficiency, a Legionella finding or an outbreak")
+                    expect(water.locator("span[title]")).to_have_attribute("title","CMS Appendix PP F880 water guidance — https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/som107ap_pp_guidelines_ltcf.pdf#page=822")
+                    expect(water.locator("a")).to_have_count(0)
+                    assert water.evaluate("el => {const r=el.getBoundingClientRect(); return r.left>=0 && r.right<=innerWidth+1 && el.scrollWidth<=el.clientWidth+1}")
+                    if width in (390,1440) and fpos==4:
+                        water.screenshot(path=str(OUT/f"{width}-nursing-f880-water-guidance.png"),animations="disabled")
+                        with page.expect_download() as fdl:
+                            page.get_by_role("button",name="Export exact finding",exact=True).click()
+                        with open(fdl.value.path(),newline="",encoding="utf-8") as source_export:
+                            only,=list(csv.DictReader(source_export))
+                        assert only["retained_pack_position"]==str(fpos)
+                        assert [only[k] for k in regmanifest["sources"]["health_citations"]["fields"]]==[csv_value(x) for x in exact_row]
+                page.go_back();ready("nursing-finding");expect(water).to_contain_text("predates")
             # Exact filtered second-page citation selection: independently read pinned
             # provider rows, not the displayed order or a synthetic citation identity.
             trace_shard=(regroot/"shards/DC-3.json").read_bytes()
