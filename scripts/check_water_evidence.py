@@ -331,7 +331,7 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                 visit(view='supply',sample_type='Prefinished',boro='Queens')
                 expect(page.get_by_role('heading',name='0 matching observations',exact=True)).to_be_visible()
                 expect(find('button','Export water results CSV')).to_have_count(0)
-        if width in (390,1440):
+        if width in finance.WIDTHS:
             sample_day = next(r[1].split('T')[0] for r in data['distribution'] if r[7]=='Warning')
             visit(view='supply',resultstatus='Warning')
             page.locator('input[name=sample_from]').fill(sample_day)
