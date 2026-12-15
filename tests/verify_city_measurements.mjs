@@ -18,6 +18,7 @@ function part(start,end){
 const ctx=vm.createContext({need:(ok,msg)=>assert.ok(ok,msg)});
 vm.runInContext([
  part("const sourcePins=","const pins="),"const keys=Object.keys(sourcePins);",
+ part("function fiscalDate(","\n"),
  part("const waterPin=","const waterFamilies="),
  part("function waterValues(","function waterOptions("),
  part("const waterExactFamilies=","function waterExactDetail("),
@@ -55,6 +56,29 @@ assert.throws(()=>ctx.distributionSelection(supply.slice(1),ref));
 assert.throws(()=>ctx.waterExactSelection(d,sites[0],{...ref,family:"FS-184"}));
 assert.equal(supply.filter(r=>r.resultstatus==="Warning").length,14);
 assert.equal(supply.filter(r=>!r.borough).length,7687);
+const days=[...new Set(supply.map(r=>r.sampledatetime.split("T")[0]))].sort();
+assert.equal(days.length,30);
+const rowIds=rows=>Array.from(rows,r=>r.row);
+assert.equal(ctx.waterDistributionRows(supply,{}).length,18152);
+for(const from of days)for(const to of days.filter(day=>day>=from)){
+ const allowed=new Set(days.filter(day=>day>=from&&day<=to));
+ assert.deepEqual(new Set(rowIds(ctx.waterDistributionRows(supply,{sample_from:from,sample_to:to}))),
+  new Set(supply.filter(r=>allowed.has(r.sampledatetime.split("T")[0])).map(r=>r.row)));
+}
+const warnings=supply.filter(r=>!r.borough&&r.sample_type==="Prefinished"&&r.resultstatus==="Warning");
+for(const event of warnings){
+ const day=event.sampledatetime.split("T")[0],f={sample_from:day,sample_to:day,boro:"unreported",sample_type:"Prefinished",resultstatus:"Warning"};
+ const filtered=ctx.waterDistributionRows(supply,f);
+ assert.deepEqual(new Set(rowIds(filtered)),new Set(warnings.filter(r=>r.sampledatetime.startsWith(day+"T")).map(r=>r.row)));
+ assert.equal(ctx.distributionSelection(filtered,{record:event.row,pack}),event);
+ assert.throws(()=>ctx.distributionSelection(ctx.waterDistributionRows(supply,{...f,sample_from:"2026-10-01",sample_to:"2026-10-01"}),{record:event.row,pack}));
+}
+assert.equal(ctx.waterDistributionRows(supply,{sample_from:days[0]}).length,supply.length);
+assert.equal(ctx.waterDistributionRows(supply,{sample_to:days.at(-1)}).length,supply.length);
+assert.equal(ctx.waterDistributionRows(supply,{sample_to:"2026-08-31"}).length,0);
+for(const p of [{sample_from:"2026-02-30"},{sample_to:"2026-9-01"},{sample_from:"2026-09-02",sample_to:"2026-09-01"}])
+ assert.throws(()=>ctx.waterDistributionRows(supply,p));
+console.log(JSON.stringify({sampleDateIntervals:days.length*(days.length+1)/2,days,warnDays:new Set(warnings.map(r=>r.sampledatetime.slice(0,10))).size}));
 console.log(JSON.stringify({sites:sites.length,associations,counts,measurements:supply.length,pack}));
 vm.runInContext(part("function cityPermitIndex(","function cityPermits("),ctx);
 const permits=ctx.cityPermitIndex(d,sites);
