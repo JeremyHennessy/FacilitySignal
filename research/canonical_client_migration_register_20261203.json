@@ -2768,7 +2768,15 @@
         1440
       ],
       "live": false
-    }
+    },
+    "repair_prepare_passed": true,
+    "repair_deploy_passed": true,
+    "preparation_artifact": 16851241047,
+    "preparation_sha256": "a713c56f0d28d7fbd785bff673687476c3239db357e376dc20c12bcafae5548f",
+    "prepared_layout_checks": 3690,
+    "prepared_regulatory_checks": 91,
+    "actual_ordinary_chrome": "CCN 040071 row 12826 to earlier row 12833, exact empty, Back and Forward passed; renderer fd425bb0d0ce9cbe",
+    "full_live_acceptance": false
   },
   "water_city_search_return_20261215": {
     "pr": 706,
@@ -2782,6 +2790,11 @@
     "candidate_gate": 49478733358,
     "production_defect": "Exact city detail return discarded the active original list scope.",
     "admission_changed": false,
-    "live_accepted": false
+    "live_accepted": false,
+    "qualified_original_fixture": 49478733358,
+    "fixture_artifact": 16851620193,
+    "fixture_sha256": "f17e04d7dfcfe7c576ea8a9d5e90d3407afda0bd27f706f6b4ef3a0260c74f41",
+    "phone_comparison_fixed_head": "e5a390e436656821b71c03adaaa300401e31f1f2",
+    "mobile_css_sha256": "983045d94c9dc2b496289a477ed8fe4cb75da9b38e22ca92bbc0a73f28b71491"
   }
 }
