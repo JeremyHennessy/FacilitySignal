@@ -1,0 +1,105 @@
+{
+  "format_version": 1,
+  "status": "RESEARCH_ONLY_NOT_ADMITTED",
+  "verified_date": "2026-12-15",
+  "sealed_main": "f18b65a493ef22630d8beb3765de51f9cd1f5ec8",
+  "published_aggregate": {
+    "sha256": "3c36e722b0044f8609b0ee70417cbdad62154916f27c7f0f649aa42c89d242c1",
+    "market_award_period": "2026-10",
+    "water_quarter": "2026Q3",
+    "asset": "web/federal-context/summary.json",
+    "water_system_ids_public": false,
+    "individual_awards_public": false,
+    "pa_va_all_industries": 226,
+    "pa_va_236220": 5
+  },
+  "sources": {
+    "water": "https://www.va.gov/pittsburgh-health-care/water-quality-monitoring-and-reports/",
+    "heinz_location": "https://www.va.gov/pittsburgh-health-care/locations/h-john-heinz-iii-department-of-veterans-affairs-medical-center/",
+    "award": "https://sam.gov/opp/926e5df2ad6b42b69224919bb73a4264/view",
+    "worksite_notice": "https://sam.gov/workspace/contract/opp/02e4faee128e4660ba5529d233c68c61/view",
+    "worksite_document_transcription": "https://govtribe.com/file/government-file/pitt-chiller-plant-drawings-part-vi-electrical-dot-pdf-1",
+    "nonwater_award": "https://sam.gov/opp/81a0a1ecb8fe445995397aa1d833cc99/view",
+    "tank_application": "https://www.va.gov/files/2021-09/Permit%20Notification%20Letter_091421%20%28002%29.pdf#page=1",
+    "water_funding": "https://www.va.gov/pittsburgh-health-care/news-releases/va-pittsburgh-receives-funding-for-continued-infrastructure-improvements/"
+  },
+  "campuses": [
+    {
+      "campus": "university_drive",
+      "station": "646",
+      "state_pwsid": "5020955",
+      "federal_pwsid": "PA5020955",
+      "direct_supplier": "Pittsburgh Water and Sewer Authority",
+      "observed_in": "water"
+    },
+    {
+      "campus": "heinz",
+      "station": "646A4",
+      "state_pwsid": "5020031",
+      "federal_pwsid": "PA5020031",
+      "direct_supplier": "Fox Chapel Water Authority",
+      "observed_in": "water"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "36C24427C0002",
+      "kind": "award_notice",
+      "project_id": "646-20-109",
+      "notice_id": "36C24426R0062",
+      "date_awarded": "2026-11-06",
+      "date_published": "2026-11-09",
+      "source_naics": "236220",
+      "project_class": "chiller_capacity_and_controls",
+      "contracting_office": "1010 Delafield Road",
+      "contracting_office_city_state_zip": "Pittsburgh, PA 15215",
+      "worksite_candidate": "university_drive",
+      "worksite_proof": "government_project_document_transcription_original_access_unverified",
+      "source": "award",
+      "expected": "HOLD_WORKSITE_ORIGINAL",
+      "water_service_contract": false
+    },
+    {
+      "id": "36C77626C0091",
+      "kind": "award_notice",
+      "project_id": "646A4-22-700",
+      "notice_id": "36C77626C0091",
+      "date_awarded": "2026-09-24",
+      "date_published": "2026-09-25",
+      "source_naics": null,
+      "project_class": "electronic_health_records",
+      "verified_campus": "heinz",
+      "worksite_proof": "explicit_primary_project",
+      "source": "nonwater_award",
+      "expected": "NON_WATER_AWARD",
+      "water_service_contract": false
+    },
+    {
+      "id": "PA5020031-2021-09-14",
+      "kind": "permit_application",
+      "date_reported": "2021-09-14",
+      "project_class": "potable_water_storage_tank",
+      "verified_campus": "heinz",
+      "worksite_proof": "explicit_primary_project",
+      "source": "tank_application",
+      "expected": "PERMIT_NOT_AWARD_OR_COOLING_TOWER",
+      "water_service_contract": false
+    },
+    {
+      "id": "VAPHS-2026-07-23-PIPING",
+      "kind": "funding_announcement",
+      "date_reported": "2026-07-23",
+      "project_class": "drinking_water_piping",
+      "verified_campus": "university_drive",
+      "worksite_proof": "explicit_primary_project",
+      "source": "water_funding",
+      "expected": "FUNDING_NOT_AWARD",
+      "water_service_contract": false
+    }
+  ],
+  "limits": [
+    "The VA water page identifies both local systems and their direct suppliers. No onsite measurement, contaminant, violation, current compliance, property boundary or upstream-sample attribution was admitted.",
+    "Award notices are not open solicitations, paid amounts, commissioning or completion. The original University Drive worksite attachment still needs direct official retrieval. Its contracting-office street equals the Heinz street but is not a worksite field; the publisher postal labels differ and are not normalized into equality.",
+    "NAICS is the publisher classification, not the evidence-specific project type. The two named awards fall outside the admitted October base-action snapshot. No individual award IDs or PWS IDs are served from the public aggregate. Absence in the public projection does not establish absence in raw archives."
+  ]
+}

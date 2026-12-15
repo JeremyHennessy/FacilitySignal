@@ -3393,7 +3393,7 @@
     "broader_private_admission": false,
     "legacy_retirement_allowed": false,
     "follow_on": {
-      "observed_utc": "2026-12-15T16:53:08.336Z",
+      "observed_utc": "2026-12-15T17:24:38.685Z",
       "prior_independent_rehearsal": {
         "run": 49557111534,
         "status": "success",
@@ -3451,7 +3451,12 @@
         "verified_links": 1690,
         "verified_nonlinks": 245,
         "browser_qualified": false,
-        "public_promotion": false
+        "public_promotion": false,
+        "checkout_browser_qualified": true,
+        "checkout_evidence": 16905608997,
+        "checkout_evidence_sha256": "cd92e4bb04892fb4b8b3bfd46d0d562fff4bec65001606b988843df27644b088",
+        "checkout_layout_checks": 3590,
+        "regulatory_checks": 91
       },
       "local_candidate_compatibility": {
         "prs": [
@@ -3462,6 +3467,16 @@
         "intervals": 465,
         "regulatory_links": 1690,
         "regulatory_nonlinks": 245,
+        "public_promotion": false
+      },
+      "va_pittsburgh_campus_case": {
+        "status": "RESEARCH_ONLY_NOT_ADMITTED",
+        "fixture": "research/va_pittsburgh_campus_reconciliation_20261215.json",
+        "test": "research/verify_va_pittsburgh_campus_reconciliation.py",
+        "qualified_water_identity_links": 2,
+        "wrong_contracting_office_join_refused": true,
+        "two_named_awards_outside_public_period": true,
+        "original_chiller_worksite_attachment_reviewed": false,
         "public_promotion": false
       }
     }
