@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "LIVE_ACCEPTED_SCOPED",
+  "observed_utc": "2026-12-15T07:22:09.114Z",
+  "main": "f1a87011919695bf466525634fa348187cb2e251",
+  "recovery_release": "708779040ae26f3f3af8259c96059b33f3583bbb",
+  "feature_pr": 703,
+  "fixture_repair_pr": 705,
+  "guarded_run": 49474876222,
+  "qualify_prepare_deploy_live": [
+    "success",
+    "success",
+    "success",
+    "success"
+  ],
+  "live_job": 152321181034,
+  "hosted_artifact": 16852543456,
+  "hosted_sha256": "a065a9df8e2d16a3f274497d9f9f4b4c42222b1d978eb6a834f204f165f408e8",
+  "product_report_sha256": "adc4de5fd86dfa474b2d1c6901e972e0f4b7bfa2ef8378b6bdb65023dd98cc19",
+  "legacy_report_sha256": "4e565a3c2ab854af4b9791b37efa0046a4efd56e407b0779213df7eafd1a22bf",
+  "product_js_sha256": "fd425bb0d0ce9cbeaee4290a6e08440303756af19cf730cd6e637afce5f53b26",
+  "layout_checks": 3687,
+  "regulatory_checks": 91,
+  "legacy_screens": 264,
+  "widths": [
+    390,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3440
+  ],
+  "ordinary_utm_warm_asset_parity": true,
+  "manual_ordinary_chrome": {
+    "facility": "hospital/AR/040071",
+    "ordinals": [
+      12826,
+      12833
+    ],
+    "event_ids": [
+      "K0VJ11",
+      "Z51L11"
+    ],
+    "verified": [
+      "source link",
+      "empty oldest",
+      "Back",
+      "Forward"
+    ]
+  },
+  "inspected_screenshots": {
+    "390": "a64af6920fd7a7a86e7fd83f617a94c2139b8909bf8114d6657ba7f4a83b6cb6",
+    "1440": "fa4a849c6edea86fb41ba589b537bc83ba46b6423a93323f5f32c8df4eaeb1c6"
+  },
+  "scope": "Historical exact hospital CCN/state/tag/type/subtype match. No inference about water systems, Legionella, an outbreak, current compliance, or unique inspections.",
+  "full_legacy_parity": false,
+  "new_source_admissions": 0,
+  "private_evidence_published": false
+}

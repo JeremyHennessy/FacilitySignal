@@ -826,8 +826,8 @@
       "gap": "Every aggregate and delivered source population"
     }
   ],
-  "deployed_commit": "708779040ae26f3f3af8259c96059b33f3583bbb",
-  "live_acceptance_receipt": "research/guarded_cms_notice_action_live_20261215.json",
+  "deployed_commit": "f1a87011919695bf466525634fa348187cb2e251",
+  "live_acceptance_receipt": "research/guarded_hospital_a0750_history_live_20261215.json",
   "latest_scoped_nursing_brief_release_20261209": {
     "as_of": "2026-12-09",
     "overall": "OPEN",
@@ -2747,8 +2747,8 @@
     "first_failure": "Historical hospital-guidance fixture assumed app.append had exactly one argument.",
     "repair_pr": 705,
     "repair_head": "c48ffc7612fccf21ccbaa59405ac09424efe1f1f",
-    "live_accepted": false,
-    "last_verified_live": "708779040ae26f3f3af8259c96059b33f3583bbb",
+    "live_accepted": true,
+    "last_verified_live": "f1a87011919695bf466525634fa348187cb2e251",
     "nursing_f880_pr": 704,
     "repair_pr_qualification_workflow": 49474566620,
     "repair_main_commit": "f1a87011919695bf466525634fa348187cb2e251",
@@ -2776,7 +2776,10 @@
     "prepared_layout_checks": 3690,
     "prepared_regulatory_checks": 91,
     "actual_ordinary_chrome": "CCN 040071 row 12826 to earlier row 12833, exact empty, Back and Forward passed; renderer fd425bb0d0ce9cbe",
-    "full_live_acceptance": false
+    "full_live_acceptance": true,
+    "hosted_acceptance_receipt": "research/guarded_hospital_a0750_history_live_20261215.json",
+    "hosted_artifact": 16852543456,
+    "hosted_sha256": "a065a9df8e2d16a3f274497d9f9f4b4c42222b1d978eb6a834f204f165f408e8"
   },
   "water_city_search_return_20261215": {
     "pr": 706,
@@ -2795,6 +2798,11 @@
     "fixture_artifact": 16851620193,
     "fixture_sha256": "f17e04d7dfcfe7c576ea8a9d5e90d3407afda0bd27f706f6b4ef3a0260c74f41",
     "phone_comparison_fixed_head": "e5a390e436656821b71c03adaaa300401e31f1f2",
-    "mobile_css_sha256": "983045d94c9dc2b496289a477ed8fe4cb75da9b38e22ca92bbc0a73f28b71491"
+    "mobile_css_sha256": "983045d94c9dc2b496289a477ed8fe4cb75da9b38e22ca92bbc0a73f28b71491",
+    "mobile_candidate_qualified_fixture": true,
+    "mobile_run": 49482890514,
+    "mobile_fixture_artifact": 16850659385,
+    "mobile_fixture_sha256": "9b788d36f7e17f11056b887afaa60022facd4892dc83ea44837161449223821a",
+    "mobile_report_sha256": "09e28fdd42ce62bc945ccc14ee3a35b1aae136537544cd861d3ea5c755c93263"
   }
 }

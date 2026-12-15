@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 15 — Hospital A0750 history accepted live
+
+**07:22 UTC.** [Exact guarded release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49474876222) completed qualification, preparation, deployment and hosted acceptance for `f1a87011919695bf466525634fa348187cb2e251`. The checksum-verified hosted evidence covered 3,687 canonical layouts, 91 regulatory checks, 264 legacy screens and matching ordinary/UTM warm assets. All seven widths passed the exact earlier-history CSV and navigation checks; I inspected the 390px and 1440px hosted images. Ordinary production Chrome opened [AR CCN 040071 source row 12826](https://jeremyhennessy.github.io/FacilitySignal/product/#hospital-finding?state=AR&ccn=040071&ordinal=12826), followed its exact earlier row 12833, confirmed the oldest-row empty state, and returned via browser Back. These 415 dated source observations over 331 hospitals are historical CMS tag evidence, not 415 inspections or water deficiencies; 53 hospitals have two or more dates. No new source or private evidence was admitted.
+
+**Queue.** #704 is the next qualified promotion; #706 remains draft behind its guarded release. #706 exact head `e5a390e436656821b71c03adaaa300401e31f1f2` passed its isolated 390/1440 browser fixture; the inspected phone capture now displays both properties without sideways scrolling. Fixture is not live proof. Reconcile #706 against the next fully accepted main before promoting it.
+
 ## December 15 — A0750 deployment qualification and next action
 
 **06:51 UTC deployment checkpoint.** The [guarded hospital recovery](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49474876222) prepared and deployed its exact revision. The checksum-verified restored evidence records 3,690 layouts and 91 regulatory checks. Separate ordinary production Chrome rendered reported CCN 040071 and earlier source row 12833, with exact oldest/no-earlier behavior and functional Back and Forward. The full hosted job remains in progress, so do not advance main or record full live acceptance.
