@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 15, 15:23 UTC — Exact distribution date filters staged
+
+[Draft #717](https://github.com/JeremyHennessy/FacilitySignal/pull/717), `c45c5500e80031ff85a01b8bbd87bfe4a4695377`, adds optional inclusive date bounds to the already admitted September 2026 NYC distribution measurements. It uses the source's reported date without a time-zone conversion, preserves the exact edition and sample scope through result links, return and CSVs, and refuses invalid or reversed bounds. No new data or site-level attribution.
+
+The verified public archive from #712 contains 18,152 measurements dated September 1–30. The candidate reproduced all 465 inclusive date intervals, tested both one-sided inputs, invalid/reversed bounds, empty outside dates, date-constrained exact-record refusals and all existing city property/permit checks. The exact four changed Git blobs match local verification. [PR release qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49575122197) is isolated and cannot prepare or deploy on a pull request. Full hosted browser checks for the new date workflow remain required. Preserve the #712 main lock and #714 checkout/restored evidence.
+
 ## December 15, 14:56 UTC — Public pages serving #712, final acceptance separate
 
 [Guarded #712](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49557111565) qualified, prepared and deployed exact main `337fc0d2e738c87b66ad43991cf330a7c0ddf27f`. Hosted acceptance job `152626905150` at this checkpoint: in_progress, not concluded. The earlier independent serving-path rehearsal expired while the production entry still pointed to the preceding build, before guarded deployment; this is not a source or data failure. No second deployment was requested. Do not advance main until the independent live evidence is fully verified.

@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-15 15:23 UTC — Next city customer workflow
+
+Draft #717 makes the admitted NYC distribution history reviewable by the publisher's exact collection-date range, separately from city facilities and safety conclusions. Promote only after exact restored and browser checks and release-lock reconciliation. The current data and source admission remain unchanged.
+
 ## 2026-12-15 14:56 UTC — Serving vs. full acceptance
 
 Exact #712 is being served. Direct Chrome exports verified one city water measurement and VA/Texas market counts, with missing fields and scope limits intact. Preserve the release lock through complete hosted acceptance; the rolling register distinguishes prepared, served, verified sample workflow, and full acceptance. #714 remains a draft and now has a pinned full-browser restore using only the exact public Pages archive; it does not publish or modify data.
