@@ -3099,5 +3099,56 @@
       "candidate_sha256": "91e1675890f318a1a24441bb01b6f45a626f5ca805537143adf3d070b4331833"
     },
     "next": "Keep main locked through exact prepare, deploy and actual browser verification. Then reconcile #706 before #707. The placeholder repair is draft-only and does not overlap their workflow."
+  },
+  "waterview_publisher_after_reconciliation_20261215": {
+    "observed_utc": "2026-12-15T09:52:20.416Z",
+    "locked_main": "f0b7a14c2d797d8738d255d5b27c7ed456effebe",
+    "guarded_run": 49506965812,
+    "guard_jobs": [
+      {
+        "name": "qualify",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "prepare",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "reconciled": [
+      {
+        "pr": 706,
+        "b": "fix/city-water-search-return-20261215",
+        "old": "3352cbb0965e3c3e75e7a32b59a5b51368a22dcb",
+        "sha": "45ad7e74803a70cfed145280ab050cd8809c0ada",
+        "second": "f0b7a14c2d797d8738d255d5b27c7ed456effebe",
+        "js": "32dda24a3f67aacbec1c336a5c5caab78281ff0a",
+        "testBlob": "18b8bfa66d14d2af81c915c955454f5c2f55ea79"
+      },
+      {
+        "pr": 707,
+        "b": "calvin/city-tower-exact-record-20261215",
+        "old": "165932525bcf10d3dd96ef6a35b2e3983db308f3",
+        "sha": "2e1a2e4733ad4b05f4fe508e7c5b7d9603a41baf",
+        "second": "45ad7e74803a70cfed145280ab050cd8809c0ada",
+        "js": "49e277b5e89ee79a49daa365a5a5f289d3589d9b",
+        "testBlob": "18b8bfa66d14d2af81c915c955454f5c2f55ea79"
+      }
+    ],
+    "qualified_content_unchanged": true,
+    "publisher_candidate": {
+      "pr": 710,
+      "head": "1e46c8f486f8e30927e42377fdcc0448b41510c5",
+      "js_sha256": "02d8eb58e6e017adde64fbc3b7135df2483e1e31aa86fe2451e35db5726a950f",
+      "base": "2e1a2e4733ad4b05f4fe508e7c5b7d9603a41baf",
+      "registration": "https://data.cityofnewyork.us/City-Government/NYC-Cooling-Tower-Registrations/y4fw-iqfr",
+      "inspection": "https://data.cityofnewyork.us/Health/NYC-Cooling-Tower-System-Inspection-Results/f9wb-g8mb/data",
+      "stage": "STATIC_AND_EXACT_SELECTOR_CHECKS_PASS_PENDING_RESTORED_BROWSER_AND_HOSTED",
+      "selector_mismatch_refusals": 7,
+      "original_identity_refusals": 11,
+      "live_publisher_distinct_from_retained": true
+    },
+    "next": "Complete exact hosted recovery before advancing main, then #706, #707, and #710 in order. Preserve staged authoritative documentation and independently reconcile #709."
   }
 }

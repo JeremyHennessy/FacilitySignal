@@ -1,5 +1,11 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 15 — Bound official NYC source links and reconciled the water-release queue
+
+The [exact organization recovery guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49506965812) remains authoritative; no production acceptance is inferred from candidate results. Fresh #706 `45ad7e74803a70cfed145280ab050cd8809c0ada` and stacked #707 `2e1a2e4733ad4b05f4fe508e7c5b7d9603a41baf` now inherit the qualified organization test. Readback proved byte-identical commercial product code and only the inherited test difference, with no branch history rewritten. Both still need exact applicable checks and an unlocked main before release.
+
+[Draft #710](https://github.com/JeremyHennessy/FacilitySignal/pull/710) puts verified links to the [official registration dataset](https://data.cityofnewyork.us/City-Government/NYC-Cooling-Tower-Registrations/y4fw-iqfr) and [official inspection dataset](https://data.cityofnewyork.us/Health/NYC-Cooling-Tower-System-Inspection-Results/f9wb-g8mb/data) on the exact retained source screens. It labels the publisher as current and mutable, and preserves the original sealed record, exact CSV and app return routes. The local tests passed both official IDs and seven mismatch refusals, in addition to the existing exact-identity suite. Prepared and hosted browser verification are separate; no new source ingestion, production data, or permissions changed.
+
 ## December 15 — Organization-report recovery qualified and moved through the guarded release
 
 [Candidate #708](https://github.com/JeremyHennessy/FacilitySignal/pull/708) passed [exact checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49496740710): seven widths, 3,587 layout checks and 91 regulatory checks. Rehashed artifact 16861041355 and inspected 390px/1440px report views. The only change promoted to `f0b7a14c2d797d8738d255d5b27c7ed456effebe` is the report's browser-readiness assertion; no product bytes or data were changed. [Exact main guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49506965812) is running. Do not advance main or mark the F880 package fully accepted until it passes actual hosted verification.
