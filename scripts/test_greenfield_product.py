@@ -2,7 +2,7 @@
 import argparse,csv,hashlib,json,os,subprocess,time
 import re
 from pathlib import Path
-from urllib.parse import parse_qs, urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -2148,6 +2148,32 @@ try:
                         for r in out:
                             key=(r["reported_state"],r["ccn"]);count=source_counts[key][r["regulatory_family"]]
                             assert int(r["historical_source_observations"])==count and r["coverage_status"]==("matching_historical_rows" if count else "no_matching_historical_rows")
+                if width in (390,1440):
+                    with page.expect_download() as dl:
+                        organization_report.get_by_role("button",name="Export links to source records (CSV)",exact=True).click()
+                    assert dl.value.suggested_filename=="facilitysignal-organization-source-links-507.csv"
+                    with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                        export_links=list(csv.DictReader(f))
+                    assert len(export_links)==sum(v[s]>0 for v in source_counts.values() for s in families)
+                    assert {(r["directory_state"],r["directory_ccn"],r["regulatory_family"]) for r in export_links}=={
+                        (st,ccn,s) for (st,ccn),v in source_counts.items() for s in families if v[s]>0}
+                    manifest_digest=hashlib.sha256((regroot/"manifest.json").read_bytes()).hexdigest()
+                    origin=urlsplit(page.url)
+                    for r in export_links:
+                        st,ccn,s=r["directory_state"],r["directory_ccn"],r["regulatory_family"]
+                        meta=regmanifest["sources"][s]
+                        address=urlsplit(r["record_family_url"])
+                        args=parse_qs(address.fragment.partition("?")[2])
+                        back=parse_qs(args["return"][0].partition("?")[2])
+                        assert (address.scheme,address.netloc,address.path,address.query)==(origin.scheme,origin.netloc,origin.path,"")
+                        assert address.fragment.startswith("facility?") and args["state"]==[st] and args["ccn"]==[ccn]
+                        assert args["regulatory_source"]==[s] and args["regulatory_focus"]==["1"]
+                        assert back["id"]==["507"] and back.get("state",[])==([scope] if scope else [])
+                        assert back["regulatory"]==["1"] and 1<=int(back["regpage"][0])<=(len(selected)+24)//25
+                        assert r["source_sha256"]==meta["source_sha256"] and r["association"]==meta["linkage"]
+                        assert r["dataset_id"]==meta["dataset"] and r["source_edition"]==regmanifest["release"]
+                        assert r["regulatory_manifest_sha256"]==manifest_digest
+                        assert int(r["historical_source_observations"])==source_counts[(st,ccn)][s]
                 # Compare every visible drill-through link with the independently verified original source shards.
                 member_table=organization_report.locator("#organization-regulatory-members")
                 assert member_table.get_attribute("aria-label")=="Member regulatory evidence"
@@ -2247,7 +2273,14 @@ try:
                 drill=member_link.get_attribute("href")
                 requested=parse_qs(drill.partition("?")[2])
                 assert parse_qs(requested["return"][0].partition("?")[2])["regpage"]==["2"]
-                member_link.press("Enter");ready("facility")
+                with page.expect_download() as source_dl:
+                    organization_report.get_by_role("button",name="Export links to source records (CSV)",exact=True).click()
+                with open(source_dl.value.path(),newline="",encoding="utf-8") as f:
+                    exact_links=[r for r in csv.DictReader(f) if
+                                 (r["directory_state"],r["directory_ccn"],r["regulatory_family"])==
+                                 (requested["state"][0],requested["ccn"][0],"health_citations")]
+                assert len(exact_links)==1 and urlsplit(exact_links[0]["record_family_url"]).fragment==drill.lstrip("#")
+                page.goto(exact_links[0]["record_family_url"]);ready("facility")
                 expect(page.locator("#nursing-regulatory-history select[name='regulatory_source']")).to_have_value("health_citations")
                 assert parse_qs(page.url.partition("?")[2])["ccn"]==requested["ccn"]
                 assert parse_qs(page.url.partition("?")[2])["state"]==requested["state"]
