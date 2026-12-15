@@ -1,0 +1,29 @@
+name: FacilitySignal historical distribution water measurements
+on:
+  push:
+    branches: [data/nyc-distribution-history-20261215]
+    paths: [scripts/nyc_distribution_history.py, .github/workflows/nyc-distribution-history.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.repository == 'JeremyHennessy/FacilitySignal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Reconcile eleven earlier months, retaining only aggregate qualification evidence
+        run: python -m scripts.nyc_distribution_history
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nyc-distribution-history-counts
+          path: ${{ runner.temp }}/distribution-counts.json
+          if-no-files-found: error
+          retention-days: 30
