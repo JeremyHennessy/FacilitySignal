@@ -401,7 +401,9 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                 bookmark = exact[0]['record_url']
                 bookmark_bits = urlsplit(bookmark)
                 quoted = parse_qs(bookmark_bits.fragment.partition('?')[2])
-                require(quoted['month']==['2025-10'] and quoted['record']==[expected_id] and
+                origin = urlsplit(page.url)
+                require((bookmark_bits.scheme,bookmark_bits.netloc,bookmark_bits.path)==(origin.scheme,origin.netloc,origin.path)
+                        and quoted['month']==['2025-10'] and quoted['record']==[expected_id] and
                         quoted['pack']==[exact[0]['evidence_sha256']] and quoted['context']==['building-water'] and
                         bookmark_bits.fragment.startswith('commercial?') and not bookmark_bits.query,
                         'reopenable exact archive CSV URL')
