@@ -3150,5 +3150,85 @@
       "live_publisher_distinct_from_retained": true
     },
     "next": "Complete exact hosted recovery before advancing main, then #706, #707, and #710 in order. Preserve staged authoritative documentation and independently reconcile #709."
+  },
+  "combined_portable_tower_evidence_and_report_20261215": {
+    "observed_utc": "2026-12-15T10:21:19.953Z",
+    "locked_main": "f0b7a14c2d797d8738d255d5b27c7ed456effebe",
+    "guarded_release": 49506965812,
+    "guard": [
+      [
+        152411474042,
+        "qualify",
+        "completed",
+        "success",
+        []
+      ],
+      [
+        152411825948,
+        "prepare",
+        "completed",
+        "success",
+        []
+      ],
+      [
+        152434421557,
+        "deploy",
+        "completed",
+        "success",
+        []
+      ],
+      [
+        152434708289,
+        "live",
+        "in_progress",
+        null,
+        [
+          [
+            "Ordinary public product and legacy browser checks",
+            "2026-12-15T10:00:50Z"
+          ]
+        ]
+      ]
+    ],
+    "guarded_artifacts": [
+      [
+        16865112227,
+        "github-pages",
+        "sha256:c760dc86996dbe4723e9d8a5f89a72c1d9d9268d4c45af3327524bf84abd633b"
+      ],
+      [
+        16864044685,
+        "regulatory-pages-preparation-evidence",
+        "sha256:9b29c46a33d7155c2a891181f085640295e9ef6385df53a743f67910c2265fad"
+      ]
+    ],
+    "direct_public_scope": {
+      "state": "AK",
+      "ccn": "025018",
+      "tag": "F0880",
+      "reported_date": "2025-11-21",
+      "appendix_pp_context": true,
+      "exact_export_control": true,
+      "not_current_compliance": true,
+      "not_water_deficiency_or_outbreak": true
+    },
+    "prior_fully_accepted": "f1a87011919695bf466525634fa348187cb2e251",
+    "candidate": {
+      "pr": 711,
+      "head": "8a4c66e8c0e40add73880a8b7ba41c91a88d8673",
+      "renderer_sha256": "bd447bcab7bb969c278c44190357daa9080be5825d7f37df5f5c2628701b8eaa",
+      "inputs": [
+        "1e46c8f486f8e30927e42377fdcc0448b41510c5",
+        "98d7ddd62e65fb1ae89cd97a0a70dc145bbf510d"
+      ],
+      "source_prs": [
+        706,
+        707,
+        709,
+        710
+      ],
+      "verification": "Exact independent nonoverlapping three-way renderer composition, 15 water and one organization hunk; JS syntax, 18 refusal tests, Python syntax. Exact combined CI and public acceptance remain mandatory.",
+      "purpose": "One coordinated candidate with unchanged source and Azure scope; source PRs are preserved evidence and must not merge in parallel."
+    }
   }
 }

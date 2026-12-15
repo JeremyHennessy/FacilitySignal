@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 15 — Coordinated water and organization release candidate
+
+The [exact recovery guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49506965812) on `f0b7a14c2d797d8738d255d5b27c7ed456effebe` has qualified, restored and deployed; the full live Chrome and legacy suite is still running. An independent normal Chrome read verified the Polaris Transitional Care F0880 finding, its historical date, Appendix PP guidance and exact export control. This is scoped live observation only. Last complete hosted acceptance remains `f1a87011919695bf466525634fa348187cb2e251`.
+
+[Integration draft #711](https://github.com/JeremyHennessy/FacilitySignal/pull/711) combines the already checked exact city search return, portable registration/inspection record, publisher provenance and stray organization-placeholder correction. Independent three-way line composition verified the 15 water hunks and one different organization hunk in the exact renderer. Node and Python checks and all identity/provenance refusal fixtures passed. The individual PRs remain intact for evidence; do not merge them in parallel. Require independent exact-combined CI and the existing full hosted gate. This combines one customer workflow without changing any source, storage or release rule.
+
 ## December 15 — Bound official NYC source links and reconciled the water-release queue
 
 The [exact organization recovery guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49506965812) remains authoritative; no production acceptance is inferred from candidate results. Fresh #706 `45ad7e74803a70cfed145280ab050cd8809c0ada` and stacked #707 `2e1a2e4733ad4b05f4fe508e7c5b7d9603a41baf` now inherit the qualified organization test. Readback proved byte-identical commercial product code and only the inherited test difference, with no branch history rewritten. Both still need exact applicable checks and an unlocked main before release.
