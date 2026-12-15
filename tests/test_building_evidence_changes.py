@@ -180,3 +180,25 @@ class FieldReview(unittest.TestCase):
         boiler=('building',(None,)*6)
         self.assertEqual(m.field_differences('FS-191',[],[boiler])['current_only_groups'],1)
         self.assertRaises(ValueError,m.field_differences,'FS-191',[],[a])
+
+    def test_elevators_grouped_at_building_only(self):
+        a=('building',('PASSENGER','active','2024-02-01')+(None,)*6)
+        b=('building',('PASSENGER','active','2024-02-01')+(None,)*5+('2026-10-01',))
+        result=m.field_differences('FS-186',[a,a],[a,b])
+        self.assertEqual(result['differing_groups_by_field'],{'periodic_latest_inspection':1})
+        self.assertEqual(result['group_by'],['building_and_lot'])
+        self.assertEqual(result['changed_multirow_groups'],1)
+        self.assertNotIn('2026-10-01',str(result))
+
+    def test_each_reviewed_schema(self):
+        for source,keys in m.GROUP_FIELDS.items():
+            with self.subTest(source=source):
+                values=(m.projection if source in m.CITY_RECORDS else m.history).HEADERS[source]
+                row=('parent',tuple('x' for _ in values))
+                result=m.field_differences(source,[row,row],[row,row])
+                self.assertEqual(result['shared_groups'],1)
+                self.assertEqual(result['changed_equal_size_groups'],0)
+                self.assertEqual(result['group_by'][0],'tax_lot' if source=='FS-189' else 'building_and_lot')
+                if keys:
+                    blank=('parent',(None,)+row[1][1:])
+                    self.assertEqual(m.field_differences(source,[blank],[])['missing_key_rows_before'],1)
