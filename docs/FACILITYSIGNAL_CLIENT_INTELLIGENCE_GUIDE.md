@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-15 12:56 UTC — Current exact release and next checks
+
+[#711 deployed](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49533492289); its restored full browser reports passed, and an independent ordinary Chrome walkthrough verified the exact NYC registration/inspection rows, one-row CSV and filter-preserving return. The overall hosted gate was still running; do not advance main until full hosted evidence is accepted. See the [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for exact checks and limits. #712 remains the separate federal and city workflow candidate. #714 is a distinct mobile organization summary draft, with no new data and hosted verification still required. Preserve all public/private release gates.
+
 ## December 15, 12:26 UTC — National water, permits and private measurements
 
 The [tower and organization release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49533492289) at `47c580c5ba1c5c46980a2ef1a9365ee664cde62c` passed restored browser checks and is sealing the package. Keep main fixed through hosted acceptance. The last accepted build remains `f0b7a14c2d797d8738d255d5b27c7ed456effebe` ([guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49506965812)). Its city distribution edition covers September 2026.
