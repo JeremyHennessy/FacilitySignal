@@ -3012,6 +3012,7 @@ async function hptResearch(p,signal,epoch){
    const found=hptExactActionRow(rows,target);
    if(!found){sec.replaceChildren(node("h2",null,"Exact price-transparency action unavailable"),node("p","notice","No published CMS action matches this edition, jurisdiction, investigation and source row. No broader lookup was substituted."));sec.dataset.ready="invalid";return;}
    renderHptRows(sec,[found],m,state,null,0,{exactAction:target});
+   void appendExactCmpReturn(sec,found,signal,epoch);
   }else renderHptRows(sec,caseId?rows.filter(r=>r[2]===caseId):rows,m,state);
  }catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
 }
@@ -3076,6 +3077,30 @@ async function cmpIndex(signal){
 const cmpReferenceParams=["row","ref","edition"];
 function cmpReferencePath(x){return route("cmp-notice",{row:x.ordinal,ref:x.reference,edition:cmpSource})}
 function cmpReferenceLink(x){const a=link(String(x.reference),cmpReferencePath(x));a.setAttribute("aria-label","Open exact reference "+x.ordinal+"."+x.reference);return a}
+function cmpReferenceForExactAction(action,refs){
+ const [ordinal,,caseId,label,,,jurisdiction,,,kind,day]=action;
+ if(kind!=="CMP Notice"||!fiscalDate(day)||!Object.hasOwn(cmpActionPointers,ordinal))return null;
+ const [state,pinnedCase,pinnedDay]=cmpActionPointers[ordinal];
+ if(String(jurisdiction).trim().toUpperCase()!==state||caseId!==pinnedCase||day!==pinnedDay)return null;
+ const hits=refs.filter(ref=>ref.actions.includes(ordinal));
+ if(hits.length!==1)return null;
+ const ref=hits[0];
+ return ref.actions.length===1&&ref.day===day&&
+   hptDisplayName(ref.label).toLocaleLowerCase("en-US")===hptDisplayName(label).toLocaleLowerCase("en-US")?ref:null;
+}
+async function appendExactCmpReturn(sec,action,signal,epoch){
+ if(action[9]!=="CMP Notice"||!Object.hasOwn(cmpActionPointers,action[0]))return;
+ try{
+  const {refs}=await cmpIndex(signal);
+  if(epoch!==serial||signal.aborted)return;
+  const ref=cmpReferenceForExactAction(action,refs);
+  if(!ref)return;
+  const related=panel("Related historical CMS notice reference",
+   node("p","small","Exact reported name and action-date association across the retained editions; not a confirmed case or property identity."),
+   link("Open CMP notice reference "+ref.ordinal+"."+ref.reference,cmpReferencePath(ref),"button secondary"));
+  related.id="hpt-cmp-exact-reference";sec.append(related)
+ }catch{ /* Keep the independently loaded action visible; no substitute notice. */ }
+}
 function cmpReferenceRequest(hash){
  const at=hash.indexOf("?");if(at<0)return undefined;
  const q=new URLSearchParams(hash.slice(at+1));
@@ -3092,6 +3117,8 @@ function cmpExactUnavailable(sec){
 function renderCmpExact(sec,ref,refs,m){
  const result=add(node("section","panel"),node("h3",null,ref.label),facts([["Source row / reference",ref.ordinal+" / "+ref.reference],["Reported effective date",ref.effective],["Action date",ref.day],["Publisher review marker",ref.review?"Literal under-review marker":"No under-review marker"],["Document reference",cmpRefStates[ref.state]],["Historical action candidate row",ref.actions.length?ref.actions.join(", "):"No exact action candidate"],["Source edition",m.source.publisher_page_modified]]),button("Export this exact notice reference",()=>csv("facilitysignal-cmp-notice-"+ref.ordinal+"-"+ref.reference+".csv",cmpReferenceCsv([ref])),"secondary"));
  result.id="cmp-exact-reference";
+ const actionHref=cmpExactHptHref(ref);
+ if(actionHref)result.append(link("Open historical CMS action row "+ref.actions[0],actionHref,"button secondary"));
  const others=refs.filter(x=>x.ordinal===ref.ordinal&&x.reference!==ref.reference);
  if(others.length)result.append(add(controls(),...others.map(x=>link("Other reference: "+x.day,cmpReferencePath(x),"button secondary"))));
  if(ref.candidate)result.append(link("Open indirect directory candidate",route("facility",{source:ref.candidate[0],state:ref.candidate[1],ccn:ref.candidate[2],return:cmpReferencePath(ref)}),"button secondary"));
