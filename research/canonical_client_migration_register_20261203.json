@@ -2779,7 +2779,27 @@
     "full_live_acceptance": true,
     "hosted_acceptance_receipt": "research/guarded_hospital_a0750_history_live_20261215.json",
     "hosted_artifact": 16852543456,
-    "hosted_sha256": "a065a9df8e2d16a3f274497d9f9f4b4c42222b1d978eb6a834f204f165f408e8"
+    "hosted_sha256": "a065a9df8e2d16a3f274497d9f9f4b4c42222b1d978eb6a834f204f165f408e8",
+    "nursing_f880_guarded_promotion": {
+      "main": "b04e459cac726bd9e7740aa3109ec70f0e313615",
+      "run": 49487399494,
+      "verification": 49487399498,
+      "observed_jobs": [
+        {
+          "id": 152345387451,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 152345662448,
+          "name": "prepare",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "live_accepted": false
+    }
   },
   "water_city_search_return_20261215": {
     "pr": 706,
@@ -2803,6 +2823,27 @@
     "mobile_run": 49482890514,
     "mobile_fixture_artifact": 16850659385,
     "mobile_fixture_sha256": "9b788d36f7e17f11056b887afaa60022facd4892dc83ea44837161449223821a",
-    "mobile_report_sha256": "09e28fdd42ce62bc945ccc14ee3a35b1aae136537544cd861d3ea5c755c93263"
+    "mobile_report_sha256": "09e28fdd42ce62bc945ccc14ee3a35b1aae136537544cd861d3ea5c755c93263",
+    "current_reconciled_head": "3352cbb0965e3c3e75e7a32b59a5b51368a22dcb",
+    "current_base": "b04e459cac726bd9e7740aa3109ec70f0e313615",
+    "current_renderer_sha256": "e1c98e35caf0a3c4a2820e508c71659c7c90a5a48d8b97b47add91a1658fd6d6",
+    "local_combination_passed": true,
+    "requalified_live": false,
+    "observed_candidate_runs": [
+      {
+        "id": 49487608109,
+        "event": "pull_request",
+        "name": "FacilitySignal verified regulatory Pages deployment",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 49487608091,
+        "event": "pull_request",
+        "name": "FacilitySignal verification",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
   }
 }
