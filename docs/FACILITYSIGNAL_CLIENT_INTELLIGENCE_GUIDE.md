@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-15 13:52 UTC — Current accepted public and private delivery boundaries
+
+[#711 verification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49533492289/attempts/2) accepted the exact public tower workflow at seven widths and the legacy compatibility checks. The [#713 private archive readback](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49553310454) independently verified 224,713 historical distribution measurements with no facility attribution or public migration. #712 is the next coordinated public integration; #714 is separately browser-qualified in checkout only. See the [rolling register](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for immutable receipts and current boundaries.
+
 ## 2026-12-15 12:56 UTC — Current exact release and next checks
 
 [#711 deployed](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49533492289); its restored full browser reports passed, and an independent ordinary Chrome walkthrough verified the exact NYC registration/inspection rows, one-row CSV and filter-preserving return. The overall hosted gate was still running; do not advance main until full hosted evidence is accepted. See the [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for exact checks and limits. #712 remains the separate federal and city workflow candidate. #714 is a distinct mobile organization summary draft, with no new data and hosted verification still required. Preserve all public/private release gates.
