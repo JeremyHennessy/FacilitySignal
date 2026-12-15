@@ -1,0 +1,36 @@
+{
+  "public_promotion": false,
+  "inputs": [
+    {
+      "source": "FS-195",
+      "dataset": "5xkq-dg7x",
+      "contract": "research/cdc_water_outbreaks_20261215.json",
+      "commit": "5bb9295fd383a5cd1023f82c0858d250dd1e038c",
+      "run": "bootstrap-49552841836-1",
+      "artifact": 16885807498,
+      "file": "nors-counts.json",
+      "sha256": "b7cc07cc205e8166e10cc9ddf64ae8cda44474fa309ea57a3b248009e2d7cb1a"
+    },
+    {
+      "source": "FS-184",
+      "dataset": "bkwf-xfky",
+      "contract": "research/nyc_distribution_history_20261215.json",
+      "commit": "4f9351f103a30b452ca639e6662f5a1adee76c04",
+      "run": "bootstrap-49553310454-1",
+      "artifact": 16884624556,
+      "file": "distribution-replay.json",
+      "sha256": "f847338437b3216c60d02a0d8b990ca8713e2f6dd99250b53487c45d1dd35d97"
+    }
+  ],
+  "dictionary": {
+    "provenance": "Source edition identity hash, Azure receipt hash, readback file hash and reviewed field contract. All nors tables use FS-195. All dep tables use FS-184.",
+    "nors_onset.year": "Earliest reported illness onset year. Reporting varies over time.",
+    "water_reports": "Waterborne outbreak reports in this edition, not patients or rates.",
+    "legionella_reports": "Reports listing Legionella, including suspected and unresolved classifications. An absent subgroup in a represented year or area counts as zero reports in this edition only.",
+    "care_legionella_reports": "Union of reports listing hospital, long-term care/nursing home/assisted living facility or assisted living/rehab. Each report counted once.",
+    "nors_exposure_area.area": "Reported exposure jurisdiction or multistate category. No facility linkage. No joint geography and onset distribution.",
+    "nors_legionella": "Separate counts by dimension. Preserve combined labels. clinical_settings counts overlapping labels individually. Do not sum across dimensions or infer a source of infection.",
+    "dep_month": "NYC distribution observation count per sampling month and private projection byte length and digest. September 2026 excluded. No premises or safety attribution.",
+    "dep_field": "Present and missing values per retained field across all eleven months. No imputation."
+  }
+}

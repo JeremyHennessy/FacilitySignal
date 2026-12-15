@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-15 — Distribution measurements and waterborne outbreak history
+
+[FS-195](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49552841836) and [FS-184](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49553310454) passed private delivery and readback. The [readback register](../research/water_history_readback_20261215.json) binds the reviewed contracts and counts to their separate editions. Use `python -m scripts.water_history_tables INPUT_DIRECTORY NEW_DATABASE` with the two extracted readbacks and a private destination outside the checkout. Keep onset, exposure area, overlapping care settings and NYC sampling months separate. No site linkage or public admission. Do not reacquire these editions. Preserve the existing September public scope.
+
+[Release 337fc0d](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49557111565) contains the separate #712 federal summary and city evidence changes. Check its prepared and hosted results and inspect screenshots before recording acceptance. Previous #711 live retry passed in [49533492289](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49533492289). The first failed attempt remains historical evidence.
+
 ## 2026-12-14 20:30 UTC — Nursing expenses by reporting period
 
 [Private readback](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49382324865) of the FY2024 CMS-2540-10 archive confirmed 221,562 of 268,160 selected cells on 13,408 reports for 12,894 provider records. The five shards reproduced the existing contract personnel file and both capacity fields. All complete, unsplit expense rows balanced. The report total balanced in every report. No publisher requests.

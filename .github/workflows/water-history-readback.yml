@@ -1,0 +1,47 @@
+name: Reconcile water history readbacks
+on:
+  push:
+    branches: [research/water-history-readback-20261215]
+    paths:
+      - scripts/water_history_tables.py
+      - research/water_history_readback_20261215.json
+      - .github/workflows/water-history-readback.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    if: github.repository == 'JeremyHennessy/FacilitySignal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nors-readback-counts
+          run-id: 49552841836
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/counts
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution-readback-counts
+          run-id: 49553310454
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/counts
+      - name: Reconstruct both editions without uploading data
+        run: |
+          python -m scripts.water_history_tables "$RUNNER_TEMP/counts" "$RUNNER_TEMP/water.db"
+          python - <<'PY'
+          import os, sqlite3
+          from pathlib import Path
+          from contextlib import closing
+          path = Path(os.environ["RUNNER_TEMP"]) / "water.db"
+          with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+              for table, count in [("nors_onset",53), ("nors_exposure_area",58),
+                                   ("nors_legionella",75), ("dep_month",11), ("dep_field",10)]:
+                  if db.execute("SELECT COUNT(*) FROM " + table).fetchone() != (count,):
+                      raise ValueError(table)
+          path.unlink()
+          PY
