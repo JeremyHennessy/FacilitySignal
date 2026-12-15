@@ -56,3 +56,21 @@ assert.throws(()=>ctx.waterExactSelection(d,sites[0],{...ref,family:"FS-184"}));
 assert.equal(supply.filter(r=>r.resultstatus==="Warning").length,14);
 assert.equal(supply.filter(r=>!r.borough).length,7687);
 console.log(JSON.stringify({sites:sites.length,associations,counts,measurements:supply.length,pack}));
+vm.runInContext(part("function cityPermitIndex(","function cityPermits("),ctx);
+const permits=ctx.cityPermitIndex(d,sites);
+const tally=rows=>[rows.length,new Set(rows.map(r=>r.job_filing_number)).size,new Set(rows.map(r=>r.pair)).size,new Set(rows.flatMap(r=>r.linked.map(s=>s.row))).size];
+assert.equal(new Set(permits.map(r=>r.row)).size,7261);
+for(const rec of permits){
+ assert.ok(rec.linked.length);
+ for(const s of rec.linked)assert.equal(ctx.waterExactSelection(d,s,{family:"FS-192",record:rec.row,pack}),rec.source);
+}
+assert.deepEqual(tally(permits),[7261,3521,183,192]);
+for(const [trade,expected] of Object.entries({Plumbing:[1225,608,115,123],"Mechanical Systems":[1189,739,126,135],Sprinklers:[1096,518,70,77],"Boiler Equipment":[159,99,64,69]})){
+ assert.deepEqual(tally(ctx.cityPermitRows(permits,{trade})),expected);
+}
+assert.equal(ctx.cityPermitRows(permits,{trade:"Plumbing",reason:"Initial Permit"}).length,775);
+assert.equal(ctx.cityPermitRows(permits,{trade:"Plumbing",reason:"Renewal Permit with Changes"}).length,112);
+assert.equal(ctx.cityPermitRows(permits,{trade:"Plumbing",reason:"Renewal Permit Without Changes"}).length,338);
+const pick=permits.find(r=>r.linked.length>1);
+assert.ok(ctx.cityPermitRows(permits,{q:pick.linked[1].facname}).includes(pick));
+console.log(JSON.stringify({permits:tally(permits),plumbing:tally(ctx.cityPermitRows(permits,{trade:"Plumbing"}))}));

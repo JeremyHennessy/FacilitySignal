@@ -1,7 +1,7 @@
 name: FacilitySignal verified national market views
 on:
   push:
-    branches: [product/federal-water-market-history-20261214, release/national-water-contracts-20261215, product/city-measurement-property-review-20261215]
+    branches: [product/federal-water-market-history-20261214, release/national-water-contracts-20261215, product/city-measurement-property-review-20261215, product/nyc-permit-research-20261215]
     paths:
       - scripts/federal_context_admission.py
       - scripts/check_federal_context.py

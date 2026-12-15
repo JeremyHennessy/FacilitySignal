@@ -225,6 +225,55 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                                 else sample[-2]), 'selected row and correct parcel or property scope')
                         find('link','Return to building records').click()
                         expect(details).to_be_visible()
+        if pin==gate.DIGEST:
+            find('link','Permit history').click()
+            permits = find('region','Matching city permits')
+            expect(permits).to_be_visible()
+            expect(page.locator('main')).to_contain_text('7,261')
+            page.locator('select[name=trade]').select_option('Plumbing')
+            find('button','Filter permits').click()
+            expect(page.locator('main')).to_contain_text('1,225')
+            expect(page.locator('main')).to_contain_text('608')
+            page.locator('select[name=reason]').select_option('Renewal Permit with Changes')
+            find('button','Filter permits').click()
+            expect(page.locator('main').get_by_text('112',exact=True).first).to_be_visible()
+            expected = {r[0]:(k,r) for k,g in data['properties'].items() for r in g.get('FS-192',[])
+                        if r[4]=='Plumbing' and r[3]=='Renewal Permit with Changes'}
+            require(len(expected)==112,'retained plumbing renewal count')
+            capture('permits',permits.locator('tbody tr').first)
+            require(permits.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1 && [...e.querySelectorAll("td")].every(c=>c.clientWidth>0&&c.scrollWidth<=c.clientWidth+1)'),'all permit columns fit')
+            if width in (390,1440):
+                exported = finance.download(page,'Export matching permits CSV')
+                require(len(exported)==112 and {r['row'] for r in exported}==set(expected),'filter and unique rows')
+                for item in exported:
+                    k,row = expected[item['row']]
+                    require(item['building_lot']==k and item['evidence_sha256']==pin and
+                            item['city_dataset']==data['sources']['FS-192']['dataset'] and
+                            set(item['city_site_rows'].split(' | '))=={s[0] for s in data['sites'] if s[-2]==k}
+                            and all(item[c]==(value or '') for c,value in zip(data['columns']['FS-192'],row,strict=True)),
+                            'permit source, fields and all matching city site keys')
+            before = page.evaluate('location.hash')
+            chosen = permits.locator('tbody tr').first.locator('a')
+            query = parse_qs(chosen.get_attribute('href').partition('?')[2])
+            k,row = expected[query['record'][0]]
+            chosen.click()
+            permit = page.locator('#city-permit')
+            expect(permit).to_contain_text(row[0])
+            expect(permit).to_contain_text(k)
+            capture('permit-row',permit.get_by_role('heading').first)
+            if width in (390,1440):
+                exact, = finance.download(page,'Export exact permit CSV')
+                require(exact['row']==row[0] and exact['building_lot']==k,'exact permit CSV')
+            find('link','Return to permit results').click()
+            expect(permits).to_be_visible()
+            require(same_scope(before,page.evaluate('location.hash')),'preserve permit filters')
+            page.reload(wait_until='domcontentloaded')
+            expect(page.locator('select[name=trade]')).to_have_value('Plumbing')
+            expect(page.locator('select[name=reason]')).to_have_value('Renewal Permit with Changes')
+            chosen.click()
+            permit.locator('a[href*="site="]').first.click()
+            expect(exact_card).to_contain_text(row[0])
+            expect(exact_card).to_contain_text(k)
         find('link','Distribution results').click()
         samples = find('region','Distribution measurements')
         expect(samples).to_be_visible()

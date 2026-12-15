@@ -2043,6 +2043,70 @@ function distributionSelection(rows,p){
  need(matches.length===1,"No unique measurement in this selection. No other result was substituted.");
  return matches[0]
 }
+function cityPermitIndex(d,sites){
+ const catalog=new Map(),ids=new Set(),rows=[];
+ for(const s of sites){
+  if(!s.records["FS-192"])continue;
+  if(!catalog.has(s.bin_bbl))catalog.set(s.bin_bbl,[]);
+  catalog.get(s.bin_bbl).push(s)
+ }
+ for(const [pair,group] of Object.entries(d.properties)){
+  for(const source of group["FS-192"]||[]){
+   const r=waterValues(source,d.columns["FS-192"]),linked=catalog.get(pair);
+   need(linked?.length&&group["FS-188"]&&r.row&&!ids.has(r.row)&&r.job_filing_number&&r.issued_date,
+    "The permit and property could not be verified.");
+   ids.add(r.row);
+   rows.push({...r,pair,linked,source,year:r.issued_date.slice(0,4)})
+  }
+ }
+ need(rows.length===d.summary.records["FS-192"],"Incomplete permit coverage.");
+ return rows.sort((a,b)=>b.issued_date.localeCompare(a.issued_date)||a.row.localeCompare(b.row))
+}
+function cityPermitRows(rows,p){
+ const q=(p.q||"").trim().toUpperCase();
+ return rows.filter(r=>(!p.trade||r.work_type===p.trade)&&(!p.year||r.year===p.year)&&
+  (!p.reason||r.filing_reason===p.reason)&&(!p.status||r.permit_status===p.status)&&
+  (!q||[r.pair,r.job_filing_number,...r.linked.flatMap(s=>[s.facname,s.address,s.boro,s.zipcode])].some(v=>String(v||"").toUpperCase().includes(q))))
+}
+function cityPermits(d,sites,p){
+ const family="FS-192",src=d.sources[family],cols=d.columns[family],all=cityPermitIndex(d,sites);
+ const filters=[["Work type","trade","work_type","All work types"],["Issue year","year","year","All years"],
+  ["Filing reason","reason","filing_reason","All reasons"],["Reported status","status","permit_status","All statuses"]];
+ const fields=filters.map(([label,param,key,placeholder])=>{
+  const opts=waterOptions(all,key,placeholder);
+  need(!p[param]||opts.some(([v])=>v===p[param]),"Unknown permit filter.");
+  return field(label,param,p[param]||"",opts)
+ });
+ const rows=cityPermitRows(all,p);
+ const scope="Each row is a city permit record at a matching building and lot. A filing can include several trades or renewals. A shared address does not identify the customer. "+buildingScopes[family];
+ const exact=r=>waterRoute({view:"permits",record:r.row,pack:waterPin.sha});
+ if(Object.hasOwn(p,"record")){
+  const matches=rows.filter(r=>r.row===p.record);
+  need(p.pack===waterPin.sha&&matches.length===1,"No exact permit matches this edition and search.");
+  const r=matches[0];
+  const sec=panel("Permit record · "+r.job_filing_number,link("Return to permit results",waterRoute({...p,record:null,pack:null}),"button secondary"),
+   node("p","small",scope),facts([["Building / lot",r.pair],["City dataset",src.dataset],["Retained source updated",src.rows_updated_utc],...cols.map(c=>[buildingValueLabel(d,family,c),r[c]])]),
+   node("h3",null,"City sites at this building"),node("p","small","Open the same permit in each site’s building history. These links refer to one shared source row."),
+   ...r.linked.map(s=>link(s.facname+" · "+s.address,waterRoute({site:s.row,family,record:r.row,pack:waterPin.sha,from_family:family}),"button secondary")),
+   button("Export exact permit CSV",()=>waterExport(d,family,[r.source],r.pair,true),"secondary"),waterSource(d,family));
+  sec.id="city-permit";app.append(sec);return
+ }
+ const {subset,nav}=waterPage(p,rows);
+ const sec=panel("New York City permit history",node("p","small",scope),
+  waterForm({view:"permits"},[field("City site, address, building, lot or filing","q",p.q),...fields],"Filter permits"),
+  link("Clear permit filters",waterRoute({view:"permits"})),
+  facts([["Permit records",n(rows.length)],["Distinct filing numbers",n(new Set(rows.map(r=>r.job_filing_number)).size)],
+   ["Building and lot pairs",n(new Set(rows.map(r=>r.pair)).size)],["City sites at those properties",n(new Set(rows.flatMap(r=>r.linked.map(s=>s.row))).size)]]));
+ if(rows.length)sec.append(button("Export matching permits CSV",()=>csv("FacilitySignal-permits.csv",[
+  [...cols,"building_lot","city_site_rows","record_url","city_dataset","updated_utc","evidence_sha256","limits"],
+  ...rows.map(r=>[...r.source,r.pair,r.linked.map(s=>s.row).join(" | "),new URL(exact(r),location.href).href,src.dataset,src.rows_updated_utc,waterPin.sha,scope])])),
+  namedTable("city-permits","Matching city permits",["Filing and issue date","Work and status","City sites at property"],
+   subset.map(r=>[add(node("div"),link(r.job_filing_number,waterRoute({...p,record:r.row,pack:waterPin.sha})),node("small",null,r.issued_date.slice(0,10))),
+    add(node("div"),r.work_type,node("small",null,r.filing_reason+" · "+r.permit_status)),
+    add(node("div"),r.linked.map(s=>s.facname).join(" · "),node("small",null,r.pair))])),nav);
+ else sec.append(node("p",null,"No records match these filters in the retained permit history."));
+ sec.append(waterSource(d,family));app.append(sec)
+}
 function waterDistribution(d,p){
  const id="FS-184",columns=d.columns[id],values=d.distribution.map(r=>waterValues(r,columns));
  const options=waterOptions(values,"analyte","All parameters"),areas=waterOptions(values,"borough","All boroughs");
@@ -2087,7 +2151,7 @@ function waterRates(d,p){
   node("p","small",data.publisher+" · Legionellosis Surveillance and Trends · "+data.edition+". Historical extract. CDC may revise the figures. "+data.disclaimer)))
 }
 async function waterResearch(p,signal,epoch){
- const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,supply:["view","analyte","boro","sample_type","resultstatus","page","record","pack"],rates:["view","area"]};
+ const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,permits:["view","trade","reason","year","status","q","page","pack","record"],supply:["view","analyte","boro","sample_type","resultstatus","page","record","pack"],rates:["view","area"]};
  const params=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
  need(Object.hasOwn(fields,mode)&&Object.keys(p).every(k=>["context",...fields[mode]].includes(k)&&params.getAll(k).length===1&&p[k].length<=(k==="back"?1600:100))&&
   (!p.page||/^[1-9][0-9]{0,3}$/.test(p.page))&&((!p.source&&!p.ccn)||(keys.includes(p.source)&&/^[A-Z0-9]{6}$/.test(p.ccn||""))),
@@ -2095,7 +2159,7 @@ async function waterResearch(p,signal,epoch){
  if(p.back)waterListReturn(p.back);
  need(Object.hasOwn(p,"record")===Object.hasOwn(p,"pack")&&(!Object.hasOwn(p,"from_family")||(Object.hasOwn(p,"record")&&waterExactFamilies.includes(p.from_family)&&p.from_family===p.family)),"Invalid exact city source reference or return scope.");
  app.append(pagehead("Markets & services","Water and building research","Explore New York City property records, city water measurements and separate CDC population trends."),
-  add(controls(),link("City care sites",waterRoute(),"button secondary"),link("Distribution results",waterRoute({view:"supply"}),"button secondary"),
+  add(controls(),link("City care sites",waterRoute(),"button secondary"),link("Permit history",waterRoute({view:"permits"}),"button secondary"),link("Distribution results",waterRoute({view:"supply"}),"button secondary"),
    link("National medical water systems",route("commercial",{context:"medical-water"}),"button secondary"),
    link("Legionnaires’ disease rates",waterRoute({view:"rates"}),"button secondary"),link("Dialysis services",route("commercial",{context:"dialysis-water"}),"button secondary"),
    link("Backup water findings",route("commercial",{context:"nursing-systems",topic:"backup_water_supply"}),"button secondary")));
@@ -2109,6 +2173,7 @@ async function waterResearch(p,signal,epoch){
  }catch(e){signal.throwIfAborted();if(epoch===serial)app.append(panel("Water evidence unavailable",node("p","notice","The source edition or provider reference could not be verified. No partial results are shown.")));return}
  if(epoch!==serial||signal.aborted)return;
  if(mode==="detail")return waterSite(d,sites,p);
+ if(mode==="permits")return cityPermits(d,sites,p);
  if(mode==="supply")return waterDistribution(d,p);
  if(mode==="rates")return waterRates(d,p);
  waterList(d,sites,p)

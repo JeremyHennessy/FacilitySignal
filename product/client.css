@@ -168,3 +168,11 @@
  #award-matches tbody td:nth-child(4)::before{content:"Amounts reported"}
  #award-matches tbody td:nth-child(5)::before{content:"Sum of reported USD"}
 }
+
+#city-permits table{min-width:0;table-layout:fixed}
+#city-permits :is(th,td),#city-permit{white-space:normal;overflow-wrap:anywhere}
+#city-permits small{display:block;margin-top:.25em;color:var(--muted)}
+@media(max-width:650px){
+ #city-permits :is(th,td){padding:8px 5px;font-size:.8rem}
+ #city-permits tr>:first-child{width:28%}
+}
