@@ -2518,7 +2518,7 @@
     "following_candidate": {
       "pr": 702,
       "head": "6d3d96918cb64241c350696393cb43cb77e241ee",
-      "status": "DRAFT_PUBLIC_CHECKOUT_BROWSER_IN_PROGRESS_NOT_DEPLOYED",
+      "status": "DRAFT_VERIFIED_PUBLIC_CHECKOUT_AND_PINNED_SOURCE_REPLAY_NOT_PROMOTED",
       "browser_run": 49446026300,
       "verification_run": 49446026183,
       "restored_candidate_by_allowlist": "SKIPPED",
@@ -2528,7 +2528,38 @@
       "notice_references_without_candidate": 12,
       "live_baseline_observed": "Exact Kell West Regional Hospital notice row 4 reference 1 displayed source action row 5753 and no direct exact-action link.",
       "scope": "Two-way navigation on the same immutable named CMS datasets; no claimed case/property identity or current compliance.",
-      "general_ci": "success"
+      "general_ci": "success",
+      "browser_checkout": {
+        "run": 49446026300,
+        "artifact": 16837009476,
+        "artifact_sha256": "311a1215010b7370da2c3e1fbbb92ab2ca9df5a75f2c83bbfb089720bf54864f",
+        "report_sha256": "2da411d40d770bfeb6fd954e30cc64c273893a7b336b24ddd7b552af0f949be9",
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "layout_checks": 3559,
+        "regulatory_checks": 91,
+        "ordinary_and_tracked_warm_renderer_sha256": "1fbaf8e7688c2187a37388be03b55ce3bd33c5089f0b0f09cfcc7c571bd8ae41",
+        "visually_reviewed": [
+          390,
+          1440
+        ]
+      },
+      "deployed_source_replay": {
+        "source_commit": "bdf64dbdacd8e326f9d91931696cd3c1ba7d96c9",
+        "pages_artifact": 16837067308,
+        "sha256": "276dccd1d7e7dfcdf8bc5f6bf4a2773730bc06c49bceada7bcda1f69b70f9256",
+        "verified_links": 17,
+        "unmatched": 12,
+        "negative_checks": 153,
+        "qualification": "Exact candidate renderer tested against manifested public runtime data. This is not hosted browser acceptance or the full restored-runtime job."
+      }
     },
     "woodhull_production_observation": {
       "at_utc": "2026-12-15T02:50:31.979Z",
