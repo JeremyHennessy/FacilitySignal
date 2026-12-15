@@ -1,0 +1,118 @@
+name: FacilitySignal CDC water outbreak history
+on:
+  push:
+    branches: [main]
+    paths: [scripts/archive_cdc_water_outbreaks.py]
+  pull_request:
+    paths:
+      - scripts/cdc_water_outbreaks.py
+      - scripts/archive_cdc_water_outbreaks.py
+      - tests/test_cdc_water_outbreaks.py
+      - research/cdc_water_outbreaks_20261215.json
+      - .github/workflows/cdc-water-outbreaks.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_cdc_water_outbreaks.py
+      - name: Reconcile the qualified CDC snapshot with reviewed counts
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          from scripts import archive_cdc_water_outbreaks as c
+          data = c.acquire()
+          print(c.identity_hash(), c.summarize(data['rows'])['clinical_outbreaks'])
+          PY
+  deliver:
+    needs: verify
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      receipt: ${{ steps.stage.outputs.receipt }}
+      source: ${{ steps.stage.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Collect only reviewed waterborne outbreak fields without storage credentials
+        env:
+          COLLECT_WATERBORNE: '1'
+        run: python -m scripts.archive_cdc_water_outbreaks
+      - name: Verify waterborne outbreak scope and complete private readback
+        id: stage
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.archive_cdc_water_outbreaks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nors-deliver-counts
+          path: ${{ runner.temp }}/nors-counts.json
+          retention-days: 30
+          if-no-files-found: error
+  readback:
+    needs: deliver
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Verify waterborne outbreak scope and complete private readback
+        id: stage
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+          SOURCE: ${{ needs.deliver.outputs.source }}
+          RECEIPT: ${{ needs.deliver.outputs.receipt }}
+        run: python -m scripts.archive_cdc_water_outbreaks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nors-readback-counts
+          path: ${{ runner.temp }}/nors-counts.json
+          retention-days: 30
+          if-no-files-found: error

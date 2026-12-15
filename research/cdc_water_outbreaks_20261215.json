@@ -1,0 +1,57 @@
+{
+  "source": "FS-195",
+  "name": "CDC National Outbreak Reporting System, waterborne reports",
+  "dataset": "5xkq-dg7x",
+  "license": "USGOV_WORKS",
+  "reference": "https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data",
+  "source_url": "https://data.cdc.gov/resource/5xkq-dg7x.json?%24where=primary_mode%3D%27Water%27&%24select=year%2Cprimary_mode%2Cetiology%2Cetiology_status%2Csetting%2Cwater_exposure%2Cwater_type%2Cstate&%24order=%3Aid&%24limit=5000",
+  "source_revision": 1734724660,
+  "filter": {
+    "$where": "primary_mode='Water'",
+    "$select": "year,primary_mode,etiology,etiology_status,setting,water_exposure,water_type,state",
+    "$order": ":id",
+    "$limit": 5000
+  },
+  "reviewed_at": "2026-12-15T00:04:49.291767+00:00",
+  "observed_by": "https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49425565254",
+  "dictionary": {
+    "etiology": [
+      "text",
+      "Genus and species of identified etiology.  Multiple reported etiologies are separated by a semicolon."
+    ],
+    "etiology_status": [
+      "text",
+      "Indicates whether or not the identified etiology is laboratory 'Confirmed' or 'Suspected'.   Multiple reported etiologies are separated by a semicolon."
+    ],
+    "primary_mode": [
+      "text",
+      "Primary mode of transmission."
+    ],
+    "setting": [
+      "text",
+      "Setting(s) where exposure occurred.  For foodborne outbreaks, the setting used is the location where the food was prepared."
+    ],
+    "state": [
+      "text",
+      "The state where the exposure occurred. For a single state of exposure, the state will be listed. For multiple states of exposure, \"Multistate\" will be listed."
+    ],
+    "water_exposure": [
+      "text",
+      "For waterborne outbreaks only, the implicated type of water exposure."
+    ],
+    "water_type": [
+      "text",
+      "For waterborne outbreaks only, a description of the venue (for treated and untreated recreational water), water system (for drinking water) or device/structure (for other/unknown; e.g., steam cleaner, cooling tower, ornamental fountain, etc.) that was the vehicle for waterborne exposure to microbial pathogens, chemicals, or toxins."
+    ],
+    "year": [
+      "number",
+      "Year of earliest date of reported illness onset"
+    ]
+  },
+  "response_sha256": "0b13ff2ddcb55975b82e54fa36ba0d4ce73cdf2cc56416452531f41aeba6bfc0",
+  "retained_sha256": "429b2cc642ba1693ba88859bc542fe6a8a8cd2f559c718dffd369b2733de5098",
+  "summary_sha256": "b996df4d8ae59ca157b5b4d83af4cc35fe45c148a194b84e4a4ba1de68259c59",
+  "scope": "One CDC Water report per row. Each row retains the selected eight fields and an edition-local ordinal. No illness counts, facilities or personal data. Private custody. Any public aggregates require independent review.",
+  "method": "Count a row once when any reported etiology begins with Legionella. Match status only by position when lists are the same length and matched labels agree. Other cases remain unresolved. Count Hospital, Long-term care/nursing home/assisted living facility and Assisted Living/Rehab individually and combine without repeating reports.",
+  "limit": "Historical public surveillance. Locations are exposure jurisdictions. Year refers to earliest reported illness onset. Counts are neither cases nor rates. Do not attribute to a facility, tower or outbreak source. Reporting practices change over time."
+}
