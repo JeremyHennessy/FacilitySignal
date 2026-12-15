@@ -1,0 +1,63 @@
+name: FacilitySignal private water projection review
+on:
+  push:
+    branches: [main]
+    paths: [scripts/water_projection_review.py]
+  pull_request:
+    paths:
+      - scripts/water_projection_review.py
+      - tests/test_water_projection_review.py
+      - .github/workflows/water-projection-review.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.repository == 'JeremyHennessy/FacilitySignal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s tests -p test_water_projection_review.py
+  review:
+    needs: qualify
+    if: github.event_name == 'push' && github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: azure-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 azure-storage-blob==12.25.1
+      - name: Require exact trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Compare protected projections to original observations and outbreak reports
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ vars.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_PREFIX: ${{ vars.AZURE_STORAGE_PREFIX }}
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}
+        run: python -m scripts.water_projection_review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: water-review-counts
+          path: ${{ runner.temp }}/water-review-counts.json
+          retention-days: 30
+          if-no-files-found: error
