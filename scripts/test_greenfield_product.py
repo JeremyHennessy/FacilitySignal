@@ -2118,8 +2118,17 @@ try:
                 assert summary.count()==5
                 for i,s in enumerate(families):
                     a,b,c=expected[s];cells=summary.nth(i).locator("td")
-                    assert cells.nth(1).inner_text()==f"{a:,} of {len(selected):,}"
-                    assert cells.nth(2).inner_text()==f"{b:,}" and cells.nth(3).inner_text()==f"{c:,}"
+                    assert cells.nth(1).text_content()==f"{a:,} of {len(selected):,}"
+                    assert cells.nth(2).text_content()==f"{b:,}" and cells.nth(3).text_content()==f"{c:,}"
+                cards=organization_report.locator("#organization-regulatory-summary-mobile")
+                assert cards.is_visible()==(width<=650)
+                assert organization_report.locator("#organization-regulatory-summary").is_visible()==(width>650)
+                if width<=650:
+                    rows=summary.evaluate_all("rs=>rs.map(r=>Array.from(r.cells,c=>c.textContent))")
+                    same=cards.locator("li").evaluate_all("rs=>rs.map(r=>[r.querySelector('h3').textContent,...Array.from(r.querySelectorAll('dd'),d=>d.textContent)])")
+                    assert rows==same, "Mobile regulatory summary changed or omitted a source value"
+                    assert cards.evaluate("r=>Array.from(r.querySelectorAll('h3,dt,dd')).every(e=>e.getBoundingClientRect().right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1)"),"Mobile regulatory summary clips a label or value"
+                    cards.scroll_into_view_if_needed();capture("organization-regulatory-summary-mobile")
                 for label,filename in [("Export regulatory summary (CSV)","facilitysignal-organization-regulatory-summary-507.csv"),("Export member regulatory evidence (CSV)","facilitysignal-organization-regulatory-members-507.csv")]:
                     with page.expect_download() as dl:organization_report.get_by_role("button",name=label,exact=True).click()
                     assert dl.value.suggested_filename==filename
