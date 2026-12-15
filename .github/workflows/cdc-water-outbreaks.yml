@@ -1,0 +1,27 @@
+name: FacilitySignal CDC water outbreak history
+on:
+  push:
+    branches: [data/cdc-water-outbreaks-20261215]
+    paths: [scripts/cdc_water_outbreaks.py, .github/workflows/cdc-water-outbreaks.yml]
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.repository == 'JeremyHennessy/FacilitySignal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m scripts.cdc_water_outbreaks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdc-water-outbreak-counts
+          path: ${{ runner.temp }}/nors-screen.json
+          retention-days: 14
+          if-no-files-found: error
