@@ -83,6 +83,7 @@ KEYS.add("epa-sdwis-medical-service-history")
 KEYS.add("nyc-distribution-water-history")
 KEYS.add("nyc-health-hospitals-procurement")
 KEYS.add("cdc-nors-waterborne-reports")
+KEYS.add("massdep-selected-pws-index")
 MAX_DB=1_500_000_000
 def prefix_for(key,digest):
     require(key in KEYS and re.fullmatch(r"[a-f0-9]{64}",digest),"source release identity")
