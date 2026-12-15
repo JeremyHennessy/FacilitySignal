@@ -1965,7 +1965,7 @@ function waterExactSelection(d,r,p){
 }
 function waterExactDetail(d,r,p){
  const row=waterExactSelection(d,r,p),cols=d.columns[p.family],src=d.sources[p.family];
- const back=waterRoute({site:r.row,family:p.family,page:p.page,other:p.other,back:p.back});
+ const back=waterRoute({site:r.row,family:p.from_family,page:p.page,other:p.other,back:p.back});
  const scope=p.family==="FS-094"?"The registration can contain reported test dates, not test results or illness information.":"This is one source row, not a distinct inspection count. A reported code does not establish a hearing outcome or current compliance.";
  const sec=panel("Exact cooling tower source row",
   link("Return to building records",back,"button secondary"),
@@ -2023,7 +2023,7 @@ function waterSite(d,sites,p){
    facts(columns.map(col=>[buildingValueLabel(d,chosen,col),row[col]])));
   if(chosen==="FS-095")details.append(node("p","small",registered.has(row.system_id)?"System ID also appears in the registration extract for this building and lot.":"No matching registration verified for this system at this building and lot."));
   if(waterExactFamilies.includes(chosen)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(row.row||"")&&raw.filter(v=>v[columns.indexOf("row")]===row.row).length===1)
-   details.append(link("Open exact source row "+row.row,waterRoute({site:r.row,family:chosen,record:row.row,pack:waterPin.sha,page:p.page,other:p.other,back:p.back})));
+   details.append(link("Open exact source row "+row.row,waterRoute({site:r.row,family:chosen,record:row.row,pack:waterPin.sha,from_family:p.family,page:p.page,other:p.other,back:p.back})));
   if(row===subset[0])details.open=true;
   sec.append(details)
  }
@@ -2056,13 +2056,13 @@ function waterRates(d,p){
   node("p","small",data.publisher+" · Legionellosis Surveillance and Trends · "+data.edition+". Historical extract. CDC may revise the figures. "+data.disclaimer)))
 }
 async function waterResearch(p,signal,epoch){
- const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack"],sites:waterSiteListFields,supply:["view","analyte","boro","page"],rates:["view","area"]};
+ const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,supply:["view","analyte","boro","page"],rates:["view","area"]};
  const params=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
  need(Object.hasOwn(fields,mode)&&Object.keys(p).every(k=>["context",...fields[mode]].includes(k)&&params.getAll(k).length===1&&p[k].length<=(k==="back"?1600:100))&&
   (!p.page||/^[1-9][0-9]{0,3}$/.test(p.page))&&((!p.source&&!p.ccn)||(keys.includes(p.source)&&/^[A-Z0-9]{6}$/.test(p.ccn||""))),
   "Invalid or ambiguous property evidence reference.");
  if(p.back)waterListReturn(p.back);
- need(Object.hasOwn(p,"record")===Object.hasOwn(p,"pack"),"Exact city source references require both a source row and a retained edition.");
+ need(Object.hasOwn(p,"record")===Object.hasOwn(p,"pack")&&(!Object.hasOwn(p,"from_family")||(Object.hasOwn(p,"record")&&waterExactFamilies.includes(p.from_family)&&p.from_family===p.family)),"Invalid exact city source reference or return scope.");
  app.append(pagehead("Markets & services","Water and building research","Explore New York City property records, city water measurements and separate CDC population trends."),
   add(controls(),link("City care sites",waterRoute(),"button secondary"),link("Distribution results",waterRoute({view:"supply"}),"button secondary"),
    link("Legionnaires’ disease rates",waterRoute({view:"rates"}),"button secondary"),link("Dialysis services",route("commercial",{context:"dialysis-water"}),"button secondary"),
