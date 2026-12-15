@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 15, 16:26 UTC — Exact date candidate qualified; organization source drill-through staged
+
+[#717](https://github.com/JeremyHennessy/FacilitySignal/pull/717) exact `bc3f8b945d36052f13884e5e996bcc40139d3214` passed the standard, checkout, synthetic and [real-edition restored browser](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49582466941) checks. Independently rehashed artifact 16900386982 (`ded482a449e0ac0b4c8aa3e034b0db7e7dd2d7b02498929e0505337d1d5e0950`) and seven screenshots against the receipt. Opened the actual 390px and 1440px results: September 1 plus Warning returns nine observations, including the unreported borough. Filter, exact view, export, return and reload passed with all 18,152 public measurements and 3,767 unchanged files. Live Chrome independently showed the prior `1be8f031ff482884` asset without the candidate date fields. Preserve [#714 exact-main lock](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49582489368) until hosted acceptance; #717 is not public.
+
+[#718](https://github.com/JeremyHennessy/FacilitySignal/pull/718) exact `b135f9c3f2f1a75fce270019439a4062b1124156` connects each positive member evidence count directly to the matching provider, jurisdiction and CMS evidence family. Zero remains unlinked; the provider route returns to the same filtered organization report and page. Independent replay of 92 sealed shards checked 347 national members plus the 40-member AZ view: 1,690 linked counts and 245 nonlinks, no source or CSV change. Node, Python compilation and asset stamping passed, but the [exact browser workflow](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49588970514) is pending. No promotion or production change. After #714 acceptance, reconcile #717 and this separate regulatory draft in qualified release order.
+
 ## December 15, 15:56 UTC — Phone summary guarded release and real-edition dates candidate
 
 The independent [#712 public mirror rehearsal](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49557111534) also completed successfully after the previously recorded pre-publication mismatch. Its ordinary parity check was read-only. The accepted public baseline remains #712 until the new release completes.

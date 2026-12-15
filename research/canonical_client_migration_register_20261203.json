@@ -3393,7 +3393,7 @@
     "broader_private_admission": false,
     "legacy_retirement_allowed": false,
     "follow_on": {
-      "observed_utc": "2026-12-15T15:56:53.950Z",
+      "observed_utc": "2026-12-15T16:25:42.046Z",
       "prior_independent_rehearsal": {
         "run": 49557111534,
         "status": "success",
@@ -3413,7 +3413,21 @@
         "checkout_run": 49582466901,
         "standard_run": 49582466887,
         "isolated_run": 49582466931,
-        "real_edition_browser_qualified": false,
+        "real_edition_browser_qualified": true,
+        "public_promotion": false,
+        "rehashed_evidence": 16900386982,
+        "evidence_sha256": "ded482a449e0ac0b4c8aa3e034b0db7e7dd2d7b02498929e0505337d1d5e0950",
+        "date_captures_rehashed": 7
+      },
+      "member_source_drillthrough": {
+        "pr": 718,
+        "head": "b135f9c3f2f1a75fce270019439a4062b1124156",
+        "checkout_run": 49588970514,
+        "standard_run": 49588970529,
+        "source_shards": 92,
+        "verified_links": 1690,
+        "verified_nonlinks": 245,
+        "browser_qualified": false,
         "public_promotion": false
       }
     }
