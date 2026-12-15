@@ -73,6 +73,7 @@ jobs:
           node research/verify-exact-city-tower-row-20261215.mjs
           node research/verify-water-site-return-20261215.mjs
           node tests/verify_city_measurements.mjs "$TREE"
+          node tests/verify_regulatory_transient.mjs . "$TREE"
           python -m scripts.check_water_evidence --runtime "$TREE" --out "$RUNNER_TEMP/city-candidate"
       - uses: actions/upload-artifact@v4
         if: always()
