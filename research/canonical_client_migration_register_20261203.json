@@ -2754,5 +2754,19 @@
     "repair_main_commit": "f1a87011919695bf466525634fa348187cb2e251",
     "repair_main_guarded_run": 49474876222,
     "nursing_f880_reconciled_head": "37737edd3274a3e603d0433420d0a3e4065519c6"
+  },
+  "water_city_search_return_20261215": {
+    "pr": 706,
+    "head": "ee6c6435510e0aaa2816cd6b047277d45721b54c",
+    "tested_locally": [
+      "asset hash",
+      "JavaScript and Python syntax",
+      "real route helper round-trip",
+      "12 invalid return controls"
+    ],
+    "candidate_gate": 49478733358,
+    "production_defect": "Exact city detail return discarded the active original list scope.",
+    "admission_changed": false,
+    "live_accepted": false
   }
 }
