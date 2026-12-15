@@ -116,6 +116,48 @@ def industrial_changes(previous,current):
                 retained_fields_sha256=hashlib.sha256(w.encode(sorted(current))).hexdigest())
 
 
+def field_differences(source, previous, current):
+    """Only compare field distributions for unchanged group sizes. Do not pair individual events."""
+    keys = {'FS-094': ['system_id'], 'FS-191': [], 'FS-192': ['job_filing_number','sequence_number']}[source]
+    fields = list((projection if source=='FS-094' else history).HEADERS[source])
+    require(fields[:len(keys)] == keys, 'comparison columns')
+
+    def groups(rows):
+        index = {}
+        held = 0
+        for pair, values in rows:
+            require(len(values)==len(fields), 'comparison width')
+            key = (pair,*values[:len(keys)])
+            if not all(key):
+                held += 1
+                continue
+            index.setdefault(key,[]).append(values)
+        return index,held
+
+    old,old_held = groups(previous)
+    new,new_held = groups(current)
+    shared = old.keys() & new.keys()
+    resized = sum(len(old[k])!=len(new[k]) for k in shared)
+    affected = repeated = association_only = 0
+    changed = Counter()
+    for k in shared:
+        left,right = old[k],new[k]
+        if len(left)!=len(right) or Counter(left)==Counter(right):
+            continue
+        affected += 1
+        repeated += int(len(left)>1)
+        differing = [field for i,field in enumerate(fields)
+                     if Counter(row[i] for row in left)!=Counter(row[i] for row in right)]
+        changed.update(differing)
+        association_only += int(not differing)
+    return dict(group_by=['building_and_lot',*keys], shared_groups=len(shared), resized_groups=resized,
+                previous_only_groups=len(old.keys()-shared), current_only_groups=len(new.keys()-shared),
+                missing_key_rows_before=old_held, missing_key_rows_after=new_held,
+                changed_equal_size_groups=affected, changed_multirow_groups=repeated,
+                changed_combinations_only=association_only, differing_groups_by_field=dict(changed),
+                scope='Equal-size groups only. Counts can overlap across fields. No event or device matching.')
+
+
 def city_status(source,definition,doc):
     if source in w.city.SOURCES:
         view=w.city.describe(source)
@@ -142,6 +184,9 @@ def city_status(source,definition,doc):
         if source=='FS-185':
             previous,current=list(previous),list(current)
             result['request_changes']=industrial_changes(previous,current)
+        if source in ('FS-094','FS-191','FS-192'):
+            previous,current=list(previous),list(current)
+            result['group_review']=field_differences(source,previous,current)
         result['row_changes']=compare(previous,current)
     return result
 
