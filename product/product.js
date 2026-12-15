@@ -2073,6 +2073,7 @@ async function waterResearch(p,signal,epoch){
  need(Object.hasOwn(p,"record")===Object.hasOwn(p,"pack")&&(!Object.hasOwn(p,"from_family")||(Object.hasOwn(p,"record")&&waterExactFamilies.includes(p.from_family)&&p.from_family===p.family)),"Invalid exact city source reference or return scope.");
  app.append(pagehead("Markets & services","Water and building research","Explore New York City property records, city water measurements and separate CDC population trends."),
   add(controls(),link("City care sites",waterRoute(),"button secondary"),link("Distribution results",waterRoute({view:"supply"}),"button secondary"),
+   link("National medical water systems",route("commercial",{context:"medical-water"}),"button secondary"),
    link("Legionnaires’ disease rates",waterRoute({view:"rates"}),"button secondary"),link("Dialysis services",route("commercial",{context:"dialysis-water"}),"button secondary"),
    link("Backup water findings",route("commercial",{context:"nursing-systems",topic:"backup_water_supply"}),"button secondary")));
  let d,sites;
@@ -2090,7 +2091,96 @@ async function waterResearch(p,signal,epoch){
  waterList(d,sites,p)
 }
 
+const federalContextPin="3c36e722b0044f8609b0ee70417cbdad62154916f27c7f0f649aa42c89d242c1";
+const federalRoute=(p={})=>route("commercial",{context:"federal-awards",...p});
+function contractMarkets(d,p){
+ const a=p.agency||"",region=p.region||"",code=p.industry||"";
+ const agencies=[["va","Veterans Affairs"],["hhs","Health and Human Services"]];
+ const areas=[...new Set(agencies.flatMap(([id])=>Object.keys(d.markets[id].regions)))].sort();
+ const label=k=>k==="unassigned"?"Place unassigned":k||"National";
+ need(Object.keys(p).every(k=>["context","agency","region","industry"].includes(k))&&
+  (!a||agencies.some(([id])=>a===id))&&(!region||areas.includes(region))&&(!code||Object.hasOwn(d.industries,code)),"Invalid award filter");
+ const industries=Object.entries(d.industries),rows=[];
+ let all=0;
+ for(const [id,name] of agencies){
+  if(a&&a!==id)continue;
+  const market=d.markets[id];
+  all+=region?market.regions[region]||0:market.total;
+  for(const [key,title] of industries){
+   if(code&&key!==code)continue;
+   const r=market.sectors[key],count=region?r.regions[region]||0:r.count;
+   if(count)rows.push({name,key,title,count,id,edition:market.edition,date:market.retrieved,
+    reported:region?null:r.reported,amount:region?null:r.amount});
+  }
+ }
+ rows.sort((x,y)=>y.count-x.count||x.key.localeCompare(y.key));
+ const form=add(node("form","search-form"),add(node("div","filterbar"),
+  field("Awarding department","agency",a,[["","Both departments"],...agencies]),
+  field("Place of performance","region",region,[["","National"],...areas.map(k=>[k,label(k)])]),
+  field("Industry","industry",code,[["","All 14 selected industries"],...industries.map(([k,v])=>[k,k+" · "+v])]),
+  node("button",null,"Filter awards")),link("Clear award filters",federalRoute()));
+ form.addEventListener("submit",event=>{event.preventDefault();set("commercial",{context:"federal-awards",...Object.fromEntries(new FormData(form))})});
+ const scope=region?"Counts use the reported place of performance. Dollar totals are available only for the national selection.":"Reported amounts are summed within one department and industry when at least three amounts are available.";
+ const caveat="These are historical prime awards by original transaction date. They do not identify an open bid, a facility purchase or an October payment.";
+ const exportRows=[["Publisher","Source","Award period","Retrieved UTC","Department","Performance region","NAICS","Industry","Award count","Amounts reported nationally","National sum of reported USD","Amount scope","Limits","Source SHA-256"],
+  ...rows.map(r=>["USAspending.gov","FS-060","2026-10",r.date,r.name,label(region),r.key,r.title,r.count,r.reported,r.amount,scope,caveat,r.edition])];
+ const save=button("Export award groups CSV",()=>csv("facilitysignal-october-2026-award-groups.csv",exportRows),"secondary");
+ save.disabled=!rows.length;
+ app.append(pagehead("Commercial markets / USAspending.gov","Federal service contracts","October 2026 · New prime awards from Veterans Affairs and Health and Human Services"),
+  panel("Choose a market",form,node("p","small",caveat)),
+  panel("Award groups",facts([["Matching selected industries",n(rows.reduce((s,r)=>s+r.count,0))],["All industries in this geography and department selection",n(all)],["Place of performance",label(region)]]),
+   node("p","small",scope),add(controls(),save,link("Return to commercial markets",route("commercial"))),
+   rows.length?namedTable("award-matches","Federal award groups",["Department","Industry","Awards",...(region?[]:["Amounts reported","Sum of reported USD"])],
+    rows.map(r=>[r.name,link(r.key+" · "+r.title,federalRoute({industry:r.key,region})),n(r.count),
+     ...(region?[]:[n(r.reported),r.amount===null?"Withheld":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(r.amount)])])):
+    node("p","notice","No awards in these selected industries met the filters. Other types of contracts may exist.")),
+  panel("How to read the records",node("p",null,"Industry follows the reported NAICS classification. Select a code to compare departments. Performance geography differs from the recipient’s address. Unknown and non-US places are grouped as unassigned."),
+   node("p","small","USAspending.gov · FS-060 · Base transaction dates October 1–31, 2026. Retrieved November 30, 2026. Counts include reported zeros. Amounts may change as awards are updated. Each export includes the source fingerprint.")));
+}
+function medicalWaterHistory(d,p){
+ need(Object.keys(p).every(k=>k==="context"),"Unexpected water system filter");
+ const w=d.water,v=w.VIOLATIONS_ENFORCEMENT,visits=w.SITE_VISITS,samples=w.LCR_SAMPLES;
+ const labels={MCL:"Maximum contaminant level",MON:"Monitoring",MR:"Monitoring and reporting",MRDL:"Maximum residual disinfectant level",Other:"Other",RPT:"Reporting",TT:"Treatment technique"};
+ const limitations="EPA service area at the snapshot. Historical events may predate the relationship. No attribution to a provider, drinking tap, patient or current conditions.";
+ const stats=[
+  ["Reported medical service areas by system",w.system_keys],["Unresolved system identifiers excluded",w.unresolved],
+  ["Included systems",w.eligible_keys],["Medical service area marked primary",w.primary_flag.Y],
+  ["Marked secondary",w.primary_flag.N],["Primary flag absent",w.primary_flag.absent],
+  ["Systems with visits",visits.systems],["Distinct visits",visits.distinct_keys],
+  ["Systems with lead or copper reports",samples.systems],["Lead 90th-percentile records (PB90)",w.results.PB90],["Copper 90th-percentile records (CU90)",w.results.CU90],
+  ["Reported violation and enforcement rows",v.rows],["Rows without a violation key",v.excluded.missing_id],
+  ["Repeated rows for keyed violations",v.repeated_rows],["Distinct violations",v.distinct_keys],
+  ["Classified by EPA as health based",w.health.Y],["Violations with linked action",w.with_actions],
+  ["Distinct linked actions",w.linked_actions],["Violation and action pairs",w.pairs]];
+ const types=Object.entries(w.violations).map(([k,total])=>[labels[k]+" ("+k+")",total]);
+ const exported=[["Publisher","Reference","Snapshot","Scope","Measure","Count","Limitation","Source SHA-256"],
+  ...[...stats,...types].map(([k,x])=>["EPA ECHO","FS-064",w.quarter,"All retained history or snapshot",k,x,limitations,w.edition]),
+  ...w.years.flatMap(([y,a,b])=>[["Visit year",a],["Violation start year",b]].map(([k,x])=>["EPA ECHO","FS-064",w.quarter,y,k,x,limitations,w.edition]))];
+ app.append(pagehead("Building water / EPA ECHO","Water systems serving medical areas","National SDWIS snapshot · Federal fiscal year 2026, quarter 3"),
+  panel("Which systems are included?",node("p",null,limitations),facts(stats.slice(0,6).map(([k,x])=>[k,n(x)])),
+   add(controls(),button("Export national water counts CSV",()=>csv("facilitysignal-sdwis-2026q3.csv",exported),"secondary"),link("Return to water and building evidence",waterRoute()))),
+  panel("Historical visits and reporting",facts(stats.slice(6,11).map(([k,x])=>[k,n(x)])),
+   node("p","small","Lead and copper figures count reported 90th-percentile records for monitoring periods. They are not concentrations, exceedance counts or individual tap results."),
+   namedTable("water-years","Water system history by year",["Calendar year","Site visits","Violations by start year"],[...w.years].reverse().map(([y,a,b])=>[String(y),n(a),n(b)])),
+   node("p","small","The table shows 2016–2025. The totals use the full retained history, including earlier dates and the partial 2026 reporting year. These counts are not rates.")),
+  panel("Violations and related actions",facts(stats.slice(11).map(([k,x])=>[k,n(x)])),
+   namedTable("water-categories","Violation categories",["EPA category","Distinct violations"],types.map(([k,x])=>[k,n(x)])),
+   node("p","small","One violation can have multiple actions, and one action can cover several violations. Counts exclude rows without a violation key. Actions can include resolutions. A historical entry does not imply an open violation or medical harm.")),
+  panel("Source and scope",node("p",null,"EPA ECHO · Safe Drinking Water Information System · FS-064 · Service area MF, including secondary and unspecified primary status. The service area is a classification of the water system. Reporting may be incomplete, delayed or revised."),
+   node("p","small","Service areas, site visits, lead and copper samples, violations and enforcement. Source file dated October 14, 2026. Retrieved December 14, 2026.")));
+}
+async function federalResearch(p,signal,epoch){
+ let d;
+ try{
+  d=await exact("federal-context/summary.json",federalContextPin,signal,6091);
+  need(d.version===1&&d.water.quarter==="2026Q3"&&d.markets.va.total===4325&&d.markets.hhs.total===161,"Mismatched edition");
+ }catch(e){signal.throwIfAborted();if(epoch===serial)app.append(panel("Federal evidence unavailable",node("p","notice","The national summary could not be verified. No partial counts are shown.")));return}
+ if(epoch!==serial||signal.aborted)return;
+ if(p.context==="medical-water")return medicalWaterHistory(d,p);
+ return contractMarkets(d,p);
+}
 async function commercialResearch(p,signal,epoch){
+ if(snfPublic()&&(p.context==="federal-awards"||p.context==="medical-water"))return federalResearch(p,signal,epoch);
  if(p.context==="building-water"&&snfPublic())return waterResearch(p,signal,epoch);
  if(p.context==="reported-addresses"&&snfPublic())return addressResearch(p,signal,epoch);
  if(p.context==="nursing-systems")return systemResearch(p,signal,epoch);
@@ -2106,7 +2196,8 @@ async function commercialResearch(p,signal,epoch){
    snfPublic()?link("Research hospital costs and property balances",route("historical-reports",{source:"hospital",finance:"maintenance",state}),"button secondary"):null,
    snfPublic()?link("Research nursing home organization roles",route("commercial",{context:"nursing-roles",state}),"button secondary"):null,
    snfPublic()?link("Review shared reported addresses",route("commercial",{context:"reported-addresses",state}),"button secondary"):null,
-   snfPublic()?link("Explore water and building evidence",waterRoute(),"button secondary"):null)));
+   snfPublic()?link("Explore water and building evidence",waterRoute(),"button secondary"):null,
+   snfPublic()?link("Explore federal service contracts",federalRoute(),"button secondary"):null)));
  const [dir,ev]=await Promise.all([directory(m.source,signal),m.type==="institution"?institutionalIndex(m.source,signal):m.type==="cycle"?cycleEvidence(signal):m.type==="hha"?hhaServiceEvidence(signal):null]);if(epoch!==serial)return;
  const value=r=>m.type==="institution"?ev.get(evidenceKey(r))?.[m.field]:m.type==="cycle"?ev.get(evidenceKey(r)):m.type==="hha"?ev.get(evidenceKey(r))?.[m.field]:null;
  const label=m.type==="institution"?fieldLabels[m.field]:m.type==="cycle"?"Cycle 1 fire safety deficiencies":m.type==="hha"?m.field:"Provider category";
@@ -2118,6 +2209,7 @@ async function commercialResearch(p,signal,epoch){
  app.append(panel("Cohort evidence and scale",facts([["Matching source records",n(rows.length)],["Before evidence criterion",n(filtered.length)],["Represented jurisdictions",n(geo.size)],["Reported capacity sum",reported],...(unit?[["Matched records with reported capacity",n(known.length)+" of "+n(rows.length)]]:[])]),node("p","small",m.note+" Directory edition "+sourcePins[m.source][1]+". Capacity units are not mixed."),node("h3",null,"Criterion coverage before cohort selection"),facts(commercialCoverageRows(m,coverage,n)),node("p","small",m.type==="directory"?"Directory records are not evidence of service demand or equipment.":"Missing or unknown is excluded from the cohort and is not a reported no."),geo.size?table(["Reported jurisdiction","Matching records"],[...geo].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([st,count])=>[link(st,route("commercial",{context,state:st,q,min})),n(count)])):node("p","small","No matching source records to group by jurisdiction.")));
  app.append(researchTable("commercial",p,rows,[label,"Directory capacity","Source edition"],r=>[observed(r),unit?(cap(r)===null?"Not reported":n(cap(r))+" "+unit):"Not applicable",r.release],["Source","CCN","State","Provider","Directory release","Industry research context","Evidence field","Source value","Reported capacity","Capacity unit","Evidence qualification"],r=>[r.source,r.ccn,r.state,r.name,r.release,m.label,label,m.type==="cycle"?value(r):m.type==="directory"?sourceLabel(r.source):observed(r),unit?cap(r):null,unit||"",m.note],"facilitysignal-commercial-cohort.csv"));
  const sec=panel("Procurement evidence coverage",node("p","small","Historical award qualification is distinct from this market cohort. No active solicitation or facility-specific award is asserted."));app.append(sec);
+ if(snfPublic())sec.append(link("Compare October 2026 VA and HHS contract groups",federalRoute()),node("p","small","The earlier sample below was a separate coverage check."));
  try{const a=await procurementCoverage(signal);if(epoch!==serial)return;sec.append(facts([["VA award-search sample screened",n(a.sample_rows)],["Qualified public award records retained",n(a.retained_row_level_records)],["Confirmed facility relationships",n(a.confirmed_facility_relationships)],["Confirmed active opportunities in this audit",n(a.confirmed_active_opportunities)]]),node("p","small","USAspending.gov · October 2026 search window; bounded first page, no retained award identities, recipient names or amounts. Procurement row-level publication remains pending."))}catch(e){if(epoch!==serial)return;sec.append(node("p","notice","Qualified procurement audit unavailable; no opportunity count inferred."))}
 }
 async function appendVhaCoverage(signal,epoch){
