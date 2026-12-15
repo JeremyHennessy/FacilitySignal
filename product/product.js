@@ -48,7 +48,7 @@ const namedTable=(id,label,headers,rows)=>{const t=table(headers,rows);t.id=id;t
 function controls(){return node("div","toolbar")}
 function srcOpts(){return [["","All categories"],...keys.map(k=>[k,sourceLabel(k)])]}
 function stateOpts(){return [["","All jurisdictions"],...baseline.manifest.jurisdictions.map(s=>[s,s])]}
-async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);let r=await fetch(url,reload?{signal,cache:"reload"}:{signal});if(r.status===503&&/^cms-hospital-remaining-structured\/shards\/remaining-spending-claim-(matched|unmatched)-[A-Z]{2}\.json$/.test(path)&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload"})}need(r.ok,"Source unavailable");const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
+async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);let r=await fetch(url,reload?{signal,cache:"reload"}:{signal});if(r.status===503&&/^(?:cms-hospital-remaining-structured\/shards\/remaining-(?:spending-claim|psi-precision)-(?:matched|unmatched)-[A-Z]{2}|cms-hospital-remaining-vha\/shards\/remaining-vha-timely-vha-unlinked-[A-Z]{2}|cms-qcor-extension\/shards\/FS-032-(?:[0-2][0-9]|3[01]))\.json$/.test(path)&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload"})}need(r.ok,"Source unavailable");const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
 async function start(signal){const [manifest,market,boundaries]=await Promise.all(["public-directory/manifest.json","market-summary.json","market-boundaries.json"].map(p=>exact(p,pins[p],signal)));need(manifest.provider_rows===48004&&market.provider_rows===manifest.provider_rows&&manifest.citation_source_rows===619069&&manifest.jurisdictions.length===56&&market.public_manifest_sha256===pins["public-directory/manifest.json"],"National source scope mismatch");for(const k of keys){const p=sourcePins[k],m=market.sources[k];need(m.release===p[1]&&m.rows===p[2]&&m.sha256===p[3]&&manifest.sources[k].published_records===p[2]&&Object.values(market.regions).reduce((a,r)=>a+r[k],0)===p[2],"Category source scope mismatch")}need(Object.keys(market.regions).length===56&&boundaries.regions.length===56,"Geographic scope mismatch");return {manifest,market,boundaries}}
 async function directory(k,signal){need(Object.hasOwn(sourcePins,k),"Unknown provider category");const p=sourcePins[k],d=await exact("public-directory/"+k+".json",p[3],signal);need(d.source===k&&d.release===p[1]&&d.row_count===p[2]&&d.records.length===p[2],"Directory edition mismatch");const result=d.records.map(r=>{need(/^[A-Z0-9]{6}$/.test(r.ccn)&&baseline.manifest.jurisdictions.includes(r.state)&&typeof r.name==="string","Invalid source identity");return {...r,source:k,release:p[1]}});need(new Set(result.map(key)).size===result.length,"Duplicate exact source keys");return result}
 function validSaved(r){return r&&Object.keys(r).sort().join("|")==="ccn|name|release|source|state"&&Object.hasOwn(sourcePins,r.source)&&baseline.manifest.jurisdictions.includes(r.state)&&/^[A-Z0-9]{6}$/.test(r.ccn)&&typeof r.name==="string"&&r.name.length>0&&r.name.length<=300&&/^\d{4}-\d{2}-\d{2}$/.test(r.release)}
@@ -1801,6 +1801,9 @@ const waterFamilies={
 const lotLimits="Parcel assessments are for taxation. They may cover several buildings. A 2007 or preliminary 2015 map flag concerns part of the tax lot and cannot establish current building flood risk.";
 const benchmarkLimits="Self-reported annual building data can include estimates. Equipment and capacity fields describe a reporting year. Blanks and unavailable readings cannot be read as zero.";
 const buildingScopes={
+ "FS-183":"Owner-reported annual inspections and Health Department oversight activities have different meanings. One tank can appear in multiple records. This activity does not establish water quality or a verified repair.",
+ "FS-185":"The permit source includes industrial operations. Quantities and dates concern the reported application. Installed equipment and present operating status are unknown.",
+ "FS-186":"The city records several classes of devices. A filing date does not establish the inspection outcome. Device numbers are excluded.",
  "FS-188":"The care-site record and city building record agree on one building and physical tax lot. A single PLUTO parcel also matches. Editions may differ in date. This does not verify a provider, owner or tenant.",
  "FS-189":lotLimits,
  "FS-190":benchmarkLimits,
@@ -1961,11 +1964,11 @@ function waterComparison(d,sites,r,p){
  }
  return section
 }
-const waterExactFamilies=["FS-094","FS-095"];
+const waterExactFamilies=["FS-094","FS-095","FS-183","FS-185","FS-186","FS-188","FS-189","FS-190","FS-191","FS-192","FS-193"];
 function waterExactSelection(d,r,p){
  need(p.pack===waterPin.sha&&waterExactFamilies.includes(p.family)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),
   "This exact city source reference could not be verified for the retained edition.");
- const columns=d.columns[p.family],i=columns.indexOf("row");
+ const columns=d.columns[p.family],i=columns?.indexOf("row")??-1;
  const rows=i<0?[]:(r.records[p.family]||[]).filter(row=>row[i]===p.record);
  need(rows.length===1,"This property does not have one exact matching city source row. No other record was substituted.");
  return rows[0]
@@ -1980,10 +1983,10 @@ function waterExactDetail(d,r,p){
  const publisher=waterExactPublisher(p.family,src.dataset),sourceLink=publisher?node("a","button secondary","Open current NYC Open Data dataset"):null;
  if(sourceLink){sourceLink.href=publisher;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer"}
  const back=waterRoute({site:r.row,family:p.from_family,page:p.page,other:p.other,back:p.back});
- const scope=p.family==="FS-094"?"The registration can contain reported test dates, not test results or illness information.":"This is one source row, not a distinct inspection count. A reported code does not establish a hearing outcome or current compliance.";
- const sec=panel("Exact cooling tower source row",
+ const scope=buildingScopes[p.family]||(p.family==="FS-094"?"The registration can contain reported test dates, not test results or illness information.":"This is one source row, not a distinct inspection count. A reported code does not establish a hearing outcome or current compliance.");
+ const sec=panel(buildingScopes[p.family]?waterFamilies[p.family]+" · Exact source row":"Exact cooling tower source row",
   link("Return to building records",back,"button secondary"),
-  node("p",null,scope),facts([["City care-site record",r.facname],["City care-site source row",r.row],["Building / lot",r.bin_bbl],
+  node("p",null,scope),facts([["City care-site record",r.facname],["City care-site source row",r.row],[buildingScopes[p.family]?"Care site building / lot":"Building / lot",r.bin_bbl],
    ["Source family",waterFamilies[p.family]],["NYC Open Data dataset",src.dataset],["Retained source updated",src.rows_updated_utc]]),
   facts(cols.map((col,i)=>[buildingValueLabel(d,p.family,col),row[i]])),
   sourceLink?add(node("div","notice"),sourceLink,node("p","small","The publisher dataset may have changed since this retained edition. Export the retained row for the exact evidence shown here.")):null,
@@ -2019,10 +2022,7 @@ function waterSite(d,sites,p){
  const scope={
   ...buildingScopes,
   "FS-094":"The registry excludes decommissioned systems. Test dates show when a Legionella water test was reported. The registry provides no test result or illness information.",
-  "FS-095":"An inspection can have multiple rows. A blank code means the row has no reported code. A citation does not establish the outcome of a hearing or an unresolved violation.",
-  "FS-183":"Owner-reported annual inspections and Health Department oversight activities have different meanings. One tank can appear in multiple records.",
-  "FS-185":"The permit source includes industrial operations. Quantities and dates concern the reported application. Installed equipment and present operating status are unknown.",
-  "FS-186":"The city records several classes of devices. A filing date does not establish the inspection outcome. Device numbers are excluded."
+  "FS-095":"An inspection can have multiple rows. A blank code means the row has no reported code. A citation does not establish the outcome of a hearing or an unresolved violation."
  };
  const raw=r.records[chosen],columns=d.columns[chosen],dateKey={"FS-094":"date_registered","FS-095":"inspection_date","FS-183":"activity_year","FS-185":"issuedate","FS-186":"status_date",
   "FS-190":"report_year","FS-191":"inspection_date","FS-192":"issued_date","FS-193":"filing_date"}[chosen];
@@ -2044,17 +2044,104 @@ function waterSite(d,sites,p){
  }
  sec.id="water-property-records";app.append(sec)
 }
+function distributionSelection(rows,p){
+ need(p.pack===waterPin.sha&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),"Invalid distribution result edition or identifier.");
+ const matches=rows.filter(r=>r.row===p.record);
+ need(matches.length===1,"No unique measurement in this selection. No other result was substituted.");
+ return matches[0]
+}
+function cityPermitIndex(d,sites){
+ const catalog=new Map(),ids=new Set(),rows=[];
+ for(const s of sites){
+  if(!s.records["FS-192"])continue;
+  if(!catalog.has(s.bin_bbl))catalog.set(s.bin_bbl,[]);
+  catalog.get(s.bin_bbl).push(s)
+ }
+ for(const [pair,group] of Object.entries(d.properties)){
+  for(const source of group["FS-192"]||[]){
+   const r=waterValues(source,d.columns["FS-192"]),linked=catalog.get(pair);
+   need(linked?.length&&group["FS-188"]&&r.row&&!ids.has(r.row)&&r.job_filing_number&&r.issued_date,
+    "The permit and property could not be verified.");
+   ids.add(r.row);
+   rows.push({...r,pair,linked,source,year:r.issued_date.slice(0,4)})
+  }
+ }
+ need(rows.length===d.summary.records["FS-192"],"Incomplete permit coverage.");
+ return rows.sort((a,b)=>b.issued_date.localeCompare(a.issued_date)||a.row.localeCompare(b.row))
+}
+function cityPermitRows(rows,p){
+ const q=(p.q||"").trim().toUpperCase();
+ return rows.filter(r=>(!p.trade||r.work_type===p.trade)&&(!p.year||r.year===p.year)&&
+  (!p.reason||r.filing_reason===p.reason)&&(!p.status||r.permit_status===p.status)&&
+  (!q||[r.pair,r.job_filing_number,...r.linked.flatMap(s=>[s.facname,s.address,s.boro,s.zipcode])].some(v=>String(v||"").toUpperCase().includes(q))))
+}
+function cityPermits(d,sites,p){
+ const family="FS-192",src=d.sources[family],cols=d.columns[family],all=cityPermitIndex(d,sites);
+ const filters=[["Work type","trade","work_type","All work types"],["Issue year","year","year","All years"],
+  ["Filing reason","reason","filing_reason","All reasons"],["Reported status","status","permit_status","All statuses"]];
+ const fields=filters.map(([label,param,key,placeholder])=>{
+  const opts=waterOptions(all,key,placeholder);
+  need(!p[param]||opts.some(([v])=>v===p[param]),"Unknown permit filter.");
+  return field(label,param,p[param]||"",opts)
+ });
+ const rows=cityPermitRows(all,p);
+ const scope="Each row is a city permit record at a matching building and lot. A filing can include several trades or renewals. A shared address does not identify the customer. "+buildingScopes[family];
+ const exact=r=>waterRoute({view:"permits",record:r.row,pack:waterPin.sha});
+ if(Object.hasOwn(p,"record")){
+  const matches=rows.filter(r=>r.row===p.record);
+  need(p.pack===waterPin.sha&&matches.length===1,"No exact permit matches this edition and search.");
+  const r=matches[0];
+  const sec=panel("Permit record · "+r.job_filing_number,link("Return to permit results",waterRoute({...p,record:null,pack:null}),"button secondary"),
+   node("p","small",scope),facts([["Building / lot",r.pair],["City dataset",src.dataset],["Retained source updated",src.rows_updated_utc],...cols.map(c=>[buildingValueLabel(d,family,c),r[c]])]),
+   node("h3",null,"City sites at this building"),node("p","small","Open the same permit in each site’s building history. These links refer to one shared source row."),
+   ...r.linked.map(s=>link(s.facname+" · "+s.address,waterRoute({site:s.row,family,record:r.row,pack:waterPin.sha,from_family:family}),"button secondary")),
+   button("Export exact permit CSV",()=>waterExport(d,family,[r.source],r.pair,true),"secondary"),waterSource(d,family));
+  sec.id="city-permit";app.append(sec);return
+ }
+ const {subset,nav}=waterPage(p,rows);
+ const sec=panel("New York City permit history",node("p","small",scope),
+  waterForm({view:"permits"},[field("City site, address, building, lot or filing","q",p.q),...fields],"Filter permits"),
+  link("Clear permit filters",waterRoute({view:"permits"})),
+  facts([["Permit records",n(rows.length)],["Distinct filing numbers",n(new Set(rows.map(r=>r.job_filing_number)).size)],
+   ["Building and lot pairs",n(new Set(rows.map(r=>r.pair)).size)],["City sites at those properties",n(new Set(rows.flatMap(r=>r.linked.map(s=>s.row))).size)]]));
+ if(rows.length)sec.append(button("Export matching permits CSV",()=>csv("FacilitySignal-permits.csv",[
+  [...cols,"building_lot","city_site_rows","record_url","city_dataset","updated_utc","evidence_sha256","limits"],
+  ...rows.map(r=>[...r.source,r.pair,r.linked.map(s=>s.row).join(" | "),new URL(exact(r),location.href).href,src.dataset,src.rows_updated_utc,waterPin.sha,scope])])),
+  namedTable("city-permits","Matching city permits",["Filing and issue date","Work and status","City sites at property"],
+   subset.map(r=>[add(node("div"),link(r.job_filing_number,waterRoute({...p,record:r.row,pack:waterPin.sha})),node("small",null,r.issued_date.slice(0,10))),
+    add(node("div"),r.work_type,node("small",null,r.filing_reason+" · "+r.permit_status)),
+    add(node("div"),r.linked.map(s=>s.facname).join(" · "),node("small",null,r.pair))])),nav);
+ else sec.append(node("p",null,"No records match these filters in the retained permit history."));
+ sec.append(waterSource(d,family));app.append(sec)
+}
 function waterDistribution(d,p){
  const id="FS-184",columns=d.columns[id],values=d.distribution.map(r=>waterValues(r,columns));
  const options=waterOptions(values,"analyte","All parameters"),areas=waterOptions(values,"borough","All boroughs");
- need((!p.analyte||options.some(([k])=>k===p.analyte))&&(!p.boro||areas.some(([k])=>k===p.boro)),"Invalid water sample filter.");
- const rows=values.filter(r=>(!p.analyte||r.analyte===p.analyte)&&(!p.boro||r.borough===p.boro)).sort((a,b)=>b.sampledatetime.localeCompare(a.sampledatetime));
+ if(values.some(r=>!r.borough))areas.push(["unreported","Borough not reported"]);
+ const types=waterOptions(values,"sample_type","All sample types"),statuses=waterOptions(values,"resultstatus","All statuses");
+ need([[p.analyte,options],[p.boro,areas],[p.sample_type,types],[p.resultstatus,statuses]].every(([v,list])=>!v||list.some(([k])=>k===v)),"Invalid water sample filter.");
+ const rows=values.filter(r=>(!p.analyte||r.analyte===p.analyte)&&(!p.boro||(r.borough||"unreported")===p.boro)&&
+  (!p.sample_type||r.sample_type===p.sample_type)&&(!p.resultstatus||r.resultstatus===p.resultstatus)).sort((a,b)=>b.sampledatetime.localeCompare(a.sampledatetime));
+ const statusNote="The city reports a status for each measurement. A Warning label alone does not confirm a violation or an exposure.";
+ if(Object.hasOwn(p,"record")){
+  const r=distributionSelection(rows,p),src=d.sources[id];
+  const section=panel("Distribution water measurement",
+   link("Return to water results",waterRoute({...p,record:null,pack:null}),"button secondary"),
+   node("p",null,distributionBoundary+" "+statusNote),
+   facts(columns.map(k=>[waterLabel[k],r[k]])),
+   facts([["NYC Open Data dataset",src.dataset],["Retained source updated",src.rows_updated_utc]]),
+   button("Export exact measurement CSV",()=>waterExport(d,id,[columns.map(c=>r[c])],"",true),"secondary"),waterSource(d,id));
+  section.id="water-measurement";app.append(section);return
+ }
  const {subset,nav}=waterPage(p,rows);
  const section=panel("Distribution water quality",node("p",null,"New York City · September 2026. "+distributionBoundary),
-  waterForm({view:"supply"},[field("Parameter","analyte",p.analyte||"",options),field("Sample borough","boro",p.boro||"",areas)],"Filter water results"),
-  node("h3",null,n(rows.length)+" matching observations"),node("p","small","One sample can have many measurements. Results, qualifiers and units are shown as published. Missing values remain unknown."));
+  waterForm({view:"supply"},[field("Parameter","analyte",p.analyte||"",options),field("Sample borough","boro",p.boro||"",areas),
+   field("Sample type","sample_type",p.sample_type||"",types),field("Result status","resultstatus",p.resultstatus||"",statuses)],"Filter water results"),
+  link("Clear measurement filters",waterRoute({view:"supply"})),
+  node("h3",null,n(rows.length)+" matching observations"),node("p","small","One sample can have many measurements. Select a collection time to review and export one result. Missing values remain unknown. "+statusNote));
  if(rows.length)section.append(button("Export water results CSV",()=>waterExport(d,id,rows.map(r=>columns.map(c=>r[c])))),
-  namedTable("water-results","Distribution measurements",["Collection time","Borough","Parameter","Published result","Unit","Status","Sample type","Source row"],subset.map(r=>[r.sampledatetime.replace("T"," ").replace(/\.000$/,""),r.borough,r.analyte,r.final,r.units,r.resultstatus,r.sample_type,r.row])),nav);
+  namedTable("water-results","Distribution measurements",["Collection time","Borough","Parameter","Published result","Unit","Status","Sample type","Source row"],
+   subset.map(r=>[link(r.sampledatetime.replace("T"," ").replace(/\.000$/,""),waterRoute({...p,record:r.row,pack:waterPin.sha})),r.borough,r.analyte,r.final,r.units,r.resultstatus,r.sample_type,r.row])),nav);
  section.append(waterSource(d,id));app.append(section)
 }
 function waterRates(d,p){
@@ -2071,7 +2158,7 @@ function waterRates(d,p){
   node("p","small",data.publisher+" · Legionellosis Surveillance and Trends · "+data.edition+". Historical extract. CDC may revise the figures. "+data.disclaimer)))
 }
 async function waterResearch(p,signal,epoch){
- const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,supply:["view","analyte","boro","page"],rates:["view","area"]};
+ const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,permits:["view","trade","reason","year","status","q","page","pack","record"],supply:["view","analyte","boro","sample_type","resultstatus","page","record","pack"],rates:["view","area"]};
  const params=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
  need(Object.hasOwn(fields,mode)&&Object.keys(p).every(k=>["context",...fields[mode]].includes(k)&&params.getAll(k).length===1&&p[k].length<=(k==="back"?1600:100))&&
   (!p.page||/^[1-9][0-9]{0,3}$/.test(p.page))&&((!p.source&&!p.ccn)||(keys.includes(p.source)&&/^[A-Z0-9]{6}$/.test(p.ccn||""))),
@@ -2079,7 +2166,8 @@ async function waterResearch(p,signal,epoch){
  if(p.back)waterListReturn(p.back);
  need(Object.hasOwn(p,"record")===Object.hasOwn(p,"pack")&&(!Object.hasOwn(p,"from_family")||(Object.hasOwn(p,"record")&&waterExactFamilies.includes(p.from_family)&&p.from_family===p.family)),"Invalid exact city source reference or return scope.");
  app.append(pagehead("Markets & services","Water and building research","Explore New York City property records, city water measurements and separate CDC population trends."),
-  add(controls(),link("City care sites",waterRoute(),"button secondary"),link("Distribution results",waterRoute({view:"supply"}),"button secondary"),
+  add(controls(),link("City care sites",waterRoute(),"button secondary"),link("Permit history",waterRoute({view:"permits"}),"button secondary"),link("Distribution results",waterRoute({view:"supply"}),"button secondary"),
+   link("National medical water systems",route("commercial",{context:"medical-water"}),"button secondary"),
    link("Legionnaires’ disease rates",waterRoute({view:"rates"}),"button secondary"),link("Dialysis services",route("commercial",{context:"dialysis-water"}),"button secondary"),
    link("Backup water findings",route("commercial",{context:"nursing-systems",topic:"backup_water_supply"}),"button secondary")));
  let d,sites;
@@ -2092,12 +2180,102 @@ async function waterResearch(p,signal,epoch){
  }catch(e){signal.throwIfAborted();if(epoch===serial)app.append(panel("Water evidence unavailable",node("p","notice","The source edition or provider reference could not be verified. No partial results are shown.")));return}
  if(epoch!==serial||signal.aborted)return;
  if(mode==="detail")return waterSite(d,sites,p);
+ if(mode==="permits")return cityPermits(d,sites,p);
  if(mode==="supply")return waterDistribution(d,p);
  if(mode==="rates")return waterRates(d,p);
  waterList(d,sites,p)
 }
 
+const federalContextPin="3c36e722b0044f8609b0ee70417cbdad62154916f27c7f0f649aa42c89d242c1";
+const federalRoute=(p={})=>route("commercial",{context:"federal-awards",...p});
+function contractMarkets(d,p){
+ const a=p.agency||"",region=p.region||"",code=p.industry||"";
+ const agencies=[["va","Veterans Affairs"],["hhs","Health and Human Services"]];
+ const areas=[...new Set(agencies.flatMap(([id])=>Object.keys(d.markets[id].regions)))].sort();
+ const label=k=>k==="unassigned"?"Place unassigned":k||"National";
+ need(Object.keys(p).every(k=>["context","agency","region","industry"].includes(k))&&
+  (!a||agencies.some(([id])=>a===id))&&(!region||areas.includes(region))&&(!code||Object.hasOwn(d.industries,code)),"Invalid award filter");
+ const industries=Object.entries(d.industries),rows=[];
+ let all=0;
+ for(const [id,name] of agencies){
+  if(a&&a!==id)continue;
+  const market=d.markets[id];
+  all+=region?market.regions[region]||0:market.total;
+  for(const [key,title] of industries){
+   if(code&&key!==code)continue;
+   const r=market.sectors[key],count=region?r.regions[region]||0:r.count;
+   if(count)rows.push({name,key,title,count,id,edition:market.edition,date:market.retrieved,
+    reported:region?null:r.reported,amount:region?null:r.amount});
+  }
+ }
+ rows.sort((x,y)=>y.count-x.count||x.key.localeCompare(y.key));
+ const form=add(node("form","search-form"),add(node("div","filterbar"),
+  field("Awarding department","agency",a,[["","Both departments"],...agencies]),
+  field("Place of performance","region",region,[["","National"],...areas.map(k=>[k,label(k)])]),
+  field("Industry","industry",code,[["","All 14 selected industries"],...industries.map(([k,v])=>[k,k+" · "+v])]),
+  node("button",null,"Filter awards")),link("Clear award filters",federalRoute()));
+ form.addEventListener("submit",event=>{event.preventDefault();set("commercial",{context:"federal-awards",...Object.fromEntries(new FormData(form))})});
+ const scope=region?"Counts use the reported place of performance. Dollar totals are available only for the national selection.":"Reported amounts are summed within one department and industry when at least three amounts are available.";
+ const caveat="These are historical prime awards by original transaction date. They do not identify an open bid, a facility purchase or an October payment.";
+ const exportRows=[["Publisher","Source","Award period","Retrieved UTC","Department","Performance region","NAICS","Industry","Award count","Amounts reported nationally","National sum of reported USD","Amount scope","Limits","Source SHA-256"],
+  ...rows.map(r=>["USAspending.gov","FS-060","2026-10",r.date,r.name,label(region),r.key,r.title,r.count,r.reported,r.amount,scope,caveat,r.edition])];
+ const save=button("Export award groups CSV",()=>csv("facilitysignal-october-2026-award-groups.csv",exportRows),"secondary");
+ save.disabled=!rows.length;
+ app.append(pagehead("Commercial markets / USAspending.gov","Federal service contracts","October 2026 · New prime awards from Veterans Affairs and Health and Human Services"),
+  panel("Choose a market",form,node("p","small",caveat)),
+  panel("Award groups",facts([["Matching selected industries",n(rows.reduce((s,r)=>s+r.count,0))],["All industries in this geography and department selection",n(all)],["Place of performance",label(region)]]),
+   node("p","small",scope),add(controls(),save,link("Return to commercial markets",route("commercial"))),
+   rows.length?namedTable("award-matches","Federal award groups",["Department","Industry","Awards",...(region?[]:["Amounts reported","Sum of reported USD"])],
+    rows.map(r=>[r.name,link(r.key+" · "+r.title,federalRoute({industry:r.key,region})),n(r.count),
+     ...(region?[]:[n(r.reported),r.amount===null?"Withheld":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(r.amount)])])):
+    node("p","notice","No awards in these selected industries met the filters. Other types of contracts may exist.")),
+  panel("How to read the records",node("p",null,"Industry follows the reported NAICS classification. Select a code to compare departments. Performance geography differs from the recipient’s address. Unknown and non-US places are grouped as unassigned."),
+   node("p","small","USAspending.gov · FS-060 · Base transaction dates October 1–31, 2026. Retrieved November 30, 2026. Counts include reported zeros. Amounts may change as awards are updated. Each export includes the source fingerprint.")));
+}
+function medicalWaterHistory(d,p){
+ need(Object.keys(p).every(k=>k==="context"),"Unexpected water system filter");
+ const w=d.water,v=w.VIOLATIONS_ENFORCEMENT,visits=w.SITE_VISITS,samples=w.LCR_SAMPLES;
+ const labels={MCL:"Maximum contaminant level",MON:"Monitoring",MR:"Monitoring and reporting",MRDL:"Maximum residual disinfectant level",Other:"Other",RPT:"Reporting",TT:"Treatment technique"};
+ const limitations="EPA service area at the snapshot. Historical events may predate the relationship. No attribution to a provider, drinking tap, patient or current conditions.";
+ const stats=[
+  ["Reported medical service areas by system",w.system_keys],["Unresolved system identifiers excluded",w.unresolved],
+  ["Included systems",w.eligible_keys],["Medical service area marked primary",w.primary_flag.Y],
+  ["Marked secondary",w.primary_flag.N],["Primary flag absent",w.primary_flag.absent],
+  ["Systems with visits",visits.systems],["Distinct visits",visits.distinct_keys],
+  ["Systems with lead or copper reports",samples.systems],["Lead 90th-percentile records (PB90)",w.results.PB90],["Copper 90th-percentile records (CU90)",w.results.CU90],
+  ["Reported violation and enforcement rows",v.rows],["Rows without a violation key",v.excluded.missing_id],
+  ["Repeated rows for keyed violations",v.repeated_rows],["Distinct violations",v.distinct_keys],
+  ["Classified by EPA as health based",w.health.Y],["Violations with linked action",w.with_actions],
+  ["Distinct linked actions",w.linked_actions],["Violation and action pairs",w.pairs]];
+ const types=Object.entries(w.violations).map(([k,total])=>[labels[k]+" ("+k+")",total]);
+ const exported=[["Publisher","Reference","Snapshot","Scope","Measure","Count","Limitation","Source SHA-256"],
+  ...[...stats,...types].map(([k,x])=>["EPA ECHO","FS-064",w.quarter,"All retained history or snapshot",k,x,limitations,w.edition]),
+  ...w.years.flatMap(([y,a,b])=>[["Visit year",a],["Violation start year",b]].map(([k,x])=>["EPA ECHO","FS-064",w.quarter,y,k,x,limitations,w.edition]))];
+ app.append(pagehead("Building water / EPA ECHO","Water systems serving medical areas","National SDWIS snapshot · Federal fiscal year 2026, quarter 3"),
+  panel("Which systems are included?",node("p",null,limitations),facts(stats.slice(0,6).map(([k,x])=>[k,n(x)])),
+   add(controls(),button("Export national water counts CSV",()=>csv("facilitysignal-sdwis-2026q3.csv",exported),"secondary"),link("Return to water and building evidence",waterRoute()))),
+  panel("Historical visits and reporting",facts(stats.slice(6,11).map(([k,x])=>[k,n(x)])),
+   node("p","small","Lead and copper figures count reported 90th-percentile records for monitoring periods. They are not concentrations, exceedance counts or individual tap results."),
+   namedTable("water-years","Water system history by year",["Calendar year","Site visits","Violations by start year"],[...w.years].reverse().map(([y,a,b])=>[String(y),n(a),n(b)])),
+   node("p","small","The table shows 2016–2025. The totals use the full retained history, including earlier dates and the partial 2026 reporting year. These counts are not rates.")),
+  panel("Violations and related actions",facts(stats.slice(11).map(([k,x])=>[k,n(x)])),
+   namedTable("water-categories","Violation categories",["EPA category","Distinct violations"],types.map(([k,x])=>[k,n(x)])),
+   node("p","small","One violation can have multiple actions, and one action can cover several violations. Counts exclude rows without a violation key. Actions can include resolutions. A historical entry does not imply an open violation or medical harm.")),
+  panel("Source and scope",node("p",null,"EPA ECHO · Safe Drinking Water Information System · FS-064 · Service area MF, including secondary and unspecified primary status. The service area is a classification of the water system. Reporting may be incomplete, delayed or revised."),
+   node("p","small","Service areas, site visits, lead and copper samples, violations and enforcement. Source file dated October 14, 2026. Retrieved December 14, 2026.")));
+}
+async function federalResearch(p,signal,epoch){
+ let d;
+ try{
+  d=await exact("federal-context/summary.json",federalContextPin,signal,6091);
+  need(d.version===1&&d.water.quarter==="2026Q3"&&d.markets.va.total===4325&&d.markets.hhs.total===161,"Mismatched edition");
+ }catch(e){signal.throwIfAborted();if(epoch===serial)app.append(panel("Federal evidence unavailable",node("p","notice","The national summary could not be verified. No partial counts are shown.")));return}
+ if(epoch!==serial||signal.aborted)return;
+ if(p.context==="medical-water")return medicalWaterHistory(d,p);
+ return contractMarkets(d,p);
+}
 async function commercialResearch(p,signal,epoch){
+ if(snfPublic()&&(p.context==="federal-awards"||p.context==="medical-water"))return federalResearch(p,signal,epoch);
  if(p.context==="building-water"&&snfPublic())return waterResearch(p,signal,epoch);
  if(p.context==="reported-addresses"&&snfPublic())return addressResearch(p,signal,epoch);
  if(p.context==="nursing-systems")return systemResearch(p,signal,epoch);
@@ -2113,7 +2291,8 @@ async function commercialResearch(p,signal,epoch){
    snfPublic()?link("Research hospital costs and property balances",route("historical-reports",{source:"hospital",finance:"maintenance",state}),"button secondary"):null,
    snfPublic()?link("Research nursing home organization roles",route("commercial",{context:"nursing-roles",state}),"button secondary"):null,
    snfPublic()?link("Review shared reported addresses",route("commercial",{context:"reported-addresses",state}),"button secondary"):null,
-   snfPublic()?link("Explore water and building evidence",waterRoute(),"button secondary"):null)));
+   snfPublic()?link("Explore water and building evidence",waterRoute(),"button secondary"):null,
+   snfPublic()?link("Explore federal service contracts",federalRoute(),"button secondary"):null)));
  const [dir,ev]=await Promise.all([directory(m.source,signal),m.type==="institution"?institutionalIndex(m.source,signal):m.type==="cycle"?cycleEvidence(signal):m.type==="hha"?hhaServiceEvidence(signal):null]);if(epoch!==serial)return;
  const value=r=>m.type==="institution"?ev.get(evidenceKey(r))?.[m.field]:m.type==="cycle"?ev.get(evidenceKey(r)):m.type==="hha"?ev.get(evidenceKey(r))?.[m.field]:null;
  const label=m.type==="institution"?fieldLabels[m.field]:m.type==="cycle"?"Cycle 1 fire safety deficiencies":m.type==="hha"?m.field:"Provider category";
@@ -2125,6 +2304,7 @@ async function commercialResearch(p,signal,epoch){
  app.append(panel("Cohort evidence and scale",facts([["Matching source records",n(rows.length)],["Before evidence criterion",n(filtered.length)],["Represented jurisdictions",n(geo.size)],["Reported capacity sum",reported],...(unit?[["Matched records with reported capacity",n(known.length)+" of "+n(rows.length)]]:[])]),node("p","small",m.note+" Directory edition "+sourcePins[m.source][1]+". Capacity units are not mixed."),node("h3",null,"Criterion coverage before cohort selection"),facts(commercialCoverageRows(m,coverage,n)),node("p","small",m.type==="directory"?"Directory records are not evidence of service demand or equipment.":"Missing or unknown is excluded from the cohort and is not a reported no."),geo.size?table(["Reported jurisdiction","Matching records"],[...geo].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([st,count])=>[link(st,route("commercial",{context,state:st,q,min})),n(count)])):node("p","small","No matching source records to group by jurisdiction.")));
  app.append(researchTable("commercial",p,rows,[label,"Directory capacity","Source edition"],r=>[observed(r),unit?(cap(r)===null?"Not reported":n(cap(r))+" "+unit):"Not applicable",r.release],["Source","CCN","State","Provider","Directory release","Industry research context","Evidence field","Source value","Reported capacity","Capacity unit","Evidence qualification"],r=>[r.source,r.ccn,r.state,r.name,r.release,m.label,label,m.type==="cycle"?value(r):m.type==="directory"?sourceLabel(r.source):observed(r),unit?cap(r):null,unit||"",m.note],"facilitysignal-commercial-cohort.csv"));
  const sec=panel("Procurement evidence coverage",node("p","small","Historical award qualification is distinct from this market cohort. No active solicitation or facility-specific award is asserted."));app.append(sec);
+ if(snfPublic())sec.append(link("Compare October 2026 VA and HHS contract groups",federalRoute()),node("p","small","The earlier sample below was a separate coverage check."));
  try{const a=await procurementCoverage(signal);if(epoch!==serial)return;sec.append(facts([["VA award-search sample screened",n(a.sample_rows)],["Qualified public award records retained",n(a.retained_row_level_records)],["Confirmed facility relationships",n(a.confirmed_facility_relationships)],["Confirmed active opportunities in this audit",n(a.confirmed_active_opportunities)]]),node("p","small","USAspending.gov · October 2026 search window; bounded first page, no retained award identities, recipient names or amounts. Procurement row-level publication remains pending."))}catch(e){if(epoch!==serial)return;sec.append(node("p","notice","Qualified procurement audit unavailable; no opportunity count inferred."))}
 }
 async function appendVhaCoverage(signal,epoch){

@@ -1,0 +1,188 @@
+{
+  "source": "FS-184",
+  "dataset": "bkwf-xfky",
+  "prior_contract": "40c38556a4e2b07daa450d9bb9c8f857befcf482b6b2d0503581186eb3fe0c72",
+  "fields": [
+    "source_row",
+    "sampledatetime",
+    "sampleid",
+    "sample_type",
+    "analyte",
+    "final",
+    "units",
+    "resultstatus",
+    "system",
+    "borough"
+  ],
+  "public_promotion": false,
+  "monthly": {
+    "2025-10": 21054,
+    "2025-11": 20443,
+    "2025-12": 22701,
+    "2026-01": 20363,
+    "2026-02": 19106,
+    "2026-03": 22644,
+    "2026-04": 18962,
+    "2026-05": 19637,
+    "2026-06": 20249,
+    "2026-07": 20128,
+    "2026-08": 19426
+  },
+  "observations": 224713,
+  "dictionary": "research/nyc_institutional_water_scope_20261214.json",
+  "source_row": "Publisher :id for unique source row replay within this edition. Neither sample identifier nor a property key.",
+  "attribution": "New York City Department of Environmental Protection",
+  "restrictions": "NYC DEP distribution observations only. The collection window excludes September 2026. No premise, provider, exposure or compliance attribution. No public serving.",
+  "qualification_run": "49536488111",
+  "qualification_head": "2e8b4fb8be13b2beb8c70c4eadbd376ff5d646a3",
+  "qualification_zip_sha256": "68aa8f6175441711a603b7e1442629abbba62c340b497ef215f930eb527b3edc",
+  "captured": "2026-12-15T12:14:09.294172+00:00",
+  "closing_metadata_sha256": "601c42b321dc955225ccff3d652f4b431a54cf1c616d051c153010ea56ffafd4",
+  "database_sha256": "0f183151ec8debb5c2cbed3b70426729ba9aae9bfc83acb26c38a7e6a6429cb8",
+  "identity": {
+    "dataset": "bkwf-xfky",
+    "dictionary_sha256": "272af8ebe539c9a10bad79f43a5876c25e0254433e4be460cc85e3736259409b",
+    "fields": [
+      "source_row",
+      "sampledatetime",
+      "sampleid",
+      "sample_type",
+      "analyte",
+      "final",
+      "units",
+      "resultstatus",
+      "system",
+      "borough"
+    ],
+    "normalized_sha256": "4d06aee8e2e45f54adc63e9743eb721ad6b0820a628f91d8a8e251dc34c76cdf",
+    "pages": [
+      {
+        "bytes": 5134154,
+        "month": "2025-10",
+        "offset": 0,
+        "rows": 21054,
+        "sha256": "b23c61701cacb78a0c6e1d6ea12735da9e73b8d2380feff388c2c76ee07d710e",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272025-10-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272025-11-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 4996863,
+        "month": "2025-11",
+        "offset": 0,
+        "rows": 20443,
+        "sha256": "3d49d2effd4387c69fc1fc3c94997d8380a9a49c05418f2f1f7e2ccabd0365df",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272025-11-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272025-12-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 5512119,
+        "month": "2025-12",
+        "offset": 0,
+        "rows": 22701,
+        "sha256": "b2ca7500e644dbf11f14c044a62fbdf4f5f2f19729072aad95eea3337b185b1a",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272025-12-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-01-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 4969544,
+        "month": "2026-01",
+        "offset": 0,
+        "rows": 20363,
+        "sha256": "b757eb2e7c8aa591a2e668de000d9afa05949f3ecfc07a1d5b66dfe18499b268",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272026-01-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-02-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 4660168,
+        "month": "2026-02",
+        "offset": 0,
+        "rows": 19106,
+        "sha256": "efca713ad544854440aac51109cdcb862dd2b685d58b4d4e773a7f4175c07f6e",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272026-02-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-03-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 5511054,
+        "month": "2026-03",
+        "offset": 0,
+        "rows": 22644,
+        "sha256": "3cf9c33fc065dca7a8c94007d7abc8ba0decbd2db8050e4b50f6e5c7241541a2",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272026-03-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-04-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 4652375,
+        "month": "2026-04",
+        "offset": 0,
+        "rows": 18962,
+        "sha256": "8ce6f7fd7039aa31fece85797de9cf4293bba7328258bc9af08c13d7df66b10c",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272026-04-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-05-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 4821552,
+        "month": "2026-05",
+        "offset": 0,
+        "rows": 19637,
+        "sha256": "2fcc58367a5ae588ce02ff14d30131f176d0d56b0a72474b1cb1a42ab0767859",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272026-05-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-06-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 4961863,
+        "month": "2026-06",
+        "offset": 0,
+        "rows": 20249,
+        "sha256": "02ef88831bb822fb207c09e147b6279998a697f3b5da534437b219b9a5f0bc09",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272026-06-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-07-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 4940946,
+        "month": "2026-07",
+        "offset": 0,
+        "rows": 20128,
+        "sha256": "f2f1e8da0aaf41b41822f73e18dba992eede6e330a47c03b80d688282a002152",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272026-07-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-08-01T00%3A00%3A00.000%27"
+      },
+      {
+        "bytes": 4775698,
+        "month": "2026-08",
+        "offset": 0,
+        "rows": 19426,
+        "sha256": "83452b5e58386c6254f4bc4b69fda0e544a3cbc1df84b499de08310613ed7632",
+        "url": "https://data.cityofnewyork.us/resource/bkwf-xfky.json?%24select=%3Aid+as+source_row%2Csampledatetime%2Csampleid%2Csample_type%2Canalyte%2Cfinal%2Cunits%2Cresultstatus%2Csystem%2Cborough&%24order=%3Aid&%24limit=25000&%24offset=0&%24where=sampledatetime+%3E%3D+%272026-08-01T00%3A00%3A00.000%27+AND+sampledatetime+%3C+%272026-09-01T00%3A00%3A00.000%27"
+      }
+    ],
+    "revision": 1794255374,
+    "scope": "40c38556a4e2b07daa450d9bb9c8f857befcf482b6b2d0503581186eb3fe0c72",
+    "source": "FS-184"
+  },
+  "metadata_sha256": "601c42b321dc955225ccff3d652f4b431a54cf1c616d051c153010ea56ffafd4",
+  "source_sha256": "aea807b057906636f8e143145e70138456fead21ae82684544845b56cadaef32",
+  "summary": {
+    "distinct_analytes": 315,
+    "distinct_reported_sample_ids": 19794,
+    "facility_links": 0,
+    "limits": "NYC DEP distribution observations only. The collection window excludes September 2026. No premise, provider, exposure or compliance attribution. No public serving.",
+    "missing": {
+      "analyte": 0,
+      "borough": 105626,
+      "final": 0,
+      "resultstatus": 0,
+      "sample_type": 0,
+      "sampledatetime": 0,
+      "sampleid": 0,
+      "source_row": 0,
+      "system": 0,
+      "units": 268
+    },
+    "monthly": {
+      "2025-10": 21054,
+      "2025-11": 20443,
+      "2025-12": 22701,
+      "2026-01": 20363,
+      "2026-02": 19106,
+      "2026-03": 22644,
+      "2026-04": 18962,
+      "2026-05": 19637,
+      "2026-06": 20249,
+      "2026-07": 20128,
+      "2026-08": 19426
+    },
+    "observations": 224713,
+    "public_rows": 0
+  },
+  "summary_sha256": "d43bf58530b3787c71c2b474092be00eb769024b33ae3930a112aabf36960340"
+}
