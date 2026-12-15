@@ -206,10 +206,23 @@ def verify_browser(browser,base,width,utm,data,pin,out):
                 if width in (390,1440):
                     selected = finance.download(page,'Export building records CSV')
                     require([r['row'] for r in selected]==[r[0] for r in expected_records(sample,code)],'city row identity')
-                    if code=='FS-095':
-                        details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False).click()
+                    if code=='FS-095' or pin==gate.DIGEST:
+                        choice = details.locator('details[open]').get_by_role('link',name='Open exact source row',exact=False)
+                        params = parse_qs(choice.get_attribute('href').partition('?')[2])
+                        require(params['pack']==[pin] and params['family']==[code] and params['site']==[sample[0]],
+                                'property, family and edition')
+                        choice.click()
                         expect(exact_card).to_be_visible()
-                        publisher_link(exact_card,'FS-095')
+                        if code=='FS-095':
+                            publisher_link(exact_card,code)
+                        else:
+                            expect(exact_card.get_by_role('link',name='Open current NYC Open Data dataset')).to_have_count(0)
+                            expect(exact_card).to_contain_text(data['sources'][code]['dataset'])
+                            capture('exact-'+code,exact_card.locator('h2'))
+                        exact, = finance.download(page,'Export exact city record CSV')
+                        original, = [r for r in selected if r['row']==params['record'][0]]
+                        require(exact==original and exact['building_lot']==(sample[-2].split('/')[1] if code=='FS-189'
+                                else sample[-2]), 'selected row and correct parcel or property scope')
                         find('link','Return to building records').click()
                         expect(details).to_be_visible()
         find('link','Distribution results').click()
@@ -225,6 +238,48 @@ def verify_browser(browser,base,width,utm,data,pin,out):
             source = [row for row in data['distribution'] if row[4]==param]
             selected = finance.download(page,'Export water results CSV')
             require({r['row'] for r in selected}=={r[0] for r in source},'distribution filter')
+        if pin==gate.DIGEST:
+            visit(view='supply')
+            page.locator('select[name=resultstatus]').select_option('Warning')
+            find('button','Filter water results').click()
+            expect(samples.locator('tbody tr')).to_have_count(14)
+            find('link','Clear measurement filters').click()
+            expect(page.locator('select[name=resultstatus]')).to_have_value('')
+            page.locator('select[name=boro]').select_option('unreported')
+            page.locator('select[name=sample_type]').select_option('Prefinished')
+            page.locator('select[name=resultstatus]').select_option('Warning')
+            find('button','Filter water results').click()
+            expected = {r[0]:r for r in data['distribution'] if not r[2] and r[3]=='Prefinished' and r[7]=='Warning'}
+            expect(samples.locator('tbody tr')).to_have_count(len(expected))
+            before = page.evaluate('location.hash')
+            chosen = samples.locator('tbody tr').first.locator('a')
+            q = parse_qs(chosen.get_attribute('href').partition('?')[2])
+            require(q['pack']==[pin] and q['record'][0] in expected,'measurement edition and filter scope')
+            chosen.click()
+            measure = page.locator('#water-measurement')
+            expect(measure).to_contain_text(q['record'][0])
+            expect(measure).to_contain_text('Not reported')
+            expect(measure).to_contain_text('bkwf-xfky')
+            capture('measurement',measure.locator('h2'))
+            if width in (390,1440):
+                page.reload(wait_until='domcontentloaded')
+                expect(measure).to_be_visible()
+                value, = finance.download(page,'Export exact measurement CSV')
+                require([value[k] for k in data['columns']['FS-184']]==[v or '' for v in expected[q['record'][0]]]
+                        and value['building_lot']=='' and value['evidence_sha256']==pin,'exact public supply row')
+            find('link','Return to water results').click()
+            expect(samples.locator('tbody tr')).to_have_count(len(expected))
+            require(same_scope(before,page.evaluate('location.hash')),'measurement return filters')
+            if width in (390,1440) and not utm:
+                for delta in ({'pack':'0'*64},{'boro':'Queens'},{'record':'absent'}):
+                    bad = {k:v[0] for k,v in q.items()}
+                    bad.update(delta)
+                    page.goto(base+'product/#commercial?'+urlencode(bad))
+                    expect(page.locator('main[data-ready=error]')).to_be_visible()
+                    expect(measure).to_have_count(0)
+                visit(view='supply',sample_type='Prefinished',boro='Queens')
+                expect(page.get_by_role('heading',name='0 matching observations',exact=True)).to_be_visible()
+                expect(find('button','Export water results CSV')).to_have_count(0)
         find('link','Legionnaires’ disease rates').click()
         rates = find('region','Annual reported incidence')
         expect(rates.locator('tbody tr')).to_have_count(26)

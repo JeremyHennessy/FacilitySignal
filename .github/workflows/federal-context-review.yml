@@ -1,10 +1,12 @@
 name: FacilitySignal verified national market views
 on:
   push:
-    branches: [product/federal-water-market-history-20261214, release/national-water-contracts-20261215]
+    branches: [product/federal-water-market-history-20261214, release/national-water-contracts-20261215, product/city-measurement-property-review-20261215]
     paths:
       - scripts/federal_context_admission.py
       - scripts/check_federal_context.py
+      - scripts/check_water_evidence.py
+      - tests/verify_city_measurements.mjs
       - product/product.js
       - product/client.css
       - product/index.html
@@ -52,5 +54,30 @@ jobs:
         with:
           name: federal-market-browser
           path: ${{ runner.temp }}/verified-federal
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 49506965812
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sealed
+      - name: Check city records and water measurements on the accepted public data
+        run: |
+          set -euo pipefail
+          echo "f832171bb15cf00dc093ab3f1aaeb91406344ff04c7f08411babf37bc1aea448  $RUNNER_TEMP/sealed/artifact.tar" | sha256sum -c -
+          TREE="$RUNNER_TEMP/public-review"
+          mkdir "$TREE"
+          tar -xf "$RUNNER_TEMP/sealed/artifact.tar" -C "$TREE" ./web ./research
+          cp -R product "$TREE/"
+          node research/verify-exact-city-tower-row-20261215.mjs
+          node research/verify-water-site-return-20261215.mjs
+          node tests/verify_city_measurements.mjs "$TREE"
+          python -m scripts.check_water_evidence --runtime "$TREE" --out "$RUNNER_TEMP/city-candidate"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: city-record-candidate
+          path: ${{ runner.temp }}/city-candidate
           if-no-files-found: warn
           retention-days: 14

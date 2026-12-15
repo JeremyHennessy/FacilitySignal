@@ -1794,6 +1794,9 @@ const waterFamilies={
 const lotLimits="Parcel assessments are for taxation. They may cover several buildings. A 2007 or preliminary 2015 map flag concerns part of the tax lot and cannot establish current building flood risk.";
 const benchmarkLimits="Self-reported annual building data can include estimates. Equipment and capacity fields describe a reporting year. Blanks and unavailable readings cannot be read as zero.";
 const buildingScopes={
+ "FS-183":"Owner-reported annual inspections and Health Department oversight activities have different meanings. One tank can appear in multiple records. This activity does not establish water quality or a verified repair.",
+ "FS-185":"The permit source includes industrial operations. Quantities and dates concern the reported application. Installed equipment and present operating status are unknown.",
+ "FS-186":"The city records several classes of devices. A filing date does not establish the inspection outcome. Device numbers are excluded.",
  "FS-188":"The care-site record and city building record agree on one building and physical tax lot. A single PLUTO parcel also matches. Editions may differ in date. This does not verify a provider, owner or tenant.",
  "FS-189":lotLimits,
  "FS-190":benchmarkLimits,
@@ -1954,11 +1957,11 @@ function waterComparison(d,sites,r,p){
  }
  return section
 }
-const waterExactFamilies=["FS-094","FS-095"];
+const waterExactFamilies=["FS-094","FS-095","FS-183","FS-185","FS-186","FS-188","FS-189","FS-190","FS-191","FS-192","FS-193"];
 function waterExactSelection(d,r,p){
  need(p.pack===waterPin.sha&&waterExactFamilies.includes(p.family)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),
   "This exact city source reference could not be verified for the retained edition.");
- const columns=d.columns[p.family],i=columns.indexOf("row");
+ const columns=d.columns[p.family],i=columns?.indexOf("row")??-1;
  const rows=i<0?[]:(r.records[p.family]||[]).filter(row=>row[i]===p.record);
  need(rows.length===1,"This property does not have one exact matching city source row. No other record was substituted.");
  return rows[0]
@@ -1973,10 +1976,10 @@ function waterExactDetail(d,r,p){
  const publisher=waterExactPublisher(p.family,src.dataset),sourceLink=publisher?node("a","button secondary","Open current NYC Open Data dataset"):null;
  if(sourceLink){sourceLink.href=publisher;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer"}
  const back=waterRoute({site:r.row,family:p.from_family,page:p.page,other:p.other,back:p.back});
- const scope=p.family==="FS-094"?"The registration can contain reported test dates, not test results or illness information.":"This is one source row, not a distinct inspection count. A reported code does not establish a hearing outcome or current compliance.";
- const sec=panel("Exact cooling tower source row",
+ const scope=buildingScopes[p.family]||(p.family==="FS-094"?"The registration can contain reported test dates, not test results or illness information.":"This is one source row, not a distinct inspection count. A reported code does not establish a hearing outcome or current compliance.");
+ const sec=panel(buildingScopes[p.family]?waterFamilies[p.family]+" · Exact source row":"Exact cooling tower source row",
   link("Return to building records",back,"button secondary"),
-  node("p",null,scope),facts([["City care-site record",r.facname],["City care-site source row",r.row],["Building / lot",r.bin_bbl],
+  node("p",null,scope),facts([["City care-site record",r.facname],["City care-site source row",r.row],[buildingScopes[p.family]?"Care site building / lot":"Building / lot",r.bin_bbl],
    ["Source family",waterFamilies[p.family]],["NYC Open Data dataset",src.dataset],["Retained source updated",src.rows_updated_utc]]),
   facts(cols.map((col,i)=>[buildingValueLabel(d,p.family,col),row[i]])),
   sourceLink?add(node("div","notice"),sourceLink,node("p","small","The publisher dataset may have changed since this retained edition. Export the retained row for the exact evidence shown here.")):null,
@@ -2012,10 +2015,7 @@ function waterSite(d,sites,p){
  const scope={
   ...buildingScopes,
   "FS-094":"The registry excludes decommissioned systems. Test dates show when a Legionella water test was reported. The registry provides no test result or illness information.",
-  "FS-095":"An inspection can have multiple rows. A blank code means the row has no reported code. A citation does not establish the outcome of a hearing or an unresolved violation.",
-  "FS-183":"Owner-reported annual inspections and Health Department oversight activities have different meanings. One tank can appear in multiple records.",
-  "FS-185":"The permit source includes industrial operations. Quantities and dates concern the reported application. Installed equipment and present operating status are unknown.",
-  "FS-186":"The city records several classes of devices. A filing date does not establish the inspection outcome. Device numbers are excluded."
+  "FS-095":"An inspection can have multiple rows. A blank code means the row has no reported code. A citation does not establish the outcome of a hearing or an unresolved violation."
  };
  const raw=r.records[chosen],columns=d.columns[chosen],dateKey={"FS-094":"date_registered","FS-095":"inspection_date","FS-183":"activity_year","FS-185":"issuedate","FS-186":"status_date",
   "FS-190":"report_year","FS-191":"inspection_date","FS-192":"issued_date","FS-193":"filing_date"}[chosen];
@@ -2037,17 +2037,40 @@ function waterSite(d,sites,p){
  }
  sec.id="water-property-records";app.append(sec)
 }
+function distributionSelection(rows,p){
+ need(p.pack===waterPin.sha&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),"Invalid distribution result edition or identifier.");
+ const matches=rows.filter(r=>r.row===p.record);
+ need(matches.length===1,"No unique measurement in this selection. No other result was substituted.");
+ return matches[0]
+}
 function waterDistribution(d,p){
  const id="FS-184",columns=d.columns[id],values=d.distribution.map(r=>waterValues(r,columns));
  const options=waterOptions(values,"analyte","All parameters"),areas=waterOptions(values,"borough","All boroughs");
- need((!p.analyte||options.some(([k])=>k===p.analyte))&&(!p.boro||areas.some(([k])=>k===p.boro)),"Invalid water sample filter.");
- const rows=values.filter(r=>(!p.analyte||r.analyte===p.analyte)&&(!p.boro||r.borough===p.boro)).sort((a,b)=>b.sampledatetime.localeCompare(a.sampledatetime));
+ if(values.some(r=>!r.borough))areas.push(["unreported","Borough not reported"]);
+ const types=waterOptions(values,"sample_type","All sample types"),statuses=waterOptions(values,"resultstatus","All statuses");
+ need([[p.analyte,options],[p.boro,areas],[p.sample_type,types],[p.resultstatus,statuses]].every(([v,list])=>!v||list.some(([k])=>k===v)),"Invalid water sample filter.");
+ const rows=values.filter(r=>(!p.analyte||r.analyte===p.analyte)&&(!p.boro||(r.borough||"unreported")===p.boro)&&
+  (!p.sample_type||r.sample_type===p.sample_type)&&(!p.resultstatus||r.resultstatus===p.resultstatus)).sort((a,b)=>b.sampledatetime.localeCompare(a.sampledatetime));
+ const statusNote="The city reports a status for each measurement. A Warning label alone does not confirm a violation or an exposure.";
+ if(Object.hasOwn(p,"record")){
+  const r=distributionSelection(rows,p),src=d.sources[id];
+  const section=panel("Distribution water measurement",
+   link("Return to water results",waterRoute({...p,record:null,pack:null}),"button secondary"),
+   node("p",null,distributionBoundary+" "+statusNote),
+   facts(columns.map(k=>[waterLabel[k],r[k]])),
+   facts([["NYC Open Data dataset",src.dataset],["Retained source updated",src.rows_updated_utc]]),
+   button("Export exact measurement CSV",()=>waterExport(d,id,[columns.map(c=>r[c])],"",true),"secondary"),waterSource(d,id));
+  section.id="water-measurement";app.append(section);return
+ }
  const {subset,nav}=waterPage(p,rows);
  const section=panel("Distribution water quality",node("p",null,"New York City · September 2026. "+distributionBoundary),
-  waterForm({view:"supply"},[field("Parameter","analyte",p.analyte||"",options),field("Sample borough","boro",p.boro||"",areas)],"Filter water results"),
-  node("h3",null,n(rows.length)+" matching observations"),node("p","small","One sample can have many measurements. Results, qualifiers and units are shown as published. Missing values remain unknown."));
+  waterForm({view:"supply"},[field("Parameter","analyte",p.analyte||"",options),field("Sample borough","boro",p.boro||"",areas),
+   field("Sample type","sample_type",p.sample_type||"",types),field("Result status","resultstatus",p.resultstatus||"",statuses)],"Filter water results"),
+  link("Clear measurement filters",waterRoute({view:"supply"})),
+  node("h3",null,n(rows.length)+" matching observations"),node("p","small","One sample can have many measurements. Select a collection time to review and export one result. Missing values remain unknown. "+statusNote));
  if(rows.length)section.append(button("Export water results CSV",()=>waterExport(d,id,rows.map(r=>columns.map(c=>r[c])))),
-  namedTable("water-results","Distribution measurements",["Collection time","Borough","Parameter","Published result","Unit","Status","Sample type","Source row"],subset.map(r=>[r.sampledatetime.replace("T"," ").replace(/\.000$/,""),r.borough,r.analyte,r.final,r.units,r.resultstatus,r.sample_type,r.row])),nav);
+  namedTable("water-results","Distribution measurements",["Collection time","Borough","Parameter","Published result","Unit","Status","Sample type","Source row"],
+   subset.map(r=>[link(r.sampledatetime.replace("T"," ").replace(/\.000$/,""),waterRoute({...p,record:r.row,pack:waterPin.sha})),r.borough,r.analyte,r.final,r.units,r.resultstatus,r.sample_type,r.row])),nav);
  section.append(waterSource(d,id));app.append(section)
 }
 function waterRates(d,p){
@@ -2064,7 +2087,7 @@ function waterRates(d,p){
   node("p","small",data.publisher+" · Legionellosis Surveillance and Trends · "+data.edition+". Historical extract. CDC may revise the figures. "+data.disclaimer)))
 }
 async function waterResearch(p,signal,epoch){
- const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,supply:["view","analyte","boro","page"],rates:["view","area"]};
+ const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,supply:["view","analyte","boro","sample_type","resultstatus","page","record","pack"],rates:["view","area"]};
  const params=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
  need(Object.hasOwn(fields,mode)&&Object.keys(p).every(k=>["context",...fields[mode]].includes(k)&&params.getAll(k).length===1&&p[k].length<=(k==="back"?1600:100))&&
   (!p.page||/^[1-9][0-9]{0,3}$/.test(p.page))&&((!p.source&&!p.ccn)||(keys.includes(p.source)&&/^[A-Z0-9]{6}$/.test(p.ccn||""))),
