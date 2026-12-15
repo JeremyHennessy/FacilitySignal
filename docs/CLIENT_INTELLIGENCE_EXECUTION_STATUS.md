@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 15, 10:52 UTC — Hosted check recovered at the failing Vermont route
+
+The first [exact-main guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49506965812) deployed `f0b7a14c2d797d8738d255d5b27c7ed456effebe` but its hosted test stopped on an HTTP 503 loading the existing Vermont patient-safety precision shard at 10:26:53 UTC. The exact main blob is `964a600b198381c5a895035379c77c73bc660fb3`. Independent public Chrome then reached the same catalog, filtered to Vermont and rendered actual Central Vermont Medical Center records (source ordinals 46883 onward) plus the matching CSV control. That verified recovery of the failing route, not full national acceptance. Requested one rerun of the failed live job only; no redeploy, source acquisition, code change or release-gate change. Preserve attempt 1 evidence (artifact 16866404192, SHA-256 `4257250f51b8e317acb964ca7890c39bfd1f3dd0782f91dc7127190029a36ed8`). Hold main and report full acceptance only if the replacement live suite passes. Last fully accepted `f1a87011919695bf466525634fa348187cb2e251`.
+
+[#711](https://github.com/JeremyHennessy/FacilitySignal/pull/711) exact head `8a4c66e8c0e40add73880a8b7ba41c91a88d8673`: standard `49517523702`, seven-width candidate `49517523782` (3,587 layout/91 regulatory checks) and guarded pull-request fixtures `49517523609` passed. Rehashed artifacts 16870245596 and 16867666747; independently inspected 390px and 1440px exact tower row fixtures. The synthetic fixture has no publisher link by design; real exact ID binding still requires prepared/hosted checks. Keep #711 the only integration candidate and do not advance main while the exact-main live rerun owns the release lock.
+
 ## December 15 — Coordinated water and organization release candidate
 
 The [exact recovery guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49506965812) on `f0b7a14c2d797d8738d255d5b27c7ed456effebe` has qualified, restored and deployed; the full live Chrome and legacy suite is still running. An independent normal Chrome read verified the Polaris Transitional Care F0880 finding, its historical date, Appendix PP guidance and exact export control. This is scoped live observation only. Last complete hosted acceptance remains `f1a87011919695bf466525634fa348187cb2e251`.
