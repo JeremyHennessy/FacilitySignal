@@ -40,7 +40,7 @@ def fixture(root):
                     bbl='100010000'+str(i),boro='Manhattan',address='1 Test Street',zipcode='10010')
         k = w.property_key(site,'FS-182')
         rows.append(dict(site=site,property_key=k,address_candidates=[]))
-        properties[k] = dict(records={id:[dict(source_row='record-'+str(i),bin=site['bin'],bbl=site['bbl'],
+        properties[k] = dict(records={id:[dict(source_row='record~'+str(i),bin=site['bin'],bbl=site['bbl'],
             borough='MANHATTAN',block='10',lot=str(i),system_id='0000000001',activeequipment='0',
             violation_code='CODE',sampledates=', '.join(['01/01/2026']*40),inspection_date='2026-01-01T00:00:00.000')]
             for id in projection.HEADERS if id!='FS-184'})

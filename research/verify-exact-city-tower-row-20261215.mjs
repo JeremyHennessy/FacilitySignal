@@ -7,9 +7,9 @@ assert.ok(s.includes("waterExactSelection"));
 const ctx=vm.createContext({waterPin:{sha:"a".repeat(64)},need:(ok,why)=>{if(!ok)throw Error(why)}});
 vm.runInContext(s,ctx);
 const cols={ "FS-094":["value","row"],"FS-095":["row","code"] };
-const d={columns:cols},a=["001","row-A"],b=["row-A","CODE"];
+const d={columns:cols},a=["001","row~A"],b=["row~A","CODE"];
 const site={records:{"FS-094":[a],"FS-095":[b]}};
-const p={pack:ctx.waterPin.sha,family:"FS-094",record:"row-A"};
+const p={pack:ctx.waterPin.sha,family:"FS-094",record:"row~A"};
 assert.equal(ctx.waterExactSelection(d,site,p),a);
 assert.equal(ctx.waterExactSelection(d,site,{...p,family:"FS-095"}),b);
 for(const x of [{pack:"b".repeat(64)},{pack:""},{family:"FS-183"},{family:"__proto__"},{record:""},{record:"other"},{record:"a".repeat(101)},{record:"row/A"}])

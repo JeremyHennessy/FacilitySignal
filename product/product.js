@@ -1956,7 +1956,7 @@ function waterComparison(d,sites,r,p){
 }
 const waterExactFamilies=["FS-094","FS-095"];
 function waterExactSelection(d,r,p){
- need(p.pack===waterPin.sha&&waterExactFamilies.includes(p.family)&&/^[A-Za-z0-9_.-]{1,100}$/.test(p.record||""),
+ need(p.pack===waterPin.sha&&waterExactFamilies.includes(p.family)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),
   "This exact city source reference could not be verified for the retained edition.");
  const columns=d.columns[p.family],i=columns.indexOf("row");
  const rows=i<0?[]:(r.records[p.family]||[]).filter(row=>row[i]===p.record);
@@ -2022,7 +2022,7 @@ function waterSite(d,sites,p){
   const details=add(node("details","water-record"),node("summary",null,[dateKey?row[dateKey]?.slice(0,10)||"Date unknown":waterFamilies[chosen],row.system_id?"System "+row.system_id:row.activity_type||row.requesttype||row.device_type||row.work_type||row.pressure_type||row.primary_property_type||row.filing_type||row.version||row.bin||"Record",row.violation_code||row.device_status||row.status||row.report_status||row.permit_status||row.job_status||""].filter(Boolean).join(" · ")),
    facts(columns.map(col=>[buildingValueLabel(d,chosen,col),row[col]])));
   if(chosen==="FS-095")details.append(node("p","small",registered.has(row.system_id)?"System ID also appears in the registration extract for this building and lot.":"No matching registration verified for this system at this building and lot."));
-  if(waterExactFamilies.includes(chosen)&&/^[A-Za-z0-9_.-]{1,100}$/.test(row.row||"")&&raw.filter(v=>v[columns.indexOf("row")]===row.row).length===1)
+  if(waterExactFamilies.includes(chosen)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(row.row||"")&&raw.filter(v=>v[columns.indexOf("row")]===row.row).length===1)
    details.append(link("Open exact source row "+row.row,waterRoute({site:r.row,family:chosen,record:row.row,pack:waterPin.sha,page:p.page,other:p.other,back:p.back})));
   if(row===subset[0])details.open=true;
   sec.append(details)
