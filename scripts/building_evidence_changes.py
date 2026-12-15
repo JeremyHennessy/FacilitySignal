@@ -2,6 +2,7 @@
 from collections import Counter
 from datetime import datetime,timezone
 import hashlib
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
@@ -121,15 +122,25 @@ def city_status(source,definition,doc):
 
 
 def rates():
+    checks=[]
     for key,(chart,chart_hash,filename,digest) in CHARTS.items():
-        for root,name,pin in ((w.cdc.URL,chart,chart_hash),(w.cdc.ROOT,filename,digest)):
-            with build_opener(w.cdc.Fixed).open(root+name,timeout=45) as resp:
-                raw=resp.read(1000001)
-                require(resp.status==200 and 0<len(raw)<=1000000,'bounded CDC change review')
-                if hashlib.sha256(raw).hexdigest()!=pin:
-                    return dict(status='publisher_update',series=key,changed='table' if name==filename else 'chart')
-    return dict(status='same_pinned_bytes',tables=len(CHARTS),charts=len(CHARTS))
-
+        for kind,root,name,pin in (('chart',w.cdc.URL,chart,chart_hash),('table',w.cdc.ROOT,filename,digest)):
+            url=root+name
+            check=dict(series=key,asset=kind)
+            try:
+                with build_opener(w.cdc.Fixed).open(url,timeout=45) as resp:
+                    require(resp.status==200 and resp.geturl()==url,'bounded CDC change origin')
+                    raw=resp.read(1000001)
+                    require(0<len(raw)<=1000000,'bounded CDC change review')
+                check['status']='same_pinned_bytes' if hashlib.sha256(raw).hexdigest()==pin else 'publisher_update'
+            except (HTTPException,OSError,ValueError) as exc:
+                check.update(status='unverified',reason=type(exc).__name__,http=getattr(exc,'code',None))
+            checks.append(check)
+    counts=Counter(check['status'] for check in checks)
+    status=('unverified' if not checks or counts['unverified'] else
+            'publisher_update' if counts['publisher_update'] else 'same_pinned_bytes')
+    return dict(status=status,tables=len(CHARTS),charts=len(CHARTS),assets=checks,
+                changed_assets=counts['publisher_update'],unverified_assets=counts['unverified'])
 
 def run(output,contract_only=False):
     require('AZURE_STORAGE_KEY' not in os.environ,'no storage credentials')
