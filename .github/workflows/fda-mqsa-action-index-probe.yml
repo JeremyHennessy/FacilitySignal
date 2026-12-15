@@ -1,0 +1,20 @@
+name: FDA MQSA action index bounded qualification
+on:
+  pull_request:
+    paths:
+      - scripts/probe_fda_mqsa_action_index.py
+      - tests/test_probe_fda_mqsa_action_index.py
+      - .github/workflows/fda-mqsa-action-index-probe.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_probe_fda_mqsa_action_index.py -v
+      - run: python -m scripts.probe_fda_mqsa_action_index
