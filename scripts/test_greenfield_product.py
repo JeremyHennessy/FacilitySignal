@@ -2148,6 +2148,27 @@ try:
                         for r in out:
                             key=(r["reported_state"],r["ccn"]);count=source_counts[key][r["regulatory_family"]]
                             assert int(r["historical_source_observations"])==count and r["coverage_status"]==("matching_historical_rows" if count else "no_matching_historical_rows")
+                # Compare every visible drill-through link with the independently verified original source shards.
+                member_table=organization_report.locator("#organization-regulatory-members")
+                assert member_table.get_attribute("aria-label")=="Member regulatory evidence"
+                assert member_table.get_attribute("tabindex")=="0"
+                for row in member_table.locator("tbody tr").evaluate_all("""rs=>rs.map(r=>Array.from(r.cells,c=>({text:c.textContent,href:c.querySelector('a')?.getAttribute('href')||null,label:c.querySelector('a')?.getAttribute('aria-label')||null})))"""):
+                    member=parse_qs(row[0]["href"].partition("?")[2])
+                    identity=member["state"][0],member["ccn"][0]
+                    assert identity in source_counts
+                    for family,cell in zip(families,row[1:],strict=True):
+                        count=source_counts[identity][family]
+                        if count==0:
+                            assert cell=={"text":"No matching rows","href":None,"label":None}
+                        else:
+                            view,_,query=cell["href"].partition("?")
+                            q=parse_qs(query)
+                            assert view=="#facility" and q["source"]==["nursing"] and q["state"]==[identity[0]] and q["ccn"]==[identity[1]]
+                            assert q["regulatory_source"]==[family] and q["regulatory_focus"]==["1"]
+                            origin=parse_qs(q["return"][0].partition("?")[2])
+                            assert q["return"][0].startswith("#organizations?") and origin["id"]==["507"] and origin["regulatory"]==["1"]
+                            assert origin.get("state",[""])==[scope] and origin["regpage"]==["1"]
+                            assert cell["text"]==f"{count:,}" and "source observations for" in cell["label"]
                 return expected
             assert group_report("AZ")=={"survey_dates":(40,0,407),"health_citations":(40,0,676),"fire_citations":(37,3,199),"survey_summary":(40,0,120),"penalties":(11,29,11)}
             assert organization_report.locator("#organization-regulatory-members tbody tr").count()==25
@@ -2222,6 +2243,21 @@ try:
                 page.get_by_role("link",name="Back to research",exact=True).click();ready("organizations")
                 organization_report=ready_organization_report()
                 expect(organization_report.locator("#organization-regulatory-members tbody tr")).to_have_count(15,timeout=30000)
+                member_link=organization_report.locator("#organization-regulatory-members tbody a[href*='regulatory_source=health_citations']").first
+                drill=member_link.get_attribute("href")
+                requested=parse_qs(drill.partition("?")[2])
+                assert parse_qs(requested["return"][0].partition("?")[2])["regpage"]==["2"]
+                member_link.press("Enter");ready("facility")
+                expect(page.locator("#nursing-regulatory-history select[name='regulatory_source']")).to_have_value("health_citations")
+                assert parse_qs(page.url.partition("?")[2])["ccn"]==requested["ccn"]
+                assert parse_qs(page.url.partition("?")[2])["state"]==requested["state"]
+                capture("organization-member-exact-family")
+                page.reload();ready("facility")
+                expect(page.locator("#nursing-regulatory-history select[name='regulatory_source']")).to_have_value("health_citations")
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("organizations")
+                organization_report=ready_organization_report()
+                expect(organization_report.locator("#organization-regulatory-members tbody tr")).to_have_count(15,timeout=30000)
+                assert page.url.endswith(requested["return"][0])
                 page.goto(BASE+"#organizations?id=507&regulatory=1");ready("organizations");group_report("")
                 page.goto(BASE+"#organizations?id=507&state=AR&regulatory=1");ready("organizations")
                 ready_organization_report("empty")
