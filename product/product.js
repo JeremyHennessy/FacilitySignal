@@ -2593,6 +2593,20 @@ function exactNursingFindingQuery(query){
  const context=["fiscal_report","fiscal_return","saved_tag","date_mode","date_ref","date_page","q","correction","from","to","severity","page","return","compare_position","related_from","related_page"];
  return identity.every(k=>query.getAll(k).length===1)&&context.every(k=>query.getAll(k).length<=1);
 }
+const nursingWaterAppendix="https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/som107ap_pp_guidelines_ltcf.pdf#page=822";
+const nursingWaterF880Effective="2025-04-25";
+function nursingWaterGuidance(family,row){
+ if(family!=="health_citations"||row?.[2]!=="F0880")return null;
+ const date=fiscalDate(row[0])?row[0]:"";
+ const timing=date?(date<nursingWaterF880Effective?"The survey predates the April 25, 2025 effective date printed for this F880 edition.":"The survey is on or after the April 25, 2025 effective date printed for this F880 edition."):"No qualified survey date is available for comparison with the displayed guidance.";
+ const out=panel("Building water and infection prevention",
+  node("p",null,"CMS Appendix PP discusses building-water management under this broad infection-prevention tag. F880 alone does not establish a water-system deficiency, a Legionella finding or an outbreak."),
+  node("p","small",timing+" This reference does not identify what the surveyor cited or establish current compliance."),
+  add(node("p","small"),"CMS State Operations Manual · Appendix PP · F880 · Water Management · ",provenance("CMS Appendix PP F880 water guidance",nursingWaterAppendix)));
+ out.id="nursing-finding-water-guidance";
+ return out
+}
+
 async function nursingFindingDetail(p,signal,epoch,routeHash){
  const query=new URLSearchParams(routeHash.slice(1).split("?").slice(1).join("?"));
  need(exactNursingFindingQuery(query),"Invalid or ambiguous exact nursing finding link. No different record was substituted.");
@@ -2623,7 +2637,7 @@ async function nursingFindingDetail(p,signal,epoch,routeHash){
  const exportSelected=()=>csv("facilitysignal-nursing-finding.csv",[headers,[family,dataset,manifest.release,ccn,state,nursingRegulatorySources[family][2],position,nursingRegulatoryPin,...row]]);
  const source=panel("Exact source provenance",facts([["Dataset ID",dataset],["Source edition",manifest.release],["Provider association",nursingRegulatoryLinks[nursingRegulatorySources[family][2]]],["Retained pack position",position],["Pack manifest SHA-256",nursingRegulatoryPin]]),node("p","small","Position is one-based within this provider and citation family in the pinned delivery array. It is not a CMS citation ID, source-file ordinal or distinct inspection identifier."),button("Export exact finding",exportSelected,"secondary"),
   /^[A-Z][0-9]{4}$/.test(row[2]||"")?nursingEvidenceSaveActions("Save exact finding",{state,ccn,family,edition:manifest.release,pack:nursingRegulatoryPin,position,compare_position:0,tag:row[2]}):null);source.id="nursing-finding-provenance";
- app.append(identity,correction,source,originalCitationView(r,records,signal,{finding:{family,position,row}}));
+ app.append(identity);const waterGuidance=nursingWaterGuidance(family,row);if(waterGuidance)app.append(waterGuidance);app.append(correction,source,originalCitationView(r,records,signal,{finding:{family,position,row}}));
  const related=nursingRelatedCitationPanel(p,raw,fields,position,family,state,ccn,manifest);
  if(related)app.append(related);
  if(Object.hasOwn(p,"compare_position")){
