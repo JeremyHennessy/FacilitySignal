@@ -111,6 +111,13 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         find('button','Compare sites').click()
         comparison = find('region','Property comparison')
         expect(comparison).to_contain_text(second[2])
+        if width <= 650:
+            compare_scroll = page.locator('#water-compare')
+            require(compare_scroll.evaluate("""el => {const third=el.querySelector('tbody tr td:nth-child(3)');
+                const r=third.getBoundingClientRect(), b=el.getBoundingClientRect();
+                return el.scrollWidth<=el.clientWidth+1 && r.left>=b.left && r.right<=b.right+1;
+            }"""),'compare both records at once without sideways scrolling')
+            capture('comparison-header',compare_scroll.locator('thead'))
         capture('comparison',comparison)
         find('link','Return to city sites').click()
         expect(sites.locator('tbody tr')).to_have_count(min(25,len(valid)))
