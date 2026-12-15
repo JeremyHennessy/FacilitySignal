@@ -1,5 +1,11 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 15 — Organization-report recovery qualified and moved through the guarded release
+
+[Candidate #708](https://github.com/JeremyHennessy/FacilitySignal/pull/708) passed [exact checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49496740710): seven widths, 3,587 layout checks and 91 regulatory checks. Rehashed artifact 16861041355 and inspected 390px/1440px report views. The only change promoted to `f0b7a14c2d797d8738d255d5b27c7ed456effebe` is the report's browser-readiness assertion; no product bytes or data were changed. [Exact main guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49506965812) is running. Do not advance main or mark the F880 package fully accepted until it passes actual hosted verification.
+
+The inspected desktop candidate exposed a separate visible literal placeholder when chronology is closed. [Draft #709](https://github.com/JeremyHennessy/FacilitySignal/pull/709) removes the empty text node and adds a browser regression without changing reported values, cohorts, permissions or exports. The new draft is not public. Preserve the qualified #706 then #707 order and qualify the exact resulting main before any further release.
+
 ## December 15 — Exact NYC tower-row qualification and weekly source receipt
 
 [Candidate #707](https://github.com/JeremyHennessy/FacilitySignal/pull/707) at `165932525bcf10d3dd96ef6a35b2e3983db308f3` passed [browser qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49496855729). The checksum-verified synthetic water artifact has inspected 390px and 1440px exact record views, ordinary and UTM warm navigation, one-row CSV plus wrong-property/edition refusals. Independently replayed the unchanged released public projection through exact code: 93 registrations and 2,492 inspection rows, 2,585 wrong-property refusals and 5,170 explicit/default return cases. Code replay is not hosted acceptance. It makes no new current compliance, ownership, exposure or disease finding. The exact [#708 recovery run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49496740710) was in_progress at this checkpoint; preserve #706 and #707 in order until the latest deployment has its full hosted gate.

@@ -1,0 +1,56 @@
+{
+  "observed_utc": "2026-12-15T09:23:36.032Z",
+  "stage": "TEST_ONLY_RECOVERY_MERGED_EXACT_MAIN_GUARD_ACTIVE",
+  "source_content_commit": "b04e459cac726bd9e7740aa3109ec70f0e313615",
+  "recovery_pr": 708,
+  "qualified_candidate": "4a99561cb38bb162cc2df61870ad4a82e6d4b443",
+  "native_main": "f0b7a14c2d797d8738d255d5b27c7ed456effebe",
+  "changed_files": [
+    "scripts/test_greenfield_product.py"
+  ],
+  "candidate_workflow": 49496740710,
+  "candidate_artifact": 16861041355,
+  "artifact_sha256": "a4397b5940c0aae05f292f42667ffe9c87242c419eb19f60e9feefe03e11d44d",
+  "candidate_report_sha256": "c0be43c3855cb1bb9934246c2a18be6b26d17471fd45bbb35aec1128fa3d5786",
+  "candidate_counts": {
+    "widths": 7,
+    "layout": 3587,
+    "regulatory": 91
+  },
+  "inspected_widths": [
+    390,
+    1440
+  ],
+  "guarded_run": 49506965812,
+  "last_accepted": "f1a87011919695bf466525634fa348187cb2e251",
+  "guarded_runs": [
+    [
+      49506965936,
+      "FacilitySignal greenfield product candidate",
+      "push",
+      "in_progress",
+      null
+    ],
+    [
+      49506966113,
+      "FacilitySignal verification",
+      "push",
+      "in_progress",
+      null
+    ],
+    [
+      49506965812,
+      "FacilitySignal verified regulatory Pages deployment",
+      "push",
+      "in_progress",
+      null
+    ]
+  ],
+  "independent_placeholder_draft": {
+    "pr": 709,
+    "sha": "98d7ddd62e65fb1ae89cd97a0a70dc145bbf510d",
+    "problem": "Optional empty chronology inserted a literal null text node into the report.",
+    "candidate_sha256": "91e1675890f318a1a24441bb01b6f45a626f5ca805537143adf3d070b4331833"
+  },
+  "next": "Keep main locked through exact prepare, deploy and actual browser verification. Then reconcile #706 before #707. The placeholder repair is draft-only and does not overlap their workflow."
+}
