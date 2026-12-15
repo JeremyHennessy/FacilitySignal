@@ -46,6 +46,8 @@ on:
       - tests/test_regulatory_pages_hospice_admission.py
       - research/qcor_hospice_public_admission_20261204.json
       - research/qcor_hospice_private_delivery_receipt_20261204.json
+      - research/verify-hospital-water-guidance-20261214.mjs
+      - research/verify-hospital-earlier-water-20261215.mjs
       - scripts/regulatory_pages_deployment.py
       - tests/test_regulatory_pages_bundle.py
       - tests/test_regulatory_pages_deployment.py
@@ -120,6 +122,8 @@ on:
       - tests/test_regulatory_pages_hospice_admission.py
       - research/qcor_hospice_public_admission_20261204.json
       - research/qcor_hospice_private_delivery_receipt_20261204.json
+      - research/verify-hospital-water-guidance-20261214.mjs
+      - research/verify-hospital-earlier-water-20261215.mjs
       - scripts/regulatory_pages_deployment.py
       - scripts/test_greenfield_product.py
       - scripts/verify_pages_live_visual.py
@@ -146,6 +150,7 @@ jobs:
       - run: python -m pip install openpyxl==3.1.5
       - run: python -m unittest discover -s tests -p 'test_regulatory_pages_*.py' -v
       - run: node research/verify-hospital-water-guidance-20261214.mjs
+      - run: node research/verify-hospital-earlier-water-20261215.mjs
       - run: node tests/verify_hospital_fiscal_detail.mjs
       - run: node tests/verify_reported_address_research.mjs
       - run: node tests/verify_original_citation_rows.mjs
