@@ -1,0 +1,84 @@
+name: FacilitySignal verified national market views
+on:
+  push:
+    branches: [product/federal-water-market-history-20261214, release/national-water-contracts-20261215, product/city-measurement-property-review-20261215, product/nyc-permit-research-20261215]
+    paths:
+      - scripts/federal_context_admission.py
+      - scripts/check_federal_context.py
+      - scripts/check_water_evidence.py
+      - tests/verify_city_measurements.mjs
+      - product/product.js
+      - product/client.css
+      - product/index.html
+      - research/federal_context_admission_20261214.json
+      - .github/workflows/federal-context-review.yml
+permissions:
+  actions: read
+  contents: read
+jobs:
+  browser:
+    if: github.repository == 'JeremyHennessy/FacilitySignal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 playwright==1.51.0
+      - run: python scripts/stamp_greenfield_assets.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest discover -s tests -p test_federal_context_admission.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: federal-award-markets-aggregates
+          run-id: 49407864833
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/counts
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdwis-readback-counts
+          run-id: 49410069845
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/counts
+      - name: Compare seven widths, two entry paths, scoped downloads and withheld amounts
+        run: |
+          set -euo pipefail
+          echo "b428ccde9aa1a7acb7376a018d001ae43beaec74b583e9f3592cea0c081cc074  $RUNNER_TEMP/counts/federal-award-markets.json" | sha256sum -c -
+          echo "e043c066cd3a6b88fb49ca21e77c6b8b04d6e4a7ec857018dde02d766983e230  $RUNNER_TEMP/counts/quarterly-counts.json" | sha256sum -c -
+          python -m scripts.check_federal_context --reviewed "$RUNNER_TEMP/counts" --out "$RUNNER_TEMP/verified-federal"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federal-market-browser
+          path: ${{ runner.temp }}/verified-federal
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 49506965812
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sealed
+      - name: Check city records and water measurements on the accepted public data
+        run: |
+          set -euo pipefail
+          echo "f832171bb15cf00dc093ab3f1aaeb91406344ff04c7f08411babf37bc1aea448  $RUNNER_TEMP/sealed/artifact.tar" | sha256sum -c -
+          TREE="$RUNNER_TEMP/public-review"
+          mkdir "$TREE"
+          tar -xf "$RUNNER_TEMP/sealed/artifact.tar" -C "$TREE" ./web ./research
+          cp -R product "$TREE/"
+          node research/verify-exact-city-tower-row-20261215.mjs
+          node research/verify-water-site-return-20261215.mjs
+          node tests/verify_city_measurements.mjs "$TREE"
+          node tests/verify_regulatory_transient.mjs . "$TREE"
+          python -m scripts.check_water_evidence --runtime "$TREE" --out "$RUNNER_TEMP/city-candidate"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: city-record-candidate
+          path: ${{ runner.temp }}/city-candidate
+          if-no-files-found: warn
+          retention-days: 14

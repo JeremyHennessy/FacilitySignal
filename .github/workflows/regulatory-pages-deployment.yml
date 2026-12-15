@@ -12,6 +12,10 @@ on:
       - scripts/nursing_citation_admission.py
       - scripts/snf_expense_admission.py
       - scripts/water_admission.py
+      - scripts/federal_context_admission.py
+      - scripts/check_federal_context.py
+      - tests/test_federal_context_admission.py
+      - research/federal_context_admission_20261214.json
       - scripts/check_water_evidence.py
       - scripts/verify_property_topics.py
       - research/water_evidence_admission_20261214.json
@@ -89,6 +93,10 @@ on:
       - scripts/nursing_citation_admission.py
       - scripts/snf_expense_admission.py
       - scripts/water_admission.py
+      - scripts/federal_context_admission.py
+      - scripts/check_federal_context.py
+      - tests/test_federal_context_admission.py
+      - research/federal_context_admission_20261214.json
       - scripts/check_water_evidence.py
       - scripts/verify_property_topics.py
       - research/water_evidence_admission_20261214.json
@@ -237,7 +245,7 @@ jobs:
           fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
-          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --admit-water --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --admit-water --admit-federal --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Browser qualification of the actual restored runtime
         run: |
@@ -261,6 +269,7 @@ jobs:
           node tests/verify_snf_expenses.mjs "$RUNNER_TEMP/regulatory-pages"
           python -m scripts.check_snf_expenses --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/snf-statement"
           python -m scripts.check_water_evidence --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/water"
+          python -m scripts.check_federal_context --runtime "$RUNNER_TEMP/regulatory-pages" --out "$RUNNER_TEMP/regulatory-local/federal"
           python -m scripts.verify_property_topics "$RUNNER_TEMP/regulatory-pages" > "$RUNNER_TEMP/regulatory-local/property-topics.json"
           python -m scripts.regulatory_pages_deployment prepare --root "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
           MARKER_SHA=$(sha256sum "$RUNNER_TEMP/regulatory-pages/regulatory-delivery.json" | cut -d' ' -f1)
@@ -339,6 +348,7 @@ jobs:
           python -m scripts.check_nursing_review --live --out "$RUNNER_TEMP/greenfield-product-live/nursing-review"
           python -m scripts.check_original_citations --live --out "$RUNNER_TEMP/greenfield-product-live/original-citations"
           python -m scripts.check_water_evidence --live --out "$RUNNER_TEMP/greenfield-product-live/water"
+          python -m scripts.check_federal_context --live --out "$RUNNER_TEMP/greenfield-product-live/federal"
           python -m scripts.check_snf_expenses --live --out "$RUNNER_TEMP/greenfield-product-live/snf-statement"
           python -m scripts.check_hospital_property --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-property"
           python -m scripts.check_hospital_fiscal_detail --live --out "$RUNNER_TEMP/greenfield-product-live/hospital-detail"

@@ -6112,20 +6112,26 @@ try:
             for k,rows in final_rows.items():
                 state=final_state if k in final_hospital and width!=1440 else ""
                 expected=[r for r in rows if r[2].endswith("-"+state)] if state else rows
-                transient_503=not args.live and width==1440 and k=="remaining-spending-claim"
+                transient_cases={
+                    "remaining-spending-claim":("structured","matched-VA"),
+                    "remaining-psi-precision":("structured","matched-VT"),
+                    "remaining-vha-timely":("vha","vha-unlinked-OK"),
+                }
+                transient_503=not args.live and width==1440 and k in transient_cases
                 if transient_503:
-                    assert any(row[2]=="matched-VA" for row in rows)
+                    folder,shard=transient_cases[k]
+                    assert any(row[2]==shard for row in rows)
                     transient_calls=[]
-                    spending_va="**/web/cms-hospital-remaining-structured/shards/remaining-spending-claim-matched-VA.json?*"
+                    transient_path=f"**/web/cms-hospital-remaining-{folder}/shards/{k}-{shard}.json?*"
                     def transient_response(route):
                         transient_calls.append(route.request.url)
                         if len(transient_calls)==1:route.fulfill(status=503,body="Temporary unavailable")
                         else:route.continue_()
                     page.goto("about:blank")
-                    page.route(spending_va,transient_response)
+                    page.route(transient_path,transient_response)
                 page.goto(BASE+"#hospital-final-catalog?"+urlencode({"kind":k,"state":state}));ready("hospital-final-catalog")
                 if transient_503:
-                    page.unroute(spending_va)
+                    page.unroute(transient_path)
                     assert len(transient_calls)==2 and transient_calls[0]==transient_calls[1],transient_calls
                 result=page.locator("#final-catalog-research-results")
                 assert expected and result.locator("tbody tr").count()==min(25,len(expected))
@@ -6134,6 +6140,7 @@ try:
                 result.locator(".final-catalog-row-details").scroll_into_view_if_needed();capture("final-catalog-research-"+k)
             # Candidate-only injected failure controls. The live suite remains uninjected.
             if not args.live and width==1440:
+                spending_va="**/web/cms-hospital-remaining-structured/shards/remaining-spending-claim-matched-VA.json?*"
                 for code,body,expected_calls,message in ((503,"Temporary unavailable",2,"Source unavailable"),(404,"Missing",1,"Source unavailable"),(200,"{}",1,"Source edition changed")):
                     failure_calls=[]
                     def spending_failure(route):
