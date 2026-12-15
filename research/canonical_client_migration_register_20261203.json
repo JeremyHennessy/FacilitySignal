@@ -2444,7 +2444,7 @@
     "notes": "Exact period and document keys. All 13,408 overall trial balances match. Gross charges differ from collections. No attribution to an incident or underlying physical asset. Private evidence and proposed projection are separate from live release."
   },
   "guarded_release_reconciliation_20261215": {
-    "as_of": "2026-12-15T01:25:35.548Z",
+    "as_of": "2026-12-15T03:53:07.638Z",
     "prior_full_hosted_acceptance": {
       "sha": "b17a1c2ce8e0f9c3e1ba5e61c11aca8bc53d6fc4",
       "run": 49388721498,
@@ -2480,7 +2480,7 @@
       "merged_sha": "bdf64dbdacd8e326f9d91931696cd3c1ba7d96c9",
       "guard_run": 49442035599
     },
-    "next_write_condition": "Preserve exact main during Woodhull deployment and hosted acceptance.",
+    "next_write_condition": "Woodhull full lock closed. Verify exact-main and active workers before placing the next qualified candidate into the existing guarded release. Keep public and private scopes separate.",
     "acceptance": {
       "status": "LIVE_ACCEPTED_SCOPED",
       "validated_utc": "2026-12-15T01:28:33Z",
@@ -2599,6 +2599,34 @@
         "No matching source records to group by jurisdiction"
       ],
       "decision": "Do not reapply or alter workflow from the historic draft. This exact-main inspection confirms product implementation, not a new live acceptance claim."
+    },
+    "woodhull_hosted_acceptance": {
+      "status": "LIVE_ACCEPTED",
+      "revision": "bdf64dbdacd8e326f9d91931696cd3c1ba7d96c9",
+      "guard": 49442035599,
+      "live_job": 152217771792,
+      "checked_until_utc": "2026-12-15T03:26:58Z",
+      "artifact": {
+        "id": 16838613416,
+        "sha256": "b5ebce4aa86b22ff6d8feb574c6ee1d899d71277240e3ae085e2bc759ec7e895"
+      },
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layout_checks": 3652,
+      "regulatory_checks": 91,
+      "legacy_screens": 264,
+      "independently_viewed_woodhull_widths": [
+        390,
+        1440
+      ],
+      "verified_scope": "Hospital NY/330396 only; Bellevue control excluded on every width; exact early and main notices, address context and browser back, no finding of award, installation, inspection or illness."
     }
   }
 }
