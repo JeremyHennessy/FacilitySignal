@@ -2754,6 +2754,32 @@ function hospitalWaterGuidance(row,candidates){
  return sec;
 }
 
+function hospitalEarlierWaterRows(rows,anchor){
+ if(!fiscalDate(anchor[2]))return [];
+ return rows.filter(r=>r[0]!==anchor[0]&&r[4]===anchor[4]&&r[6]===anchor[6]&&r[7]===anchor[7]&&r[8]===anchor[8]&&fiscalDate(r[2])&&r[2]<anchor[2])
+  .sort((a,b)=>b[2].localeCompare(a[2])||a[0]-b[0]);
+}
+function hospitalEarlierWaterPanel(record,anchor,manifest,back,context,association){
+ const rows=hospitalEarlierWaterRows(record.rows,anchor),out=panel("Earlier A0750 observations at this hospital",
+  node("p","small","Same reported hospital CCN and state, exact tag, Standard tag type and Short Term subtype in this retained CMS edition. Rows are not counts of inspections or water-related failures. A repeated tag does not establish that an issue persisted or that water was involved."));
+ out.id="hospital-earlier-water-history";
+ if(!rows.length){out.append(node("p","notice",fiscalDate(anchor[2])?"No earlier dated matching row is retained. This does not establish compliance.":"This record has no qualified survey date, so an earlier-history comparison is unavailable."));return out}
+ const csvRows=()=>[["source_id","source_sha256","source_capture","reported_ccn","reported_state","directory_association","anchor_source_ordinal","anchor_survey_date",...hospitalQcorFields],
+  ...rows.map(r=>["FS-020",hospitalQcorSource,manifest.source.source_capture,back.ccn,back.state,association,anchor[0],anchor[2],...r])];
+ const results=node("div",null);
+ out.append(node("p","small",n(rows.length)+" earlier matching source "+(rows.length===1?"row":"rows")+"."),button("Export earlier A0750 rows (CSV)",
+  ()=>csv("facilitysignal-qcor-a0750-history-"+back.state+"-"+back.ccn+"-"+anchor[0]+".csv",csvRows()),"secondary"),results);
+ let page=1;
+ function draw(){
+  const pages=Math.ceil(rows.length/25),nav=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));
+  if(page>1)nav.append(button("Previous",()=>{page--;draw()},"secondary"));
+  if(page<pages)nav.append(button("Next",()=>{page++;draw()},"secondary"));
+  results.replaceChildren(namedTable("hospital-earlier-water-rows","Earlier retained source rows",["Survey date","Reported event ID","Source row"],
+    rows.slice((page-1)*25,page*25).map(r=>[r[2],r[1]||"Not reported",link("Open source row "+r[0],route("hospital-finding",{...back,...context,ordinal:r[0]}))])),pages>1?nav:node("span"));
+ }
+ draw();return out
+}
+
 /* A source-native reading view, not a reconstructed survey report. */
 async function hospitalFindingDetail(p,signal,epoch){
  const ccn=String(p.ccn||"").trim().toUpperCase(),state=String(p.state||"").trim().toUpperCase(),ordinal=String(p.ordinal||"");
@@ -2782,7 +2808,7 @@ async function hospitalFindingDetail(p,signal,epoch){
  const finding=panel("Reported finding details",facts([["CMS certification number (CCN)",ccn],["Reported state",state],["Survey date",row[2]],["Survey event ID",row[1]],["Survey type",row[3]],["Reported tag",row[4]],["Reported tag type",row[6]],["Source row",row[0]],["Record kind",isMemo?"Memo — not a deficiency citation":"Deficiency-tag observation"],["Directory association",association]]));
  finding.id="hospital-finding-record";
  app.append(finding,panel("What the published tag describes",node("p",null,row[5]||"No generic description reported."),node("p","small","This is the publisher's generic tag description, not the inspector's actual narrative or evidence that the finding remains unresolved.")),panel("Inspection report and follow-up",node("p","notice","Inspection narrative, plan of correction, correction date and revisit outcome are not available in this qualified projection. No correction or enforcement outcome is inferred from this record.")));
- const waterGuidance=hospitalWaterGuidance(row,candidates);if(waterGuidance)app.append(waterGuidance);
+ const waterGuidance=hospitalWaterGuidance(row,candidates);if(waterGuidance)app.append(waterGuidance,hospitalEarlierWaterPanel(record,row,m,back,{source:p.source,...timelineReturn},association));
  const completeKey=typeof row[1]==="string"&&row[1]!==""&&fiscalDate(row[2]);
  const group=completeKey?record.rows.filter(x=>x[1]===row[1]&&x[2]===row[2]):[row];
  const event=panel("Records with this reported survey key",node("p","small",completeKey?"Exact reported CCN, state, event ID and survey date within the retained hospital QCOR source. Repeated source rows remain; not a cross-source or unique inspection count.":"The event identifier or date is unqualified; no other rows are grouped."),facts([["Related source observations",n(group.length)],["Deficiency-tag observations",n(group.filter(x=>x[7]==="tag").length)],["Memo observations",n(group.filter(x=>x[7]==="memo").length)]]));
