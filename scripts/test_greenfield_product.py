@@ -2092,8 +2092,14 @@ try:
             capture("organization-affiliation-export")
             # Native group regulatory report: independent pinned shard oracle, full scope export and report navigation.
             page.get_by_role("link",name="Investigate regulatory evidence",exact=True).click();ready("organizations")
-            organization_report=page.locator("#organization-regulatory-report[data-ready=true]")
-            assert organization_report.count()==1
+            def ready_organization_report(expected="true"):
+                selector="#organization-regulatory-report"
+                result=page.locator(", ".join(f"{selector}[data-ready={state}]" for state in ("true","empty","error")))
+                result.wait_for(state="visible",timeout=120000)
+                actual=result.get_attribute("data-ready")
+                assert actual==expected, f"Organization regulatory report expected {expected}, got {actual}: {result.inner_text()[:400]}"
+                return result
+            organization_report=ready_organization_report()
             families=["survey_dates","health_citations","fire_citations","survey_summary","penalties"]
             def group_report(scope):
                 selected={k for k in chain_members if not scope or k[0]==scope}
@@ -2106,8 +2112,7 @@ try:
                     obs=json.loads(raw)["records"][ccn]
                     source_counts[(st,ccn)]={s:len(obs[s]) for s in families}
                 expected={s:(sum(v[s]>0 for v in source_counts.values()),sum(v[s]==0 for v in source_counts.values()),sum(v[s] for v in source_counts.values())) for s in families}
-                organization_report=page.locator("#organization-regulatory-report[data-ready=true]")
-                assert organization_report.count()==1
+                organization_report=ready_organization_report()
                 summary=organization_report.locator("#organization-regulatory-summary tbody tr")
                 assert summary.count()==5
                 for i,s in enumerate(families):
@@ -2201,13 +2206,15 @@ try:
                     orgday.close()
             if width==1440:
                 organization_report.get_by_role("link",name="Next regulatory members",exact=True).click();ready("organizations")
-                assert organization_report.locator("#organization-regulatory-members tbody tr").count()==15
+                organization_report=ready_organization_report()
+                expect(organization_report.locator("#organization-regulatory-members tbody tr")).to_have_count(15,timeout=30000)
                 organization_report.locator("#organization-regulatory-members tbody a").first.click();ready("facility")
                 page.get_by_role("link",name="Back to research",exact=True).click();ready("organizations")
-                assert organization_report.locator("#organization-regulatory-members tbody tr").count()==15
+                organization_report=ready_organization_report()
+                expect(organization_report.locator("#organization-regulatory-members tbody tr")).to_have_count(15,timeout=30000)
                 page.goto(BASE+"#organizations?id=507&regulatory=1");ready("organizations");group_report("")
                 page.goto(BASE+"#organizations?id=507&state=AR&regulatory=1");ready("organizations")
-                assert page.locator("#organization-regulatory-report[data-ready=empty]").count()==1
+                ready_organization_report("empty")
                 assert page.get_by_role("button",name="Export regulatory summary (CSV)",exact=True).count()==0
             page.goto(BASE+"#organizations?id=507&state=AZ");ready("organizations")
             if width==1440:
