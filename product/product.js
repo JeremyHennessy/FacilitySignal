@@ -3410,7 +3410,11 @@ async function hptResearch(p,signal,epoch){
    if(!found){sec.replaceChildren(node("h2",null,"Exact price-transparency action unavailable"),node("p","notice","No published CMS action matches this edition, jurisdiction, investigation and source row. No broader lookup was substituted."));sec.dataset.ready="invalid";return;}
    renderHptRows(sec,[found],m,state,null,0,{exactAction:target});
    void appendExactCmpReturn(sec,found,signal,epoch);
-  }else renderHptRows(sec,caseId?rows.filter(r=>r[2]===caseId):rows,m,state);
+  }else{
+   const scoped=caseId?rows.filter(r=>r[2]===caseId):rows;
+   renderHptRows(sec,scoped,m,state);
+   if(caseId)void appendHptCaseCmpEvidence(sec,scoped,state,caseId,signal,epoch)
+  }
  }catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
 }
 
@@ -3493,6 +3497,36 @@ function cmpReferenceForExactAction(action,refs){
  const ref=hits[0];
  return ref.actions.length===1&&ref.day===day&&
    hptDisplayName(ref.label).toLocaleLowerCase("en-US")===hptDisplayName(label).toLocaleLowerCase("en-US")?ref:null;
+}
+function hptCaseCmpRows(actions,state,caseId,refs){
+ return actions.filter(action=>action[9]==="CMP Notice"&&action[6].trim().toUpperCase()===state&&action[2]===caseId)
+  .map(action=>({action,ref:cmpReferenceForExactAction(action,refs)}));
+}
+async function appendHptCaseCmpEvidence(parent,actions,state,caseId,signal,epoch){
+ const title="Historical CMP notice references in this investigation";
+ const scoped=hptCaseCmpRows(actions,state,caseId,[]);
+ if(!scoped.length)return;
+ const sec=panel(title,node("p","loading","Checking the retained CMS notice references…"));
+ sec.id="hpt-case-cmp-evidence";sec.setAttribute("aria-live","polite");parent.append(sec);
+ const scope=node("p","small","This section covers CMP Notice action rows in the selected investigation, independent of the action filters above. Same reported name and action date in separate retained editions do not prove a shared property, distinct penalty or current compliance.");
+ try{
+  const {refs}=await cmpIndex(signal);
+  if(epoch!==serial||signal.aborted)return;
+  const entries=hptCaseCmpRows(actions,state,caseId,refs),linked=entries.flatMap(x=>x.ref?[x.ref]:[]);
+  const summary=facts([["Retained CMP Notice action rows",n(entries.length)],["Exact retained notice links",n(linked.length)],["Without a verified exact reference in this edition",n(entries.length-linked.length)]]);
+  const mapped=namedTable("hpt-case-cmp-link-table","CMP notice references for this case",["Exact CMS action","Reported action date","Exact retained notice reference","Document reference"],entries.map(({action,ref})=>[
+   link("Action row "+action[0],hptExactActionHref(action)),action[10]||String(action[8]||"")+" (not normalized)",
+   ref?link("Open CMP notice reference "+ref.ordinal+"."+ref.reference,cmpReferencePath(ref)):"No verified exact reference",
+   ref?cmpRefStates[ref.state]:"Not linked"
+  ]));
+  sec.replaceChildren(node("h2",null,title),scope,summary);
+  if(linked.length)sec.append(add(controls(),button("Export linked CMS notice references (CSV)",()=>csv("facilitysignal-hpt-case-"+state+"-"+caseId+"-linked-cmp.csv",cmpReferenceCsv(linked)),"secondary")));
+  sec.append(mapped);sec.dataset.ready="true"
+ }catch(e){
+  if(epoch!==serial||signal.aborted)return;
+  sec.replaceChildren(node("h2",null,title),scope,node("p","notice","The retained notice index could not be verified. This does not establish that the investigation has no notice."));
+  sec.dataset.ready="unavailable"
+ }
 }
 async function appendExactCmpReturn(sec,action,signal,epoch){
  if(action[9]!=="CMP Notice"||!Object.hasOwn(cmpActionPointers,action[0]))return;
