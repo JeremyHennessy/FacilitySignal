@@ -4378,5 +4378,22 @@
       "hosted_png": 3157,
       "identical_png": 3112
     }
+  },
+  "pinned_clinical_fiscal_composite_20261216": {
+    "draft_pr": 744,
+    "candidate_sha": "c090b8b655c9a006093b4dcfe9e71d9decee352b",
+    "base_sha": "7a4689f7e5f929e1eed298d1b53c89b385ec92fe",
+    "component_prs": [
+      741,
+      743
+    ],
+    "exact_blob_paths": 7,
+    "local_loader_scenarios": 28,
+    "local_fiscal_tests": "passed",
+    "exact_ci_run": 49876868606,
+    "guarded_pr_run": 49876868576,
+    "full_composite_acceptance": false,
+    "production_changed": false,
+    "source_admission_changed": false
   }
 }
