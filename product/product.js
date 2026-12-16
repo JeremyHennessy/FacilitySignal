@@ -2002,6 +2002,25 @@ function waterComparison(d,sites,r,p){
  return section
 }
 const waterExactFamilies=["FS-094","FS-095","FS-183","FS-185","FS-186","FS-188","FS-189","FS-190","FS-191","FS-192","FS-193"];
+// One edition-bound route for both native drill-through and shareable CSV links.
+function waterExactRecordResolver(d,r,p,family){
+ const columns=d.columns[family],index=columns?.indexOf("row")??-1,counts=new Map();
+ if(index>=0&&waterExactFamilies.includes(family)){
+  for(const v of r.records[family]||[])counts.set(v[index],(counts.get(v[index])||0)+1)
+ }
+ return id=>typeof id==="string"&&/^[A-Za-z0-9_.~-]{1,100}$/.test(id)&&counts.get(id)===1?
+  waterRoute({site:r.row,family,record:id,pack:waterPin.sha,from_family:p.family,page:p.page,other:p.other,back:p.back}):null
+}
+function waterRecordLinkExport(d,r,p,family,base,resolve=waterExactRecordResolver(d,r,p,family)){
+ const rows=r.records[family]||[],index=d.columns[family]?.indexOf("row")??-1,src=d.sources[family];
+ const values=[];
+ if(index>=0)for(const row of rows){
+  const href=resolve(row[index]);if(!href)continue;
+  values.push([r.row,r.bin_bbl,waterFamilies[family],row[index],src.dataset,src.rows_updated_utc,waterPin.sha,
+   new URL(href,base).href,buildingScopes[family]||waterBoundary])
+ }
+ return {unlinked:rows.length-values.length,values}
+}
 function waterExactSelection(d,r,p){
  need(p.pack===waterPin.sha&&waterExactFamilies.includes(p.family)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),
   "This exact city source reference could not be verified for the retained edition.");
@@ -2069,13 +2088,20 @@ function waterSite(d,sites,p){
  const {subset,nav}=waterPage({...p,family:chosen},dated,10);
  const sec=panel(waterFamilies[chosen],node("p",null,scope[chosen]),
   button("Export building records CSV",()=>waterExport(d,chosen,raw,k)),waterSource(d,chosen),nav);
+ const exactRecord=waterExactRecordResolver(d,r,p,chosen);
+ if(waterExactFamilies.includes(chosen)){
+  const index=waterRecordLinkExport(d,r,p,chosen,location.origin+location.pathname,exactRecord);
+  if(index.values.length)sec.append(button("Export links to building source rows (CSV)",()=>csv("FacilitySignal-"+chosen+"-source-row-links.csv",[
+   ["city_site_row","site_building_lot","source_family","source_row","source_dataset","source_updated_utc","evidence_sha256","record_url","scope"],...index.values]),"secondary"));
+  if(index.unlinked)sec.append(node("p","small",n(index.unlinked)+" source rows have no unique shareable link. The building records CSV retains those rows."));
+ }
  const registered=new Set((r.records["FS-094"]||[]).map(row=>row[d.columns["FS-094"].indexOf("system_id")]).filter(Boolean));
  for(const row of subset){
   const details=add(node("details","water-record"),node("summary",null,[dateKey?row[dateKey]?.slice(0,10)||"Date unknown":waterFamilies[chosen],row.system_id?"System "+row.system_id:row.activity_type||row.requesttype||row.device_type||row.work_type||row.pressure_type||row.primary_property_type||row.filing_type||row.version||row.bin||"Record",row.violation_code||row.device_status||row.status||row.report_status||row.permit_status||row.job_status||""].filter(Boolean).join(" · ")),
    facts(columns.map(col=>[buildingValueLabel(d,chosen,col),row[col]])));
   if(chosen==="FS-095")details.append(node("p","small",registered.has(row.system_id)?"System ID also appears in the registration extract for this building and lot.":"No matching registration verified for this system at this building and lot."));
-  if(waterExactFamilies.includes(chosen)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(row.row||"")&&raw.filter(v=>v[columns.indexOf("row")]===row.row).length===1)
-   details.append(link("Open exact source row "+row.row,waterRoute({site:r.row,family:chosen,record:row.row,pack:waterPin.sha,from_family:p.family,page:p.page,other:p.other,back:p.back})));
+  const href=exactRecord(row.row);
+  if(href)details.append(link("Open exact source row "+row.row,href));
   if(row===subset[0])details.open=true;
   sec.append(details)
  }
