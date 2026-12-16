@@ -409,6 +409,21 @@ def verify_organization_notice_journey(browser,width):
         pnl.wait_for(timeout=30000)
         assert "#organizations?id=275&state=NY&org_notices=1" in page.url
         page.reload(wait_until="domcontentloaded");pnl.wait_for(timeout=30000)
+        if width in (390,1440):
+            def concurrent_panels(*fields):
+                query = parse_qs(urlsplit(page.url).fragment.partition("?")[2])
+                assert query == {"id":["275"],"state":["NY"],"org_notices":["1"],**{f:["1"] for f in fields}}
+                pnl.wait_for(timeout=30000)
+                assert pnl.locator("#organization-notice-source-links li").count()==1
+            for name,fields in (
+                ("Investigate regulatory evidence",("regulatory",)),
+                ("Investigate historical capacity",("regulatory","historical")),
+                ("Hide regulatory report",("historical",)),
+                ("Hide historical capacity",()),
+            ):
+                page.get_by_role("link",name=name,exact=True).click()
+                page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
+                concurrent_panels(*fields)
         page.get_by_role("link",name="Hide member legal notices",exact=True).click()
         page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
         assert page.locator("#organization-legal-notices").count()==0
