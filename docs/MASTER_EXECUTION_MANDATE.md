@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 13:53 UTC — Provider notice verified in checkout, sealed qualification started
+
+See the [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for independently rehashed and inspected checkout browser evidence and the active read-only restored run. Production and its exact full acceptance requirement remain unchanged.
+
 ## 2026-12-16 13:21 UTC — Isolate a confirmed hosted browser setup failure
 
 The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records a narrowly scoped proposed browser bootstrap fix and the unchanged exact #732 acceptance requirement. No deployment or data admission.

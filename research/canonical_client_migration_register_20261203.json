@@ -3981,9 +3981,9 @@
     }
   },
   "hospital_dossier_exact_cmp_references_20261216": {
-    "observed_utc": "2026-12-16T12:52:59.024Z",
+    "observed_utc": "2026-12-16T13:53:44.481Z",
     "base_main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
-    "exact_candidate": "faf4a4c72028d92a75533e32fd57125d17c84b11",
+    "exact_candidate": "5f08d1ab4ed9d8b069225a6be99f7cafe913141a",
     "pr": 737,
     "relationship": "Historical notice and action constrained to the same single indirect directory candidate; not property identity",
     "fixture": {
@@ -3998,16 +3998,31 @@
     "local_association_checks_passed": 18,
     "syntax_and_stamp_passed": true,
     "browser_qualification": {
-      "run": 49801053574,
-      "live_job_not_claimed": true,
-      "job_id": 153433016618,
-      "status": "candidate checkout browser suite running after successful browser install",
-      "standard": "success",
-      "restored": "skipped"
+      "previous_checkout_passed": {
+        "head": "faf4a4c72028d92a75533e32fd57125d17c84b11",
+        "run": 49801053574,
+        "job": 153433016618,
+        "layout": 3669,
+        "regulatory": 91,
+        "artifact_id": 17004078755,
+        "sha256": "787cc134f49207a59c810c3e81fc7422f81b1a2db28be48afd5114a4eb47e03d",
+        "visual_390": "c8d93e19c1c58c621bfada97ca6446ee5af22a158d7496507750f33f2ddb3e3b"
+      },
+      "current_checkout": {
+        "run": 49812672154,
+        "status": "in_progress"
+      },
+      "current_restored": {
+        "run": 49812672160,
+        "status": "in_progress",
+        "public_input_run": 49681155426
+      },
+      "hosted_production": "not deployed"
     },
     "deployed": false,
     "source_admission_changed": false,
-    "exact_main_release_lock_preserved": true
+    "exact_main_release_lock_preserved": true,
+    "unchanged_product_asset_candidate": "faf4a4c72028d92a75533e32fd57125d17c84b11"
   },
   "public_live_browser_bootstrap_20261216": {
     "observed_utc": "2026-12-16T13:21:38.062Z",
@@ -4019,6 +4034,17 @@
     "local_paths_passed": 5,
     "semantic_yml_scope": "only live bootstrap step; no qualification, permission, deploy or admission change",
     "exact_runner_bootstrap": "not yet run",
-    "released": false
+    "released": false,
+    "candidate_ci": {
+      "standard": {
+        "run": 49806489597,
+        "status": "success"
+      },
+      "guard": {
+        "run": 49806489591,
+        "qualification": "success",
+        "live": "skipped"
+      }
+    }
   }
 }
