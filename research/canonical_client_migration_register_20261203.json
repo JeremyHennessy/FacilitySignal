@@ -3553,5 +3553,32 @@
     "push_ci": 49725946747,
     "main_browser_run": 49725946791,
     "accepted_live": false
+  },
+  "cmp_notice_filter_context_candidate_20261216": {
+    "observed_at_utc": "2026-12-16T05:54:42.223Z",
+    "state": "draft_exact_browser_qualification_running",
+    "pr": 731,
+    "head": "e83ab09c97dd7c1051406a93bc80fe9c48c10439",
+    "base": "4ae654512628a9de83abd0a33dc0eb09696e1655",
+    "last_independently_accepted": "2e83e6fc1974d74a03f17017dfc544243d29bf5e",
+    "blocked_main_release_lock": 49725946781,
+    "fixture": {
+      "query": "Hill Hospital",
+      "action_year": 2025,
+      "exact_reference": "22.1",
+      "expected_matching_rows": 1,
+      "observed_old_back_rows": 29
+    },
+    "checks": {
+      "exact_routes": 131,
+      "local_syntax_and_asset_stamp": "pass",
+      "candidate_browser": 49730230143,
+      "restored_browser": 49730230135,
+      "general": 49730230147
+    },
+    "acceptance": "Exact seven-width restored/source-fixture acceptance, then guarded deploy and ordinary/UTM warm browser verification",
+    "publisher_requests": 0,
+    "new_public_fields": 0,
+    "live": false
   }
 }
