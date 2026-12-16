@@ -3784,8 +3784,13 @@
     "prior_accepted": "edb386870110d6a1005e59b00e1a3d061cc903ef",
     "qualified_restored_run": 49748543824,
     "qualified_canonical_run": 49748543756,
-    "checked_at_utc": "2026-12-16T08:52:40.324Z",
-    "status": "MERGED_GUARDED_HOSTED_ACCEPTANCE_PENDING"
+    "checked_at_utc": "2026-12-16T09:52:21.831Z",
+    "status": "DEPLOYED_ORDINARY_CASE_VERIFIED_FULL_HOSTED_ACCEPTANCE_PENDING",
+    "guarded_run": 49757658521,
+    "live_job": 153311273774,
+    "prepared_evidence_artifact": 16981538493,
+    "prepared_evidence_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
+    "case_csv_sha256": "57ed7bf12f132bd0b3e569abb6584672b984a6d5646d2ac4abeb28109331f071"
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
     "pr": 733,
@@ -3795,7 +3800,10 @@
     "example": "AL case 1388, existing action 5767; one result reset to four after Back",
     "local_checks": 28,
     "publisher_changed": false,
-    "status": "DRAFT_LOCAL_PASS_EXACT_CHECKOUT_AND_RESTORED_BROWSER_PENDING",
-    "checked_utc": "2026-12-16T09:26:10.331Z"
+    "status": "DRAFT_STANDARD_PASS_EXACT_BROWSER_PENDING",
+    "checked_utc": "2026-12-16T09:52:21.831Z",
+    "standard_run": 49763679288,
+    "restored_run": 49763679285,
+    "canonical_run": 49763679332
   }
 }

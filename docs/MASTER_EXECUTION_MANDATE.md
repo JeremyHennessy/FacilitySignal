@@ -1,5 +1,15 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 09:52 UTC pass — Live exact case notice confirmed; full release check pending
+
+[Guarded #732](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521) exact main `3cbdacd21473f71364bff0edfb5ca0873ed6e5a7` passed qualification, preparation and deploy. The [ordinary hosted browser job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521/job/153311273774) is still running. Retain the exact-main lock and #731 as last independently accepted.
+
+Independent ordinary Chrome served `product.js?v=6a1e9be2acf0c0aa` on [Alabama case 1388](https://jeremyhennessy.github.io/FacilitySignal/product/#hpt-enforcement?state=AL&case=1388). The case has four historical action records. The new section showed one verified retained reference, linked directly to Hill Hospital Notice 22.1, with keyboard activation, Back and warm reload working. Its downloaded CSV (`57ed7bf12f132bd0b3e569abb6584672b984a6d5646d2ac4abeb28109331f071`) has one row and 11 columns, exact source/reference 22/1, action 5767 and qualified date 2025-02-27. This is historical evidence, not present compliance, a fine balance or a new data admission.
+
+Rehashed [prepared evidence ZIP 16981538493](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521/artifacts/16981538493) to `50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b`; app report `08048e079b91f88f36e71588f674cc3b79938f1e7f12e8a2171f255032617c9e` has 3,785 layout and 91 regulatory checks at seven widths. The exact main [checkout artifact](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658479/artifacts/16981937564) also passed (3,654/91). Inspected the prepared 390/1440 snapshots: the first column is the exact notice link, visible at 390px without horizontal movement. Both match the checkout and candidate captures byte for byte. Manifest confirms approved water projection `2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc` and zero Azure writes. Prepared legacy record covers 264 routes/width captures. Do not treat this as completed ordinary hosted acceptance.
+
+Next [draft #733](https://github.com/JeremyHennessy/FacilitySignal/pull/733) exact `ba96a5a17e0fceb8451b89f3e64f5616bfd492bb` passed [standard checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49763679288); canonical and sealed-restored runs remain in progress. No promotion until exact browser acceptance and predecessor release lock clearance.
+
 ## 2026-12-16 09:26 UTC pass — Restore the exact hospital enforcement search on Back
 
 Ordinary live Chrome: Alabama investigation 1388, “Hill Hospital” and CMP Notice returned one action. Opening exact row 5767 and pressing Back reset both filters and returned all four actions. Accepted app asset `0a81e7baa23033ae`; this reproduces a list-history defect, not a source problem.
