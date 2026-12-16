@@ -4518,5 +4518,15 @@
     "ipf_guarded_release_run": 49908535023,
     "private_readback_job": 153814024941,
     "private_readback_result": "success"
+  },
+  "hha_observation_permalink_20261216": {
+    "pr": 749,
+    "sha": "3e6bbc376a52f93e81b215c7a871679b822f8e1a",
+    "base": "a1e342d79c48d1a4837799a8970760068e742f07",
+    "js_sha256": "3b2755b1e9bc93cfdca399763d4c355b66391472adb5cc0b2ee8494299d6bfc8",
+    "node_controller_fixtures": 18,
+    "restored_browser": "pending",
+    "live": false,
+    "source_rights": "unchanged existing approved national home-health projection"
   }
 }
