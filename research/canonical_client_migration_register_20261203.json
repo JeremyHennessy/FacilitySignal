@@ -1,4 +1,34 @@
 {
+  "checkpoint_2026_12_16_2220": {
+    "verified_public_main": "a1e342d79c48d1a4837799a8970760068e742f07",
+    "pr": 746,
+    "guarded_run": 49908535023,
+    "full_live_job": 153843846143,
+    "status": "DEPLOYED_SCOPED_ORDINARY_BROWSER_VERIFIED_FULL_LIVE_IN_PROGRESS",
+    "ordinary_public_example": {
+      "url": "https://jeremyhennessy.github.io/FacilitySignal/product/#hospital-catalog-quality?kind=catalog-ipf-facility&state=NC&q=MEMORIAL+MISSION&sort=field%3A66",
+      "ordinal": 940,
+      "ccn": "340002",
+      "asset_stamp": "b2f0698648ef9c96",
+      "source_measure_reported_literal": "0.08",
+      "filtered_return_and_browser_history": true
+    },
+    "pages": {
+      "id": 17053706406,
+      "zip_sha256": "7f69157f78de811d8a88dda9f78e987e39eeb179cdb55afbc37e4f054f9e80ff",
+      "tar_sha256": "3a6d8d2c60bcb8565bb91a2f462045c80f5a296f3c1f323add5c64ddff09599e"
+    },
+    "hha": {
+      "pr": 749,
+      "head": "3e6bbc376a52f93e81b215c7a871679b822f8e1a",
+      "standard_ci": 49913741737,
+      "verification_head": "185dcd98f1c4fe90ff200be007005881449baf4d",
+      "focused_run": 49920172107,
+      "status": "CANDIDATE_NOT_DEPLOYED_FOCUSED_BROWSER_RUNNING"
+    },
+    "overlap_owner_pr": 748,
+    "main_lock": true
+  },
   "format_version": 1,
   "as_of": "2026-12-05",
   "canonical": "/FacilitySignal/product/",
