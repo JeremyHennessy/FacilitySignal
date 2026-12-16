@@ -1,4 +1,37 @@
 {
+  "national_cmp_dossier_parity_20261216": {
+    "scope": "public historical source evidence only",
+    "last_accepted_main": "a1e342d79c48d1a4837799a8970760068e742f07",
+    "current_locked_main": "d658b23c89a5a47c95498921c817fddcce3ff38f",
+    "locked_run": 49924965974,
+    "feature_delivered_by": 739,
+    "absorbed_drafts": [
+      733,
+      737
+    ],
+    "artifact": 17053706406,
+    "tar_sha256": "3a6d8d2c60bcb8565bb91a2f462045c80f5a296f3c1f323add5c64ddff09599e",
+    "hpt_shards": 53,
+    "hpt_actions": 13355,
+    "cmp_notice_actions": 29,
+    "cmp_notice_actions_single_directory": 4,
+    "cmp_index_rows": 28,
+    "cmp_index_refs": 29,
+    "cmp_refs_with_exact_action": 17,
+    "exact_same_directory_dossier_refs": 1,
+    "fixture": {
+      "state": "AL",
+      "ccn": "010138",
+      "action_case": "1388",
+      "action_ordinal": 5767,
+      "notice_index_row": 22,
+      "reference": 1
+    },
+    "controller_negative_controls": 9,
+    "no_provider_pdf_contents": true,
+    "no_penalty_amounts": true,
+    "no_freshness_claim": true
+  },
   "checkpoint_2026_12_16_2250": {
     "last_accepted_ipf": {
       "pr": 746,
