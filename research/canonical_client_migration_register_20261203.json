@@ -3512,5 +3512,14 @@
     "release_run": 49713581458,
     "candidate_restore_run": 49705104037,
     "live_acceptance": null
+  },
+  "city_site_provider_context_20261216": {
+    "status": "DRAFT_BROWSER_QUALIFICATION_PENDING",
+    "head": "485743dbb80693c7b2adb406338e6a4c8368b89c",
+    "pr": 730,
+    "base": "2e83e6fc1974d74a03f17017dfc544243d29bf5e",
+    "scope": "Existing public matched city-site CSV context and provider-scoped filter reset only",
+    "confirmed_live_baseline_defect": true,
+    "source_admissions_added": 0
   }
 }
