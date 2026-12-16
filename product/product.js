@@ -48,7 +48,7 @@ const namedTable=(id,label,headers,rows)=>{const t=table(headers,rows);t.id=id;t
 function controls(){return node("div","toolbar")}
 function srcOpts(){return [["","All categories"],...keys.map(k=>[k,sourceLabel(k)])]}
 function stateOpts(){return [["","All jurisdictions"],...baseline.manifest.jurisdictions.map(s=>[s,s])]}
-async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);let r=await fetch(url,reload?{signal,cache:"reload"}:{signal});if(r.status===503&&/^(?:cms-hospital-remaining-structured\/shards\/remaining-(?:spending-claim|psi-precision)-(?:matched|unmatched)-[A-Z]{2}|cms-hospital-remaining-vha\/shards\/remaining-vha-timely-vha-unlinked-[A-Z]{2}|cms-qcor-extension\/shards\/FS-032-(?:[0-2][0-9]|3[01]))\.json$/.test(path)&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload"})}need(r.ok,"Source unavailable");const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
+async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);let r=await fetch(url,reload?{signal,cache:"reload"}:{signal});if(r.status===503&&/^(?:cms-hospital-remaining-structured\/shards\/remaining-(?:spending-claim|psi-precision)-(?:matched|unmatched)-[A-Z]{2}|cms-hospital-remaining-vha\/shards\/remaining-vha-timely-vha-unlinked-[A-Z]{2}|cms-qcor-extension\/shards\/FS-032-(?:[0-2][0-9]|3[01])|cms-hospital-general\/shards\/MO)\.json$/.test(path)&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload"})}if(!r.ok)throw Object.assign(new Error("Source unavailable"),{status:r.status,sourcePath:path});const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
 async function start(signal){const [manifest,market,boundaries]=await Promise.all(["public-directory/manifest.json","market-summary.json","market-boundaries.json"].map(p=>exact(p,pins[p],signal)));need(manifest.provider_rows===48004&&market.provider_rows===manifest.provider_rows&&manifest.citation_source_rows===619069&&manifest.jurisdictions.length===56&&market.public_manifest_sha256===pins["public-directory/manifest.json"],"National source scope mismatch");for(const k of keys){const p=sourcePins[k],m=market.sources[k];need(m.release===p[1]&&m.rows===p[2]&&m.sha256===p[3]&&manifest.sources[k].published_records===p[2]&&Object.values(market.regions).reduce((a,r)=>a+r[k],0)===p[2],"Category source scope mismatch")}need(Object.keys(market.regions).length===56&&boundaries.regions.length===56,"Geographic scope mismatch");return {manifest,market,boundaries}}
 async function directory(k,signal){need(Object.hasOwn(sourcePins,k),"Unknown provider category");const p=sourcePins[k],d=await exact("public-directory/"+k+".json",p[3],signal);need(d.source===k&&d.release===p[1]&&d.row_count===p[2]&&d.records.length===p[2],"Directory edition mismatch");const result=d.records.map(r=>{need(/^[A-Z0-9]{6}$/.test(r.ccn)&&baseline.manifest.jurisdictions.includes(r.state)&&typeof r.name==="string","Invalid source identity");return {...r,source:k,release:p[1]}});need(new Set(result.map(key)).size===result.length,"Duplicate exact source keys");return result}
 function validSaved(r){return r&&Object.keys(r).sort().join("|")==="ccn|name|release|source|state"&&Object.hasOwn(sourcePins,r.source)&&baseline.manifest.jurisdictions.includes(r.state)&&/^[A-Z0-9]{6}$/.test(r.ccn)&&typeof r.name==="string"&&r.name.length>0&&r.name.length<=300&&/^\d{4}-\d{2}-\d{2}$/.test(r.release)}
@@ -902,16 +902,32 @@ function periodSurveyRows(record,report){
  return record.rows.filter(row=>fiscalDate(row[2])&&row[2]>=report.period_begin&&row[2]<=report.period_end)
 }
 async function appendHospitalPeriodSurveys(r,x,signal,epoch,back){
- const sec=panel("Hospital surveys during this fiscal period",
-  node("p","small","CMS QCOR Hospital 2567 records with the same CCN and state, dated "+x.period_begin+" to "+x.period_end+". The dates show timing only. They do not connect an expense to a finding or establish present compliance."));
+ const label="Hospital surveys during this fiscal period",heading=node("h2",null,label);
+ const context=node("p","small","CMS QCOR Hospital 2567 records with the same CCN and state, dated "+x.period_begin+" to "+x.period_end+". The dates show timing only. They do not connect an expense to a finding or establish present compliance.");
+ const status=node("p","loading","Checking retained survey evidence…");
+ status.setAttribute("role","status");
+ const sec=add(node("section","panel"),heading,context,status);sec.id="hospital-fiscal-survey-evidence";sec.dataset.ready="loading";app.append(sec);
  const all=link("Review full hospital survey history",route("hospital-regulatory",{state:r.state,ccn:r.ccn}),"button secondary");
- let source;
- try{source=await hospitalQcor(r.ccn,r.state,signal)}catch(e){signal.throwIfAborted()}
+ const allowed=new Set(["cms-qcor-hospital/manifest.json","cms-qcor-hospital/shards/"+nursingRegulatoryBucket(r.ccn,r.state)+".json"]);
+ let used=false;
+ async function load(reloadPath=""){
+ let source,issue;
+ try{source=await hospitalQcor(r.ccn,r.state,signal,reloadPath)}catch(e){issue=e}
  if(signal.aborted||epoch!==serial)return;
- app.append(sec);
  const rows=source&&periodSurveyRows(source.record,x);
+ sec.replaceChildren(heading,context);
  if(!rows?.length){
-  sec.append(node("p","notice",!source?"Survey evidence could not be verified.":rows===null?"The directory match is ambiguous. Review the survey source separately.":"No matching survey rows were found for these dates in the retained edition."),all);return
+  sec.dataset.ready=!source?"unavailable":rows===null?"ambiguous":"empty";
+  sec.append(node("p","notice",!source?"Survey evidence could not be verified.":rows===null?"The directory match is ambiguous. Review the survey source separately.":"No matching survey rows were found for these dates in the retained edition."),all);
+  if(!used&&issue?.status===503&&allowed.has(issue.sourcePath)){
+   sec.append(button("Retry fiscal-period survey evidence",async()=>{
+    if(used||signal.aborted||epoch!==serial)return;
+    used=true;sec.dataset.ready="loading";sec.replaceChildren(heading,context,status);
+    await load(issue.sourcePath);
+    if(!signal.aborted&&epoch===serial){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+   },"secondary"));
+  }
+  return
  }
  const {groups,ungrouped}=hospitalReportedSurveyGroups(rows);
  const href=(row,context)=>route("hospital-finding",{state:r.state,ccn:r.ccn,ordinal:row[0],fiscal_report:x.report_key,fiscal_return:context});
@@ -921,7 +937,9 @@ async function appendHospitalPeriodSurveys(r,x,signal,epoch,back){
   add(controls(),button("Export survey rows for this period CSV",()=>csv("facilitysignal-period-surveys-"+x.report_key+".csv",[
    ["ccn","state","report_key","period_begin","period_end","fiscal_cohort_sha256","survey_source","survey_source_sha256","source_capture",...hospitalQcorLabels,"facilitysignal_url","association"],
    ...rows.map(a=>[r.ccn,r.state,x.report_key,x.period_begin,x.period_end,historicalPins.hospital.payload,"FS-020",hospitalQcorSource,source.manifest.source.source_capture,...a,new URL(href(a),location.href).href,"Exact CCN, state and date overlap only"])
-  ]),"secondary"),all))
+  ]),"secondary"),all));sec.dataset.ready="true"
+ }
+ await load()
 }
 
 function hospitalCoordinate(i){
@@ -3014,15 +3032,15 @@ const hospitalQcorSource="0827c681005f3fe61b5e46f6448c3128456b5a7b25b0318738ab76
 const hospitalQcorCategories=["hospital","long-term-hospital","rehabilitation"];
 const hospitalQcorFields=["source_ordinal","survey_event_id","survey_date","survey_type","deficiency_tag","published_tag_description","tag_type","row_kind","reported_hospital_subtype","cms_region"];
 const hospitalQcorLabels=["Source row","Survey event ID","Survey date","Survey type","Tag","Published generic tag description","Tag type","Row kind","Reported subtype","CMS region"];
-async function hospitalQcor(ccn,state,signal){
+async function hospitalQcor(ccn,state,signal,reloadPath=""){
  need(/^[A-Z0-9]{6}$/.test(ccn)&&/^[A-Z]{2}$/.test(state),"Invalid QCOR source key");
- const root="cms-qcor-hospital/",m=await exact(root+"manifest.json",hospitalQcorPin,signal);
+ const root="cms-qcor-hospital/",m=await exact(root+"manifest.json",hospitalQcorPin,signal,20_000_000,reloadPath===root+"manifest.json");
  need(m.format_version===1&&m.source.source_id==="FS-020"&&m.source.source_sha256===hospitalQcorSource&&m.source.publisher_release===null&&m.source.source_capture==="2026-11-25T19:05:37.859410+00:00"&&JSON.stringify(m.source.fields)===JSON.stringify(hospitalQcorFields)&&m.summary.rows===284391&&m.summary.events===81025&&m.summary.source_ccn_state_keys===6952&&exactObjectKeys(m.directories,hospitalQcorCategories),"Hospital QCOR manifest mismatch");
  for(const s of hospitalQcorCategories){const x=m.directories[s];need(x.sha256===sourcePins[s][3]&&x.release===sourcePins[s][1]&&x.records===sourcePins[s][2],"Hospital QCOR directory pin mismatch")}
  const bucket=nursingRegulatoryBucket(ccn,state),pin=m.shards[bucket];
  if(!pin)return {record:null,manifest:m};
  need(Number.isSafeInteger(pin.bytes)&&pin.bytes>0&&pin.bytes<=16*1024*1024,"Hospital QCOR shard size invalid");
- const pack=await exact(root+"shards/"+bucket+".json",pin.sha256,signal);
+ const shardPath=root+"shards/"+bucket+".json",pack=await exact(shardPath,pin.sha256,signal,20_000_000,reloadPath===shardPath);
  need(pack.format_version===1&&pack.bucket===bucket&&pack.source_sha256===hospitalQcorSource&&Object.keys(pack.records).length===pin.provider_keys,"Hospital QCOR shard mismatch");
  let total=0;for(const [id,v] of Object.entries(pack.records)){
   need(/^[A-Z0-9]{6}$/.test(id)&&nursingRegulatoryBucket(id,state)===bucket&&exactObjectKeys(v,["directory_sources","rows"])&&Array.isArray(v.directory_sources)&&new Set(v.directory_sources).size===v.directory_sources.length&&v.directory_sources.every(s=>hospitalQcorCategories.includes(s))&&Array.isArray(v.rows)&&v.rows.every(row=>Array.isArray(row)&&row.length===10&&Number.isSafeInteger(row[0])&&row.slice(1).every(x=>x===null||typeof x==="string")&&["memo","tag"].includes(row[7])),"Hospital QCOR row mismatch");total+=v.rows.length;
@@ -3361,16 +3379,37 @@ function hptActionResultNotice(count,total,exactRow=null){
  const raw=String(exactRow[8]??""),status=fiscalDate(exactRow[10])?"Qualified action date: "+exactRow[10]:raw.trim()?"No qualified action date. Reported: "+raw:"No qualified action date. Source date not reported.";
  return add(notice,node("br"),node("strong",null,"CMS action row "+exactRow[0]+" · "+exactRow[7]),node("br"),node("span",null,status))
 }
+function hptListFilters(params){
+ const text=name=>typeof params[name]==="string"?params[name]:"";
+ const rawPage=text("page");
+ return {
+  action:Object.hasOwn(hptActions,text("action"))?text("action"):"all",
+  q:text("q").trim().slice(0,100),
+  date:Object.hasOwn(hptDates,text("date"))?text("date"):"all",
+  page:/^[1-9]\d{0,3}$/.test(rawPage)?Number(rawPage):1
+ }
+}
+function hptListPath(state,caseId,{action,q,date,page}){
+ return route("hpt-enforcement",{state,case:caseId,action:action==="all"?"":action,q,date:date==="all"?"":date,page:page>1?page:""})
+}
 function renderHptRows(sec,rows,m,state,source=null,ambiguous=0,initial={}){
  const heading=node("h2",null,hptTitle),cases=new Set(rows.map(x=>x[2]));
- const filters=add(node("form","filterbar"),field("Action type","hpt_action",initial.action||"all",[["all","All historical actions"],...Object.keys(hptActions).map(k=>[k,k])]),field("Case ID, hospital, address or city","hpt_q",initial.q||""),field("Date interpretation","hpt_date","all",[["all","All date states"],["ambiguous","Ambiguous date"],["both_same","Both interpretations agree"],["mdy_only","Only month/day/year valid"]]),node("button",null,"Apply enforcement filters"));
+ const filters=add(node("form","filterbar"),field("Action type","hpt_action",initial.action||"all",[["all","All historical actions"],...Object.keys(hptActions).map(k=>[k,k])]),field("Case ID, hospital, address or city","hpt_q",initial.q||""),field("Date interpretation","hpt_date",initial.date||"all",[["all","All date states"],["ambiguous","Ambiguous date"],["both_same","Both interpretations agree"],["mdy_only","Only month/day/year valid"]]),node("button",null,"Apply enforcement filters"));
  const results=node("div","panel");results.id="hpt-enforcement-results";results.setAttribute("aria-live","polite");
- let action=initial.action||"all",q=(initial.q||"").trim().toLocaleLowerCase("en-US"),date="all",page=1;
+ let action=initial.action||"all",q=initial.q||"",date=initial.date||"all",page=initial.page||1;
+ function saveListHistory(){
+  if(!initial.list)return;
+  const next=hptListPath(state,initial.list.caseId,{action,q,date,page});
+  // Keep applied list controls in the URL, without reloading the verified shard.
+  // Back/Forward still emit hashchange and reconstruct the matching list.
+  if(next!==location.hash)history.pushState(history.state,"",next)
+ }
  function draw(){
-  const matches=rows.filter(r=>(action==="all"||r[9]===action)&&(date==="all"||r[11]===date)&&(!q||r.slice(2,10).some(x=>hptDisplayName(x).toLocaleLowerCase("en-US").includes(q))));
+  const needle=q.toLocaleLowerCase("en-US");
+  const matches=rows.filter(r=>(action==="all"||r[9]===action)&&(date==="all"||r[11]===date)&&(!needle||r.slice(2,10).some(x=>hptDisplayName(x).toLocaleLowerCase("en-US").includes(needle))));
   const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(Math.max(1,page),pages);
   const out=button("Export matching enforcement actions",()=>csv("facilitysignal-hpt-"+state+".csv",[["source_id","source_sha256","publisher_version",...hptFields],...matches.map(r=>["FS-169",hptSource,m.source.publisher_version,...r.slice(0,13),JSON.stringify(r[13])])]),"secondary");out.disabled=!matches.length;
-  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
+  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;saveListHistory();draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;saveListHistory();draw()},"secondary"));
   const labels=["Source row","Case ID","Reported hospital","Reported address","City","State","Historical action","Raw action date","Qualified date","Date interpretation","Directory association"];
   const values=matches.slice((page-1)*25,page*25).map(r=>{
    const actionLink=link(String(r[0]),hptExactActionHref(r));actionLink.setAttribute("aria-label","Open CMS action row "+r[0]);
@@ -3379,7 +3418,7 @@ function renderHptRows(sec,rows,m,state,source=null,ambiguous=0,initial={}){
   });
   results.replaceChildren(initial.exactAction?hptActionResultNotice(matches.length,rows.length,matches[0]??null):node("p","notice",n(matches.length)+" matching historical action rows of "+n(rows.length)+"."),add(controls(),out),matches.length?table(labels,values):node("p","notice","No historical action rows match this filter; not evidence of compliance."),pager)
  }
- filters.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(filters);action=v.get("hpt_action");date=v.get("hpt_date");q=String(v.get("hpt_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
+ filters.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(filters);action=v.get("hpt_action");date=v.get("hpt_date");q=String(v.get("hpt_q")||"").trim().slice(0,100);page=1;saveListHistory();draw()});
  const overview=facts([["Reported jurisdiction",state],["Historical action observations",n(rows.length)],["Distinct investigation case IDs",n(cases.size)],["Civil monetary penalty notice rows",n(rows.filter(x=>x[9]==="CMP Notice").length)],["Ambiguous date rows",n(rows.filter(x=>x[11]==="ambiguous").length)],...(source?[["Unresolved multi-candidate rows excluded from dossier",n(ambiguous)]]:[])]);
  sec.replaceChildren(heading,hptNotice(),overview);
  if(source){sec.append(node("p","small","Only rows with one exact directory candidate matching this provider are included. Other candidate actions remain source-native."),link("Search all jurisdiction enforcement actions",route("hpt-enforcement",{state}),"button secondary"))}
@@ -3390,7 +3429,7 @@ function hptUnavailable(sec){sec.replaceChildren(node("h2",null,hptTitle),node("
 async function appendHpt(r,signal,epoch){
  if(!hospitalQcorCategories.includes(r.source))return;
  const sec=panel(hptTitle,node("p","loading","Checking the historical enforcement edition…"));sec.id="hpt-enforcement-history";app.append(sec);
- try{const {manifest,assigned,unresolved}=await loadHptForProvider(r,signal);if(epoch!==serial)return;renderHptRows(sec,assigned,manifest,r.state,r,unresolved.length)}catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
+ try{const {manifest,assigned,unresolved}=await loadHptForProvider(r,signal);if(epoch!==serial)return;renderHptRows(sec,assigned,manifest,r.state,r,unresolved.length);void appendHospitalDossierCmpEvidence(sec,assigned,r,signal,epoch)}catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
 }
 async function hptResearch(p,signal,epoch){
  const target=hptExactActionSelection(location.hash);
@@ -3412,7 +3451,7 @@ async function hptResearch(p,signal,epoch){
    void appendExactCmpReturn(sec,found,signal,epoch);
   }else{
    const scoped=caseId?rows.filter(r=>r[2]===caseId):rows;
-   renderHptRows(sec,scoped,m,state);
+   renderHptRows(sec,scoped,m,state,null,0,{...hptListFilters(p),list:{caseId}});
    if(caseId)void appendHptCaseCmpEvidence(sec,scoped,state,caseId,signal,epoch)
   }
  }catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
@@ -3497,6 +3536,41 @@ function cmpReferenceForExactAction(action,refs){
  const ref=hits[0];
  return ref.actions.length===1&&ref.day===day&&
    hptDisplayName(ref.label).toLocaleLowerCase("en-US")===hptDisplayName(label).toLocaleLowerCase("en-US")?ref:null;
+}
+function hospitalDossierCmpEvidence(actions,r,refs){
+ const key=hptCandidateKey([r.source,r.state,r.ccn]);
+ return actions.filter(action=>action[9]==="CMP Notice"&&action[13].length===1&&hptCandidateKey(action[13][0])===key)
+  .map(action=>{
+   const ref=cmpReferenceForExactAction(action,refs);
+   return {action,ref:ref?.candidate&&hptCandidateKey(ref.candidate)===key?ref:null};
+  });
+}
+async function appendHospitalDossierCmpEvidence(parent,actions,r,signal,epoch){
+ const initial=hospitalDossierCmpEvidence(actions,r,[]);
+ if(!initial.length)return;
+ const title="Historical CMP notice references for this provider";
+ const scope=node("p","small","The retained index and exact CMS action must both point to this one directory candidate. This is historical source evidence, not confirmed property identity, PDF content, a penalty balance or current compliance.");
+ const sec=panel(title,node("p","loading","Checking exact retained notice references…"));sec.id="hospital-dossier-cmp-links";sec.dataset.ready="loading";sec.setAttribute("aria-live","polite");parent.append(sec);
+ try{
+  const {refs}=await cmpIndex(signal);
+  if(signal.aborted||epoch!==serial)return;
+  const checked=hospitalDossierCmpEvidence(actions,r,refs),linked=checked.filter(x=>x.ref);
+  sec.replaceChildren(node("h3",null,title),scope);
+  if(!linked.length){
+   sec.append(node("p","notice","No verified exact notice reference for this directory candidate in the retained index. This is not evidence that no notice exists."));sec.dataset.ready="unlinked";return;
+  }
+  const rows=linked.map(({action,ref})=>{
+   const id=ref.ordinal+"."+ref.reference,a=link("Notice "+id,cmpReferencePath(ref));a.setAttribute("aria-label","Open CMP notice reference "+id);
+   return [a,link("Action row "+action[0],hptExactActionHref(action)),ref.day,cmpRefStates[ref.state]];
+  });
+  sec.append(facts([["Linked references",n(linked.length)],["Assigned CMP Notice actions without a verified exact reference",n(checked.length-linked.length)]]),
+   namedTable("hospital-dossier-cmp-reference-table","Exact retained CMP notice references for this provider",["Exact retained reference","Exact historical action","Reported action date","Document reference"],rows),
+   add(controls(),button("Export linked provider CMP references (CSV)",()=>csv("facilitysignal-provider-cmp-"+r.state+"-"+r.ccn+".csv",cmpReferenceCsv(linked.map(x=>x.ref))),"secondary")));
+  sec.dataset.ready="true";
+ }catch{
+  if(signal.aborted||epoch!==serial)return;
+  sec.replaceChildren(node("h3",null,title),scope,node("p","notice","The notice index could not be verified. The historical action rows remain available."));sec.dataset.ready="unavailable";
+ }
 }
 function hptCaseCmpRows(actions,state,caseId,refs){
  return actions.filter(action=>action[9]==="CMP Notice"&&action[6].trim().toUpperCase()===state&&action[2]===caseId)
