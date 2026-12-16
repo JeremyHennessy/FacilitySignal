@@ -3878,6 +3878,12 @@
       "full_legacy_required": true,
       "deploy": false,
       "azure_writes": 0
+    },
+    "independent_complete_browser": {
+      "observed_utc": "2026-12-16T12:21:30.201Z",
+      "result": "not_completed",
+      "reason": "executor network policy denied ordinary public origin; no terminal receipt",
+      "authority": "existing guarded live gate remains failed"
     }
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
@@ -3962,6 +3968,16 @@
     "fiscal_fixture_widths": [
       390,
       1440
-    ]
+    ],
+    "compatibility_with_missouri_503": {
+      "observed_utc": "2026-12-16T12:21:30.201Z",
+      "base_main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+      "missouri_head": "625ab70a0c01df25562c35550b468e020a7d879a",
+      "fiscal_head": "2126ddd5c55fb5946b9b1785c2e9ce254575cd13",
+      "unstamped_product_js_sha256": "ea7e77a51f96778d486b929c17f0b0141130dae6259b04eaa3a11217d048a7ab",
+      "fixture": "research/verify-public-evidence-repair-composition-20261216.cjs",
+      "unit_cases_passed": 10,
+      "scope": "isolated helper only; no browser, merge or promotion assertion"
+    }
   }
 }

@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 12:21 UTC — Verified compatibility of the two pending public-evidence repairs
+
+The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records the confirmed composition path for #734/#736. Candidate verification does not supersede #732's open full hosted acceptance or permit main promotion.
+
 ## 2026-12-16 11:53 UTC — Exact public verification in a separate read-only environment
 
 The [current rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records independent verification of the actual current public release using the complete unmodified exact-main suites and sealed artifact. It is underway, not a release or an acceptance. The guard and accepted recovery point remain intact. The separate fiscal retry draft passed its isolated fixture; no release, publisher, private access or Azure write.
