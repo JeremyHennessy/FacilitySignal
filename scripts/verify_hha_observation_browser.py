@@ -93,8 +93,17 @@ def main():
                         p.on("request",lambda r:requests.append(urlsplit(r.url).path.split(PUBLIC,1)[1]) if PUBLIC in urlsplit(r.url).path else None)
                         p.goto(root+coarse)
                         expect(hha).to_have_attribute("data-ready","true")
-                        r=rows.get_by_role("row").filter(has=rows.get_by_role("button",name="2",exact=True))
-                        r.get_by_role("button",name="2",exact=True).click()
+                        r=rows.get_by_role("row").filter(has=p.get_by_role("button",name="2",exact=True))
+                        try:
+                            r.get_by_role("button",name="2",exact=True).click()
+                        except Exception:
+                            (args.evidence/f"{width}-failure-status.json").write_text(json.dumps({
+                                "route":urlsplit(p.url).fragment, "source_requests":requests,
+                                "ready":hha.get_attribute("data-ready"), "row_count":rows.get_attribute("data-rows") if rows.count() else None,
+                                "ordinals":rows.get_by_role("button").all_text_contents()[:30] if rows.count() else [],
+                            },indent=2),encoding="utf-8")
+                            p.screenshot(path=args.evidence/f"{width}-failure.png",full_page=True)
+                            raise
                         expect(h).to_have_attribute("data-ordinal","2")
                         # Retained survey group remains separate from the source-row link.
                         group=r.get_by_role("link",name=re.compile("Open reported home health survey"))
