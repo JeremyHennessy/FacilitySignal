@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-16 19:54 UTC — Sealed psychiatric catalog browser qualification launched
+
+[Exact #746 candidate](https://github.com/JeremyHennessy/FacilitySignal/pull/746) at `e9018b00462f12c9c9f9d7abc851c64d40537230` adds a branch-only, read-only browser check against the sealed public #726 runtime. It independently checks the raw NC shard, the provider and ordinal presented to the browser, source details, explicit and native Back/Forward, ordinary and UTM warm URLs, and Maryland unmatched ASC. Independently validated the retained tar hash and actual 37 matched NC rows, including ordinal 940/CCN 340002. Python compilation and YAML permission checks passed. [Browser run 49889881399](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49889881399) and [standard verification 49889881366](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49889881366) are underway, not accepted. The branch-only test wiring is excluded from production promotion. No source, Azure or publisher access changed.
+
+The [#744 exact-main release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49879772485) remains locked. Actual restored-runtime browser preparation passed; the seal is still being produced. No deployment or hosted success is claimed. Do not advance main or retrigger before the existing receipt closes.
+
 ## 2026-12-16 19:23 UTC — Exact recovery release lock and psychiatric catalog round trip
 
 [Recovery #744](https://github.com/JeremyHennessy/FacilitySignal/pull/744) is merged on `edff4ec05a8e6169b0215c3578dec968fc81a1c2` with unchanged reviewed source blobs. Standard main verification 49879772492 passed. [Exact-main release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49879772485) passed qualification and preparation is underway; deployment and hosted acceptance remain unproven. Ordinary Chrome still showed prior JS `fc59de7cf7d583fc` when the check began. Keep #739 as the last fully accepted recovery point; do not advance main during this lock. Private NYC refresh [#745](https://github.com/JeremyHennessy/FacilitySignal/pull/745) independently retains its no-public-promotion hold.

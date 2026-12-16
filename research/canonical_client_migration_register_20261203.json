@@ -4412,6 +4412,22 @@
     "actual_candidate_browser": "pending",
     "public_admission_changed": false,
     "production_changed": false,
-    "active_release_lock_run": 49879772485
+    "active_release_lock_run": 49879772485,
+    "browser_candidate": {
+      "as_of": "2026-12-16T19:53:44.722Z",
+      "sha": "e9018b00462f12c9c9f9d7abc851c64d40537230",
+      "public_runtime_run": 49681155426,
+      "public_baseline_artifact": 16949111496,
+      "baseline_tar_sha256": "944bec73c17959286f3eefc6a546af7303e5ac26e70fa23d9bd8ca5a8de5bbfa",
+      "baseline_rows_reproduced": {
+        "NC_matched": 37,
+        "source_ordinal": 940,
+        "ccn": "340002"
+      },
+      "read_only_browser_run": 49889881399,
+      "standard_ci_run": 49889881366,
+      "status": "running_not_accepted",
+      "release_gate_changed": false
+    }
   }
 }
