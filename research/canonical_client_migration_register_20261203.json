@@ -3592,7 +3592,7 @@
   },
   "cmp_notice_filter_context_candidate_20261216": {
     "observed_at_utc": "2026-12-16T05:54:42.223Z",
-    "state": "exact_candidate_and_restored_seven_width_qualified",
+    "state": "MERGED_GUARDED_RELEASE_RUNNING",
     "pr": 731,
     "head": "7e820b0fa3ecf1c97dfb88e7d15917ae1fa67b65",
     "base": "4ae654512628a9de83abd0a33dc0eb09696e1655",
@@ -3660,7 +3660,15 @@
       "public_runtime_files_unchanged": 3780,
       "verified_expected_export_rows": 1
     },
-    "prior_lock_released_at_utc": "2026-12-16T06:51:40.227Z"
+    "prior_lock_released_at_utc": "2026-12-16T06:51:40.227Z",
+    "merge_commit": "edb386870110d6a1005e59b00e1a3d061cc903ef",
+    "exact_main_release_lock": true,
+    "recovery_commit": "4ae654512628a9de83abd0a33dc0eb09696e1655",
+    "guarded_run": 49738617511,
+    "exact_main_browser": 49738617458,
+    "exact_main_general": 49738617492,
+    "merged_blobs_equal_qualified_head": true,
+    "updated_at_utc": "2026-12-16T06:52:36.667Z"
   },
   "latest_guarded_acceptance": {
     "commit": "4ae654512628a9de83abd0a33dc0eb09696e1655",
