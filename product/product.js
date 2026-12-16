@@ -3390,7 +3390,7 @@ function hptUnavailable(sec){sec.replaceChildren(node("h2",null,hptTitle),node("
 async function appendHpt(r,signal,epoch){
  if(!hospitalQcorCategories.includes(r.source))return;
  const sec=panel(hptTitle,node("p","loading","Checking the historical enforcement edition…"));sec.id="hpt-enforcement-history";app.append(sec);
- try{const {manifest,assigned,unresolved}=await loadHptForProvider(r,signal);if(epoch!==serial)return;renderHptRows(sec,assigned,manifest,r.state,r,unresolved.length)}catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
+ try{const {manifest,assigned,unresolved}=await loadHptForProvider(r,signal);if(epoch!==serial)return;renderHptRows(sec,assigned,manifest,r.state,r,unresolved.length);void appendHospitalDossierCmpEvidence(sec,assigned,r,signal,epoch)}catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
 }
 async function hptResearch(p,signal,epoch){
  const target=hptExactActionSelection(location.hash);
@@ -3497,6 +3497,41 @@ function cmpReferenceForExactAction(action,refs){
  const ref=hits[0];
  return ref.actions.length===1&&ref.day===day&&
    hptDisplayName(ref.label).toLocaleLowerCase("en-US")===hptDisplayName(label).toLocaleLowerCase("en-US")?ref:null;
+}
+function hospitalDossierCmpEvidence(actions,r,refs){
+ const key=hptCandidateKey([r.source,r.state,r.ccn]);
+ return actions.filter(action=>action[9]==="CMP Notice"&&action[13].length===1&&hptCandidateKey(action[13][0])===key)
+  .map(action=>{
+   const ref=cmpReferenceForExactAction(action,refs);
+   return {action,ref:ref?.candidate&&hptCandidateKey(ref.candidate)===key?ref:null};
+  });
+}
+async function appendHospitalDossierCmpEvidence(parent,actions,r,signal,epoch){
+ const initial=hospitalDossierCmpEvidence(actions,r,[]);
+ if(!initial.length)return;
+ const title="Historical CMP notice references for this provider";
+ const scope=node("p","small","The retained index and exact CMS action must both point to this one directory candidate. This is historical source evidence, not confirmed property identity, PDF content, a penalty balance or current compliance.");
+ const sec=panel(title,node("p","loading","Checking exact retained notice references…"));sec.id="hospital-dossier-cmp-links";sec.dataset.ready="loading";sec.setAttribute("aria-live","polite");parent.append(sec);
+ try{
+  const {refs}=await cmpIndex(signal);
+  if(signal.aborted||epoch!==serial)return;
+  const checked=hospitalDossierCmpEvidence(actions,r,refs),linked=checked.filter(x=>x.ref);
+  sec.replaceChildren(node("h3",null,title),scope);
+  if(!linked.length){
+   sec.append(node("p","notice","No verified exact notice reference for this directory candidate in the retained index. This is not evidence that no notice exists."));sec.dataset.ready="unlinked";return;
+  }
+  const rows=linked.map(({action,ref})=>{
+   const id=ref.ordinal+"."+ref.reference,a=link("Notice "+id,cmpReferencePath(ref));a.setAttribute("aria-label","Open CMP notice reference "+id);
+   return [a,link("Action row "+action[0],hptExactActionHref(action)),ref.day,cmpRefStates[ref.state]];
+  });
+  sec.append(facts([["Linked references",n(linked.length)],["Assigned CMP Notice actions without a verified exact reference",n(checked.length-linked.length)]]),
+   namedTable("hospital-dossier-cmp-reference-table","Exact retained CMP notice references for this provider",["Exact retained reference","Exact historical action","Reported action date","Document reference"],rows),
+   add(controls(),button("Export linked provider CMP references (CSV)",()=>csv("facilitysignal-provider-cmp-"+r.state+"-"+r.ccn+".csv",cmpReferenceCsv(linked.map(x=>x.ref))),"secondary")));
+  sec.dataset.ready="true";
+ }catch{
+  if(signal.aborted||epoch!==serial)return;
+  sec.replaceChildren(node("h3",null,title),scope,node("p","notice","The notice index could not be verified. The historical action rows remain available."));sec.dataset.ready="unavailable";
+ }
 }
 function hptCaseCmpRows(actions,state,caseId,refs){
  return actions.filter(action=>action[9]==="CMP Notice"&&action[6].trim().toUpperCase()===state&&action[2]===caseId)
