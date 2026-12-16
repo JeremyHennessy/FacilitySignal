@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 11:24 UTC — Preserve actual acceptance and candidate order
+
+The public fiscal report survey route was independently verified, but an intermittent hosted failure on that same workflow keeps #732 under the exact-main lock. See the [current rolling client status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for the exact failed job and scoped browser evidence. The Missouri candidate is fully qualified but not merged; the fiscal retry candidate is separate and awaiting verification. No promotion, data admission or source restrictions changed. Do not retry unchanged without a supported resolution.
+
 ## 2026-12-16 10:53 UTC — Guarded hospital evidence delivery and existing queue
 
 Exact main remains locked under #732. Scoped Hill Hospital and organization reports work in ordinary Chrome, but the full live release remains open. See the [current rolling client status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for exact hosted failures, verification and candidate order. The repeat after observed recovery uses only the existing guarded live job; #733–#735 are isolated candidates, not release approvals. Regulatory intelligence, native connected dossiers, existing qualified data utilization and the previously scoped financial/source admission work remain next. No broader completion, Azure write or data admission from this pass.

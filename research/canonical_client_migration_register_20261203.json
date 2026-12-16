@@ -3784,8 +3784,8 @@
     "prior_accepted": "edb386870110d6a1005e59b00e1a3d061cc903ef",
     "qualified_restored_run": 49748543824,
     "qualified_canonical_run": 49748543756,
-    "checked_at_utc": "2026-12-16T10:53:34.014Z",
-    "status": "DEPLOYED_CASE_AND_ORGANIZATION_SCOPED_VERIFIED_FULL_EXACT_MAIN_GATE_OPEN",
+    "checked_at_utc": "2026-12-16T11:24:07.750Z",
+    "status": "DEPLOYED_SCOPED_CASE_ORGANIZATION_FISCAL_VERIFIED_FULL_GUARD_FAILED_HOLD_MAIN",
     "guarded_run": 49757658521,
     "live_job": 153311273774,
     "prepared_evidence_artifact": 16981538493,
@@ -3826,10 +3826,31 @@
     },
     "live_job_only_replay": {
       "job": 153358679638,
-      "status": "IN_PROGRESS",
+      "status": "FAILED",
       "guarded_run": 49757658521,
       "full_acceptance": false,
-      "new_pages_deploy_requested": false
+      "new_pages_deploy_requested": false,
+      "failed_at_utc": "2026-12-16T10:59:13Z",
+      "stage": "390px exact public hospital fiscal report QCOR 792103 expected 5 rendered rows observed 0",
+      "cause": "unclassified; assertion does not distinguish loading, transport or validation",
+      "artifact": 16989567400,
+      "artifact_sha256": "569b9a93010131a41d15ea9e56c75dd7edee5cf8fd15d1db42c02f146425bea7"
+    },
+    "actual_ordinary_fiscal_recovery": {
+      "module": "6a1e9be2acf0c0aa",
+      "state": "NC",
+      "ccn": "340042",
+      "report": "792103",
+      "ordinals": [
+        180295,
+        180296,
+        180297,
+        180298,
+        180299
+      ],
+      "csv_columns": 21,
+      "csv_sha256": "7b9402bbdab912b45481d3cc355fbccecc081742780b8125bf7643ec858a6945",
+      "exact_finding_and_return": true
     }
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
@@ -3854,12 +3875,25 @@
     "pr": 734,
     "head": "625ab70a0c01df25562c35550b468e020a7d879a",
     "base_main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
-    "status": "DRAFT_LOCAL_PASS_EXACT_BROWSER_PENDING",
+    "status": "EXACT_CANDIDATE_BROWSER_QUALIFIED_PREDECESSOR_LOCK",
     "observed_pinned_public_http_status": 503,
     "local_assertions": 41,
     "scope": "Only the public Missouri Hospital General Information shard, identical pinned URL",
-    "checked_utc": "2026-12-16T10:53:34.014Z",
-    "standard_status": "PASS"
+    "checked_utc": "2026-12-16T11:24:07.750Z",
+    "standard_status": "PASS",
+    "canonical_status": "PASS",
+    "restored_status": "PASS",
+    "restored_artifact": 16990075680,
+    "restored_sha256": "87d9cf6b6cced5c3b7bab1522fa8d30668cb002ce765cc774ef0942d27bb2c5f",
+    "restored_report_sha256": "35aada9a42f6b224c01cefb6ee118db2eb817c486f9a8c0ac2cc942c2c9eea7b",
+    "restored_receipt_sha256": "4988dc662234670864f9b54fbef429839fd83299474e9427b0a0b2619afbe89c",
+    "checkout_artifact": 16988822756,
+    "checkout_sha256": "d6137c9aa25f0a729e92fa92473ca76e238e866f143357e087ca666928016529",
+    "candidate_layout_checks": [
+      3790,
+      3659
+    ],
+    "regulatory_checks": 91
   },
   "organization_regulatory_failure_capture_20261216": {
     "checked_utc": "2026-12-16T10:53:34.014Z",
@@ -3872,6 +3906,22 @@
     "local_checks": 17,
     "acceptance_changed": false,
     "new_public_fields": 0,
+    "azure_writes": 0
+  },
+  "fiscal_survey_qcor_manual_retry_20261216": {
+    "checked_utc": "2026-12-16T11:24:07.750Z",
+    "pr": 736,
+    "head": "2126ddd5c55fb5946b9b1785c2e9ce254575cd13",
+    "base": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "git_blobs": {
+      "product/product.js": "8395f43f17d363f3b375e4717819061207fabbf9",
+      "product/index.html": "38a4887b362b0e46aaa062a387075790180b021e",
+      "scripts/check_hospital_fiscal_detail.py": "80613f4c4d84f4434cf2111e96d778ab6050a172"
+    },
+    "status": "ISOLATED_DRAFT_QUALIFICATION_REQUIRED",
+    "local_assertions": 34,
+    "guarded_replay_failure_cause_proven": false,
+    "public_admission_changed": false,
     "azure_writes": 0
   }
 }
