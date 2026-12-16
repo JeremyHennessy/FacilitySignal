@@ -20,25 +20,17 @@ def observe(page):
     page.on("pageerror",lambda e: print("Page exception",str(e)[:120]))
 
 with sync_playwright() as driver, driver.chromium.launch() as browser:
-    for width in (390,1440):
+    for width in (1440,390):
         ctx=browser.new_context(viewport={"width":width,"height":900},service_workers="block")
         page=ctx.new_page()
         observe(page)
-        files={}
-        def record(response):
-            path=urlsplit(response.url).path
-            if "/cms-held-factual-asc/shards/" in path and response.status==200:
-                files[path.split("/")[-1]]=response
-        page.on("response",record)
         with page.expect_response(lambda r:r.url.startswith(ROOT+"product/product.js?")) as response:
-            page.goto(ROOT+"product/#hospital-catalog-quality?kind=catalog-asc-quality-facility")
+            page.goto(ROOT+"product/#hha-regulatory?state=all")
         assert hashlib.sha256(response.value.body()).hexdigest()==PIN
-        result=page.locator("#catalog-research-results")
-        expect(result.locator("tbody tr")).to_have_count(25,timeout=45000)
-        assert len(files)==54
-        key="catalog-asc-quality-facility-unmatched-MD.json"
-        assert hashlib.sha256(files[key].body()).hexdigest()=="d59c21a2b9ca7fc679da229fd23dbe5b5b66836c1ab02e933da239d4bb027772"
-        assert result.locator("a[href^='#facility']").count()==0
-        page.screenshot(path=OUT/f"{width}-asc.png")
-        print("ASC live verified",width,len(files))
+        scope='#hha-regulatory-history[data-jurisdiction="all"]'
+        page.locator(scope+'[data-ready="true"], '+scope+'[data-ready="error"]').wait_for(timeout=120000)
+        page.screenshot(path=OUT/f"{width}-hha.png")
+        assert page.locator(scope).get_attribute("data-ready")=="true"
+        assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
+        print("HHA live verified",width,134770)
         ctx.close()
