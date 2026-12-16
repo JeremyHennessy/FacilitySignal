@@ -4716,13 +4716,13 @@ try:
             expect(page.locator("#cmp-exact-reference").get_by_role("heading",name="Hill Hospital of Sumter County",exact=True)).to_be_visible()
             page.go_back(wait_until="domcontentloaded")
             expect(provider_notice).to_be_visible()
+            provider_cmp.scroll_into_view_if_needed()
+            capture("hpt-dossier-linked-cmp")
             if width==390:
-                provider_cmp.scroll_into_view_if_needed()
                 assert provider_notice.evaluate("""a=>{
                     const box=a.closest('.table-scroll'),b=box.getBoundingClientRect(),x=a.getBoundingClientRect()
                     return box.scrollLeft===0 && x.left>=b.left && x.right<=b.right
                 }""")
-                capture("hpt-dossier-linked-cmp")
                 provider_pattern="**/web/cms-cmp-notice-index/shards/notices.json?*"
                 page.route(provider_pattern,lambda route:route.fulfill(status=200,body="{}"))
                 page.reload(wait_until="domcontentloaded");ready("facility")
@@ -4926,7 +4926,7 @@ try:
             assert page.locator("#cmp-notice-history[data-ready=error]").count()==1
             assert page.locator("#cmp-notice-results").count()==0
             page.unroute(pattern)
-            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"filtered_return_parity":True,"linked_case_parity":True,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,"exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True})
+            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"filtered_return_parity":True,"linked_case_parity":True,"dossier_notice_parity":True,"dossier_notice_unavailable_390":width==390,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,"exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True})
             # A source pointer from the actual dated hospital brief selects just its historical row.
             brief_hash="#hospital-brief?"+urlencode({"source":"hospital","state":"AL","ccn":"014014"})
             page.goto(BASE+brief_hash);ready("hospital-brief")
