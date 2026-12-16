@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 11:53 UTC — Exact public verification in a separate read-only environment
+
+The [current rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records independent verification of the actual current public release using the complete unmodified exact-main suites and sealed artifact. It is underway, not a release or an acceptance. The guard and accepted recovery point remain intact. The separate fiscal retry draft passed its isolated fixture; no release, publisher, private access or Azure write.
+
 ## 2026-12-16 11:24 UTC — Preserve actual acceptance and candidate order
 
 The public fiscal report survey route was independently verified, but an intermittent hosted failure on that same workflow keeps #732 under the exact-main lock. See the [current rolling client status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for the exact failed job and scoped browser evidence. The Missouri candidate is fully qualified but not merged; the fiscal retry candidate is separate and awaiting verification. No promotion, data admission or source restrictions changed. Do not retry unchanged without a supported resolution.

@@ -3784,7 +3784,7 @@
     "prior_accepted": "edb386870110d6a1005e59b00e1a3d061cc903ef",
     "qualified_restored_run": 49748543824,
     "qualified_canonical_run": 49748543756,
-    "checked_at_utc": "2026-12-16T11:24:07.750Z",
+    "checked_at_utc": "2026-12-16T11:53:56.412Z",
     "status": "DEPLOYED_SCOPED_CASE_ORGANIZATION_FISCAL_VERIFIED_FULL_GUARD_FAILED_HOLD_MAIN",
     "guarded_run": 49757658521,
     "live_job": 153311273774,
@@ -3851,6 +3851,33 @@
       "csv_columns": 21,
       "csv_sha256": "7b9402bbdab912b45481d3cc355fbccecc081742780b8125bf7643ec858a6945",
       "exact_finding_and_return": true
+    },
+    "independent_exact_public_readonly": {
+      "state": "IN_PROGRESS_NOT_ACCEPTED",
+      "started_at_utc": "2026-12-16T11:53:20.654319+00:00",
+      "environment": "independent cloud QA",
+      "main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+      "guard": 49757658521,
+      "prepared_artifact": 16981538493,
+      "prepared_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
+      "prepared_manifest_sha256": "a513114ee9ac3833649fd0072133d30dee4a1e27156300382fb2ac1fb6baf257",
+      "marker_sha256": "1c9c239867bb61218187232a3659fede56122a2fd52e24ee2a2983ce317a9b5d",
+      "verified_preflight_log_sha256": "a1964afa5e8138551d86583e37cd1c1da2ef8e8b75fe6471d624df4526d34857",
+      "harness_sha256": "0f58b7f2f0cad17f482bdea559ec51d64afd98576f6cee7160ab9a9805733290",
+      "exact_original_test_blobs_matched": 11,
+      "browser_version": "Playwright 1.51.0 Chromium 134.0.6998.35",
+      "canonical_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "full_legacy_required": true,
+      "deploy": false,
+      "azure_writes": 0
     }
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
@@ -3896,7 +3923,7 @@
     "regulatory_checks": 91
   },
   "organization_regulatory_failure_capture_20261216": {
-    "checked_utc": "2026-12-16T10:53:34.014Z",
+    "checked_utc": "2026-12-16T11:53:56.412Z",
     "pr": 735,
     "head": "9ce7db3406cbfbb87c188f54f5c00c58e157455d",
     "base": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
@@ -3906,10 +3933,15 @@
     "local_checks": 17,
     "acceptance_changed": false,
     "new_public_fields": 0,
-    "azure_writes": 0
+    "azure_writes": 0,
+    "general_run": 49779674150,
+    "canonical_run": 49779674303,
+    "canonical_status": "PASS",
+    "restored_run": 49779674173,
+    "restored_status": "SKIPPED"
   },
   "fiscal_survey_qcor_manual_retry_20261216": {
-    "checked_utc": "2026-12-16T11:24:07.750Z",
+    "checked_utc": "2026-12-16T11:53:56.412Z",
     "pr": 736,
     "head": "2126ddd5c55fb5946b9b1785c2e9ce254575cd13",
     "base": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
@@ -3918,10 +3950,18 @@
       "product/index.html": "38a4887b362b0e46aaa062a387075790180b021e",
       "scripts/check_hospital_fiscal_detail.py": "80613f4c4d84f4434cf2111e96d778ab6050a172"
     },
-    "status": "ISOLATED_DRAFT_QUALIFICATION_REQUIRED",
+    "status": "PASS_GENERAL_AND_GUARDED_PR_OFFLINE_FIXTURE_ONLY",
     "local_assertions": 34,
     "guarded_replay_failure_cause_proven": false,
     "public_admission_changed": false,
-    "azure_writes": 0
+    "azure_writes": 0,
+    "general_run": 49785160976,
+    "guarded_run": 49785161062,
+    "guarded_offline_job": 153378190023,
+    "pr_prepare_deploy_live": "SKIPPED",
+    "fiscal_fixture_widths": [
+      390,
+      1440
+    ]
   }
 }
