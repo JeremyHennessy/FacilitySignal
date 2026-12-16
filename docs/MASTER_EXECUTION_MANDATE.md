@@ -1,5 +1,7 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+**Exact candidate update (05:55 UTC):** [First restored attempt](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49730230135/job/153194337365) stopped at asset stamping before accessing the sealed runtime. The prior candidate HTML retained one old cache-stamp digit. Read-back of corrected head `7e820b0fa3ecf1c97dfb88e7d15917ae1fa67b65` exactly matches the local generated index and passed stamp verification; browser and general suites must run on this exact corrected commit. Existing main lock and public source boundaries are unchanged.
+
 ## 2026-12-16 05:54 UTC — Exact notice list context candidate; #730 acceptance remains active
 
 The exact current main remains `4ae654512628a9de83abd0a33dc0eb09696e1655` ([#730](https://github.com/JeremyHennessy/FacilitySignal/pull/730)). [Guarded release 49725946781](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49725946781) passed qualification and is still preparing the sealed allowlisted build. Exact general and exact-main browser runs passed. At this checkpoint ordinary Chrome still served `product.js?v=9e4fc7f920977657` from accepted #729. Do not advance main or describe #730 as accepted until the exact hosted asset, actual browser behavior and complete live receipts pass.
