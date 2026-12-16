@@ -2,7 +2,7 @@
 import argparse,csv,hashlib,json,os,subprocess,time
 import re
 from pathlib import Path
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -18,6 +18,26 @@ QD_WATER_CASES=(
 )
 WATER_APPENDIX_URL="https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_a_hospitals.pdf#page=402"
 WATER_MEMO_URL="https://www.cms.gov/medicare/provider-enrollment-and-certification/surveycertificationgeninfo/policy-and-memos-to-states-and-regions-items/survey-and-cert-letter-17-30-"
+
+
+def organization_regulatory_failed_requests(failures, base):
+    """Only emit pinned public asset paths and non-sensitive transport outcomes."""
+    root=urlsplit(urljoin(base, "../web/"))
+    result=[]
+    for row in failures:
+        url=urlsplit(row["path"])
+        if (url.scheme,url.netloc)!=(root.scheme,root.netloc) or not url.path.startswith(root.path):
+            continue
+        path=url.path[len(root.path):]
+        if not re.fullmatch(r"(?:cms-nursing-regulatory/(?:manifest\.json|shards/[A-Z]{2}-[0-7]\.json)|public-directory/nursing\.json)",path):
+            continue
+        status=row.get("status")
+        failure=row.get("failure")
+        if type(status) is int and 400<=status<=599:
+            result.append({"path":path,"status":status})
+        elif failure is not None:
+            result.append({"path":path,"failure":failure if isinstance(failure,str) and re.fullmatch(r"net::ERR_[A-Z0-9_]+",failure) else "request_failed"})
+    return result[-20:]
 
 
 def verify_woodhull_procurement(page,width,base,out):
@@ -2117,6 +2137,16 @@ try:
                 result=page.locator(", ".join(f"{selector}[data-ready={state}]" for state in ("true","empty","error")))
                 result.wait_for(state="visible",timeout=120000)
                 actual=result.get_attribute("data-ready")
+                if actual!=expected:
+                    observed=organization_regulatory_failed_requests(readiness_failures,BASE)
+                    print("ORGANIZATION_REGULATORY_READINESS_FAILURE",json.dumps({
+                        "width":width, "expected":expected, "observed":actual,
+                        "public_request_failures":observed,
+                    },sort_keys=True),flush=True)
+                    try:
+                        result.screenshot(path=str(OUT/f"{width}-organization-regulatory-readiness-failure.png"),animations="disabled",timeout=5000)
+                    except Exception:
+                        print("ORGANIZATION_REGULATORY_SCREENSHOT_UNAVAILABLE",flush=True)
                 assert actual==expected, f"Organization regulatory report expected {expected}, got {actual}: {result.inner_text()[:400]}"
                 assert result.evaluate("(section) => Array.from(section.childNodes).every(n => n.nodeType !== Node.TEXT_NODE || !n.textContent.trim())"), "Organization report contains stray text nodes"
                 return result
