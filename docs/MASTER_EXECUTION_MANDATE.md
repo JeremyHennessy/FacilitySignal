@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 01:23 UTC — Changed building-energy publisher clock reviewed without new admission
+
+The protected [exact comparison](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49680947702) restored count-only FS-190 verification. All 603 prior-scope rows were unchanged; no new customer or storage admission. The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) pins the original hold, diagnostic and exact replay. Keep the separate #726 exact-main lock until full hosted acceptance.
+
 ## 2026-12-16 00:54 UTC — Organization source links worked on live Chrome; full acceptance pending
 
 The #726 source-link export was exercised on ordinary production Chrome. A complete [live CSV and routing readback](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) matched all 168 Arizona links to sealed public evidence and restored page 2 from the exact provider family. Deployment succeeded, but full ordinary hosted browser/legacy evidence is pending. Preserve the release lock and source/financial holds.
