@@ -1,0 +1,378 @@
+{
+  "sources": [
+    "FS-094",
+    "FS-185",
+    "FS-186",
+    "FS-191",
+    "FS-192"
+  ],
+  "retain_previous": true,
+  "admit_raw": false,
+  "approved_file": {
+    "path": "web/nyc-property-refresh/evidence.json",
+    "origin": "verified-institutional-refresh",
+    "bytes": 5685061,
+    "sha256": "02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b"
+  },
+  "scope": "Same institutional sites, property keys, approved fields and exclusions as the previous limited factual edition. Only the five listed city datasets were refreshed. A sample date is not a result. Building records do not establish operator responsibility, a current violation, illness or demand.",
+  "delivery": {
+    "job": "deliver",
+    "linked_sha256": "02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b",
+    "new_objects": 3,
+    "origin_commit": "466d996c8a14a10dca15cc63261523b648a5993e",
+    "origin_run": "bootstrap-49907920629-1",
+    "policy": "7f133486568c02b9cff25ce98e0ec77a6b3061282089c5fc1d633770aa9ad3c2",
+    "receipt_sha256": "a868a125dd3e798bdfcd7556f1a3e3a9e1f8bc74854c1c19faed2de416c1a199",
+    "source_sha256": "ba31bfacd915f8e3bfb8dd38a8b2e69ed33f9a45c6155e2571549d24fd25e23a",
+    "summary": {
+      "bytes": 5685061,
+      "census": {
+        "address_matches": 120,
+        "distribution": 18152,
+        "incidence": 650,
+        "institutional_operators": 112,
+        "properties": 225,
+        "properties_with_records": 224,
+        "records": {
+          "FS-094": 93,
+          "FS-095": 2492,
+          "FS-183": 290,
+          "FS-185": 577,
+          "FS-186": 1585,
+          "FS-188": 216,
+          "FS-189": 215,
+          "FS-190": 603,
+          "FS-191": 6356,
+          "FS-192": 7273,
+          "FS-193": 2344
+        },
+        "sites": 239,
+        "unique_parcels": 215,
+        "verified_building_lots": 216
+      },
+      "changes": {
+        "FS-094": {
+          "affected_keys": 4,
+          "current_rows": 93,
+          "currently_only": 16,
+          "epoch": 1797433222,
+          "fields": {
+            "changed_combinations_only": 0,
+            "changed_equal_size_groups": 6,
+            "changed_multirow_groups": 3,
+            "current_only_groups": 0,
+            "differing_groups_by_field": {
+              "sampledates": 6
+            },
+            "group_by": [
+              "building_and_lot",
+              "system_id"
+            ],
+            "missing_key_rows_after": 0,
+            "missing_key_rows_before": 0,
+            "previous_only_groups": 0,
+            "resized_groups": 0,
+            "scope": "Equal-size groups only. Counts can overlap across fields. No event or device matching.",
+            "shared_groups": 58
+          },
+          "previously_only": 16,
+          "prior_rows": 93,
+          "received": 170,
+          "unchanged": 77
+        },
+        "FS-185": {
+          "affected_keys": 2,
+          "current_rows": 577,
+          "currently_only": 1,
+          "epoch": 1797384691,
+          "fields": {
+            "changed_fields": {
+              "status": 1
+            },
+            "changed_rows": 1,
+            "matched_keys": 577,
+            "missing_keys": 1,
+            "new_keys": 0,
+            "retained_fields_sha256": "b33f5a5fb71f802aacf5885e91a1d0e85f3d91080ed5b41ee0150f8bf0277f81"
+          },
+          "previously_only": 2,
+          "prior_rows": 578,
+          "received": 643,
+          "unchanged": 576
+        },
+        "FS-186": {
+          "affected_keys": 2,
+          "current_rows": 1585,
+          "currently_only": 3,
+          "epoch": 1797370465,
+          "fields": {
+            "changed_combinations_only": 0,
+            "changed_equal_size_groups": 2,
+            "changed_multirow_groups": 2,
+            "current_only_groups": 0,
+            "differing_groups_by_field": {
+              "periodic_latest_inspection": 2,
+              "periodic_report_year": 2
+            },
+            "group_by": [
+              "building_and_lot"
+            ],
+            "missing_key_rows_after": 0,
+            "missing_key_rows_before": 0,
+            "previous_only_groups": 0,
+            "resized_groups": 0,
+            "scope": "Equal-size groups only. Counts can overlap across fields. No event or device matching.",
+            "shared_groups": 210
+          },
+          "previously_only": 3,
+          "prior_rows": 1585,
+          "received": 1597,
+          "unchanged": 1582
+        },
+        "FS-191": {
+          "affected_keys": 3,
+          "current_rows": 6356,
+          "currently_only": 4,
+          "epoch": 1797454764,
+          "fields": {
+            "changed_combinations_only": 0,
+            "changed_equal_size_groups": 0,
+            "changed_multirow_groups": 0,
+            "current_only_groups": 0,
+            "differing_groups_by_field": {},
+            "group_by": [
+              "building_and_lot"
+            ],
+            "missing_key_rows_after": 0,
+            "missing_key_rows_before": 0,
+            "previous_only_groups": 0,
+            "resized_groups": 3,
+            "scope": "Equal-size groups only. Counts can overlap across fields. No event or device matching.",
+            "shared_groups": 174
+          },
+          "previously_only": 0,
+          "prior_rows": 6352,
+          "received": 6453,
+          "unchanged": 6352
+        },
+        "FS-192": {
+          "affected_keys": 20,
+          "current_rows": 7273,
+          "currently_only": 42,
+          "epoch": 1797450896,
+          "fields": {
+            "changed_combinations_only": 0,
+            "changed_equal_size_groups": 30,
+            "changed_multirow_groups": 0,
+            "current_only_groups": 11,
+            "differing_groups_by_field": {
+              "expired_date": 26,
+              "permit_status": 4
+            },
+            "group_by": [
+              "building_and_lot",
+              "job_filing_number",
+              "sequence_number"
+            ],
+            "missing_key_rows_after": 0,
+            "missing_key_rows_before": 0,
+            "previous_only_groups": 0,
+            "resized_groups": 0,
+            "scope": "Equal-size groups only. Counts can overlap across fields. No event or device matching.",
+            "shared_groups": 5934
+          },
+          "previously_only": 30,
+          "prior_rows": 7261,
+          "received": 8111,
+          "unchanged": 7231
+        }
+      },
+      "parent": "2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc",
+      "public_rows": 0,
+      "public_serving": false
+    },
+    "verification_commit": "466d996c8a14a10dca15cc63261523b648a5993e",
+    "verification_run": "bootstrap-49907920629-1",
+    "verified": true
+  },
+  "readback": {
+    "job": "readback",
+    "linked_sha256": "02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b",
+    "new_objects": 0,
+    "origin_commit": "466d996c8a14a10dca15cc63261523b648a5993e",
+    "origin_run": "bootstrap-49907920629-1",
+    "policy": "7f133486568c02b9cff25ce98e0ec77a6b3061282089c5fc1d633770aa9ad3c2",
+    "receipt_sha256": "a868a125dd3e798bdfcd7556f1a3e3a9e1f8bc74854c1c19faed2de416c1a199",
+    "source_sha256": "ba31bfacd915f8e3bfb8dd38a8b2e69ed33f9a45c6155e2571549d24fd25e23a",
+    "summary": {
+      "bytes": 5685061,
+      "census": {
+        "address_matches": 120,
+        "distribution": 18152,
+        "incidence": 650,
+        "institutional_operators": 112,
+        "properties": 225,
+        "properties_with_records": 224,
+        "records": {
+          "FS-094": 93,
+          "FS-095": 2492,
+          "FS-183": 290,
+          "FS-185": 577,
+          "FS-186": 1585,
+          "FS-188": 216,
+          "FS-189": 215,
+          "FS-190": 603,
+          "FS-191": 6356,
+          "FS-192": 7273,
+          "FS-193": 2344
+        },
+        "sites": 239,
+        "unique_parcels": 215,
+        "verified_building_lots": 216
+      },
+      "changes": {
+        "FS-094": {
+          "affected_keys": 4,
+          "current_rows": 93,
+          "currently_only": 16,
+          "epoch": 1797433222,
+          "fields": {
+            "changed_combinations_only": 0,
+            "changed_equal_size_groups": 6,
+            "changed_multirow_groups": 3,
+            "current_only_groups": 0,
+            "differing_groups_by_field": {
+              "sampledates": 6
+            },
+            "group_by": [
+              "building_and_lot",
+              "system_id"
+            ],
+            "missing_key_rows_after": 0,
+            "missing_key_rows_before": 0,
+            "previous_only_groups": 0,
+            "resized_groups": 0,
+            "scope": "Equal-size groups only. Counts can overlap across fields. No event or device matching.",
+            "shared_groups": 58
+          },
+          "previously_only": 16,
+          "prior_rows": 93,
+          "received": 170,
+          "unchanged": 77
+        },
+        "FS-185": {
+          "affected_keys": 2,
+          "current_rows": 577,
+          "currently_only": 1,
+          "epoch": 1797384691,
+          "fields": {
+            "changed_fields": {
+              "status": 1
+            },
+            "changed_rows": 1,
+            "matched_keys": 577,
+            "missing_keys": 1,
+            "new_keys": 0,
+            "retained_fields_sha256": "b33f5a5fb71f802aacf5885e91a1d0e85f3d91080ed5b41ee0150f8bf0277f81"
+          },
+          "previously_only": 2,
+          "prior_rows": 578,
+          "received": 643,
+          "unchanged": 576
+        },
+        "FS-186": {
+          "affected_keys": 2,
+          "current_rows": 1585,
+          "currently_only": 3,
+          "epoch": 1797370465,
+          "fields": {
+            "changed_combinations_only": 0,
+            "changed_equal_size_groups": 2,
+            "changed_multirow_groups": 2,
+            "current_only_groups": 0,
+            "differing_groups_by_field": {
+              "periodic_latest_inspection": 2,
+              "periodic_report_year": 2
+            },
+            "group_by": [
+              "building_and_lot"
+            ],
+            "missing_key_rows_after": 0,
+            "missing_key_rows_before": 0,
+            "previous_only_groups": 0,
+            "resized_groups": 0,
+            "scope": "Equal-size groups only. Counts can overlap across fields. No event or device matching.",
+            "shared_groups": 210
+          },
+          "previously_only": 3,
+          "prior_rows": 1585,
+          "received": 1597,
+          "unchanged": 1582
+        },
+        "FS-191": {
+          "affected_keys": 3,
+          "current_rows": 6356,
+          "currently_only": 4,
+          "epoch": 1797454764,
+          "fields": {
+            "changed_combinations_only": 0,
+            "changed_equal_size_groups": 0,
+            "changed_multirow_groups": 0,
+            "current_only_groups": 0,
+            "differing_groups_by_field": {},
+            "group_by": [
+              "building_and_lot"
+            ],
+            "missing_key_rows_after": 0,
+            "missing_key_rows_before": 0,
+            "previous_only_groups": 0,
+            "resized_groups": 3,
+            "scope": "Equal-size groups only. Counts can overlap across fields. No event or device matching.",
+            "shared_groups": 174
+          },
+          "previously_only": 0,
+          "prior_rows": 6352,
+          "received": 6453,
+          "unchanged": 6352
+        },
+        "FS-192": {
+          "affected_keys": 20,
+          "current_rows": 7273,
+          "currently_only": 42,
+          "epoch": 1797450896,
+          "fields": {
+            "changed_combinations_only": 0,
+            "changed_equal_size_groups": 30,
+            "changed_multirow_groups": 0,
+            "current_only_groups": 11,
+            "differing_groups_by_field": {
+              "expired_date": 26,
+              "permit_status": 4
+            },
+            "group_by": [
+              "building_and_lot",
+              "job_filing_number",
+              "sequence_number"
+            ],
+            "missing_key_rows_after": 0,
+            "missing_key_rows_before": 0,
+            "previous_only_groups": 0,
+            "resized_groups": 0,
+            "scope": "Equal-size groups only. Counts can overlap across fields. No event or device matching.",
+            "shared_groups": 5934
+          },
+          "previously_only": 30,
+          "prior_rows": 7261,
+          "received": 8111,
+          "unchanged": 7231
+        }
+      },
+      "parent": "2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc",
+      "public_rows": 0,
+      "public_serving": false
+    },
+    "verification_commit": "466d996c8a14a10dca15cc63261523b648a5993e",
+    "verification_run": "bootstrap-49907920629-1",
+    "verified": true
+  }
+}
