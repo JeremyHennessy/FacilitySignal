@@ -4394,7 +4394,38 @@
     "guarded_pr_run": 49876868576,
     "full_composite_acceptance": false,
     "production_changed": false,
-    "source_admission_changed": false
+    "source_admission_changed": false,
+    "deployed_scoped_acceptance": {
+      "as_of": "2026-12-16T20:23:13.891Z",
+      "sha": "edff4ec05a8e6169b0215c3578dec968fc81a1c2",
+      "run": 49879772485,
+      "prepare_job": 153755594152,
+      "deploy_job": 153755594185,
+      "actual_full_live_job": 153755592467,
+      "status": "DEPLOYED_SCOPED_CHROME_CONFIRMED_FULL_LIVE_PENDING",
+      "pages_artifact": 17043421218,
+      "zip_sha256": "79aeabf076aaefa1caece3afd280026bc3804680e85e0d44daf78bdf692930c1",
+      "tar_sha256": "72555b6810f588cd666a1bc48c323859c5f2adebd5e81a5406287a70b56239d6",
+      "product_js": "df29d25dcc6285a2ce17d8e0905a5dc3b08c08a09a8777be4132f9d80e0e4cfd",
+      "independent_hosted_examples": {
+        "dialysis": {
+          "visible_rows": 25,
+          "source_period": "Q3 2026"
+        },
+        "maryland_asc": {
+          "records": 289,
+          "source_ordinal": 39,
+          "fields": 46,
+          "facility_dossier_links": 0
+        }
+      },
+      "previous_partial_live_artifact": {
+        "id": 17043086277,
+        "sha256": "e2a6d64d547fd3cf77c9e1b156518bd1e584768199467db9b1ed359e0bb8d698",
+        "scope": "partial hosted capture; not whole-product acceptance; cause unclassified"
+      },
+      "full_acceptance": false
+    }
   },
   "psychiatric_catalog_round_trip_20261216": {
     "pr": 746,
@@ -4409,12 +4440,12 @@
     },
     "candidate_asset_sha256": "b2f0698648ef9c966b92c216d2cd10169f52eb78483df41f664e4d08a3003a76",
     "scoped_fixture": "passed",
-    "actual_candidate_browser": "pending",
+    "actual_candidate_browser": "passed_sealed_public_runtime_not_deployed",
     "public_admission_changed": false,
     "production_changed": false,
     "active_release_lock_run": 49879772485,
     "browser_candidate": {
-      "as_of": "2026-12-16T19:53:44.722Z",
+      "as_of": "2026-12-16T20:23:13.891Z",
       "sha": "e9018b00462f12c9c9f9d7abc851c64d40537230",
       "public_runtime_run": 49681155426,
       "public_baseline_artifact": 16949111496,
@@ -4426,8 +4457,27 @@
       },
       "read_only_browser_run": 49889881399,
       "standard_ci_run": 49889881366,
-      "status": "running_not_accepted",
-      "release_gate_changed": false
+      "status": "passed_sealed_public_runtime_not_deployed",
+      "release_gate_changed": false,
+      "job": 153747711828,
+      "browser_artifact": 17042755993,
+      "artifact_sha256": "0bdee6c051fbb063973efaa08f84ae50aadadefacea47749221277ed77048cf6",
+      "report_sha256": "becff153453ea2334c305c4cf47db1331f56cf476c9b9670776718ebee4a7045",
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "captures": 14,
+      "visual_widths": [
+        390,
+        1440
+      ],
+      "standard_ci": "passed"
     }
   }
 }
