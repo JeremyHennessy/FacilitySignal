@@ -3784,8 +3784,8 @@
     "prior_accepted": "edb386870110d6a1005e59b00e1a3d061cc903ef",
     "qualified_restored_run": 49748543824,
     "qualified_canonical_run": 49748543756,
-    "checked_at_utc": "2026-12-16T10:24:40.464Z",
-    "status": "DEPLOYED_CASE_VERIFIED_HOSTED_BROWSER_FAILURES_HOLD_EXACT_MAIN",
+    "checked_at_utc": "2026-12-16T10:53:34.014Z",
+    "status": "DEPLOYED_CASE_AND_ORGANIZATION_SCOPED_VERIFIED_FULL_EXACT_MAIN_GATE_OPEN",
     "guarded_run": 49757658521,
     "live_job": 153311273774,
     "prepared_evidence_artifact": 16981538493,
@@ -3803,6 +3803,33 @@
       "provenance_passed": true,
       "independent_national_rows": 5435,
       "independent_missouri_rows": 119
+    },
+    "latest_incomplete_live": {
+      "job": 153343033482,
+      "at_utc": "2026-12-16T10:49:34Z",
+      "stage": "1440px national organization regulatory group 507",
+      "browser_setup": "PASS",
+      "live_provenance": "PASS",
+      "result": "FAIL_CLOSED_CAUSE_UNCLASSIFIED",
+      "artifact": 16988372225,
+      "artifact_sha256": "e083988259499679aff49f18704a8bd8c8e524d1dd51c9461a6d8344a7bf54e6"
+    },
+    "actual_ordinary_organization_recovery": {
+      "module": "6a1e9be2acf0c0aa",
+      "cms_group": 507,
+      "matching_members": 347,
+      "national_members": 347,
+      "inspection_date_rows": 3842,
+      "health_deficiency_rows": 10406,
+      "fire_emergency_rows": 3956,
+      "reported_scope": "all jurisdictions"
+    },
+    "live_job_only_replay": {
+      "job": 153358679638,
+      "status": "IN_PROGRESS",
+      "guarded_run": 49757658521,
+      "full_acceptance": false,
+      "new_pages_deploy_requested": false
     }
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
@@ -3831,6 +3858,20 @@
     "observed_pinned_public_http_status": 503,
     "local_assertions": 41,
     "scope": "Only the public Missouri Hospital General Information shard, identical pinned URL",
-    "checked_utc": "2026-12-16T10:24:40.464Z"
+    "checked_utc": "2026-12-16T10:53:34.014Z",
+    "standard_status": "PASS"
+  },
+  "organization_regulatory_failure_capture_20261216": {
+    "checked_utc": "2026-12-16T10:53:34.014Z",
+    "pr": 735,
+    "head": "9ce7db3406cbfbb87c188f54f5c00c58e157455d",
+    "base": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "test_git_blob": "f11f3bcc1d00d87a0a953336f7b077366c3bf917",
+    "test_sha256": "706b71698804ad1ccec68ebaad6d5944fe64f5c0e768f7e804ea3c5efe790448",
+    "state": "DRAFT_TEST_ONLY_NOT_DEPLOYED",
+    "local_checks": 17,
+    "acceptance_changed": false,
+    "new_public_fields": 0,
+    "azure_writes": 0
   }
 }
