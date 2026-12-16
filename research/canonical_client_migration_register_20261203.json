@@ -3675,5 +3675,33 @@
     "review": "city_site_provider_context_20261216",
     "run": 49725946781,
     "checked_at_utc": "2026-12-16T06:51:40.227Z"
+  },
+  "hpt_case_cmp_exact_evidence_candidate_20261216": {
+    "observed_at_utc": "2026-12-16T07:24:30.108Z",
+    "state": "DRAFT_BROWSER_QUALIFICATION_RUNNING",
+    "pr": 732,
+    "head": "2d4501822213e63191cd1030d206ef2342b62eb0",
+    "base": "edb386870110d6a1005e59b00e1a3d061cc903ef",
+    "exact_main_release_lock": 49738617511,
+    "publisher_requests": 0,
+    "public_fields_added": 0,
+    "confirmed_baseline": {
+      "jurisdiction": "AL",
+      "case": "1388",
+      "action_rows": 4,
+      "exact_action": 5767,
+      "exact_notice": "22.1",
+      "qualified_action_date": "2025-02-27",
+      "release": "4ae654512628a9de83abd0a33dc0eb09696e1655"
+    },
+    "checks": {
+      "exact_join_and_refusal": 153,
+      "local_syntax_and_asset_stamp": "pass",
+      "general": 49743387360,
+      "restored_browser": 49743387465,
+      "canonical_browser": 49743387376
+    },
+    "acceptance": "Exact retained action, reference and edition around one case; same-source CSV; unlinked and temporarily unavailable states; desktop/mobile and guarded hosted verification",
+    "live": false
   }
 }
