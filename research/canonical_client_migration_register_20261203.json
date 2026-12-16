@@ -3695,9 +3695,9 @@
   },
   "hpt_case_cmp_exact_evidence_candidate_20261216": {
     "observed_at_utc": "2026-12-16T07:24:30.108Z",
-    "state": "DRAFT_BROWSER_QUALIFICATION_RUNNING",
+    "state": "MOBILE_PRIMARY_LINK_CORRECTED_EXACT_CHECKS_PENDING",
     "pr": 732,
-    "head": "2d4501822213e63191cd1030d206ef2342b62eb0",
+    "head": "9fb1cf895d4e95f9fc69515927945bb54344d50d",
     "base": "edb386870110d6a1005e59b00e1a3d061cc903ef",
     "exact_main_release_lock": 49738617511,
     "publisher_requests": 0,
@@ -3712,12 +3712,9 @@
       "release": "4ae654512628a9de83abd0a33dc0eb09696e1655"
     },
     "checks": {
-      "exact_join_and_refusal": 153,
       "local_syntax_and_asset_stamp": "pass",
-      "general": 49743387360,
-      "restored_browser": 49743387465,
-      "canonical_browser": 49743387376,
-      "general_result": "success"
+      "previous_join_algorithm_unchanged": true,
+      "requires_390px_without_horizontal_scroll": true
     },
     "acceptance": "Exact retained action, reference and edition around one case; same-source CSV; unlinked and temporarily unavailable states; desktop/mobile and guarded hosted verification",
     "live": false,
@@ -3750,6 +3747,29 @@
         "independent_name_date_rebuild_mismatches": 0,
         "pinned_app_pointer_exactness": 17
       }
+    },
+    "preceding_exact_rendered_evidence": {
+      "head": "2d4501822213e63191cd1030d206ef2342b62eb0",
+      "restored_run": 49743387465,
+      "restored_artifact": 16975980148,
+      "artifact_sha256": "1af1bb5cf68b6fc1afa0d7a01f7c2a47d478df475ec55bcee421a58837aefc08",
+      "receipt_sha256": "638e66ae4602c794c2131f994e1974c5d44bd9ef8b5b98a20fa93ad06459d719",
+      "report_sha256": "26d97766222e91029df76a87c3c7d8ca6a96e72f2486a2e91ba034bbc8086fb1",
+      "checks": {
+        "exact_join_and_refusal": 153,
+        "local_syntax_and_asset_stamp": "pass",
+        "general": 49743387360,
+        "restored_browser": 49743387465,
+        "canonical_browser": 49743387376,
+        "general_result": "success"
+      },
+      "viewed_widths": [
+        390,
+        1440
+      ],
+      "layout_cases": 3785,
+      "regulatory_cases": 91,
+      "confirmed_mobile_friction": "At 390px the primary exact notice link is off-screen to the right before horizontal table scrolling."
     }
   }
 }
