@@ -1,5 +1,7 @@
 # FacilitySignal — rolling client intelligence execution status
 
+**Restored #731 qualification:** [Exact browser job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49730390103) passed at all seven widths. Independently rehashed downloaded artifact `16969935232` to `af1b1558762a660565ca8fd10948304070244c3657a405fd2e8ebf5fcec40e6f`; report and all seven filter-return frames matched the receipt. I inspected the 390px and 1440px one-reference Hill Hospital return screens. The verified fixtures compare the one-row CSV against the original CMS projection and exercise Back, Forward, reload and duplicate-context refusal. The canonical candidate run is not yet complete and #730 still owns the release lock.
+
 ## 2026-12-16 06:24 UTC — NYC matched-site release deployed; full hosted acceptance remains in progress
 
 [#730](https://github.com/JeremyHennessy/FacilitySignal/pull/730), exact `4ae654512628a9de83abd0a33dc0eb09696e1655`: [guarded qualification, prepare and deploy](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49725946781) passed. Rehashed prepared evidence archive `16968058112` to `0090da9234f2a99960da648b1589ba04b9b67759bc1714952c036b3dcc3970c2`. Its release marker matches main and exact run; the seven-width prepared product (3,729 layout / 91 regulatory checks) and ordinary/UTM-warm water checks passed. Inspected prepared 390px and 1440px provider-scope screenshots matching restored hashes. Azure writes reported zero.

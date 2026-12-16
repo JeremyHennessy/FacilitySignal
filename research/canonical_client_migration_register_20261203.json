@@ -3572,7 +3572,7 @@
   },
   "cmp_notice_filter_context_candidate_20261216": {
     "observed_at_utc": "2026-12-16T05:54:42.223Z",
-    "state": "exact_general_tests_passed_browser_gates_running",
+    "state": "general_and_sealed_seven_width_checks_passed_canonical_pending",
     "pr": 731,
     "head": "7e820b0fa3ecf1c97dfb88e7d15917ae1fa67b65",
     "base": "4ae654512628a9de83abd0a33dc0eb09696e1655",
@@ -3604,6 +3604,29 @@
       "restored_run": 49730230135,
       "job": 153194337365,
       "result": "asset stamp check failed before restoring runtime; committed HTML retained one old cache-stamp digit"
+    },
+    "restored_evidence": {
+      "artifact": 16969935232,
+      "sha256": "af1b1558762a660565ca8fd10948304070244c3657a405fd2e8ebf5fcec40e6f",
+      "receipt_sha256": "eed1fbfb378ca240a8ad150cb5a46589e9233829ed1f5c2068aa3964b33d29c4",
+      "browser_report_sha256": "d686bf3a403fee1ce49cbd0738578c9f9cbdb57b1d3181c76202fed9a9e30b7e",
+      "layout_checks": 3750,
+      "regulatory_checks": 91,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "inspected_widths": [
+        390,
+        1440
+      ],
+      "public_runtime_files_unchanged": 3780,
+      "verified_expected_export_rows": 1
     }
   }
 }
