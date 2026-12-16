@@ -3361,16 +3361,37 @@ function hptActionResultNotice(count,total,exactRow=null){
  const raw=String(exactRow[8]??""),status=fiscalDate(exactRow[10])?"Qualified action date: "+exactRow[10]:raw.trim()?"No qualified action date. Reported: "+raw:"No qualified action date. Source date not reported.";
  return add(notice,node("br"),node("strong",null,"CMS action row "+exactRow[0]+" · "+exactRow[7]),node("br"),node("span",null,status))
 }
+function hptListFilters(params){
+ const text=name=>typeof params[name]==="string"?params[name]:"";
+ const rawPage=text("page");
+ return {
+  action:Object.hasOwn(hptActions,text("action"))?text("action"):"all",
+  q:text("q").trim().slice(0,100),
+  date:Object.hasOwn(hptDates,text("date"))?text("date"):"all",
+  page:/^[1-9]\d{0,3}$/.test(rawPage)?Number(rawPage):1
+ }
+}
+function hptListPath(state,caseId,{action,q,date,page}){
+ return route("hpt-enforcement",{state,case:caseId,action:action==="all"?"":action,q,date:date==="all"?"":date,page:page>1?page:""})
+}
 function renderHptRows(sec,rows,m,state,source=null,ambiguous=0,initial={}){
  const heading=node("h2",null,hptTitle),cases=new Set(rows.map(x=>x[2]));
- const filters=add(node("form","filterbar"),field("Action type","hpt_action",initial.action||"all",[["all","All historical actions"],...Object.keys(hptActions).map(k=>[k,k])]),field("Case ID, hospital, address or city","hpt_q",initial.q||""),field("Date interpretation","hpt_date","all",[["all","All date states"],["ambiguous","Ambiguous date"],["both_same","Both interpretations agree"],["mdy_only","Only month/day/year valid"]]),node("button",null,"Apply enforcement filters"));
+ const filters=add(node("form","filterbar"),field("Action type","hpt_action",initial.action||"all",[["all","All historical actions"],...Object.keys(hptActions).map(k=>[k,k])]),field("Case ID, hospital, address or city","hpt_q",initial.q||""),field("Date interpretation","hpt_date",initial.date||"all",[["all","All date states"],["ambiguous","Ambiguous date"],["both_same","Both interpretations agree"],["mdy_only","Only month/day/year valid"]]),node("button",null,"Apply enforcement filters"));
  const results=node("div","panel");results.id="hpt-enforcement-results";results.setAttribute("aria-live","polite");
- let action=initial.action||"all",q=(initial.q||"").trim().toLocaleLowerCase("en-US"),date="all",page=1;
+ let action=initial.action||"all",q=initial.q||"",date=initial.date||"all",page=initial.page||1;
+ function saveListHistory(){
+  if(!initial.list)return;
+  const next=hptListPath(state,initial.list.caseId,{action,q,date,page});
+  // Keep applied list controls in the URL, without reloading the verified shard.
+  // Back/Forward still emit hashchange and reconstruct the matching list.
+  if(next!==location.hash)history.pushState(history.state,"",next)
+ }
  function draw(){
-  const matches=rows.filter(r=>(action==="all"||r[9]===action)&&(date==="all"||r[11]===date)&&(!q||r.slice(2,10).some(x=>hptDisplayName(x).toLocaleLowerCase("en-US").includes(q))));
+  const needle=q.toLocaleLowerCase("en-US");
+  const matches=rows.filter(r=>(action==="all"||r[9]===action)&&(date==="all"||r[11]===date)&&(!needle||r.slice(2,10).some(x=>hptDisplayName(x).toLocaleLowerCase("en-US").includes(needle))));
   const pages=Math.max(1,Math.ceil(matches.length/25));page=Math.min(Math.max(1,page),pages);
   const out=button("Export matching enforcement actions",()=>csv("facilitysignal-hpt-"+state+".csv",[["source_id","source_sha256","publisher_version",...hptFields],...matches.map(r=>["FS-169",hptSource,m.source.publisher_version,...r.slice(0,13),JSON.stringify(r[13])])]),"secondary");out.disabled=!matches.length;
-  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
+  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;saveListHistory();draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;saveListHistory();draw()},"secondary"));
   const labels=["Source row","Case ID","Reported hospital","Reported address","City","State","Historical action","Raw action date","Qualified date","Date interpretation","Directory association"];
   const values=matches.slice((page-1)*25,page*25).map(r=>{
    const actionLink=link(String(r[0]),hptExactActionHref(r));actionLink.setAttribute("aria-label","Open CMS action row "+r[0]);
@@ -3379,7 +3400,7 @@ function renderHptRows(sec,rows,m,state,source=null,ambiguous=0,initial={}){
   });
   results.replaceChildren(initial.exactAction?hptActionResultNotice(matches.length,rows.length,matches[0]??null):node("p","notice",n(matches.length)+" matching historical action rows of "+n(rows.length)+"."),add(controls(),out),matches.length?table(labels,values):node("p","notice","No historical action rows match this filter; not evidence of compliance."),pager)
  }
- filters.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(filters);action=v.get("hpt_action");date=v.get("hpt_date");q=String(v.get("hpt_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
+ filters.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(filters);action=v.get("hpt_action");date=v.get("hpt_date");q=String(v.get("hpt_q")||"").trim().slice(0,100);page=1;saveListHistory();draw()});
  const overview=facts([["Reported jurisdiction",state],["Historical action observations",n(rows.length)],["Distinct investigation case IDs",n(cases.size)],["Civil monetary penalty notice rows",n(rows.filter(x=>x[9]==="CMP Notice").length)],["Ambiguous date rows",n(rows.filter(x=>x[11]==="ambiguous").length)],...(source?[["Unresolved multi-candidate rows excluded from dossier",n(ambiguous)]]:[])]);
  sec.replaceChildren(heading,hptNotice(),overview);
  if(source){sec.append(node("p","small","Only rows with one exact directory candidate matching this provider are included. Other candidate actions remain source-native."),link("Search all jurisdiction enforcement actions",route("hpt-enforcement",{state}),"button secondary"))}
@@ -3412,7 +3433,7 @@ async function hptResearch(p,signal,epoch){
    void appendExactCmpReturn(sec,found,signal,epoch);
   }else{
    const scoped=caseId?rows.filter(r=>r[2]===caseId):rows;
-   renderHptRows(sec,scoped,m,state);
+   renderHptRows(sec,scoped,m,state,null,0,{...hptListFilters(p),list:{caseId}});
    if(caseId)void appendHptCaseCmpEvidence(sec,scoped,state,caseId,signal,epoch)
   }
  }catch(e){if(epoch!==serial||signal.aborted)return;hptUnavailable(sec)}
