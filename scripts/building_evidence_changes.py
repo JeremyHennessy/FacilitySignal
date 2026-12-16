@@ -116,10 +116,19 @@ def industrial_changes(previous,current):
                 retained_fields_sha256=hashlib.sha256(w.encode(sorted(current))).hexdigest())
 
 
+GROUP_FIELDS = {
+    'FS-094': ['system_id'], 'FS-095': ['system_id'],
+    'FS-183': ['activity_type', 'activity_year'], 'FS-186': [],
+    'FS-188': [], 'FS-189': [], 'FS-190': ['property_id', 'report_year'],
+    'FS-191': [], 'FS-192': ['job_filing_number', 'sequence_number'],
+    'FS-193': ['job_filing_number'],
+}
+
+
 def field_differences(source, previous, current):
     """Only compare field distributions for unchanged group sizes. Do not pair individual events."""
-    keys = {'FS-094': ['system_id'], 'FS-191': [], 'FS-192': ['job_filing_number','sequence_number']}[source]
-    fields = list((projection if source=='FS-094' else history).HEADERS[source])
+    keys = GROUP_FIELDS[source]
+    fields = list((projection if source in CITY_RECORDS else history).HEADERS[source])
     require(fields[:len(keys)] == keys, 'comparison columns')
 
     def groups(rows):
@@ -150,7 +159,7 @@ def field_differences(source, previous, current):
                      if Counter(row[i] for row in left)!=Counter(row[i] for row in right)]
         changed.update(differing)
         association_only += int(not differing)
-    return dict(group_by=['building_and_lot',*keys], shared_groups=len(shared), resized_groups=resized,
+    return dict(group_by=['tax_lot' if source=='FS-189' else 'building_and_lot',*keys], shared_groups=len(shared), resized_groups=resized,
                 previous_only_groups=len(old.keys()-shared), current_only_groups=len(new.keys()-shared),
                 missing_key_rows_before=old_held, missing_key_rows_after=new_held,
                 changed_equal_size_groups=affected, changed_multirow_groups=repeated,
@@ -184,7 +193,7 @@ def city_status(source,definition,doc):
         if source=='FS-185':
             previous,current=list(previous),list(current)
             result['request_changes']=industrial_changes(previous,current)
-        if source in ('FS-094','FS-191','FS-192'):
+        if source in GROUP_FIELDS:
             previous,current=list(previous),list(current)
             result['group_review']=field_differences(source,previous,current)
         result['row_changes']=compare(previous,current)
