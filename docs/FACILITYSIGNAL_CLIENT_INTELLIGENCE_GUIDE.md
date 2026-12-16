@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-16 01:54 UTC — Exact building source-row export drafted
+
+The existing [#711](https://github.com/JeremyHennessy/FacilitySignal/pull/711) already integrated #706, #707 and #710. Ordinary Chrome on accepted #726 confirmed the Amsterdam Nursing Home search retains its cooling-tower registration filter, and both exact row exports (registration and inspection) reopened with the correct publisher catalogue links. Independently matched **all fields** in both live CSVs to the accepted sealed evidence. Do not reapply the three stacked drafts.
+
+The genuinely unfinished spreadsheet workflow is now [draft #728](https://github.com/JeremyHennessy/FacilitySignal/pull/728) at `474b011b1b5d5e848611eb98a23cef30cc2a837a`: export a separate index of exact edition-bound links from the existing building evidence panel. Preserves the original CSV and source semantics. Node and Python syntax plus the exact-archive regression verified **25,069 links across 1,856 city-site/evidence-family scopes** and eight synthetic refusal cases. [Exact checkout](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49696816158) and [standard CI](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49696816243) began on the draft. Require exact greenfield and restored product/browser qualification (download/open/back, all seven widths and ordinary/UTM) before any integration. New source calls, admission, Azure writes and deployment: none. Production remains the accepted #726. #718 stays superseded for the released organization journey; #716 remains separate.
+
 ## 2026-12-16 01:51 UTC — Organization source-link export fully accepted on production
 
 The [exact guarded release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49681155426) for [#726](https://github.com/JeremyHennessy/FacilitySignal/pull/726), `ccaf141538cb5c71936eadf1b250f9700f07f07a`, passed qualify, restore/prepare, deploy and [ordinary hosted acceptance](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49681155426/job/153051773580). Actual product HTML and JS hashes match the sealed release on the ordinary and UTM warm-entry checks. The #726 exact-main lock is closed. No new source admission, provider requests or Azure writes.
