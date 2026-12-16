@@ -3786,5 +3786,16 @@
     "qualified_canonical_run": 49748543756,
     "checked_at_utc": "2026-12-16T08:52:40.324Z",
     "status": "MERGED_GUARDED_HOSTED_ACCEPTANCE_PENDING"
+  },
+  "hpt_enforcement_applied_filter_history_candidate_20261216": {
+    "pr": 733,
+    "head": "ba96a5a17e0fceb8451b89f3e64f5616bfd492bb",
+    "base_main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "reproduced_live_module": "0a81e7baa23033ae",
+    "example": "AL case 1388, existing action 5767; one result reset to four after Back",
+    "local_checks": 28,
+    "publisher_changed": false,
+    "status": "DRAFT_LOCAL_PASS_EXACT_CHECKOUT_AND_RESTORED_BROWSER_PENDING",
+    "checked_utc": "2026-12-16T09:26:10.331Z"
   }
 }

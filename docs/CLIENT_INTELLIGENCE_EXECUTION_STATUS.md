@@ -1,5 +1,13 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-16 09:26 UTC pass — Restore the exact hospital enforcement search on Back
+
+Ordinary live Chrome: Alabama investigation 1388, “Hill Hospital” and CMP Notice returned one action. Opening exact row 5767 and pressing Back reset both filters and returned all four actions. Accepted app asset `0a81e7baa23033ae`; this reproduces a list-history defect, not a source problem.
+
+[Draft #733](https://github.com/JeremyHennessy/FacilitySignal/pull/733) exact `ba96a5a17e0fceb8451b89f3e64f5616bfd492bb` preserves applied action type, search, date interpretation and page in the HPT list URL. It passed 28 local route/render/history/export assertions, JavaScript and Python syntax, exact stamp, and read-only workflow checks. The actual seven-width browser regression checks the unchanged exact action link, Back/Forward/reload, preserved case-wide CMP references and the exact one-row export. Exact checkout and restored browser acceptance are pending. No source, CSV schema, dossier or publication policy changed.
+
+On the prior [#732 exact-main guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521), restored browser preparation is still running; guarded qualification and standard main checks passed. Keep main `3cbdacd21473f71364bff0edfb5ca0873ed6e5a7` locked and #731 as last accepted until hosted proof. #733 remains draft until both predecessor and candidate are independently accepted.
+
 ## 2026-12-16 08:50 UTC pass — Exact CMS case notice links promoted
 
 [#732](https://github.com/JeremyHennessy/FacilitySignal/pull/732) exact candidate `9fb1cf895d4e95f9fc69515927945bb54344d50d` passed [general checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49748543803), the [sealed restored candidate](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49748543824) and [canonical checkout browser](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49748543756). The linked HPT investigation, unlinked states and corrupted-edition refusal were scoped without new ingestion. The visible mobile Notice 22.1 link preserves its full accessible name and does not require horizontal scrolling. Visually inspected 390 and 1440px; both restored and checkout frames matched by exact hash.
