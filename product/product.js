@@ -48,7 +48,7 @@ const namedTable=(id,label,headers,rows)=>{const t=table(headers,rows);t.id=id;t
 function controls(){return node("div","toolbar")}
 function srcOpts(){return [["","All categories"],...keys.map(k=>[k,sourceLabel(k)])]}
 function stateOpts(){return [["","All jurisdictions"],...baseline.manifest.jurisdictions.map(s=>[s,s])]}
-async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);let r=await fetch(url,reload?{signal,cache:"reload"}:{signal});if(r.status===503&&/^(?:cms-hospital-remaining-structured\/shards\/remaining-(?:spending-claim|psi-precision)-(?:matched|unmatched)-[A-Z]{2}|cms-hospital-remaining-vha\/shards\/remaining-vha-timely-vha-unlinked-[A-Z]{2}|cms-qcor-extension\/shards\/FS-032-(?:[0-2][0-9]|3[01]))\.json$/.test(path)&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload"})}need(r.ok,"Source unavailable");const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
+async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);let r=await fetch(url,reload?{signal,cache:"reload"}:{signal});if(r.status===503&&/^(?:cms-hospital-remaining-structured\/shards\/remaining-(?:spending-claim|psi-precision)-(?:matched|unmatched)-[A-Z]{2}|cms-hospital-remaining-vha\/shards\/remaining-vha-timely-vha-unlinked-[A-Z]{2}|cms-qcor-extension\/shards\/FS-032-(?:[0-2][0-9]|3[01]))\.json$/.test(path)&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload"})}if(!r.ok)throw Object.assign(new Error("Source unavailable"),{status:r.status,sourcePath:path});const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
 async function start(signal){const [manifest,market,boundaries]=await Promise.all(["public-directory/manifest.json","market-summary.json","market-boundaries.json"].map(p=>exact(p,pins[p],signal)));need(manifest.provider_rows===48004&&market.provider_rows===manifest.provider_rows&&manifest.citation_source_rows===619069&&manifest.jurisdictions.length===56&&market.public_manifest_sha256===pins["public-directory/manifest.json"],"National source scope mismatch");for(const k of keys){const p=sourcePins[k],m=market.sources[k];need(m.release===p[1]&&m.rows===p[2]&&m.sha256===p[3]&&manifest.sources[k].published_records===p[2]&&Object.values(market.regions).reduce((a,r)=>a+r[k],0)===p[2],"Category source scope mismatch")}need(Object.keys(market.regions).length===56&&boundaries.regions.length===56,"Geographic scope mismatch");return {manifest,market,boundaries}}
 async function directory(k,signal){need(Object.hasOwn(sourcePins,k),"Unknown provider category");const p=sourcePins[k],d=await exact("public-directory/"+k+".json",p[3],signal);need(d.source===k&&d.release===p[1]&&d.row_count===p[2]&&d.records.length===p[2],"Directory edition mismatch");const result=d.records.map(r=>{need(/^[A-Z0-9]{6}$/.test(r.ccn)&&baseline.manifest.jurisdictions.includes(r.state)&&typeof r.name==="string","Invalid source identity");return {...r,source:k,release:p[1]}});need(new Set(result.map(key)).size===result.length,"Duplicate exact source keys");return result}
 function validSaved(r){return r&&Object.keys(r).sort().join("|")==="ccn|name|release|source|state"&&Object.hasOwn(sourcePins,r.source)&&baseline.manifest.jurisdictions.includes(r.state)&&/^[A-Z0-9]{6}$/.test(r.ccn)&&typeof r.name==="string"&&r.name.length>0&&r.name.length<=300&&/^\d{4}-\d{2}-\d{2}$/.test(r.release)}
@@ -902,16 +902,32 @@ function periodSurveyRows(record,report){
  return record.rows.filter(row=>fiscalDate(row[2])&&row[2]>=report.period_begin&&row[2]<=report.period_end)
 }
 async function appendHospitalPeriodSurveys(r,x,signal,epoch,back){
- const sec=panel("Hospital surveys during this fiscal period",
-  node("p","small","CMS QCOR Hospital 2567 records with the same CCN and state, dated "+x.period_begin+" to "+x.period_end+". The dates show timing only. They do not connect an expense to a finding or establish present compliance."));
+ const label="Hospital surveys during this fiscal period",heading=node("h2",null,label);
+ const context=node("p","small","CMS QCOR Hospital 2567 records with the same CCN and state, dated "+x.period_begin+" to "+x.period_end+". The dates show timing only. They do not connect an expense to a finding or establish present compliance.");
+ const status=node("p","loading","Checking retained survey evidence…");
+ status.setAttribute("role","status");
+ const sec=add(node("section","panel"),heading,context,status);sec.id="hospital-fiscal-survey-evidence";sec.dataset.ready="loading";app.append(sec);
  const all=link("Review full hospital survey history",route("hospital-regulatory",{state:r.state,ccn:r.ccn}),"button secondary");
- let source;
- try{source=await hospitalQcor(r.ccn,r.state,signal)}catch(e){signal.throwIfAborted()}
+ const allowed=new Set(["cms-qcor-hospital/manifest.json","cms-qcor-hospital/shards/"+nursingRegulatoryBucket(r.ccn,r.state)+".json"]);
+ let used=false;
+ async function load(reloadPath=""){
+ let source,issue;
+ try{source=await hospitalQcor(r.ccn,r.state,signal,reloadPath)}catch(e){issue=e}
  if(signal.aborted||epoch!==serial)return;
- app.append(sec);
  const rows=source&&periodSurveyRows(source.record,x);
+ sec.replaceChildren(heading,context);
  if(!rows?.length){
-  sec.append(node("p","notice",!source?"Survey evidence could not be verified.":rows===null?"The directory match is ambiguous. Review the survey source separately.":"No matching survey rows were found for these dates in the retained edition."),all);return
+  sec.dataset.ready=!source?"unavailable":rows===null?"ambiguous":"empty";
+  sec.append(node("p","notice",!source?"Survey evidence could not be verified.":rows===null?"The directory match is ambiguous. Review the survey source separately.":"No matching survey rows were found for these dates in the retained edition."),all);
+  if(!used&&issue?.status===503&&allowed.has(issue.sourcePath)){
+   sec.append(button("Retry fiscal-period survey evidence",async()=>{
+    if(used||signal.aborted||epoch!==serial)return;
+    used=true;sec.dataset.ready="loading";sec.replaceChildren(heading,context,status);
+    await load(issue.sourcePath);
+    if(!signal.aborted&&epoch===serial){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+   },"secondary"));
+  }
+  return
  }
  const {groups,ungrouped}=hospitalReportedSurveyGroups(rows);
  const href=(row,context)=>route("hospital-finding",{state:r.state,ccn:r.ccn,ordinal:row[0],fiscal_report:x.report_key,fiscal_return:context});
@@ -921,7 +937,9 @@ async function appendHospitalPeriodSurveys(r,x,signal,epoch,back){
   add(controls(),button("Export survey rows for this period CSV",()=>csv("facilitysignal-period-surveys-"+x.report_key+".csv",[
    ["ccn","state","report_key","period_begin","period_end","fiscal_cohort_sha256","survey_source","survey_source_sha256","source_capture",...hospitalQcorLabels,"facilitysignal_url","association"],
    ...rows.map(a=>[r.ccn,r.state,x.report_key,x.period_begin,x.period_end,historicalPins.hospital.payload,"FS-020",hospitalQcorSource,source.manifest.source.source_capture,...a,new URL(href(a),location.href).href,"Exact CCN, state and date overlap only"])
-  ]),"secondary"),all))
+  ]),"secondary"),all));sec.dataset.ready="true"
+ }
+ await load()
 }
 
 function hospitalCoordinate(i){
@@ -3014,15 +3032,15 @@ const hospitalQcorSource="0827c681005f3fe61b5e46f6448c3128456b5a7b25b0318738ab76
 const hospitalQcorCategories=["hospital","long-term-hospital","rehabilitation"];
 const hospitalQcorFields=["source_ordinal","survey_event_id","survey_date","survey_type","deficiency_tag","published_tag_description","tag_type","row_kind","reported_hospital_subtype","cms_region"];
 const hospitalQcorLabels=["Source row","Survey event ID","Survey date","Survey type","Tag","Published generic tag description","Tag type","Row kind","Reported subtype","CMS region"];
-async function hospitalQcor(ccn,state,signal){
+async function hospitalQcor(ccn,state,signal,reloadPath=""){
  need(/^[A-Z0-9]{6}$/.test(ccn)&&/^[A-Z]{2}$/.test(state),"Invalid QCOR source key");
- const root="cms-qcor-hospital/",m=await exact(root+"manifest.json",hospitalQcorPin,signal);
+ const root="cms-qcor-hospital/",m=await exact(root+"manifest.json",hospitalQcorPin,signal,20_000_000,reloadPath===root+"manifest.json");
  need(m.format_version===1&&m.source.source_id==="FS-020"&&m.source.source_sha256===hospitalQcorSource&&m.source.publisher_release===null&&m.source.source_capture==="2026-11-25T19:05:37.859410+00:00"&&JSON.stringify(m.source.fields)===JSON.stringify(hospitalQcorFields)&&m.summary.rows===284391&&m.summary.events===81025&&m.summary.source_ccn_state_keys===6952&&exactObjectKeys(m.directories,hospitalQcorCategories),"Hospital QCOR manifest mismatch");
  for(const s of hospitalQcorCategories){const x=m.directories[s];need(x.sha256===sourcePins[s][3]&&x.release===sourcePins[s][1]&&x.records===sourcePins[s][2],"Hospital QCOR directory pin mismatch")}
  const bucket=nursingRegulatoryBucket(ccn,state),pin=m.shards[bucket];
  if(!pin)return {record:null,manifest:m};
  need(Number.isSafeInteger(pin.bytes)&&pin.bytes>0&&pin.bytes<=16*1024*1024,"Hospital QCOR shard size invalid");
- const pack=await exact(root+"shards/"+bucket+".json",pin.sha256,signal);
+ const shardPath=root+"shards/"+bucket+".json",pack=await exact(shardPath,pin.sha256,signal,20_000_000,reloadPath===shardPath);
  need(pack.format_version===1&&pack.bucket===bucket&&pack.source_sha256===hospitalQcorSource&&Object.keys(pack.records).length===pin.provider_keys,"Hospital QCOR shard mismatch");
  let total=0;for(const [id,v] of Object.entries(pack.records)){
   need(/^[A-Z0-9]{6}$/.test(id)&&nursingRegulatoryBucket(id,state)===bucket&&exactObjectKeys(v,["directory_sources","rows"])&&Array.isArray(v.directory_sources)&&new Set(v.directory_sources).size===v.directory_sources.length&&v.directory_sources.every(s=>hospitalQcorCategories.includes(s))&&Array.isArray(v.rows)&&v.rows.every(row=>Array.isArray(row)&&row.length===10&&Number.isSafeInteger(row[0])&&row.slice(1).every(x=>x===null||typeof x==="string")&&["memo","tag"].includes(row[7])),"Hospital QCOR row mismatch");total+=v.rows.length;
