@@ -3784,13 +3784,26 @@
     "prior_accepted": "edb386870110d6a1005e59b00e1a3d061cc903ef",
     "qualified_restored_run": 49748543824,
     "qualified_canonical_run": 49748543756,
-    "checked_at_utc": "2026-12-16T09:52:21.831Z",
-    "status": "DEPLOYED_ORDINARY_CASE_VERIFIED_FULL_HOSTED_ACCEPTANCE_PENDING",
+    "checked_at_utc": "2026-12-16T10:24:40.464Z",
+    "status": "DEPLOYED_CASE_VERIFIED_HOSTED_BROWSER_FAILURES_HOLD_EXACT_MAIN",
     "guarded_run": 49757658521,
     "live_job": 153311273774,
     "prepared_evidence_artifact": 16981538493,
     "prepared_evidence_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
-    "case_csv_sha256": "57ed7bf12f132bd0b3e569abb6584672b984a6d5646d2ac4abeb28109331f071"
+    "case_csv_sha256": "57ed7bf12f132bd0b3e569abb6584672b984a6d5646d2ac4abeb28109331f071",
+    "first_live_failure": {
+      "job": 153311273774,
+      "outcome": "PUBLIC_MO_SHARD_HTTP_503",
+      "artifact": 16985062813,
+      "artifact_sha256": "d57d12503a7a94d59ad38f309d394e618a8547b68c812654ae548916710f1ec5"
+    },
+    "live_recovery": {
+      "job": 153339640230,
+      "outcome": "RUNNER_BROWSER_DEPENDENCY_APT_HTTP_403_BROWSER_SKIPPED",
+      "provenance_passed": true,
+      "independent_national_rows": 5435,
+      "independent_missouri_rows": 119
+    }
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
     "pr": 733,
@@ -3800,10 +3813,24 @@
     "example": "AL case 1388, existing action 5767; one result reset to four after Back",
     "local_checks": 28,
     "publisher_changed": false,
-    "status": "DRAFT_STANDARD_PASS_EXACT_BROWSER_PENDING",
-    "checked_utc": "2026-12-16T09:52:21.831Z",
+    "status": "EXACT_CANDIDATE_BROWSER_QUALIFIED_PREDECESSOR_LOCK",
+    "checked_utc": "2026-12-16T10:24:40.464Z",
     "standard_run": 49763679288,
     "restored_run": 49763679285,
-    "canonical_run": 49763679332
+    "canonical_run": 49763679332,
+    "restored_artifact": 16984314679,
+    "restored_artifact_sha256": "cf8c75c2ca204eec5da671187607da8e4fed96a4b05ddf21492ea34a8d685d2b",
+    "checkout_artifact": 16984931788,
+    "checkout_artifact_sha256": "fe32f9af2fafd01a8fb07d16e3d2f62b58969b9a1944e711ba11841975ac5497"
+  },
+  "hospital_general_missouri_bounded_retry_20261216": {
+    "pr": 734,
+    "head": "625ab70a0c01df25562c35550b468e020a7d879a",
+    "base_main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "status": "DRAFT_LOCAL_PASS_EXACT_BROWSER_PENDING",
+    "observed_pinned_public_http_status": 503,
+    "local_assertions": 41,
+    "scope": "Only the public Missouri Hospital General Information shard, identical pinned URL",
+    "checked_utc": "2026-12-16T10:24:40.464Z"
   }
 }
