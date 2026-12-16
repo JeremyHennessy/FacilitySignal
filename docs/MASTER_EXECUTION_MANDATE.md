@@ -1,5 +1,11 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 15:50 UTC pass — #732 official live acceptance verified; #739 guarded release in preparation
+
+The existing [#732 live job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521/job/153515898543) passed for exact deployed revision `3cbdacd21473f71364bff0edfb5ca0873ed6e5a7`. Independently rehashed the complete hosted ZIP `17015369234` (`8171fb222ab5bc9639d708cfc3a6e9e1526c6ed83571a3344a63ab2c4e302c5a`) and prepared ZIP `16981538493` (`50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b`), and tested both ZIPs for corruption. The ordinary hosted suite passed **3,782 product/layout and 91 regulatory checks**, including the exact historical CMS case/notice links, Back/return and CSV parity at all seven widths; the separate legacy report ties **264 captures** to this exact revision. Ordinary and UTM warm-cache asset bytes agree with the preparation. All seven case/notice screenshots are byte-identical; visually checked 390 and 1440 widths and the largest differing product and legacy regions. The 3,785-versus-3,782 count reflects candidate-only spending-recovery checks, not a missing case-link check. No claim of blanket pixel identity. The retained national case replay proves 17 exact references and 12 unlinked action rows, not current compliance. Prior failed jobs remain in the historical register; no rerun by this pass.
+
+The exact main has since advanced via [#739](https://github.com/JeremyHennessy/FacilitySignal/pull/739) to `b5edf4fbb63243ecbdb523de15377ec364654acf`; restored and canonical PR browser checks plus current push verification passed. Its [separate guard](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49833756254) was in restored-runtime preparation when inspected. Treat #732 as accepted and #739 as the new exact-main lock, **not** yet hosted acceptance. No deployments, merges, source admission or Azure writes were initiated by this pass.
+
 ## 2026-12-16 14:50 UTC pass — National penalty-notice dossier parity and live guard reconciliation
 
 The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records #737 national parity, actual scoped #732 browser evidence, and the unchanged acceptance policy.

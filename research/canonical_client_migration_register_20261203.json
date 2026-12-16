@@ -3688,19 +3688,56 @@
     "hosted_accepted": false
   },
   "latest_guarded_acceptance": {
-    "commit": "edb386870110d6a1005e59b00e1a3d061cc903ef",
-    "review": "cmp_notice_filter_context_20261216",
-    "run": 49738617511,
-    "checked_at_utc": "2026-12-16T08:20:52.511Z",
-    "hosted_artifact": 16975867446,
-    "hosted_sha256": "1e8a37149c055801824b22cec6915b77556ec7525f882c032298ffbc84a3544e",
-    "layout_checks": 3747,
+    "commit": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "review": "hpt_case_cmp_exact_evidence_20261216",
+    "run": 49757658521,
+    "live_job": 153515898543,
+    "checked_at_utc": "2026-12-16T15:53:05.266Z",
+    "prepared_artifact": 16981538493,
+    "prepared_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
+    "hosted_artifact": 17015369234,
+    "hosted_sha256": "8171fb222ab5bc9639d708cfc3a6e9e1526c6ed83571a3344a63ab2c4e302c5a",
+    "hosted_product_report_sha256": "c9b2fb7477c5455d19080fcd5b6201694d511bf6cf9e252f812f8631c942a757",
+    "legacy_report_sha256": "40c88928c8a5840fc1de737042341daa09d524ea46342695c8a71a9a7e738bb0",
+    "layout_checks": 3782,
     "regulatory_checks": 91,
-    "legacy_captures": 264
+    "legacy_captures": 264,
+    "canonical_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visual_review": {
+      "related_case_images_byte_equal": 7,
+      "selected_actual_widths": [
+        390,
+        1440
+      ],
+      "product_shared_png": 1942,
+      "product_identical_png": 1910,
+      "legacy_shared_png": 756,
+      "legacy_identical_png": 732,
+      "largest_deltas_reviewed": "Product row focus highlight; legacy portfolio scroll positioning and mobile nav/search pixel differences; no blanket pixel identity."
+    },
+    "marker_sha256": "1c9c239867bb61218187232a3659fede56122a2fd52e24ee2a2983ce317a9b5d",
+    "national_case_checks": {
+      "source_action_rows": 13355,
+      "case_views": 8038,
+      "jurisdiction_shards": 53,
+      "exact_notice_links": 17,
+      "unlinked_cmp_action_rows": 12,
+      "negative_checks": 119
+    },
+    "publisher_requests_added": 0,
+    "public_fields_added": 0
   },
   "hpt_case_cmp_exact_evidence_candidate_20261216": {
     "observed_at_utc": "2026-12-16T07:24:30.108Z",
-    "state": "MOBILE_PRIMARY_LINK_CORRECTED_EXACT_CHECKS_PENDING",
+    "state": "LIVE_ACCEPTED_EXACT_REVISION",
     "pr": 732,
     "head": "9fb1cf895d4e95f9fc69515927945bb54344d50d",
     "base": "edb386870110d6a1005e59b00e1a3d061cc903ef",
@@ -3722,7 +3759,7 @@
       "requires_390px_without_horizontal_scroll": true
     },
     "acceptance": "Exact retained action, reference and edition around one case; same-source CSV; unlinked and temporarily unavailable states; desktop/mobile and guarded hosted verification",
-    "live": false,
+    "live": true,
     "independent_sealed_actual_scope": {
       "archive_artifact": 16974305045,
       "archive_sha256": "df88ad93e6fe8cd335cc2813d329c932c8adf6fac119806fb5df0311c0257941",
@@ -3775,125 +3812,26 @@
       "layout_cases": 3785,
       "regulatory_cases": 91,
       "confirmed_mobile_friction": "At 390px the primary exact notice link is off-screen to the right before horizontal table scrolling."
-    }
+    },
+    "terminal_acceptance_commit": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "terminal_acceptance_artifact": 17015369234
   },
   "active_exact_main_candidate": {
-    "pr": 732,
-    "candidate": "9fb1cf895d4e95f9fc69515927945bb54344d50d",
-    "commit": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
-    "prior_accepted": "edb386870110d6a1005e59b00e1a3d061cc903ef",
-    "qualified_restored_run": 49748543824,
-    "qualified_canonical_run": 49748543756,
-    "checked_at_utc": "2026-12-16T11:53:56.412Z",
-    "status": "DEPLOYED_SCOPED_CASE_ORGANIZATION_FISCAL_VERIFIED_FULL_GUARD_FAILED_HOLD_MAIN",
-    "guarded_run": 49757658521,
-    "live_job": 153311273774,
-    "prepared_evidence_artifact": 16981538493,
-    "prepared_evidence_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
-    "case_csv_sha256": "57ed7bf12f132bd0b3e569abb6584672b984a6d5646d2ac4abeb28109331f071",
-    "first_live_failure": {
-      "job": 153311273774,
-      "outcome": "PUBLIC_MO_SHARD_HTTP_503",
-      "artifact": 16985062813,
-      "artifact_sha256": "d57d12503a7a94d59ad38f309d394e618a8547b68c812654ae548916710f1ec5"
-    },
-    "live_recovery": {
-      "job": 153339640230,
-      "outcome": "RUNNER_BROWSER_DEPENDENCY_APT_HTTP_403_BROWSER_SKIPPED",
-      "provenance_passed": true,
-      "independent_national_rows": 5435,
-      "independent_missouri_rows": 119
-    },
-    "latest_incomplete_live": {
-      "job": 153343033482,
-      "at_utc": "2026-12-16T10:49:34Z",
-      "stage": "1440px national organization regulatory group 507",
-      "browser_setup": "PASS",
-      "live_provenance": "PASS",
-      "result": "FAIL_CLOSED_CAUSE_UNCLASSIFIED",
-      "artifact": 16988372225,
-      "artifact_sha256": "e083988259499679aff49f18704a8bd8c8e524d1dd51c9461a6d8344a7bf54e6"
-    },
-    "actual_ordinary_organization_recovery": {
-      "module": "6a1e9be2acf0c0aa",
-      "cms_group": 507,
-      "matching_members": 347,
-      "national_members": 347,
-      "inspection_date_rows": 3842,
-      "health_deficiency_rows": 10406,
-      "fire_emergency_rows": 3956,
-      "reported_scope": "all jurisdictions"
-    },
-    "live_job_only_replay": {
-      "job": 153358679638,
-      "status": "FAILED",
-      "guarded_run": 49757658521,
-      "full_acceptance": false,
-      "new_pages_deploy_requested": false,
-      "failed_at_utc": "2026-12-16T10:59:13Z",
-      "stage": "390px exact public hospital fiscal report QCOR 792103 expected 5 rendered rows observed 0",
-      "cause": "unclassified; assertion does not distinguish loading, transport or validation",
-      "artifact": 16989567400,
-      "artifact_sha256": "569b9a93010131a41d15ea9e56c75dd7edee5cf8fd15d1db42c02f146425bea7"
-    },
-    "actual_ordinary_fiscal_recovery": {
-      "module": "6a1e9be2acf0c0aa",
-      "state": "NC",
-      "ccn": "340042",
-      "report": "792103",
-      "ordinals": [
-        180295,
-        180296,
-        180297,
-        180298,
-        180299
-      ],
-      "csv_columns": 21,
-      "csv_sha256": "7b9402bbdab912b45481d3cc355fbccecc081742780b8125bf7643ec858a6945",
-      "exact_finding_and_return": true
-    },
-    "independent_exact_public_readonly": {
-      "state": "IN_PROGRESS_NOT_ACCEPTED",
-      "started_at_utc": "2026-12-16T11:53:20.654319+00:00",
-      "environment": "independent cloud QA",
-      "main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
-      "guard": 49757658521,
-      "prepared_artifact": 16981538493,
-      "prepared_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
-      "prepared_manifest_sha256": "a513114ee9ac3833649fd0072133d30dee4a1e27156300382fb2ac1fb6baf257",
-      "marker_sha256": "1c9c239867bb61218187232a3659fede56122a2fd52e24ee2a2983ce317a9b5d",
-      "verified_preflight_log_sha256": "a1964afa5e8138551d86583e37cd1c1da2ef8e8b75fe6471d624df4526d34857",
-      "harness_sha256": "0f58b7f2f0cad17f482bdea559ec51d64afd98576f6cee7160ab9a9805733290",
-      "exact_original_test_blobs_matched": 11,
-      "browser_version": "Playwright 1.51.0 Chromium 134.0.6998.35",
-      "canonical_widths": [
-        390,
-        768,
-        1024,
-        1440,
-        1920,
-        2560,
-        3440
-      ],
-      "full_legacy_required": true,
-      "deploy": false,
-      "azure_writes": 0
-    },
-    "independent_complete_browser": {
-      "observed_utc": "2026-12-16T12:21:30.201Z",
-      "result": "not_completed",
-      "reason": "executor network policy denied ordinary public origin; no terminal receipt",
-      "authority": "existing guarded live gate remains failed"
-    },
-    "latest_guard_job_observation": {
-      "checked_at_utc": "2026-12-16T14:53:13.681Z",
-      "run": 49757658521,
-      "job": 153515898543,
-      "status": "in_progress",
-      "conclusion": null,
-      "no_new_dispatch_by_this_pass": true,
-      "acceptance": false
-    }
+    "pr": 739,
+    "candidate": "5a64b3c6f64ba975d1b310e0f8348998bee6d59c",
+    "commit": "b5edf4fbb63243ecbdb523de15377ec364654acf",
+    "prior_accepted": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "guarded_run": 49833756254,
+    "checked_at_utc": "2026-12-16T15:53:05.266Z",
+    "status": "EXACT_MAIN_RELEASE_LOCK_PREPARE_RESTORED_BROWSER_IN_PROGRESS",
+    "standard_run": 49833756156,
+    "standard": "success",
+    "restored_pr_run": 49825222211,
+    "restored_pr": "success",
+    "canonical_pr_run": 49825222385,
+    "canonical_pr": "success",
+    "prepare_job": 153548756435,
+    "no_new_dispatch_by_this_pass": true
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
     "pr": 733,
@@ -4110,6 +4048,172 @@
         "run": 49806489591,
         "qualification": "success",
         "live": "skipped"
+      }
+    }
+  },
+  "hpt_case_cmp_732_terminal_acceptance_20261216": {
+    "commit": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "review": "hpt_case_cmp_exact_evidence_20261216",
+    "run": 49757658521,
+    "live_job": 153515898543,
+    "checked_at_utc": "2026-12-16T15:53:05.266Z",
+    "prepared_artifact": 16981538493,
+    "prepared_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
+    "hosted_artifact": 17015369234,
+    "hosted_sha256": "8171fb222ab5bc9639d708cfc3a6e9e1526c6ed83571a3344a63ab2c4e302c5a",
+    "hosted_product_report_sha256": "c9b2fb7477c5455d19080fcd5b6201694d511bf6cf9e252f812f8631c942a757",
+    "legacy_report_sha256": "40c88928c8a5840fc1de737042341daa09d524ea46342695c8a71a9a7e738bb0",
+    "layout_checks": 3782,
+    "regulatory_checks": 91,
+    "legacy_captures": 264,
+    "canonical_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visual_review": {
+      "related_case_images_byte_equal": 7,
+      "selected_actual_widths": [
+        390,
+        1440
+      ],
+      "product_shared_png": 1942,
+      "product_identical_png": 1910,
+      "legacy_shared_png": 756,
+      "legacy_identical_png": 732,
+      "largest_deltas_reviewed": "Product row focus highlight; legacy portfolio scroll positioning and mobile nav/search pixel differences; no blanket pixel identity."
+    },
+    "marker_sha256": "1c9c239867bb61218187232a3659fede56122a2fd52e24ee2a2983ce317a9b5d",
+    "national_case_checks": {
+      "source_action_rows": 13355,
+      "case_views": 8038,
+      "jurisdiction_shards": 53,
+      "exact_notice_links": 17,
+      "unlinked_cmp_action_rows": 12,
+      "negative_checks": 119
+    },
+    "publisher_requests_added": 0,
+    "public_fields_added": 0,
+    "prior_guard_history": {
+      "pr": 732,
+      "candidate": "9fb1cf895d4e95f9fc69515927945bb54344d50d",
+      "commit": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+      "prior_accepted": "edb386870110d6a1005e59b00e1a3d061cc903ef",
+      "qualified_restored_run": 49748543824,
+      "qualified_canonical_run": 49748543756,
+      "checked_at_utc": "2026-12-16T11:53:56.412Z",
+      "status": "DEPLOYED_SCOPED_CASE_ORGANIZATION_FISCAL_VERIFIED_FULL_GUARD_FAILED_HOLD_MAIN",
+      "guarded_run": 49757658521,
+      "live_job": 153311273774,
+      "prepared_evidence_artifact": 16981538493,
+      "prepared_evidence_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
+      "case_csv_sha256": "57ed7bf12f132bd0b3e569abb6584672b984a6d5646d2ac4abeb28109331f071",
+      "first_live_failure": {
+        "job": 153311273774,
+        "outcome": "PUBLIC_MO_SHARD_HTTP_503",
+        "artifact": 16985062813,
+        "artifact_sha256": "d57d12503a7a94d59ad38f309d394e618a8547b68c812654ae548916710f1ec5"
+      },
+      "live_recovery": {
+        "job": 153339640230,
+        "outcome": "RUNNER_BROWSER_DEPENDENCY_APT_HTTP_403_BROWSER_SKIPPED",
+        "provenance_passed": true,
+        "independent_national_rows": 5435,
+        "independent_missouri_rows": 119
+      },
+      "latest_incomplete_live": {
+        "job": 153343033482,
+        "at_utc": "2026-12-16T10:49:34Z",
+        "stage": "1440px national organization regulatory group 507",
+        "browser_setup": "PASS",
+        "live_provenance": "PASS",
+        "result": "FAIL_CLOSED_CAUSE_UNCLASSIFIED",
+        "artifact": 16988372225,
+        "artifact_sha256": "e083988259499679aff49f18704a8bd8c8e524d1dd51c9461a6d8344a7bf54e6"
+      },
+      "actual_ordinary_organization_recovery": {
+        "module": "6a1e9be2acf0c0aa",
+        "cms_group": 507,
+        "matching_members": 347,
+        "national_members": 347,
+        "inspection_date_rows": 3842,
+        "health_deficiency_rows": 10406,
+        "fire_emergency_rows": 3956,
+        "reported_scope": "all jurisdictions"
+      },
+      "live_job_only_replay": {
+        "job": 153358679638,
+        "status": "FAILED",
+        "guarded_run": 49757658521,
+        "full_acceptance": false,
+        "new_pages_deploy_requested": false,
+        "failed_at_utc": "2026-12-16T10:59:13Z",
+        "stage": "390px exact public hospital fiscal report QCOR 792103 expected 5 rendered rows observed 0",
+        "cause": "unclassified; assertion does not distinguish loading, transport or validation",
+        "artifact": 16989567400,
+        "artifact_sha256": "569b9a93010131a41d15ea9e56c75dd7edee5cf8fd15d1db42c02f146425bea7"
+      },
+      "actual_ordinary_fiscal_recovery": {
+        "module": "6a1e9be2acf0c0aa",
+        "state": "NC",
+        "ccn": "340042",
+        "report": "792103",
+        "ordinals": [
+          180295,
+          180296,
+          180297,
+          180298,
+          180299
+        ],
+        "csv_columns": 21,
+        "csv_sha256": "7b9402bbdab912b45481d3cc355fbccecc081742780b8125bf7643ec858a6945",
+        "exact_finding_and_return": true
+      },
+      "independent_exact_public_readonly": {
+        "state": "IN_PROGRESS_NOT_ACCEPTED",
+        "started_at_utc": "2026-12-16T11:53:20.654319+00:00",
+        "environment": "independent cloud QA",
+        "main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+        "guard": 49757658521,
+        "prepared_artifact": 16981538493,
+        "prepared_sha256": "50615a0de0123fcdf3dd46c513c8aff8d5e312337c2191507a873720afc9108b",
+        "prepared_manifest_sha256": "a513114ee9ac3833649fd0072133d30dee4a1e27156300382fb2ac1fb6baf257",
+        "marker_sha256": "1c9c239867bb61218187232a3659fede56122a2fd52e24ee2a2983ce317a9b5d",
+        "verified_preflight_log_sha256": "a1964afa5e8138551d86583e37cd1c1da2ef8e8b75fe6471d624df4526d34857",
+        "harness_sha256": "0f58b7f2f0cad17f482bdea559ec51d64afd98576f6cee7160ab9a9805733290",
+        "exact_original_test_blobs_matched": 11,
+        "browser_version": "Playwright 1.51.0 Chromium 134.0.6998.35",
+        "canonical_widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "full_legacy_required": true,
+        "deploy": false,
+        "azure_writes": 0
+      },
+      "independent_complete_browser": {
+        "observed_utc": "2026-12-16T12:21:30.201Z",
+        "result": "not_completed",
+        "reason": "executor network policy denied ordinary public origin; no terminal receipt",
+        "authority": "existing guarded live gate remains failed"
+      },
+      "latest_guard_job_observation": {
+        "checked_at_utc": "2026-12-16T14:53:13.681Z",
+        "run": 49757658521,
+        "job": 153515898543,
+        "status": "in_progress",
+        "conclusion": null,
+        "no_new_dispatch_by_this_pass": true,
+        "acceptance": false
       }
     }
   }
