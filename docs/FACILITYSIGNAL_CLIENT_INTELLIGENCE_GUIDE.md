@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-16 17:50 UTC pass — Isolated restored-runtime browser checks for #743
+
+[Draft #743](https://github.com/JeremyHennessy/FacilitySignal/pull/743) now pins an exact recovery browser profile at `cefd92de801a54e09c0c5747ab8923e0e492c27c`: same branch and PR only, existing read-only sealed public input run 49681155426, and an isolated restored copy with only the stamped HTML and JavaScript replaced. The profile checks the actual loaded JS hash, both affected routes at seven widths, one intercepted 503 followed by the unchanged pinned source, affirmative ordinary/UTM warm rendering, and terminal 403, repeated 503 and corrupt body scenarios at 390 and 1440. Python compilation and YAML read-only scope checks passed; the exact green runtime receipt is still pending. The browser changes are test-only beyond the previous #743 recovery implementation. No Azure credentials, deployment permission or changes to production CI admission.
+
+A [separate prior hosted job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49833756254/job/153618812869) ended with “National HHA returned an explicit source verification error.” No failing URL, HTTP result or integrity reason was established in that assertion; do not class it as another 503 by analogy. The [current whole live job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49833756254/job/153643607346) is still running on exact main `b5edf4fbb63243ecbdb523de15377ec364654acf`; keep the lock and #732 as last fully accepted. No merge, deployment, guard rerun, source admission or Azure write by this pass.
+
 ## 2026-12-16 17:20 UTC pass — Exact dialysis and Maryland ASC recovery candidate
 
 The [separate guarded attempt](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49833756254/job/153607250610) reached the 390px ASC facility view and failed closed: the exact Maryland ASC quality shard returned HTTP 503 and the view rendered Source unavailable. This is distinct from the [earlier dialysis 503](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49833756254/job/153582444179) and the fiscal oracle’s separate first-byte 503. No underlying hosting cause beyond the returned error was established.
