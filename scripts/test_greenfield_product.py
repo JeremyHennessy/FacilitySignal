@@ -2,7 +2,7 @@
 import argparse,csv,hashlib,json,os,subprocess,time
 import re
 from pathlib import Path
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -18,6 +18,26 @@ QD_WATER_CASES=(
 )
 WATER_APPENDIX_URL="https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/som107ap_a_hospitals.pdf#page=402"
 WATER_MEMO_URL="https://www.cms.gov/medicare/provider-enrollment-and-certification/surveycertificationgeninfo/policy-and-memos-to-states-and-regions-items/survey-and-cert-letter-17-30-"
+
+
+def organization_regulatory_failed_requests(failures, base):
+    """Only emit pinned public asset paths and non-sensitive transport outcomes."""
+    root=urlsplit(urljoin(base, "../web/"))
+    result=[]
+    for row in failures:
+        url=urlsplit(row["path"])
+        if (url.scheme,url.netloc)!=(root.scheme,root.netloc) or not url.path.startswith(root.path):
+            continue
+        path=url.path[len(root.path):]
+        if not re.fullmatch(r"(?:cms-nursing-regulatory/(?:manifest\.json|shards/[A-Z]{2}-[0-7]\.json)|public-directory/nursing\.json)",path):
+            continue
+        status=row.get("status")
+        failure=row.get("failure")
+        if type(status) is int and 400<=status<=599:
+            result.append({"path":path,"status":status})
+        elif failure is not None:
+            result.append({"path":path,"failure":failure if isinstance(failure,str) and re.fullmatch(r"net::ERR_[A-Z0-9_]+",failure) else "request_failed"})
+    return result[-20:]
 
 
 def verify_woodhull_procurement(page,width,base,out):
@@ -2117,6 +2137,16 @@ try:
                 result=page.locator(", ".join(f"{selector}[data-ready={state}]" for state in ("true","empty","error")))
                 result.wait_for(state="visible",timeout=120000)
                 actual=result.get_attribute("data-ready")
+                if actual!=expected:
+                    observed=organization_regulatory_failed_requests(readiness_failures,BASE)
+                    print("ORGANIZATION_REGULATORY_READINESS_FAILURE",json.dumps({
+                        "width":width, "expected":expected, "observed":actual,
+                        "public_request_failures":observed,
+                    },sort_keys=True),flush=True)
+                    try:
+                        result.screenshot(path=str(OUT/f"{width}-organization-regulatory-readiness-failure.png"),animations="disabled",timeout=5000)
+                    except Exception:
+                        print("ORGANIZATION_REGULATORY_SCREENSHOT_UNAVAILABLE",flush=True)
                 assert actual==expected, f"Organization regulatory report expected {expected}, got {actual}: {result.inner_text()[:400]}"
                 assert result.evaluate("(section) => Array.from(section.childNodes).every(n => n.nodeType !== Node.TEXT_NODE || !n.textContent.trim())"), "Organization report contains stray text nodes"
                 return result
@@ -4697,6 +4727,41 @@ try:
             assert page.locator("#hpt-enforcement-results").count()==0
             page.unroute(pattern)
             hpt_checks.append({"width":width,"csv_parity":True,"single_candidate_dossier":True,"multi_excluded":True,"source_native_cases":True,"date_ambiguity":True,"raw_name_whitespace":True,"pagination":True,"corrupt_shard_rejected":True})
+            # A provider only gets the exact notice when both admitted editions agree on its directory key.
+            provider_url=BASE+"#facility?source=hospital&state=AL&ccn=010138"
+            page.goto(provider_url);ready("facility")
+            provider_cmp=page.locator("#hospital-dossier-cmp-links[data-ready=true]")
+            expect(provider_cmp.locator("tbody tr")).to_have_count(1,timeout=20000)
+            provider_notice=provider_cmp.get_by_role("link",name="Open CMP notice reference 22.1",exact=True)
+            expect(provider_notice).to_have_attribute("href","#cmp-notice?"+urlencode({"row":22,"ref":1,"edition":json.loads(cmp_raw)["source_sha256"]}))
+            expect(provider_cmp.get_by_role("link",name="Action row 5767",exact=True)).to_have_attribute("href",cmp_exact[5767])
+            with page.expect_download() as dl:
+                provider_cmp.get_by_role("button",name="Export linked provider CMP references (CSV)",exact=True).click()
+            assert dl.value.suggested_filename=="facilitysignal-provider-cmp-AL-010138.csv"
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:
+                provider_cmp_rows=list(csv.DictReader(file))
+            assert len(provider_cmp_rows)==1 and provider_cmp_rows[0]["source_ordinal"]=="22" and provider_cmp_rows[0]["reference_ordinal"]=="1"
+            assert json.loads(provider_cmp_rows[0]["indirect_directory_candidate"])==["hospital","AL","010138"]
+            provider_notice.press("Enter");ready("cmp-notice")
+            expect(page.locator("#cmp-exact-reference").get_by_role("heading",name="Hill Hospital of Sumter County",exact=True)).to_be_visible()
+            page.go_back(wait_until="domcontentloaded")
+            expect(provider_notice).to_be_visible()
+            provider_cmp.scroll_into_view_if_needed()
+            capture("hpt-dossier-linked-cmp")
+            if width==390:
+                assert provider_notice.evaluate("""a=>{
+                    const box=a.closest('.table-scroll'),b=box.getBoundingClientRect(),x=a.getBoundingClientRect()
+                    return box.scrollLeft===0 && x.left>=b.left && x.right<=b.right
+                }""")
+                provider_pattern="**/web/cms-cmp-notice-index/shards/notices.json?*"
+                page.route(provider_pattern,lambda route:route.fulfill(status=200,body="{}"))
+                page.reload(wait_until="domcontentloaded");ready("facility")
+                provider_unavailable=page.locator("#hospital-dossier-cmp-links[data-ready=unavailable]")
+                expect(provider_unavailable.get_by_text("The notice index could not be verified.",exact=False)).to_be_visible()
+                expect(provider_unavailable.get_by_role("link")).to_have_count(0)
+                expect(provider_unavailable.get_by_role("button")).to_have_count(0)
+                expect(page.locator("#hpt-enforcement-results tbody tr")).to_have_count(4)
+                page.unroute(provider_pattern)
             # A case connects each retained CMP Notice action to only its exact verified counterpart.
             page.goto(BASE+"#hpt-enforcement?state=AL&case=1388");ready("hpt-enforcement")
             case_cmp=page.locator("#hpt-case-cmp-evidence[data-ready=true]")
@@ -4722,6 +4787,42 @@ try:
             expect(page.locator("#cmp-exact-reference").get_by_role("heading",name="Hill Hospital of Sumter County",exact=True)).to_be_visible()
             page.go_back(wait_until="domcontentloaded")
             expect(case_notice).to_be_visible()
+            # Applying list filters does not change the immutable action URL or exact-case evidence.
+            hsec=page.locator("#hpt-enforcement-history[data-ready=true]")
+            actions=hsec.locator("#hpt-enforcement-results")
+            selected_type=hsec.locator('select[name=hpt_action]')
+            selected_date=hsec.locator('select[name=hpt_date]')
+            selected_q=hsec.locator('input[name=hpt_q]')
+            selected_type.select_option("CMP Notice")
+            selected_date.select_option("mdy_only")
+            selected_q.fill("Hill Hospital")
+            hsec.get_by_role("button",name="Apply enforcement filters").press("Enter")
+            case_filter="#hpt-enforcement?"+urlencode({"state":"AL","case":1388,"action":"CMP Notice","q":"Hill Hospital","date":"mdy_only"})
+            assert page.url.endswith(case_filter)
+            expect(actions.locator("tbody tr")).to_have_count(1)
+            act=actions.get_by_role("link",name="Open CMS action row 5767",exact=True)
+            expect(act).to_have_attribute("href",cmp_exact[5767])
+            act.press("Enter")
+            expect(actions.get_by_text("CMS action row 5767 · CMP Notice",exact=True)).to_be_visible()
+            page.go_back(wait_until="domcontentloaded")
+            expect(selected_type).to_have_value("CMP Notice")
+            expect(selected_date).to_have_value("mdy_only")
+            expect(selected_q).to_have_value("Hill Hospital")
+            expect(actions.locator("tbody tr")).to_have_count(1)
+            expect(case_notice).to_be_visible()
+            page.go_forward(wait_until="domcontentloaded")
+            expect(actions.get_by_text("CMS action row 5767 · CMP Notice",exact=True)).to_be_visible()
+            page.go_back(wait_until="domcontentloaded")
+            page.reload(wait_until="domcontentloaded")
+            expect(selected_q).to_have_value("Hill Hospital")
+            expect(actions.locator("tbody tr")).to_have_count(1)
+            with page.expect_download() as dl:
+                actions.get_by_role("button",name="Export matching enforcement actions").press("Enter")
+            assert dl.value.suggested_filename=="facilitysignal-hpt-AL.csv"
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:filtered_actions=list(csv.DictReader(file))
+            assert [x["source_ordinal"] for x in filtered_actions]==["5767"]
+            hpt_checks[-1]["filtered_action_history"]=True
+            case_notice.scroll_into_view_if_needed();capture("hpt-case-filtered-return")
             missing_state,missing_case=next((st,row[2]) for st,rows in hptstates.items() for row in rows
                 if row[9]=="CMP Notice" and all(x[0] not in cmp_exact for x in rows if x[2]==row[2] and x[9]=="CMP Notice"))
             page.goto(BASE+"#hpt-enforcement?"+urlencode({"state":missing_state,"case":missing_case}));ready("hpt-enforcement")
@@ -4891,7 +4992,7 @@ try:
             assert page.locator("#cmp-notice-history[data-ready=error]").count()==1
             assert page.locator("#cmp-notice-results").count()==0
             page.unroute(pattern)
-            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"filtered_return_parity":True,"linked_case_parity":True,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,"exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True})
+            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"filtered_return_parity":True,"linked_case_parity":True,"dossier_notice_parity":True,"dossier_notice_unavailable_390":width==390,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,"exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True})
             # A source pointer from the actual dated hospital brief selects just its historical row.
             brief_hash="#hospital-brief?"+urlencode({"source":"hospital","state":"AL","ccn":"014014"})
             page.goto(BASE+brief_hash);ready("hospital-brief")
@@ -5917,7 +6018,47 @@ try:
                 assert len(ex)==len({x["Source ordinal"] for x in ex})==len(oracle)==5435
                 assert all([x[k] for k in hgfields]==oracle[x["Source ordinal"]] for x in ex)
                 capture("hospital-quality-national")
-            hgchecks.append({"width":width,"rated_and_unavailable":True,"37_field_display_and_export_parity":True,"filtered_export":True,"corrupt_shard_rejected":True,"national_export":width==1440})
+            # Inject only in candidate qualification; actual hosted acceptance remains uninjected.
+            mo_quality_recovery=False
+            if not args.live and width==1440:
+                mo_quality_asset="**/web/cms-hospital-general/shards/MO.json?*"
+                mo_quality_route=BASE+"#hospital-quality?state=MO"
+                pin=hgmanifest["shards"]["MO"]
+                exact_url="/web/cms-hospital-general/shards/MO.json?v="+pin["sha256"][:16]
+                for responses,expected_calls,error in (
+                    ([(503,"Temporary unavailable"),None],2,None),
+                    ([(503,"Temporary unavailable"),(503,"Temporary unavailable")],2,"Source unavailable"),
+                    ([(404,"Missing")],1,"Source unavailable"),
+                    ([(200,"{}")],1,"Source edition changed"),
+                    ([(503,"Temporary unavailable"),(200,"{}")],2,"Source edition changed"),
+                ):
+                    observed=[]
+                    def mock_mo_quality(route):
+                        observed.append(route.request.url)
+                        item=responses[min(len(observed)-1,len(responses)-1)]
+                        if item is None:route.continue_()
+                        else:route.fulfill(status=item[0],body=item[1])
+                    page.goto("about:blank")
+                    page.route(mo_quality_asset,mock_mo_quality)
+                    page.goto(mo_quality_route)
+                    if error:
+                        ready("error")
+                        assert page.get_by_text(error,exact=False).count()==1
+                        assert page.get_by_role("button",name="Export matching hospital source rows",exact=True).count()==0
+                    else:
+                        ready("hospital-quality")
+                        expect(page.get_by_role("heading",name="119 matching hospital source rows",exact=True)).to_be_visible()
+                        with page.expect_download() as dl:
+                            page.get_by_role("button",name="Export matching hospital source rows",exact=True).press("Enter")
+                        with open(dl.value.path(),newline="",encoding="utf-8") as file:mo_export=list(csv.DictReader(file))
+                        oracle={str(row[0]):[csv_value(v) for v in row[3]] for row in hgrows if row[2]=="MO"}
+                        assert len(mo_export)==len(oracle)==pin["rows"]==119
+                        assert {row["Source ordinal"]:[row[k] for k in hgfields] for row in mo_export}==oracle
+                        capture("hospital-quality-missouri-503-recovery")
+                    assert len(observed)==expected_calls and len(set(observed))==1 and observed[0].endswith(exact_url),observed
+                    page.unroute(mo_quality_asset,mock_mo_quality)
+                mo_quality_recovery=True
+            hgchecks.append({"width":width,"rated_and_unavailable":True,"37_field_display_and_export_parity":True,"filtered_export":True,"corrupt_shard_rejected":True,"national_export":width==1440,"bounded_mo_503_recovery":mo_quality_recovery})
             # Native HCAHPS exact record, full permitted-field detail, filters, benchmark and reference exports.
             page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":hcstate,"ccn":hcccn}));ready("facility")
             hcs=page.locator("#hospital-hcahps[data-ready=true]");hcs.wait_for(timeout=30000)

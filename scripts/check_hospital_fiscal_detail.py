@@ -140,7 +140,19 @@ def inspect(browser, base, width, out, data, pins, original_rows, query):
         original.compare(all_rows[:16],{key:original_rows[key]},original.METRICS)
         compare(all_rows[16:],{key:data[key]},pins,METRICS)
         survey = get("region","Survey observations in this report period")
-        expect(survey.locator("tbody tr")).to_have_count(5)
+        try:
+            expect(page.locator("#hospital-fiscal-survey-evidence[data-ready]:not([data-ready=loading])")).to_be_visible(timeout=45000)
+            expect(survey.locator("tbody tr")).to_have_count(5)
+        except AssertionError:
+            section=page.locator("#hospital-fiscal-survey-evidence")
+            print("FISCAL_SURVEY_READINESS_FAILURE",json.dumps(dict(width=width,report=key,
+                  state=section.get_attribute("data-ready",timeout=1000) if section.count() else "missing")),flush=True)
+            if out:
+                try:
+                    page.screenshot(path=out/f"{width}-hospital-fiscal-survey-readiness-failure.png",animations="disabled",timeout=5000)
+                except Exception:
+                    print("FISCAL_SURVEY_SCREENSHOT_UNAVAILABLE",flush=True)
+            raise
         shot("period-qcor",survey)
         rows = download("Export survey rows for this period CSV")
         require([r["Source row"] for r in rows] == list(map(str,range(180295,180300))) and
@@ -211,6 +223,52 @@ def inspect(browser, base, width, out, data, pins, original_rows, query):
         require(not errors, "browser error or private request")
 
 
+def verify_qcor_retry(browser, base, width):
+    report=base+"product/#historical-report?source=hospital&state=NC&ccn=340042&report=792103"
+    exact_shard="**/cms-qcor-hospital/shards/NC-5.json?v=*"
+    for mode in ("recover","503","404","changed"):
+        ctx=browser.new_context(viewport={"width":width,"height":950})
+        page=ctx.new_page()
+        requests=[]
+        def source(route):
+            requests.append(route.request.url)
+            if mode=="recover" and len(requests)==2:
+                route.continue_()
+            elif mode=="changed":
+                route.fulfill(status=200,content_type="application/json",body="{}")
+            else:
+                route.fulfill(status=404 if mode=="404" else 503,body="Unavailable")
+        page.route(exact_shard,source)
+        try:
+            page.goto(report)
+            section=page.locator("#hospital-fiscal-survey-evidence")
+            export=section.get_by_role("button",name="Export survey rows for this period CSV",exact=True)
+            retry=section.get_by_role("button",name="Retry fiscal-period survey evidence",exact=True)
+            expect(section).to_have_attribute("data-ready","unavailable",timeout=45000)
+            expect(export).to_have_count(0)
+            require(len(requests)==1,"no background retry")
+            if mode in ("recover","503"):
+                retry.press("Enter")
+                expect(section).to_have_attribute("data-ready","true" if mode=="recover" else "unavailable",timeout=45000)
+                expect(retry).to_have_count(0)
+                require(len(requests)==2 and requests[0]==requests[1], "one pinned retry only")
+                expect(section.get_by_role("heading")).to_be_focused()
+                if mode=="recover":
+                    expect(section.locator("tbody tr")).to_have_count(5)
+                    rows=runtime.download(page,"Export survey rows for this period CSV")
+                    require([r["Source row"] for r in rows]==list(map(str,range(180295,180300))) and
+                            all(r["report_key"]=="792103" and r["survey_source_sha256"]==SURVEY_SOURCE
+                                and r["ccn"]=="340042" and r["state"]=="NC" for r in rows), "exact retry export")
+                else:
+                    expect(export).to_have_count(0)
+            else:
+                expect(retry).to_have_count(0)
+                require(len(requests)==1,"no retry on 404 or digest mismatch")
+            require(page.url==report,"retry changed the report route")
+        finally:
+            ctx.close()
+
+
 def run(root, out, fixture):
     with runtime.site(root) as base:
         (originals, statements), pins = fixture or oracle(base)
@@ -225,6 +283,7 @@ def run(root, out, fixture):
                     inspect(browser,base,w,out,data,pins,{r[0][0]:r for r in originals},query)
                     if fixture and not query:
                         address_view(browser,w,base,None,query)
+                        verify_qcor_retry(browser,base,w)
             if root:
                 page = browser.new_page()
                 page.route("**/cms-hospital-fiscal-detail/statement.json*",lambda r:r.fulfill(status=200,body="{}"))
