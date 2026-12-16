@@ -4512,6 +4512,11 @@
     "ipf_pr": 746,
     "ipf_promotion_sha": "76ea98265172351f0d368156a01e8b9ac746c251",
     "ipf_ci": 49908224064,
-    "ipf_live": false
+    "ipf_live": false,
+    "ipf_main": "a1e342d79c48d1a4837799a8970760068e742f07",
+    "ipf_pr_ci_result": "success",
+    "ipf_guarded_release_run": 49908535023,
+    "private_readback_job": 153814024941,
+    "private_readback_result": "success"
   }
 }
