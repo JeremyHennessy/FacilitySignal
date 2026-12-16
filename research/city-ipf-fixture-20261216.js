@@ -2109,9 +2109,9 @@ function cityChanges(d,r,signal){
       pack,new URL(waterRoute(ref),location.href).href,JSON.stringify(waterValues(row,edition.columns[family])),buildingScopes[family]||waterBoundary])
     }
    }
-   status.textContent="Counts compare reported values, including repeated rows. A change to the row ID alone is ignored. A revised record may count in both columns. Check both editions before drawing conclusions.";
+   status.textContent="Counts compare reported values, including repeated rows. A change to the row ID alone is ignored. A revised record may count in both editions. Check both editions before drawing conclusions.";
    show.remove();
-   section.append(table(["City records","Current only","December 14 only"],summary));
+   section.append(facts(summary.map(([name,now,old])=>[name,now+" current only · "+old+" December 14 only"])));
    if(exported.length)section.append(button("Export building changes CSV",()=>csv("FacilitySignal-building-changes.csv",[
     ["site","building_lot","family","source","edition","row","source_updated_utc","evidence_sha256","record_url","reported_fields","scope"],...exported]),"secondary"))
   }catch(e){
