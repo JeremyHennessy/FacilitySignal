@@ -1,66 +1,41 @@
+import os,csv
 from pathlib import Path
-from playwright.sync_api import sync_playwright,expect
-from urllib.parse import urlsplit,parse_qs
-import time
-import hashlib,csv,os,json,collections
-base="https://jeremyhennessy.github.io/FacilitySignal/"
-out=Path(os.environ["RUNNER_TEMP"])/"public-check"
+from urllib.parse import urlsplit,urlencode
+from playwright.sync_api import sync_playwright
+import hashlib
+BASE='https://jeremyhennessy.github.io/FacilitySignal/product/'
+out=Path(os.environ["RUNNER_TEMP"])/'public-check'
 out.mkdir()
-pins={"institutional-water":"2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc","nyc-property-refresh":"02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b"}
 with sync_playwright() as p,p.chromium.launch() as browser:
- page=browser.new_page(viewport=dict(width=1440,height=940),service_workers='block')
- page.on("response",lambda r:print("HTTP",r.status,urlsplit(r.url).path) if r.status>=400 else None)
- def read(k):
-  r=page.request.get(base+"web/"+k+"/evidence.json")
-  assert r.ok and hashlib.sha256(r.body()).hexdigest()==pins[k]
-  return r.json()
- old,new=map(read,pins)
- with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(base+"product/#commercial?context=building-water")
- assert hashlib.sha256(response.value.body()).hexdigest()=="cc9564492353981c83e614943b3286e3ea57a153a6f453bfe7a874b869919966"
- changed=set()
- unique=set()
- sites=0
- for s in new["sites"]:
-  k=s[-2]
-  if not k:continue
-  expected=collections.Counter()
-  for family in ("FS-094","FS-185","FS-186","FS-191","FS-192"):
-   a,b=(collections.Counter(tuple(r[1:]) for r in d["properties"][k].get(family,[])) for d in (old,new))
-   for edition,items in zip(pins,(a-b,b-a)):
-    for row,count in items.items():expected[(pins[edition],family,row)]+=count
-  if not expected:continue
-  sites+=1
-  changed.add(k)
-  page.goto(base+"product/#commercial?context=building-water&site="+s[0])
-  page.get_by_role("button",name="Review building changes").click()
-  button=page.get_by_role("button",name="Export building changes CSV")
-  print("Checking site",sites,s[0],flush=True)
-  time.sleep(1.1)
-  with page.expect_download() as dl:button.click()
-  entries=list(csv.DictReader(dl.value.path().open(encoding="utf-8-sig")))
-  assert len(entries)==expected.total()
-  for item in entries:
-   pin=item["evidence_sha256"]
-   d=old if pin==pins["institutional-water"] else new
-   family=item["family"]
-   ref=urlsplit(item["record_url"])
-   assert item["building_lot"]==k and item["site"]==s[0] and item["record_url"].startswith(base+"product/#commercial?")
-   assert parse_qs(ref.fragment.partition("?")[2])==dict(context=["building-water"],site=[s[0]],family=[family],pack=[pin],record=[item["row"]])
-   r,=[r for r in d["properties"][k][family] if r[0]==item["row"]]
-   assert dict(zip(d["columns"][family],r,strict=True))==json.loads(item["reported_fields"])
-   expected[(pin,family,tuple(r[1:]))]-=1
-   unique.add((pin,family,item["row"]))
-  assert not any(expected.values())
-  if sites==1:
-   button.evaluate("e=>e.scrollIntoView({block:'center'})")
-   page.screenshot(path=out/"changes.png")
-  for item in entries:
-   page.goto(item["record_url"])
-   expect(page.locator("#water-exact-record")).to_contain_text(item["row"])
-   print("Exact row",item["family"],item["row"],flush=True)
-   time.sleep(1.1)
-   with page.expect_download() as dl:page.get_by_role("button",name="Export exact city record CSV").click()
-   row,=list(csv.DictReader(dl.value.path().open(encoding="utf-8-sig")))
-   assert row["row"]==item["row"] and row["evidence_sha256"]==item["evidence_sha256"] and row["building_lot"]==k
- assert (sites,len(changed),len(unique))==(36,31,117)
- (out/"verified.json").write_text(json.dumps(dict(sites=sites,properties=len(changed),distinct_records=len(unique))))
+ for width in (390,768,1024,1440,1920,2560,3440):
+  page=browser.new_page(viewport=dict(width=width,height=920),service_workers='block')
+  page.on("response",lambda r:print(r.status,urlsplit(r.url).path) if r.status>=400 else None)
+  page.on("requestfailed",lambda r:print("failed",urlsplit(r.url).path,r.failure))
+  def ready(k):page.locator("main[data-ready="+k+"]").wait_for()
+  with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(BASE)
+  assert hashlib.sha256(response.value.body()).hexdigest()=="cc9564492353981c83e614943b3286e3ea57a153a6f453bfe7a874b869919966"
+  expected_notice={"051331":[204,210,244],"748081":[42,51],"B31794":[64,65],"335148":[]}
+  nrkey="facilitysignal.public.portfolio.v1"
+  nrprev=page.evaluate("k=>localStorage.getItem(k)",nrkey)
+  selected_notices=[
+      {"source":"hospital","state":"CA","ccn":"051331","name":"Saved hospital notice fixture","release":"2026-11-12"},
+      {"source":"home-health","state":"TX","ccn":"748081","name":"Saved home health notice fixture","release":"2026-10-21"},
+      {"source":"hospice","state":"CA","ccn":"B31794","name":"Saved hospice notice fixture","release":"2026-11-20"},
+      {"source":"nursing","state":"NY","ccn":"335148","name":"Saved nursing no-match fixture","release":"2026-10-28"},
+  ]
+  page.evaluate("([k,rows])=>localStorage.setItem(k,JSON.stringify(rows))",[nrkey,selected_notices])
+  scid="|".join(":".join(r[k] for k in ("source","state","ccn")) for r in selected_notices)
+  nrcmp=BASE+"#compare?"+urlencode({"records":scid})
+  page.goto(nrcmp);ready("compare")
+  page.get_by_role("link",name="Review historical CMS notices",exact=True).press("Enter");ready("compare")
+  nrurl=page.url;review=page.locator("#saved-notice-review[data-ready=true]");review.wait_for()
+  assert review.locator(".saved-notice-card[data-state=qualified]").count()==3
+  assert review.locator(".saved-notice-card[data-state=no_match]").count()==1
+  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+  with page.expect_download() as dl:review.get_by_role("button",name="Export historical notice review",exact=True).click()
+  with open(dl.value.path(),newline="",encoding="utf-8") as f:nrexport=list(csv.DictReader(f))
+  assert len(nrexport)==8 and {r["directory_ccn"] for r in nrexport}==set(expected_notice)
+  print("NOTICE",width,len(nrexport),flush=True)
+  review.scroll_into_view_if_needed()
+  page.screenshot(path=out/f'{width}-notices.png')
+  page.close()

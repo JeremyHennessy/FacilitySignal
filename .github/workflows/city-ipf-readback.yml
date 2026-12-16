@@ -1,4 +1,4 @@
-name: Verify each retained home health observation key
+name: Focused public survey and clinical readback
 on:
   pull_request:
     paths:
@@ -7,7 +7,7 @@ on:
       - .github/workflows/city-ipf-readback.yml
 permissions:
   contents: read
-  actions: read
+  
 jobs:
   readback:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'verify/city-and-ipf-20261216'
@@ -20,13 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
+      - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5
+      - run: python -m playwright install --with-deps chromium
+      - run: python -u -m scripts.test_city_ipf_readback
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: github-pages
-          run-id: 49924965974
-          path: ${{ runner.temp }}/replay
-          github-token: ${{ github.token }}
-      - run: |
-          cd "$RUNNER_TEMP/replay"
-          tar xf artifact.tar ./web/cms-qcor-hha-factual
-          node "$GITHUB_WORKSPACE/research/verify-all-hha-links.cjs" "$GITHUB_WORKSPACE/research/city-ipf-fixture-20261216.js"
+          name: public-check
+          path: ${{ runner.temp }}/public-check
+          retention-days: 7
+          if-no-files-found: warn
