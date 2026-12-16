@@ -3506,20 +3506,34 @@
     "legacy_retirement_allowed": false
   },
   "organization_independent_reports_20261216": {
-    "status": "MERGED_GUARDED_RELEASE_RUNNING",
+    "status": "DEPLOYED_INDEPENDENT_LIVE_CONTROL_PASS_FULL_ACCEPTANCE_RUNNING",
     "tested_head": "03e2e77eb271bd9ae22fc6211d059eaba9a28d63",
     "main": "2e83e6fc1974d74a03f17017dfc544243d29bf5e",
     "release_run": 49713581458,
     "candidate_restore_run": 49705104037,
-    "live_acceptance": null
+    "live_acceptance": null,
+    "main_checkout_run": 49713581608,
+    "preparation_artifact": 16961509397,
+    "preparation_sha256": "0bd366cca3078c456020c5519d8a89446159728be8cb11882613efec2457038c",
+    "live_job": 153155899904
   },
   "city_site_provider_context_20261216": {
-    "status": "DRAFT_BROWSER_QUALIFICATION_PENDING",
+    "status": "EXACT_RESTORED_BROWSER_PASS_WAITING_RELEASE_LOCK",
     "head": "485743dbb80693c7b2adb406338e6a4c8368b89c",
     "pr": 730,
     "base": "2e83e6fc1974d74a03f17017dfc544243d29bf5e",
     "scope": "Existing public matched city-site CSV context and provider-scoped filter reset only",
     "confirmed_live_baseline_defect": true,
-    "source_admissions_added": 0
+    "source_admissions_added": 0,
+    "general_ci": 49717582904,
+    "restore_run": 49717582910,
+    "evidence_artifact": 16963837784,
+    "evidence_sha256": "e317e07916eda188112604ebd1c78dda75f8c1d1608d7da31a4ed0ae6e371d40",
+    "receipt_sha256": "8a505757e852cf1d76b90440fa7951bc9cfd72ebc4a84abd11cbde5e6574acd1",
+    "rendered_widths_checked": [
+      390,
+      1440
+    ],
+    "public_promotion": false
   }
 }
