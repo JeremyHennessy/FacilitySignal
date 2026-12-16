@@ -4479,5 +4479,20 @@
       ],
       "standard_ci": "passed"
     }
+  },
+  "national_home_health_readback_20261216_2052": {
+    "release_main": "edff4ec05a8e6169b0215c3578dec968fc81a1c2",
+    "run": 49879772485,
+    "failed_live_job": 153755592467,
+    "failed_checkpoint": "National HHA explicit source verification error; exact failed response or validation stage unknown",
+    "partial_evidence_artifact": 17046461096,
+    "prepared_pages_artifact": 17043421218,
+    "shards_verified": 55,
+    "bytes": 80735603,
+    "source_rows": 134770,
+    "ordinary_chrome_rows": 134770,
+    "national_exact_ordinal_2_count": 1,
+    "current_live_job": 153776908278,
+    "full_live_acceptance": "pending"
   }
 }
