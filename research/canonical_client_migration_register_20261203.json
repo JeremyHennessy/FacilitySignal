@@ -3997,9 +3997,28 @@
     },
     "local_association_checks_passed": 18,
     "syntax_and_stamp_passed": true,
-    "browser_qualification": "pending",
+    "browser_qualification": {
+      "run": 49801053574,
+      "live_job_not_claimed": true,
+      "job_id": 153433016618,
+      "status": "candidate checkout browser suite running after successful browser install",
+      "standard": "success",
+      "restored": "skipped"
+    },
     "deployed": false,
     "source_admission_changed": false,
     "exact_main_release_lock_preserved": true
+  },
+  "public_live_browser_bootstrap_20261216": {
+    "observed_utc": "2026-12-16T13:21:38.062Z",
+    "main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "pr": 738,
+    "head": "242e1e3f434aaf6f953f179a2cf843d42743e3f4",
+    "observed_bootstrap_failure_job": 153339640230,
+    "cause": "Microsoft apt-index HTTP 403 before Chromium launch",
+    "local_paths_passed": 5,
+    "semantic_yml_scope": "only live bootstrap step; no qualification, permission, deploy or admission change",
+    "exact_runner_bootstrap": "not yet run",
+    "released": false
   }
 }

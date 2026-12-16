@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 13:21 UTC — Isolate a confirmed hosted browser setup failure
+
+The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records a narrowly scoped proposed browser bootstrap fix and the unchanged exact #732 acceptance requirement. No deployment or data admission.
+
 ## 2026-12-16 12:52 UTC — Exact hospital dossier notice drill-through staged
 
 The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records #737: exact already-admitted provider/notice links, focused association checks, and browser qualification still pending. #732 acceptance remains binding.
