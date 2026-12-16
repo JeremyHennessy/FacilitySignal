@@ -174,6 +174,14 @@ def city_status(source,definition,doc):
         baseline=definition['rowsUpdatedAt']
     else:
         view=p.nyc.describe(source)
+        if source=='FS-190' and os.environ.get('GITHUB_EVENT_NAME')=='pull_request':
+            for key, expected in definition['agency'].items():
+                if view.get(key)!=expected:
+                    print('FS-190 changed publisher metadata:',key)
+                    if key in ('name','description','attribution','licenseId','publisher_notes','publicationDate','attachments'):
+                        print('FS-190 metadata JSON:',json.dumps(view.get(key),sort_keys=True,ensure_ascii=True)[:4000])
+            print('FS-190 revision:',view.get('rowsUpdatedAt'))
+            print('FS-190 fields match:',[v for v in view['fields'] if v['fieldName'] in definition['selected']]==definition['fields'])
         p.verify_view(source,view,definition)
         baseline=definition['reviewed_at']
     if doc:
