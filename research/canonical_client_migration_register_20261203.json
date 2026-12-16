@@ -1,4 +1,43 @@
 {
+  "checkpoint_2026_12_16_2250": {
+    "last_accepted_ipf": {
+      "pr": 746,
+      "main": "a1e342d79c48d1a4837799a8970760068e742f07",
+      "hosted_job": 153843846143,
+      "artifact": 17057876376,
+      "sha256": "1a149dde24abe65a9fa75220395e15f52b0e9a4c9a4a85a6381b77d59669374c",
+      "seven_ipf_screens_exact": true,
+      "layout_checks": 3797,
+      "regulatory_checks": 91,
+      "legacy_screens": 264,
+      "scoped_live_history_verified": true
+    },
+    "active_city": {
+      "pr": 748,
+      "head": "d658b23c89a5a47c95498921c817fddcce3ff38f",
+      "run": 49924965974,
+      "status": "EXACT_MAIN_RELEASE_LOCK_RESTORED_PREP"
+    },
+    "hha": {
+      "pr": 749,
+      "old_qualified_artifact": 17056171569,
+      "old_qualified_widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "exact_rebased_head": "e4420a979740b5d853ce1c6aed6cecd09a9335f5",
+      "current_qualifier": "c750d07cf67ad199bc826d8afd536f3e7c0e0d89",
+      "current_run": 49925704155,
+      "independent_rebase_parity": true,
+      "standard_run": 49925524336,
+      "status": "DRAFT_NOT_DEPLOYED"
+    }
+  },
   "checkpoint_2026_12_16_2220": {
     "verified_public_main": "a1e342d79c48d1a4837799a8970760068e742f07",
     "pr": 746,
