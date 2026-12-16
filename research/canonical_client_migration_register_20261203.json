@@ -3592,7 +3592,7 @@
   },
   "cmp_notice_filter_context_candidate_20261216": {
     "observed_at_utc": "2026-12-16T05:54:42.223Z",
-    "state": "MERGED_GUARDED_RELEASE_RUNNING",
+    "state": "DEPLOYED_FEATURE_BROWSER_VERIFIED_FULL_HOSTED_GATE_PENDING",
     "pr": 731,
     "head": "7e820b0fa3ecf1c97dfb88e7d15917ae1fa67b65",
     "base": "4ae654512628a9de83abd0a33dc0eb09696e1655",
@@ -3668,7 +3668,24 @@
     "exact_main_browser": 49738617458,
     "exact_main_general": 49738617492,
     "merged_blobs_equal_qualified_head": true,
-    "updated_at_utc": "2026-12-16T06:52:36.667Z"
+    "updated_at_utc": "2026-12-16T06:52:36.667Z",
+    "prepared_artifact": 16972793907,
+    "prepared_sha256": "cd724a879eeeddf2f813f01dc6009f34e3a6236c8c9bd8e85012f2a75568ba5d",
+    "prepared_runtime_manifest": "367db9ef06f3cd298e7875a2b7b9833a9014fe1c02aff8a4ff5692c88f09042e",
+    "prepared_report_sha256": "cba0451ef6e136e0b1af566773fcc2ece1cac9dbc339d3896a77d597efe80469",
+    "prepared_layout_checks": 3750,
+    "prepared_regulatory_checks": 91,
+    "hosted_job": 153240746916,
+    "chrome_asset": "0a81e7baa23033ae",
+    "chrome_verified_at_utc": "2026-12-16T07:51:48.945Z",
+    "chrome_csv": {
+      "exact_rows": 1,
+      "source_ordinal": "22",
+      "reference_ordinal": "1",
+      "action_date": "2025-02-27",
+      "hpt_action_row": 5767
+    },
+    "hosted_accepted": false
   },
   "latest_guarded_acceptance": {
     "commit": "4ae654512628a9de83abd0a33dc0eb09696e1655",
@@ -3699,7 +3716,8 @@
       "local_syntax_and_asset_stamp": "pass",
       "general": 49743387360,
       "restored_browser": 49743387465,
-      "canonical_browser": 49743387376
+      "canonical_browser": 49743387376,
+      "general_result": "success"
     },
     "acceptance": "Exact retained action, reference and edition around one case; same-source CSV; unlinked and temporarily unavailable states; desktop/mobile and guarded hosted verification",
     "live": false
