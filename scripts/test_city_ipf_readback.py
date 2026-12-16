@@ -1,6 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 from urllib.parse import urlsplit,parse_qs
+import time
 import hashlib,csv,os,json,collections
 base="https://jeremyhennessy.github.io/FacilitySignal/"
 out=Path(os.environ["RUNNER_TEMP"])/"public-check"
@@ -33,6 +34,8 @@ with sync_playwright() as p,p.chromium.launch() as browser:
   page.goto(base+"product/#commercial?context=building-water&site="+s[0])
   page.get_by_role("button",name="Review building changes").click()
   button=page.get_by_role("button",name="Export building changes CSV")
+  print("Checking site",sites,s[0],flush=True)
+  time.sleep(1.1)
   with page.expect_download() as dl:button.click()
   entries=list(csv.DictReader(dl.value.path().open(encoding="utf-8-sig")))
   assert len(entries)==expected.total()
@@ -54,6 +57,8 @@ with sync_playwright() as p,p.chromium.launch() as browser:
   for item in entries:
    page.goto(item["record_url"])
    expect(page.locator("#water-exact-record")).to_contain_text(item["row"])
+   print("Exact row",item["family"],item["row"],flush=True)
+   time.sleep(1.1)
    with page.expect_download() as dl:page.get_by_role("button",name="Export exact city record CSV").click()
    row,=list(csv.DictReader(dl.value.path().open(encoding="utf-8-sig")))
    assert row["row"]==item["row"] and row["evidence_sha256"]==item["evidence_sha256"] and row["building_lot"]==k
