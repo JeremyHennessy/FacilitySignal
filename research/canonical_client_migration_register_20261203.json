@@ -3884,6 +3884,15 @@
       "result": "not_completed",
       "reason": "executor network policy denied ordinary public origin; no terminal receipt",
       "authority": "existing guarded live gate remains failed"
+    },
+    "latest_guard_job_observation": {
+      "checked_at_utc": "2026-12-16T14:53:13.681Z",
+      "run": 49757658521,
+      "job": 153515898543,
+      "status": "in_progress",
+      "conclusion": null,
+      "no_new_dispatch_by_this_pass": true,
+      "acceptance": false
     }
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
@@ -4057,7 +4066,29 @@
       390,
       1440
     ],
-    "promoted": false
+    "promoted": false,
+    "independent_national_parity": {
+      "checked_at_utc": "2026-12-16T14:53:13.681Z",
+      "artifact": 16981998618,
+      "artifact_sha256": "df0a58a87958387e87746297bcaccd79423167c43384e7ab8b4dea1716f82749",
+      "asserted_dossiers": 964,
+      "action_rows": 13355,
+      "hpt_shards": 53,
+      "cmp_action_rows": 29,
+      "linked": [
+        {
+          "state": "AL",
+          "directory_ccn": "010138",
+          "action": 5767,
+          "notice": "22.1"
+        }
+      ],
+      "assigned_unlinked_rows": 3,
+      "assigned_unlinked_dossiers": 2,
+      "unassigned_rows": 25,
+      "no_assigned_cmp_dossiers": 961,
+      "verifier": "research/verify-hospital-dossier-cmp-national-20261216.mjs"
+    }
   },
   "public_live_browser_bootstrap_20261216": {
     "observed_utc": "2026-12-16T13:21:38.062Z",

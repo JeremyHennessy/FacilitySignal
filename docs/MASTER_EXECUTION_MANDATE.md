@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 14:50 UTC pass — National penalty-notice dossier parity and live guard reconciliation
+
+The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records #737 national parity, actual scoped #732 browser evidence, and the unchanged acceptance policy.
+
 ## 2026-12-16 14:20 UTC pass — Exact native hospital CMP dossier candidate fully browser-qualified
 
 The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records both browser qualifications passing against #737, still candidate-only. The #732 exact-main guard remains active.
