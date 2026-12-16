@@ -3531,7 +3531,7 @@
     "live_job": 153155899904
   },
   "city_site_provider_context_20261216": {
-    "status": "MERGED_GUARDED_RELEASE_RUNNING",
+    "status": "DEPLOYED_FEATURE_BROWSER_VERIFIED_FULL_HOSTED_GATE_PENDING",
     "head": "485743dbb80693c7b2adb406338e6a4c8368b89c",
     "pr": 730,
     "base": "2e83e6fc1974d74a03f17017dfc544243d29bf5e",
@@ -3552,11 +3552,27 @@
     "release_run": 49725946781,
     "push_ci": 49725946747,
     "main_browser_run": 49725946791,
-    "accepted_live": false
+    "accepted_live": false,
+    "prepared_artifact": 16968058112,
+    "prepared_sha256": "0090da9234f2a99960da648b1589ba04b9b67759bc1714952c036b3dcc3970c2",
+    "prepared_runtime_manifest_sha256": "55d1aa15516c1a03d693615fb9d6ada04a538290e8a5f04ea6a15e72728b337c",
+    "prepared_widths": 7,
+    "prepared_layout_cases": 3729,
+    "prepared_regulatory_cases": 91,
+    "hosted_job": 153196335606,
+    "ordinary_chrome_asset": "98b86f130b96607d",
+    "ordinary_chrome_verified_at_utc": "2026-12-16T06:24:31.293Z",
+    "ordinary_chrome_checks": [
+      "exact single matching-sites CSV row, same site URL as inline, no UTM in export",
+      "exact cooling-tower registrations",
+      "return restores nursing provider and source filter",
+      "Clear filters keeps CMS provider scope",
+      "ordinary non-UTM warm reload preserved exact site link"
+    ]
   },
   "cmp_notice_filter_context_candidate_20261216": {
     "observed_at_utc": "2026-12-16T05:54:42.223Z",
-    "state": "exact_generated_stamp_corrected_candidate_checks_pending",
+    "state": "exact_general_tests_passed_browser_gates_running",
     "pr": 731,
     "head": "7e820b0fa3ecf1c97dfb88e7d15917ae1fa67b65",
     "base": "4ae654512628a9de83abd0a33dc0eb09696e1655",
@@ -3573,7 +3589,11 @@
       "exact_routes": 131,
       "local_syntax_and_asset_stamp": "pass",
       "committed_html_readback": "byte-identical to generated exact stamp",
-      "head_workflow_discovery": "pending"
+      "head_workflow_discovery": "verified",
+      "general": 49730390119,
+      "general_result": "success",
+      "restored_browser": 49730390103,
+      "canonical_candidate_browser": 49730390242
     },
     "acceptance": "Exact seven-width restored/source-fixture acceptance, then guarded deploy and ordinary/UTM warm browser verification",
     "publisher_requests": 0,

@@ -1,5 +1,13 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 06:24 UTC — NYC matched-site release deployed; full hosted acceptance remains in progress
+
+[#730](https://github.com/JeremyHennessy/FacilitySignal/pull/730), exact `4ae654512628a9de83abd0a33dc0eb09696e1655`: [guarded qualification, prepare and deploy](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49725946781) passed. Rehashed prepared evidence archive `16968058112` to `0090da9234f2a99960da648b1589ba04b9b67759bc1714952c036b3dcc3970c2`. Its release marker matches main and exact run; the seven-width prepared product (3,729 layout / 91 regulatory checks) and ordinary/UTM-warm water checks passed. Inspected prepared 390px and 1440px provider-scope screenshots matching restored hashes. Azure writes reported zero.
+
+Independent ordinary Chrome served `product.js?v=98b86f130b96607d`. For Amsterdam Nursing Home, NY 335570, downloaded one matching-site row; its URL exactly matched the inline detail URL and omitted the original UTM parameter. The exact detail showed cooling-tower registration evidence, returned to the filtered CMS provider scope, and preserved that CMS scope after Clear filters. Non-UTM warm reload kept the same exact site path. This remains reported address evidence, not confirmation of identity or equipment use. The [complete ordinary hosted product and legacy job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49725946781/job/153196335606) is still open: retain the exact-main release lock and do not mark accepted until its receipt and actual hosted captures have been checked.
+
+[#731](https://github.com/JeremyHennessy/FacilitySignal/pull/731) exact `7e820b0fa3ecf1c97dfb88e7d15917ae1fa67b65`: [general checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49730390119) passed. The [restored browser](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49730390103) and [canonical browser](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49730390242) remain in progress. No promotion and no new field admissions.
+
 **Exact candidate update (05:55 UTC):** [First restored attempt](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49730230135/job/153194337365) stopped at asset stamping before accessing the sealed runtime. The prior candidate HTML retained one old cache-stamp digit. Read-back of corrected head `7e820b0fa3ecf1c97dfb88e7d15917ae1fa67b65` exactly matches the local generated index and passed stamp verification; browser and general suites must run on this exact corrected commit. Existing main lock and public source boundaries are unchanged.
 
 ## 2026-12-16 05:54 UTC — Exact notice list context candidate; #730 acceptance remains active
