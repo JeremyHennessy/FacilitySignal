@@ -3776,5 +3776,15 @@
       "regulatory_cases": 91,
       "confirmed_mobile_friction": "At 390px the primary exact notice link is off-screen to the right before horizontal table scrolling."
     }
+  },
+  "active_exact_main_candidate": {
+    "pr": 732,
+    "candidate": "9fb1cf895d4e95f9fc69515927945bb54344d50d",
+    "commit": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "prior_accepted": "edb386870110d6a1005e59b00e1a3d061cc903ef",
+    "qualified_restored_run": 49748543824,
+    "qualified_canonical_run": 49748543756,
+    "checked_at_utc": "2026-12-16T08:52:40.324Z",
+    "status": "MERGED_GUARDED_HOSTED_ACCEPTANCE_PENDING"
   }
 }
