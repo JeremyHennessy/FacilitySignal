@@ -4765,6 +4765,44 @@ try:
             cmp.scroll_into_view_if_needed();capture("cmp-notice-dossier")
             cmp.locator("#cmp-notice-results .table-scroll").scroll_into_view_if_needed();capture("cmp-notice-dossier-result")
             assert cmp.get_by_role("link",name="Search all historical notice references",exact=True).count()==1
+            # Keep the qualified notice-list scope across exact navigation, browser history, reload and CSV.
+            page.goto(BASE+"#cmp-notice");ready("cmp-notice")
+            cmp=page.locator("#cmp-notice-history[data-ready=true]")
+            cd=cmp.locator("#cmp-notice-results")
+            cmp.locator('input[name=cmp_q]').fill("Hill Hospital")
+            cmp.locator('select[name=cmp_year]').select_option("2025")
+            cmp.locator('select[name=cmp_link]').select_option("single")
+            cmp.get_by_role("button",name="Apply notice filters").click()
+            scope={"q":"Hill Hospital","year":"2025","association":"single"}
+            scoped="#cmp-notice?"+urlencode(scope)
+            assert page.url.endswith(scoped)
+            expect(cd.locator("tbody tr")).to_have_count(1)
+            hill=cd.get_by_role("link",name="Open exact reference 22.1",exact=True)
+            scoped_ref="#cmp-notice?"+urlencode({"row":22,"ref":1,"edition":json.loads(cmp_raw)["source_sha256"],**scope})
+            expect(hill).to_have_attribute("href",scoped_ref)
+            hill.press("Enter")
+            exact_screen=page.locator("#cmp-exact-reference")
+            expect(exact_screen.get_by_role("heading",name="Hill Hospital of Sumter County",exact=True)).to_be_visible()
+            page.go_back(wait_until="domcontentloaded")
+            expect(cd.locator("tbody tr")).to_have_count(1)
+            expect(cmp.locator('input[name=cmp_q]')).to_have_value("Hill Hospital")
+            page.go_forward(wait_until="domcontentloaded")
+            expect(exact_screen).to_be_visible()
+            page.reload(wait_until="domcontentloaded")
+            return_to_scope=page.get_by_role("link",name="Return to filtered historical CMP references",exact=True)
+            expect(return_to_scope).to_have_attribute("href",scoped)
+            return_to_scope.click()
+            expect(cmp.locator('select[name=cmp_year]')).to_have_value("2025")
+            expect(cmp.locator('select[name=cmp_link]')).to_have_value("single")
+            with page.expect_download() as dl:
+                cd.get_by_role("button",name="Export matching notice references",exact=True).click()
+            with open(dl.value.path(),newline="",encoding="utf-8") as file: scoped_rows=list(csv.DictReader(file))
+            assert scoped_rows==[row for row in cmp_broad_export if row["source_ordinal"]=="22" and row["reference_ordinal"]=="1"]
+            cd.scroll_into_view_if_needed();capture("cmp-notice-filtered-return")
+            page.goto(BASE+scoped_ref+"&q=duplicate");ready("cmp-notice")
+            expect(page.get_by_role("heading",name="Exact CMP reference unavailable",exact=True)).to_be_visible()
+            page.goto(BASE+"#facility?"+urlencode({"source":family,"state":state,"ccn":ccn,"return":"#cmp-notice"}));ready("facility")
+            cmp=page.locator("#cmp-notice-history[data-ready=true]")
             # Exact reference links retain the source edition and the two independent action dates.
             cmp.get_by_role("link",name="Open exact reference 22.1",exact=True).click()
             ready("cmp-notice")
@@ -4811,7 +4849,7 @@ try:
             assert page.locator("#cmp-notice-history[data-ready=error]").count()==1
             assert page.locator("#cmp-notice-results").count()==0
             page.unroute(pattern)
-            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,"exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True})
+            cmp_checks.append({"width":width,"source_index_rows":28,"action_references":29,"filtered_return_parity":True,"csv_parity":True,"candidate_dossier":True,"unmatched_filter":True,"empty_filter":True,"corrupt_shard_rejected":True,"exact_reference":True,"separate_sibling":True,"back_reload":True,"exact_refused":True})
             # A source pointer from the actual dated hospital brief selects just its historical row.
             brief_hash="#hospital-brief?"+urlencode({"source":"hospital","state":"AL","ccn":"014014"})
             page.goto(BASE+brief_hash);ready("hospital-brief")
