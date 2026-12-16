@@ -3822,8 +3822,8 @@
     "commit": "b5edf4fbb63243ecbdb523de15377ec364654acf",
     "prior_accepted": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
     "guarded_run": 49833756254,
-    "checked_at_utc": "2026-12-16T15:53:05.266Z",
-    "status": "EXACT_MAIN_RELEASE_LOCK_PREPARE_RESTORED_BROWSER_IN_PROGRESS",
+    "checked_at_utc": "2026-12-16T16:23:40.190Z",
+    "status": "DEPLOYED_LIVE_VERIFICATION_FAILED_DIALYSIS_503",
     "standard_run": 49833756156,
     "standard": "success",
     "restored_pr_run": 49825222211,
@@ -3831,7 +3831,38 @@
     "canonical_pr_run": 49825222385,
     "canonical_pr": "success",
     "prepare_job": 153548756435,
-    "no_new_dispatch_by_this_pass": true
+    "no_new_dispatch_by_this_pass": true,
+    "prepared_artifact": 17018534801,
+    "prepared_layout_checks": 3805,
+    "prepared_regulatory_checks": 91,
+    "prepared_legacy_captures": 264,
+    "deploy_job": 153580290387,
+    "live_job": 153582444179,
+    "failed_live_artifact": 17020324802,
+    "failed_live_artifact_sha256": "67a0e447613e62d016b2b9270268cc28a333ebf49bc264d0e84e31694521138b",
+    "failure": {
+      "view": "dialysis-services",
+      "exact_public_path": "web/dialysis-service-evidence.json",
+      "response_status": 503,
+      "width": 390,
+      "later_ordinary_browser_recovered": true
+    },
+    "scoped_live_dossier": {
+      "state": "AL",
+      "ccn": "010138",
+      "row": "22.1",
+      "action": 5767,
+      "back_verified": true
+    },
+    "pr_740_independent_artifact_replay": {
+      "pages_artifact": 17019409079,
+      "reports": 3561,
+      "survey_shards": 420,
+      "matched_reports": 1587,
+      "exact_survey_rows": 9420,
+      "ambiguous_reports_excluded": 3
+    },
+    "full_live_acceptance": false
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
     "pr": 733,
