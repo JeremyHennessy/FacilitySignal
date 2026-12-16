@@ -202,3 +202,7 @@ class FieldReview(unittest.TestCase):
                 if keys:
                     blank=('parent',(None,)+row[1][1:])
                     self.assertEqual(m.field_differences(source,[blank],[])['missing_key_rows_before'],1)
+
+    def test_safe_failure_receipt(self):
+        self.assertEqual(m.review_failure(ValueError('comparison width'))['check'],'comparison width')
+        self.assertNotIn('secret',str(m.review_failure(ValueError('secret'))))

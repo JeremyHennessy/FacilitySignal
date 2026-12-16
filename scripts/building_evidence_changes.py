@@ -221,6 +221,25 @@ def rates():
     return dict(status=status,tables=len(CHARTS),charts=len(CHARTS),assets=checks,
                 changed_assets=counts['publisher_update'],unverified_assets=counts['unverified'])
 
+def review_failure(exc):
+    # Do not put publisher responses, URLs, credentials or field values in the artifact.
+    allowed = {'publisher identity and edition', 'publisher use changes', 'published field meanings',
+               'comparison columns', 'comparison width', 'edition changed during review',
+               'publisher scope exceeds reviewed pagination', 'page bound',
+               'publisher row key, boundary or identity', 'published revision moved backwards',
+               'unexpected identifying content', 'building filter drift', 'page size'}
+    frame = exc.__traceback__
+    site = 'publisher'
+    while frame:
+        fn = frame.tb_frame.f_code
+        if fn.co_name in ('city_status','property_rows','verify_view','describe','field_differences',
+                          'check','query','download','clean','compare','industrial_changes'):
+            site = fn.co_name + ':' + str(frame.tb_lineno)
+        frame = frame.tb_next
+    return dict(status='unverified',reason=type(exc).__name__,http=getattr(exc,'code',None),
+                stage=site, check=str(exc) if str(exc) in allowed else 'unclassified')
+
+
 def run(output,contract_only=False):
     require('AZURE_STORAGE_KEY' not in os.environ,'no storage credentials')
     gate.policy()
@@ -231,7 +250,7 @@ def run(output,contract_only=False):
         try:
             obs=rates() if source=='FS-187' else city_status(source,catalog[source],doc)
         except Exception as exc:
-            obs=dict(status='unverified',reason=type(exc).__name__,http=getattr(exc,'code',None))
+            obs=review_failure(exc)
         observations[source]=obs
         if obs['status'] in ('unverified','publisher_update') or obs.get('later_closed_calendar_month_to_review'):
             print('::warning::'+source+' requires edition review. Keep the last approved public evidence.')
