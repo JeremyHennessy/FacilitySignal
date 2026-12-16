@@ -1,36 +1,48 @@
-"""Focused public readback. Does not replace the production suite."""
-import hashlib
-import os
+import os,hashlib
 from pathlib import Path
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright, expect
-from scripts import check_nursing_review as review
+from playwright.sync_api import sync_playwright,expect
+base='https://jeremyhennessy.github.io/FacilitySignal/'
+out=Path(os.environ["RUNNER_TEMP"])/"public-check"
+out.mkdir()
+require=lambda ok,why: None if ok else (_ for _ in ()).throw(ValueError(why))
+def verify_catalog_return(browser, base, width, query, out):
+    ctx = browser.new_context(viewport={"width":width,"height":900},service_workers="block")
+    try:
+        page = ctx.new_page()
+        page.on("response",lambda r:print(r.status,urlsplit(r.url).path) if r.status>=400 else None)
+        with page.expect_response(lambda r:r.url.startswith(base+"product/product.js?")) as response:
+            page.goto(base+"product/"+query+"#hospital-catalog-quality?kind=catalog-ipf-facility&state=NC")
+        assert hashlib.sha256(response.value.body()).hexdigest()=="b2f0698648ef9c966b92c216d2cd10169f52eb78483df41f664e4d08a3003a76"
+        search = page.locator("input[name=catalog_q]")
+        order = page.locator("select[name=catalog_sort]")
+        search.fill("MEMORIAL MISSION")
+        order.select_option("field:1")
+        page.get_by_role("button",name="Apply ASC/IPF filters",exact=True).click()
+        row = page.locator("#catalog-research-results tbody tr").filter(has_text="940").first
+        link = row.locator("a").first
+        expect(link).to_be_visible()
+        origin = "#"+urlsplit(page.url).fragment
+        require("MEMORIAL+MISSION" in origin and "field%3A1" in origin and
+                "ccn=340002" in link.get_attribute("href"),"applied psychiatric catalog search")
+        link.click()
+        back = page.get_by_role("link",name="Back to research",exact=True).first
+        expect(back).to_have_attribute("href",origin)
+        back.click()
+        expect(search).to_have_value("MEMORIAL MISSION")
+        expect(order).to_have_value("field:1")
+        expect(link).to_be_visible()
+        page.reload()
+        expect(link).to_be_visible()
+        row.scroll_into_view_if_needed()
+        require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"catalog width")
+        page.screenshot(path=out/f"{width}-ipf-return-{'utm' if query else 'ordinary'}.png")
+    finally:
+        ctx.close()
 
-ROOT="https://jeremyhennessy.github.io/FacilitySignal/"
-OUT=Path(os.environ["RUNNER_TEMP"])/"public-check"
-OUT.mkdir()
-PIN="df29d25dcc6285a2ce17d8e0905a5dc3b08c08a09a8777be4132f9d80e0e4cfd"
 
-def observe(page):
-    def response(r):
-        if r.status >= 400:
-            print("HTTP",r.status,urlsplit(r.url).path)
-    page.on("response",response)
-    page.on("requestfailed",lambda r: print("Request failed",urlsplit(r.url).path,r.failure))
-    page.on("pageerror",lambda e: print("Page exception",str(e)[:120]))
 
 with sync_playwright() as driver, driver.chromium.launch() as browser:
-    for width in (1440,390):
-        ctx=browser.new_context(viewport={"width":width,"height":900},service_workers="block")
-        page=ctx.new_page()
-        observe(page)
-        with page.expect_response(lambda r:r.url.startswith(ROOT+"product/product.js?")) as response:
-            page.goto(ROOT+"product/#hha-regulatory?state=all")
-        assert hashlib.sha256(response.value.body()).hexdigest()==PIN
-        scope='#hha-regulatory-history[data-jurisdiction="all"]'
-        page.locator(scope+'[data-ready="true"], '+scope+'[data-ready="error"]').wait_for(timeout=120000)
-        page.screenshot(path=OUT/f"{width}-hha.png")
-        assert page.locator(scope).get_attribute("data-ready")=="true"
-        assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
-        print("HHA live verified",width,134770)
-        ctx.close()
+    for width in (390,768,1024,1440,1920,2560,3440):
+        for query in ("","?utm_source=chatgpt.com"):
+            verify_catalog_return(browser,base,width,query,out)
