@@ -66,7 +66,8 @@ jobs:
     if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     # This job runs both the local and live browser suites serially (45 + 40 minutes).
-    timeout-minutes: 85
+    # Allow 30 minutes between them for the separate sealed Pages deployment.
+    timeout-minutes: 115
     environment: azure-production
     steps:
       - uses: actions/checkout@v4
@@ -129,7 +130,7 @@ jobs:
                           break
               except OSError:
                   pass
-              sleep(10)
+              sleep(30)
           else:
               raise SystemExit("Ordinary public entry still differs from reviewed HTML")
           PYTHON
