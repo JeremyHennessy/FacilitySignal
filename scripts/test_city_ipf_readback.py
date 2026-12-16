@@ -1,47 +1,61 @@
-from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
-import json,hashlib,csv,threading
-from urllib.parse import urlencode,parse_qs,urlsplit
-from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
-class Local(SimpleHTTPRequestHandler):
- def log_message(self,*args): pass
-server=ThreadingHTTPServer(('127.0.0.1',0),Local)
-threading.Thread(target=server.serve_forever,daemon=True).start()
-root=f'http://127.0.0.1:{server.server_port}/FacilitySignal/product/'
-out=Path("review")
-out.mkdir(exist_ok=True)
-
-pin="6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56"
+from playwright.sync_api import sync_playwright,expect
+from urllib.parse import urlsplit,parse_qs
+import hashlib,csv,os,json,collections
+base="https://jeremyhennessy.github.io/FacilitySignal/"
+out=Path(os.environ["RUNNER_TEMP"])/"public-check"
+out.mkdir()
+pins={"institutional-water":"2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc","nyc-property-refresh":"02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b"}
 with sync_playwright() as p,p.chromium.launch() as browser:
- for width in [390,768,1024,1440,1920,2560,3440]:
-  for utm in ('','?utm_source=chatgpt.com'):
-   page=browser.new_page(viewport=dict(width=width,height=900),service_workers='block')
-   page.set_default_timeout(15000)
-   url=root+utm+'#hha-regulatory?state=NC'
-   with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:
-    page.goto(url)
-   assert hashlib.sha256(response.value.body()).hexdigest()=="94bf2b2911f98d837c1e5cf06fb6ad74844002fc87b240733670be9c51a03f82"
-   page.locator('#hha-results tbody tr').first.get_by_role('button',name='70314',exact=True).click()
-   link=page.get_by_role('link',name='Open permanent observation link')
-   ref=link.get_attribute('href')
-   assert parse_qs(ref.partition('?')[2])==dict(state=['NC'],row=['70314'],edition=[pin])
-   link.click()
-   detail=page.locator('#hha-row-detail')
-   expect(detail).to_have_attribute('data-ordinal','70314')
-   page.reload()
-   expect(page.locator('#hha-results')).to_have_attribute('data-rows','1')
-   expect(detail.locator('tbody tr')).to_have_count(30)
-   expect(detail).to_contain_text('1D6959-H1')
-   detail.scroll_into_view_if_needed()
-   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-   page.screenshot(path=out/f'{width}-hha-{bool(utm)}.png')
-   with page.expect_download() as dl:page.get_by_role('button',name='Export matching home health observations').click()
-   row,=list(csv.DictReader(dl.value.path().open(encoding='utf-8-sig')))
-   assert row['source_ordinal']=='70314' and row['state_code']=='NC' and row['source_sha256']==pin and row['survey_event']=='1D6959-H1'
-   for stale in [ref.replace(pin,"0"*64),ref+"&row=70314",ref.replace("state=NC","state=NY")]:
-    page.goto("about:blank")
-    page.goto(root+utm+stale)
-    expect(page.locator('#hha-regulatory-history')).to_contain_text('does not identify a retained home health source observation')
-    assert not page.locator('#hha-results').count()
-   page.close()
-server.shutdown()
+ page=browser.new_page(viewport=dict(width=1440,height=940),service_workers='block')
+ page.on("response",lambda r:print("HTTP",r.status,urlsplit(r.url).path) if r.status>=400 else None)
+ def read(k):
+  r=page.request.get(base+"web/"+k+"/evidence.json")
+  assert r.ok and hashlib.sha256(r.body()).hexdigest()==pins[k]
+  return r.json()
+ old,new=map(read,pins)
+ with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(base+"product/#commercial?context=building-water")
+ assert hashlib.sha256(response.value.body()).hexdigest()=="cc9564492353981c83e614943b3286e3ea57a153a6f453bfe7a874b869919966"
+ changed=set()
+ unique=set()
+ sites=0
+ for s in new["sites"]:
+  k=s[-2]
+  if not k:continue
+  expected=collections.Counter()
+  for family in ("FS-094","FS-185","FS-186","FS-191","FS-192"):
+   a,b=(collections.Counter(tuple(r[1:]) for r in d["properties"][k].get(family,[])) for d in (old,new))
+   for edition,items in zip(pins,(a-b,b-a)):
+    for row,count in items.items():expected[(pins[edition],family,row)]+=count
+  if not expected:continue
+  sites+=1
+  changed.add(k)
+  page.goto(base+"product/#commercial?context=building-water&site="+s[0])
+  page.get_by_role("button",name="Review building changes").click()
+  button=page.get_by_role("button",name="Export building changes CSV")
+  with page.expect_download() as dl:button.click()
+  entries=list(csv.DictReader(dl.value.path().open(encoding="utf-8-sig")))
+  assert len(entries)==expected.total()
+  for item in entries:
+   pin=item["evidence_sha256"]
+   d=old if pin==pins["institutional-water"] else new
+   family=item["family"]
+   ref=urlsplit(item["record_url"])
+   assert item["building_lot"]==k and item["site"]==s[0] and item["record_url"].startswith(base+"product/#commercial?")
+   assert parse_qs(ref.fragment.partition("?")[2])==dict(context=["building-water"],site=[s[0]],family=[family],pack=[pin],record=[item["row"]])
+   r,=[r for r in d["properties"][k][family] if r[0]==item["row"]]
+   assert dict(zip(d["columns"][family],r,strict=True))==json.loads(item["reported_fields"])
+   expected[(pin,family,tuple(r[1:]))]-=1
+   unique.add((pin,family,item["row"]))
+  assert not any(expected.values())
+  if sites==1:
+   button.evaluate("e=>e.scrollIntoView({block:'center'})")
+   page.screenshot(path=out/"changes.png")
+  for item in entries:
+   page.goto(item["record_url"])
+   expect(page.locator("#water-exact-record")).to_contain_text(item["row"])
+   with page.expect_download() as dl:page.get_by_role("button",name="Export exact city record CSV").click()
+   row,=list(csv.DictReader(dl.value.path().open(encoding="utf-8-sig")))
+   assert row["row"]==item["row"] and row["evidence_sha256"]==item["evidence_sha256"] and row["building_lot"]==k
+ assert (sites,len(changed),len(unique))==(36,31,117)
+ (out/"verified.json").write_text(json.dumps(dict(sites=sites,properties=len(changed),distinct_records=len(unique))))
