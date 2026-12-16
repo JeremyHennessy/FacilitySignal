@@ -424,6 +424,11 @@ def verify_organization_notice_journey(browser,width):
                 page.get_by_role("link",name=name,exact=True).click()
                 page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
                 concurrent_panels(*fields)
+                for key,panel_id in (("regulatory","organization-regulatory-report"),("historical","organization-historical-report")):
+                    assert page.locator("#"+panel_id).count()==int(key in fields)
+                if name=="Hide regulatory report":
+                    pnl.locator("#organization-notice-source-links").scroll_into_view_if_needed()
+                    page.screenshot(path=str(OUT/f"{width}-organization-independent-report-toggles.png"),animations="disabled")
         page.get_by_role("link",name="Hide member legal notices",exact=True).click()
         page.locator("main[data-ready=organizations]").wait_for(timeout=30000)
         assert page.locator("#organization-legal-notices").count()==0
