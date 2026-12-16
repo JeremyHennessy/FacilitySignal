@@ -3688,10 +3688,15 @@
     "hosted_accepted": false
   },
   "latest_guarded_acceptance": {
-    "commit": "4ae654512628a9de83abd0a33dc0eb09696e1655",
-    "review": "city_site_provider_context_20261216",
-    "run": 49725946781,
-    "checked_at_utc": "2026-12-16T06:51:40.227Z"
+    "commit": "edb386870110d6a1005e59b00e1a3d061cc903ef",
+    "review": "cmp_notice_filter_context_20261216",
+    "run": 49738617511,
+    "checked_at_utc": "2026-12-16T08:20:52.511Z",
+    "hosted_artifact": 16975867446,
+    "hosted_sha256": "1e8a37149c055801824b22cec6915b77556ec7525f882c032298ffbc84a3544e",
+    "layout_checks": 3747,
+    "regulatory_checks": 91,
+    "legacy_captures": 264
   },
   "hpt_case_cmp_exact_evidence_candidate_20261216": {
     "observed_at_utc": "2026-12-16T07:24:30.108Z",
