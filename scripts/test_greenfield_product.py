@@ -5917,7 +5917,47 @@ try:
                 assert len(ex)==len({x["Source ordinal"] for x in ex})==len(oracle)==5435
                 assert all([x[k] for k in hgfields]==oracle[x["Source ordinal"]] for x in ex)
                 capture("hospital-quality-national")
-            hgchecks.append({"width":width,"rated_and_unavailable":True,"37_field_display_and_export_parity":True,"filtered_export":True,"corrupt_shard_rejected":True,"national_export":width==1440})
+            # Inject only in candidate qualification; actual hosted acceptance remains uninjected.
+            mo_quality_recovery=False
+            if not args.live and width==1440:
+                mo_quality_asset="**/web/cms-hospital-general/shards/MO.json?*"
+                mo_quality_route=BASE+"#hospital-quality?state=MO"
+                pin=hgmanifest["shards"]["MO"]
+                exact_url="/web/cms-hospital-general/shards/MO.json?v="+pin["sha256"][:16]
+                for responses,expected_calls,error in (
+                    ([(503,"Temporary unavailable"),None],2,None),
+                    ([(503,"Temporary unavailable"),(503,"Temporary unavailable")],2,"Source unavailable"),
+                    ([(404,"Missing")],1,"Source unavailable"),
+                    ([(200,"{}")],1,"Source edition changed"),
+                    ([(503,"Temporary unavailable"),(200,"{}")],2,"Source edition changed"),
+                ):
+                    observed=[]
+                    def mock_mo_quality(route):
+                        observed.append(route.request.url)
+                        item=responses[min(len(observed)-1,len(responses)-1)]
+                        if item is None:route.continue_()
+                        else:route.fulfill(status=item[0],body=item[1])
+                    page.goto("about:blank")
+                    page.route(mo_quality_asset,mock_mo_quality)
+                    page.goto(mo_quality_route)
+                    if error:
+                        ready("error")
+                        assert page.get_by_text(error,exact=False).count()==1
+                        assert page.get_by_role("button",name="Export matching hospital source rows",exact=True).count()==0
+                    else:
+                        ready("hospital-quality")
+                        expect(page.get_by_role("heading",name="119 matching hospital source rows",exact=True)).to_be_visible()
+                        with page.expect_download() as dl:
+                            page.get_by_role("button",name="Export matching hospital source rows",exact=True).press("Enter")
+                        with open(dl.value.path(),newline="",encoding="utf-8") as file:mo_export=list(csv.DictReader(file))
+                        oracle={str(row[0]):[csv_value(v) for v in row[3]] for row in hgrows if row[2]=="MO"}
+                        assert len(mo_export)==len(oracle)==pin["rows"]==119
+                        assert {row["Source ordinal"]:[row[k] for k in hgfields] for row in mo_export}==oracle
+                        capture("hospital-quality-missouri-503-recovery")
+                    assert len(observed)==expected_calls and len(set(observed))==1 and observed[0].endswith(exact_url),observed
+                    page.unroute(mo_quality_asset,mock_mo_quality)
+                mo_quality_recovery=True
+            hgchecks.append({"width":width,"rated_and_unavailable":True,"37_field_display_and_export_parity":True,"filtered_export":True,"corrupt_shard_rejected":True,"national_export":width==1440,"bounded_mo_503_recovery":mo_quality_recovery})
             # Native HCAHPS exact record, full permitted-field detail, filters, benchmark and reference exports.
             page.goto(BASE+"#facility?"+urlencode({"source":"hospital","state":hcstate,"ccn":hcccn}));ready("facility")
             hcs=page.locator("#hospital-hcahps[data-ready=true]");hcs.wait_for(timeout=30000)
