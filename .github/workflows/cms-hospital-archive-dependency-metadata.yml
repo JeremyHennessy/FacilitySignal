@@ -1,0 +1,33 @@
+name: CMS hospital archive public HTML dependency metadata
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/inspect_cms_hospital_archive_dependency_metadata.py
+      - tests/test_inspect_cms_hospital_archive_dependency_metadata.py
+      - .github/workflows/cms-hospital-archive-dependency-metadata.yml
+permissions:
+  contents: read
+concurrency:
+  group: facilitysignal-hospital-archive-dependency-metadata
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.event.pull_request.head.ref == 'research/cms-hospital-archive-dependency-metadata-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_inspect_cms_hospital_archive_dependency_metadata.py -v
+      - run: python -m scripts.inspect_cms_hospital_archive_dependency_metadata --audit "$RUNNER_TEMP/archive-dependency-metadata.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-hospital-archive-dependency-metadata
+          path: ${{ runner.temp }}/archive-dependency-metadata.json
+          if-no-files-found: error
+          retention-days: 30
