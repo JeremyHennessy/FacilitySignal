@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 12:52 UTC — Exact hospital dossier notice drill-through staged
+
+The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records #737: exact already-admitted provider/notice links, focused association checks, and browser qualification still pending. #732 acceptance remains binding.
+
 ## 2026-12-16 12:21 UTC — Verified compatibility of the two pending public-evidence repairs
 
 The [rolling status](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records the confirmed composition path for #734/#736. Candidate verification does not supersede #732's open full hosted acceptance or permit main promotion.

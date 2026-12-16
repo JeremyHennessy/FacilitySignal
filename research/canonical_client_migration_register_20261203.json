@@ -3979,5 +3979,27 @@
       "unit_cases_passed": 10,
       "scope": "isolated helper only; no browser, merge or promotion assertion"
     }
+  },
+  "hospital_dossier_exact_cmp_references_20261216": {
+    "observed_utc": "2026-12-16T12:52:59.024Z",
+    "base_main": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+    "exact_candidate": "faf4a4c72028d92a75533e32fd57125d17c84b11",
+    "pr": 737,
+    "relationship": "Historical notice and action constrained to the same single indirect directory candidate; not property identity",
+    "fixture": {
+      "ccn": "010138",
+      "state": "AL",
+      "action_ordinal": 5767,
+      "notice_row": 22,
+      "notice_reference": 1,
+      "notice_date": "2025-02-27",
+      "assigned_action_rows": 4
+    },
+    "local_association_checks_passed": 18,
+    "syntax_and_stamp_passed": true,
+    "browser_qualification": "pending",
+    "deployed": false,
+    "source_admission_changed": false,
+    "exact_main_release_lock_preserved": true
   }
 }

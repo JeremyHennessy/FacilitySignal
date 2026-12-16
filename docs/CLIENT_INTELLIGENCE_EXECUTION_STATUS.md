@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-16 12:52 UTC — Exact hospital dossier notice drill-through staged
+
+[Draft #737](https://github.com/JeremyHennessy/FacilitySignal/pull/737) exact `faf4a4c72028d92a75533e32fd57125d17c84b11` connects the existing admitted CMS historical CMP notice index to the exact hospital dossier. A reference is shown only when the source-verified historical action and the actual retained notice reference both identify the same single directory candidate. The native dossier offers the exact notice, exact action and an unchanged eleven-column provenance CSV; missing and unavailable evidence are separate, and historical actions remain visible when the notice index cannot be verified. This is not confirmed property identity, current compliance or a penalty balance. No source data, release workflow, permissions or admission were changed.
+
+The real Hill Hospital fixture independently matches AL CCN 010138 / action 5767 / notice 22.1 / 2025-02-27, with all four original assigned actions retained. Eighteen pinned positive and adverse association assertions passed, as did Node syntax, Python compile and the asset stamp. Candidate adds canonical browser coverage of direct dossier drill-through, Back, exact CSV, 390px visibility and fail-closed malformed notice data (browser qualification not yet verified). Exact main remains held by the existing #732 browser guard; no deployment, no changed release decision, and no competing custodian.
+
 ## 2026-12-16 12:21 UTC — Verified compatibility of the two pending public-evidence repairs
 
 The exact #732 release lock remains open: [the guarded live job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521/job/153358679638) is still failed. The independent complete read-only run did **not** finish: the executor reported policy-blocked access to the ordinary production origin and did not return a terminal verification receipt. The [live Hill Hospital case](https://jeremyhennessy.github.io/FacilitySignal/product/#hpt-enforcement?state=AL&case=1388) separately displayed the pinned module and all four actions with exact CMP notice 22.1. Neither that scoped observation nor earlier seal validation clears the full guard.
