@@ -3720,6 +3720,36 @@
       "general_result": "success"
     },
     "acceptance": "Exact retained action, reference and edition around one case; same-source CSV; unlinked and temporarily unavailable states; desktop/mobile and guarded hosted verification",
-    "live": false
+    "live": false,
+    "independent_sealed_actual_scope": {
+      "archive_artifact": 16974305045,
+      "archive_sha256": "df88ad93e6fe8cd335cc2813d329c932c8adf6fac119806fb5df0311c0257941",
+      "release_run": 49738617511,
+      "hpt_manifest_sha256": "75ca8a0f0a14998a4561424f10b9eb0c4cd24f2926bff39decf450ed9d545c2d",
+      "cmp_manifest_sha256": "a974759ad71c5e64ea3a448a63a6ea8eda6ad37b40d66acfcbb8e608704ca302",
+      "rule": "Reconstruct exact normalized reported name and qualified action date; reconcile pinned action ordinal, state and case. Published rows only. No address/property or causal inference.",
+      "counts": {
+        "source_action_rows": 13355,
+        "state_shards": 53,
+        "notice_index_rows": 28,
+        "notice_references": 29,
+        "cmp_action_rows": 29,
+        "exact_references": 17,
+        "unlinked_cmp_action_rows": 12,
+        "case_scopes": 28,
+        "case_scopes_with_exact_links": 17,
+        "case_scopes_without_exact_links": 11,
+        "case_example": [
+          "AL",
+          "1388",
+          5767,
+          22,
+          1
+        ],
+        "negative_fixture_found": true,
+        "independent_name_date_rebuild_mismatches": 0,
+        "pinned_app_pointer_exactness": 17
+      }
+    }
   }
 }
