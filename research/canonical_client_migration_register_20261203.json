@@ -4494,5 +4494,24 @@
     "national_exact_ordinal_2_count": 1,
     "current_live_job": 153776908278,
     "full_live_acceptance": "pending"
+  },
+  "guarded_source_recovery_acceptance_20261216_2122": {
+    "public_release": "edff4ec05a8e6169b0215c3578dec968fc81a1c2",
+    "run": 49879772485,
+    "live_job": 153776908278,
+    "prepared_artifact": 17042881785,
+    "live_artifact": 17050183639,
+    "live_sha256": "4047049e9062de4f00f9e2024208cfc58b217c916487db9edc573156fa875d25",
+    "product_widths": 7,
+    "layout_checks": 3797,
+    "regulatory_checks": 91,
+    "legacy_captures": 264,
+    "shared_pngs": 3165,
+    "exact_pngs": 3103,
+    "next_main": "466d996c8a14a10dca15cc63261523b648a5993e",
+    "ipf_pr": 746,
+    "ipf_promotion_sha": "76ea98265172351f0d368156a01e8b9ac746c251",
+    "ipf_ci": 49908224064,
+    "ipf_live": false
   }
 }
