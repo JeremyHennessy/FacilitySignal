@@ -1950,6 +1950,7 @@ function waterList(d,sites,p){
  need((!p.family||Object.hasOwn(waterFamilies,p.family))&&(!p.boro||boroughs.some(x=>x[0]===p.boro))&&
   (!p.type||types.some(x=>x[0]===p.type)),"Unknown building filter.");
  const back=waterListBookmark(p),rows=waterFilters(sites,p),properties=[...new Set(rows.map(r=>r.bin_bbl).filter(Boolean))];
+ const siteHref=r=>waterRoute({family:p.family,site:r.row,back});
  const {subset,nav}=waterPage(p,rows);
  if(p.source)app.append(panel("CMS address review",node("p",null,"Showing city records with the same reported street and ZIP as "+sourceLabel(p.source)+" · NY "+p.ccn+". A shared address may be administrative. Facility identity and equipment use remain unverified."),
   link("Return to provider",route("facility",{source:p.source,state:"NY",ccn:p.ccn}))));
@@ -1957,16 +1958,16 @@ function waterList(d,sites,p){
   field("Facility, operator, address, ZIP, building or lot","q",p.q),
   field("Borough","boro",p.boro||"",boroughs),field("Site type","type",p.type||"",types),
   field("Property evidence","family",p.family||"",[["","All sites"],...Object.entries(waterFamilies)])],"Find city sites"),
-  link("Clear filters",waterRoute()),node("p","small","City Planning reports hospitals and nursing homes. Building records require the same building identification number (BIN) and borough, block and lot (BBL). Some sites share buildings or report administrative addresses. Missing records leave coverage unknown.")));
+  link("Clear filters",waterRoute({source:p.source,ccn:p.ccn})),node("p","small","City Planning reports hospitals and nursing homes. Building records require the same building identification number (BIN) and borough, block and lot (BBL). Some sites share buildings or report administrative addresses. Missing records leave coverage unknown.")));
  const section=panel(n(rows.length)+" city site records",facts([["Distinct building and lot pairs",n(properties.length)],["Site records without a usable pair",n(rows.filter(r=>!r.bin_bbl).length)],
   ["Pairs corroborated by building and parcel data",n(properties.filter(k=>d.properties[k]["FS-188"]).length)],
   ["Pairs with equipment, permit or benchmark evidence",n(properties.filter(k=>Object.keys(d.properties[k]).some(id=>id!=="FS-188")).length)]]));
  if(rows.length){
   const columns=d.columns["FS-182"].filter(x=>x!=="address_candidates");
   section.append(button("Export matching sites CSV",()=>csv("FacilitySignal-city-sites.csv",[[...columns,"site_url","city_dataset","updated_utc","evidence_sha256","limits"],...rows.map(r=>[
-   ...columns.map(k=>r[k]),new URL(waterRoute({site:r.row}),location.href).href,d.sources["FS-182"].dataset,d.sources["FS-182"].rows_updated_utc,waterPin.sha,waterBoundary])])),
+   ...columns.map(k=>r[k]),new URL(siteHref(r),location.origin+location.pathname).href,d.sources["FS-182"].dataset,d.sources["FS-182"].rows_updated_utc,waterPin.sha,waterBoundary])])),
    namedTable("water-sites","New York City sites",["Facility","Reported address","Building / lot","Records at this property"],subset.map(r=>[
-    add(node("div"),link(r.facname,waterRoute({family:p.family,site:r.row,back})),node("small",null,r.factype)),
+    add(node("div"),link(r.facname,siteHref(r)),node("small",null,r.factype)),
     [r.address,r.boro,r.zipcode].filter(Boolean).join(", "),r.bin_bbl||"Unresolved",
     Object.entries(r.records).map(([k,v])=>waterFamilies[k]+" ("+n(v.length)+")").join(" · ")||"None linked"])),nav)
  }else section.append(node("p",null,"No site matched this search. Coverage outside these city records remains unknown."));
