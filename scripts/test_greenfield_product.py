@@ -4711,7 +4711,13 @@ try:
             assert dl.value.suggested_filename=="facilitysignal-hpt-case-AL-1388-linked-cmp.csv"
             with open(dl.value.path(),newline="",encoding="utf-8") as file:case_cmp_rows=list(csv.DictReader(file))
             assert len(case_cmp_rows)==1 and case_cmp_rows[0]["source_ordinal"]=="22" and case_cmp_rows[0]["reference_ordinal"]=="1"
-            case_cmp.scroll_into_view_if_needed();capture("hpt-case-linked-cmp")
+            case_cmp.scroll_into_view_if_needed()
+            if width==390:
+                assert case_notice.evaluate("""a=>{
+                    const box=a.closest('.table-scroll'), b=box.getBoundingClientRect(), x=a.getBoundingClientRect()
+                    return box.scrollLeft===0 && x.left>=b.left && x.right<=b.right
+                }""")
+            capture("hpt-case-linked-cmp")
             case_notice.press("Enter");ready("cmp-notice")
             expect(page.locator("#cmp-exact-reference").get_by_role("heading",name="Hill Hospital of Sumter County",exact=True)).to_be_visible()
             page.go_back(wait_until="domcontentloaded")

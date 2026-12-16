@@ -6,10 +6,10 @@ from pathlib import Path
 from scripts import qualify_building_source_row_link_restore as prior
 
 ASSETS = {
-    "product/index.html": "c91d6649118ee56d8bd7dbd7cdc0046cd89f22a12b793b8cbd6a8135db1b5d9d",
-    "product/product.js": "c3934c5b8bd29b3b359bbbe3bdf73b8680b5e0ed7413478b60dc82119509ca08",
+    "product/index.html": "d89b9b7a442af81ff4e74c622f59fac28a38ed05327fff8a7e22541ea817a7f3",
+    "product/product.js": "6a1e9be2acf0c0aaddb762b5e48d36a6d5714b39f094afd063252665a884c280",
 }
-APP_BLOB = "8fef8f6422333aa7e7ebd652884a71ba4953bef8"
+APP_BLOB = "4782c5abbc2d586f77aab215855f2a731b82afca"
 WATER_TEST_SHA = "6904119294bc224629cbbcac0830bf3c6210add3fe5cbfe75fbac6be090781d8"
 
 

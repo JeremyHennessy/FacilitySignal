@@ -3514,11 +3514,17 @@ async function appendHptCaseCmpEvidence(parent,actions,state,caseId,signal,epoch
   if(epoch!==serial||signal.aborted)return;
   const entries=hptCaseCmpRows(actions,state,caseId,refs),linked=entries.flatMap(x=>x.ref?[x.ref]:[]);
   const summary=facts([["Retained CMP Notice action rows",n(entries.length)],["Exact retained notice links",n(linked.length)],["Without a verified exact reference in this edition",n(entries.length-linked.length)]]);
-  const mapped=namedTable("hpt-case-cmp-link-table","CMP notice references for this case",["Exact CMS action","Reported action date","Exact retained notice reference","Document reference"],entries.map(({action,ref})=>[
-   link("Action row "+action[0],hptExactActionHref(action)),action[10]||String(action[8]||"")+" (not normalized)",
-   ref?link("Open CMP notice reference "+ref.ordinal+"."+ref.reference,cmpReferencePath(ref)):"No verified exact reference",
-   ref?cmpRefStates[ref.state]:"Not linked"
-  ]));
+  const shown=entries.map(({action,ref})=>{
+   let entry="No verified exact reference";
+   if(ref){
+    const label=ref.ordinal+"."+ref.reference;
+    entry=link("Notice "+label,cmpReferencePath(ref));
+    entry.setAttribute("aria-label","Open CMP notice reference "+label)
+   }
+   return [entry,link("Action row "+action[0],hptExactActionHref(action)),
+    action[10]||String(action[8]||"")+" (not normalized)",ref?cmpRefStates[ref.state]:"Not linked"];
+  });
+  const mapped=namedTable("hpt-case-cmp-link-table","CMP notice references for this case",["Exact retained notice reference","Exact CMS action","Reported action date","Document reference"],shown);
   sec.replaceChildren(node("h2",null,title),scope,summary);
   if(linked.length)sec.append(add(controls(),button("Export linked CMS notice references (CSV)",()=>csv("facilitysignal-hpt-case-"+state+"-"+caseId+"-linked-cmp.csv",cmpReferenceCsv(linked)),"secondary")));
   sec.append(mapped);sec.dataset.ready="true"
