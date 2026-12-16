@@ -5,11 +5,12 @@ import {join} from "node:path";
 import vm from "node:vm";
 
 const root=process.argv[2];
+const selectArchived=(rows,p)=>ctx.distributionSelection(rows,p,pack);
 const source=readFileSync(join(root,"product/product.js"),"utf8");
 const raw=readFileSync(join(root,"web/institutional-water/evidence.json"));
 const pack=createHash("sha256").update(raw).digest("hex");
 assert.equal(pack,"2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc");
-const d=JSON.parse(raw);
+const d={...JSON.parse(raw),measurementDigest:pack};
 function part(start,end){
  const a=source.indexOf(start),b=source.indexOf(end,a);
  assert.ok(a>=0&&b>a);
@@ -22,8 +23,10 @@ vm.runInContext([
  part("const waterPin=","const waterFamilies="),
  part("function waterValues(","function waterOptions("),
  part("const waterExactFamilies=","function waterExactDetail("),
+ part("function cityEditionRows(","function cityChanges("),
  part("function distributionSelection(","function waterDistribution(")
 ].join("\n"),ctx);
+assert.equal(vm.runInContext('originalWaterPin.sha',ctx),pack);
 const sites=ctx.waterIndex(d);
 const unique=new Map();
 let associations=0;
@@ -48,11 +51,11 @@ const counts=Object.fromEntries([...unique].map(([family,keys])=>[family,keys.si
 assert.deepEqual(counts,d.summary.records);
 const supply=d.distribution.map(r=>ctx.waterValues(r,d.columns["FS-184"]));
 assert.equal(new Set(supply.map(r=>r.row)).size,18152);
-for(const r of supply)assert.equal(ctx.distributionSelection(supply,{pack,record:r.row}),r);
+for(const r of supply)assert.equal(selectArchived(supply,{pack,record:r.row}),r);
 const measurement=supply[0],ref={pack,record:measurement.row};
-assert.throws(()=>ctx.distributionSelection([measurement,measurement],ref));
-assert.throws(()=>ctx.distributionSelection(supply,{...ref,pack:"0".repeat(64)}));
-assert.throws(()=>ctx.distributionSelection(supply.slice(1),ref));
+assert.throws(()=>selectArchived([measurement,measurement],ref));
+assert.throws(()=>selectArchived(supply,{...ref,pack:"0".repeat(64)}));
+assert.throws(()=>selectArchived(supply.slice(1),ref));
 assert.throws(()=>ctx.waterExactSelection(d,sites[0],{...ref,family:"FS-184"}));
 assert.equal(supply.filter(r=>r.resultstatus==="Warning").length,14);
 assert.equal(supply.filter(r=>!r.borough).length,7687);
@@ -70,8 +73,8 @@ for(const event of warnings){
  const day=event.sampledatetime.split("T")[0],f={sample_from:day,sample_to:day,boro:"unreported",sample_type:"Prefinished",resultstatus:"Warning"};
  const filtered=ctx.waterDistributionRows(supply,f);
  assert.deepEqual(new Set(rowIds(filtered)),new Set(warnings.filter(r=>r.sampledatetime.startsWith(day+"T")).map(r=>r.row)));
- assert.equal(ctx.distributionSelection(filtered,{record:event.row,pack}),event);
- assert.throws(()=>ctx.distributionSelection(ctx.waterDistributionRows(supply,{...f,sample_from:"2026-10-01",sample_to:"2026-10-01"}),{record:event.row,pack}));
+ assert.equal(selectArchived(filtered,{record:event.row,pack}),event);
+ assert.throws(()=>selectArchived(ctx.waterDistributionRows(supply,{...f,sample_from:"2026-10-01",sample_to:"2026-10-01"}),{record:event.row,pack}));
 }
 assert.equal(ctx.waterDistributionRows(supply,{sample_from:days[0]}).length,supply.length);
 assert.equal(ctx.waterDistributionRows(supply,{sample_to:days.at(-1)}).length,supply.length);
@@ -98,3 +101,11 @@ assert.equal(ctx.cityPermitRows(permits,{trade:"Plumbing",reason:"Renewal Permit
 const pick=permits.find(r=>r.linked.length>1);
 assert.ok(ctx.cityPermitRows(permits,{q:pick.linked[1].facname}).includes(pick));
 console.log(JSON.stringify({permits:tally(permits),plumbing:tally(ctx.cityPermitRows(permits,{trade:"Plumbing"}))}));
+
+const before=[["a","one"],["b","two"],["c","two"],["d",null]];
+const after=[["new","one"],["other","two"],["x","three"],["d",""]];
+assert.deepEqual(JSON.parse(JSON.stringify(ctx.cityEditionRows(before,after))),[
+ ["Current only",after[2]],["Current only",after[3]],["December 14 only",before[1]],["December 14 only",before[3]]
+]);
+for(const group of Object.values(d.properties))for(const rows of Object.values(group))
+ assert.equal(ctx.cityEditionRows(rows,rows.map((r,i)=>["rekey-"+i,...r.slice(1)]).reverse()).length,0);

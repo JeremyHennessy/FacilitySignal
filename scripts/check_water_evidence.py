@@ -6,13 +6,13 @@ import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
-from urllib.parse import parse_qs, urlencode, urlsplit, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from playwright.sync_api import sync_playwright,expect
 from build_combined import require
 from scripts import check_nursing_review as prior
 from scripts import check_snf_public_runtime as finance
-from scripts import water_admission as gate
+from scripts import institutional_refresh_admission as gate
 
 projection = gate.projection
 w = projection.w
@@ -291,22 +291,25 @@ def verify_browser(browser,base,width,utm,data,pin,out):
             find('link','Permit history').click()
             permits = find('region','Matching city permits')
             expect(permits).to_be_visible()
-            expect(page.locator('main')).to_contain_text('7,261')
+            all_permits = [r for g in data['properties'].values() for r in g.get('FS-192',[])]
+            plumbing = [r for r in all_permits if r[4]=='Plumbing']
+            require(len(all_permits)==data['summary']['records']['FS-192'] and plumbing,'verified permit census')
+            expect(page.locator('main')).to_contain_text(f'{len(all_permits):,}')
             page.locator('select[name=trade]').select_option('Plumbing')
             find('button','Filter permits').click()
-            expect(page.locator('main')).to_contain_text('1,225')
-            expect(page.locator('main')).to_contain_text('608')
+            expect(page.locator('main')).to_contain_text(f'{len(plumbing):,}')
+            expect(page.locator('main')).to_contain_text(f"{len({r[1] for r in plumbing}):,}")
             page.locator('select[name=reason]').select_option('Renewal Permit with Changes')
             find('button','Filter permits').click()
-            expect(page.locator('main').get_by_text('112',exact=True).first).to_be_visible()
             expected = {r[0]:(k,r) for k,g in data['properties'].items() for r in g.get('FS-192',[])
                         if r[4]=='Plumbing' and r[3]=='Renewal Permit with Changes'}
-            require(len(expected)==112,'retained plumbing renewal count')
+            require(len(expected)==sum(r[3]=='Renewal Permit with Changes' for r in plumbing)>0,'unique plumbing renewals')
+            expect(page.locator('main').get_by_text(f'{len(expected):,}',exact=True).first).to_be_visible()
             capture('permits',permits.locator('tbody tr').first)
             require(permits.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1 && [...e.querySelectorAll("td")].every(c=>c.clientWidth>0&&c.scrollWidth<=c.clientWidth+1)'),'all permit columns fit')
             if width in (390,1440):
                 exported = finance.download(page,'Export matching permits CSV')
-                require(len(exported)==112 and {r['row'] for r in exported}==set(expected),'filter and unique rows')
+                require(len(exported)==len(expected) and {r['row'] for r in exported}==set(expected),'filter and unique rows')
                 for item in exported:
                     k,row = expected[item['row']]
                     require(item['building_lot']==k and item['evidence_sha256']==pin and
@@ -536,6 +539,135 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         ctx.close()
 
 
+def verify_changed_records(browser, base, width, previous, current, out):
+    from collections import Counter
+    ctx = browser.new_context(viewport={"width":width,"height":960}, accept_downloads=True)
+    page = ctx.new_page()
+    try:
+        for sid in gate.refresh.TARGETS:
+            prior = Counter((key,tuple(row[1:])) for key,group in previous["properties"].items()
+                            for row in group.get(sid,[]))
+            added = []
+            for pair, group in current["properties"].items():
+                for row in group.get(sid,[]):
+                    identity = (pair,tuple(row[1:]))
+                    if prior[identity]:
+                        prior[identity] -= 1
+                    else:
+                        added.append((pair,row))
+            proof = gate.policy()["summary"]["changes"][sid]
+            require(len(added)==proof["currently_only"] and sum(prior.values())==proof["previously_only"],
+                    "change census")
+            if not added:
+                continue
+            pair,row = added[0]
+            site = next(s for s in current["sites"] if s[-2]==pair)
+            params = dict(context="building-water",site=site[0],family=sid,record=row[0],pack=gate.DIGEST)
+            page.goto(base+"product/#commercial?"+urlencode(params))
+            card = page.locator("#water-exact-record")
+            expect(card).to_contain_text(row[0], timeout=45000)
+            card.scroll_into_view_if_needed()
+            page.screenshot(path=out/f"{width}-water-updated-{sid}.png")
+            item, = finance.download(page,"Export exact city record CSV")
+            require(item["evidence_sha256"]==gate.DIGEST and item["building_lot"]==pair and
+                    item["source_updated_utc"]==current["sources"][sid]["rows_updated_utc"] and
+                    all(item[field]==(value or "") for field,value in zip(current["columns"][sid],row,strict=True)),
+                    "updated source export")
+            if sid=="FS-094":
+                page.goto(base+"product/#commercial?"+urlencode(dict(context="building-water",site=site[0])))
+                page.get_by_role("button",name="Review building changes",exact=True).click()
+                export=page.get_by_role("button",name="Export building changes CSV",exact=True)
+                expect(export).to_be_visible(timeout=45000)
+                export.evaluate("e=>e.scrollIntoView({block:'center'})")
+                require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"building changes width")
+                page.screenshot(path=out/f"{width}-water-changes.png")
+                entries=finance.download(page,"Export building changes CSV")
+                expected=Counter()
+                for family in gate.refresh.TARGETS:
+                    old,new=(Counter(tuple(r[1:]) for r in edition["properties"][pair].get(family,[]))
+                             for edition in (previous,current))
+                    for pin,changes in ((gate.original.DIGEST,old-new),(gate.DIGEST,new-old)):
+                        for vals,count in changes.items():
+                            expected[(pin,family,vals)]+=count
+                require(len(entries)==expected.total() and entries,"building change total")
+                for entry in entries:
+                    pin,family=entry["evidence_sha256"],entry["family"]
+                    edition={gate.original.DIGEST:previous,gate.DIGEST:current}[pin]
+                    record,=(r for r in edition["properties"][pair][family] if r[0]==entry["row"])
+                    ref=parse_qs(urlsplit(entry["record_url"]).fragment.partition("?")[2])
+                    require(entry["building_lot"]==pair and entry["site"]==site[0] and
+                            entry["edition"]==("Current only" if pin==gate.DIGEST else "December 14 only") and
+                            json.loads(entry["reported_fields"])==dict(zip(edition["columns"][family],record,strict=True)) and
+                            ref==dict(context=["building-water"],family=[family],site=[site[0]],pack=[pin],record=[record[0]]),
+                            "exact edition comparison")
+                    expected[(pin,family,tuple(record[1:]))]-=1
+                require(not any(expected.values()),"change multiset")
+    finally:
+        ctx.close()
+
+
+def verify_catalog_return(browser, base, width, query, out):
+    ctx = browser.new_context(viewport={"width":width,"height":900},service_workers="block")
+    try:
+        page = ctx.new_page()
+        page.goto(base+"product/"+query+"#hospital-catalog-quality?kind=catalog-ipf-facility&state=NC")
+        search = page.locator("input[name=catalog_q]")
+        order = page.locator("select[name=catalog_sort]")
+        search.fill("MEMORIAL MISSION")
+        order.select_option("field:1")
+        page.get_by_role("button",name="Apply ASC/IPF filters",exact=True).click()
+        row = page.locator("#catalog-research-results tbody tr").filter(has_text="940").first
+        link = row.locator("a").first
+        expect(link).to_be_visible()
+        origin = "#"+urlsplit(page.url).fragment
+        require("MEMORIAL+MISSION" in origin and "field%3A1" in origin and
+                "ccn=340002" in link.get_attribute("href"),"applied psychiatric catalog search")
+        link.click()
+        back = page.get_by_role("link",name="Back to research",exact=True).first
+        expect(back).to_have_attribute("href",origin)
+        back.click()
+        expect(search).to_have_value("MEMORIAL MISSION")
+        expect(order).to_have_value("field:1")
+        expect(link).to_be_visible()
+        page.reload()
+        expect(link).to_be_visible()
+        row.scroll_into_view_if_needed()
+        require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"catalog width")
+        page.screenshot(path=out/f"{width}-ipf-return-{'utm' if query else 'ordinary'}.png")
+    finally:
+        ctx.close()
+
+
+def check_archive(browser,base,width,previous,out):
+    context=browser.new_context(viewport={"width":width,"height":960},accept_downloads=True)
+    try:
+        page=context.new_page()
+        for sid in gate.refresh.TARGETS:
+            site=next(s for s in previous["sites"] if previous["properties"].get(s[-2],{}).get(sid))
+            row=previous["properties"][site[-2]][sid][0]
+            params=dict(context="building-water",site=site[0],family=sid,record=row[0],pack=gate.original.DIGEST)
+            page.goto(base+"product/#commercial?"+urlencode(params))
+            card=page.locator("#water-exact-record")
+            expect(card).to_contain_text(row[0],timeout=45000)
+            expect(page.get_by_text("This link opens the December 14 archive.",exact=False)).to_be_visible()
+            item,=finance.download(page,"Export exact city record CSV")
+            require(item["evidence_sha256"]==gate.original.DIGEST and item["building_lot"]==site[-2]
+                    and all(item[col]==(v or "") for col,v in zip(previous["columns"][sid],row,strict=True)),
+                    "prior exported link was retargeted")
+            if sid=="FS-094":
+                card.scroll_into_view_if_needed()
+                page.screenshot(path=out/f"{width}-water-archived-tower.png")
+            if sid=="FS-192":
+                params.pop("site")
+                params.pop("family")
+                page.goto(base+"product/#commercial?"+urlencode(dict(params,view="permits")))
+                expect(page.locator("#city-permit")).to_contain_text(row[0],timeout=45000)
+                permit,=finance.download(page,"Export exact permit CSV")
+                require(permit["evidence_sha256"]==gate.original.DIGEST and permit["row"]==row[0],"prior permit edition")
+    finally:
+        context.close()
+
+
 def main():
     parser = ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -553,16 +685,22 @@ def main():
             require(not args.runtime or not args.out.resolve().is_relative_to(args.runtime.resolve()),'separate browser proof')
         with finance.site(args.runtime) as base:
             if not args.fixture:
+                previous = gate.original.validate(prior.read(base,gate.original.PATH,gate.original.DIGEST,gate.original.FILE["bytes"]))
                 pin = gate.DIGEST
                 data = gate.validate(prior.read(base,gate.PATH,pin,gate.FILE['bytes']))
             with sync_playwright() as engine,engine.chromium.launch(headless=True) as browser:
                 widths = (390,1440) if args.fixture else finance.WIDTHS
                 for width in widths:
+                    if not args.fixture:
+                        check_archive(browser,base,width,previous,args.out)
+                        verify_changed_records(browser,base,width,previous,data,args.out)
                     for utm in ('','?utm_source=chatgpt.com'):
                         verify_browser(browser,base,width,utm,data,pin,args.out)
+                        if not args.fixture:
+                            verify_catalog_return(browser,base,width,utm,args.out)
                 if not args.live:
                     page = browser.new_page()
-                    page.route('**/institutional-water/evidence.json*',lambda route:route.fulfill(status=200,body='{}'))
+                    page.route('**/nyc-property-refresh/evidence.json*',lambda route:route.fulfill(status=200,body='{}'))
                     page.goto(base+'product/#commercial?context=building-water')
                     expect(page.get_by_text('Water evidence unavailable',exact=True)).to_be_visible(timeout=30000)
                     require(not page.locator('#water-sites').count(),'partial results')

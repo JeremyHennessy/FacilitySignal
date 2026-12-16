@@ -20,6 +20,7 @@ from scripts import hospital_property_admission as property_release
 from scripts import hospital_detail_admission as fiscal
 from scripts import nursing_citation_admission as citations
 from scripts import snf_expense_admission as expenses
+from scripts import institutional_refresh_admission as refresh
 from scripts import water_admission as water
 from scripts import federal_context_admission as federal
 from scripts import water_history_admission as history
@@ -70,6 +71,9 @@ def prepare(root, manifest, commit, run, attempt):
         doc["federal_context"] = m["federal_context"]
     if history.check_manifest(m):
         doc["water_history"] = m["water_history"]
+    if refresh.check_manifest(m):
+        refresh.validate((root/refresh.PATH).read_bytes())
+        doc["institutional_refresh"] = m["institutional_refresh"]
     target = root / MARKER
     with target.open("xb") as out:
         out.write(bundle.blob.a.encode(doc))
@@ -105,6 +109,9 @@ def verify_prepared(root, manifest, marker_sha):
         extra.add("federal_context")
     if history.check_manifest(m):
         extra.add("water_history")
+    if refresh.check_manifest(m):
+        extra.add("institutional_refresh")
+    require(doc.get("institutional_refresh") == m.get("institutional_refresh"), "property refresh marker")
     require(doc.get("water_history") == m.get("water_history"), "historical water marker")
     require(doc.get("federal_context") == m.get("federal_context"), "federal marker lineage")
     require(doc.get("water_evidence") == m.get("water_evidence"), "water marker lineage")
@@ -209,6 +216,10 @@ def verify_live(marker_sha, manifest_path):
     require(marker.get("water_evidence") == m.get("water_evidence"), "live water marker drift")
     if has_water:
         water.validate(get(water.PATH, water.FILE["bytes"]))
+    has_refresh = refresh.check_manifest(m)
+    require(marker.get("institutional_refresh") == m.get("institutional_refresh"), "live property refresh marker")
+    if has_refresh:
+        refresh.validate(get(refresh.PATH, refresh.FILE["bytes"]))
     has_history = history.check_manifest(m)
     require(marker.get("water_history") == m.get("water_history"), "live historical water marker")
     if has_history:
@@ -229,6 +240,7 @@ def verify_live(marker_sha, manifest_path):
             **({"nursing_roles": m["nursing_roles"]} if has_roles else {}),
             **({"hospital_detail": m["hospital_detail"]} if has_detail else {}),
             **({"nursing_original": m["nursing_original"]} if has_citations else {}),
+            **({"institutional_refresh": m["institutional_refresh"]} if has_refresh else {}),
             **({"water_history": m["water_history"]} if has_history else {}),
             **({"federal_context": m["federal_context"]} if has_federal else {}),
             **({"water_evidence": m["water_evidence"]} if has_water else {}),
