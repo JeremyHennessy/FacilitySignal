@@ -24,6 +24,9 @@
       "standard_ci": 49913741737,
       "verification_head": "185dcd98f1c4fe90ff200be007005881449baf4d",
       "focused_run": 49920172107,
+      "focused_run_first_status": "TEST_LOCATOR_FAILED_BEFORE_OPEN",
+      "corrected_helper_sha": "9a00dff65d30a98367d4377266af8a1df627f3ae",
+      "corrected_focused_run": 49920560878,
       "status": "CANDIDATE_NOT_DEPLOYED_FOCUSED_BROWSER_RUNNING"
     },
     "overlap_owner_pr": 748,
