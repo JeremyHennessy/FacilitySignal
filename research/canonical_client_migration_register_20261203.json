@@ -3822,7 +3822,7 @@
     "commit": "b5edf4fbb63243ecbdb523de15377ec364654acf",
     "prior_accepted": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
     "guarded_run": 49833756254,
-    "checked_at_utc": "2026-12-16T16:50:44.328Z",
+    "checked_at_utc": "2026-12-16T17:22:05.509Z",
     "status": "DEPLOYED_SAME_EXACT_MAIN_GUARD_LIVE_RETRY_IN_PROGRESS",
     "standard_run": 49833756156,
     "standard": "success",
@@ -3837,7 +3837,7 @@
     "prepared_regulatory_checks": 91,
     "prepared_legacy_captures": 264,
     "deploy_job": 153580290387,
-    "live_job": 153607250610,
+    "live_job": 153618812869,
     "failed_live_artifact": 17020324802,
     "failed_live_artifact_sha256": "67a0e447613e62d016b2b9270268cc28a333ebf49bc264d0e84e31694521138b",
     "failure": {
@@ -3879,6 +3879,13 @@
       "checks": 18,
       "script": "research/verify-fiscal-hosted-retry-integration-20261216.py",
       "no_live_provider_calls": true
+    },
+    "prior_latest_attempt": {
+      "job": 153607250610,
+      "stage": "ordinary_live_browser",
+      "width": 390,
+      "path": "web/cms-held-factual-asc/shards/catalog-asc-quality-facility-unmatched-MD.json",
+      "http_status": 503
     }
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
@@ -4264,5 +4271,19 @@
         "acceptance": false
       }
     }
+  },
+  "public_dialysis_asc_exact_503_candidate_20261216": {
+    "pr": 743,
+    "head": "158d3f962ba46ef157e4e324dc35f91c4451b7e6",
+    "base": "b5edf4fbb63243ecbdb523de15377ec364654acf",
+    "status": "DRAFT_OFFLINE_LOADER_VERIFIED_BROWSER_PENDING",
+    "paths": [
+      "web/dialysis-service-evidence.json",
+      "web/cms-held-factual-asc/shards/catalog-asc-quality-facility-unmatched-MD.json"
+    ],
+    "offline_loader_scenarios": 28,
+    "max_attempts": 2,
+    "redirects_allowed": false,
+    "release_guard_unmodified": true
   }
 }
