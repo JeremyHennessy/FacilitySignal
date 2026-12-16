@@ -19,8 +19,8 @@ KEY = BIN + "/" + LOT
 class TestRefresh(unittest.TestCase):
     def test_no_address_fallback(self):
         for sid in r.TARGETS:
-            row = dict(bin=BIN, bbl=LOT, bin_number=BIN, borough="MANHATTAN", block="1", lot="1")
-            self.assertEqual(r.select(sid, row, {KEY:{}}, {BIN:KEY}), KEY)
+            row = dict(bin=BIN, bbl=LOT, bin_number=BIN, borough="MANHATTAN", block="10", lot="1")
+            self.assertEqual(r.select(sid, row, {KEY:{}}, {BIN:KEY}), KEY, sid)
             row.update(bbl="1000100002", lot="2")
             if sid != "FS-191":
                 self.assertFalse(r.select(sid, row, {KEY:{}}, {BIN:KEY}))
@@ -50,7 +50,7 @@ class TestRefresh(unittest.TestCase):
             rule = rules[sid]
             doc["columns"][sid] = ["row",*fields[sid]]
             doc["sources"][sid] = dict(dataset=rule["dataset"],rows_updated_utc="2020-01-01T00:00:00+00:00")
-            data = dict(bin=BIN,bin_number=BIN,bbl=LOT,borough="MANHATTAN",block="1",lot="1",
+            data = dict(bin=BIN,bin_number=BIN,bbl=LOT,borough="MANHATTAN",block="10",lot="1",
                         requestid="123",applicationid="A",system_id="12",job_filing_number="B",
                         sequence_number="1",device_number="private",boiler_id="private")
             fixtures[r.request(sid,rule,[BIN],0)] = r.w.encode([dict(source_row="row-1",
