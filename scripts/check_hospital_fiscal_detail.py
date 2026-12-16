@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlencode
 
 from playwright.sync_api import sync_playwright, expect
+from scripts.fiscal_verification_read import read_fiscal
 from scripts import check_hospital_property as original
 from scripts import check_hospital_property_fixture as prior_fixture
 from scripts import hospital_detail_admission as release
@@ -68,7 +69,7 @@ def synthetic(root):
 
 def oracle(base):
     files = [release.base.FILE, *release.FILES]
-    raw = [read(base, x["path"], x["sha256"], x["bytes"]) for x in files]
+    raw = [read_fiscal(read, base, x) for x in files]
     return ([release.base.validate(raw[0]), release.validate(raw[1],0)],
             [x["sha256"] for x in files])
 
