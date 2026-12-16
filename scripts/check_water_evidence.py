@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit, urlsplit
 
 from playwright.sync_api import sync_playwright,expect
 from build_combined import require
@@ -143,7 +143,24 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         require(exact_params['pack']==[pin] and exact_params['site']==[record[0]] and exact_params['family']==['FS-094'],
                 'edition-bound exact city link')
         detail_list_hash = page.evaluate('location.hash')
-        record_link.click()
+        expected_ids = [r['row'] for r in exported if r['row']]
+        expected_ids = [v for v in expected_ids if expected_ids.count(v) == 1]
+        index = finance.download(page,'Export links to building source rows (CSV)')
+        require([r['source_row'] for r in index]==expected_ids,'linked CSV preserves source rows and order')
+        live_origin = urlsplit(page.url)
+        for row in index:
+            target = urlsplit(row['record_url'])
+            view,_,query = target.fragment.partition('?')
+            params = parse_qs(query)
+            original = next(r for r in exported if r['row']==row['source_row'])
+            require((target.scheme,target.netloc,target.path,target.query)==(live_origin.scheme,live_origin.netloc,live_origin.path,'')
+                    and view=='commercial' and params=={**exact_params,'record':[row['source_row']]}
+                    and row['city_site_row']==record[0] and row['site_building_lot']==record[-2]
+                    and all(row[key]==original[key] for key in ('source_dataset','source_updated_utc','evidence_sha256','scope')),
+                    'linked register stays inside exact building source scope')
+        exact_export = next(r['record_url'] for r in index if r['source_row']==exact_params['record'][0])
+        capture('building-source-row-links', details.get_by_role('button',name='Export links to building source rows (CSV)',exact=True))
+        page.goto(exact_export,wait_until='domcontentloaded')
         exact_card = page.locator('#water-exact-record')
         expect(exact_card).to_be_visible()
         publisher_link(exact_card,'FS-094')
