@@ -4395,5 +4395,23 @@
     "full_composite_acceptance": false,
     "production_changed": false,
     "source_admission_changed": false
+  },
+  "psychiatric_catalog_round_trip_20261216": {
+    "pr": 746,
+    "sha": "bc74e6a0d98aceaadce871377ec486e5d471cda1",
+    "base": "edff4ec05a8e6169b0215c3578dec968fc81a1c2",
+    "confirmed_live_before": {
+      "region": "NC",
+      "row": 940,
+      "provider": "340002",
+      "actual_dossier_back": "#directory?source=hospital&state=NC",
+      "served_asset": "fc59de7cf7d583fc"
+    },
+    "candidate_asset_sha256": "b2f0698648ef9c966b92c216d2cd10169f52eb78483df41f664e4d08a3003a76",
+    "scoped_fixture": "passed",
+    "actual_candidate_browser": "pending",
+    "public_admission_changed": false,
+    "production_changed": false,
+    "active_release_lock_run": 49879772485
   }
 }
