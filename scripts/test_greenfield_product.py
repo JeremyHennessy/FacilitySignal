@@ -4697,6 +4697,41 @@ try:
             assert page.locator("#hpt-enforcement-results").count()==0
             page.unroute(pattern)
             hpt_checks.append({"width":width,"csv_parity":True,"single_candidate_dossier":True,"multi_excluded":True,"source_native_cases":True,"date_ambiguity":True,"raw_name_whitespace":True,"pagination":True,"corrupt_shard_rejected":True})
+            # A provider only gets the exact notice when both admitted editions agree on its directory key.
+            provider_url=BASE+"#facility?source=hospital&state=AL&ccn=010138"
+            page.goto(provider_url);ready("facility")
+            provider_cmp=page.locator("#hospital-dossier-cmp-links[data-ready=true]")
+            expect(provider_cmp.locator("tbody tr")).to_have_count(1,timeout=20000)
+            provider_notice=provider_cmp.get_by_role("link",name="Open CMP notice reference 22.1",exact=True)
+            expect(provider_notice).to_have_attribute("href","#cmp-notice?"+urlencode({"row":22,"ref":1,"edition":json.loads(cmp_raw)["source_sha256"]}))
+            expect(provider_cmp.get_by_role("link",name="Action row 5767",exact=True)).to_have_attribute("href",cmp_exact[5767])
+            with page.expect_download() as dl:
+                provider_cmp.get_by_role("button",name="Export linked provider CMP references (CSV)",exact=True).click()
+            assert dl.value.suggested_filename=="facilitysignal-provider-cmp-AL-010138.csv"
+            with open(dl.value.path(),newline="",encoding="utf-8") as file:
+                provider_cmp_rows=list(csv.DictReader(file))
+            assert len(provider_cmp_rows)==1 and provider_cmp_rows[0]["source_ordinal"]=="22" and provider_cmp_rows[0]["reference_ordinal"]=="1"
+            assert json.loads(provider_cmp_rows[0]["indirect_directory_candidate"])==["hospital","AL","010138"]
+            provider_notice.press("Enter");ready("cmp-notice")
+            expect(page.locator("#cmp-exact-reference").get_by_role("heading",name="Hill Hospital of Sumter County",exact=True)).to_be_visible()
+            page.go_back(wait_until="domcontentloaded")
+            expect(provider_notice).to_be_visible()
+            if width==390:
+                provider_cmp.scroll_into_view_if_needed()
+                assert provider_notice.evaluate("""a=>{
+                    const box=a.closest('.table-scroll'),b=box.getBoundingClientRect(),x=a.getBoundingClientRect()
+                    return box.scrollLeft===0 && x.left>=b.left && x.right<=b.right
+                }""")
+                capture("hpt-dossier-linked-cmp")
+                provider_pattern="**/web/cms-cmp-notice-index/shards/notices.json?*"
+                page.route(provider_pattern,lambda route:route.fulfill(status=200,body="{}"))
+                page.reload(wait_until="domcontentloaded");ready("facility")
+                provider_unavailable=page.locator("#hospital-dossier-cmp-links[data-ready=unavailable]")
+                expect(provider_unavailable.get_by_text("The notice index could not be verified.",exact=False)).to_be_visible()
+                expect(provider_unavailable.get_by_role("link")).to_have_count(0)
+                expect(provider_unavailable.get_by_role("button")).to_have_count(0)
+                expect(page.locator("#hpt-enforcement-results tbody tr")).to_have_count(4)
+                page.unroute(provider_pattern)
             # A case connects each retained CMP Notice action to only its exact verified counterpart.
             page.goto(BASE+"#hpt-enforcement?state=AL&case=1388");ready("hpt-enforcement")
             case_cmp=page.locator("#hpt-case-cmp-evidence[data-ready=true]")
