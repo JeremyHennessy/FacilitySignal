@@ -33,9 +33,12 @@
       "exact_rebased_head": "e4420a979740b5d853ce1c6aed6cecd09a9335f5",
       "current_qualifier": "c750d07cf67ad199bc826d8afd536f3e7c0e0d89",
       "current_run": 49925704155,
+      "current_browser_artifact": 17057612296,
+      "current_browser_artifact_sha256": "0d569fd28e941a73a2b09efc312d24e1513bfc63d4df900d621c7d58e8be5111",
+      "identical_rebased_screenshots": 14,
       "independent_rebase_parity": true,
       "standard_run": 49925524336,
-      "status": "DRAFT_NOT_DEPLOYED"
+      "status": "DRAFT_EXACT_REBASED_CI_AND_BROWSER_PASS_RELEASE_LOCK"
     }
   },
   "checkpoint_2026_12_16_2220": {
