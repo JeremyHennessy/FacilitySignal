@@ -1,4 +1,59 @@
 {
+  "hospital_and_water_checkpoint_20261216": {
+    "checkpoint": "2026-12-16",
+    "canonical": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+    "public_input": {
+      "sha": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+      "run": 49757658521,
+      "artifact": 16981998618,
+      "live_acceptance": "passed"
+    },
+    "hospital_fiscal_overlap": {
+      "reports": 3561,
+      "providers": 3508,
+      "reported_cost_cells": 43931,
+      "reported_detail_cells": 61138,
+      "shards": 420,
+      "matched_reports": 1587,
+      "matched_providers": 1579,
+      "distinct_source_rows": 9420,
+      "tag_rows": 5755,
+      "memo_rows": 3665,
+      "no_record": 140,
+      "outside_period": 1831,
+      "ambiguous": 3,
+      "scope": "Same CCN, jurisdiction and inclusive fiscal dates only"
+    },
+    "water": {
+      "distribution_rows": 242865,
+      "historical": 224713,
+      "september": 18152,
+      "cdc_waterborne_reports": 3106,
+      "listing_legionella": 937,
+      "individual_facility_attributions": 0,
+      "massdep_indexes": 24,
+      "eligible_document_references": 421,
+      "documents_obtained": 0
+    },
+    "organization_links": {
+      "run": 49681155426,
+      "urls": 90534,
+      "groups": 612,
+      "scopes": 1949,
+      "matching_organization_captures": 39
+    },
+    "weekly_comparison": {
+      "run": 49680947702,
+      "sources": 14,
+      "published": false
+    },
+    "candidate": {
+      "pr": 739,
+      "sha": "5a64b3c6f64ba975d1b310e0f8348998bee6d59c",
+      "status": "Independent fiscal replay passed. See PR for subsequent gate results."
+    },
+    "review": "Live job 153515898543 passed. Compared prepared 16981538493 and hosted 17015369234. All seven case-linked notice captures matched, with 3,079 of 3,143 equal overall. Inspected the three differing notice round trips at 1440, 1920 and 3440 alongside their prepared versions. The same action and notice remained visible. Ordinary and ChatGPT UTM warm loads recorded product.js `6a1e9be2acf0c0aaddb762b5e48d36a6d5714b39f094afd063252665a884c280`. The hospital statement check returned the expected five rows at all seven widths.\n\n**Combined delivery.** #739 incorporates the functionality of #733 through #737. The restored browser run 49825222211, artifact 17015222648, exercised exact notice and filtered return at all seven widths and Missouri temporary outage recovery at 1440. The isolated fiscal tests in 49825222197 covered temporary recovery, persistent outage, missing and altered evidence at 390 and 1440. Production run 49833756156 on `b5edf4fbb63243ecbdb523de15377ec364654acf` requires its own hosted review."
+  },
   "format_version": 1,
   "as_of": "2026-12-01",
   "baseline_commit": "8cad1c64b2c298f4c0c73932578f0301708f207f",
