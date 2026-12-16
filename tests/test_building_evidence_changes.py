@@ -202,3 +202,18 @@ class FieldReview(unittest.TestCase):
                 if keys:
                     blank=('parent',(None,)+row[1][1:])
                     self.assertEqual(m.field_differences(source,[blank],[])['missing_key_rows_before'],1)
+
+    def test_safe_failure_receipt(self):
+        self.assertEqual(m.review_failure(ValueError('comparison width'))['check'],'comparison width')
+        self.assertNotIn('secret',str(m.review_failure(ValueError('secret'))))
+
+    def test_energy_publication_clock_is_edition_specific(self):
+        rule=m.p.scope()['datasets']['FS-190']
+        view=dict(rule['agency'],source='FS-190',dataset='5zyy-y8am',fields=rule['fields'],
+                  rowsUpdatedAt=1797377541,publicationDate=1797378959)
+        m.verify_comparison_view('FS-190',view,rule)
+        self.assertEqual(rule['agency']['publicationDate'],1727798884)
+        self.assertRaises(ValueError,m.p.verify_view,'FS-190',view,rule)
+        for delta in [dict(publicationDate=1797378960),dict(rowsUpdatedAt=1797377542),
+                      dict(attribution='other'),dict(licenseId='changed'),dict(fields=[])]:
+            self.assertRaises(ValueError,m.verify_comparison_view,'FS-190',dict(view,**delta),rule)

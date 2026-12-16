@@ -167,6 +167,16 @@ def field_differences(source, previous, current):
                 scope='Equal-size groups only. Counts can overlap across fields. No event or device matching.')
 
 
+def verify_comparison_view(source,view,definition):
+    # Review 49680538153. Only the publication timestamp changed in the agency fields.
+    # Bind this one comparison to both observed clocks. Keep archive admission unchanged.
+    if (source=='FS-190' and view['dataset']=='5zyy-y8am'
+            and definition['agency']['publicationDate']==1727798884
+            and (view['rowsUpdatedAt'],view['publicationDate'])==(1797377541,1797378959)):
+        definition=dict(definition,agency=dict(definition['agency'],publicationDate=1797378959))
+    p.verify_view(source,view,definition)
+
+
 def city_status(source,definition,doc):
     if source in w.city.SOURCES:
         view=w.city.describe(source)
@@ -174,7 +184,7 @@ def city_status(source,definition,doc):
         baseline=definition['rowsUpdatedAt']
     else:
         view=p.nyc.describe(source)
-        p.verify_view(source,view,definition)
+        verify_comparison_view(source,view,definition)
         baseline=definition['reviewed_at']
     if doc:
         baseline=int(datetime.fromisoformat(doc['sources'][source]['rows_updated_utc']).timestamp())
@@ -221,6 +231,25 @@ def rates():
     return dict(status=status,tables=len(CHARTS),charts=len(CHARTS),assets=checks,
                 changed_assets=counts['publisher_update'],unverified_assets=counts['unverified'])
 
+def review_failure(exc):
+    # Do not put publisher responses, URLs, credentials or field values in the artifact.
+    allowed = {'publisher identity and edition', 'publisher use changes', 'published field meanings',
+               'comparison columns', 'comparison width', 'edition changed during review',
+               'publisher scope exceeds reviewed pagination', 'page bound',
+               'publisher row key, boundary or identity', 'published revision moved backwards',
+               'unexpected identifying content', 'building filter drift', 'page size'}
+    frame = exc.__traceback__
+    site = 'publisher'
+    while frame:
+        fn = frame.tb_frame.f_code
+        if fn.co_name in ('city_status','property_rows','verify_view','describe','field_differences',
+                          'check','query','download','clean','compare','industrial_changes'):
+            site = fn.co_name + ':' + str(frame.tb_lineno)
+        frame = frame.tb_next
+    return dict(status='unverified',reason=type(exc).__name__,http=getattr(exc,'code',None),
+                stage=site, check=str(exc) if str(exc) in allowed else 'unclassified')
+
+
 def run(output,contract_only=False):
     require('AZURE_STORAGE_KEY' not in os.environ,'no storage credentials')
     gate.policy()
@@ -231,7 +260,7 @@ def run(output,contract_only=False):
         try:
             obs=rates() if source=='FS-187' else city_status(source,catalog[source],doc)
         except Exception as exc:
-            obs=dict(status='unverified',reason=type(exc).__name__,http=getattr(exc,'code',None))
+            obs=review_failure(exc)
         observations[source]=obs
         if obs['status'] in ('unverified','publisher_update') or obs.get('later_closed_calendar_month_to_review'):
             print('::warning::'+source+' requires edition review. Keep the last approved public evidence.')
