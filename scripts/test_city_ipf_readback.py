@@ -27,14 +27,18 @@ with sync_playwright() as p,p.chromium.launch() as browser:
   page.set_default_timeout(6000)
   page.on('pageerror',lambda e:print(e))
   page.goto(root+'#commercial?'+urlencode(dict(context='building-water',site=site[0])))
+  measure="()=>[innerWidth,document.documentElement.scrollWidth,Array.from(document.querySelectorAll('main *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,6).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right,e.textContent.slice(0,40)])]"
+  page.get_by_text('Review building changes',exact=True).wait_for()
+  print('Before',page.evaluate(measure),flush=True)
   page.get_by_text('Review building changes',exact=True).click()
   export=page.get_by_text('Export building changes CSV',exact=True)
   with page.expect_download() as dl:export.click()
   rows=list(csv.DictReader(dl.value.path().open(encoding='utf-8-sig')))
   assert len(rows)==2 and rows[0]['evidence_sha256']==pin and rows[1]['evidence_sha256']==hashlib.sha256(raw).hexdigest(),rows[:1]
-  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  print('After',page.evaluate(measure),flush=True)
   export.evaluate("e=>e.scrollIntoView({block:'center'})")
   page.screenshot(path=out/f'{width}-compare.png')
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   for item in rows:
    page.goto(item['record_url'])
    expect(page.locator('#water-exact-record')).to_contain_text(item['row'])
