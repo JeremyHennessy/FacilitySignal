@@ -3822,8 +3822,8 @@
     "commit": "b5edf4fbb63243ecbdb523de15377ec364654acf",
     "prior_accepted": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
     "guarded_run": 49833756254,
-    "checked_at_utc": "2026-12-16T16:23:40.190Z",
-    "status": "DEPLOYED_LIVE_VERIFICATION_FAILED_DIALYSIS_503",
+    "checked_at_utc": "2026-12-16T16:50:44.328Z",
+    "status": "DEPLOYED_SAME_EXACT_MAIN_GUARD_LIVE_RETRY_IN_PROGRESS",
     "standard_run": 49833756156,
     "standard": "success",
     "restored_pr_run": 49825222211,
@@ -3837,7 +3837,7 @@
     "prepared_regulatory_checks": 91,
     "prepared_legacy_captures": 264,
     "deploy_job": 153580290387,
-    "live_job": 153582444179,
+    "live_job": 153607250610,
     "failed_live_artifact": 17020324802,
     "failed_live_artifact_sha256": "67a0e447613e62d016b2b9270268cc28a333ebf49bc264d0e84e31694521138b",
     "failure": {
@@ -3862,7 +3862,24 @@
       "exact_survey_rows": 9420,
       "ambiguous_reports_excluded": 3
     },
-    "full_live_acceptance": false
+    "full_live_acceptance": false,
+    "previous_failed_live_job": 153582444179,
+    "scoped_hospital_survey": {
+      "pr": 742,
+      "job": 153605662105,
+      "artifact": 17023969342,
+      "artifact_sha256": "6f4be6ff30c0890433bbd7adf67aba57c4c845da79eb791daa2f6256f7337ec9",
+      "captured_pngs": 42,
+      "widths": 7,
+      "ordinary_utm_pairs_identical": 13,
+      "remaining_pair_scroll_offset_px": 67
+    },
+    "fiscal_503_independent_case_replay": {
+      "pr": 741,
+      "checks": 18,
+      "script": "research/verify-fiscal-hosted-retry-integration-20261216.py",
+      "no_live_provider_calls": true
+    }
   },
   "hpt_enforcement_applied_filter_history_candidate_20261216": {
     "pr": 733,
