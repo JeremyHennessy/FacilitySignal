@@ -1837,7 +1837,8 @@ async function addressResearch(p,signal,epoch){
  if(pages>1)app.append(add(node("div","pager"),page>1?link("Previous",route("commercial",{...p,page:page-1}),"button secondary"):null,node("span","page-count","Page "+page+" of "+pages),page<pages?link("Next",route("commercial",{...p,page:page+1}),"button secondary"):null))
 }
 // Institutional water and property evidence. This is the sole admitted public derivative.
-const waterPin={file:"institutional-water/evidence.json",sha:"2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc"};
+const waterPin={file:"nyc-property-refresh/evidence.json",sha:"02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b"};
+const originalWaterPin={file:"institutional-water/evidence.json",sha:"2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc"};
 const waterFamilies={
  "FS-094":"Cooling tower registrations","FS-095":"Cooling tower inspection results",
  "FS-183":"Drinking water tank activity","FS-185":"Boiler and industrial permits","FS-186":"Elevator and device filings",
@@ -2041,7 +2042,7 @@ function waterRecordLinkExport(d,r,p,family,base,resolve=waterExactRecordResolve
  return {unlinked:rows.length-values.length,values}
 }
 function waterExactSelection(d,r,p){
- need(p.pack===waterPin.sha&&waterExactFamilies.includes(p.family)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),
+ need(p.pack===(d.measurementDigest||waterPin.sha)&&waterExactFamilies.includes(p.family)&&/^[A-Za-z0-9_.~-]{1,100}$/.test(p.record||""),
   "This exact city source reference could not be verified for the retained edition.");
  const columns=d.columns[p.family],i=columns?.indexOf("row")??-1;
  const rows=i<0?[]:(r.records[p.family]||[]).filter(row=>row[i]===p.record);
@@ -2069,7 +2070,57 @@ function waterExactDetail(d,r,p){
   waterSource(d,p.family));
  sec.id="water-exact-record";app.append(sec)
 }
-function waterSite(d,sites,p){
+function cityEditionRows(before,after){
+ const groups=new Map(),remaining=new Set(before),out=[];
+ for(const row of before){
+  const key=JSON.stringify(row.slice(1));
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(row)
+ }
+ for(const row of after){
+  const match=groups.get(JSON.stringify(row.slice(1)))?.pop();
+  if(match)remaining.delete(match);
+  else out.push(["Current only",row])
+ }
+ for(const row of remaining)out.push(["December 14 only",row]);
+ return out
+}
+function cityChanges(d,r,signal){
+ const section=node("div"),status=node("p","small","Compare reported fields in five city datasets against December 14. A revision can appear as a row in each edition. A missing row does not establish that a condition ended.");
+ status.setAttribute("role","status");
+ const show=button("Review building changes",async()=>{
+  show.disabled=true;status.textContent="Checking the December 14 archive…";
+  try{
+   const prior=await exact(originalWaterPin.file,originalWaterPin.sha,signal);
+   if(signal.aborted)return;
+   const old=waterIndex(prior).find(s=>s.row===r.row);
+   need(old&&old.bin_bbl===r.bin_bbl,"Building mismatch");
+   const exported=[],summary=[];
+   for(const family of ["FS-094","FS-185","FS-186","FS-191","FS-192"]){
+    need(JSON.stringify(prior.columns[family])===JSON.stringify(d.columns[family]),"Fields differ");
+    const changes=cityEditionRows(old.records[family]||[],r.records[family]||[]);
+    const current=changes.filter(([side])=>side==="Current only").length;
+    summary.push([waterFamilies[family],n(current),n(changes.length-current)]);
+    for(const [side,row] of changes){
+     const [edition,pack]=side==="Current only"?[d,waterPin.sha]:[prior,originalWaterPin.sha];
+     const ref={site:r.row,family,record:row[0],pack};
+     waterExactSelection({...edition,measurementDigest:pack},side==="Current only"?r:old,ref);
+     exported.push([r.row,r.bin_bbl,family,waterFamilies[family],side,row[0],edition.sources[family].rows_updated_utc,
+      pack,new URL(waterRoute(ref),location.href).href,JSON.stringify(waterValues(row,edition.columns[family])),buildingScopes[family]||waterBoundary])
+    }
+   }
+   status.textContent="Counts compare reported values, including repeated rows. A change to the row ID alone is ignored. A revised record may count in both editions. Check both editions before drawing conclusions.";
+   show.remove();
+   section.append(facts(summary.map(([name,now,old])=>[name,now+" current only · "+old+" December 14 only"])));
+   if(exported.length)section.append(button("Export building changes CSV",()=>csv("FacilitySignal-building-changes.csv",[
+    ["site","building_lot","family","source","edition","row","source_updated_utc","evidence_sha256","record_url","reported_fields","scope"],...exported]),"secondary"))
+  }catch(e){
+   if(!signal.aborted){status.textContent="Could not verify both editions. No comparison is available.";show.disabled=false}
+  }
+ },"secondary");
+ return add(section,show,status)
+}
+function waterSite(d,sites,p,signal){
  const r=sites.find(v=>v.row===p.site);
  need(r,"City site reference unavailable for this edition.");
  const k=r.bin_bbl,[bin,bbl]=k.split("/");
@@ -2079,6 +2130,7 @@ function waterSite(d,sites,p){
    ["Reported institutional operator",r.reported_organization||"Unknown or withheld"],["Operator type",r.optype],["Oversight",r.overagency],
    ["Reported capacity",r.capacity],["Capacity unit",r.captype],["City facility ID",r.uid],["Source agency record",r.datasource],["Source row",r.row]]),
   node("p","notice",waterBoundary+" Property title remains unverified."),waterSource(d,"FS-182"));
+ if(k&&waterPin.sha!==originalWaterPin.sha)drill.append(cityChanges(d,r,signal));
  app.append(drill,waterComparison(d,sites,r,p));
  const others=k?sites.filter(x=>x.row!==r.row&&x.bin_bbl===k):[];
  if(others.length)drill.append(node("h3",null,"Other records at this building and lot"),add(controls(),others.map(x=>link(x.facname,waterRoute({site:x.row,back:p.back})))));
@@ -2171,12 +2223,12 @@ function cityPermits(d,sites,p){
  const exact=r=>waterRoute({view:"permits",record:r.row,pack:waterPin.sha});
  if(Object.hasOwn(p,"record")){
   const matches=rows.filter(r=>r.row===p.record);
-  need(p.pack===waterPin.sha&&matches.length===1,"No exact permit matches this edition and search.");
+  need(p.pack===(d.measurementDigest||waterPin.sha)&&matches.length===1,"No exact permit matches this edition and search.");
   const r=matches[0];
   const sec=panel("Permit record · "+r.job_filing_number,link("Return to permit results",waterRoute({...p,record:null,pack:null}),"button secondary"),
    node("p","small",scope),facts([["Building / lot",r.pair],["City dataset",src.dataset],["Retained source updated",src.rows_updated_utc],...cols.map(c=>[buildingValueLabel(d,family,c),r[c]])]),
    node("h3",null,"City sites at this building"),node("p","small","Open the same permit in each site’s building history. These links refer to one shared source row."),
-   ...r.linked.map(s=>link(s.facname+" · "+s.address,waterRoute({site:s.row,family,record:r.row,pack:waterPin.sha,from_family:family}),"button secondary")),
+   ...r.linked.map(s=>link(s.facname+" · "+s.address,waterRoute({site:s.row,family,record:r.row,pack:d.measurementDigest||waterPin.sha,from_family:family}),"button secondary")),
    button("Export exact permit CSV",()=>waterExport(d,family,[r.source],r.pair,true),"secondary"),waterSource(d,family));
   sec.id="city-permit";app.append(sec);return
  }
@@ -2310,7 +2362,10 @@ async function waterResearch(p,signal,epoch){
    if(epoch===serial&&!signal.aborted)waterOutbreaks(reports,p);
    return
   }
-  d=await exact(waterPin.file,waterPin.sha,signal);sites=waterIndex(d);
+  const historical=p.pack===originalWaterPin.sha,edition=historical?originalWaterPin:waterPin;
+  d=await exact(edition.file,edition.sha,signal);
+  if(historical)d={...d,measurementDigest:edition.sha};
+  sites=waterIndex(d);
   if(mode==="supply"&&p.month)d=await historicalDistribution(d,p,signal);
   if(p.source){
    const src=await directory(p.source,signal);
@@ -2318,7 +2373,8 @@ async function waterResearch(p,signal,epoch){
   }
  }catch(e){signal.throwIfAborted();if(epoch===serial)app.append(panel("Water evidence unavailable",node("p","notice","The source edition or provider reference could not be verified. No partial results are shown.")));return}
  if(epoch!==serial||signal.aborted)return;
- if(mode==="detail")return waterSite(d,sites,p);
+ if(p.pack===originalWaterPin.sha)app.append(node("p","notice","This link opens the December 14 archive. Return to results to see the newer edition."));
+ if(mode==="detail")return waterSite(d,sites,p,signal);
  if(mode==="permits")return cityPermits(d,sites,p);
  if(mode==="supply")return waterDistribution(d,p);
  if(mode==="rates")return waterRates(d,p);
