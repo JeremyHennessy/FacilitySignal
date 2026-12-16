@@ -1,0 +1,52 @@
+name: City edition and psychiatric catalog browser readback
+on:
+  pull_request:
+    paths:
+      - scripts/test_city_ipf_readback.py
+      - research/city-ipf-fixture-20261216.js
+      - .github/workflows/city-ipf-readback.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'verify/city-and-ipf-20261216'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 49833756254
+          path: ${{ runner.temp }}/replay
+          github-token: ${{ github.token }}
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Isolated second edition with identical values and distinct serialized bytes
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/replay"
+          echo 'ed25523008c527fd56dc6171cba62d7c85f656ea9b274a749edade515f23812d  artifact.tar' | sha256sum -c -
+          mkdir FacilitySignal
+          tar xf artifact.tar -C FacilitySignal ./web ./product
+          mkdir FacilitySignal/scripts
+          cp "$GITHUB_WORKSPACE/scripts/stamp_greenfield_assets.py" FacilitySignal/scripts/
+          mkdir FacilitySignal/web/nyc-property-refresh
+          cp FacilitySignal/web/institutional-water/evidence.json FacilitySignal/web/nyc-property-refresh/
+          echo >> FacilitySignal/web/nyc-property-refresh/evidence.json
+          sed "s/__DIGEST__/$(sha256sum FacilitySignal/web/nyc-property-refresh/evidence.json|cut -d' ' -f1)/" "$GITHUB_WORKSPACE/research/city-ipf-fixture-20261216.js" > FacilitySignal/product/product.js
+          python FacilitySignal/scripts/stamp_greenfield_assets.py --write
+          python "$GITHUB_WORKSPACE/scripts/test_city_ipf_readback.py"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-ipf-browser
+          path: ${{ runner.temp }}/replay/review
+          retention-days: 7
+          if-no-files-found: warn
